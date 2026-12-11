@@ -1,0 +1,141 @@
+"""Run the real application and Pyodide; no simulated Python results."""
+import argparse
+import functools
+import http.server
+import json
+import os
+import threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument('--url')
+args = parser.parse_args()
+server = None
+if not args.url:
+    class QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args): pass
+    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(ROOT/'site')))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+url = args.url or f'http://127.0.0.1:{server.server_port}/'
+baseline = json.loads((ROOT/'baseline.json').read_text(encoding='utf-8'))
+results = {'url': url, 'widths': {}, 'examples': [], 'errors': []}
+out = ROOT/'test-results'
+out.mkdir(exist_ok=True)
+try:
+    with sync_playwright() as p:
+        browser = p.chromium.launch(**({'channel': 'chrome'} if os.name == 'nt' else {}))
+        context = browser.new_context(accept_downloads=True)
+        page = context.new_page()
+        page.on('pageerror', lambda e: results['errors'].append(str(e)))
+        page.goto(url)
+        expect(page.locator('#lesson h1')).to_be_visible()
+        ds = page.evaluate('''() => ({lessons:JSON.parse(document.querySelector('#data').textContent), terms:JSON.parse(document.querySelector('#term-data').textContent), examples:JSON.parse(document.querySelector('#runner-data').textContent)})''')
+        lessons, terms, examples = ds['lessons'], ds['terms'], ds['examples']
+        assert [l['id'] for l in lessons] == baseline['lesson_ids']
+        assert len(lessons) == 61 and sum(l['track']=='python' for l in lessons)==44
+        assert sum(l['track']=='math' for l in lessons)==17
+        assert set(terms) >= set(baseline['term_ids']) and len(terms)==165
+        assert sum(map(len,examples.values()))==107
+        assert page.locator('meta[name="robots"]').get_attribute('content').startswith('noindex')
+        assert context.request.get(url.rstrip('/')+'/robots.txt').ok
+        results['counts'] = {'lessons':61,'python':44,'math':17,'terms':165,'examples':107}
+        # Exercise each actual renderer at every requested width.
+        for width in [320,360,393,430,768,1280]:
+            page.set_viewport_size({'width':width,'height':900})
+            for i,l in enumerate(lessons):
+                page.evaluate('(i)=>go(i)',i)
+                expect(page.locator('#lesson h1')).to_have_text(l['title'])
+                assert page.locator('#lesson .exercise').count() == 1+len(l.get('extra_questions',[]))
+                if l.get('demo'):
+                    assert page.locator('#demo').inner_html().strip(), l['id']
+                styles = page.locator('#lesson pre code, #lesson .concept-lined code, #lesson .indent-code code').evaluate_all('''els => els.map(el => ({white:getComputedStyle(el).whiteSpace,wrap:getComputedStyle(el).overflowWrap}))''')
+                assert all(x['white'] in ['pre','pre nowrap'] and x['wrap']=='normal' for x in styles), (width,l['id'],styles)
+                overflow = page.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
+                assert not overflow, ('page overflow',width,l['id'])
+                page.locator('#reveal').click()
+                expect(page.locator('#feedback')).not_to_be_empty()
+            results['widths'][str(width)] = {'viewed':61,'exercise_explanations':61,'code_whitespace':'preserved','page_overflow':False}
+            page.screenshot(path=str(out/f'width-{width}.png'))
+            print(f'width {width}: 61 lessons OK',flush=True)
+        # All glossary entries render, including references.
+        for key in terms:
+            page.evaluate('(key)=>openDict(key)',key)
+            expect(page.locator('#dict-body h2')).to_have_text(terms[key]['name'])
+        page.locator('#dict-close').click()
+        page.locator('#section-search-open').click()
+        page.locator('#section-query').fill('インデント')
+        assert page.locator('#section-results button').count()>0
+        page.locator('#section-results button').first.click()
+        # Exercise interactive diagrams, not only their static containers.
+        for i,l in enumerate(lessons):
+            if not l.get('demo'): continue
+            page.evaluate('(i)=>go(i)',i)
+            demo = page.locator('#demo')
+            for select in demo.locator('select').all():
+                if select.locator('option').count()>1: select.select_option(index=1)
+            for button in demo.locator('button').all():
+                if button.is_visible() and button.is_enabled(): button.click()
+        # Persistence and the original JSON transfer format.
+        page.evaluate('(i)=>go(i)',0)
+        page.get_by_label('学習状態',exact=True).select_option('要復習')
+        page.locator('#reveal').click()
+        page.reload()
+        expect(page.get_by_label('学習状態',exact=True)).to_have_value('要復習')
+        expect(page.locator('.previous-answer').first).to_contain_text('解答を確認')
+        page.locator('#records-open').click()
+        with page.expect_download() as download:
+            page.locator('#export-progress').click()
+        archive_path = out/'test-progress.json'
+        download.value.save_as(archive_path)
+        archive = json.loads(archive_path.read_text(encoding='utf-8'))
+        assert archive['format']=='python-yomu-progress-v8'
+        page.locator('#records-close').click()
+        page.get_by_label('学習状態',exact=True).select_option('未学習')
+        page.locator('#records-open').click()
+        page.on('dialog',lambda dialog: dialog.accept())
+        page.locator('#progress-file').set_input_files(str(archive_path))
+        expect(page.locator('#import-status')).to_have_text('読み込みました。')
+        page.locator('#records-close').click()
+        expect(page.get_by_label('学習状態',exact=True)).to_have_value('要復習')
+        results['progress']='reload + actual export/import passed (synthetic test records only)'
+        # Run every stored example using the real Worker, CDN and WASM runtime.
+        page.set_viewport_size({'width':1280,'height':900})
+        for i,l in enumerate(lessons):
+            if l['id'] not in examples: continue
+            runner_lesson_id = l['id']
+            page.evaluate('(i)=>go(i)',i)
+            for j,x in enumerate(examples[l['id']]):
+                page.locator('#live-example').select_option(str(j))
+                expect(page.locator('#live-code')).to_have_value(x['code'])
+                page.locator('#live-run').click()
+                expect(page.locator('#live-status')).to_contain_text('Python 3.12',timeout=100000)
+                results['examples'].append({'lesson':l['id'],'example':j,'status':page.locator('#live-status').inner_text(),'error':page.locator('#live-error').inner_text()})
+            print(f"Pyodide {l['id']}: {len(examples[l['id']])} examples OK",flush=True)
+        # Deliberate error, real arithmetic, stop, code reset and runtime reset.
+        page.locator('#live-code').fill('print(6 * 7)')
+        page.locator('#live-run').click()
+        expect(page.locator('#live-output')).to_have_text('42\n',timeout=100000)
+        page.locator('#live-code').fill('print(1 / 0)')
+        page.locator('#live-run').click()
+        expect(page.locator('#live-error')).to_contain_text('ZeroDivisionError',timeout=100000)
+        page.locator('#live-code').fill('while True:\n    pass')
+        page.locator('#live-run').click()
+        expect(page.locator('#live-stop')).to_be_enabled()
+        page.locator('#live-stop').click()
+        expect(page.locator('#live-status')).to_contain_text('停止しました')
+        page.locator('#live-reset').click()
+        expect(page.locator('#live-code')).to_have_value(examples[runner_lesson_id][int(page.locator('#live-example').input_value())]['code'])
+        page.locator('#live-restart').click()
+        expect(page.locator('#live-status')).to_contain_text('リセットしました')
+        page.locator('#live-code').fill('print("reset OK")')
+        page.locator('#live-run').click()
+        expect(page.locator('#live-output')).to_have_text('reset OK\n',timeout=100000)
+        assert not results['errors'],results['errors']
+        results['runtime']='real Pyodide 0.27.7: 107 examples + output/error/stop/reset passed'
+        browser.close()
+    results['passed']=True
+finally:
+    (out/'results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
+    if server: server.shutdown()

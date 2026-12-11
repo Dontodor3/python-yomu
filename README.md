@@ -1,2 +1,59 @@
-# python-yomu
-Pythonを読む v9.2 — Python本編44節・情報数学17節・用語辞典・ブラウザー内Python実行
+# Pythonを読む v9.2
+
+Python本編44節（第1〜3章）、独立情報数学17節、共通辞典165語、実行例107件。
+
+## ソース
+
+- `site/index.html`: 教材HTML・CSS・JavaScript、`data`（61節）、`term-data`（辞典）、`runner-data`（実行例）、`chapter3-demos`（図解）、`worker-source`（Pyodide Worker）。通常の教材更新はこの1ファイルを編集する。
+- `site/manifest.json` / `site/sw.js`: ホーム画面用設定とキャッシュしないWorker。古い教材をキャッシュして更新を妨げない。
+- `site/robots.txt`: クロール抑制。HTMLにもnoindex。非公開化や閲覧制限ではない。
+- `AGENTS.md`: 恒久的な教育・保守基準。ChatGPTからも更新前に必ず読む。
+- `baseline.json`: 取得元URL・SHA256・既存節ID・辞典ID・実行例件数。元データのハッシュは取得時点の監査用で、今後の本文改善を妨げない。
+- `tests/regression.py`: 実ブラウザーと実Pyodideを使う回帰検証。
+- `.github/workflows/pages.yml`: 検証 → Pages公開 → 外部から公開版検証。
+
+## 更新の流れ
+
+`main` へのコミットをGitHub Actionsが検出し、標準Ubuntuランナーでテストする。成功した `site/` だけをPagesへ公開し、公開URLでも再検証する。PRでは検証だけを行う。実行例のPythonはPyodide 0.27.7をjsDelivrから利用するためCDN障害時には検証も失敗し、その版は公開されない。PCの常時起動は不要。
+
+GitHubの公開リポジトリ名やアカウント名を変えなければ、PagesのURLを保って更新できる。無料サービスの将来の仕様・料金・提供継続は保証されない。
+
+教材変更時は画面表示のバージョンとCHANGELOGを更新する。過去版へ戻す場合はGitHub上で該当コミットをrevertし、`main` に戻し用コミットを作る。テスト後に同じURLへ再公開される。履歴を消すforce pushは使わない。
+
+## ChatGPTへの依頼例
+
+「このリポジトリのmainを読み、AGENTS.mdに従って、site/index.htmlの○節の説明を改善してください。既存IDと保存形式を保ち、バージョンとCHANGELOGを更新してコミットし、Actionsの公開検証結果も確認してください。」
+
+ChatGPTのGitHubアプリで当リポジトリへのアクセスとファイル作成・更新／コミットの書き込みアクションが利用可能であることが必要。読み取り専用接続では更新できない。利用できる機能はプラン・画面・管理者設定による。初期のPages設定には管理権限、workflowファイルの変更にはWorkflows書き込み権限が必要になる場合がある。通常の本文更新に管理権限や個人トークンを渡す必要はない。
+
+## プライバシー
+
+公開ソースと教材は誰でも閲覧・複製できる。検索登録抑制はアクセス制御ではない。教材にログイン機構・サーバー側の個人学習記録保存・端末間同期はない。学習記録は利用中ブラウザーのlocalStorageにのみ保存される。
+
+AppDeployとPagesは別のオリジンなので、既存の学習記録は自動では移らない。必要な場合に限り、旧サイトの「学習記録 → 記録を書き出す」と新サイトの「記録を読み込む」を本人が行う。ブラウザーの制約上、GitHubや第三者が旧オリジンの記録を取得することはできない。記録JSONをリポジトリへコミットしない。
+
+## 検証方法
+
+```sh
+pip install -r requirements-test.txt
+python -m playwright install --with-deps chromium
+python tests/regression.py
+python tests/regression.py --url https://実際の公開URL/
+```
+
+ローカルでのテスト時だけ一時HTTPサーバーを自動起動する。本番の運用・更新には不要。Windowsではインストール済みChromeを使う。合成テスト記録とスクリーンショットは `test-results/` に保存し、ソース管理から除外する。
+
+## 無料条件・代替方式
+
+2026-12-11調査。GitHub FreeのPagesは公開リポジトリで利用できる。公開サイズ1GB、帯域は月100GBのソフト上限。公開リポジトリの標準GitHub Actionsランナーは無料。本構成は有料ランナー・独自ドメイン・外部バックエンドを使わない。
+
+- https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+- https://docs.github.com/en/actions/concepts/billing-and-usage
+- https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt
+
+本人限定の候補はCloudflare Pages + Access。Free枠、本人メールへのワンタイムPIN等でサーバー側認証を構成できる。GitHub連携で更新でき、Pagesは月500ビルド等の制限がある。Free選択でも初期設定で支払方法の登録が必要になる場合があるため、登録・契約は自動では行わない。プレビュー保護だけでは本番pages.devは保護されないため、本番ホストとプレビューの双方にAccessを適用して直接URLでの迂回も検証する必要がある。ソースも非公開にするならprivateリポジトリが必要。Cloudflareアカウント・メール配信・Access・GitHub連携への依存が増える。新サービスの導入と公開範囲変更の承認を受けていないため導入していない。
+
+- https://www.cloudflare.com/plans/zero-trust-services/
+- https://developers.cloudflare.com/pages/platform/limits/
+- https://developers.cloudflare.com/pages/platform/known-issues/
+- https://developers.cloudflare.com/cloudflare-one/identity/one-time-pin/
