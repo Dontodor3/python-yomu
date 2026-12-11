@@ -1,0 +1,46 @@
+{
+  "id": "2.5.2",
+  "title": "行と文・インデントの関係",
+  "goal": "物理行、論理行、文の数、字下げによる所属を区別する。",
+  "body": "<p>Pythonでは、ソースファイルの改行で区切られる行と、文法上の一まとまりが同じとは限りません。行の数だけで文の数を判断すると、コードの構造を読み違える場合があります。</p>\n<p>ファイルの実際の改行で区切る行が物理行です。Pythonが行継続の規則でまとめた行が論理行です。画面の自動折り返しでは物理行は増えません。</p><h3>一つの文を複数行に分ける</h3>\n<pre><code>total = (\n    120 * 3\n    + 200\n)</code></pre>\n<figure class=\"concept-figure\"><figcaption><b>図1　四つの物理行、一つの文</b></figcaption><p class=\"figure-guide\">数字は物理行番号です。1行目から括弧が閉じる4行目までが一つの代入文です。</p><div class=\"concept-nest\"><span class=\"concept-label\">一つの代入文・一つの論理行</span><div class=\"concept-lined\"><div><span>1</span><code>total = (</code></div><div><span>2</span><code>    120 * 3</code></div><div><span>3</span><code>    + 200</code></div><div><span>4</span><code>)</code></div></div></div><p class=\"fig-note\">数字は物理行番号です。括弧内の改行によって文は分かれません。</p></figure>\n<p>ファイル上で実際の改行によって区切られる行を<button class=\"term\" data-term=\"physical_line\" type=\"button\">物理行</button>と呼びます。Pythonが改行の規則に従ってまとめ、文法上の行として扱うものを<button class=\"term\" data-term=\"logical_line\" type=\"button\">論理行</button>と呼びます。この例では括弧の内側の改行をまたいで一つの論理行となり、全体が一つの代入文です。スマートフォンの表示幅による自動折り返しは物理行の改行ではありません。</p>\n<h3>一つの行に複数の文を書く</h3>\n<pre><code>price = 120; quantity = 3</code></pre><p>セミコロン（;）はこの例では二つの代入文を区切る記号です。</p>\n<figure class=\"concept-figure\"><figcaption><b>図2　一つの物理行、二つの単純文</b></figcaption><p class=\"figure-guide\">左の代入、セミコロン、右の代入を順に読みます。外枠は一論理行、内枠は二つの文です。</p><div class=\"concept-nest\"><span class=\"concept-label\">一つの論理行</span><div class=\"concept-grid\"><div class=\"concept-nest\"><span class=\"concept-label\">代入文1</span><code>price = 120</code></div><div class=\"concept-cell \"><span class=\"concept-label\">区切り</span><div><code>;</code></div></div><div class=\"concept-nest\"><span class=\"concept-label\">代入文2</span><code>quantity = 3</code></div></div></div><p class=\"fig-note\">セミコロンで二つの単純文が区切られています。通常は読みやすさのため別々の行に書きます。</p></figure>\n<h3>字下げ（インデント）とは何か</h3><p>行の先頭に空白文字を入れて、文字を書き始める位置を右にずらすことを<button class=\"term\" data-term=\"indentation\" type=\"button\">インデント</button>と呼びます。空白文字もコードを構成する文字です。次の図では点一つが空白一個、縦線が行頭の基準です。上段と下段のprintの開始位置を比較します。点は説明用の印で、コードには書きません。</p><figure class=\"concept-figure\"><figcaption>字下げの有無</figcaption><div class=\"v92-scroll\" tabindex=\"0\"><div class=\"indent-code\"><div><code>print(\"A\")</code></div><div><code><span class=\"space-marker\">····</span>print(\"A\")</code></div></div></div><p class=\"fig-note\">上段は空白なし、下段は空白4個。これは字下げだけを説明する図で、二行をそのまま実行する例ではありません。</p></figure><h3>条件を満たす場合だけ処理を行う</h3><p>在庫が残っている場合だけ「販売できます」と表示したいとします。在庫が0より大きいかを調べ、成立するときだけ表示します。この判断の基準が条件です。Pythonで <code>&gt;</code> は左の数が右の数より大きいかを比較する記号です。<code>3 &gt; 0</code> の結果はTrue（真、成立）、<code>0 &gt; 0</code> の結果はFalse（偽、不成立）です。この二つを真偽値と呼びます。</p><pre><code>print(3 &gt; 0)\nprint(0 &gt; 0)</code></pre><p>出力は順にTrue、Falseです。比較だけでは処理を選びません。条件が成立する場合だけ文を実行する仕組みを条件分岐と呼びます。Pythonではif（もし〜なら）に続けて条件を書き、コロン（:）で区切り、次の行から条件に従う文を字下げします。</p><h3>同じ三行でも文の所属が変わる</h3><p>次は条件をFalseと直接指定します。条件に従う文は実行されません。Aの行は両方とも空白4個で字下げし、Bの行だけ位置を変えます。まずコードをそのまま読んでください。</p><pre><code>if False:\n    print(\"A\")\nprint(\"B\")</code></pre><p>最初の例ではBが行頭に戻っているので、ifの外にあります。Aは実行されず、Bだけ表示されます。</p><pre><code>if False:\n    print(\"A\")\n    print(\"B\")</code></pre><p>二番目はBもAと同じ深さなので、両方がifの内側です。どちらも表示されません。</p><figure class=\"concept-figure\"><figcaption>図：Bの所属と出力</figcaption><p class=\"figure-guide\">灰色は条件を記述する行、緑色は条件に従う文、白色はifの外の文です。縦線を行頭の基準にして、二例のBの開始位置を比較してください。緑色は実行済みという意味ではありません。</p><div class=\"indent-comparison\"><div><b>例1：Bは外側</b><div class=\"v92-scroll\" tabindex=\"0\"><div class=\"indent-code\"><div class=\"indent-header\"><code>if False:</code></div><div class=\"indent-member\"><code>    print(\"A\")</code></div><div><code>print(\"B\")</code></div></div></div><p>出力：B</p></div><div><b>例2：Bは内側</b><div class=\"v92-scroll\" tabindex=\"0\"><div class=\"indent-code\"><div class=\"indent-header\"><code>if False:</code></div><div class=\"indent-member\"><code>    print(\"A\")</code></div><div class=\"indent-member\"><code>    print(\"B\")</code></div></div></div><p>出力なし</p></div></div></figure><p>4個の空白は一般的な推奨ですが、文法が必ず4個を要求するわけではありません。同じまとまりでは字下げの深さをそろえます。括弧内の行継続で使う字下げは、この文の所属を決める字下げとは別です。条件分岐の詳細は第7章で扱います。</p><p>操作図で四つの例を切り替え、行数・文の数・実行される範囲を確認します。</p>",
+  "example": "見た目の改行・論理行・文の数は別。インデントで複合文の内部を表す。",
+  "demo": "c2lines",
+  "detail": "<p>明示的な行継続にはバックスラッシュが使われる場合もありますが、通常は括弧内での暗黙の行継続を利用すると読みやすくなります。インデントではスペースとタブの混在を避けます。PEP 8は一般的なスタイルとしてスペース4個を推奨しますが、文法上の規則そのものと推奨スタイルは別です。</p>",
+  "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
+  "terms": [
+    "physical_line",
+    "logical_line",
+    "indentation",
+    "simple_statement",
+    "compound_statement"
+  ],
+  "track": "python",
+  "question": "括弧内で数式を4行に分けた上のtotalのコードは何個の代入文ですか？",
+  "options": [
+    "1個",
+    "0個",
+    "4個"
+  ],
+  "correct": 0,
+  "feedback": [
+    "全体が一つの代入文です。",
+    "totalへの代入文が成立しています。",
+    "物理行の数は文の数ではありません。"
+  ],
+  "extra_questions": [
+    {
+      "question": "if False: の中にBの表示を含めるには、この例ではどうしますか？",
+      "options": [
+        "Bの文字だけを大文字にする",
+        "BのprintもAと同じ深さに字下げする",
+        "Bのprintを行頭に置く"
+      ],
+      "correct": 1,
+      "feedback": [
+        "文字の大文字小文字は所属を決めません。",
+        "同じ字下げでifの内側の文になります。",
+        "この位置ではifの外側になります。"
+      ]
+    }
+  ]
+}

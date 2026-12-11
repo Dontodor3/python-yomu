@@ -1,0 +1,63 @@
+{
+  "id": "2.2.1",
+  "title": "文字からトークンへ",
+  "goal": "文字とトークン、字句解析と構文解析を区別し、名前に空白を入れた場合の結果を説明する。",
+  "body": "<p>Pythonの処理系がコードを読み取るとき、すべての文字を別々の指示として扱うわけではありません。例えば <code>total = 120 * 3</code> では、totalは合計を意味する英語で、ここでは計算結果を後から利用するための名前として使っています。このような値を名前で利用する仕組みは一般に変数と呼ばれ、totalは変数名です。<code>120</code> は三文字で一つの数を指定します。</p>\n<figure class=\"concept-figure\"><figcaption><b>図1　同じ記述を文字単位とトークン単位で見る</b></figcaption><p class=\"figure-guide\">同じ記述を文字単位とトークン単位で見るを確認します。文字や記号の枠を左から右へ読みます。␣は空白文字を示す図の記号です。totalをt/o/t/a/lという五つの名前として扱うわけではありません。</p><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">文字の並び（空白を含む）</span><div><div class=\"concept-chars\"><span>t</span><span>o</span><span>t</span><span>a</span><span>l</span><span>␣</span><span>=</span><span>␣</span><span>1</span><span>2</span><span>0</span><span>␣</span><span>*</span><span>␣</span><span>3</span></div></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">処理系が作る主要なトークン</span><div><div class=\"concept-tokens\"><div><code>total</code><small>名前</small></div><div><code>=</code><small>記号</small></div><div><code>120</code><small>数の表記</small></div><div><code>*</code><small>記号</small></div><div><code>3</code><small>数の表記</small></div></div></div></div></div><p class=\"fig-note\">␣は空白文字を示す図の記号です。totalをt/o/t/a/lという五つの名前として扱うわけではありません。</p></figure>\n<h3>字句解析とトークン</h3>\n<p>Python処理系は、ソースコードの文字を言語の字句規則に従って読み取り、名前、数の表記、記号などの単位を作ります。この処理を<button class=\"term\" data-term=\"lexing\" type=\"button\">字句解析</button>（lexical analysis）、その結果として作られる単位を<button class=\"term\" data-term=\"token\" type=\"button\">トークン</button>（token）と呼びます。処理系がこの単位を使うのは、例えば120を一つの数として扱わなければ、1・2・0という別々の数を掛け算に使うのか判断できないからです。処理系は次に、トークンの並びからコードの構造を読み取ります。この後者の作業は<button class=\"term\" data-term=\"parsing\" type=\"button\">構文解析</button>（parsing）と呼ばれます。</p>\n<figure class=\"concept-figure\"><figcaption><b>図2　処理系の読み取りを二段階に分ける</b></figcaption><p class=\"figure-guide\">処理系の読み取りを二段階に分けるを確認します。文字や記号の枠を左から右へ読みます。この図では処理系がまだ実行していません。文字の区切りと構文のまとまりは異なる分析です。</p><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">文字</span><div><code>total=120*3</code></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">字句解析：どこで区切るか</span><div><div class=\"concept-tokens\"><div><code>total</code><small>名前</small></div><div><code>=</code><small>記号</small></div><div><code>120</code><small>数</small></div><div><code>*</code><small>記号</small></div><div><code>3</code><small>数</small></div></div></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">構文解析：どう組み合わせるか</span><div><div class=\"concept-nest\"><span class=\"concept-label\">代入文（名前に値を関連付ける記述）</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">名前</span><div><code>total</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">右側の計算</span><div><div class=\"concept-nest\"><span class=\"concept-label\">掛け算の式</span><code>120 * 3</code></div></div></div></div></div></div></div></div><p class=\"fig-note\">この図では処理系がまだ実行していません。文字の区切りと構文のまとまりは異なる分析です。</p></figure>\n<h3>空白を入れる場所で結果が変わる</h3>\n<p>記号の前後にある空白は、次の例では取り除いてもトークンの区切りが変わりません。Pythonは <code>total=360</code> と <code>total = 360</code> のどちらも、名前totalに360を関連付ける記述として扱います。</p>\n<pre><code>total = 360\nprint(total)</code></pre>\n<p>このコードは360を表示します。ところが、名前の途中に空白を入れると、単なる見た目の違いでは済みません。</p>\n<pre><code>to tal = 360\nprint(total)</code></pre>\n<figure class=\"concept-figure\"><figcaption><b>図3　名前の途中に空白を入れた場合</b></figcaption><p class=\"figure-guide\">名前の途中に空白を入れた場合を確認します。文字や記号の枠を左から右へ読みます。空白で分かれたケースでは名前のトークンは二つになります。ただし二つの名前への代入が成立するという意味ではありません。</p><div class=\"concept-grid\"><div class=\"concept-cell ok\"><span class=\"concept-label\">正しい名前の表記</span><div><div class=\"concept-tokens\"><div><code>total</code><small>名前</small></div><div><code>=</code><small>記号</small></div><div><code>360</code><small>数</small></div></div></div></div><div class=\"concept-cell bad\"><span class=\"concept-label\">空白で分かれた表記</span><div><div class=\"concept-tokens\"><div><code>to</code><small>名前</small></div><div><code>tal</code><small>名前</small></div><div><code>=</code><small>記号</small></div><div><code>360</code><small>数</small></div></div></div></div></div><p class=\"fig-note\">空白で分かれたケースでは名前のトークンは二つになります。ただし二つの名前への代入が成立するという意味ではありません。</p></figure>\n<p>Python処理系は <code>to</code> と <code>tal</code> を別々の名前トークンとして認識します。しかし <code>to tal = 360</code> という並びは代入文として文法に合いません。このファイルを実行すると <code>SyntaxError</code> になり、360は表示されません。<code>total = 360</code> と書いておいて、<code>print(to tal)</code> と誤記しても構文エラーになります。名前を区切ることができることと、区切った並びが有効なコードであることは別です。</p>\n<p>同様に <code>==</code> は比較を指定する一つのトークンですが、<code>= =</code> と離して書けば二つのトークンとなり、通常の比較式として成立しません。下の図では空白の場所を変えた実例を比較できます。実行欄では名前の空白によるエラーを実際に確認できます。</p>",
+  "example": "字句解析は文字をトークンにし、構文解析はトークンから構造を読み取る。名前途中の空白で二つのトークンに分かれても、有効な代入文になるわけではない。",
+  "demo": "c2tokens",
+  "detail": "<h3>改行なども扱う</h3>\n<p>この教材では読みやすさのため、まずコードに見える主要トークンだけを数えています。実際のPythonでは行の終わりや字下げの変化を示すトークンなども扱います。コメントや空白の取り扱いも、字句解析の規則に含まれます。標準ライブラリの tokenize と言語リファレンスでの分類は完全に同じではありません。</p>",
+  "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
+  "terms": [
+    "lexing",
+    "token",
+    "identifier",
+    "literal",
+    "operator",
+    "delimiter",
+    "parsing",
+    "variable"
+  ],
+  "track": "python",
+  "question": "`total = 120 * 3` の主要なトークンの区切りはどれですか？",
+  "options": [
+    "total / = / 1 / 2 / 0 / * / 3",
+    "t / o / t / a / l / = / 1 / 2 / 0 / * / 3",
+    "total / = / 120 / * / 3"
+  ],
+  "correct": 2,
+  "feedback": [
+    "120は三つの独立した数ではなく、一つの数を表すトークンです。",
+    "文字一つずつが常にトークンになるわけではありません。",
+    "名前と数を表す文字の並びをそれぞれまとめます。"
+  ],
+  "extra_questions": [
+    {
+      "question": "`==` は比較の記号として何個の主要トークンですか？",
+      "options": [
+        "1個",
+        "0個",
+        "2個"
+      ],
+      "correct": 0,
+      "feedback": [
+        "比較の記号として一まとまりです。",
+        "記号もトークンになります。",
+        "二文字ですが一つの記号として読み取られます。"
+      ]
+    },
+    {
+      "question": "`to tal = 360` をPythonファイルとして実行するとどうなりますか？",
+      "options": [
+        "toとtalの両方に360が入る",
+        "SyntaxErrorになる",
+        "名前totalに360が入る"
+      ],
+      "correct": 1,
+      "feedback": [
+        "空白で二つの名前への代入を指定することはできません。",
+        "二つの名前トークンが並び、代入の構文に合わないためです。",
+        "totalという一つの名前には読み取られません。"
+      ]
+    }
+  ]
+}

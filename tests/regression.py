@@ -4,6 +4,8 @@ import functools
 import http.server
 import json
 import os
+import subprocess
+import sys
 import threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
@@ -14,6 +16,7 @@ parser.add_argument('--url')
 args = parser.parse_args()
 server = None
 if not args.url:
+    subprocess.run([sys.executable,str(ROOT/'scripts/build.py')],check=True)
     class QuietHandler(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *args): pass
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(ROOT/'site')))

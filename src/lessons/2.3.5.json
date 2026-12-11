@@ -1,0 +1,43 @@
+{
+  "id": "2.3.5",
+  "title": "値が得られなくても式なのか",
+  "goal": "式としての成立と評価の成功を混同しない。",
+  "body": "<p>1200円を参加者で均等に負担するとします。3人なら1200を3で割れます。0人の場合にはこの計算で答えを出せません。Pythonでも、書き方の誤りと値による計算の失敗は異なります。</p>\n<figure class=\"concept-figure\"><figcaption><b>図1　形が成立するか、値が得られるか</b></figcaption><p class=\"figure-guide\">形が成立するか、値が得られるかを確認します。各欄を独立に読み、ラベルと値・結果の違いを比較します。中央は除算式であること自体は変わりません。右の記述は除算の右側が欠けています。</p><div class=\"concept-grid\"><div class=\"concept-cell ok\"><span class=\"concept-label\">式として成立・評価成功</span><div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">式</span><div><code>1200 / 3</code></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div>400.0</div></div></div></div></div><div class=\"concept-cell bad\"><span class=\"concept-label\">式として成立・評価失敗</span><div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">式</span><div><code>1200 / 0</code></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">例外</span><div>ZeroDivisionError</div></div></div></div></div><div class=\"concept-cell bad\"><span class=\"concept-label\">式として不成立</span><div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">記述</span><div><code>1200 /</code></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">エラー</span><div>SyntaxError</div></div></div></div></div></div><p class=\"fig-note\">中央は除算式であること自体は変わりません。右の記述は除算の右側が欠けています。</p></figure>\n<h3>式であるかは書き方で決まる</h3>\n<p><code>1200 / 0</code> は値を得られませんが、左と右の式を除算演算子で組み合わせた式として認められます。正常に評価が終わることは式であるための条件ではありません。<code>1200 /</code> は右側がないので、単独の式として成立しません。</p>\n<h3>同じ式でも使う値が変わる</h3>\n<pre><code>people = 3\nprint(1200 / people)</code></pre>\n<p>peopleは人数を表す名前です。1行目の3を0に変えても、2行目の式 <code>1200 / people</code> の文字や構造は変わりません。しかしその名前から得られる数が変わるので、評価は失敗します。</p>\n<figure class=\"concept-figure\"><figcaption><b>図2　構造は同じ、評価結果は異なる</b></figcaption><p class=\"figure-guide\">構造は同じ、評価結果は異なるを確認します。各欄を独立に読み、ラベルと値・結果の違いを比較します。操作図で人数を変えます。400.0は小数点付きの数の表記であり、値の型は第3章で学びます。</p><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">people → 3</span><div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">同じ式</span><div><code>1200 / people</code></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">結果</span><div>400.0</div></div></div></div></div><div class=\"concept-cell \"><span class=\"concept-label\">people → 0</span><div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">同じ式</span><div><code>1200 / people</code></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">結果</span><div>例外</div></div></div></div></div></div><p class=\"fig-note\">操作図で人数を変えます。400.0は小数点付きの数の表記であり、値の型は第3章で学びます。</p></figure>\n<p>AIが生成したコードが0で割って失敗するなら、単に式の書き方を直すのではなく、人数が0の場合をどう扱うべきか決めて修正します。</p>",
+  "example": "正常に評価されることは式であるための条件ではない。除算式の分類と実行結果を別々に判断する。",
+  "demo": "c2failure",
+  "detail": "<p>式が書かれていても、その式に到達しなければ評価されない場合があります。例えば <code>False and (1 / 0)</code> は右側を評価せずFalseになります。これは短絡評価と呼ばれます。第5・7章で扱う発展事項です。</p>",
+  "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
+  "terms": [
+    "expression",
+    "evaluation",
+    "exception",
+    "syntax_error"
+  ],
+  "track": "python",
+  "question": "`1200 / 0` は式ですか？",
+  "options": [
+    "除算式だが評価時に例外が発生する",
+    "通常の代入文である",
+    "評価に失敗するので式ではない"
+  ],
+  "correct": 0,
+  "feedback": [
+    "構造は正しい除算式です。",
+    "名前に値を結び付ける記述ではありません。",
+    "評価の成否で構文分類は変わりません。"
+  ],
+  "extra_questions": [
+    {
+      "question": "peopleが0のとき、`1200 / people` の書き方は必ず構文上間違っていますか？",
+      "options": [
+        "いいえ。入力値による問題である",
+        "はい"
+      ],
+      "correct": 0,
+      "feedback": [
+        "値を調べて0を適切に扱う必要があります。",
+        "同じ式はpeopleが3なら正常に評価できます。"
+      ]
+    }
+  ]
+}

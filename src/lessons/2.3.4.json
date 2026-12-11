@@ -1,0 +1,46 @@
+{
+  "id": "2.3.4",
+  "title": "関数の呼び出しも式になる",
+  "goal": "関数・呼び出し・引数・戻り値を区別し、呼び出しが式になる理由を理解する。",
+  "body": "<p>Pythonには、文字列の長さを求める <code>len</code> という機能が用意されています。文字列とは文字を並べたデータです。<code>\"apple\"</code> はa・p・p・l・eの五文字を表します。引用符は値に含まれません。<code>len(\"apple\")</code> はその長さ5を得る記述です。</p>\n<figure class=\"concept-figure\"><figcaption><b>図1　関数を使って値を得る</b></figcaption><p class=\"figure-guide\">関数を使って値を得るを確認します。ラベルを起点に上から下へ内容を確認します。矢印は値が渡る方向です。len自身は画面に5を表示する処理ではありません。</p><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">渡す値</span><div>文字列 apple</div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">len の仕事</span><div>長さを調べる</div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">返される値</span><div>整数 5</div></div></div><p class=\"fig-note\">矢印は値が渡る方向です。len自身は画面に5を表示する処理ではありません。</p></figure>\n<h3>関数と呼び出し</h3>\n<p>一連の処理をまとめ、必要なときに利用できるようにしたものの一種が<button class=\"term\" data-term=\"function\" type=\"button\">関数</button>（function）です。Pythonに標準で用意されたlenは関数の例です。<code>len</code> はその関数を指す名前ですが、名前を書くだけで長さを求める処理は始まりません。<code>len(\"apple\")</code> のように、関数を実際に利用することを指定する記述を<button class=\"term\" data-term=\"call\" type=\"button\">関数呼び出し</button>と呼びます。</p>\n<figure class=\"concept-figure\"><figcaption><b>図2　呼び出しの構造</b></figcaption><p class=\"figure-guide\">呼び出しの構造を確認します。文字や記号の枠を左から右へ読みます。括弧の内側は、この例ではlenに何を渡すかを指定します。</p><div class=\"concept-nest\"><span class=\"concept-label\">呼び出し式 len(&quot;apple&quot;)</span><div class=\"concept-tokens\"><div><code>len</code><small>呼び出す対象</small></div><div><code>(</code><small>開始</small></div><div><code>&quot;apple&quot;</code><small>渡す値を指定する式</small></div><div><code>)</code><small>終了</small></div></div></div><p class=\"fig-note\">括弧の内側は、この例ではlenに何を渡すかを指定します。</p></figure>\n<h3>引数と戻り値</h3>\n<p>lenだけでは何の長さを求めるか分かりません。呼び出す側が対象を指定する必要があります。関数に渡す値を<button class=\"term\" data-term=\"argument\" type=\"button\">実引数</button>（argument）と呼びます。この例では文字列appleです。コード上の <code>\"apple\"</code> は渡す値を指定する式です。</p>\n<p>関数が正常に処理を終えたとき、呼び出した側に返す値を<button class=\"term\" data-term=\"return_value\" type=\"button\">戻り値</button>（return value）と呼びます。<code>len(\"apple\")</code> の戻り値は整数5です。呼び出した側は、その5を別の計算や表示に利用できます。</p>\n<pre><code>print(len(&quot;apple&quot;))\nprint(len(&quot;apple&quot;) + 1)</code></pre>\n<figure class=\"concept-figure\"><figcaption><b>図3　二つの呼び出しの関係</b></figcaption><p class=\"figure-guide\">二つの呼び出しの関係を確認します。ラベルを起点に上から下へ内容を確認します。これは上のコード1行目の値の流れです。2行目ではlenの戻り値に1を足した6をprintに渡します。</p><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">内側の呼び出し</span><div><code>len(&quot;apple&quot;)</code> → 5</div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">外側の呼び出し</span><div><code>print(5)</code></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">画面</span><div>5</div></div></div><p class=\"fig-note\">これは上のコード1行目の値の流れです。2行目ではlenの戻り値に1を足した6をprintに渡します。</p></figure>\n<p>呼び出しは値を得る式として使えます。操作図で文字列を選び、lenが返す値とprintの出力を別々に確認します。</p>",
+  "example": "lenは関数を指す名前。len(&quot;apple&quot;)は呼び出し式。文字列appleを渡し、整数5を得る。",
+  "demo": "c2call",
+  "detail": "<p>関数の詳細は第10章で学びます。呼び出せるものは関数だけではなく、クラスや呼び出し可能なオブジェクトなどもあります。本章では普通の組み込み関数に限定して扱います。<code>len</code> は文字列だけでなく、リストなどの要素数も求められます。Pythonの文字列に対するlenはUnicodeコードポイントの個数であり、人が見た文字数と常に一致するわけではありません。</p>",
+  "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
+  "terms": [
+    "function",
+    "call",
+    "argument",
+    "return_value",
+    "expression"
+  ],
+  "track": "python",
+  "question": "`len(\"cat\") + 1` の評価結果は？",
+  "options": [
+    "cat1",
+    "3",
+    "4"
+  ],
+  "correct": 2,
+  "feedback": [
+    "文字列に1をつなぐ処理ではありません。",
+    "3はlenだけの戻り値です。",
+    "catは3文字なので3+1=4です。"
+  ],
+  "extra_questions": [
+    {
+      "question": "`len` と `len(\"cat\")` の違いは？",
+      "options": [
+        "前者は関数を指す名前、後者は呼び出し式",
+        "前者は文字列、後者は文法エラー",
+        "どちらも長さ3を求める"
+      ],
+      "correct": 0,
+      "feedback": [
+        "括弧と渡す内容により呼び出しを指定します。",
+        "lenは通常、組み込み関数を指す名前です。",
+        "名前だけでは関数を呼び出しません。"
+      ]
+    }
+  ]
+}

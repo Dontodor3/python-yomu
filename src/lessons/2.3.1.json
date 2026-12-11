@@ -1,0 +1,45 @@
+{
+  "id": "2.3.1",
+  "title": "式とは何か：記述と値と評価",
+  "goal": "式・評価・値・出力を、値を必要とする記述と実行結果を対比して理解する。",
+  "body": "<p>Pythonで数を表示するには <code>print(8)</code> と書けます。括弧の中の8は「表示する内容として数8を使う」という指定です。同じ数を表示するために <code>print(3 + 5)</code> と書くこともできます。この場合は3と5を足してから、その結果を表示します。</p>\n<figure class=\"concept-figure\"><figcaption><b>図1　異なる記述で同じ値を指定する</b></figcaption><p class=\"figure-guide\">異なる記述で同じ値を指定するを確認します。各欄を独立に読み、ラベルと値・結果の違いを比較します。printに渡される数は同じですが、括弧の中に書かれている記述は異なります。</p><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">数を直接指定</span><div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">コード</span><div><code>print(8)</code></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">printに渡す値</span><div>8</div></div></div></div></div><div class=\"concept-cell \"><span class=\"concept-label\">計算で指定</span><div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">コード</span><div><code>print(3 + 5)</code></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">printに渡す値</span><div>8</div></div></div></div></div></div><p class=\"fig-note\">printに渡される数は同じですが、括弧の中に書かれている記述は異なります。</p></figure>\n<h3>値と式</h3>\n<p>プログラムは数、文字の並びなどを扱います。そのデータの内容を<button class=\"term\" data-term=\"value\" type=\"button\">値</button>（value）と呼びます。例えば8は数としての値であり、<code>3 + 5</code> はその値を得るためのコード上の記述です。値はコードの文字の並びと同じものではありません。</p>\n<p>Pythonのコードでは値が必要になる場所があります。例えばprintの括弧の中や、名前に値を関連付ける <code>total = 3 + 5</code> の右側です。こうした場所で値を指定するために使える、文法上の記述の種類を<button class=\"term\" data-term=\"expression\" type=\"button\">式</button>（expression）と呼びます。<code>8</code> も <code>3 + 5</code> も式です。算数の式より範囲が広く、文字列や名前、関数の呼び出しなども含まれます。</p>\n<h3>評価：式から値を得る</h3>\n<p>処理系が式の意味に従って値を得る処理を<button class=\"term\" data-term=\"evaluation\" type=\"button\">評価</button>（evaluation）と呼びます。<code>3 + 5</code> の評価なら、3と5という数を用いて足し算を行い8を得ます。評価が正常に終われば値を得られます。式が失敗したり終了しなかったりする場合もありますが、それでも式であることは変わりません。</p>\n<figure class=\"concept-figure\"><figcaption><b>図2　記述、評価、値、出力は別</b></figcaption><p class=\"figure-guide\">記述、評価、値、出力は別を確認します。ラベルを起点に上から下へ内容を確認します。上の三段は式の評価、最後の段はprintを使って値を外へ出す別の処理です。</p><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">式：書かれた記述</span><div><code>3 + 5</code></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">評価：処理</span><div>3と5を足す</div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">値：得られた内容</span><div>数 8</div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">出力：外に表示する（printを使った場合）</span><div>画面に 8</div></div></div><p class=\"fig-note\">上の三段は式の評価、最後の段はprintを使って値を外へ出す別の処理です。</p></figure>\n<h3>評価すれば必ず画面に出るわけではない</h3>\n<pre><code>3 + 5</code></pre>\n<p>通常のPythonファイルとしてこの一行を実行しても、画面への表示はありません。値を外部に出す処理が指定されていないからです。</p>\n<pre><code>print(3 + 5)</code></pre>\n<p>この一行は8を表示します。<code>print</code> に渡すため、まず内側の式から値8が得られ、次にその値を表示します。対話モードでは式の結果が自動表示される場合があるので、ここでの説明は通常のファイルとしての実行を前提とします。</p>\n<p>次の操作図は送料200円を含む合計 <code>120 * 3 + 200</code> などを例に、式の記述と値を比較します。図の値は説明用に示したもので、プログラム自身の出力ではありません。</p>",
+  "example": "式は値を得るための構文要素、評価は値を求める動作、値は得られるデータの内容。",
+  "demo": "c2eval",
+  "detail": "<h3>厳密な定義の範囲</h3>\n<p>式であるかは、Pythonの文法において式の構文として認められるかで決まります。正常に評価が完了すれば値が得られる、というのが本教材での基本的な捉え方です。例外や終了しない処理があり得るため、実際に値を得られることは式であるための条件ではありません。最適化によって処理系が実際の計算を省く場合もあります。ここで示す評価は言語の意味を理解するためのモデルです。</p>",
+  "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
+  "terms": [
+    "expression",
+    "evaluation",
+    "value",
+    "output"
+  ],
+  "track": "python",
+  "question": "`120 * 3 + 200` の評価結果は何ですか？",
+  "options": [
+    "printという機能",
+    "120 * 3 + 200という記述",
+    "560という数"
+  ],
+  "correct": 2,
+  "feedback": [
+    "printは出力に使う機能です。",
+    "これは式そのものです。",
+    "360+200を求めると560です。"
+  ],
+  "extra_questions": [
+    {
+      "question": "`5 + 3` と `8` は同じ値を表します。式としても同じ記述ですか？",
+      "options": [
+        "異なる記述だが評価結果は同じ",
+        "8は式ではない",
+        "同じ記述である"
+      ],
+      "correct": 0,
+      "feedback": [
+        "構文として異なる式でも値が同じになることがあります。",
+        "8も値を直接指定する式です。",
+        "書かれた文字の並びが異なります。"
+      ]
+    }
+  ]
+}

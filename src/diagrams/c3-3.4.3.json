@@ -1,0 +1,27 @@
+[
+  {
+    "label": "int(\"42\")",
+    "visual": "<div class=\"concept-flow\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>42</code></div></div></div></div><div class=\"concept-arrow\">↓ 整数表記として読める</div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>42</code></div></div></div></div></div>",
+    "explanation": "成功。"
+  },
+  {
+    "label": "int(\"abc\")",
+    "visual": "<div class=\"concept-flow\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>abc</code></div></div></div></div><div class=\"concept-arrow\">↓ 内容が整数表記でない</div><div class=\"concept-cell bad\"><span class=\"concept-label\">例外</span><div><code>ValueError</code></div></div></div>",
+    "explanation": "値の問題。"
+  },
+  {
+    "label": "int(None)",
+    "visual": "<div class=\"concept-flow\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>NoneType</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>None</code></div></div></div></div><div class=\"concept-arrow\">↓ 対応しない型</div><div class=\"concept-cell bad\"><span class=\"concept-label\">例外</span><div><code>TypeError</code></div></div></div>",
+    "explanation": "型の問題。"
+  },
+  {
+    "label": "int(\"3.5\")",
+    "visual": "<div class=\"concept-flow\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>3.5</code></div></div></div></div><div class=\"concept-arrow\">↓ 整数表記でない</div><div class=\"concept-cell bad\"><span class=\"concept-label\">例外</span><div><code>ValueError</code></div></div></div>",
+    "explanation": "floatの3.5とは異なります。"
+  },
+  {
+    "label": "例外の後に進むか",
+    "visual": "<figure class=\"concept-figure\"><figcaption><b>図3　例外はどこで発生するか</b></figcaption><div class=\"concept-grid\"><div class=\"concept-cell\"><span class=\"concept-label\">内側の呼び出し</span><div><code>int(&quot;abc&quot;)</code><br>↓ ValueError</div></div><div class=\"concept-cell\"><span class=\"concept-label\">外側の呼び出し</span><div><code>print(...)</code><br>呼び出しまで進まない</div></div></div><p class=\"fig-note\">引数を評価できないため、printは実行されません。</p></figure>",
+    "explanation": "開始は表示されます。変換で失敗するため終了は表示されません。 図は概念上の説明です。実際の実行はPython実験欄で確認できます。"
+  }
+]

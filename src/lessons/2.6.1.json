@@ -1,0 +1,45 @@
+{
+  "id": "2.6.1",
+  "title": "= は演算子なのか",
+  "goal": "=、==、:= の構文上の役割を区別し、代入演算子という呼称の範囲を理解する。",
+  "body": "<p>Pythonの <code>=</code> と <code>==</code> は似ていますが、通常の代入と比較では役割が異なります。名前stockが整数2を指している状態から、<code>stock = 5</code> と <code>stock == 5</code> をそれぞれ独立に考えます。</p>\n<figure class=\"concept-figure\"><figcaption><b>図1　代入は参照先を変え、比較は値を得る</b></figcaption><p class=\"figure-guide\">代入は参照先を変え、比較は値を得るを確認します。各欄を独立に読み、ラベルと値・結果の違いを比較します。右側の比較式はFalseを得ますが、stockの参照先は変えません。通常のファイルでは比較式だけを書いてもFalseは画面に出ません。</p><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">stock = 5</span><div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">開始</span><div>stock → 2</div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">名前の関連付けを変更</span><div>stock → 5</div></div></div><p class=\"fig-note\">代入文：式の値は該当なし</p></div></div><div class=\"concept-cell \"><span class=\"concept-label\">stock == 5</span><div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">開始</span><div>stock → 2</div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">2と5を比較</span><div>False</div></div></div><p class=\"fig-note\">比較式：stockは2のまま</p></div></div></div><p class=\"fig-note\">右側の比較式はFalseを得ますが、stockの参照先は変えません。通常のファイルでは比較式だけを書いてもFalseは画面に出ません。</p></figure>\n<h3>通常の代入と比較の違い</h3>\n<p><code>stock = 5</code> は代入文です。<code>stock == 5</code> は比較演算子 <code>==</code> を使って左右の値が等しいかを調べる式です。普通の整数同士では、等しければTrue、異なればFalseが得られます。代入文を比較式のように別の計算の中に置くことはできません。</p>\n<h3>= は演算子なのか</h3>\n<p>教材によって <code>=</code> を「代入演算子」と呼ぶことがあります。代入という操作を指定する記号という広い意味での呼称です。一方、Python 3.14公式リファレンスの字句文法では、通常の <code>=</code> は区切り記号のグループ（other_delimiter）にあります。公式仕様でも演算子と区切り記号の間に厳密な形式的境界はないと説明されています。重要なのは、どちらの呼称でも <code>stock = 5</code> 全体が通常の代入文であり、値を返す式ではないということです。</p>\n<h3>発展：代入を式の中で行う記法</h3>\n<p><code>(stock := 5)</code> は<button class=\"term\" data-term=\"assignment_expression\" type=\"button\">代入式</button>です。名前stockを5に関連付けながら、式の値としても5を得ます。通常の代入と異なり、許される場所では式の一部として使用できます。今は記法を暗記する必要はありません。</p>\n<figure class=\"concept-figure\"><figcaption><b>図2　構文分類と値を比較する</b></figcaption><p class=\"figure-guide\">構文分類と値を比較するを確認します。表は各行を独立に左から右へ読みます。開始時のstockは各ケースで2です。すべて通常のファイルで単独に書く場合、画面出力はありません。</p><div class=\"concept-table\"><table><thead><tr><th>記述</th><th>分類</th><th>式の値</th><th>実行後stock</th></tr></thead><tbody><tr><td><code>stock = 5</code></td><td>代入文</td><td>該当なし</td><td>5</td></tr><tr><td><code>stock == 5</code></td><td>比較式</td><td>False</td><td>2</td></tr><tr><td><code>(stock := 5)</code></td><td>代入式</td><td>5</td><td>5</td></tr></tbody></table></div><p class=\"fig-note\">開始時のstockは各ケースで2です。すべて通常のファイルで単独に書く場合、画面出力はありません。</p></figure>\n<h3>別の場所の=は代入文ではない</h3>\n<pre><code>print(5, end=&quot;!&quot;)</code></pre>\n<p>printに最後に付ける文字を指定する記法です。endという名前の引数に文字列「!」を渡しています。これは<button class=\"term\" data-term=\"keyword_argument\" type=\"button\">キーワード引数</button>で、呼び出しの一部分です。endという名前をその場で変数として作る代入文ではありません。出力は5!で、通常の改行は付きません。操作図で四つの記述を比較できます。</p>",
+  "example": "=の一般的な呼称と公式分類を区別する。代入文・比較式・代入式・キーワード引数は別の構造。",
+  "demo": "c2equals",
+  "detail": "<p>関数を定義するときの <code>def f(x=1):</code> では、引数が省略された場合の既定値を設定する記法として <code>=</code> が使われます。<code>+=</code> は累算代入文で使われる記号です。Pythonの字句仕様は演算子と区切り記号の厳密な形式的境界がないことを説明しています。細かな分類名を暗記するより、記号が現れる文脈と構文上の役割を確認することを優先します。</p>",
+  "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
+  "terms": [
+    "assignment_expression",
+    "keyword_argument",
+    "delimiter",
+    "operator",
+    "assignment",
+    "comparison"
+  ],
+  "track": "python",
+  "question": "`stock == 5` の実行によってstockは5に変わりますか？",
+  "options": [
+    "いいえ。等しいかを比較する",
+    "はい"
+  ],
+  "correct": 0,
+  "feedback": [
+    "比較結果が得られるだけです。",
+    "==は通常の代入を行いません。"
+  ],
+  "extra_questions": [
+    {
+      "question": "`print(5, end=\"!\")` の `end=\"!\"` は何ですか？",
+      "options": [
+        "等しいかを調べる比較式",
+        "独立した代入文",
+        "キーワード引数の記法"
+      ],
+      "correct": 2,
+      "feedback": [
+        "比較に用いる記号は==です。",
+        "呼び出しの内部の指定であり独立した文ではありません。",
+        "引数を名前で指定します。"
+      ]
+    }
+  ]
+}

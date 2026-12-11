@@ -1,0 +1,117 @@
+{
+  "id": "2.7",
+  "title": "章末：AIが書いたコードを読んで直す",
+  "goal": "コードの構造を使って、表示と後続処理のための値を別々に検証する。",
+  "body": "<p>次の要件を満たす短いPythonコードを検査します。単価120円、個数3個の代金を計算し、合計をtotalという名前で後から利用できるようにすること。そして合計を画面に一度だけ表示することです。AIが生成したコードとして、次の失敗例を考えます。</p>\n<pre><code>price = 120\nquantity = 3\ntotal = print(price * quantity)\nprint(total)</code></pre>\n<figure class=\"concept-figure\"><figcaption><b>図1　求める結果と実際の結果</b></figcaption><p class=\"figure-guide\">求める結果と実際の結果を確認します。各欄を独立に読み、ラベルと値・結果の違いを比較します。上は名前の参照先、下の黒い欄は画面への出力です。二つを独立に比較します。</p><div class=\"concept-grid\"><div class=\"concept-cell ok\"><span class=\"concept-label\">期待する状態</span><div>total → 360<div class=\"concept-screen\">360</div></div></div><div class=\"concept-cell bad\"><span class=\"concept-label\">実際の状態</span><div>total → None<div class=\"concept-screen\">360<br>None</div></div></div></div><p class=\"fig-note\">上は名前の参照先、下の黒い欄は画面への出力です。二つを独立に比較します。</p></figure>\n<h3>どの部分が問題か</h3>\n<p>三文目の右辺は呼び出し式です。まず <code>price * quantity</code> の評価で360を得て、printに渡します。printは360を表示しますが、戻り値はNoneです。したがって三文目の代入先totalにはNoneが関連付けられます。四文目はそのNoneを表示します。</p>\n<figure class=\"concept-figure\"><figcaption><b>図2　構造から問題を特定する</b></figcaption><p class=\"figure-guide\">構造から問題を特定するを確認します。外枠と内枠のラベルを確認し、どの範囲が一つのまとまりか読み取ります。代入の右側全体が何を返すかを確認します。掛け算の値360だけを見て判断すると誤ります。</p><div class=\"concept-nest\"><span class=\"concept-label\">代入文</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">代入先と記号</span><div><code>total =</code></div></div><div class=\"concept-nest\"><span class=\"concept-label\">右辺：呼び出し式</span><div class=\"concept-nest\"><span class=\"concept-label\">引数を指定する部分式</span><code>price * quantity</code></div><p class=\"fig-note\">printの戻り値：None</p></div></div></div><p class=\"fig-note\">代入の右側全体が何を返すかを確認します。掛け算の値360だけを見て判断すると誤ります。</p></figure>\n<h3>計算・代入・表示を分ける</h3>\n<pre><code>price = 120\nquantity = 3\ntotal = price * quantity\nprint(total)</code></pre>\n<figure class=\"concept-figure\"><figcaption><b>図3　修正後の値の流れ</b></figcaption><p class=\"figure-guide\">修正後の値の流れを確認します。ラベルを起点に上から下へ内容を確認します。この修正版では掛け算の値をtotalで利用できるようにし、その値を別の文で表示します。</p><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">右辺の評価</span><div>price × quantity → 360</div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">名前の関連付け</span><div>total → 360</div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">画面出力</span><div><div class=\"concept-screen\">360</div></div></div></div><p class=\"fig-note\">この修正版では掛け算の値をtotalで利用できるようにし、その値を別の文で表示します。</p></figure>\n<p>1つの条件で正しく見えても、別の条件でも正しいとは限りません。個数を4に変えれば、totalが480を指し、480が一度だけ表示されることを確認できます。検査用に <code>print(total == 480)</code> を末尾に追加すると、Trueの表示で関連付けも確認できます。この追加行は検査専用であり、要求された一度の表示を行う完成コードとは区別します。操作図で失敗例と修正版を比較します。</p>\n<h3>別の題材で構造を確認する</h3>\n<pre><code>today = 25\nyesterday = 21\ndifference = today - yesterday\nprint(difference)</code></pre>\n<p>最高気温の差を求める例です。<code>today - yesterday</code> は差の値4を求める式、<code>difference = today - yesterday</code> はその値を名前で使えるようにする代入文、<code>print(difference)</code> は表示を行う式文です。目的が変わっても同じ構造を識別できます。</p>",
+  "example": "修正指示例：掛け算の結果をtotalに代入してからprintで表示する。3個なら360、4個なら480がtotalに関連付けられ、同じ金額だけが一度表示されることを確認する。",
+  "demo": "c2review",
+  "detail": "<p>この章の重要語：構文・意味・トークン・識別子・リテラル・式・評価・値・部分式・文・代入文・式文・戻り値・副作用。今の段階ではコードの構造と役割を識別できれば十分です。オブジェクトの厳密な意味、参照と型、関数の定義や制御構造は次章以降に学びます。</p>",
+  "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
+  "terms": [
+    "expression",
+    "statement",
+    "assignment",
+    "return_value",
+    "output",
+    "test"
+  ],
+  "track": "python",
+  "question": "旧版でtotalがNoneになる原因は？",
+  "options": [
+    "*が掛け算を表さない",
+    "printの戻り値をtotalに代入している",
+    "quantityがキーワードである"
+  ],
+  "correct": 1,
+  "feedback": [
+    "*は数に対して掛け算を指定します。",
+    "画面出力と戻り値の違いが原因です。",
+    "quantityは使用可能な識別子です。"
+  ],
+  "extra_questions": [
+    {
+      "question": "修正版の `price * quantity` はどの分類ですか？",
+      "options": [
+        "コメント",
+        "代入文",
+        "掛け算の式"
+      ],
+      "correct": 2,
+      "feedback": [
+        "実際に評価される式です。",
+        "代入文全体はtotal = を含みます。",
+        "右辺にある値を求める式です。"
+      ]
+    },
+    {
+      "question": "`total = price * quantity` の `=` と `*` の役割は？",
+      "options": [
+        "前者は代入文の記号、後者は掛け算の演算子",
+        "両方とも名前",
+        "両方とも比較を行う"
+      ],
+      "correct": 0,
+      "feedback": [
+        "記号の役割と構文の全体を区別します。",
+        "記号は識別子とは異なります。",
+        "比較には==などを使います。"
+      ]
+    },
+    {
+      "question": "個数4でも動くかをテストする理由は？",
+      "options": [
+        "入力を変えると必ずバグがなくなる",
+        "一つの入力だけで正しく見える欠陥もある",
+        "構文が成立しているかだけを見る"
+      ],
+      "correct": 1,
+      "feedback": [
+        "入力を変えることは検証であり自動的な修正ではありません。",
+        "異なる入力で目的通り動くか確認できます。",
+        "この例では実行結果と名前の状態が検証対象です。"
+      ]
+    },
+    {
+      "question": "修正版の確認条件として適切なのは？",
+      "options": [
+        "コードの行数が4行なら成功",
+        "360という文字が一度出ればすべての入力で成功",
+        "3個ではtotalが360、4個では480、いずれも同じ金額を一度表示"
+      ],
+      "correct": 2,
+      "feedback": [
+        "行数だけでは動作の正しさは分かりません。",
+        "一つの表示だけでは名前の状態や別入力を確かめられません。",
+        "目的の二つの動作を複数の入力で確認しています。"
+      ]
+    },
+    {
+      "question": "気温の例でdifferenceの値を求める式は？",
+      "options": [
+        "today - yesterday",
+        "difference = today - yesterday",
+        "print(difference)"
+      ],
+      "correct": 0,
+      "feedback": [
+        "今日と昨日の気温の差を求める式です。",
+        "これは代入文全体です。",
+        "これは表示する機能の呼び出し式です。"
+      ]
+    },
+    {
+      "question": "気温の例で画面に4を表示する文だけを削除したら？",
+      "options": [
+        "differenceの関連付けも失われる",
+        "differenceは4を指すが、画面には何も出ない",
+        "必ず構文エラーになる"
+      ],
+      "correct": 1,
+      "feedback": [
+        "代入文は残るので名前との関連は残ります。",
+        "値の計算・名前への関連付けと画面への出力は別です。",
+        "残る三つの代入文は構文上成立します。"
+      ]
+    }
+  ]
+}

@@ -8,7 +8,13 @@ Python本編44節（第1〜3章）、独立情報数学17節、共通辞典165�
 
 ## ソース
 
-- `site/index.html`: 教材HTML・CSS・JavaScript、`data`（61節）、`term-data`（辞典）、`runner-data`（実行例）、`chapter3-demos`（図解）、`worker-source`（Pyodide Worker）。通常の教材更新はこの1ファイルを編集する。
+- `src/lessons/<節ID>.json`: 節ごとの本文・演習・解説。例: `src/lessons/2.5.2.json`。
+- `src/terms/<用語ID>.json`: 用語ごとの定義・分類・図解・関連語。
+- `src/examples/<節ID>.json`: 節ごとの実行例。例の総数107件。
+- `src/diagrams/<図解ID>.json`: 第3章の操作図解データ。
+- `src/catalog.json`: 節・用語・例・図解の順序とJavaScript断片の連結順。既存IDを変えない。
+- `src/style.css`, `src/worker.js`, `src/js/01.js`〜`08.js`, `src/shell.html`: 既存の表示・実行処理。JavaScript断片はbuild時に番号順で連結するため、単独のスクリプトではない。
+- `scripts/build.py`: 上記を単独HTML `site/index.html` に組み立てる。生成HTMLを直接編集・コミットしない。管理用ソースは `src/` に一元化する。
 - `site/manifest.json` / `site/sw.js`: ホーム画面用設定とキャッシュしないWorker。古い教材をキャッシュして更新を妨げない。
 - `site/robots.txt`: クロール抑制。HTMLにもnoindex。非公開化や閲覧制限ではない。
 - `site/version.json`: 教材バージョンと公開設定の版。公開後のテストでリポジトリの値と一致することを確認する。
@@ -27,7 +33,7 @@ GitHubの公開リポジトリ名やアカウント名を変えなければ、Pa
 
 ## ChatGPTへの依頼例
 
-「このリポジトリのmainを読み、AGENTS.mdに従って、site/index.htmlの○節の説明を改善してください。既存IDと保存形式を保ち、バージョンとCHANGELOGを更新してコミットし、Actionsの公開検証結果も確認してください。」
+「Dontodor3/python-yomu のmainをGitHub連携で読み、AGENTS.mdに従って、src/lessons/2.5.2.jsonの説明を改善してください。必要な用語・図解・演習も照合し、既存IDと保存形式を保ち、画面・site/version.jsonのバージョンとCHANGELOGを更新してコミットし、Actionsの公開検証結果も確認してください。PCやCodexの起動は前提にしないでください。」
 
 ChatGPTのGitHubアプリで当リポジトリへのアクセスとファイル作成・更新／コミットの書き込みアクションが利用可能であることが必要。読み取り専用接続では更新できない。利用できる機能はプラン・画面・管理者設定による。初期のPages設定には管理権限、workflowファイルの変更にはWorkflows書き込み権限が必要になる場合がある。通常の本文更新に管理権限や個人トークンを渡す必要はない。
 
@@ -50,15 +56,16 @@ python tests/regression.py --url https://実際の公開URL/
 
 ## 無料条件・代替方式
 
-2026-12-11調査。GitHub FreeのPagesは公開リポジトリで利用できる。公開サイズ1GB、帯域は月100GBのソフト上限。公開リポジトリの標準GitHub Actionsランナーは無料。本構成は有料ランナー・独自ドメイン・外部バックエンドを使わない。
+2026-12-12確認。GitHub FreeのPagesは公開リポジトリで利用できる。公開サイズ1GB、帯域は月100GBのソフト上限。公開リポジトリの標準GitHub Actionsランナーは無料。本構成は有料ランナー・独自ドメイン・外部バックエンドを使わない。
 
 - https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
 - https://docs.github.com/en/actions/concepts/billing-and-usage
 - https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt
 
-本人限定の候補はCloudflare Pages + Access。Free枠、本人メールへのワンタイムPIN等でサーバー側認証を構成できる。GitHub連携で更新でき、Pagesは月500ビルド等の制限がある。Free選択でも初期設定で支払方法の登録が必要になる場合があるため、登録・契約は自動では行わない。プレビュー保護だけでは本番pages.devは保護されないため、本番ホストとプレビューの双方にAccessを適用して直接URLでの迂回も検証する必要がある。ソースも非公開にするならprivateリポジトリが必要。Cloudflareアカウント・メール配信・Access・GitHub連携への依存が増える。新サービスの導入と公開範囲変更の承認を受けていないため導入していない。
+本人限定の候補はCloudflare Pages + Access。Zero Trust Freeは50ユーザーまでの無料枠があり、本人メールへのワンタイムPIN等でサーバー側認証を構成できる。GitHub連携で更新でき、Pages Freeは月500ビルド、同時1ビルド、1ビルド20分等の制限がある。Free選択でも初期設定で支払方法の登録が必要になる場合があるため、登録・契約は自動では行わない。プレビュー保護だけでは本番pages.devは保護されないため、本番ホストとプレビューの双方にAccessを適用して直接URLでの迂回も検証する必要がある。ソースも非公開にするならprivateリポジトリが必要。Cloudflareアカウント・メール配信・Access・GitHub連携への依存が増える。新サービスの導入と公開範囲変更の承認を受けていないため導入していない。
 
 - https://www.cloudflare.com/plans/zero-trust-services/
+- https://developers.cloudflare.com/changelog/post/2026-11-25-activate-pay-as-you-go-cli-mcp/
 - https://developers.cloudflare.com/pages/platform/limits/
 - https://developers.cloudflare.com/pages/platform/known-issues/
 - https://developers.cloudflare.com/cloudflare-one/identity/one-time-pin/

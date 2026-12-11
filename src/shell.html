@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+<meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="googlebot" content="noindex, nofollow, noarchive" />
+    <meta name="description" content="Pythonを読む v9.2 — Python本編44節・情報数学17節" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>Pythonを読む — Python本編・情報数学 v9.2</title>
+    <style>@@STYLE@@</style>
+  
+<!--pwa-meta-->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#6366f1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pythonを読む">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){});}</script>
+</head>
+  <body>
+    <header>
+      <div class="bar">
+        <span class="brand">Pythonを読む ｜ v9.2</span
+        ><button class="glossary-top" id="glossary-open">用語辞典</button
+        ><span class="count" id="count"></span>
+      </div>
+    </header>
+    <div aria-label="学習コース" class="course-switch">
+      <button data-track="python" onclick="switchTrack('python')" type="button">
+        Python本編</button
+      ><button data-track="math" onclick="switchTrack('math')" type="button">
+        情報数学（独立コース）</button
+      ><button id="section-search-open" type="button">節を探す</button
+      ><button id="records-open" type="button">学習記録</button
+      ><button id="lab-open" type="button">Python実験室</button>
+    </div>
+    <p aria-live="polite" class="storage-line" id="storage-note"></p>
+    <div class="mobile-nav">
+      <select
+        aria-label="学習ページ"
+        id="jump"
+        onchange="go(Number(this.value))"
+      ></select>
+    </div>
+    <div class="layout">
+      <nav aria-label="章内目次" id="nav"></nav>
+      <main id="lesson"></main>
+    </div>
+    <dialog aria-label="用語の定義" id="dictionary">
+      <div class="dialog-head">
+        <button id="dict-back">戻る</button><span>用語の定義</span
+        ><button id="dict-close">閉じる</button>
+      </div>
+      <div class="dialog-body" id="dict-body"></div>
+    </dialog>
+    <dialog aria-label="学習記録" id="records">
+      <div class="dialog-head">
+        <strong>学習記録</strong><button id="records-close">閉じる</button>
+      </div>
+      <div class="dialog-body" id="record-body"></div>
+    </dialog>
+    <dialog aria-label="学習節の検索" id="section-search">
+      <div class="dialog-head">
+        <strong>学習節を探す</strong
+        ><button id="section-search-close">閉じる</button>
+      </div>
+      <div class="dialog-body">
+        <p>章の順番に関係なく、知りたい内容から開けます。</p>
+        <input
+          id="section-query"
+          class="term-search"
+          type="search"
+          placeholder="例：式、代入、二進法"
+          aria-label="学習節の検索語"
+        />
+        <p id="section-count" class="small" role="status"></p>
+        <div id="section-results" class="record-list"></div>
+      </div>
+    </dialog>
+    <script type="application/json" id="data">@@LESSONS@@</script>
+    <script type="application/json" id="term-data">@@TERMS@@</script>
+    <script type="application/json" id="runner-data">@@EXAMPLES@@</script>
+    <script type="application/json" id="chapter3-demos">@@DIAGRAMS@@</script>
+    <script type="text/plain" id="worker-source">@@WORKER@@</script>
+    <script>@@APP@@</script>
+  </body>
+</html>

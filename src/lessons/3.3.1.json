@@ -1,0 +1,47 @@
+{
+  "id": "3.3.1",
+  "title": "数値型：整数intと浮動小数点数float",
+  "goal": "整数と小数を扱う型の違いを理解し、計算結果の型を確認する。",
+  "body": "<section class=\"chapter3-essential\"><h2>基礎 ― この節の要点</h2><p>int は整数を、float は浮動小数点数を扱う型です。数学上の等しさとPython上の型の一致を区別します。</p></section><h2>本編 ― 仕組みと具体例</h2><p>在庫の個数は通常、0、1、2のような整数で数えます。一方、気温は23.5度のように小数を含むことがあります。Pythonではこのような数を一種類の型だけで表すのではなく、主に<button class=\"term\" data-term=\"int_type\" type=\"button\">整数型（int）</button>と<button class=\"term\" data-term=\"float_type\" type=\"button\">浮動小数点数型（float）</button>を使い分けます。</p><figure class=\"concept-figure\"><figcaption><b>図1　代表的な数値の表現</b></figcaption><p class=\"figure-guide\">代表的な数値の表現を確認します。各欄を独立に読み、ラベルと値・結果の違いを比較します。負の数もintやfloatで表せます。1e-3は10の−3乗を掛ける指数表記で、0.001を表します。</p><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">int：整数</span><div><code>0, 12, -5</code><p>回数・個数・番号の数値など</p></div></div><div class=\"concept-cell \"><span class=\"concept-label\">float：浮動小数点数</span><div><code>0.0, 23.5, 1e-3</code><p>測定値・割合など</p></div></div></div><p class=\"fig-note\">負の数もintやfloatで表せます。1e-3は10の−3乗を掛ける指数表記で、0.001を表します。</p></figure><h3>数学上の値が同じでも型は違う</h3><p><code>3</code>はint、<code>3.0</code>はfloatです。数学的には等しい数ですが、Pythonの型としては区別されます。<code>3 == 3.0</code>はTrue（等しいという判定）、<code>type(3) == type(3.0)</code>はFalse（型は異なる）になります。</p><figure class=\"concept-figure\"><figcaption><b>図2　値の比較と型の比較</b></figcaption><p class=\"figure-guide\">値の比較と型の比較を確認します。外枠と内枠のラベルを確認し、どの範囲が一つのまとまりか読み取ります。==は等しいかを調べる比較。数値同士は型をまたいで等しいと判定されることがあります。</p><div class=\"concept-grid\"><div class=\"concept-nest\"><span class=\"concept-label\">対象A</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>3</code></div></div></div></div><div class=\"concept-nest\"><span class=\"concept-label\">対象B</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>float</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>3.0</code></div></div></div></div></div><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">数の比較 ==</span><div><code>True</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">型の比較 ==</span><div><code>False</code></div></div></div><p class=\"fig-note\">==は等しいかを調べる比較。数値同士は型をまたいで等しいと判定されることがあります。</p></figure><h3>計算によって結果の型が変わる</h3><p>整数同士の加算<code>3 + 2</code>は整数5になります。しかしPythonの通常の除算<code>6 / 2</code>はfloatの3.0になります。<code>3 + 0.5</code>のようにintとfloatを混ぜた加算もfloatになります。型は書かれた数字の外見だけでなく、実行する演算の規則によって決まります。</p><pre><code>print(type(3 + 2))\nprint(type(6 / 2))\nprint(type(3 + 0.5))</code></pre><p>注意したいのは、floatは一般に実数を近似して表すことです。0.1などの十進小数の中には、通常の二進浮動小数点で正確に表せないものがあります。精度の問題は第6章と独立コースの情報数学M16で詳しく扱います。金額など正確さが必要な計算で安易にfloatを使わないことも重要です。</p><h3>数の用途に応じて表し方を選ぶ</h3><p>図書館で貸出冊数を集計するとき、冊数が2.5冊になることは通常ありません。整数を用いるとそのまま数えたり合計したりできます。一方、温度や長さの測定では、整数だけでは必要な細かさを表せない場合があります。そのような場合はfloatがよく用いられます。プログラムの仕様が整数を要求するか、小数を扱うかによって適切な型が異なります。</p>\n<p>数学の整数は無限に大きくなれます。Pythonのintも固定の32ビット整数に限定されず、利用可能なメモリの範囲で大きな整数を扱えます。floatは有限の記憶領域で、広い範囲の数を近似して扱う方式です。数字の前後の小数点などの表記からどちらの型か分かる場合もありますが、計算後の型は演算の規則にも左右されます。</p>\n<h3>割り算には二種類の結果がある</h3><p><code>7 / 2</code>は通常の除算で3.5を返します。これに対して<code>7 // 2</code>は商を負の無限大方向に丸める床除算で、この整数同士の例では3を返します。負の数を使うと<code>-7 // 2</code>は-4になります。単に小数部を消すのとは違うので注意が必要です。演算記号の使い分けは第5章で整理します。</p>\n<h3>近似の誤差はいつ問題になるか</h3><p>0.1円と0.2円のような十進小数をfloatで計算すると、数学上の0.3と実行結果がわずかに異なることがあります。これは計算式が間違っているからではなく、二進の有限桁で表現できない小数を近似しているためです。測定値を扱う場合はこの誤差が許容できる場合もありますが、金額のように指定桁で正確さが必要なら、最小単位を整数で管理するなどの設計を検討します。</p><figure class=\"concept-figure\"><figcaption><b>図3　除算の結果の位置</b></figcaption><p class=\"figure-guide\">除算の結果の位置を確認します。各欄を独立に読み、ラベルと値・結果の違いを比較します。床除算は商を小さくする方向に丸めます。負の数では0から遠ざかる場合があります。</p><div class=\"concept-grid\"><div class=\"concept-cell\"><span class=\"concept-label\">通常の除算</span><div><code>7 / 2</code> → 3.5</div></div><div class=\"concept-cell\"><span class=\"concept-label\">床除算</span><div><code>7 // 2</code> → 3<br><code>-7 // 2</code> → -4</div></div></div><p class=\"fig-note\">床除算は商を小さくする方向に丸めます。負の数では0から遠ざかる場合があります。</p></figure><details class=\"chapter3-layer\"><summary>詳細 ― よくある混同と反例</summary><p>3と3.0は数として等しいと比較されますが、同じ型ではありません。割り切れるかどうかとは無関係に、通常の整数同士の / はfloatを返します。非常に大きな整数とfloatを混ぜる場合には表現範囲や精度の制約も考慮する必要があります。</p></details><details class=\"chapter3-layer\"><summary>発展 ― 後で学ぶ仕組み</summary><p>近似値の比較には許容誤差を決める方法があり、<code>math.isclose()</code>などが利用できます。十進小数を扱うDecimalや有理数を扱うFractionもあります。これらはfloatの代わりに常に使うべきという意味ではなく、必要な精度・表現範囲・処理目的から選びます。</p></details><details class=\"chapter3-layer\"><summary>リファレンス ― 記法と意味</summary><div class=\"concept-table\" style=\"overflow-x:auto\"><table><thead><tr><th>記述・対象</th><th>意味・結果</th></tr></thead><tbody><tr><td><code>7</code></td><td>int</td></tr><tr><td><code>7.0</code></td><td>float</td></tr><tr><td><code>7 / 2</code></td><td>3.5（float）</td></tr><tr><td><code>7 // 2</code></td><td>3（int）</td></tr><tr><td><code>-7 // 2</code></td><td>-4（int）</td></tr></tbody></table></div></details><aside class=\"chapter3-next\"><h3>この先の学習</h3><p>第5章：演算子。第6章：数値計算と精度。情報数学M16：浮動小数点。</p></aside>",
+  "example": "intとfloatは数値の型。3と3.0は値の比較では等しいが型は異なる。/の結果はfloat。",
+  "question": "6 / 2 の結果の型は？",
+  "options": [
+    "int",
+    "float",
+    "str"
+  ],
+  "correct": 1,
+  "feedback": [
+    "割り切れても通常の/はfloatを返します。",
+    "結果は3.0です。",
+    "引用符のある文字列ではありません。"
+  ],
+  "extra_questions": [
+    {
+      "question": "3 == 3.0 と type(3) == type(3.0) の結果は？",
+      "options": [
+        "TrueとFalse",
+        "FalseとFalse",
+        "TrueとTrue"
+      ],
+      "correct": 0,
+      "feedback": [
+        "値の比較と型の比較を区別できています。",
+        "数値としては等しいです。",
+        "整数型と浮動小数点数型は異なります。"
+      ]
+    }
+  ],
+  "demo": "c3-3.3.1",
+  "detail": "<p>intの大きさは利用可能なメモリなどに制限されますが、固定32ビットに限られません。floatの精度は実装依存の面があり、一般的なCPythonでは倍精度相当です。特殊値として無限大やNaNもあります。複素数型complexもPythonに備わりますが、ここでは扱いません。</p>",
+  "source": "Python 3.14 言語リファレンス：データモデル §3.1、字句解析 §2。標準ライブラリ：組み込み型・組み込み関数・例外。図と例題は独自。 増補：Python 3.14 Data model、Built-in Types、Built-in Functions、Built-in Exceptions、Classes。",
+  "terms": [
+    "int_type",
+    "float_type",
+    "type",
+    "equality",
+    "value",
+    "comparison"
+  ],
+  "track": "python"
+}

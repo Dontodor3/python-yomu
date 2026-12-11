@@ -1,0 +1,65 @@
+{
+  "id": "3.2.1",
+  "title": "オブジェクトとは何か：値・型・同一性",
+  "goal": "Pythonの実行時のデータを構成するオブジェクトと三つの性質を理解する。",
+  "body": "<section class=\"chapter3-essential\"><h2>基礎 ― この節の要点</h2><p>オブジェクトはPythonが実行中にデータを表す個々の対象です。値・型・同一性はその対象の性質であり、名前やソースコードの表記とは別です。</p></section><h2>本編 ― 仕組みと具体例</h2><p>プログラムで整数7を足したり、文字列「東京」の文字数を調べたりするとき、Pythonはそれらを実行中に扱える対象として表します。この個々の対象を<button class=\"term\" data-term=\"object\" type=\"button\">オブジェクト</button>（object）と呼びます。ここでいうオブジェクトは、現実の物体という意味ではなく、Pythonがデータを扱うための単位です。</p><h3>一つの対象を三つの観点から見る</h3><p>例えば整数7という対象には、内容が7であること、整数としての操作ができること、他の対象と区別できることという三つの側面があります。Pythonのデータモデルは、各オブジェクトについてこれらを値・型・同一性として扱います。</p><figure class=\"concept-figure\"><figcaption><b>図1　同じオブジェクトについての三つの性質</b></figcaption><p class=\"figure-guide\">同じオブジェクトについての三つの性質を確認します。外枠と内枠のラベルを確認し、どの範囲が一つのまとまりか読み取ります。Aは図で対象を区別するための記号であり、Pythonの名前や実際のメモリアドレスではありません。三つの別々のオブジェクトを示す図でもありません。</p><div class=\"concept-nest\"><span class=\"concept-label\">一つのオブジェクト A</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">値：どんな内容か</span><div><code>7</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">型：どんな種類か</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">同一性：どの対象か</span><div>A（説明用）</div></div></div></div><p class=\"fig-note\">Aは図で対象を区別するための記号であり、Pythonの名前や実際のメモリアドレスではありません。三つの別々のオブジェクトを示す図でもありません。</p></figure><p><button class=\"term\" data-term=\"value\" type=\"button\">値</button>は対象の内容です。<button class=\"term\" data-term=\"type\" type=\"button\">型</button>は対象が取れる値や、どんな操作に対応するかを定める分類です。<button class=\"term\" data-term=\"identity\" type=\"button\">同一性</button>は、個々の対象を他と区別する性質です。例えば数の7と文字列の7は、値の内容や型が異なります。二つのリストは内容と型が等しくても、別々の対象であり得ます。</p><figure class=\"concept-figure\"><figcaption><b>図2　型が違う二つの対象</b></figcaption><p class=\"figure-guide\">型が違う二つの対象を確認します。外枠と内枠のラベルを確認し、どの範囲が一つのまとまりか読み取ります。AとBは別の対象。実行時の実際のメモリ配置を表した図ではありません。</p><div class=\"concept-grid\"><div class=\"concept-nest\"><span class=\"concept-label\">オブジェクト A</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>7</code></div></div></div></div><div class=\"concept-nest\"><span class=\"concept-label\">オブジェクト B</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>7（1文字）</code></div></div></div></div></div><p class=\"fig-note\">AとBは別の対象。実行時の実際のメモリ配置を表した図ではありません。</p></figure><h3>名前はオブジェクトそのものではない</h3><p><code>count = 7</code>を実行すると、Pythonは名前countを整数7という対象に関連付けます。名前countはソースコード上の識別子でもあり、実行時に対象を参照する手がかりにもなります。7の値がcountという文字に変わるわけではありません。</p><figure class=\"concept-figure\"><figcaption><b>図3　名前が対象を参照する</b></figcaption><p class=\"figure-guide\">名前が対象を参照するを確認します。外枠と内枠のラベルを確認し、どの範囲が一つのまとまりか読み取ります。矢印は名前と対象の関連付けを示します。メモリの物理的な場所を示すものではありません。名前と代入の詳細は第4章で学びます。</p><div class=\"concept-link\"><div class=\"concept-cell \"><span class=\"concept-label\">名前</span><div><code>count</code></div></div><b>→</b><div class=\"concept-nest\"><span class=\"concept-label\">参照先</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>7</code></div></div></div></div></div><p class=\"fig-note\">矢印は名前と対象の関連付けを示します。メモリの物理的な場所を示すものではありません。名前と代入の詳細は第4章で学びます。</p></figure><h3>なぜ「値」だけでなくオブジェクトという概念が必要なのか</h3><p>数の7を扱うだけなら「値は7」と説明しても大きな問題はありません。しかし、例えば二つの別々のリストに同じ二つの数が入っている場合を考えます。片方だけを変更できるなら、内容が等しいことと、一つの対象を共用していることは別です。内容だけでは、プログラムがどの対象を使い、何に変更が及ぶかを説明できません。そこでPythonでは、内容を持ち、他の対象と区別でき、型に従って扱われる個々の対象をオブジェクトという概念で捉えます。</p>\n<p>データは情報を記録・処理するための表現を指す広い言葉です。Pythonではそのデータがオブジェクトやオブジェクト同士の関係によって表現されます。値はオブジェクトの内容という観点です。型は取り得る値や対応する操作という観点で、同一性はどの個体かという観点です。例えばリストの中身を変更しても、同じ一つのリストであれば同一性は変わりません。値と同一性は別の性質なので、値が変化することと別の対象になることは同義ではありません。</p>\n<h3>型、クラス、インスタンスの関係</h3><p>整数7と整数12は異なる値を表しますが、どちらも整数として扱えます。Pythonには整数の種類を表す<code>int</code>という型があり、整数7や12はその型のオブジェクトです。Pythonではこのような型を実現するものが<button class=\"term\" data-term=\"class_concept\" type=\"button\">クラス</button>（class）です。クラスは、その種類のオブジェクトがどのようなデータを持ち、どのような操作に対応するかを定める仕組みを持つオブジェクトです。組み込みのintやstrもクラスです。</p>\n<p>あるクラスに属する個々のオブジェクトを、そのクラスの<button class=\"term\" data-term=\"instance_concept\" type=\"button\">インスタンス</button>（instance）と呼びます。7はオブジェクトでもあり、intのインスタンスでもあります。前者は実行時に存在する対象であること、後者は特定のクラスとの関係を表す呼び方です。「インスタンス」はオブジェクトの中の別部品ではありません。intは整数7の型を表すクラスであると同時に、それ自体もPythonが扱うオブジェクトです。型の対象と、型に属する個々の対象は役割が違います。</p>\n<p>例えば<code>type(7) is int</code>は、7の型として得た対象が、組み込みのintそのものかを確認します。<code>isinstance(7, int)</code>は、7がintのインスタンスとして扱えるかを判定します。どちらもTrueになりますが、後者はクラスの継承関係も考慮します。クラスを自作する必要はなく、整数を使うだけでも既にクラスの仕組みを利用しています。</p><figure class=\"concept-figure\"><figcaption><b>図4　クラスとインスタンスの関係</b></figcaption><p class=\"figure-guide\">クラスとインスタンスの関係を確認します。各欄を独立に読み、ラベルと値・結果の違いを比較します。各枠は一つのオブジェクトを表します。矢印はその対象の型を指します。intは7と12の型である一方、int自体にも型があり、その型はtypeです。上下関係は物理的な格納や実行順序を示しません。</p><div class=\"concept-flow\"><div class=\"concept-cell\" style=\"max-width:180px;align-self:center;width:100%\"><span class=\"concept-label\">クラスの型</span><code>type</code></div><div class=\"concept-arrow\">↑ intの型</div><div class=\"concept-cell\" style=\"max-width:180px;align-self:center;width:100%\"><span class=\"concept-label\">整数型を表すクラス</span><code>int</code></div><div class=\"concept-grid\"><div class=\"concept-arrow\">↗ 7の型</div><div class=\"concept-arrow\">↖ 12の型</div></div><div class=\"concept-grid\"><div class=\"concept-cell\"><span class=\"concept-label\">intのインスタンス</span>値：7</div><div class=\"concept-cell\"><span class=\"concept-label\">intのインスタンス</span>値：12</div></div></div><p class=\"fig-note\">各枠は一つのオブジェクトを表します。矢印はその対象の型を指します。intは7と12の型である一方、int自体にも型があり、その型はtypeです。上下関係は物理的な格納や実行順序を示しません。</p></figure><details class=\"chapter3-layer\"><summary>詳細 ― よくある混同と反例</summary><p>クラスとインスタンスは互いに排他的な分類ではありません。例えばint自体は通常typeというクラスのインスタンスです。したがって「すべてのオブジェクトはクラスか、インスタンスか」という二択は適切ではありません。クラスは型としての役割を指し、インスタンスはあるクラスに属するという関係を指します。Pythonのクラスと型は多くの文脈で同じ対象を指しますが、型は分類・操作の規則という側面、クラスはその具体的な仕組みを強調した呼び方です。</p></details><details class=\"chapter3-layer\"><summary>発展 ― 後で学ぶ仕組み</summary><p>整数や文字列、関数、モジュール、クラスもオブジェクトです。自分でクラスを作ると新たな型を導入できます。クラス自身の型を扱う仕組み（メタクラス）、属性やメソッド、オブジェクト生成・破棄の詳細は今覚える必要はありません。通常はオブジェクトの型は変わらないと考えて十分ですが、条件を満たす一部のユーザー定義クラスでは特殊な型変更が可能です。メモリ配置や再利用はPythonの実装にも依存します。</p></details><details class=\"chapter3-layer\"><summary>リファレンス ― 記法と意味</summary><div class=\"concept-table\" style=\"overflow-x:auto\"><table><thead><tr><th>記述・対象</th><th>意味・結果</th></tr></thead><tbody><tr><td><code>7</code></td><td>intのインスタンス（オブジェクト）</td></tr><tr><td><code>int</code></td><td>整数型を表すクラス（これもオブジェクト）</td></tr><tr><td><code>type(7)</code></td><td>intという型オブジェクト</td></tr><tr><td><code>isinstance(7, int)</code></td><td>True</td></tr><tr><td><code>count</code></td><td>名前。参照先の整数オブジェクトと区別</td></tr></tbody></table></div></details><aside class=\"chapter3-next\"><h3>この先の学習</h3><p>第4章：名前・束縛。第10章：関数。第12章：参照・共有・コピー。第14章：クラス・インスタンス・属性・メソッド・オブジェクト指向。</p></aside>",
+  "example": "オブジェクトは実行時の対象。値・型・同一性は同じ対象の性質。名前と対象は別。",
+  "question": "Pythonのオブジェクトが持つ三つの性質は？",
+  "options": [
+    "値・型・同一性",
+    "名前・行番号・出力",
+    "文字列・整数・関数"
+  ],
+  "correct": 0,
+  "feedback": [
+    "データモデルにおける三つの性質です。",
+    "名前や行番号は必須の性質ではありません。",
+    "これらは対象の種類の例です。"
+  ],
+  "extra_questions": [
+    {
+      "question": "count = 7 のとき、countと7の関係は？",
+      "options": [
+        "countという文字列に7が変換される",
+        "名前countが整数7の対象を参照する",
+        "7という対象の型がcountになる"
+      ],
+      "correct": 1,
+      "feedback": [
+        "代入はここでは文字列への変換ではありません。",
+        "名前と参照先を区別します。",
+        "7の型はintです。"
+      ]
+    },
+    {
+      "question": "整数7とintの関係として適切なのは？",
+      "options": [
+        "7はintのインスタンスで、intもオブジェクトである",
+        "intは7という整数に付いた変数名である",
+        "クラスとインスタンスはいずれもオブジェクトではない"
+      ],
+      "correct": 0,
+      "feedback": [
+        "7はintに属する個々の対象で、int自体も型を表すオブジェクトです。",
+        "intは通常、整数型そのものを参照する組み込み名です。7の名前ではありません。",
+        "クラスもインスタンスもPythonのオブジェクトです。"
+      ]
+    }
+  ],
+  "demo": "c3-3.2.1",
+  "detail": "<p>Pythonで扱われる関数や型そのものもオブジェクトです。オブジェクトはクラスを自分で定義する「オブジェクト指向プログラミング」だけの専門用語ではありません。オブジェクトがいつ新規生成され、いつ既存の対象が再利用されるかは、記述や実装によって異なります。</p>",
+  "source": "Python 3.14 言語リファレンス：データモデル §3.1、字句解析 §2。標準ライブラリ：組み込み型・組み込み関数・例外。図と例題は独自。 増補：Python 3.14 Data model、Built-in Types、Built-in Functions、Built-in Exceptions、Classes。",
+  "terms": [
+    "object",
+    "value",
+    "type",
+    "identity",
+    "name",
+    "binding",
+    "class_concept",
+    "instance_concept",
+    "subclass_concept",
+    "isinstance_builtin"
+  ],
+  "track": "python"
+}

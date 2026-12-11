@@ -1,0 +1,27 @@
+[
+  {
+    "title": "AIが生成したコード",
+    "code": "fee = \"1500\"\nextra = \"500\"\ntotal = fee + extra\nprint(total)",
+    "task": "仕様で期待する2000と比較します。"
+  },
+  {
+    "title": "変換してから加算",
+    "code": "fee = \"1500\"\nextra = \"500\"\ntotal = int(fee) + int(extra)\nprint(total)",
+    "task": "金額の合計が2000になることを確認します。"
+  },
+  {
+    "title": "追加料金が0",
+    "code": "fee = \"1500\"\nextra = \"0\"\nprint(int(fee) + int(extra))",
+    "task": "1500を期待します。"
+  },
+  {
+    "title": "不正な文字列",
+    "code": "fee = \"1500\"\nextra = \"未定\"\nprint(int(fee) + int(extra))",
+    "task": "ValueErrorが起こる行を確かめます。"
+  },
+  {
+    "title": "型と値の両方を検証",
+    "code": "fee = \"1500\"\nextra = \"-500\"\ntotal = int(fee) + int(extra)\nprint(total, type(total))\nprint(int(extra) >= 0)",
+    "task": "変換と加算は成功しても、追加料金が非負という仕様には違反することを確認します。"
+  }
+]

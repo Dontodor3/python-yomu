@@ -1,0 +1,22 @@
+[
+  {
+    "label": "共有した直後",
+    "visual": "<div class=\"concept-flow\"><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">名前</span><div><code>a</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">名前</span><div><code>b</code></div></div></div><div class=\"concept-arrow\">↘　　↙ 同じ対象を参照</div><div class=\"concept-nest\"><span class=\"concept-label\">オブジェクト A</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>list</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>[10, 20]</code></div></div></div></div></div>",
+    "explanation": "aとbは同じリストAを参照。"
+  },
+  {
+    "label": "a.append(30)",
+    "visual": "<div class=\"concept-flow\"><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">名前</span><div><code>a</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">名前</span><div><code>b</code></div></div></div><div class=\"concept-arrow\">↘　　↙ 同じ対象を参照</div><div class=\"concept-nest\"><span class=\"concept-label\">オブジェクト A</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>list</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>[10, 20, 30]</code></div></div></div></div></div>",
+    "explanation": "Aの内容が変わるためbも変更後の内容を参照。"
+  },
+  {
+    "label": "a = [10, 20, 30]",
+    "visual": "<div class=\"concept-grid\"><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">a</span><div><code>a</code></div></div><div class=\"concept-arrow\">↓ 参照</div><div class=\"concept-nest\"><span class=\"concept-label\">新しいリスト B</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>list</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>[10, 20, 30]</code></div></div></div></div></div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">b</span><div><code>b</code></div></div><div class=\"concept-arrow\">↓ 参照</div><div class=\"concept-nest\"><span class=\"concept-label\">元のリスト A</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>list</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>[10, 20]</code></div></div></div></div></div></div>",
+    "explanation": "共有した直後から別の操作をした場合。元のAは変わりません。"
+  },
+  {
+    "label": "追加操作の戻り値",
+    "visual": "<figure class=\"concept-figure\"><figcaption><b>図3　元のリストの変更と戻り値</b></figcaption><div class=\"concept-grid\"><div class=\"concept-cell\"><span class=\"concept-label\">変更される対象</span><div>a・b → [1, 2, 3]</div></div><div class=\"concept-cell\"><span class=\"concept-label\">呼び出しの戻り値</span><div><code>r = a.append(3)</code><br>r → None</div></div></div><p class=\"fig-note\">リストの変更と、呼び出しの結果は別です。</p></figure>",
+    "explanation": "共有されたリストの変更と、appendの戻り値を分離して確認します。 図は概念上の説明です。実際の実行はPython実験欄で確認できます。"
+  }
+]

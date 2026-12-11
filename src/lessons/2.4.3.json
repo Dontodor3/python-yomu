@@ -1,0 +1,47 @@
+{
+  "id": "2.4.3",
+  "title": "式文と戻り値・出力の区別",
+  "goal": "呼び出しの戻り値、画面出力、式文を区別する。",
+  "body": "<p>画面に数が表示されることと、その数を後続の処理で利用できることは別です。Pythonの組み込み関数 <code>print</code> と <code>len</code> を比較すると、その違いが分かります。lenは文字列などの長さを求め、printは渡された内容を出力する関数です。</p>\n<p>関数を呼び出して得る値を戻り値と呼びます。printの戻り値はNone（意味のある結果がないことなどを表す特別な値）です。lenは長さを数として返します。</p><figure class=\"concept-figure\"><figcaption><b>図1　関数の結果には異なる側面がある</b></figcaption><p class=\"figure-guide\">関数の結果には異なる側面があるを確認します。各欄を独立に読み、ラベルと値・結果の違いを比較します。戻り値は呼び出した側へ返す値です。画面への出力とは別の経路です。Noneは「意味のある結果がない」などを表す特別な値です。</p><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">len(&quot;abc&quot;)</span><div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">関数の処理</span><div>文字列の長さを求める</div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">戻り値</span><div>3</div></div></div><p class=\"fig-note\">画面出力：なし</p></div></div><div class=\"concept-cell \"><span class=\"concept-label\">print(360)</span><div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">関数の処理</span><div>360を表示する</div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">戻り値</span><div>None</div></div></div><p class=\"fig-note\">画面出力：360</p></div></div></div><p class=\"fig-note\">戻り値は呼び出した側へ返す値です。画面への出力とは別の経路です。Noneは「意味のある結果がない」などを表す特別な値です。</p></figure>\n<h3>printの戻り値を代入するとどうなるか</h3>\n<pre><code>result = print(360)\nprint(result)</code></pre>\n<p>1行目はまず右辺の <code>print(360)</code> を評価します。printが360を画面に出した後、戻り値Noneを返します。代入文が名前resultに関連付けるのは、そのNoneです。2行目はresultが指すNoneを表示します。</p>\n<figure class=\"concept-figure\"><figcaption><b>図2　出力と戻り値の行き先</b></figcaption><p class=\"figure-guide\">出力と戻り値の行き先を確認します。外枠と内枠のラベルを確認し、どの範囲が一つのまとまりか読み取ります。左は画面に送られる文字、右は代入文が受け取る値です。図は別々の作用を示しており、並行実行を意味しません。</p><div class=\"concept-nest\"><span class=\"concept-label\">print(360) の呼び出し</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">外部への出力</span><div><div class=\"concept-screen\">360</div></div></div><div class=\"concept-cell \"><span class=\"concept-label\">呼び出し元に返す値</span><div><b>None</b><div class=\"concept-arrow\">↓</div><code>result → None</code></div></div></div></div><p class=\"fig-note\">左は画面に送られる文字、右は代入文が受け取る値です。図は別々の作用を示しており、並行実行を意味しません。</p></figure>\n<p>式を評価して値を得ることとは別に、画面へ出力する、データを変更するなど外部や実行状態に影響する作用を<button class=\"term\" data-term=\"side_effect\" type=\"button\">副作用</button>と呼びます。printの表示は副作用の一例です。副作用という語は悪い動作を意味するわけではありません。</p>\n<h3>print(360) は式か、文か</h3>\n<p><code>print(360)</code> は呼び出し式です。その式を単独で書くと、Pythonはその式を評価する文として扱います。これを<button class=\"term\" data-term=\"expression_statement\" type=\"button\">式文</button>（expression statement）と呼びます。</p>\n<figure class=\"concept-figure\"><figcaption><b>図3　式文と代入文の比較</b></figcaption><p class=\"figure-guide\">式文と代入文の比較を確認します。外枠と内枠のラベルを確認し、どの範囲が一つのまとまりか読み取ります。文字列として同じ呼び出しでも、独立した文の中にあるか、代入文の右辺にあるかが異なります。右の呼び出しは式文ではありません。</p><div class=\"concept-grid\"><div class=\"concept-nest\"><span class=\"concept-label\">式文</span><div class=\"concept-nest\"><span class=\"concept-label\">呼び出し式</span><code>print(360)</code></div></div><div class=\"concept-nest\"><span class=\"concept-label\">代入文</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">代入先と記号</span><div><code>result =</code></div></div><div class=\"concept-nest\"><span class=\"concept-label\">右辺の呼び出し式</span><code>print(360)</code></div></div></div></div><p class=\"fig-note\">文字列として同じ呼び出しでも、独立した文の中にあるか、代入文の右辺にあるかが異なります。右の呼び出しは式文ではありません。</p></figure>\n<p>通常のファイル実行では <code>3 + 5</code> だけを書いた式文は値を自動表示しません。対話モードでは値が自動表示されることがあります。操作図では各行を実行した後のresultの参照先と出力を比較します。</p>",
+  "example": "print(360)の表示は360、戻り値はNone。独立した呼び出し式は式文として使われる。",
+  "demo": "c2print",
+  "detail": "<p>対話モードでは、式文の評価結果がNoneでなければ、通常その値の表現が自動的に表示されます。printの戻り値はNoneなので対話モードでもNoneが自動表示されるわけではありません。print自身の出力はこれと別です。値を後から使いたい場合は、例えば <code>result = 360</code> としてから <code>print(result)</code> と書きます。</p>",
+  "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
+  "terms": [
+    "none",
+    "side_effect",
+    "expression_statement",
+    "call",
+    "return_value",
+    "output"
+  ],
+  "track": "python",
+  "question": "`result = print(360)` を実行した後、resultから得られる値は？",
+  "options": [
+    "None",
+    "\"360\"",
+    "360"
+  ],
+  "correct": 0,
+  "feedback": [
+    "printの正常な戻り値はNoneです。",
+    "文字列360が戻るわけではありません。",
+    "360は出力された内容です。"
+  ],
+  "extra_questions": [
+    {
+      "question": "`total = len(\"abc\")` における `len(\"abc\")` の役割は？",
+      "options": [
+        "代入文全体",
+        "代入文の右辺に含まれる呼び出し式",
+        "独立した式文"
+      ],
+      "correct": 1,
+      "feedback": [
+        "全体はtotal = を含む記述です。",
+        "全体の代入文に含まれる式です。",
+        "ここでは独立した文として置かれていません。"
+      ]
+    }
+  ]
+}

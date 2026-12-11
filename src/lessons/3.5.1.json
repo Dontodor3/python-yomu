@@ -1,0 +1,48 @@
+{
+  "id": "3.5.1",
+  "title": "等価性と同一性：等しい内容と同じ対象",
+  "goal": "== と is の判定対象を区別する。",
+  "body": "<section class=\"chapter3-essential\"><h2>基礎 ― この節の要点</h2><p>等価性（==）は型の規則に従って等しいかを調べ、同一性（is）は一つの同じオブジェクトかを調べます。</p></section><h2>本編 ― 仕組みと具体例</h2><p>二つの紙に同じ買い物リストを書いたとします。内容が同じでも、紙は二枚あります。片方に品物を書き足せば、もう片方は自動的には変わりません。Pythonで扱うオブジェクトも、同じ内容を持つ別々の対象である場合があります。</p><p>ここでは内容を比較するために、整数を順番に並べた<button class=\"term\" data-term=\"list_type\" type=\"button\">リスト型（list）</button>を使います。<code>[10, 20]</code>は10と20を要素として持つリストを作る式です。リストの詳細は後の章で扱います。</p><pre><code>a = [10, 20]\nb = [10, 20]\nprint(a == b)\nprint(a is b)</code></pre><figure class=\"concept-figure\"><figcaption><b>図1　別々に作ったリスト</b></figcaption><p class=\"figure-guide\">別々に作ったリストを確認します。外枠と内枠のラベルを確認し、どの範囲が一つのまとまりか読み取ります。AとBは別々のリストオブジェクト。矢印は名前が参照する対象を示します。内容はどちらも[10, 20]です。</p><div class=\"concept-grid\"><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">名前</span><div><code>a</code></div></div><div class=\"concept-arrow\">↓ 参照</div><div class=\"concept-nest\"><span class=\"concept-label\">オブジェクト A</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>list</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>[10, 20]</code></div></div></div></div></div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">名前</span><div><code>b</code></div></div><div class=\"concept-arrow\">↓ 参照</div><div class=\"concept-nest\"><span class=\"concept-label\">オブジェクト B</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>list</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>[10, 20]</code></div></div></div></div></div></div><p class=\"fig-note\">AとBは別々のリストオブジェクト。矢印は名前が参照する対象を示します。内容はどちらも[10, 20]です。</p></figure><p><code>a == b</code>はTrueになります。リストの比較では順序と対応する要素の等しさが判定されるからです。これを<button class=\"term\" data-term=\"equality\" type=\"button\">等価性</button>の比較と呼びます。一方<code>a is b</code>はFalseです。<button class=\"term\" data-term=\"is_operator\" type=\"button\">is</button>は二つの式が評価された結果が同じ一つのオブジェクトかどうか、すなわち<button class=\"term\" data-term=\"identity\" type=\"button\">同一性</button>を調べます。</p><h3>同じ一つの対象を二つの名前で使う</h3><pre><code>a = [10, 20]\nb = a\nprint(a == b)\nprint(a is b)</code></pre><figure class=\"concept-figure\"><figcaption><b>図2　同じ対象を参照する二つの名前</b></figcaption><p class=\"figure-guide\">同じ対象を参照する二つの名前を確認します。外枠と内枠のラベルを確認し、どの範囲が一つのまとまりか読み取ります。b = aは名前bをaと同じ対象に関連付けます。この例では別のリストを作りません。</p><div class=\"concept-flow\"><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">名前</span><div><code>a</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">名前</span><div><code>b</code></div></div></div><div class=\"concept-arrow\">↘　　↙ 同じ対象を参照</div><div class=\"concept-nest\"><span class=\"concept-label\">オブジェクト A</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>list</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>[10, 20]</code></div></div></div></div></div><p class=\"fig-note\">b = aは名前bをaと同じ対象に関連付けます。この例では別のリストを作りません。</p></figure><p>こちらでは==もisもTrueになります。どちらの例も内容は等しいですが、対象の個数は異なります。数値や文字列では処理系が同じ値の対象を再利用することもあるため、一般の値の比較にisを使うのは適切ではありません。値の比較には==、Noneのような特定の対象との同一性を確認する場合にはisを使います。</p><h3>同じ内容を持つ個体が複数存在する</h3><p>例えば同じ初期設定から二つの独立したゲームを開始した場合、二つのゲームの得点や状態が同じでも、片方のゲームを変更してももう片方は変化しないのが通常期待される動作です。プログラム内でこの状態を二つの独立したリストとして管理するか、一つのリストを共有するかは重要な設計上の違いです。内容だけを比較しても、二つの独立した対象なのか一つを共有しているのかは判定できません。</p>\n<p>Pythonの<code>==</code>は等しいかを比較する演算子です。リストでは、順序と各要素の等価性を調べる規則が使われます。<code>is</code>は比較する二つの式を評価して得た対象が、同一の一つのオブジェクトであるかを調べます。isはリストの要素を比較するわけではありません。異なる型の数値が==で等しい場合もあるため、「同じ型で同じ値か」と必ずしも同義ではありません。</p>\n<h3>等しいか、同じ一つか、どちらを確かめたいか</h3><p>商品コードが入力値と一致するか調べたいなら、文字列の内容が等しいかを==で比較します。二つの名前が同じリストを共用しているかを調べたいならisを使います。これらは調べている性質が異なるため、実行結果がたまたま一致する場合でも置き換えてはいけません。</p>\n<p>例えば整数の7を二回指定した場合に、Python処理系が同じ整数オブジェクトを再利用することがあります。別々の箇所で書いた式がいつも別オブジェクトを生成するわけではありません。値が等しいかを知りたいときは==を使用することで、再利用の有無に依存しないコードになります。リスト表示<code>[10, 20]</code>を二回評価する例では別々のリストを得るので、同一性の違いを確実に確認できます。</p><figure class=\"concept-figure\"><figcaption><b>図3　独立したリストの変更</b></figcaption><p class=\"figure-guide\">独立したリストの変更を確認します。各欄を独立に読み、ラベルと値・結果の違いを比較します。別々の対象なので、片方への追加はもう片方に及びません。</p><div class=\"concept-grid\"><div class=\"concept-cell\"><span class=\"concept-label\">変更前</span><div>A：[1, 2]<br>B：[1, 2]</div></div><div class=\"concept-cell\"><span class=\"concept-label\">Aだけに追加</span><div>A：[1, 2, 3]<br>B：[1, 2]</div></div></div><p class=\"fig-note\">別々の対象なので、片方への追加はもう片方に及びません。</p></figure><details class=\"chapter3-layer\"><summary>詳細 ― よくある混同と反例</summary><p>等価性の規則は型が定めます。数値の3と3.0は==でTrueになる一方、リスト[1,2]と[2,1]はFalseです。NaNのように自分自身との==でもFalseとなる対象もあります。一般にisと==が同じ判定になるとは限りません。</p></details><details class=\"chapter3-layer\"><summary>発展 ― 後で学ぶ仕組み</summary><p>id(x)は同一性を表す整数を返します。対象が生存している間は同じidを持ち、別々の生存中の対象は異なるidを持ちます。数値の大きさそのものに意味を持たせたり、再起動後の識別番号として保存したりする用途には適しません。CPythonではアドレスに対応しますが、言語の保証ではありません。</p></details><details class=\"chapter3-layer\"><summary>リファレンス ― 記法と意味</summary><div class=\"concept-table\" style=\"overflow-x:auto\"><table><thead><tr><th>記述・対象</th><th>意味・結果</th></tr></thead><tbody><tr><td><code>a == b</code></td><td>等価性の比較</td></tr><tr><td><code>a is b</code></td><td>同一性の比較</td></tr><tr><td><code>a is not b</code></td><td>同一ではないか</td></tr><tr><td><code>id(a)</code></td><td>同一性を表す整数</td></tr><tr><td><code>x is None</code></td><td>Noneそのものか</td></tr></tbody></table></div></details><aside class=\"chapter3-next\"><h3>この先の学習</h3><p>第4章：参照。第12章：共有、コピー、同一性。第14章：型ごとの比較規則。</p></aside>",
+  "example": "==は型の比較規則に従う等しさ、isは同一オブジェクトかの比較。別の対象でも内容は等しくなり得る。",
+  "question": "a=[10,20]、b=[10,20] のとき、a == b と a is b は？",
+  "options": [
+    "TrueとTrue",
+    "TrueとFalse",
+    "FalseとFalse"
+  ],
+  "correct": 1,
+  "feedback": [
+    "リストは別々に作られます。",
+    "内容は同じですが別の対象です。",
+    "リストの内容は等しいです。"
+  ],
+  "extra_questions": [
+    {
+      "question": "a=[10,20]、b=a のとき何が起きるか？",
+      "options": [
+        "bは同じリストを参照する",
+        "bは必ず別のリストを作る",
+        "aの名前が消える"
+      ],
+      "correct": 0,
+      "feedback": [
+        "単純な名前への代入で参照先を共有します。",
+        "コピーを指示する操作ではありません。",
+        "aはそのままです。"
+      ]
+    }
+  ],
+  "demo": "c3-3.5.1",
+  "detail": "<p><button class=\"term\" data-term=\"id_builtin\" type=\"button\">id()</button>で同一性を表す整数を取得できます。生存期間が重なる別々のオブジェクトは異なるidを持ちますが、対象が消滅した後に番号が再利用される可能性があります。CPythonの実装ではメモリアドレスに対応しますが、Python全体の仕様としてアドレスであることは要求されません。また==は型が定める規則であり、すべての対象が自分自身と等しいとは限りません。</p>",
+  "source": "Python 3.14 言語リファレンス：データモデル §3.1、字句解析 §2。標準ライブラリ：組み込み型・組み込み関数・例外。図と例題は独自。 増補：Python 3.14 Data model、Built-in Types、Built-in Functions、Built-in Exceptions、Classes。",
+  "terms": [
+    "equality",
+    "identity",
+    "is_operator",
+    "id_builtin",
+    "list_type",
+    "object",
+    "binding"
+  ],
+  "track": "python"
+}

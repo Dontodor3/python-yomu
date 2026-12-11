@@ -26,7 +26,9 @@
 
 # 更新・公開規約
 
-- 教材の編集対象は `site/index.html`。教材本文・辞書・実行例・図解データ・CSS・JavaScriptはこのファイルに集約されている。
+- 教材の編集対象は `src/lessons/<節ID>.json`。用語は `src/terms/`、実行例は `src/examples/`、第3章図解は `src/diagrams/`。順序とIDは `src/catalog.json` で管理する。
+- `src/style.css`・`src/worker.js`・`src/js/`・`src/shell.html` が共通実装。JavaScript断片は順に連結して実行する。
+- `site/index.html` は `scripts/build.py` で生成する成果物。直接編集・コミットしない。通常ChatGPTは必要な小さなソースだけをGitHub連携で更新し、build・検証・公開はActionsに任せる。
 - 改善前に関連節、用語、図解、演習、実行例を照合する。取得できない教材を推測で補わない。
 - 学習記録のキー `py-v5-progress` / `py-v8-records`、転送形式 `python-yomu-progress-v8`、節IDを維持する。
 - 公開ソースに個人情報、秘密、会話、本人の学習記録を入れない。テストは合成記録のみを使用する。

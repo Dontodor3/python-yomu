@@ -1,0 +1,47 @@
+{
+  "id": "2.3.2",
+  "title": "演算記号がなくても式になる",
+  "goal": "名前、リテラル、比較など、演算記号のないものも含めて式を識別する。",
+  "body": "<p>算数では「式」と聞くと <code>3 + 5</code> のような計算を思い浮かべます。しかしPythonで式を識別する際の基準は演算記号の有無ではありません。値を必要とする場所に置ける記述かどうかを考えると、式の範囲が分かります。</p>\n<p>=は名前と値を関連付け、==は二つの値が等しいか比較します。比較の結果はTrue（等しい）またはFalse（等しくない）です。</p><pre><code>price = 120\nprint(120)\nprint(price)\nprint(&quot;price&quot;)\nprint(price == 120)</code></pre>\n<figure class=\"concept-figure\"><figcaption><b>図1　printに渡す式を比較する</b></figcaption><p class=\"figure-guide\">printに渡す式を比較するを確認します。表は各行を独立に左から右へ読みます。priceは最初の行で120に関連付けられています。最後の式の==は比較で、代入ではありません。</p><div class=\"concept-table\"><table><thead><tr><th>括弧の中の式</th><th>評価で行うこと</th><th>得られる値</th></tr></thead><tbody><tr><td><code>120</code></td><td>整数を直接指定</td><td>整数120</td></tr><tr><td><code>price</code></td><td>名前の参照先を調べる</td><td>整数120</td></tr><tr><td><code>&quot;price&quot;</code></td><td>文字列を直接指定</td><td>文字列price</td></tr><tr><td><code>price == 120</code></td><td>値が等しいか比較</td><td>True</td></tr></tbody></table></div><p class=\"fig-note\">priceは最初の行で120に関連付けられています。最後の式の==は比較で、代入ではありません。</p></figure>\n<h3>数や文字列を直接指定する式</h3>\n<p>数120を使いたいだけなら計算は不要です。<code>120</code> は整数を指定する<button class=\"term\" data-term=\"literal\" type=\"button\">リテラル</button>であり、式として使うこともできます。<code>\"price\"</code> はp・r・i・c・eという文字の並びを指定するリテラルです。いずれもそれ以上小さな式に分ける必要がない基本的な式の例です。</p>\n<h3>名前を参照する式</h3>\n<p><code>price = 120</code> を実行すると、名前priceを通じて整数120が使えます。3行目の <code>price</code> を値が必要な場所に書くと、Pythonは名前が指す対象を調べます。これも式の評価です。ただし、代入文の左辺のpriceは値を調べる式としてではなく、関連付ける名前の指定として使われています。</p>\n<figure class=\"concept-figure\"><figcaption><b>図2　名前と文字列を区別する</b></figcaption><p class=\"figure-guide\">名前と文字列を区別するを確認します。各欄を独立に読み、ラベルと値・結果の違いを比較します。引用符の有無で処理が変わります。文字列のpriceを名前として探すことはありません。</p><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">名前を調べる</span><div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">記述</span><div><code>price</code></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">名前の対応を確認</span><div>price → 120</div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div>120</div></div></div></div></div><div class=\"concept-cell \"><span class=\"concept-label\">文字列を直接指定</span><div><div class=\"concept-flow\"><div class=\"concept-cell \"><span class=\"concept-label\">記述</span><div><code>&quot;price&quot;</code></div></div><div class=\"concept-arrow\" aria-hidden=\"true\">↓</div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div>文字列price</div></div></div></div></div></div><p class=\"fig-note\">引用符の有無で処理が変わります。文字列のpriceを名前として探すことはありません。</p></figure>\n<h3>真偽を求める式</h3>\n<p><code>price == 120</code> は二つの値が等しいかを比較します。等しければ <code>True</code>（真）、そうでなければ <code>False</code>（偽）という値を得ます。これを真偽値と呼びます。式が得る値は数に限定されません。操作図でpriceの参照先を120に固定し、式の記述だけを変えて比較します。</p>",
+  "example": "式の共通点は演算記号の有無ではなく、評価の対象になるという構文上の役割。",
+  "demo": "c2atoms",
+  "detail": "<p>負の数 <code>-3</code> は、公式の構文では数値リテラル <code>3</code> に単項演算子 <code>-</code> を適用した式です。<code>True</code>、<code>False</code>、<code>None</code> は予約語で、式として使うとそれぞれ対応する値を表します。リテラルと値を表す式の範囲は完全に同じではありません。</p>",
+  "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
+  "terms": [
+    "boolean",
+    "literal",
+    "identifier",
+    "expression",
+    "name",
+    "comparison"
+  ],
+  "track": "python",
+  "question": "priceが120を指しているとき、`price` と `\"price\"` の評価結果は？",
+  "options": [
+    "前者は数120、後者は文字列price",
+    "どちらも文字列price",
+    "どちらも120"
+  ],
+  "correct": 0,
+  "feedback": [
+    "名前の参照と文字列リテラルの違いです。",
+    "引用符のない名前は現在の参照先を調べます。",
+    "引用符付きの記述は名前を調べません。"
+  ],
+  "extra_questions": [
+    {
+      "question": "`price == 120` は何ですか？",
+      "options": [
+        "通常の代入文",
+        "比較式",
+        "コメント"
+      ],
+      "correct": 1,
+      "feedback": [
+        "==は名前を付けるための=とは違います。",
+        "等しいかを調べ、真偽値を得る式です。",
+        "コメントには#など別の記法を使います。"
+      ]
+    }
+  ]
+}
