@@ -6,6 +6,7 @@
 - GitHub Actionsで既存形式の単独HTMLを自動生成する。生成HTMLを直接編集しない。
 - 分割前後で教材・辞典・実行例・図解の全データが一致し、CSS・JavaScript・Workerが文字列一致することを確認。
 - 公開設定版1の変更後自動公開・外部検証は [Actions実行2](https://github.com/Dontodor3/python-yomu/actions/runs/48896441480) で成功。
+- 最終の分割ソース構成も [Actions実行3](https://github.com/Dontodor3/python-yomu/actions/runs/48897268001) で公開前検証・公開・外部検証の全ジョブに成功。公開HTMLのバイト一致と公開設定版2を確認。
 
 ## v9.2 / 公開設定版1（2026-12-12）
 

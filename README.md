@@ -6,6 +6,8 @@ Python本編44節（第1〜3章）、独立情報数学17節、共通辞典165�
 
 リポジトリ: https://github.com/Dontodor3/python-yomu （更新対象: `main`）
 
+通常ChatGPTへの引き継ぎと制限事項は [DEPLOYMENT.md](DEPLOYMENT.md)、検証結果は [VALIDATION.md](VALIDATION.md)。
+
 ## ソース
 
 - `src/lessons/<節ID>.json`: 節ごとの本文・演習・解説。例: `src/lessons/2.5.2.json`。

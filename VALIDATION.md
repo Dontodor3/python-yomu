@@ -1,6 +1,8 @@
-# 公開前の検証結果
+# 公開前後の検証結果
 
 2026-12-11、Windowsの実Chrome 158、Playwright 1.65.2。`python tests/regression.py` 終了コード0。GitHub公開前のローカル検証であり、公開後の合格を意味しない。
+
+2026-12-12追記：GitHubのUbuntuランナーでも公開前・公開後に同じ回帰テストを実行。初回公開と変更後の自動再公開の両方で全ジョブに成功。以下の項目は公開URLでも合格している。
 
 ## 全61節の閲覧
 
@@ -38,8 +40,16 @@ Python本編44節・独立情報数学17節の全61節を、それぞれ320・36
 
 ## GitHub変更後の自動公開
 
-未検証。workflowは作成済みだが、GitHubへのリポジトリ登録とPagesの初期設定が本人認証待ち。
+合格。[初回実行](https://github.com/Dontodor3/python-yomu/actions/runs/48895868415) と [変更後の実行](https://github.com/Dontodor3/python-yomu/actions/runs/48896441480) で、GitHub連携からのコミットにより検証・公開・外部検証が自動で成功。同じURLでversion.jsonの追加とその値の一致も検証した。
 
 ## 外部からの公開URLアクセス
 
-移行元のv9.2の公開HTMLは実際に取得済み。移行先URLは未発行のため未検証。公開後は `verify-public` ジョブで外部GitHubランナーから同じ回帰テストを実行する。
+合格。https://dontodor3.github.io/python-yomu/ に実際に外部アクセスし、初回公開HTMLが登録ソースとバイト単位で一致することを確認。公開版の全61節・辞典165語・Pyodide実行例107件を外部GitHubランナーで再検証した。通常ブラウザーでも公開版のv9.2インデント説明を確認。
+
+## 管理用ソースの分割
+
+通常ChatGPTで必要な小さなファイルだけを編集できるように、教材・辞典・実行例・図解を個別JSONに分割。再生成HTMLと分割前HTMLで全データの同一性を確認し、CSS・連結JavaScript・Python Workerは文字列一致を確認。最終構成の検証は https://github.com/Dontodor3/python-yomu/actions/runs/48897268001 。公開前検証・公開・公開後検証の全ジョブに成功。最終公開HTMLが生成物とバイト単位で一致し、公開設定版2であることも外部から確認済み。
+
+## 未検証事項
+
+実機iOS Safari・Android Chromeでの操作、別の通常ChatGPT画面からの書き込み、過去版への実際の復元は未検証。公開後検証の失敗に対する自動ロールバックは未実装。
