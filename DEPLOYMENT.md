@@ -7,11 +7,11 @@
 | 固定公開URL | https://dontodor3.github.io/python-yomu/ |
 | GitHub | https://github.com/Dontodor3/python-yomu |
 | リポジトリ・更新ブランチ | `Dontodor3/python-yomu` / `main` |
-| 教材 | Pythonを読む v9.2。Python本編44節・独立情報数学17節・辞典165語・実行例107件 |
+| 教材 | Pythonを読む v9.3。Python本編44節・独立情報数学17節・辞典165語・実行例107件 |
 | 編集するソース | `src/lessons/<節ID>.json`, `src/terms/<用語ID>.json`, `src/examples/<節ID>.json`, `src/diagrams/<図解ID>.json` |
 | 共通実装・順序 | `src/catalog.json`, `src/shell.html`, `src/style.css`, `src/js/`, `src/worker.js` |
 | 公開ファイル | `scripts/build.py` が `site/index.html` を生成。生成HTMLは直接編集・コミットしない |
-| 版と履歴 | 画面にv9.2、`site/version.json` に教材版と公開設定版、CHANGELOGとGit履歴に変更を記録 |
+| 版と履歴 | 画面にv9.3、`site/version.json` に教材版と公開設定版、CHANGELOGとGit履歴に変更を記録 |
 | 教育基準 | `AGENTS.md` に依頼された恒久的基準を保存済み |
 | 公開範囲 | 公開リポジトリ＋誰でも閲覧可能な公開サイト |
 | 検索抑制 | meta noindex等＋robots.txt。非公開化ではなく、GitHubの公開ソース自体の検索掲載も防げない |

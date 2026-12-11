@@ -23,6 +23,7 @@ if not args.url:
     threading.Thread(target=server.serve_forever, daemon=True).start()
 url = args.url or f'http://127.0.0.1:{server.server_port}/'
 baseline = json.loads((ROOT/'baseline.json').read_text(encoding='utf-8'))
+expected_examples = json.loads((ROOT/'tests/expected_examples.json').read_text(encoding='utf-8'))
 results = {'url': url, 'widths': {}, 'examples': [], 'errors': []}
 out = ROOT/'test-results'
 out.mkdir(exist_ok=True)
@@ -41,6 +42,8 @@ try:
         assert sum(l['track']=='math' for l in lessons)==17
         assert set(terms) >= set(baseline['term_ids']) and len(terms)==165
         assert sum(map(len,examples.values()))==107
+        assert set(expected_examples)==set(examples)
+        assert all(len(expected_examples[k])==len(v) for k,v in examples.items())
         assert page.locator('meta[name="robots"]').get_attribute('content').startswith('noindex')
         assert context.request.get(url.rstrip('/')+'/robots.txt').ok
         version_response = context.request.get(url.rstrip('/')+'/version.json')
@@ -59,6 +62,15 @@ try:
                     assert page.locator('#demo').inner_html().strip(), l['id']
                 styles = page.locator('#lesson pre code, #lesson .concept-lined code, #lesson .indent-code code').evaluate_all('''els => els.map(el => ({white:getComputedStyle(el).whiteSpace,wrap:getComputedStyle(el).overflowWrap}))''')
                 assert all(x['white'] in ['pre','pre nowrap'] and x['wrap']=='normal' for x in styles), (width,l['id'],styles)
+                # Verify actual token geometry, not only CSS declarations or viewport width.
+                if l['track']=='python':
+                    rows = page.locator('#lesson .concept-tokens, #lesson .concept-chars, #lesson .token-cards').evaluate_all('''els => els.filter(el=>el.offsetWidth && el.children.length>1).map(el=>({tops:[...el.children].map(c=>c.getBoundingClientRect().top),wrap:getComputedStyle(el).flexWrap}))''')
+                    assert all(x['wrap']=='nowrap' and max(x['tops'])-min(x['tops'])<2 for x in rows), ('token row wrapped',width,l['id'],rows)
+                if l['id']=='2.5.1':
+                    row = page.locator('#lesson figure .concept-tokens').last
+                    assert row.locator('code').all_text_contents()==['120','*','3']
+                    row.evaluate('el=>el.scrollLeft=el.scrollWidth')
+                    assert row.evaluate('el=>el.scrollWidth<=el.clientWidth+1 || el.scrollLeft>0')
                 overflow = page.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
                 assert not overflow, ('page overflow',width,l['id'])
                 page.locator('#reveal').click()
@@ -118,6 +130,14 @@ try:
                 expect(page.locator('#live-code')).to_have_value(x['code'])
                 page.locator('#live-run').click()
                 expect(page.locator('#live-status')).to_contain_text('Python 3.12',timeout=100000)
+                expected = expected_examples[l['id']][j]
+                stdout = page.locator('#live-output').text_content()
+                error = page.locator('#live-error').text_content()
+                assert stdout == (expected[0] or '（出力なし）'), (l['id'],j,stdout,expected)
+                if len(expected)==2:
+                    assert error.startswith(expected[1]), (l['id'],j,error,expected)
+                else:
+                    assert error=='（なし）', (l['id'],j,error)
                 results['examples'].append({'lesson':l['id'],'example':j,'status':page.locator('#live-status').inner_text(),'error':page.locator('#live-error').inner_text()})
             print(f"Pyodide {l['id']}: {len(examples[l['id']])} examples OK",flush=True)
         # Deliberate error, real arithmetic, stop, code reset and runtime reset.
@@ -140,7 +160,7 @@ try:
         page.locator('#live-run').click()
         expect(page.locator('#live-output')).to_have_text('reset OK\n',timeout=100000)
         assert not results['errors'],results['errors']
-        results['runtime']='real Pyodide 0.27.7: 107 examples + output/error/stop/reset passed'
+        results['runtime']='real Pyodide 0.27.7: 107 examples with exact stdout and exception type + output/error/stop/reset passed'
         browser.close()
     results['passed']=True
 finally:
