@@ -31,6 +31,6 @@
 - 学習記録のキー `py-v5-progress` / `py-v8-records`、転送形式 `python-yomu-progress-v8`、節IDを維持する。
 - 公開ソースに個人情報、秘密、会話、本人の学習記録を入れない。テストは合成記録のみを使用する。
 - robots設定は非公開化ではない。公開リポジトリ・Pagesに本人限定アクセスがあると説明しない。
-- 内容変更時は画面のバージョン表示と `CHANGELOG.md` を更新する。
+- 内容変更時は画面のバージョン表示、`site/version.json`、`CHANGELOG.md` を更新する。
 - `python tests/regression.py` を実行する。必要な件数変更は理由を説明し、基準を下げて失敗を隠さない。
 - Actionsの検証に成功した版だけを公開する。既存のAppDeployサイトを変更・削除しない。

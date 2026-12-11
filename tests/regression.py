@@ -40,6 +40,10 @@ try:
         assert sum(map(len,examples.values()))==107
         assert page.locator('meta[name="robots"]').get_attribute('content').startswith('noindex')
         assert context.request.get(url.rstrip('/')+'/robots.txt').ok
+        version_response = context.request.get(url.rstrip('/')+'/version.json')
+        assert version_response.ok
+        assert version_response.json() == json.loads((ROOT/'site/version.json').read_text(encoding='utf-8'))
+        results['published_version'] = version_response.json()
         results['counts'] = {'lessons':61,'python':44,'math':17,'terms':165,'examples':107}
         # Exercise each actual renderer at every requested width.
         for width in [320,360,393,430,768,1280]:

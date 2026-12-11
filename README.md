@@ -2,11 +2,16 @@
 
 Python本編44節（第1〜3章）、独立情報数学17節、共通辞典165語、実行例107件。
 
+公開サイト: https://dontodor3.github.io/python-yomu/
+
+リポジトリ: https://github.com/Dontodor3/python-yomu （更新対象: `main`）
+
 ## ソース
 
 - `site/index.html`: 教材HTML・CSS・JavaScript、`data`（61節）、`term-data`（辞典）、`runner-data`（実行例）、`chapter3-demos`（図解）、`worker-source`（Pyodide Worker）。通常の教材更新はこの1ファイルを編集する。
 - `site/manifest.json` / `site/sw.js`: ホーム画面用設定とキャッシュしないWorker。古い教材をキャッシュして更新を妨げない。
 - `site/robots.txt`: クロール抑制。HTMLにもnoindex。非公開化や閲覧制限ではない。
+- `site/version.json`: 教材バージョンと公開設定の版。公開後のテストでリポジトリの値と一致することを確認する。
 - `AGENTS.md`: 恒久的な教育・保守基準。ChatGPTからも更新前に必ず読む。
 - `baseline.json`: 取得元URL・SHA256・既存節ID・辞典ID・実行例件数。元データのハッシュは取得時点の監査用で、今後の本文改善を妨げない。
 - `tests/regression.py`: 実ブラウザーと実Pyodideを使う回帰検証。
@@ -14,11 +19,11 @@ Python本編44節（第1〜3章）、独立情報数学17節、共通辞典165�
 
 ## 更新の流れ
 
-`main` へのコミットをGitHub Actionsが検出し、標準Ubuntuランナーでテストする。成功した `site/` だけをPagesへ公開し、公開URLでも再検証する。PRでは検証だけを行う。実行例のPythonはPyodide 0.27.7をjsDelivrから利用するためCDN障害時には検証も失敗し、その版は公開されない。PCの常時起動は不要。
+`main` への教材・テスト・workflow更新をGitHub Actionsが検出し、標準Ubuntuランナーでテストする。成功した `site/` だけをPagesへ公開し、公開URLでも再検証する。PRでは検証だけを行う。運用説明などのMarkdown文書だけの変更では再公開しない。実行例のPythonはPyodide 0.27.7をjsDelivrから利用するためCDN障害時には検証も失敗し、その版は公開されない。PCの常時起動は不要。
 
 GitHubの公開リポジトリ名やアカウント名を変えなければ、PagesのURLを保って更新できる。無料サービスの将来の仕様・料金・提供継続は保証されない。
 
-教材変更時は画面表示のバージョンとCHANGELOGを更新する。過去版へ戻す場合はGitHub上で該当コミットをrevertし、`main` に戻し用コミットを作る。テスト後に同じURLへ再公開される。履歴を消すforce pushは使わない。
+教材変更時は画面表示と `site/version.json` のバージョン、CHANGELOGを更新する。過去版へ戻す場合はGitHub上で該当コミットをrevertし、`main` に戻し用コミットを作る。テスト後に同じURLへ再公開される。履歴を消すforce pushは使わない。
 
 ## ChatGPTへの依頼例
 

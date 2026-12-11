@@ -1,5 +1,13 @@
 # 変更履歴
 
+## v9.2 / 公開設定版1（2026-12-12）
+
+- GitHub `Dontodor3/python-yomu` の `main` にソースを登録。
+- 初回のGitHub Actions検証とPages公開に成功。公開URLは https://dontodor3.github.io/python-yomu/ 。
+- 公開HTMLが登録ソースとバイト単位で一致することを外部から確認。
+- `version.json` を追加し、変更後の再公開と公開版の一致を自動検証する。
+- Markdown運用文書だけの変更では再公開しないように設定。
+
 ## v9.2 — GitHub Pages移行準備（2026-12-11）
 
 - 公開中のv9.2から全61節・辞典165語・実行例107件を取得。
