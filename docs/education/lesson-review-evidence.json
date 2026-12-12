@@ -2637,6 +2637,1058 @@
         "src/examples/6.6.json": "c62b69bdccd9ee77aa4d88b4d0c974c40d4e5e34",
         "src/lessons/6.6.json": "7b2038ea5b80c314c0d11590e71c9c4c86e62736"
       }
+    },
+    "7.1": {
+      "comparison": "条件付きの文と無条件の文の区別",
+      "prerequisites": "比較、真偽値、字下げ、if文、pass",
+      "changes": "在庫0/5の実行を行ごとに追い、字下げと制御を説明",
+      "visual": "青はifに属する文、操作図では実行行と未実行行を区別",
+      "assessment": "本文6コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "条件を調べる文と条件に従う文を区別",
+      "links": [
+        "condition",
+        "if_statement",
+        "indentation",
+        "conditional_branching",
+        "control_flow",
+        "header_concept",
+        "suite",
+        "pass_statement"
+      ],
+      "figure_cases": [
+        {
+          "case": "字下げの静的図",
+          "reading": "3・4行がif内、5行は外。",
+          "conclusion": "5行は条件にかかわらず実行。"
+        },
+        {
+          "case": "0個",
+          "reading": "在庫比較は真、内側と外側を実行。",
+          "conclusion": "在庫切れ、確認終了。"
+        },
+        {
+          "case": "5個",
+          "reading": "比較は偽、内側を飛ばす。",
+          "conclusion": "確認終了。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c7-7.1.json": "396c8a0cdea437e50f8ab6ec6672ef767d6cbdc9",
+        "src/examples/7.1.json": "841199a712186f9cac62aa5e1914ce4d5ac92dc9",
+        "src/lessons/7.1.json": "6ef9c9ecef47463736d4cae085368bf987646940"
+      }
+    },
+    "7.2": {
+      "comparison": "真偽値そのものと任意の値の真偽判定の混同",
+      "prerequisites": "比較、bool、文字列、None、同一性",
+      "changes": "冷房の比較結果、検索欄、bool(0)、bool(None)、bool('0')、設定文字列、未測定を独立例に再構成",
+      "visual": "値・判定・理由の表とコードを照合。図は不要",
+      "assessment": "本文6コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "真と判定しても元の値を変更しない。0とNoneの同一性を区別",
+      "links": [
+        "condition",
+        "comparison",
+        "boolean",
+        "truth_value",
+        "none",
+        "identity"
+      ],
+      "figure_cases": [],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "本文再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/7.2.json": "80e960a43643d439315298033ce7e17b6d215e5b",
+        "src/lessons/7.2.json": "6bb624a79faebafcba6228157772675d283de95c"
+      }
+    },
+    "7.3": {
+      "comparison": "elseが別の条件を評価するとの誤解",
+      "prerequisites": "if、条件、else、境界、実行経路",
+      "changes": "温度9/8の二経路と残席0の独立if比較",
+      "visual": "ひし形の判定と左右の矢印、合流、操作の青経路を説明",
+      "assessment": "本文4コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "Trueでは5行を飛ばす、Falseでは3行を飛ばす。6行は共通",
+      "links": [
+        "if_statement",
+        "else_clause",
+        "condition",
+        "conditional_branching",
+        "execution_path"
+      ],
+      "figure_cases": [
+        {
+          "case": "温度の静的図",
+          "reading": "ひし形temp > 8、左真、右偽、下で合流。",
+          "conclusion": "警告と正常は一方のみ。"
+        },
+        {
+          "case": "7℃",
+          "reading": "右Falseを通る。",
+          "conclusion": "正常、確認終了。"
+        },
+        {
+          "case": "8℃",
+          "reading": "8を超えないので右False。",
+          "conclusion": "正常、確認終了。"
+        },
+        {
+          "case": "9℃",
+          "reading": "左Trueを通る。",
+          "conclusion": "警告、確認終了。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c7-7.3.json": "c28b5830c16dce8c56cc5022808ae25bb5c6165f",
+        "src/examples/7.3.json": "89993c8bc60942b5aab2c7df3531495a5716677e",
+        "src/lessons/7.3.json": "6b588d369e4e6009cb5b91bbcaa918179cd592e6"
+      }
+    },
+    "7.4": {
+      "comparison": "elifの後続条件を偽と未評価に区別",
+      "prerequisites": "if、elif、else、条件の順番",
+      "changes": "成績85/75/50、閾値80/60、誤った条件順を比較",
+      "visual": "条件枠の縦順、右側の結果、各操作で未評価表示を照合",
+      "assessment": "本文4コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "最初に真になった枝を選んで残りを調べない",
+      "links": [
+        "if_statement",
+        "else_clause",
+        "condition",
+        "elif_clause",
+        "execution_path",
+        "unreachable_code"
+      ],
+      "figure_cases": [
+        {
+          "case": "成績の静的図",
+          "reading": "上80真→A、偽→下60、真→B、偽→C。",
+          "conclusion": "一つの結果のみ。"
+        },
+        {
+          "case": "85点・80を先に判定",
+          "reading": "真、次は未評価",
+          "conclusion": "A"
+        },
+        {
+          "case": "75点・80を先に判定",
+          "reading": "偽、次は真",
+          "conclusion": "B"
+        },
+        {
+          "case": "50点・80を先に判定",
+          "reading": "偽、次も偽",
+          "conclusion": "C"
+        },
+        {
+          "case": "80点・80を先に判定",
+          "reading": "真、次は未評価",
+          "conclusion": "A"
+        },
+        {
+          "case": "60点・80を先に判定",
+          "reading": "偽、次は真",
+          "conclusion": "B"
+        },
+        {
+          "case": "85点・60を先に判定",
+          "reading": "真、80条件未評価",
+          "conclusion": "B（誤分類）"
+        },
+        {
+          "case": "80点・60を先に判定",
+          "reading": "真、80条件未評価",
+          "conclusion": "B（誤分類）"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c7-7.4.json": "72392d9c57ac3601e48346af34c3f502e4740655",
+        "src/examples/7.4.json": "798032fcc797c557484568d2e9fe00e03fc02c41",
+        "src/lessons/7.4.json": "bf78d007b2499664a012087c77904db2408f4215"
+      }
+    },
+    "7.5": {
+      "comparison": "独立ifとelifの比較表が評価の有無を混同し得る",
+      "prerequisites": "if、elif、複数条件、排他的な選択",
+      "changes": "温度・圧力の独立判定とelif、途中の値変更を比較",
+      "visual": "条件が満たされるかと実際の評価を別に記述",
+      "assessment": "本文4コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "独立ifは両方評価、elifは先行真なら後続未評価",
+      "links": [
+        "if_statement",
+        "elif_clause",
+        "mutually_exclusive"
+      ],
+      "figure_cases": [
+        {
+          "case": "85℃・圧力130kPa",
+          "reading": "両基準成立。elifでは圧力未評価。",
+          "conclusion": "独立ifは両警告、elifは温度のみ。"
+        },
+        {
+          "case": "85℃・圧力100kPa",
+          "reading": "温度成立、圧力不成立。elif圧力未評価。",
+          "conclusion": "両方式温度のみ。"
+        },
+        {
+          "case": "70℃・圧力130kPa",
+          "reading": "温度不成立、圧力成立。",
+          "conclusion": "両方式圧力のみ。"
+        },
+        {
+          "case": "70℃・圧力100kPa",
+          "reading": "両基準不成立。",
+          "conclusion": "両方式警告なし。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c7-7.5.json": "809a3451069861381c2a1b6d5a1806db993bc819",
+        "src/examples/7.5.json": "80621f7f934d739df4fbbadf151fd7ae993c9220",
+        "src/lessons/7.5.json": "4c18d199b9d4ad4253d6df1729647d2d097d16ed"
+      }
+    },
+    "7.6": {
+      "comparison": "論理式の構造と短絡で実行しない式を区別",
+      "prerequisites": "比較、and/or、括弧、優先順位、ゼロ除算",
+      "changes": "受付時間、休日、会員必須、人数0で短絡と逆順の例外を確認",
+      "visual": "人数0/2/3の表で右側の実行有無を表示",
+      "assessment": "本文5コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "括弧内が未評価なのに真偽を得たと説明しない",
+      "links": [
+        "boolean_operator",
+        "comparison",
+        "chained_comparison",
+        "short_circuit",
+        "precedence"
+      ],
+      "figure_cases": [],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/7.6.json": "532b413dbd679533e2e7191b4e87c23afc169b3f",
+        "src/lessons/7.6.json": "b86e6b0a8f040f5b8a23952abc01d65ee2ccbb6e"
+      }
+    },
+    "7.7": {
+      "comparison": "入れ子の所属と実際の実行を区別",
+      "prerequisites": "if、else、字下げ、入れ子",
+      "changes": "地域内外と注文金額の二段階判定、elseの対応関係",
+      "visual": "静的図は所属、操作図は実行有無。行番号で説明",
+      "assessment": "本文2コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "地域外なら金額比較も未評価、確認終了は共通",
+      "links": [
+        "nesting",
+        "indentation"
+      ],
+      "figure_cases": [
+        {
+          "case": "所属の静的図",
+          "reading": "4〜7行は3行目の内側、6は4と、8は3と同じ深さ。",
+          "conclusion": "内外のelseの対応が分かる。"
+        },
+        {
+          "case": "地域内・3000円",
+          "reading": "外真、内真。5行を実行。",
+          "conclusion": "送料無料、確認終了。"
+        },
+        {
+          "case": "地域内・2500円",
+          "reading": "外真、内偽。7行を実行。",
+          "conclusion": "送料500円、確認終了。"
+        },
+        {
+          "case": "地域外・5000円",
+          "reading": "外偽、内未評価。9行を実行。",
+          "conclusion": "配送不可、確認終了。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c7-7.7.json": "3ed0017d604d10ddae564d5536b3effe0da3894e",
+        "src/examples/7.7.json": "0c3feda19411a073443ac5055aeecfe2664a690c",
+        "src/lessons/7.7.json": "4bd44ad6303eafb01bffca8456ddba5fe2125de1"
+      }
+    },
+    "7.8": {
+      "comparison": "条件を指定する式と条件式の文法用語の区別",
+      "prerequisites": "式、文、if、値の評価",
+      "changes": "販売中/品切れ、条件式とif文、選ばれない除算",
+      "visual": "コードと出力の比較。図は不要",
+      "assessment": "本文5コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "条件を先に評価し選択された側だけを評価、値を得る",
+      "links": [
+        "if_statement",
+        "expression",
+        "conditional_expression",
+        "evaluation_order"
+      ],
+      "figure_cases": [],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/7.8.json": "a77d796a0a035a3c0897c21be7f6acb90264e511",
+        "src/lessons/7.8.json": "c366a8542ae9c85a904a34c8065327ab849f297d"
+      }
+    },
+    "7.9": {
+      "comparison": "代入されない経路と入力形式・範囲の混同",
+      "prerequisites": "代入、名前空間、NameError、文字列判定、int",
+      "changes": "会員料金の未代入と修正、ASCII数字と桁数、範囲確認",
+      "visual": "操作欄は形式、変換、範囲、結果の段階を説明",
+      "assessment": "本文4コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "形式不正なら変換しない、0は変換できても範囲外",
+      "links": [
+        "assignment",
+        "name_error",
+        "namespace",
+        "specification",
+        "input_validation"
+      ],
+      "figure_cases": [
+        {
+          "case": "5",
+          "reading": "形式適合、5へ変換、範囲内",
+          "conclusion": "受付"
+        },
+        {
+          "case": "0",
+          "reading": "形式適合、0へ変換、範囲外",
+          "conclusion": "範囲外"
+        },
+        {
+          "case": "99",
+          "reading": "形式適合、99へ変換、範囲内",
+          "conclusion": "受付"
+        },
+        {
+          "case": "100",
+          "reading": "桁数不適合",
+          "conclusion": "形式不正"
+        },
+        {
+          "case": "abc",
+          "reading": "数字でない",
+          "conclusion": "形式不正"
+        },
+        {
+          "case": "空文字列",
+          "reading": "数字が一文字もない",
+          "conclusion": "形式不正"
+        },
+        {
+          "case": "１２",
+          "reading": "ASCII数字でない",
+          "conclusion": "形式不正"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c7-7.9.json": "7ab5a345e6e23dff18e8d0014471561f87befc22",
+        "src/examples/7.9.json": "d539ac971cea2879491c4dc28e61ccfdd531ff99",
+        "src/lessons/7.9.json": "c52b8b2b160f2dd615129dce0aa38178d60176d0"
+      }
+    },
+    "7.10": {
+      "comparison": "仕様上の期待と実行結果、分岐網羅を区別",
+      "prerequisites": "条件、閾値、テストケース、期待結果",
+      "changes": "料金18歳の誤り、修正前後と境界値比較",
+      "visual": "操作欄8年齢について期待・旧・新を比較",
+      "assessment": "本文2コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "全枝を通っただけでは境界値の誤りを発見できない",
+      "links": [
+        "specification",
+        "boundary_value",
+        "expected",
+        "branch_coverage",
+        "testcase"
+      ],
+      "figure_cases": [
+        {
+          "case": "0歳",
+          "reading": "仕様0円、旧0円、新0円。",
+          "conclusion": "一致。"
+        },
+        {
+          "case": "5歳",
+          "reading": "仕様0円、旧0円、新0円。",
+          "conclusion": "一致。"
+        },
+        {
+          "case": "6歳",
+          "reading": "仕様500円、旧500円、新500円。",
+          "conclusion": "一致。"
+        },
+        {
+          "case": "17歳",
+          "reading": "仕様500円、旧500円、新500円。",
+          "conclusion": "一致。"
+        },
+        {
+          "case": "18歳",
+          "reading": "仕様1000円、旧500円、新1000円。",
+          "conclusion": "旧のみ不一致。"
+        },
+        {
+          "case": "64歳",
+          "reading": "仕様1000円、旧1000円、新1000円。",
+          "conclusion": "一致。"
+        },
+        {
+          "case": "65歳",
+          "reading": "仕様700円、旧700円、新700円。",
+          "conclusion": "一致。"
+        },
+        {
+          "case": "120歳",
+          "reading": "仕様700円、旧700円、新700円。",
+          "conclusion": "一致。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c7-7.10.json": "1ae96a384064361c26e8fca959fc6e04d66c92d6",
+        "src/examples/7.10.json": "414ea741300aee3a1f18a5cd4a838e14783a23fe",
+        "src/lessons/7.10.json": "86fd642079f7b711755a8b5774cffc324c6a73a8"
+      }
+    },
+    "8.1": {
+      "comparison": "複数値をまとめる目的と型ごとの違い",
+      "prerequisites": "値、型、参照、要素、順序",
+      "changes": "測定値、座標、価格対応、重複除去から各型を導入",
+      "visual": "readingsからリスト、各位置の参照を読む",
+      "assessment": "本文7コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "コレクション・コンテナは広い概念、シーケンスとマッピングを区別",
+      "links": [
+        "list_type",
+        "collection_element",
+        "tuple",
+        "dict_type",
+        "set_type",
+        "collection_concept",
+        "container_concept",
+        "data_structure",
+        "sequence_concept",
+        "mapping_concept"
+      ],
+      "figure_cases": [
+        {
+          "case": "リストの静的図",
+          "reading": "readings→リスト、0→21、1→23、2→22。",
+          "conclusion": "位置から対象を取得。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/8.1.json": "2ebfaae7a6650c0bd80c42287751f514e26f7a17",
+        "src/lessons/8.1.json": "c61c33138c97829627c73e7c87a28a9a23083596"
+      }
+    },
+    "8.2": {
+      "comparison": "インデックス・スライス・要素の違い",
+      "prerequisites": "リスト、式、参照、順序、範囲",
+      "changes": "個数リスト、複数型、list変換、範囲外",
+      "visual": "位置番号と値を区別。操作欄4選択を確認",
+      "assessment": "本文4コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "スライスは終端を含まず、存在しない位置は例外",
+      "links": [
+        "list_type",
+        "list_display",
+        "collection_element",
+        "index_concept",
+        "slice_concept",
+        "sequence_concept",
+        "index_error"
+      ],
+      "figure_cases": [
+        {
+          "case": "位置の静的図",
+          "reading": "位置1に対応する値は7。",
+          "conclusion": "counts[1]は7。"
+        },
+        {
+          "case": "0",
+          "reading": "先頭の位置0を選ぶ。",
+          "conclusion": "4。"
+        },
+        {
+          "case": "1",
+          "reading": "位置1を選ぶ。",
+          "conclusion": "7。"
+        },
+        {
+          "case": "-1",
+          "reading": "末尾を選ぶ。",
+          "conclusion": "6。"
+        },
+        {
+          "case": "4",
+          "reading": "長さ4のリストに位置4はない。",
+          "conclusion": "IndexError。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c8-8.2.json": "df55850ce6255fec9e4e9954615078de73756a79",
+        "src/examples/8.2.json": "b67ad04d3cbf570350c15962f6d2dff827e22689",
+        "src/lessons/8.2.json": "155b9f03bc506552f08363b600b89f0d4fafed7a"
+      }
+    },
+    "8.3": {
+      "comparison": "要素代入と変更操作の戻り値の混同",
+      "prerequisites": "リスト、参照、可変性、メソッド",
+      "changes": "在庫更新、作業追加と取り出し、removeとpop、appendとextend",
+      "visual": "初期リストと各変更後、戻り値を別表示",
+      "assessment": "本文5コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "文の代入とメソッドの戻り値を区別",
+      "links": [
+        "list_type",
+        "item_assignment",
+        "reference",
+        "mutable",
+        "method_concept",
+        "in_place",
+        "return_value"
+      ],
+      "figure_cases": [
+        {
+          "case": "a.append(30)",
+          "reading": "末尾に30を追加。",
+          "conclusion": "[10,20,10,30]、None。"
+        },
+        {
+          "case": "a.insert(1, 30)",
+          "reading": "位置1に30を挿入。",
+          "conclusion": "[10,30,20,10]、None。"
+        },
+        {
+          "case": "a.remove(10)",
+          "reading": "最初の10を除去。",
+          "conclusion": "[20,10]、None。"
+        },
+        {
+          "case": "a.pop(1)",
+          "reading": "位置1の20を取り出す。",
+          "conclusion": "[10,10]、20。"
+        },
+        {
+          "case": "a[0] = 99",
+          "reading": "位置0の参照を変更。",
+          "conclusion": "[99,20,10]、戻り値なし。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c8-8.3.json": "5574f5a562386b435daf4d0ed3f2cc36f4bed49b",
+        "src/examples/8.3.json": "f595109144a60fc345ee14ce1d4bb082c0c2c905",
+        "src/lessons/8.3.json": "958515f931dc2fef6f4f162d5cf87c1cd69bfb92"
+      }
+    },
+    "8.4": {
+      "comparison": "検索・整列の目的、元のリストと戻り値を区別",
+      "prerequisites": "包含判定、メソッド、None、参照",
+      "changes": "in/count/index、sortedとsort、None代入の誤り、空集計",
+      "visual": "出力順と元のリストを比較。図不要",
+      "assessment": "本文6コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "sortは元を変更しNone、sortedは新しいリスト",
+      "links": [
+        "membership_test",
+        "method_concept",
+        "sorting_concept",
+        "in_place",
+        "return_value",
+        "none"
+      ],
+      "figure_cases": [],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/8.4.json": "b61805ec3f4bcd2049b8341671aa4c313783c6d6",
+        "src/lessons/8.4.json": "200b132583d58ad6392b5df3fe9dc1dac250b2aa"
+      }
+    },
+    "8.5": {
+      "comparison": "外側の複製と内側の共有の混同",
+      "prerequisites": "入れ子、参照、同一性、コピー",
+      "changes": "二段階取得、別名、浅いコピー、内側もコピー、繰り返し共有",
+      "visual": "変更前の共有図と変更後の操作図、枠と矢印を照合",
+      "assessment": "本文8コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "外側だけ別でも内側は同じ、同一性の比較で確認",
+      "links": [
+        "list_type",
+        "nesting",
+        "reference",
+        "aliasing",
+        "identity",
+        "shallow_copy",
+        "deep_copy"
+      ],
+      "figure_cases": [
+        {
+          "case": "二段階取得の静的図",
+          "reading": "外側位置1→二日目リスト、内側位置0→11。",
+          "conclusion": "readings[1][0]は11。"
+        },
+        {
+          "case": "浅いコピーの静的図",
+          "reading": "AとBの外枠は別、内側Cを共有。",
+          "conclusion": "内側の変更は両方に見える。"
+        },
+        {
+          "case": "外側だけコピー",
+          "reading": "A/Bから同じC[9,2]を参照。",
+          "conclusion": "a,bとも[[9,2]]。"
+        },
+        {
+          "case": "内側もコピー",
+          "reading": "A→C[1,2]、B→D[9,2]。",
+          "conclusion": "元の記録が残る。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c8-8.5.json": "5b32db6f2dfe8a2b4e32acf743696e1202bb545b",
+        "src/examples/8.5.json": "34b876cd93c848e913b880232abcf81ff2f646eb",
+        "src/lessons/8.5.json": "2aaa75812196d1cfd4a87738c7d865c074ca96ea"
+      }
+    },
+    "8.6": {
+      "comparison": "不変性と名前への再代入、内側の可変性を区別",
+      "prerequisites": "タプル、参照、アンパック、可変性",
+      "changes": "座標、一要素のカンマ、要素代入例外、内側リストの変更",
+      "visual": "コードの出力を比較。図は不要",
+      "assessment": "本文4コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "タプルの位置は置換不可、参照先リストは変更可能",
+      "links": [
+        "tuple",
+        "sequence_concept",
+        "unpacking",
+        "immutable",
+        "mutable"
+      ],
+      "figure_cases": [],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/8.6.json": "c5edbff04ea806f698739aef79f7705eae447ba4",
+        "src/lessons/8.6.json": "6bbf914ebca2aec8ff8259d97fea965169a907b9"
+      }
+    },
+    "8.7": {
+      "comparison": "キーと位置番号の混同、同一キーの上書き",
+      "prerequisites": "辞書、キー、値、項目、マッピング",
+      "changes": "価格、整数の部屋番号、重複キー、存在しないキー",
+      "visual": "各キーと値の対応、選択時の強調、未登録の表示",
+      "assessment": "本文5コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "整数キーも位置ではなく、lenは項目数",
+      "links": [
+        "dict_type",
+        "dict_key",
+        "dict_value",
+        "dict_item",
+        "collection_concept",
+        "mapping_concept",
+        "key_error"
+      ],
+      "figure_cases": [
+        {
+          "case": "価格対応の静的図",
+          "reading": "A12→120、B05→250、C31→180。",
+          "conclusion": "B05で250取得。"
+        },
+        {
+          "case": "A12",
+          "reading": "対応120を強調。",
+          "conclusion": "120。"
+        },
+        {
+          "case": "B05",
+          "reading": "対応250を強調。",
+          "conclusion": "250。"
+        },
+        {
+          "case": "C31",
+          "reading": "対応180を強調。",
+          "conclusion": "180。"
+        },
+        {
+          "case": "D00",
+          "reading": "対応する項目がない。",
+          "conclusion": "KeyError。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c8-8.7.json": "a5de67865369ab487916acf51bc84d942acf5609",
+        "src/examples/8.7.json": "7247f022f6802a32a61819b8768ca4a12730cc97",
+        "src/lessons/8.7.json": "8d4a6aea86983e03c28660efb0cfbf08d1f6bd57"
+      }
+    },
+    "8.8": {
+      "comparison": "キーの存在と値の真偽、Noneと欠損の混同",
+      "prerequisites": "辞書、包含判定、None、ビュー",
+      "changes": "追加更新、キー存在とget、keys/values/items、ビューとリスト",
+      "visual": "3キーそれぞれin/get/角括弧の結果を照合",
+      "assessment": "本文7コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "キーが存在しても値False/Noneになり得る",
+      "links": [
+        "dict_type",
+        "dict_key",
+        "dict_value",
+        "dict_item",
+        "membership_test",
+        "none",
+        "key_error",
+        "dict_view"
+      ],
+      "figure_cases": [
+        {
+          "case": "101",
+          "reading": "存在True、get False、角括弧False。",
+          "conclusion": "存在と真偽は別。"
+        },
+        {
+          "case": "102",
+          "reading": "存在True、get None、角括弧None。",
+          "conclusion": "Noneでも存在。"
+        },
+        {
+          "case": "205",
+          "reading": "存在False、get None、角括弧は例外。",
+          "conclusion": "KeyError。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c8-8.8.json": "f2b927a1b95f7550b10f3046de28f28b38e10efb",
+        "src/examples/8.8.json": "bcc1075814d9656d98b67430be89dd6a76c2f28b",
+        "src/lessons/8.8.json": "b1573a44d71dce089ffca5c264001e8e177ef774"
+      }
+    },
+    "8.9": {
+      "comparison": "ハッシュ値と検索先、ハッシュ可能性と不変性の混同",
+      "prerequisites": "キー、余り、等価性、タプル",
+      "changes": "社員番号モデル、ハッシュ衝突、キーに使える型、1とTrue",
+      "visual": "余り3分類の図を実装そのものではないと明示",
+      "assessment": "本文7コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "等しい対象のハッシュは等しいが逆は成り立たない",
+      "links": [
+        "dict_key",
+        "hash_value",
+        "hash_concept",
+        "hash_collision",
+        "hashable",
+        "immutable"
+      ],
+      "figure_cases": [
+        {
+          "case": "検索候補の静的図",
+          "reading": "104%3=2、場所2の101/104と比較。",
+          "conclusion": "候補を絞るモデル。Pythonの実装ではない。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/8.9.json": "8309e36eb5e08ea5f5f780fb8722cdb3bc7b8eb7",
+        "src/lessons/8.9.json": "b686e3d33a6e0554c0b2558f956f899bf441583b"
+      }
+    },
+    "8.10": {
+      "comparison": "集合と集合型、重複と順序の情報消失",
+      "prerequisites": "集合型、集合、要素、包含判定、ハッシュ可能",
+      "changes": "登録者、空型、追加除去、重複の消失、位置取得例外",
+      "visual": "出力と件数を比較。図不要",
+      "assessment": "本文5コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "setは位置番号なし、重複と元順序を復元できない",
+      "links": [
+        "set_type",
+        "collection_element",
+        "set",
+        "membership_test",
+        "hashable",
+        "mutable",
+        "frozenset_type"
+      ],
+      "figure_cases": [],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/8.10.json": "f7fd0fbe2bd8ecdbd89eaaceeb565013d1a3b0cd",
+        "src/lessons/8.10.json": "5ad322b7786081fa245de6ad7575ba567f693256"
+      }
+    },
+    "8.11": {
+      "comparison": "和・共通・差・対称差の選択と部分集合",
+      "prerequisites": "集合型、集合、包含",
+      "changes": "二つの集合の演算、方向の違い、必要権限の部分集合",
+      "visual": "各領域の選択とsortedによる出力を照合",
+      "assessment": "本文3コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "差は方向依存、<=は全要素が含まれるか",
+      "links": [
+        "set_type",
+        "set",
+        "union",
+        "intersection",
+        "set_difference",
+        "symmetric_difference",
+        "subset_concept",
+        "membership_test"
+      ],
+      "figure_cases": [
+        {
+          "case": "集合の静的図",
+          "reading": "左のみ1、共通2、右のみ3。",
+          "conclusion": "和集合は全領域。"
+        },
+        {
+          "case": "和集合",
+          "reading": "両集合の全領域。",
+          "conclusion": "[1,2,3]。"
+        },
+        {
+          "case": "共通部分",
+          "reading": "重なりのみ。",
+          "conclusion": "[2]。"
+        },
+        {
+          "case": "差集合",
+          "reading": "左のみ。",
+          "conclusion": "[1]。"
+        },
+        {
+          "case": "対称差",
+          "reading": "左右の非共通領域。",
+          "conclusion": "[1,3]。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c8-8.11.json": "d0f9359e02db36128ece6dc73d489ee3a494465a",
+        "src/examples/8.11.json": "eb756d38f74fb16196e5df5afc79c89a2d8516ee",
+        "src/lessons/8.11.json": "e7ce78675e45d55272d2872bcfed14d472cbf439"
+      }
+    },
+    "8.12": {
+      "comparison": "固定三件の修正例と一般化された仕様の混同",
+      "prerequisites": "リスト、辞書、集合型、期待結果",
+      "changes": "荷物件数、送料、異なる配送先数を区別。未登録料金の仕様を保留",
+      "visual": "操作欄は期待結果の確認であって一般コードの実行ではない",
+      "assessment": "本文3コードの期待出力・例外登録。既存実行例の内容と本文の概念を照合し、理解確認を再読。",
+      "sentences": "重複を消す前に何を保存する必要があるか確認",
+      "links": [
+        "specification",
+        "data_structure",
+        "list_type",
+        "dict_type",
+        "set_type",
+        "expected",
+        "testcase"
+      ],
+      "figure_cases": [
+        {
+          "case": "空リスト",
+          "reading": "件数0、種類0。",
+          "conclusion": "料金0。"
+        },
+        {
+          "case": "A",
+          "reading": "件数1、種類1。",
+          "conclusion": "100円。"
+        },
+        {
+          "case": "A、A",
+          "reading": "件数2、種類1。",
+          "conclusion": "200円。"
+        },
+        {
+          "case": "A、B、A",
+          "reading": "件数3、種類2。",
+          "conclusion": "400円。"
+        },
+        {
+          "case": "C",
+          "reading": "件数1、種類1、料金未登録。",
+          "conclusion": "料金は仕様未決定。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c8-8.12.json": "b259e44e6f06420bd3136f81d172072375acb766",
+        "src/examples/8.12.json": "c0e59e0f9bc2b8190ab3e3292ffe86314a65670c",
+        "src/lessons/8.12.json": "1e25344529e076dec9a63b1ee327e4a0769b0b3a"
+      }
     }
   },
   "currentRound": "learner-reconstruction-v13.5",

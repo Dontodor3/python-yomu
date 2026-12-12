@@ -89,3 +89,6 @@
 
 ## v13.9 公式仕様との照合
 2026-12-13：Python 3.12公式リファレンスの式（https://docs.python.org/3.12/reference/expressions.html）、組み込み関数（https://docs.python.org/3.12/library/functions.html）、組み込み型（https://docs.python.org/3.12/library/stdtypes.html）を参照。優先順位と評価順序、連鎖比較、短絡評価とand/orの値、数値変換・round、文字列の操作を区別。教材の独自図と例は各節の読解目的に合わせて検査する。
+
+## v13.10 仕様照合
+2026-12-13: Python 3.12公式リファレンスの複合文（https://docs.python.org/3.12/reference/compound_stmts.html）、組み込み型（https://docs.python.org/3.12/library/stdtypes.html）、用語集（https://docs.python.org/3.12/glossary.html）を参照。条件付き実行、真偽判定、シーケンス、辞書、集合、ハッシュ可能性の区別を本文に反映。実装を説明する簡略モデルと実装仕様を混同しない。
