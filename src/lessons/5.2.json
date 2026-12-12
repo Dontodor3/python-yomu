@@ -1,0 +1,50 @@
+{
+  "id": "5.2",
+  "title": "算術演算 ― 割り算・余り・累乗",
+  "goal": "算術演算子の意味を理解し、目的に応じて /、//、% を使い分ける。",
+  "body": "<h3>1. Pythonで数を計算する記号</h3><p>算術演算（arithmetic operation）は、足し算や掛け算など数に対する計算です。算術演算を指定する演算子を算術演算子と呼びます。Pythonでは算数の×や÷の代わりに*や/を使います。次の表は整数を使った基本例です。</p><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">演算子</th><th scope=\"col\">式</th><th scope=\"col\">評価結果</th></tr></thead><tbody><tr><td>加算 +</td><td><code>8 + 3</code></td><td>11</td></tr><tr><td>減算 -</td><td><code>8 - 3</code></td><td>5</td></tr><tr><td>乗算 *</td><td><code>8 * 3</code></td><td>24</td></tr><tr><td>除算 /</td><td><code>8 / 3</code></td><td>2.6666666666666665</td></tr><tr><td>床除算 //</td><td><code>8 // 3</code></td><td>2</td></tr><tr><td>剰余 %</td><td><code>8 % 3</code></td><td>2</td></tr><tr><td>累乗 **</td><td><code>8 ** 3</code></td><td>512</td></tr></tbody></table></div><p>累乗（exponentiation）は、例えば8の3乗なら8を3個掛け合わせる計算です。Pythonでは**と書き、^を使いません。^はビット演算の記号であり、詳しくは情報数学の論理演算を学んだ後に参照できます。</p><h3>2. 箱詰めの作業で三種類の割り算を使い分ける</h3><section class=\"standalone-example\" data-example-id=\"5.2-packing\"><p>例えば、倉庫に商品が17個あり、1箱に5個ずつ詰めて発送することにします。5個入った箱を何箱作れるかと、箱に入り切らなかった商品が何個あるかを知りたいとします。単純に17÷5を計算すると3.4ですが、3.4箱の完成した箱があるわけではありません。</p><p>下の絵では商品の一つ一つを丸で表しています。青い長方形は5個入った箱です。青い箱が3つあり、その下には箱に入らなかった茶色の丸が2つあります。欲しいのはこの3と2です。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 350 146\" width=\"350\" height=\"146\" role=\"img\" aria-label=\"5個入りの箱が3つ、残りの商品が2個\"><rect class=\"edu-accent\" x=\"12\" y=\"7\" width=\"226\" height=\"31\" rx=\"4\"/><circle cx=\"32\" cy=\"22\" r=\"8\" fill=\"#355a70\"/><circle cx=\"75\" cy=\"22\" r=\"8\" fill=\"#355a70\"/><circle cx=\"118\" cy=\"22\" r=\"8\" fill=\"#355a70\"/><circle cx=\"161\" cy=\"22\" r=\"8\" fill=\"#355a70\"/><circle cx=\"204\" cy=\"22\" r=\"8\" fill=\"#355a70\"/><text x=\"255\" y=\"27\" font-size=\"13\">箱1</text><rect class=\"edu-accent\" x=\"12\" y=\"42\" width=\"226\" height=\"31\" rx=\"4\"/><circle cx=\"32\" cy=\"57\" r=\"8\" fill=\"#355a70\"/><circle cx=\"75\" cy=\"57\" r=\"8\" fill=\"#355a70\"/><circle cx=\"118\" cy=\"57\" r=\"8\" fill=\"#355a70\"/><circle cx=\"161\" cy=\"57\" r=\"8\" fill=\"#355a70\"/><circle cx=\"204\" cy=\"57\" r=\"8\" fill=\"#355a70\"/><text x=\"255\" y=\"62\" font-size=\"13\">箱2</text><rect class=\"edu-accent\" x=\"12\" y=\"77\" width=\"226\" height=\"31\" rx=\"4\"/><circle cx=\"32\" cy=\"92\" r=\"8\" fill=\"#355a70\"/><circle cx=\"75\" cy=\"92\" r=\"8\" fill=\"#355a70\"/><circle cx=\"118\" cy=\"92\" r=\"8\" fill=\"#355a70\"/><circle cx=\"161\" cy=\"92\" r=\"8\" fill=\"#355a70\"/><circle cx=\"204\" cy=\"92\" r=\"8\" fill=\"#355a70\"/><text x=\"255\" y=\"97\" font-size=\"13\">箱3</text><circle cx=\"32\" cy=\"128\" r=\"8\" fill=\"#8b5d25\"/><circle cx=\"75\" cy=\"128\" r=\"8\" fill=\"#8b5d25\"/><text x=\"108\" y=\"133\" font-size=\"14\">箱に入らない2個</text></svg></div><figcaption>17個を5個ずつ分けると、満杯の箱3個と余り2個になる</figcaption></figure><pre><code>count = 17\ncapacity = 5\nprint(count / capacity)\nprint(count // capacity)\nprint(count % capacity)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3.4\n3\n2</pre></div><p>通常の除算/は割った結果を浮動小数点数（float）として得ます。床除算（floor division）//は、数学的に割った結果以下の最大の整数に相当する値を得ます。整数同士なら結果も整数です。剰余（remainder）%は、この商を使って残る数を得ます。17 = 3 × 5 + 2の関係があります。割る数が正の整数で、割られる数も0以上なら、この例と同じように完成した組の数と残りの個数として理解できます。</p></section><h3>3. 負の数の場合は小数部分を消すだけではない</h3><p>例えば-7÷2は-3.5です。数直線上では-4、-3.5、-3の順に並びます。-3.5以下で最も大きい整数は-4なので、-7 // 2は-4です。残りは-7 - (-4 × 2) = 1になります。小数部分を取り除いて-3にするint(-3.5)とは異なる操作です。</p><pre><code>print(-7 // 2)\nprint(-7 % 2)\nprint(int(-3.5))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>-4\n1\n-3</pre></div><p>割る数が負の場合も、剰余は0でなければ割る数と同じ符号になります。整数a、0でない整数bについて、a == (a // b) * b + a % b が成立します。0で割ると/、//、%のいずれもZeroDivisionErrorになります。</p><p>下の操作欄では商品数を0、12、17、23個に変更し、5個入りの箱と余りの数がどう変わるかを確認できます。商品の丸と計算結果を照らし合わせてください。</p><details class=\"chapter3-layer\"><summary>詳細 ― 数値型と丸め</summary><p>整数同士の/でもfloatになります。//の被演算子にfloatが含まれる場合、結果もfloatになります。例えば7.0 // 2の結果は3.0です。浮動小数点数では数の表現に丸めが生じるので、整数で説明した等式をあらゆるfloatの計算で厳密な等式とみなすことはできません。第6章で詳しく扱います。</p></details><details class=\"chapter3-layer\"><summary>リファレンス ― 数量計算</summary><p>個数nを容量cの箱に全部詰める必要がある場合、nが0以上の整数、cが正の整数なら、必要な箱数は(n + c - 1) // cです。余りがあれば最後の箱を一つ追加する計算です。章末で検証します。</p></details>",
+  "detail": "",
+  "example": "17 // 5は満杯の箱数3、17 % 5は余った2。全部の箱数は余りも入れる必要があれば4。",
+  "question": "23個の商品を1箱6個ずつ詰めます。6個入りの箱を何箱作れるかを求める式はどれですか？",
+  "options": [
+    "23 / 6",
+    "23 // 6",
+    "23 % 6"
+  ],
+  "correct": 1,
+  "feedback": [
+    "通常の割り算なので小数部分が残ります。",
+    "正解です。満杯の箱は3箱です。",
+    "これは余った5個を求める式です。"
+  ],
+  "extra_questions": [
+    {
+      "question": "-7 // 2 の値は何ですか？",
+      "options": [
+        "-3",
+        "-4",
+        "-3.5"
+      ],
+      "correct": 1,
+      "feedback": [
+        "これは小数部分を取り除いた場合です。",
+        "正解です。-3.5以下の最大の整数は-4です。",
+        "これは通常の除算の結果です。"
+      ]
+    }
+  ],
+  "demo": "c5-5.2",
+  "source": "https://docs.python.org/3.12/reference/expressions.html#binary-arithmetic-operations 。本文・例題・図は独自作成。",
+  "terms": [
+    "arithmetic_operator",
+    "operator",
+    "floor_division",
+    "remainder",
+    "exponentiation",
+    "int_type",
+    "float_type",
+    "rounding",
+    "exception"
+  ],
+  "track": "python"
+}

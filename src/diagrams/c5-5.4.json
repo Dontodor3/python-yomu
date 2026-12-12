@@ -1,0 +1,14 @@
+[
+  {
+    "label": "int(\"bad\") + 1 / 0",
+    "guide": "左の被演算子が先に評価されます。最初の例外で右側には進みません。",
+    "visual": "<pre><code>print(int(\"bad\") + 1 / 0)</code></pre><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">評価する式</th><th scope=\"col\">結果</th></tr></thead><tbody><tr><td><code>int(\"bad\")</code></td><td>ValueError</td></tr><tr><td><code>1 / 0</code></td><td>未評価</td></tr><tr><td>外側のprint</td><td>未実行</td></tr></tbody></table></div>",
+    "explanation": "実行欄で例外名を確かめられます。"
+  },
+  {
+    "label": "1 / 0 + int(\"bad\")",
+    "guide": "左の被演算子が先に評価されます。最初の例外で右側には進みません。",
+    "visual": "<pre><code>print(1 / 0 + int(\"bad\"))</code></pre><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">評価する式</th><th scope=\"col\">結果</th></tr></thead><tbody><tr><td><code>1 / 0</code></td><td>ZeroDivisionError</td></tr><tr><td><code>int(\"bad\")</code></td><td>未評価</td></tr><tr><td>外側のprint</td><td>未実行</td></tr></tbody></table></div>",
+    "explanation": "実行欄で例外名を確かめられます。"
+  }
+]

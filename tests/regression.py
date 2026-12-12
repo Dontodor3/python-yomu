@@ -41,10 +41,11 @@ try:
         assert [l['id'] for l in lessons] == catalog['lessons']
         assert [l['id'] for l in lessons if l['id'] in baseline['lesson_ids']] == baseline['lesson_ids']
         assert len([l for l in lessons if l['id'].startswith('4.')])==10
-        assert len(lessons) == 71 and sum(l['track']=='python' for l in lessons)==54
+        assert len(lessons) == 80 and sum(l['track']=='python' for l in lessons)==63
+        assert len([l for l in lessons if l['id'].startswith('5.')])==9
         assert sum(l['track']=='math' for l in lessons)==17
-        assert set(terms) >= set(baseline['term_ids']) and len(terms)==181 and set(terms)==set(catalog['terms'])
-        assert sum(map(len,examples.values()))==141
+        assert set(terms) >= set(baseline['term_ids']) and len(terms)==199 and set(terms)==set(catalog['terms'])
+        assert sum(map(len,examples.values()))==173
         assert set(expected_examples)==set(examples)
         assert all(len(expected_examples[k])==len(v) for k,v in examples.items())
         # Guard the specific regression in the explanation of input and output.
@@ -61,7 +62,7 @@ try:
         assert version_response.ok
         assert version_response.json() == json.loads((ROOT/'site/version.json').read_text(encoding='utf-8'))
         results['published_version'] = version_response.json()
-        results['counts'] = {'lessons':71,'python':54,'math':17,'terms':181,'examples':141}
+        results['counts'] = {'lessons':80,'python':63,'math':17,'terms':199,'examples':173}
         # Repeated terms, longest match, protection of source and answer state.
         page.evaluate("go(1)")
         page.evaluate('''() => {
@@ -93,7 +94,12 @@ try:
         expect(page.locator('#feedback')).not_to_be_empty()
         # A summary's dictionary links and its disclosure affordance must work independently.
         page.evaluate("(i)=>go(i)", next(i for i,l in enumerate(lessons) if l['id']=='3.2.1'))
-        detail=page.locator('#lesson details.chapter3-layer').filter(has=page.locator('summary button[data-term]')).first
+        page.evaluate("""() => {
+            const d=document.createElement('details');d.id='summary-fixture';
+            d.innerHTML='<summary>入力と出力</summary><p>開閉確認</p>';
+            document.querySelector('#lesson').append(d);
+        }""")
+        detail=page.locator('#summary-fixture')
         expect(detail.locator('summary > .detail-toggle')).to_be_visible()
         detail.locator('summary button[data-term]').first.click()
         expect(page.locator('#dictionary')).to_be_visible()
@@ -128,7 +134,7 @@ try:
                     assert page.locator('#lesson figure.edu-visual:not(:has(figcaption))').count() == 0
                     custom = page.locator('#lesson .edu-code-group code, #lesson .edu-logical-lines code, #lesson .edu-indent-demo code').evaluate_all('''els => els.map(el=>({white:getComputedStyle(el).whiteSpace,wrap:getComputedStyle(el).overflowWrap}))''')
                     assert all(x['white'] in ['pre','pre nowrap'] and x['wrap']=='normal' for x in custom), (width,l['id'],custom)
-                if l['id'].startswith(('3.','4.')):
+                if l['id'].startswith(('3.','4.','5.')):
                     for detail in page.locator('#lesson details.chapter3-layer').all():
                         detail.locator('summary > .detail-toggle').click()
                         assert detail.get_attribute('open') is not None
@@ -138,7 +144,9 @@ try:
                         for case_index in range(page.locator('#demo select option').count()):
                             page.locator('#demo select').select_option(index=case_index)
                             expect(page.locator('#c3-visual')).not_to_be_empty()
-                            assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
+                            assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'), ('demo overflow',width,l['id'],case_index)
+                            clipped_case=page.locator('#demo .edu-canvas svg').evaluate_all('''svgs => svgs.flatMap(svg=>{const v=svg.viewBox.baseVal;return [...svg.querySelectorAll('text')].filter(t=>{const b=t.getBBox();return b.x < v.x-2 || b.y < v.y-2 || b.x+b.width>v.x+v.width+2 || b.y+b.height>v.y+v.height+2}).map(t=>t.textContent)})''')
+                            assert not clipped_case, ('demo SVG text clipped',width,l['id'],case_index,clipped_case)
                 if l['id']=='2.5.1':
                     row = page.locator('#lesson figure.edu-visual svg').first
                     tokens = row.locator('text.edu-mono').all_text_contents()
@@ -148,7 +156,7 @@ try:
                 if l['track']=='python':
                     clipped = page.locator('#lesson .edu-canvas svg').evaluate_all('''svgs => svgs.flatMap(svg=>{const v=svg.viewBox.baseVal;return [...svg.querySelectorAll('text')].filter(t=>{const b=t.getBBox();return b.x < v.x-2 || b.y < v.y-2 || b.x+b.width>v.x+v.width+2 || b.y+b.height>v.y+v.height+2}).map(t=>t.textContent)})''')
                     assert not clipped, ('SVG text clipped',width,l['id'],clipped)
-                if width in (393,1280) and l['id'] in ('1.2','1.7','2.2.1','2.3.3','2.4.4','2.5.1','2.5.2','3.2.1','3.3.1','3.5.1','4.3.2'):
+                if width in (393,1280) and l['id'] in ('1.2','1.7','2.2.1','2.3.3','2.4.4','2.5.1','2.5.2','3.2.1','3.3.1','3.5.1','4.3.2','5.2','5.5','5.6'):
                     target=page.locator('#lesson figure.edu-visual, #demo').first
                     if target.count():
                         target.screenshot(path=str(out/f'illustration-{l["id"]}-{width}.png'))
@@ -156,9 +164,9 @@ try:
                 assert not overflow, ('page overflow',width,l['id'])
                 page.locator('#reveal').click()
                 expect(page.locator('#feedback')).not_to_be_empty()
-            results['widths'][str(width)] = {'viewed':71,'exercise_explanations':71,'code_whitespace':'preserved','page_overflow':False}
+            results['widths'][str(width)] = {'viewed':80,'exercise_explanations':80,'code_whitespace':'preserved','page_overflow':False}
             page.screenshot(path=str(out/f'width-{width}.png'))
-            print(f'width {width}: 71 lessons OK',flush=True)
+            print(f'width {width}: 80 lessons OK',flush=True)
         # All glossary entries render, including references.
         for key in terms:
             page.evaluate('(key)=>openDict(key)',key)
@@ -241,7 +249,7 @@ try:
         page.locator('#live-run').click()
         expect(page.locator('#live-output')).to_have_text('reset OK\n',timeout=100000)
         assert not results['errors'],results['errors']
-        results['runtime']='real Pyodide 0.27.7: 141 examples with exact stdout and exception type + output/error/stop/reset passed'
+        results['runtime']='real Pyodide 0.27.7: 173 examples with exact stdout and exception type + output/error/stop/reset passed'
         browser.close()
     results['passed']=True
 finally:

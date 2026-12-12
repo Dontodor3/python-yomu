@@ -1,7 +1,7 @@
 // Dictionary links are generated from the authoritative glossary on every render.
 // Preserve explicit author links, code, output, controls and the original text.
 let termLexicons = new Map();
-const termSkip = '[data-no-term],button,a,[data-term],pre,textarea,input,select,option,svg,script,style,footer,[contenteditable],.eyebrow,.term-note,.terms-list,.related,#dict-list,#live-status,.edu-terminal,.mock-screen,.concept-screen';
+const termSkip = '[data-no-term],button,a,[data-term],pre,.edu-code-group,.edu-logical-lines,.edu-indent-demo,.concept-tokens,.token-cards,.indent-code,.concept-lined,textarea,input,select,option,svg,script,style,footer,[contenteditable],.eyebrow,.term-note,.terms-list,.related,#dict-list,#live-status,.edu-terminal,.mock-screen,.concept-screen';
 const termAliases = {
   source:['コード','ソースコード'], implementation:['言語処理系','Python処理系'],
   binding:['名前束縛'], rebinding:['再代入','再束縛'],
@@ -64,6 +64,8 @@ function termLexicon(track) {
   }
   for(const [id,aliases] of Object.entries(termAliases)) for(const a of aliases) put(a,id,30);
   put('関数',track==='math'?'mathfunc':'function',100);
+  for(const op of ['and','or','not']) put(op,track==='math'?op:'boolean_operator',100);
+  put('短絡', 'short_circuit', 30);
   put('type','type',100);
   put('type()','type_builtin',100);
   put('文字列','string',100);
