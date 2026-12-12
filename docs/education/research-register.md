@@ -86,3 +86,6 @@
 
 ## v13.3 適用記録
 既存R01、R02、R03、R05、R07の考え方を節別の比較読解に反映。6.1は表記・値・型、6.3は規則と目的、6.4はコードの文字・得られた文字列・出力の混同を対象とする。Python 3.12の組み込み関数・字句解析を参照した。教育研究の新規の全文精読や独立した理解度評価を行ったという意味ではない。
+
+## v13.9 公式仕様との照合
+2026-12-13：Python 3.12公式リファレンスの式（https://docs.python.org/3.12/reference/expressions.html）、組み込み関数（https://docs.python.org/3.12/library/functions.html）、組み込み型（https://docs.python.org/3.12/library/stdtypes.html）を参照。優先順位と評価順序、連鎖比較、短絡評価とand/orの値、数値変換・round、文字列の操作を区別。教材の独自図と例は各節の読解目的に合わせて検査する。

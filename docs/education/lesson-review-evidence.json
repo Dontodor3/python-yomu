@@ -578,203 +578,306 @@
       }
     },
     "6.1": {
-      "references": [
-        "1.2",
-        "1.5",
-        "3.2.1",
-        "3.3.1"
+      "comparison": "旧本文の整数・進数表記を全体再読し、同じ数を表す記法の比較を追加。",
+      "prerequisites": "整数、位取り、二進法、十六進法、文字列。",
+      "changes": "十進・二進・十六進・八進の13を同時に表示する例と表記対値の説明を追加。",
+      "visual": "進数表記の比較は表とコードで十分なため図を追加しない。",
+      "assessment": "本文6コード、進法が異なっても値と型が同じことを確認。",
+      "sentences": "数の表現と値、先頭の0を含む文字列、整数の大きさと表示を区別。",
+      "links": [
+        "int_type",
+        "binary",
+        "representation",
+        "hex",
+        "literal",
+        "overflow"
       ],
-      "comparison": "1.2の具体的な用途、1.5の表記と意味、3.2.1の値・型・表示の区別を参照。旧本文は進法、文字列、整数の比較を短い表や抽象語に圧縮していた。",
-      "prerequisites": "整数型、文字列、==、type、呼び出し、代入を既習とし、二進法の位取りと0b等の記号を本文で説明する。",
-      "changes": "在庫更新を一行ずつ追跡。位取りを8+4+1から導き、管理番号007の情報損失、機器設定値、表示文字列の違いを独立例で説明。",
-      "visual": "位取りを桁と大きさの表で対応。静的図は不要と判断。",
-      "assessment": "完全な本文コード5件に期待出力を定義。管理番号の保存形式を問う問題を追加。既存3実行例を維持。",
+      "figure_cases": [],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
         "src/examples/6.1.json": "ca0ee1d040107caf7625d397492decc4b7fa7c48",
-        "src/lessons/6.1.json": "f516562fb62468be33f1bbd41a90f080e94b60a5"
+        "src/lessons/6.1.json": "ebdf1657ab55defec5acc469cb8d62759dd9ee4a"
       }
     },
     "6.3": {
-      "references": [
-        "1.2",
-        "2.5.2",
-        "3.3.1",
-        "3.2.1"
+      "comparison": "旧丸め説明を全体再読し、丸める数と表示専用の文字列の対照を実行で補強。",
+      "prerequisites": "int、float、負数、数直線、近い整数、format、str。",
+      "changes": "intとround、負数、偶数丸め、桁数指定、別名に丸めた値を保存して2倍、表示文字列。",
+      "visual": "3.8の青点、3・4の目盛り、距離0.8と0.2を照合。",
+      "assessment": "本文7コード、丸め結果の型、元値の保持、表示と計算の違い。",
+      "sentences": "丸めの目的と型変換の目的を分け、負数で0方向と小さい方向が異なると説明。",
+      "links": [
+        "conversion",
+        "rounding",
+        "round_half_even",
+        "int_type",
+        "format_builtin",
+        "float_type"
       ],
-      "comparison": "1.2の用途別の説明、2.5.2の図の具体的な位置、3.3.1の数値型の区別を参照。旧本文は規則比較表を先行させ、同じ説明を反復していた。",
-      "prerequisites": "int、float、床除算、戻り値、文字列を既習として、round、formatの使い方をその場で導入。",
-      "changes": "長さの近似と切り出す本数という異なる目的から始め、負数、同距離の規則、桁数、表示文字列へ展開。境界の詳細を分離。",
-      "visual": "数直線上の3、3.8、4と距離0.8・0.2を図示し、図の意味を先に説明。負数は数の順序を表で比較。新規図のブラウザ・実機検査は未完了。",
-      "assessment": "完全な本文コード6件の期待出力を定義。表示文字列と数値を区別する問題を追加。既存3実行例を維持。",
+      "figure_cases": [
+        {
+          "case": "3.8の数直線",
+          "reading": "左の3まで0.8、右の4まで0.2。",
+          "conclusion": "roundは4、intは3。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
         "src/examples/6.3.json": "44758444c5a578a04486bee38f8dc0d7c1bd1fdf",
-        "src/lessons/6.3.json": "2e0b63c8a728a804be373c1abdeacaaf35718b0a"
+        "src/lessons/6.3.json": "8d010e8a69a24032ba91887b50e835211c25fc79"
       }
     },
     "6.4": {
-      "references": [
-        "1.5",
-        "2.5.2",
-        "3.2.1"
+      "comparison": "旧文字列リテラルの説明を全体再読し、通常のエスケープとraw文字列の比較を実行可能にした。",
+      "prerequisites": "文字列、引用符、改行、バックスラッシュ、len、repr。",
+      "changes": "引用符と内容、改行一要素、raw文字列のバックスラッシュ、両者の長さと等値比較。",
+      "visual": "上段引用符付きりんご、下段の三文字、点線と数えるための番号を照合。",
+      "assessment": "本文6コード、引用符を含める方法、改行と二文字の違いを確認。",
+      "sentences": "コード上の表記と評価後の要素を区別。図の1〜3はインデックスでなく数えるための目印。",
+      "links": [
+        "string",
+        "string_literal",
+        "newline",
+        "escape_sequence",
+        "raw_string",
+        "repr_builtin"
       ],
-      "comparison": "1.5の記述と意味、2.5.2の物理行と表示の区別、3.2.1の表記・値・出力の区別を参照。旧本文では引用符とエスケープの定義が先行し、文字の対応が十分示されていなかった。",
-      "prerequisites": "文字列、len、代入、printを既習として再確認。バックスラッシュとrを使用時に説明。",
-      "changes": "三文字の商品の表示、引用符を含む五文字、改行を含む七文字、記号をそのまま表示する文書の独立例を展開。",
-      "visual": "引用符と内容の対応を図示。三本の点線は内容への対応、番号は説明用の目印。rawの違いは要素を表で比較。新規図のブラウザ・実機検査は未完了。",
-      "assessment": "完全な本文コード5件に期待出力を定義。引用符を値に含める場合の問題を追加。既存4実行例を維持。",
+      "figure_cases": [
+        {
+          "case": "引用符と内容の静的図",
+          "reading": "上の引用符は範囲、り・ん・ごのみ点線で下の内容に対応。",
+          "conclusion": "文字列の長さ3。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
         "src/examples/6.4.json": "98128d44c8a92428d80778049854a6417ba76205",
-        "src/lessons/6.4.json": "e9298844bfb0856e77fbe782f7fd239cbe2b0657"
+        "src/lessons/6.4.json": "eb196b416b572df1ce9b7d1dc307a9df51ab7a43"
       }
     },
     "6.7": {
-      "references": [
-        "1.5",
-        "3.2.1",
-        "3.5.2"
+      "comparison": "旧メソッドの本文を全体再読し、属性取得と呼び出し、戻り値を捨てた場合を分けて説明。",
+      "prerequisites": "文字列、名前、メソッド、戻り値、不変性、部分文字列、リスト。",
+      "changes": "strip、メソッド取得、戻り値を使わない場合と再束縛、findの-1、splitとjoin。",
+      "visual": "操作の差はコードと出力で直接比較できるため図を追加しない。",
+      "assessment": "本文6コード、文字列を変更しないメソッド、find失敗、連結と分割。",
+      "sentences": "メソッドの取得だけでは呼び出していないこと、-1を位置としてそのまま使う危険を説明。",
+      "links": [
+        "string",
+        "return_value",
+        "method_concept",
+        "attribute_concept",
+        "immutable",
+        "substring_concept",
+        "list_type"
       ],
-      "comparison": "以前はstripの例の直後に属性・メソッドの抽象定義が続き、記法・戻り値・元の文字列が不変な理由が不足。",
-      "prerequisites": "名前と値、関数の丸括弧、文字列、位置0からの数え方、リストの最小限の読み方を必要時に説明。",
-      "changes": "会員番号の空白を一文字ずつ確認。raw.stripの記法、取得と実行、findの-1と末尾指定、splitとjoinの対象と結果を独立例で区別。",
-      "visual": "文字列操作の各段階をコードと結果で説明。静的図・操作図は不要と判断し追加しない。",
-      "assessment": "5コードの期待出力を追加、既存の実行例と演習を維持。",
-      "sentences": "ドットの左右と丸括弧の意味、reprの用途、joinでドットの左に区切り文字を書く理由を説明。",
       "figure_cases": [],
-      "review_round": "primary-school-reader-v13.4",
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
         "src/examples/6.7.json": "eb2774df21ce99ca4b3fd5da114521d66f50f722",
-        "src/lessons/6.7.json": "f0f2caeb5729a6eabb884c8ec7930a4a7cd18d6e"
+        "src/lessons/6.7.json": "dfc2f8dcd2a235a6d1a1f7a4289bdcf5be2abcf6"
       }
     },
     "6.8": {
-      "references": [
-        "1.5",
-        "2.5.2",
-        "3.2.1"
+      "comparison": "旧f文字列の本文を全体再読し、連結とf文字列、fありとなしを比較。",
+      "prerequisites": "文字列、型変換、式、f文字列、format、書式。",
+      "changes": "文字列連結、式の評価、fを付けない場合、書式指定、小数桁と型、合計表示、書式一覧。",
+      "visual": "比較するコードと出力の文字を直接示すため図は増やさない。",
+      "assessment": "本文7コード、fの有無、型、式、formatと表示書式を確認。",
+      "sentences": "式の値を文字列に組み込む処理であり、数値の型や値そのものを変える操作ではない。",
+      "links": [
+        "string",
+        "conversion",
+        "expression",
+        "f_string",
+        "format_spec",
+        "format_builtin"
       ],
-      "comparison": "旧本文がf文字列と書式指定を同時に導入し、数を文章に埋める基本と書式の目的を分けていなかった。",
-      "prerequisites": "数値・文字列・名前・加算を区別し、f、波括弧、コロンを一段ずつ導入。",
-      "changes": "重さを文章に埋め込む基本から二桁表示、式の評価、途中の名前への代入へ進める。書式一覧は詳細に分離。",
-      "visual": "コードと表示結果を直接比較することで十分。無関係な図は追加しない。",
-      "assessment": "5コードの期待出力を追加、既存例と演習維持。",
-      "sentences": "波括弧が表示されない理由、コロンの左右、typeの結果、計算と文章の作成を説明。",
       "figure_cases": [],
-      "review_round": "primary-school-reader-v13.4",
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
         "src/examples/6.8.json": "c4510ca804fb20d712906ad2ec72e66bec5b7f35",
-        "src/lessons/6.8.json": "1618092447cb00e22288446fbbafd9e4ab4e8d02"
+        "src/lessons/6.8.json": "0544b380e7b9ca9dc0b4e31f72cc3db606515716"
       }
     },
     "6.9": {
-      "references": [
-        "1.5",
-        "2.5.2",
-        "3.2.1",
-        "3.3.1"
+      "comparison": "旧Unicodeの本文を全体再読し、文字番号とUTF-8符号化規則を明示的に分離、複数文字と失敗例を追加。",
+      "prerequisites": "文字列、ビット、バイト、十六進法、符号位置、bytes、encode/decode。",
+      "changes": "ord/chr、UnicodeとUTF-8、Aあ😀の8バイト、見た目と符号位置、異なる符号化方式で読み取る失敗。",
+      "visual": "Aの1区画、あの3区画、絵文字の4区画、各バイトの十六進表示とstr/bytesの長さ。",
+      "assessment": "本文5コード、文字の長さとバイト数、デコード、UnicodeDecodeError。",
+      "sentences": "符号位置は番号、UTF-8はバイト列への規則、lenは要素の数。",
+      "links": [
+        "charcode",
+        "unicode_concept",
+        "code_point",
+        "byte",
+        "encoding",
+        "encode_concept",
+        "decode_concept",
+        "bytes_type",
+        "normalization_concept"
       ],
-      "comparison": "旧本文の符号位置、UTF-8、bytesの定義が先行し、なぜ共通番号とバイト列の規則を別に設けるかの理由が不十分。",
-      "prerequisites": "1ビットと8ビット1バイト、0〜255、十六進法の番号表記、メソッド、lenを説明。",
-      "changes": "別のパソコンで同じ文字を読めるという目的から番号の共有と保存の規則を分離。ord/chr、encode/decodeの実行結果、見た目と要素数を説明。",
-      "visual": "操作前に読む順番、区画、数、表の両列を説明し、A・あ・絵文字の全3ケースの案内と結果を個別に改訂。",
-      "assessment": "3コードの期待出力を追加、既存例と演習維持。",
-      "sentences": "Unicode番号はバイト列そのものではないこと、1文字が3文字に分かれる意味ではないことを明記。",
       "figure_cases": [
         {
           "case": "A",
-          "reading": "文字とU+0041の下の41は1バイト。表は符号位置1・バイト1。",
-          "conclusion": "両者が同じ数になる例。"
+          "reading": "41の1区画、str長1、bytes長1。",
+          "conclusion": "1符号位置1バイト。"
         },
         {
           "case": "あ",
-          "reading": "E3、81、82は別々の1バイトで、表の1と3に対応。",
-          "conclusion": "1文字でも3バイトになる。"
+          "reading": "E3,81,82の3区画、str長1、bytes長3。",
+          "conclusion": "1符号位置3バイト。"
         },
         {
           "case": "😀",
-          "reading": "F0、9F、98、80の四区画と表の1・4を照合。",
-          "conclusion": "文字列とバイト列ではlenの意味が異なる。"
+          "reading": "F0,9F,98,80の4区画、str長1、bytes長4。",
+          "conclusion": "1符号位置4バイト。"
         }
       ],
-      "review_round": "primary-school-reader-v13.4",
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
         "src/diagrams/c6-6.9.json": "467aa42d35edb785ed2f121952480e1ed1a87191",
         "src/examples/6.9.json": "fb2ba275e6024e5e97912e3cbecbd5a4deb6f32f",
-        "src/lessons/6.9.json": "e873c5d652f5d5a2a30403f80f5df545182ceef5"
+        "src/lessons/6.9.json": "3b37abfec8ed8ae57c128374c82d3f47b689bb24"
       }
     },
     "6.10": {
-      "references": [
-        "1.2",
-        "1.5",
-        "3.2.1",
-        "3.3.1"
+      "comparison": "旧入力変換の本文を全体再読し、文字列の反復と整数の乗算、変換できても不適切な処理を実行で追加。",
+      "prerequisites": "入力、input、文字列、整数、浮動小数点数、型変換、例外、入力検証。",
+      "changes": "通常のinputと教材の入力制約、掛け算・足し算の型の違い、3.5をint(float(...))で3にする危険、値の範囲。",
+      "visual": "操作5条件の左欄は変換結果、右欄は金額計算。変換と仕様を個別に照合。",
+      "assessment": "本文7コード、inputの標準入力つき検査、変換できるか、購入枚数の規則に適合するか。",
+      "sentences": "入力された文字列を型変換することと、元のデータの型が変わることを分ける。",
+      "links": [
+        "string",
+        "input",
+        "input_builtin",
+        "int_type",
+        "conversion",
+        "value_error",
+        "float_type",
+        "input_validation"
       ],
-      "comparison": "旧本文でinputの待機と返す文字列、変換と購入の条件の違いが短い説明に圧縮されていた。",
-      "prerequisites": "文字列、int、float、+、*、比較、例外を例ごとに説明。",
-      "changes": "inputが文字を返す実行と教材の代替コードを分ける。連結と加算、変換エラー、入力範囲の検査を個別に説明。",
-      "visual": "操作欄の1行目と表の二列、変換失敗で計算へ進まない意味を説明し全5ケースのガイドを個別改訂。",
-      "assessment": "5コードの期待出力（対話入力の標準入力を含む）を追加。既存例・演習を維持。",
-      "sentences": "3という数字の入力が整数3ではないこと、-2を変換できても購入不可である理由を説明。",
       "figure_cases": [
         {
           "case": "3",
-          "reading": "int→3、金額2400",
-          "conclusion": "規則にも適合"
+          "reading": "左欄整数3、右欄2400。",
+          "conclusion": "購入枚数にも適合。"
         },
         {
           "case": "0",
-          "reading": "int→0、金額0",
-          "conclusion": "1枚以上の条件には不適合"
+          "reading": "左欄整数0、右欄0。",
+          "conclusion": "変換成功、購入規則に違反。"
         },
         {
           "case": "-2",
-          "reading": "int→-2、金額-1600",
-          "conclusion": "計算可能でも購入不可"
+          "reading": "左欄整数-2、右欄-1600。",
+          "conclusion": "変換成功、購入規則に違反。"
         },
         {
           "case": "3.5",
-          "reading": "int→ValueError、金額計算なし",
-          "conclusion": "整数の表記でない"
+          "reading": "左欄ValueError、右欄計算なし。",
+          "conclusion": "整数表記ではない。"
         },
         {
           "case": "abc",
-          "reading": "int→ValueError、金額計算なし",
-          "conclusion": "整数の表記でない"
+          "reading": "左欄ValueError、右欄計算なし。",
+          "conclusion": "数の表記ではない。"
         }
       ],
-      "review_round": "primary-school-reader-v13.4",
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
         "src/diagrams/c6-6.10.json": "77966d5407bcf3e1a10c62cbdb75c5602e4fa145",
         "src/examples/6.10.json": "da48242dcedd7f34c021e196dfbe0268b58983c9",
-        "src/lessons/6.10.json": "06b30af7333a0096a788409051db60c42440af79"
+        "src/lessons/6.10.json": "bab01b3599ee1e357996c249c64afced8b52b30a"
       }
     },
     "6.11": {
-      "references": [
-        "1.2",
-        "1.9",
-        "3.2.1",
-        "3.3.1"
+      "comparison": "旧別データ検証では処理まで変更していたため、同じ修正版の入力だけを変更する検証へ改訂。",
+      "prerequisites": "仕様、文字列、整数、型変換、f文字列、期待結果、テストケース。",
+      "changes": "誤った注文番号と料金連結、修正版、英字の番号、全て0の番号、料金不明によるValueErrorを同じプログラムで確認。",
+      "visual": "入力・必要な処理・期待結果の表と実行出力を比較する。図は不要。",
+      "assessment": "本文5コード、既存実行例4件のうち別データと異常系を修正版の処理に統一。",
+      "sentences": "仕様、正常な結果、例外の発生、利用者向けエラー処理の実装有無を区別。",
+      "links": [
+        "string",
+        "specification",
+        "int_type",
+        "conversion",
+        "f_string",
+        "expected",
+        "testcase"
       ],
-      "comparison": "旧本文は誤りと修正を列挙し、なぜ仕様を実行前に決めるか、各行がどの値を使うか、例外処理が未実装であることの説明が不足。",
-      "prerequisites": "文字列と整数、変換、連結と加算、f文字列の既習内容をコードの前後で説明。",
-      "changes": "配送の要件→誤コードと結果→原因→修正版→英字番号と無料配送→不正料金。期待値の決め方を説明。",
-      "visual": "期待と実際を比較する表とコードを選択。独立した図は不要。",
-      "assessment": "4コードの期待出力・例外を追加、既存例と演習維持。",
-      "sentences": "番号の先頭の0を残す理由、エラーが起こらなくても仕様違反となること、未実装の利用者案内を明記。",
       "figure_cases": [],
-      "review_round": "primary-school-reader-v13.4",
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/examples/6.11.json": "c5d0623838126e0eabd3e541636741f58904dd26",
-        "src/lessons/6.11.json": "7ec9f48ed8f4143da5c5cc4e4cfd5721037b4c95"
+        "src/examples/6.11.json": "56eaaf17584100fb5241684bee9524eb6a999ef6",
+        "src/lessons/6.11.json": "e7e2bcb40ce026f2c54a927704b1316ef503a3e8"
       }
     },
     "1.2": {
@@ -1877,6 +1980,662 @@
         "src/diagrams/c4-4.5.json": "1ac51d41b8c2e7967d7259faca0c5fc0e393caeb",
         "src/examples/4.5.json": "cdfd21082b993c0b5e74b60c4f73312e37af49a3",
         "src/lessons/4.5.json": "c9915221376cf5364f305ccd5103a6dd64d6b691"
+      }
+    },
+    "5.1": {
+      "comparison": "旧本文の演算子・被演算子の定義を、何を計算するかと、計算にどの値を使うかの別から再構成。",
+      "prerequisites": "名前の評価、整数、文字列、式、単項の符号、型。",
+      "changes": "長方形の面積、代入した名前、負の数、文字列連結を独立例で追う。+の左右の型で操作が異なることを確認。",
+      "visual": "widthとlengthの青い枠、中央の橙の演算子、評価線、8×5と結果40を照合。",
+      "assessment": "本文5コード、演算子の役割・単項と二項・型による違いの理解確認。",
+      "sentences": "記号だけで計算対象が決まるのではなく、被演算子の式を評価した値を使うと説明。",
+      "links": [
+        "operation",
+        "operator",
+        "operand",
+        "expression",
+        "unary_operator",
+        "binary_operator",
+        "literal",
+        "type"
+      ],
+      "figure_cases": [
+        {
+          "case": "面積の静的図",
+          "reading": "左右の名前を評価して8と5、中央*は掛け算。",
+          "conclusion": "8×5から40を得る。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "本文再構築",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/5.1.json": "2696b3cb90fd0e69541ea1ef3d247f6c277e0d97",
+        "src/lessons/5.1.json": "b345cfb073d317972950c298199c859e4c5ac693"
+      }
+    },
+    "5.2": {
+      "comparison": "旧本文の床除算と余りの記号紹介を、満杯の箱数と余った商品数を求める必要から導入し直した。",
+      "prerequisites": "整数、小数、割り算、負の数、演算子、例外。",
+      "changes": "17個を5個ずつ詰める例、負の商とintの比較、四則と累乗、0除算の失敗を区別。",
+      "visual": "箱の枠と商品丸、数直線の三点の位置・色を照合。操作図は数量別に案内を記述。",
+      "assessment": "本文4コード、箱数と余り、負数での床除算、ゼロ除算を確認。",
+      "sentences": "満杯の箱数は全商品を入れるための箱数とは異なる。床除算と0方向への変換を分ける。",
+      "links": [
+        "float_type",
+        "floor_division",
+        "remainder",
+        "int_type",
+        "rounding",
+        "operator",
+        "arithmetic_operator",
+        "exponentiation",
+        "exception"
+      ],
+      "figure_cases": [
+        {
+          "case": "箱の静的図",
+          "reading": "青い丸5個の枠を三つ、外側の茶色の丸を二つ数える。",
+          "conclusion": "17=5×3+2。"
+        },
+        {
+          "case": "負の商の静的図",
+          "reading": "橙-3.5、左の青-4、右の灰-3を比較。",
+          "conclusion": "床除算-4、int変換-3。"
+        },
+        {
+          "case": "0個",
+          "reading": "満杯枠も余り丸もなし。",
+          "conclusion": "0箱、0個。"
+        },
+        {
+          "case": "12個",
+          "reading": "青丸5個の枠2つ、茶丸2つ。",
+          "conclusion": "2箱、2個。"
+        },
+        {
+          "case": "17個",
+          "reading": "青丸5個の枠3つ、茶丸2つ。",
+          "conclusion": "3箱、2個。"
+        },
+        {
+          "case": "23個",
+          "reading": "青丸5個の枠4つ、茶丸3つ。",
+          "conclusion": "4箱、3個。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "本文再構築",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c5-5.2.json": "51004d1254ef23e42dfbab2410a72c667768399e",
+        "src/examples/5.2.json": "98484d658db21b8c8c72ff9c961ba887dd292eb4",
+        "src/lessons/5.2.json": "c11f9d3eac2625e5867f4cd0d8bd2a8408d5abe0"
+      }
+    },
+    "5.3": {
+      "comparison": "旧本文の優先順位の説明を、入場料と設備料金の式が何を意味するかから構築。",
+      "prerequisites": "式、部分式、演算子、四則、括弧、累乗。",
+      "changes": "費用計算1700/2100、引き算の左まとまり、累乗の右まとまり、単項マイナスの位置を対比。",
+      "visual": "括弧なしの青枠500*3、括弧ありの青枠200+500と計算の各行を照合。",
+      "assessment": "本文5コード、括弧、左・右の結合、負号の読み取りを確認。",
+      "sentences": "優先順位と結合規則を、式の構造を決める規則として説明。",
+      "links": [
+        "expression",
+        "operator",
+        "precedence",
+        "subexpression",
+        "grouping",
+        "associativity",
+        "exponentiation",
+        "unary_operator"
+      ],
+      "figure_cases": [
+        {
+          "case": "施設料金の静的図",
+          "reading": "上段500*3、下段200+500の青枠の範囲を読む。",
+          "conclusion": "1700と2100。"
+        },
+        {
+          "case": "2 + 3 * 4",
+          "reading": "右側をまとめ、12を2に加える。",
+          "conclusion": "14。"
+        },
+        {
+          "case": "(2 + 3) * 4",
+          "reading": "左側をまとめ、5を4倍する。",
+          "conclusion": "20。"
+        },
+        {
+          "case": "20 - 5 - 3",
+          "reading": "左から20-5をまとめ、15-3。",
+          "conclusion": "12。"
+        },
+        {
+          "case": "2 ** 3 ** 2",
+          "reading": "右の3**2をまとめ、2**9。",
+          "conclusion": "512。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "本文再構築",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c5-5.3.json": "2f05bda427c8e5d14551d5b0ff11ac3c517ddf2d",
+        "src/examples/5.3.json": "4c013d66c59fb0932f95b750d4886c0a153898af",
+        "src/lessons/5.3.json": "ff5f1d47b824b25e077b17e70332d214d8dc644d"
+      }
+    },
+    "5.4": {
+      "comparison": "優先順位が高い演算子が時間的に最初とは限らない点を例外の観察とともに再構成。",
+      "prerequisites": "部分式、評価、通常の二項演算、max、int変換、例外、代入。",
+      "changes": "maxと掛け算を含む足し算、左右を入れ替えた二種類の失敗、代入の右辺評価。",
+      "visual": "静的図1左、2右、3足し算。枠内下段の値と矢印を照合。操作図は未評価と未実行の区別。",
+      "assessment": "本文4コード、ValueErrorとZeroDivisionErrorの発生順を確認。",
+      "sentences": "式の構成と、その構成に従って処理が起きる順番を分ける。",
+      "links": [
+        "subexpression",
+        "precedence",
+        "evaluation",
+        "evaluation_order",
+        "exception",
+        "value_error",
+        "assignment"
+      ],
+      "figure_cases": [
+        {
+          "case": "maxと掛け算の静的図",
+          "reading": "番号1 maxの20、番号2 掛け算の60、番号3 20+60。",
+          "conclusion": "左を評価してから右を評価し、最後に加える。"
+        },
+        {
+          "case": "int(\"bad\") + 1 / 0",
+          "reading": "1行目ValueError、右は未評価、print未実行。",
+          "conclusion": "最初の例外で止まる。"
+        },
+        {
+          "case": "1 / 0 + int(\"bad\")",
+          "reading": "1行目ZeroDivisionError、右は未評価、print未実行。",
+          "conclusion": "左右を変えると最初の例外も変わる。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "本文再構築",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c5-5.4.json": "d72d939b2aa4cdb9725a1f0b78ad151e4a181a1d",
+        "src/examples/5.4.json": "89531fc75ac7c4f54abe9d5d13038b75083e2cde",
+        "src/lessons/5.4.json": "907341cc0a420b8898a267277b1aff882b505f7e"
+      }
+    },
+    "5.5": {
+      "comparison": "旧本文の比較演算の一覧中心から、温度範囲の仕様、境界値、等価性、同一性、所属の違いへ再構成。",
+      "prerequisites": "式、真偽値、代入、大小、文字列、リスト、同一性。",
+      "changes": "比較結果を値として利用、=と==、連鎖比較、別リストの==とis、inの意味を説明。",
+      "visual": "18〜26℃の青線、現在値の点、式の中央の値を5条件で照合。",
+      "assessment": "本文6コード、境界・比較結果・同一性・所属を確認。",
+      "sentences": "True/Falseという値と、ある値が真と判定される操作を辞典項目でも区別。",
+      "links": [
+        "comparison",
+        "boolean",
+        "assignment",
+        "condition",
+        "chained_comparison",
+        "equality",
+        "is_operator",
+        "identity",
+        "membership_test"
+      ],
+      "figure_cases": [
+        {
+          "case": "17℃",
+          "reading": "点は青線の左外。",
+          "conclusion": "False。"
+        },
+        {
+          "case": "18℃",
+          "reading": "点は青線左端。",
+          "conclusion": "True。"
+        },
+        {
+          "case": "22℃",
+          "reading": "点は青線内部。",
+          "conclusion": "True。"
+        },
+        {
+          "case": "26℃",
+          "reading": "点は青線右端。",
+          "conclusion": "True。"
+        },
+        {
+          "case": "27℃",
+          "reading": "点は青線右外。",
+          "conclusion": "False。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "本文再構築",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c5-5.5.json": "ef7c04b793eee70d01dc3307d0e4e175ccd729c0",
+        "src/examples/5.5.json": "f607808e217c804a4d488fbc65a9ce665c0e0616",
+        "src/lessons/5.5.json": "86e246dd572b2b8369beb9230654b16a46f6fc26"
+      }
+    },
+    "5.6": {
+      "comparison": "旧本文の論理演算を、複数の判定が必要な条件、短絡で未評価になる部分、非boolを返す規則へ展開。",
+      "prerequisites": "比較、真偽値、条件、真偽判定、割り算、例外。",
+      "changes": "and/or/notの独立例、真理値表、0人・3人・2人、逆順の失敗、値そのものが返るand/or。",
+      "visual": "操作図の上段人数判定、下段一人当たり料金判定、式全体の結果を各条件で読む。",
+      "assessment": "本文8コード、論理結合、短絡、未評価、非boolの戻り値。",
+      "sentences": "論理式の真偽と実際に評価されたかを区別。and/orは常にboolを返すわけではない。",
+      "links": [
+        "condition",
+        "comparison",
+        "boolean",
+        "and",
+        "logic",
+        "boolean_operator",
+        "or",
+        "not",
+        "truth_table",
+        "short_circuit",
+        "evaluation_order",
+        "truth_value"
+      ],
+      "figure_cases": [
+        {
+          "case": "0人",
+          "reading": "人数0>0はFalse、料金の式は未評価。",
+          "conclusion": "式全体False、0除算は起きない。"
+        },
+        {
+          "case": "3人",
+          "reading": "人数判定True、1200/3=400を500と比較。",
+          "conclusion": "True。"
+        },
+        {
+          "case": "2人",
+          "reading": "人数判定True、1200/2=600を500と比較。",
+          "conclusion": "False。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "本文再構築",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c5-5.6.json": "a164c4f415615cf69c4a29e7b9c88bccc5789d21",
+        "src/examples/5.6.json": "d38dd56db42b41caa7a3306690bd8e1b4be3b786",
+        "src/lessons/5.6.json": "b04afecd5d22b7de6b18dda86137b4967f78773e"
+      }
+    },
+    "5.7": {
+      "comparison": "旧本文の関数説明を、最高点を得る必要、戻り値を次の計算へ渡す必要、出力の違いから構築。",
+      "prerequisites": "名前、式、評価、関数、実引数、戻り値、print、None。",
+      "changes": "maxとprint、送料の加算、式を引数にする場合、len/max/printの入れ子、位置・キーワード引数。",
+      "visual": "72・86・91からmax、戻り値91、highestとの対応、printと画面表示の順に照合。",
+      "assessment": "本文6コード、関数の呼び出し・評価・戻り値・sepの意味の確認。",
+      "sentences": "渡す式を評価して得る値とコードの文字を分け、戻り値と画面出力を分ける。",
+      "links": [
+        "function",
+        "print",
+        "builtin_function",
+        "expression",
+        "call",
+        "argument",
+        "return_value",
+        "none",
+        "positional_argument",
+        "keyword_argument",
+        "callable_object"
+      ],
+      "figure_cases": [
+        {
+          "case": "最高点の静的図",
+          "reading": "三整数→max→91→highest→print→画面。",
+          "conclusion": "数を返す処理と表示する処理は異なる。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "本文再構築",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/5.7.json": "b7a9180fcc50b2b9e5f7b7db94ff791f654dc7e3",
+        "src/lessons/5.7.json": "fb2a08de990b96452a9ad1366b5cccad4690cb5d"
+      }
+    },
+    "5.8": {
+      "comparison": "旧本文のprintオプションを、文字をどう並べたいかという目的と、表示して得る情報の違いから再構成。",
+      "prerequisites": "print、文字列、キーワード引数、改行、None、標準出力。",
+      "changes": "複数値の表示、sep、end、二回のprint、戻り値None、標準出力。",
+      "visual": "A-B!の4区画、青の値、橙sep、緑endを照合し、4操作例で末尾改行の有無を確認。",
+      "assessment": "本文5コード、区切り、改行、printの戻り値を確認。",
+      "sentences": "表示された文字列とPythonの戻り値を別に扱う。\\nの可視表記と実際の改行を区別。",
+      "links": [
+        "print",
+        "output",
+        "string",
+        "keyword_argument",
+        "newline",
+        "return_value",
+        "none",
+        "standard_output"
+      ],
+      "figure_cases": [
+        {
+          "case": "出力文字の静的図",
+          "reading": "青A、橙-、青B、緑!。",
+          "conclusion": "A-B!、改行なし。"
+        },
+        {
+          "case": "print(\"A\", \"B\")",
+          "reading": "標準の区切りは空白、末尾に改行。",
+          "conclusion": "A Bと改行。"
+        },
+        {
+          "case": "print(\"A\", \"B\", sep=\"-\")",
+          "reading": "区切りを-に変更、末尾改行。",
+          "conclusion": "A-Bと改行。"
+        },
+        {
+          "case": "print(\"A\", end=\"\")",
+          "reading": "一回目は改行なし、二回目Bは改行付き。",
+          "conclusion": "ABと改行。"
+        },
+        {
+          "case": "print(\"A\", \"B\", sep=\"-\", end=\"!\")",
+          "reading": "-で区切り、!で終える。",
+          "conclusion": "A-B!、改行なし。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "本文再構築",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c5-5.8.json": "ff39da5c65e849957b3df38ec8f3742442289d6c",
+        "src/examples/5.8.json": "da9df81da2530888effaa0321cad2e22caffbb00",
+        "src/lessons/5.8.json": "62bbd13937e40c3c34d84561889c2ef6cfe2e8e5"
+      }
+    },
+    "5.9": {
+      "comparison": "旧章末の修正式を、満杯の箱数と必要な箱数が異なる仕様・境界値・一般的な根拠から再構成。",
+      "prerequisites": "仕様、期待結果、整数、床除算、剰余、優先順位、テストケース。",
+      "changes": "失敗コードと修正式を示し、容量6の境界における期待結果、同じ式の複数入力、非負整数・正容量の前提を説明。",
+      "visual": "11〜18の列、中央満杯、下段必要、赤みは不足・青は必要数。5操作例の3行を照合。",
+      "assessment": "本文3コード、0・1・6・12・13を同一の式で検査。",
+      "sentences": "床除算だけでは余りの箱が足りない理由と、容量-1を足す理由を分ける。",
+      "links": [
+        "specification",
+        "expected",
+        "assignment",
+        "floor_division",
+        "output",
+        "remainder",
+        "precedence",
+        "testcase"
+      ],
+      "figure_cases": [
+        {
+          "case": "箱数比較の静的図",
+          "reading": "11〜18を列で比較、赤みの区画は満杯数不足、青は必要数。",
+          "conclusion": "13個は満杯2、必要3。"
+        },
+        {
+          "case": "0個",
+          "reading": "期待0、旧0、新0。",
+          "conclusion": "一致。"
+        },
+        {
+          "case": "1個",
+          "reading": "期待1、旧0、新1。",
+          "conclusion": "旧式では不足。"
+        },
+        {
+          "case": "6個",
+          "reading": "期待1、旧1、新1。",
+          "conclusion": "一致。"
+        },
+        {
+          "case": "12個",
+          "reading": "期待2、旧2、新2。",
+          "conclusion": "一致。"
+        },
+        {
+          "case": "13個",
+          "reading": "期待3、旧2、新3。",
+          "conclusion": "旧式では不足。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "本文再構築",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c5-5.9.json": "c2942c87a8d1cb24b86eada35edbd46445d5d8fe",
+        "src/examples/5.9.json": "df7830d8507876ffd1e78da0bd93d2cbd219d9e7",
+        "src/lessons/5.9.json": "193324774e100af7b3279a7db0d0d931475bc487"
+      }
+    },
+    "6.2": {
+      "comparison": "旧説明の架空の二進小数の表現範囲を訂正し、近似の実値を並べて検証できるようにした。",
+      "prerequisites": "十進法の小数、分数、二進法、有限桁、float、比較、許容誤差。",
+      "changes": "整数部分0で3桁の八値、0.3に近い候補、0.1・0.2・和・0.3の20桁表示、許容範囲。",
+      "visual": "二進小数の位の重みと橙の0.3/青の0.25の数直線を照合。",
+      "assessment": "本文4コード、有限二進小数と近似、比較、誤差許容の判断。",
+      "sentences": "0.1そのものと近似float、加算結果とリテラルの近似値、表示桁数を変える操作を区別。",
+      "links": [
+        "rounding",
+        "float_type",
+        "binary",
+        "rounding_error",
+        "tolerance",
+        "int_type"
+      ],
+      "figure_cases": [
+        {
+          "case": "位の重みの静的図",
+          "reading": "1/2,1/4,1/8に1,0,1を対応、下段の値を足す。",
+          "conclusion": "0.625。"
+        },
+        {
+          "case": "近似の数直線",
+          "reading": "0.125,0.25,0.375の等間隔、橙0.3と青0.25。",
+          "conclusion": "距離0.05と0.075を比べ0.25を選ぶ。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/6.2.json": "981273d2d673c04a68c5b45f0414ad38e26d28ad",
+        "src/lessons/6.2.json": "928e9f653af32a1433b812c1ec3d618552e6fe86"
+      }
+    },
+    "6.5": {
+      "comparison": "旧インデックス説明を全体再読し、範囲外・空文字列・取り出した要素の型の実行例を追加。",
+      "prerequisites": "文字列、シーケンス、len、位置、負の整数、str、IndexError。",
+      "changes": "正負インデックスの対応、要素と位置番号の区別、例外、取得後も元の文字列が残ること。",
+      "visual": "AB123の5枠、上0〜4、下-5〜-1。先頭と末尾を青く強調。操作例5条件の個別案内。",
+      "assessment": "本文5コード、位置と値、範囲外、空文字列、型。",
+      "sentences": "位置の番号と得られる文字の数字が違うことを明示。",
+      "links": [
+        "string",
+        "sequence_concept",
+        "index_concept",
+        "indexing",
+        "index_error"
+      ],
+      "figure_cases": [
+        {
+          "case": "位置番号の静的図",
+          "reading": "各文字枠の上は正、下は負。先頭と末尾は青。",
+          "conclusion": "0/-5はA、4/-1は3。"
+        },
+        {
+          "case": "0",
+          "reading": "先頭Aの青枠、上0。",
+          "conclusion": "A。"
+        },
+        {
+          "case": "2",
+          "reading": "位置2の青枠の中は1。",
+          "conclusion": "文字列1。"
+        },
+        {
+          "case": "-1",
+          "reading": "末尾の3の下に-1。",
+          "conclusion": "3。"
+        },
+        {
+          "case": "-5",
+          "reading": "先頭Aの下に-5。",
+          "conclusion": "A。"
+        },
+        {
+          "case": "5",
+          "reading": "上0〜4にない番号。",
+          "conclusion": "IndexError。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c6-6.5.json": "7b97d01b820cf7032b22681aec18c06812ffe7cc",
+        "src/examples/6.5.json": "c746ec1b4e09412a98b2d5318ec4c11f5084bff7",
+        "src/lessons/6.5.json": "53a761436b438a4dcc77d596b5e321c4893fe828"
+      }
+    },
+    "6.6": {
+      "comparison": "旧スライスの説明を全体再読し、一要素の取得と長さ1の範囲、取得順を明確化。",
+      "prerequisites": "位置、シーケンス、スライス、開始と終了、間隔、文字列の不変性。",
+      "changes": "境目の図、リストの一要素と部分リスト、範囲外のスライスとIndexError、逆方向。",
+      "visual": "静的図の境目0〜7と青A/B。操作図の上・下の位置番号、選択色、独立した取得順表示を照合。",
+      "assessment": "本文5コード、終了位置を含まないこと、範囲外、型、間隔。",
+      "sentences": "境目は説明用の番号。負の間隔の取得順は青い枠の左から読む順とは異なる。",
+      "links": [
+        "string",
+        "index_concept",
+        "sequence_concept",
+        "slice_concept",
+        "slice_step",
+        "immutable"
+      ],
+      "figure_cases": [
+        {
+          "case": "境目の静的図",
+          "reading": "左境目0、Bの後ろ2、青A/B。",
+          "conclusion": "AB。"
+        },
+        {
+          "case": "1:4",
+          "reading": "青BCD、取得順1→2→3。",
+          "conclusion": "BCD。"
+        },
+        {
+          "case": ":2",
+          "reading": "青AB、取得順0→1。",
+          "conclusion": "AB。"
+        },
+        {
+          "case": "-2:",
+          "reading": "負の-2は位置3、青DE。",
+          "conclusion": "DE。"
+        },
+        {
+          "case": "3:20",
+          "reading": "終了20は長さを超え、存在する3,4を選ぶ。",
+          "conclusion": "DE。"
+        },
+        {
+          "case": "::2",
+          "reading": "青ACE、取得順0→2→4。",
+          "conclusion": "ACE。"
+        },
+        {
+          "case": "::-1",
+          "reading": "全青だが取得順4→3→2→1→0。",
+          "conclusion": "EDCBA。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "revision_kind": "既存本文の全体再読・必要箇所再構成",
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c6-6.6.json": "0ea1a741c1e2845b98692029dc8dd1e49aa17e02",
+        "src/examples/6.6.json": "c62b69bdccd9ee77aa4d88b4d0c974c40d4e5e34",
+        "src/lessons/6.6.json": "7b2038ea5b80c314c0d11590e71c9c4c86e62736"
       }
     }
   },
