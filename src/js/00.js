@@ -83,7 +83,39 @@ function termTrack(node) {
   return lessons[index]?.track||'python';
 }
 const termSegmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{granularity:'word'}):null;
-function termMatches(value,track) {
+// Two-stage linking: detect candidates, then exclude context-specific false positives.
+// A rule only suppresses the listed term(s) inside the exact phrase. Other
+// occurrences of the same term remain linked. Keep specific rules scoped.
+const termExclusions = [
+  {ids:['input'],phrases:['手入力','未入力','再入力','入力欄','入力画面','入力フォーム','入力ボックス','入力待ち','入力用の画面','入力用の欄','入力するコード','コードを入力','コードの入力','コードを手入力','文字を手入力','キーを入力','入力し直す']},
+  {ids:['name'],phrases:['名前入力欄','人の名前','利用者の名前','顧客の名前','名前を入力','名前を手入力','例外の名前','装置の名前','言語の名前','ファイルの名前','名前で保存','名前を付けて保存']},
+  // The phrase is ordinary prose in this section, not a Python identifier lesson.
+  {scope:'lesson:1.6',ids:['name'],phrases:['名前などで区別']},
+  {scope:'lesson:1.5',ids:['name'],phrases:['機能の名前']},
+  {ids:['statement'],phrases:['文章','文書','例文','英文','日本文','文中','文末','文頭','本文','文面','文言']},
+  {ids:['type'],phrases:['模型','典型','原型','大型','小型','同型の図']},
+  {ids:['expression'],phrases:['形式','方式','図式','様式','書式','正式','数式の書式']}
+];
+function termContext(node){
+  if(node.closest?.('#dict-body')) return 'term:'+(historyTerms.at(-1)||'');
+  return 'lesson:'+(lessons[index]?.id||'');
+}
+function termExcluded(value,match,scope){
+  for(const rule of termExclusions){
+    if(rule.scope && rule.scope!==scope) continue;
+    if(!rule.ids.includes(match.id)) continue;
+    for(const phrase of rule.phrases){
+      // A phrase can occur more than once; test the actual match range.
+      let pos=value.indexOf(phrase);
+      while(pos!==-1){
+        if(pos<=match.at && match.after<=pos+phrase.length) return true;
+        pos=value.indexOf(phrase,pos+1);
+      }
+    }
+  }
+  return false;
+}
+function termMatches(value,track,scope='',includeExcluded=false) {
   const {map,pattern}=termLexicon(track);
   const found=[];
   let boundaries=null;
@@ -98,7 +130,9 @@ function termMatches(value,track) {
       if(boundaries && !boundaries.has(at)) continue;
       if(!boundaries && (/[\p{Script=Han}]/u.test(value[at-1]||'') || /[\p{Script=Han}]/u.test(value[after]||''))) continue;
     }
-    found.push({at,after,id,word});
+    const candidate={at,after,id,word};
+    if(!includeExcluded && termExcluded(value,candidate,scope)) continue;
+    found.push(candidate);
   }
   return found;
 }
@@ -115,7 +149,10 @@ function makeTermLink(id,word){
 }
 function linkTermText(node){
   if(!eligibleTermText(node)) return;
-  const value=node.data,matches=termMatches(value,termTrack(node.parentElement));
+  const value=node.data,scope=termContext(node.parentElement);
+  const previous=node.previousSibling?.textContent||'',next=node.nextSibling?.textContent||'';
+  const surrounding=previous+value+next;
+  const matches=termMatches(value,termTrack(node.parentElement),scope).filter(m=>!termExcluded(surrounding,{...m,at:m.at+previous.length,after:m.after+previous.length},scope));
   if(!matches.length) return;
   const f=document.createDocumentFragment();let last=0;
   for(const m of matches){
@@ -128,7 +165,11 @@ function linkInlineCode(el){
   const lex=termLexicon(termTrack(el)),s=el.textContent;
   // Whole-term inline code can be linked; actual expressions and code blocks stay untouched.
   if(!lex.map.has(s)) return;
-  const b=makeTermLink(lex.map.get(s),s);b.textContent='';
+  const id=lex.map.get(s);
+  const previous=el.previousSibling?.textContent||'', next=el.nextSibling?.textContent||'';
+  const joined=previous+s+next;
+  if(termExcluded(joined,{id,at:previous.length,after:previous.length+s.length},termContext(el))) return;
+  const b=makeTermLink(id,s);b.textContent='';
   el.replaceWith(b);b.append(el);
 }
 function addDetailToggle(summary){

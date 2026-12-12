@@ -80,6 +80,30 @@ try:
         page.locator('#term-fixture button[data-term="input"]').last.click()
         expect(page.locator('#dict-body h2')).to_have_text(terms['input']['name'])
         page.locator('#dict-close').click()
+        # Candidate generation and context-specific filtering are independent.
+        page.evaluate("""() => {
+            const f=document.createElement('div');f.id='context-fixture';
+            f.innerHTML='<p id="ordinary">手入力、未入力、入力欄、名前入力欄、例外の名前、コードを入力。</p><p id="technical">入力と出力。入力したデータを処理する。名前に整数を束縛する。</p><p id="override">入力と<span data-no-term>入力</span>。手<button type="button" class="term" data-term="input">入力</button>。</p><p id="split">手<code>入力</code>。</p>';
+            document.querySelector('#lesson').append(f);
+        }""")
+        expect(page.locator('#technical button[data-term="input"]')).to_have_count(2)
+        expect(page.locator('#technical button[data-term="output"]')).to_have_count(1)
+        expect(page.locator('#technical button[data-term="name"]')).to_have_count(1)
+        assert page.locator('#ordinary button[data-term="input"],#ordinary button[data-term="name"]').count()==0
+        expect(page.locator('#override button[data-term="input"]')).to_have_count(2)
+        assert page.locator('#override [data-no-term] button').count()==0
+        assert page.locator('#split button[data-term="input"]').count()==0
+        assert page.locator('#ordinary').text_content()=='手入力、未入力、入力欄、名前入力欄、例外の名前、コードを入力。'
+        assert page.evaluate("""() => termMatches('手入力、入力','python','lesson:1.2',true).filter(x=>x.id==='input').length""")==2
+        assert page.evaluate("""() => termMatches('手入力、入力','python','lesson:1.2').filter(x=>x.id==='input').length""")==1
+        assert page.evaluate("""() => termMatches('機能の名前','python','lesson:1.5').some(x=>x.id==='name')""")==False
+        assert page.evaluate("""() => termMatches('機能の名前','python','lesson:4.1.1').some(x=>x.id==='name')""")==True
+        # Actual prose: the name field in 5.6 is not a Python name or input concept.
+        page.evaluate("(i)=>go(i)", next(i for i,l in enumerate(lessons) if l['id']=='5.6'))
+        p=page.locator('#lesson p').filter(has_text='名前入力欄が空のときだけ').first
+        expect(p).to_be_visible()
+        assert p.locator('button[data-term="input"],button[data-term="name"]').count()==0
+        page.evaluate("go(1)")
         # Answer labels have independent dictionary buttons, never nested buttons.
         page.evaluate("go(1)")
         option_term=page.locator('#lesson .answer-text button[data-term]').first
@@ -109,7 +133,7 @@ try:
         assert detail.get_attribute('open') is not None
         detail.locator('summary > .detail-toggle').click()
         assert detail.get_attribute('open') is None
-        results['recurring_terms']='repeat occurrences, longest match, protected code, independent answer controls'
+        results['recurring_terms']='repeat occurrences, longest match, context exclusions, explicit overrides, protected code, independent answer controls'
         # Exercise each actual renderer at every requested width.
         for width in [320,360,393,430,768,1280]:
             page.set_viewport_size({'width':width,'height':900})
