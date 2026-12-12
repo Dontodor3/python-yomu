@@ -16,10 +16,11 @@ def check_rewritten_bodies(lessons, root):
         for i, (block, spec) in enumerate(zip(blocks, checks)):
             code = html.unescape(block.group(1))
             out = spec if isinstance(spec, str) else spec['out']
-            error = None if isinstance(spec, str) else spec['error']
+            error = None if isinstance(spec, str) else spec.get('error')
+            stdin = '' if isinstance(spec, str) else spec.get('stdin', '')
             wanted = out + '\n' if out else ''
             p = subprocess.run([sys.executable, '-W', 'error', '-c', code],
-                               capture_output=True, text=True, encoding='utf-8', timeout=5)
+                               input=stdin, capture_output=True, text=True, encoding='utf-8', timeout=5)
             assert p.stdout == wanted, (lid, i, code, p.stdout, wanted)
             if error:
                 assert p.returncode != 0 and re.search(r'^'+re.escape(error)+r':', p.stderr, re.M), (lid,i,p.stderr)
