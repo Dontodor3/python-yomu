@@ -50,7 +50,10 @@ try:
         # Guard the specific regression in the explanation of input and output.
         input_lesson = next(l for l in lessons if l['id']=='1.2')
         assert '入力と出力は数の性質ではなく' not in input_lesson['body']
-        assert '家計簿アプリ' in input_lesson['body'] and '360' in input_lesson['body']
+        assert '家計簿アプリ' not in input_lesson['body']
+        assert '1.2-transcription' in input_lesson['body']
+        assert '会議の発言を文章として記録する' in input_lesson['body']
+        assert '音声ファイル' in input_lesson['body']
         assert '（input）' in input_lesson['body'] and '（output）' in input_lesson['body']
         assert page.locator('meta[name="robots"]').get_attribute('content').startswith('noindex')
         assert context.request.get(url.rstrip('/')+'/robots.txt').ok

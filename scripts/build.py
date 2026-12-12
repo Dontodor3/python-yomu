@@ -1,6 +1,7 @@
 """Assemble the original single HTML from the only authoritative src/ files."""
 import json
 import re
+from check_education import check_education, self_test
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -19,6 +20,8 @@ def read_group(name):
             raise ValueError(f'Lesson ID mismatch: {key}')
     return list(values.values()) if name=='lessons' else values
 groups={key:read_group(key) for key in ['lessons','terms','examples','diagrams']}
+self_test()
+check_education(groups)
 replacements={name.upper():json.dumps(value,ensure_ascii=False,indent=2) for name,value in groups.items()}
 replacements['STYLE']=(SRC/'style.css').read_text(encoding='utf-8')
 replacements['WORKER']=(SRC/'worker.js').read_text(encoding='utf-8')
