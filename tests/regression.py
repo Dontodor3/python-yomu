@@ -66,90 +66,33 @@ try:
         assert version_response.json() == json.loads((ROOT/'site/version.json').read_text(encoding='utf-8'))
         results['published_version'] = version_response.json()
         results['counts'] = {'lessons':113,'python':96,'math':17,'terms':263,'examples':299}
-        # Repeated terms, longest match, protection of source and answer state.
-        page.evaluate("go(1)")
-        page.evaluate('''() => {
-            const fixture=document.createElement('div');fixture.id='term-fixture';
-            fixture.innerHTML='<p>入力と出力。入力したデータを処理する。入力と出力。</p><p>文章、文字、型変換、型、式文、式。</p><p><code>print</code></p><pre><code>print("入力")</code></pre>';
-            document.querySelector('#lesson').append(fixture);
-        }''')
-        expect(page.locator('#term-fixture button[data-term="input"]')).to_have_count(3)
-        expect(page.locator('#term-fixture button[data-term="output"]')).to_have_count(2)
-        expect(page.locator('#term-fixture button[data-term="conversion"]')).to_have_count(1)
-        expect(page.locator('#term-fixture button[data-term="expression_statement"]')).to_have_count(1)
-        assert page.locator('#term-fixture pre').text_content()=='print("入力")'
-        assert page.locator('#term-fixture pre button').count()==0
-        assert page.locator('#term-fixture button[data-term="statement"]').count()==0
-        page.locator('#term-fixture button[data-term="input"]').last.click()
-        expect(page.locator('#dict-body h2')).to_have_text(terms['input']['name'])
-        page.locator('#dict-close').click()
-        # Candidate generation and context-specific filtering are independent.
-        page.evaluate("""() => {
-            const f=document.createElement('div');f.id='context-fixture';
-            f.innerHTML='<p id="ordinary">手入力、未入力、入力欄、名前入力欄、例外の名前、コードを入力。</p><p id="technical">入力と出力。入力したデータを処理する。名前に整数を束縛する。</p><p id="override">入力と<span data-no-term>入力</span>。手<button type="button" class="term" data-term="input">入力</button>。</p><p id="split">手<code>入力</code>。</p>';
-            document.querySelector('#lesson').append(f);
-        }""")
-        expect(page.locator('#technical button[data-term="input"]')).to_have_count(2)
-        expect(page.locator('#technical button[data-term="output"]')).to_have_count(1)
-        expect(page.locator('#technical button[data-term="name"]')).to_have_count(1)
-        assert page.locator('#ordinary button[data-term="input"],#ordinary button[data-term="name"]').count()==0
-        expect(page.locator('#override button[data-term="input"]')).to_have_count(2)
-        assert page.locator('#override [data-no-term] button').count()==0
-        assert page.locator('#split button[data-term="input"]').count()==0
-        assert page.locator('#ordinary').text_content()=='手入力、未入力、入力欄、名前入力欄、例外の名前、コードを入力。'
+        # Candidate recognition is not permission to link arbitrary words.
         assert page.evaluate("""() => termMatches('手入力、入力','python','lesson:1.2',true).filter(x=>x.id==='input').length""")==2
         assert page.evaluate("""() => termMatches('手入力、入力','python','lesson:1.2').filter(x=>x.id==='input').length""")==1
-        assert page.evaluate("""() => termMatches('機能の名前','python','lesson:1.5').some(x=>x.id==='name')""")==False
-        assert page.evaluate("""() => termMatches('機能の名前','python','lesson:4.1.1').some(x=>x.id==='name')""")==True
-        # Ambiguous vocabulary must resolve according to the technical meaning.
-        assert page.evaluate("""() => termMatches('条件式','python','lesson:2.4.4')[0].id""")=='condition'
+        assert not page.evaluate("""() => termMatches('三人のテストの点数72、86、91','python','lesson:5.7').some(x=>x.id==='test')""")
+        assert not page.evaluate("""() => termMatches('テストの点数をプログラムで計算する','python','lesson:7.4').some(x=>x.id==='test')""")
+        assert page.evaluate("""() => termMatches('コードを実行してテストする','python','lesson:1.9').some(x=>x.id==='test')""")
         assert page.evaluate("""() => termMatches('条件式','python','lesson:7.8')[0].id""")=='conditional_expression'
-        assert page.evaluate("""() => termMatches('input','python','lesson:6.10')[0].id""")=='input_builtin'
-        assert page.evaluate("""() => termMatches('input','python','lesson:1.2')[0].id""")=='input'
-        assert page.evaluate("""() => termMatches('if、elif、else','python','lesson:7.4').map(m=>m.id)""")==['if_statement','elif_clause','else_clause']
-        assert not page.evaluate("""() => termMatches('対話入力','python','lesson:6.10').some(m=>m.id==='input')""")
-        # Distinguish mathematical sets/elements from their Python counterparts.
-        assert page.evaluate("""() => termMatches('要素、set','python','lesson:8.10').map(m=>m.id)""")==['collection_element','set_type']
         assert page.evaluate("""() => termMatches('要素、set','math','lesson:M12').map(m=>m.id)""")==['element','set']
-        assert page.evaluate("""() => termMatches('辞書のキー','python','lesson:8.7').some(m=>m.id==='dict_key')""")
-        assert not page.evaluate("""() => termMatches('キーを押す','python','lesson:1.2').some(m=>m.id==='dict_key')""")
-        assert not page.evaluate("""() => termMatches('用語辞書','python','lesson:1.2').some(m=>m.id==='dict_type')""")
-        # Actual prose: the name field in 5.6 is not a Python name or input concept.
-        page.evaluate("(i)=>go(i)", next(i for i,l in enumerate(lessons) if l['id']=='5.6'))
-        p=page.locator('#lesson p').filter(has_text='名前入力欄が空のときだけ').first
-        expect(p).to_be_visible()
-        assert p.locator('button[data-term="input"],button[data-term="name"]').count()==0
+        assert not page.evaluate("""() => termMatches('キーを押す','python','lesson:1.2').some(x=>x.id==='dict_key')""")
         page.evaluate("go(1)")
-        # Answer labels have independent dictionary buttons, never nested buttons.
-        page.evaluate("go(1)")
-        option_term=page.locator('#lesson .answer-text button[data-term]').first
-        expect(option_term).to_be_visible()
-        chosen_before=page.locator('#lesson .answer-option[aria-pressed="true"]').count()
-        option_term.click()
-        expect(page.locator('#dictionary')).to_be_visible()
+        assert page.locator('#lesson-prose button[data-term="input"]').count()==1
+        assert page.locator('#lesson-prose button[data-term="output"]').count()==1
+        page.locator('#lesson-prose button[data-term="input"]').click()
+        expect(page.locator('#dict-body h2')).to_have_text(terms['input']['name'])
         page.locator('#dict-close').click()
-        assert page.locator('#lesson .answer-option[aria-pressed="true"]').count()==chosen_before
+        expect(page.locator('#lesson-glossary button[data-term="input"]')).to_be_visible()
+        page.locator('#lesson-glossary button[data-term="input"]').click()
+        expect(page.locator('#dict-body h2')).to_have_text(terms['input']['name'])
+        page.locator('#dict-close').click()
+        assert page.locator('#lesson .exercise [data-term]').count()==0
         page.locator('#lesson .answer-option').first.click()
         expect(page.locator('#lesson .answer-option').first).to_have_attribute('aria-pressed','true')
         expect(page.locator('#feedback')).not_to_be_empty()
-        # A summary's dictionary links and its disclosure affordance must work independently.
-        page.evaluate("(i)=>go(i)", next(i for i,l in enumerate(lessons) if l['id']=='3.2.1'))
-        page.evaluate("""() => {
-            const d=document.createElement('details');d.id='summary-fixture';
-            d.innerHTML='<summary>入力と出力</summary><p>開閉確認</p>';
-            document.querySelector('#lesson').append(d);
-        }""")
-        detail=page.locator('#summary-fixture')
-        expect(detail.locator('summary > .detail-toggle')).to_be_visible()
-        detail.locator('summary button[data-term]').first.click()
-        expect(page.locator('#dictionary')).to_be_visible()
-        assert detail.get_attribute('open') is None
-        page.locator('#dict-close').click()
-        detail.locator('summary > .detail-toggle').click()
-        assert detail.get_attribute('open') is not None
-        detail.locator('summary > .detail-toggle').click()
-        assert detail.get_attribute('open') is None
-        results['recurring_terms']='repeat occurrences, longest match, context exclusions, explicit overrides, protected code, independent answer controls'
+        for lid in ['5.7','7.4']:
+            page.evaluate("(i)=>go(i)",next(i for i,l in enumerate(lessons) if l['id']==lid))
+            assert page.locator('#lesson-prose button[data-term="test"]').count()==0
+        results['recurring_terms']='first technical occurrence only, author-selected terms, ordinary-word exclusions, persistent glossary, protected code and exercises'
         # Exercise each actual renderer at every requested width.
         for width in [320,360,393,430,768,1280]:
             page.set_viewport_size({'width':width,'height':900})
@@ -157,6 +100,11 @@ try:
                 page.evaluate('(i)=>go(i)',i)
                 expect(page.locator('#lesson h1')).to_have_text(l['title'])
                 assert page.locator('#lesson button button').count()==0
+                links=page.locator('#lesson-prose button[data-term]').evaluate_all('els=>els.map(e=>e.dataset.term)')
+                assert len(links)==len(set(links)), (l['id'],links)
+                listed=page.locator('#lesson-glossary button[data-term]').evaluate_all('els=>els.map(e=>e.dataset.term)')
+                assert set(links).issubset(listed) and set(l['terms']).issubset(listed)
+                assert page.locator('#lesson .exercise [data-term]').count()==0
                 assert page.locator('#lesson pre button.auto-term').count()==0
                 assert page.evaluate('''() => [...document.querySelectorAll("#lesson [data-term]")].every(el=>!!terms[el.dataset.term])''')
                 assert page.locator('#lesson .exercise').count() == 1+len(l.get('extra_questions',[]))

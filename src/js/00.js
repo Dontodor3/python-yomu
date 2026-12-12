@@ -98,6 +98,9 @@ const termSegmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{
 // A rule only suppresses the listed term(s) inside the exact phrase. Other
 // occurrences of the same term remain linked. Keep specific rules scoped.
 const termExclusions = [
+  {ids:['test'],phrases:['テストの点数','テストの得点','テストの成績','テストの答案','テストを受け','テストを受ける','学校のテスト','数学のテスト','英語のテスト','筆記テスト','学力テスト','定期テスト','テストで80点','テストで点数']},
+  {ids:['name'],phrases:['利用者の番号、名前','利用者の名前','商品の名前','人の名前','名前欄','名前を記録']},
+  {ids:['dict_key'],phrases:['キー操作','キーを押','キーで操作','キーボード','キーを打']},
   {ids:['dict_key'],phrases:['キーボード','キーを入力','キーを押す','キー操作','キーワード','キーボード入力','ショートカットキー','Enterキー','Ctrlキー','Shiftキー','キーの入力']},
   {ids:['dict_type'],phrases:['用語辞書','英和辞書','国語辞書','辞書を引く','辞書の解説を開く']},
   {ids:['collection_element','element'],phrases:['要素技術']},
@@ -153,6 +156,12 @@ function termMatches(value,track,scope='',includeExcluded=false) {
       if(!boundaries && termSegmenter) boundaries=new Set([...termSegmenter.segment(value)].filter(x=>x.segment.length===1).map(x=>x.index));
       if(boundaries && !boundaries.has(at)) continue;
       if(!boundaries && (/[\p{Script=Han}]/u.test(value[at-1]||'') || /[\p{Script=Han}]/u.test(value[after]||''))) continue;
+    }
+    // A bare "テスト" may refer to a school examination. Require local software
+    // evidence, not a match against the entire dictionary or lesson title.
+    if(id==='test' && word==='テスト' && !includeExcluded){
+      const nearby=value.slice(Math.max(0,at-24),Math.min(value.length,after+24));
+      if(!/(コード|プログラム|ソフトウェア|期待結果|実行|動作|検証|検査|仕様|不具合|ケース|修正|境界値)/.test(nearby)) continue;
     }
     const candidate={at,after,id,word};
     if(!includeExcluded && termExcluded(value,candidate,scope)) continue;
@@ -214,15 +223,82 @@ function linkTermsIn(root){
   if(root.matches('code')) linkInlineCode(root);
   root.querySelectorAll('code').forEach(linkInlineCode);
 }
-function startTermLinks(){
-  const roots=[document.getElementById('lesson'),document.getElementById('dict-body')];
-  const observer=new MutationObserver(records=>{
-    for(const record of records){
-      if(record.type==='characterData') linkTermText(record.target);
-      else for(const n of record.addedNodes) if(n.isConnected) linkTermsIn(n);
+// The lesson author selects relevant technical concepts in l.terms. Automatic
+// matching is only a candidate generator within this approved set. The actual
+// lesson links exactly one occurrence per concept, in reading order. Exercises,
+// controls, code blocks, examples' output, and runner UI are not link targets.
+function linkLessonTerms(){
+  const l=lessons[index],root=document.querySelector('#lesson-prose');
+  if(!root)return;
+  const approved=new Set(l.terms),seen=new Set(),scope='lesson:'+l.id;
+  // Keep the original wording and inline code; remove old repeated authored
+  // links before making the first occurrence decision.
+  const authored=new Map();
+  for(const b of root.querySelectorAll('button[data-term]')){
+    const k=b.dataset.term;
+    const s=document.createElement('span');s.dataset.authoredTerm=k;
+    while(b.firstChild)s.append(b.firstChild);
+    b.replaceWith(s);
+    if(terms[k] && !s.closest(termSkip)) {approved.add(k);authored.set(s,k);}
+  }
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){
+    const el=node.parentElement;
+    if(!el||el.closest(termSkip))continue;
+    const explicit=el.closest('[data-authored-term]');
+    if(explicit && authored.has(explicit)){
+      const id=authored.get(explicit);
+      if(seen.has(id))continue;
+      // Old explicit buttons are evidence of author intent, but exclusions
+      // still apply to the actual phrase including adjacent characters.
+      const s=explicit.textContent,prev=explicit.previousSibling?.textContent||'',next=explicit.nextSibling?.textContent||'';
+      if(termExcluded(prev+s+next,{id,at:prev.length,after:prev.length+s.length},scope))continue;
+      const b=makeTermLink(id,s);b.replaceChildren(...explicit.childNodes);explicit.replaceWith(b);seen.add(id);continue;
     }
-  });
-  for(const root of roots){linkTermsIn(root);observer.observe(root,{subtree:true,childList:true,characterData:true});}
+    if(el.closest('code')){
+      if(el.tagName!=='CODE'||el.children.length||el.textContent!==node.data)continue;
+      const s=el.textContent,lex=termLexicon(l.track),id=contextualTerm(lex.map.get(s),s,scope);
+      if(!approved.has(id)||seen.has(id))continue;
+      const prev=el.previousSibling?.textContent||'',next=el.nextSibling?.textContent||'';
+      if(termExcluded(prev+s+next,{id,at:prev.length,after:prev.length+s.length},scope))continue;
+      const b=makeTermLink(id,s);b.textContent='';el.replaceWith(b);b.append(el);seen.add(id);continue;
+    }
+    const value=node.data,prev=node.previousSibling?.textContent||'',next=node.nextSibling?.textContent||'';
+    const matches=termMatches(value,l.track,scope).filter(m=>approved.has(m.id)&&!termExcluded(prev+value+next,{...m,at:m.at+prev.length,after:m.after+prev.length},scope));
+    let last=0;const f=document.createDocumentFragment();
+    for(const m of matches){
+      if(seen.has(m.id))continue;
+      seen.add(m.id);f.append(value.slice(last,m.at),makeTermLink(m.id,m.word));last=m.after;
+    }
+    if(last){f.append(value.slice(last));node.replaceWith(f);}
+  }
+  // No automatic links for ordinary words in exercises. A persistent reference
+  // list contains the selected concepts, including those discussed only in code.
+  const list=document.querySelector('#lesson-glossary');
+  if(list){
+    list.replaceChildren();
+    for(const k of new Set([...seen,...l.terms,...approved])){
+      if(!terms[k])continue;
+      const row=document.createElement('div');row.className='lesson-glossary-row';
+      const b=makeTermLink(k,terms[k].name),d=document.createElement('p');
+      d.textContent=terms[k].definition;row.append(b,d);list.append(row);
+    }
+  }
+  root.querySelectorAll('summary').forEach(addDetailToggle);
+}
+function startTermLinks(){
+  // Dictionary entries retain their authored cross-references and the related
+  // terms list. Do not indiscriminately link every matching word in definitions.
+  const root=document.getElementById('dict-body');
+  const clean=()=>{
+    const seen=new Set();
+    for(const b of root.querySelectorAll('p button[data-term]')){
+      const id=b.dataset.term;
+      if(seen.has(id))b.replaceWith(...b.childNodes);else seen.add(id);
+    }
+  };
+  new MutationObserver(clean).observe(root,{subtree:true,childList:true});
 }
 // Answer choice text is outside the selection button so dictionary buttons
 // are never nested inside another button. Tap the text (except a term) or 選ぶ.
