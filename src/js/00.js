@@ -227,58 +227,27 @@ function linkTermsIn(root){
 // matching is only a candidate generator within this approved set. The actual
 // lesson links exactly one occurrence per concept, in reading order. Exercises,
 // controls, code blocks, examples' output, and runner UI are not link targets.
+// Inline links are a source-level editorial decision, never a word match.
+// Unreviewed legacy buttons are rendered as ordinary text.
 function linkLessonTerms(){
   const l=lessons[index],root=document.querySelector('#lesson-prose');
   if(!root)return;
-  const approved=new Set(l.terms),seen=new Set(),scope='lesson:'+l.id;
-  // Keep the original wording and inline code; remove old repeated authored
-  // links before making the first occurrence decision.
-  const authored=new Map();
-  for(const b of root.querySelectorAll('button[data-term]')){
-    const k=b.dataset.term;
-    const s=document.createElement('span');s.dataset.authoredTerm=k;
-    while(b.firstChild)s.append(b.firstChild);
-    b.replaceWith(s);
-    if(terms[k] && !s.closest(termSkip)) {approved.add(k);authored.set(s,k);}
+  const approved=new Set(l.terms),seen=new Set();
+  const forbidden='h1,h2,h3,h4,h5,h6,summary,pre,figure,table,svg,button,a,[data-no-term],.demo,.edu-terminal,.exercise';
+  for(const b of root.querySelectorAll('button[data-term]'))b.replaceWith(...b.childNodes);
+  for(const mark of root.querySelectorAll('[data-reviewed-term]')){
+    const id=mark.dataset.reviewedTerm;
+    if(!approved.has(id)||!terms[id]||seen.has(id)||mark.closest(forbidden)||!mark.closest('p,li')){
+      mark.replaceWith(...mark.childNodes);continue;
+    }
+    const b=makeTermLink(id,mark.textContent);
+    b.classList.remove('auto-term');b.classList.add('reviewed-term');
+    b.replaceChildren(...mark.childNodes);mark.replaceWith(b);seen.add(id);
   }
-  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
-  while(walker.nextNode())nodes.push(walker.currentNode);
-  for(const node of nodes){
-    const el=node.parentElement;
-    if(!el||el.closest(termSkip))continue;
-    const explicit=el.closest('[data-authored-term]');
-    if(explicit && authored.has(explicit)){
-      const id=authored.get(explicit);
-      if(seen.has(id))continue;
-      // Old explicit buttons are evidence of author intent, but exclusions
-      // still apply to the actual phrase including adjacent characters.
-      const s=explicit.textContent,prev=explicit.previousSibling?.textContent||'',next=explicit.nextSibling?.textContent||'';
-      if(termExcluded(prev+s+next,{id,at:prev.length,after:prev.length+s.length},scope))continue;
-      const b=makeTermLink(id,s);b.replaceChildren(...explicit.childNodes);explicit.replaceWith(b);seen.add(id);continue;
-    }
-    if(el.closest('code')){
-      if(el.tagName!=='CODE'||el.children.length||el.textContent!==node.data)continue;
-      const s=el.textContent,lex=termLexicon(l.track),id=contextualTerm(lex.map.get(s),s,scope);
-      if(!approved.has(id)||seen.has(id))continue;
-      const prev=el.previousSibling?.textContent||'',next=el.nextSibling?.textContent||'';
-      if(termExcluded(prev+s+next,{id,at:prev.length,after:prev.length+s.length},scope))continue;
-      const b=makeTermLink(id,s);b.textContent='';el.replaceWith(b);b.append(el);seen.add(id);continue;
-    }
-    const value=node.data,prev=node.previousSibling?.textContent||'',next=node.nextSibling?.textContent||'';
-    const matches=termMatches(value,l.track,scope).filter(m=>approved.has(m.id)&&!termExcluded(prev+value+next,{...m,at:m.at+prev.length,after:m.after+prev.length},scope));
-    let last=0;const f=document.createDocumentFragment();
-    for(const m of matches){
-      if(seen.has(m.id))continue;
-      seen.add(m.id);f.append(value.slice(last,m.at),makeTermLink(m.id,m.word));last=m.after;
-    }
-    if(last){f.append(value.slice(last));node.replaceWith(f);}
-  }
-  // No automatic links for ordinary words in exercises. A persistent reference
-  // list contains the selected concepts, including those discussed only in code.
   const list=document.querySelector('#lesson-glossary');
   if(list){
     list.replaceChildren();
-    for(const k of new Set([...seen,...l.terms,...approved])){
+    for(const k of l.terms){
       if(!terms[k])continue;
       const row=document.createElement('div');row.className='lesson-glossary-row';
       const b=makeTermLink(k,terms[k].name),d=document.createElement('p');

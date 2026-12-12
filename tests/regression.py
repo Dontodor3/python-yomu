@@ -76,15 +76,10 @@ try:
         assert version_response.json() == json.loads((ROOT/'site/version.json').read_text(encoding='utf-8'))
         results['published_version'] = version_response.json()
         results['counts'] = {'lessons':113,'python':96,'math':17,'terms':263,'examples':299}
-        # Candidate recognition is not permission to link arbitrary words.
-        assert page.evaluate("""() => termMatches('手入力、入力','python','lesson:1.2',true).filter(x=>x.id==='input').length""")==2
-        assert page.evaluate("""() => termMatches('手入力、入力','python','lesson:1.2').filter(x=>x.id==='input').length""")==1
-        assert not page.evaluate("""() => termMatches('三人のテストの点数72、86、91','python','lesson:5.7').some(x=>x.id==='test')""")
-        assert not page.evaluate("""() => termMatches('テストの点数をプログラムで計算する','python','lesson:7.4').some(x=>x.id==='test')""")
-        assert page.evaluate("""() => termMatches('コードを実行してテストする','python','lesson:1.9').some(x=>x.id==='test')""")
-        assert page.evaluate("""() => termMatches('条件式','python','lesson:7.8')[0].id""")=='conditional_expression'
-        assert page.evaluate("""() => termMatches('要素、set','math','lesson:M12').map(m=>m.id)""")==['element','set']
-        assert not page.evaluate("""() => termMatches('キーを押す','python','lesson:1.2').some(x=>x.id==='dict_key')""")
+        # Matching a glossary spelling must never create an inline link.
+        page.evaluate("go(1)")
+        assert page.locator('#lesson-prose .auto-term').count()==0
+        assert page.locator('#lesson-prose [data-term="input"]').count()==1
         page.evaluate("go(1)")
         assert page.locator('#lesson-prose button[data-term="input"]').count()==1
         assert page.locator('#lesson-prose button[data-term="output"]').count()==1
@@ -102,7 +97,7 @@ try:
         for lid in ['5.7','7.4']:
             page.evaluate("(i)=>go(i)",next(i for i,l in enumerate(lessons) if l['id']==lid))
             assert page.locator('#lesson-prose button[data-term="test"]').count()==0
-        results['recurring_terms']='first technical occurrence only, author-selected terms, ordinary-word exclusions, persistent glossary, protected code and exercises'
+        results['recurring_terms']='explicit editorial markers only; no automatic matching; heading/code/exercise protection; persistent glossary'
         # Exercise each actual renderer at every requested width.
         for width in [320,360,393,430,768,1280]:
             page.set_viewport_size({'width':width,'height':900})
@@ -114,6 +109,9 @@ try:
                 assert page.locator('#lesson .term-note').count()==0, l['id']
                 links=page.locator('#lesson-prose button[data-term]').evaluate_all('els=>els.map(e=>e.dataset.term)')
                 assert len(links)==len(set(links)), (l['id'],links)
+                authored=page.evaluate('''body=>{const t=document.createElement("template");t.innerHTML=body;return [...t.content.querySelectorAll("[data-reviewed-term]")].map(e=>e.dataset.reviewedTerm)}''',l['body'])
+                assert links==authored, (l['id'],links,authored)
+                assert page.locator('#lesson-prose .auto-term').count()==0
                 if width == 393:
                     results.setdefault('glossary_context',{})[l['id']]=page.locator('#lesson-prose button[data-term]').evaluate_all("""els=>els.map(e=>({id:e.dataset.term, surface:e.textContent, context:e.closest('p,h2,h3,td,li,summary')?.textContent||e.parentElement.textContent}))""")
                 listed=page.locator('#lesson-glossary button[data-term]').evaluate_all('els=>els.map(e=>e.dataset.term)')
