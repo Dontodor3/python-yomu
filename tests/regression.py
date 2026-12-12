@@ -91,6 +91,18 @@ try:
         page.locator('#lesson .answer-option').first.click()
         expect(page.locator('#lesson .answer-option').first).to_have_attribute('aria-pressed','true')
         expect(page.locator('#feedback')).not_to_be_empty()
+        # A summary's dictionary links and its disclosure affordance must work independently.
+        page.evaluate("(i)=>go(i)", next(i for i,l in enumerate(lessons) if l['id']=='3.2.1'))
+        detail=page.locator('#lesson details.chapter3-layer').filter(has=page.locator('summary button[data-term]')).first
+        expect(detail.locator('summary > .detail-toggle')).to_be_visible()
+        detail.locator('summary button[data-term]').first.click()
+        expect(page.locator('#dictionary')).to_be_visible()
+        assert detail.get_attribute('open') is None
+        page.locator('#dict-close').click()
+        detail.locator('summary > .detail-toggle').click()
+        assert detail.get_attribute('open') is not None
+        detail.locator('summary > .detail-toggle').click()
+        assert detail.get_attribute('open') is None
         results['recurring_terms']='repeat occurrences, longest match, protected code, independent answer controls'
         # Exercise each actual renderer at every requested width.
         for width in [320,360,393,430,768,1280]:
@@ -118,10 +130,10 @@ try:
                     assert all(x['white'] in ['pre','pre nowrap'] and x['wrap']=='normal' for x in custom), (width,l['id'],custom)
                 if l['id'].startswith(('3.','4.')):
                     for detail in page.locator('#lesson details.chapter3-layer').all():
-                        detail.locator('summary').click()
+                        detail.locator('summary > .detail-toggle').click()
                         assert detail.get_attribute('open') is not None
                         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
-                        detail.locator('summary').click()
+                        detail.locator('summary > .detail-toggle').click()
                     if l.get('demo'):
                         for case_index in range(page.locator('#demo select option').count()):
                             page.locator('#demo select').select_option(index=case_index)
@@ -163,7 +175,7 @@ try:
             demo = page.locator('#demo')
             for select in demo.locator('select').all():
                 if select.locator('option').count()>1: select.select_option(index=1)
-            for button in demo.locator('button').all():
+            for button in demo.locator('button:not([data-term])').all():
                 if button.is_visible() and button.is_enabled(): button.click()
         # Persistence and the original JSON transfer format.
         page.evaluate('(i)=>go(i)',0)

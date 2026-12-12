@@ -1,7 +1,7 @@
 // Dictionary links are generated from the authoritative glossary on every render.
 // Preserve explicit author links, code, output, controls and the original text.
 let termLexicons = new Map();
-const termSkip = 'button,a,[data-term],pre,textarea,input,select,option,svg,script,style,footer,[contenteditable],.eyebrow,.term-note,.terms-list,.related,#dict-list,#live-status,.edu-terminal,.mock-screen,.concept-screen';
+const termSkip = '[data-no-term],button,a,[data-term],pre,textarea,input,select,option,svg,script,style,footer,[contenteditable],.eyebrow,.term-note,.terms-list,.related,#dict-list,#live-status,.edu-terminal,.mock-screen,.concept-screen';
 const termAliases = {
   source:['コード','ソースコード'], implementation:['言語処理系','Python処理系'],
   binding:['名前束縛'], rebinding:['再代入','再束縛'],
@@ -129,9 +129,18 @@ function linkInlineCode(el){
   const b=makeTermLink(lex.map.get(s),s);b.textContent='';
   el.replaceWith(b);b.append(el);
 }
+function addDetailToggle(summary){
+  if(summary.querySelector(':scope > .detail-toggle')) return;
+  const hint=document.createElement('span');
+  hint.className='detail-toggle';hint.dataset.noTerm='1';
+  hint.setAttribute('aria-hidden','true');hint.textContent='開閉';
+  summary.append(hint);
+}
 function linkTermsIn(root){
   if(root.nodeType===Node.TEXT_NODE){linkTermText(root);return;}
   if(root.nodeType!==Node.ELEMENT_NODE || root.closest(termSkip)) return;
+  if(root.matches('summary')) addDetailToggle(root);
+  root.querySelectorAll('summary').forEach(addDetailToggle);
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   const nodes=[];while(walker.nextNode()) if(eligibleTermText(walker.currentNode)) nodes.push(walker.currentNode);
   nodes.forEach(linkTermText);
