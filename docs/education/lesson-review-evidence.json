@@ -530,21 +530,51 @@
       }
     },
     "4.2.3": {
-      "references": [
-        "1.2",
-        "2.5.2",
-        "3.2.1"
+      "comparison": "旧本文は未定義とNoneの差を説明していたが、空文字列の改行出力を確認する独立コードがなく、操作欄のisの意味も未導入だった。",
+      "prerequisites": "名前と対象の対応、代入の順序、printの引数の評価、None、空文字列、例外。",
+      "changes": "誤った順序と修正した順序、未調査と無料、未定義とNoneと0と空文字列、delで対応だけを解除する例を再構成。",
+      "visual": "比較表4行と操作3ケースを照合。出力と例外の表示を分離。",
+      "assessment": "完全コード5件、Noneの意味を区別する設問追加。既存実行例3件維持。",
+      "sentences": "名前の表記、対応の有無、値があることを区別し、Noneを未調査とするのは設計上の約束であると説明。",
+      "links": [
+        "name",
+        "exception",
+        "name_error",
+        "binding",
+        "none",
+        "unbinding",
+        "namespace",
+        "scope"
       ],
-      "comparison": "1.2は誤りを具体的な操作別に分析する。2.5.2は実際のコードを比較し、実行の違いを説明する。旧4.2.3では誤った順序のコードはあるが訂正版の実際の出力がなく、エラーとprintの出力の違いが弱かった。",
-      "prerequisites": "実行順、名前の参照、None、整数、文字列の既習内容を利用。",
-      "changes": "金額表示の訂正版と出力360を追加。名前の未定義、None、空文字列とエラー情報・標準出力の違いを説明し、delの用途を過大に見せない。",
-      "visual": "旧本文の比較表と操作ケースを維持。表の各行が独立した状態であるという説明を再確認。",
-      "assessment": "既存の例外検査と演習を維持し、訂正版の期待出力を1件追加。",
+      "figure_cases": [
+        {
+          "case": "未定義",
+          "reading": "printの括弧内の名前を評価できない。",
+          "conclusion": "NameError、printによる出力なし。"
+        },
+        {
+          "case": "Noneへの束縛",
+          "reading": "totalを評価してNoneを得る。二つ目のprintはisで同じ対象かを調べる。",
+          "conclusion": "NoneとTrueが表示される。"
+        },
+        {
+          "case": "del totalの後",
+          "reading": "savedとtotalを同じ整数に関連付けてtotalとの対応だけを解除。",
+          "conclusion": "360を表示した後でNameError。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
         "src/diagrams/c4-4.2.3.json": "7cf8bd18aa897c0e0a35f57222a574e178f739e2",
         "src/examples/4.2.3.json": "8fd9ab19b1557c3faeab216743529b991728f75f",
-        "src/lessons/4.2.3.json": "ee1b428214d90ff2eada775d72cfaeac790dbc6e"
+        "src/lessons/4.2.3.json": "0732a507e11ff13c639d22598456f8c3dc9c8397"
       }
     },
     "6.1": {
@@ -1598,6 +1628,255 @@
         "src/diagrams/c4-4.2.2.json": "fcd5adc5a22df28a18a373e1368900df4d6c99eb",
         "src/examples/4.2.2.json": "a8f4ac0261a48158ecd5280b41e2ea217c1d9373",
         "src/lessons/4.2.2.json": "5f7f5333c9d6b0996fad7d6c0220ea954fd31a9c"
+      }
+    },
+    "4.3.1": {
+      "comparison": "旧本文は最初のリスト例で表示をせず、角括弧がないことだけを理由に複製されないと説明していた。",
+      "prerequisites": "リストを作る角括弧とカンマ、名前、評価、束縛、参照、TrueとFalse。",
+      "changes": "共有の表示、参照図、==とis、別々のリスト、再束縛を段階化。名前から同じ対象を得ることが複製しない理由であると明示。",
+      "visual": "枠数、矢印の行き先、図のAとBの意味を説明。",
+      "assessment": "完全コード4件、別々のリストにisを使う問題を追加。実行例3件維持。",
+      "sentences": "同じ値を持つことと同じ一つの対象であることを区別し、bが名前a自体を参照するわけではないと説明。",
+      "links": [
+        "list_type",
+        "object",
+        "binding",
+        "reference",
+        "aliasing",
+        "equality",
+        "identity"
+      ],
+      "figure_cases": [
+        {
+          "case": "共有の静的図",
+          "reading": "左のaとb、右のリストA、二本の矢印が同じ枠。",
+          "conclusion": "同じリストを二つの名前で利用。"
+        },
+        {
+          "case": "b = a",
+          "reading": "aとbの矢印が一つのリストAへ。",
+          "conclusion": "一つの対象。"
+        },
+        {
+          "case": "b = [10, 20]",
+          "reading": "別の枠AとB。枠内の内容は同じ。",
+          "conclusion": "内容が同じでも対象は二つ。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c4-4.3.1.json": "d793fb08100ee065a34f2c537e448bfeb3c16c9e",
+        "src/examples/4.3.1.json": "7fd098305ac392863853913618ce98b7efc9d5c6",
+        "src/lessons/4.3.1.json": "0205dd1114f1f5e3304127696a03c5151d10b839"
+      }
+    },
+    "4.3.2": {
+      "comparison": "旧本文は位置の参照と要素の変更を続けて導入していた。操作図にない青い区画を案内していた。",
+      "prerequisites": "リスト、要素、0始まりの位置、名前の参照、代入対象、可変性と不変性。",
+      "changes": "位置0と1を表示するコードを先に追加。要素への代入と名前への代入を独立例で比較。文字列の変更失敗と名前の再束縛も実行例として提示。",
+      "visual": "静的図の小枠・青色と操作図の枠の違いを区別し、存在しない青区画への案内を修正。リスト要素用の辞典項目を使用。",
+      "assessment": "完全コード6件、文字列の再束縛を判断する問題を追加。実行例3件維持。",
+      "sentences": "位置の参照先を変更することと整数自体を変更すること、名前の対応を変更することを区別。",
+      "links": [
+        "object",
+        "collection_element",
+        "index_concept",
+        "reference",
+        "assignment_target",
+        "assignment",
+        "item_assignment",
+        "mutable",
+        "rebinding",
+        "immutable"
+      ],
+      "figure_cases": [
+        {
+          "case": "共有されたリストの静的図",
+          "reading": "左のaとb、右の大枠A、小枠の位置0が青、99と20。",
+          "conclusion": "同じリストの位置0だけを変更。"
+        },
+        {
+          "case": "再束縛の静的図",
+          "reading": "上の枠Bにa、下の枠Aにbの矢印がつながる。",
+          "conclusion": "元のリストは変化しない。"
+        },
+        {
+          "case": "a[0] = 99",
+          "reading": "操作図の一つの枠Aに[99, 20]、二本の矢印が同じ枠。",
+          "conclusion": "二つの名前から変更後の内容を得る。"
+        },
+        {
+          "case": "a = [99, 20]",
+          "reading": "二つの枠BとA、aだけがBを指す。",
+          "conclusion": "bからは元の内容を得る。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c4-4.3.2.json": "12c5557b1de79731b31b682030f0bf98d7ea5dbb",
+        "src/examples/4.3.2.json": "79b9db96f266e7e6b2a965c5fbe0d2d30116b0ec",
+        "src/lessons/4.3.2.json": "31710999f5570aac40caa7d7baed7c3578f815c5"
+      }
+    },
+    "4.4.1": {
+      "comparison": "旧本文は連鎖代入、アンパック、交換の例があったが、要素数の不一致や順次代入による交換失敗を独立したコードとして検証していなかった。",
+      "prerequisites": "名前への代入、右辺の評価、リストと要素、共有、カンマ、タプルの最小限の定義。",
+      "changes": "連鎖代入、タプルからのアンパック、リストからのアンパック、数の不一致、順次代入失敗、正しい交換の6例。",
+      "visual": "交換図の上段の右辺ラベルと二つの青枠、下段の代入先と矢印を対応させた。操作3ケースを明示。",
+      "assessment": "完全コード6件、aがリストか整数か判断する問題を追加。既存実行例4件維持。",
+      "sentences": "交換は同時代入だからではなく右側の二つの値を先に得るため成立。左側の代入先数と右側の要素数を区別。",
+      "links": [
+        "evaluation",
+        "assignment_target",
+        "assignment",
+        "chained_assignment",
+        "tuple",
+        "binding",
+        "unpacking"
+      ],
+      "figure_cases": [
+        {
+          "case": "交換の静的図",
+          "reading": "右側b,aから得た4と3の青枠、下向き矢印の先にa=4とb=3。",
+          "conclusion": "両値を取得してから左側に割り当てる。"
+        },
+        {
+          "case": "連鎖代入",
+          "reading": "aとbが一つのリストAを指す。",
+          "conclusion": "右端の式の評価は一回。"
+        },
+        {
+          "case": "アンパック",
+          "reading": "a,b = 3,4を実行しaとbを表示。",
+          "conclusion": "3、4を順に表示。"
+        },
+        {
+          "case": "交換",
+          "reading": "a=3、b=4からa,b=b,aを実行。",
+          "conclusion": "4、3を順に表示。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c4-4.4.1.json": "ef35ff5d4626a40c2e19a049f04a28250fe2a907",
+        "src/examples/4.4.1.json": "19ec37fe5a2ddef5094510620dbd0cca8d35c74b",
+        "src/lessons/4.4.1.json": "fcd5303dd777b66abf8da4f919e9dd84e13f262e"
+      }
+    },
+    "4.4.2": {
+      "comparison": "旧本文は通常代入の整数例が本文中の断片のみで、リストの+=の説明が二重だった。",
+      "prerequisites": "整数の不変性、代入と演算子、共有、可変なリスト、再束縛。",
+      "changes": "整数で通常代入と+=の完全コードを並べ、別の名前に残した以前の整数、共有リストの拡張と新規リストへの再束縛を順に導入。",
+      "visual": "操作図のA・Bの印、枠と矢印の意味、整数ケースの出力を説明。",
+      "assessment": "完全コード5件、普通の+では元のリストが変わらない問題を追加。実行例3件維持。",
+      "sentences": "同じ名前から得られる内容が同じでも、他の名前から見える内容は異なると説明。通常の+と+=の一般的な差も詳細に分離。",
+      "links": [
+        "assignment",
+        "operator",
+        "augmented_assignment",
+        "aliasing",
+        "rebinding",
+        "mutable"
+      ],
+      "figure_cases": [
+        {
+          "case": "score += 5",
+          "reading": "整数のコードと15の出力を読む。",
+          "conclusion": "得た整数15へ再束縛。"
+        },
+        {
+          "case": "a += [30]",
+          "reading": "一つの枠Aの末尾に30、aとbの矢印が同じ枠。",
+          "conclusion": "既存リストの内容を拡張。"
+        },
+        {
+          "case": "a = a + [30]",
+          "reading": "別の枠Bに[10,20,30]、Aに[10,20]、aとbの行き先が異なる。",
+          "conclusion": "通常の+が新しいリストを作る。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c4-4.4.2.json": "8e18c3e73a3edc7494470bdacacfffd6859b768c",
+        "src/examples/4.4.2.json": "5069b602001e7977f1f3afaca0b32a01fe43fbd3",
+        "src/lessons/4.4.2.json": "621286f10290820d5f8efacc721330c8e763e203"
+      }
+    },
+    "4.5": {
+      "comparison": "旧本文は失敗時の同一性を表示しておらず、別の初期値での検証が本文中で実行可能でなかった。",
+      "prerequisites": "章内の名前、束縛、参照、共有、可変性、位置指定、is、copyメソッドの最小限の導入。",
+      "changes": "仕様、失敗コード、修正、両方の内容と同一性の比較表、初期値だけを変える再検証。固定値9の代入を元の先頭値から1を引く同じ計算に統一。",
+      "visual": "失敗図のtrialの縦位置を修正し、図の矢印と枠の対応を説明。修正前後の操作図を照合。",
+      "assessment": "完全コード3件、trialのみの表示では仕様を検証できない問題を追加。実行例3件も同じ減算に統一。",
+      "sentences": "元の記録を残すことを合格条件にし、例外が起きないことと仕様を満たすこと、浅いコピーで内部の対象が独立するかを区別。",
+      "links": [
+        "assignment",
+        "binding",
+        "reference",
+        "aliasing",
+        "mutable",
+        "method_concept",
+        "identity",
+        "testcase",
+        "shallow_copy"
+      ],
+      "figure_cases": [
+        {
+          "case": "失敗の静的図",
+          "reading": "二つの名前の矢印が一つのリストAに向かう。",
+          "conclusion": "元の内容まで[9,20]に変化。"
+        },
+        {
+          "case": "失敗例",
+          "reading": "originalとtrialが同じ枠A。",
+          "conclusion": "試験用リストを独立させていない。"
+        },
+        {
+          "case": "修正例",
+          "reading": "originalの矢印はA、trialはB。先頭10と9を比較。",
+          "conclusion": "元の記録を残して検討用のみ変更。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.4.2",
+        "3.3.3"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c4-4.5.json": "1ac51d41b8c2e7967d7259faca0c5fc0e393caeb",
+        "src/examples/4.5.json": "cdfd21082b993c0b5e74b60c4f73312e37af49a3",
+        "src/lessons/4.5.json": "c9915221376cf5364f305ccd5103a6dd64d6b691"
       }
     }
   },
