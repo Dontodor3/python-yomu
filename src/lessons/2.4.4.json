@@ -2,10 +2,10 @@
   "id": "2.4.4",
   "title": "単純文と複合文",
   "goal": "単純文と複合文の違いを、条件に従う文の包含関係で理解する。",
-  "body": "<p>例えば、店で商品の在庫数を調べ、在庫がある場合だけ「販売できます」と表示するプログラムを作るとします。在庫が0なら、この表示は行わないようにします。Pythonではこのような処理を指定するとき、一つの文の中に別の文を組み込む構文を使います。その構造を理解するために、まずコードの字下げと、条件が成立するかを調べる方法を学びます。</p><h3>字下げ（インデント）とは何か</h3><p>行の先頭に空白文字を入れて、文字を書き始める位置を右にずらすことを<button class=\"term\" data-term=\"indentation\" type=\"button\">インデント</button>（indentation）と呼びます。空白文字もコードを構成する文字です。次の図では点一つが空白一個、縦線が行頭の基準です。上段と下段のprintの開始位置を比較します。点は説明用の印で、コードには書きません。</p><figure class=\"edu-visual\"><div class=\"edu-code-scroll\"><div class=\"edu-indent-demo\"><div class=\"edu-ruler\">行頭</div><div><code>print(\"A\")</code><small>空白0個</small></div><div><code><span class=\"edu-space\">·</span><span class=\"edu-space\">·</span><span class=\"edu-space\">·</span><span class=\"edu-space\">·</span>print(\"A\")</code><small>空白4個</small></div></div></div><figcaption>点は空白を見えるようにした印です。実際のコードには書きません。</figcaption></figure><h3>条件を満たす場合だけ処理を行う</h3><p>在庫が残っている場合だけ「販売できます」と表示したいとします。在庫が0より大きいかを調べ、成立するときだけ表示します。この判断の基準が条件です。Pythonで <code>&gt;</code> は左の数が右の数より大きいかを比較する記号です。<code>3 &gt; 0</code> の結果はTrue（真、成立）、<code>0 &gt; 0</code> の結果はFalse（偽、不成立）です。この二つを真偽値（Boolean value）と呼びます。</p><pre><code>print(3 &gt; 0)\nprint(0 &gt; 0)</code></pre><p>出力は順にTrue、Falseです。比較だけでは処理を選びません。条件に応じて実行する処理を選ぶ仕組みを条件分岐（conditional branching）と呼びます。Pythonではif（もし〜なら）に続けて条件を書き、コロン（:）で区切り、次の行から条件に従う文を字下げします。</p><pre><code>if 3 &gt; 0:\n    print(\"販売できます\")\nprint(\"確認終了\")</code></pre><p>2行目には空白4個があり、ifに書いた条件が成立した場合に実行される文です。3行目には字下げがないので、2行目とは異なり、ifの条件に従う文ではありません。この例では条件が真なので両方表示します。条件が偽なら2行目だけを飛ばします。4個は推奨される字下げの深さであり、Pythonの文法が常に4個を要求するわけではありません。</p><p>在庫があるときだけ「販売できます」と表示するコードを考えます。在庫の有無にかかわらず、最後には「確認終了」と表示する仕様です。条件を調べる式と、条件に従って実行される文を組み合わせます。</p>\n<pre><code>stock = 3\nif stock &gt; 0:\n    print(&quot;販売できます&quot;)\nprint(&quot;確認終了&quot;)</code></pre>\n<p>左端に行番号を付け、条件に従う3行目だけを青くしました。条件が偽なら青い行は実行されません。4行目はifと同じ字下げの深さなので、条件にかかわらず実行されます。</p><figure class=\"edu-visual\"><div class=\"edu-code-scroll\"><div class=\"edu-code-group\"><div class=\"\"><span class=\"edu-lineno\">1</span><code>stock = 3</code></div><div class=\"\"><span class=\"edu-lineno\">2</span><code>if stock &gt; 0:</code></div><div class=\"edu-controlled\"><span class=\"edu-lineno\">3</span><code>    print(\"販売できます\")</code></div><div class=\"\"><span class=\"edu-lineno\">4</span><code>print(\"確認終了\")</code></div></div></div><figcaption>ifの条件に従うのは3行目</figcaption></figure>\n<h3>在庫数を変更した場合</h3><p>stockは在庫数の名前です。3を0に変え、条件が成立するか比較します。</p><div class=\"edu-table\"><table><thead><tr><th>在庫数</th><th>stock > 0</th><th>表示の順序</th></tr></thead><tbody><tr><td>3</td><td>True</td><td>販売できます → 確認終了</td></tr><tr><td>0</td><td>False</td><td>確認終了</td></tr></tbody></table></div>\n<h3>単純文・複合文</h3>\n<p>Pythonでは文を大きく二つに分類します。代入文や式文のように一つの論理行（文法上まとめられた行）の中に収まる文が<button class=\"term\" data-term=\"simple_statement\" type=\"button\">単純文</button>（simple statement）です。if文のように、別の文を内部に含み、それらをいつ実行するかなどを指定する文が<button class=\"term\" data-term=\"compound_statement\" type=\"button\">複合文</button>（compound statement）です。if文のほか、繰り返しや関数定義なども複合文です。</p>\n<div class=\"edu-table\"><table><thead><tr><th>文の分類</th><th>例</th></tr></thead><tbody><tr><td>単純文</td><td>代入文、式文</td></tr><tr><td>複合文</td><td>if文、繰り返し文、関数定義など</td></tr></tbody></table></div>\n<p>操作図では在庫を3または0に変え、ifの内側と外側のどの文が実行されるかを確かめます。</p>",
+  "body": "<p>Pythonの文には、値を名前に関連付ける文や、関数を呼び出す文などがあります。さらに、一つの文の内部に別の文を置き、その文を実行するかどうかなどを決める書き方があります。この節では、在庫に応じて表示を変える例を使い、文の構成による分類を学びます。</p><h3>条件に合う場合だけ処理を行う</h3><section class=\"standalone-example\" data-example-id=\"2.4.4-stock\"><p>例えば店で商品を販売しており、在庫が1個以上ある場合だけ「販売できます」と表示したいとします。在庫が0個なら、その案内は表示しません。ただし、在庫数に関係なく最後には「確認終了」と表示します。</p><p>まず、在庫が0より大きいかを調べる必要があります。このように、何かを実行するか判断するために調べる事柄を<span data-reviewed-term=\"condition\">条件</span>（condition）と呼びます。Pythonでは、左の数が右の数より大きいか調べるために&gt;という記号を使います。条件が成立する場合はTrue、成立しない場合はFalseという値が得られます。</p><pre><code>print(3 &gt; 0)\nprint(0 &gt; 0)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div><p>3は0より大きいので、1行目はTrueを表示します。0は0より大きくないので、2行目はFalseを表示します。比較して答えを得ることはできますが、これだけでは条件によって別の処理を実行することはできません。</p><p>Pythonではifという語を使うことで、ある条件が真の場合だけ特定の文を実行するよう指定できます。ifの右側に条件を調べる式を書き、末尾にコロン（:）を書きます。次の行の先頭に空白を入れ、条件に従う文を書きます。行の先頭に空白を入れて右にずらすことを字下げ、または<span data-reviewed-term=\"indentation\">インデント</span>（indentation）と呼びます。</p><p>下の図は、字下げをしていないコードと、先頭に空白を4個入れたコードを比べるためのものです。左の縦線が行の開始位置です。下段の四つの点は、見えない空白を一個ずつ表すための印です。実際にコードを書くときには点を入力せず、空白を入力します。上下のprintの書き始めの位置を比べてください。この図は字下げの位置だけを説明しており、二行をそのまま実行する例ではありません。</p><figure class=\"edu-visual\"><div class=\"edu-code-scroll\"><div class=\"edu-indent-demo\"><div class=\"edu-ruler\">行頭</div><div><code>print(\"A\")</code><small>空白0個</small></div><div><code><span class=\"edu-space\">·</span><span class=\"edu-space\">·</span><span class=\"edu-space\">·</span><span class=\"edu-space\">·</span>print(\"A\")</code><small>空白4個</small></div></div></div><figcaption>点は空白を見えるようにした印です。実際のコードには書きません。</figcaption></figure><p>それでは在庫数3個の場合をコードで確認します。</p><pre><code>stock = 3\nif stock &gt; 0:\n    print(\"販売できます\")\nprint(\"確認終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>販売できます\n確認終了</pre></div><p>1行目でstockという名前に整数3を関連付けます。2行目でstock &gt; 0を評価するとTrueです。その次の3行目は4個の空白で字下げされているため、ifの条件に従う文です。条件が真なので実行します。4行目はifと同じ位置から書き始めているため、条件に従う範囲の外にあります。よって3行目と4行目の両方が実行されます。</p><p>次の図はそのコードで、ifに従う文がどこかを示しています。左の数字は説明用の行番号です。青い背景が付いた3行目が条件に従う文です。青い色は実行済みという印ではなく、条件が真のときに実行する範囲の印です。2行目のifと4行目のprintの開始位置がそろっていることも確認してください。</p><figure class=\"edu-visual\"><div class=\"edu-code-scroll\"><div class=\"edu-code-group\"><div class=\"\"><span class=\"edu-lineno\">1</span><code>stock = 3</code></div><div class=\"\"><span class=\"edu-lineno\">2</span><code>if stock &gt; 0:</code></div><div class=\"edu-controlled\"><span class=\"edu-lineno\">3</span><code>    print(\"販売できます\")</code></div><div class=\"\"><span class=\"edu-lineno\">4</span><code>print(\"確認終了\")</code></div></div></div><figcaption>ifの条件に従うのは3行目</figcaption></figure><p>在庫が0の場合、同じ範囲が条件に従いますが、その文は実行されません。</p><pre><code>stock = 0\nif stock &gt; 0:\n    print(\"販売できます\")\nprint(\"確認終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>確認終了</pre></div><p>2行目はFalseになるため、3行目だけを飛ばし、4行目を実行します。字下げの位置を変えていないので、どの文がifに従うかは在庫数が変わっても同じです。</p><p>下の操作欄では在庫3個と0個を選べます。1行目の数だけが切り替わり、青い背景は3行目のままです。コードの直下には2行目の条件の答えが表示され、その下には実際の出力が示されます。両方の在庫数で確認終了が表示される理由を、4行目の開始位置から説明できるようにしてください。</p><div id=\"demo\" class=\"demo\"></div></section><h3>文の内部に別の文があるということ</h3><p>例えば<code>stock = 3</code>は一つの代入文です。その内部には、値を指定する式はありますが、実行する別の文は含まれていません。<code>print(\"確認終了\")</code>も一つの式文です。一方、if stock &gt; 0:と、その下に字下げされたprint(\"販売できます\")は、二つを合わせて一つのif文です。printの行は単独では式文ですが、このコードではif文の内部に含まれています。</p><p>Pythonでは、代入文や式文のように文法上の一行に収まる文を<span data-reviewed-term=\"simple_statement\">単純文</span>（simple statement）と呼びます。if文のように別の文を内部に含み、どのような場合に実行するかなどを指定する文を<span data-reviewed-term=\"compound_statement\">複合文</span>（compound statement）と呼びます。複合文は、複数の行があるから複合文と呼ぶわけではありません。別の文のまとまりを内部に持つという構造が重要です。文法上の行と実際の改行の違いは2.5.2節で学びます。</p><p>上の在庫のコードには、他の文の内部に置かれていない文が三つあります。1行目の代入文、2〜3行目で作るif文、4行目の式文です。3行目にも一つの式文がありますが、それはif文の内部の文です。文の数を数えるときには、どの階層の文を数えるかを区別します。</p><details class=\"chapter3-layer\"><summary>詳細 ― 複合文を構成する部分</summary><p>if stock &gt; 0:の行は、どのような場合に処理を行うかを指定する部分です。その下には条件に従う一つ以上の文があります。この文のまとまりを<span data-reviewed-term=\"suite\">スイート</span>（suite）と呼びます。条件を指定する部分とその文のまとまりを組にしたものを<span data-reviewed-term=\"clause\">節</span>（clause）と呼びます。if文はこのような節を一つ以上持つ複合文です。elseなどの追加の節は第7章で学びます。</p></details>",
   "example": "ifは複合文。内側の文の実行を条件で選ぶ。インデントは文の所属を示す。",
   "demo": "c2if",
-  "detail": "<p>複合文は一つ以上の節（clause）から構成されます。節には <code>if 条件:</code> のようなヘッダーと、制御される文のまとまり（suite）があります。if・elif・elseの詳細は第7章で扱います。単純文は一つの論理行内に収まる文です。複合文は通常複数行ですが、<code>if True: print(1)</code> のように一行で書けるものもあります。</p>",
+  "detail": "",
   "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
   "terms": [
     "indentation",
@@ -30,17 +30,31 @@
   ],
   "extra_questions": [
     {
-      "question": "if文の中にあるprint(\"販売できます\")は、独立した一つの処理として何文ですか？",
+      "question": "在庫のコードでifの下に字下げされたprint(\"販売できます\")は、if文の内部にあるどの種類の文ですか？",
       "options": [
         "複合文",
-        "トークン一つ",
+        "代入文",
         "式文（単純文）"
       ],
       "correct": 2,
       "feedback": [
-        "外側のif文が複合文です。",
-        "複数のトークンから構成される式文です。",
-        "呼び出し式を評価する式文です。"
+        "内部の文をまとめて条件付きにするif文が複合文です。",
+        "この行は名前に値を関連付けていません。",
+        "printの呼び出し式を単独の文として書いたものです。"
+      ]
+    },
+    {
+      "question": "stock = 3、if文（2〜3行目）、最後のprintのコードで、他の文の内部に含まれていない文は何個ですか？",
+      "options": [
+        "3個",
+        "4個",
+        "1個"
+      ],
+      "correct": 0,
+      "feedback": [
+        "代入文、if文、最後の式文の三つです。",
+        "3行目の式文はif文の内部にあります。",
+        "if文の前後にも独立した文があります。"
       ]
     }
   ]
