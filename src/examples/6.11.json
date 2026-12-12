@@ -1,0 +1,22 @@
+[
+  {
+    "title": "修正前",
+    "code": "order_id = \"007\"\nprice = \"1250\"\nshipping = \"350\"\nprint(int(order_id))\nprint(price + shipping)",
+    "task": "仕様違反を確認する。"
+  },
+  {
+    "title": "修正後",
+    "code": "order_id = \"007\"\nprice = \"1250\"\nshipping = \"350\"\ntotal = int(price) + int(shipping)\nprint(f\"注文番号：{order_id}\")\nprint(f\"合計：{total}円\")",
+    "task": "期待結果を照合する。"
+  },
+  {
+    "title": "別の正常例",
+    "code": "order_id = \"AB12\"\nprice = \"800\"\nshipping = \"0\"\nprint(order_id)\nprint(int(price) + int(shipping))",
+    "task": "英字の番号と無料配送を検証する。"
+  },
+  {
+    "title": "不正な料金",
+    "code": "price = \"不明\"\nshipping = \"350\"\nprint(int(price) + int(shipping))",
+    "task": "例外を確認する。"
+  }
+]

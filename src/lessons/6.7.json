@@ -1,0 +1,48 @@
+{
+  "id": "6.7",
+  "title": "文字列の操作 ― メソッド",
+  "goal": "対象に結び付いた操作を呼び出し、戻り値と元のオブジェクトを区別する。",
+  "body": "<h3>オブジェクトが持つ操作を利用する</h3><section class=\"standalone-example\" data-example-id=\"6.7-trim\"><p>例えば会員番号の前後に不要な空白が付いて保存されているとします。文字列に用意されたstripを使えば前後の空白を取り除いた結果を得られます。</p><pre><code>raw = \"  A123  \"\nclean = raw.strip()\nprint(repr(raw))\nprint(repr(clean))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>'  A123  '\n'A123'</pre></div><p>raw.strip()のドット（.）の左側は対象を指定する式、右側のstripは利用する機能の名称、括弧は呼び出しです。オブジェクトに結び付いた呼び出し可能な操作をメソッド（method）と呼びます。ドットで取得できる名前付きの値は属性（attribute）と呼ばれます。全ての属性がメソッドというわけではありません。詳しい仕組みはクラスの章で扱います。</p></section><h3>文字列は不変である</h3><p>stripやreplaceを呼び出しても元の文字列の内容は変更されません。raw.strip()だけを書いてもrawは以前の文字列を参照したままです。戻り値を利用したい場合は代入します。</p><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記述（text = \"abc\"）</th><th scope=\"col\">戻り値</th></tr></thead><tbody><tr><td>text.upper()</td><td>文字列ABC</td></tr><tr><td>text.replace(\"b\", \"X\")</td><td>文字列aXc</td></tr><tr><td>text.startswith(\"a\")</td><td>True</td></tr><tr><td>text.find(\"b\")</td><td>整数1</td></tr><tr><td>text.find(\"z\")</td><td>整数-1</td></tr></tbody></table></div><p>findは最初に一致する位置を返し、見つからなければ-1を返します。-1はこのメソッドでは見つからなかったことを表します。しかしインデックスとしての-1は末尾を指すため、findの結果を無条件にインデックスへ使ってはいけません。</p><h3>分割と結合</h3><section class=\"standalone-example\" data-example-id=\"6.7-cities\"><p>例えば都市名が一つの文字列として東京,大阪,福岡と記録されているとします。カンマを区切りに都市名を分けるにはsplitを使います。結果は複数の値を順番に保持するリストです。リストは第3・4章で導入しており、操作は後続章で詳しく学びます。</p><pre><code>cities = \"東京,大阪,福岡\"\nparts = cities.split(\",\")\nprint(parts)\nprint(parts[1])\nprint(\"/\".join(parts))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['東京', '大阪', '福岡']\n大阪\n東京/大阪/福岡</pre></div><p>splitは分割した文字列のリストを返します。joinは文字列同士の間に指定の区切りを挟んで一つの文字列にします。\"/\".join(parts)でドットの左側にある/は区切り文字です。</p></section><details class=\"chapter3-layer\"><summary>詳細 ― stripとreplaceの違い</summary><p>stripは前後の空白などを取り除き、途中の空白は残します。replaceは指定された部分文字列に一致する箇所を置き換えます。\" A B \".strip()は\"A B\"、\" A B \".replace(\" \", \"\")は\"AB\"です。</p></details><details class=\"chapter3-layer\"><summary>リファレンス ― 文字列メソッド</summary><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">目的</th><th scope=\"col\">メソッド</th></tr></thead><tbody><tr><td>前後の空白を除く</td><td>strip()</td></tr><tr><td>大小文字の変換</td><td>upper() / lower()</td></tr><tr><td>置換</td><td>replace(old, new)</td></tr><tr><td>先頭・末尾の一致</td><td>startswith(prefix) / endswith(suffix)</td></tr><tr><td>一致する位置</td><td>find(sub)</td></tr><tr><td>分割・結合</td><td>split(sep) / sep.join(parts)</td></tr></tbody></table></div></details>",
+  "detail": "",
+  "example": "raw.strip()は戻り値を返す。rawの参照先は代入しない限り変わらない。",
+  "question": "text = \" abc \"の後でtext.strip()だけを実行し、print(repr(text))すると？",
+  "options": [
+    "'abc'",
+    "' abc '",
+    "None"
+  ],
+  "correct": 1,
+  "feedback": [
+    "戻り値を代入していません。",
+    "正解です。元の文字列は変更されません。",
+    "stripは文字列を返します。"
+  ],
+  "extra_questions": [
+    {
+      "question": "\"/\".join([\"A\", \"B\"])の結果は？",
+      "options": [
+        "A/B",
+        "AB/",
+        "/AB"
+      ],
+      "correct": 0,
+      "feedback": [
+        "正解です。値の間に区切りを入れます。",
+        "末尾に追加するわけではありません。",
+        "先頭に追加するわけではありません。"
+      ]
+    }
+  ],
+  "terms": [
+    "method_concept",
+    "attribute_concept",
+    "return_value",
+    "immutable",
+    "string",
+    "list_type",
+    "substring_concept"
+  ],
+  "source": "https://docs.python.org/3.12/library/stdtypes.html#string-methods 。本文・例題・図は独自作成。",
+  "demo": "",
+  "track": "python"
+}

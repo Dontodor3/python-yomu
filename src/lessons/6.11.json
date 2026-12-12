@@ -1,0 +1,48 @@
+{
+  "id": "6.11",
+  "title": "章末 ― 型と文字列の仕様を検証する",
+  "goal": "表記を保つ必要があるデータと数値計算の対象を区別する。",
+  "body": "<section class=\"standalone-example\" data-example-id=\"6.11-order\"><p>例えば配送管理のプログラムで、注文番号007、商品金額1250円、配送料350円を文字列として受け取ります。注文番号の先頭の0は番号の一部なので残し、二つの料金は足し算して合計1600円を表示します。</p><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">データ</th><th scope=\"col\">受け取った文字列</th><th scope=\"col\">必要な扱い</th></tr></thead><tbody><tr><td>注文番号</td><td>007</td><td>表記を維持</td></tr><tr><td>商品金額</td><td>1250</td><td>整数へ変換</td></tr><tr><td>配送料</td><td>350</td><td>整数へ変換</td></tr></tbody></table></div><h3>AIのコードを検査する</h3><p>AIが次のようなコードを作ったとします。</p><pre><code>order_id = \"007\"\nprice = \"1250\"\nshipping = \"350\"\nprint(int(order_id))\nprint(price + shipping)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7\n1250350</pre></div><p>最初のprintでは注文番号を整数にしたため先頭の0が失われました。次のprintでは文字列同士の+なので料金の表記が連結されています。文法が正しく実行も成功しているのに、二つとも仕様を満たしません。</p><h3>修正後の結果を照合する</h3><pre><code>order_id = \"007\"\nprice = \"1250\"\nshipping = \"350\"\ntotal = int(price) + int(shipping)\nprint(f\"注文番号：{order_id}\")\nprint(f\"合計：{total}円\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>注文番号：007\n合計：1600円</pre></div><p>番号はstrのまま扱い、料金だけをintへ変換します。f文字列は表示のために利用します。</p><h3>条件を変えて検証する</h3><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">注文番号・金額・配送料</th><th scope=\"col\">期待結果</th></tr></thead><tbody><tr><td>007、1250、350</td><td>007、1600円</td></tr><tr><td>000、0、350</td><td>000、350円</td></tr><tr><td>AB12、800、0</td><td>AB12、800円</td></tr><tr><td>007、不明、350</td><td>不正な金額を検出</td></tr></tbody></table></div><p>最後の条件では修正したコードもValueErrorになります。利用者へのエラー表示までは実装していません。AIへは、番号は変換せず、料金だけを整数へ変換すること、無効な金額の扱いは別途仕様を決めることを指示します。</p></section><details class=\"chapter3-layer\"><summary>発展 ― 金額の単位</summary><p>今回は整数円で扱う仕様です。小数の通貨や税額計算では最小通貨単位や丸めの規則を確認します。すべての金額にintが適するという意味ではありません。</p></details>",
+  "detail": "",
+  "example": "注文番号は表記を維持し、料金は計算のために数値へ変換する。",
+  "question": "注文番号007の先頭の0を残すには？",
+  "options": [
+    "intに変換",
+    "文字列のまま扱う",
+    "floatに変換"
+  ],
+  "correct": 1,
+  "feedback": [
+    "先頭の0が失われます。",
+    "正解です。番号では表記が重要です。",
+    "表記を失います。"
+  ],
+  "extra_questions": [
+    {
+      "question": "price = \"1250\"、shipping = \"350\"の合計を整数で得る式は？",
+      "options": [
+        "price + shipping",
+        "int(price + shipping)",
+        "int(price) + int(shipping)"
+      ],
+      "correct": 2,
+      "feedback": [
+        "連結になります。",
+        "連結してから変換しても合計ではありません。",
+        "正解です。個別に変換し加算します。"
+      ]
+    }
+  ],
+  "terms": [
+    "specification",
+    "testcase",
+    "expected",
+    "conversion",
+    "string",
+    "int_type",
+    "f_string"
+  ],
+  "source": "https://docs.python.org/3.12/library/stdtypes.html 。本文・例題・図は独自作成。",
+  "demo": "",
+  "track": "python"
+}

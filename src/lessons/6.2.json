@@ -1,0 +1,45 @@
+{
+  "id": "6.2",
+  "title": "浮動小数点数 ― 近似と誤差",
+  "goal": "floatの内部表現と、計算・表示・比較で生じる誤差の関係を理解する。",
+  "body": "<h3>数学の答えとfloatの結果が異なる理由</h3><section class=\"standalone-example\" data-example-id=\"6.2-distance\"><p>例えば0.1mと0.2mの長さを足すプログラムを作ります。数学上の答えは0.3mですが、Pythonで次のコードを実行すると異なる表示になります。</p><pre><code>print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0.30000000000000004\nFalse</pre></div><p>float型の値を浮動小数点数（floating-point number）と呼びます。一般的なPython処理系では、有限のビット数で二進法の小数を表す方式を使っています。全ての十進小数をその方式で正確に表せるわけではありません。</p></section><h3>有限の桁では正確に表せない数</h3><p>十進法で1/3を小数にすると0.333...と続きます。小数第3位までの0.333は1/3に近い数ですが、完全には等しくありません。二進法の小数にも同じ問題があります。二進小数の小数点右側の桁は順に1/2、1/4、1/8という重みを持ちます。</p><p>例えば二進小数0.101は0.625を正確に表します。次の図では上の分数が各桁の重み、中央の数字がその桁の値、下の数字が足し算に使う値です。青い区画の桁だけが1です。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 124\" width=\"330\" height=\"124\" role=\"img\" aria-label=\"二進小数の各桁の重み\"><text x=\"65\" y=\"23\" font-size=\"15\" text-anchor=\"middle\">1/2</text><rect x=\"25\" y=\"34\" width=\"80\" height=\"40\" rx=\"4\" class=\"edu-accent\"/><text x=\"65\" y=\"61\" font-size=\"21\" text-anchor=\"middle\" class=\"edu-mono\">1</text><text x=\"65\" y=\"98\" font-size=\"15\" text-anchor=\"middle\">0.5</text><text x=\"165\" y=\"23\" font-size=\"15\" text-anchor=\"middle\">1/4</text><rect x=\"125\" y=\"34\" width=\"80\" height=\"40\" rx=\"4\" class=\"edu-muted\"/><text x=\"165\" y=\"61\" font-size=\"21\" text-anchor=\"middle\" class=\"edu-mono\">0</text><text x=\"165\" y=\"98\" font-size=\"15\" text-anchor=\"middle\">0</text><text x=\"265\" y=\"23\" font-size=\"15\" text-anchor=\"middle\">1/8</text><rect x=\"225\" y=\"34\" width=\"80\" height=\"40\" rx=\"4\" class=\"edu-accent\"/><text x=\"265\" y=\"61\" font-size=\"21\" text-anchor=\"middle\" class=\"edu-mono\">1</text><text x=\"265\" y=\"98\" font-size=\"15\" text-anchor=\"middle\">0.125</text></svg></div><figcaption>0.5 + 0 + 0.125 = 0.625</figcaption></figure><p>一方、十進小数0.1は二進法で0.0001100110011...と無限に続きます。floatは有限の桁数で最も近い表現可能な値などに丸めて保持します。0.1と0.2の加算では近似値同士を計算し、その結果も表現可能な値へ丸めます。厳密な値との差を丸め誤差（rounding error）と呼びます。</p><h3>表示と保持している値の違い</h3><pre><code>print(0.1)\nprint(format(0.1, \".20f\"))\nprint(0.625 + 0.125)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0.1\n0.10000000000000000555\n0.75</pre></div><p>formatは指定した形式の文字列を返す関数です。.20fは小数点以下20桁で表示する指定です。普段の短い表示では見えない差が現れます。0.625や0.125のように二進法で正確に表せる数もあります。</p><h3>近い値を正しいとみなす場合</h3><p>例えば測定値の計算で0.3との差が0.000001未満なら十分という仕様を決めたとします。absは数の絶対値、つまり0からの距離を求める関数です。差の絶対値が指定の値より小さいかを調べられます。</p><pre><code>result = 0.1 + 0.2\nprint(abs(result - 0.3) &lt; 0.000001)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True</pre></div><p>この許容誤差（tolerance）は用途に合わせて決めます。円単位の金額なら最初から整数で扱える場合があります。厳密な十進小数が必要な計算にはdecimalモジュールなどを検討します。</p><details class=\"chapter3-layer\"><summary>発展 ― 精度と範囲</summary><p>通常のCPythonのfloatは倍精度の二進浮動小数点形式です。値の大きさによって隣の表現可能な数との間隔が変わります。非常に大きな数に1を加えても、丸めにより同じ値になる場合があります。</p></details><details class=\"chapter3-layer\"><summary>リファレンス ― 近似比較</summary><p>標準ライブラリのmath.iscloseは相対誤差・絶対誤差を指定して比較できます。モジュールの利用方法を学んだ後に参照してください。</p></details>",
+  "detail": "",
+  "example": "floatでは十進小数を有限の二進表現で近似するため、数学上等しい計算が==でFalseになる場合がある。",
+  "question": "0.1 + 0.2 == 0.3がFalseになる主な理由は？",
+  "options": [
+    "有限の二進表現と丸め",
+    "==は常にFalse",
+    "足し算の文法が間違い"
+  ],
+  "correct": 0,
+  "feedback": [
+    "正解です。近似された値を計算しています。",
+    "等しい値の比較はTrueになります。",
+    "文法は正しいです。"
+  ],
+  "extra_questions": [
+    {
+      "question": "0.5を有限の二進小数で正確に表せるか？",
+      "options": [
+        "表せる",
+        "表せない"
+      ],
+      "correct": 0,
+      "feedback": [
+        "正解です。1/2なので二進法の0.1です。",
+        "全ての十進小数が近似になるわけではありません。"
+      ]
+    }
+  ],
+  "terms": [
+    "float_type",
+    "binary",
+    "rounding",
+    "rounding_error",
+    "tolerance",
+    "int_type"
+  ],
+  "source": "https://docs.python.org/3.12/tutorial/floatingpoint.html 。本文・例題・図は独自作成。",
+  "demo": "",
+  "track": "python"
+}
