@@ -1,26 +1,26 @@
 [
   {
     "label": "85℃・圧力130kPa",
-    "guide": "温度・圧力の条件を確認し、独立したifとif・elifの出力を比較します。",
-    "visual": "<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">判定</th></tr></thead><tbody><tr><td>温度 &gt;= 80</td><td>真</td></tr><tr><td>圧力（kPa） &gt;= 120</td><td>真</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">構造</th><th scope=\"col\">出力</th></tr></thead><tbody><tr><td>独立したif</td><td>温度警告、圧力警告</td></tr><tr><td>if・elif</td><td>温度警告</td></tr></tbody></table></div>",
+    "guide": "上の表は85℃と130kPaがともに基準以上と示します。下の表では独立ifが両方表示、if・elifは圧力の比較を省くので温度のみです。",
+    "visual": "<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">基準以上か</th></tr></thead><tbody><tr><td>温度 &gt;= 80</td><td>真</td></tr><tr><td>圧力（kPa） &gt;= 120</td><td>真</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">構造</th><th scope=\"col\">出力</th></tr></thead><tbody><tr><td>独立したif</td><td>温度警告、圧力警告</td></tr><tr><td>if・elif</td><td>温度警告</td></tr></tbody></table></div>",
     "explanation": "両方の警告が必要なので独立したifが仕様に適合します。"
   },
   {
     "label": "85℃・圧力100kPa",
-    "guide": "温度・圧力の条件を確認し、独立したifとif・elifの出力を比較します。",
-    "visual": "<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">判定</th></tr></thead><tbody><tr><td>温度 &gt;= 80</td><td>真</td></tr><tr><td>圧力（kPa） &gt;= 120</td><td>偽</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">構造</th><th scope=\"col\">出力</th></tr></thead><tbody><tr><td>独立したif</td><td>温度警告</td></tr><tr><td>if・elif</td><td>温度警告</td></tr></tbody></table></div>",
+    "guide": "温度は基準以上、圧力は基準未満です。独立ifは圧力を評価して偽、if・elifでは圧力は未評価ですが、出力はどちらも温度だけです。",
+    "visual": "<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">基準以上か</th></tr></thead><tbody><tr><td>温度 &gt;= 80</td><td>真</td></tr><tr><td>圧力（kPa） &gt;= 120</td><td>偽</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">構造</th><th scope=\"col\">出力</th></tr></thead><tbody><tr><td>独立したif</td><td>温度警告</td></tr><tr><td>if・elif</td><td>温度警告</td></tr></tbody></table></div>",
     "explanation": "この条件だけでは両者の違いが現れません。"
   },
   {
     "label": "70℃・圧力130kPa",
-    "guide": "温度・圧力の条件を確認し、独立したifとif・elifの出力を比較します。",
-    "visual": "<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">判定</th></tr></thead><tbody><tr><td>温度 &gt;= 80</td><td>偽</td></tr><tr><td>圧力（kPa） &gt;= 120</td><td>真</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">構造</th><th scope=\"col\">出力</th></tr></thead><tbody><tr><td>独立したif</td><td>圧力警告</td></tr><tr><td>if・elif</td><td>圧力警告</td></tr></tbody></table></div>",
+    "guide": "温度は基準未満、圧力は基準以上です。どちらのコードも圧力を調べて圧力警告を表示します。",
+    "visual": "<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">基準以上か</th></tr></thead><tbody><tr><td>温度 &gt;= 80</td><td>偽</td></tr><tr><td>圧力（kPa） &gt;= 120</td><td>真</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">構造</th><th scope=\"col\">出力</th></tr></thead><tbody><tr><td>独立したif</td><td>圧力警告</td></tr><tr><td>if・elif</td><td>圧力警告</td></tr></tbody></table></div>",
     "explanation": "この条件だけでは両者の違いが現れません。"
   },
   {
     "label": "70℃・圧力100kPa",
-    "guide": "温度・圧力の条件を確認し、独立したifとif・elifの出力を比較します。",
-    "visual": "<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">判定</th></tr></thead><tbody><tr><td>温度 &gt;= 80</td><td>偽</td></tr><tr><td>圧力（kPa） &gt;= 120</td><td>偽</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">構造</th><th scope=\"col\">出力</th></tr></thead><tbody><tr><td>独立したif</td><td>なし</td></tr><tr><td>if・elif</td><td>なし</td></tr></tbody></table></div>",
+    "guide": "どちらも基準未満です。両方のコードで二つの条件を調べますが、警告は出ません。",
+    "visual": "<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">基準以上か</th></tr></thead><tbody><tr><td>温度 &gt;= 80</td><td>偽</td></tr><tr><td>圧力（kPa） &gt;= 120</td><td>偽</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">構造</th><th scope=\"col\">出力</th></tr></thead><tbody><tr><td>独立したif</td><td>なし</td></tr><tr><td>if・elif</td><td>なし</td></tr></tbody></table></div>",
     "explanation": "この条件だけでは両者の違いが現れません。"
   }
 ]

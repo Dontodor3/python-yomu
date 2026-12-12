@@ -1,43 +1,43 @@
 [
   {
     "label": "85点・80を先に判定",
-    "guide": "上から条件を調べ、最初に真になった分岐を実行します。未評価と偽は区別します。",
+    "guide": "85 >= 80が真です。表の二行目は未評価で、Aだけ表示します。",
     "visual": "<pre><code>score = 85\nif score &gt;= 80:\n    print(\"A\")\nelif score &gt;= 60:\n    print(\"B\")\nelse:\n    print(\"C\")</code></pre><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">評価結果</th></tr></thead><tbody><tr><td>score &gt;= 80</td><td>真</td></tr><tr><td>score &gt;= 60</td><td>未評価</td></tr></tbody></table></div><div class=\"edu-terminal\"><span>画面出力</span><pre>A</pre></div>",
     "explanation": "選ばれた分岐はAです。"
   },
   {
     "label": "75点・80を先に判定",
-    "guide": "上から条件を調べ、最初に真になった分岐を実行します。未評価と偽は区別します。",
+    "guide": "75 >= 80は偽、75 >= 60は真なのでBです。",
     "visual": "<pre><code>score = 75\nif score &gt;= 80:\n    print(\"A\")\nelif score &gt;= 60:\n    print(\"B\")\nelse:\n    print(\"C\")</code></pre><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">評価結果</th></tr></thead><tbody><tr><td>score &gt;= 80</td><td>偽</td></tr><tr><td>score &gt;= 60</td><td>真</td></tr></tbody></table></div><div class=\"edu-terminal\"><span>画面出力</span><pre>B</pre></div>",
     "explanation": "選ばれた分岐はBです。"
   },
   {
     "label": "50点・80を先に判定",
-    "guide": "上から条件を調べ、最初に真になった分岐を実行します。未評価と偽は区別します。",
+    "guide": "50は80にも60にも届かず、表の両行が偽でCです。",
     "visual": "<pre><code>score = 50\nif score &gt;= 80:\n    print(\"A\")\nelif score &gt;= 60:\n    print(\"B\")\nelse:\n    print(\"C\")</code></pre><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">評価結果</th></tr></thead><tbody><tr><td>score &gt;= 80</td><td>偽</td></tr><tr><td>score &gt;= 60</td><td>偽</td></tr></tbody></table></div><div class=\"edu-terminal\"><span>画面出力</span><pre>C</pre></div>",
     "explanation": "選ばれた分岐はCです。"
   },
   {
     "label": "80点・80を先に判定",
-    "guide": "上から条件を調べ、最初に真になった分岐を実行します。未評価と偽は区別します。",
+    "guide": "80 >= 80は真です。境界80点をAに含め、60の比較は未評価です。",
     "visual": "<pre><code>score = 80\nif score &gt;= 80:\n    print(\"A\")\nelif score &gt;= 60:\n    print(\"B\")\nelse:\n    print(\"C\")</code></pre><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">評価結果</th></tr></thead><tbody><tr><td>score &gt;= 80</td><td>真</td></tr><tr><td>score &gt;= 60</td><td>未評価</td></tr></tbody></table></div><div class=\"edu-terminal\"><span>画面出力</span><pre>A</pre></div>",
     "explanation": "選ばれた分岐はAです。"
   },
   {
     "label": "60点・80を先に判定",
-    "guide": "上から条件を調べ、最初に真になった分岐を実行します。未評価と偽は区別します。",
+    "guide": "60 >= 80は偽、60 >= 60は真です。境界60点はBです。",
     "visual": "<pre><code>score = 60\nif score &gt;= 80:\n    print(\"A\")\nelif score &gt;= 60:\n    print(\"B\")\nelse:\n    print(\"C\")</code></pre><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">評価結果</th></tr></thead><tbody><tr><td>score &gt;= 80</td><td>偽</td></tr><tr><td>score &gt;= 60</td><td>真</td></tr></tbody></table></div><div class=\"edu-terminal\"><span>画面出力</span><pre>B</pre></div>",
     "explanation": "選ばれた分岐はBです。"
   },
   {
     "label": "85点・60を先に判定",
-    "guide": "上から条件を調べ、最初に真になった分岐を実行します。未評価と偽は区別します。",
+    "guide": "85 >= 60が真なのでBで終了し、80の比較は未評価です。仕様ではAのはずです。",
     "visual": "<pre><code>score = 85\nif score &gt;= 60:\n    print(\"B\")\nelif score &gt;= 80:\n    print(\"A\")\nelse:\n    print(\"C\")</code></pre><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">評価結果</th></tr></thead><tbody><tr><td>score &gt;= 60</td><td>真</td></tr><tr><td>score &gt;= 80</td><td>未評価</td></tr></tbody></table></div><div class=\"edu-terminal\"><span>画面出力</span><pre>B</pre></div>",
     "explanation": "選ばれた分岐はBです。"
   },
   {
     "label": "80点・60を先に判定",
-    "guide": "上から条件を調べ、最初に真になった分岐を実行します。未評価と偽は区別します。",
+    "guide": "80 >= 60が真なのでBで終了し、80の比較は未評価です。境界でも誤ります。",
     "visual": "<pre><code>score = 80\nif score &gt;= 60:\n    print(\"B\")\nelif score &gt;= 80:\n    print(\"A\")\nelse:\n    print(\"C\")</code></pre><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件</th><th scope=\"col\">評価結果</th></tr></thead><tbody><tr><td>score &gt;= 60</td><td>真</td></tr><tr><td>score &gt;= 80</td><td>未評価</td></tr></tbody></table></div><div class=\"edu-terminal\"><span>画面出力</span><pre>B</pre></div>",
     "explanation": "選ばれた分岐はBです。"
   }
