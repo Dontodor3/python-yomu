@@ -483,20 +483,50 @@
   },
   "reviewed": {
     "4.1.1": {
-      "references": [
-        "1.2",
-        "3.2.1"
+      "comparison": "旧文で名前・値・識別子・参照・束縛の分類が連続し、役割の違いが短かった。",
+      "prerequisites": "長方形の面積と周囲の計算、名前を使う目的、整数と文字列、代入。",
+      "changes": "幅の指定を一箇所にする理由、waterの名前と文字列、値を計算することと更新すること、識別子と実行時の対応の違いを説明。",
+      "visual": "左の名前、右の整数の枠、矢印とメモリ図ではないこと、2操作ケースを説明。",
+      "assessment": "完全コード4件、waterの更新有無を判断する問題。既存実行例3件維持。",
+      "sentences": "名前の文字列とその名前から得る整数を区別し、束縛と参照の説明に具体的な役割を付けた。",
+      "links": [
+        "name",
+        "value",
+        "identifier",
+        "object",
+        "binding",
+        "reference",
+        "variable"
       ],
-      "comparison": "1.2は具体的な動作を示してから定義を導く。3.2.1はコード上の記述と実行時の対象を区別する。旧4.1.1では幅を変えた後の実際の結果が欠け、名前と識別子の説明が抽象的だった。",
-      "prerequisites": "整数、print、名前による利用を既習として、=の意味を本文で説明。",
-      "changes": "幅10の実行コードと面積50・周30を追加。waterの差を計算して表示するだけでは記録が更新されないこと、引用符の有無による意味の違いを明示。",
-      "visual": "既存のwidth→整数8の図の枠、矢印、対象と実行状態の意味を本文・操作例と照合。",
-      "assessment": "既存演習と3実行例を維持し、本文コードの期待出力を1件追加。",
+      "figure_cases": [
+        {
+          "case": "width→整数8の静的図",
+          "reading": "左の名前と右の整数対象、矢印は参照。",
+          "conclusion": "widthを評価して整数8を得る。"
+        },
+        {
+          "case": "width = 8",
+          "reading": "二つのprintのうち引用符なしは名前、ありは文字列。",
+          "conclusion": "8とwidthを出力。"
+        },
+        {
+          "case": "width = 10",
+          "reading": "別の実行で10を代入、width * 5。",
+          "conclusion": "50を出力。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.3.3",
+        "2.4.1"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
         "src/diagrams/c4-4.1.1.json": "79d0b2e5b1c368e906a3e3a1ead394bd72212c4a",
         "src/examples/4.1.1.json": "64bc0058519fffabb00a84cb2c4264e73459bcb5",
-        "src/lessons/4.1.1.json": "e98a73e139e79cffbf457bcbf45f9b21a790ad5b"
+        "src/lessons/4.1.1.json": "abccbcbc7dfb672a54ccf8600cc3e8f219e2b92e"
       }
     },
     "4.2.3": {
@@ -1147,6 +1177,427 @@
       "files": {
         "src/lessons/2.4.1.json": "c29457bac5639c4a4e7ff2f3e304909923212bb4",
         "src/examples/2.4.1.json": "fdff4358184f09a3cbf4f11d59e97d4678e53492"
+      }
+    },
+    "2.4.2": {
+      "comparison": "旧本文が代入の実行前にオブジェクト・参照・束縛をまとめて提示し、同じstockの左右の役割を繰り返していた。",
+      "prerequisites": "在庫数、整数、名前、=、式、print。値の設定例を先に示す。",
+      "changes": "最初の記録、右辺から整数4を得る段階、名前を再束縛する段階、比較と代入の違いを分ける。",
+      "visual": "状態表と操作図4段階の各欄、行の強調、矢印の意味を説明。",
+      "assessment": "コード3件、計算終了と代入終了を区別する演習を追加。実行例1件は維持。",
+      "sentences": "名前stockの対応が変わることと、整数5という対象が変形することを区別。",
+      "links": [
+        "name",
+        "expression",
+        "assignment",
+        "object",
+        "binding",
+        "variable"
+      ],
+      "figure_cases": [
+        {
+          "case": "最初の代入",
+          "reading": "1行目が強調。stock→5、出力なし。",
+          "conclusion": "整数5を名前で使える。"
+        },
+        {
+          "case": "右辺評価",
+          "reading": "2行目が強調。現在のstockは5、右辺の値4。",
+          "conclusion": "まだ再束縛していない。"
+        },
+        {
+          "case": "代入完了",
+          "reading": "2行目が強調。stock→4。",
+          "conclusion": "右辺を評価した後で対応を変更。"
+        },
+        {
+          "case": "表示",
+          "reading": "3行目が強調。左の対応は4のまま、右に4。",
+          "conclusion": "画面出力と名前の変更は別。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.3.3",
+        "2.4.1"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/2.4.2.json": "8cef30cf9f0774f3ce634b2e802f61b70e0cdaf9",
+        "src/examples/2.4.2.json": "99d8d9512a8c40a3f1c329c7adbc8f76215bc60e"
+      }
+    },
+    "2.4.3": {
+      "comparison": "旧文で戻り値、出力、Noneが最初に一括で定義されていた。図の二方向が処理の順番と対応先を十分に区別していなかった。",
+      "prerequisites": "lenが文字列の長さを返す、=、print、呼び出し式。Noneは必要になった時点で最小限を説明。",
+      "changes": "lenを計算に使う例、printの戻り値を代入する例、数を後でも利用する修正、副作用、式文を段階的に導入。",
+      "visual": "静的図の①出力、②Noneを返す、③名前に関連付けるを明示。操作3段階で累積出力と対応を比較。",
+      "assessment": "完全コード4件、適切な書き方を選ぶ演習を追加。既存実行例を維持。",
+      "sentences": "戻り値の行き先と画面の行き先を分離し、printの戻り値はNoneである理由と使用目的を説明。",
+      "links": [
+        "call",
+        "return_value",
+        "output",
+        "none",
+        "side_effect",
+        "expression_statement"
+      ],
+      "figure_cases": [
+        {
+          "case": "printの二つの結果",
+          "reading": "①左の画面に360、②右にNoneを返す、③resultとの対応を設定。",
+          "conclusion": "画面出力360と戻り値Noneは別。"
+        },
+        {
+          "case": "実行前",
+          "reading": "左に対応なし、右に出力なし。",
+          "conclusion": "まだどの文も実行していない。"
+        },
+        {
+          "case": "1行目実行後",
+          "reading": "result→None、画面360。",
+          "conclusion": "右辺の評価中に表示し、その戻り値を代入。"
+        },
+        {
+          "case": "2行目実行後",
+          "reading": "左の対応不変、画面は360とNone。",
+          "conclusion": "2行目の表示によって名前の対応は変わらない。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.3.3",
+        "2.4.1"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/2.4.3.json": "9e09c8447422dd9aa28f24d020a8075fb0776b1d",
+        "src/examples/2.4.3.json": "a0f3ab3b6fc9212198602deec48ce74d7904b9db"
+      }
+    },
+    "2.4.4": {
+      "comparison": "旧本文は字下げと条件を紹介したが、何をもって単純文・複合文と分類するか、内部の式文の関係が薄かった。",
+      "prerequisites": "比較で得られるTrue/False、if、コロン、先頭空白を順に導入。文と式の違いを既習として確認。",
+      "changes": "在庫3と0の完全コード、青色の範囲と実行有無、文の内部に文があるという構造、最上位の3文を明示。",
+      "visual": "字下げ図の点は空白、縦線は開始位置、コード図の青背景は条件に従う範囲。操作の両ケースで範囲不変と出力の違いを照合。",
+      "assessment": "コード3件、内部の式文と最上位の文を区別する問題。実行例2件を維持。",
+      "sentences": "行数ではなく文の構成で分類。複合文の内部に単純文があることを理由付きで説明。",
+      "links": [
+        "condition",
+        "indentation",
+        "simple_statement",
+        "compound_statement",
+        "suite",
+        "clause"
+      ],
+      "figure_cases": [
+        {
+          "case": "字下げ比較図",
+          "reading": "行頭の縦線、四つの点は空白。",
+          "conclusion": "開始位置が右にずれる。"
+        },
+        {
+          "case": "ifの所属図",
+          "reading": "左は行番号、青は3行目の条件付き範囲。",
+          "conclusion": "4行目はifの外。"
+        },
+        {
+          "case": "在庫3",
+          "reading": "3行目が青、比較True、表示2行。",
+          "conclusion": "条件付き文と最後の文を実行。"
+        },
+        {
+          "case": "在庫0",
+          "reading": "同じ青範囲、比較False、表示は確認終了。",
+          "conclusion": "所属は変わらず実行だけが変わる。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.3.3",
+        "2.4.1"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/2.4.4.json": "3181ba240aa4c41fec443669f93d148881bfb25f",
+        "src/examples/2.4.4.json": "dc90b0ed8b1df69abaa3ed83883326c772936003"
+      }
+    },
+    "2.5.1": {
+      "comparison": "旧本文は字句解析と構文解析を冒頭で一括定義し、実行の操作欄に存在しない矢印を説明していた。",
+      "prerequisites": "コードの文字、名前、整数の表記、代入、掛け算、式と文、束縛。",
+      "changes": "文字の単位を認識する理由→単位を組み合わせる必要→実行の結果を順に説明。120がリテラルかつ式である理由を観点の違いから説明。",
+      "visual": "トークン5枠、各ラベル、構文木の代入・名前・掛け算の枝、3操作モードを説明。存在しない矢印の案内を削除。",
+      "assessment": "完全コード1件、字句解析では代入が完了しない理由の問題を追加。",
+      "sentences": "文字のまとまりと文・式の構成関係、実際に行う処理を別々に説明。",
+      "links": [
+        "token",
+        "lexing",
+        "expression",
+        "parsing",
+        "statement",
+        "binding",
+        "ast"
+      ],
+      "figure_cases": [
+        {
+          "case": "五つのトークン図",
+          "reading": "左からtotal、=、120、*、3の枠と役割ラベル。",
+          "conclusion": "文字のまとまりを認識する。"
+        },
+        {
+          "case": "代入文の構文木",
+          "reading": "最上段代入、左total、右*、*の左右120・3。",
+          "conclusion": "右側に掛け算の式が含まれる。"
+        },
+        {
+          "case": "字句",
+          "reading": "コードと五つの枠を照合。",
+          "conclusion": "まだ計算や代入をしない。"
+        },
+        {
+          "case": "構文",
+          "reading": "枝を上からたどる。",
+          "conclusion": "代入先と値を指定する式を分ける。"
+        },
+        {
+          "case": "実行",
+          "reading": "右辺120×3=360、名前totalから360を得る。",
+          "conclusion": "代入文だけでは出力なし。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.3.3",
+        "2.4.1"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/2.5.1.json": "82cc8a38705f9ee4eb62659405ccc8f81c5531f6",
+        "src/examples/2.5.1.json": "f9cfe64a12fd1442b6594553b601933188a89d9e"
+      }
+    },
+    "2.5.2": {
+      "comparison": "旧本文の行と文の分類を冒頭で重複して説明し、最上位の意味を操作欄で定義していなかった。",
+      "prerequisites": "物理的な改行、丸括弧、代入、セミコロン、先頭空白、Falseとifの最小限の説明。",
+      "changes": "1行の代入から4行へ、出力で同じ値を確認、2文を1行へ、字下げの役割と所属、括弧内の空白との対比。",
+      "visual": "静的図3点と操作4ケースについて、行番号・青い線・点・青背景・二つの欄を個別説明。",
+      "assessment": "完全コード7件、物理行1と代入文2を区別する問題。実行例3件維持。",
+      "sentences": "『最上位』を別の文の内部にない文と定義。画面の折り返しとファイルの改行を区別。",
+      "links": [
+        "physical_line",
+        "logical_line",
+        "simple_statement",
+        "indentation",
+        "compound_statement"
+      ],
+      "figure_cases": [
+        {
+          "case": "括弧内改行の静的図",
+          "reading": "青縦線が1〜4行をまとめ、行番号は物理行。",
+          "conclusion": "四つの物理行、一つの論理行・代入文。"
+        },
+        {
+          "case": "空白を示す図",
+          "reading": "行頭の線と点4個。",
+          "conclusion": "点は説明用、実際は空白。"
+        },
+        {
+          "case": "Bの所属を比較する静的図",
+          "reading": "青背景は条件に従う範囲。上のBは白、下のBは青。",
+          "conclusion": "Falseなので上だけBを表示。"
+        },
+        {
+          "case": "括弧内の改行",
+          "reading": "左4行、右1論理行・1代入文。",
+          "conclusion": "出力なし。"
+        },
+        {
+          "case": "セミコロン",
+          "reading": "左1行、右1論理行・2代入文。",
+          "conclusion": "出力なし。"
+        },
+        {
+          "case": "Bがifの外",
+          "reading": "左3行、右最上位ifと式文。",
+          "conclusion": "Bを出力。"
+        },
+        {
+          "case": "Bがifの内",
+          "reading": "左3行、右最上位ifのみ。",
+          "conclusion": "出力なし。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.3.3",
+        "2.4.1"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/2.5.2.json": "3d6276a51b69c08de948c7f505c3c69fc2bad6f2",
+        "src/examples/2.5.2.json": "4f31e440533b05f8b6cd133eab1e5b57fc8ba986"
+      }
+    },
+    "4.1.2": {
+      "comparison": "旧本文で名前の文法と実行時に対応がない状態が一つの例だけで示され、組み込み名の例の独立した導入も欠けていた。",
+      "prerequisites": "名前を使う、英字・数字・空白・アンダースコア、関数呼び出し、例外。",
+      "changes": "有効な名前と不成立な代入、Priceとprice、未定義と定義済み、予約語と組み込み名への代入、人間向けの単位付き命名を独立したコードで比較。",
+      "visual": "名前候補の表と3操作ケースのコード・実行が進む範囲・エラー名を説明。",
+      "assessment": "完全コード8件（SyntaxError2、NameError1、TypeError1）、未定義の理由の問題を追加。既存実行例3件維持。",
+      "sentences": "文法上の書き方と実行時に参照先を見つける処理、呼び出せる対象であることを分けた。",
+      "links": [
+        "name",
+        "identifier",
+        "syntax_error",
+        "keyword",
+        "builtin_name",
+        "type_error",
+        "naming_convention"
+      ],
+      "figure_cases": [
+        {
+          "case": "item_count",
+          "reading": "1行目で3を代入、2行目で表示。",
+          "conclusion": "出力3。"
+        },
+        {
+          "case": "2count",
+          "reading": "数字から始まる名前は認められない。",
+          "conclusion": "構文エラーで実行前に失敗。"
+        },
+        {
+          "case": "print",
+          "reading": "1行目は代入可能、2行目で整数7を呼び出そうとする。",
+          "conclusion": "実行中にTypeError。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.3.3",
+        "2.4.1"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c4-4.1.2.json": "f83b0d33c7aaf3a139300ed582695d81653c9f5f",
+        "src/examples/4.1.2.json": "f09f990bc1e1d82de91c1a25d449451ea9d0f8d0",
+        "src/lessons/4.1.2.json": "baf7244140bf4e94ae3aae64f337e75e0882e135"
+      }
+    },
+    "4.2.1": {
+      "comparison": "旧文の途中経過は良好だが、図の縦矢印と名前の参照矢印を明示的に区別していなかった。代入対象の定義も後置されていた。",
+      "prerequisites": "名前、=、整数、足し算、式、評価、例外。",
+      "changes": "左右のxの役割、評価→束縛変更、代入対象、別の人数の状態表、右辺失敗時の処理を順に説明。",
+      "visual": "静的3枠の記号と矢印の違い、操作3ケースの時点と出力を照合。",
+      "assessment": "完全コード3件、計算結果と現在の値を区別する問題。実行例3件維持。",
+      "sentences": "右側の式の評価が終わってから左側の名前を変更し、右側が失敗したらその代入が完了しないことを説明。",
+      "links": [
+        "expression",
+        "assignment",
+        "evaluation",
+        "binding",
+        "rebinding",
+        "assignment_target",
+        "exception"
+      ],
+      "figure_cases": [
+        {
+          "case": "三段階の静的図",
+          "reading": "上から右側xの取得、3+1→4、左のx→4。縦矢印は順序、横矢印は対応。",
+          "conclusion": "右側の値4と変更前のx→3は区別。"
+        },
+        {
+          "case": "x = 3",
+          "reading": "最初の代入を実行した表。",
+          "conclusion": "x→3。"
+        },
+        {
+          "case": "右辺 x + 1",
+          "reading": "表の現在xは3、計算結果4。",
+          "conclusion": "まだ代入していない。"
+        },
+        {
+          "case": "代入完了",
+          "reading": "2行目の代入後、3行目のprintを実行。",
+          "conclusion": "出力4。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.3.3",
+        "2.4.1"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c4-4.2.1.json": "c4ab80d0babbbba2397ad0e6e927e56b7773bcb7",
+        "src/examples/4.2.1.json": "74e4fdfa306e5247d36141022d3d6f39d9cc5a19",
+        "src/lessons/4.2.1.json": "a01d473e1237efbaf25b25b68617ac723aaf974f"
+      }
+    },
+    "4.2.2": {
+      "comparison": "旧本文の再束縛図では上下の整数25が同じ対象である理由、青い28の意味、操作表の識別印Aが説明不足。",
+      "prerequisites": "名前との対応、整数の不変性、右側の名前を評価すること、print。",
+      "changes": "最高気温の更新、別の名前で以前の整数を使う、参照の変化と同一性、残席数の状態表へ進む。",
+      "visual": "上下二時点の線・矢印・整数枠・青色・同じ25の意味、操作表のA、未定義、表示順を説明。",
+      "assessment": "完全コード3件、previousが名前自体ではなく整数25を参照することを問う問題。実行例2件維持。",
+      "sentences": "名前の対応の変更と整数の変化を区別し、状態表の出力なしは既存の表示が消える意味でないことを明記。",
+      "links": [
+        "name",
+        "immutable",
+        "binding",
+        "rebinding",
+        "reference",
+        "identity",
+        "state"
+      ],
+      "figure_cases": [
+        {
+          "case": "二時点の静的図",
+          "reading": "上段二本の矢印が25、下段temperatureは青い28、previousは同じ25。",
+          "conclusion": "対応だけが変わり25の内容は不変。"
+        },
+        {
+          "case": "最初の記録",
+          "reading": "temperature→25、previousは対応なし。",
+          "conclusion": "未定義はNoneとは違う。"
+        },
+        {
+          "case": "previousへ束縛",
+          "reading": "両方が25、Aは対象の識別印。",
+          "conclusion": "同じ対象を参照。"
+        },
+        {
+          "case": "temperatureを更新",
+          "reading": "二つのprintの出力を順に読む。",
+          "conclusion": "previousは25、temperatureは28。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.3.2",
+        "2.3.3",
+        "2.4.1"
+      ],
+      "review_round": "learner-reconstruction-v13.5",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c4-4.2.2.json": "fcd5adc5a22df28a18a373e1368900df4d6c99eb",
+        "src/examples/4.2.2.json": "a8f4ac0261a48158ecd5280b41e2ea217c1d9373",
+        "src/lessons/4.2.2.json": "5f7f5333c9d6b0996fad7d6c0220ea954fd31a9c"
       }
     }
   },
