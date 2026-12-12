@@ -1,0 +1,48 @@
+{
+  "id": "8.4",
+  "title": "検索・並べ替え・集計と戻り値",
+  "goal": "リストの内容を調べる操作と、内容を変更する操作を区別する。",
+  "body": "<h3>含まれるか・何個あるか・どこにあるか</h3><section class=\"standalone-example\" data-example-id=\"8.4-ratings\"><p>例えば商品の評価点を[4, 5, 4, 3]として記録しています。評価4が含まれるか、何件あるか、最初に現れる位置はどこかという三つの問いは異なります。</p><pre><code>ratings = [4, 5, 4, 3]\nprint(4 in ratings)\nprint(ratings.count(4))\nprint(ratings.index(4))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\n2\n0</pre></div><p>inは所属を真偽値で返します。countは等しい要素の数、indexは最初に等しい要素の位置番号を返します。見つからないときcountは0ですが、indexはValueErrorになります。文字列のfindが-1を返す規則をリストのindexに当てはめないようにします。</p></section><h3>並べ替える二つの方法</h3><section class=\"standalone-example\" data-example-id=\"8.4-sort\"><p>例えば測定順の温度[23, 19, 21]を、測定順を残しながら低い順に見たいとします。sortedは並べ替えた新しいリストを返します。sortは元のリストを直接並べ替えます。このようにオブジェクト自体を変更する操作をインプレース（in-place）操作と呼びます。</p><pre><code>readings = [23, 19, 21]\nordered = sorted(readings)\nprint(readings)\nprint(ordered)\nresult = readings.sort()\nprint(readings)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[23, 19, 21]\n[19, 21, 23]\n[19, 21, 23]\nNone</pre></div><p>sortedの戻り値は別のリストです。sortはreadingsの内容を変更し、Noneを返します。readings = readings.sort()と書くと、並べ替えたリストではなくNoneを名前readingsに代入するため、元のリストを名前から取得できなくなります。リストの中の整数を並べ替える場合に限定した例です。比較できない型を混ぜた場合には並べ替えに失敗することがあります。</p></section><h3>集計用の組み込み関数</h3><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">式（values = [4, 7, 2]）</th><th scope=\"col\">結果</th></tr></thead><tbody><tr><td>len(values)</td><td>3</td></tr><tr><td>sum(values)</td><td>13</td></tr><tr><td>min(values)</td><td>2</td></tr><tr><td>max(values)</td><td>7</td></tr><tr><td>sum(values) / len(values)</td><td>4.333333333333333</td></tr></tbody></table></div><p>sumは数値などを合計します。空リストのsumは0ですが、minとmaxは候補がないため、通常はValueErrorになります。平均を求める場合は要素数が0でないことも確認します。</p><details class=\"chapter3-layer\"><summary>リファレンス ― 並べ替えの設定</summary><p>sorted(values, reverse=True)で降順にできます。sortにもreverseを指定できます。key引数には並べ替えで比較に使う値を求める関数を指定できますが、自作関数を学んだ後に詳しく扱います。</p></details>",
+  "detail": "",
+  "example": "sortedは新しいリスト、list.sortは元を変更してNoneを返す。",
+  "question": "a = [3, 1, 2]にb = sorted(a)を実行した後のaは？",
+  "options": [
+    "[3, 1, 2]",
+    "[1, 2, 3]",
+    "None"
+  ],
+  "correct": 0,
+  "feedback": [
+    "正解です。元のリストは変更しません。",
+    "sortの場合です。",
+    "sortedはリストを返します。"
+  ],
+  "extra_questions": [
+    {
+      "question": "a = [3, 1]にa = a.sort()を実行した後のaは？",
+      "options": [
+        "[1, 3]",
+        "None",
+        "[3, 1]"
+      ],
+      "correct": 1,
+      "feedback": [
+        "sortは並べ替えたリスト自体を返しません。",
+        "正解です。戻り値Noneを代入しています。",
+        "名前の参照先はNoneに変わります。"
+      ]
+    }
+  ],
+  "terms": [
+    "list_type",
+    "membership_test",
+    "in_place",
+    "method_concept",
+    "return_value",
+    "none",
+    "sorting_concept"
+  ],
+  "source": "https://docs.python.org/3.12/tutorial/datastructures.html#more-on-lists 。本文・例題・図は独自作成。",
+  "demo": "",
+  "track": "python"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "8.1",
+  "title": "コレクション・コンテナ・データ構造",
+  "goal": "一つの値と複数の値を保持するオブジェクトを区別し、目的に適した型を選ぶための基礎を理解する。",
+  "body": "<h3>複数のデータを一つの名前で扱いたい理由</h3><section class=\"standalone-example\" data-example-id=\"8.1-readings\"><p>例えばある装置が午前9時、10時、11時に測定した温度が21、23、22℃だったとします。三つの値を別々の名前に代入することもできます。しかし測定回数が増えるたびに新しい名前を考えなければならず、何件の測定値があるかも一つの操作では調べられません。Pythonでは複数の値を一つのオブジェクトにまとめられます。</p><pre><code>temperatures = [21, 23, 22]\nprint(len(temperatures))\nprint(temperatures[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n23</pre></div><p>角括弧で囲んだ式を評価するとリストが作られます。名前temperaturesは三つの整数それぞれに直接結び付くのではなく、一つのリストオブジェクトを参照します。リストには三つの整数への参照が順番に記録されています。lenはリストの要素数を返し、[1]は二番目の要素を取り出す指定です。</p></section><h3>用語の意味と分類</h3><p>複数の対象をひとまとまりとして扱う仕組みを広くコレクション（collection）と呼びます。その中に含まれる個々の対象が要素（element）です。対象を保持したり所属を調べたりできるものはコンテナ（container）とも呼ばれます。データ構造（data structure）は、データをどのように組織化し、どのような操作で利用するかを表すより広い概念です。例えばリストは順序付きのデータ構造です。Pythonにはcollectionsという標準ライブラリもありますが、ここでいうコレクション全般と同じ意味ではありません。</p><h3>何を手掛かりにデータを取り出すか</h3><p>測定値を測定順に読みたい場合は位置番号が便利です。一方、社員番号から所属部署を調べたい場合は、測定順のような位置ではなく社員番号を手掛かりに検索したいはずです。さらに、特定の社員番号が登録済みかだけを確認する場合には、順序や対応する部署が不要なこともあります。目的に応じて異なる型が用意されています。</p><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">型</th><th scope=\"col\">値の識別方法</th><th scope=\"col\">順序</th><th scope=\"col\">内容変更</th><th scope=\"col\">重複</th></tr></thead><tbody><tr><td>list（リスト）</td><td>位置番号</td><td>あり</td><td>可</td><td>可</td></tr><tr><td>tuple（タプル）</td><td>位置番号</td><td>あり</td><td>不可</td><td>可</td></tr><tr><td>dict（辞書）</td><td>キー（検索に使う値）</td><td>挿入順</td><td>可</td><td>キーは不可、値は可</td></tr><tr><td>set（集合型）</td><td>要素が含まれるか</td><td>保証なし</td><td>可</td><td>等しい要素は一つ</td></tr></tbody></table></div><p>この表の「順序あり」とは要素が並ぶ位置に意味があることです。辞書も挿入順を保持しますが、リストのように位置番号で取り出す型ではありません。集合型は要素を順番に並べる必要がない場合に適しています。可変性は外側のオブジェクトの内容を変更できるかという意味で、要素が可変かどうかとは別です。</p><details class=\"chapter3-layer\"><summary>詳細 ― シーケンス・マッピング・集合型</summary><p>リストとタプルは位置によって要素を指定できるシーケンス（sequence）です。辞書はキーと値の対応を扱うマッピング（mapping）です。集合型は所属と集合演算を扱います。文字列とバイト列もシーケンスですが、任意の種類のオブジェクトを格納するリストとは要素に関する規則が違います。これは型の性質による分類であり、コレクションという語の厳密な単一定義を要求するものではありません。</p></details>",
+  "detail": "",
+  "example": "リストとタプルは位置、辞書はキー、集合型は所属を中心に扱う。",
+  "question": "社員番号から部署を調べるデータを保持するのに適した型は？",
+  "options": [
+    "list",
+    "dict",
+    "set"
+  ],
+  "correct": 1,
+  "feedback": [
+    "位置による参照が基本です。",
+    "正解です。社員番号と部署を対応付けられます。",
+    "対応する部署を保持する目的には不十分です。"
+  ],
+  "extra_questions": [
+    {
+      "question": "同じ測定値が二回出たことと測定順を残すには？",
+      "options": [
+        "list",
+        "set"
+      ],
+      "correct": 0,
+      "feedback": [
+        "正解です。重複と順序を保持します。",
+        "等しい要素を一つにまとめます。"
+      ]
+    }
+  ],
+  "terms": [
+    "collection_concept",
+    "container_concept",
+    "data_structure",
+    "collection_element",
+    "sequence_concept",
+    "mapping_concept",
+    "list_type",
+    "tuple",
+    "dict_type",
+    "set_type"
+  ],
+  "source": "https://docs.python.org/3.12/library/stdtypes.html 。本文・例題・図は独自作成。",
+  "demo": "",
+  "track": "python"
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "title": "二段階の取得",
+    "code": "readings = [[10, 12], [11, 13]]\nprint(readings[1])\nprint(readings[1][0])",
+    "task": "外側と内側を区別する。"
+  },
+  {
+    "title": "浅いコピー",
+    "code": "a = [[1, 2]]\nb = a.copy()\nb[0][0] = 9\nprint(a)\nprint(b)\nprint(a is b)\nprint(a[0] is b[0])",
+    "task": "内側の共有を確認する。"
+  },
+  {
+    "title": "内側もコピー",
+    "code": "a = [[1, 2]]\nb = [a[0].copy()]\nb[0][0] = 9\nprint(a)\nprint(b)",
+    "task": "独立した内側を確認する。"
+  },
+  {
+    "title": "繰り返しの共有",
+    "code": "rows = [[0, 0]] * 2\nrows[0][0] = 1\nprint(rows)\nprint(rows[0] is rows[1])",
+    "task": "参照が繰り返されることを確認する。"
+  },
+  {
+    "title": "独立した行",
+    "code": "rows = [[0, 0], [0, 0]]\nrows[0][0] = 1\nprint(rows)\nprint(rows[0] is rows[1])",
+    "task": "別のリスト表示で作る場合を比べる。"
+  }
+]
