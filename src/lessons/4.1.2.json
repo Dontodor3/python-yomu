@@ -1,0 +1,48 @@
+{
+  "id": "4.1.2",
+  "title": "名前の規則と命名：正しく書けることと読みやすいこと",
+  "goal": "Pythonの識別子規則、予約語、命名慣習を区別する。",
+  "body": "<section class=\"chapter3-essential\"><h2>基礎 ― この節の要点</h2><p>Pythonが受け付ける名前の規則と、人間にとって理解しやすい名前の付け方は別です。書き方の規則を破ると構文エラーになり、規則に合う悪い名前でも意味を読み違えることがあります。</p></section><h2>本編 ― 仕組みと具体例</h2><h3>名前は自由な文章ではない</h3><p>商品の個数を表す名前にitem_countを選んだとします。名前は自由に選べますが、Pythonの識別子として認識できる形でなければなりません。英字・数字・下線（_）を使う通常の名前では、最初の文字に数字を置けません。空白やハイフンも一つの名前の文字としては使えません。priceとPriceは大文字小文字が異なるため、別の名前として扱われます。</p><pre><code>item_count = 3\nprice = 120\nPrice = 200\nprint(item_count * price)\nprint(Price)</code></pre><p>この例の出力は360と200です。PythonにはUnicodeに基づく日本語などの識別子もありますが、初心者がAI生成コードを読む段階では英字・数字・下線の基本規則が分かれば十分です。名前の文字をどこまで使えるかという規則と、特定の名前が実際に束縛されているかという問題も別です。</p><figure class=\"concept-figure\"><figcaption><b>図1　名前に使える形と使えない形</b></figcaption><p class=\"figure-guide\">一行ごとに左の候補を読み、中央の可否と右の理由を照合します。×は名前に使えないことを示し、計算結果の誤りを示すものではありません。</p><div class=\"concept-table\"><table><thead><tr><th>候補</th><th>名前に使用</th><th>理由</th></tr></thead><tbody><tr><td><code>item_count</code></td><td>○</td><td>英字と下線</td></tr><tr><td><code>count2</code></td><td>○</td><td>先頭は英字</td></tr><tr><td><code>2count</code></td><td>×</td><td>先頭が数字</td></tr><tr><td><code>item count</code></td><td>×</td><td>空白で分かれる</td></tr><tr><td><code>item-count</code></td><td>×</td><td>-は減算などの記号</td></tr><tr><td><code>if</code></td><td>×</td><td>予約語</td></tr></tbody></table></div></figure><h3>予約語と組み込み名の違い</h3><p>Pythonではifなどの特定の語を条件分岐の構文に使います。このような予約語は通常の変数名として使えません。これに対しprintやlenは予約語ではありません。Pythonが最初から利用可能にしている関数を指す組み込み名です。print = 7 のような代入は構文上は可能ですが、その後printという名前で元の表示機能を利用しようとすると失敗します。</p><pre><code>print = 7\nprint(3)</code></pre><p>1行目は正しく実行されます。2行目は整数7を関数のように呼び出そうとするためTypeErrorになります。これは名前の形が文法に合わないSyntaxErrorとは別です。実行例ではこの失敗も確認できます。実験室では実行ごとに名前の対応を新しくするため、この例で他の実行例のprintが失われることはありません。</p><h3>読みやすい命名は何のためか</h3><p>同じ数でも単位や目的が分かる名前を選ぶと、設計上の判断をコードに表せます。例えばdistanceよりdistance_m、totalよりtotal_yenと書けば、単位を読み取りやすくなります。ただし長い名前を付ければ常に良いわけではなく、使う範囲や文脈によって適切な具体性が変わります。英字を小文字にして単語間を下線で結ぶsnake_caseはPythonで広く使われる慣習です。文法が強制するわけではありません。</p><figure class=\"concept-figure\"><figcaption><b>図2　規則と慣習を分ける</b></figcaption><p class=\"figure-guide\">左列を文法、右列を読みやすさの観点で比較します。可否と命名の良し悪しは異なる判断です。</p><div class=\"concept-table\"><table><thead><tr><th>候補</th><th>文法</th><th>用途の読みやすさ</th></tr></thead><tbody><tr><td><code>n</code></td><td>成立</td><td>用途は周囲から判断</td></tr><tr><td><code>item_count</code></td><td>成立</td><td>個数と分かりやすい</td></tr><tr><td><code>item count</code></td><td>不成立</td><td>意味が明確でも名前にできない</td></tr></tbody></table></div></figure><p>AIに命名を頼むときは、単に短くするのではなく、値の意味・単位・変化する条件を伝えるとよいでしょう。コード中の名前を変更する場合は、代入する箇所だけでなく、参照する箇所も対応させる必要があります。</p><details class=\"chapter3-layer\"><summary>詳細 ― よくある混同と反例</summary><p>printやlenのような組み込み名を別の対象に束縛すると、通常の名前の検索でその別の対象が見つかることがあります。予約語の一覧やUnicodeの詳しい規則を暗記する必要はありません。</p></details><details class=\"chapter3-layer\"><summary>発展 ― 後で学ぶ仕組み</summary><p>Pythonには文脈に応じて特別な役割を持つソフトキーワードもあります。PEP 8の命名慣習と字句規則は別の資料です。詳しくは必要になった時に参照します。</p></details><details class=\"chapter3-layer\"><summary>リファレンス ― 記法と意味</summary><div class=\"concept-table\"><table><thead><tr><th>記述</th><th>意味</th></tr></thead><tbody><tr><td><code>item_count</code></td><td>有効な識別子</td></tr><tr><td><code>2count</code></td><td>一つの識別子として不成立</td></tr><tr><td><code>print = 7</code></td><td>成立するが組み込み名を隠す可能性</td></tr></tbody></table></div></details><aside class=\"chapter3-next\"><h3>この先の学習</h3><p>4.2.3：名前が見つからない場合。第10・13章：関数内の名前と名前空間。</p></aside>",
+  "detail": "",
+  "example": "識別子の規則、予約語、組み込み名、命名慣習は別の観点である。",
+  "question": "Pythonの文法に違反する変数名は？",
+  "options": [
+    "item_count",
+    "2count",
+    "count2"
+  ],
+  "correct": 1,
+  "feedback": [
+    "使用できます。",
+    "数字から始まる一つの識別子は使えません。",
+    "先頭が英字なら数字を後ろに使えます。"
+  ],
+  "extra_questions": [
+    {
+      "question": "print = 7 の説明として正しいのは？",
+      "options": [
+        "printは予約語なので必ず構文エラー",
+        "代入できるが、後でprintを呼ぶと問題になる",
+        "printは自動で元の関数に戻る"
+      ],
+      "correct": 1,
+      "feedback": [
+        "printは予約語ではありません。",
+        "整数を呼び出そうとすればTypeErrorです。",
+        "通常はその名前が指す対象が変わります。"
+      ]
+    }
+  ],
+  "demo": "c4-4.1.2",
+  "source": "Python 3.12 言語リファレンス：§2 字句解析、§4 実行モデル、§7.2 代入文。https://docs.python.org/3.12/reference/executionmodel.html 、https://docs.python.org/3.12/reference/simple_stmts.html 。図・例題は独自。",
+  "terms": [
+    "identifier",
+    "keyword",
+    "name",
+    "syntax_error",
+    "type_error",
+    "builtin_name",
+    "naming_convention"
+  ],
+  "track": "python"
+}

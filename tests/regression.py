@@ -37,11 +37,14 @@ try:
         expect(page.locator('#lesson h1')).to_be_visible()
         ds = page.evaluate('''() => ({lessons:JSON.parse(document.querySelector('#data').textContent), terms:JSON.parse(document.querySelector('#term-data').textContent), examples:JSON.parse(document.querySelector('#runner-data').textContent)})''')
         lessons, terms, examples = ds['lessons'], ds['terms'], ds['examples']
-        assert [l['id'] for l in lessons] == baseline['lesson_ids']
-        assert len(lessons) == 61 and sum(l['track']=='python' for l in lessons)==44
+        catalog = json.loads((ROOT/'src/catalog.json').read_text(encoding='utf-8'))
+        assert [l['id'] for l in lessons] == catalog['lessons']
+        assert [l['id'] for l in lessons if l['id'] in baseline['lesson_ids']] == baseline['lesson_ids']
+        assert len([l for l in lessons if l['id'].startswith('4.')])==10
+        assert len(lessons) == 71 and sum(l['track']=='python' for l in lessons)==54
         assert sum(l['track']=='math' for l in lessons)==17
-        assert set(terms) >= set(baseline['term_ids']) and len(terms)==165
-        assert sum(map(len,examples.values()))==107
+        assert set(terms) >= set(baseline['term_ids']) and len(terms)==181 and set(terms)==set(catalog['terms'])
+        assert sum(map(len,examples.values()))==137
         assert set(expected_examples)==set(examples)
         assert all(len(expected_examples[k])==len(v) for k,v in examples.items())
         assert page.locator('meta[name="robots"]').get_attribute('content').startswith('noindex')
@@ -50,7 +53,7 @@ try:
         assert version_response.ok
         assert version_response.json() == json.loads((ROOT/'site/version.json').read_text(encoding='utf-8'))
         results['published_version'] = version_response.json()
-        results['counts'] = {'lessons':61,'python':44,'math':17,'terms':165,'examples':107}
+        results['counts'] = {'lessons':71,'python':54,'math':17,'terms':181,'examples':137}
         # Exercise each actual renderer at every requested width.
         for width in [320,360,393,430,768,1280]:
             page.set_viewport_size({'width':width,'height':900})
@@ -66,6 +69,19 @@ try:
                 if l['track']=='python':
                     rows = page.locator('#lesson .concept-tokens, #lesson .concept-chars, #lesson .token-cards').evaluate_all('''els => els.filter(el=>el.offsetWidth && el.children.length>1).map(el=>({tops:[...el.children].map(c=>c.getBoundingClientRect().top),wrap:getComputedStyle(el).flexWrap}))''')
                     assert all(x['wrap']=='nowrap' and max(x['tops'])-min(x['tops'])<2 for x in rows), ('token row wrapped',width,l['id'],rows)
+                if l['id'].startswith('4.'):
+                    assert page.locator('#lesson figure').count() == 2
+                    assert page.locator('#lesson figure .figure-guide').count() == 2
+                    assert page.locator('#lesson details.chapter3-layer').count() == 3
+                    for detail in page.locator('#lesson details.chapter3-layer').all():
+                        detail.locator('summary').click()
+                        assert detail.get_attribute('open') is not None
+                        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
+                        detail.locator('summary').click()
+                    for case_index in range(page.locator('#demo select option').count()):
+                        page.locator('#demo select').select_option(index=case_index)
+                        expect(page.locator('#c3-visual .figure-guide')).to_be_visible()
+                        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
                 if l['id']=='2.5.1':
                     row = page.locator('#lesson figure .concept-tokens').last
                     assert row.locator('code').all_text_contents()==['120','*','3']
@@ -75,9 +91,9 @@ try:
                 assert not overflow, ('page overflow',width,l['id'])
                 page.locator('#reveal').click()
                 expect(page.locator('#feedback')).not_to_be_empty()
-            results['widths'][str(width)] = {'viewed':61,'exercise_explanations':61,'code_whitespace':'preserved','page_overflow':False}
+            results['widths'][str(width)] = {'viewed':71,'exercise_explanations':71,'code_whitespace':'preserved','page_overflow':False}
             page.screenshot(path=str(out/f'width-{width}.png'))
-            print(f'width {width}: 61 lessons OK',flush=True)
+            print(f'width {width}: 71 lessons OK',flush=True)
         # All glossary entries render, including references.
         for key in terms:
             page.evaluate('(key)=>openDict(key)',key)
@@ -160,7 +176,7 @@ try:
         page.locator('#live-run').click()
         expect(page.locator('#live-output')).to_have_text('reset OK\n',timeout=100000)
         assert not results['errors'],results['errors']
-        results['runtime']='real Pyodide 0.27.7: 107 examples with exact stdout and exception type + output/error/stop/reset passed'
+        results['runtime']='real Pyodide 0.27.7: 137 examples with exact stdout and exception type + output/error/stop/reset passed'
         browser.close()
     results['passed']=True
 finally:

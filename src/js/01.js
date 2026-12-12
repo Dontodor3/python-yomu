@@ -11,7 +11,7 @@
         cases.forEach((c, i) => sel.add(new Option(c.label, String(i))));
         const paint = () => {
           const c = cases[Number(sel.value)];
-          d.querySelector('#c3-visual').innerHTML = c.visual;
+          d.querySelector('#c3-visual').innerHTML = (c.guide ? '<p class="figure-guide">' + esc(c.guide) + '</p>' : '') + c.visual;
           d.querySelector('output').textContent = c.explanation;
         };
         sel.onchange = paint;

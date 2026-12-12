@@ -1,6 +1,6 @@
-# Pythonを読む v9.2
+# Pythonを読む v10.0
 
-Python本編44節（第1〜3章）、独立情報数学17節、共通辞典165語、実行例107件。
+Python本編54節（第1〜4章）、独立情報数学17節、共通辞典181語、実行例137件。
 
 公開サイト: https://dontodor3.github.io/python-yomu/
 
@@ -12,8 +12,8 @@ Python本編44節（第1〜3章）、独立情報数学17節、共通辞典165�
 
 - `src/lessons/<節ID>.json`: 節ごとの本文・演習・解説。例: `src/lessons/2.5.2.json`。
 - `src/terms/<用語ID>.json`: 用語ごとの定義・分類・図解・関連語。
-- `src/examples/<節ID>.json`: 節ごとの実行例。例の総数107件。
-- `src/diagrams/<図解ID>.json`: 第3章の操作図解データ。
+- `src/examples/<節ID>.json`: 節ごとの実行例。例の総数137件。
+- `src/diagrams/<図解ID>.json`: 第3・4章の操作図解データ。
 - `src/catalog.json`: 節・用語・例・図解の順序とJavaScript断片の連結順。既存IDを変えない。
 - `src/style.css`, `src/worker.js`, `src/js/01.js`〜`08.js`, `src/shell.html`: 既存の表示・実行処理。JavaScript断片はbuild時に番号順で連結するため、単独のスクリプトではない。
 - `scripts/build.py`: 上記を単独HTML `site/index.html` に組み立てる。生成HTMLを直接編集・コミットしない。管理用ソースは `src/` に一元化する。

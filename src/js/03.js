@@ -96,7 +96,7 @@
           group
             .map(
               ([x, i], j) =>
-                `${track === 'python' && (j === 0 || group[j - 1][0].id.split('.')[0] !== x.id.split('.')[0]) ? `<h2 class="mathhead">第${x.id.split('.')[0]}章 ${x.id.startsWith('3.') ? '値・オブジェクト・型' : x.id.startsWith('2.') ? '式と文' : 'コンピュータとPython'}</h2>` : ''}<button class="${states[x.id] === '学習済' ? 'done' : ''}" aria-current="${i === index ? 'page' : 'false'}" onclick="go(${i})">${x.id}　${esc(x.title)}</button>`
+                `${track === 'python' && (j === 0 || group[j - 1][0].id.split('.')[0] !== x.id.split('.')[0]) ? `<h2 class="mathhead">第${x.id.split('.')[0]}章 ${x.id.startsWith('4.') ? '名前・変数・代入・参照' : x.id.startsWith('3.') ? '値・オブジェクト・型' : x.id.startsWith('2.') ? '式と文' : 'コンピュータとPython'}</h2>` : ''}<button class="${states[x.id] === '学習済' ? 'done' : ''}" aria-current="${i === index ? 'page' : 'false'}" onclick="go(${i})">${x.id}　${esc(x.title)}</button>`
             )
             .join('');
         document.getElementById('jump').innerHTML = group
@@ -261,7 +261,7 @@
           chapter2Demo(kind);
           return;
         }
-        if (kind.startsWith('c3-')) {
+        if (kind.startsWith('c3-') || kind.startsWith('c4-')) {
           chapter3Demo(kind);
           return;
         }

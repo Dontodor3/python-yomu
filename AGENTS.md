@@ -26,7 +26,7 @@
 
 # 更新・公開規約
 
-- 教材の編集対象は `src/lessons/<節ID>.json`。用語は `src/terms/`、実行例は `src/examples/`、第3章図解は `src/diagrams/`。順序とIDは `src/catalog.json` で管理する。
+- 教材の編集対象は `src/lessons/<節ID>.json`。用語は `src/terms/`、実行例は `src/examples/`、第3章以降のケース切り替え図解は `src/diagrams/`。順序とIDは `src/catalog.json` で管理する。
 - `src/style.css`・`src/worker.js`・`src/js/`・`src/shell.html` が共通実装。JavaScript断片は順に連結して実行する。
 - `site/index.html` は `scripts/build.py` で生成する成果物。直接編集・コミットしない。通常ChatGPTは必要な小さなソースだけをGitHub連携で更新し、build・検証・公開はActionsに任せる。
 - 改善前に関連節、用語、図解、演習、実行例を照合する。取得できない教材を推測で補わない。
@@ -42,3 +42,5 @@
 - 図の読み方はタイトルの言い換えで済ませず、どのラベル・位置・数値・範囲を比較するかを明記する。
 - 実行例は成功・意図した例外を含めて `tests/expected_examples.json` に独立した期待標準出力と例外名を定義し、`tests/regression.py` で照合する。新規例に対応して期待結果も更新する。
 - コード図のモバイル検査では実際の各トークンの画面位置を検査し、ページ全体の横幅のみで合格にしない。
+
+- 新章追加時には `baseline.json` の移行時点の記録を上書きせず、既存IDの順序・存在を保持したことと新規の件数を検証する。新規の図解と詳細を全画面幅で開閉・切り替え検査する。
