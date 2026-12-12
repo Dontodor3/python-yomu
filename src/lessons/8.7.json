@@ -1,0 +1,46 @@
+{
+  "id": "8.7",
+  "title": "辞書 ― キーと値の対応",
+  "goal": "位置番号とキーを区別し、辞書の作成・取得・キーの一意性を理解する。",
+  "body": "<h3>順番ではなく識別情報から値を取り出す</h3><section class=\"standalone-example\" data-example-id=\"8.7-prices\"><p>例えば店で商品ごとの価格を管理します。商品コードA12は120円、B05は250円、C31は180円だとします。三つの価格だけをリストにすると、どの価格がどの商品に対応するかを別に管理しなければなりません。Pythonの辞書型dictなら商品コードと価格を一組にできます。</p><pre><code>prices = {\"A12\": 120, \"B05\": 250, \"C31\": 180}\nprint(prices[\"B05\"])\nprint(len(prices))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>250\n3</pre></div><p>波括弧の中で、コロンの左に検索に使う値、右に対応する値を書きます。左をキー（key）、右を値（value）と呼びます。キーと値の対応一組を項目（item）と呼ぶことがあります。prices[\"B05\"]はキーB05に対応する整数250を取得する式です。辞書の要素数はキーと値の組の数です。</p><p>下の図は三つのキーとそれぞれに対応する価格を示します。左の枠に商品コード、右の枠に価格を置き、線で対応を表しています。青い枠と矢印はB05を指定したときに選ばれる対応です。矢印は検索時に利用する対応を表し、実際の記憶装置内の配置を示すものではありません。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 350 170\" width=\"350\" height=\"170\" role=\"img\" aria-label=\"キーと対応する値\"><text x=\"76\" y=\"20\" text-anchor=\"middle\" font-size=\"13\">キー</text><text x=\"264\" y=\"20\" text-anchor=\"middle\" font-size=\"13\">値</text><rect x=\"19\" y=\"32\" width=\"115\" height=\"33\" rx=\"4\" class=\"edu-box\"/><text x=\"76\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">A12</text><path d=\"M137 48H210\" class=\"edu-line\"/><rect x=\"216\" y=\"32\" width=\"115\" height=\"33\" rx=\"4\" class=\"edu-box\"/><text x=\"273\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">120</text><rect x=\"19\" y=\"75\" width=\"115\" height=\"33\" rx=\"4\" class=\"edu-accent\"/><text x=\"76\" y=\"96\" font-size=\"15\" text-anchor=\"middle\">B05</text><path d=\"M137 91H210\" class=\"edu-arrow\"/><rect x=\"216\" y=\"75\" width=\"115\" height=\"33\" rx=\"4\" class=\"edu-accent\"/><text x=\"273\" y=\"96\" font-size=\"15\" text-anchor=\"middle\">250</text><rect x=\"19\" y=\"118\" width=\"115\" height=\"33\" rx=\"4\" class=\"edu-box\"/><text x=\"76\" y=\"139\" font-size=\"15\" text-anchor=\"middle\">C31</text><path d=\"M137 134H210\" class=\"edu-line\"/><rect x=\"216\" y=\"118\" width=\"115\" height=\"33\" rx=\"4\" class=\"edu-box\"/><text x=\"273\" y=\"139\" font-size=\"15\" text-anchor=\"middle\">180</text></svg></div><figcaption>B05というキーを使って250を取得する。</figcaption></figure></section><h3>整数のキーも位置番号とは限らない</h3><pre><code>rooms = {101: \"会議室\", 205: \"倉庫\"}\nprint(rooms[205])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>倉庫</pre></div><p>rooms[205]の205は206番目の位置を意味しません。整数205というキーを指定しています。存在しないキーを角括弧で指定するとKeyErrorになります。文字列のインデックスで発生するIndexErrorとは異なる例外です。</p><h3>同じキーは一つの辞書に二つの別々の項目として存在できない</h3><pre><code>prices = {\"A12\": 120, \"A12\": 150}\nprint(prices)\nprint(len(prices))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'A12': 150}\n1</pre></div><p>同じキーを二回記述した場合、後の値が先の値を上書きします。異なるキーが同じ値に対応することはできます。例えば二つの商品が同じ価格でも問題ありません。辞書はキーの挿入順を保持しますが、位置番号による取得を提供する型ではありません。下の操作欄でキーを選び、対応する値またはKeyErrorを確認できます。</p><details class=\"chapter3-layer\"><summary>詳細 ― 辞書の作成とキーの条件</summary><p>空の辞書は{}またはdict()で作れます。キーにはハッシュ可能なオブジェクトが必要です。整数・文字列などが使えますが、リストを直接キーにはできません。8.9節で理由を扱います。値にはリストや別の辞書なども利用できます。</p></details>",
+  "detail": "",
+  "example": "dictの角括弧内は位置ではなくキー。存在しないキーはKeyError。",
+  "question": "prices = {\"A\": 120, \"B\": 250} のときprices[\"B\"]は？",
+  "options": [
+    "1",
+    "250",
+    "B"
+  ],
+  "correct": 1,
+  "feedback": [
+    "位置番号を求める式ではありません。",
+    "正解です。Bに対応する値です。",
+    "キーそのものではなく値を返します。"
+  ],
+  "extra_questions": [
+    {
+      "question": "{\"A\": 1, \"A\": 2} のlenは？",
+      "options": [
+        "1",
+        "2"
+      ],
+      "correct": 0,
+      "feedback": [
+        "正解です。同じキーの項目は一つです。",
+        "後の値で上書きします。"
+      ]
+    }
+  ],
+  "terms": [
+    "dict_type",
+    "dict_key",
+    "dict_value",
+    "dict_item",
+    "mapping_concept",
+    "key_error",
+    "collection_concept"
+  ],
+  "source": "https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict 。本文・例題・図は独自作成。",
+  "demo": "c8-8.7",
+  "track": "python"
+}

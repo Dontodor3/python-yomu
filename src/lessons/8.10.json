@@ -1,0 +1,48 @@
+{
+  "id": "8.10",
+  "title": "集合型set ― 所属と重複の除去",
+  "goal": "数学の集合とPythonの集合型を関連付け、順序・重複・要素の条件を理解する。",
+  "body": "<h3>個々の値が含まれるかだけが必要な場合</h3><section class=\"standalone-example\" data-example-id=\"8.10-attendance\"><p>例えば講習会の参加登録で、受付済みの参加者番号が101、205、101、310の順に記録されたとします。同じ参加者が二度登録しても、何人の異なる参加者が登録したかを知りたい場合は重複を数えません。Pythonの集合型setはこのような用途に適しています。</p><pre><code>registrations = [101, 205, 101, 310]\nunique = set(registrations)\nprint(len(unique))\nprint(205 in unique)\nprint(sorted(unique))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\nTrue\n[101, 205, 310]</pre></div><p>set(registrations)は等しい要素を一つにまとめた集合型のオブジェクトを作ります。数学の集合も、順序や同じ要素の繰り返しを区別しない考え方です。Pythonのsetはその考え方をデータの操作に利用する組み込み型です。ここでは表示を読みやすくするためsortedで数の小さい順のリストを作っています。set自体に順序を設定したわけではありません。</p></section><h3>集合型を作り、変更する</h3><pre><code>members = {101, 205}\nmembers.add(310)\nmembers.add(101)\nprint(len(members))\nmembers.discard(205)\nprint(sorted(members))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n[101, 310]</pre></div><p>波括弧の中にコロンなしで要素の式を並べると集合型を作れます。ただし{}は空の辞書です。空の集合型はset()で作ります。addは要素を加え、既に等しい要素があれば要素数は増えません。discardは指定の要素を除きます。removeも除去しますが、存在しない要素を指定した場合はKeyErrorになります。</p><h3>順序がないことと、表示の順序が変わること</h3><p>setは位置番号で要素を指定する型ではないため、members[0]のように取得できません。printしたときに何らかの順に並んで見えても、その順序を仕様として当てにしてはいけません。要素を一定の順に表示したい場合は、比較可能な要素にsortedを使うなど別の処理が必要です。</p><h3>集合型に入れられる要素</h3><p>通常のsetは要素にハッシュ可能性を要求します。整数、文字列、ハッシュ可能なタプルを含められますが、リストなどを直接含められません。set自体も可変なので通常のsetを別のsetの要素にできません。</p><details class=\"chapter3-layer\"><summary>詳細 ― frozenset</summary><p>frozensetは要素の追加・削除ができない集合型です。frozensetはハッシュ可能で、辞書のキーや他の集合型の要素にできます。通常のsetに対する不変の選択肢です。必要になったとき参照してください。</p></details><details class=\"chapter3-layer\"><summary>リファレンス ― 主な操作</summary><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記述</th><th scope=\"col\">意味</th></tr></thead><tbody><tr><td>s.add(x)</td><td>要素を加える</td></tr><tr><td>s.discard(x)</td><td>あれば除く</td></tr><tr><td>s.remove(x)</td><td>除く（なければKeyError）</td></tr><tr><td>x in s</td><td>所属を調べる</td></tr><tr><td>len(s)</td><td>要素数</td></tr><tr><td>s.clear()</td><td>全要素を除く</td></tr></tbody></table></div></details>",
+  "detail": "",
+  "example": "setは順序・重複を保持するための型ではない。空setはset()で作る。",
+  "question": "set([2, 2, 3])の要素数は？",
+  "options": [
+    "2",
+    "3",
+    "1"
+  ],
+  "correct": 0,
+  "feedback": [
+    "正解です。異なる要素は2と3です。",
+    "重複した2は一つになります。",
+    "2と3の両方があります。"
+  ],
+  "extra_questions": [
+    {
+      "question": "空の集合型を作る記述は？",
+      "options": [
+        "{}",
+        "set()",
+        "[]"
+      ],
+      "correct": 1,
+      "feedback": [
+        "これは空の辞書です。",
+        "正解です。空のsetです。",
+        "空のリストです。"
+      ]
+    }
+  ],
+  "terms": [
+    "set_type",
+    "set",
+    "collection_element",
+    "membership_test",
+    "hashable",
+    "frozenset_type",
+    "mutable"
+  ],
+  "source": "https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset 。本文・例題・図は独自作成。",
+  "demo": "",
+  "track": "python"
+}

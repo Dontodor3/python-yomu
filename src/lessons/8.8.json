@@ -1,0 +1,47 @@
+{
+  "id": "8.8",
+  "title": "辞書の更新・検索・項目の取得",
+  "goal": "キーの存在確認と値の取得を区別し、安全に辞書を更新する。",
+  "body": "<h3>項目を追加する・対応する値を変更する</h3><section class=\"standalone-example\" data-example-id=\"8.8-stock\"><p>例えば商品コード別の在庫数を辞書で管理します。A12が10個から13個に増え、新商品B05が5個入荷したとします。辞書の角括弧内にキーを指定して代入します。</p><pre><code>stock = {\"A12\": 10}\nstock[\"A12\"] = 13\nstock[\"B05\"] = 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'A12': 13, 'B05': 5}</pre></div><p>既にあるキーへの代入は対応する値を変更し、ないキーへの代入は新しい項目を追加します。どちらも同じ辞書を変更します。del stock[\"A12\"]ならその項目を削除します。</p></section><h3>存在を調べる・存在しない場合に備える</h3><section class=\"standalone-example\" data-example-id=\"8.8-lookup\"><p>例えば利用者の登録状態をID別に調べます。ID101は登録済みですが利用停止中なのでFalse、ID205は未登録とします。登録されていない場合と、登録されていて値がFalseの場合は別です。</p><pre><code>active = {101: False}\nprint(101 in active)\nprint(205 in active)\nprint(active.get(101))\nprint(active.get(205))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse\nNone</pre></div><p>inは辞書のキーが存在するかを判定します。値が含まれるかの判定ではありません。get(key)はキーがあれば対応する値、なければNoneを返します。get(key, default)なら存在しない場合に返す値を指定できます。辞書にNoneという値を登録することも可能なので、getの結果がNoneだけではキーの有無を必ず区別できるわけではありません。</p><pre><code>active = {101: False, 102: None}\nprint(active.get(102))\nprint(active.get(205))\nprint(102 in active)\nprint(205 in active)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None\nNone\nTrue\nFalse</pre></div><p>下の操作欄ではキーを101、102、205から選び、in、get、角括弧による取得の結果を比較できます。値がFalseやNoneでもキーは存在することに注目してください。</p></section><h3>キー・値・項目をまとめて取得する</h3><pre><code>prices = {\"A\": 120, \"B\": 250}\nprint(list(prices.keys()))\nprint(list(prices.values()))\nprint(list(prices.items()))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A', 'B']\n[120, 250]\n[('A', 120), ('B', 250)]</pre></div><p>keys()はキー、values()は値、items()はキーと値の組を扱うための辞書ビュー（dictionary view）を返します。ビューは辞書の内容を反映する専用オブジェクトです。上のコードではlist()でそれぞれの内容を取得して新しいリストにしています。itemsの各要素は二要素のタプルです。次の章で繰り返し処理を学ぶと、これらを一件ずつ扱えます。</p><details class=\"chapter3-layer\"><summary>詳細 ― ビューとリストの違い</summary><pre><code>d = {\"A\": 1}\nview = d.keys()\nsnapshot = list(view)\nd[\"B\"] = 2\nprint(list(view))\nprint(snapshot)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A', 'B']\n['A']</pre></div><p>ビューは辞書の変更を反映します。先に作成したキーのリストの要素の並びは自動では変更されません。</p></details><details class=\"chapter3-layer\"><summary>リファレンス ― 主な辞書操作</summary><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記述</th><th scope=\"col\">意味</th></tr></thead><tbody><tr><td>d[k]</td><td>対応する値を得る（なければKeyError）</td></tr><tr><td>d.get(k, default)</td><td>ない場合はdefault</td></tr><tr><td>k in d</td><td>キーの存在を調べる</td></tr><tr><td>d[k] = v</td><td>追加または変更</td></tr><tr><td>d.pop(k)</td><td>項目を削除して値を返す</td></tr><tr><td>del d[k]</td><td>項目を削除</td></tr><tr><td>d.keys() / values() / items()</td><td>ビューを取得</td></tr><tr><td>d.update(other)</td><td>他の対応を追加・上書き</td></tr></tbody></table></div></details>",
+  "detail": "",
+  "example": "キーの有無はinで調べる。getの値がNoneやFalseでも登録済みの場合がある。",
+  "question": "d = {\"A\": False} のとき\"A\" in dは？",
+  "options": [
+    "False",
+    "True",
+    "None"
+  ],
+  "correct": 1,
+  "feedback": [
+    "値の真偽を判定する式ではありません。",
+    "正解です。キーAが存在します。",
+    "inは真偽値を返します。"
+  ],
+  "extra_questions": [
+    {
+      "question": "登録された値にNoneを認める辞書で、キーがあるか確実に調べる方法は？",
+      "options": [
+        "d.get(k) is None",
+        "k in d"
+      ],
+      "correct": 1,
+      "feedback": [
+        "未登録と値Noneを区別できません。",
+        "正解です。キーの存在を直接調べます。"
+      ]
+    }
+  ],
+  "terms": [
+    "dict_type",
+    "dict_key",
+    "dict_value",
+    "dict_view",
+    "dict_item",
+    "membership_test",
+    "key_error",
+    "none"
+  ],
+  "source": "https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict 。本文・例題・図は独自作成。",
+  "demo": "c8-8.8",
+  "track": "python"
+}
