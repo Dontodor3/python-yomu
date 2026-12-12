@@ -22,6 +22,8 @@ def read_group(name):
 groups={key:read_group(key) for key in ['lessons','terms','examples','diagrams']}
 self_test()
 check_education(groups)
+from check_review_examples import check_review_examples
+check_review_examples(groups['lessons'], ROOT)
 replacements={name.upper():json.dumps(value,ensure_ascii=False,indent=2) for name,value in groups.items()}
 replacements['STYLE']=(SRC/'style.css').read_text(encoding='utf-8')
 replacements['WORKER']=(SRC/'worker.js').read_text(encoding='utf-8')

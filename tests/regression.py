@@ -102,6 +102,8 @@ try:
                 assert page.locator('#lesson button button').count()==0
                 links=page.locator('#lesson-prose button[data-term]').evaluate_all('els=>els.map(e=>e.dataset.term)')
                 assert len(links)==len(set(links)), (l['id'],links)
+                if width == 393:
+                    results.setdefault('glossary_context',{})[l['id']]=page.locator('#lesson-prose button[data-term]').evaluate_all("""els=>els.map(e=>({id:e.dataset.term, surface:e.textContent, context:e.closest('p,h2,h3,td,li,summary')?.textContent||e.parentElement.textContent}))""")
                 listed=page.locator('#lesson-glossary button[data-term]').evaluate_all('els=>els.map(e=>e.dataset.term)')
                 assert set(links).issubset(listed) and set(l['terms']).issubset(listed)
                 assert page.locator('#lesson .exercise [data-term]').count()==0

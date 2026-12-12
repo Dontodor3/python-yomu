@@ -1,4 +1,4 @@
-# Pythonを読む v13.0
+# Pythonを読む v13.1
 
 Python本編96節（第1〜8章）、独立情報数学17節、共通辞典263語、実行例299件。
 
@@ -7,6 +7,13 @@ Python本編96節（第1〜8章）、独立情報数学17節、共通辞典263�
 リポジトリ: https://github.com/Dontodor3/python-yomu （更新対象: `main`）
 
 通常ChatGPTへの引き継ぎと制限事項は [DEPLOYMENT.md](DEPLOYMENT.md)、検証結果は [VALIDATION.md](VALIDATION.md)。
+
+## 教育設計と監査
+
+- [恒久フィードバック台帳](docs/education/feedback-register.md)
+- [教育研究台帳](docs/education/research-register.md)
+- [学習者目線の監査手順](docs/education/review-protocol.md)
+- [章・節ごとの監査記録](docs/education/audit-register.md)
 
 ## ソース
 
