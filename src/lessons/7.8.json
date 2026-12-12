@@ -1,0 +1,45 @@
+{
+  "id": "7.8",
+  "title": "条件式（conditional expression） ― 値を選ぶ",
+  "goal": "条件に応じて文を実行するif文と、条件に応じて値を得る式を区別する。",
+  "body": "<h3>一つの値を条件によって選ぶ</h3><section class=\"standalone-example\" data-example-id=\"7.8-label\"><p>例えば商品の在庫数に応じて、在庫がある場合は文字列「販売中」、ない場合は「品切れ」を得て、名前statusに関連付けたいとします。ifとelseを使えば次のように書けます。</p><pre><code>stock = 3\nif stock &gt; 0:\n    status = \"販売中\"\nelse:\n    status = \"品切れ\"\nprint(status)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>販売中</pre></div><p>このコードでは、どちらの分岐も同じ名前statusに異なる文字列を代入します。条件によって値を一つ選ぶだけなら、Pythonの条件式（conditional expression）でも書けます。</p><pre><code>stock = 3\nstatus = \"販売中\" if stock &gt; 0 else \"品切れ\"\nprint(status)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>販売中</pre></div><p>この式では、ifとelseの間にあるstock &gt; 0を先に評価します。真ならifの左側の文字列を得ます。偽ならelseの右側の文字列を得ます。選ばれた側だけが評価され、得た値がstatusへ代入されます。条件式にはコロンや字下げは必要ありません。</p></section><h3>式と文の区別</h3><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記述</th><th scope=\"col\">文法上の分類</th><th scope=\"col\">何を指定するか</th></tr></thead><tbody><tr><td>if stock &gt; 0: の複合文</td><td>if文</td><td>条件によって文のまとまりを実行</td></tr><tr><td>\"販売中\" if stock &gt; 0 else \"品切れ\"</td><td>条件式</td><td>条件によって値を得る式</td></tr></tbody></table></div><p>この章の他の節で使う「条件」という語は、ifで真偽判定する式を指します。Pythonの文法用語としての条件式（conditional expression）は、ここで学ぶA if 条件 else Bという形の式を指します。この二つを混同しないようにします。</p><h3>一行で書けば常に読みやすいわけではない</h3><p>例えば複数の画面表示や複数の名前への代入を条件によって行う場合は、if文で文を分けた方が意図が明確です。条件式を何重にも入れ子にすると、どの条件がどの値を選ぶか読み取りにくくなります。単純な二つの値の選択に使うと便利です。</p><details class=\"chapter3-layer\"><summary>詳細 ― 選ばれない側は評価しない</summary><pre><code>people = 0\nper_person = 1200 / people if people &gt; 0 else None\nprint(per_person)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None</pre></div><p>先にpeople &gt; 0を評価し、偽なのでNoneを得ます。左側の割り算は評価されません。ここでNoneは計算できない場合の値という設計上の取り決めです。</p></details>",
+  "detail": "",
+  "example": "条件式はA if 条件 else B。条件を先に評価し、選んだ側の値を得る。",
+  "question": "stock = 0 のとき \"販売中\" if stock > 0 else \"品切れ\" の値は？",
+  "options": [
+    "販売中",
+    "品切れ",
+    "False"
+  ],
+  "correct": 1,
+  "feedback": [
+    "条件は偽です。",
+    "正解です。else側の文字列を得ます。",
+    "返るのは条件の真偽値ではなく選択された値です。"
+  ],
+  "extra_questions": [
+    {
+      "question": "条件式はif文と同様にコロンと字下げを必要とするか？",
+      "options": [
+        "必要",
+        "不要"
+      ],
+      "correct": 1,
+      "feedback": [
+        "A if 条件 else Bという式の記法です。",
+        "正解です。if文とは別の構文です。"
+      ]
+    }
+  ],
+  "terms": [
+    "conditional_expression",
+    "if_statement",
+    "expression",
+    "statement",
+    "evaluation_order",
+    "short_circuit"
+  ],
+  "source": "https://docs.python.org/3.12/reference/expressions.html#conditional-expressions 。本文・例題・図は独自作成。",
+  "demo": "",
+  "track": "python"
+}

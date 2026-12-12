@@ -1,0 +1,48 @@
+{
+  "id": "7.2",
+  "title": "条件式と真偽判定",
+  "goal": "ifの条件に任意の式を書けることと、真偽値を返す比較との違いを理解する。",
+  "body": "<h3>条件には何を書くのか</h3><p>例えば室温が28℃以上なら冷房を勧めるプログラムでは、temperature &gt;= 28という比較式をifの条件にできます。比較の結果はTrueまたはFalseです。ただしPythonのifは、必ずbool型の値を返す式でなければならないわけではありません。条件に書いた式を評価し、得られたオブジェクトが真とみなされるか偽とみなされるかを調べます。この操作を真偽判定（truth value testing）と呼びます。</p><h3>数値や文字列でも条件にできる</h3><section class=\"standalone-example\" data-example-id=\"7.2-search\"><p>例えば検索欄に文字が入力されている場合だけ検索を行うとします。検索欄が空なら検索を行いません。空文字列は偽、空でない文字列は真と判定されるので、次のコードで文字列の有無を確認できます。</p><pre><code>query = \"Python\"\nif query:\n    print(\"検索する\")\nprint(\"確認終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>検索する\n確認終了</pre></div><p>queryの内容が文字列Pythonなので真と判定されます。query = \"\"なら偽となり、検索するという表示は実行されません。queryがbool型に変更されるわけではありません。</p></section><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">値</th><th scope=\"col\">真偽判定</th></tr></thead><tbody><tr><td>False、None</td><td>偽</td></tr><tr><td>0、0.0</td><td>偽</td></tr><tr><td>空文字列 \"\"</td><td>偽</td></tr><tr><td>空のリスト []</td><td>偽</td></tr><tr><td>-1、5</td><td>真</td></tr><tr><td>文字列 \"0\"、\"False\"</td><td>真</td></tr></tbody></table></div><h3>真偽判定と内容の比較は別</h3><p>例えば設定ファイルに文字列Falseが記録されている場合、if setting: だけではその文字列がFalseという内容かを確認できません。文字が一つ以上あるので真になります。文字列の内容が特定の値かを調べるなら比較します。</p><pre><code>setting = \"False\"\nprint(bool(setting))\nprint(setting == \"True\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div><p>0とNoneはどちらも偽とみなされますが、Noneを未測定、0を測定した温度とする場合は区別しなければなりません。if not temperature:では両方をまとめて検出してしまいます。Noneかどうかだけを調べる場合はtemperature is Noneを使います。</p><details class=\"chapter3-layer\"><summary>詳細 ― 真偽判定の仕組み</summary><p>組み込み型では空かどうか、数が0かどうかなどで真偽が決まります。ユーザーが作ったクラスでは真偽判定の動作を定めることもできます。今は代表的な組み込み型を理解し、意味の異なる値を安易に同じ条件で扱わないことが重要です。</p></details>",
+  "detail": "",
+  "example": "if x:はxを真偽判定する。x == Trueやx is Noneとは別の問い。",
+  "question": "setting = \"False\"のとき、if setting: の内側は？",
+  "options": [
+    "実行する",
+    "実行しない",
+    "TypeError"
+  ],
+  "correct": 0,
+  "feedback": [
+    "正解です。空でない文字列なので真です。",
+    "文字列の内容Falseはbool型Falseとは異なります。",
+    "文字列も真偽判定できます。"
+  ],
+  "extra_questions": [
+    {
+      "question": "未測定をNone、測定値0を整数0で表すとき、未測定だけを調べる式は？",
+      "options": [
+        "not temperature",
+        "temperature is None",
+        "temperature == 0"
+      ],
+      "correct": 1,
+      "feedback": [
+        "0も偽なので区別できません。",
+        "正解です。Noneそのものかを調べます。",
+        "これは数0の測定値を調べます。"
+      ]
+    }
+  ],
+  "terms": [
+    "condition",
+    "truth_testing",
+    "truth_value",
+    "boolean",
+    "none",
+    "comparison",
+    "identity"
+  ],
+  "source": "https://docs.python.org/3.12/library/stdtypes.html#truth-value-testing 。本文・例題・図は独自作成。",
+  "demo": "",
+  "track": "python"
+}

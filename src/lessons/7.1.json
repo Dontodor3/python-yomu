@@ -1,0 +1,49 @@
+{
+  "id": "7.1",
+  "title": "制御の流れとif文",
+  "goal": "文を上から順に実行する場合と、条件に応じて文を実行する場合を区別する。",
+  "body": "<h3>すべての文を実行するとは限らない</h3><section class=\"standalone-example\" data-example-id=\"7.1-stock\"><p>例えば商品の在庫を管理するプログラムで、在庫が0個の場合だけ「在庫切れ」と表示したいとします。在庫が5個ならこの警告は不要です。通常のprint文をそのまま書くと、在庫数に関係なく表示されます。条件によって表示するかどうかを変えるにはif文を使います。</p><pre><code>stock = 0\nif stock == 0:\n    print(\"在庫切れ\")\nprint(\"確認終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>在庫切れ\n確認終了</pre></div><p>1行目で在庫数を設定します。2行目のstock == 0は、在庫が0個かを調べる比較式です。これが真なら3行目を実行します。4行目はifと同じ位置から書き始めているため、条件にかかわらず実行されます。条件が偽なら3行目だけを飛ばして4行目へ進みます。</p></section><h3>制御の流れという考え方</h3><p>プログラムがどの文をどの順番で実行するかを、制御の流れ（control flow）と呼びます。条件によって実行する処理を選択することが条件分岐（conditional branching）です。if文はPythonで条件分岐を実現する複合文の一つです。</p><h3>if文の構造</h3><p>ifの後には条件として使う式を書き、行末にコロンを置きます。次の行には行頭に空白を入れて、条件が真の場合に実行する文を書きます。この字下げ（indentation）は単なる見た目の調整ではなく、Pythonがどの文をifの内側として読むかを決めます。</p><div class=\"edu-code-scroll\"><div class=\"edu-code-group\"><div class=\"\"><span class=\"edu-lineno\">1</span><code>if stock == 0:</code></div><div class=\"edu-controlled\"><span class=\"edu-lineno\">2</span><code>    print(\"在庫切れ\")</code></div><div class=\"edu-controlled\"><span class=\"edu-lineno\">3</span><code>    print(\"発注を確認\")</code></div><div class=\"\"><span class=\"edu-lineno\">4</span><code>print(\"確認終了\")</code></div></div></div><p>上のコードで青い2行目と3行目はどちらも条件に従う文です。条件が偽なら二つとも実行されません。最後の行は字下げがないためifの外です。左の行番号は説明用であり、実際のコードには入力しません。</p><p>下の操作欄では在庫数0と5を切り替えられます。青い行は実行された行、灰色の行は条件により実行されなかった行です。出力と照らし合わせてください。</p><details class=\"chapter3-layer\"><summary>詳細 ― 条件に従う文のまとまり</summary><p>ifと条件、コロンで構成する先頭部分をヘッダー（header）、その下で制御される文のまとまりをスイート（suite）と呼びます。Pythonのスタイルでは通常、内側を空白4個で字下げします。文法上の要件は一貫した字下げであり、4個は標準的な書き方です。</p></details><details class=\"chapter3-layer\"><summary>リファレンス ― 空の処理を指定する</summary><p>ifの内側には少なくとも一つの文が必要です。まだ処理を実装しない場所にはpass文を書けます。passは何もしない文であり、プログラムを終了したり次のifへ飛ばしたりする命令ではありません。</p><pre><code>stock = 0\nif stock == 0:\n    pass\nprint(\"確認終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>確認終了</pre></div></details>",
+  "detail": "",
+  "example": "ifの条件が偽なら内側だけを飛ばし、その外の文へ進む。",
+  "question": "stock = 5のとき、if stock == 0: の内側にある警告表示は？",
+  "options": [
+    "実行される",
+    "実行されない",
+    "プログラム全体が終了する"
+  ],
+  "correct": 1,
+  "feedback": [
+    "条件は偽です。",
+    "正解です。内側を飛ばします。",
+    "ifの外側の文は実行されます。"
+  ],
+  "extra_questions": [
+    {
+      "question": "if文の下に字下げして書いた2文は、条件が偽の場合どうなるか？",
+      "options": [
+        "両方飛ばす",
+        "最初の文だけ飛ばす",
+        "両方実行"
+      ],
+      "correct": 0,
+      "feedback": [
+        "正解です。同じスイートに属しています。",
+        "どちらも同じ条件に従います。",
+        "条件は偽です。"
+      ]
+    }
+  ],
+  "terms": [
+    "control_flow",
+    "conditional_branching",
+    "if_statement",
+    "condition",
+    "indentation",
+    "suite",
+    "header_concept",
+    "pass_statement"
+  ],
+  "source": "https://docs.python.org/3.12/reference/compound_stmts.html#the-if-statement 。本文・例題・図は独自作成。",
+  "demo": "c7-7.1",
+  "track": "python"
+}

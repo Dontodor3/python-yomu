@@ -1,0 +1,45 @@
+{
+  "id": "7.4",
+  "title": "if・elif・else ― 三つ以上の分岐",
+  "goal": "複数の条件を上から調べ、最初に成立した分岐だけを実行する。",
+  "body": "<h3>複数の分類がある場合</h3><section class=\"standalone-example\" data-example-id=\"7.4-grade\"><p>例えばテストの点数に応じて、80点以上ならA、60点以上80点未満ならB、60点未満ならCと表示します。点数は0〜100の整数であるとします。Pythonではifの後にelifを追加して、別の条件を調べられます。</p><pre><code>score = 85\nif score &gt;= 80:\n    print(\"A\")\nelif score &gt;= 60:\n    print(\"B\")\nelse:\n    print(\"C\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A</pre></div><p>まずscore &gt;= 80を調べます。85なら真なのでAを表示し、elifやelseには進みません。75の場合は最初が偽なのでelifの条件を調べ、真ならBを表示します。50なら二つの条件が偽なのでelseでCを表示します。elifはelse ifに相当するキーワードです。</p></section><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">score</th><th scope=\"col\">最初の条件</th><th scope=\"col\">elifの条件</th><th scope=\"col\">出力</th></tr></thead><tbody><tr><td>85</td><td>真</td><td>評価しない</td><td>A</td></tr><tr><td>75</td><td>偽</td><td>真</td><td>B</td></tr><tr><td>50</td><td>偽</td><td>偽</td><td>C</td></tr></tbody></table></div><h3>条件の順序によって答えが変わる</h3><p>85点は60点以上でもあります。最初に60点以上を調べてBを出力するコードを書けば、85点でもそこで分岐が決まり、後の80点以上の条件を評価しません。条件が重なる場合は、優先する分類を先に調べる必要があります。</p><pre><code>score = 85\nif score &gt;= 60:\n    print(\"B\")\nelif score &gt;= 80:\n    print(\"A\")\nelse:\n    print(\"C\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>B</pre></div><p>このコードではAを表示する分岐はどの点数でも選ばれません。80点以上なら必ず60点以上でもあるためです。到達できない処理を到達不能コード（unreachable code）と呼びます。</p><p>下の操作欄で点数と条件の並べ方を選ぶと、各条件が評価されたかどうかを表で確認できます。条件を逆にした場合、85点の結果が変わる点を確認してください。</p><details class=\"chapter3-layer\"><summary>詳細 ― elifとelseは省略できる</summary><p>elifは必要な個数だけ追加できます。elseは省略でき、その場合は全ての条件が偽ならどのスイートも実行しません。一つのif文の中で選ばれるスイートは最大一つです。</p></details>",
+  "detail": "",
+  "example": "elifは以前の条件が偽の場合にだけ評価される。条件の順序が重要。",
+  "question": "score = 85、if score >= 80:、elif score >= 60: の場合、elifは？",
+  "options": [
+    "評価する",
+    "評価しない",
+    "両方の表示を行う"
+  ],
+  "correct": 1,
+  "feedback": [
+    "最初が真なので評価を終えます。",
+    "正解です。最初の分岐だけを実行します。",
+    "一つのif文で選ぶ分岐は最大一つです。"
+  ],
+  "extra_questions": [
+    {
+      "question": "80点以上をA、60点以上80点未満をBとしたい場合、先に調べる条件は？",
+      "options": [
+        "score >= 60",
+        "score >= 80"
+      ],
+      "correct": 1,
+      "feedback": [
+        "80以上もこの条件を満たします。",
+        "正解です。より高い点数の条件を先に置きます。"
+      ]
+    }
+  ],
+  "terms": [
+    "if_statement",
+    "elif_clause",
+    "else_clause",
+    "condition",
+    "unreachable_code",
+    "execution_path"
+  ],
+  "source": "https://docs.python.org/3.12/reference/compound_stmts.html#the-if-statement 。本文・例題・図は独自作成。",
+  "demo": "c7-7.4",
+  "track": "python"
+}

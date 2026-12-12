@@ -1,0 +1,47 @@
+{
+  "id": "7.6",
+  "title": "複数条件の組み合わせと短絡評価",
+  "goal": "条件を自然言語の仕様から組み立て、危険な演算を必要時だけ実行する。",
+  "body": "<h3>二つの条件を両方満たす</h3><section class=\"standalone-example\" data-example-id=\"7.6-hours\"><p>例えば施設の予約受付時間が9時から17時の直前までだとします。時刻を0〜23の整数hourで表すと、9以上であることと17未満であることの両方が必要です。andで二つの条件を組み合わせられます。</p><pre><code>hour = 17\nif hour &gt;= 9 and hour &lt; 17:\n    print(\"受付中\")\nelse:\n    print(\"受付時間外\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>受付時間外</pre></div><p>17時は上限を含まないのでhour &lt; 17が偽になります。比較の連鎖9 &lt;= hour &lt; 17でも同じ範囲を確認できます。</p></section><h3>少なくとも一つの条件を満たす</h3><p>例えば休日か特別休館日であれば施設を閉める仕様では、is_holidayとis_closed_dayという二つのbool値の少なくとも一方が真かをorで調べます。andにすると両方が真のときしか閉めないため、仕様が変わります。</p><h3>条件のまとまりを明示する</h3><section class=\"standalone-example\" data-example-id=\"7.6-access\"><p>例えば会員であり、かつ有効期限内または特別許可がある場合に入室できるという仕様を考えます。この文章は括弧なしでは誤読される可能性があります。ここでは会員であることを必須とし、期限内と特別許可のどちらかを追加条件とします。</p><pre><code>member = False\nvalid = False\npermit = True\nprint(member and (valid or permit))\nprint(member and valid or permit)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div><p>andはorより優先順位が高いため、括弧がない二行目の式は(member and valid) or permitと読み取られます。特別許可が真なら会員でなくても真になります。仕様でどの条件が必須かを明示し、そのまとまりを括弧で表します。</p></section><h3>短絡評価で問題のある演算を避ける</h3><p>例えば参加費用1200円を人数で割り、一人500円以下なら表示したいとします。人数が0の場合に割り算を先に行うとZeroDivisionErrorになります。人数が正であるかを先に調べます。</p><pre><code>people = 0\nif people &gt; 0 and 1200 / people &lt;= 500:\n    print(\"条件を満たす\")\nelse:\n    print(\"対象外\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>対象外</pre></div><p>andの左側が偽なら右側を評価しません。短絡評価により、人数0の場合の割り算を避けられます。条件を逆に並べると先に0で割るため、この保護は働きません。</p><details class=\"chapter3-layer\"><summary>リファレンス ― 自然言語と条件の対応</summary><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">仕様の意味</th><th scope=\"col\">コードの形</th></tr></thead><tbody><tr><td>両方必要</td><td>a and b</td></tr><tr><td>少なくとも一方</td><td>a or b</td></tr><tr><td>条件の否定</td><td>not a</td></tr><tr><td>aが必要でbかcも必要</td><td>a and (b or c)</td></tr></tbody></table></div></details><details class=\"chapter3-layer\"><summary>詳細 ― 条件の単純化</summary><p>条件が長くなったら、比較結果を名前に関連付ける方法があります。例えばin_hours = 9 &lt;= hour &lt; 17と書くと、判定の目的を名前で表せます。ただし短絡評価で省略したい処理を先に別の文で実行してしまうと、その保護が失われる場合があります。</p></details>",
+  "detail": "",
+  "example": "条件のまとまりは括弧で明示する。andの左が偽なら右を評価しない。",
+  "question": "会員であることを必須にし、期限内または特別許可も必要な式は？",
+  "options": [
+    "(member and valid) or permit",
+    "member and (valid or permit)",
+    "member or valid or permit"
+  ],
+  "correct": 1,
+  "feedback": [
+    "特別許可だけで会員でない人も通ります。",
+    "正解です。memberを必須にします。",
+    "会員以外の条件だけでも真になります。"
+  ],
+  "extra_questions": [
+    {
+      "question": "people = 0のとき people > 0 and 1200 / people <= 500 は？",
+      "options": [
+        "False",
+        "ZeroDivisionError",
+        "True"
+      ],
+      "correct": 0,
+      "feedback": [
+        "正解です。右側の割り算を評価しません。",
+        "短絡評価で割り算を省きます。",
+        "人数の条件が偽です。"
+      ]
+    }
+  ],
+  "terms": [
+    "condition",
+    "boolean_operator",
+    "short_circuit",
+    "precedence",
+    "chained_comparison",
+    "comparison"
+  ],
+  "source": "https://docs.python.org/3.12/library/stdtypes.html#boolean-operations-and-or-not 。本文・例題・図は独自作成。",
+  "demo": "",
+  "track": "python"
+}
