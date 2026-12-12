@@ -96,7 +96,7 @@
           group
             .map(
               ([x, i], j) =>
-                `${track === 'python' && (j === 0 || group[j - 1][0].id.split('.')[0] !== x.id.split('.')[0]) ? `<h2 class="mathhead">第${x.id.split('.')[0]}章 ${x.id.startsWith('7.') ? '条件分岐と制御の流れ' : x.id.startsWith('6.') ? '数値・文字列・型変換' : x.id.startsWith('5.') ? '演算・評価順序・呼び出し・出力' : x.id.startsWith('4.') ? '名前・変数・代入・参照' : x.id.startsWith('3.') ? '値・オブジェクト・型' : x.id.startsWith('2.') ? '式と文' : 'コンピュータとPython'}</h2>` : ''}<button class="${states[x.id] === '学習済' ? 'done' : ''}" aria-current="${i === index ? 'page' : 'false'}" onclick="go(${i})">${x.id}　${esc(x.title)}</button>`
+                `${track === 'python' && (j === 0 || group[j - 1][0].id.split('.')[0] !== x.id.split('.')[0]) ? `<h2 class="mathhead">第${x.id.split('.')[0]}章 ${x.id.startsWith('8.') ? 'コレクションとデータ構造' : x.id.startsWith('7.') ? '条件分岐と制御の流れ' : x.id.startsWith('6.') ? '数値・文字列・型変換' : x.id.startsWith('5.') ? '演算・評価順序・呼び出し・出力' : x.id.startsWith('4.') ? '名前・変数・代入・参照' : x.id.startsWith('3.') ? '値・オブジェクト・型' : x.id.startsWith('2.') ? '式と文' : 'コンピュータとPython'}</h2>` : ''}<button class="${states[x.id] === '学習済' ? 'done' : ''}" aria-current="${i === index ? 'page' : 'false'}" onclick="go(${i})">${x.id}　${esc(x.title)}</button>`
             )
             .join('');
         document.getElementById('jump').innerHTML = group
@@ -247,7 +247,7 @@
           chapter2Demo(kind);
           return;
         }
-        if (kind.startsWith('c3-') || kind.startsWith('c4-') || kind.startsWith('c5-') || kind.startsWith('c6-') || kind.startsWith('c7-')) {
+        if (kind.startsWith('c3-') || kind.startsWith('c4-') || kind.startsWith('c5-') || kind.startsWith('c6-') || kind.startsWith('c7-') || kind.startsWith('c8-')) {
           chapter3Demo(kind);
           return;
         }

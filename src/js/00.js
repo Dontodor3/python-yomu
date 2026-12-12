@@ -71,6 +71,12 @@ function termLexicon(track) {
     put('pass','pass_statement',100);put('format','format_builtin',60);put('bytes','bytes_type',60);
     put('コードポイント','code_point',60);put('制御フロー','control_flow',60);
   }
+  put('要素',track==='math'?'element':'collection_element',100);
+  put('element',track==='math'?'element':'collection_element',100);
+  put('集合', 'set',100);
+  put('set',track==='math'?'set':'set_type',100);
+  put('集合型','set_type',100);put('dict','dict_type',100);put('辞書','dict_type',100);
+  put('辞書型','dict_type',100);put('tuple','tuple',100);
   put('type','type',100);
   put('type()','type_builtin',100);
   put('文字列','string',100);
@@ -92,6 +98,9 @@ const termSegmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{
 // A rule only suppresses the listed term(s) inside the exact phrase. Other
 // occurrences of the same term remain linked. Keep specific rules scoped.
 const termExclusions = [
+  {ids:['dict_key'],phrases:['キーボード','キーを入力','キーを押す','キー操作','キーワード','キーボード入力','ショートカットキー','Enterキー','Ctrlキー','Shiftキー','キーの入力']},
+  {ids:['dict_type'],phrases:['用語辞書','英和辞書','国語辞書','辞書を引く','辞書の解説を開く']},
+  {ids:['collection_element','element'],phrases:['要素技術']},
   {ids:['input'],phrases:['検索欄に文字が入力','対話入力','実行中の対話入力']},
   {ids:['name'],phrases:['都市名','商品名','市名','都道府県名','機能の名称']},
   {ids:['header_concept'],phrases:['ファイルヘッダー','HTTPヘッダー']},
