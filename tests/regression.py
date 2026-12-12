@@ -41,11 +41,13 @@ try:
         assert [l['id'] for l in lessons] == catalog['lessons']
         assert [l['id'] for l in lessons if l['id'] in baseline['lesson_ids']] == baseline['lesson_ids']
         assert len([l for l in lessons if l['id'].startswith('4.')])==10
-        assert len(lessons) == 80 and sum(l['track']=='python' for l in lessons)==63
+        assert len(lessons) == 101 and sum(l['track']=='python' for l in lessons)==84
+        assert len([l for l in lessons if l['id'].startswith('6.')])==11
+        assert len([l for l in lessons if l['id'].startswith('7.')])==10
         assert len([l for l in lessons if l['id'].startswith('5.')])==9
         assert sum(l['track']=='math' for l in lessons)==17
-        assert set(terms) >= set(baseline['term_ids']) and len(terms)==199 and set(terms)==set(catalog['terms'])
-        assert sum(map(len,examples.values()))==173
+        assert set(terms) >= set(baseline['term_ids']) and len(terms)==239 and set(terms)==set(catalog['terms'])
+        assert sum(map(len,examples.values()))==248
         assert set(expected_examples)==set(examples)
         assert all(len(expected_examples[k])==len(v) for k,v in examples.items())
         # Guard the specific regression in the explanation of input and output.
@@ -62,7 +64,7 @@ try:
         assert version_response.ok
         assert version_response.json() == json.loads((ROOT/'site/version.json').read_text(encoding='utf-8'))
         results['published_version'] = version_response.json()
-        results['counts'] = {'lessons':80,'python':63,'math':17,'terms':199,'examples':173}
+        results['counts'] = {'lessons':101,'python':84,'math':17,'terms':239,'examples':248}
         # Repeated terms, longest match, protection of source and answer state.
         page.evaluate("go(1)")
         page.evaluate('''() => {
@@ -98,6 +100,13 @@ try:
         assert page.evaluate("""() => termMatches('手入力、入力','python','lesson:1.2').filter(x=>x.id==='input').length""")==1
         assert page.evaluate("""() => termMatches('機能の名前','python','lesson:1.5').some(x=>x.id==='name')""")==False
         assert page.evaluate("""() => termMatches('機能の名前','python','lesson:4.1.1').some(x=>x.id==='name')""")==True
+        # Ambiguous vocabulary must resolve according to the technical meaning.
+        assert page.evaluate("""() => termMatches('条件式','python','lesson:2.4.4')[0].id""")=='condition'
+        assert page.evaluate("""() => termMatches('条件式','python','lesson:7.8')[0].id""")=='conditional_expression'
+        assert page.evaluate("""() => termMatches('input','python','lesson:6.10')[0].id""")=='input_builtin'
+        assert page.evaluate("""() => termMatches('input','python','lesson:1.2')[0].id""")=='input'
+        assert page.evaluate("""() => termMatches('if、elif、else','python','lesson:7.4').map(m=>m.id)""")==['if_statement','elif_clause','else_clause']
+        assert not page.evaluate("""() => termMatches('対話入力','python','lesson:6.10').some(m=>m.id==='input')""")
         # Actual prose: the name field in 5.6 is not a Python name or input concept.
         page.evaluate("(i)=>go(i)", next(i for i,l in enumerate(lessons) if l['id']=='5.6'))
         p=page.locator('#lesson p').filter(has_text='名前入力欄が空のときだけ').first
@@ -158,7 +167,7 @@ try:
                     assert page.locator('#lesson figure.edu-visual:not(:has(figcaption))').count() == 0
                     custom = page.locator('#lesson .edu-code-group code, #lesson .edu-logical-lines code, #lesson .edu-indent-demo code').evaluate_all('''els => els.map(el=>({white:getComputedStyle(el).whiteSpace,wrap:getComputedStyle(el).overflowWrap}))''')
                     assert all(x['white'] in ['pre','pre nowrap'] and x['wrap']=='normal' for x in custom), (width,l['id'],custom)
-                if l['id'].startswith(('3.','4.','5.')):
+                if l['id'].startswith(('3.','4.','5.','6.','7.')):
                     for detail in page.locator('#lesson details.chapter3-layer').all():
                         detail.locator('summary > .detail-toggle').click()
                         assert detail.get_attribute('open') is not None
@@ -176,11 +185,27 @@ try:
                     tokens = row.locator('text.edu-mono').all_text_contents()
                     assert tokens == ['total','=','120','*','3'], tokens
                     assert len(set(row.locator('text.edu-mono').evaluate_all('els=>els.map(e=>e.getAttribute("y"))')))==1
+                if l['id']=='6.5':
+                    page.locator('#demo select').select_option(index=4)
+                    assert 'IndexError' in page.locator('#demo output').text_content()
+                    assert page.locator('#demo svg rect.edu-accent').count()==0
+                    page.locator('#demo select').select_option(index=2)
+                    assert page.locator('#demo svg rect.edu-accent').count()==1
+                if l['id']=='7.3':
+                    page.locator('#demo select').select_option(index=1)
+                    assert '正常側' in page.locator('#demo output').text_content()
+                    page.locator('#demo select').select_option(index=2)
+                    assert '警告側' in page.locator('#demo output').text_content()
+                if l['id']=='7.4':
+                    page.locator('#demo select').select_option(index=0)
+                    assert '未評価' in page.locator('#c3-visual').text_content()
+                    page.locator('#demo select').select_option(index=5)
+                    assert 'Bです' in page.locator('#demo output').text_content()
                 # Inspect actual SVG text bounds, including interactive examples.
                 if l['track']=='python':
                     clipped = page.locator('#lesson .edu-canvas svg').evaluate_all('''svgs => svgs.flatMap(svg=>{const v=svg.viewBox.baseVal;return [...svg.querySelectorAll('text')].filter(t=>{const b=t.getBBox();return b.x < v.x-2 || b.y < v.y-2 || b.x+b.width>v.x+v.width+2 || b.y+b.height>v.y+v.height+2}).map(t=>t.textContent)})''')
                     assert not clipped, ('SVG text clipped',width,l['id'],clipped)
-                if width in (393,1280) and l['id'] in ('1.2','1.7','2.2.1','2.3.3','2.4.4','2.5.1','2.5.2','3.2.1','3.3.1','3.5.1','4.3.2','5.2','5.5','5.6'):
+                if width in (393,1280) and l['id'] in ('1.2','1.7','2.2.1','2.3.3','2.4.4','2.5.1','2.5.2','3.2.1','3.3.1','3.5.1','4.3.2','5.2','5.5','5.6','6.2','6.5','6.6','6.9','7.1','7.3','7.7'):
                     target=page.locator('#lesson figure.edu-visual, #demo').first
                     if target.count():
                         target.screenshot(path=str(out/f'illustration-{l["id"]}-{width}.png'))
@@ -188,9 +213,9 @@ try:
                 assert not overflow, ('page overflow',width,l['id'])
                 page.locator('#reveal').click()
                 expect(page.locator('#feedback')).not_to_be_empty()
-            results['widths'][str(width)] = {'viewed':80,'exercise_explanations':80,'code_whitespace':'preserved','page_overflow':False}
+            results['widths'][str(width)] = {'viewed':101,'exercise_explanations':101,'code_whitespace':'preserved','page_overflow':False}
             page.screenshot(path=str(out/f'width-{width}.png'))
-            print(f'width {width}: 80 lessons OK',flush=True)
+            print(f'width {width}: 101 lessons OK',flush=True)
         # All glossary entries render, including references.
         for key in terms:
             page.evaluate('(key)=>openDict(key)',key)
@@ -273,7 +298,7 @@ try:
         page.locator('#live-run').click()
         expect(page.locator('#live-output')).to_have_text('reset OK\n',timeout=100000)
         assert not results['errors'],results['errors']
-        results['runtime']='real Pyodide 0.27.7: 173 examples with exact stdout and exception type + output/error/stop/reset passed'
+        results['runtime']='real Pyodide 0.27.7: 248 examples with exact stdout and exception type + output/error/stop/reset passed'
         browser.close()
     results['passed']=True
 finally:

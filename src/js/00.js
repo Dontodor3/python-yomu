@@ -66,6 +66,11 @@ function termLexicon(track) {
   put('関数',track==='math'?'mathfunc':'function',100);
   for(const op of ['and','or','not']) put(op,track==='math'?op:'boolean_operator',100);
   put('短絡', 'short_circuit', 30);
+  if(track==='python'){
+    put('if','if_statement',100);put('elif','elif_clause',100);put('else','else_clause',100);
+    put('pass','pass_statement',100);put('format','format_builtin',60);put('bytes','bytes_type',60);
+    put('コードポイント','code_point',60);put('制御フロー','control_flow',60);
+  }
   put('type','type',100);
   put('type()','type_builtin',100);
   put('文字列','string',100);
@@ -87,6 +92,9 @@ const termSegmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{
 // A rule only suppresses the listed term(s) inside the exact phrase. Other
 // occurrences of the same term remain linked. Keep specific rules scoped.
 const termExclusions = [
+  {ids:['input'],phrases:['検索欄に文字が入力','対話入力','実行中の対話入力']},
+  {ids:['name'],phrases:['都市名','商品名','市名','都道府県名','機能の名称']},
+  {ids:['header_concept'],phrases:['ファイルヘッダー','HTTPヘッダー']},
   {ids:['input'],phrases:['手入力','未入力','再入力','入力欄','入力画面','入力フォーム','入力ボックス','入力待ち','入力用の画面','入力用の欄','入力するコード','コードを入力','コードの入力','コードを手入力','文字を手入力','キーを入力','入力し直す']},
   {ids:['name'],phrases:['名前入力欄','人の名前','利用者の名前','顧客の名前','名前を入力','名前を手入力','例外の名前','装置の名前','言語の名前','ファイルの名前','名前で保存','名前を付けて保存']},
   // The phrase is ordinary prose in this section, not a Python identifier lesson.
@@ -115,12 +123,19 @@ function termExcluded(value,match,scope){
   }
   return false;
 }
+// Resolve terminology whose surface spelling has more than one technical meaning.
+function contextualTerm(id,word,scope){
+  if(id==='conditional_expression' && word==='条件式' &&
+     scope!=='lesson:7.8' && scope!=='term:conditional_expression') return 'condition';
+  if(word==='input' && (scope==='lesson:6.10'||scope==='term:input_builtin')) return 'input_builtin';
+  return id;
+}
 function termMatches(value,track,scope='',includeExcluded=false) {
   const {map,pattern}=termLexicon(track);
   const found=[];
   let boundaries=null;
   for(const m of value.matchAll(pattern)){
-    const word=m[0],at=m.index,after=at+word.length,id=map.get(word);
+    const word=m[0],at=m.index,after=at+word.length,id=contextualTerm(map.get(word),word,scope);
     // Do not link a substring inside an identifier or English word.
     if(/^[A-Za-z0-9_]/.test(word) && /[A-Za-z0-9_]/.test(value[at-1]||'')) continue;
     if(/[A-Za-z0-9_]$/.test(word) && /[A-Za-z0-9_]/.test(value[after]||'')) continue;
@@ -165,7 +180,7 @@ function linkInlineCode(el){
   const lex=termLexicon(termTrack(el)),s=el.textContent;
   // Whole-term inline code can be linked; actual expressions and code blocks stay untouched.
   if(!lex.map.has(s)) return;
-  const id=lex.map.get(s);
+  const id=contextualTerm(lex.map.get(s),s,termContext(el));
   const previous=el.previousSibling?.textContent||'', next=el.nextSibling?.textContent||'';
   const joined=previous+s+next;
   if(termExcluded(joined,{id,at:previous.length,after:previous.length+s.length},termContext(el))) return;
