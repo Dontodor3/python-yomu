@@ -23,7 +23,7 @@
               n = s.length;
             vis(
               code(`print(len("${s}"))`) +
-                `<div class="sequence"><div><b>文字列</b><br>${s}</div><span>↓ lenへ渡す</span><div>${i >= 1 ? '戻り値 ' + n : 'まだ呼び出していない'}</div><span>↓ printへ渡す</span><div>${i >= 2 ? '出力 ' + n : 'まだ出力していない'}</div></div>`
+                `<div class="edu-letters">${Array.from(s).map(ch=>'<span>'+e(ch)+'</span>').join('')}</div><p>${i>=1?'lenの戻り値：'+n:'文字列を指定した段階'}</p><div class="edu-terminal"><span>画面出力</span><pre>${i>=2?n:'（まだ表示なし）'}</pre></div>`
             );
             out(
               [
@@ -151,15 +151,14 @@
         if (kind === 'c2if') {
           choose(
             '複合文の内側と外側',
-            '在庫数を変更します。囲まれた部分がif文の構造で、表示欄には実行された文の出力だけが現れます。',
+            '在庫数を変更します。青い行はifの条件に従う文です。実行されるかどうかは条件の結果で決まります。',
             [
               ['在庫3', '3', true],
               ['在庫0', '0', false],
             ],
             x => {
               vis(
-                code('stock = ' + x[1]) +
-                  `<div class="syntax-box"><b>if文（複合文）</b>${code('if stock > 0:')}<div class="syntax-box inner"><b>内側の式文（${x[2] ? '実行' : '実行しない'}）</b>${code('    print("販売できます")')}</div></div>${code('print("確認終了")')}<p class="small">外側の式文：常に実行</p>`
+                '<div class="edu-code-scroll"><div class="edu-code-group">'+['stock = '+x[1],'if stock > 0:','    print("販売できます")','print("確認終了")'].map((s,i)=>'<div class="'+(i===2?'edu-controlled':'')+'"><span class="edu-lineno">'+(i+1)+'</span><code>'+e(s)+'</code></div>').join('')+'</div></div><p>条件：'+(x[2]?'True（3行目を実行）':'False（3行目を飛ばす）')+'</p>'
               );
               out('画面出力：\n' + (x[2] ? '販売できます\n' : '') + '確認終了');
             }
@@ -180,12 +179,12 @@
                 out('5個の主要トークン。枠は文字のまとまり。');
               } else if (x[0] === '構文') {
                 vis(
-                  `<div class="syntax-box"><b>代入文</b><div class="tree-parts">${panel('代入対象', 'total')}<span>=</span><div class="syntax-box inner"><b>掛け算の式</b>${code('120 * 3')}</div></div></div>`
+                  `<div class="edu-canvas"><svg viewBox="0 0 330 156" width="330" height="156" role="img" aria-label="代入文の構文木"><text x="165" y="22" text-anchor="middle">代入</text><path class="edu-line" d="M150 28L70 60 M180 28L250 60"/><text x="70" y="80" text-anchor="middle" class="edu-mono">total</text><text x="250" y="80" text-anchor="middle" class="edu-mono">*</text><path class="edu-line" d="M245 88L205 128 M255 88L295 128"/><text x="205" y="145" text-anchor="middle" class="edu-mono">120</text><text x="295" y="145" text-anchor="middle" class="edu-mono">3</text></svg></div>`
                 );
-                out('枠の内側は構成要素。右辺に式が含まれます。');
+                out('枝は構成関係を示します。totalは代入先、*の左右は掛け算の式です。');
               } else {
                 vis(
-                  `<div class="sequence"><div>右辺の評価：120 × 3 → 360</div><span>↓ 名前を関連付ける</span><div><b>total → 360</b></div></div>`
+                  `<p>右辺を評価：120 × 3 = 360</p><p>名前totalを評価すると整数360を得られる状態になります。</p>`
                 );
                 out('矢印は名前と値の関連。画面出力はありません。');
               }

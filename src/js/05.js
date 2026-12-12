@@ -11,16 +11,7 @@
           );
           let st = stepper(i => {
             let q = +$('#qty').value;
-            vis(
-              chain(
-                [
-                  ['入力', `120円・${q}個・掛け算を指定`],
-                  ['処理', `120 × ${q} ＝ ${120 * q}`],
-                  ['出力', `画面に ${120 * q} 円`],
-                ],
-                i
-              )
-            );
+            vis('<div class="edu-calculator"><div class="edu-device-title">電卓の模型</div><div class="edu-calc-display">'+(i===2?120*q:'120 × '+q)+'</div><div class="edu-keypad" aria-label="電卓のキーの模型">'+['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+'].map(k=>'<span>'+k+'</span>').join('')+'</div></div><p>'+(i===0?'入力：120、×、'+q+'、＝':i===1?'処理：120 × '+q+' = '+120*q+'（内部で計算）':'出力：画面に '+120*q+' を表示')+'</p>');
             out(
               [
                 '数と操作を伝えた段階です。',

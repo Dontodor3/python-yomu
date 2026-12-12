@@ -282,16 +282,7 @@
           );
           let st = stepper(i => {
             let q = +$('#qty').value;
-            vis(
-              chain(
-                [
-                  ['入力（本数のみ）', q + '本'],
-                  ['処理（120円は設定済み）', `120 × ${q} ＝ ${120 * q}`],
-                  ['出力', `${120 * q} 円`],
-                ],
-                i
-              )
-            );
+            vis('<div class="edu-checkout"><div class="edu-device-title">飲み物の会計</div><p>設定済みの単価：120円</p><div class="edu-receipt"><span>注文本数</span><strong>'+q+' 本</strong><span>合計金額</span><strong>'+(i===2?120*q+' 円':'—')+'</strong></div></div><p>'+(i===0?'本数を受け取った段階':i===1?'内部で計算：120 × '+q+' = '+120*q:'画面に合計金額を表示')+'</p>');
             out(
               [
                 '本数だけが入力されました。',

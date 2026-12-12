@@ -1,22 +1,26 @@
 [
   {
     "label": "None",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>NoneType</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>None</code></div></div></div></div><div class=\"concept-arrow\">↓ is None</div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>bool</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>True</code></div></div></div></div></div>",
-    "explanation": "Noneそのものです。"
+    "visual": "<pre><code>x = None\nprint(x is None)\nprint(bool(x))</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>True\nFalse</pre></div>",
+    "explanation": "Noneそのものです。",
+    "guide": ""
   },
   {
     "label": "0",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>0</code></div></div></div></div><div class=\"concept-arrow\">↓ is None</div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>bool</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>False</code></div></div></div></div></div>",
-    "explanation": "0という数はNoneではありません。"
+    "visual": "<pre><code>x = 0\nprint(x is None)\nprint(bool(x))</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>False\nFalse</pre></div>",
+    "explanation": "数0はNoneではありません。",
+    "guide": ""
   },
   {
     "label": "\"\"",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>空文字列</code></div></div></div></div><div class=\"concept-arrow\">↓ is None</div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>bool</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>False</code></div></div></div></div></div>",
-    "explanation": "空文字列は存在する文字列です。"
+    "visual": "<pre><code>x = \"\"\nprint(x is None)\nprint(bool(x))</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>False\nFalse</pre></div>",
+    "explanation": "空文字列はNoneではありません。",
+    "guide": ""
   },
   {
     "label": "未測定と0を区別",
-    "visual": "<figure class=\"concept-figure\"><figcaption><b>図3　未測定か、それとも0か</b></figcaption><div class=\"concept-grid\"><div class=\"concept-cell\"><span class=\"concept-label\">未測定</span><div><code>None</code><br>is None → True<br>bool → False</div></div><div class=\"concept-cell\"><span class=\"concept-label\">0度</span><div><code>0</code><br>is None → False<br>bool → False</div></div></div><p class=\"fig-note\">boolだけでは二つの状態を区別できません。</p></figure>",
-    "explanation": "同一性、真偽判定、値の比較を別々に行います。 図は概念上の説明です。実際の実行はPython実験欄で確認できます。"
+    "visual": "<div class=\"edu-table\"><table><thead><tr><th>測定状態</th><th>is None</th><th>bool</th></tr></thead><tbody><tr><td>None（未測定）</td><td>True</td><td>False</td></tr><tr><td>0（測定値）</td><td>False</td><td>False</td></tr></tbody></table></div>",
+    "explanation": "Noneそのものか調べることで未測定と0を区別できます。",
+    "guide": ""
   }
 ]

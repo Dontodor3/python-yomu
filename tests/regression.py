@@ -77,35 +77,36 @@ try:
                 if l['track']=='python':
                     rows = page.locator('#lesson .concept-tokens, #lesson .concept-chars, #lesson .token-cards').evaluate_all('''els => els.filter(el=>el.offsetWidth && el.children.length>1).map(el=>({tops:[...el.children].map(c=>c.getBoundingClientRect().top),wrap:getComputedStyle(el).flexWrap}))''')
                     assert all(x['wrap']=='nowrap' and max(x['tops'])-min(x['tops'])<2 for x in rows), ('token row wrapped',width,l['id'],rows)
-                if l['id'].startswith('4.'):
-                    assert page.locator('#lesson figure').count() == 2
-                    assert page.locator('#lesson figure .figure-guide').count() == 2
-                    assert page.locator('#lesson details.chapter3-layer').count() == 3
+                # The number and format of illustrations are educational decisions, not quotas.
+                if l['track']=='python':
+                    assert page.locator('#lesson figure.concept-figure').count() == 0
+                    assert page.locator('#lesson figure.edu-visual:not(:has(figcaption))').count() == 0
+                    custom = page.locator('#lesson .edu-code-group code, #lesson .edu-logical-lines code, #lesson .edu-indent-demo code').evaluate_all('''els => els.map(el=>({white:getComputedStyle(el).whiteSpace,wrap:getComputedStyle(el).overflowWrap}))''')
+                    assert all(x['white'] in ['pre','pre nowrap'] and x['wrap']=='normal' for x in custom), (width,l['id'],custom)
+                if l['id'].startswith(('3.','4.')):
                     for detail in page.locator('#lesson details.chapter3-layer').all():
                         detail.locator('summary').click()
                         assert detail.get_attribute('open') is not None
                         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
                         detail.locator('summary').click()
-                    for case_index in range(page.locator('#demo select option').count()):
-                        page.locator('#demo select').select_option(index=case_index)
-                        expect(page.locator('#c3-visual .figure-guide')).to_be_visible()
-                        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
-                if l['id']=='3.2.1':
-                    assert page.locator('#lesson figure').count() >= 8
-                    assert page.locator('#lesson figure .figure-guide').count() >= 8
-                    for detail in page.locator('#lesson details.chapter3-layer').all():
-                        detail.locator('summary').click()
-                        assert detail.get_attribute('open') is not None
-                        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
-                        detail.locator('summary').click()
-                    for case_index in range(page.locator('#demo select option').count()):
-                        page.locator('#demo select').select_option(index=case_index)
-                        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
+                    if l.get('demo'):
+                        for case_index in range(page.locator('#demo select option').count()):
+                            page.locator('#demo select').select_option(index=case_index)
+                            expect(page.locator('#c3-visual')).not_to_be_empty()
+                            assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
                 if l['id']=='2.5.1':
-                    row = page.locator('#lesson figure .concept-tokens').last
-                    assert row.locator('code').all_text_contents()==['120','*','3']
-                    row.evaluate('el=>el.scrollLeft=el.scrollWidth')
-                    assert row.evaluate('el=>el.scrollWidth<=el.clientWidth+1 || el.scrollLeft>0')
+                    row = page.locator('#lesson figure.edu-visual svg').first
+                    tokens = row.locator('text.edu-mono').all_text_contents()
+                    assert tokens == ['total','=','120','*','3'], tokens
+                    assert len(set(row.locator('text.edu-mono').evaluate_all('els=>els.map(e=>e.getAttribute("y"))')))==1
+                # Inspect actual SVG text bounds, including interactive examples.
+                if l['track']=='python':
+                    clipped = page.locator('#lesson .edu-canvas svg').evaluate_all('''svgs => svgs.flatMap(svg=>{const v=svg.viewBox.baseVal;return [...svg.querySelectorAll('text')].filter(t=>{const b=t.getBBox();return b.x < v.x-2 || b.y < v.y-2 || b.x+b.width>v.x+v.width+2 || b.y+b.height>v.y+v.height+2}).map(t=>t.textContent)})''')
+                    assert not clipped, ('SVG text clipped',width,l['id'],clipped)
+                if width in (393,1280) and l['id'] in ('1.2','1.7','2.2.1','2.3.3','2.4.4','2.5.1','2.5.2','3.2.1','3.3.1','3.5.1','4.3.2'):
+                    target=page.locator('#lesson figure.edu-visual, #demo').first
+                    if target.count():
+                        target.screenshot(path=str(out/f'illustration-{l["id"]}-{width}.png'))
                 overflow = page.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
                 assert not overflow, ('page overflow',width,l['id'])
                 page.locator('#reveal').click()

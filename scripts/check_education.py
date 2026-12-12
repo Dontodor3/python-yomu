@@ -73,6 +73,12 @@ def check_education(groups, *, announce=True):
                     errors.append(f"{group}/{key}: rejected educational text")
             if group != "lessons" or value.get("track") != "python":
                 continue
+            body = value.get("body", "")
+            if re.search(r'<figure\b[^>]*class="[^"]*\bconcept-figure\b', body):
+                errors.append(f"{key}: retired generic diagram template")
+            for figure in re.finditer(r'<figure\b[^>]*class="edu-visual"[^>]*>[\s\S]*?</figure>', body):
+                if '<figcaption>' not in figure.group(0):
+                    errors.append(f"{key}: new illustration has no caption")
             parser = ExampleParser()
             parser.feed(value.get("body", ""))
             parser.close()
@@ -113,6 +119,8 @@ def self_test():
         example("例えば、先ほどの価格を使います。"),
         example(""),
         valid + valid,
+        valid + '<figure class="concept-figure"><p>generic cards</p></figure>',
+        valid + '<figure class="edu-visual"><svg></svg></figure>',
         valid + "<h3>別の例</h3><p>前の例の結果を使います。</p>",
         example("例えば、新しい場面を考えます。", "other-id"),
     ]

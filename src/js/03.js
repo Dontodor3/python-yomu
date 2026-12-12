@@ -113,11 +113,19 @@
             b.setAttribute('aria-pressed', String(b.dataset.track === track))
           );
       }
+      function bodyWithDemo(l) {
+        if (!l.demo || l.body.includes('id="demo"')) return l.body;
+        const holder='<div id="demo" class="demo"></div>';
+        if(l.track==='python' && l.body.includes('<details class="chapter3-layer">'))
+          return l.body.replace('<details class="chapter3-layer">',holder+'<details class="chapter3-layer">');
+        return l.body+holder;
+      }
       function render() {
         let l = lessons[index];
         nav();
         document.getElementById('lesson').innerHTML =
-          `<div class="eyebrow">${l.track === 'math' ? '情報数学｜独立拡張コース' : `Python｜第${l.id.split('.')[0]}章`} / ${l.id}</div><h1>${esc(l.title)}</h1><div class="goal">学ぶこと：${esc(l.goal)}</div><p class="term-note">点線付きの用語は押すと定義を確認できます。詳細を読まずに進むこともできます。</p>${l.body}${l.track === 'math' ? '<details><summary>数学教材・Pythonとの対応</summary><p>' + esc(l.mathLink || '関連するPythonの章が完成した段階で相互参照を追加します。') + '</p></details>' : l.id === '1.1' || l.id === '1.3' ? '<p class="small">関連コース：<button class="term" onclick="switchTrack(\'math\')">情報数学</button>（独立した学習コース）</p>' : ''}<details><summary>この節の用語・定義一覧</summary><div class="terms-list">${l.terms.map(k => `<button data-term="${k}">${esc(terms[k].name)}</button>`).join('')}</div></details><aside class="worked"><div class="label">例の整理</div><p>${l.example}</p></aside>${l.demo && !l.body.includes('id="demo"') ? '<div id="demo" class="demo"></div>' : ''}<section class="exercise"><h2>理解確認</h2><p>${l.question}</p><div class="options">${l.options.map((o, j) => `<button aria-pressed="false" onclick="answer(${j})">${esc(o)}</button>`).join('')}</div><div class="feedback" id="feedback" role="status"></div><button id="reveal" onclick="answer(${l.correct})" style="margin-top:8px">解答・解説を見る</button></section>${l.extra_questions ? extraQuestions(l.extra_questions) : ''}${l.detail ? `<details><summary>詳しい説明（任意）</summary>${l.detail}</details>` : ''}<details><summary>参照資料・説明の範囲</summary><p>${esc(l.source)}</p></details><footer><button onclick="go(index-1)" ${index === 0 || lessons[index - 1].track !== l.track ? 'disabled' : ''}>前へ</button><select aria-label="学習状態" onchange="save(this.value)">${['未学習', '学習済', '理解保留', '要復習'].map(s => `<option ${s === (states[l.id] || '未学習') ? 'selected' : ''}>${s}</option>`).join('')}</select><button class="primary" onclick="go(index+1)" ${index === lessons.length - 1 || lessons[index + 1].track !== l.track ? 'disabled' : ''}>次へ</button></footer>`;
+          `<div class="eyebrow">${l.track === 'math' ? '情報数学｜独立拡張コース' : `Python｜第${l.id.split('.')[0]}章`} / ${l.id}</div><h1>${esc(l.title)}</h1><div class="goal">学ぶこと：${esc(l.goal)}</div><p class="term-note">点線付きの用語は押すと定義を確認できます。詳細を読まずに進むこともできます。</p>${bodyWithDemo(l)}${l.track === 'math' ? '<details><summary>数学教材・Pythonとの対応</summary><p>' + esc(l.mathLink || '関連するPythonの章が完成した段階で相互参照を追加します。') + '</p></details>' : l.id === '1.1' || l.id === '1.3' ? '<p class="small">関連コース：<button class="term" onclick="switchTrack(\'math\')">情報数学</button>（独立した学習コース）</p>' : ''}<details><summary>この節の用語・定義一覧</summary><div class="terms-list">${l.terms.map(k => `<button data-term="${k}">${esc(terms[k].name)}</button>`).join('')}</div></details><aside class="worked"><div class="label">例の整理</div><p>${l.example}</p></aside><section class="exercise"><h2>理解確認</h2><p>${l.question}</p><div class="options">${l.options.map((o, j) => `<button aria-pressed="false" onclick="answer(${j})">${esc(o)}</button>`).join('')}</div><div class="feedback" id="feedback" role="status"></div><button id="reveal" onclick="answer(${l.correct})" style="margin-top:8px">解答・解説を見る</button></section>${l.extra_questions ? extraQuestions(l.extra_questions) : ''}${l.detail ? `<details><summary>詳しい説明（任意）</summary>${l.detail}</details>` : ''}<details><summary>参照資料・説明の範囲</summary><p>${esc(l.source)}</p></details><footer><button onclick="go(index-1)" ${index === 0 || lessons[index - 1].track !== l.track ? 'disabled' : ''}>前へ</button><select aria-label="学習状態" onchange="save(this.value)">${['未学習', '学習済', '理解保留', '要復習'].map(s => `<option ${s === (states[l.id] || '未学習') ? 'selected' : ''}>${s}</option>`).join('')}</select><button class="primary" onclick="go(index+1)" ${index === lessons.length - 1 || lessons[index + 1].track !== l.track ? 'disabled' : ''}>次へ</button></footer>`;
+        decorateEducationalVisuals(document.getElementById('lesson'));
         if (l.demo) demo(l.demo);
       }
       function extraQuestions(qs) {
@@ -188,39 +196,17 @@
           );
         }
         if (kind === 'photo') {
-          let s = 0;
-          d.innerHTML =
-            '<div class="label">操作図解｜写真の保存</div><p>自動保存を行わず別のファイルに保存する例です。</p><div class="two"><div><b>メモリ（作業中）</b><span id="ram"></span></div><div><b>ストレージ（保存済み）</b><span id="disk"></span></div></div><div class="actions"><button id="photo-next"></button><button id="photo-reset">最初に戻る</button></div><output></output>';
-          let f = () => {
-            d.querySelector('#ram').textContent = [
-              '写真なし',
-              '元画像',
-              '加工後の画像',
-              '加工後の画像',
-            ][s];
-            d.querySelector('#disk').textContent =
-              s === 3 ? '元画像・加工後の画像' : '元画像';
-            let n = d.querySelector('#photo-next');
-            n.textContent = ['開く', '加工する', '別名で保存', '完了'][s];
-            n.disabled = s === 3;
-            out(
-              [
-                '元画像だけが保存されています。',
-                '元画像を読み出しました。',
-                '加工結果はまだ保存されていません。',
-                '加工結果が別のファイルとして保存されました。',
-              ][s]
-            );
+          let state=0;
+          const thumb=(edited,label)=>'<figure class="edu-photo"><svg viewBox="0 0 100 60" width="100" height="60" role="img" aria-label="'+label+'"><rect width="100" height="60" fill="'+(edited?'#c9e7fa':'#70899f')+'"/><circle cx="77" cy="17" r="8" fill="'+(edited?'#ffdf82':'#b7ad79')+'"/><path d="M0 55L28 17L49 42L66 25L100 60H0Z" fill="'+(edited?'#629475':'#385849')+'"/></svg><figcaption>'+label+'</figcaption></figure>';
+          d.innerHTML='<div class="label">写真を開く・加工する・保存する</div><p>画像の絵は写真データの目印です。保存済みファイルと作業中の画像を比べてください。</p><div class="edu-photo-areas"><section><h4>ストレージ（保存済み）</h4><div id="disk"></div></section><section><h4>メモリ（作業中）</h4><div id="ram"></div></section></div><div class="actions"><button id="photo-next"></button><button id="photo-reset">最初に戻る</button></div><output aria-live="polite"></output>';
+          const f=()=>{
+            d.querySelector('#disk').innerHTML=thumb(false,'元画像')+(state===3?thumb(true,'加工後の画像'):'');
+            d.querySelector('#ram').innerHTML=state===0?'<p>まだ開いていない</p>':thumb(state>=2,state>=2?'加工後の画像':'元画像');
+            const next=d.querySelector('#photo-next');next.textContent=['開く','加工する','別名で保存','完了'][state];next.disabled=state===3;
+            out(['元画像はストレージに保存されています。','元画像を作業用のメモリに読み出しました。','メモリにある画像の明るさを変えました。元の保存ファイルは変わりません。','加工後の画像を別のファイルとしてストレージに保存しました。'][state]);
           };
-          d.querySelector('#photo-next').onclick = () => {
-            s = Math.min(3, s + 1);
-            f();
-          };
-          d.querySelector('#photo-reset').onclick = () => {
-            s = 0;
-            f();
-          };
-          f();
+          d.querySelector('#photo-next').onclick=()=>{state=Math.min(3,state+1);f()};
+          d.querySelector('#photo-reset').onclick=()=>{state=0;f()};f();
         }
         if (kind === 'bits') {
           let bits = [0, 0];

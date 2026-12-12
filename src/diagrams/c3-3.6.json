@@ -1,22 +1,26 @@
 [
   {
     "label": "修正前",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-grid\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>1500</code></div></div></div></div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>500</code></div></div></div></div></div><div class=\"concept-arrow\">↓ 連結</div><div class=\"concept-cell bad\"><span class=\"concept-label\">出力</span><div><div class=\"concept-screen\">1500500</div></div></div></div>",
-    "explanation": "目的は数値の加算なのに文字列連結になっています。"
+    "visual": "<pre><code>fee = \"1500\"\nextra = \"500\"\nprint(fee + extra)</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>1500500</pre></div>",
+    "explanation": "文字列連結なので、料金の合計になっていません。",
+    "guide": ""
   },
   {
     "label": "修正後",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-grid\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>1500</code></div></div></div></div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>500</code></div></div></div></div></div><div class=\"concept-arrow\">↓ 加算</div><div class=\"concept-cell ok\"><span class=\"concept-label\">出力</span><div><div class=\"concept-screen\">2000</div></div></div></div>",
-    "explanation": "文字列を整数に変換してから加算。"
+    "visual": "<pre><code>fee = \"1500\"\nextra = \"500\"\nprint(int(fee) + int(extra))</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>2000</pre></div>",
+    "explanation": "二つの整数を加算します。",
+    "guide": ""
   },
   {
     "label": "不正な料金「未定」",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>未定</code></div></div></div></div><div class=\"concept-arrow\">↓ intで変換</div><div class=\"concept-cell bad\"><span class=\"concept-label\">例外</span><div><code>ValueError</code></div></div></div>",
-    "explanation": "この例では異常を検出しますが、利用者への対応は未実装です。"
+    "visual": "<pre><code>fee = \"1500\"\nextra = \"未定\"\nprint(int(fee) + int(extra))</code></pre><p>例外：ValueError</p>",
+    "explanation": "不正な入力が検出されます。",
+    "guide": ""
   },
   {
     "label": "型と値の両方を検証",
-    "visual": "<figure class=\"concept-figure\"><figcaption><b>図4　検証を段階に分ける</b></figcaption><div class=\"concept-grid\"><div class=\"concept-cell\"><span class=\"concept-label\">1 入力の型と値</span><div>str：-500</div></div><div class=\"concept-cell\"><span class=\"concept-label\">2 変換と演算</span><div>int：-500<br>合計：1000</div></div><div class=\"concept-cell\"><span class=\"concept-label\">3 仕様との照合</span><div>追加料金は非負<br>→ 不適合</div></div></div><p class=\"fig-note\">計算できることと、業務の要求に適合することを区別します。</p></figure>",
-    "explanation": "変換と加算は成功しても、追加料金が非負という仕様には違反することを確認します。 図は概念上の説明です。実際の実行はPython実験欄で確認できます。"
+    "visual": "<pre><code>fee = \"1500\"\nextra = \"-500\"\nprint(int(fee) + int(extra))\nprint(int(extra) &gt;= 0)</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>1000\nFalse</pre></div>",
+    "explanation": "追加料金に負の値を認めない仕様なら不適合です。",
+    "guide": ""
   }
 ]

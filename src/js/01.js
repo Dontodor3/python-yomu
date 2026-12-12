@@ -1,4 +1,18 @@
 
+      let eduMarkerSerial = 0;
+      function decorateEducationalVisuals(root) {
+        if (!root) return;
+        for (const svg of root.querySelectorAll('svg')) {
+          const arrows = svg.querySelectorAll('.edu-arrow:not([marker-end])');
+          if (!arrows.length) continue;
+          const ns='http://www.w3.org/2000/svg', id='edu-tip-'+(++eduMarkerSerial);
+          const defs=document.createElementNS(ns,'defs'), marker=document.createElementNS(ns,'marker'), tip=document.createElementNS(ns,'path');
+          for (const [k,v] of Object.entries({id,viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'5',markerHeight:'5',orient:'auto-start-reverse'})) marker.setAttribute(k,v);
+          tip.setAttribute('d','M0 0 L10 5 L0 10 z');tip.setAttribute('fill','#355a70');
+          marker.append(tip);defs.append(marker);svg.prepend(defs);
+          for (const arrow of arrows) arrow.setAttribute('marker-end','url(#'+id+')');
+        }
+      }
       // Chapter 3: select a case to compare conceptual models. Actual execution is in the independent Python runner.
       function chapter3Demo(kind) {
         const d = document.getElementById('demo');
@@ -6,13 +20,14 @@
           document.getElementById('chapter3-demos').textContent
         )[kind];
         d.innerHTML =
-          '<div class="label">操作図解｜条件や記述を切り替えて比較</div><p>選択肢を変えると、対応する対象・型・操作の図が切り替わります。固定例の概念図です。実際のコードの実行は下のPython実行欄で確認できます。</p><label>比較する例 <select aria-label="比較する例"></select></label><div class="concept-figure" id="c3-visual"></div><output aria-live="polite"></output>';
+          '<div class="label">例を切り替えて確認する</div><p>例を選ぶと、そのコードの結果や参照先を確認できます。ここは用意した例の再現です。</p><label>比較する例 <select aria-label="比較する例"></select></label><div id="c3-visual"></div><output aria-live="polite"></output>';
         const sel = d.querySelector('select');
         cases.forEach((c, i) => sel.add(new Option(c.label, String(i))));
         const paint = () => {
           const c = cases[Number(sel.value)];
           d.querySelector('#c3-visual').innerHTML = (c.guide ? '<p class="figure-guide">' + esc(c.guide) + '</p>' : '') + c.visual;
           d.querySelector('output').textContent = c.explanation;
+          decorateEducationalVisuals(d);
         };
         sel.onchange = paint;
         paint();
@@ -34,7 +49,7 @@
         const btn = (id, label) =>
           `<button type="button" id="${id}">${label}</button>`;
         const $ = s => d.querySelector(s),
-          vis = h => ($('#c2-visual').innerHTML = h),
+          vis = h => { $('#c2-visual').innerHTML = h; decorateEducationalVisuals(d); },
           out = t => ($('output').textContent = t);
         function choose(title, desc, items, render) {
           init(
@@ -255,7 +270,7 @@
             a,
             x => {
               vis(
-                `<div class="sequence"><div><b>式（記述）</b>${code(x[0])}</div><span>↓ 評価する</span><div>${e(x[1])}</div><span>↓ 得られる値</span><div><b>${e(x[2])}</b></div></div>`
+                `${code(x[0])}<p>評価：${e(x[1])}</p><p><strong>得られる値：${e(x[2])}</strong></p>`
               );
               out(
                 '評価結果：' +
@@ -271,7 +286,7 @@
             i = 0;
           init(
             '式の階層と値の組み合わせ',
-            '枠の内側は構成要素です。「次の段階」で部分式の値を求める様子を示します。',
+            '上の演算子から伸びる枝は左右の式を示します。「次の段階」で内側の計算、その後の全体の値を確認します。',
             sel('choice', ['2 + 3 * 4', '(2 + 3) * 4']) +
               btn('next-step', '次の段階') +
               btn('reset-step', '最初に戻る')
@@ -280,10 +295,11 @@
             const s = mode
               ? ['(2 + 3) * 4', '*', '2 + 3', '+', '2', '3', '4', '5', '20']
               : ['2 + 3 * 4', '+', '3 * 4', '*', '3', '4', '2', '12', '14'];
-            let sub = `<div class="syntax-box inner"><b>部分式 ${e(s[2])}</b><div class="three">${panel('式', s[4])}${panel('演算子', s[3])}${panel('式', s[5])}</div>${i >= 1 ? `<p class="calc-result">評価結果：${s[7]}</p>` : ''}</div>`;
-            vis(
-              `<div class="syntax-box"><b>全体の式 ${e(s[0])}</b><div class="tree-parts">${mode ? sub : panel('左の式', s[6])}<span class="tree-op">${s[1]}</span>${mode ? panel('右の式', s[6]) : sub}</div>${i === 2 ? `<p class="calc-result">全体の値：${s[8]}</p>` : ''}</div>`
-            );
+            const tx=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="19" class="edu-mono">'+e(v)+'</text>';
+            const branch=(x,y,a,b)=>'<path class="edu-line" d="M'+x+' '+y+'L'+a+' '+b+'"/>';
+            const cx=mode?85:265;
+            const diagram='<div class="edu-canvas"><svg viewBox="0 0 350 160" width="350" height="160" role="img" aria-label="式の構文木">'+tx(175,22,s[1])+branch(165,29,85,67)+branch(185,29,265,67)+tx(85,85,mode?s[3]:s[6])+tx(265,85,mode?s[6]:s[3])+branch(cx-5,93,cx-45,130)+branch(cx+5,93,cx+45,130)+tx(cx-45,149,s[4])+tx(cx+45,149,s[5])+'</svg></div>';
+            vis(code(s[0])+diagram+(i>=1?'<p>部分式 '+e(s[2])+' の値：'+s[7]+'</p>':'')+(i===2?'<p><strong>全体の値：'+s[8]+'</strong></p>':''));
             out(
               [
                 `構造：${mode ? '足し算が掛け算の左側に含まれる。' : '掛け算が足し算の右側に含まれる。'}`,

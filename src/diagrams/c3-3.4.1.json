@@ -1,27 +1,32 @@
 [
   {
     "label": "3 + 4",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-grid\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>3</code></div></div></div></div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>4</code></div></div></div></div></div><div class=\"concept-arrow\">↓ 加算</div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>7</code></div></div></div></div></div>",
-    "explanation": "整数同士の加算。"
+    "visual": "<pre><code>print(3 + 4)</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>7</pre></div>",
+    "explanation": "整数の加算。",
+    "guide": ""
   },
   {
     "label": "\"3\" + \"4\"",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-grid\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>3</code></div></div></div></div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>4</code></div></div></div></div></div><div class=\"concept-arrow\">↓ 連結</div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>34</code></div></div></div></div></div>",
-    "explanation": "文字列同士の連結。"
+    "visual": "<pre><code>print(\"3\" + \"4\")</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>34</pre></div>",
+    "explanation": "文字列の連結。",
+    "guide": ""
   },
   {
     "label": "3 + \"4\"",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-grid\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>3</code></div></div></div></div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>4</code></div></div></div></div></div><div class=\"concept-arrow\">↓ この組み合わせは未対応</div><div class=\"concept-cell bad\"><span class=\"concept-label\">失敗</span><div><code>TypeError</code></div></div></div>",
-    "explanation": "文法ではなく実行時の問題です。"
+    "visual": "<pre><code>print(3 + \"4\")</code></pre><p>例外：TypeError</p>",
+    "explanation": "整数と文字列の+には対応する規則がありません。",
+    "guide": ""
   },
   {
     "label": "\"AB\" * 3",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-grid\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>AB</code></div></div></div></div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>3</code></div></div></div></div></div><div class=\"concept-arrow\">↓ 繰り返し</div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>ABABAB</code></div></div></div></div></div>",
-    "explanation": "異なる型でも成立する例です。"
+    "visual": "<pre><code>print(\"AB\" * 3)</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>ABABAB</pre></div>",
+    "explanation": "文字列の繰り返し。",
+    "guide": ""
   },
   {
-    "label": "同じ型でも失敗する演算",
-    "visual": "<figure class=\"concept-figure\"><figcaption><b>図3　被演算子の評価から演算へ</b></figcaption><div class=\"concept-grid\"><div class=\"concept-cell\"><span class=\"concept-label\">左の式</span><div><code>(1 + 2)</code><br>↓ 評価<br>整数3</div></div><div class=\"concept-cell\"><span class=\"concept-label\">右の式</span><div><code>4</code><br>↓ 評価<br>整数4</div></div><div class=\"concept-cell\"><span class=\"concept-label\">演算</span><div><code>3 * 4</code><br>↓ int同士の乗算<br>整数12</div></div></div><p class=\"fig-note\">式の結果の型に応じた演算が行われます。</p></figure>",
-    "explanation": "str同士でも引き算に対応しないことを確認します。 図は概念上の説明です。実際の実行はPython実験欄で確認できます。"
+    "label": "\"AB\" - \"B\"",
+    "visual": "<pre><code>print(\"AB\" - \"B\")</code></pre><p>例外：TypeError</p>",
+    "explanation": "str同士でも引き算はできません。",
+    "guide": ""
   }
 ]

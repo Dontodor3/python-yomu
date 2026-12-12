@@ -1,27 +1,32 @@
 [
   {
     "label": "int(\"42\")",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>42</code></div></div></div></div><div class=\"concept-arrow\">↓ 整数の表記として読む</div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>42</code></div></div></div></div></div>",
-    "explanation": "整数へ変換できます。"
+    "visual": "<pre><code>print(int(\"42\"))\nprint(type(int(\"42\")))</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>42\n&lt;class 'int'&gt;</pre></div>",
+    "explanation": "整数へ変換。",
+    "guide": ""
   },
   {
     "label": "str(42)",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>42</code></div></div></div></div><div class=\"concept-arrow\">↓ 文字列表現を得る</div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>42</code></div></div></div></div></div>",
-    "explanation": "数値の文字列表現です。"
+    "visual": "<pre><code>print(str(42))\nprint(type(str(42)))</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>42\n&lt;class 'str'&gt;</pre></div>",
+    "explanation": "文字列へ変換。",
+    "guide": ""
   },
   {
     "label": "int(3.9)",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>float</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>3.9</code></div></div></div></div><div class=\"concept-arrow\">↓ 0に近づく方向に切り捨て</div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>3</code></div></div></div></div></div>",
-    "explanation": "小数部分の情報が失われます。"
+    "visual": "<pre><code>print(int(3.9))\nprint(type(int(3.9)))</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>3\n&lt;class 'int'&gt;</pre></div>",
+    "explanation": "小数部分を取り除きます。",
+    "guide": ""
   },
   {
     "label": "int(\"007\")",
-    "visual": "<div class=\"concept-flow\"><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>str</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>007</code></div></div></div></div><div class=\"concept-arrow\">↓ 整数の表記として読む</div><div class=\"concept-nest\"><span class=\"concept-label\">対象</span><div class=\"concept-grid\"><div class=\"concept-cell \"><span class=\"concept-label\">型</span><div><code>int</code></div></div><div class=\"concept-cell \"><span class=\"concept-label\">値</span><div><code>7</code></div></div></div></div></div>",
-    "explanation": "番号を維持する目的なら変換しません。"
+    "visual": "<pre><code>print(int(\"007\"))\nprint(type(int(\"007\")))</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>7\n&lt;class 'int'&gt;</pre></div>",
+    "explanation": "先頭の0は残りません。",
+    "guide": ""
   },
   {
     "label": "変換前後と逆変換",
-    "visual": "<figure class=\"concept-figure\"><figcaption><b>図3　往復変換で失われる情報</b></figcaption><div class=\"concept-grid\"><div class=\"concept-cell\"><span class=\"concept-label\">元の文字列</span><div>007</div></div><div class=\"concept-cell\"><span class=\"concept-label\">intで変換</span><div>7（整数）</div></div><div class=\"concept-cell\"><span class=\"concept-label\">strで戻す</span><div>7（文字列）</div></div></div><p class=\"fig-note\">整数の7からは、元が007だったか7だったかを区別できません。</p></figure>",
-    "explanation": "元の文字列は残っているが、逆変換で先頭の0は復元されないことを確認します。 図は概念上の説明です。実際の実行はPython実験欄で確認できます。"
+    "visual": "<div class=\"edu-table\"><table><thead><tr><th>記述</th><th>型・値</th></tr></thead><tbody><tr><td>text = \"007\"</td><td>str：007</td></tr><tr><td>number = int(text)</td><td>int：7</td></tr><tr><td>str(number)</td><td>str：7</td></tr><tr><td>text</td><td>str：007</td></tr></tbody></table></div>",
+    "explanation": "textの元の内容は残りますが、整数7から先頭の0は復元できません。",
+    "guide": ""
   }
 ]
