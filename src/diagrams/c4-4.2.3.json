@@ -3,18 +3,18 @@
     "label": "未定義",
     "visual": "<pre><code>print(total)</code></pre><p>totalがまだ定義されていない場合：NameError</p>",
     "explanation": "名前の参照先が見つかりません。",
-    "guide": ""
+    "guide": "名前totalへの代入を一度も実行していないとします。printの引数を評価する途中でNameErrorになり、値の表示は行われません。"
   },
   {
     "label": "Noneへの束縛",
     "visual": "<pre><code>total = None\nprint(total)\nprint(total is None)</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>None\nTrue</pre></div>",
     "explanation": "Noneへの束縛があるので、totalは未定義ではありません。",
-    "guide": ""
+    "guide": "total = Noneを実行しました。名前totalから取得できる対象がNoneなので、Noneを表示でき、isによる比較もTrueになります。"
   },
   {
     "label": "del totalの後",
     "visual": "<pre><code>total = 360\nsaved = total\ndel total\nprint(saved)\nprint(total)</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>360</pre></div><p>最後の行でNameError</p>",
     "explanation": "savedからは整数360を得られます。",
-    "guide": ""
+    "guide": "totalとsavedを同じ整数360に関連付けた後、totalとの対応だけをdelで解除します。savedの表示は成功しますが、最後の行でtotalを取得できません。"
   }
 ]
