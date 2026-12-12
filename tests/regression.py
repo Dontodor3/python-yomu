@@ -47,6 +47,11 @@ try:
         assert sum(map(len,examples.values()))==141
         assert set(expected_examples)==set(examples)
         assert all(len(expected_examples[k])==len(v) for k,v in examples.items())
+        # Guard the specific regression in the explanation of input and output.
+        input_lesson = next(l for l in lessons if l['id']=='1.2')
+        assert '入力と出力は数の性質ではなく' not in input_lesson['body']
+        assert '家計簿アプリ' in input_lesson['body'] and '360' in input_lesson['body']
+        assert '（input）' in input_lesson['body'] and '（output）' in input_lesson['body']
         assert page.locator('meta[name="robots"]').get_attribute('content').startswith('noindex')
         assert context.request.get(url.rstrip('/')+'/robots.txt').ok
         version_response = context.request.get(url.rstrip('/')+'/version.json')
