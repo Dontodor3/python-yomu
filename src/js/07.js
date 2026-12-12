@@ -116,6 +116,7 @@
         legacyArchive = { ...importedArchive, ...legacyArchive };
       let storageOK = true;
       function persist() {
+        lastId = lessons[index].id;
         try {
           localStorage.setItem(stateKey, JSON.stringify(states));
           localStorage.setItem(

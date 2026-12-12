@@ -333,6 +333,209 @@
         "src/examples/6.4.json": "98128d44c8a92428d80778049854a6417ba76205",
         "src/lessons/6.4.json": "e9298844bfb0856e77fbe782f7fd239cbe2b0657"
       }
+    },
+    "6.7": {
+      "references": [
+        "1.5",
+        "3.2.1",
+        "3.5.2"
+      ],
+      "comparison": "以前はstripの例の直後に属性・メソッドの抽象定義が続き、記法・戻り値・元の文字列が不変な理由が不足。",
+      "prerequisites": "名前と値、関数の丸括弧、文字列、位置0からの数え方、リストの最小限の読み方を必要時に説明。",
+      "changes": "会員番号の空白を一文字ずつ確認。raw.stripの記法、取得と実行、findの-1と末尾指定、splitとjoinの対象と結果を独立例で区別。",
+      "visual": "文字列操作の各段階をコードと結果で説明。静的図・操作図は不要と判断し追加しない。",
+      "assessment": "5コードの期待出力を追加、既存の実行例と演習を維持。",
+      "sentences": "ドットの左右と丸括弧の意味、reprの用途、joinでドットの左に区切り文字を書く理由を説明。",
+      "figure_cases": [],
+      "review_round": "primary-school-reader-v13.4",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/6.7.json": "eb2774df21ce99ca4b3fd5da114521d66f50f722",
+        "src/lessons/6.7.json": "f0f2caeb5729a6eabb884c8ec7930a4a7cd18d6e"
+      }
+    },
+    "6.8": {
+      "references": [
+        "1.5",
+        "2.5.2",
+        "3.2.1"
+      ],
+      "comparison": "旧本文がf文字列と書式指定を同時に導入し、数を文章に埋める基本と書式の目的を分けていなかった。",
+      "prerequisites": "数値・文字列・名前・加算を区別し、f、波括弧、コロンを一段ずつ導入。",
+      "changes": "重さを文章に埋め込む基本から二桁表示、式の評価、途中の名前への代入へ進める。書式一覧は詳細に分離。",
+      "visual": "コードと表示結果を直接比較することで十分。無関係な図は追加しない。",
+      "assessment": "5コードの期待出力を追加、既存例と演習維持。",
+      "sentences": "波括弧が表示されない理由、コロンの左右、typeの結果、計算と文章の作成を説明。",
+      "figure_cases": [],
+      "review_round": "primary-school-reader-v13.4",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/6.8.json": "c4510ca804fb20d712906ad2ec72e66bec5b7f35",
+        "src/lessons/6.8.json": "1618092447cb00e22288446fbbafd9e4ab4e8d02"
+      }
+    },
+    "6.9": {
+      "references": [
+        "1.5",
+        "2.5.2",
+        "3.2.1",
+        "3.3.1"
+      ],
+      "comparison": "旧本文の符号位置、UTF-8、bytesの定義が先行し、なぜ共通番号とバイト列の規則を別に設けるかの理由が不十分。",
+      "prerequisites": "1ビットと8ビット1バイト、0〜255、十六進法の番号表記、メソッド、lenを説明。",
+      "changes": "別のパソコンで同じ文字を読めるという目的から番号の共有と保存の規則を分離。ord/chr、encode/decodeの実行結果、見た目と要素数を説明。",
+      "visual": "操作前に読む順番、区画、数、表の両列を説明し、A・あ・絵文字の全3ケースの案内と結果を個別に改訂。",
+      "assessment": "3コードの期待出力を追加、既存例と演習維持。",
+      "sentences": "Unicode番号はバイト列そのものではないこと、1文字が3文字に分かれる意味ではないことを明記。",
+      "figure_cases": [
+        {
+          "case": "A",
+          "reading": "文字とU+0041の下の41は1バイト。表は符号位置1・バイト1。",
+          "conclusion": "両者が同じ数になる例。"
+        },
+        {
+          "case": "あ",
+          "reading": "E3、81、82は別々の1バイトで、表の1と3に対応。",
+          "conclusion": "1文字でも3バイトになる。"
+        },
+        {
+          "case": "😀",
+          "reading": "F0、9F、98、80の四区画と表の1・4を照合。",
+          "conclusion": "文字列とバイト列ではlenの意味が異なる。"
+        }
+      ],
+      "review_round": "primary-school-reader-v13.4",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c6-6.9.json": "467aa42d35edb785ed2f121952480e1ed1a87191",
+        "src/examples/6.9.json": "fb2ba275e6024e5e97912e3cbecbd5a4deb6f32f",
+        "src/lessons/6.9.json": "e873c5d652f5d5a2a30403f80f5df545182ceef5"
+      }
+    },
+    "6.10": {
+      "references": [
+        "1.2",
+        "1.5",
+        "3.2.1",
+        "3.3.1"
+      ],
+      "comparison": "旧本文でinputの待機と返す文字列、変換と購入の条件の違いが短い説明に圧縮されていた。",
+      "prerequisites": "文字列、int、float、+、*、比較、例外を例ごとに説明。",
+      "changes": "inputが文字を返す実行と教材の代替コードを分ける。連結と加算、変換エラー、入力範囲の検査を個別に説明。",
+      "visual": "操作欄の1行目と表の二列、変換失敗で計算へ進まない意味を説明し全5ケースのガイドを個別改訂。",
+      "assessment": "5コードの期待出力（対話入力の標準入力を含む）を追加。既存例・演習を維持。",
+      "sentences": "3という数字の入力が整数3ではないこと、-2を変換できても購入不可である理由を説明。",
+      "figure_cases": [
+        {
+          "case": "3",
+          "reading": "int→3、金額2400",
+          "conclusion": "規則にも適合"
+        },
+        {
+          "case": "0",
+          "reading": "int→0、金額0",
+          "conclusion": "1枚以上の条件には不適合"
+        },
+        {
+          "case": "-2",
+          "reading": "int→-2、金額-1600",
+          "conclusion": "計算可能でも購入不可"
+        },
+        {
+          "case": "3.5",
+          "reading": "int→ValueError、金額計算なし",
+          "conclusion": "整数の表記でない"
+        },
+        {
+          "case": "abc",
+          "reading": "int→ValueError、金額計算なし",
+          "conclusion": "整数の表記でない"
+        }
+      ],
+      "review_round": "primary-school-reader-v13.4",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/diagrams/c6-6.10.json": "77966d5407bcf3e1a10c62cbdb75c5602e4fa145",
+        "src/examples/6.10.json": "da48242dcedd7f34c021e196dfbe0268b58983c9",
+        "src/lessons/6.10.json": "06b30af7333a0096a788409051db60c42440af79"
+      }
+    },
+    "6.11": {
+      "references": [
+        "1.2",
+        "1.9",
+        "3.2.1",
+        "3.3.1"
+      ],
+      "comparison": "旧本文は誤りと修正を列挙し、なぜ仕様を実行前に決めるか、各行がどの値を使うか、例外処理が未実装であることの説明が不足。",
+      "prerequisites": "文字列と整数、変換、連結と加算、f文字列の既習内容をコードの前後で説明。",
+      "changes": "配送の要件→誤コードと結果→原因→修正版→英字番号と無料配送→不正料金。期待値の決め方を説明。",
+      "visual": "期待と実際を比較する表とコードを選択。独立した図は不要。",
+      "assessment": "4コードの期待出力・例外を追加、既存例と演習維持。",
+      "sentences": "番号の先頭の0を残す理由、エラーが起こらなくても仕様違反となること、未実装の利用者案内を明記。",
+      "figure_cases": [],
+      "review_round": "primary-school-reader-v13.4",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/examples/6.11.json": "c5d0623838126e0eabd3e541636741f58904dd26",
+        "src/lessons/6.11.json": "7ec9f48ed8f4143da5c5cc4e4cfd5721037b4c95"
+      }
     }
-  }
+  },
+  "currentRound": "primary-school-reader-v13.4",
+  "currentRoundTarget": [
+    "4.1.1",
+    "4.1.2",
+    "4.2.1",
+    "4.2.2",
+    "4.2.3",
+    "4.3.1",
+    "4.3.2",
+    "4.4.1",
+    "4.4.2",
+    "4.5",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "5.6",
+    "5.8",
+    "5.9",
+    "6.10",
+    "6.5",
+    "6.6",
+    "6.9",
+    "7.1",
+    "7.10",
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.7",
+    "7.9",
+    "8.11",
+    "8.12",
+    "8.2",
+    "8.3",
+    "8.5",
+    "8.7",
+    "8.8",
+    "5.1",
+    "5.7",
+    "6.1",
+    "6.11",
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.7",
+    "6.8",
+    "7.2",
+    "7.6",
+    "7.8",
+    "8.1",
+    "8.10",
+    "8.4",
+    "8.6",
+    "8.9"
+  ],
+  "currentRoundNote": "v13.3の著者点検も新しい小学校高学年向けの基準で再確認する。既存の記録は旧ラウンドとして保持する。"
 }

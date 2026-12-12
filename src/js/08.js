@@ -180,8 +180,7 @@
         jump.value='-1';
         document.getElementById('guide-open').setAttribute('aria-current','page');
         document.querySelectorAll('[data-track]').forEach(b=>b.setAttribute('aria-pressed','false'));
-        const resume = lessons.findIndex(l=>l.id===lastId || false);
-        const recent = resume>=0 ? index : (document.querySelector('#lesson-prose') ? index : -1);
+        const recent = lessons.findIndex(l=>l.id===lastId);
         const links = lessons.filter((l,i)=>l.track==='python'&&(i===0||lessons[i-1].id.split('.')[0]!==l.id.split('.')[0]));
         const names=['コンピュータとPython','式と文','値・オブジェクト・型','名前・変数・代入・参照','演算・評価順序・呼び出し・出力','数値・文字列・型変換','条件分岐と制御の流れ','コレクションとデータ構造'];
         document.getElementById('lesson').innerHTML = `<article id="course-guide">
