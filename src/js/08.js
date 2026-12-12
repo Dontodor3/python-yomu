@@ -262,3 +262,4 @@
           d.close();
       }
     
+      startTermLinks();

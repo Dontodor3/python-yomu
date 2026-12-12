@@ -62,12 +62,45 @@ try:
         assert version_response.json() == json.loads((ROOT/'site/version.json').read_text(encoding='utf-8'))
         results['published_version'] = version_response.json()
         results['counts'] = {'lessons':71,'python':54,'math':17,'terms':181,'examples':141}
+        # Repeated terms, longest match, protection of source and answer state.
+        page.evaluate("go(1)")
+        page.evaluate('''() => {
+            const fixture=document.createElement('div');fixture.id='term-fixture';
+            fixture.innerHTML='<p>入力と出力。入力したデータを処理する。入力と出力。</p><p>文章、文字、型変換、型、式文、式。</p><p><code>print</code></p><pre><code>print("入力")</code></pre>';
+            document.querySelector('#lesson').append(fixture);
+        }''')
+        expect(page.locator('#term-fixture button[data-term="input"]')).to_have_count(3)
+        expect(page.locator('#term-fixture button[data-term="output"]')).to_have_count(2)
+        expect(page.locator('#term-fixture button[data-term="conversion"]')).to_have_count(1)
+        expect(page.locator('#term-fixture button[data-term="expression_statement"]')).to_have_count(1)
+        assert page.locator('#term-fixture pre').text_content()=='print("入力")'
+        assert page.locator('#term-fixture pre button').count()==0
+        assert page.locator('#term-fixture button[data-term="statement"]').count()==0
+        page.locator('#term-fixture button[data-term="input"]').last.click()
+        expect(page.locator('#dict-body h2')).to_have_text(terms['input']['name'])
+        page.locator('#dict-close').click()
+        # Answer labels have independent dictionary buttons, never nested buttons.
+        page.evaluate("go(1)")
+        option_term=page.locator('#lesson .answer-text button[data-term]').first
+        expect(option_term).to_be_visible()
+        chosen_before=page.locator('#lesson .answer-option[aria-pressed="true"]').count()
+        option_term.click()
+        expect(page.locator('#dictionary')).to_be_visible()
+        page.locator('#dict-close').click()
+        assert page.locator('#lesson .answer-option[aria-pressed="true"]').count()==chosen_before
+        page.locator('#lesson .answer-option').first.click()
+        expect(page.locator('#lesson .answer-option').first).to_have_attribute('aria-pressed','true')
+        expect(page.locator('#feedback')).not_to_be_empty()
+        results['recurring_terms']='repeat occurrences, longest match, protected code, independent answer controls'
         # Exercise each actual renderer at every requested width.
         for width in [320,360,393,430,768,1280]:
             page.set_viewport_size({'width':width,'height':900})
             for i,l in enumerate(lessons):
                 page.evaluate('(i)=>go(i)',i)
                 expect(page.locator('#lesson h1')).to_have_text(l['title'])
+                assert page.locator('#lesson button button').count()==0
+                assert page.locator('#lesson pre button.auto-term').count()==0
+                assert page.evaluate('''() => [...document.querySelectorAll("#lesson [data-term]")].every(el=>!!terms[el.dataset.term])''')
                 assert page.locator('#lesson .exercise').count() == 1+len(l.get('extra_questions',[]))
                 if l.get('demo'):
                     assert page.locator('#demo').inner_html().strip(), l['id']

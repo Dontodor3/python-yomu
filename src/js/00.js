@@ -1,0 +1,156 @@
+// Dictionary links are generated from the authoritative glossary on every render.
+// Preserve explicit author links, code, output, controls and the original text.
+let termLexicons = new Map();
+const termSkip = 'button,a,[data-term],pre,textarea,input,select,option,svg,script,style,footer,[contenteditable],.eyebrow,.term-note,.terms-list,.related,#dict-list,#live-status,.edu-terminal,.mock-screen,.concept-screen';
+const termAliases = {
+  source:['コード','ソースコード'], implementation:['言語処理系','Python処理系'],
+  binding:['名前束縛'], rebinding:['再代入','再束縛'],
+  variable:['変数名'], name:['名前'], call:['関数の呼び出し','関数呼出し'],
+  argument:['引数','実引数'], return_value:['返り値','戻り値'],
+  indentation:['字下げ','インデント'], conversion:['型変換','型の変換'],
+  list_type:['リスト','list型'], int_type:['整数型','int型'],
+  float_type:['浮動小数点数型','float型'], str_type:['文字列型','str型'],
+  bool_type:['真偽値型','bool型'], none_type:['None型'],
+  type_builtin:['type()'], id_builtin:['id()'], repr_builtin:['repr()'],
+  isinstance_builtin:['isinstance()'], boolean:['真偽値','Boolean value'],
+  class_concept:['クラス'], instance_concept:['インスタンス'],
+  subclass_concept:['サブクラス','派生クラス'],
+  mutable:['可変','ミュータブル'], immutable:['不変','イミュータブル'],
+  syntax_error:['構文エラー','SyntaxError'], name_error:['名前エラー','NameError'],
+  type_error:['TypeError'], value_error:['ValueError'],
+  identifier:['識別子'], lexing:['字句解析'], parsing:['構文解析'],
+  ast:['抽象構文木','AST'], expression_statement:['式文'],
+  simple_statement:['単純文'], compound_statement:['複合文'],
+  assignment_expression:['代入式'], keyword_argument:['キーワード引数'],
+  assignment:['代入文','代入'], assignment_target:['代入先','代入対象'],
+  chained_assignment:['連鎖代入'], unpacking:['アンパック','アンパッキング'],
+  augmented_assignment:['累算代入','拡張代入'], shallow_copy:['浅いコピー','シャローコピー'],
+  positional:['位取り記数法'], decimal:['十進法','十進数'],
+  binary:['二進法','二進数'], hex:['十六進法','十六進数'],
+  pixel:['画素','ピクセル'], app:['アプリケーション','アプリ'],
+  interactive:['対話モード','対話型モード'], extension:['拡張子'],
+  mathfunc:['数学の関数'], logic:['論理演算'],
+  print:['print()'], none:['None'], is_operator:['is演算子'],
+  cpu:['中央処理装置'], os:['オペレーティングシステム']
+};
+const termRegexEscape = s=>s.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&');
+function termLexicon(track) {
+  if(termLexicons.has(track)) return termLexicons.get(track);
+  const map=new Map(), scores=new Map();
+  const put=(surface,id,score)=>{
+    surface=String(surface||'').trim();
+    if(!surface || surface.length>100 || !terms[id]) return;
+    // Avoid generic English words from translations; canonical identifiers and
+    // explicit aliases are still recognized, as are Japanese names.
+    if((scores.get(surface)??-1)>score) return;
+    if(scores.get(surface)===score && map.get(surface)!==id) return;
+    scores.set(surface,score);map.set(surface,id);
+  };
+  for(const [id,t] of Object.entries(terms)){
+    put(t.name,id,40);
+    // The parenthesized portion of a glossary title is often a translation.
+    const stem=t.name.replace(/[（(][^（）()]+[）)]$/u,'').trim();
+    if(stem!==t.name) put(stem,id,25);
+    for(const part of t.name.matchAll(/（([^（）]+)）/g)){
+      if(/^[A-Za-z][A-Za-z0-9_]*$/.test(part[1])) put(part[1],id,20);
+    }
+    if(typeof t.en==='string'){
+      for(const en of t.en.split(/\s*\/\s*/)){
+        // Parenthetical technical English, acronyms and multiword terminology.
+        if(/^[A-Za-z][A-Za-z0-9_ -]+$/.test(en) && !/^(?:a|an|the|is|and|or|not|in|if|as|of|to|for|by|on|at|from|with)$/i.test(en))
+          put(en,id,10);
+      }
+    }
+  }
+  for(const [id,aliases] of Object.entries(termAliases)) for(const a of aliases) put(a,id,30);
+  put('関数',track==='math'?'mathfunc':'function',100);
+  put('type','type',100);
+  put('type()','type_builtin',100);
+  put('文字列','string',100);
+  put('list','list_type',100);put('str','str_type',100);put('int','int_type',100);put('float','float_type',100);put('bool','bool_type',100);
+  // Match the most specific spelling first: 型変換 before 型, 式文 before 式.
+  const ordered=[...map.keys()].sort((a,b)=>b.length-a.length||a.localeCompare(b));
+  const pattern=new RegExp(ordered.map(termRegexEscape).join('|'),'gu');
+  const result={map,pattern};termLexicons.set(track,result);return result;
+}
+function termTrack(node) {
+  if(node.closest?.('#dict-body')){
+    const k=historyTerms.at(-1);
+    if(k && terms[k]) return terms[k].section?.startsWith('M')?'math':'python';
+  }
+  return lessons[index]?.track||'python';
+}
+const termSegmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{granularity:'word'}):null;
+function termMatches(value,track) {
+  const {map,pattern}=termLexicon(track);
+  const found=[];
+  let boundaries=null;
+  for(const m of value.matchAll(pattern)){
+    const word=m[0],at=m.index,after=at+word.length,id=map.get(word);
+    // Do not link a substring inside an identifier or English word.
+    if(/^[A-Za-z0-9_]/.test(word) && /[A-Za-z0-9_]/.test(value[at-1]||'')) continue;
+    if(/[A-Za-z0-9_]$/.test(word) && /[A-Za-z0-9_]/.test(value[after]||'')) continue;
+    if(word.length===1 && /[\p{Script=Han}]/u.test(word)){
+      // E.g. 文 is not the term statement in 文章 or 文字.
+      if(!boundaries && termSegmenter) boundaries=new Set([...termSegmenter.segment(value)].filter(x=>x.segment.length===1).map(x=>x.index));
+      if(boundaries && !boundaries.has(at)) continue;
+      if(!boundaries && (/[\p{Script=Han}]/u.test(value[at-1]||'') || /[\p{Script=Han}]/u.test(value[after]||''))) continue;
+    }
+    found.push({at,after,id,word});
+  }
+  return found;
+}
+function eligibleTermText(node){
+  const p=node.parentElement;
+  return !!p && !!p.closest('#lesson,#dict-body') && !p.closest(termSkip) &&
+    !p.closest('code') && !!node.data.trim();
+}
+function makeTermLink(id,word){
+  const b=document.createElement('button');
+  b.type='button';b.className='term auto-term';b.dataset.term=id;
+  b.setAttribute('aria-label',word+'：'+terms[id].name+'の解説を開く');
+  b.textContent=word;return b;
+}
+function linkTermText(node){
+  if(!eligibleTermText(node)) return;
+  const value=node.data,matches=termMatches(value,termTrack(node.parentElement));
+  if(!matches.length) return;
+  const f=document.createDocumentFragment();let last=0;
+  for(const m of matches){
+    f.append(value.slice(last,m.at),makeTermLink(m.id,m.word));last=m.after;
+  }
+  f.append(value.slice(last));node.replaceWith(f);
+}
+function linkInlineCode(el){
+  if(el.closest(termSkip) || !el.closest('#lesson,#dict-body') || el.children.length) return;
+  const lex=termLexicon(termTrack(el)),s=el.textContent;
+  // Whole-term inline code can be linked; actual expressions and code blocks stay untouched.
+  if(!lex.map.has(s)) return;
+  const b=makeTermLink(lex.map.get(s),s);b.textContent='';
+  el.replaceWith(b);b.append(el);
+}
+function linkTermsIn(root){
+  if(root.nodeType===Node.TEXT_NODE){linkTermText(root);return;}
+  if(root.nodeType!==Node.ELEMENT_NODE || root.closest(termSkip)) return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode()) if(eligibleTermText(walker.currentNode)) nodes.push(walker.currentNode);
+  nodes.forEach(linkTermText);
+  if(root.matches('code')) linkInlineCode(root);
+  root.querySelectorAll('code').forEach(linkInlineCode);
+}
+function startTermLinks(){
+  const roots=[document.getElementById('lesson'),document.getElementById('dict-body')];
+  const observer=new MutationObserver(records=>{
+    for(const record of records){
+      if(record.type==='characterData') linkTermText(record.target);
+      else for(const n of record.addedNodes) if(n.isConnected) linkTermsIn(n);
+    }
+  });
+  for(const root of roots){linkTermsIn(root);observer.observe(root,{subtree:true,childList:true,characterData:true});}
+}
+// Answer choice text is outside the selection button so dictionary buttons
+// are never nested inside another button. Tap the text (except a term) or 選ぶ.
+function answerOption(o,j,handler,prefix){
+  const label=prefix+'-choice-'+j;
+  return `<div class="answer-row" onclick="if(!event.target.closest('button,a'))this.querySelector('.answer-option').click()"><span class="answer-text" id="${label}">${esc(o)}</span><button class="answer-option" type="button" aria-pressed="false" aria-labelledby="${label}" onclick="${handler}">選ぶ</button></div>`;
+}

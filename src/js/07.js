@@ -22,6 +22,8 @@
       document.addEventListener('click', e => {
         let b = e.target.closest('[data-term]');
         if (b) {
+          e.preventDefault();
+          e.stopPropagation();
           openDict(b.dataset.term);
           return;
         }

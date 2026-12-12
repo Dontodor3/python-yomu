@@ -124,7 +124,7 @@
         let l = lessons[index];
         nav();
         document.getElementById('lesson').innerHTML =
-          `<div class="eyebrow">${l.track === 'math' ? '情報数学｜独立拡張コース' : `Python｜第${l.id.split('.')[0]}章`} / ${l.id}</div><h1>${esc(l.title)}</h1><div class="goal">学ぶこと：${esc(l.goal)}</div><p class="term-note">点線付きの用語は押すと定義を確認できます。詳細を読まずに進むこともできます。</p>${bodyWithDemo(l)}${l.track === 'math' ? '<details><summary>数学教材・Pythonとの対応</summary><p>' + esc(l.mathLink || '関連するPythonの章が完成した段階で相互参照を追加します。') + '</p></details>' : l.id === '1.1' || l.id === '1.3' ? '<p class="small">関連コース：<button class="term" onclick="switchTrack(\'math\')">情報数学</button>（独立した学習コース）</p>' : ''}<details><summary>この節の用語・定義一覧</summary><div class="terms-list">${l.terms.map(k => `<button data-term="${k}">${esc(terms[k].name)}</button>`).join('')}</div></details><aside class="worked"><div class="label">例の整理</div><p>${l.example}</p></aside><section class="exercise"><h2>理解確認</h2><p>${l.question}</p><div class="options">${l.options.map((o, j) => `<button aria-pressed="false" onclick="answer(${j})">${esc(o)}</button>`).join('')}</div><div class="feedback" id="feedback" role="status"></div><button id="reveal" onclick="answer(${l.correct})" style="margin-top:8px">解答・解説を見る</button></section>${l.extra_questions ? extraQuestions(l.extra_questions) : ''}${l.detail ? `<details><summary>詳しい説明（任意）</summary>${l.detail}</details>` : ''}<details><summary>参照資料・説明の範囲</summary><p>${esc(l.source)}</p></details><footer><button onclick="go(index-1)" ${index === 0 || lessons[index - 1].track !== l.track ? 'disabled' : ''}>前へ</button><select aria-label="学習状態" onchange="save(this.value)">${['未学習', '学習済', '理解保留', '要復習'].map(s => `<option ${s === (states[l.id] || '未学習') ? 'selected' : ''}>${s}</option>`).join('')}</select><button class="primary" onclick="go(index+1)" ${index === lessons.length - 1 || lessons[index + 1].track !== l.track ? 'disabled' : ''}>次へ</button></footer>`;
+          `<div class="eyebrow">${l.track === 'math' ? '情報数学｜独立拡張コース' : `Python｜第${l.id.split('.')[0]}章`} / ${l.id}</div><h1>${esc(l.title)}</h1><div class="goal">学ぶこと：${esc(l.goal)}</div><p class="term-note">点線付きの用語は、何度出てきても押すと解説を確認できます。</p>${bodyWithDemo(l)}${l.track === 'math' ? '<details><summary>数学教材・Pythonとの対応</summary><p>' + esc(l.mathLink || '関連するPythonの章が完成した段階で相互参照を追加します。') + '</p></details>' : l.id === '1.1' || l.id === '1.3' ? '<p class="small">関連コース：<button class="term" onclick="switchTrack(\'math\')">情報数学</button>（独立した学習コース）</p>' : ''}<details><summary>この節の用語・定義一覧</summary><div class="terms-list">${l.terms.map(k => `<button data-term="${k}">${esc(terms[k].name)}</button>`).join('')}</div></details><aside class="worked"><div class="label">例の整理</div><p>${l.example}</p></aside><section class="exercise"><h2>理解確認</h2><p>${l.question}</p><div class="options">${l.options.map((o, j) => answerOption(o,j,`answer(${j})`, "main")).join('')}</div><div class="feedback" id="feedback" role="status"></div><button id="reveal" onclick="answer(${l.correct})" style="margin-top:8px">解答・解説を見る</button></section>${l.extra_questions ? extraQuestions(l.extra_questions) : ''}${l.detail ? `<details><summary>詳しい説明（任意）</summary>${l.detail}</details>` : ''}<details><summary>参照資料・説明の範囲</summary><p>${esc(l.source)}</p></details><footer><button onclick="go(index-1)" ${index === 0 || lessons[index - 1].track !== l.track ? 'disabled' : ''}>前へ</button><select aria-label="学習状態" onchange="save(this.value)">${['未学習', '学習済', '理解保留', '要復習'].map(s => `<option ${s === (states[l.id] || '未学習') ? 'selected' : ''}>${s}</option>`).join('')}</select><button class="primary" onclick="go(index+1)" ${index === lessons.length - 1 || lessons[index + 1].track !== l.track ? 'disabled' : ''}>次へ</button></footer>`;
         decorateEducationalVisuals(document.getElementById('lesson'));
         if (l.demo) demo(l.demo);
       }
@@ -132,7 +132,7 @@
         return qs
           .map(
             (q, i) =>
-              `<section class="exercise extra-exercise"><h2>理解確認 ${i + 2}</h2><p>${esc(q.question)}</p><div class="options">${q.options.map((o, j) => `<button aria-pressed="false" onclick="answerExtra(${i},${j})">${esc(o)}</button>`).join('')}</div><div class="feedback" id="extra-${i}" role="status"></div><button onclick="answerExtra(${i},${q.correct})" style="margin-top:8px">解答・解説を見る</button></section>`
+              `<section class="exercise extra-exercise"><h2>理解確認 ${i + 2}</h2><p>${esc(q.question)}</p><div class="options">${q.options.map((o, j) => answerOption(o,j,`answerExtra(${i},${j})`, "extra-"+i)).join('')}</div><div class="feedback" id="extra-${i}" role="status"></div><button onclick="answerExtra(${i},${q.correct})" style="margin-top:8px">解答・解説を見る</button></section>`
           )
           .join('');
       }
@@ -140,7 +140,7 @@
         const q = lessons[index].extra_questions[i],
           f = document.getElementById('extra-' + i);
         f.parentElement
-          .querySelectorAll('.options button')
+          .querySelectorAll('.options .answer-option')
           .forEach((b, k) => b.setAttribute('aria-pressed', String(j === k)));
         f.textContent =
           (j === q.correct ? '正解。' : 'もう一度確認：') + q.feedback[j];
@@ -148,7 +148,7 @@
       function answer(j) {
         const l = lessons[index];
         document
-          .querySelectorAll('.exercise:not(.extra-exercise) .options button')
+          .querySelectorAll('.exercise:not(.extra-exercise) .options .answer-option')
           .forEach((b, k) => b.setAttribute('aria-pressed', String(k === j)));
         document.getElementById('feedback').textContent =
           (j === l.correct ? '正解。' : 'もう一度確認：') +
