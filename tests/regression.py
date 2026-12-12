@@ -35,6 +35,16 @@ try:
         page.on('pageerror', lambda e: results['errors'].append(str(e)))
         page.goto(url)
         expect(page.locator('#lesson h1')).to_be_visible()
+        expect(page.locator('#course-guide h1')).to_contain_text('はじめに')
+        assert page.locator('#course-guide .guide-chapters a').count()==8
+        page.locator('#course-guide .guide-chapters a').first.click()
+        expect(page.locator('#lesson-prose')).to_be_visible()
+        page.locator('#guide-open').click()
+        expect(page.locator('#course-guide')).to_be_visible()
+        page.go_back()
+        expect(page.locator('#lesson-prose')).to_be_visible()
+        page.go_forward()
+        expect(page.locator('#course-guide')).to_be_visible()
         ds = page.evaluate('''() => ({lessons:JSON.parse(document.querySelector('#data').textContent), terms:JSON.parse(document.querySelector('#term-data').textContent), examples:JSON.parse(document.querySelector('#runner-data').textContent)})''')
         lessons, terms, examples = ds['lessons'], ds['terms'], ds['examples']
         catalog = json.loads((ROOT/'src/catalog.json').read_text(encoding='utf-8'))
@@ -100,6 +110,8 @@ try:
                 page.evaluate('(i)=>go(i)',i)
                 expect(page.locator('#lesson h1')).to_have_text(l['title'])
                 assert page.locator('#lesson button button').count()==0
+                assert page.locator('#lesson :is(h1,h2,h3,h4,h5,h6,summary) [data-term]').count()==0, l['id']
+                assert page.locator('#lesson .term-note').count()==0, l['id']
                 links=page.locator('#lesson-prose button[data-term]').evaluate_all('els=>els.map(e=>e.dataset.term)')
                 assert len(links)==len(set(links)), (l['id'],links)
                 if width == 393:

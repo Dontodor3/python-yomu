@@ -1,7 +1,7 @@
 // Dictionary links are generated from the authoritative glossary on every render.
 // Preserve explicit author links, code, output, controls and the original text.
 let termLexicons = new Map();
-const termSkip = '[data-no-term],button,a,[data-term],pre,.edu-code-group,.edu-logical-lines,.edu-indent-demo,.concept-tokens,.token-cards,.indent-code,.concept-lined,textarea,input,select,option,svg,script,style,footer,[contenteditable],.eyebrow,.term-note,.terms-list,.related,#dict-list,#live-status,.edu-terminal,.mock-screen,.concept-screen';
+const termSkip = 'h1,h2,h3,h4,h5,h6,summary,[data-no-term],button,a,[data-term],pre,.edu-code-group,.edu-logical-lines,.edu-indent-demo,.concept-tokens,.token-cards,.indent-code,.concept-lined,textarea,input,select,option,svg,script,style,footer,[contenteditable],.eyebrow,.term-note,.terms-list,.related,#dict-list,#live-status,.edu-terminal,.mock-screen,.concept-screen';
 const termAliases = {
   source:['コード','ソースコード'], implementation:['言語処理系','Python処理系'],
   binding:['名前束縛'], rebinding:['再代入','再束縛'],
@@ -292,6 +292,7 @@ function startTermLinks(){
   // terms list. Do not indiscriminately link every matching word in definitions.
   const root=document.getElementById('dict-body');
   const clean=()=>{
+    for(const b of root.querySelectorAll(':is(h1,h2,h3,h4,h5,h6,summary) button[data-term]'))b.replaceWith(...b.childNodes);
     const seen=new Set();
     for(const b of root.querySelectorAll('p button[data-term]')){
       const id=b.dataset.term;

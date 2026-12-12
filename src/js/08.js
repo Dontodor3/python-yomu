@@ -152,6 +152,7 @@
       go = function (i) {
         if (!Number.isInteger(i) || !lessons[i]) return;
         baseGo(i);
+        document.getElementById('guide-open').removeAttribute('aria-current');
         try {
           const hash = '#lesson/' + lessons[i].id;
           if (location.hash !== hash) history.pushState(null, '', hash);
@@ -163,11 +164,44 @@
           : null;
         const i = lessons.findIndex(l => l.id === id);
         if (i >= 0) {
-          if (i !== index || !document.getElementById('lesson').hasChildNodes()) baseGo(i);
+          if (i !== index || !document.querySelector('#lesson-prose')) baseGo(i);
+          document.getElementById('guide-open').removeAttribute('aria-current');
           return true;
         }
-        return false;
+        showGuide(false);
+        return true;
       }
+      function showGuide(push = true) {
+        if (running) stopPython();
+        nav();
+        document.querySelectorAll('#nav [aria-current="page"]').forEach(b=>b.setAttribute('aria-current','false'));
+        const jump=document.getElementById('jump');
+        jump.insertAdjacentHTML('afterbegin','<option value="-1">はじめに・使い方</option>');
+        jump.value='-1';
+        document.getElementById('guide-open').setAttribute('aria-current','page');
+        document.querySelectorAll('[data-track]').forEach(b=>b.setAttribute('aria-pressed','false'));
+        const resume = lessons.findIndex(l=>l.id===lastId || false);
+        const recent = resume>=0 ? index : (document.querySelector('#lesson-prose') ? index : -1);
+        const links = lessons.filter((l,i)=>l.track==='python'&&(i===0||lessons[i-1].id.split('.')[0]!==l.id.split('.')[0]));
+        const names=['コンピュータとPython','式と文','値・オブジェクト・型','名前・変数・代入・参照','演算・評価順序・呼び出し・出力','数値・文字列・型変換','条件分岐と制御の流れ','コレクションとデータ構造'];
+        document.getElementById('lesson').innerHTML = `<article id="course-guide">
+          <h1>はじめに ― Pythonを読む</h1>
+          <p>この教材では、プログラムを書いたことがない人が、Pythonで書かれたコードを読んで、コンピュータが何をするのかを理解できるようになることを目指します。自分でコードを書くときにも、AIが作ったコードを確かめるときにも、この理解が役に立ちます。</p>
+          <p>最初はプログラミングの知識がなくても学べます。各章で必要な知識を順に扱います。以前に学んだ内容が必要になったときは、該当する節を読み直すこともできます。</p>
+          <div class="guide-actions"><button class="primary" onclick="go(0)">第1章から学ぶ</button>${recent>=0?`<button onclick="go(${recent})">前回の節を開く：${esc(lessons[recent].id)}</button>`:''}</div>
+          <h2>教材の使い方</h2>
+          <p>本文を読み、例に示されたコードが何をするのかを考えます。操作図解がある節では、操作を変えると結果がどう変わるのかを確認できます。実行欄のある節では、実際にPythonでコードを動かせます。初回の実行には通信が必要です。</p>
+          <p>重要な専門用語は本文で最初に登場するときに解説を開けます。もう一度調べたいときはページ下部の「ここで登場した用語」を利用してください。用語辞典から直接調べることもできます。</p>
+          <p>理解確認はコードを書き写すための問題ではなく、学んだ仕組みを確かめるための問題です。解答・解説も読んでください。「詳しい説明」や「リファレンス」は、必要になったときに開いて構いません。学習記録はこのブラウザに保存できます。</p>
+          <h2>Python本編の目次</h2><ol class="guide-chapters">${links.map((l,i)=>`<li><a href="#lesson/${l.id}">第${i+1}章 ${names[i]}</a></li>`).join('')}</ol>
+          <h2>その他の学習・参照先</h2><p>情報数学は独立した学習コースです。二進法などの数学的な仕組みを詳しく調べたいときに利用できます。</p>
+          <div class="guide-actions"><a href="#lesson/M1">情報数学の最初の節</a><button onclick="document.getElementById('glossary-open').click()">用語辞典</button><button onclick="document.getElementById('section-search-open').click()">節を探す</button><button onclick="document.getElementById('records-open').click()">学習記録</button><button onclick="go(lessons.findIndex(l=>l.id==='1.5'));document.getElementById('live-python')?.scrollIntoView()">Python実験室</button></div>
+          </article>`;
+        if(push && location.hash!=='#guide') history.pushState(null,'','#guide');
+        window.scrollTo(0,0);
+      }
+      document.getElementById('guide-open').onclick=()=>showGuide();
+      document.getElementById('jump').addEventListener('change',e=>{if(e.target.value==='-1')showGuide();});
       window.addEventListener('popstate', followRoute);
       window.addEventListener('hashchange', followRoute);
       document.getElementById('records-open').onclick = () => {
@@ -177,20 +211,14 @@
       document.getElementById('records-close').onclick = () =>
         document.getElementById('records').close();
       document.getElementById('lab-open').onclick = () => {
-        if (!examples[lessons[index].id])
+        if (!document.querySelector('#lesson-prose') || !examples[lessons[index].id])
           go(lessons.findIndex(l => l.id === '1.5'));
         document
           .getElementById('live-python')
           ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
-      if (!followRoute()) {
-        const resume = lessons.findIndex(l => l.id === lastId);
-        if (resume >= 0) baseGo(resume);
-        else render();
-        try {
-          history.replaceState(null, '', '#lesson/' + lessons[index].id);
-        } catch {}
-      }
+      if(lastId){const resume=lessons.findIndex(l=>l.id===lastId);if(resume>=0){index=resume;last[lessons[resume].track]=resume;}}
+      followRoute();
 
       // Reference access: keep the same unified renderer and stable IDs.
       {
