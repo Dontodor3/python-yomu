@@ -33,3 +33,4 @@ def check_rewritten_bodies(lessons, root):
                 assert html.unescape(display.group(1)) == out, (lid,i,'displayed output differs')
             count += 1
     print(f'Rewritten lesson code: {count} blocks across {len(expected)} lessons verified')
+    subprocess.run([sys.executable, str(root/'tests/chapter56_semantics.py')], check=True)
