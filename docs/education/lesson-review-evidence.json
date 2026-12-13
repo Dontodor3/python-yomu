@@ -939,12 +939,12 @@
       }
     },
     "2.3.1": {
-      "comparison": "元の8を表示する比較と評価の図を保持。空の出力欄の意味を明記。",
-      "prerequisites": "既習概念を利用し、必要な語を具体例に接続。前節の具体例の記憶を要求しない。",
-      "changes": "式の評価と出力を分離し、整数を直接指定する場合と計算する場合、文字列の違いを補足。",
-      "visual": "既存の図を保持し、実装・静的図・本文の読み方と結論を照合。ブラウザ全状態の確認はCIで行う。",
-      "assessment": "本文の実行ブロック4件をローカルCPython 3.13.5で実行して出力・例外を確認。既存設問・誤答理由を再読。",
-      "sentences": "旧版・初稿・再読稿の比較。必要な説明を維持し、前提不足・重複・用語初出を修正。式の評価と出力を分離し、整数を直接指定する場合と計算する場合、文字列の違いを補足。",
+      "comparison": "元の8を表示する比較と評価の図を保持。空の出力欄の意味を明記。 v14: user rejected previous explanations; previous review must not be interpreted as educational acceptance.",
+      "prerequisites": "数を表示する例から値・式・評価を導入。名前への代入をその場で再導入して式と文の範囲を比較。printの返すNoneを説明。",
+      "changes": "式の評価と出力を分離し、整数を直接指定する場合と計算する場合、文字列の違いを補足。 v14: 式の範囲・部分式・代入先・呼び出しの戻り値と出力・反例を追加。個別図1点、6文脈カード。",
+      "visual": "既存の図を保持し、実装・静的図・本文の読み方と結論を照合。ブラウザ全状態の確認はCIで行う。 v14: 代入文の中の式と部分式の範囲を示す入れ子図を新設。既存の評価図・操作図維持。",
+      "assessment": "本文の実行ブロック4件をローカルCPython 3.13.5で実行して出力・例外を確認。既存設問・誤答理由を再読。 v14: 新規・再構成コード9件と式境界9件・識別子6件をCPython3.13.5で個別実行。ブラウザ検査の追加は実装済み、実行結果未確認。",
+      "sentences": "旧版・初稿・再読稿の比較。必要な説明を維持し、前提不足・重複・用語初出を修正。式の評価と出力を分離し、整数を直接指定する場合と計算する場合、文字列の違いを補足。 v14: 読者の疑問を記録し、今回の新しい本文・変更箇所を再読。詳細分類は別層にする。",
       "links": [
         "print",
         "value",
@@ -986,12 +986,13 @@
         "2.2.3"
       ],
       "review_round": "learner-reconstruction-v13.5",
-      "scope": "v13.10復元後の著者再読。横断監査・独立学習者・実機評価未実施。",
+      "scope": "v14 reconstruction draft; independent learner/browser evaluation pending. Previous review record is historical, not evidence of complete v14 reconstruction.",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/2.3.1.json": "3b32584b52268abec71919f33daac597f051cf67",
+        "src/lessons/2.3.1.json": "2957c61750914f482b7eafa04c97ab385d3ea30b",
         "src/examples/2.3.1.json": "3deef7b07764baf1451a27689f4675192b16f818"
-      }
+      },
+      "revision_kind": "v14 initial reconstruction: targeted related concept repair"
     },
     "2.3.2": {
       "comparison": "価格と商品名、priceと引用符、比較と結果の保存の既存例を保持。冒頭の先取り用語と評価の定義を調整。",
@@ -3904,20 +3905,24 @@
       }
     },
     "2.2.2": {
-      "comparison": "旧版のpriceの名前と文字列の比較、名前候補表、分類表、操作図を保持。英単語priceの訳を除去。",
-      "prerequisites": "既習の概念を利用し、節の理解に必要な語・記法は本文で再導入。過去の具体例の記憶は不要。",
-      "changes": "名前・値・文字列を最初の例で導入し、ifの必要性を説明。整数と文字列の+の違いを出力と理由で補強。",
-      "visual": "既存表の分類軸と、操作図の各記述の分類・役割の表示を照合。",
-      "assessment": "本文コード2件を期待出力・例外と順序で照合し、ローカルCPython 3.13.5で実行。Python 3.12公式仕様に照合。既存の設問と誤答解説を読み、1.5・2.2.2・2.2.3は追加問題を作成。総合ブラウザ検証はCIで行う。",
-      "sentences": "旧版と初稿・二稿・三稿を比較。説明を削って読者層を変更しない。必要な定義、指示語、コードの出力と論理の接続を再点検。名前・値・文字列を最初の例で導入し、ifの必要性を説明。整数と文字列の+の違いを出力と理由で補強。",
+      "comparison": "旧版のpriceの名前と文字列の比較、名前候補表、分類表、操作図を保持。英単語priceの訳を除去。 v14: user rejected previous explanations; previous review must not be interpreted as educational acceptance.",
+      "prerequisites": "数・文字・画面表示のみを前提。名前と代入を実行例で導入してから識別子を定義。先頭文字の規則を反例の前に、予約語をifの必要性と動作の後に導入。",
+      "changes": "名前・値・文字列を最初の例で導入し、ifの必要性を説明。整数と文字列の+の違いを出力と理由で補強。 v14: 本文を全面差替え。変数、名前の規則、予約語の実行例、同じ表示と異なる型、記号の働き、二つの個別図、12個の文脈カード。",
+      "visual": "既存表の分類軸と、操作図の各記述の分類・役割の表示を照合。 v14: 名前と値の対応を代入前後で示す図、整数加算と文字連結の対比図を新設。既存6操作ケースを維持。",
+      "assessment": "本文コード2件を期待出力・例外と順序で照合し、ローカルCPython 3.13.5で実行。Python 3.12公式仕様に照合。既存の設問と誤答解説を読み、1.5・2.2.2・2.2.3は追加問題を作成。総合ブラウザ検証はCIで行う。 v14: 新規・再構成コード9件と式境界9件・識別子6件をCPython3.13.5で個別実行。ブラウザ検査の追加は実装済み、実行結果未確認。",
+      "sentences": "旧版と初稿・二稿・三稿を比較。説明を削って読者層を変更しない。必要な定義、指示語、コードの出力と論理の接続を再点検。名前・値・文字列を最初の例で導入し、ifの必要性を説明。整数と文字列の+の違いを出力と理由で補強。 v14: 読者の疑問を記録し、今回の新しい本文・変更箇所を再読。詳細分類は別層にする。",
       "links": [
         "name",
+        "print",
         "value",
-        "string",
         "assignment",
+        "variable",
         "identifier",
+        "syntax_error",
         "keyword",
+        "string",
         "literal",
+        "symbol",
         "type"
       ],
       "figure_cases": [
@@ -3957,28 +3962,29 @@
         "3.3.3"
       ],
       "review_round": "learner-reconstruction-v13.5",
-      "scope": "v13.10復元後の基礎概念重点改訂。辞典全項目・全教材の横断監査と実ブラウザ検査は未完了。",
+      "scope": "v14 reconstruction draft; independent learner/browser evaluation pending. Previous review record is historical, not evidence of complete v14 reconstruction.",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/2.2.2.json": "a39f44451d98a467996c2c4c196f914ca3a5bf4e",
+        "src/lessons/2.2.2.json": "1630472072d2f6693ad773246e7c6ce7a418c319",
         "src/examples/2.2.2.json": "0eaa5c381e12eec93fd599b20e149c296f0b3049"
-      }
+      },
+      "revision_kind": "v14 initial reconstruction: full body replacement"
     },
     "2.2.3": {
-      "comparison": "旧版の電卓からの導入、三つの枠の静的図、操作図と問いを維持し、定義の重複を整理。",
-      "prerequisites": "既習の概念を利用し、節の理解に必要な語・記法は本文で再導入。過去の具体例の記憶は不要。",
-      "changes": "算術演算の結果を実行で観察→演算・演算子・被演算子→比較と真偽値→代入・区切り記号→記号の用途の概観→文字列内の*の反例。公式字句分類と構文・意味の役割を区別。",
-      "visual": "図の中央枠が演算子、左右が対象を指定する記述。枠は処理順序ではない。操作図の全4例と本文の出力を照合。",
-      "assessment": "本文コード4件を期待出力・例外と順序で照合し、ローカルCPython 3.13.5で実行。Python 3.12公式仕様に照合。既存の設問と誤答解説を読み、1.5・2.2.2・2.2.3は追加問題を作成。総合ブラウザ検証はCIで行う。",
-      "sentences": "旧版と初稿・二稿・三稿を比較。説明を削って読者層を変更しない。必要な定義、指示語、コードの出力と論理の接続を再点検。算術演算の結果を実行で観察→演算・演算子・被演算子→比較と真偽値→代入・区切り記号→記号の用途の概観→文字列内の*の反例。公式字句分類と構文・意味の役割を区別。",
+      "comparison": "旧版の電卓からの導入、三つの枠の静的図、操作図と問いを維持し、定義の重複を整理。 v14: user rejected previous explanations; previous review must not be interpreted as educational acceptance.",
+      "prerequisites": "2.2.2で導入した値、名前、記号、文字列を利用する。演算と字句分類を区別する。",
+      "changes": "算術演算の結果を実行で観察→演算・演算子・被演算子→比較と真偽値→代入・区切り記号→記号の用途の概観→文字列内の*の反例。公式字句分類と構文・意味の役割を区別。 v14: 記号の具体的な指示対象を明示し、=と+=の公式3.14の分類および3.12との差、式と文を区別。10文脈カード。",
+      "visual": "図の中央枠が演算子、左右が対象を指定する記述。枠は処理順序ではない。操作図の全4例と本文の出力を照合。 v14: 既存図・ケース維持。字句分類は図ではなく具体例と文章で説明。",
+      "assessment": "本文コード4件を期待出力・例外と順序で照合し、ローカルCPython 3.13.5で実行。Python 3.12公式仕様に照合。既存の設問と誤答解説を読み、1.5・2.2.2・2.2.3は追加問題を作成。総合ブラウザ検証はCIで行う。 v14: 新規・再構成コード9件と式境界9件・識別子6件をCPython3.13.5で個別実行。ブラウザ検査の追加は実装済み、実行結果未確認。",
+      "sentences": "旧版と初稿・二稿・三稿を比較。説明を削って読者層を変更しない。必要な定義、指示語、コードの出力と論理の接続を再点検。算術演算の結果を実行で観察→演算・演算子・被演算子→比較と真偽値→代入・区切り記号→記号の用途の概観→文字列内の*の反例。公式字句分類と構文・意味の役割を区別。 v14: 読者の疑問を記録し、今回の新しい本文・変更箇所を再読。詳細分類は別層にする。",
       "links": [
         "symbol",
         "operation",
         "operator",
         "operand",
         "boolean",
-        "assignment",
         "delimiter",
+        "assignment",
         "name",
         "token",
         "string"
@@ -4016,12 +4022,13 @@
         "2.3.2"
       ],
       "review_round": "learner-reconstruction-v13.5",
-      "scope": "v13.10復元後の基礎概念重点改訂。辞典全項目・全教材の横断監査と実ブラウザ検査は未完了。",
+      "scope": "v14 reconstruction draft; independent learner/browser evaluation pending. Previous review record is historical, not evidence of complete v14 reconstruction.",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/2.2.3.json": "fc1d25b7a7a5399e597c6f8d107546d0bce878e4",
+        "src/lessons/2.2.3.json": "750f5032e36d9d66c8ab26631322b41bd8a7be6e",
         "src/examples/2.2.3.json": "161df9ecda2e6bb88e366bc4c28381fd1cf2e736"
-      }
+      },
+      "revision_kind": "v14 initial reconstruction: targeted related concept repair"
     },
     "1.1": {
       "comparison": "旧例の役割を保持。旅行費用に題材変更。",

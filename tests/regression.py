@@ -218,6 +218,16 @@ try:
             results['widths'][str(width)] = {'viewed':113,'exercise_explanations':113,'code_whitespace':'preserved','page_overflow':False}
             page.screenshot(path=str(out/f'width-{width}.png'))
             print(f'width {width}: 113 lessons OK',flush=True)
+        # Context card and full dictionary are independently navigable.
+        page.evaluate("() => go(lessons.findIndex(l => l.id === '2.2.2'))")
+        page.locator('#lesson-prose button[data-term="identifier"]').click()
+        expect(page.locator('#dict-body h2')).to_have_text('識別子')
+        expect(page.locator('#dict-body .definition')).to_contain_text('規則に合った文字の並び')
+        page.locator('.dict-faces [data-dict-face="full"]').click()
+        expect(page.locator('#dict-body .related')).to_be_visible()
+        page.locator('.dict-faces [data-dict-face="context"]').click()
+        expect(page.locator('#dict-body .definition')).to_contain_text('規則に合った文字の並び')
+        page.locator('#dict-close').click()
         # All glossary entries render, including references.
         for key in terms:
             page.evaluate('(key)=>openDict(key)',key)

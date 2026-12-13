@@ -278,13 +278,13 @@
         dlg = document.getElementById('dictionary');
       let historyTerms = [],
         dictTrigger = null;
-      function openDict(k) {
+      function openDict(k, lessonId = null) {
         if (!dlg.open) {
           dictTrigger = document.activeElement;
           historyTerms = [];
           dlg.showModal();
         }
-        historyTerms.push(k || '');
+        historyTerms.push({key:k || '', lessonId, face:lessonId && k && lessons.find(l=>l.id===lessonId)?.term_context?.[k] ? 'context' : 'full'});
         drawDict(k || '');
       }
       function drawDict(k) {

@@ -15,16 +15,28 @@
           return;
         }
         let t = terms[k];
-        b.innerHTML = `<h2>${esc(t.name)}</h2><p class="small">${esc(t.en)} ｜ ${esc(t.level)}</p><h3>まず意味を理解する</h3><div class="explain-text">${t.explain_html}</div>${t.visual || ''}<h3>定義</h3><p class="definition">${esc(t.definition)}</p><h3>分類・位置づけ</h3><p>${esc(t.category)}</p><h3>具体例・区別</h3><p>${esc(t.example)}</p><h3>関連用語</h3><div class="related">${t.related.map(r => `<button data-term="${r}">${esc(terms[r].name)}</button>`).join('')}</div><p class="small">本文の導入・参照箇所：${esc(t.section)}。</p><button data-lesson-id="${esc(t.section)}">本文の該当節へ移動</button>${t.source ? `<p class="small"><a href="${t.source}" target="_blank" rel="noopener noreferrer">関連する参考資料（原文）</a></p>` : ''}<button data-dict-home="1">用語辞典を検索</button>`;
+        const entry=historyTerms.at(-1) || {key:k,lessonId:null,face:'full'};
+        const lesson=lessons.find(l=>l.id===entry.lessonId);
+        const local=lesson?.term_context?.[k];
+        const tabs=lesson ? `<div class="dict-faces" role="group" aria-label="用語の説明範囲"><button type="button" data-dict-face="context" aria-pressed="${entry.face==='context'}">この節での意味</button><button type="button" data-dict-face="full" aria-pressed="${entry.face==='full'}">詳しい定義・関連</button></div>` : '';
+        if(lesson && entry.face==='context'){
+          b.innerHTML=`<h2>${esc(t.name)}</h2><p class="small">${esc(t.en)} ｜ ${esc(lesson.id+' '+lesson.title)}</p>${tabs}${local?`<h3>この節での定義</h3><p class="definition">${esc(local.definition)}</p><h3>この例では</h3><p>${esc(local.explanation)}</p><h3>具体例</h3><p><code>${esc(local.example)}</code></p>`:'<p>この節に合わせた説明は未整備です。詳しい定義・関連から従来の辞典を参照できます。</p>'}<button type="button" data-dict-face="full">詳しい定義・関連を見る</button>`;
+          b.scrollTop=0;dlg.scrollTop=0;return;
+        }
+        b.innerHTML = `<h2>${esc(t.name)}</h2><p class="small">${esc(t.en)} ｜ ${esc(t.level)}</p>${tabs}<h3>まず意味を理解する</h3><div class="explain-text">${t.explain_html}</div>${t.visual || ''}<h3>定義</h3><p class="definition">${esc(t.definition)}</p><h3>分類・位置づけ</h3><p>${esc(t.category)}</p><h3>具体例・区別</h3><p>${esc(t.example)}</p><h3>関連用語</h3><div class="related">${t.related.map(r => `<button data-term="${r}">${esc(terms[r].name)}</button>`).join('')}</div><p class="small">本文の導入・参照箇所：${esc(t.section)}。</p><button data-lesson-id="${esc(t.section)}">本文の該当節へ移動</button>${t.source ? `<p class="small"><a href="${t.source}" target="_blank" rel="noopener noreferrer">関連する参考資料（原文）</a></p>` : ''}<button data-dict-home="1">用語辞典を検索</button>`;
         b.scrollTop = 0;
         dlg.scrollTop = 0;
       }
       document.addEventListener('click', e => {
+        const face=e.target.closest('[data-dict-face]');
+        if(face && dlg.open && historyTerms.length){
+          const current=historyTerms.at(-1);current.face=face.dataset.dictFace;drawDict(current.key);document.querySelector(`.dict-faces [data-dict-face="${current.face}"]`)?.focus();return;
+        }
         let b = e.target.closest('[data-term]');
         if (b) {
           e.preventDefault();
           e.stopPropagation();
-          openDict(b.dataset.term);
+          openDict(b.dataset.term, b.closest('#lesson') ? lessons[index].id : null);
           return;
         }
         if (e.target.closest('[data-dict-home]')) openDict('');
@@ -40,7 +52,7 @@
       document.getElementById('dict-back').onclick = () => {
         if (historyTerms.length > 1) {
           historyTerms.pop();
-          drawDict(historyTerms.at(-1));
+          drawDict(historyTerms.at(-1).key);
         }
       };
       document.getElementById('dict-close').onclick = () => dlg.close();
