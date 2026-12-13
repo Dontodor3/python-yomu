@@ -3,30 +3,30 @@
     "label": "int(\"42\")",
     "visual": "<pre><code>print(int(\"42\"))</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>42</pre></div>",
     "explanation": "整数を表す文字列なので変換できます。",
-    "guide": ""
+    "guide": "上のintの呼び出しが成功し、外側のprintが42を表示。"
   },
   {
     "label": "int(\"abc\")",
     "visual": "<pre><code>print(int(\"abc\"))</code></pre><p>例外：ValueError</p>",
     "explanation": "整数の表記ではありません。",
-    "guide": ""
+    "guide": "内側のintで失敗し、画面出力なし。"
   },
   {
     "label": "int(None)",
     "visual": "<pre><code>print(int(None))</code></pre><p>例外：TypeError</p>",
     "explanation": "NoneTypeはこの変換に対応しません。",
-    "guide": ""
+    "guide": "NoneTypeが変換対象として不適合。"
   },
   {
     "label": "int(\"3.5\")",
     "visual": "<pre><code>print(int(\"3.5\"))</code></pre><p>例外：ValueError</p>",
     "explanation": "小数点を含む文字列は整数の表記ではありません。",
-    "guide": ""
+    "guide": "str型は受け付けるが整数の表記に合わない。"
   },
   {
     "label": "例外の後に進むか",
     "visual": "<pre><code>print(\"開始\")\nprint(int(\"\"))\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>実行結果</span><pre>開始</pre></div><p>例外：ValueError</p>",
     "explanation": "内側のintで失敗するため、そのprintと最後のprintは実行されません。",
-    "guide": ""
+    "guide": "一行目は開始を出力、二行目のintで例外、三行目に進まない。"
   }
 ]
