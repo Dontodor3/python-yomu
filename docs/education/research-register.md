@@ -137,3 +137,10 @@ Python 3.14.11公式 Lexical analysis（https://docs.python.org/3.14/reference/l
 - Python Lexical analysis（https://docs.python.org/3.14/reference/lexical_analysis.html）、Unicode guide（https://docs.python.org/3.14/howto/unicode.html）：raw文字列、f文字列、Unicode符号位置と符号化を確認。
 - cppreference C arithmetic operators（https://cppreference.com/c/language/operator_arithmetic）、Order of evaluation（https://en.cppreference.com/c/language/eval_order）：C99以降の整数除算と通常の二項加算の評価順序。比較は必要箇所に限定。
 - Helsinki Python MOOC 2026 Part 1–2（https://programming-26.mooc.fi/part-1/ 、https://programming-26.mooc.fi/part-2/）：演算・入力・入力検証の具体例から学ぶ構成を参照。FIE 2023 Focus on Early Misconceptions in the Use of Variables and the Assignment Operator（https://ieeexplore.ieee.org/abstract/document/10342943）要旨、ICER 2025 Surveying Upper-Secondary Teachers on Programming Misconceptions（https://doi.org/10.1145/3702652.3744227）検索結果：演算評価、入力出力要求、短絡の誤解を重視。全文精読や教育効果の実証ではない。
+
+## v13.23 追加参照（2026-12-14）
+- Python 3.14.11 Compound statements https://docs.python.org/3.14/reference/compound_stmts.html §8.1の取得本文を参照。複数節のifの評価順序と未評価、順次・分岐・反復を区別。
+- Python 3.14.11 Data structures https://docs.python.org/3.14/tutorial/datastructures.html 、Built-in Types https://docs.python.org/3.14/builtins/stdtypes.html 、copy https://docs.python.org/3.14/library/copy.html 、Glossary https://docs.python.org/3.14/glossary.html の取得内容を参照。組み込みコレクション、参照、辞書キー、set、浅い/深いコピーの規則を確認。copyのmemoによる共有保持の説明を8.5に適用。
+- Helsinki Python MOOC 2026 Part 4 https://programming-26.mooc.fi/part-4/ と Part 5 https://programming-26.mooc.fi/part-5/ の構成を参照。リスト・参照・辞書・タプルの教育上の順序比較に利用。
+- Explain Trace: Misconceptions of Control-Flow Statements (2023) https://www.mdpi.com/2073-431x/12/10/192 の方法・結果・考察・限界を読んだ。67人の大学初年次学生、10,799件の回答から条件の順序・複数分岐の実行・ブロックの終端などの誤概念が報告された。第7章の未評価、実行経路、分岐後の文の説明と診断問題の検討に適用。単一教育機関の調査なので本教材の対象者への頻度の一般化はしない。
+- Naude, Denny, Luxton-Reilly (2024) Anti-patterns in students’ conditional statements https://hdl.handle.net/10044/1/118527 の公開要旨。独立if/else・入れ子・条件式の理解とコードの読みやすさを比較する資料。ICER 2025 https://doi.org/10.1145/3702652.3744227 の検索結果から、条件の否定を使った二つのifとif/elseが副作用のため等価とは限らない点を7.5に適用。ACM本文は取得不可。全文精読・本教材の効果検証ではない。
