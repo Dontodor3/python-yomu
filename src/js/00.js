@@ -34,9 +34,8 @@ function linkLessonTerms(){
     list.replaceChildren();
     for(const k of l.terms){
       if(!terms[k])continue;
-      const row=document.createElement('div');row.className='lesson-glossary-row';
-      const b=makeTermLink(k,terms[k].name),d=document.createElement('p');
-      d.textContent=terms[k].definition;row.append(b,d);list.append(row);
+      const b=makeTermLink(k,terms[k].name);
+      b.classList.add('lesson-glossary-word');list.append(b);
     }
   }
   root.querySelectorAll('summary').forEach(addDetailToggle);

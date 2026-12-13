@@ -19,7 +19,7 @@ def validate_entry(lid, actual, baseline, reviewed, lesson_ids):
     assert all(isinstance(item.get(k), str) and item[k].strip() for k in REQUIRED), (lid, "missing editorial evidence")
     assert item.get("status") == "author-reviewed; independent learner and device evaluation pending", (lid, "independent acceptance not established")
     assert item.get("files") == actual, (lid, "review evidence is stale; read and check the changed lesson, examples and diagrams")
-    if item.get("review_round") in {"primary-school-reader-v13.4", "learner-reconstruction-v13.5"}:
+    if item.get("review_round") in {"primary-school-reader-v13.4", "learner-reconstruction-v13.5", "connected-concept-v13.11"}:
         assert isinstance(item.get("sentences"), str) and item["sentences"].strip(), (lid, "sentence-level review required")
         assert isinstance(item.get("figure_cases"), list), (lid, "figure-by-figure review required")
         assert all(all(isinstance(case.get(k), str) and case[k].strip() for k in ("case", "reading", "conclusion")) for case in item["figure_cases"]), (lid, "figure reading and conclusion required")
@@ -89,13 +89,15 @@ def check_lesson_review(root, catalog):
         parser.feed(lesson["body"])
         assert len(parser.links) == len(set(parser.links)), (lid, "duplicate manual inline terms")
         assert set(parser.links) <= set(lesson["terms"]), (lid, "manual links must belong to lesson glossary")
-        if parser.links or reviewed.get(lid, {}).get("review_round") == "learner-reconstruction-v13.5":
+        if parser.links or reviewed.get(lid, {}).get("review_round") in {"learner-reconstruction-v13.5", "connected-concept-v13.11"}:
             assert parser.links == reviewed.get(lid, {}).get("links", []), (lid, "manual links require explicit editorial record")
-        if lid in reviewed and reviewed[lid].get("review_round") in {"primary-school-reader-v13.4", "learner-reconstruction-v13.5"}:
+        if lid in reviewed and reviewed[lid].get("review_round") in {"primary-school-reader-v13.4", "learner-reconstruction-v13.5", "connected-concept-v13.11"}:
             if diagram in catalog["diagrams"]:
                 cases = json.loads((root / f"src/diagrams/{diagram}.json").read_text(encoding="utf-8"))
                 labels = {case["label"] for case in cases}
                 recorded = {case["case"] for case in reviewed[lid]["figure_cases"]}
                 assert labels <= recorded, (lid, "individual interactive figure case review missing", labels-recorded)
-    fresh = sum(item.get("review_round") == "learner-reconstruction-v13.5" and not item.get("scope") for item in reviewed.values())
-    print(f"Editorial evidence: current round {fresh}/{len(targets)}, {len(targets)-fresh} pending; not a comprehension test")
+    round_id = ledger["currentRound"]
+    round_targets = [lid for lid in targets if round_id != "connected-concept-v13.11" or not lid.startswith("M")]
+    fresh = sum(reviewed.get(lid, {}).get("review_round") == round_id and not reviewed.get(lid, {}).get("scope") for lid in round_targets)
+    print(f"Editorial evidence: current round {fresh}/{len(round_targets)}, {len(round_targets)-fresh} pending; not a comprehension test")
