@@ -119,6 +119,14 @@ try:
                     results.setdefault('glossary_context',{})[l['id']]=page.locator('#lesson-prose button[data-term]').evaluate_all("""els=>els.map(e=>({id:e.dataset.term, surface:e.textContent, context:e.closest('p,h2,h3,td,li,summary')?.textContent||e.parentElement.textContent}))""")
                 listed=page.locator('#lesson-glossary button[data-term]').evaluate_all('els=>els.map(e=>e.dataset.term)')
                 assert set(links).issubset(listed) and set(l['terms']).issubset(listed)
+                glossary=page.locator('details.lesson-glossary')
+                assert glossary.get_attribute('open') is None, (l['id'], 'glossary must start collapsed')
+                assert page.locator('#lesson-glossary p').count()==0
+                if width == 393:
+                    glossary.locator('summary').click()
+                    assert glossary.get_attribute('open') is not None
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'), (l['id'], 'expanded glossary overflow')
+                    glossary.locator('summary').click()
                 assert page.locator('#lesson .exercise [data-term]').count()==0
                 assert page.locator('#lesson pre button.auto-term').count()==0
                 assert page.evaluate('''() => [...document.querySelectorAll("#lesson [data-term]")].every(el=>!!terms[el.dataset.term])''')

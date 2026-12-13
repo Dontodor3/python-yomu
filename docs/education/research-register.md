@@ -100,3 +100,6 @@
 - Raspberry Pi Foundation https://www.raspberrypi.org/teach/pedagogy および https://computingeducationresearch.org/projects/primm/ ：PRIMM（予測、実行、調査、変更、制作）のうち予測、実行、調査を本教材の読解・検証中心の目的へ適用。サイトの教育指針の参照であり、独立学習者評価の実施ではない。
 - Python 3.12字句解析 https://docs.python.org/3.12/reference/lexical_analysis.html ：文字、トークン、キーワード、演算子、区切り記号の分類と改行・字下げを確認。標準ライブラリのトークン分類と混同しない。
 - Stanford Encyclopedia of Philosophy, Peirce’s Theory of Signs https://plato.stanford.edu/entries/peirce-semiotics/ ：記号・対象・解釈の関係を参考にする。記号論の詳細や形式言語の数学的定義は本編の必要な導入と分ける。
+
+## v13.17 第1章の調査（2026-12-13）
+CS50P Lecture 0 https://cs50.harvard.edu/python/notes/0/ と東京大学Pythonプログラミング入門1-1 https://utokyo-ipp.github.io/1/1-1.html を参照し、実行結果の観察、ノートブックの暗黙表示と通常スクリプトの出力の違いに着目。Python 3.12公式チュートリアル https://docs.python.org/3.12/tutorial/interpreter.html で対話モードとファイル実行の区別を確認。Raspberry Pi Foundation https://www.raspberrypi.org/teach/pedagogy の学習の支援、誤解を検出する形成的評価の原則を用い、既存問題を保ちつつ誤解の識別問題を追加。CS50x Week 0 https://cs50.harvard.edu/x/weeks/0/ のカリキュラムの概要も参照。教材の全文や教育実証を代用するものではない。
