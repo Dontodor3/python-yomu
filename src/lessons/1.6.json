@@ -2,7 +2,7 @@
   "id": "1.6",
   "title": "コードを書くことと実行すること",
   "goal": "書いたコード、実行、結果、表示を区別する。",
-  "body": "<p>Pythonのコードは、文字として保存したり、人に送ったりすることができます。例えば <code>print(120 * 3)</code> は、120と3を掛けた結果を表示するコードです。ただし、この文字の並びを文書やチャット画面に表示しただけでは、計算は行われません。Pythonのコードを読み取って動かすソフトウェア（<button class=\"term\" data-term=\"implementation\" type=\"button\">処理系</button>（language implementation））にコードを渡し、その指定に従って処理を行わせることを<button class=\"term\" data-term=\"execution\" type=\"button\">実行</button>（execution）と呼びます。</p>\n<p>同じ処理系でも、コードの渡し方にはいくつかあります。計算を一つずつ試したい場合と、一度書いた長いコードをまとめて何度も使いたい場合では、便利な使い方が違います。</p>\n<h3>一つずつ試す使い方：対話モード</h3>\n<p>例えばWindowsのPCにPythonと、コードを試すための画面を備えたIDLEというツールを導入すると、スタートメニューからIDLEを起動できます。開いた画面（Shellと呼ばれる入力用の画面）には通常 <code>&gt;&gt;&gt;</code> という記号が表示されます。この記号は「次の入力を待っています」という合図で、入力するコードの一部ではありません。そこで <code>2 + 3</code> と入力してEnterを押すと、次のように表示されます。</p>\n<pre><code>&gt;&gt;&gt; 2 + 3\n5\n&gt;&gt;&gt; 4 * 6\n24\n&gt;&gt;&gt;</code></pre>\n<p>一行目の2 + 3と三行目の4 * 6は、利用者が入力したコードです。5と24の行はPythonが示した結果です。最後の合図が再び現れるので、次の計算を続けられます。このように、入力して実行し、結果を見て、また次の入力を渡す使い方を<button class=\"term\" data-term=\"interactive\" type=\"button\">対話モード</button>（interactive mode）と呼びます。「対話」といってもAIチャットとは違い、ここで入力するのはPythonのコードです。</p>\n<h3>保存したコードをまとめて動かす使い方</h3>\n<p>毎日使う計算や何十行ものプログラムなら、毎回書き直すより保存しておく方が便利です。写真や文書と同じように、コードもコンピュータに名前を付けて保存できます。このように名前などで区別してひとまとまりとして読み書きするデータが<button class=\"term\" data-term=\"file\" type=\"button\">ファイル</button>です。</p>\n<p>Pythonコードなら <code>shopping.py</code> のようなファイル名を付けます。末尾の <code>.py</code> は<button class=\"term\" data-term=\"extension\" type=\"button\">拡張子</button>（file extension）と呼ばれる目印です。例えばIDLEでファイルを開き、実行する操作を選べば、保存したコードがまとまって動きます。こうして実行する一連のコードを<button class=\"term\" data-term=\"script\" type=\"button\">スクリプト</button>と呼ぶことがあります。例えばshopping.pyは、保存されたデータとしてはファイルです。そのファイルに書かれたコードを一連の処理として実行するとき、そのコードをスクリプトと呼べます。</p>\n<h3>計算結果と表示の違い</h3>\n<p>対話モードで <code>2 + 3</code> を入力すると、Pythonが値5を示してくれます。一方、同じ <code>2 + 3</code> だけをファイルに保存し、通常のスクリプトとして実行すると、5は自動的には表示されません。通常のスクリプト実行では、計算結果を表示するようにコードで指定しなければ、計算しただけでは画面に出ないためです。計算した値を表示したいときは <code>print(2 + 3)</code> と書けます。</p>\n<p>下の操作欄では「渡し方」で対話モードとスクリプト実行を選び、「コード」で試す記述を選びます。「実行する」を押すと画面表示が再現されます。対話モードでは入力待ちの記号<code>&gt;&gt;&gt;</code>が表示されます。ここは固定例の再現で、実際のPython実行欄とは別です。</p>\n<div id=\"demo\" class=\"demo\"></div>\n<h3>Webサイトで学習する場合</h3>\n<p>Chromeなど、Webページを開くソフトウェアを<button class=\"term\" data-term=\"browser\" type=\"button\">ブラウザ</button>と呼びます。ブラウザから使うPython教材の中には、本当にPythonを動かす仕組みを備えたものもあります。一方、いまの操作欄のような再現表示もあります。どちらもコードを読む練習には使えますが、実際に任意のコードを実行できるかは別です。</p><p>この教材の下部にあるPython実行欄は、通常のスクリプトとしてコードを実行します。対話画面の入力待ち記号（&gt;&gt;&gt;）や結果の行をそのまま入力する必要はありません。コードを選択して実行し、表示を予想するだけで学習を続けられます。</p>",
+  "body": "<p>Pythonのソースコードを保存したり、画面に表示したりするだけでは、その記述に従う処理は起きません。コードを言語の規則に従って動かすソフトウェアを<span data-reviewed-term=\"implementation\">処理系</span>と呼びます。処理系にコードを渡して、記述された処理を行わせることを<span data-reviewed-term=\"execution\">実行</span>（execution）と呼びます。ここでは、実行の方法によって結果の表示が異なる理由を学びます。</p><h3>一つずつ記述を試す方法</h3><p>Python処理系には、入力したコードをその場で試せる使い方があります。例えばPythonの標準的な対話画面では次のように表示されます。</p><pre class=\"edu-transcript\"><code>&gt;&gt;&gt; 2 + 3\n5\n&gt;&gt;&gt; 4 * 6\n24\n&gt;&gt;&gt;</code></pre><p>1行目と3行目の&gt;&gt;&gt;は入力を待っていることを示す合図であり、その後ろに利用者が入力したコードが続きます。2行目と4行目は処理系が表示した結果です。最後の&gt;&gt;&gt;は次の入力を待っていることを示します。このようにコードを入力して実行し、結果を確認しながら次の入力を渡す方法を<span data-reviewed-term=\"interactive\">対話モード</span>（interactive mode）と呼びます。</p><h3>保存したコードを実行する方法</h3><p>繰り返し利用する処理を記述した場合には、そのコードを保存しておくと便利です。名前などで区別してひとまとまりとして読み書きできるデータを<span data-reviewed-term=\"file\">ファイル</span>（file）と呼びます。Pythonのソースコードを保存する場合、例えばcalculate.pyのような名前を付けます。末尾の.pyは<span data-reviewed-term=\"extension\">拡張子</span>（file extension）と呼ばれる目印です。ファイルを処理系に渡してコードを実行できます。このように実行する一連の記述を<span data-reviewed-term=\"script\">スクリプト</span>（script）と呼ぶことがあります。</p><p>ファイルはデータを保存する単位であり、スクリプトは実行する記述としての側面に注目した言葉です。拡張子を.pyに変更しただけでは、内容が正しいPythonコードになるわけではありません。</p><h3>値を得ることと画面に表示すること</h3><section class=\"standalone-example\" data-example-id=\"1.6-modes\"><p>例えば通常のスクリプトとして次のコードを実行します。</p><pre><code>2 + 3</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre></pre></div><p>計算する記述はありますが、画面への表示を指示する記述はありません。通常のスクリプトでは計算結果を自動表示しないため、実行しても画面出力はありません。これに対し、次のコードでは計算結果をprintに渡しています。</p><pre><code>print(2 + 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>このコードでは5が表示されます。対話モードでは、通常、入力した式から得られた値がNoneでなければ処理系がその値を表す文字列を表示します。そのため2 + 3だけでも5が表示されます。これは対話モードの機能であり、足し算自体が表示を行うわけではありません。式と値の関係は第2章で扱います。</p></section><p>下の操作欄では同じコードを二つの実行方法で比較します。対話モードの画面には&gt;&gt;&gt;と入力したコードが表示されます。スクリプト実行では左に保存したコード、右に実行結果の欄が現れます。2 + 3では対話モードだけが5を表示し、print(2 + 3)とprint(4 * 6)ではどちらの方式でもそれぞれ5、24を表示します。この図は既知の実行結果を再現する模型です。</p><div id=\"demo\" class=\"demo\"></div><h3>実行環境と教材の実行欄</h3><p>Webページを閲覧するためのソフトウェアを<span data-reviewed-term=\"browser\">ブラウザ</span>（browser）と呼びます。この教材にはブラウザ上でPythonを実際に実行する機能もあります。操作図のように固定された結果を表示する模型とは異なり、実行欄ではコードを変更して実行できます。実行方法は通常のスクリプトに相当するので、対話画面の&gt;&gt;&gt;や結果の行をコードとして入力する必要はありません。</p><details class=\"chapter3-layer\"><summary>詳細 ― 実行環境の違い</summary><p>PCに導入するPython処理系、ブラウザ上のPython処理系、対話画面やノートブックでは、使用できる機能や入出力の方式が異なることがあります。言語としての規則と、処理系や実行画面の提供する機能を区別します。</p></details>",
   "example": "通常のファイルに2 + 3だけを書いても表示はされない。printを使えば5が出力される。",
   "question": "通常のPythonファイルで5を画面に表示したいとき、どちらのコードが適切ですか？",
   "options": [
@@ -15,16 +15,30 @@
     "計算で得た値をprintによって出力します。"
   ],
   "demo": "modes",
-  "detail": "<p>IDLEはPythonの学習・開発用のツールの一つです。Pythonをインストールする方法によっては付属していない場合もあります。PCの操作や開発環境は後の章で詳しく扱います。ここではインストールする必要はありません。</p><p>対話モードは式の値がNoneでないとき、通常その値の表現を表示します。詳しい式と文の区別は第2章で学びます。</p>",
+  "detail": "",
   "source": "Python 3.14 Tutorial — Using the Python Interpreter、Simple statements。 Python公式チュートリアル 2.1・2.1.2 https://docs.python.org/3.14/tutorial/interpreter.html",
   "terms": [
+    "implementation",
     "execution",
     "interactive",
     "file",
     "extension",
     "script",
-    "browser",
-    "implementation"
+    "browser"
   ],
-  "track": "python"
+  "track": "python",
+  "extra_questions": [
+    {
+      "question": "2 + 3が対話画面で5を表示するのにスクリプトでは表示しない理由は？",
+      "options": [
+        "足し算の規則が違う",
+        "対話モードの自動表示機能がある"
+      ],
+      "correct": 1,
+      "feedback": [
+        "同じ計算です。",
+        "実行方法による表示機能の違いです。"
+      ]
+    }
+  ]
 }
