@@ -124,3 +124,9 @@ CS50P Lecture 0 https://cs50.harvard.edu/python/notes/0/ と東京大学Python�
 
 ## v13.20 追加参照
 Python 3.14.11公式 Lexical analysis（https://docs.python.org/3.14/reference/lexical_analysis.html）、Expressions（https://docs.python.org/3.14/reference/expressions.html）、Simple statements（https://docs.python.org/3.14/reference/simple_stmts.html）の取得内容を参照。字句・構文の区別、式文、括弧、コメントの説明に適用。University of Helsinki Python MOOC 2026のGetting started（https://programming-26.mooc.fi/part-1/1-getting-started/）とProgramming terminology（https://programming-26.mooc.fi/part-2/1-programming-terminology/）の検索結果、Harvard CS50x Lecture 6（https://cs50.harvard.edu/x/notes/6/）の取得ページを参照。コメントと実行の区別・具体例から用語に進む設計の参考。全文精読・独立教育効果検証ではない。
+
+## v13.21 追加参照（2026-12-13）
+- Python公式 Data model https://docs.python.org/3.14/reference/datamodel.html 、Execution model https://docs.python.org/3.14/reference/executionmodel.html 、Simple statements https://docs.python.org/3.14/reference/simple_stmts.html の検索結果を参照し、型・値・同一性、名前の束縛、要素代入、累算代入を区別。
+- OpenStax Introduction to Python Programming 3.3 Variables revisited https://openstax.org/books/introduction-python-programming/pages/3-3-variables-revisited の検索結果を参照。変数・対象・参照を区別する構成の参考。
+- Johnsonほか Analysis of Student Misconceptions Using Python as an Introductory Programming Language https://eprints.gla.ac.uk/203059/ の要旨、Analysis of school students' misconceptions about basic programming concepts https://doi.org/10.1111/jcal.12643 の検索結果：値ではなく式を保存する誤解、再代入、型、実行順序、交換を重点にする。比較言語の必要性に関する原研究の結論は本教材への直接の効果検証ではない。
+- Variables in Practice (2023) https://doi.org/10.1145/3587102.3588857 、Surveying Upper-Secondary Teachers on Programming Misconceptions (2025) https://doi.org/10.1145/3702652.3744227 の検索結果：箱の比喩、代入でオブジェクトが複製される誤解、変数が式を保持する誤解を確認。名前と対象を分ける説明を優先。論文全文精読ではない。
