@@ -92,3 +92,6 @@
 
 ## v13.10 仕様照合
 2026-12-13: Python 3.12公式リファレンスの複合文（https://docs.python.org/3.12/reference/compound_stmts.html）、組み込み型（https://docs.python.org/3.12/library/stdtypes.html）、用語集（https://docs.python.org/3.12/glossary.html）を参照。条件付き実行、真偽判定、シーケンス、辞書、集合、ハッシュ可能性の区別を本文に反映。実装を説明する簡略モデルと実装仕様を混同しない。
+
+## v13.11 公式資料の照合
+Python公式リファレンスの字句解析（https://docs.python.org/3/reference/lexical_analysis.html）、チュートリアルのエラー・例外（https://docs.python.org/3/tutorial/errors.html）、処理系の利用（https://docs.python.org/3/tutorial/interpreter.html）を確認。コメント、字句単位、解析と例外、対話とファイル実行を区別する。実行環境の版固有の詳細は教材の実行結果で確認する。
