@@ -147,3 +147,9 @@ Python 3.14.11公式 Lexical analysis（https://docs.python.org/3.14/reference/l
 - cppreference C Array declaration https://en.cppreference.com/c/language/array 、Other operators https://en.cppreference.com/c/language/operator_other 、if statement https://en.cppreference.com/c/language/if の検索結果を参照。配列の要素型・長さ、条件演算子の条件先行評価、中括弧の比較を確認。
 ## v14.0-alpha.1（2026-12-14）
 Python 3.14の公式字句解析 §2.2, §2.3, §2.4, §2.7 の取得本文、式 §6.2、単純文 §7.1–7.2 の取得本文を参照。3.12との分類差を明示する。3.14: NAMEに識別子/通常・ソフトキーワード、+=等はassignment_operator、=はother_delimiter。公式自身が演算子/区切り記号に明確な形式境界がないと説明。式と文は構文の分類、出力は処理の一種として区別する。PRIMMポータル https://primmportal.com/ の説明を参照し、予測→実行→各部の調査を重視。過去の設計文書 education_design_v2.md（全67行）を読み返し、初期構想の学習順を再設計に採用。過去の参照の誤URL（3.14/builtins/stdtypes.html）を正しいlibrary/stdtypes.htmlに修正した。
+
+## v14.0-alpha.3（2026-12-14）
+- [英国Teach Computing: Understanding Computer Systems](https://teachcomputing.org/courses/CO212/understanding-computer-systems) の取得検索結果。中等教育の入力・処理・出力モデル、ハードウェア・ソフトウェア、OSの機能を扱うことを確認。第1章の学習範囲比較に利用。コース教材全体の精読ではない。
+- [英国のComputing学習指導要領](https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study) のKey stage 3取得箇所を確認。状態と振る舞いのモデル、複数アルゴリズムの比較、プログラム設計と評価の扱いを1.4、1.7、1.9の概念範囲の参考にした。
+- [Raspberry Pi Foundation: Computing pedagogy](https://www.raspberrypi.org/teach/pedagogy/) の取得本文（原則、誤概念の検出、具体的な課題による設計と評価、コード読解・追跡）を参照し、第1章の図・設問・AI生成コードの検証へ適用。教育効果の独立実証ではない。
+- [Python 3.14公式チュートリアル §2.1](https://docs.python.org/3.14/tutorial/interpreter.html) の対話型実行とファイル実行の記述、および [IDLE公式資料](https://docs.python.org/3.14/library/idle.html) のShell/Editorと任意モジュールの記述を確認。1.5・1.6の説明を照合。IDLEをすべての環境に付属すると断定しない。

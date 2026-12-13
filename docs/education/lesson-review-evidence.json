@@ -891,18 +891,18 @@
       "scope": "v13.22候補の著者による局所改訂と該当箇所のソース点検。全文章・全静的図・全初出用語・独立学習者・実機の全面評価ではない。"
     },
     "1.2": {
-      "comparison": "電卓、誤入力、録音、画像加工を維持。",
-      "prerequisites": "前から読むことを基本にし、各節で必要な概念を再導入。前節の具体例の記憶に依存させない。",
-      "changes": "入力、内部の処理結果、外部への出力を区別。録音と文字起こしの関係、反復する入出力を補足。",
-      "visual": "flow実装の段階を本文と照合。",
-      "assessment": "既存問題と誤答理由を読み、理解確認1問を追加。実行可能な本文コードなし。ブラウザ検査はCIで行う。",
-      "sentences": "旧版・初稿・再読稿の比較。前提・指示語・出力・図の読み方を見直した。入力、内部の処理結果、外部への出力を区別。録音と文字起こしの関係、反復する入出力を補足。",
+      "comparison": "v13.23の旧説明とalpha.2を確認。模型の全3段階と独立した誤入力例、録音と文字起こしの境界を示す専用図を新設。",
+      "prerequisites": "四則演算と電卓操作のみ。数と操作の入力、内部計算、画面出力を区別。",
+      "changes": "模型の全3段階と独立した誤入力例、録音と文字起こしの境界を示す専用図を新設。 節固有の文脈カード5件。",
+      "visual": "電卓の表示欄は薄緑。音声ファイルの枠は水色、二つのアプリの枠は薄灰色。矢印を上から下へ追うと音声ファイルが録音の出力かつ文字起こしの入力となる。",
+      "assessment": "既存の主設問と追加問題・各誤答解説を新本文の根拠と照合。 393pxで第1章全75文脈カードの切替と89操作状態を検査するCIを追加したが、新コミットの実行結果は未確認。",
+      "sentences": "旧稿の定義・具体例・図・設問と新稿を照合。四則演算と電卓操作のみ。数と操作の入力、内部計算、画面出力を区別。。再読時に図の実際の色、数値・記録の意味、初出リンク、問題の条件を点検。",
       "links": [
         "data",
         "input",
         "processing",
-        "output",
-        "result"
+        "result",
+        "output"
       ],
       "figure_cases": [
         {
@@ -924,6 +924,11 @@
           "case": "個数変更",
           "reading": "初期段階へ戻る。",
           "conclusion": "入力に応じて結果が変わる。"
+        },
+        {
+          "case": "音声ファイルの受け渡し",
+          "reading": "上から録音アプリ、音声ファイル、文字起こしアプリを追う。",
+          "conclusion": "同じファイルが渡す側の出力、受け取る側の入力。"
         }
       ],
       "references": [
@@ -932,11 +937,12 @@
         "2.3.1"
       ],
       "review_round": "learner-reconstruction-v13.5",
-      "scope": "v13.10復元後の著者再読。横断監査・独立学習者・実機評価未実施。",
+      "scope": "v14 alpha.3 author rewrite; independent learner/device assessment pending; browser run pending",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/1.2.json": "90bac8c17213445b746d47eec09e7e710a8edb27"
-      }
+        "src/lessons/1.2.json": "f20a6d3ea2d2edd04027e5aa84cc98f400a29dff"
+      },
+      "revision_kind": "full body replacement alpha.3"
     },
     "2.3.1": {
       "comparison": "元の8を表示する比較と評価の図を保持。空の出力欄の意味を明記。 v14: user rejected previous explanations; previous review must not be interpreted as educational acceptance.",
@@ -3803,41 +3809,45 @@
       "scope": "v13.23候補の局所改訂。全文章・静的図・全初出用語・独立学習者・実機の全面評価ではない。"
     },
     "1.5": {
-      "comparison": "旧版の自然言語と電卓の対比、エスペラントの分類表、言語・コード・処理系の説明を残し、記号の導入と実行結果を加えた。",
-      "prerequisites": "既習の概念を利用し、節の理解に必要な語・記法は本文で再導入。過去の具体例の記憶は不要。",
-      "changes": "駅の案内板、数を表す文字、×と*から記号と内容の違いを説明し、詳細に記号論・形式言語・構文・意味論を具体例とともに整理。",
-      "visual": "既存表は成り立ちと用途の二観点。図は追加せず、コードと出力を隣接表示。",
-      "assessment": "本文コード1件を期待出力・例外と順序で照合し、ローカルCPython 3.13.5で実行。Python 3.12公式仕様に照合。既存の設問と誤答解説を読み、1.5・2.2.2・2.2.3は追加問題を作成。総合ブラウザ検証はCIで行う。",
-      "sentences": "旧版と初稿・二稿・三稿を比較。説明を削って読者層を変更しない。必要な定義、指示語、コードの出力と論理の接続を再点検。駅の案内板、数を表す文字、×と*から記号と内容の違いを説明し、詳細に記号論・形式言語・構文・意味論を具体例とともに整理。",
+      "comparison": "v13.23の旧説明とalpha.2を確認。形式言語と意味論などの詳細は任意欄。printの括弧・*・数を個別に説明。",
+      "prerequisites": "日常の日本語と電卓の指定方法→Pythonの実コード→印と意味→処理系→言語の分類。",
+      "changes": "形式言語と意味論などの詳細は任意欄。printの括弧・*・数を個別に説明。 節固有の文脈カード15件。",
+      "visual": "数学の×とPythonの*を点線で対応づけ、左右の数は同じで結果360。図の線は記述と結果の対応であり実行順ではない。",
+      "assessment": "本文のコードはCPython 3.13.5で計9件、対話例4件を実行し期待結果に一致。 393pxで第1章全75文脈カードの切替と89操作状態を検査するCIを追加したが、新コミットの実行結果は未確認。",
+      "sentences": "旧稿の定義・具体例・図・設問と新稿を照合。日常の日本語と電卓の指定方法→Pythonの実コード→印と意味→処理系→言語の分類。。再読時に図の実際の色、数値・記録の意味、初出リンク、問題の条件を点検。",
       "links": [
-        "python",
         "language",
+        "python",
         "source",
         "print",
         "function",
         "symbol",
-        "language_general",
-        "natural",
-        "artificial",
-        "syntax",
-        "semantics",
-        "formal",
         "software",
         "implementation",
-        "cpython"
+        "cpython",
+        "language_general",
+        "natural",
+        "artificial"
       ],
-      "figure_cases": [],
+      "figure_cases": [
+        {
+          "case": "掛け算の記号の対応",
+          "reading": "数学×とPython*を点線で結ぶ。左右の数は固定、右端の結果360を比較。",
+          "conclusion": "記号の形とその意味は別。"
+        }
+      ],
       "references": [
         "1.2",
         "2.3.1"
       ],
       "review_round": "learner-reconstruction-v13.5",
-      "scope": "v13.10復元後の基礎概念重点改訂。辞典全項目・全教材の横断監査と実ブラウザ検査は未完了。",
+      "scope": "v14 alpha.3 author rewrite; independent learner/device assessment pending; browser run pending",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/1.5.json": "b2bdf723d353f649e6ce81f295fe16d3cedc9b37",
+        "src/lessons/1.5.json": "19805b320e7db69d6ede63a59f735bcbb945f24a",
         "src/examples/1.5.json": "a476529d2042781fea3df8525e6290d1f331b5c9"
-      }
+      },
+      "revision_kind": "full body replacement alpha.3"
     },
     "2.2.1": {
       "comparison": "旧版の二つの静的図と既存の操作図、空白による誤記の例を保持し、重複定義とtotalの英訳を取り除いた。",
@@ -4036,12 +4046,12 @@
       "revision_kind": "v14 initial reconstruction: targeted related concept repair"
     },
     "1.1": {
-      "comparison": "旧例の役割を保持。旅行費用に題材変更。",
-      "prerequisites": "前から読むことを基本にし、各節で必要な概念を再導入。前節の具体例の記憶に依存させない。 v14 alpha.2: 日常の買い物・スマートフォン・四則演算のみ。",
-      "changes": "旅行費用・写真整理の具体例を通じ、処理とデータ、装置とソフトウェア、プログラムと目的を区別。 v14 alpha.2: 本文を全文差替え。旅行費用と写真整理からデータ・処理・コンピュータ・プログラムを順に導入。具体的なAI検証例と個別図、文脈カード12件。二進法は任意。",
-      "visual": "図なし。 v14 alpha.2: 金額と写真の並べ替えを個別に比較する図を追加。",
-      "assessment": "既存問題と誤答理由を読み、理解確認1問を追加。実行可能な本文コードなし。ブラウザ検査はCIで行う。 v14 alpha.2: 本文コードの期待出力を更新し、CIに学習順と次へボタンの検査を追加。実行結果は未確認。",
-      "sentences": "旧版・初稿・再読稿の比較。前提・指示語・出力・図の読み方を見直した。旅行費用・写真整理の具体例を通じ、処理とデータ、装置とソフトウェア、プログラムと目的を区別。 v14 alpha.2: 新本文を前提と結論の連続性、具体的な主語、数値の対応、必要な用語の導入順で再読。",
+      "comparison": "v13.23の旧説明とalpha.2を確認。前回新稿の写真の日付の前提を明確化。",
+      "prerequisites": "生活上の費用計算と写真整理→データと処理→コンピュータとプログラム→Python→AI検証。",
+      "changes": "前回新稿の写真の日付の前提を明確化。 節固有の文脈カード12件。",
+      "visual": "同じ月の12、13、14日の写真を日付順に並べる。数は日付、枠は写真、矢印は処理による結果への対応。",
+      "assessment": "既存の主設問と追加問題・各誤答解説を新本文の根拠と照合。 393pxで第1章全75文脈カードの切替と89操作状態を検査するCIを追加したが、新コミットの実行結果は未確認。",
+      "sentences": "旧稿の定義・具体例・図・設問と新稿を照合。生活上の費用計算と写真整理→データと処理→コンピュータとプログラム→Python→AI検証。。再読時に図の実際の色、数値・記録の意味、初出リンク、問題の条件を点検。",
       "links": [
         "data",
         "processing",
@@ -4061,20 +4071,20 @@
         "2.3.1"
       ],
       "review_round": "learner-reconstruction-v13.5",
-      "scope": "v14 alpha.2; full reconstruction not certified; independent learner and browser review pending",
+      "scope": "v14 alpha.3 author rewrite; independent learner/device assessment pending; browser run pending",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/1.1.json": "88fa8daff9fe51f8633932aec2b43cfbd5febc4a"
+        "src/lessons/1.1.json": "d5144e89ab53ffdaa882f1cf81370fa668eb7f9e"
       },
-      "revision_kind": "full body replacement"
+      "revision_kind": "full replacement alpha.2; reread alpha.3"
     },
     "1.3": {
-      "comparison": "室温、見出し、温度差の例を保持。",
-      "prerequisites": "前から読むことを基本にし、各節で必要な概念を再導入。前節の具体例の記憶に依存させない。",
-      "changes": "測定対象、表現、データ、情報を接続し、記録の意味と真偽を区別。",
-      "visual": "既存表の行を説明。",
-      "assessment": "既存問題と誤答理由を読み、理解確認1問を追加。実行可能な本文コードなし。ブラウザ検査はCIで行う。",
-      "sentences": "旧版・初稿・再読稿の比較。前提・指示語・出力・図の読み方を見直した。測定対象、表現、データ、情報を接続し、記録の意味と真偽を区別。",
+      "comparison": "v13.23の旧説明とalpha.2を確認。4つの見出しを選ぶ操作図を復活。記録が伝える内容と現実の事実の正しさを区別。情報量は詳細。",
+      "prerequisites": "温度計と記録、25の数字、時刻・単位を導入後に表現、データ、情報。",
+      "changes": "4つの見出しを選ぶ操作図を復活。記録が伝える内容と現実の事実の正しさを区別。情報量は詳細。 節固有の文脈カード4件。",
+      "visual": "見出しなし/室温/個数/年齢を切り替え、左の数字が変わらず右の記録の意味が変わることを確認。",
+      "assessment": "既存の主設問と追加問題・各誤答解説を新本文の根拠と照合。 393pxで第1章全75文脈カードの切替と89操作状態を検査するCIを追加したが、新コミットの実行結果は未確認。",
+      "sentences": "旧稿の定義・具体例・図・設問と新稿を照合。温度計と記録、25の数字、時刻・単位を導入後に表現、データ、情報。。再読時に図の実際の色、数値・記録の意味、初出リンク、問題の条件を点検。",
       "links": [
         "representation",
         "data",
@@ -4082,9 +4092,24 @@
       ],
       "figure_cases": [
         {
-          "case": "室温の表",
-          "reading": "現象、記録、意味、計算結果の順。",
-          "conclusion": "数字が何を表すかは文脈による。"
+          "case": "見出しなし",
+          "reading": "左欄の25は固定、右欄の記録内容を読む。",
+          "conclusion": "何についての数か不明。"
+        },
+        {
+          "case": "室温（℃）",
+          "reading": "左欄の25は固定、右欄の記録内容を読む。",
+          "conclusion": "室温の記録が25℃。"
+        },
+        {
+          "case": "商品数（個）",
+          "reading": "左欄の25は固定、右欄の記録内容を読む。",
+          "conclusion": "個数の記録が25個。"
+        },
+        {
+          "case": "年齢（歳）",
+          "reading": "左欄の25は固定、右欄の記録内容を読む。",
+          "conclusion": "年齢の記録が25歳。"
         }
       ],
       "references": [
@@ -4093,23 +4118,25 @@
         "2.3.1"
       ],
       "review_round": "learner-reconstruction-v13.5",
-      "scope": "v13.10復元後の著者再読。横断監査・独立学習者・実機評価未実施。",
+      "scope": "v14 alpha.3 author rewrite; independent learner/device assessment pending; browser run pending",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/1.3.json": "6e058986d934b6e0b9783e8203065ba0d28ae650"
-      }
+        "src/lessons/1.3.json": "07661313b8483901ec08aec16d713ba29ff79b0f"
+      },
+      "revision_kind": "full body replacement alpha.3"
     },
     "1.4": {
-      "comparison": "固定単価の会計模型、拡張例を保持。",
-      "prerequisites": "前から読むことを基本にし、各節で必要な概念を再導入。前節の具体例の記憶に依存させない。",
-      "changes": "目的・仕様・アルゴリズム・プログラムを同じ道具の設計として比較。",
-      "visual": "fixedflowの表示と本文を照合。",
-      "assessment": "既存問題と誤答理由を読み、理解確認1問を追加。実行可能な本文コードなし。ブラウザ検査はCIで行う。",
-      "sentences": "旧版・初稿・再読稿の比較。前提・指示語・出力・図の読み方を見直した。目的・仕様・アルゴリズム・プログラムを同じ道具の設計として比較。",
+      "comparison": "v13.23の旧説明とalpha.2を確認。固定単価と可変本数の区別、別の要求で価格も入力する例。手順とコードの役割を区別。",
+      "prerequisites": "学校祭の会計という目的から必要な動作→仕様→二つの計算方法→アルゴリズム→プログラム。",
+      "changes": "固定単価と可変本数の区別、別の要求で価格も入力する例。手順とコードの役割を区別。 節固有の文脈カード4件。",
+      "visual": "会計模型の単価は120円固定、合計欄—は未表示、計算段階と表示段階を比較。",
+      "assessment": "既存の主設問と追加問題・各誤答解説を新本文の根拠と照合。 393pxで第1章全75文脈カードの切替と89操作状態を検査するCIを追加したが、新コミットの実行結果は未確認。",
+      "sentences": "旧稿の定義・具体例・図・設問と新稿を照合。学校祭の会計という目的から必要な動作→仕様→二つの計算方法→アルゴリズム→プログラム。。再読時に図の実際の色、数値・記録の意味、初出リンク、問題の条件を点検。",
       "links": [
         "specification",
         "algorithm",
-        "program"
+        "program",
+        "programming"
       ],
       "figure_cases": [
         {
@@ -4139,19 +4166,20 @@
         "2.3.1"
       ],
       "review_round": "learner-reconstruction-v13.5",
-      "scope": "v13.10復元後の著者再読。横断監査・独立学習者・実機評価未実施。",
+      "scope": "v14 alpha.3 author rewrite; independent learner/device assessment pending; browser run pending",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/1.4.json": "c84e4bf5bc02d764b8eaf6b2488c060f0c86c183"
-      }
+        "src/lessons/1.4.json": "f3e2c84ba0ab96d5b8f12ddea765303d75701ab1"
+      },
+      "revision_kind": "full body replacement alpha.3"
     },
     "1.6": {
-      "comparison": "IDLE、ファイル、拡張子、スクリプト、ブラウザを保持。",
-      "prerequisites": "前から読むことを基本にし、各節で必要な概念を再導入。前節の具体例の記憶に依存させない。",
-      "changes": "対話モードの画面記録と実行用コードを分離し、通常スクリプトの式とprintを比較。",
-      "visual": "modesの2モード×3コードの表示を読解。",
-      "assessment": "既存問題と誤答理由を読み、理解確認1問を追加。本文コードをローカルCPython 3.13.5で実行し期待出力一致。ブラウザ検査はCIで行う。",
-      "sentences": "旧版・初稿・再読稿の比較。前提・指示語・出力・図の読み方を見直した。対話モードの画面記録と実行用コードを分離し、通常スクリプトの式とprintを比較。",
+      "comparison": "v13.23の旧説明とalpha.2を確認。IDLEの設置・操作は任意欄、拡張子と内容の違い、対話例と実行欄の違いを明示。",
+      "prerequisites": "チャットの文字だけでは動かない→処理系→実行→対話モード→保存とスクリプト→表示の違い。",
+      "changes": "IDLEの設置・操作は任意欄、拡張子と内容の違い、対話例と実行欄の違いを明示。 節固有の文脈カード10件。",
+      "visual": "対話の>>>と利用者のコード、結果、次の入力待ちを区別。2モード×3コードの表示状態を比較。",
+      "assessment": "本文のコードはCPython 3.13.5で計9件、対話例4件を実行し期待結果に一致。 393pxで第1章全75文脈カードの切替と89操作状態を検査するCIを追加したが、新コミットの実行結果は未確認。",
+      "sentences": "旧稿の定義・具体例・図・設問と新稿を照合。チャットの文字だけでは動かない→処理系→実行→対話モード→保存とスクリプト→表示の違い。。再読時に図の実際の色、数値・記録の意味、初出リンク、問題の条件を点検。",
       "links": [
         "source",
         "implementation",
@@ -4202,20 +4230,21 @@
         "2.3.1"
       ],
       "review_round": "learner-reconstruction-v13.5",
-      "scope": "v13.10復元後の著者再読。横断監査・独立学習者・実機評価未実施。",
+      "scope": "v14 alpha.3 author rewrite; independent learner/device assessment pending; browser run pending",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/1.6.json": "2154786fb0d3dc0954ad5eaf2f893bead7402ede",
+        "src/lessons/1.6.json": "c48e055112a1e1eb203ebb3769d4942297629f33",
         "src/examples/1.6.json": "c193c48e6fdf3a1a3657a9675981ae44794aa5b9"
-      }
+      },
+      "revision_kind": "full body replacement alpha.3"
     },
     "1.7": {
-      "comparison": "写真を開く・加工・保存のモデルを維持。",
-      "prerequisites": "前から読むことを基本にし、各節で必要な概念を再導入。前節の具体例の記憶に依存させない。",
-      "changes": "CPU、主記憶、ストレージ、状態を写真の加工と保存に結び付け、模型の範囲を明記。",
-      "visual": "photoの全4状態をコードで確認。",
-      "assessment": "既存問題と誤答理由を読み、理解確認1問を追加。実行可能な本文コードなし。ブラウザ検査はCIで行う。",
-      "sentences": "旧版・初稿・再読稿の比較。前提・指示語・出力・図の読み方を見直した。CPU、主記憶、ストレージ、状態を写真の加工と保存に結び付け、模型の範囲を明記。",
+      "comparison": "v13.23の旧説明とalpha.2を確認。簡略な0〜100の明るさの例、CPU以外の専用処理装置、RAMと揮発性の区別。",
+      "prerequisites": "自動保存なしの写真加工→物理部品→計算・作業中保持・保存→状態。",
+      "changes": "簡略な0〜100の明るさの例、CPU以外の専用処理装置、RAMと揮発性の区別。 節固有の文脈カード8件。",
+      "visual": "元画像と加工後画像の明暗、保存欄と作業欄、開く前から別名保存まで4状態。",
+      "assessment": "既存の主設問と追加問題・各誤答解説を新本文の根拠と照合。 393pxで第1章全75文脈カードの切替と89操作状態を検査するCIを追加したが、新コミットの実行結果は未確認。",
+      "sentences": "旧稿の定義・具体例・図・設問と新稿を照合。自動保存なしの写真加工→物理部品→計算・作業中保持・保存→状態。。再読時に図の実際の色、数値・記録の意味、初出リンク、問題の条件を点検。",
       "links": [
         "data",
         "hardware",
@@ -4254,19 +4283,20 @@
         "2.3.1"
       ],
       "review_round": "learner-reconstruction-v13.5",
-      "scope": "v13.10復元後の著者再読。横断監査・独立学習者・実機評価未実施。",
+      "scope": "v14 alpha.3 author rewrite; independent learner/device assessment pending; browser run pending",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/1.7.json": "e39798fc364d81a30df5dac89653a5a1a763ec56"
-      }
+        "src/lessons/1.7.json": "525b27c11de0a065dce37e4c0e188147d4b5f948"
+      },
+      "revision_kind": "full body replacement alpha.3"
     },
     "1.8": {
-      "comparison": "文章作成・音楽再生、静的図、分類表を保持。",
-      "prerequisites": "前から読むことを基本にし、各節で必要な概念を再導入。前節の具体例の記憶に依存させない。",
-      "changes": "OSがCPU・メモリ利用を管理する理由を説明。アプリの計算をOSが代行するわけではない。",
-      "visual": "線の意味を図と照合。",
-      "assessment": "既存問題と誤答理由を読み、理解確認1問を追加。実行可能な本文コードなし。ブラウザ検査はCIで行う。",
-      "sentences": "旧版・初稿・再読稿の比較。前提・指示語・出力・図の読み方を見直した。OSがCPU・メモリ利用を管理する理由を説明。アプリの計算をOSが代行するわけではない。",
+      "comparison": "v13.23の旧説明とalpha.2を確認。保存機能を依頼する例、OS自身の命令もCPUが実行することを明示。プロセスは詳細。",
+      "prerequisites": "二つのアプリを同じ装置で使う理由→物理部品とソフトウェア→共有資源管理→OS→Python処理系。",
+      "changes": "保存機能を依頼する例、OS自身の命令もCPUが実行することを明示。プロセスは詳細。 節固有の文脈カード9件。",
+      "visual": "上の薄灰色アプリ枠、水色OS枠、部品枠。青線は機能利用、灰線は管理。データ移動の図ではない。",
+      "assessment": "既存の主設問と追加問題・各誤答解説を新本文の根拠と照合。 393pxで第1章全75文脈カードの切替と89操作状態を検査するCIを追加したが、新コミットの実行結果は未確認。",
+      "sentences": "旧稿の定義・具体例・図・設問と新稿を照合。二つのアプリを同じ装置で使う理由→物理部品とソフトウェア→共有資源管理→OS→Python処理系。。再読時に図の実際の色、数値・記録の意味、初出リンク、問題の条件を点検。",
       "links": [
         "hardware",
         "software",
@@ -4295,19 +4325,20 @@
         "2.3.1"
       ],
       "review_round": "learner-reconstruction-v13.5",
-      "scope": "v13.10復元後の著者再読。横断監査・独立学習者・実機評価未実施。",
+      "scope": "v14 alpha.3 author rewrite; independent learner/device assessment pending; browser run pending",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/1.8.json": "29fe2f33742d0f06882c384fb3b7c2ef269376df"
-      }
+        "src/lessons/1.8.json": "e6b6db62945443ef93caa14992c30c746af6db51"
+      },
+      "revision_kind": "full body replacement alpha.3"
     },
     "1.9": {
-      "comparison": "足し算失敗、固定3個、試作と完成版、操作図を保持。",
-      "prerequisites": "前から読むことを基本にし、各節で必要な概念を再導入。前節の具体例の記憶に依存させない。",
-      "changes": "期待結果、誤った固定値、複数ケース、AIへの修正指示を実コードで接続。",
-      "visual": "test実装の3方式と左期待・右実際の表示を照合。",
-      "assessment": "既存問題と誤答理由を読み、理解確認1問を追加。本文コードをローカルCPython 3.13.5で実行し期待出力一致。ブラウザ検査はCIで行う。",
-      "sentences": "旧版・初稿・再読稿の比較。前提・指示語・出力・図の読み方を見直した。期待結果、誤った固定値、複数ケース、AIへの修正指示を実コードで接続。",
+      "comparison": "v13.23の旧説明とalpha.2を確認。誤ったコードが個数を使わない理由の専用図、修正版で元ケースと別価格も確認。",
+      "prerequisites": "会計道具の仕様と期待結果→足し算のバグ→名前と=の最小説明→固定3個の誤り→複数テスト→再検証。",
+      "changes": "誤ったコードが個数を使わない理由の専用図、修正版で元ケースと別価格も確認。 節固有の文脈カード8件。",
+      "visual": "名前priceと固定値3から360が表示され、quantity=4は計算に使われない図。3価格×5個数×3方法の模型を照合。",
+      "assessment": "本文のコードはCPython 3.13.5で計9件、対話例4件を実行し期待結果に一致。 393pxで第1章全75文脈カードの切替と89操作状態を検査するCIを追加したが、新コミットの実行結果は未確認。",
+      "sentences": "旧稿の定義・具体例・図・設問と新稿を照合。会計道具の仕様と期待結果→足し算のバグ→名前と=の最小説明→固定3個の誤り→複数テスト→再検証。。再読時に図の実際の色、数値・記録の意味、初出リンク、問題の条件を点検。",
       "links": [
         "ai",
         "specification",
@@ -4343,6 +4374,11 @@
           "case": "テストケース表",
           "reading": "各行の条件と期待・実際を比較。",
           "conclusion": "一例の成功は一般の正しさを保証しない。"
+        },
+        {
+          "case": "固定3個のコード",
+          "reading": "priceの120と直接書いた3を掛け、quantityの4は使われていない。",
+          "conclusion": "個数の設定を変更しても計算が360のまま。"
         }
       ],
       "references": [
@@ -4351,12 +4387,13 @@
         "2.3.1"
       ],
       "review_round": "learner-reconstruction-v13.5",
-      "scope": "v13.10復元後の著者再読。横断監査・独立学習者・実機評価未実施。",
+      "scope": "v14 alpha.3 author rewrite; independent learner/device assessment pending; browser run pending",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/1.9.json": "f7f29acd3ef7194be42e594de2a79939081e2b17",
+        "src/lessons/1.9.json": "2d6ce6bc1324d336eda9d29d03a5b42ba4293746",
         "src/examples/1.9.json": "a486540d6072f0eec48e494f2f0ce97c1d4bd8b5"
-      }
+      },
+      "revision_kind": "full body replacement alpha.3"
     },
     "2.1.1": {
       "comparison": "元の3*4と自然言語の依頼、文法の比較表・形式言語の補足を維持。重複を整理。",
