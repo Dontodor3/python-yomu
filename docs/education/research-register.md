@@ -92,3 +92,11 @@
 
 ## v13.10 仕様照合
 2026-12-13: Python 3.12公式リファレンスの複合文（https://docs.python.org/3.12/reference/compound_stmts.html）、組み込み型（https://docs.python.org/3.12/library/stdtypes.html）、用語集（https://docs.python.org/3.12/glossary.html）を参照。条件付き実行、真偽判定、シーケンス、辞書、集合、ハッシュ可能性の区別を本文に反映。実装を説明する簡略モデルと実装仕様を混同しない。
+
+## v13.10復元後の調査・適用（2026-12-13）
+- Harvard CS50P Lecture 0 https://cs50.harvard.edu/python/notes/0/ ：短い動作するコードから関数・変数・文字列・引数へ段階的に発展させる構成を参照。教材ではコードを読んで結果を予測し、観察した結果から定義へ進む。
+- 東京大学「Pythonプログラミング入門」1-1 https://utokyo-ipp.github.io/1/1-1.html ：数値演算、記号の変更、結果、型の違いを実行可能な例で提示。ノートブックの暗黙の表示と本サイトの通常ファイルのprintによる表示は区別する。
+- Allen Downey, Think Python 3e 第1章 https://allendowney.github.io/ThinkPython/chap01.html ：実例、演算、型、語彙、練習の関係を参考にする。単語の定義の暗記を目的としない。
+- Raspberry Pi Foundation https://www.raspberrypi.org/teach/pedagogy および https://computingeducationresearch.org/projects/primm/ ：PRIMM（予測、実行、調査、変更、制作）のうち予測、実行、調査を本教材の読解・検証中心の目的へ適用。サイトの教育指針の参照であり、独立学習者評価の実施ではない。
+- Python 3.12字句解析 https://docs.python.org/3.12/reference/lexical_analysis.html ：文字、トークン、キーワード、演算子、区切り記号の分類と改行・字下げを確認。標準ライブラリのトークン分類と混同しない。
+- Stanford Encyclopedia of Philosophy, Peirce’s Theory of Signs https://plato.stanford.edu/entries/peirce-semiotics/ ：記号・対象・解釈の関係を参考にする。記号論の詳細や形式言語の数学的定義は本編の必要な導入と分ける。
