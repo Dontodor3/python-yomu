@@ -49,7 +49,17 @@ try:
         lessons, terms, examples = ds['lessons'], ds['terms'], ds['examples']
         catalog = json.loads((ROOT/'src/catalog.json').read_text(encoding='utf-8'))
         assert [l['id'] for l in lessons] == catalog['lessons']
-        assert [l['id'] for l in lessons if l['id'] in baseline['lesson_ids']] == baseline['lesson_ids']
+        # Preserve every historical ID and the order outside chapter 2.
+        assert set(baseline['lesson_ids']) <= {l['id'] for l in lessons}
+        assert [l['id'] for l in lessons if l['id'] in baseline['lesson_ids'] and not l['id'].startswith('2.')] == [i for i in baseline['lesson_ids'] if not i.startswith('2.')]
+        expected_ch2 = ["2.3.1","2.3.2","2.4.2","2.2.3","2.3.3","2.3.4","2.4.1","2.4.3","2.4.4","2.5.2","2.6.2","2.6.3","2.2.2","2.1.1","2.1.2","2.6.1","2.2.1","2.3.5","2.5.1","2.7"]
+        assert [l['id'] for l in lessons if l['id'].startswith('2.')] == expected_ch2
+        page.evaluate("() => go(lessons.findIndex(l => l.id === '2.3.1'))")
+        expect(page.locator('#lesson .eyebrow')).to_contain_text('2章 01／20')
+        page.locator('#lesson footer button').last.click()
+        expect(page.locator('#lesson .eyebrow')).to_contain_text('2章 02／20')
+        assert '数・文字列・名前・比較' in page.locator('#lesson h1').inner_text()
+        page.evaluate("() => go(lessons.findIndex(l => l.id === '1.1'))")
         assert len([l for l in lessons if l['id'].startswith('4.')])==10
         assert len(lessons) == 113 and sum(l['track']=='python' for l in lessons)==96
         assert len([l for l in lessons if l['id'].startswith('8.')])==12

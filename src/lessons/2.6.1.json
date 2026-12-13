@@ -2,7 +2,7 @@
   "id": "2.6.1",
   "title": "= は演算子なのか",
   "goal": "=、==、:= の構文上の役割を区別し、代入演算子という呼称の範囲を理解する。",
-  "body": "<p>商品が5個あるかを確かめることと、在庫数を5個に更新することは異なる作業です。Pythonではこの違いを <code>==</code> と <code>=</code> で書き分けます。この節では、似た記号を見たときにコード全体の役割を判断する方法を学びます。</p><h3>値を更新する記述と、等しいかを調べる記述</h3><section class=\"standalone-example\" data-example-id=\"2.6.1-compare\"><p>在庫が2個ある商品について、在庫が5個かを確認してから、入荷後の在庫数を5個に更新します。</p><pre><code>stock = 2\nprint(stock == 5)\nprint(stock)\nstock = 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n2\n5</pre></div><p>1行目で名前stockを整数2に結び付けます。2行目では左右の整数が等しいかを調べます。このような判定を<span data-reviewed-term=\"comparison\">比較</span>（comparison）と呼びます。2と5は等しくないのでFalseが表示され、3行目は変更されていない2を表示します。4行目は名前stockと整数5との対応を設定する<span data-reviewed-term=\"assignment\">代入文</span>です。5行目では変更後の5が表示されます。</p><p><code>==</code> は二つの値を比較する<span data-reviewed-term=\"operator\">演算子</span>（operator）です。<code>stock == 5</code> 全体は比較結果を得る式ですが、<code>stock = 5</code> 全体は通常の代入文であり、式ではありません。</p></section><h3>= を代入演算子と呼ぶ資料について</h3><p>Pythonの教材でも <code>=</code> を代入演算子と呼ぶことがあります。Python 3.14公式リファレンスの字句文法では通常の <code>=</code> は<span data-reviewed-term=\"delimiter\">区切り記号</span>（delimiter）のグループに分類されます。演算子と区切り記号の境界は、すべての記号について厳密に分けられるわけではありません。C言語では通常の代入自体が式として扱われる一方、Pythonの通常の代入文は式として他の式の中に置けません。呼称だけでなくコード全体の文法上の役割を確認することが重要です。</p><h3>関数呼び出しの中にある =</h3><p>例えば数字5の後に改行ではなく感嘆符を表示したい場合、<code>print(5, end=\"!\")</code> と書けます。printは通常、表示するデータの後に改行を付けますが、endで末尾の文字を指定できます。このように関数に渡すデータを名前で指定する記法を<span data-reviewed-term=\"keyword_argument\">キーワード引数</span>（keyword argument）と呼びます。出力は5!で、その後に改行はありません。この = は新しい変数endへの代入を行うものではありません。</p><h3>操作図で四つの記述を比較する</h3><p>操作図の各例は独立し、stockが整数2を指す状態を前提としています。表の「構文上の分類」は記述の種類、「式の評価結果」は値として得られるもの、「stockの参照先」は処理後の名前と値の関係、「画面出力」は実際の表示です。通常の代入文と比較式では、どの欄が変わるかに注目します。<code>print(5, end=\"!\")</code> の例は表示のみでstockは2のままです。<code>(stock := 5)</code> は発展で扱う代入式です。</p><details class=\"chapter3-layer\"><summary>発展 ― 代入を式の中で行う記法</summary><p><code>(stock := 5)</code> は<span data-reviewed-term=\"assignment_expression\">代入式</span>（assignment expression）です。名前stockを5に結び付け、その式の値としても5を得ます。例えば <code>print((stock := 5))</code> と書くと、stockを5に関連付けながら5を表示します。通常の代入と区別するための例で、今は記法を覚える必要はありません。</p></details>",
+  "body": "<p>商品が5個あるかを確かめることと、在庫数を5個に更新することは異なる作業です。Pythonではこの違いを <code>==</code> と <code>=</code> で書き分けます。この節では、似た記号を見たときにコード全体の役割を判断する方法を学びます。</p><h3>値を更新する記述と、等しいかを調べる記述</h3><section class=\"standalone-example\" data-example-id=\"2.6.1-compare\"><p>在庫が2個ある商品について、在庫が5個かを確認してから、入荷後の在庫数を5個に更新します。</p><pre><code>stock = 2\nprint(stock == 5)\nprint(stock)\nstock = 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n2\n5</pre></div><p>1行目で名前stockを整数2に結び付けます。2行目では左右の整数が等しいかを調べます。このような判定を<span data-reviewed-term=\"comparison\">比較</span>（comparison）と呼びます。2と5は等しくないのでFalseが表示され、3行目は変更されていない2を表示します。4行目は名前stockと整数5との対応を設定する<span data-reviewed-term=\"assignment\">代入文</span>です。5行目では変更後の5が表示されます。</p><p><code>==</code> は二つの値を比較する<span data-reviewed-term=\"operator\">演算子</span>（operator）です。<code>stock == 5</code> 全体は比較結果を得る式ですが、<code>stock = 5</code> 全体は通常の代入文であり、式ではありません。</p></section><h3>= を代入演算子と呼ぶ資料について</h3><p>「演算子」という言葉を、データに行う操作を指定する印という広い意味で使う資料では、<code>=</code>を代入演算子と呼ぶことがあります。例えばx = 5の=は、右側の値5を左側の名前xに結び付ける指示の一部です。Python 3.14公式リファレンスの字句文法では通常の <code>=</code> は<span data-reviewed-term=\"delimiter\">区切り記号</span>（delimiter）のグループに分類されます。ここでの区切り記号は、Pythonの公式資料がコードを構成する印を分類するときの用語です。3.14の公式資料では、通常の=と、+=や:=などの代入演算子は別の項目にあります。ただし演算子と区切り記号の境界はすべての記号について厳密に分けられるわけではありません。C言語では通常の代入自体が式として扱われる一方、Pythonの通常の代入文は式として他の式の中に置けません。呼称だけでなくコード全体の文法上の役割を確認することが重要です。</p><h3>関数呼び出しの中にある =</h3><p>例えば数字5の後に改行ではなく感嘆符を表示したい場合、<code>print(5, end=\"!\")</code> と書けます。printは通常、表示するデータの後に改行を付けますが、endで末尾の文字を指定できます。このように関数に渡すデータを名前で指定する記法を<span data-reviewed-term=\"keyword_argument\">キーワード引数</span>（keyword argument）と呼びます。出力は5!で、その後に改行はありません。この = は新しい変数endへの代入を行うものではありません。</p><h3>操作図で四つの記述を比較する</h3><p>操作図の各例は独立し、stockが整数2を指す状態を前提としています。表の「構文上の分類」は記述の種類、「式の評価結果」は値として得られるもの、「stockの参照先」は処理後の名前と値の関係、「画面出力」は実際の表示です。通常の代入文と比較式では、どの欄が変わるかに注目します。<code>print(5, end=\"!\")</code> の例は表示のみでstockは2のままです。<code>(stock := 5)</code> は発展で扱う代入式です。</p><details class=\"chapter3-layer\"><summary>発展 ― 代入を式の中で行う記法</summary><p><code>(stock := 5)</code> は<span data-reviewed-term=\"assignment_expression\">代入式</span>（assignment expression）です。名前stockを5に結び付け、その式の値としても5を得ます。例えば <code>print((stock := 5))</code> と書くと、stockを5に関連付けながら5を表示します。通常の代入と区別するための例で、今は記法を覚える必要はありません。</p></details>",
   "example": "=の一般的な呼称と公式分類を区別する。代入文・比較式・代入式・キーワード引数は別の構造。",
   "demo": "c2equals",
   "detail": "<p>関数を定義するときの <code>def f(x=1):</code> では、引数が省略された場合の既定値を設定する記法として <code>=</code> が使われます。<code>+=</code> は累算代入文で使われる記号です。Pythonの字句仕様は演算子と区切り記号の厳密な形式的境界がないことを説明しています。細かな分類名を暗記するより、記号が現れる文脈と構文上の役割を確認することを優先します。</p>",
@@ -41,5 +41,37 @@
         "引数を名前で指定します。"
       ]
     }
-  ]
+  ],
+  "term_context": {
+    "comparison": {
+      "definition": "二つの値の関係を調べる操作。",
+      "explanation": "stock == 5は現在の在庫が5かを調べ、TrueかFalseを得ます。stockの値は変わりません。",
+      "example": "stock == 5"
+    },
+    "assignment": {
+      "definition": "この例では名前と値の対応を設定する操作。",
+      "explanation": "stock = 5を実行するとstockから5を得られるようになります。通常の代入文は値を返す式ではありません。",
+      "example": "stock = 5"
+    },
+    "operator": {
+      "definition": "操作を指定する記号または語。",
+      "explanation": "==は比較を指定する演算子です。=を代入演算子と呼ぶ資料もありますが、Python 3.14公式の字句分類では区切り記号です。",
+      "example": "=="
+    },
+    "delimiter": {
+      "definition": "Pythonのコードを構成する印の分類の一つ。",
+      "explanation": "通常の=はPython 3.14ではother_delimiterの項目にあります。構文上の役割と字句分類を区別します。",
+      "example": "="
+    },
+    "keyword_argument": {
+      "definition": "関数に渡す値を引数名で指定する記法。",
+      "explanation": "print(5, end=\"!\")のend=\"!\"は表示の末尾の指定です。変数endへの代入ではありません。",
+      "example": "end=\"!\""
+    },
+    "assignment_expression": {
+      "definition": "名前と値を結び付け、その値を式の結果にもする記述。",
+      "explanation": "(stock := 5)は名前stockに5を結び付けて値5も得ます。通常のstock = 5とは別の構文です。",
+      "example": "(stock := 5)"
+    }
+  }
 }

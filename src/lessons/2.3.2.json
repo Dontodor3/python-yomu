@@ -1,21 +1,21 @@
 {
   "id": "2.3.2",
-  "title": "演算記号がなくても式になる",
-  "goal": "名前、リテラル、比較など、演算記号のないものも含めて式を識別する。",
-  "body": "<p>Pythonでは、足し算や掛け算のような計算だけでなく、数を直接指定する記述も<span data-reviewed-term=\"expression\">式</span>と呼びます。式とは、Pythonが<span data-reviewed-term=\"value\">値</span>（プログラムが扱う数や文字の並びなど）を得るために利用する文法上の記述です。この節では、計算以外の方法で値を得る記述をいくつか比較します。</p><h3>数や文字の並びを直接指定する</h3><section class=\"standalone-example\" data-example-id=\"2.3.2-literals\"><p>例えば商品の価格120円と商品名「りんご」を画面に表示します。</p><pre><code>print(120)\nprint(\"りんご\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>120\nりんご</pre></div><p>1行目の括弧内の120は整数120を直接指定する式です。2行目の引用符で囲んだ\"りんご\"は、り・ん・ごの三文字からなる<span data-reviewed-term=\"string\">文字列</span>を直接指定する式です。引用符は文字列の範囲を示すためにあり、表示する文字には含まれません。</p><p>このように、数や文字列をコード中で直接指定する記法を<span data-reviewed-term=\"literal\">リテラル</span>（literal）と呼びます。120は整数リテラル、\"りんご\"は文字列リテラルです。式の意味に従って値を得る処理を<span data-reviewed-term=\"evaluation\">評価</span>と呼びます。二つのリテラルはどちらも評価すると指定された値が得られるので、式として利用できます。足し算などの計算を含む必要はありません。</p></section><h3>名前から値を得る</h3><section class=\"standalone-example\" data-example-id=\"2.3.2-name\"><p>例えば商品の価格を複数の計算で利用するため、priceという<span data-reviewed-term=\"name\">名前</span>で整数120を扱います。=の左に名前、右にその名前で利用したい値を指定する式を書きます。このように名前を値に関連付ける操作を<span data-reviewed-term=\"assignment\">代入</span>と呼びます。</p><pre><code>price = 120\nprint(price)\nprint(\"price\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>120\nprice</pre></div><p>1行目を実行すると、priceという名前（name）で整数120を利用できるようになります。2行目の括弧内のpriceは名前を使う式です。Pythonは1行目で設定した対応を調べ、120を得てprintに渡します。3行目では引用符に囲まれているので名前を調べず、p・r・i・c・eの五文字を含む文字列をprintへ渡します。</p><p>コードで名前を書く際に使うpriceのような文字の並びを<span data-reviewed-term=\"identifier\">識別子</span>（identifier）と呼びます。名前を式として使った場合はその名前で利用できる値を得ますが、1行目の=の左側のpriceは、値を調べるためではなく、どの名前を設定するかを指定する記述です。コード内の同じ文字の並びでも、書かれた場所によって役割が異なります。</p></section><h3>二つの値が等しいかを調べる</h3><section class=\"standalone-example\" data-example-id=\"2.3.2-boolean\"><p>次に、金額そのものを得るのではなく、価格についての問いに答える値を求める場合を考えます。例えば商品の登録価格が120円かどうかを確認するプログラムです。実際の価格が120円なら「はい」、100円なら「いいえ」が必要です。この問いの答えは価格そのものではありません。二つの数が等しいかどうかという判断の結果です。</p><p>Pythonで二つの値が等しいかを<span data-reviewed-term=\"comparison\">比較</span>（comparison）するには、二つの式の間に==（等号二個）を書きます。=は名前に値を設定するための記号で、==は比較するための別の記号です。</p><pre><code>price = 120\nprint(price == 120)\nprint(price == 100)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div><p>2行目のprintの括弧内にはprice == 120と書いてあります。Pythonはpriceから整数120を得て、右側の整数120と比べます。等しいので「はい」に当たるTrueという値を得ます。printがその値を受け取り、画面にTrueと表示します。3行目では120と100を比べます。等しくないので「いいえ」に当たるFalseを得ます。</p><p>このように、ある条件が成立するかどうかという二通りの答えを表す値を<span data-reviewed-term=\"boolean\">真偽値</span>（Boolean value）と呼びます。「真」は条件が成立すること、「偽」は成立しないことです。Pythonでは真をTrue、偽をFalseという値で表します。ここではTrueもFalseも正常に比較した結果です。Trueがいつも処理の成功を、Falseがいつもプログラムの故障を表すわけではありません。何について調べたかによって、それぞれの答えの意味が決まります。</p><p>真偽値も数や文字列と同じように、後の処理で利用できるデータです。次のコードでは、比較の結果を名前matchesで利用できるようにします。</p><pre><code>price = 120\nmatches = price == 120\nprint(matches)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True</pre></div><p>2行目の=の右側はprice == 120という比較の式です。比較の結果Trueが得られてから、左側の名前matchesがその値を利用できるようになります。3行目で表示されるのは整数120ではなく、判定の結果Trueです。このように式を評価した結果は数に限られません。後の章では判定結果に応じて別の処理を行う方法を学びます。</p></section><h3>操作欄で記述の役割を比べる</h3><p>下の操作欄ではprice = 120をすでに実行した状態を仮定します。選んだ式を評価する方法と、そこから得られる値を順に確認できます。120を選ぶと整数を直接指定した結果が得られます。priceと\"price\"を選ぶと名前と文字列の違いを、price == 120とprice == 80を選ぶと比較の答えの違いを確認できます。教材が結果を説明用に表示しているので、式だけで画面に出力するという意味ではありません。</p><div id=\"demo\" class=\"demo\"></div>",
-  "example": "式には計算だけでなく、数や文字列を直接指定する記述、名前から値を得る記述なども含まれる。",
+  "title": "数・文字列・名前・比較から得られる値",
+  "goal": "数と文字の違い、名前から値を得る仕組み、比較の答えを、画面表示と実際の操作で区別する。",
+  "body": "<p>商品を管理するプログラムでは、商品の価格を合計することも、商品番号を表示することもあります。価格120円と商品番号120は、どちらも数字の1、2、0で書けます。しかし価格は計算するための数、商品番号は商品を見分けるための文字の並びとして扱いたい場合があります。Pythonでは何を扱うのかをコードの書き方で指定できます。</p>\n<h3>数と文字の並びを区別する</h3>\n<p>printは括弧の中に指定したデータを画面に表示する機能です。数120を指定するには120と書きます。数字の1、2、0を文字として順に扱いたい場合は、<code>\"120\"</code>のように二つの引用符で囲みます。このように文字を並べたデータを<span data-reviewed-term=\"string\">文字列</span>（string）と呼びます。引用符は文字列の範囲を指定するための印であり、この例の文字列そのものには含まれません。</p>\n<pre><code>print(120)\nprint(\"りんご\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>120\nりんご</pre></div>\n<p>1行目では整数120を、2行目では「り」「ん」「ご」の3文字を画面に表示します。数や文字列など、プログラムが扱うデータの内容を<span data-reviewed-term=\"value\">値</span>（value）と呼びます。ここで整数120と文字列「りんご」は別の値です。次の二つの行は、見た目だけでは区別できない値を表示しています。</p>\n<pre><code>print(120)\nprint(\"120\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>120\n120</pre></div>\n<p>どちらの行も画面には120と表示されます。1行目は整数120、2行目は1・2・0の3文字を表示しているためです。画面の文字が同じでも、printへ渡された元のデータは異なります。この違いは、値を使って操作を行うと現れます。次は+というプラスの印を使った二つの例です。</p>\n<pre><code>print(120 + 3)\nprint(\"120\" + \"3\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123\n1203</pre></div>\n<p>整数120と整数3を+で組み合わせると、数を足して123を得ます。文字列\"120\"と文字列\"3\"を+で組み合わせると、左の3文字の後ろに右の1文字を付け、1203という4文字を得ます。整数や文字列など、値の種類と利用できる操作を定める仕組みを<span data-reviewed-term=\"type\">型</span>（type）と呼びます。画面の見た目ではなく、値をどのように使いたいかで型を選ぶことが重要です。</p>\n<p>下の図は同じ画面表示に至る二つの経路を比較しています。上段の枠は数120を一つの値として扱う場合、下段の3つの小枠は1・2・0の文字を順に並べた値を表します。右端の黒い枠は画面に表示される文字です。矢印はprintによって表示する処理を示します。右端が同じでも左端のデータは違うことを確認してください。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 320 150\" width=\"320\" height=\"150\" role=\"img\" aria-label=\"整数120と文字列120が同じ画面表示120になる\"><text x=\"12\" y=\"17\" font-size=\"13\">整数</text><rect class=\"edu-box\" x=\"12\" y=\"24\" width=\"120\" height=\"36\" rx=\"4\"/><text x=\"72\" y=\"47\" font-size=\"19\" class=\"edu-mono\" text-anchor=\"middle\">120</text><text x=\"176\" y=\"35\" font-size=\"12\" text-anchor=\"middle\">print</text><path d=\"M138 44 H216 M208 38 L216 44 L208 50\" fill=\"none\" stroke=\"currentColor\"/><rect class=\"edu-screen\" x=\"222\" y=\"24\" width=\"86\" height=\"36\" rx=\"4\"/><text x=\"265\" y=\"47\" font-size=\"19\" text-anchor=\"middle\" class=\"edu-screen-text edu-mono\">120</text><text x=\"12\" y=\"87\" font-size=\"13\">文字列</text><rect class=\"edu-box\" x=\"12\" y=\"94\" width=\"40\" height=\"36\"/><text x=\"32\" y=\"117\" font-size=\"19\" text-anchor=\"middle\" class=\"edu-mono\">1</text><rect class=\"edu-box\" x=\"52\" y=\"94\" width=\"40\" height=\"36\"/><text x=\"72\" y=\"117\" font-size=\"19\" text-anchor=\"middle\" class=\"edu-mono\">2</text><rect class=\"edu-box\" x=\"92\" y=\"94\" width=\"40\" height=\"36\"/><text x=\"112\" y=\"117\" font-size=\"19\" text-anchor=\"middle\" class=\"edu-mono\">0</text><text x=\"176\" y=\"105\" font-size=\"12\" text-anchor=\"middle\">print</text><path d=\"M138 114 H216 M208 108 L216 114 L208 120\" fill=\"none\" stroke=\"currentColor\"/><rect class=\"edu-screen\" x=\"222\" y=\"94\" width=\"86\" height=\"36\" rx=\"4\"/><text x=\"265\" y=\"117\" font-size=\"19\" text-anchor=\"middle\" class=\"edu-screen-text edu-mono\">120</text></svg></div><figcaption>表示が同じでも、数と文字列は別の型。</figcaption></figure>\n<h3>値を直接指定する方法と名前を使う方法</h3>\n<p>価格120を複数の場所で使いたいとき、毎回120と書く代わりにpriceという<span data-reviewed-term=\"name\">名前</span>を使うことができます。次のコードの1行目は、左にある名前priceを右にある整数120と結び付ける指示です。名前に値を結び付ける操作を<span data-reviewed-term=\"assignment\">代入</span>（assignment）と呼びます。</p>\n<pre><code>price = 120\nprint(price)\nprint(\"price\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>120\nprice</pre></div>\n<p>2行目のpriceには引用符がないので、Pythonは1行目で設定した名前の対応を調べ、整数120を得ます。3行目の\"price\"には引用符があるため、名前の対応を調べずに5文字の文字列を得ます。120や\"price\"のように値を直接書き表す記述を<span data-reviewed-term=\"literal\">リテラル</span>と呼びます。priceのように名前から値を得る記述はリテラルではありません。名前の書き方の規則は後の「識別子・キーワード・リテラル」で学びます。</p>\n<p>数を直接書く120、名前から数を得るprice、文字列を指定する\"price\"は、いずれも値を得るための<span data-reviewed-term=\"expression\">式</span>です。式の意味に従って値を得る処理を<span data-reviewed-term=\"evaluation\">評価</span>と呼びます。値を直接書いている場合も名前を調べる場合も評価です。計算が含まれることは式の必須条件ではありません。</p>\n<h3>数そのものではなく、問いへの答えを得る</h3>\n<p>商品の登録価格が120円かどうかを調べたい場合は、価格を画面に表示するだけではなく、価格が120円に等しいかという問いに答える処理が必要です。二つの値が等しいかを調べる<span data-reviewed-term=\"comparison\">比較</span>には、Pythonでは等号を二つ並べた==を使います。=は名前に値を結び付ける記号で、==は等しいかを調べる記号です。</p>\n<pre><code>price = 120\nprint(price == 120)\nprint(price == 100)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div>\n<p>2行目では、名前priceから整数120を得て、右側の整数120と比較します。二つの数は等しいので、問いへの答えとしてTrue（真）という値が得られ、printがTrueを表示します。3行目では整数120と100を比べます。等しくないのでFalse（偽）という値を得ます。真か偽かの二通りを表す値を<span data-reviewed-term=\"boolean\">真偽値</span>（Boolean value）と呼びます。この例のFalseは、プログラムが故障したという意味ではなく、価格が100円ではないという正しい答えです。</p>\n<p>比較で得た真偽値も、整数と同じように名前で利用できます。</p>\n<pre><code>price = 120\nmatches = price == 120\nprint(matches)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True</pre></div>\n<p>2行目では、まず=の右側に書いたprice == 120を評価してTrueを得ます。その後、左側の名前matchesにTrueを結び付けます。3行目で表示されるのは価格120ではなく、比較の答えTrueです。式から得られる値は数や文字列だけとは限りません。</p>\n<h3>操作欄で値を得る方法を比較する</h3>\n<p>下の操作欄はprice = 120を実行済みの状態をモデルにしています。選んだ式の記述、評価で行う処理、得られる値が順に表示されます。120は数の直接指定、priceは名前の調査、\"price\"は文字列の直接指定、price == 120とprice == 80は数を比較する記述です。ここに表示される評価結果は教材が説明用に表示したもので、式そのものが画面表示を行っているという意味ではありません。</p>\n<div id=\"demo\" class=\"demo\"></div>",
+  "example": "整数120と文字列\"120\"は表示が同じでも、+で処理した結果は異なる。名前priceと比較price == 120も、値を得る式として利用できる。",
   "demo": "c2atoms",
-  "detail": "<p>負の数-3の記述は厳密には、整数3を直接指定する記法に、負の数を作る演算子-を付けた式です。TrueとFalseは数や文字列とは異なる値を直接表す記述です。細かな文法上の分類は後の章で必要になったときに確認します。</p>",
+  "detail": "<p>リテラルは式のうち値を直接指定する記法です。負の数-3は厳密には整数リテラル3と単項マイナスを組み合わせた式です。予約語や識別子の細かい分類は後で学びます。</p>",
   "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
   "terms": [
-    "expression",
-    "value",
     "string",
-    "literal",
-    "evaluation",
+    "value",
+    "type",
     "name",
     "assignment",
-    "identifier",
+    "literal",
+    "expression",
+    "evaluation",
     "comparison",
     "boolean"
   ],
@@ -61,5 +61,57 @@
         "等しくないという答えも、比較が正常に行われた結果です。"
       ]
     }
-  ]
+  ],
+  "term_context": {
+    "string": {
+      "definition": "文字を順番に並べたデータ。",
+      "explanation": "\"120\"の内容は1、2、0の3文字です。",
+      "example": "\"120\""
+    },
+    "value": {
+      "definition": "プログラムが扱うデータの内容。",
+      "explanation": "整数120、文字列「りんご」、比較結果Trueはいずれも値です。",
+      "example": "120"
+    },
+    "type": {
+      "definition": "値の種類と利用できる操作を定める仕組み。",
+      "explanation": "整数同士の+は加算、文字列同士の+は連結です。",
+      "example": "整数・文字列"
+    },
+    "name": {
+      "definition": "値を後から利用するための名前。",
+      "explanation": "price = 120の後にpriceから整数120が得られます。",
+      "example": "price"
+    },
+    "assignment": {
+      "definition": "名前に値を結び付ける操作。",
+      "explanation": "price = 120はpriceを整数120に対応させます。",
+      "example": "price = 120"
+    },
+    "literal": {
+      "definition": "値をコードに直接書き表す記法。",
+      "explanation": "120は整数の表記、\"price\"は文字列の表記です。",
+      "example": "120"
+    },
+    "expression": {
+      "definition": "正常に評価すると値が得られる記述。",
+      "explanation": "120、price、price == 120は異なる方法で値を得る式です。",
+      "example": "price == 120"
+    },
+    "evaluation": {
+      "definition": "式の意味に従って値を得る処理。",
+      "explanation": "priceを評価すると名前に対応する値を得ます。",
+      "example": "price → 120"
+    },
+    "comparison": {
+      "definition": "値同士の関係を調べる操作。",
+      "explanation": "==は二つの値が等しいかを調べます。",
+      "example": "price == 120"
+    },
+    "boolean": {
+      "definition": "真か偽かを表す値。",
+      "explanation": "price == 120が成立すればTrue、成立しなければFalseを得ます。",
+      "example": "True、False"
+    }
+  }
 }
