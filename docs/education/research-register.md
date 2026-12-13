@@ -103,3 +103,15 @@
 
 ## v13.17 第1章の調査（2026-12-13）
 CS50P Lecture 0 https://cs50.harvard.edu/python/notes/0/ と東京大学Pythonプログラミング入門1-1 https://utokyo-ipp.github.io/1/1-1.html を参照し、実行結果の観察、ノートブックの暗黙表示と通常スクリプトの出力の違いに着目。Python 3.12公式チュートリアル https://docs.python.org/3.12/tutorial/interpreter.html で対話モードとファイル実行の区別を確認。Raspberry Pi Foundation https://www.raspberrypi.org/teach/pedagogy の学習の支援、誤解を検出する形成的評価の原則を用い、既存問題を保ちつつ誤解の識別問題を追加。CS50x Week 0 https://cs50.harvard.edu/x/weeks/0/ のカリキュラムの概要も参照。教材の全文や教育実証を代用するものではない。
+
+## v13.18 第2章：読解・誤概念・実行モデルの調査（2026-12-13）
+- Sorva (2013), Notional Machines and Introductory Programming Education, https://eric.ed.gov/?id=EJ1042409 （抄録確認）。実行時の概念モデルを明示し、構文木の枝は評価時系列やデータ移動ではないこと、lenの戻り値と画面出力は異なることを区別する。実装詳細を初学者向け概念モデルと混同しない。
+- Lister et al. (2004), A Multi-National Study of Reading and Tracing Skills in Novice Programmers, https://cseweb.ucsd.edu/~bsimon/pubs/abstracts/iticse2004wg.html （抄録確認）。読解とトレースを重視する根拠。2.1.2の二行ファイルの先頭出力の有無、2.3.3の構文木の読み取りを確認問題にした。原研究は本サイトの有効性の直接検証ではない。
+- Sentance, Waite, Kallia (2019), PRIMM研究 https://eric.ed.gov/?id=EJ1217966 および研究プロジェクト概要 https://computingeducationresearch.org/projects/primm/ 。予測→実行→調査の段階を活用し、正常なコードと近接する誤例を比較する。全節に一律のテンプレートは強制しない。
+- Raspberry Pi Foundation https://www.raspberrypi.org/teach/pedagogy および https://www.raspberrypi.org/teach/pedagogy/quick-reads ：誤概念、worked examples、code tracing、学習グラフの考え方を参照。説明を短くするのではなく、同時に扱う未習概念を絞り、必要な前提をその場で提示する。
+- University of Helsinki Python Programming MOOC 2026, https://programming-26.mooc.fi/part-1/4-arithmetic-operations/ ：括弧付き・なしの計算比較、演算子と数の型の関係を参照。2.3.3の構造の比較、2.3.5の整数/整数の正常時の結果型の説明へ適用。細部の正確性は公式仕様を優先する。
+- Aalto OpenCS Introduction to Programming https://opencs.aalto.fi/en/courses/introduction-to-programming （概要・検索結果確認。詳細ページ取得は不可）：コード読解、実行、AI活用、値・型・状態の学習順序を参照。第3〜4章への接続を今後検討する。
+- UC Berkeley CS61A Composition https://cs61a.org/articles/composition/ ：読者の理解に資する名前と記述を重視。price等の英訳ではなくコード内での役割を説明する。
+- Ericson et al. (2022) Parsons Problems and Beyond: Systematic Literature Review and Empirical Study Designs, https://iticse22-parsons-problems.github.io/ （研究概要確認）。第2章後半でコードの並べ替え・分類問題の適用を検討。効果を本教材に対して未検証のまま断定しない。
+- Python 3.12 Expressions https://docs.python.org/3.12/reference/expressions.html 、Simple statements https://docs.python.org/3.12/reference/simple_stmts.html ：式とリテラル、名前評価、括弧、式文、通常の代入を確認。公式仕様の記述と説明用模式図の範囲を区別する。
+資料は今回実際に取得した本文・抄録・概要の範囲で参照。論文全文を読了したという意味ではない。既存のCS50P・東京大学・Think Pythonの参照と併用し、教育的有効性の人間評価は別工程。
