@@ -1300,10 +1300,10 @@
     "2.4.1": {
       "comparison": "旧本文は文の定義と図を先に提示し、式を単独で書く場合と文の指示の関係が弱かった。",
       "prerequisites": "掛け算、print、名前を使う理由、=の左右の役割、式。",
-      "changes": "掛け算だけの実行、代入して表示するコード、式と文の範囲、複数文の逐次実行、式文を具体例で導入。",
+      "changes": "掛け算だけの実行、代入して表示するコード、式と文の範囲、複数文の逐次実行、式文を具体例で導入。 v13.19局所改訂：表示がない120 * 3も式文であることを先に説明。代入操作と代入文のリンク先を区別。文の分類が言語固有である点と、表示の有無で判断しない診断問題を追加。",
       "visual": "新規静的図の範囲線、代入する名前、右側の式を説明。操作図は5段階で名前と値の対応、画面出力を個別に追う。",
-      "assessment": "4コードの期待出力を登録、既存の理解確認を維持。",
-      "sentences": "右側を評価してから名前で利用できるようにするという一連の指示を説明し、文と式が排他的でない理由を補う。",
+      "assessment": "4コードの期待出力を登録、既存の理解確認を維持。 v13.19では既存Python本文コードの文字列不変を検査。総合CI・実機・学習者評価は未実施。",
+      "sentences": "右側を評価してから名前で利用できるようにするという一連の指示を説明し、文と式が排他的でない理由を補う。 現行本文と修正箇所を対照し、説明・リンク順・コードの保持を点検。",
       "figure_cases": [
         {
           "case": "代入文と右側の式",
@@ -1344,31 +1344,35 @@
       "links": [
         "execution",
         "expression",
-        "assignment",
         "statement",
+        "assignment",
         "expression_statement"
       ],
       "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/2.4.1.json": "c29457bac5639c4a4e7ff2f3e304909923212bb4",
+        "src/lessons/2.4.1.json": "78f6fe5c35045dd6624055f41daf3a27956f8b35",
         "src/examples/2.4.1.json": "fdff4358184f09a3cbf4f11d59e97d4678e53492"
-      }
+      },
+      "scope": "v13.19局所再読・改訂。全状態のブラウザ検査・横断監査・独立学習者評価は未実施。"
     },
     "2.4.2": {
       "comparison": "旧本文が代入の実行前にオブジェクト・参照・束縛をまとめて提示し、同じstockの左右の役割を繰り返していた。",
       "prerequisites": "在庫数、整数、名前、=、式、print。値の設定例を先に示す。",
-      "changes": "最初の記録、右辺から整数4を得る段階、名前を再束縛する段階、比較と代入の違いを分ける。",
+      "changes": "最初の記録、右辺から整数4を得る段階、名前を再束縛する段階、比較と代入の違いを分ける。 v13.19局所改訂：簡単な英単語訳を削除。代入文・再束縛のリンクを修正。Cのint stock = 5; と stock = 4;、Pythonの同目的の代入を対比し、宣言・初期化・代入を区別。Falseの意味を先に説明し、重複設問を比較問題に置換。",
       "visual": "状態表と操作図4段階の各欄、行の強調、矢印の意味を説明。",
-      "assessment": "コード3件、計算終了と代入終了を区別する演習を追加。実行例1件は維持。",
-      "sentences": "名前stockの対応が変わることと、整数5という対象が変形することを区別。",
+      "assessment": "コード3件、計算終了と代入終了を区別する演習を追加。実行例1件は維持。 v13.19では既存Python本文コードの文字列不変を検査。総合CI・実機・学習者評価は未実施。",
+      "sentences": "名前stockの対応が変わることと、整数5という対象が変形することを区別。 現行本文と修正箇所を対照し、説明・リンク順・コードの保持を点検。",
       "links": [
         "name",
         "expression",
         "assignment",
         "object",
         "binding",
-        "variable"
+        "rebinding",
+        "variable",
+        "declaration",
+        "initialization"
       ],
       "figure_cases": [
         {
@@ -1401,17 +1405,18 @@
       "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/2.4.2.json": "8cef30cf9f0774f3ce634b2e802f61b70e0cdaf9",
+        "src/lessons/2.4.2.json": "7aeb96f28ec931d029550101f539e9924cfefec9",
         "src/examples/2.4.2.json": "99d8d9512a8c40a3f1c329c7adbc8f76215bc60e"
-      }
+      },
+      "scope": "v13.19局所再読・改訂。全状態のブラウザ検査・横断監査・独立学習者評価は未実施。"
     },
     "2.4.3": {
       "comparison": "旧文で戻り値、出力、Noneが最初に一括で定義されていた。図の二方向が処理の順番と対応先を十分に区別していなかった。",
       "prerequisites": "lenが文字列の長さを返す、=、print、呼び出し式。Noneは必要になった時点で最小限を説明。",
-      "changes": "lenを計算に使う例、printの戻り値を代入する例、数を後でも利用する修正、副作用、式文を段階的に導入。",
+      "changes": "lenを計算に使う例、printの戻り値を代入する例、数を後でも利用する修正、副作用、式文を段階的に導入。 v13.19局所改訂：戻り値と画面出力は排他的でないこと、Noneは出力なしを意味しないこと、printの仕様と一般概念を区別する補足。",
       "visual": "静的図の①出力、②Noneを返す、③名前に関連付けるを明示。操作3段階で累積出力と対応を比較。",
-      "assessment": "完全コード4件、適切な書き方を選ぶ演習を追加。既存実行例を維持。",
-      "sentences": "戻り値の行き先と画面の行き先を分離し、printの戻り値はNoneである理由と使用目的を説明。",
+      "assessment": "完全コード4件、適切な書き方を選ぶ演習を追加。既存実行例を維持。 v13.19では既存Python本文コードの文字列不変を検査。総合CI・実機・学習者評価は未実施。",
+      "sentences": "戻り値の行き先と画面の行き先を分離し、printの戻り値はNoneである理由と使用目的を説明。 現行本文と修正箇所を対照し、説明・リンク順・コードの保持を点検。",
       "links": [
         "call",
         "return_value",
@@ -1451,17 +1456,18 @@
       "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/2.4.3.json": "9e09c8447422dd9aa28f24d020a8075fb0776b1d",
+        "src/lessons/2.4.3.json": "4637432830be1453255b1c1d5bd0e2c1f6aa88bb",
         "src/examples/2.4.3.json": "a0f3ab3b6fc9212198602deec48ce74d7904b9db"
-      }
+      },
+      "scope": "v13.19局所再読・改訂。全状態のブラウザ検査・横断監査・独立学習者評価は未実施。"
     },
     "2.4.4": {
       "comparison": "旧本文は字下げと条件を紹介したが、何をもって単純文・複合文と分類するか、内部の式文の関係が薄かった。",
       "prerequisites": "比較で得られるTrue/False、if、コロン、先頭空白を順に導入。文と式の違いを既習として確認。",
-      "changes": "在庫3と0の完全コード、青色の範囲と実行有無、文の内部に文があるという構造、最上位の3文を明示。",
+      "changes": "在庫3と0の完全コード、青色の範囲と実行有無、文の内部に文があるという構造、最上位の3文を明示。 v13.19局所改訂：比較結果のTrue/Falseと一般の条件を区別。文の所属をCの中括弧とPythonの字下げで比較。関数定義のように内部文を即時実行しない複合文にも触れた。",
       "visual": "字下げ図の点は空白、縦線は開始位置、コード図の青背景は条件に従う範囲。操作の両ケースで範囲不変と出力の違いを照合。",
-      "assessment": "コード3件、内部の式文と最上位の文を区別する問題。実行例2件を維持。",
-      "sentences": "行数ではなく文の構成で分類。複合文の内部に単純文があることを理由付きで説明。",
+      "assessment": "コード3件、内部の式文と最上位の文を区別する問題。実行例2件を維持。 v13.19では既存Python本文コードの文字列不変を検査。総合CI・実機・学習者評価は未実施。",
+      "sentences": "行数ではなく文の構成で分類。複合文の内部に単純文があることを理由付きで説明。 現行本文と修正箇所を対照し、説明・リンク順・コードの保持を点検。",
       "links": [
         "condition",
         "indentation",
@@ -1501,9 +1507,10 @@
       "review_round": "learner-reconstruction-v13.5",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/2.4.4.json": "3181ba240aa4c41fec443669f93d148881bfb25f",
+        "src/lessons/2.4.4.json": "f52a6037fa4876c985c5c748781bb73a3b68f512",
         "src/examples/2.4.4.json": "dc90b0ed8b1df69abaa3ed83883326c772936003"
-      }
+      },
+      "scope": "v13.19局所再読・改訂。全状態のブラウザ検査・横断監査・独立学習者評価は未実施。"
     },
     "2.5.1": {
       "comparison": "旧本文は字句解析と構文解析を冒頭で一括定義し、実行の操作欄に存在しない矢印を説明していた。",

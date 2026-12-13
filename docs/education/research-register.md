@@ -115,3 +115,9 @@ CS50P Lecture 0 https://cs50.harvard.edu/python/notes/0/ と東京大学Python�
 - Ericson et al. (2022) Parsons Problems and Beyond: Systematic Literature Review and Empirical Study Designs, https://iticse22-parsons-problems.github.io/ （研究概要確認）。第2章後半でコードの並べ替え・分類問題の適用を検討。効果を本教材に対して未検証のまま断定しない。
 - Python 3.12 Expressions https://docs.python.org/3.12/reference/expressions.html 、Simple statements https://docs.python.org/3.12/reference/simple_stmts.html ：式とリテラル、名前評価、括弧、式文、通常の代入を確認。公式仕様の記述と説明用模式図の範囲を区別する。
 資料は今回実際に取得した本文・抄録・概要の範囲で参照。論文全文を読了したという意味ではない。既存のCS50P・東京大学・Think Pythonの参照と併用し、教育的有効性の人間評価は別工程。
+
+## v13.19 言語比較の根拠（2026-12-13）
+- Python 3.14 Simple statements https://docs.python.org/3.14/reference/simple_stmts.html ：代入文は右辺の評価、名前の束縛・再束縛、変更可能な対象への代入を扱う。式文の評価と対話環境の自動表示も確認。
+- C declarations https://www.cppreference.com/c/language/declarations 、initialization https://www.cppreference.com/c/language/initialization 、assignment https://en.cppreference.com/c/language/operator_assignment ：宣言と初期化を分け、Cの代入が式であることを確認。C23等の例外的な宣言形式を一般化せず、関数内のint変数に限定した。
+- Python compound statements https://docs.python.org/3.14/reference/compound_stmts.html 、C statements https://en.cppreference.com/c/language/statements ：文の所属を決める字下げと中括弧の比較に適用。
+- Harvard CS50x 2026 Week 6 https://cs50.harvard.edu/x/notes/6/ ：CとPythonの比較による導入の参考。教育的有効性の独立評価ではない。比較は代入と文の所属に限定し、Cを前提にしない。

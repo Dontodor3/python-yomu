@@ -2,18 +2,21 @@
   "id": "2.4.2",
   "title": "代入文と名前の関連付け",
   "goal": "名前への代入で右辺の評価と名前の関連付けを区別する。",
-  "body": "<p>プログラムを作るときには、同じデータを何度も利用したり、新しいデータを受け取るたびに記録を更新したりすることがあります。この節では、Pythonがデータを<span data-reviewed-term=\"name\">名前</span>で利用できるようにする仕組みと、その名前で利用するデータを変更する仕組みを学びます。</p><h3>在庫の数を記録する</h3><section class=\"standalone-example\" data-example-id=\"2.4.2-stock\"><p>例えば店で飲み物を販売しており、最初は5本あります。販売するたびに残りの本数を記録します。在庫数を表す名前としてstock（英語で在庫という意味）を使います。</p><pre><code>stock = 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>1行目の=の右側には整数5を直接指定する<span data-reviewed-term=\"expression\">式</span>が書かれています。Pythonはその式から整数5を得て、左側に書かれた名前stockからその整数を利用できるようにします。このように右側の式を評価し、名前に値を関連付ける操作を<span data-reviewed-term=\"assignment\">代入</span>と呼びます。その指示を書いた文が代入文です。2行目のprintの括弧内のstockを評価すると整数5が得られるので、5が表示されます。</p><p>Pythonでは、実行中に扱う個々のデータの対象を<span data-reviewed-term=\"object\">オブジェクト</span>（object）と呼びます。この例では整数5が一つのオブジェクトです。名前とオブジェクトを結び付けることを<span data-reviewed-term=\"binding\">束縛</span>（binding）と呼びます。代入は名前を束縛する方法の一つです。例えばstock = 5を実行することで、stockと整数5との対応が作られます。オブジェクトについては第3章で詳しく学びます。</p></section><h3>現在の数を使って、新しい数を求める</h3><section class=\"standalone-example\" data-example-id=\"2.4.2-update\"><p>例えば最初に飲み物が5本あり、そのうち1本を販売します。販売後の在庫を4本と記録するには、元の在庫数から1を引き、その結果を新しい在庫数として使えるようにする必要があります。</p><pre><code>stock = 5\nstock = stock - 1\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4</pre></div><p>1行目を実行した時点では、stockから整数5が得られます。2行目にはstockが二回書かれていますが、=の左右で役割が異なります。まず右側のstock - 1を評価します。右側のstockからは、まだ整数5が得られます。5から1を引いて整数4を得ます。この時点では、左側の名前stockとの対応はまだ変えていません。</p><p>次に、左側に指定されたstockを整数4に結び付け直します。この操作を再束縛（rebinding）と呼びます。こうしてstockを評価すると、今度は整数4が得られるようになります。3行目は変更後の在庫数4を表示します。整数5そのものを4に書き換えたのではなく、stockがどの整数と結び付いているかを変更したのです。</p><p>下の表では、2行目の実行を二つの段階に分けています。左の列は処理の時点、中央の列はその時点でstockを使うと得られる数、右の列は右側の式から得た数です。中央と右の列がいつ一致するかを確認します。</p><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">処理の時点</th><th scope=\"col\">stockから得られる値</th><th scope=\"col\">右側の式から得た値</th></tr></thead><tbody><tr><td>1行目の実行後</td><td>5</td><td>5</td></tr><tr><td>2行目の引き算が終わった直後</td><td>5</td><td>4</td></tr><tr><td>2行目の代入が完了した後</td><td>4</td><td>4</td></tr></tbody></table></div><p>中央の列が4に変わるのは、引き算が終わった後です。このように値が変化する記録を名前で利用する場合、その名前を<span data-reviewed-term=\"variable\">変数</span>（variable）と呼ぶことがあります。Pythonでは、値が入った箱を直接書き換えると考えるより、名前と対象の対応を設定し直すと考える方が、後で学ぶ仕組みを正確に理解できます。</p><p>下の操作欄は、最初の代入stock = 5が終わった時点から始まります。コードの強調された行は説明している処理です。左の枠にあるstock → 5という記述は、stockを使うと整数5を得られることを示します。矢印は数の移動を表していません。右の枠は画面に表示された内容です。「次の段階」を一回押すと右側の計算結果4が示されますが、stockはまだ5を指しています。二回目でstock → 4に変わり、三回目でprintが4を画面に表示します。</p><div id=\"demo\" class=\"demo\"></div></section><h3>代入の記号と比較の記号を区別する</h3><section class=\"standalone-example\" data-example-id=\"2.4.2-equals\"><p>例えば飲み物が5本残っているかを確認します。名前stockに整数4が関連付けられている場合、5本残っているかという問いの答えはFalseです。</p><pre><code>stock = 4\nprint(stock == 5)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n4</pre></div><p>1行目の=は値と名前との対応を設定します。2行目の==は二つの値が等しいかを調べる記号です。stockから得られる整数4と整数5を比べるのでFalseになります。この比較によってstockとの対応を変更することはありません。3行目が4を表示することからも確認できます。したがってstock = stock - 1は数学の等式ではなく、計算結果を名前に関連付けるための指示です。</p></section><details class=\"chapter3-layer\"><summary>詳細 ― 名前以外への代入</summary><p>ここではstockのような名前への代入を扱っています。後の章では、複数のデータをまとめたリストなどの一部分を変更する代入も学びます。すべての代入が名前の束縛を行うわけではありません。</p></details>",
+  "body": "<p>プログラムを作るときには、同じデータを何度も利用したり、新しいデータを受け取るたびに記録を更新したりすることがあります。この節では、Pythonがデータを<span data-reviewed-term=\"name\">名前</span>で利用できるようにする仕組みと、その名前で利用するデータを変更する仕組みを学びます。</p><h3>在庫の数を記録する</h3><section class=\"standalone-example\" data-example-id=\"2.4.2-stock\"><p>例えば店で飲み物を販売しており、最初は5本あります。販売するたびに残りの本数を記録します。在庫数を表す名前としてstockを使います。</p><pre><code>stock = 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>1行目の=の右側には整数5を直接指定する<span data-reviewed-term=\"expression\">式</span>が書かれています。Pythonはその式から整数5を得て、左側に書かれた名前stockからその整数を利用できるようにします。このように右側の式を評価し、名前に値を関連付ける操作を代入（assignment）と呼びます。その指示を書いた一まとまりが<span data-reviewed-term=\"assignment\">代入文</span>（assignment statement）です。2行目のprintの括弧内のstockを評価すると整数5が得られるので、5が表示されます。</p><p>Pythonでは、実行中に扱う個々のデータの対象を<span data-reviewed-term=\"object\">オブジェクト</span>（object）と呼びます。この例では整数5が一つのオブジェクトです。名前とオブジェクトを結び付けることを<span data-reviewed-term=\"binding\">束縛</span>（binding）と呼びます。代入は名前を束縛する方法の一つです。例えばstock = 5を実行することで、stockと整数5との対応が作られます。オブジェクトについては第3章で詳しく学びます。</p></section><h3>現在の数を使って、新しい数を求める</h3><section class=\"standalone-example\" data-example-id=\"2.4.2-update\"><p>例えば最初に飲み物が5本あり、そのうち1本を販売します。販売後の在庫を4本と記録するには、元の在庫数から1を引き、その結果を新しい在庫数として使えるようにする必要があります。</p><pre><code>stock = 5\nstock = stock - 1\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4</pre></div><p>1行目を実行した時点では、stockから整数5が得られます。2行目にはstockが二回書かれていますが、=の左右で役割が異なります。まず右側のstock - 1を評価します。右側のstockからは、まだ整数5が得られます。5から1を引いて整数4を得ます。この時点では、左側の名前stockとの対応はまだ変えていません。</p><p>次に、左側に指定されたstockを整数4に結び付け直します。この操作を<span data-reviewed-term=\"rebinding\">再束縛</span>（rebinding）と呼びます。こうしてstockを評価すると、今度は整数4が得られるようになります。3行目は変更後の在庫数4を表示します。整数5そのものを4に書き換えたのではなく、stockがどの整数と結び付いているかを変更したのです。</p><p>下の表では、2行目の実行を二つの段階に分けています。左の列は処理の時点、中央の列はその時点でstockを使うと得られる数、右の列は右側の式から得た数です。中央と右の列がいつ一致するかを確認します。</p><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">処理の時点</th><th scope=\"col\">stockから得られる値</th><th scope=\"col\">右側の式から得た値</th></tr></thead><tbody><tr><td>1行目の実行後</td><td>5</td><td>5</td></tr><tr><td>2行目の引き算が終わった直後</td><td>5</td><td>4</td></tr><tr><td>2行目の代入が完了した後</td><td>4</td><td>4</td></tr></tbody></table></div><p>中央の列が4に変わるのは、引き算が終わった後です。このように値が変化する記録を名前で利用する場合、その名前を<span data-reviewed-term=\"variable\">変数</span>（variable）と呼ぶことがあります。Pythonでは、値が入った箱を直接書き換えると考えるより、名前と対象の対応を設定し直すと考える方が、後で学ぶ仕組みを正確に理解できます。</p><p>下の操作欄は、最初の代入stock = 5が終わった時点から始まります。コードの強調された行は説明している処理です。左の枠にあるstock → 5という記述は、stockを使うと整数5を得られることを示します。矢印は数の移動を表していません。右の枠は画面に表示された内容です。「次の段階」を一回押すと右側の計算結果4が示されますが、stockはまだ5を指しています。二回目でstock → 4に変わり、三回目でprintが4を画面に表示します。</p><div id=\"demo\" class=\"demo\"></div></section><h3>代入の記号と比較の記号を区別する</h3><section class=\"standalone-example\" data-example-id=\"2.4.2-equals\"><p>例えば飲み物が5本残っているかを確認します。名前stockに整数4が関連付けられている場合、5本残っているかという問いの答えは「いいえ」です。Pythonではこの答えをFalseという値で表します。</p><pre><code>stock = 4\nprint(stock == 5)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n4</pre></div><p>1行目の=は値と名前との対応を設定します。2行目の==は二つの値が等しいかを調べる記号です。stockから得られる整数4と整数5を比べるのでFalseになります。この比較によってstockとの対応を変更することはありません。3行目が4を表示することからも確認できます。したがってstock = stock - 1は数学の等式ではなく、計算結果を名前に関連付けるための指示です。</p></section><h3>他の言語との比較 ― 宣言・初期化・代入</h3><section class=\"standalone-example\" data-example-id=\"2.4.2-c-comparison\"><p>例えば商品の在庫数を5として記録し、販売後に4へ更新したいとします。プログラミング言語には、値を記録する変数を最初に用意する書き方と、すでにある変数に値を設定する書き方を区別するものがあります。C言語では、関数の中で整数用の変数を作る場合、次のように書けます。</p><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">目的</th><th scope=\"col\">C言語</th><th scope=\"col\">Python</th></tr></thead><tbody><tr><td>在庫数を5として使い始める</td><td><code>int stock = 5;</code></td><td><code>stock = 5</code></td></tr><tr><td>在庫数を4へ更新する</td><td><code>stock = 4;</code></td><td><code>stock = 4</code></td></tr></tbody></table></div><p>C言語の最初の行のintは整数を扱う型を指定します。このように名前を導入し、その性質などを指定する記述を<span data-reviewed-term=\"declaration\">宣言</span>（declaration）と呼びます。また、変数に最初の値5を与えることを<span data-reviewed-term=\"initialization\">初期化</span>（initialization）と呼びます。C言語の<code>int stock = 5;</code>は初期化を伴う宣言、次の<code>stock = 4;</code>は既にある変数への代入です。</p><p>一方、Pythonでは通常の名前への代入の前に、C言語のような型を指定する変数宣言は必要ありません。<code>stock = 5</code>はまだ対応がない名前にも使え、次の<code>stock = 4</code>も同じ形式の代入文です。最初の値を設定するという目的では初期化と呼ぶこともありますが、Pythonのこの二行は文法上どちらも代入文です。C言語のint型の変数に格納する値を更新する仕組みと、Pythonで名前の結び付くオブジェクトを変更する仕組みは区別してください。C言語の書き方を覚える必要はありません。</p></section><details class=\"chapter3-layer\"><summary>詳細 ― 名前以外への代入</summary><p>ここではstockのような名前への代入を扱っています。後の章では、複数のデータをまとめたリストなどの一部分を変更する代入も学びます。すべての代入が名前の束縛を行うわけではありません。</p></details>",
   "example": "名前への代入は右辺を評価し、その結果の対象を名前に束縛する。数学の等号とは役割が違う。",
   "demo": "c2bind",
   "detail": "",
-  "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
+  "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。 C言語比較： https://www.cppreference.com/c/language/declarations 、https://www.cppreference.com/c/language/initialization 、https://en.cppreference.com/c/language/operator_assignment 。",
   "terms": [
     "binding",
     "assignment",
     "name",
     "variable",
     "expression",
-    "object"
+    "object",
+    "rebinding",
+    "declaration",
+    "initialization"
   ],
   "track": "python",
   "question": "stockが5のとき `stock = stock - 1` を実行すると、stockは何を指すようになりますか？",
@@ -44,17 +47,17 @@
       ]
     },
     {
-      "question": "stock = 5 の後に stock = stock - 1 を実行するとき、引き算が終わって代入がまだ行われていない時点でstockから得られる数は？",
+      "question": "C言語の int stock = 5; と Pythonの stock = 5 を比較した説明で正しいものは？",
       "options": [
-        "5",
-        "4",
-        "どちらも得られない"
+        "どちらも型を明示する変数宣言",
+        "C言語では初期化を伴う宣言、Pythonでは名前への代入文",
+        "Pythonでも必ず先に変数を宣言する"
       ],
-      "correct": 0,
+      "correct": 1,
       "feedback": [
-        "右側の値を求めた後で名前との対応を変えます。",
-        "4は右側の計算結果です。stockとの対応はまだ変更されていません。",
-        "元のstockと5との対応はまだ残っています。"
+        "Pythonの例には型を明示する宣言がありません。",
+        "同じ初期値を利用する目的でも、文法と変数の仕組みが異なります。",
+        "通常の名前への代入では先行する変数宣言は不要です。"
       ]
     }
   ]
