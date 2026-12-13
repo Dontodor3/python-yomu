@@ -277,15 +277,15 @@
         if (kind === 'fixedflow') {
           start(
             '120円専用の計算道具',
-            '1本120円と設定済みです。会計係は本数だけを選びます。次の段階で計算と表示を確認します。',
-            select('qty', [1, 2, 3, 4, 5], 3, '本数') + steps
+            '1個120円と設定済みです。会計係は個数だけを選びます。次の段階で計算と表示を確認します。',
+            select('qty', [1, 2, 3, 4, 5], 3, '個数') + steps
           );
           let st = stepper(i => {
             let q = +$('#qty').value;
-            vis('<div class="edu-checkout"><div class="edu-device-title">飲み物の会計</div><p>設定済みの単価：120円</p><div class="edu-receipt"><span>注文本数</span><strong>'+q+' 本</strong><span>合計金額</span><strong>'+(i===2?120*q+' 円':'—')+'</strong></div></div><p>'+(i===0?'本数を受け取った段階':i===1?'内部で計算：120 × '+q+' = '+120*q:'画面に合計金額を表示')+'</p>');
+            vis('<div class="edu-checkout"><div class="edu-device-title">注文の代金計算</div><p>設定済みの単価：120円</p><div class="edu-receipt"><span>注文個数</span><strong>'+q+' 個</strong><span>合計金額</span><strong>'+(i===2?120*q+' 円':'—')+'</strong></div></div><p>'+(i===0?'個数を受け取った段階':i===1?'内部で計算：120 × '+q+' = '+120*q:'画面に合計金額を表示')+'</p>');
             out(
               [
-                '本数だけが入力されました。',
+                '個数だけが入力されました。',
                 '固定価格120円を使って計算しました。',
                 '代金が表示されました。',
               ][i]
