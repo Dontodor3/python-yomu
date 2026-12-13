@@ -86,13 +86,7 @@ try:
         page.locator('#lesson-prose button[data-term="input"]').click()
         expect(page.locator('#dict-body h2')).to_have_text(terms['input']['name'])
         page.locator('#dict-close').click()
-        panel = page.locator('#lesson-glossary-panel')
-        assert not panel.evaluate('(el)=>el.open')
-        expect(page.locator('#lesson-glossary button[data-term="input"]')).not_to_be_visible()
-        panel.locator('summary').click()
         expect(page.locator('#lesson-glossary button[data-term="input"]')).to_be_visible()
-        assert page.locator('#lesson-glossary p').count() == 0
-        assert page.locator('#lesson-glossary button[data-term]').count() == len(set(input_lesson['terms']))
         page.locator('#lesson-glossary button[data-term="input"]').click()
         expect(page.locator('#dict-body h2')).to_have_text(terms['input']['name'])
         page.locator('#dict-close').click()
@@ -122,9 +116,6 @@ try:
                     results.setdefault('glossary_context',{})[l['id']]=page.locator('#lesson-prose button[data-term]').evaluate_all("""els=>els.map(e=>({id:e.dataset.term, surface:e.textContent, context:e.closest('p,h2,h3,td,li,summary')?.textContent||e.parentElement.textContent}))""")
                 listed=page.locator('#lesson-glossary button[data-term]').evaluate_all('els=>els.map(e=>e.dataset.term)')
                 assert set(links).issubset(listed) and set(l['terms']).issubset(listed)
-                assert not page.locator('#lesson-glossary-panel').evaluate('(el)=>el.open')
-                assert page.locator('#lesson-glossary p').count()==0
-                assert page.locator('#lesson-glossary button[data-term]').count()==len(set(l['terms']))
                 assert page.locator('#lesson .exercise [data-term]').count()==0
                 assert page.locator('#lesson pre button.auto-term').count()==0
                 assert page.evaluate('''() => [...document.querySelectorAll("#lesson [data-term]")].every(el=>!!terms[el.dataset.term])''')

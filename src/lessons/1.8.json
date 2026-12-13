@@ -2,7 +2,7 @@
   "id": "1.8",
   "title": "ハードウェア・ソフトウェア・OS",
   "goal": "装置、装置を動かす仕組み、言語を区別する。",
-  "body": "<p>同じPCで文章作成、音楽再生、Pythonコードの実行ができるのは、それぞれの仕事に応じたプログラムがあり、共通の装置を利用して動くためです。装置とプログラムの関係を整理すると、Pythonを実行する仕組みもどこに位置づけられるかが分かります。</p><h3>物理的な装置と処理の記述</h3><p>コンピュータを構成する物理的な部品や装置を<span data-reviewed-term=\"hardware\">ハードウェア</span>（hardware）と呼びます。CPU、メモリ、SSDなどがその例です。それに対し、処理の指示をまとめたプログラムや、それに付随する設定・データなどを<span data-reviewed-term=\"software\">ソフトウェア</span>（software）と呼びます。利用者が特定の仕事を行うために使うソフトウェアの一種が<span data-reviewed-term=\"app\">アプリ</span>（application）です。</p><h3>複数のプログラムが装置を共用する仕組み</h3><p>文章を編集しながら音楽を再生するとします。両方のアプリはCPUやメモリを必要とし、ファイルを読み書きすることもあります。それぞれのアプリが他のアプリの記憶領域を自由に書き換えれば、データを破壊しかねません。CPUを利用する時間の配分や記憶領域の分離、ファイルや周辺装置の管理などを共通の仕組みが担当すると、各アプリが直接これらを管理する必要が減ります。</p><p>こうした資源を管理し、他のソフトウェアが利用する機能を提供するソフトウェアを<span data-reviewed-term=\"os\">OS（オペレーティングシステム）</span>（operating system）と呼びます。Windows、macOS、Linux系のOS、Androidなどが例です。実行中のプログラムと、その実行に必要な状態や資源を管理する単位の一つを<span data-reviewed-term=\"process\">プロセス</span>（process）と呼びます。一つのアプリが複数のプロセスを使うこともあります。</p><p>下の図では上段に二つのアプリ、中段にOS、下段に三種類の物理的な部品を配置しています。上の青い線はアプリがOSの提供する機能を利用する関係、下の灰色の線はOSが装置の利用を管理する関係を示します。上から下への時間順の図ではありません。CPUが実行する命令にはOS自身の処理だけでなくアプリの処理も含まれます。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 350 222\" width=\"350\" height=\"222\" role=\"img\" aria-label=\"文章作成と音楽再生のアプリ、OS、ハードウェアの関係\"><rect class=\"edu-box\" x=\"8\" y=\"8\" width=\"160\" height=\"41\" rx=\"5\"/><rect class=\"edu-box\" x=\"182\" y=\"8\" width=\"160\" height=\"41\" rx=\"5\"/><text x=\"88\" y=\"33\" font-size=\"14\" text-anchor=\"middle\">文章作成アプリ</text><text x=\"262\" y=\"33\" font-size=\"14\" text-anchor=\"middle\">音楽再生アプリ</text><path class=\"edu-emphasis\" d=\"M88 49 L88 92 M262 49 L262 92\"/><text x=\"175\" y=\"74\" font-size=\"13\" text-anchor=\"middle\">OSの機能を利用</text><rect class=\"edu-accent\" x=\"8\" y=\"92\" width=\"334\" height=\"42\" rx=\"5\"/><text x=\"175\" y=\"118\" font-size=\"16\" text-anchor=\"middle\">OS</text><path class=\"edu-line\" d=\"M61 134 V176 M175 134 V143 M175 160 V176 M289 134 V176\"/><text x=\"175\" y=\"154\" font-size=\"12\" text-anchor=\"middle\">装置の利用を管理</text><rect class=\"edu-box\" x=\"8\" y=\"176\" width=\"105\" height=\"34\" rx=\"4\"/><rect class=\"edu-box\" x=\"122\" y=\"176\" width=\"105\" height=\"34\" rx=\"4\"/><rect class=\"edu-box\" x=\"236\" y=\"176\" width=\"106\" height=\"34\" rx=\"4\"/><text x=\"61\" y=\"198\" font-size=\"14\" text-anchor=\"middle\">CPU</text><text x=\"175\" y=\"198\" font-size=\"14\" text-anchor=\"middle\">メモリ</text><text x=\"289\" y=\"198\" font-size=\"13\" text-anchor=\"middle\">ストレージ</text></svg></div><figcaption>複数のアプリが一つのコンピュータを利用する仕組みの一部</figcaption></figure><h3>分類と関係を整理する</h3><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">概念</th><th scope=\"col\">具体例</th><th scope=\"col\">他の概念との関係</th></tr></thead><tbody><tr><td>ハードウェア</td><td>CPU・メモリ・SSD</td><td>実際の処理や記憶を担う装置</td></tr><tr><td>ソフトウェア</td><td>OS・アプリ・CPython</td><td>装置で実行するプログラム等</td></tr><tr><td>プログラミング言語</td><td>Python・C・Java</td><td>プログラムの記述に用いる規則</td></tr></tbody></table></div><p>OSとアプリはともにソフトウェアです。CPythonもソフトウェアであり、通常はOSの機能を利用しながらコードを実行します。Pythonという言語はソフトウェアそのものではなく、記述と意味の規則です。つまり、PythonコードをCPythonに渡すと、処理系がOSの提供する環境上で動き、CPUなどの装置が処理を行います。どの種類の問題かによって、コード、処理系、OS、装置のいずれを調べるべきかが異なります。</p>",
+  "body": "<p>例えば、PCで文章を書きながら音楽を聴いているとします。この二つの作業のために、キーボードやCPUなどを交換する必要はありません。同じコンピュータの部品を利用して異なる仕事ができるのは、文章作成と音楽再生をそれぞれ別のプログラムが指示しているためです。</p>\n<p>コンピュータを構成する物理的な装置や部品を<button class=\"term\" data-term=\"hardware\" type=\"button\" aria-label=\"ハードウェアの解説を開く\">ハードウェア</button>と呼びます。それに対して、コンピュータで処理を行わせるプログラムや、付随する設定・データなどをまとめて <strong><button class=\"term\" data-term=\"software\" type=\"button\" aria-label=\"ソフトウェアの解説を開く\">ソフトウェア</button>（software）</strong> と呼びます。ソフトウェアのうち、利用者が特定の仕事を行うために使うものが<button class=\"term\" data-term=\"app\" type=\"button\" aria-label=\"アプリの解説を開く\">アプリ</button>です。文章作成アプリや電卓アプリはその例です。</p>\n<h3>同じ装置を複数のアプリで使う</h3>\n<p>音楽を聴きながら文章を書く場合、どちらのアプリもCPUやメモリなどを使います。さらに、文章を保存するときはストレージを使います。例えば二つのアプリが同じ保存場所に同時に書き込もうとしたとき、勝手に書き込めばデータが壊れる可能性があります。また、例えば文章作成アプリと音楽再生アプリが同時に動くとき、両方が使うメモリの領域を管理する必要があります。こうした装置を各アプリが別々に管理するのは大変です。そこで装置の利用や動いているプログラムを管理し、ファイルの読み書きなど共通の機能を提供するソフトウェアがあります。</p>\n<p>このようにハードウェアや実行中のプログラムを管理し、他のソフトウェアが利用できる機能を提供するソフトウェアを <strong><button class=\"term\" data-term=\"os\" type=\"button\" aria-label=\"OS（オペレーティングシステム）の解説を開く\">OS（オペレーティングシステム）</button></strong> と呼びます。Operating System（オペレーティングシステム）の略です。Windows、macOS、Androidなどが例です。</p>\n<p>文章作成アプリと音楽再生アプリは、OSが提供する機能を利用します。OSはCPUを使う時間やメモリの領域などを管理します。下の図では、青い線がアプリからOSの機能を利用する関係、下の灰色の線がOSによる装置の管理を示します。実際のアプリの計算もCPUが実行します。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 350 222\" width=\"350\" height=\"222\" role=\"img\" aria-label=\"文章作成と音楽再生のアプリ、OS、ハードウェアの関係\"><rect class=\"edu-box\" x=\"8\" y=\"8\" width=\"160\" height=\"41\" rx=\"5\"/><rect class=\"edu-box\" x=\"182\" y=\"8\" width=\"160\" height=\"41\" rx=\"5\"/><text x=\"88\" y=\"33\" font-size=\"14\" text-anchor=\"middle\">文章作成アプリ</text><text x=\"262\" y=\"33\" font-size=\"14\" text-anchor=\"middle\">音楽再生アプリ</text><path class=\"edu-emphasis\" d=\"M88 49 L88 92 M262 49 L262 92\"/><text x=\"175\" y=\"74\" font-size=\"13\" text-anchor=\"middle\">OSの機能を利用</text><rect class=\"edu-accent\" x=\"8\" y=\"92\" width=\"334\" height=\"42\" rx=\"5\"/><text x=\"175\" y=\"118\" font-size=\"16\" text-anchor=\"middle\">OS</text><path class=\"edu-line\" d=\"M61 134 V176 M175 134 V143 M175 160 V176 M289 134 V176\"/><text x=\"175\" y=\"154\" font-size=\"12\" text-anchor=\"middle\">装置の利用を管理</text><rect class=\"edu-box\" x=\"8\" y=\"176\" width=\"105\" height=\"34\" rx=\"4\"/><rect class=\"edu-box\" x=\"122\" y=\"176\" width=\"105\" height=\"34\" rx=\"4\"/><rect class=\"edu-box\" x=\"236\" y=\"176\" width=\"106\" height=\"34\" rx=\"4\"/><text x=\"61\" y=\"198\" font-size=\"14\" text-anchor=\"middle\">CPU</text><text x=\"175\" y=\"198\" font-size=\"14\" text-anchor=\"middle\">メモリ</text><text x=\"289\" y=\"198\" font-size=\"13\" text-anchor=\"middle\">ストレージ</text></svg></div><figcaption>複数のアプリが一つのコンピュータを利用する仕組みの一部</figcaption></figure>\n<h3>分類と関係を整理する</h3>\n<p>CPU、メモリ、ストレージはハードウェアの一種です。OS、アプリ、CPythonはソフトウェアの例です。Pythonは、これらの装置やソフトウェアそのものではなく、プログラムを記述するための言語です。</p>\n<table><thead><tr><th>分類</th><th>例</th></tr></thead><tbody><tr><td>ハードウェア</td><td>CPU、メモリ、SSD</td></tr><tr><td>ソフトウェア</td><td>OS、電卓アプリ、CPython</td></tr><tr><td>プログラミング言語</td><td>Python、Java、C</td></tr></tbody></table><p>例えば文章作成アプリの計算もCPUが実行しますが、OSがその実行に必要なCPUの利用時間やメモリを管理します。OSがアプリの計算をすべて代わりに行うわけではありません。</p>",
   "example": "CPythonはソフトウェア、Pythonは言語、CPUは電子部品。名前が似ていても別の観点に属する。",
   "question": "Windowsは何の一種ですか？",
   "options": [
@@ -17,7 +17,7 @@
     "OSとして、装置や実行中のプログラムを管理するソフトウェアです。"
   ],
   "demo": "",
-  "detail": "",
+  "detail": "<p>OSは実行中のプログラムを<button class=\"term\" data-term=\"process\" type=\"button\" aria-label=\"プロセスの解説を開く\">プロセス</button>などの単位で管理します。細部は開発環境の章で扱います。Python処理系は通常、OSの提供する機能を使って動きます。</p>",
   "source": "GCFGlobal Computer Basics、英国Teach Computing、Python公式資料。",
   "terms": [
     "hardware",
@@ -26,21 +26,5 @@
     "os",
     "process"
   ],
-  "track": "python",
-  "extra_questions": [
-    {
-      "question": "CPythonを起動してプログラムを動かしている場合、OSとCPUはどんな関係ですか？",
-      "options": [
-        "OSはCPUなどの利用を管理し、CPUは実際の命令を実行する",
-        "OSがすべての計算を代行する",
-        "CPUはPythonという言語そのものである"
-      ],
-      "correct": 0,
-      "feedback": [
-        "管理と実際の命令実行を区別します。",
-        "アプリや処理系の命令もCPUが実行します。",
-        "CPUは物理的な部品です。"
-      ]
-    }
-  ]
+  "track": "python"
 }
