@@ -98,3 +98,6 @@ Python公式リファレンスの字句解析（https://docs.python.org/3/refere
 
 ## v13.12 公式仕様の再確認
 2026-12-13: Python 3.12公式リファレンスの式（https://docs.python.org/3.12/reference/expressions.html）、単純文（https://docs.python.org/3.12/reference/simple_stmts.html）、複合文（https://docs.python.org/3.12/reference/compound_stmts.html）、字句解析（https://docs.python.org/3.12/reference/lexical_analysis.html）を閲覧。名前の評価とNameError、式文、名前への代入と変更可能な対象への代入、複合文の節・スイート、物理行と論理行の関係を本文に反映。説明図は実装内部の完全な再現ではない。
+
+## v13.13 公式資料照合
+Python 3.12データモデル（https://docs.python.org/3.12/reference/datamodel.html）、組み込み型（https://docs.python.org/3.12/library/stdtypes.html）、組み込み関数（https://docs.python.org/3.12/library/functions.html）を閲覧。オブジェクトの値・型・同一性、コンテナの不変性、型と比較・真偽判定、型の取得と所属の判定を整理。独立学習者による理解度の検証とは区別する。

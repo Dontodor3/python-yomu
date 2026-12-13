@@ -1168,12 +1168,12 @@
       "revision_kind": "既存本文全体の再読・必要箇所再構成"
     },
     "3.3.3": {
-      "comparison": "旧文は要点でboolと真偽判定を一度に提示し、説明の重複と図の案内不足があった。",
-      "prerequisites": "年齢、数の比較、代入、文字列、type、丸括弧の使い方。",
-      "changes": "入場年齢による判定結果、型と表示、真偽判定、文字列の内容の比較に分け、実行例と出力を追加。操作欄4ケースを個別改稿。",
-      "visual": "75/55の比較、文字列False、noの二つの比較をそれぞれ説明。",
-      "assessment": "6コードの出力と主問題を修正。既存の真偽判定問題を保持。",
-      "sentences": "年齢という値と判定の答え、文字列の内容と空かどうかの判定を明示。",
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "既改稿の真偽値を維持し、例の分断を解消。0、1、Noneの真偽判定とFalseそのものの違いを追加。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード7件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "既改稿の真偽値を維持し、例の分断を解消。0、1、Noneの真偽判定とFalseそのものの違いを追加。",
       "links": [
         "comparison",
         "boolean",
@@ -1185,37 +1185,37 @@
       "figure_cases": [
         {
           "case": "75 >= 60",
-          "reading": "75が60以上かを調べ、printの表示を見る。",
-          "conclusion": "条件成立でTrue。"
+          "reading": "75と60の比較。",
+          "conclusion": "True。"
         },
         {
           "case": "55 >= 60",
-          "reading": "55が60以上かを調べる。",
-          "conclusion": "条件不成立でFalse、失敗ではない。"
+          "reading": "55と60の比較。",
+          "conclusion": "False。"
         },
         {
           "case": "bool(\"False\")",
-          "reading": "内側のboolが五文字を含む文字列を判定し、外側のprintが表示。",
-          "conclusion": "空ではないためTrue。"
+          "reading": "空でない文字列を判定。",
+          "conclusion": "True。"
         },
         {
           "case": "真偽値と文字列の意味",
-          "reading": "表の一行目は空でないか、二行目はyesと同じか。",
-          "conclusion": "問いが違うためTrueとFalseになる。"
+          "reading": "空でないかとyesとの比較を表で区別。",
+          "conclusion": "TrueとFalse。"
         }
       ],
       "references": [
-        "1.2",
         "2.3.1",
-        "2.3.2",
-        "2.3.3"
+        "2.4.2",
+        "2.4.3"
       ],
-      "review_round": "learner-reconstruction-v13.5",
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "既存本文全体再読・必要箇所再構成",
       "status": "author-reviewed; independent learner and device evaluation pending",
       "files": {
-        "src/lessons/3.3.3.json": "ec05c2f6621f2c341d126909c15a20c77031199f",
+        "src/lessons/3.3.3.json": "9cd4ec3a6dfa05784b11d53f5520cc7fe82c3e51",
         "src/examples/3.3.3.json": "fa07478e06394a3b508f9232c0f9fd2271aabd2f",
-        "src/diagrams/c3-3.3.3.json": "67f1177dcb4c8f862f6080d811be72f324995076"
+        "src/diagrams/c3-3.3.3.json": "ef0b18cde9c8d9c009c75cbdd61c750f8da69c82"
       }
     },
     "2.3.4": {
@@ -4867,6 +4867,815 @@
       "files": {
         "src/lessons/2.7.json": "4a3b586d4b5c89f1fc4e6df09dbbd6d37dfd6d56",
         "src/examples/2.7.json": "55a5ae5a10cf61147a16655ed0a6086c9c539517"
+      }
+    },
+    "3.1.1": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "識別番号と個数から型と値・表記を区別し、先頭ゼロ消失と異なる式の同じ評価結果を実行で確認。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード3件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "識別番号と個数から型と値・表記を区別し、先頭ゼロ消失と異なる式の同じ評価結果を実行で確認。",
+      "links": [
+        "string",
+        "value",
+        "type",
+        "int_type",
+        "str_type",
+        "literal",
+        "expression"
+      ],
+      "figure_cases": [
+        {
+          "case": "3",
+          "reading": "値の表示と型の表示を順に読む。",
+          "conclusion": "整数3、int。"
+        },
+        {
+          "case": "\"3\"",
+          "reading": "引用符の中の数字を表示して型を確認。",
+          "conclusion": "文字列3、str。"
+        },
+        {
+          "case": "1 + 2",
+          "reading": "加算の結果と型を確認。",
+          "conclusion": "整数3、int。式全体はリテラルでない。"
+        },
+        {
+          "case": "文字列の中の記号",
+          "reading": "コード三文と出力3、1 + 2、5を対応させる。",
+          "conclusion": "引用符内の+は文字。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.1.1.json": "bd900b24623cf9358493080a9946b896c746627c",
+        "src/examples/3.1.1.json": "1ff01ac61a3f166d5f8e690fe32a1fe90389f8c7",
+        "src/diagrams/c3-3.1.1.json": "17d0e1260aee35e65a559da4ef42f128b9235c36"
+      }
+    },
+    "3.1.2": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "print・str・repr・typeを出力と戻り値の違いから整理。表示が同じでも型は同じとは限らないことをコードで検証。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード4件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "print・str・repr・typeを出力と戻り値の違いから整理。表示が同じでも型は同じとは限らないことをコードで検証。",
+      "links": [
+        "print",
+        "type",
+        "type_builtin",
+        "repr_builtin",
+        "string",
+        "return_value",
+        "output"
+      ],
+      "figure_cases": [
+        {
+          "case": "整数をprint",
+          "reading": "上のコードと下の出力3。",
+          "conclusion": "整数を表示。"
+        },
+        {
+          "case": "文字列をprint",
+          "reading": "引用符付きのコードから出力3。",
+          "conclusion": "文字列を表示。"
+        },
+        {
+          "case": "文字列をtypeで確認",
+          "reading": "内側typeがstrを取得、外側printが表示。",
+          "conclusion": "型の表示は<class 'str'>。"
+        },
+        {
+          "case": "出力と戻り値を比較",
+          "reading": "表の中央が戻り値、右が画面出力。",
+          "conclusion": "strは文字列、printはNoneと表示3。"
+        },
+        {
+          "case": "異なるデータが同じ表示になる",
+          "reading": "左右のコードと黒い出力枠を対応。",
+          "conclusion": "表示だけから型は判定できない。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.1.2.json": "904ad9ecc7ef0a751f01cbb2297d69346f459f32",
+        "src/examples/3.1.2.json": "fb39c61f71b4cea98519710d014fa9e9e6166370",
+        "src/diagrams/c3-3.1.2.json": "716b821a2bff720619114898a0be62e07d57e228"
+      }
+    },
+    "3.2.1": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "オブジェクトの三性質、名前と参照、等価性・同一性、可変性、クラスとインスタンスを段階化。メタクラス等は発展へ分離。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード7件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "オブジェクトの三性質、名前と参照、等価性・同一性、可変性、クラスとインスタンスを段階化。メタクラス等は発展へ分離。",
+      "links": [
+        "object",
+        "name",
+        "binding",
+        "value",
+        "type",
+        "identity",
+        "list_type",
+        "equality",
+        "is_operator",
+        "reference",
+        "rebinding",
+        "immutable",
+        "mutable",
+        "class_concept",
+        "instance_concept",
+        "type_builtin",
+        "isinstance_builtin",
+        "subclass_concept",
+        "id_builtin"
+      ],
+      "figure_cases": [
+        {
+          "case": "整数7",
+          "reading": "値7と型intの表示。",
+          "conclusion": "値と型を区別。"
+        },
+        {
+          "case": "文字列7",
+          "reading": "値の表示7と型str。",
+          "conclusion": "見た目が同じでも型が異なる。"
+        },
+        {
+          "case": "count = 7",
+          "reading": "名前から矢印をたどって整数7へ。",
+          "conclusion": "矢印は参照。"
+        },
+        {
+          "case": "型とインスタンスを確認",
+          "reading": "前二文は7とint、後二文はintとtype。",
+          "conclusion": "四つともTrue。"
+        },
+        {
+          "case": "値は等しいが別々の対象",
+          "reading": "aとbの矢印は別々のA・B。",
+          "conclusion": "等価でも同一ではない。"
+        },
+        {
+          "case": "同じ内容の別々のリスト",
+          "reading": "左右の名前と二つの対象を対応。",
+          "conclusion": "別のリスト。"
+        },
+        {
+          "case": "同じリストへの参照を保ったまま内容が変わる",
+          "reading": "追加前後で同じAを指す二本の矢印。",
+          "conclusion": "同一性維持、内容変更。"
+        },
+        {
+          "case": "整数7と12はどちらもintのインスタンス",
+          "reading": "各整数からintへの型関係を確認。",
+          "conclusion": "格納関係でなく所属。"
+        },
+        {
+          "case": "int自体の型はtype",
+          "reading": "7→int→type、直接の型の関係。",
+          "conclusion": "クラスもオブジェクト。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.2.1.json": "1f9f433a8e23733ce932a318fd689bbd705449ad",
+        "src/examples/3.2.1.json": "17df9955152a03aadb65ee99e4bb791132651544",
+        "src/diagrams/c3-3.2.1.json": "7578ab6eb757faedf4e1d1df726080f00f90663d"
+      }
+    },
+    "3.2.2": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "正確な型と派生型を含む所属、型と文字列の違い、型の確認と仕様適合を区別。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード3件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "正確な型と派生型を含む所属、型と文字列の違い、型の確認と仕様適合を区別。",
+      "links": [
+        "type",
+        "type_builtin",
+        "object",
+        "class_concept",
+        "instance_concept",
+        "subclass_concept",
+        "isinstance_builtin"
+      ],
+      "figure_cases": [
+        {
+          "case": "amount = \"250\"",
+          "reading": "設定後の型を表示。",
+          "conclusion": "str。"
+        },
+        {
+          "case": "amount = 250",
+          "reading": "整数を設定。",
+          "conclusion": "int。"
+        },
+        {
+          "case": "amount = 250.0",
+          "reading": "floatを設定。",
+          "conclusion": "float。"
+        },
+        {
+          "case": "型の一致と所属",
+          "reading": "直接の型と継承を含む所属を比較。",
+          "conclusion": "False、True。"
+        },
+        {
+          "case": "boolはintのサブクラス",
+          "reading": "True→boolの型とbool→intの派生元を区別。",
+          "conclusion": "直接の型はboolだがintにも属する。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.2.2.json": "0931e060e3cff2e49086d22a48a76e80782cb8b6",
+        "src/examples/3.2.2.json": "c4e30edd1be1558184c9e828049a435bba1b5114",
+        "src/diagrams/c3-3.2.2.json": "d22b40375ffef45e7540e13541c4bdb999e5abaf"
+      }
+    },
+    "3.3.1": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "数値の等しさと型、演算結果の型、床除算と切り捨て、有限精度を実行例から説明。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード4件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "数値の等しさと型、演算結果の型、床除算と切り捨て、有限精度を実行例から説明。",
+      "links": [
+        "int_type",
+        "float_type",
+        "type"
+      ],
+      "figure_cases": [
+        {
+          "case": "3 + 2",
+          "reading": "加算結果と型。",
+          "conclusion": "5、int。"
+        },
+        {
+          "case": "6 / 2",
+          "reading": "通常除算の値と型。",
+          "conclusion": "3.0、float。"
+        },
+        {
+          "case": "3 + 0.5",
+          "reading": "混合型の加算。",
+          "conclusion": "3.5、float。"
+        },
+        {
+          "case": "除算と近似",
+          "reading": "三つの除算結果と比較結果を読む。",
+          "conclusion": "3.5、3、-4、False。"
+        },
+        {
+          "case": "床除算は商以下の最大の整数を選ぶ",
+          "reading": "数直線の±3.5から左の整数を選ぶ。",
+          "conclusion": "-4と3。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.3.1.json": "8996b81531a4eee492f81b748680d0e2cbe35ff9",
+        "src/examples/3.3.1.json": "6a58286c1b99ca5d82f64088f61f237e00459605",
+        "src/diagrams/c3-3.3.1.json": "98ad8daf7091dcba9a9e39cfffea85cb0a02a02f"
+      }
+    },
+    "3.3.2": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "識別番号、順序、空文字列、位置指定、連結と再束縛を一連の文字列操作として再構成。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード5件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "識別番号、順序、空文字列、位置指定、連結と再束縛を一連の文字列操作として再構成。",
+      "links": [
+        "string",
+        "str_type",
+        "type",
+        "immutable"
+      ],
+      "figure_cases": [
+        {
+          "case": "\"007\"",
+          "reading": "三つの枠は文字列の内容。",
+          "conclusion": "長さ3。"
+        },
+        {
+          "case": "\"A\" + \"B\"",
+          "reading": "左から連結。",
+          "conclusion": "AB。"
+        },
+        {
+          "case": "\"AB\" * 3",
+          "reading": "ABのまとまり三つ。",
+          "conclusion": "ABABAB。"
+        },
+        {
+          "case": "順序・空白・長さ",
+          "reading": "二つの出力行をコードに対応。",
+          "conclusion": "ABCD CDAB、0 1。"
+        },
+        {
+          "case": "文字列の構成図",
+          "reading": "引用符付き表記と三文字の枠を区別。",
+          "conclusion": "引用符は内容に含まれない。"
+        },
+        {
+          "case": "位置番号図",
+          "reading": "各文字の上の番号を見る。",
+          "conclusion": "0はA。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.3.2.json": "80ed93c86e062309b2326aefe3f39819c4e88126",
+        "src/examples/3.3.2.json": "970365d7c785ebeb17ea430fd27b96f50a59ec11",
+        "src/diagrams/c3-3.3.2.json": "59d9f1b686df07eb0b5644d06277a529824d9250"
+      }
+    },
+    "3.3.4": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "未測定と0、Noneへの束縛と未定義、None判定と真偽判定、戻り値を接続。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード4件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "未測定と0、Noneへの束縛と未定義、None判定と真偽判定、戻り値を接続。",
+      "links": [
+        "none",
+        "none_type",
+        "is_operator",
+        "truth_value",
+        "print",
+        "return_value"
+      ],
+      "figure_cases": [
+        {
+          "case": "None",
+          "reading": "is None、boolの順に読む。",
+          "conclusion": "True、False。"
+        },
+        {
+          "case": "0",
+          "reading": "同一性と真偽判定。",
+          "conclusion": "False、False。"
+        },
+        {
+          "case": "\"\"",
+          "reading": "空文字列について同じ二つの判定。",
+          "conclusion": "False、False。"
+        },
+        {
+          "case": "未測定と0を区別",
+          "reading": "二行のis None欄とbool欄を比較。",
+          "conclusion": "boolでは区別不能。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.3.4.json": "1c92140b3e5f03128eb87983c9ad69d06528156d",
+        "src/examples/3.3.4.json": "89782edc7ef4b1038db58087f4e6b2a7d35b37fa",
+        "src/diagrams/c3-3.3.4.json": "383dd376a6b4168f6c98f1889c9557b75886af0b"
+      }
+    },
+    "3.4.1": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "同じ演算子・異なる型、同じ型でも失敗、異なる型でも成功する反例を独立した実行例で整理。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード4件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "同じ演算子・異なる型、同じ型でも失敗、異なる型でも成功する反例を独立した実行例で整理。",
+      "links": [
+        "operator",
+        "type",
+        "operand",
+        "type_error",
+        "operation"
+      ],
+      "figure_cases": [
+        {
+          "case": "3 + 4",
+          "reading": "整数同士の+。",
+          "conclusion": "7。"
+        },
+        {
+          "case": "\"3\" + \"4\"",
+          "reading": "文字列の+。",
+          "conclusion": "34。"
+        },
+        {
+          "case": "3 + \"4\"",
+          "reading": "内側の演算が失敗。",
+          "conclusion": "TypeError。"
+        },
+        {
+          "case": "\"AB\" * 3",
+          "reading": "文字列と整数の*。",
+          "conclusion": "ABABAB。"
+        },
+        {
+          "case": "\"AB\" - \"B\"",
+          "reading": "str同士でも-は未対応。",
+          "conclusion": "TypeError。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.4.1.json": "6937b99f6b88b63f0b9b0ccf7b6c4a383a90d6b2",
+        "src/examples/3.4.1.json": "e32c6cd7a83a96d30b4540d1b37a8bb843db69ff",
+        "src/diagrams/c3-3.4.1.json": "d80a49ce40de032d5646167a4005f89a93ce5179"
+      }
+    },
+    "3.4.2": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "変換による別型の結果の取得、束縛、情報の消失、負数の切り捨てを具体例で説明。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード4件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "変換による別型の結果の取得、束縛、情報の消失、負数の切り捨てを具体例で説明。",
+      "links": [
+        "conversion",
+        "int_type",
+        "type",
+        "binding",
+        "float_type",
+        "str_type"
+      ],
+      "figure_cases": [
+        {
+          "case": "int(\"42\")",
+          "reading": "出力1行目が値、2行目が型。",
+          "conclusion": "42、int。"
+        },
+        {
+          "case": "str(42)",
+          "reading": "値と型の表示。",
+          "conclusion": "42、str。"
+        },
+        {
+          "case": "int(3.9)",
+          "reading": "小数部分を取り除く。",
+          "conclusion": "3、int。"
+        },
+        {
+          "case": "int(\"007\")",
+          "reading": "先頭ゼロを失う。",
+          "conclusion": "7、int。"
+        },
+        {
+          "case": "変換前後と逆変換",
+          "reading": "表でtextとnumber、逆変換結果を比較。",
+          "conclusion": "元の文字列は残るが逆変換は7。"
+        },
+        {
+          "case": "逆変換図",
+          "reading": "文字列007→整数7→文字列7の各矢印は変換。",
+          "conclusion": "表記は復元されない。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.4.2.json": "39f63d2df57d0c1f43e2e72542d0f4550841d0d2",
+        "src/examples/3.4.2.json": "7e72853ffd3f3cf0cf36fc33089e723b7e131cf7",
+        "src/diagrams/c3-3.4.2.json": "b3f4a8c1421d7b2bb850b3ff1762c31f9ba70b7b"
+      }
+    },
+    "3.4.3": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "変換の型要件と内容要件、入れ子式の失敗、例外前の出力と後続文の未実行を説明。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード6件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "変換の型要件と内容要件、入れ子式の失敗、例外前の出力と後続文の未実行を説明。",
+      "links": [
+        "conversion",
+        "value_error",
+        "type",
+        "value",
+        "type_error",
+        "exception"
+      ],
+      "figure_cases": [
+        {
+          "case": "int(\"42\")",
+          "reading": "内側変換成功。",
+          "conclusion": "42。"
+        },
+        {
+          "case": "int(\"abc\")",
+          "reading": "整数表記ではない。",
+          "conclusion": "ValueError、出力なし。"
+        },
+        {
+          "case": "int(None)",
+          "reading": "型が不適合。",
+          "conclusion": "TypeError。"
+        },
+        {
+          "case": "int(\"3.5\")",
+          "reading": "整数表記ではない。",
+          "conclusion": "ValueError。"
+        },
+        {
+          "case": "例外の後に進むか",
+          "reading": "開始を表示した後にintで例外。",
+          "conclusion": "終了は表示されない。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.4.3.json": "034a4c2fb0c49ae3162bd367f71266c2de61d8f4",
+        "src/examples/3.4.3.json": "be3ebc4c389036954b7dc43ac042bc8116226345",
+        "src/diagrams/c3-3.4.3.json": "ae05aeefaa4cb2d3a5b8ef2256f9b72e72505b13"
+      }
+    },
+    "3.5.1": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "等価性と同一性の判定、別々の対象と共有、型の異なる等値を比較。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード4件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "等価性と同一性の判定、別々の対象と共有、型の異なる等値を比較。",
+      "links": [
+        "object",
+        "list_type",
+        "equality",
+        "is_operator",
+        "identity",
+        "binding",
+        "id_builtin"
+      ],
+      "figure_cases": [
+        {
+          "case": "b = [10, 20]",
+          "reading": "別々のAとBへの矢印。",
+          "conclusion": "== True、is False。"
+        },
+        {
+          "case": "b = a",
+          "reading": "同じAへの矢印。",
+          "conclusion": "両方True。"
+        },
+        {
+          "case": "値は等しいが独立",
+          "reading": "Aだけに3を追加。",
+          "conclusion": "Bは変わらない。"
+        },
+        {
+          "case": "別々のリストの静的図",
+          "reading": "aとbから各枠へ矢印。",
+          "conclusion": "別々の対象。"
+        },
+        {
+          "case": "共有リストの静的図",
+          "reading": "二本の矢印が一つの枠を指す。",
+          "conclusion": "共有。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.5.1.json": "e7b1753e590d54dc29b7414c3ac87e64e92b6906",
+        "src/examples/3.5.1.json": "dc815e129ed6e71ba800643d5672d94973cb1658",
+        "src/diagrams/c3-3.5.1.json": "942c655c2c538ff51f92f9d501f6109128189c68"
+      }
+    },
+    "3.5.2": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "可変性と再束縛、リスト連結とappend、戻り値Noneを比較し、タプル内参照の例外的な理解を発展に置く。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード4件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "可変性と再束縛、リスト連結とappend、戻り値Noneを比較し、タプル内参照の例外的な理解を発展に置く。",
+      "links": [
+        "object",
+        "list_type",
+        "binding",
+        "mutable",
+        "identity",
+        "immutable",
+        "assignment"
+      ],
+      "figure_cases": [
+        {
+          "case": "共有した直後",
+          "reading": "aとbからAへ。",
+          "conclusion": "同じリスト。"
+        },
+        {
+          "case": "a.append(30)",
+          "reading": "Aへの矢印を維持、内容に30追加。",
+          "conclusion": "同一性維持。"
+        },
+        {
+          "case": "a = [10, 20, 30]",
+          "reading": "初期状態からaだけをBへ。",
+          "conclusion": "bはAのまま。"
+        },
+        {
+          "case": "追加操作の戻り値",
+          "reading": "1行目は両名前の内容、2行目はr。",
+          "conclusion": "両方[1, 2, 3]、None。"
+        },
+        {
+          "case": "追加前後の同一のリスト",
+          "reading": "上下のAの内容と矢印を比較。",
+          "conclusion": "内容のみ変化。"
+        },
+        {
+          "case": "名前xだけの参照先が変わる",
+          "reading": "上は整数3を共有、下はxのみ4へ。",
+          "conclusion": "yは3のまま。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.5.2.json": "5a7667a7fa9c3b3082d0dfa8ce98d531f6cd2339",
+        "src/examples/3.5.2.json": "a657b7cd662c10310ffaa0d00b4f17c24a626bb8",
+        "src/diagrams/c3-3.5.2.json": "334f573240d4336dd8c46f639de4feba18a47580"
+      }
+    },
+    "3.5.3": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "動的型付けと型の存在、型注釈と静的型検査の違いを実行例と関連付ける。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード4件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "動的型付けと型の存在、型注釈と静的型検査の違いを実行例と関連付ける。",
+      "links": [
+        "object",
+        "type",
+        "assignment",
+        "dynamic_typing",
+        "binding",
+        "type_error"
+      ],
+      "figure_cases": [
+        {
+          "case": "x = 10",
+          "reading": "整数に2を加える。",
+          "conclusion": "12。"
+        },
+        {
+          "case": "x = \"10\"",
+          "reading": "文字列と整数の+。",
+          "conclusion": "TypeError。"
+        },
+        {
+          "case": "型注釈と実行時の型",
+          "reading": "注釈付き名前への再代入後にtypeを表示。",
+          "conclusion": "str。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.5.3.json": "a93002bc36af68600b69044384366a271acb23d2",
+        "src/examples/3.5.3.json": "d20c3260563247dc95797339b1bec7f9653320c4",
+        "src/diagrams/c3-3.5.3.json": "a8e188e6c5c9a24fefbb599fa580188db9a8f0d5"
+      }
+    },
+    "3.6": {
+      "comparison": "旧本文の重複・説明順・図の前提を確認し、具体例から概念の関係を説明する新基準に再構成。",
+      "prerequisites": "第1・2章の式・値・評価・呼び出し・名前への代入を必要な箇所で再接続。具体的な過去の例を記憶することは前提にしない。",
+      "changes": "仕様、原因の型検査、変換、正常・異常入力検査を接続。負数は変換成功しても仕様不適合であり完成版ではないと明示。",
+      "visual": "静的図の内容を参照し、前後の読み方を再記述。操作図の各ケースのguideを個別に更新。画面での動作確認はCI。",
+      "assessment": "本文の完全なコード6件を期待出力・例外検査へ登録。主問題と本文の関係を確認。既存の演習・実行例を維持。",
+      "sentences": "仕様、原因の型検査、変換、正常・異常入力検査を接続。負数は変換成功しても仕様不適合であり完成版ではないと明示。",
+      "links": [
+        "expected",
+        "type",
+        "value",
+        "operation",
+        "conversion",
+        "test",
+        "testcase",
+        "value_error",
+        "type_error"
+      ],
+      "figure_cases": [
+        {
+          "case": "修正前",
+          "reading": "文字列連結。",
+          "conclusion": "1500500。"
+        },
+        {
+          "case": "修正後",
+          "reading": "整数変換・加算。",
+          "conclusion": "2000。"
+        },
+        {
+          "case": "不正な料金「未定」",
+          "reading": "内側intで例外。",
+          "conclusion": "ValueError。"
+        },
+        {
+          "case": "型と値の両方を検証",
+          "reading": "合計1000の後に条件判定False。",
+          "conclusion": "変換成功でも不適合。"
+        }
+      ],
+      "references": [
+        "2.3.1",
+        "2.4.2",
+        "2.4.3"
+      ],
+      "review_round": "connected-concept-v13.11",
+      "revision_kind": "本文再構成",
+      "status": "author-reviewed; independent learner and device evaluation pending",
+      "files": {
+        "src/lessons/3.6.json": "811dd60ccf03933fe12d6d95f67edae7e45de41f",
+        "src/examples/3.6.json": "675d217656585742967e31af85c6302259bd7d5e",
+        "src/diagrams/c3-3.6.json": "3de5c333401903a7ec77ee3642d9c068b3fd8b90"
       }
     }
   },
