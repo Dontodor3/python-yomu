@@ -86,7 +86,10 @@ try:
         page.locator('#lesson-prose button[data-term="input"]').click()
         expect(page.locator('#dict-body h2')).to_have_text(terms['input']['name'])
         page.locator('#dict-close').click()
+        expect(page.locator('#lesson-glossary button[data-term="input"]')).not_to_be_visible()
+        page.locator('details.lesson-glossary > summary').click()
         expect(page.locator('#lesson-glossary button[data-term="input"]')).to_be_visible()
+        assert page.locator('#lesson-glossary p').count()==0
         page.locator('#lesson-glossary button[data-term="input"]').click()
         expect(page.locator('#dict-body h2')).to_have_text(terms['input']['name'])
         page.locator('#dict-close').click()
