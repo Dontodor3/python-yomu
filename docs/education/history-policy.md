@@ -51,3 +51,7 @@ GitHubだけに依存しないため、Codexの作業環境で必要に応じて
 scripts/export_text_history.py は指定refの履歴から、教材・辞典・演習・図・ドキュメントの各コミット時点のファイル一覧とGit blobの生データを重複なくエクスポートする。実行例:
     python scripts/export_text_history.py ../python-yomu-text-history-2026-12-13 --ref main
 各commitのmanifestからpathとblobを照合できる。履歴全体が大きくなるためGit正本とは別の場所に出力。自動クラウド保存は未設定。初回はCodexで実行し、マニフェスト件数・Git blobハッシュ・抽出した旧版の一致を確認する。
+
+
+## 履歴エクスポーターの初期検証（2026-12-13）
+リポジトリ登録済みスクリプトとGit blob SHAが同一のコード（80ba98ffabaf6bf75eca6c8952cd184d313dcd49）を、独立した合成Gitリポジトリで実行。日本語UTF-8本文の作成→改訂→削除の3コミットについて、各マニフェスト、2種類の重複排除済みblob、git showとの完全バイト一致を確認し成功。実リポジトリの全履歴エクスポートはネットワーク制約により未実施。Codexで全cloneから実行して確認する。
