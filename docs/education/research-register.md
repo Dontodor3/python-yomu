@@ -95,3 +95,6 @@
 
 ## v13.11 公式資料の照合
 Python公式リファレンスの字句解析（https://docs.python.org/3/reference/lexical_analysis.html）、チュートリアルのエラー・例外（https://docs.python.org/3/tutorial/errors.html）、処理系の利用（https://docs.python.org/3/tutorial/interpreter.html）を確認。コメント、字句単位、解析と例外、対話とファイル実行を区別する。実行環境の版固有の詳細は教材の実行結果で確認する。
+
+## v13.12 公式仕様の再確認
+2026-12-13: Python 3.12公式リファレンスの式（https://docs.python.org/3.12/reference/expressions.html）、単純文（https://docs.python.org/3.12/reference/simple_stmts.html）、複合文（https://docs.python.org/3.12/reference/compound_stmts.html）、字句解析（https://docs.python.org/3.12/reference/lexical_analysis.html）を閲覧。名前の評価とNameError、式文、名前への代入と変更可能な対象への代入、複合文の節・スイート、物理行と論理行の関係を本文に反映。説明図は実装内部の完全な再現ではない。
