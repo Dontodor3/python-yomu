@@ -1,8 +1,8 @@
 {
   "id": "1.5",
   "title": "言語・Python・処理系",
-  "goal": "自然言語と人工言語、Python、コード、処理系の位置づけを説明できる。",
-  "body": "<p>プログラムを記述するための規則と、その記述を実行する仕組みを区別します。例えば数値120と3の積を表示するため、<span data-reviewed-term=\"python\">Python</span>では次のように書きます。</p><pre><code>print(120 * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div><p>括弧の中の120 * 3は掛け算を指定する記述です。Pythonでは星印を掛け算に用います。計算で得た360をprintに渡すと画面に表示されます。printのように呼び出して処理を行えるものの一種を<span data-reviewed-term=\"function\">関数</span>（function）と呼びます。ここではこのコードを読めれば十分で、関数の仕組みは後の章で詳しく説明します。</p><h3>言語の規則と意味</h3><p>記号とそれを組み合わせる規則によって内容を表現する仕組みを広い意味で<span data-reviewed-term=\"language_general\">言語</span>と呼びます。日本語や英語は人間の交流を通じて発展した<span data-reviewed-term=\"natural\">自然言語</span>（natural language）です。人が目的を定めて意図的に設計した言語を広い意味で<span data-reviewed-term=\"artificial\">人工言語</span>（artificial language）と呼びます。Pythonはプログラムを記述する目的で設計された<span data-reviewed-term=\"language\">プログラミング言語</span>（programming language）の一つです。</p><p>言語では、記述の書き方とその内容を区別できます。Pythonで掛け算を記述する際に二つの数の間に*を置くといった、許される記述の構造を<span data-reviewed-term=\"syntax\">構文</span>（syntax）と呼びます。その構造がどのような値や処理を表すかという規則を<span data-reviewed-term=\"semantics\">意味（意味論）</span>（semantics）と呼びます。自然言語にも文法や意味がありますが、プログラミング言語では実行可能な構造と動作を明確に定める必要があります。</p><p>数学では、ある記号の集合から作られる有限の記号列のうち、規則によって選ばれた記号列の集合を<span data-reviewed-term=\"formal\">形式言語</span>（formal language）と呼びます。プログラミング言語の構文は形式的な規則によって記述できます。ただし形式言語という数学的概念だけでは、それぞれの記号列の実行時の意味までは定まりません。自然・人工という分類は成立の仕方、形式言語は記号列の数学的な扱い方、プログラミング言語は用途に着目した概念です。分類の観点が異なります。</p><h3>言語・ソースコード・処理系</h3><p>Pythonは言語の名称です。print(120 * 3)のように言語の規則に従って書いた具体的な記述を<span data-reviewed-term=\"source\">ソースコード</span>（source code）と呼びます。同じ言語によって異なる目的のコードを記述できます。記述をファイルに保存しただけでは計算が行われないため、その記述を読み取って意味に従った処理を実行する仕組みが必要です。</p><p>この仕組みを実現する<span data-reviewed-term=\"software\">ソフトウェア</span>（コンピュータで利用するプログラムなど）を<span data-reviewed-term=\"implementation\">処理系（言語処理系）</span>（language implementation）と呼びます。代表的なPython処理系は<span data-reviewed-term=\"cpython\">CPython</span>です。Pythonという言語とCPythonという実装は同じものではありません。他の処理系もあり、対応する言語仕様の範囲では同じコードを実行できる場合があります。</p><p>下の図の左上は言語の規則、左下は具体的なコード、右側は処理系です。規則はコードの書き方と意味を定め、処理系はその規則を実現します。左下から右への矢印はソースコードを処理系に渡すこと、右側から下への矢印は実行時に出力が生じることを示します。言語の規則自体が計算を行うのではありません。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 380 198\" width=\"380\" height=\"198\" role=\"img\" aria-label=\"Pythonの規則とソースコード、CPythonの関係\"><rect class=\"edu-accent\" x=\"7\" y=\"8\" width=\"170\" height=\"44\" rx=\"5\"/><text x=\"92\" y=\"26\" font-size=\"13\" text-anchor=\"middle\">Python</text><text x=\"92\" y=\"41\" font-size=\"11\" text-anchor=\"middle\">構文と意味の規則</text><path class=\"edu-line\" d=\"M92 52V95\"/><text x=\"101\" y=\"77\" font-size=\"11\">規則に従う</text><rect class=\"edu-box\" x=\"7\" y=\"96\" width=\"170\" height=\"44\" rx=\"5\"/><text x=\"92\" y=\"113\" font-size=\"11\" text-anchor=\"middle\">ソースコード</text><text x=\"92\" y=\"129\" font-size=\"12\" text-anchor=\"middle\">print(120 * 3)</text><rect class=\"edu-box\" x=\"224\" y=\"96\" width=\"149\" height=\"44\" rx=\"5\"/><text x=\"298\" y=\"113\" text-anchor=\"middle\" font-size=\"13\">CPython</text><text x=\"298\" y=\"129\" text-anchor=\"middle\" font-size=\"11\">処理系</text><path class=\"edu-line\" d=\"M177 30H298V96\"/><text x=\"246\" y=\"22\" font-size=\"11\" text-anchor=\"middle\">規則を実現</text><path class=\"edu-line\" d=\"M177 118H224l-5 -5m5 5l-5 5\"/><path class=\"edu-line\" d=\"M298 140V165l-5 -5m5 5l5 -5\"/><rect class=\"edu-accent\" x=\"248\" y=\"166\" width=\"100\" height=\"28\" rx=\"4\"/><text x=\"298\" y=\"185\" text-anchor=\"middle\" font-size=\"12\">画面：360</text></svg></div><figcaption>言語は規則、コードは記述、処理系は実行を実現する仕組み</figcaption></figure><p>この区別はAIにプログラムを生成してもらう際にも重要です。AIがコードを生成することと、処理系がそのコードを実行することは別の作業です。言語仕様に適合したコードであっても、実行時の入力や環境によって得られる結果が変わる場合があります。</p>",
+  "goal": "記号と表す内容、文字とまとまりを区別し、言語の分類、Pythonコード、処理系の関係を説明できる。",
+  "body": "<p>人に計算を頼むことと、コンピュータに計算させることでは、使う表し方が違います。「120円の品を3個買うといくらですか」と人に頼めば、相手は状況から掛け算が必要だと判断できます。「1個120円で、3個なら？」という言い換えも通じるでしょう。一方、普通の電卓には文章ではなく、数字や計算のキーで指定します。<span data-reviewed-term=\"program\">プログラム</span>にも、処理を表すための書き方が必要です。</p>\n<h3>形そのものと、その形が表すもの</h3>\n<p>駅の案内の矢印は進む方向を示し、紙に書いた「3」は個数などの数を表します。矢印の形が通路そのものなのでも、「3」という文字が三つの物そのものなのでもありません。このように、何かを表し、読み手が内容を受け取る手掛かりとして働く形・音・文字などを、広い意味で<span data-reviewed-term=\"symbol\">記号</span>と呼びます。形だけで意味が決まるとは限りません。矢印がどの方向への案内かは置かれた場所に関わり、「3」を数として読むには表し方の約束が必要です。</p>\n<p>文字は、文章や、プログラミング言語で書く<span data-reviewed-term=\"source\">ソースコード</span>（以下、コード）を書くための単位です。例えば「p」「3」「*」はそれぞれ一文字です。文字も、名前や数や操作を表す記号として使えます。「記号」を英数字以外の印だけに限って使う場合もありますが、この節では文字や語も含む広い意味で使います。文字の個数と、意味を読み取るときのまとまりの個数は別です。</p>\n<h3>Pythonではどう表すか</h3>\n<p>先ほどこの節で挙げた代金を計算して表示するには、<span data-reviewed-term=\"python\">Python</span>では次のように書けます。入力する形と、表示される結果を区別して読んでください。</p>\n<pre><code>print(120 * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div>\n<p>120と3は計算に使う数の表記で、その間の*は掛け算を指定します。printは、渡された内容を画面などへ出力する機能の名前です。五文字p・r・i・n・tを一つの名前として読みます。丸括弧はprintを呼び出して渡す内容の範囲を示す記法の一部です。この例では、掛け算で得た360をprintに渡して表示します。*という形自体が計算を行うのではありません。</p>\n<p>printのように必要なデータを渡して処理を呼び出せるものの一種を<span data-reviewed-term=\"function\">関数</span>と呼びます。関数の仕組みは後で詳しく扱いますが、この一行では「括弧内で代金を求め、その結果を表示する」という役割を押さえてください。</p>\n<h3>言語の成り立ちと使い道</h3>\n<p>文字や音などの記号を、組み合わせ方の規則とともに使って内容を表す仕組みを、ここでは広い意味で<span data-reviewed-term=\"language_general\">言語</span>と呼びます。日本語や英語のように、人々の交流を通じて発展してきた言語は<span data-reviewed-term=\"natural\">自然言語</span>です。目的をもって意図的に設計された言語は<span data-reviewed-term=\"artificial\">人工言語</span>と呼ばれます。人工言語には、人間同士の交流を目的とするエスペラントもあります。</p>\n<p>Pythonは、プログラムを記述するために設計された<span data-reviewed-term=\"language\">プログラミング言語</span>の一つです。人工言語がすべてコンピュータ用なのではありません。次の表では、成り立ちと用途を別の列で比較します。</p>\n<table><thead><tr><th>例</th><th>成り立ち</th><th>用途の例</th></tr></thead><tbody><tr><td>日本語</td><td>自然言語</td><td>人間同士の交流</td></tr><tr><td>エスペラント</td><td>人工言語</td><td>人間同士の交流</td></tr><tr><td>Python</td><td>人工言語</td><td>プログラムの記述</td></tr></tbody></table>\n<p>日本語にも文法があります。ただし、人への依頼では状況による補いが働くのに対し、Pythonのコードでは受け付ける構造とその動作を仕様で定めます。二つの数の間に*を置くなど、記述の組み立て方に関わる規則が<span data-reviewed-term=\"syntax\">構文</span>です。その記述がどの値や処理を表すかが<span data-reviewed-term=\"semantics\">意味</span>です。自然言語でAIに依頼することと、Pythonの規則に従ったコードを実行することは別です。</p>\n<h3>形式言語は、まず並び方を扱う</h3>\n<p>使う記号をAとBの二つに限定し、ABとBAという並びだけを認める、と決めてみます。ABは認められ、AAやABAは認められません。ここではAが何を表すかを決めなくても、並びが対象に入るかを判断できます。</p>\n<p>数学では、基本単位として使う記号の有限集合をアルファベットと呼びます。英語の文字だけに限りません。その記号から作られる有限の列を記号列と呼び、そうした列のうち選んだものの集合を<span data-reviewed-term=\"formal\">形式言語</span>と呼びます。上の例の形式言語はABとBAの二つの列を含みます。集合を指定するために規則を使えますが、形式言語の定義そのものは列の集合であって、計算の意味まで指定するものではありません。</p>\n<p>Pythonでも、どの文字の並びを認めるかと、それが何を行うかを区別します。文字の並びから構文を読むための単位を<span data-reviewed-term=\"token\">トークン</span>と呼び、例えばprintという名前は五文字で一つの単位です。第2章では文字からトークン、式や文の構造へと読み進めます。形式言語の基本単位を文字とするかトークンとするかは、何を分析するかによって変わります。自然・人工という成り立ちの分類、プログラムを書くという用途、形式言語としての数学的な扱いは、同じ分類軸ではありません。</p>\n<h3>言語・ソースコード・処理系</h3><p>Pythonは言語の名称です。print(120 * 3)のように言語の規則に従って書いた具体的な記述をソースコードと呼びます。同じ言語によって異なる目的のコードを記述できます。記述をファイルに保存しただけでは計算が行われないため、その記述を読み取って意味に従った処理を実行する仕組みが必要です。</p><p>この仕組みを実現する<span data-reviewed-term=\"software\">ソフトウェア</span>（コンピュータで利用するプログラムなど）を<span data-reviewed-term=\"implementation\">処理系（言語処理系）</span>（language implementation）と呼びます。代表的なPython処理系は<span data-reviewed-term=\"cpython\">CPython</span>です。Pythonという言語とCPythonという実装は同じものではありません。他の処理系もあり、対応する言語仕様の範囲では同じコードを実行できる場合があります。</p><p>下の図の左上は言語の規則、左下は具体的なコード、右側は処理系です。規則はコードの書き方と意味を定め、処理系はその規則を実現します。左下から右への矢印はソースコードを処理系に渡すこと、右側から下への矢印は実行時に出力が生じることを示します。言語の規則自体が計算を行うのではありません。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 380 198\" width=\"380\" height=\"198\" role=\"img\" aria-label=\"Pythonの規則とソースコード、CPythonの関係\"><rect class=\"edu-accent\" x=\"7\" y=\"8\" width=\"170\" height=\"44\" rx=\"5\"/><text x=\"92\" y=\"26\" font-size=\"13\" text-anchor=\"middle\">Python</text><text x=\"92\" y=\"41\" font-size=\"11\" text-anchor=\"middle\">構文と意味の規則</text><path class=\"edu-line\" d=\"M92 52V95\"/><text x=\"101\" y=\"77\" font-size=\"11\">規則に従う</text><rect class=\"edu-box\" x=\"7\" y=\"96\" width=\"170\" height=\"44\" rx=\"5\"/><text x=\"92\" y=\"113\" font-size=\"11\" text-anchor=\"middle\">ソースコード</text><text x=\"92\" y=\"129\" font-size=\"12\" text-anchor=\"middle\">print(120 * 3)</text><rect class=\"edu-box\" x=\"224\" y=\"96\" width=\"149\" height=\"44\" rx=\"5\"/><text x=\"298\" y=\"113\" text-anchor=\"middle\" font-size=\"13\">CPython</text><text x=\"298\" y=\"129\" text-anchor=\"middle\" font-size=\"11\">処理系</text><path class=\"edu-line\" d=\"M177 30H298V96\"/><text x=\"246\" y=\"22\" font-size=\"11\" text-anchor=\"middle\">規則を実現</text><path class=\"edu-line\" d=\"M177 118H224l-5 -5m5 5l-5 5\"/><path class=\"edu-line\" d=\"M298 140V165l-5 -5m5 5l5 -5\"/><rect class=\"edu-accent\" x=\"248\" y=\"166\" width=\"100\" height=\"28\" rx=\"4\"/><text x=\"298\" y=\"185\" text-anchor=\"middle\" font-size=\"12\">画面：360</text></svg></div><figcaption>言語は規則、コードは記述、処理系は実行を実現する仕組み</figcaption></figure><p>この区別はAIにプログラムを生成してもらう際にも重要です。AIがコードを生成することと、処理系がそのコードを実行することは別の作業です。言語仕様に適合したコードであっても、実行時の入力や環境によって得られる結果が変わる場合があります。</p>",
   "example": "Python＝言語。print(120 * 3)＝ソースコード。CPython＝その言語を実現する処理系。",
   "question": "Pythonで書かれたコードの意味に従って処理を行うためのソフトウェアはどれですか？",
   "options": [
@@ -18,8 +18,9 @@
   ],
   "demo": "",
   "detail": "",
-  "source": "Python 3.14 Tutorial / Using the Python Interpreter、Python Glossary、一般言語・形式言語の区別は教育上の整理。 Python公式チュートリアル 2.1・2.1.2 https://docs.python.org/3.14/tutorial/interpreter.html",
+  "source": "https://plato.stanford.edu/entries/peirce-semiotics/ （記号論の一理論。一般概念の唯一の定義とはしない）。https://www.cl.cam.ac.uk/teaching/1718/DiscMath/RLFA-notes.pdf （形式言語）。https://docs.python.org/3.12/reference/lexical_analysis.html 。本文・比較表は独自作成。",
   "terms": [
+    "symbol",
     "python",
     "function",
     "language_general",
@@ -32,7 +33,9 @@
     "source",
     "software",
     "implementation",
-    "cpython"
+    "cpython",
+    "token",
+    "program"
   ],
   "track": "python",
   "extra_questions": [
@@ -46,6 +49,34 @@
       "feedback": [
         "記述と実行を区別します。",
         "コードを読み取り実行する仕組みが必要です。"
+      ]
+    },
+    {
+      "question": "「記号は英数字以外の印だけ」と考えると、この節の説明とどこが合いませんか？",
+      "options": [
+        "文字や語も、内容を表す記号として使われる",
+        "すべての記号は一文字である",
+        "形が同じなら常に意味も同じである"
+      ],
+      "correct": 0,
+      "feedback": [
+        "この節の広い意味では、文字や語も内容を表す働きに着目して記号として扱います。",
+        "printは複数の文字で一つの名前を表します。",
+        "文脈や規則によって同じ形の役割が変わります。"
+      ]
+    },
+    {
+      "question": "AとBを使いABとBAだけを認める形式言語を定めました。これだけで分かるのは？",
+      "options": [
+        "ABを実行したときの計算結果",
+        "ABがその言語に含まれ、AAは含まれないこと",
+        "Aが必ず数1を表すこと"
+      ],
+      "correct": 1,
+      "feedback": [
+        "記号列を選ぶだけでは実行の意味は決まりません。",
+        "列の集合への所属を判断できます。意味は別に定める必要があります。",
+        "この例ではAの意味を指定していません。"
       ]
     }
   ]

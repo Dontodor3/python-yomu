@@ -57,7 +57,7 @@ try:
         assert len([l for l in lessons if l['id'].startswith('7.')])==10
         assert len([l for l in lessons if l['id'].startswith('5.')])==9
         assert sum(l['track']=='math' for l in lessons)==17
-        assert set(terms) >= set(baseline['term_ids']) and len(terms)==263 and set(terms)==set(catalog['terms'])
+        assert set(terms) >= set(baseline['term_ids']) and len(terms)==264 and set(terms)==set(catalog['terms'])
         assert sum(map(len,examples.values()))==299
         assert set(expected_examples)==set(examples)
         assert all(len(expected_examples[k])==len(v) for k,v in examples.items())
@@ -75,7 +75,7 @@ try:
         assert version_response.ok
         assert version_response.json() == json.loads((ROOT/'site/version.json').read_text(encoding='utf-8'))
         results['published_version'] = version_response.json()
-        results['counts'] = {'lessons':113,'python':96,'math':17,'terms':263,'examples':299}
+        results['counts'] = {'lessons':113,'python':96,'math':17,'terms':264,'examples':299}
         # Matching a glossary spelling must never create an inline link.
         page.evaluate("go(1)")
         assert page.locator('#lesson-prose .auto-term').count()==0
