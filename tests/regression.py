@@ -87,7 +87,7 @@ try:
         expect(page.locator('#dict-body h2')).to_have_text(terms['input']['name'])
         page.locator('#dict-close').click()
         panel = page.locator('#lesson-glossary-panel')
-        expect(panel).not_to_have_attribute('open', '')
+        assert not panel.evaluate('(el)=>el.open')
         expect(page.locator('#lesson-glossary button[data-term="input"]')).not_to_be_visible()
         panel.locator('summary').click()
         expect(page.locator('#lesson-glossary button[data-term="input"]')).to_be_visible()
