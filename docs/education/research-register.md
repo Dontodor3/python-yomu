@@ -121,3 +121,6 @@ CS50P Lecture 0 https://cs50.harvard.edu/python/notes/0/ と東京大学Python�
 - C declarations https://www.cppreference.com/c/language/declarations 、initialization https://www.cppreference.com/c/language/initialization 、assignment https://en.cppreference.com/c/language/operator_assignment ：宣言と初期化を分け、Cの代入が式であることを確認。C23等の例外的な宣言形式を一般化せず、関数内のint変数に限定した。
 - Python compound statements https://docs.python.org/3.14/reference/compound_stmts.html 、C statements https://en.cppreference.com/c/language/statements ：文の所属を決める字下げと中括弧の比較に適用。
 - Harvard CS50x 2026 Week 6 https://cs50.harvard.edu/x/notes/6/ ：CとPythonの比較による導入の参考。教育的有効性の独立評価ではない。比較は代入と文の所属に限定し、Cを前提にしない。
+
+## v13.20 追加参照
+Python 3.14.11公式 Lexical analysis（https://docs.python.org/3.14/reference/lexical_analysis.html）、Expressions（https://docs.python.org/3.14/reference/expressions.html）、Simple statements（https://docs.python.org/3.14/reference/simple_stmts.html）の取得内容を参照。字句・構文の区別、式文、括弧、コメントの説明に適用。University of Helsinki Python MOOC 2026のGetting started（https://programming-26.mooc.fi/part-1/1-getting-started/）とProgramming terminology（https://programming-26.mooc.fi/part-2/1-programming-terminology/）の検索結果、Harvard CS50x Lecture 6（https://cs50.harvard.edu/x/notes/6/）の取得ページを参照。コメントと実行の区別・具体例から用語に進む設計の参考。全文精読・独立教育効果検証ではない。
