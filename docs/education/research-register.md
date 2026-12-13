@@ -1,13 +1,4 @@
 # プログラミング教育研究台帳
-
-## 2026-12-13 記号バッチの原典確認（該当箇所のみ）
-- https://plato.stanford.edu/entries/peirce-semiotics/ ：冒頭の三項関係と記号分類。記号の形と対象・解釈を区別する背景に使用。一理論を一般概念の唯一の定義にしない。
-- https://www.cl.cam.ac.uk/teaching/1718/DiscMath/RLFA-notes.pdf ：スライド7〜10。有限アルファベット、有限記号列、列の集合としての形式言語を確認し1.5とformal辞典へ反映。講義全体を精読したとはしない。
-- https://docs.python.org/3.12/reference/lexical_analysis.html ：operators/delimitersと字句単位。+=の字句分類と動作を別軸で説明。標準ライブラリtokenizeの分類と混同しない。
-- https://cs50.harvard.edu/python/notes/0/ ：初回コード、引用符・変数・出力の導入部分。具体的結果から少しずつ変更する構成を参照。変数のcontainer比喩は本教材の参照モデルへそのまま移さない。
-- https://utokyo-ipp.github.io/1/1-1.html ：簡単な算術計算とコード/結果の並置。Notebookの式自動表示と本教材のprintによる表示は異なるため、操作や説明を直接転用しない。
-- https://www.raspberrypi.org/blog/using-primm-to-teach-programming-a-new-short-course-for-educators/ ：PRIMMの公開実践解説。読む・予測・実行・理由の調査という設計を参照。成人独学での効果を実証したという意味ではない。
-- https://s23.cs251.com/Text/03_Languages_Encodings_and_Problems/contents.html も比較したが、その資料は無限列も扱う。本バッチでは有限列を扱うCambridgeの定義に範囲を固定。検索で見つけた説明を無批判に統合しない。
 更新日：2026-12-12
 
 本台帳は研究の閲覧可能な要旨・公開説明から抽出した設計判断であり、全論文の全文精読や研究結果の再解析を済ませたとは主張しない。研究の対象者・言語・指導環境と本教材（成人の独学・AIコード読解）の違いに注意する。Python仕様は公式リファレンスで別途確認する。
