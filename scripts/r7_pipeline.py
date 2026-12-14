@@ -1,0 +1,105 @@
+"""R7: reuse R6 deterministic candidate detection; track distinct evidence layers.
+No author self-approval, no semantic judgment inferred from string matching.
+"""
+import argparse, json, sys, re, hashlib, html
+from pathlib import Path
+import r6_pipeline as r6
+ROOT=r6.ROOT; R=ROOT/'docs/education/r7'; W=ROOT/'r7-work'
+def load(p):return json.loads(p.read_text(encoding='utf-8'))
+def dump(p,x):r6.dump(p,x)
+def text_hash(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def fingerprint(p,id):
+    x=p.packet(id)
+    return r6.digest({'lesson':x['lesson'],'plan':x['plan'],'dictionary':x['dictionary'],'dependency':x['plan_hash'],'policy':text_hash(R/'WORKFLOW.md')})
+def chapter_ids(p,chapter):
+    return p.plan['chapters'][int(chapter)-1]['lessons'] if chapter!='math' else [i for i in p.ids if i.startswith('math-')]
+def check_cards(x,decisions):
+    """Require every detected term group to be decided, with real chosen marker. Earlier homonyms need reasons."""
+    groups=x['links']['groups']; errs=list(x['links']['structural_errors'])
+    if set(groups)!=set(decisions):errs.append({'missing_decisions':sorted(set(groups)-set(decisions)),'stale_decisions':sorted(set(decisions)-set(groups))})
+    for k,hs in groups.items():
+        if k not in decisions:continue
+        d=decisions[k]; actual=[h for h in hs if h['linked']]
+        if not d.get('reason','').strip():errs.append({'no_reason':k})
+        if d['status']=='linked':
+            if len(actual)!=1 or actual[0]['id']!=d.get('occurrence'):errs.append({'wrong_marker':k})
+            elif any((h['block'],h['start'])<(actual[0]['block'],actual[0]['start']) for h in hs) and not d.get('earlier_reason'):errs.append({'earlier_occurrence':k})
+        elif d['status']=='excluded':
+            if actual:errs.append({'excluded_has_marker':k})
+        else:errs.append({'unresolved':k})
+    return errs
+
+def verify_legacy_examples(before,after):
+    """Pilot only: all authored example/question records must remain. Later substitutions need review."""
+    for l in before:
+        n=next(z for z in after if z['stable_id']==l['stable_id'])
+        for field in ('examples','question','options','correct','feedback','extra_questions'):
+            assert n[field]==l[field],(l['stable_id'],field,'changed/removed pilot asset')
+
+def prepare(p,chapter):
+    ids=chapter_ids(p,chapter);packets=[p.packet(i) for i in ids]; terms={k:v for x in packets for k,v in x['dictionary'].items()}
+    # Human/AI reading packet: full prose and questions once, dictionary definition once.
+    # Exact occurrence details remain available in the deterministic source packet.
+    lessons=[]
+    for x in packets:
+        l=x['lesson']; links=x['links']; summary={}
+        for k,hs in links['groups'].items():
+            chosen=next((h for h in hs if h['linked']),hs[0]); b=links['blocks'][chosen['block']]['text']
+            summary[k]={'count':len(hs),'chosen':chosen,'excerpt':b[max(0,chosen['start']-24):chosen['end']+24], 'first':hs[0]}
+        lessons.append({'id':x['id'],'path':x['path'],'lesson':l,'plan':x['plan'],'candidate_summary':summary,'structural_errors':links['structural_errors']})
+    data={'chapter':chapter,'fingerprints':{i:fingerprint(p,i) for i in ids},'lessons':lessons,'dictionary':{k:{'name':v['name'],'definition':v['definition'],'related':v.get('related',[]),'source_path':('src/redesign-r3/terms.json' if k in load(r6.SRC/'redesign-r3/terms.json') else 'src/terms/'+k+'.json')} for k,v in terms.items()},'asset_index':str((R/'assets'/f'chapter{chapter}.md').relative_to(ROOT)),'review_instruction':'独立セッションで全文を読む。章の資料・読解・非退行・辞典・図・演習・依存の実質を評価。著者の合格宣言を根拠にしない。各節の具体的な根拠と重大/軽微欠陥を記録。候補の詳細と辞典全文は原典を必要時に開く。未確認を合格にしない。機械合格と人間試読は別。'}
+    dump(W/f'chapter{chapter}-packet.json',data);print('Review packet bytes:',(W/f'chapter{chapter}-packet.json').stat().st_size);return data
+
+def validate_review(p,review):
+    """Validate scope/version/anchors, not the truth or independence of reviewer claims."""
+    ids=chapter_ids(p,str(review['chapter'])); rows=review['lessons']; assert review.get('session_ref') and review.get('role')=='independent_ai', 'independent session reference required'
+    assert len(rows)==len(ids) and set(rows)==set(ids),'missing/extra review rows'
+    for id in ids:
+        row=rows[id];x=p.packet(id)
+        assert x['lesson'] and row['fingerprint']==fingerprint(p,id),(id,'stale or missing lesson')
+        assert row['verdict'] in ('pass','fail','blocked')
+        assert set(row['checks'])=={'readability','accuracy','legacy','assessment','terms_and_figures'},(id,'missing review category')
+        hay=html.unescape(re.sub(r'<[^>]+>','',x['lesson']['body']))+'\n'+json.dumps(x['lesson'],ensure_ascii=False)
+        for v in row['checks'].values():
+            assert v['status'] in ('pass','fail','blocked') and v['evidence'].strip()
+            assert v['anchor'] and v['anchor'] in hay,(id,'anchor not in manuscript')
+        if row['verdict']=='pass':assert all(v['status']=='pass' for v in row['checks'].values()) and not row['defects'],(id,'unresolved review')
+        else:assert row['defects'],(id,'missing defect')
+    return review
+
+def status(p):
+    path=R/'reviews'/'pilot-status.json'; saved=load(path) if path.exists() else {}; rows=[]; independent={}
+    for f in (R/'reviews').glob('chapter*-independent.json'):
+        try:
+            rec=validate_review(p,load(f));independent.update({k:v['verdict'] for k,v in rec['lessons'].items()})
+        except (AssertionError,KeyError,ValueError,TypeError):continue
+    for i in p.ids:
+        implemented= i in p.current or i.startswith('math-')
+        cur=fingerprint(p,i) if implemented else None
+        s=saved.get('lessons',{}).get(i,{})
+        fresh=cur is not None and s.get('fingerprint')==cur
+        rows.append({'id':i,'implemented':implemented,'fingerprint':cur,'author':'reviewed' if fresh and s.get('author')=='reviewed' else 'pending','independent_ai':{'pass':'passed','fail':'failed','blocked':'blocked'}.get(independent.get(i),'pending'),'mechanical':s.get('mechanical','pending') if fresh else 'pending','human_trial':s.get('human_trial','not_run') if fresh else 'not_run'})
+    data={'workflow':'R7-pilot','planned_python':len(p.order),'implemented_python':len(p.current),'math':len(p.ids)-len(p.order),'independent_approved':sum(r['independent_ai']=='passed' for r in rows),'human_tested':sum(r['human_trial']=='passed' for r in rows),'next':'第1章の統合独立教育審査（未実施なら保留）。CIの結果と差戻しを確認後、修正・再審査。','rows':rows}
+    dump(R/'PROGRESS.json',data);print({k:v for k,v in data.items() if k!='rows'});return data
+
+def pilot(p):
+    ids=chapter_ids(p,'1');before=load(R/'baselines/chapter1-r63.json');after=[p.current[i][1] for i in ids];verify_legacy_examples(before,after)
+    decisions=load(R/'reviews/term-decisions.json');errs=[]
+    for i in ids:
+        x=p.packet(i);es=check_cards(x,decisions[i]);errs.extend([{'id':i,'issue':e} for e in es])
+    report={'chapter':1,'fingerprints':{i:fingerprint(p,i) for i in ids},'examples_preserved':sum(len(x['examples']) for x in after),'questions_preserved':sum(1+len(x['extra_questions']) for x in after),'cards':sum(len(x['terms']) for x in after),'candidate_decisions':sum(len(x) for x in decisions.values()),'errors':errs,'scope':'structural and pilot nondeletion only; not education approval'}
+    dump(W/'pilot-structure.json',report);print(report);assert not errs,errs
+
+def main():
+    a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
+    if args.cmd=='prepare':prepare(p,args.chapter)
+    elif args.cmd=='pilot':pilot(p)
+    elif args.cmd=='record':
+        assert args.input is not None,'--input required'; review=validate_review(p,load(args.input));dump(R/'reviews'/f"chapter{review['chapter']}-independent.json",review);print('Review format and current fingerprints verified; independent provenance not machine-certified.');status(p)
+    else:
+        s=status(p)
+        if args.cmd=='gate':
+            # No generic acceptance of author flags: an independent record format is not yet validated for this trial.
+            # A later release implementation needs current independent records and all technical CI evidence.
+            print('R7 pilot: formal release remains blocked. Independent review/import and final approval required.');raise SystemExit(1)
+if __name__=='__main__':main()

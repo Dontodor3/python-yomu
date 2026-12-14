@@ -1,0 +1,48 @@
+name: R7 pilot validation (no deployment)
+on:
+  push:
+    branches: ['rebuild/r7']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: r7-pilot-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python scripts/check_curriculum_r3.py
+      - run: python tests/test_r6_pipeline.py
+      - run: python tests/test_r7_pipeline.py
+      - run: python scripts/r7_pipeline.py pilot
+      - run: python scripts/r7_pipeline.py prepare --chapter 1
+      - run: python scripts/build_redesign_r3.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build_redesign_r3.py
+      - run: pip install -r requirements-test.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/redesign_r3_browser.py
+      - run: python tests/r6_run_browser.py
+      - run: python tests/r6_math_browser.py
+      - run: python tests/r6_runtime.py
+      - name: Verify original assets and old version regression
+        run: python tests/regression.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r7-pilot-evidence
+          path: |
+            r7-work/
+            r3-build/
+            test-results/
+          retention-days: 14
