@@ -174,3 +174,7 @@ F23 改訂は実教材のブラウザ閲覧と版の一致を確認して報告�
 R3.1（最新）：curriculum-r3-concepts.md と curriculum-r3-change-log.md も参照。第21章を一般要件・設計とし、Web/DBより前に置く。選択ルートを尊重。修正後は scripts/check_curriculum_r3.py と本文の再読を別々に実施する。
 
 R3.2（最新）：知識の分類地図 curriculum-r3-knowledge-map.md、章別教授法/評価 curriculum-r3-pedagogy.md を必ず参照。R3.2は本文未制作の詳細設計。章・節の順序は前提と理解の評価に基づき修正可能。構造検査workflowを教育品質判定と混同しない。
+
+
+# R4 最優先：教育資産の非退行と具体的な執筆・検証
+`docs/education/authoring-nonregression-r4.md` を着手前に読み、規約のA〜Fを実施する。旧版の説明資産を原則保持し、移動・統合・修正の対応と理由を節別に残す。分類・包含・導入理由を省略したまま新概念へ進まない。技術合格と教育的な著者検査と独立学習者評価を区別する。未確認の版を全確認と表現しない。
