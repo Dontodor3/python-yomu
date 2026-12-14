@@ -6,9 +6,14 @@ SRC=ROOT/'src'
 cat=json.loads((SRC/'catalog.json').read_text())
 def read(group,key):
     return json.loads((SRC/group/(key+'.json')).read_text())
-pilot=[l for f in ('chapter1.json','chapter2.json','chapter3.json','chapter4.json') for l in json.loads((SRC/'redesign-r3'/f).read_text())]
+chapter_files=sorted((SRC/'redesign-r3').glob('chapter*.json'),key=lambda p:int(p.stem.removeprefix('chapter')))
+pilot=[l for f in chapter_files for l in json.loads(f.read_text())]
 plan=json.loads((ROOT/'docs/education/curriculum-r3.json').read_text())
-assert [l['stable_id'] for l in pilot]==[i for ch in plan['chapters'][:4] for i in ch['lessons']]
+expected=[(stable,f'R3-{i+1}.{j+1}') for i,ch in enumerate(plan['chapters']) for j,stable in enumerate(ch['lessons'])]
+assert [(l['stable_id'],l['id']) for l in pilot]==expected[:len(pilot)], 'Candidate lessons must follow the curriculum order and display numbering'
+assert pilot
+chapter_count=int(pilot[-1]['id'].split('.')[0].removeprefix('R3-'))
+chapter_titles=[f'第{i+1}章 {ch["title"]}' for i,ch in enumerate(plan['chapters'])]
 terms_extra=json.loads((SRC/'redesign-r3'/'terms.json').read_text())
 original=[read('lessons',k) for k in cat['lessons']]
 terms={k:read('terms',k) for k in cat['terms']}
@@ -57,14 +62,14 @@ def change(old,new):
     assert old in js,old
     js=js.replace(old,new)
 # Keep both old and new progress isolated (including imports).
-for a,b in [('py-v5-progress','py-r3-ch14-v1-progress'),('py-v8-records','py-r3-ch14-v1-records'),('python-yomu-progress-v8','python-yomu-progress-r3-ch14-v1'),('python-progress-v8.json','python-progress-r3-ch14-v1.json')]:
+for a,b in [('py-v5-progress','py-r6-candidate-v1-progress'),('py-v8-records','py-r6-candidate-v1-records'),('python-yomu-progress-v8','python-yomu-progress-r6-candidate-v1'),('python-progress-v8.json','python-progress-r6-candidate-v1.json')]:
     change(a,b)
 change("python: 0,","python: 0,\n        archive: lessons.findIndex(x => x.track === 'archive'),")
 change("track === 'math' ? '情報数学｜独立コース' : 'Python本編'","track === 'math' ? '情報数学｜独立コース' : track === 'archive' ? '旧教材（参照）' : '再設計R3・第1〜4章'")
 change("track === 'python' && (j === 0","track === 'archive' && (j === 0")
 # Candidate chapter labels and IDs are independent of archive numbering.
 change("function learningLabel(l) {","function learningLabel(l) {\n        if(l.id.startsWith('R3-'))return l.id.slice(3);")
-change("track === 'archive' && (j === 0","track === 'python' && (j === 0 || group[j-1][0].id.split('.')[0]!==x.id.split('.')[0]) ? '<h2 class=\"mathhead\">'+(['第1章 最初の実行とプログラムの役割','第2章 値と型、式を読む','第3章 名前と代入、実行状態','第4章 関数の利用と定義'][Number(x.id.slice(3).split('.')[0])-1])+'</h2>' : track === 'archive' && (j === 0")
+change("track === 'archive' && (j === 0","track === 'python' && (j === 0 || group[j-1][0].id.split('.')[0]!==x.id.split('.')[0]) ? '<h2 class=\"mathhead\">'+(@@R6_CHAPTER_TITLES@@[Number(x.id.slice(3).split('.')[0])-1])+'</h2>' : track === 'archive' && (j === 0")
 change("Python｜第${l.id.split('.')[0]}章","Python｜第${l.id.startsWith('R3-')?l.id.slice(3).split('.')[0]:l.id.split('.')[0]}章")
 change(':l.id}</div><h1>',':learningLabel(l)}</div><h1>')
 # Escape candidate question text; the legacy renderer expects some markup.
@@ -92,7 +97,7 @@ function pilotTrace(trace){
 a=js.index("        document.getElementById('lesson').innerHTML = `<article id=\"course-guide\">")
 b=js.index("        if(push && location.hash",a)
 js=js[:a]+"""        document.getElementById('lesson').innerHTML = `<article id="course-guide">
-<h1>Pythonを読む — 全体再設計 R3.4</h1>
+<h1>Pythonを読む — 全体再設計 R6（候補）</h1>
 <p>第1〜4章の27節の試読版です。コードの実行、値・型・式、名前と代入、関数の利用と定義を学びます。後続の新課程は未実装です。旧96節は参照用の別コースとして残し、情報数学17節は変更していません。</p>
 <div class="guide-actions"><button class="primary" onclick="switchTrack('python')">新第1〜4章を学ぶ</button><button onclick="switchTrack('archive')">旧96節を参照する</button><button onclick="switchTrack('math')">情報数学</button></div>
 <p>本文の初出用語を押すと、その節の説明と辞典を確認できます。実行欄は実際のPythonを使います（初回通信が必要）。学習記録はR3第1〜4章専用で旧版を上書きしません。</p>
@@ -100,8 +105,12 @@ js=js[:a]+"""        document.getElementById('lesson').innerHTML = `<article id=
 <h2>比較と参照</h2><p>新経路と旧経路を切り替えて比較できます。新経路の終了後は旧章を続けて読むことを必須としません。</p>
 <p><a href="https://dontodor3.github.io/python-yomu/preview/">元のalpha.8プレビュー</a></p></article>`;
 """+js[b:]
-shell=(SRC/'shell.html').read_text().replace('v14.0-alpha.8','R3.4・第1〜4章 再編集').replace('Python本編96節・情報数学17節','新第1〜4章27節・旧参照96節・情報数学17節')
+js=js.replace('@@R6_CHAPTER_TITLES@@',json.dumps(chapter_titles,ensure_ascii=False))
+js=js.replace('第1〜4章の27節',f'第1〜{chapter_count}章の{len(pilot)}節').replace('第1〜4章',f'第1〜{chapter_count}章')
+js=js.replace('後続の新課程は未実装です。', '後続の新課程は未実装です。' if len(pilot)<len(expected) else '新課程の全節を収録しています。')
+shell=(SRC/'shell.html').read_text().replace('v14.0-alpha.8','R6・第1〜4章 改訂候補').replace('Python本編96節・情報数学17節','新第1〜4章27節・旧参照96節・情報数学17節')
 shell=shell.replace('Python本編</button','新第1〜4章</button><button data-track="archive" onclick="switchTrack(\'archive\')" type="button">旧教材（参照）</button',1)
+shell=shell.replace('第1〜4章27節',f'第1〜{chapter_count}章{len(pilot)}節').replace('第1〜4章',f'第1〜{chapter_count}章')
 shell=re.sub(r'<script>if\(\'serviceWorker\'.*?</script>','',shell)
 shell=re.sub(r'<link rel="manifest"[^>]*>','',shell)
 groups={'LESSONS':all_lessons,'TERMS':terms,'EXAMPLES':examples,'DIAGRAMS':diagrams}
