@@ -1,6 +1,6 @@
 # 国際教材・リソース比較台帳 R2（2026-12-14）
 
-目的：中高生中心・成人独学・大学教養のAI時代のPython読解教材の比較設計。以下は独立した教材/コース/ツール単位で60件。ページの検索ヒットや同一コースの章を水増ししない。MIT・Runestone等の派生や同系列の資料は独立した教育効果の証拠とみなさない。閲覧した範囲を明記し、タイトル/概要だけの資料を全文精読済みとしない。地域は提供機関・対象に基づく概略。教材の著作権を尊重し、外部本文・PDFを無断転載しない。
+目的：中高生中心・成人独学・大学教養のAI時代のPython読解教材の比較設計。以下は独立した教材/コース/ツール単位で68件。ページの検索ヒットや同一コースの章を水増ししない。MIT・Runestone等の派生や同系列の資料は独立した教育効果の証拠とみなさない。閲覧した範囲を明記し、タイトル/概要だけの資料を全文精読済みとしない。地域は提供機関・対象に基づく概略。教材の著作権を尊重し、外部本文・PDFを無断転載しない。
 
 ## S 学校向け（14件）
 |ID|資料・対象|確認した範囲|本教材での適用・比較観点|
@@ -20,7 +20,7 @@
 |S13|[Code Avengers](https://www.codeavengers.com/) / NZ発・中高/一般|サービス概要|年齢別・自習型の構成と学習記録を比較。個別講座未読。|
 |S14|[数研出版 高等学校 情報I](https://www.chart.co.jp/kyokasho/26kou/joho/kou/) / 日本・高校|出版社の教材概要|既習との接続、想起・章末整理・疑似言語の位置。教科書全文未取得。|
 
-## U 大学・公開講座（20件）
+## U 大学・公開講座（28件）
 |ID|資料・対象|確認した範囲|本教材での適用・比較観点|
 |---|---|---|---|
 |U01|[Helsinki Python Programming MOOC 2026](https://programming-26.mooc.fi/part-1/) / フィンランド・大学/一般|第1部目次|早期の実行・入力・変数・算術・分岐。導入と発展を分ける。|
@@ -43,6 +43,14 @@
 |U18|[MIT Missing Semester 2026](https://missing.csail.mit.edu/2026/) / 米国・大学/実務|講義目次・概要|Shell・環境・デバッグ・Git・配布・エージェント・品質。AIを横断的に扱う。|
 |U19|[Harvard CS50 Web](https://cs50.harvard.edu/web/weeks/) / 米国・大学/一般発展|講義目次|HTML/CSS・Git・Python・Web・SQLを役割で結ぶ。|
 |U20|[Harvard CS50 SQL](https://cs50.harvard.edu/sql/) / 米国・大学/一般発展|コース概要|SQL・データベースはPythonと独立した体系として導入。|
+|U21|[北京大学 Pythonプログラミング講座](https://higher.smartedu.cn/course/6990e48095df98bb2711480d) / 中国・大学/一般|国家高等教育プラットフォームの講座概要|計算思考、基礎型と容器、制御、関数、拡張、OOP、例外・生成器。初学者向けの全体構成の比較。|
+|U22|[韓国航空大学 プログラミング基礎（KOCW）](https://www.kocw.net/home/search/kemView.do?kemId=1153247) / 韓国・大学|公開講義目次|変数・式・文→条件→関数→反復→文字列・ファイル・コレクション。2015年のため現行仕様は別に確認。|
+|U23|[国立台湾大学 Python程式設計](https://course.ntu.edu.tw/courses/114-1/41547) / 台湾・大学|公式週別シラバス|初実行・型・容器→関数→条件・反復→ファイル。順序比較。NumPy/Pandasは本編外。|
+|U24|[南アフリカ大学 Python Programming for Everybody](https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission/Short-Learning-Programmes/Programmes/All-Programmes/Short-Course-in-Python-Programming-for-Everybody-%2877100%29) / 南アフリカ・成人/大学継続教育|公式講座概要・シラバス|基礎原理・変数・手続き・分岐・反復・リスト/文字列。実世界の問題解決。|
+|U25|[UNAM Introducción a Python](https://cursosenlinea.tic.unam.mx/cursos/Introduccion-a-python.htm) / メキシコ・大学継続教育|全単元シラバス|基礎型・演算・容器→制御→関数→例外。プログラミング基礎の前提あり、完全初学者向け順序とは区別。|
+|U26|[UNAM 地球物理学研究所 Python入門](https://educacioncontinua.geofisica.unam.mx/index.php/oferta-academica/intro-python-2/) / メキシコ・成人/大学継続教育|単元・達成目標|Gitを基礎の前に導入する比較事例。再利用・出典・効率を重視。別講座だがUNAM系列として重みを統合。|
+|U27|[UFRJ Python](https://python.ic.ufrj.br/aulas/aula-01/index.html) / ブラジル・大学|第1回公開本文の検索抜粋|数学の関数とプログラミングの関数の接続、引数から結果を得る考え方。|
+|U28|[Politecnico di Milano Python Programming Fundamentals](https://www.pok.polimi.it/course/view.php?id=354) / イタリア・大学/一般|公式MOOC概要|基本構文→制御→関数・データ→ファイル・例外→構成・テスト。週単位の解説付き統合事例。|
 
 ## B 一般向け・教科書・学習ツール（16件）
 |ID|資料・対象|確認した範囲|本教材での適用・比較観点|
