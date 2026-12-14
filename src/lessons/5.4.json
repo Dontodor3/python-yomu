@@ -2,7 +2,7 @@
   "id": "5.4",
   "title": "評価順序 ― どの式をいつ評価するか",
   "goal": "式の構成を決める優先順位と、実行時に被演算子を評価する順序を区別する。",
-  "body": "<p>複数の式を組み合わせたコードを読むときには、その式がどのように構成されているかに加えて、どの順に値を得るのかを理解する必要があります。最後の答えが同じでも、途中でエラーが起きる場合などには、処理の順序が重要です。</p><h3>掛け算の優先順位が高いと最初に実行されるのか</h3><section class=\"standalone-example\" data-example-id=\"5.4-max\"><p>例えば10円と20円の商品のうち高い方の代金に、30円の商品二つ分を加えます。maxは渡した数のうち最大の数を返す機能です。</p><pre><code>print(max(10, 20) + 30 * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>80</pre></div><p>括弧の内側全体は足し算の式です。足し算の左の<span data-reviewed-term=\"subexpression\">部分式</span>はmax(10, 20)、右の部分式は30 * 2です。部分式とは大きな式に含まれ、それ自体を評価して値を得られる式です。掛け算の<span data-reviewed-term=\"precedence\">優先順位</span>が足し算より高いため、30 * 2は足し算の右側の式としてまとまります。</p><p>Pythonが式から値を得る処理を<span data-reviewed-term=\"evaluation\">評価</span>と呼びます。通常の二項算術演算では、まず左側の式を評価し、その後で右側を評価し、両方の値を使って演算します。この順番を<span data-reviewed-term=\"evaluation_order\">評価順序</span>（evaluation order）と呼びます。ここではmax(10, 20)から20を得て、次に30 * 2から60を得て、最後に20 + 60から80を得ます。</p><p>下の図の左上の枠は足し算の左側の式、右上は右側の式です。枠内の番号1、2は評価を行う順番、各枠の下段に書かれた結果20と60はそれぞれ得られた整数です。二本の線が下の番号3の足し算に向かっています。線は二つの数が最後の計算に使われることを示しており、番号が時間の順番を示します。掛け算が足し算より先に終わることと、掛け算がmaxより先に実行されることは別です。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 174\" width=\"340\" height=\"174\" role=\"img\" aria-label=\"maxの呼び出しと掛け算の評価順序\"><rect x=\"10\" y=\"10\" width=\"155\" height=\"62\" rx=\"5\" class=\"edu-box\"/><rect x=\"175\" y=\"10\" width=\"155\" height=\"62\" rx=\"5\" class=\"edu-box\"/><text x=\"87\" y=\"29\" font-size=\"13\" text-anchor=\"middle\">1 左の式を評価</text><text x=\"87\" y=\"51\" font-size=\"14\" class=\"edu-mono\" text-anchor=\"middle\">max(10, 20)</text><text x=\"87\" y=\"66\" font-size=\"12\" text-anchor=\"middle\">結果 20</text><text x=\"252\" y=\"29\" font-size=\"13\" text-anchor=\"middle\">2 右の式を評価</text><text x=\"252\" y=\"51\" font-size=\"14\" class=\"edu-mono\" text-anchor=\"middle\">30 * 2</text><text x=\"252\" y=\"66\" font-size=\"12\" text-anchor=\"middle\">結果 60</text><path d=\"M87 72L140 111 M252 72L200 111\" stroke=\"#557b99\" stroke-width=\"1.6\" fill=\"none\"/><rect x=\"83\" y=\"113\" width=\"174\" height=\"50\" rx=\"5\" class=\"edu-accent\"/><text x=\"170\" y=\"131\" text-anchor=\"middle\" font-size=\"13\">3 二つの値を足す</text><text x=\"170\" y=\"152\" text-anchor=\"middle\" font-size=\"16\" class=\"edu-mono\">20 + 60 = 80</text></svg></div><figcaption>掛け算は足し算より先に完了するが、左の式より先とは限らない。</figcaption></figure><p>最後の答えはどちらの部分式を先に評価したとしても80です。この例だけでは実行結果を見て評価順序を判断できません。処理の途中で問題が起きる例を使って確かめます。</p></section><h3>途中でエラーが発生する場合</h3><section class=\"standalone-example\" data-example-id=\"5.4-errors\"><p>例えば、AIが二種類の誤りを含む式を生成したとします。int(\"bad\")は数を表さない文字列badから整数を得ようとする記述です。このように値が要求される内容に適合しないときに起きる<span data-reviewed-term=\"exception\">例外</span>の一つが<span data-reviewed-term=\"value_error\">ValueError</span>です。一方、1 / 0は0で割るためZeroDivisionErrorが起きます。二つの式を足し算の左右に置いたコードを別々に実行します。</p><pre><code>print(int(\"bad\") + 1 / 0)</code></pre><p>足し算の左側のint(\"bad\")から値を得ようとしてValueErrorが発生します。この例には例外を処理して続ける指示がないので、そこで実行が止まります。右側の1 / 0は評価されず、最後のprintも呼び出されません。掛け算や割り算の優先順位が足し算より高くても、左の式の評価より先に右の割り算を行うわけではありません。</p><pre><code>print(1 / 0 + int(\"bad\"))</code></pre><p>今度は左側にある1 / 0から値を得ようとしてZeroDivisionErrorになります。右側のint(\"bad\")には進みません。どちらのコードも二つの誤りを含みますが、実際に発生する例外は最初に評価された式によって異なります。</p></section><h3>操作欄で未評価と失敗を区別する</h3><p>下の操作欄では二つのコードを選べます。表の一列目は評価する予定の式や呼び出す予定の関数、二列目は実際の結果です。最初の行は左側の式の例外、次の行は右側の式の「未評価」、最後はprintの「未実行」です。未評価とは式から値を得ようとする処理を始めていないことです。右の式から例外が発生したという意味ではありません。二つのケースで最初の例外の名前が変わることを確認します。</p><div id=\"demo\" class=\"demo\"></div><h3>代入の右側を先に評価するという規則との関係</h3><section class=\"standalone-example\" data-example-id=\"5.4-assignment\"><p>例えば参加者が10人のとき、新たに2人参加した人数を記録します。</p><pre><code>x = 10\nx = x + 2\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12</pre></div><p>2行目は<span data-reviewed-term=\"assignment\">代入</span>の文です。=の右側の式x + 2から値を得て、その値を左の名前xに関連付けます。その右側の式の中では、+の左側のxから10を得て、右側の2から2を得て足し算します。右側の式全体を先に評価するという代入の規則と、足し算の左側を先に評価するという演算の規則は、対象にしている範囲が違います。</p></section><details class=\"chapter3-layer\"><summary>詳細 ― 途中で評価を省く規則</summary><p>andやor、比較の連鎖では、左側から得られた結果によって後の式を評価しない場合があります。5.5・5.6節で詳しく学びます。</p></details><details class=\"chapter3-layer\"><summary>発展 ― 言語の規則と処理系の実装</summary><p>Python処理系が定数の計算を事前に済ませる場合もあります。ここでは言語として観察できる値や例外の規則を説明しており、CPUの個々の命令の順番を描いたものではありません。式の構造と時間的な評価順序を区別する必要は他の言語にもあります。ただしC言語の通常の二項加算では、左右の式をどちらから評価するかは言語仕様で固定されていません。Pythonの左から右という規則を一般化してはいけません。</p></details>",
+  "body": "<p>二つの商品のうち高い方の価格に追加費用を足すプログラムでは、価格を選ぶ計算と追加費用の計算を組み合わせます。掛け算が足し算より優先されるという規則は、必ず掛け算を最初に実行するという意味でしょうか。答えだけでは分からない場合があるため、途中で起きる例外も利用して、Pythonがどの式をいつ評価するか確かめます。</p><h3>掛け算の優先順位が高いと最初に実行されるのか</h3><section class=\"standalone-example\" data-example-id=\"5.4-max\"><p>例えば10円と20円の商品のうち高い方の代金に、30円の商品二つ分を加えます。maxは渡した数のうち最大の数を返す機能です。</p><pre><code>print(max(10, 20) + 30 * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>80</pre></div><p>括弧の内側全体は足し算の式です。足し算の左の<span data-reviewed-term=\"subexpression\">部分式</span>はmax(10, 20)、右の部分式は30 * 2です。部分式とは大きな式に含まれ、それ自体を評価して値を得られる式です。掛け算の<span data-reviewed-term=\"precedence\">優先順位</span>が足し算より高いため、30 * 2は足し算の右側の式としてまとまります。</p><p>Pythonが式から値を得る処理を<span data-reviewed-term=\"evaluation\">評価</span>と呼びます。通常の二項算術演算では、まず左側の式を評価し、その後で右側を評価し、両方の値を使って演算します。この順番を<span data-reviewed-term=\"evaluation_order\">評価順序</span>（evaluation order）と呼びます。ここではmax(10, 20)から20を得て、次に30 * 2から60を得て、最後に20 + 60から80を得ます。</p><p>下の図の左上の枠は足し算の左側の式、右上は右側の式です。枠内の番号1、2は評価を行う順番、各枠の下段に書かれた結果20と60はそれぞれ得られた整数です。二本の線が下の番号3の足し算に向かっています。線は二つの数が最後の計算に使われることを示しており、番号が時間の順番を示します。掛け算が足し算より先に終わることと、掛け算がmaxより先に実行されることは別です。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 174\" width=\"340\" height=\"174\" role=\"img\" aria-label=\"maxの呼び出しと掛け算の評価順序\"><rect x=\"10\" y=\"10\" width=\"155\" height=\"62\" rx=\"5\" class=\"edu-box\"/><rect x=\"175\" y=\"10\" width=\"155\" height=\"62\" rx=\"5\" class=\"edu-box\"/><text x=\"87\" y=\"29\" font-size=\"13\" text-anchor=\"middle\">1 左の式を評価</text><text x=\"87\" y=\"51\" font-size=\"14\" class=\"edu-mono\" text-anchor=\"middle\">max(10, 20)</text><text x=\"87\" y=\"66\" font-size=\"12\" text-anchor=\"middle\">結果 20</text><text x=\"252\" y=\"29\" font-size=\"13\" text-anchor=\"middle\">2 右の式を評価</text><text x=\"252\" y=\"51\" font-size=\"14\" class=\"edu-mono\" text-anchor=\"middle\">30 * 2</text><text x=\"252\" y=\"66\" font-size=\"12\" text-anchor=\"middle\">結果 60</text><path d=\"M87 72L140 111 M252 72L200 111\" stroke=\"#557b99\" stroke-width=\"1.6\" fill=\"none\"/><rect x=\"83\" y=\"113\" width=\"174\" height=\"50\" rx=\"5\" class=\"edu-accent\"/><text x=\"170\" y=\"131\" text-anchor=\"middle\" font-size=\"13\">3 二つの値を足す</text><text x=\"170\" y=\"152\" text-anchor=\"middle\" font-size=\"16\" class=\"edu-mono\">20 + 60 = 80</text></svg></div><figcaption>掛け算は足し算より先に完了するが、左の式より先とは限らない。</figcaption></figure><p>最後の答えはどちらの部分式を先に評価したとしても80です。この例だけでは実行結果を見て評価順序を判断できません。処理の途中で問題が起きる例を使って確かめます。</p></section><h3>途中でエラーが発生する場合</h3><section class=\"standalone-example\" data-example-id=\"5.4-errors\"><p>例えば、AIが二種類の誤りを含む式を生成したとします。int(\"bad\")は数を表さない文字列badから整数を得ようとする記述です。このように値が要求される内容に適合しないときに起きる<span data-reviewed-term=\"exception\">例外</span>の一つが<span data-reviewed-term=\"value_error\">ValueError</span>です。一方、1 / 0は0で割るためZeroDivisionErrorが起きます。二つの式を足し算の左右に置いたコードを別々に実行します。</p><pre><code>print(int(\"bad\") + 1 / 0)</code></pre><p>足し算の左側のint(\"bad\")から値を得ようとしてValueErrorが発生します。この例には例外を処理して続ける指示がないので、そこで実行が止まります。右側の1 / 0は評価されず、最後のprintも呼び出されません。掛け算や割り算の優先順位が足し算より高くても、左の式の評価より先に右の割り算を行うわけではありません。</p><pre><code>print(1 / 0 + int(\"bad\"))</code></pre><p>この二番目のコードは左側に1 / 0を書いているため、そこから値を得ようとしてZeroDivisionErrorになります。右側のint(\"bad\")には進みません。どちらのコードも二つの誤りを含みますが、実際に発生する例外は最初に評価された式によって異なります。</p></section><h3>操作欄で未評価と失敗を区別する</h3><p>下の操作欄では二つのコードを選べます。表の一列目は評価する予定の式や呼び出す予定の関数、二列目は実際の結果です。最初の行は左側の式の例外、次の行は右側の式の「未評価」、最後はprintの「未実行」です。未評価とは式から値を得ようとする処理を始めていないことです。右の式から例外が発生したという意味ではありません。二つのケースで最初の例外の名前が変わることを確認します。</p><div id=\"demo\" class=\"demo\"></div><p>表の「未評価」はFalseやNoneという値を得たという意味ではありません。例えば右側に1 / 0があっても、そこに到達していなければZeroDivisionErrorは発生していません。式の書き方、評価を試みたかどうか、正常に値を得たかどうかは別々に記録します。</p><h3>代入の右側を先に評価するという規則との関係</h3><section class=\"standalone-example\" data-example-id=\"5.4-assignment\"><p>例えば参加者が10人のとき、新たに2人参加した人数を記録します。</p><pre><code>x = 10\nx = x + 2\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12</pre></div><p>2行目は<span data-reviewed-term=\"assignment\">代入</span>の文です。=の右側の式x + 2から値を得て、その値を左の名前xに関連付けます。その右側の式の中では、+の左側のxから10を得て、右側の2から2を得て足し算します。右側の式全体を先に評価するという代入の規則と、足し算の左側を先に評価するという演算の規則は、対象にしている範囲が違います。</p></section><details class=\"chapter3-layer\"><summary>詳細 ― 途中で評価を省く規則</summary><p>andやor、比較の連鎖では、左側から得られた結果によって後の式を評価しない場合があります。5.5・5.6節で詳しく学びます。</p></details><details class=\"chapter3-layer\"><summary>発展 ― 言語の規則と処理系の実装</summary><p>Python処理系が定数の計算を事前に済ませる場合もあります。ここでは言語として観察できる値や例外の規則を説明しており、CPUの個々の命令の順番を描いたものではありません。式の構造と時間的な評価順序を区別する必要は他の言語にもあります。ただしC言語の通常の二項加算では、左右の式をどちらから評価するかは言語仕様で固定されていません。Pythonの左から右という規則を一般化してはいけません。</p></details>",
   "detail": "",
   "example": "優先順位は式のまとまり方を決める。評価順序は、その式の被演算子などをどの順序で評価するかを決める。",
   "question": "print(int(\"bad\") + 1 / 0) を実行すると、最初に発生する例外は何ですか？ int(\"bad\")はValueError、1 / 0はZeroDivisionErrorを発生させるとします。",
@@ -56,5 +56,42 @@
     "exception",
     "value_error"
   ],
-  "track": "python"
+  "track": "python",
+  "term_context": {
+    "evaluation_order": {
+      "definition": "複数の式を評価する時間的な順序。",
+      "explanation": "足し算の左のmaxを評価した後に右の掛け算を評価する。",
+      "example": "max(10, 20) + 30 * 2"
+    },
+    "evaluation": {
+      "definition": "式の意味に従って値を得る処理。",
+      "explanation": "maxから20、掛け算から60を得る。",
+      "example": "20 + 60 → 80"
+    },
+    "precedence": {
+      "definition": "演算子と式の結び付き方を決める規則。",
+      "explanation": "右側30 * 2がまとまるが、それだけで左より先に評価するとは決まらない。",
+      "example": "30 * 2"
+    },
+    "subexpression": {
+      "definition": "大きな式を構成する別の式。",
+      "explanation": "足し算の左側max(10, 20)と右側30 * 2。",
+      "example": "max(10, 20)"
+    },
+    "assignment": {
+      "definition": "評価結果を代入対象へ設定する操作。",
+      "explanation": "x = x + 2は右辺全体を評価してからxへ割り当てる。",
+      "example": "x = x + 2"
+    },
+    "exception": {
+      "definition": "通常の処理の流れを変更して状況を知らせる仕組み。",
+      "explanation": "左側で例外が発生し処理されなければ右側へ進まない。",
+      "example": "ZeroDivisionError"
+    },
+    "value_error": {
+      "definition": "操作に適した型でも内容が不適切な場合などの例外。",
+      "explanation": "int(\"bad\")は文字列の内容を整数として読めない。",
+      "example": "ValueError"
+    }
+  }
 }

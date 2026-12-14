@@ -157,3 +157,6 @@ Python 3.14の公式字句解析 §2.2, §2.3, §2.4, §2.7 の取得本文、�
 ## v14.0-alpha.4（2026-12-14）
 - Python 3.14公式言語リファレンス：字句解析 https://docs.python.org/3.14/reference/lexical_analysis.html 、式 https://docs.python.org/3.14/reference/expressions.html 、単純文 https://docs.python.org/3.14/reference/simple_stmts.html 、データモデル https://docs.python.org/3.14/reference/datamodel.html の取得本文を参照。式・文、代入・代入式、オブジェクトの値・型・同一性、可変性、名前の関係を確認した。細かな字句分類は初心者必須知識から分離。
 - PRIMM https://primmportal.com/ と Sorvaのnotional machine論文の公開要旨を参照。実行前の予測、実行結果の調査、名前と対象の対応の説明を具体例に適用。教材の学習効果を独立に実証したものではない。
+
+## alpha.5
+Python 3.14公式仕様の実行モデル（https://docs.python.org/3.14/reference/executionmodel.html）、単純文§7.2・7.2.1（https://docs.python.org/3.14/reference/simple_stmts.html）、式§6.5・6.10・6.11・6.16（https://docs.python.org/3.14/reference/expressions.html）、組み込み関数（https://docs.python.org/3.14/library/functions.html）を確認。通常代入と累算代入の評価順序、代入先の評価回数、名前の束縛、累乗と単項演算、比較と論理演算の意味を照合。OpenStax Introduction to Python Programming §3.3 Variables revisited（https://openstax.org/books/introduction-python-programming/pages/3-3-variables-revisited）の参照図・オブジェクト特性・コード追跡の教育例を比較資料として参照。本文・図は独自作成。学習効果の独立実証ではない。

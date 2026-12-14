@@ -2,7 +2,7 @@
   "id": "5.3",
   "title": "優先順位・括弧・結合規則",
   "goal": "式をどのように組み立てて読むかを理解する。同じ優先順位の演算と累乗の違いを説明する。",
-  "body": "<p>一つの<span data-reviewed-term=\"expression\">式</span>に複数の計算が書かれている場合、どの計算の答えを別の計算に使うのかによって式の意味が変わります。この節では、Pythonが式をどのようなまとまりとして読み取るかを学びます。</p><h3>掛け算と足し算の組み合わせ</h3><section class=\"standalone-example\" data-example-id=\"5.3-fee\"><p>例えば施設の入場料は一人500円、設備使用料は一グループ200円です。三人で入場すると、入場料は500×3=1500円です。それに一グループ分の200円を足すので、合計1700円です。</p><pre><code>print(200 + 500 * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1700</pre></div><p>200と500を先に足して、その結果に3を掛けると2100円になります。しかしこの計算では設備使用料まで三人分になり、目的に合いません。Pythonでは500 * 3から値を求め、それを足し算の右側の値として使います。どのように式をまとめるかを決める<span data-reviewed-term=\"operator\">演算子</span>の規則を<span data-reviewed-term=\"precedence\">優先順位</span>（operator precedence）と呼びます。この場合は*の優先順位が+より高いので、500 * 3を一つのまとまりとして読み取ります。</p><p>値を得るための記述が式であり、ある式の中に含まれる別の式をその式の<span data-reviewed-term=\"subexpression\">部分式</span>（subexpression）と呼びます。500 * 3は単独でも1500という値を得られる式です。200 + 500 * 3という大きな式の中では、足し算の右側に使う値を指定する部分式です。500と3もそれぞれ整数を直接指定する式ですが、この場合は掛け算の左右に使う値を指定しています。</p><p>丸括弧を使ってどの式を一つのまとまりとして扱うかを明示できます。この記法を<span data-reviewed-term=\"grouping\">グループ化</span>（grouping）と呼びます。次の図は二つのまとまり方の比較です。上段の青い枠は500 * 3で、下段の青い枠は(200 + 500)です。青い枠は説明用の印で、下段の丸括弧は実際のコードです。各段の下には枠内の計算結果を外側の計算に使った式が書かれています。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 178\" width=\"340\" height=\"178\" role=\"img\" aria-label=\"掛け算と足し算のまとまりの違い\"><text x=\"12\" y=\"17\" font-size=\"12\">括弧なし</text><rect x=\"117\" y=\"27\" width=\"133\" height=\"34\" rx=\"3\" fill=\"#e3eff9\" stroke=\"#82a5c4\"/><text x=\"25\" y=\"49\" font-size=\"18\" class=\"edu-mono\">200 +</text><text x=\"130\" y=\"49\" font-size=\"18\" class=\"edu-mono\">500 * 3</text><text x=\"170\" y=\"79\" text-anchor=\"middle\" font-size=\"14\">200 + 1500 = 1700</text><path d=\"M12 90H328\" stroke=\"#becbd1\"/><text x=\"12\" y=\"108\" font-size=\"12\">括弧あり</text><rect x=\"21\" y=\"116\" width=\"159\" height=\"33\" rx=\"3\" fill=\"#e3eff9\" stroke=\"#82a5c4\"/><text x=\"28\" y=\"138\" font-size=\"18\" class=\"edu-mono\">(200 + 500)</text><text x=\"192\" y=\"138\" font-size=\"18\" class=\"edu-mono\">* 3</text><text x=\"170\" y=\"168\" text-anchor=\"middle\" font-size=\"14\">700 × 3 = 2100</text></svg></div><figcaption>どの計算をひとまとまりの式として使うかで、答えが変わる。</figcaption></figure><pre><code>print(200 + (500 * 3))\nprint((200 + 500) * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1700\n2100</pre></div><p>上のコードの1行目では掛け算を明示的にまとめても元の1700という結果と同じです。2行目は設備使用料も入場料も足した700を3倍するので2100です。括弧によって式の構成を変えた結果、答えも変わります。</p></section><h3>同じ優先順位の記号が続く場合</h3><section class=\"standalone-example\" data-example-id=\"5.3-minus\"><p>例えば20個の商品から5個を販売し、その後さらに3個を販売します。残りの個数は20から5を引いた15から、さらに3を引くので12です。</p><pre><code>print(20 - 5 - 3)\nprint((20 - 5) - 3)\nprint(20 - (5 - 3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n12\n18</pre></div><p>1行目の二つの-は同じ優先順位です。Pythonではこの場合に左側からまとまりを作るので、2行目と同じ式として読み取ります。3行目では括弧内の5 - 3から2を得て、20から2を引くので18になります。同じ優先順位の演算子が続くときに、どの側からまとまりを作るかという規則を<span data-reviewed-term=\"associativity\">結合規則</span>（associativity）と呼びます。</p></section><h3>累乗は右側からまとまる</h3><section class=\"standalone-example\" data-example-id=\"5.3-power\"><p>例えばある計算式で2の3乗をさらに2乗する場合と、2を3の2乗で累乗する場合の違いを調べます。<span data-reviewed-term=\"exponentiation\">累乗</span>は**で指定します。</p><pre><code>print(2 ** 3 ** 2)\nprint(2 ** (3 ** 2))\nprint((2 ** 3) ** 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>512\n512\n64</pre></div><p>括弧のない1行目は右側からまとまりを作るため、2行目と同じ意味になります。3 ** 2は9、2 ** 9は512です。3行目では括弧内の2 ** 3が8になり、8 ** 2は64です。同じ記号が続く場合でも、引き算と累乗で規則が異なります。</p></section><h3>操作欄で内側の計算と全体の計算を比べる</h3><p>下の操作欄では式を選ぶと、まとまりを明示するために括弧を補った式が上に表示されます。下の表の左は内側の計算とその答え、右はその答えを用いた全体の計算です。2 + 3 * 4は3×4が12となって2を足し14、(2 + 3) * 4は2+3が5となって4を掛け20です。20 - 5 - 3は左の引き算から15を得て3を引き12、2 ** 3 ** 2は右の累乗から9を得て2の9乗で512です。表に書かれた=は計算結果を説明する数学の等号で、代入文ではありません。</p><div id=\"demo\" class=\"demo\"></div><h3>式のまとまりと処理の時間的な順序</h3><p>優先順位は式の構成を決める規則です。例えば足し算の右側に掛け算があれば、最後の足し算にはその掛け算の答えが必要です。しかし、足し算の左側に別の式がある場合に、その式よりも必ず先に右側を評価するという意味ではありません。丸括弧も式の構造を指定する記号です。例えば <code>max(10, 20) + (30 * 2)</code> の右側に括弧を付けても、左側より先に右側を評価する指示にはなりません。maxは渡した数のうち最大の数を返す機能です。次の節で詳しく学びます。</p><details class=\"chapter3-layer\"><summary>リファレンス ― 算術演算のまとまり</summary><p>通常の算術演算では累乗、符号を指定する<span data-reviewed-term=\"unary_operator\">単項演算子</span>の+・-、* / // %、二項の+・-の順にまとまりやすくなります。ただし累乗の左と右では単項演算子との関係が異なります。</p><pre><code>print(-2 ** 2)\nprint((-2) ** 2)\nprint(2 ** -2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>-4\n4\n0.25</pre></div><p>1行目は-(2 ** 2)、2行目は負の整数-2の2乗です。3行目は負の指数-2を指定した累乗です。</p></details>",
+  "body": "<p>入場料と設備使用料を合計する場合、どの費用を人数分にするかによって計算が変わります。Pythonの一つの<span data-reviewed-term=\"expression\">式</span>に足し算と掛け算を書くと、Pythonは決められた規則に従って計算のまとまりを判断します。どの計算の結果を次の計算に使うのかを、括弧がある場合とない場合で比較します。</p><h3>掛け算と足し算の組み合わせ</h3><section class=\"standalone-example\" data-example-id=\"5.3-fee\"><p>例えば施設の入場料は一人500円、設備使用料は一グループ200円です。三人で入場すると、入場料は500×3=1500円です。それに一グループ分の200円を足すので、合計1700円です。</p><pre><code>print(200 + 500 * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1700</pre></div><p>200と500を先に足して、その結果に3を掛けると2100円になります。しかしこの計算では設備使用料まで三人分になり、目的に合いません。Pythonでは500 * 3から値を求め、それを足し算の右側の値として使います。どのように式をまとめるかを決める<span data-reviewed-term=\"operator\">演算子</span>の規則を<span data-reviewed-term=\"precedence\">優先順位</span>（operator precedence）と呼びます。この場合は*の優先順位が+より高いので、500 * 3を一つのまとまりとして読み取ります。</p><p>値を得るための記述が式であり、ある式の中に含まれる別の式をその式の<span data-reviewed-term=\"subexpression\">部分式</span>（subexpression）と呼びます。500 * 3は単独でも1500という値を得られる式です。200 + 500 * 3という大きな式の中では、足し算の右側に使う値を指定する部分式です。500と3もそれぞれ整数を直接指定する式ですが、この場合は掛け算の左右に使う値を指定しています。</p><p>丸括弧を使ってどの式を一つのまとまりとして扱うかを明示できます。この記法を<span data-reviewed-term=\"grouping\">グループ化</span>（grouping）と呼びます。次の図は二つのまとまり方の比較です。上段の青い枠は500 * 3で、下段の青い枠は(200 + 500)です。青い枠は説明用の印で、下段の丸括弧は実際のコードです。各段の下には枠内の計算結果を外側の計算に使った式が書かれています。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 178\" width=\"340\" height=\"178\" role=\"img\" aria-label=\"掛け算と足し算のまとまりの違い\"><text x=\"12\" y=\"17\" font-size=\"12\">括弧なし</text><rect x=\"117\" y=\"27\" width=\"133\" height=\"34\" rx=\"3\" fill=\"#e3eff9\" stroke=\"#82a5c4\"/><text x=\"25\" y=\"49\" font-size=\"18\" class=\"edu-mono\">200 +</text><text x=\"130\" y=\"49\" font-size=\"18\" class=\"edu-mono\">500 * 3</text><text x=\"170\" y=\"79\" text-anchor=\"middle\" font-size=\"14\">200 + 1500 = 1700</text><path d=\"M12 90H328\" stroke=\"#becbd1\"/><text x=\"12\" y=\"108\" font-size=\"12\">括弧あり</text><rect x=\"21\" y=\"116\" width=\"159\" height=\"33\" rx=\"3\" fill=\"#e3eff9\" stroke=\"#82a5c4\"/><text x=\"28\" y=\"138\" font-size=\"18\" class=\"edu-mono\">(200 + 500)</text><text x=\"192\" y=\"138\" font-size=\"18\" class=\"edu-mono\">* 3</text><text x=\"170\" y=\"168\" text-anchor=\"middle\" font-size=\"14\">700 × 3 = 2100</text></svg></div><figcaption>どの計算をひとまとまりの式として使うかで、答えが変わる。</figcaption></figure><pre><code>print(200 + (500 * 3))\nprint((200 + 500) * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1700\n2100</pre></div><p>上のコードの1行目では掛け算を明示的にまとめても元の1700という結果と同じです。2行目は設備使用料も入場料も足した700を3倍するので2100です。括弧によって式の構成を変えた結果、答えも変わります。</p></section><h3>同じ優先順位の記号が続く場合</h3><section class=\"standalone-example\" data-example-id=\"5.3-minus\"><p>例えば20個の商品から5個を販売し、その後さらに3個を販売します。残りの個数は20から5を引いた15から、さらに3を引くので12です。</p><pre><code>print(20 - 5 - 3)\nprint((20 - 5) - 3)\nprint(20 - (5 - 3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n12\n18</pre></div><p>1行目の二つの-は同じ優先順位です。Pythonではこの場合に左側からまとまりを作るので、2行目と同じ式として読み取ります。3行目では括弧内の5 - 3から2を得て、20から2を引くので18になります。同じ優先順位の演算子が続くときに、どの側からまとまりを作るかという規則を<span data-reviewed-term=\"associativity\">結合規則</span>（associativity）と呼びます。</p></section><h3>累乗は右側からまとまる</h3><section class=\"standalone-example\" data-example-id=\"5.3-power\"><p>例えばある計算式で2の3乗をさらに2乗する場合と、2を3の2乗で累乗する場合の違いを調べます。<span data-reviewed-term=\"exponentiation\">累乗</span>は**で指定します。</p><pre><code>print(2 ** 3 ** 2)\nprint(2 ** (3 ** 2))\nprint((2 ** 3) ** 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>512\n512\n64</pre></div><p>括弧のない1行目は右側からまとまりを作るため、2行目と同じ意味になります。3 ** 2は9、2 ** 9は512です。3行目では括弧内の2 ** 3が8になり、8 ** 2は64です。同じ記号が続く場合でも、引き算と累乗で規則が異なります。</p></section><h3>操作欄で内側の計算と全体の計算を比べる</h3><p>下の操作欄では式を選ぶと、まとまりを明示するために括弧を補った式が上に表示されます。下の表の左は内側の計算とその答え、右はその答えを用いた全体の計算です。2 + 3 * 4は3×4が12となって2を足し14、(2 + 3) * 4は2+3が5となって4を掛け20です。20 - 5 - 3は左の引き算から15を得て3を引き12、2 ** 3 ** 2は右の累乗から9を得て2の9乗で512です。表に書かれた=は計算結果を説明する数学の等号で、代入文ではありません。</p><div id=\"demo\" class=\"demo\"></div><p>部分式は単にコードから連続した文字を切り出したものではありません。200 + 500 * 3の先頭に200 + 500という文字の並びはありますが、括弧のない元の式ではこの並びは一つの部分式になっていません。先に優先順位や結合規則で構造を決めてから、どこが部分式か判断します。</p><h3>式のまとまりと処理の時間的な順序</h3><p>優先順位は式の構成を決める規則です。例えば足し算の右側に掛け算があれば、最後の足し算にはその掛け算の答えが必要です。しかし、足し算の左側に別の式がある場合に、その式よりも必ず先に右側を評価するという意味ではありません。丸括弧も式の構造を指定する記号です。例えば <code>max(10, 20) + (30 * 2)</code> の右側に括弧を付けても、左側より先に右側を評価する指示にはなりません。maxは渡した数のうち最大の数を返す機能です。次の節で詳しく学びます。</p><details class=\"chapter3-layer\"><summary>リファレンス ― 算術演算のまとまり</summary><p>通常の算術演算では累乗、符号を指定する<span data-reviewed-term=\"unary_operator\">単項演算子</span>の+・-、* / // %、二項の+・-の順にまとまりやすくなります。ただし累乗の左と右では単項演算子との関係が異なります。</p><pre><code>print(-2 ** 2)\nprint((-2) ** 2)\nprint(2 ** -2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>-4\n4\n0.25</pre></div><p>1行目は2 ** 2全体を単項の-で符号反転するので-4です。2行目は括弧で-2を底としてまとめるので4です。3行目は指数の位置の単項-をまとめて2の-2乗、つまり1 / 4を得ます。**の左と右で単項-とのまとまり方が異なるため、単純な優先順位表だけで判断できない例です。</p></details>",
   "detail": "",
   "example": "2 + 3 * 4は2 + (3 * 4)。20 - 5 - 3は(20 - 5) - 3。2 ** 3 ** 2は2 ** (3 ** 2)。",
   "question": "Pythonで 30 - 10 - 5 を評価するとどうなりますか？",
@@ -59,5 +59,47 @@
     "unary_operator",
     "expression"
   ],
-  "track": "python"
+  "track": "python",
+  "term_context": {
+    "precedence": {
+      "definition": "演算子が周囲の式とどのように結び付くかを決める規則。",
+      "explanation": "*は+より強く結び付くため500 * 3が右側の部分式。",
+      "example": "200 + 500 * 3"
+    },
+    "associativity": {
+      "definition": "同順位の演算子が連続する場合のまとまり方の規則。",
+      "explanation": "引き算は左、累乗は右からまとまる。",
+      "example": "(20 - 5) - 3"
+    },
+    "grouping": {
+      "definition": "括弧などで式のまとまりを指定すること。",
+      "explanation": "(200 + 500)を掛け算の左側にする。",
+      "example": "(200 + 500) * 3"
+    },
+    "subexpression": {
+      "definition": "ある式の内部を構成する別の式。",
+      "explanation": "200 + 500 * 3の右側は500 * 3。",
+      "example": "500 * 3"
+    },
+    "operator": {
+      "definition": "演算を指定する記号や語。",
+      "explanation": "*と+で式のまとまりが変わる。",
+      "example": "*、+"
+    },
+    "exponentiation": {
+      "definition": "底を指数で累乗する演算。",
+      "explanation": "2 ** 3 ** 2は2 ** (3 ** 2)と同じ。",
+      "example": "512"
+    },
+    "unary_operator": {
+      "definition": "一つの対象を指定する式に適用する演算子。",
+      "explanation": "-2 ** 2では-(2 ** 2)となる。",
+      "example": "-"
+    },
+    "expression": {
+      "definition": "正常に評価すると値を得る記述。",
+      "explanation": "括弧や演算子の規則で構造を決め、値を得る。",
+      "example": "200 + 500 * 3"
+    }
+  }
 }
