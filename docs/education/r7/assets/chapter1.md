@@ -18,3 +18,6 @@ pedagogy-evidence-r2.md のR01/R02/R03/R04/R06/R07/R09/R10/R13/R14/R15を再利�
 
 ## 仕様確認（今回）
 Python 3.14公式: https://docs.python.org/3.14/reference/lexical_analysis.html （ソース文字と記法）、https://docs.python.org/3.14/reference/expressions.html （式の規則）、https://docs.python.org/3.14/library/functions.html （組み込み関数）、https://docs.python.org/3.14/tutorial/interpreter.html （対話とスクリプト）。2026-12-15に取得。3.12のCalls参照等はR6調査記録を維持。今回は全規格の逐語再調査はしていない。
+
+## 第2回の局所仕様確認（R7）
+旧版比較記録 r6-run-assets.md のR1対照事例に基づき、通常実行の無出力を「必ず加算命令を実行する」と説明しないように修正。1.3は関数自体と利用する記述を区別し、書き方の誤りと知らせを区別。1.4は表示と返されるNoneを区別する最小限の導入を本編に配置する（値とNoneの体系化は第2・4章）。参照：Python 3.14 https://docs.python.org/3.14/reference/simple_stmts.html#expression-statements 、https://docs.python.org/3.14/library/functions.html#print 、https://docs.python.org/3.14/glossary.html#term-bytecode 。CPythonの変換・実行の組み合わせは処理系の例であり、Python全体に必須の実装方法とはしない。1.5は単価・個数の範囲とコード内の固定数による試作を先に区別。1.6は測定順の逆転による未見診断を追加。旧全異版の独立再調査は行わず、保存済みの比較記録と原稿を活用した。

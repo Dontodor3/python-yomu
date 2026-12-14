@@ -8,9 +8,11 @@ ROOT=r6.ROOT; R=ROOT/'docs/education/r7'; W=ROOT/'r7-work'
 def load(p):return json.loads(p.read_text(encoding='utf-8'))
 def dump(p,x):r6.dump(p,x)
 def text_hash(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def fingerprint(p,id):
-    x=p.packet(id)
-    return r6.digest({'lesson':x['lesson'],'plan':x['plan'],'dictionary':x['dictionary'],'dependency':x['plan_hash'],'policy':text_hash(R/'WORKFLOW.md')})
+def fingerprint(p,id,packet=None):
+    x=packet if packet is not None else p.packet(id)
+    chapter=next((str(i+1) for i,ch in enumerate(p.plan['chapters']) if id in ch['lessons']),'math')
+    asset=R/'assets'/f'chapter{chapter}.md'
+    return r6.digest({'lesson':x['lesson'],'plan':x['plan'],'dictionary':x['dictionary'],'dependency':x['plan_hash'],'policy':text_hash(R/'WORKFLOW.md'),'chapter_assets':text_hash(asset) if asset.exists() else None})
 def chapter_ids(p,chapter):
     return p.plan['chapters'][int(chapter)-1]['lessons'] if chapter!='math' else [i for i in p.ids if i.startswith('math-')]
 def check_cards(x,decisions):
@@ -33,11 +35,14 @@ def verify_legacy_examples(before,after):
     """Pilot only: all authored example/question records must remain. Later substitutions need review."""
     for l in before:
         n=next(z for z in after if z['stable_id']==l['stable_id'])
-        for field in ('examples','question','options','correct','feedback','extra_questions'):
+        for field in ('question','options','correct','feedback'):
             assert n[field]==l[field],(l['stable_id'],field,'changed/removed pilot asset')
+        for field in ('examples','extra_questions'):
+            assert n[field][:len(l[field])]==l[field],(l['stable_id'],field,'changed/removed pilot asset')
 
 def prepare(p,chapter):
     ids=chapter_ids(p,chapter);packets=[p.packet(i) for i in ids]; terms={k:v for x in packets for k,v in x['dictionary'].items()}
+    new_terms=load(r6.SRC/'redesign-r3/terms.json')
     # Human/AI reading packet: full prose and questions once, dictionary definition once.
     # Exact occurrence details remain available in the deterministic source packet.
     lessons=[]
@@ -47,7 +52,7 @@ def prepare(p,chapter):
             chosen=next((h for h in hs if h['linked']),hs[0]); b=links['blocks'][chosen['block']]['text']
             summary[k]={'count':len(hs),'chosen':chosen,'excerpt':b[max(0,chosen['start']-24):chosen['end']+24], 'first':hs[0]}
         lessons.append({'id':x['id'],'path':x['path'],'lesson':l,'plan':x['plan'],'candidate_summary':summary,'structural_errors':links['structural_errors']})
-    data={'chapter':chapter,'fingerprints':{i:fingerprint(p,i) for i in ids},'lessons':lessons,'dictionary':{k:{'name':v['name'],'definition':v['definition'],'related':v.get('related',[]),'source_path':('src/redesign-r3/terms.json' if k in load(r6.SRC/'redesign-r3/terms.json') else 'src/terms/'+k+'.json')} for k,v in terms.items()},'asset_index':str((R/'assets'/f'chapter{chapter}.md').relative_to(ROOT)),'review_instruction':'独立セッションで全文を読む。章の資料・読解・非退行・辞典・図・演習・依存の実質を評価。著者の合格宣言を根拠にしない。各節の具体的な根拠と重大/軽微欠陥を記録。候補の詳細と辞典全文は原典を必要時に開く。未確認を合格にしない。機械合格と人間試読は別。'}
+    data={'chapter':chapter,'fingerprints':{x['id']:fingerprint(p,x['id'],x) for x in packets},'lessons':lessons,'dictionary':{k:{'name':v['name'],'definition':v['definition'],'related':v.get('related',[]),'source_path':('src/redesign-r3/terms.json' if k in new_terms else 'src/terms/'+k+'.json')} for k,v in terms.items()},'asset_index':str((R/'assets'/f'chapter{chapter}.md').relative_to(ROOT)),'review_instruction':'独立セッションで全文を読む。章の資料・読解・非退行・辞典・図・演習・依存の実質を評価。著者の合格宣言を根拠にしない。各節の具体的な根拠と重大/軽微欠陥を記録。候補の詳細と辞典全文は原典を必要時に開く。未確認を合格にしない。機械合格と人間試読は別。'}
     dump(W/f'chapter{chapter}-packet.json',data);print('Review packet bytes:',(W/f'chapter{chapter}-packet.json').stat().st_size);return data
 
 def validate_review(p,review):
@@ -87,7 +92,7 @@ def pilot(p):
     decisions=load(R/'reviews/term-decisions.json');errs=[]
     for i in ids:
         x=p.packet(i);es=check_cards(x,decisions[i]);errs.extend([{'id':i,'issue':e} for e in es])
-    report={'chapter':1,'fingerprints':{i:fingerprint(p,i) for i in ids},'examples_preserved':sum(len(x['examples']) for x in after),'questions_preserved':sum(1+len(x['extra_questions']) for x in after),'cards':sum(len(x['terms']) for x in after),'candidate_decisions':sum(len(x) for x in decisions.values()),'errors':errs,'scope':'structural and pilot nondeletion only; not education approval'}
+    report={'chapter':1,'fingerprints':{i:fingerprint(p,i) for i in ids},'examples_preserved':sum(len(x['examples']) for x in before),'questions_preserved':sum(1+len(x['extra_questions']) for x in before),'examples_total':sum(len(x['examples']) for x in after),'questions_total':sum(1+len(x['extra_questions']) for x in after),'cards':sum(len(x['terms']) for x in after),'candidate_decisions':sum(len(x) for x in decisions.values()),'errors':errs,'scope':'structural and pilot nondeletion only; not education approval'}
     dump(W/'pilot-structure.json',report);print(report);assert not errs,errs
 
 def main():
@@ -99,7 +104,7 @@ def main():
     else:
         s=status(p)
         if args.cmd=='gate':
-            # No generic acceptance of author flags: an independent record format is not yet validated for this trial.
+            # The independent review record format is checked; provenance and release evidence require separate validation.
             # A later release implementation needs current independent records and all technical CI evidence.
             print('R7 pilot: formal release remains blocked. Independent review/import and final approval required.');raise SystemExit(1)
 if __name__=='__main__':main()

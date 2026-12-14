@@ -1,4 +1,4 @@
-import copy,sys,unittest
+import copy,sys,unittest,subprocess
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import r7_pipeline as p
@@ -17,6 +17,19 @@ class Mutation(unittest.TestCase):
   b=p.load(p.R/'baselines/chapter1-r63.json');n=copy.deepcopy(b);n[0]['examples'].pop();self.assertRaises(AssertionError,p.verify_legacy_examples,b,n)
  def test_wrong_output(self):
   b=p.load(p.R/'baselines/chapter1-r63.json');n=copy.deepcopy(b);n[0]['examples'][0]['stdout']='13\n';self.assertRaises(AssertionError,p.verify_legacy_examples,b,n)
+ def test_append_question_without_deletion(self):
+  b=p.load(p.R/'baselines/chapter1-r63.json');n=copy.deepcopy(b);n[0]['extra_questions'].append(copy.deepcopy(n[0]['extra_questions'][0]));p.verify_legacy_examples(b,n)
+ def test_changed_old_answer_rejected(self):
+  b=p.load(p.R/'baselines/chapter1-r63.json');n=copy.deepcopy(b);n[0]['extra_questions'][0]['correct']=99;self.assertRaises(AssertionError,p.verify_legacy_examples,b,n)
+ def test_script_and_interactive_display(self):
+  for source,script,interactive in [('2 + 3','','5\n'),('print(2 + 3)','5\n','5\n'),('print(3 + 4)','7\n','7\n')]:
+   for mode,expected in [('exec',script),('single',interactive)]:
+    # CPython single-input compilation uses default displayhook; it is not a full REPL UI test.
+    r=subprocess.run([sys.executable,'-c',f'exec(compile({source!r}, "<test>", {mode!r}))'],capture_output=True,text=True,timeout=10,check=True)
+    self.assertEqual(r.stdout,expected)
+ def test_temperature_direction(self):
+  for source,expected in [('print(13 - 9)','4\n'),('print(9 - 13)','-4\n'),('print(13 - 13)','0\n'),('print(15 - 13)','2\n')]:
+   r=subprocess.run([sys.executable,'-c',source],capture_output=True,text=True,timeout=10,check=True);self.assertEqual(r.stdout,expected)
  def test_stale_review(self):
   rec={'chapter':1,'role':'independent_ai','session_ref':'synthetic test','lessons':{id:{'fingerprint':'stale','verdict':'pass'} for id in p.chapter_ids(self.project,'1')}};self.assertRaises(AssertionError,p.validate_review,self.project,rec)
 if __name__=='__main__':unittest.main()
