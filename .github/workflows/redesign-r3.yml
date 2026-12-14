@@ -1,0 +1,29 @@
+name: Validate R3 chapters 1 and 2
+on:
+  push:
+    branches: ['rebuild/v14']
+    paths: ['src/redesign-r3/**','scripts/build_redesign_r3.py','tests/redesign_r3_browser.py','.github/workflows/redesign-r3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python scripts/build_redesign_r3.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build_redesign_r3.py
+      - run: pip install -r requirements-test.txt
+      - run: python -m playwright install chromium
+      - run: python tests/redesign_r3_browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3-chapter1-2-preview
+          path: r3-build/
+          retention-days: 14

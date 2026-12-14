@@ -1,0 +1,127 @@
+"""Build an isolated R3 candidate with the existing renderer and retained source data."""
+import json, re, subprocess, sys, html
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+SRC=ROOT/'src'
+cat=json.loads((SRC/'catalog.json').read_text())
+def read(group,key):
+    return json.loads((SRC/group/(key+'.json')).read_text())
+pilot=[l for f in ('chapter1.json','chapter2.json') for l in json.loads((SRC/'redesign-r3'/f).read_text())]
+plan=json.loads((ROOT/'docs/education/curriculum-r3.json').read_text())
+assert [l['stable_id'] for l in pilot]==[i for ch in plan['chapters'][:2] for i in ch['lessons']]
+terms_extra=json.loads((SRC/'redesign-r3'/'terms.json').read_text())
+original=[read('lessons',k) for k in cat['lessons']]
+terms={k:read('terms',k) for k in cat['terms']}
+terms.update(terms_extra)
+# Link the candidate dictionary back to its first new lesson, without modifying archived data on disk.
+first={}
+for l in pilot:
+    for k in l['terms']: first.setdefault(k,l['id'])
+for k,ident in first.items(): terms[k]['section']=ident
+examples={k:read('examples',k) for k in cat['examples']}
+diagrams={k:read('diagrams',k) for k in cat['diagrams']}
+introduced=set()
+ids=set(cat['lessons'])
+for l in pilot:
+    assert l['id'] not in ids
+    ids.add(l['id'])
+    assert set(l['prerequisites'])<=introduced,(l['id'],set(l['prerequisites'])-introduced)
+    introduced.update(l['introduces'])
+    assert set(l['terms'])==set(l['term_context'])<=set(terms)
+    markers=re.findall(r'data-reviewed-term="([^"]+)"',l['body'])
+    assert len(markers)==len(set(markers)) and set(markers)==set(l['terms']),(l['id'],markers,l['terms'])
+    for q in [l]+l['extra_questions']:
+        assert len(q['options'])==len(q['feedback']) and 0<=q['correct']<len(q['options'])
+    xs=l.pop('examples')
+    for m in re.finditer(r'<pre><code>(.*?)</code></pre>(?:<div class="edu-terminal"><span>画面出力(?:（エラー表示は別）)?</span><pre>(.*?)</pre></div>)?',l['body'],re.S):
+        matches=[x for x in xs if x['code']==html.unescape(m.group(1))]
+        assert matches,(l['id'],m.group(1))
+        if m.group(2) is not None:
+            assert matches[0]['stdout'].rstrip('\n')==html.unescape(m.group(2)),(l['id'],m.group(2))
+    for x in xs:
+        r=subprocess.run([sys.executable,'-c',x['code']],capture_output=True,text=True,timeout=5)
+        assert r.stdout==x['stdout'],(l['id'],x,r.stdout,r.stderr)
+        if x.get('error'):
+            assert r.returncode and x['error']+':' in r.stderr,(l['id'],x,r.stderr)
+        else:
+            assert r.returncode==0,(l['id'],x,r.stderr)
+    examples[l['id']]=[{k:x[k] for k in ('title','code','task')} for x in xs]
+# No original JSON file is modified. Preserve math unchanged and legacy ID lookup.
+archive=[dict(l,track='archive') for l in original if l['track']=='python']
+math=[l for l in original if l['track']=='math']
+assert len(archive)==96 and len(math)==17
+all_lessons=pilot+archive+math
+js=''.join((SRC/'js'/k).read_text() for k in cat['javascript'])
+def change(old,new):
+    global js
+    assert old in js,old
+    js=js.replace(old,new)
+# Keep both old and new progress isolated (including imports).
+for a,b in [('py-v5-progress','py-r3-ch12-v1-progress'),('py-v8-records','py-r3-ch12-v1-records'),('python-yomu-progress-v8','python-yomu-progress-r3-ch12-v1'),('python-progress-v8.json','python-progress-r3-ch12-v1.json')]:
+    change(a,b)
+change("python: 0,","python: 0,\n        archive: lessons.findIndex(x => x.track === 'archive'),")
+change("track === 'math' ? '情報数学｜独立コース' : 'Python本編'","track === 'math' ? '情報数学｜独立コース' : track === 'archive' ? '旧教材（参照）' : '再設計R3・第1〜2章'")
+change("track === 'python' && (j === 0","track === 'archive' && (j === 0")
+# Candidate chapter labels and IDs are independent of archive numbering.
+change("function learningLabel(l) {","function learningLabel(l) {\n        if(l.id.startsWith('R3-'))return l.id.slice(3);")
+change("track === 'archive' && (j === 0","track === 'python' && (j === 0 || group[j-1][0].id.split('.')[0]!==x.id.split('.')[0]) ? '<h2 class=\"mathhead\">'+(x.id.startsWith('R3-1.')?'第1章 最初の実行とプログラムの役割':'第2章 値と型、式を読む')+'</h2>' : track === 'archive' && (j === 0")
+change("Python｜第${l.id.split('.')[0]}章","Python｜第${l.id.startsWith('R3-')?l.id.slice(3).split('.')[0]:l.id.split('.')[0]}章")
+change(':l.id}</div><h1>',':learningLabel(l)}</div><h1>')
+# Escape candidate question text; the legacy renderer expects some markup.
+change("<p>${l.question}</p>","<p>${l.id.startsWith('R3-')?esc(l.question):l.question}</p>")
+change("l.track==='python' && l.body.includes","l.track!=='math' && l.body.includes")
+change("const groups = ['python', 'math'];","const groups = ['python', 'archive', 'math'];")
+change("t === 'python' ? 'Python本編' : '情報数学'","t === 'python' ? '再設計R3' : t === 'archive' ? '旧教材（参照）' : '情報数学'")
+change("l.id === '1.5'","l.id === 'R3-1.1'")
+change("l.id==='1.5'","l.id==='R3-1.1'")
+change("if (l.demo) demo(l.demo);","if (l.demo) demo(l.demo); if(l.trace) pilotTrace(l.trace);")
+js=js+"""
+function pilotTrace(trace){
+  const el=document.getElementById('pilot-trace');
+  if(!el)return;
+  let n=0;
+  function paint(){
+    el.innerHTML='<div class="edu-table"><table><thead><tr>'+trace.headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+trace.rows.slice(0,n+1).map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><div class="actions"><button type="button" id="pilot-prev" '+(!n?'disabled':'')+'>前の段階</button><button type="button" id="pilot-next" '+(n===trace.rows.length-1?'disabled':'')+'>次の段階</button></div><p aria-live="polite">'+(n+1)+' / '+trace.rows.length+' 段階</p>';
+    el.querySelector('#pilot-prev').onclick=()=>{n--;paint()};
+    el.querySelector('#pilot-next').onclick=()=>{n++;paint()};
+  }paint();
+}
+"""
+# Replace just the guide template in the candidate build, not the authoritative app.
+a=js.index("        document.getElementById('lesson').innerHTML = `<article id=\"course-guide\">")
+b=js.index("        if(push && location.hash",a)
+js=js[:a]+"""        document.getElementById('lesson').innerHTML = `<article id="course-guide">
+<h1>Pythonを読む — 全体再設計 R3.2</h1>
+<p>第1章・第2章の13節の試読版です。コードの実行、データ、処理系、検証、値・型・式・演算を学びます。後続の新課程は未実装です。旧96節は参照用の別コースとして残し、情報数学17節は変更していません。</p>
+<div class="guide-actions"><button class="primary" onclick="switchTrack('python')">新第1・2章を学ぶ</button><button onclick="switchTrack('archive')">旧96節を参照する</button><button onclick="switchTrack('math')">情報数学</button></div>
+<p>本文の初出用語を押すと、その節の説明と辞典を確認できます。実行欄は実際のPythonを使います（初回通信が必要）。学習記録はR3第1・2章専用で旧版を上書きしません。</p>
+<h2>新しい学習順</h2><ol class="guide-chapters">${lessons.filter(l=>l.track==='python').map(l=>`<li><a href="#lesson/${l.id}">${esc(l.title)}</a></li>`).join('')}</ol>
+<h2>比較と参照</h2><p>新経路と旧経路を切り替えて比較できます。新経路の終了後は旧章を続けて読むことを必須としません。</p>
+<p><a href="https://dontodor3.github.io/python-yomu/preview/">元のalpha.8プレビュー</a></p></article>`;
+"""+js[b:]
+shell=(SRC/'shell.html').read_text().replace('v14.0-alpha.8','R3.2・第1〜2章 初稿').replace('Python本編96節・情報数学17節','新第1・2章13節・旧参照96節・情報数学17節')
+shell=shell.replace('Python本編</button','新第1・2章</button><button data-track="archive" onclick="switchTrack(\'archive\')" type="button">旧教材（参照）</button',1)
+shell=re.sub(r'<script>if\(\'serviceWorker\'.*?</script>','',shell)
+shell=re.sub(r'<link rel="manifest"[^>]*>','',shell)
+groups={'LESSONS':all_lessons,'TERMS':terms,'EXAMPLES':examples,'DIAGRAMS':diagrams}
+replace={k:json.dumps(v,ensure_ascii=False) for k,v in groups.items()}
+replace.update(STYLE=(SRC/'style.css').read_text()+'\n.r3-no-output,.r3-error{font-size:.9em;color:inherit}.edu-canvas svg{max-width:100%;height:auto} ',WORKER=(SRC/'worker.js').read_text(),APP=js)
+for k,v in replace.items():
+    assert shell.count('@@'+k+'@@')==1,k
+    shell=shell.replace('@@'+k+'@@',v)
+dest=ROOT/'r3-build'
+dest.mkdir(exist_ok=True)
+(dest/'index.html').write_text(shell,encoding='utf-8')
+# Comprehensive machine-generated inventory, not a pedagogical pass.
+inventory=[]
+for l in original:
+    if l['track']!='python':continue
+    body=l['body']
+    inventory.append({'id':l['id'],'title':l['title'],'goal':l['goal'],'terms':l['terms'],
+      'headings':re.findall(r'<h3[^>]*>(.*?)</h3>',body,re.S),
+      'body_chars':len(re.sub(r'<[^>]+>','',re.sub(r'<svg.*?</svg>','',body,flags=re.S))),
+      'authored_links':re.findall(r'data-reviewed-term="([^"]+)"',body),
+      'demo':l.get('demo'),'example_count':len(examples.get(l['id'],[])),
+      'question_count':1+len(l.get('extra_questions',[]))})
+(dest/'legacy-inventory.json').write_text(json.dumps(inventory,ensure_ascii=False,indent=2),encoding='utf-8')
+print(f'R3: {len(pilot)} new lessons, {sum(len(examples[l["id"]]) for l in pilot)} verified examples, 96 retained reference lessons, 17 unchanged math lessons; CPython {sys.version.split()[0]}.')

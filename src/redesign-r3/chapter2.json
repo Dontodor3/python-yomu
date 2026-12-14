@@ -6,7 +6,7 @@
     "title": "値とそれを表す記述",
     "goal": "数と文字列、コード上の表記、実行中の値、表示を区別する。",
     "track": "python",
-    "body": "<p>商品の在庫数を12個と記録する場合と、商品を識別するための番号を「0012」と記録する場合を考えます。在庫数は別の在庫数と足して合計を求めることができます。一方、商品番号の最初の0を取り除くと別の商品の番号になる場合があります。商品番号は数字が並んでいても、数の大きさではなく文字の並び自体を記録したいことがあります。</p>\n<p>プログラムが扱う数や文字の並びなど、データの具体的な内容を<span data-reviewed-term=\"value\">値</span>（value）と呼びます。数12と、文字の「1」「2」をこの順に並べた内容は別の値です。Pythonではコード上の書き方によって、どちらの内容を指定するかを区別できます。</p>\n<h3>数を指定する書き方と文字を指定する書き方</h3>\n<p>小数部分を持たない数を<span data-reviewed-term=\"integer_r3\">整数</span>（integer）と呼びます。整数12はコードに <code>12</code> と書きます。文字を順に並べたデータを<span data-reviewed-term=\"string\">文字列</span>（string）と呼びます。Pythonでは二重引用符 <code>\"</code> で内容の両端を囲むと、囲まれた文字の並びを指定できます。例えば <code>\"12\"</code> は二文字の文字列です。両端の引用符は文字列の範囲を示すコード上の印で、この文字列の内容には含まれません。</p>\n<p>以下のコードは、一行目で整数12、二行目で文字列「12」を表示します。二つの行で異なるのは <code>12</code> と <code>\"12\"</code> の部分です。</p>\n<pre><code>print(12)\nprint(\"12\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n12</pre></div>\n<p>二行とも画面には12と表示されます。しかし、整数12を表示する場合は数を人が読める文字にして表示し、文字列「12」を表示する場合はその二文字を表示します。画面の文字だけでは、どちらの値が使われたのか判定できません。</p>\n<h3>値の違いが現れる操作</h3>\n<p>そこで、同じプラスの印 <code>+</code> を使って二つの値を組み合わせます。整数どうしなら足し算、文字列どうしなら左側の文字列の後ろに右側の文字列をつなげる操作になります。</p>\n<pre><code>print(12 + 3)\nprint(\"12\" + \"3\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>15\n123</pre></div>\n<p>一行目は整数12と整数3を足して整数15を得ます。二行目は二文字の「12」の後ろに一文字の「3」を付けて、三文字の「123」を得ます。この文字列は数の百二十三を計算した結果ではありません。どんな値を使うかによって、同じ <code>+</code> でも行われる操作が違います。</p>\n<p>下の表は、コード上の記述、実行中に扱う値、画面に出る文字を分けて比較したものです。左から順に読むと、記述が異なり、指定する値も異なるのに、表示だけは一致する場合があることが分かります。</p>\n<table><thead><tr><th>コード上の記述</th><th>扱う値</th><th>画面に出る文字</th></tr></thead><tbody><tr><td><code>12</code></td><td>整数12</td><td>12</td></tr><tr><td><code>\"12\"</code></td><td>「1」「2」の二文字</td><td>12</td></tr><tr><td><code>\"0012\"</code></td><td>「0」「0」「1」「2」の四文字</td><td>0012</td></tr></tbody></table>\n<h3>記述・値・意味を別々に考える</h3>\n<p>一つの値をどんな文字や印で書き表すかを<span data-reviewed-term=\"representation\">表記</span>と呼びます。例えば文字列は一重引用符 <code>'</code> で囲んでも指定できます。次の二行は異なる引用符を使っていますが、どちらも三文字の「abc」を指定します。</p>\n<pre><code>print(\"abc\")\nprint('abc')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>abc\nabc</pre></div>\n<p>表記が違っていても同じ値を指定する場合があります。反対に、同じように表示されても異なる値を指定する場合があります。さらに、整数12が在庫数を表すのか室温を表すのかは、値だけから決まりません。プログラムがどの値を扱い、その値が何を意味し、どんな処理をする必要があるかを、別々に考えます。</p>\n<p>値を直接指定する書き方には正式な分類がありますが、その分類は後で学びます。この節では、引用符の有無が何を変えるのか、数と文字列の違いを操作によって説明できることが目標です。</p>",
+    "body": "<p>商品の在庫数を12個と記録する場合と、商品を識別するための番号を「0012」と記録する場合を考えます。在庫数は別の在庫数と足して合計を求めることができます。一方、商品番号の最初の0を取り除くと別の商品の番号になる場合があります。商品番号は数字が並んでいても、数の大きさではなく文字の並び自体を記録したいことがあります。</p>\n<p>プログラムが扱う数や文字の並びなど、データの具体的な内容を<span data-reviewed-term=\"value\">値</span>（value）と呼びます。数12と、文字の「1」「2」をこの順に並べた内容は別の値です。Pythonではコード上の書き方によって、どちらの内容を指定するかを区別できます。</p>\n<h3>数を指定する書き方と文字を指定する書き方</h3>\n<p>…、-2、-1、0、1、2、…のような数を<span data-reviewed-term=\"integer_r3\">整数</span>（integer）と呼びます。例えば正の整数12はコードに <code>12</code> と書きます。文字を順に並べたデータを<span data-reviewed-term=\"string\">文字列</span>（string）と呼びます。Pythonでは二重引用符 <code>\"</code> で内容の両端を囲むと、囲まれた文字の並びを指定できます。例えば <code>\"12\"</code> は二文字の文字列です。両端の引用符は文字列の範囲を示すコード上の印で、この文字列の内容には含まれません。</p>\n<p>以下のコードは、一行目で整数12、二行目で文字列「12」を表示します。二つの行で異なるのは <code>12</code> と <code>\"12\"</code> の部分です。</p>\n<pre><code>print(12)\nprint(\"12\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n12</pre></div>\n<p>二行とも画面には12と表示されます。しかし、整数12を表示する場合は数を人が読める文字にして表示し、文字列「12」を表示する場合はその二文字を表示します。画面の文字だけでは、どちらの値が使われたのか判定できません。</p>\n<h3>値の違いが現れる操作</h3>\n<p>そこで、同じプラスの印 <code>+</code> を使って二つの値を組み合わせます。整数どうしなら足し算、文字列どうしなら左側の文字列の後ろに右側の文字列をつなげる操作になります。</p>\n<pre><code>print(12 + 3)\nprint(\"12\" + \"3\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>15\n123</pre></div>\n<p>一行目は整数12と整数3を足して整数15を得ます。二行目は二文字の「12」の後ろに一文字の「3」を付けて、三文字の「123」を得ます。この文字列は数の百二十三を計算した結果ではありません。どんな値を使うかによって、同じ <code>+</code> でも行われる操作が違います。</p>\n<p>下の表は、コード上の記述、実行中に扱う値、画面に出る文字を分けて比較したものです。左から順に読むと、記述が異なり、指定する値も異なるのに、表示だけは一致する場合があることが分かります。</p>\n<table><thead><tr><th>コード上の記述</th><th>扱う値</th><th>画面に出る文字</th></tr></thead><tbody><tr><td><code>12</code></td><td>整数12</td><td>12</td></tr><tr><td><code>\"12\"</code></td><td>「1」「2」の二文字</td><td>12</td></tr><tr><td><code>\"0012\"</code></td><td>「0」「0」「1」「2」の四文字</td><td>0012</td></tr></tbody></table>\n<h3>記述・値・意味を別々に考える</h3>\n<p>一つの値をどんな文字や印で書き表すかを<span data-reviewed-term=\"representation\">表記</span>と呼びます。例えば文字列は一重引用符 <code>'</code> で囲んでも指定できます。次の二行は異なる引用符を使っていますが、どちらも三文字の「abc」を指定します。</p>\n<pre><code>print(\"abc\")\nprint('abc')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>abc\nabc</pre></div>\n<p>表記が違っていても同じ値を指定する場合があります。反対に、同じように表示されても異なる値を指定する場合があります。さらに、整数12が在庫数を表すのか室温を表すのかは、値だけから決まりません。プログラムがどの値を扱い、その値が何を意味し、どんな処理をする必要があるかを、別々に考えます。</p>\n<p>値を直接指定する書き方には正式な分類がありますが、その分類は後で学びます。この節では、引用符の有無が何を変えるのか、数と文字列の違いを操作によって説明できることが目標です。</p>",
     "terms": [
       "value",
       "integer_r3",
@@ -35,7 +35,7 @@
         "example": "12 と \"12\" は異なる表記"
       }
     },
-    "example": "数と文字列、コード上の表記、実行中の値、表示を区別する。",
+    "example": "この節の到達目標：数と文字列、コード上の表記、実行中の値、表示を区別する。",
     "detail": "<p>コード上で値を直接指定する記述を、後の第10章でリテラルなどの字句・構文上の分類として整理します。Pythonでは内部で数や文字列をオブジェクトとして扱います。対象と値の関係は第3章、第9章で段階的に説明します。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
     "question": "print(\"12\" + \"3\") の表示は？",
@@ -80,8 +80,13 @@
         ]
       }
     ],
-    "prerequisites": [],
-    "introduces": [],
+    "prerequisites": [
+      "run",
+      "data-flow"
+    ],
+    "introduces": [
+      "value"
+    ],
     "examples": [
       {
         "title": "数と文字列の表示",
@@ -151,7 +156,7 @@
         "example": "7 + \"2\" → TypeError"
       }
     },
-    "example": "int・str・floatを区別し、型と操作・結果・エラーの関係を説明する。",
+    "example": "この節の到達目標：int・str・floatを区別し、型と操作・結果・エラーの関係を説明する。",
     "detail": "<p>この段階では値の種類を型として理解します。Pythonの厳密なデータモデルでは各オブジェクトに型・値・同一性があります。型そのものもPythonが扱う対象です。第3章・第9章で詳しく説明し、型を調べる <code>type()</code> などは呼び出しの記法を学んだ後に利用します。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
     "question": "int と str を区別する根拠として適切なのは？",
@@ -196,8 +201,12 @@
         ]
       }
     ],
-    "prerequisites": [],
-    "introduces": [],
+    "prerequisites": [
+      "value"
+    ],
+    "introduces": [
+      "type"
+    ],
     "examples": [
       {
         "title": "整数と文字列の加算・連結",
@@ -250,7 +259,7 @@
         "example": "3 + 5 の部分式3、5"
       }
     },
-    "example": "値を得る記述とその結果を区別し、式・部分式・非式を識別する。",
+    "example": "この節の到達目標：値を得る記述とその結果を区別し、式・部分式・非式を識別する。",
     "detail": "<p>式はPythonの構文上の分類です。厳密には評価で得られるのはPythonのオブジェクトであり、エラーなどで正常に終わらないことがあります。式には値を直接指定するもの、名前、関数の呼び出しなども含まれます。名前は第3章、呼び出しは第4章、文との関係や完全な分類は第3章・第10章で扱います。式の評価に伴い、値を得る以外の動作が起きる場合もあります。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
     "question": "3 がPythonの式でもある理由は？",
@@ -309,8 +318,13 @@
         ]
       }
     ],
-    "prerequisites": [],
-    "introduces": [],
+    "prerequisites": [
+      "value",
+      "type"
+    ],
+    "introduces": [
+      "expr"
+    ],
     "examples": [
       {
         "title": "値を直接指定する式と計算する式",
@@ -394,7 +408,7 @@
         "example": "8 - 5"
       }
     },
-    "example": "記号一般、演算・演算子・被演算子、単項と二項の違いを理解する。",
+    "example": "この節の到達目標：記号一般、演算・演算子・被演算子、単項と二項の違いを理解する。",
     "detail": "<p>Pythonの公式字句分類と、構文・動作上の演算子の分類は必ずしも一致しません。通常の代入で使う =、比較の ==、代入式の := などはそれぞれを理解してから、第10章・第16章で公式仕様に照らして分類します。ここでは未学習の記号の一覧を暗記する必要はありません。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
     "question": "8 * 5 の演算子と被演算子は？",
@@ -439,8 +453,13 @@
         ]
       }
     ],
-    "prerequisites": [],
-    "introduces": [],
+    "prerequisites": [
+      "expr",
+      "type"
+    ],
+    "introduces": [
+      "operator"
+    ],
     "examples": [
       {
         "title": "加算と乗算",
@@ -463,7 +482,7 @@
     "title": "数の演算：割り算・商・余り・累乗",
     "goal": "数値演算の記法と結果を区別し、床除算と剰余、ゼロ除算を説明する。",
     "track": "python",
-    "body": "<p>Pythonで整数や小数を扱う場合、足し算、引き算、掛け算以外の計算もできます。どんな結果が必要かによって、使う演算子を選びます。例えば17個の品物を5個ずつ分けるとき、普通の割り算の結果、5個でいっぱいになるまとまりの数、残る品物の数は別々に求められます。</p>\n<h3>三つの割り算に関係する操作</h3>\n<p>普通の割り算を指定するには斜線 <code>/</code> を使います。整数17を5で割ると3.4が得られます。数学での除算に対応し、Pythonでは整数同士でも通常はfloatの結果になります。例えば6を3で割っても2.0です。</p>\n<pre><code>print(17 / 5)\nprint(6 / 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3.4\n2.0</pre></div>\n<p>しかし、5個ずつ入った箱を何箱作れるかを求めたい場合は、3.4という値よりも、満杯の箱の数3と、箱に入らなかった2個が必要です。下の図では小さな丸一つを品物一個として表しています。五つの青い丸を囲んだ一つの枠が満杯の箱、枠の外にある二つの丸が余った品物です。満杯の枠の数と、枠に入らない丸の数を別々に数えてください。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 170\" role=\"img\" aria-label=\"5個入りの箱3箱と余り2個で17個\" style=\"width:100%;max-width:480px\"><g fill=\"#e6effb\" stroke=\"#6689ba\"><rect x=\"8\" y=\"21\" width=\"98\" height=\"86\" rx=\"6\"/><rect x=\"116\" y=\"21\" width=\"98\" height=\"86\" rx=\"6\"/><rect x=\"224\" y=\"21\" width=\"98\" height=\"86\" rx=\"6\"/></g><g fill=\"#447ab9\"><circle cx=\"33\" cy=\"44\" r=\"7\"/><circle cx=\"58\" cy=\"44\" r=\"7\"/><circle cx=\"83\" cy=\"44\" r=\"7\"/><circle cx=\"45\" cy=\"72\" r=\"7\"/><circle cx=\"70\" cy=\"72\" r=\"7\"/><circle cx=\"141\" cy=\"44\" r=\"7\"/><circle cx=\"166\" cy=\"44\" r=\"7\"/><circle cx=\"191\" cy=\"44\" r=\"7\"/><circle cx=\"153\" cy=\"72\" r=\"7\"/><circle cx=\"178\" cy=\"72\" r=\"7\"/><circle cx=\"249\" cy=\"44\" r=\"7\"/><circle cx=\"274\" cy=\"44\" r=\"7\"/><circle cx=\"299\" cy=\"44\" r=\"7\"/><circle cx=\"261\" cy=\"72\" r=\"7\"/><circle cx=\"286\" cy=\"72\" r=\"7\"/></g><g text-anchor=\"middle\" font-size=\"11\" fill=\"#22334a\"><text x=\"57\" y=\"99\">箱1：5個</text><text x=\"165\" y=\"99\">箱2：5個</text><text x=\"273\" y=\"99\">箱3：5個</text><text x=\"165\" y=\"15\">満杯の箱 3箱</text><text x=\"165\" y=\"160\">余り 2個（枠の外）</text></g><g fill=\"#b77932\"><circle cx=\"150\" cy=\"133\" r=\"8\"/><circle cx=\"180\" cy=\"133\" r=\"8\"/></g></svg></div><figcaption>17 = 5 × 3 + 2。満杯の箱数と余りを合わせると元の17個になります。</figcaption></figure>\n<p>Pythonでは <code>//</code> と書くと<span data-reviewed-term=\"floor_division\">床除算</span>（floor division）ができます。整数同士で割った場合、数学上の商以下で最も大きな整数が結果です。17を5で割った3.4以下の最大の整数は3です。<code>%</code> は<span data-reviewed-term=\"remainder\">剰余</span>（remainder）を求める演算子です。</p>\n<pre><code>print(17 / 5)\nprint(17 // 5)\nprint(17 % 5)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3.4\n3\n2</pre></div>\n<p>一行目の/は通常の除算、二行目の//は床除算、三行目の%は剰余です。どれも17と5を使いますが、目的が異なります。17個をすべて箱に入れるために必要な箱の数は、余りの2個にも箱を使うなら4箱です。満杯の箱の数3と、必要な箱数4を混同しないようにします。</p>\n<h3>床除算は単なる小数部分の除去ではない</h3>\n<p>正の数の場合には、床除算の答えが小数部分を取り除いた数に一致します。しかし負の数では異なる場合があります。例えば-7を2で割ると-3.5です。-3は-3.5より大きく、-4は-3.5より小さいので、-3.5以下で最も大きい整数は-4です。</p>\n<pre><code>print(-7 // 2)\nprint(-7 % 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>-4\n1</pre></div>\n<p>床除算の結果は-4、剰余は1です。元の数-7は2×(-4)+1として復元できます。今は正の個数などの例で使えることが重要ですが、床除算の定義は「小数部分を切り捨てる」ではなく、「商を小さい側へ丸める」と理解してください。</p>\n<h3>よく使う数値演算</h3>\n<p>同じ数を繰り返し掛け合わせる計算を累乗と呼びます。例えば2を三つ掛ける2×2×2は8です。Pythonでは二つの星印を並べた <code>**</code> が<span data-reviewed-term=\"exponentiation\">累乗</span>（exponentiation）を指定します。**は二文字で一つの演算子です。下の表は、今回までに学んだ主な演算子を使った例です。各演算子の記号と結果の関係を調べるための表であり、すべてを一度に暗記する必要はありません。</p>\n<table><thead><tr><th>演算</th><th>式の例</th><th>結果</th></tr></thead><tbody><tr><td>加算</td><td><code>7 + 2</code></td><td>9</td></tr><tr><td>減算</td><td><code>7 - 2</code></td><td>5</td></tr><tr><td>乗算</td><td><code>7 * 2</code></td><td>14</td></tr><tr><td>除算</td><td><code>7 / 2</code></td><td>3.5</td></tr><tr><td>床除算</td><td><code>7 // 2</code></td><td>3</td></tr><tr><td>剰余</td><td><code>7 % 2</code></td><td>1</td></tr><tr><td>累乗</td><td><code>2 ** 3</code></td><td>8</td></tr></tbody></table>\n<pre><code>print(7 + 2)\nprint(7 - 2)\nprint(7 * 2)\nprint(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9\n5\n14\n3.5\n3\n1\n8</pre></div>\n<h3>計算ができない場合</h3>\n<p>例えば7個の品物を0人で均等に分けることはできません。Pythonでも0で割ろうとすると <code>ZeroDivisionError</code> が発生します。次のコードは意図的な誤例です。</p>\n<pre><code>print(7 / 0)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>ZeroDivisionError</code></p>\n<p>式の書き方は成立していますが、実行時に割る数が0であるため評価に失敗し、画面に商は表示されません。型が適切でも、使う値によって操作が失敗する場合があります。プログラムの仕様を考える際には、計算方法だけでなく、どんな値を受け付けるかも考える必要があります。</p>",
+    "body": "<p>Pythonで整数や小数を扱う場合、足し算、引き算、掛け算以外の計算もできます。どんな結果が必要かによって、使う演算子を選びます。例えば17個の品物を5個ずつ分けるとき、普通の割り算の結果、5個でいっぱいになるまとまりの数、残る品物の数は別々に求められます。</p>\n<h3>三つの割り算に関係する操作</h3>\n<p>普通の割り算を指定するには斜線 <code>/</code> を使います。整数17を5で割ると3.4が得られます。数学での除算に対応し、Pythonでは整数同士の / が正常に完了するとfloatの結果になります。例えば6を3で割っても2.0です。</p>\n<pre><code>print(17 / 5)\nprint(6 / 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3.4\n2.0</pre></div>\n<p>しかし、5個ずつ入った箱を何箱作れるかを求めたい場合は、3.4という値よりも、満杯の箱の数3と、箱に入らなかった2個が必要です。下の図では小さな丸一つを品物一個として表しています。五つの青い丸を囲んだ一つの枠が満杯の箱、枠の外にある二つの丸が余った品物です。満杯の枠の数と、枠に入らない丸の数を別々に数えてください。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 170\" role=\"img\" aria-label=\"5個入りの箱3箱と余り2個で17個\" style=\"width:100%;max-width:480px\"><g fill=\"#e6effb\" stroke=\"#6689ba\"><rect x=\"8\" y=\"21\" width=\"98\" height=\"86\" rx=\"6\"/><rect x=\"116\" y=\"21\" width=\"98\" height=\"86\" rx=\"6\"/><rect x=\"224\" y=\"21\" width=\"98\" height=\"86\" rx=\"6\"/></g><g fill=\"#447ab9\"><circle cx=\"33\" cy=\"44\" r=\"7\"/><circle cx=\"58\" cy=\"44\" r=\"7\"/><circle cx=\"83\" cy=\"44\" r=\"7\"/><circle cx=\"45\" cy=\"72\" r=\"7\"/><circle cx=\"70\" cy=\"72\" r=\"7\"/><circle cx=\"141\" cy=\"44\" r=\"7\"/><circle cx=\"166\" cy=\"44\" r=\"7\"/><circle cx=\"191\" cy=\"44\" r=\"7\"/><circle cx=\"153\" cy=\"72\" r=\"7\"/><circle cx=\"178\" cy=\"72\" r=\"7\"/><circle cx=\"249\" cy=\"44\" r=\"7\"/><circle cx=\"274\" cy=\"44\" r=\"7\"/><circle cx=\"299\" cy=\"44\" r=\"7\"/><circle cx=\"261\" cy=\"72\" r=\"7\"/><circle cx=\"286\" cy=\"72\" r=\"7\"/></g><g text-anchor=\"middle\" font-size=\"11\" fill=\"#22334a\"><text x=\"57\" y=\"99\">箱1：5個</text><text x=\"165\" y=\"99\">箱2：5個</text><text x=\"273\" y=\"99\">箱3：5個</text><text x=\"165\" y=\"15\">満杯の箱 3箱</text><text x=\"165\" y=\"160\">余り 2個（枠の外）</text></g><g fill=\"#b77932\"><circle cx=\"150\" cy=\"133\" r=\"8\"/><circle cx=\"180\" cy=\"133\" r=\"8\"/></g></svg></div><figcaption>17 = 5 × 3 + 2。満杯の箱数と余りを合わせると元の17個になります。</figcaption></figure>\n<p>Pythonでは <code>//</code> と書くと<span data-reviewed-term=\"floor_division\">床除算</span>（floor division）ができます。整数同士で割った場合、数学上の商以下で最も大きな整数が結果です。17を5で割った3.4以下の最大の整数は3です。<code>%</code> は<span data-reviewed-term=\"remainder\">剰余</span>（remainder）を求める演算子です。</p>\n<pre><code>print(17 / 5)\nprint(17 // 5)\nprint(17 % 5)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3.4\n3\n2</pre></div>\n<p>一行目の/は通常の除算、二行目の//は床除算、三行目の%は剰余です。どれも17と5を使いますが、目的が異なります。17個をすべて箱に入れるために必要な箱の数は、余りの2個にも箱を使うなら4箱です。満杯の箱の数3と、必要な箱数4を混同しないようにします。</p>\n<h3>床除算は単なる小数部分の除去ではない</h3>\n<p>数学上の商が0以上の場合には、床除算の答えが小数部分を取り除いた数に一致します。しかし負の数では異なる場合があります。例えば-7を2で割ると-3.5です。-3は-3.5より大きく、-4は-3.5より小さいので、-3.5以下で最も大きい整数は-4です。</p>\n<pre><code>print(-7 // 2)\nprint(-7 % 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>-4\n1</pre></div>\n<p>床除算の結果は-4、剰余は1です。元の数-7は2×(-4)+1として復元できます。今は正の個数などの例で使えることが重要ですが、床除算の定義は「小数部分を切り捨てる」ではなく、「商を小さい側へ丸める」と理解してください。</p>\n<h3>よく使う数値演算</h3>\n<p>例えば正の整数乗を求めるには、同じ数を指定した回数だけ掛け合わせます。このような計算を累乗と呼びます。例えば2を三つ掛ける2×2×2は8です。Pythonでは二つの星印を並べた <code>**</code> が<span data-reviewed-term=\"exponentiation\">累乗</span>（exponentiation）を指定します。**は二文字で一つの演算子です。下の表は、今回までに学んだ主な演算子を使った例です。各演算子の記号と結果の関係を調べるための表であり、すべてを一度に暗記する必要はありません。</p>\n<table><thead><tr><th>演算</th><th>式の例</th><th>結果</th></tr></thead><tbody><tr><td>加算</td><td><code>7 + 2</code></td><td>9</td></tr><tr><td>減算</td><td><code>7 - 2</code></td><td>5</td></tr><tr><td>乗算</td><td><code>7 * 2</code></td><td>14</td></tr><tr><td>除算</td><td><code>7 / 2</code></td><td>3.5</td></tr><tr><td>床除算</td><td><code>7 // 2</code></td><td>3</td></tr><tr><td>剰余</td><td><code>7 % 2</code></td><td>1</td></tr><tr><td>累乗</td><td><code>2 ** 3</code></td><td>8</td></tr></tbody></table>\n<pre><code>print(7 + 2)\nprint(7 - 2)\nprint(7 * 2)\nprint(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9\n5\n14\n3.5\n3\n1\n8</pre></div>\n<h3>計算ができない場合</h3>\n<p>例えば7個の品物を0人で均等に分けることはできません。Pythonでも0で割ろうとすると <code>ZeroDivisionError</code> が発生します。次のコードは意図的な誤例です。</p>\n<pre><code>print(7 / 0)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>ZeroDivisionError</code></p>\n<p>式の書き方は成立していますが、実行時に割る数が0であるため評価に失敗し、画面に商は表示されません。型が適切でも、使う値によって操作が失敗する場合があります。プログラムの仕様を考える際には、計算方法だけでなく、どんな値を受け付けるかも考える必要があります。</p>",
     "terms": [
       "floor_division",
       "remainder",
@@ -486,7 +505,7 @@
         "example": "2 ** 3 → 8"
       }
     },
-    "example": "数値演算の記法と結果を区別し、床除算と剰余、ゼロ除算を説明する。",
+    "example": "この節の到達目標：数値演算の記法と結果を区別し、床除算と剰余、ゼロ除算を説明する。",
     "detail": "<p>整数同士の // と % では整数結果が得られます。浮動小数点数を含む演算では結果の型や丸め誤差に注意が必要です。数学的な床除算の定義、数値型の組み合わせ、浮動小数点での精度は公式仕様と第17章で参照します。%は数値演算以外の用途にも使われることがあります。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
     "question": "17個を5個ずつ箱に入れる。満杯の箱の数を求める式は？",
@@ -545,8 +564,13 @@
         ]
       }
     ],
-    "prerequisites": [],
-    "introduces": [],
+    "prerequisites": [
+      "operator",
+      "type"
+    ],
+    "introduces": [
+      "arith"
+    ],
     "examples": [
       {
         "title": "通常の除算",
@@ -588,7 +612,7 @@
     "title": "括弧で式の構造を読む",
     "goal": "優先順位、結合規則、部分式のまとまり、評価順序との違いを理解する。",
     "track": "python",
-    "body": "<p>一つの式に足し算と掛け算が含まれるとき、どの計算の結果をどの計算に使うかを決める必要があります。例えば2 + 3 * 4は、3と4を掛けてから2を足す場合は14、2と3を足してから4を掛ける場合は20になります。Pythonはどちらの構造として読むのでしょうか。</p>\n<pre><code>print(2 + 3 * 4)\nprint(2 + (3 * 4))\nprint((2 + 3) * 4)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>14\n14\n20</pre></div>\n<p>一行目は3と4の掛け算で12を得て、2にその12を足すので14になります。二行目は掛け算の部分を括弧で囲んでいますが、一行目と同じ計算です。三行目は2 + 3を一つのまとまりにし、その結果5と4を掛けるので20です。</p>\n<p>複数の演算子を含む式で、どの演算子が周囲の式と強く結び付くかを定める規則を<span data-reviewed-term=\"precedence\">優先順位</span>（precedence）と呼びます。Pythonでは乗算の <code>*</code> の優先順位が加算の <code>+</code> より高いので、括弧がなければ3 * 4が足し算の右側の部分式になります。括弧を使って一つの式の範囲を明示することを<span data-reviewed-term=\"grouping\">グループ化</span>（grouping）と呼びます。</p>\n<h3>二つの構造を図で比較する</h3>\n<p>下の図は同じ数2、3、4を使った二つの式の構造です。上の段では足し算が全体の操作で、その右側に3 * 4という部分式があります。下の段では掛け算が全体の操作で、その左側に2 + 3という部分式があります。青い枠は内側の計算に使う記述の範囲、外側の灰色の枠は式全体を示します。右側の欄では内側の計算結果を外側の計算に使い、答えを求めています。枠はコードの構造を説明する印で、Pythonのコード自体に書くものではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 218\" role=\"img\" aria-label=\"2 + 3 * 4は2 + 12で14、(2 + 3) * 4は5 * 4で20\" style=\"width:100%;max-width:450px\"><g fill=\"#f2f5f9\" stroke=\"#8190a4\"><rect x=\"5\" y=\"21\" width=\"320\" height=\"83\" rx=\"7\"/><rect x=\"5\" y=\"127\" width=\"320\" height=\"83\" rx=\"7\"/></g><g fill=\"#dcecff\" stroke=\"#7198c9\"><rect x=\"81\" y=\"37\" width=\"93\" height=\"33\" rx=\"4\"/><rect x=\"18\" y=\"143\" width=\"101\" height=\"33\" rx=\"4\"/></g><g text-anchor=\"middle\" fill=\"#22334a\" font-size=\"15\"><text x=\"165\" y=\"15\" font-size=\"11\">括弧なし：右の掛け算が部分式</text><text x=\"48\" y=\"59\">2 +</text><text x=\"127\" y=\"59\">3 * 4</text><text x=\"244\" y=\"59\">2 + 12</text><text x=\"244\" y=\"89\" font-size=\"19\">14</text><text x=\"165\" y=\"121\" font-size=\"11\">括弧あり：左の足し算が部分式</text><text x=\"68\" y=\"165\">(2 + 3)</text><text x=\"146\" y=\"165\">* 4</text><text x=\"244\" y=\"165\">5 * 4</text><text x=\"244\" y=\"195\" font-size=\"19\">20</text></g><g stroke=\"#466d9d\" fill=\"none\" stroke-width=\"1.5\"><path d=\"M180 53H208m-5 -4 5 4-5 4M180 159H208m-5 -4 5 4-5 4\"/></g></svg></div><figcaption>同じ数・演算子でも式のまとまりが変われば結果が変わります。</figcaption></figure>\n<p>上の式では3と4、3 * 4、2が全体の部分式です。2 + 3という文字の並びは隣り合っているものの、括弧のない式の構造の中では、2 + 3だけを一つの式としてまとめていません。下の式では括弧があるので2 + 3が一つの部分式になります。文字が連続していることと、構造上の一つのまとまりであることは別です。</p>\n<h3>同じ優先順位の演算子が続く場合</h3>\n<p>例えば8 - 3 - 2では、二つの引き算は同じ優先順位です。左側を先にまとめると(8 - 3) - 2となり3、右側をまとめると8 - (3 - 2)となり7です。</p>\n<pre><code>print(8 - 3 - 2)\nprint((8 - 3) - 2)\nprint(8 - (3 - 2))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n3\n7</pre></div>\n<p>Pythonでは通常の引き算は左からまとまるため、一行目と二行目は3になります。同じ優先順位の演算子が続くときに、どの側からまとまりを作るかという規則を<span data-reviewed-term=\"associativity\">結合規則</span>（associativity）と呼びます。すべての演算子が同じ方向にまとまるわけではありません。例えば累乗の <code>**</code> は右側からまとまります。</p>\n<pre><code>print(2 ** 3 ** 2)\nprint(2 ** (3 ** 2))\nprint((2 ** 3) ** 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>512\n512\n64</pre></div>\n<p>一行目の2 ** 3 ** 2は二行目と同じ構造です。右側の3の2乗は9なので、全体は2の9乗で512です。三行目は2の3乗で8を得て、その8を2乗するので64です。自信がない場合は、意図する式のまとまりを括弧で明示すると読みやすくなります。</p>\n<h3>式の構造と、処理を行う時間的な順序</h3>\n<p>優先順位や結合規則によって分かるのは、どの式の結果をどの計算に使うかという構造です。例えば2 + 3 * 4なら、足し算を完了するためには右側の掛け算の結果が必要です。しかし、そのことから「Pythonは必ずすべての掛け算に関わる処理を先に始めて、その後で左側を調べる」とは言えません。式の部分を実際にいつ評価するかという時間的な順序には別の規則があります。詳しくは、関数などを学んでから第16章で扱います。</p>\n<p>操作欄では、括弧の有無を比較するために、式のまとまり、内側の計算、全体の結果を順に示します。これは計算構造の説明であって、実際のPython処理系の内部を逐一再現するものではありません。</p><div id=\"pilot-trace\"></div>",
+    "body": "<p>一つの式に足し算と掛け算が含まれるとき、どの計算の結果をどの計算に使うかを決める必要があります。例えば2 + 3 * 4は、3と4を掛けてから2を足す場合は14、2と3を足してから4を掛ける場合は20になります。Pythonはどちらの構造として読むのでしょうか。</p>\n<pre><code>print(2 + 3 * 4)\nprint(2 + (3 * 4))\nprint((2 + 3) * 4)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>14\n14\n20</pre></div>\n<p>一行目は3と4の掛け算で12を得て、2にその12を足すので14になります。二行目は掛け算の部分を括弧で囲んでいますが、一行目と同じ計算です。三行目は2 + 3を一つのまとまりにし、その結果5と4を掛けるので20です。</p>\n<p>複数の演算子を含む式で、どの演算子が周囲の式と強く結び付くかを定める規則を<span data-reviewed-term=\"precedence\">優先順位</span>（precedence）と呼びます。Pythonでは乗算の <code>*</code> の優先順位が加算の <code>+</code> より高いので、括弧がなければ3 * 4が足し算の右側の部分式になります。括弧を使って一つの式の範囲を明示することを<span data-reviewed-term=\"grouping\">グループ化</span>（grouping）と呼びます。</p>\n<h3>二つの構造を図で比較する</h3>\n<p>下の図は同じ数2、3、4を使った二つの式の構造です。上の段では足し算が全体の操作で、その右側に3 * 4という部分式があります。下の段では掛け算が全体の操作で、その左側に2 + 3という部分式があります。青い枠は内側の計算に使う記述の範囲、外側の灰色の枠は式全体を示します。右側の欄では内側の計算結果を外側の計算に使い、答えを求めています。枠はコードの構造を説明する印で、Pythonのコード自体に書くものではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 218\" role=\"img\" aria-label=\"2 + 3 * 4は2 + 12で14、(2 + 3) * 4は5 * 4で20\" style=\"width:100%;max-width:450px\"><g fill=\"#f2f5f9\" stroke=\"#8190a4\"><rect x=\"5\" y=\"21\" width=\"320\" height=\"83\" rx=\"7\"/><rect x=\"5\" y=\"127\" width=\"320\" height=\"83\" rx=\"7\"/></g><g fill=\"#dcecff\" stroke=\"#7198c9\"><rect x=\"81\" y=\"37\" width=\"93\" height=\"33\" rx=\"4\"/><rect x=\"18\" y=\"143\" width=\"101\" height=\"33\" rx=\"4\"/></g><g text-anchor=\"middle\" fill=\"#22334a\" font-size=\"15\"><text x=\"165\" y=\"15\" font-size=\"11\">括弧なし：右の掛け算が部分式</text><text x=\"48\" y=\"59\">2 +</text><text x=\"127\" y=\"59\">3 * 4</text><text x=\"244\" y=\"59\">2 + 12</text><text x=\"244\" y=\"89\" font-size=\"19\">14</text><text x=\"165\" y=\"121\" font-size=\"11\">括弧あり：左の足し算が部分式</text><text x=\"68\" y=\"165\">(2 + 3)</text><text x=\"146\" y=\"165\">* 4</text><text x=\"244\" y=\"165\">5 * 4</text><text x=\"244\" y=\"195\" font-size=\"19\">20</text></g><g stroke=\"#466d9d\" fill=\"none\" stroke-width=\"1.5\"><path d=\"M180 53H208m-5 -4 5 4-5 4M180 159H208m-5 -4 5 4-5 4\"/></g></svg></div><figcaption>同じ数・演算子でも式のまとまりが変われば結果が変わります。</figcaption></figure>\n<p>上の式では3と4、3 * 4、2が全体の部分式です。2 + 3という文字の並びは隣り合っているものの、括弧のない式の構造の中では、2 + 3だけを一つの式としてまとめていません。下の式では括弧があるので2 + 3が一つの部分式になります。文字が連続していることと、構造上の一つのまとまりであることは別です。</p>\n<h3>同じ優先順位の演算子が続く場合</h3>\n<p>例えば8 - 3 - 2では、二つの引き算は同じ優先順位です。左側を先にまとめると(8 - 3) - 2となり3、右側をまとめると8 - (3 - 2)となり7です。</p>\n<pre><code>print(8 - 3 - 2)\nprint((8 - 3) - 2)\nprint(8 - (3 - 2))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n3\n7</pre></div>\n<p>Pythonでは通常の引き算は左からまとまるため、一行目と二行目は3になります。同じ優先順位の演算子が続くときに、どの側からまとまりを作るかという規則を<span data-reviewed-term=\"associativity\">結合規則</span>（associativity）と呼びます。すべての演算子が同じ方向にまとまるわけではありません。例えば累乗の <code>**</code> は右側からまとまります。</p>\n<pre><code>print(2 ** 3 ** 2)\nprint(2 ** (3 ** 2))\nprint((2 ** 3) ** 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>512\n512\n64</pre></div>\n<p>一行目の2 ** 3 ** 2は二行目と同じ構造です。右側の3の2乗は9なので、全体は2の9乗で512です。三行目は2の3乗で8を得て、その8を2乗するので64です。自信がない場合は、意図する式のまとまりを括弧で明示すると読みやすくなります。</p>\n<h3>式の構造と、処理を行う時間的な順序</h3>\n<p>優先順位や結合規則によって分かるのは、どの式の結果をどの計算に使うかという構造です。例えば2 + 3 * 4なら、足し算を完了するためには右側の掛け算の結果が必要です。しかし、そのことから「Pythonは必ずすべての掛け算に関わる処理を先に始めて、その後で左側を調べる」とは言えません。式の部分を実際にいつ評価するかという時間的な順序には別の規則があります。詳しくは、関数などを学んでから第16章で扱います。</p>\n<p>操作欄では、括弧なしの式と括弧ありの式を比べられます。最初の行は括弧なし、次の段階では括弧ありの行を追加します。各行の左から、式、内側の部分式とその値、外側の計算、全体の結果を確認してください。これは計算構造の説明であって、実際のPython処理系の内部を逐一再現するものではありません。</p><div id=\"pilot-trace\"></div>",
     "terms": [
       "precedence",
       "grouping",
@@ -611,7 +635,7 @@
         "example": "8 - 3 - 2 → (8 - 3) - 2"
       }
     },
-    "example": "優先順位、結合規則、部分式のまとまり、評価順序との違いを理解する。",
+    "example": "この節の到達目標：優先順位、結合規則、部分式のまとまり、評価順序との違いを理解する。",
     "detail": "<p>優先順位表や、単項マイナスと累乗を組み合わせる場合の細則は必要時に公式仕様を参照します。例えば <code>-2 ** 2</code> は <code>-(2 ** 2)</code> と解釈されます。演算子の優先順位には例外的な規則もあるので、全表の暗記を要求しません。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
     "question": "2 + 3 * 4 と同じ構造になる式は？",
@@ -668,8 +692,13 @@
         ]
       }
     ],
-    "prerequisites": [],
-    "introduces": [],
+    "prerequisites": [
+      "arith",
+      "expr"
+    ],
+    "introduces": [
+      "precedence"
+    ],
     "examples": [
       {
         "title": "優先順位と括弧",
@@ -737,7 +766,7 @@
         "example": "int と str"
       }
     },
-    "example": "未知の短い記述から値・型・式・演算の構造を判定し、失敗の原因を説明する。",
+    "example": "この節の到達目標：未知の短い記述から値・型・式・演算の構造を判定し、失敗の原因を説明する。",
     "detail": "<p>復習先：値と表記は2.1、型は2.2、式・評価・部分式は2.3、記号と演算子は2.4、数値演算は2.5、式の構造は2.6。理解が保留のものは復習先を参照しながら進めます。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
     "question": "print(\"4 + 6\") が表示するのは？",
@@ -764,7 +793,7 @@
         "feedback": [
           "左の足し算を先にまとめた別の式の値です。",
           "正解。2 * 4の8を6に足します。",
-          "6 + 2を3倍する処理ではありません。"
+          "24は6と4を掛けた数ですが、この式は2 * 4の結果を6に足します。"
         ]
       },
       {
@@ -822,10 +851,32 @@
           "正解。値の意味と処理の正しさを確認します。",
           "表示だけでは元の値や操作を判断できません。"
         ]
+      },
+      {
+        "question": "新しい式 print((10 - 4) * 2) の括弧内の部分式と結果は？",
+        "options": [
+          "10 - 4、全体12",
+          "4 * 2、全体2",
+          "10 - 4、全体6"
+        ],
+        "correct": 0,
+        "feedback": [
+          "正解。10 - 4の6を2倍して12です。",
+          "括弧は10 - 4をまとめます。",
+          "6は内側の部分式の値で、全体の値は12です。"
+        ]
       }
     ],
-    "prerequisites": [],
-    "introduces": [],
+    "prerequisites": [
+      "value",
+      "type",
+      "expr",
+      "operator",
+      "precedence"
+    ],
+    "introduces": [
+      "value-check"
+    ],
     "examples": [
       {
         "title": "同じ表示になる二つの式",
