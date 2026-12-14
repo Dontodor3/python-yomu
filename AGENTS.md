@@ -172,3 +172,5 @@ F23 改訂は実教材のブラウザ閲覧と版の一致を確認して報告�
 教材の執筆・改訂前に docs/education/curriculum-redesign-r3.md、curriculum-r3.json、curriculum-r3-authoring.md、research-r3-supplement.md を読み、R2の国際・研究台帳と過去のフィードバック・失敗例を併用する。R2の章順はR3により更新。R3は変更可能な設計であって完成本文ではない。各節の安定ID、初出L1/L2、L3、前提、題材、到達判定、注意を実本文に照らし更新。設計変更は理由・影響・根拠と旧版保全を記録し、依存表・概念台帳・目次を同期する。新章の設計だけで実装済みと呼ばない。学習者目線の再読と独立評価を優先。R1.1・旧版・情報数学を保持。
 
 R3.1（最新）：curriculum-r3-concepts.md と curriculum-r3-change-log.md も参照。第21章を一般要件・設計とし、Web/DBより前に置く。選択ルートを尊重。修正後は scripts/check_curriculum_r3.py と本文の再読を別々に実施する。
+
+R3.2（最新）：知識の分類地図 curriculum-r3-knowledge-map.md、章別教授法/評価 curriculum-r3-pedagogy.md を必ず参照。R3.2は本文未制作の詳細設計。章・節の順序は前提と理解の評価に基づき修正可能。構造検査workflowを教育品質判定と混同しない。

@@ -1,7 +1,7 @@
 {
-  "revision": "R3.1-design",
+  "revision": "R3.2-design",
   "date": "2026-12-14",
-  "baseline": "559462837776a25e764f91a75d0ffd642314fe99",
+  "baseline": "4291c423fa77e3abbaf8541ac95b14022c12d93b",
   "scope": "全章の設計案。本文未執筆。章・節番号は可変、安定IDは維持",
   "stages": [
     {
@@ -19,7 +19,7 @@
     {
       "id": "III",
       "title": "言語・情報科学・開発基盤",
-      "exit": "class-check",
+      "exit": "development-base-gate",
       "route": "14–20"
     },
     {
@@ -46,7 +46,11 @@
         "R22",
         "R26",
         "R27",
-        "P06"
+        "P06",
+        "R28",
+        "R29",
+        "P07",
+        "R30"
       ],
       "goal": "最初の10分で安全な短いコードを実行し、何を指定し何が起きたか説明する。",
       "lessons": [
@@ -56,7 +60,13 @@
         "run-modes",
         "expect",
         "entry-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "目的と観察→短い実演、予測→実行",
+        "misconception": "コードと実行装置、出力と入力の境界が混ざる",
+        "exitEvidence": "未見の短いコードで何を指定したか説明し、期待と実際を比較",
+        "implementationNote": "開始直後は選択・指差し・短い予測。詳しい自由記述は後。"
+      }
     },
     {
       "id": "ch-02",
@@ -74,7 +84,11 @@
         "R22",
         "R26",
         "R27",
-        "P06"
+        "P06",
+        "R28",
+        "R29",
+        "P07",
+        "R30"
       ],
       "goal": "値と値を表す記述、型、評価、演算の違いを短いコードで判断する。",
       "lessons": [
@@ -85,7 +99,13 @@
         "arith",
         "precedence",
         "value-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "対照例、具体→抽象→新例、分類の理由",
+        "misconception": "表示が同じなら同じ型、式は演算記号必須",
+        "exitEvidence": "数・文字列・式/非式・部分式の分類を理由と結果で確認",
+        "implementationNote": "同一節内で違いが現れる操作を見せる。演算子一覧は参照。"
+      }
     },
     {
       "id": "ch-03",
@@ -103,7 +123,11 @@
         "R22",
         "R26",
         "R27",
-        "P06"
+        "P06",
+        "R28",
+        "R29",
+        "P07",
+        "R30"
       ],
       "goal": "代入の前後で名前が何を指すかを追い、式と文を区別する。",
       "lessons": [
@@ -114,7 +138,13 @@
         "statement",
         "unbound",
         "state-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "実行モデル、状態表、完成例から空欄へ",
+        "misconception": "変数は箱そのもの、代入は等号、再束縛で他の名前が変わる",
+        "exitEvidence": "一行ずつ名前と対象を追跡し、未定義名・代入文を識別",
+        "implementationNote": "図の矢印を説明してから操作。新例でも追えるか確認。"
+      }
     },
     {
       "id": "ch-04",
@@ -132,7 +162,11 @@
         "R22",
         "R26",
         "R27",
-        "P06"
+        "P06",
+        "R28",
+        "R29",
+        "P07",
+        "R30"
       ],
       "goal": "既存関数・自作関数を呼び出し、引数から戻り値までの流れを説明する。",
       "lessons": [
@@ -143,7 +177,13 @@
         "function-contract",
         "input-convert",
         "function-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "呼出しフレーム、返値と出力の対照、契約",
+        "misconception": "定義時に本体が動く、printでreturnを代用",
+        "exitEvidence": "独立した短い関数の引数・仮引数・返値・表示を判定",
+        "implementationNote": "最初は一回の呼出し。二回・局所名の追跡は次節。"
+      }
     },
     {
       "id": "ch-05",
@@ -161,7 +201,11 @@
         "R22",
         "R26",
         "R27",
-        "P06"
+        "P06",
+        "R28",
+        "R29",
+        "P07",
+        "R30"
       ],
       "goal": "真偽値を値として理解し、条件に応じてどこが実行されるかを追う。",
       "lessons": [
@@ -173,7 +217,13 @@
         "nested-if",
         "boundary",
         "control-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "経路図または行の所属、境界テーブル、PRIMM",
+        "misconception": "Falseなら後続全行を飛ばす、elifと複数ifの混同",
+        "exitEvidence": "未知の条件付き関数で経路・境界・短絡を説明",
+        "implementationNote": "先にboolだけ。真理値テスト全般は後で。"
+      }
     },
     {
       "id": "ch-07",
@@ -190,7 +240,10 @@
         "R22",
         "R26",
         "R27",
-        "P06"
+        "P06",
+        "R28",
+        "R29",
+        "R30"
       ],
       "goal": "一つのデータ構造が複数の要素を持つ意味、取得・変更を理解する。",
       "lessons": [
@@ -201,7 +254,13 @@
         "method",
         "text-ops",
         "sequence-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "実演状態表→部分空欄→未知反復、Parsons適宜",
+        "misconception": "回数の境界、初期値の位置、反復変数と添字の混同",
+        "exitEvidence": "for/whileの終了・累積・探索を理由付きで追う",
+        "implementationNote": "一つずつ変化する状態を観察。全ての行を一度に覚えさせない。"
+      }
     },
     {
       "id": "ch-08",
@@ -219,7 +278,10 @@
         "R22",
         "R26",
         "R27",
-        "P06"
+        "P06",
+        "R28",
+        "R29",
+        "R30"
       ],
       "goal": "反復中の状態変化を自力で追跡し、回数・終了・累積の誤りを見抜く。",
       "lessons": [
@@ -231,7 +293,13 @@
         "loop-control",
         "nested-loop",
         "loop-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "対照分類、目的から選ぶ課題、データ図",
+        "misconception": "キーと添字の混同、集合の順序保証",
+        "exitEvidence": "要求から構造を選び、欠損・重複・順序を説明",
+        "implementationNote": "難解なハッシュ内部の説明を前倒ししない。"
+      }
     },
     {
       "id": "ch-09",
@@ -247,7 +315,10 @@
         "R22",
         "R26",
         "R27",
-        "P06"
+        "P06",
+        "R28",
+        "R29",
+        "R30"
       ],
       "goal": "順序・重複・キー・値の関係から用途に合うデータ構造を選ぶ。",
       "lessons": [
@@ -258,7 +329,13 @@
         "nested-data",
         "choose-structure",
         "structure-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "参照グラフ、変更と再束縛の対照、反例",
+        "misconception": "等価=同一、深いコピー不要/万能、引数の受渡し二択",
+        "exitEvidence": "入れ子と関数の変更を追い、別案の影響を比較",
+        "implementationNote": "小整数キャッシュ等に依存しない確実な例。"
+      }
     },
     {
       "id": "ch-10",
@@ -276,7 +353,11 @@
         "R22",
         "R26",
         "R27",
-        "P06"
+        "P06",
+        "R28",
+        "R29",
+        "P07",
+        "R30"
       ],
       "goal": "同一性、値、型、参照の共有、変更とコピーの関係を判断できる。",
       "lessons": [
@@ -288,7 +369,13 @@
         "typing",
         "hashable",
         "object-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "記法→構文→意味の分類、反例、公式仕様",
+        "misconception": "=を式演算子と断定、行=文、Trueを字句リテラルと誤分類",
+        "exitEvidence": "同一コードを複数の分類軸で説明",
+        "implementationNote": "初見の予約語や未習記法を使わない。暗記表を先行しない。"
+      }
     },
     {
       "id": "ch-06",
@@ -305,7 +392,11 @@
         "R22",
         "R26",
         "R27",
-        "P06"
+        "P06",
+        "R28",
+        "R29",
+        "P07",
+        "R30"
       ],
       "goal": "既習コードを使って文字・トークン・構文・意味・式・文の関係を分類する。",
       "lessons": [
@@ -316,7 +407,13 @@
         "expression-statement",
         "assignment-symbol",
         "syntax-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "構造図、操作前後比較、短い実行",
+        "misconception": "添字は個数、代入でコピー、appendの結果がリスト",
+        "exitEvidence": "位置・変更・共有・メソッド返値を複数の独立例で検査",
+        "implementationNote": "リストの仕組みを知る前に変更を要求しない。"
+      }
     },
     {
       "id": "ch-11",
@@ -333,7 +430,10 @@
         "R22",
         "R26",
         "R27",
-        "P06"
+        "P06",
+        "R28",
+        "R29",
+        "R30"
       ],
       "goal": "現象・原因・再現条件を切り分け、例外への適切な対処を選ぶ。",
       "lessons": [
@@ -344,7 +444,13 @@
         "raise-cleanup",
         "validate",
         "debug-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "失敗の対照、最小再現、仮説検証",
+        "misconception": "トレースバック末尾を原因そのものとみなす、except全捕捉",
+        "exitEvidence": "再現条件・原因候補・最小修正・再確認の証拠",
+        "implementationNote": "最初に正しく動く例を理解してから故障例。"
+      }
     },
     {
       "id": "ch-12",
@@ -362,7 +468,10 @@
         "R22",
         "R26",
         "R27",
-        "P06"
+        "P06",
+        "R28",
+        "R29",
+        "R30"
       ],
       "goal": "複数関数の仕事の境界、名前の範囲、効果を読み、設計の利点を説明する。",
       "lessons": [
@@ -373,7 +482,13 @@
         "effects",
         "recursion",
         "design-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "小目標ラベル、契約、呼出し図、設計比較",
+        "misconception": "大域変数の誤解、既定値は毎回作成、副作用をすべて否定",
+        "exitEvidence": "複数関数の責務・名前・変更範囲を判断",
+        "implementationNote": "再帰は2〜3段だけ。高度な実装は選択・参照。"
+      }
     },
     {
       "id": "ch-13",
@@ -395,7 +510,10 @@
         "P06",
         "R23",
         "R24",
-        "R25"
+        "R25",
+        "R28",
+        "R29",
+        "R30"
       ],
       "goal": "実装とは独立に期待値を定義し、仕様適合の証拠を作れる。",
       "lessons": [
@@ -406,7 +524,13 @@
         "test-quality",
         "ai-test",
         "core-gate"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "仕様から期待を導く、境界比較、独立テスト",
+        "misconception": "コードの結果を正解にする、カバレッジで正しさ保証",
+        "exitEvidence": "初見コードの読解・検証、AI修正の独立評価",
+        "implementationNote": "AIなしの判断とAIありの制作を別の記録にする。"
+      }
     },
     {
       "id": "ch-17",
@@ -419,7 +543,9 @@
         "D03",
         "D04",
         "R19",
-        "R22"
+        "R22",
+        "R28",
+        "R29"
       ],
       "goal": "プログラムと環境の違いを診断し、変更履歴を安全に扱える。",
       "lessons": [
@@ -430,7 +556,13 @@
         "git-basics",
         "git-branch",
         "env-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "表現と値の対照、境界と誤差観察",
+        "misconception": "表示桁と精度、文字数とバイト数、変換で情報は常に保存",
+        "exitEvidence": "精度・符号化・変換の差を理由で説明",
+        "implementationNote": "情報数学は必要な分だけ導入、詳細は任意。"
+      }
     },
     {
       "id": "ch-14",
@@ -445,7 +577,9 @@
         "B07",
         "S08",
         "R04",
-        "R22"
+        "R22",
+        "R28",
+        "R29"
       ],
       "goal": "同じ目的を達成する複数方式を正しさと効率から比較できる。",
       "lessons": [
@@ -456,7 +590,13 @@
         "complexity",
         "measure",
         "algo-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "環境比較、フォルダ木、差分の観察",
+        "misconception": "OSとPython、シェルとコード、GitとGitHubを混同",
+        "exitEvidence": "環境差の原因調査・変更の確認・復元案",
+        "implementationNote": "実機を持たない場合は模擬。コマンド暗記不要。"
+      }
     },
     {
       "id": "ch-15",
@@ -469,7 +609,10 @@
         "B07",
         "P01",
         "R06",
-        "R22"
+        "R22",
+        "R28",
+        "R29",
+        "P07"
       ],
       "goal": "AIが生成する短縮記法を既知の実行モデルへ展開して読める。",
       "lessons": [
@@ -482,7 +625,13 @@
         "lazy",
         "function-values",
         "syntax2-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "小規模手順の追跡、操作回数比較、方式選択",
+        "misconception": "速かった一回の実測から一般化、未整列二分探索",
+        "exitEvidence": "正しさ・終了性・増加傾向・条件で方式を比較",
+        "implementationNote": "数学的証明の詳細は参照。量より理由。"
+      }
     },
     {
       "id": "ch-16",
@@ -496,7 +645,9 @@
         "B01",
         "S06",
         "S08",
-        "R22"
+        "R22",
+        "R28",
+        "R29"
       ],
       "goal": "値・表記・内部表現・精度・形式を区別する。",
       "lessons": [
@@ -506,7 +657,13 @@
         "encoding",
         "format",
         "representation-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "短縮記法→通常記法の対応、対照・反例",
+        "misconception": "優先順位と評価順が同じ、orはbool、+=は常に再束縛",
+        "exitEvidence": "AIコードを展開し、評価対象・順序・副作用を説明",
+        "implementationNote": "全部の短縮記法を一例に入れない。"
+      }
     },
     {
       "id": "ch-18",
@@ -520,7 +677,9 @@
         "B16",
         "D02",
         "P03",
-        "R22"
+        "R22",
+        "R28",
+        "R29"
       ],
       "goal": "複数ファイルの入口、外部依存、ドキュメントと型注釈を読める。",
       "lessons": [
@@ -534,7 +693,13 @@
         "pytest-use",
         "annotations",
         "multi-file-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "複数ファイルの入口追跡、公式資料の探索",
+        "misconception": "importは単なる貼り付け、配布名=import名、型ヒント=実行時強制",
+        "exitEvidence": "入口、依存、未知API、テストランナーの根拠",
+        "implementationNote": "公式検索を模擬ではなく実際に示せる範囲で実行。"
+      }
     },
     {
       "id": "ch-19",
@@ -548,7 +713,9 @@
         "B02",
         "D05",
         "R13",
-        "R22"
+        "R22",
+        "R28",
+        "R29"
       ],
       "goal": "保存と読み込みの境界、形式、失敗・上書きリスクを説明する。",
       "lessons": [
@@ -559,7 +726,13 @@
         "file-errors",
         "file-check",
         "automation-mini"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "ファイル境界図、異常データ、隔離した実行",
+        "misconception": "CSVを単純split、JSON=dict、withで必ず保存成功",
+        "exitEvidence": "読み書き・変換・失敗・元データ保全を確認",
+        "implementationNote": "選択小規模自動化は安全な教材環境だけ。"
+      }
     },
     {
       "id": "ch-20",
@@ -574,7 +747,10 @@
         "S10",
         "R02",
         "R06",
-        "R22"
+        "R22",
+        "R28",
+        "R29",
+        "P07"
       ],
       "goal": "クラスとインスタンス、属性とメソッド、責務を既習モデルと接続する。",
       "lessons": [
@@ -585,8 +761,15 @@
         "composition",
         "inheritance",
         "dataclass",
-        "class-check"
-      ]
+        "class-check",
+        "development-base-gate"
+      ],
+      "pedagogy": {
+        "methods": "対象の状態図、クラスあり/なし比較",
+        "misconception": "クラス属性が各インスタンスにコピー、継承は常に良い",
+        "exitEvidence": "self、共有状態、責務の判断と基盤総合評価",
+        "implementationNote": "初見のクラスの読解を中心に、深い継承は不要。"
+      }
     },
     {
       "id": "ch-24",
@@ -600,7 +783,9 @@
         "U19",
         "R14",
         "R04",
-        "R22"
+        "R22",
+        "R28",
+        "R29"
       ],
       "goal": "曖昧な要求を検証可能な仕様に変え、設計案を評価する。",
       "lessons": [
@@ -610,7 +795,13 @@
         "tradeoffs",
         "plan",
         "design-review"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "曖昧な要求→具体的な受入基準、設計比較",
+        "misconception": "実装できたことを要求とする、設計はコードを長くすること",
+        "exitEvidence": "Web/DB未習でも成立する仕様・データ・変更計画の作成",
+        "implementationNote": "利用者の目的と実現手段を分離。未知条件を明示。"
+      }
     },
     {
       "id": "ch-21",
@@ -624,7 +815,9 @@
         "B03",
         "D08",
         "S11",
-        "R22"
+        "R22",
+        "R28",
+        "R29"
       ],
       "goal": "外部サービスとの契約・応答・失敗・権限の境界を読める。",
       "lessons": [
@@ -635,7 +828,13 @@
         "auth-secret",
         "remote-failure",
         "api-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "要求応答の境界図、模擬通信、失敗の対照",
+        "misconception": "HTTP成功=業務成功、認証=認可、APIはWebだけ",
+        "exitEvidence": "要求・応答・契約・例外・秘密管理を判断",
+        "implementationNote": "実サービス・実鍵不要。通信を前提にしない。"
+      }
     },
     {
       "id": "ch-22",
@@ -649,7 +848,9 @@
         "D07",
         "S11",
         "S12",
-        "R22"
+        "R22",
+        "R28",
+        "R29"
       ],
       "goal": "永続データの構造、問い合わせ、変更、制約の役割を理解する。",
       "lessons": [
@@ -660,7 +861,13 @@
         "write-db",
         "python-db",
         "db-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "小表の観察、クエリ予測、安全な模擬更新",
+        "misconception": "テーブルとファイル同一、JOINで元表が変更、WHERE欠落",
+        "exitEvidence": "読取・更新・制約・復元と安全なパラメータ化",
+        "implementationNote": "DBは教材用に隔離。実データの変更不可。"
+      }
     },
     {
       "id": "ch-23",
@@ -674,7 +881,9 @@
         "D06",
         "D07",
         "D08",
-        "R22"
+        "R22",
+        "R28",
+        "R29"
       ],
       "goal": "画面から処理・外部システム・保存までの経路と責務を追える。",
       "lessons": [
@@ -685,7 +894,13 @@
         "state-session",
         "ui-feedback",
         "app-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "データ経路を画面/処理/保存で追う、構成比較",
+        "misconception": "全アプリが三層、フロントとバックで同じ責任",
+        "exitEvidence": "新機能追加時の影響範囲と利用者への失敗表示を設計",
+        "implementationNote": "HTML等は役割と読解だけ。アクセシビリティを確認。"
+      }
     },
     {
       "id": "ch-25",
@@ -700,7 +915,9 @@
         "D08",
         "D09",
         "R13",
-        "R22"
+        "R22",
+        "R28",
+        "R29"
       ],
       "goal": "リスク・障害・性能を仕様と検査につなげ、安全な対策を選ぶ。",
       "lessons": [
@@ -711,7 +928,13 @@
         "performance",
         "privacy",
         "risk-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "失敗モード分析、リスクと確認テストの対応",
+        "misconception": "秘密の隠蔽だけで安全、無限再試行、計測なしの最適化",
+        "exitEvidence": "信頼境界・権限・障害・性能・プライバシーを評価",
+        "implementationNote": "安全な模擬事例。攻撃や破壊操作の実行を課さない。"
+      }
     },
     {
       "id": "ch-26",
@@ -724,7 +947,9 @@
         "D03",
         "D07",
         "D09",
-        "R22"
+        "R22",
+        "R28",
+        "R29"
       ],
       "goal": "既存の正しい動作を維持しながら変更し、配備後の障害に対処する。",
       "lessons": [
@@ -735,7 +960,13 @@
         "observe",
         "rollback",
         "maintenance-check"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "差分レビュー、模擬CI/ログ、復元判断",
+        "misconception": "CI合格=全面保証、GitでDBも元に戻る",
+        "exitEvidence": "修正→検証→公開可否→障害→復旧を判断",
+        "implementationNote": "配備・課金・公開は明示的な承認。証拠と未確認を分離。"
+      }
     },
     {
       "id": "ch-27",
@@ -754,7 +985,9 @@
         "R22",
         "R23",
         "R24",
-        "R25"
+        "R25",
+        "R28",
+        "R29"
       ],
       "goal": "AIを使っても人間が仕様・権限・検証・変更を制御する。",
       "lessons": [
@@ -765,7 +998,13 @@
         "ai-security",
         "ai-record",
         "ai-gate"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "AIあり/なしの二重評価、指示→結果→差分→再検証",
+        "misconception": "AI説明を事実とみなす、コンテキストに全情報がある",
+        "exitEvidence": "独立読解、具体的指示、ツール権限、検証記録を別々に評価",
+        "implementationNote": "AIに正解を代行させる練習と学習評価を分ける。"
+      }
     },
     {
       "id": "ch-28",
@@ -785,7 +1024,9 @@
         "R22",
         "R23",
         "R24",
-        "R25"
+        "R25",
+        "R28",
+        "R29"
       ],
       "goal": "独立した新しい問題に既習技能を転移し、成果物と検証証拠を提出する。",
       "lessons": [
@@ -795,7 +1036,13 @@
         "cap-verify",
         "cap-change",
         "cap-deliver"
-      ]
+      ],
+      "pedagogy": {
+        "methods": "未知課題への転移、段階的制作、変更要求",
+        "misconception": "完成品だけで評価、チュートリアルをコピー",
+        "exitEvidence": "仕様・設計・実装根拠・検証・改修の成果物と証拠",
+        "implementationNote": "題材と学習者の目的に合わせ、説明可能性を重視。"
+      }
     }
   ],
   "lessons": [
@@ -820,9 +1067,9 @@
       "referenceL3": [
         "実行ボタンの使い方"
       ],
-      "instructionalAnchor": "print(2 + 3)を実行し5が表示される。print・括弧・+の局所的意味を先に平易に説明",
+      "instructionalAnchor": "最初に、電卓で2+3の答えを求める仕事と、コンピュータに記述を渡して同じ答えを表示させる仕事を短く比較。print(2 + 3)の文字、括弧、+の局所的意味をその場で説明して実行し5を確認。",
       "assessment": "数を変える前に表示結果を予測",
-      "guard": "printを一般関数として分類するのは04。式・型の用語を要求しない",
+      "guard": "実行前の必要最小限の導入を省略しない。printを一般関数として分類するのは04。式・型の専門用語を要求しない。電卓の例を別節に引き継がない。",
       "status": "planned",
       "reviewStatus": "unwritten",
       "routeRole": "standard"
@@ -850,9 +1097,9 @@
       "referenceL3": [
         "情報数学への任意リンク"
       ],
-      "instructionalAnchor": "2つの数を受け取り合計を表示する処理の境界。入力値は教材側で指定",
+      "instructionalAnchor": "独立した電卓の例では利用者が入力した数→足し算→表示の境界を示す。固定コードprint(2+3)は実行時に外部の数を受け取っていない。コードに記された2,3は足し算の処理に渡る値、表示はプログラムの出力。",
       "assessment": "入力と表示を分類し、表示されない計算も処理と判断",
-      "guard": "入力をキーボードに限定しない。まだinput()を使わない",
+      "guard": "入力・出力は何の境界かを明示する。コード中の固定値を実行時のユーザー入力と同一視しない。まだinput()を使わない。",
       "status": "planned",
       "reviewStatus": "unwritten",
       "routeRole": "standard"
@@ -999,9 +1246,9 @@
       "referenceL3": [
         "文字列リテラル全形式"
       ],
-      "instructionalAnchor": "print(12)とprint(\"12\")の同じ表示、数と文字としての差は次節で観察",
+      "instructionalAnchor": "print(12)とprint(\"12\")の表示は同じだが、print(12+3)は15、print(\"12\"+\"3\")は123となる。+の数の足し算と文字列の連結をその場で説明し、値と表記の違いを結論づける。",
       "assessment": "12と\"12\"の指す値を分類",
-      "guard": "表示が等しくても値・型が同じとは限らない",
+      "guard": "同じ表示でも別のデータと述べるだけで終えず、この節だけで差が現れる操作と理由を説明する。型という専門語の一般化は次節。",
       "status": "planned",
       "reviewStatus": "unwritten",
       "routeRole": "standard"
@@ -1029,7 +1276,7 @@
       "referenceL3": [
         "型一覧"
       ],
-      "instructionalAnchor": "12+3と\"12\"+\"3\"、12+\"3\"を比較、3.5+0.5も観察 3.5のような小数表記を最初に説明し、floatは近似を含む型であると限定する。",
+      "instructionalAnchor": "7+2、\"7\"+\"2\"、7+\"2\"の比較、3.5+0.5も観察。3.5の小数表記を先に説明し、型に応じて操作が定まり失敗しうると一般化。floatは近似を含む型。",
       "assessment": "15と123の違い、混在失敗の理由",
       "guard": "数と文字列を画面の見た目で分類しない",
       "status": "planned",
@@ -1060,7 +1307,7 @@
       ],
       "instructionalAnchor": "3、4、3+4、\"a\"+\"b\"を比較。3は値を表す記述で単独でも評価対象",
       "assessment": "3+4中の二つの部分式を指定し、説明文はPython式でないと判定",
-      "guard": "式は演算記号が必須ではない。式の評価は常に成功するとは限らない",
+      "guard": "式を『計算式』だけに限定しない。式の評価は対象を得るか例外等で正常完了しないことがある。式の構文上の分類と実行時の評価結果を区別。初出の式の定義と非例を具体的に説明。",
       "status": "planned",
       "reviewStatus": "unwritten",
       "routeRole": "standard"
@@ -1405,7 +1652,7 @@
       "referenceL3": [
         "組込み関数一覧"
       ],
-      "instructionalAnchor": "abs(-3)、len(\"abc\")、print(5)。関数の名前、括弧、引数を区別",
+      "instructionalAnchor": "abs(-3)とlen(\"abc\")を対話的に評価し、print(5)の表示と比較。スクリプトでprint(abs(-3))を用いる場合は内側の呼出しの結果を外側へ渡すと説明。",
       "assessment": "引数を変えた出力・評価値を予測",
       "guard": "関数を数学の関数と完全同一視しない int/str/type等は型オブジェクトを呼び出せることを必要な時に局所説明し、すべての呼出し対象を通常の関数と同一視しない。",
       "status": "planned",
@@ -1525,7 +1772,7 @@
       "referenceL3": [
         "docstring詳細"
       ],
-      "instructionalAnchor": "整数を受け取って絶対値を返す仕様を読んで2例を検証",
+      "instructionalAnchor": "整数を受け取り2倍した数を返す関数の仕様を自然文で示し、入力3と-2で期待値6と-4を先に決める。出力表示と返値を区別して検証。",
       "assessment": "引数の条件と期待する戻り値を独立に記述",
       "guard": "複雑な例外・型注釈は後。printで返値を代替しない",
       "status": "planned",
@@ -1797,7 +2044,11 @@
       "requires": [
         "nested-if",
         "short-circuit",
-        "boundary"
+        "boundary",
+        "entry-check",
+        "value-check",
+        "state-check",
+        "function-check"
       ],
       "introduces": {
         "L1": [],
@@ -2475,7 +2726,7 @@
       ],
       "instructionalAnchor": "intの値、list対象、type()を比較。型・値・対象の三軸",
       "assessment": "名前、型、オブジェクト、インスタンスの関係を説明",
-      "guard": "ユーザー定義クラスの構文は20。値とオブジェクトを排他的にしない",
+      "guard": "ユーザー定義クラスの構文は20。値とオブジェクトを排他的にしない classはPythonでは型オブジェクトを定義する仕組み。組込み型・ユーザー定義型の共通点と、クラス自体もオブジェクトである点は範囲を明示。",
       "status": "planned",
       "reviewStatus": "unwritten",
       "routeRole": "standard"
@@ -2735,7 +2986,7 @@
       ],
       "instructionalAnchor": "x = 3、if x==3:、def f(n):。キーワードの働きから名前制限へ",
       "assessment": "文字列3itemsの不成立理由、\"if\"とifを区別",
-      "guard": "キーワードを知らず予約語の禁則を教えない。字句と構文を区別",
+      "guard": "キーワードを知らず予約語の禁則を教えない。字句と構文を区別 Python 3.14の字句分類では演算子と区切り記号はOPとして扱う。True/False/Noneはキーワードであり、文字列・bytes・数値リテラルという字句上の分類とは別。リスト・辞書の表記は構文上のdisplay。",
       "status": "planned",
       "reviewStatus": "unwritten",
       "routeRole": "standard"
@@ -2766,7 +3017,7 @@
       ],
       "instructionalAnchor": "x = 2+3、x = +、x = \"2\"+3、仕様違反の式を比較",
       "assessment": "字句/構文/評価/仕様の違いを分類",
-      "guard": "実際のPython処理系診断と教育上の分類を混同しない",
+      "guard": "実際のPython処理系診断と教育上の分類を混同しない 3.14の公式文法と実際に使う実行環境の版を一致させる。",
       "status": "planned",
       "reviewStatus": "unwritten",
       "routeRole": "standard"
@@ -2855,7 +3106,7 @@
       ],
       "instructionalAnchor": "=、==、+=の働きと公式語法を並べる",
       "assessment": "Pythonの通常の=を式演算子と区別し、公式の呼称も説明",
-      "guard": "公式がassignment operatorと言う箇所を無視しない。:=の詳細は16",
+      "guard": "公式がassignment operatorと言う箇所を無視しない。:=の詳細は16 3.14公式リファレンスのOP分類と、代入文の文法、説明上のassignment operatorという語法を別軸として扱う。3.13以前の分類を混ぜない。",
       "status": "planned",
       "reviewStatus": "unwritten",
       "routeRole": "standard"
@@ -3478,7 +3729,11 @@
         "object-check",
         "syntax-check",
         "design-check",
-        "ai-test"
+        "ai-test",
+        "control-check",
+        "sequence-check",
+        "loop-check",
+        "debug-check"
       ],
       "introduces": {
         "L1": [],
@@ -3728,7 +3983,7 @@
       ],
       "instructionalAnchor": "最大値を探す手順・コード・仕様を比較",
       "assessment": "手順とPython固有の記法を区別",
-      "guard": "アルゴリズムは特定言語のソースコードと同義ではない",
+      "guard": "アルゴリズムは特定言語のソースコードと同義ではない 問題・仕様・手順・実装・実行中の状態を一つの分類図へ混ぜない。",
       "status": "planned",
       "reviewStatus": "unwritten",
       "routeRole": "standard"
@@ -3924,7 +4179,7 @@
       "referenceL3": [
         "全優先順位・評価順"
       ],
-      "instructionalAnchor": "副作用のある関数を呼ぶ式、a<b<cを分解",
+      "instructionalAnchor": "値を返しつつ表示もする短い関数を二つ定義して評価順を観察。a,b,cに具体値を結び付けた連鎖比較を分解し、中央の評価回数も確認。",
       "assessment": "評価順とグループ化を区別、中央は一回評価",
       "guard": "優先順位が先に実行される順だと断言しない",
       "status": "planned",
@@ -5071,6 +5326,34 @@
       "routeRole": "assessment"
     },
     {
+      "id": "development-base-gate",
+      "chapterId": "ch-20",
+      "title": "開発基盤の総合評価",
+      "requires": [
+        "core-gate",
+        "env-check",
+        "algo-check",
+        "syntax2-check",
+        "representation-check",
+        "multi-file-check",
+        "file-check",
+        "class-check"
+      ],
+      "introduces": {
+        "L1": [],
+        "L2": []
+      },
+      "referenceL3": [
+        "個別復習リンク"
+      ],
+      "instructionalAnchor": "小さな複数ファイルのデータ処理を読解し、仕様・入出力・実行環境・依存・表現・処理効率・変更案を独立に判断する。クラスの必要性を比較する課題も別に置く。",
+      "assessment": "初見コードの追跡、仕様からのテスト、環境差の診断、依存の確認、設計案の比較を別々に判定。",
+      "guard": "単一の大型プログラムに全記法を詰め込まない。説明の根拠と復習先を示す。正規表現・選択実習は前提にしない。",
+      "status": "planned",
+      "reviewStatus": "unwritten",
+      "routeRole": "assessment"
+    },
+    {
       "id": "requirements",
       "chapterId": "ch-24",
       "title": "誰のどんな問題を解くか",
@@ -5305,7 +5588,7 @@
       ],
       "instructionalAnchor": "架空の教材APIのGETと200/404。URL各部と応答例",
       "assessment": "HTTPの成功/失敗と本文を区別",
-      "guard": "実在サイトへの無断アクセスを課さない。HTTPSは全安全性の保証ではない",
+      "guard": "実在サイトへの無断アクセスを課さない。HTTPSは全安全性の保証ではない HTTPヘッダーとCSVの列名行を同じ概念にしない。",
       "status": "planned",
       "reviewStatus": "unwritten",
       "routeRole": "standard"
@@ -5512,7 +5795,7 @@
       ],
       "instructionalAnchor": "著者と書籍の表を分けIDで接続",
       "assessment": "識別・関係・欠損の意味を説明",
-      "guard": "NULLをPython Noneや空文字と無条件に同一視しない",
+      "guard": "NULLをPython Noneや空文字と無条件に同一視しない データベースのIDとPython識別子は語義が異なる。",
       "status": "planned",
       "reviewStatus": "unwritten",
       "revisits": [
@@ -6458,7 +6741,8 @@
       "title": "AIあり・なしの能力評価",
       "requires": [
         "ai-record",
-        "ai-read"
+        "ai-read",
+        "development-base-gate"
       ],
       "introduces": {
         "L1": [],
@@ -13627,6 +13911,34 @@
       "url": "https://docs.python.org/3.14/reference/index.html",
       "checked": "該当節の公開抜粋",
       "application": "式、文、字句、=の公式語法、短絡、代入式などを確かめる。使用環境のバージョンは実装時に固定。"
+    },
+    {
+      "id": "R28",
+      "title": "Kansas State University Teaching and Learning Computer Science: Designing CS Lessons",
+      "url": "https://textbooks.cs.ksu.edu/tlcs/4-designing-cs-lessons/index.print.html",
+      "checked": "Block Modelの構造/実行/機能と抽象度の説明部分",
+      "application": "個々の記号、行/ブロック、プログラム全体を、書かれている構造・動作・目的で区別する。Schulte原研究の全読は未実施。"
+    },
+    {
+      "id": "R29",
+      "title": "A theory of instruction for introductory programming skills (2019)",
+      "url": "https://doi.org/10.1080/08993408.2019.1565235",
+      "checked": "論文公開要旨",
+      "application": "追跡・構文・再利用可能な処理パターン・制作を段階化した授業の探索的研究。本教材では手入力より読解を重視して適応。"
+    },
+    {
+      "id": "R30",
+      "title": "Tracing distinct learning trajectories in introductory programming course (2025)",
+      "url": "https://link.springer.com/article/10.1186/s40594-025-00546-2",
+      "checked": "書誌・公開概要",
+      "application": "学習者集団の学習経路が一様でないという研究課題を参照。効果量を未確認のまま断定しない。章末の復習導線・選択経路を検証仮説とする。"
+    },
+    {
+      "id": "P07",
+      "title": "Python 3.14 lexical analysis, expressions, data model, simple and compound statements",
+      "url": "https://docs.python.org/3.14/reference/lexical_analysis.html",
+      "checked": "字句のOP/NAME分類、式・文・データモデルの公式抜粋",
+      "application": "バージョン固定、字句/構文/意味分類、オブジェクト同一性、代入語法を明示。"
     }
   ],
   "oldR2ToNewNumber": {
@@ -13661,15 +13973,15 @@
   },
   "tests": {
     "structural": "unique lesson and concept IDs/labels, backward prerequisite edges, matching term introduction/levels, explicit concept dependencies incl same-section order and no L1->L2, valid reference/preview links, route closures",
-    "result": "JS in-session structural check passed",
+    "result": "R3.2 in-session persisted R2/R3 data: structure, concepts, same-lesson order, source and promotion references, revisit, route closure checked; no errors",
     "limitations": "自然言語内の暗黙前提、完成本文、全例、学習効果は未検証",
     "counts": {
       "chapters": 28,
-      "lessons": 201,
+      "lessons": 202,
       "conceptLabels": 848,
       "coreConceptLabels": 237,
       "edges": 308,
-      "lessonEdges": 603,
+      "lessonEdges": 620,
       "previewLinks": 25
     }
   },
@@ -13682,20 +13994,31 @@
       "minimumDependencyClosure": [
         "run",
         "data-flow",
+        "language",
+        "run-modes",
         "expect",
+        "entry-check",
         "value",
         "type",
         "expr",
         "operator",
         "arith",
+        "precedence",
+        "value-check",
         "name",
+        "name-rules",
         "object-min",
         "rebind",
         "statement",
+        "unbound",
+        "state-check",
         "call",
         "return-value",
         "define",
+        "call-frame",
         "function-contract",
+        "input-convert",
+        "function-check",
         "compare",
         "if-basic",
         "if-else",
@@ -13705,7 +14028,7 @@
         "boundary",
         "control-check"
       ],
-      "minimumDependencyCount": 24,
+      "minimumDependencyCount": 35,
       "note": "依存閉包は必要な節の候補。標準通読では章の学習成果・補助例を含む。初学者に機械的な飛び級を強制しない。"
     },
     {
@@ -13716,24 +14039,31 @@
       "minimumDependencyClosure": [
         "run",
         "data-flow",
+        "language",
+        "run-modes",
         "expect",
+        "entry-check",
         "value",
         "type",
         "expr",
         "operator",
         "arith",
+        "precedence",
+        "value-check",
         "name",
         "name-rules",
         "object-min",
         "rebind",
         "statement",
         "unbound",
+        "state-check",
         "call",
         "return-value",
         "define",
         "call-frame",
         "function-contract",
         "input-convert",
+        "function-check",
         "compare",
         "if-basic",
         "if-else",
@@ -13741,11 +14071,14 @@
         "short-circuit",
         "nested-if",
         "boundary",
+        "control-check",
         "sequence",
         "index",
         "slice",
         "mutate",
         "method",
+        "text-ops",
+        "sequence-check",
         "for-items",
         "accumulate",
         "count-filter",
@@ -13796,7 +14129,7 @@
         "ai-test",
         "core-gate"
       ],
-      "minimumDependencyCount": 81,
+      "minimumDependencyCount": 91,
       "note": "依存閉包は必要な節の候補。標準通読では章の学習成果・補助例を含む。初学者に機械的な飛び級を強制しない。"
     },
     {
@@ -13810,23 +14143,28 @@
         "language",
         "run-modes",
         "expect",
+        "entry-check",
         "value",
         "type",
         "expr",
         "operator",
         "arith",
+        "precedence",
+        "value-check",
         "name",
         "name-rules",
         "object-min",
         "rebind",
         "statement",
         "unbound",
+        "state-check",
         "call",
         "return-value",
         "define",
         "call-frame",
         "function-contract",
         "input-convert",
+        "function-check",
         "compare",
         "if-basic",
         "if-else",
@@ -13834,12 +14172,14 @@
         "short-circuit",
         "nested-if",
         "boundary",
+        "control-check",
         "sequence",
         "index",
         "slice",
         "mutate",
         "method",
         "text-ops",
+        "sequence-check",
         "for-items",
         "accumulate",
         "count-filter",
@@ -13917,13 +14257,13 @@
         "file-check",
         "automation-mini"
       ],
-      "minimumDependencyCount": 111,
+      "minimumDependencyCount": 118,
       "note": "依存閉包は必要な節の候補。標準通読では章の学習成果・補助例を含む。初学者に機械的な飛び級を強制しない。"
     },
     {
       "id": "general",
       "title": "大学教養・開発基盤ルート",
-      "requiredExit": "class-check",
+      "requiredExit": "development-base-gate",
       "scope": "第1〜20章の標準順。アルゴリズム・言語の詳細・環境・ファイル・クラスを扱う。正規表現と小規模実習は選択。",
       "minimumDependencyClosure": [
         "run",
@@ -13931,116 +14271,28 @@
         "language",
         "run-modes",
         "expect",
+        "entry-check",
         "value",
         "type",
         "expr",
         "operator",
         "arith",
         "precedence",
+        "value-check",
         "name",
         "name-rules",
         "object-min",
         "rebind",
         "statement",
         "unbound",
-        "call",
-        "return-value",
-        "define",
-        "call-frame",
-        "function-contract",
-        "compare",
-        "if-basic",
-        "if-else",
-        "boolean-logic",
-        "short-circuit",
-        "nested-if",
-        "boundary",
-        "sequence",
-        "index",
-        "mutate",
-        "method",
-        "for-items",
-        "range",
-        "accumulate",
-        "count-filter",
-        "while-loop",
-        "loop-control",
-        "nested-loop",
-        "loop-check",
-        "tuple",
-        "dictionary",
-        "nested-data",
-        "object-model",
-        "identity",
-        "sharing",
-        "args-object",
-        "typing",
-        "symbols",
-        "token",
-        "syntax",
-        "failure-kinds",
-        "traceback",
-        "debug",
-        "decompose",
-        "scope",
-        "arguments",
-        "defaults",
-        "test-oracle",
-        "computer-system",
-        "paths",
-        "terminal",
-        "env",
-        "algorithm",
-        "sort",
-        "eval-order",
-        "conditional-expression",
-        "function-values",
-        "module",
-        "packages",
-        "install",
-        "docs-api",
-        "annotations",
-        "class-purpose",
-        "instance",
-        "class-method",
-        "class-attributes",
-        "composition",
-        "inheritance",
-        "dataclass",
-        "class-check"
-      ],
-      "minimumDependencyCount": 82,
-      "note": "依存閉包は必要な節の候補。標準通読では章の学習成果・補助例を含む。初学者に機械的な飛び級を強制しない。"
-    },
-    {
-      "id": "full",
-      "title": "AI協働ソフトウェア開発ルート",
-      "requiredExit": "cap-deliver",
-      "scope": "全課程（選択節は省略可能）。仕様・外部システム・設計・テスト・安全・運用・AIを統合。総合課題はCLI/データ/Webから選択。",
-      "minimumDependencyClosure": [
-        "run",
-        "data-flow",
-        "language",
-        "run-modes",
-        "expect",
-        "value",
-        "type",
-        "expr",
-        "operator",
-        "arith",
-        "precedence",
-        "name",
-        "name-rules",
-        "object-min",
-        "rebind",
-        "statement",
-        "unbound",
+        "state-check",
         "call",
         "return-value",
         "define",
         "call-frame",
         "function-contract",
         "input-convert",
+        "function-check",
         "compare",
         "if-basic",
         "if-else",
@@ -14048,12 +14300,14 @@
         "short-circuit",
         "nested-if",
         "boundary",
+        "control-check",
         "sequence",
         "index",
         "slice",
         "mutate",
         "method",
         "text-ops",
+        "sequence-check",
         "for-items",
         "range",
         "accumulate",
@@ -14111,18 +14365,29 @@
         "env",
         "git-basics",
         "git-branch",
+        "env-check",
         "algorithm",
+        "correctness",
         "search",
         "sort",
         "complexity",
         "measure",
+        "algo-check",
         "eval-order",
+        "truthiness",
+        "assign-advanced",
         "conditional-expression",
+        "comprehension",
+        "iteration",
+        "lazy",
         "function-values",
+        "syntax2-check",
         "number-model",
         "rounding",
         "convert",
         "encoding",
+        "format",
+        "representation-check",
         "module",
         "import-execution",
         "packages",
@@ -14146,6 +14411,163 @@
         "inheritance",
         "dataclass",
         "class-check",
+        "development-base-gate"
+      ],
+      "minimumDependencyCount": 146,
+      "note": "依存閉包は必要な節の候補。標準通読では章の学習成果・補助例を含む。初学者に機械的な飛び級を強制しない。"
+    },
+    {
+      "id": "full",
+      "title": "AI協働ソフトウェア開発ルート",
+      "requiredExit": "cap-deliver",
+      "scope": "全課程（選択節は省略可能）。仕様・外部システム・設計・テスト・安全・運用・AIを統合。総合課題はCLI/データ/Webから選択。",
+      "minimumDependencyClosure": [
+        "run",
+        "data-flow",
+        "language",
+        "run-modes",
+        "expect",
+        "entry-check",
+        "value",
+        "type",
+        "expr",
+        "operator",
+        "arith",
+        "precedence",
+        "value-check",
+        "name",
+        "name-rules",
+        "object-min",
+        "rebind",
+        "statement",
+        "unbound",
+        "state-check",
+        "call",
+        "return-value",
+        "define",
+        "call-frame",
+        "function-contract",
+        "input-convert",
+        "function-check",
+        "compare",
+        "if-basic",
+        "if-else",
+        "boolean-logic",
+        "short-circuit",
+        "nested-if",
+        "boundary",
+        "control-check",
+        "sequence",
+        "index",
+        "slice",
+        "mutate",
+        "method",
+        "text-ops",
+        "sequence-check",
+        "for-items",
+        "range",
+        "accumulate",
+        "count-filter",
+        "while-loop",
+        "loop-control",
+        "nested-loop",
+        "loop-check",
+        "tuple",
+        "dictionary",
+        "dict-walk",
+        "sets",
+        "nested-data",
+        "choose-structure",
+        "structure-check",
+        "object-model",
+        "identity",
+        "sharing",
+        "copy",
+        "args-object",
+        "typing",
+        "hashable",
+        "object-check",
+        "symbols",
+        "token",
+        "syntax",
+        "lines",
+        "expression-statement",
+        "assignment-symbol",
+        "syntax-check",
+        "failure-kinds",
+        "traceback",
+        "debug",
+        "handle",
+        "raise-cleanup",
+        "validate",
+        "debug-check",
+        "decompose",
+        "scope",
+        "arguments",
+        "defaults",
+        "effects",
+        "recursion",
+        "design-check",
+        "test-oracle",
+        "partition",
+        "assertion",
+        "test-level",
+        "test-quality",
+        "ai-test",
+        "core-gate",
+        "computer-system",
+        "paths",
+        "terminal",
+        "env",
+        "git-basics",
+        "git-branch",
+        "env-check",
+        "algorithm",
+        "correctness",
+        "search",
+        "sort",
+        "complexity",
+        "measure",
+        "algo-check",
+        "eval-order",
+        "truthiness",
+        "assign-advanced",
+        "conditional-expression",
+        "comprehension",
+        "iteration",
+        "lazy",
+        "function-values",
+        "syntax2-check",
+        "number-model",
+        "rounding",
+        "convert",
+        "encoding",
+        "format",
+        "representation-check",
+        "module",
+        "import-execution",
+        "packages",
+        "install",
+        "docs-api",
+        "standard-tools",
+        "pytest-use",
+        "annotations",
+        "multi-file-check",
+        "file-io",
+        "with-file",
+        "csv",
+        "json",
+        "file-errors",
+        "file-check",
+        "class-purpose",
+        "instance",
+        "class-method",
+        "class-attributes",
+        "composition",
+        "inheritance",
+        "dataclass",
+        "class-check",
+        "development-base-gate",
         "requirements",
         "acceptance",
         "design-model",
@@ -14201,7 +14623,7 @@
         "cap-change",
         "cap-deliver"
       ],
-      "minimumDependencyCount": 182,
+      "minimumDependencyCount": 200,
       "note": "依存閉包は必要な節の候補。標準通読では章の学習成果・補助例を含む。初学者に機械的な飛び級を強制しない。"
     }
   ],
