@@ -4,7 +4,7 @@ import json,sys
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 url=sys.argv[1] if len(sys.argv)>1 else (root/'r3-build/index.html').as_uri()
-lessons=[l for name in ('chapter1.json','chapter2.json') for l in json.loads((root/'src/redesign-r3'/name).read_text())]
+lessons=[l for name in ('chapter1.json','chapter2.json','chapter3.json','chapter4.json') for l in json.loads((root/'src/redesign-r3'/name).read_text())]
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for width in (360,393,768,1280):
@@ -63,6 +63,25 @@ with sync_playwright() as p:
                 assert not folds.first.evaluate('(e)=>e.open')
                 folds.first.locator('summary').click()
                 assert folds.first.evaluate('(e)=>e.open')
+            if l['stable_id'] in ('rebind','call-frame'):
+                rows=l['trace']['rows']
+                for n in range(1,len(rows)):
+                    page.locator('#pilot-next').click()
+                    assert page.locator('#pilot-trace tbody tr').count()==n+1
+                    assert page.locator('#pilot-trace tbody tr').last.locator('td').all_inner_texts()==rows[n]
+                assert page.locator('#pilot-next').is_disabled()
+                for n in range(len(rows)-2,-1,-1):
+                    page.locator('#pilot-prev').click()
+                    assert page.locator('#pilot-trace tbody tr').count()==n+1
+                assert page.locator('#pilot-prev').is_disabled()
+            if l['stable_id']=='input-convert':
+                assert not any('入力付き例' in t for t in page.locator('#live-example option').all_inner_texts())
+                assert '未対応' in page.locator('#lesson-prose').inner_text()
+            if l['stable_id'] in ('state-check','function-check'):
+                fold=page.locator('#lesson-prose details').first
+                assert not fold.evaluate('(e)=>e.open')
+                fold.locator('summary').click()
+                assert fold.evaluate('(e)=>e.open')
             if l['stable_id']=='precedence':
                 page.locator('#pilot-next').click()
                 assert '20' in page.locator('#pilot-trace').inner_text()
@@ -75,9 +94,9 @@ with sync_playwright() as p:
         assert '情報数学' in page.locator('.eyebrow').inner_text()
         page.locator('[data-track="python"]').click()
         page.locator('select[aria-label="学習状態"]').select_option('学習済')
-        assert page.evaluate("localStorage.getItem('py-r3-ch12-v2-progress')!==null")
+        assert page.evaluate("localStorage.getItem('py-r3-ch14-v1-progress')!==null")
         assert page.evaluate("localStorage.getItem('py-v5-progress')===null")
         assert not errors,errors
         page.close()
     browser.close()
-print('R3 browser check: all 13 pages at four widths, all contextual/full term cards and answers at 393px, comparison model, archive/math navigation and progress isolation.')
+print('R3 browser check: all 27 pages at four widths, all contextual/full term cards and answers at 393px, comparison model, archive/math navigation and progress isolation.')
