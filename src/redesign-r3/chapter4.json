@@ -219,12 +219,14 @@
     "title": "自分の関数を定義する",
     "goal": "関数定義・呼び出し・仮引数・return・字下げの役割を説明する。",
     "track": "python",
-    "body": "<p>同じ計算を別の数でも行うため、処理を一つの関数として用意することができます。例えば受け取った数を2倍する処理です。整数3なら6、整数5なら10を返す関数を作れば、同じ手順を何度も書かずに呼び出せます。</p>\n<p>Pythonでこのような関数を作る記述を<span data-reviewed-term=\"function_definition_r3\">関数定義</span>と呼びます。ここでは関数を定義するために先頭にdefと書き、その後に関数名double、丸括弧内に受け取った値を利用するための名前n、末尾にコロン（:）を書きます。次の行では行頭に空白を入れて右にずらし、関数に属する処理を記述します。値を呼び出し元へ返す指示にはreturnを使い、その右に返したい値を得る式を書きます。</p>\n<pre><code>def double(n):\n    return n * 2\n\nprint(double(3))\nprint(double(5))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n10</pre></div>\n<p>最初の行のnを<span data-reviewed-term=\"parameter_r3\">仮引数</span>（parameter）と呼びます。呼び出し側で渡す値である実引数とは別です。double(3)を呼び出すとnは整数3に結び付きます。</p>\n<p>関数が実行する処理のまとまりを<span data-reviewed-term=\"function_body_r3\">関数本体</span>と呼びます。行頭の空白で開始位置を右へずらすことを<span data-reviewed-term=\"indentation\">インデント</span>（字下げ）と呼びます。関数本体に属する文は同じ深さに字下げし、関数の外の文は元の位置へ戻します。通常は空白4個を使います。ここでは文のまとまりをブロックと呼びます。</p>\n<p>下の表は、最初のコードのどの部分が何を指定しているかを示します。実行する順番の表ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th>記述</th><th>役割</th></tr></thead><tbody><tr><td><code>def double(n):</code></td><td>関数定義の先頭行。名前と仮引数を指定</td></tr><tr><td><code>    return n * 2</code></td><td>字下げされた本体。nを2倍した値を返す</td></tr><tr><td><code>print(double(3))</code></td><td>関数の外。整数3を渡して呼び出し、結果を表示</td></tr></tbody></table></div>\n<h3>定義と呼び出しは別の時点</h3>\n<p>次のコードでは、呼び出したときにだけ「実行」という文字が表示されるように、関数本体にprintを置きます。続くreturnは計算結果を返す指示です。定義だけでは本体のprintは実行されません。</p>\n<pre><code>def double(n):\n    print(\"実行\")\n    return n * 2\n\nprint(\"準備完了\")\nprint(double(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>準備完了\n実行\n6</pre></div>\n<p>最初に関数定義文が実行され、doubleという名前で関数を利用できるようになります。関数の外側にあるprintが準備完了を表示し、次にdouble(3)を評価すると本体のprintが実行されます。その後n * 2が評価され、整数6が呼び出し元へ返ります。最後に外側のprintが6を表示します。</p>\n<p>defの先頭行と本体を合わせた全体は、内部に別の文を含む文です。こうした種類の文を複合文と呼びます。字下げされた本体のprintやreturnはその内部の単純文です。defやreturnのようにPythonが文法上の役割をあらかじめ定めた語を<span data-reviewed-term=\"keyword\">キーワード</span>と呼びます。これらは自由な名前として使えない予約語です。名前の文字の規則だけで使える名前が決まらない理由の一つです。</p>\n<h3>returnの後の処理</h3>\n<p>returnが実行されると、その呼び出しは終了し、指定された値が返ります。次の例ではreturnより後にも本体の文が書かれていますが、その呼び出しでは実行されません。</p>\n<pre><code>def double(n):\n    return n * 2\n    print(\"後の行\")\n\nprint(double(4))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8</pre></div>\n<p>また、returnで値を明示しないまま通常の関数の本体が最後まで実行されると、戻り値はNoneになります。次の節以降で、この違いが実行結果にどう関係するかを学びます。</p>\n",
+    "body": "<p>同じ計算を別の数でも行うため、処理を一つの関数として用意することができます。例えば受け取った数を2倍する処理です。整数3なら6、整数5なら10を返す関数を作れば、同じ手順を何度も書かずに呼び出せます。</p>\n<p>Pythonでこのような関数を作る記述を<span data-reviewed-term=\"function_definition_r3\">関数定義</span>と呼びます。ここでは関数を定義するために先頭にdefと書き、その後に関数名double、丸括弧内に受け取った値を利用するための名前n、末尾にコロン（:）を書きます。次の行では行頭に空白を入れて右にずらし、関数に属する処理を記述します。値を呼び出し元へ返す指示には<span data-reviewed-term=\"return_stmt_r3\">return</span>を使い、その右に返したい値を得る式を書きます。</p>\n<pre><code>def double(n):\n    return n * 2\n\nprint(double(3))\nprint(double(5))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n10</pre></div>\n<p>最初の行のnを<span data-reviewed-term=\"parameter_r3\">仮引数</span>（parameter）と呼びます。呼び出し側で渡す値である実引数とは別です。double(3)を呼び出すとnは整数3に結び付きます。</p>\n<p>関数が実行する処理のまとまりを<span data-reviewed-term=\"function_body_r3\">関数本体</span>と呼びます。行頭の空白で開始位置を右へずらすことを<span data-reviewed-term=\"indentation\">インデント</span>（字下げ）と呼びます。関数本体に属する文は同じ深さに字下げし、関数の外の文は元の位置へ戻します。通常は空白4個を使います。ここでは文のまとまりをブロックと呼びます。</p>\n<p>下の表は、最初のコードのどの部分が何を指定しているかを示します。実行する順番の表ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th>記述</th><th>役割</th></tr></thead><tbody><tr><td><code>def double(n):</code></td><td>関数定義の先頭行。名前と仮引数を指定</td></tr><tr><td><code>    return n * 2</code></td><td>字下げされた本体。nを2倍した値を返す</td></tr><tr><td><code>print(double(3))</code></td><td>関数の外。整数3を渡して呼び出し、結果を表示</td></tr></tbody></table></div>\n<h3>定義と呼び出しは別の時点</h3>\n<p>次のコードでは、呼び出したときにだけ「実行」という文字が表示されるように、関数本体にprintを置きます。続くreturnは計算結果を返す指示です。定義だけでは本体のprintは実行されません。</p>\n<pre><code>def double(n):\n    print(\"実行\")\n    return n * 2\n\nprint(\"準備完了\")\nprint(double(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>準備完了\n実行\n6</pre></div>\n<p>最初に関数定義文が実行され、doubleという名前で関数を利用できるようになります。関数の外側にあるprintが準備完了を表示し、次にdouble(3)を評価すると本体のprintが実行されます。その後n * 2が評価され、整数6が呼び出し元へ返ります。最後に外側のprintが6を表示します。</p>\n<p>defの先頭行と本体を合わせた全体は、内部に別の文を含む文です。こうした種類の文を<span data-reviewed-term=\"compound_statement\">複合文</span>と呼びます。字下げされた本体のprintやreturnはその内部の単純文です。defやreturnのようにPythonが文法上の役割をあらかじめ定めた語を<span data-reviewed-term=\"keyword\">キーワード</span>と呼びます。これらは自由な名前として使えない予約語です。名前の文字の規則だけで使える名前が決まらない理由の一つです。</p>\n<h3>returnの後の処理</h3>\n<p>returnが実行されると、その呼び出しは終了し、指定された値が返ります。次の例ではreturnより後にも本体の文が書かれていますが、その呼び出しでは実行されません。</p>\n<pre><code>def double(n):\n    return n * 2\n    print(\"後の行\")\n\nprint(double(4))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8</pre></div>\n<p>また、returnで値を明示しないまま通常の関数の本体が最後まで実行されると、戻り値はNoneになります。次の節以降で、この違いが実行結果にどう関係するかを学びます。</p>\n",
     "terms": [
       "function_definition_r3",
+      "return_stmt_r3",
       "parameter_r3",
       "function_body_r3",
       "indentation",
+      "compound_statement",
       "keyword"
     ],
     "term_context": {
@@ -252,6 +254,16 @@
         "definition": "言語が文法上の役割を定めている語。",
         "explanation": "defやreturnは自由な名前として利用できない予約語です。",
         "example": "def、return"
+      },
+      "return_stmt_r3": {
+        "definition": "通常の関数から値を返す文に使うキーワード。",
+        "explanation": "returnの右側の式を評価して値を返します。",
+        "example": "return n * 2"
+      },
+      "compound_statement": {
+        "definition": "内部に他の文のまとまりを含む文。",
+        "explanation": "関数定義全体は複合文です。",
+        "example": "def double(n): と本体"
       }
     },
     "example": "この節の到達目標：関数定義・呼び出し・仮引数・return・字下げの役割を説明する。",
@@ -710,9 +722,29 @@
     "title": "短い関数を初見で読む",
     "goal": "関数の引数・局所状態・戻り値を追い、AI生成コードの仕様違反を見つける。",
     "track": "python",
-    "body": "<p>この章では関数を利用する方法と自分で関数を定義する方法を学びました。以下の問題は、記法を何も見ずに書けるかではなく、与えられたコードを理解し、必要な条件を満たしているかを判定できるかを確かめます。</p>\n<h3>問題1：二回の呼び出しを追う</h3>\n<p>次の関数は受け取った整数に2を足し、その結果を3倍して返します。各呼び出しで仮引数xが何を指すか、resultの値、戻り値、画面に出る文字を予測してから結果を確認します。</p>\n<pre class=\"prediction\"><code>def adjust(x):\n    result = x + 2\n    return result * 3\n\nprint(adjust(4))\nprint(adjust(0))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def adjust(x):\n    result = x + 2\n    return result * 3\n\nprint(adjust(4))\nprint(adjust(0))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>18\n6</pre></div></details>\n<details class=\"chapter3-layer\"><summary>読解の根拠</summary><p>1回目はxが4、resultが6、戻り値が18です。2回目はxが0、resultが2、戻り値が6です。各呼び出しの局所的な名前の対応は別々で、外側のprintが戻り値を表示します。</p></details><h3>問題2：表示と戻り値の取り違え</h3>\n<p>整数を一つ渡すとその数に10を足した整数を返す関数を作りたいとします。関数自身は表示しないという仕様です。AIが次のコードを提案しました。最後の行で戻り値をさらに2倍したいのですが、どの行が問題になるでしょうか。</p>\n<pre class=\"prediction\"><code>def add_ten(n):\n    print(n + 10)\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def add_ten(n):\n    print(n + 10)\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>15</pre></div><p class=\"r3-error\">エラーの種類：TypeError</p></details>\n<details class=\"chapter3-layer\"><summary>原因と修正指示</summary><p>本体のprintは15を表示しますが、関数はNoneを返すためanswerはNoneです。Noneと整数2の乗算はできません。「本体のprintをreturnに変更し、整数の戻り値を後の計算で使えるようにする」と指示します。</p></details><pre><code>def add_ten(n):\n    return n + 10\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>30</pre></div>\n<h3>問題3：受け取った文字を変換して渡す</h3>\n<p>入力で文字列として受け取った数の3倍を整数として求めたいとします。次のコードは入力後の固定文字列を使う試作です。引数の型、関数の戻り値の型、出力を予測してから実行してください。</p>\n<pre class=\"prediction\"><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(text))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(text))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>777</pre></div></details>\n<details class=\"chapter3-layer\"><summary>修正案と理由</summary><p>引数は文字列\"7\"なのでn * 3は文字列を3回繰り返します。数の3倍が必要なら呼び出す前にint(text)で整数へ変換し、triple(int(text))とします。abcのような入力は変換に失敗するため、正常な整数の表記を前提とするか、異常時の扱いも仕様に定める必要があります。</p></details><pre><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(int(text)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>21</pre></div>\n<p>この章で分かるようになったことは、処理を名前でまとめて利用すること、呼び出すたびに状態を追うこと、値を渡すことと表示することの区別です。次の章では、比較の結果によって実行する文を選ぶ仕組みを学びます。</p>\n",
-    "terms": [],
-    "term_context": {},
+    "body": "<p>この章では<span data-reviewed-term=\"function\">関数</span>を利用する方法と自分で関数を定義する方法を学びました。以下の問題は、記法を何も見ずに書けるかではなく、与えられたコードを理解し、必要な条件を満たしているかを判定できるかを確かめます。</p>\n<h3>問題1：二回の呼び出しを追う</h3>\n<p>次の関数は受け取った整数に2を足し、その結果を3倍して返します。各呼び出しで<span data-reviewed-term=\"parameter_r3\">仮引数</span>xが何を指すか、resultの値、<span data-reviewed-term=\"return_value\">戻り値</span>、画面に出る文字を予測してから結果を確認します。</p>\n<pre class=\"prediction\"><code>def adjust(x):\n    result = x + 2\n    return result * 3\n\nprint(adjust(4))\nprint(adjust(0))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def adjust(x):\n    result = x + 2\n    return result * 3\n\nprint(adjust(4))\nprint(adjust(0))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>18\n6</pre></div></details>\n<details class=\"chapter3-layer\"><summary>読解の根拠</summary><p>1回目はxが4、resultが6、戻り値が18です。2回目はxが0、resultが2、戻り値が6です。各呼び出しの局所的な名前の対応は別々で、外側のprintが戻り値を表示します。</p></details><h3>問題2：表示と戻り値の取り違え</h3>\n<p>整数を一つ渡すとその数に10を足した整数を返す関数を作りたいとします。関数自身は表示しないという仕様です。AIが次のコードを提案しました。最後の行で戻り値をさらに2倍したいのですが、どの行が問題になるでしょうか。</p>\n<pre class=\"prediction\"><code>def add_ten(n):\n    print(n + 10)\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def add_ten(n):\n    print(n + 10)\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>15</pre></div><p class=\"r3-error\">エラーの種類：TypeError</p></details>\n<details class=\"chapter3-layer\"><summary>原因と修正指示</summary><p>本体のprintは15を表示しますが、関数はNoneを返すためanswerはNoneです。Noneと整数2の乗算はできません。「本体のprintをreturnに変更し、整数の戻り値を後の計算で使えるようにする」と指示します。</p></details><pre><code>def add_ten(n):\n    return n + 10\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>30</pre></div>\n<h3>問題3：受け取った文字を変換して渡す</h3>\n<p>入力で文字列として受け取った数の3倍を整数として求めたいとします。次のコードは入力後の固定文字列を使う試作です。引数の型、関数の戻り値の型、出力を予測してから実行してください。</p>\n<pre class=\"prediction\"><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(text))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(text))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>777</pre></div></details>\n<details class=\"chapter3-layer\"><summary>修正案と理由</summary><p>引数は文字列\"7\"なのでn * 3は文字列を3回繰り返します。数の3倍が必要なら呼び出す前にint(text)で整数へ変換し、triple(int(text))とします。abcのような入力は変換に失敗するため、正常な整数の表記を前提とするか、異常時の扱いも仕様に定める必要があります。</p></details><pre><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(int(text)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>21</pre></div>\n<p>この章で分かるようになったことは、処理を名前でまとめて利用すること、呼び出すたびに状態を追うこと、値を渡すことと表示することの区別です。次の章では、比較の結果によって実行する文を選ぶ仕組みを学びます。</p>\n",
+    "terms": [
+      "function",
+      "parameter_r3",
+      "return_value"
+    ],
+    "term_context": {
+      "function": {
+        "definition": "呼び出して処理を行い、正常終了時に値を返す対象の一種。",
+        "explanation": "adjustは自分で定義した関数です。",
+        "example": "adjust"
+      },
+      "parameter_r3": {
+        "definition": "関数定義で引数を受け取るために指定する名前など。",
+        "explanation": "adjust(4)ではxに4が対応します。",
+        "example": "x"
+      },
+      "return_value": {
+        "definition": "正常終了した関数から呼び出し側へ返される値。",
+        "explanation": "本体のreturnで得る値です。",
+        "example": "adjust(4) → 18"
+      }
+    },
     "example": "この節の到達目標：関数の引数・局所状態・戻り値を追い、AI生成コードの仕様違反を見つける。",
     "detail": "<p>関連する旧教材（未習の記法は後で参照）：<a href=\"#lesson/3.6\">旧3.6</a>、<a href=\"#lesson/4.5\">旧4.5</a>、<a href=\"#lesson/6.11\">旧6.11</a>、<a href=\"#lesson/2.3.4\">旧2.3.4</a>。</p>",
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions、https://docs.python.org/3.14/reference/expressions.html#calls）・組み込み関数（https://docs.python.org/3.14/library/functions.html）。",

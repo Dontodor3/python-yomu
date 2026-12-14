@@ -15,13 +15,14 @@ with sync_playwright() as p:
         page.locator('[data-track="python"]').click()
         for l in lessons:
             ident=l['id']
+            print(f'Checking {width}px {ident}',flush=True)
             page.evaluate("(id)=>location.hash='#lesson/'+id",ident)
             page.wait_for_function("(title)=>document.querySelector('#lesson h1')?.textContent===title",arg=l['title'])
             assert page.locator('#lesson-prose').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,ident)
             buttons=page.locator('#lesson-prose button[data-term]')
             assert buttons.count()==len(l['terms']),(ident,buttons.count(),l['terms'])
-            for i in range(buttons.count()) if width==393 else range(1):
+            for i in range(buttons.count()) if width==393 else range(min(1,buttons.count())):
                 buttons.nth(i).click()
                 assert page.locator('#dictionary').is_visible()
                 assert page.locator('#dict-body').get_by_text('この節での定義',exact=True).is_visible()
