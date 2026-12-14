@@ -40,7 +40,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/checkout@v4
         with:
-          ref: 719c5d8a42a8f0c6dbcca8aac25bcaac41569b68
+          ref: e875f9354912473fcc67342c5a7bba85c1917d04
           path: learner-preview-source
           persist-credentials: false
       - name: Validate candidate and build separate learner preview
@@ -50,7 +50,7 @@ jobs:
           mkdir -p site/preview
           cp -a learner-preview-source/site/. site/preview/
           test -s site/preview/index.html
-          python -c 'import json; assert json.load(open("site/preview/version.json"))["textbookVersion"] == "14.0-alpha.7"'
+          python -c 'import json; assert json.load(open("site/preview/version.json"))["textbookVersion"] == "14.0-alpha.8"'
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
