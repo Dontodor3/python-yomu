@@ -1,0 +1,33 @@
+name: R6 final candidate gate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release_candidate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python tests/test_r6_pipeline.py
+      - run: python scripts/r6_pipeline.py gate
+      - run: python scripts/check_r5_depth.py --all --release
+      - run: python scripts/build_redesign_r3.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build_redesign_r3.py
+      - run: pip install -r requirements-test.txt
+      - run: python -m playwright install chromium
+      - run: python tests/redesign_r3_browser.py
+      - run: python scripts/check_r3_nonregression.py
+      - run: python scripts/check_r34_review.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r6-release-candidate
+          path: r3-build/
+          retention-days: 14
