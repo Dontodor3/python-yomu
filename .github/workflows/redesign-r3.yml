@@ -1,4 +1,4 @@
-name: Validate R3 chapters 1 and 2
+name: Validate R3 chapters 1 through 4
 on:
   push:
     branches: ['rebuild/v14']
@@ -25,9 +25,10 @@ jobs:
       - run: python -m playwright install chromium
       - run: python tests/redesign_r3_browser.py
       - run: python scripts/check_r3_nonregression.py
+      - run: python scripts/check_r34_review.py
       - run: python scripts/inventory_r3_history.py
       - uses: actions/upload-artifact@v4
         with:
-          name: r3-chapter1-2-preview
+          name: r3-chapter1-4-preview
           path: r3-build/
           retention-days: 14
