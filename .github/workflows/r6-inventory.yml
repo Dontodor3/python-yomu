@@ -1,0 +1,26 @@
+name: R6 review infrastructure
+on:
+  push:
+    branches: ['rebuild/v14']
+    paths: ['src/redesign-r3/**','src/terms/**','docs/education/r6-**','scripts/r6_*.py','tests/test_r6_pipeline.py','.github/workflows/r6-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/test_r6_pipeline.py
+      - run: python scripts/r6_pipeline.py scan
+      - run: python scripts/r6_autopilot.py --dry-run --max-pages 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r6-review-packets
+          path: r6-work/
+          retention-days: 14
