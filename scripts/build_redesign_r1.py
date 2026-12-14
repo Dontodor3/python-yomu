@@ -1,5 +1,5 @@
 """Build an isolated R1 candidate with the existing renderer and retained source data."""
-import json, re, subprocess, sys
+import json, re, subprocess, sys, html
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'src'
@@ -24,6 +24,11 @@ for l in pilot:
     for q in [l]+l['extra_questions']:
         assert len(q['options'])==len(q['feedback']) and 0<=q['correct']<len(q['options'])
     xs=l.pop('examples')
+    for m in re.finditer(r'<pre><code>(.*?)</code></pre>(?:<div class="edu-terminal"><span>画面出力</span><pre>(.*?)</pre></div>)?',l['body'],re.S):
+        matches=[x for x in xs if x['code']==html.unescape(m.group(1))]
+        assert matches,(l['id'],m.group(1))
+        if m.group(2) is not None:
+            assert matches[0]['stdout'].rstrip('\n')==html.unescape(m.group(2)),(l['id'],m.group(2))
     for x in xs:
         r=subprocess.run([sys.executable,'-c',x['code']],capture_output=True,text=True,timeout=5)
         assert r.stdout==x['stdout'],(l['id'],x,r.stdout,r.stderr)
@@ -78,7 +83,7 @@ js=js[:a]+"""        document.getElementById('lesson').innerHTML = `<article id=
 <h2>比較と参照</h2><p>新経路と旧経路を切り替えて比較できます。新経路の終了後は旧章を続けて読むことを必須としません。</p>
 <p><a href="https://dontodor3.github.io/python-yomu/preview/">元のalpha.8プレビュー</a></p></article>`;
 """+js[b:]
-shell=(SRC/'shell.html').read_text().replace('v14.0-alpha.8','R1 pilot').replace('Python本編96節・情報数学17節','新導入9節・旧参照96節・情報数学17節')
+shell=(SRC/'shell.html').read_text().replace('v14.0-alpha.8','R1.1 pilot').replace('Python本編96節・情報数学17節','新導入9節・旧参照96節・情報数学17節')
 shell=shell.replace('Python本編</button','新しい導入</button><button data-track="archive" onclick="switchTrack(\'archive\')" type="button">旧教材（参照）</button',1)
 shell=re.sub(r'<script>if\(\'serviceWorker\'.*?</script>','',shell)
 shell=re.sub(r'<link rel="manifest"[^>]*>','',shell)

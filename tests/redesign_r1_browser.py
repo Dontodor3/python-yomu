@@ -1,8 +1,9 @@
 """R1 browser smoke test: actual navigation, dictionary, trace, width and isolation."""
 from pathlib import Path
+import sys
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
-url=(root/'pilot-build/index.html').as_uri()
+url=sys.argv[1] if len(sys.argv)>1 else (root/'pilot-build/index.html').as_uri()
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for width in (360,393,768,1280):
