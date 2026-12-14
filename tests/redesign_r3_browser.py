@@ -38,6 +38,31 @@ with sync_playwright() as p:
                     assert '正解' in page.locator('main .exercise').nth(i).locator('.feedback').inner_text()
                 for svg in page.locator('#lesson-prose svg').all():
                     assert svg.get_attribute('aria-label')
+            if l['id']=='R3-1.4':
+                for mode in ('対話モード','スクリプト実行'):
+                    for code,answer in [('2 + 3','5'),('print(2 + 3)','5'),('print(4 * 6)','24')]:
+                        page.locator('#mode').select_option(mode)
+                        page.locator('#snippet').select_option(code)
+                        page.locator('#run-code').click()
+                        screen=page.locator('#visual').inner_text()
+                        if mode=='対話モード':
+                            assert '>>> '+code in screen and answer in screen
+                        else:
+                            assert 'calc.py' in screen and code in screen
+                            if code=='2 + 3':
+                                assert '出力なし' in screen or '何も' in screen
+                            else:
+                                assert answer in screen
+            if l['id']=='R3-1.3':
+                body=page.locator('#lesson-prose').inner_text()
+                assert '広義の人工言語の一種' in body and 'エスペラント' in body
+                assert body.index('広義の人工言語の一種') < body.index('自然言語の依頼とPythonの記述を比較する')
+            if l['id'] in ('R3-1.6','R3-2.7'):
+                folds=page.locator('#lesson-prose details')
+                assert folds.count()>=2
+                assert not folds.first.evaluate('(e)=>e.open')
+                folds.first.locator('summary').click()
+                assert folds.first.evaluate('(e)=>e.open')
             if l['stable_id']=='precedence':
                 page.locator('#pilot-next').click()
                 assert '20' in page.locator('#pilot-trace').inner_text()
@@ -50,7 +75,7 @@ with sync_playwright() as p:
         assert '情報数学' in page.locator('.eyebrow').inner_text()
         page.locator('[data-track="python"]').click()
         page.locator('select[aria-label="学習状態"]').select_option('学習済')
-        assert page.evaluate("localStorage.getItem('py-r3-ch12-v1-progress')!==null")
+        assert page.evaluate("localStorage.getItem('py-r3-ch12-v2-progress')!==null")
         assert page.evaluate("localStorage.getItem('py-v5-progress')===null")
         assert not errors,errors
         page.close()

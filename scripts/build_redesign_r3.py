@@ -57,7 +57,7 @@ def change(old,new):
     assert old in js,old
     js=js.replace(old,new)
 # Keep both old and new progress isolated (including imports).
-for a,b in [('py-v5-progress','py-r3-ch12-v1-progress'),('py-v8-records','py-r3-ch12-v1-records'),('python-yomu-progress-v8','python-yomu-progress-r3-ch12-v1'),('python-progress-v8.json','python-progress-r3-ch12-v1.json')]:
+for a,b in [('py-v5-progress','py-r3-ch12-v2-progress'),('py-v8-records','py-r3-ch12-v2-records'),('python-yomu-progress-v8','python-yomu-progress-r3-ch12-v2'),('python-progress-v8.json','python-progress-r3-ch12-v2.json')]:
     change(a,b)
 change("python: 0,","python: 0,\n        archive: lessons.findIndex(x => x.track === 'archive'),")
 change("track === 'math' ? '情報数学｜独立コース' : 'Python本編'","track === 'math' ? '情報数学｜独立コース' : track === 'archive' ? '旧教材（参照）' : '再設計R3・第1〜2章'")
@@ -75,6 +75,7 @@ change("t === 'python' ? 'Python本編' : '情報数学'","t === 'python' ? '再
 change("l.id === '1.5'","l.id === 'R3-1.1'")
 change("l.id==='1.5'","l.id==='R3-1.1'")
 change("if (l.demo) demo(l.demo);","if (l.demo) demo(l.demo); if(l.trace) pilotTrace(l.trace);")
+change('shopping.py（保存したコード）','calc.py（保存したコード）')
 js=js+"""
 function pilotTrace(trace){
   const el=document.getElementById('pilot-trace');
@@ -91,7 +92,7 @@ function pilotTrace(trace){
 a=js.index("        document.getElementById('lesson').innerHTML = `<article id=\"course-guide\">")
 b=js.index("        if(push && location.hash",a)
 js=js[:a]+"""        document.getElementById('lesson').innerHTML = `<article id="course-guide">
-<h1>Pythonを読む — 全体再設計 R3.2</h1>
+<h1>Pythonを読む — 全体再設計 R3.3</h1>
 <p>第1章・第2章の13節の試読版です。コードの実行、データ、処理系、検証、値・型・式・演算を学びます。後続の新課程は未実装です。旧96節は参照用の別コースとして残し、情報数学17節は変更していません。</p>
 <div class="guide-actions"><button class="primary" onclick="switchTrack('python')">新第1・2章を学ぶ</button><button onclick="switchTrack('archive')">旧96節を参照する</button><button onclick="switchTrack('math')">情報数学</button></div>
 <p>本文の初出用語を押すと、その節の説明と辞典を確認できます。実行欄は実際のPythonを使います（初回通信が必要）。学習記録はR3第1・2章専用で旧版を上書きしません。</p>
@@ -99,7 +100,7 @@ js=js[:a]+"""        document.getElementById('lesson').innerHTML = `<article id=
 <h2>比較と参照</h2><p>新経路と旧経路を切り替えて比較できます。新経路の終了後は旧章を続けて読むことを必須としません。</p>
 <p><a href="https://dontodor3.github.io/python-yomu/preview/">元のalpha.8プレビュー</a></p></article>`;
 """+js[b:]
-shell=(SRC/'shell.html').read_text().replace('v14.0-alpha.8','R3.2・第1〜2章 初稿').replace('Python本編96節・情報数学17節','新第1・2章13節・旧参照96節・情報数学17節')
+shell=(SRC/'shell.html').read_text().replace('v14.0-alpha.8','R3.3・第1〜2章 再編集').replace('Python本編96節・情報数学17節','新第1・2章13節・旧参照96節・情報数学17節')
 shell=shell.replace('Python本編</button','新第1・2章</button><button data-track="archive" onclick="switchTrack(\'archive\')" type="button">旧教材（参照）</button',1)
 shell=re.sub(r'<script>if\(\'serviceWorker\'.*?</script>','',shell)
 shell=re.sub(r'<link rel="manifest"[^>]*>','',shell)
