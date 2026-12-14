@@ -1,0 +1,156 @@
+"""R6 evidence queue. Candidate detection is NOT semantic approval."""
+import argparse,hashlib,json,re,subprocess,sys
+from collections import defaultdict
+from pathlib import Path
+from html.parser import HTMLParser
+ROOT=Path(__file__).resolve().parents[1]
+WORK=ROOT/'r6-work'; EDU=ROOT/'docs/education'; REV=EDU/'r6-reviews'; SRC=ROOT/'src'
+ROLES={'source':list(range(1,11)),'reader':list(range(11,21)),'implementation':list(range(21,31))}
+POLICIES=['AGENTS.md','docs/education/authoring-depth-r5.md','docs/education/authoring-nonregression-r4.md','docs/education/r6-autonomous-workflow.md','docs/education/feedback-register.md','docs/education/failure-cases.md','docs/education/curriculum-r3-authoring.md','docs/education/research-register.md','docs/education/review-protocol.md']
+def load(p):return json.loads(p.read_text(encoding='utf-8'))
+def dump(p,x):
+ p.parent.mkdir(parents=True,exist_ok=True)
+ tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');tmp.replace(p)
+def digest(x):return hashlib.sha256(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def git(*a):return subprocess.check_output(['git',*a],cwd=ROOT,text=True,encoding='utf-8')
+def safe(s):
+ if not re.fullmatch(r'[A-Za-z0-9_.-]+',s):raise ValueError(s)
+ return s
+class Prose(HTMLParser):
+ excluded={'pre','figure','svg','table','h1','h2','h3','h4','h5','h6','summary','script','style'}
+ void={'br','img','hr','input','meta','link','wbr','area','embed','source','col','param','track'}
+ def __init__(self,body):
+  super().__init__(convert_charrefs=True);self.stack=[];self.blocks=[];self.bad=[];self.cur=None;self.feed(body);self.close()
+ def handle_starttag(self,tag,attrs):
+  attrs=dict(attrs);exclude=tag in self.excluded or any(x[0] in self.excluded for x in self.stack);block=None;mark=None
+  if tag in ('p','li') and not exclude and self.cur is None:
+   block={'index':len(self.blocks),'text':'','markers':[]};self.blocks.append(block);self.cur=block
+  k=attrs.get('data-reviewed-term') or (attrs.get('data-term') if tag=='button' else None)
+  if k:
+   if self.cur is None or exclude:self.bad.append({'term':k,'tag':tag})
+   else:
+    m={'term':k,'start':len(self.cur['text']),'end':None};self.cur['markers'].append(m);mark=(self.cur,m)
+  if tag=='br' and self.cur and not exclude:self.cur['text']+='\n'
+  if tag not in self.void:self.stack.append((tag,block,mark))
+ def handle_startendtag(self,tag,attrs):
+  self.handle_starttag(tag,attrs)
+  if tag not in self.void:self.handle_endtag(tag)
+ def handle_endtag(self,tag):
+  i=next((i for i in range(len(self.stack)-1,-1,-1) if self.stack[i][0]==tag),None)
+  if i is None:return
+  removed=self.stack[i:];self.stack=self.stack[:i]
+  for _,block,mark in reversed(removed):
+   if mark:b,m=mark;m['end']=len(b['text'])
+   if block is not None:self.cur=None
+ def handle_data(self,s):
+  if self.cur is not None and not any(x[0] in self.excluded for x in self.stack):self.cur['text']+=s
+def candidates(body,terms):
+ parsed=Prose(body);groups=defaultdict(list);errors=list(parsed.bad)
+ for b in parsed.blocks:
+  txt=b['text'];markers=b['markers']
+  for m in markers:
+   if m['end'] is None or m['end']<=m['start'] or m['term'] not in terms:errors.append(m)
+  for k,t in terms.items():
+   surfaces=[t.get('name',''),t.get('en','')]
+   for key in ('aliases','alias','synonyms'):
+    v=t.get(key,[]);surfaces.extend([v] if isinstance(v,str) else v if isinstance(v,list) else [])
+   found={}
+   for s in {s.strip() for s in surfaces if isinstance(s,str) and s.strip()}:
+    pat=re.escape(s)
+    if re.fullmatch(r'[A-Za-z0-9_]+',s):pat=r'(?<![A-Za-z0-9_])'+pat+r'(?![A-Za-z0-9_])'
+    for h in re.finditer(pat,txt):found[(h.start(),h.end())]=h.group()
+   for m in markers:
+    if m['term']==k and m['end'] is not None:found[(m['start'],m['end'])]=txt[m['start']:m['end']]
+   for (start,end),surface in sorted(found.items()):
+    groups[k].append({'id':digest([k,b['index'],start,end,surface])[:20],'block':b['index'],'start':start,'end':end,'surface':surface,'linked':any(m['term']==k and m['start']==start and m['end']==end for m in markers)})
+ for k,h in groups.items():
+  if sum(x['linked'] for x in h)>1:errors.append({'duplicate':k})
+ return {'blocks':parsed.blocks,'groups':dict(groups),'structural_errors':errors}
+class Project:
+ def __init__(self):
+  self.plan=load(EDU/'curriculum-r3.json');self.cat=load(SRC/'catalog.json')
+  self.terms={k:load(SRC/'terms'/(k+'.json')) for k in self.cat['terms']};self.terms.update(load(SRC/'redesign-r3/terms.json'))
+  self.plans={x['id']:x for x in self.plan['lessons']};self.current={}
+  for f in sorted((SRC/'redesign-r3').glob('chapter*.json')):
+   for l in load(f):
+    if l['stable_id'] in self.current:raise ValueError('Duplicate lesson')
+    self.current[l['stable_id']]=(f,l)
+  self.legacy={k:load(SRC/'lessons'/(k+'.json')) for k in self.cat['lessons']}
+  self.order=[id for ch in self.plan['chapters'] for id in ch['lessons']]
+  self.ids=self.order+['math-'+k for k,l in self.legacy.items() if l.get('track')=='math']
+  if len(self.ids)!=len(set(self.ids)):raise ValueError('Duplicate queue IDs')
+  self.policies={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in POLICIES}
+  self.plan_hash=digest({k:self.plan[k] for k in ('chapters','concepts','conceptDependencies')})
+ def packet(self,id):
+  safe(id)
+  if id.startswith('math-'):k=id[5:];path=SRC/'lessons'/(k+'.json');l=self.legacy[k];plan=None
+  else:path,l=self.current.get(id,(None,None));plan=self.plans[id]
+  links=candidates(l['body'],self.terms) if l else {'blocks':[],'groups':{},'structural_errors':[]}
+  x={'id':id,'path':str(path.relative_to(ROOT)) if path else None,'lesson':l,'plan':plan,'links':links,'dictionary':{k:self.terms[k] for k in links['groups']},'policies':self.policies,'plan_hash':self.plan_hash}
+  x['fingerprint']=digest(x);return x
+def review_path(id,role):return REV/safe(id)/(safe(role)+'.json')
+def validate(x,role,r):
+ if (r['id'],r['role'],r['fingerprint'])!=(x['id'],role,x['fingerprint']):raise ValueError('Stale review or wrong ID')
+ if r['verdict'] not in ('pass','fail','blocked'):raise ValueError('Invalid verdict')
+ if sorted(c['id'] for c in r['checks'])!=ROLES[role]:raise ValueError('Missing checks')
+ hay=json.dumps(x,ensure_ascii=False)+'\n'+'\n'.join(b['text'] for b in x['links']['blocks'])
+ for c in r['checks']:
+  if c['status'] not in ('done','na','fail','blocked') or not c['evidence'].strip():raise ValueError('Invalid evidence')
+  if c['status']=='done' and (not c['anchor'].strip() or c['anchor'] not in hay):raise ValueError('Anchor absent in actual packet')
+  if c['status'] in ('fail','blocked') and not c['repair'].strip():raise ValueError('Repair required')
+ defects=r['verdict']!='pass' or any(c['status'] not in ('done','na') for c in r['checks'])
+ if role=='implementation':
+  d={v['term']:v for v in r['link_decisions']}
+  if len(d)!=len(r['link_decisions']) or set(d)!=set(x['links']['groups']):raise ValueError('All term candidates need decisions')
+  for k,hits in x['links']['groups'].items():
+   v=d[k];actual=[h for h in hits if h['linked']]
+   if not v['reason'].strip():raise ValueError('Context reason required')
+   if v['status']=='excluded':defects |= bool(actual or v['occurrence'])
+   elif v['status'] in ('linked','missing'):
+    chosen=next((h for h in hits if h['id']==v['occurrence']),None)
+    if chosen is None:raise ValueError('Invalid occurrence')
+    defects |= v['status']=='missing' or not chosen['linked'] or len(actual)!=1
+   else:raise ValueError('Invalid decision')
+  defects |= bool(x['links']['structural_errors'])
+ elif r['link_decisions']:raise ValueError('Only implementation reviewer decides links')
+ if r['verdict']=='pass' and defects:raise ValueError('Unresolved defects')
+ return not defects
+def approved(x):
+ if not x['lesson']:return False
+ try:return all(validate(x,role,load(review_path(x['id'],role))) for role in ROLES)
+ except (OSError,ValueError,KeyError,TypeError):return False
+def write_packet(p,id):
+ x=p.packet(id);dump(WORK/'packets'/(safe(id)+'.json'),x);return x
+def scan(p):
+ rows=[]
+ for id in p.ids:
+  x=write_packet(p,id);g=x['links']['groups']
+  rows.append({'id':id,'path':x['path'],'fingerprint':x['fingerprint'],'status':'approved' if approved(x) else 'needs_review' if x['lesson'] else 'unwritten','candidate_terms':len(g),'unlinked_candidate_groups':sum(not any(h['linked'] for h in v) for v in g.values()),'marker_errors':x['links']['structural_errors']})
+ d={'planned_python':len(p.order),'current_python':len(p.current),'math':len(p.ids)-len(p.order),'legacy_assets':sum(l.get('track')=='python' for l in p.legacy.values()),'minimum_review_items':len(rows)*30,'candidate_counts_are_not_defect_counts':True,'rows':rows}
+ dump(WORK/'queue.json',d);print(json.dumps({**{k:v for k,v in d.items() if k!='rows'},'status':{s:sum(r['status']==s for r in rows) for s in ('approved','needs_review','unwritten')}},ensure_ascii=False));return d
+def history():
+ commits=git('log','--all','--format=%H','--','src').splitlines();seen={}
+ for c in reversed(commits):
+  for line in git('ls-tree','-r',c,'src').splitlines():
+   meta,path=line.split('\t',1)
+   if path.startswith(('src/lessons/','src/terms/','src/examples/','src/diagrams/','src/redesign-r')) and path.endswith('.json'):seen.setdefault((path,meta.split()[-1]),c)
+ dump(WORK/'history-index.json',{'scope':'Git reachable variants, not semantic review','commits':len(commits),'rows':[{'path':k[0],'blob':k[1],'commit':v} for k,v in seen.items()]})
+ print('Historical variants:',len(seen))
+def main():
+ a=argparse.ArgumentParser();a.add_argument('command',choices=['scan','packet','record','gate','history']);a.add_argument('--id');a.add_argument('--role',choices=ROLES);a.add_argument('--input',type=Path);v=a.parse_args()
+ if v.command=='history':history();return
+ p=Project()
+ if v.command=='scan':scan(p);return
+ if v.command in ('packet','record') and v.id not in p.ids:a.error('known --id required')
+ if v.command=='packet':print(write_packet(p,v.id)['fingerprint']);return
+ if v.command=='record':
+  if not v.role or not v.input:a.error('--role and --input required')
+  x=p.packet(v.id)
+  if not x['lesson']:raise SystemExit('Cannot review unwritten lesson')
+  r=load(v.input);passed=validate(x,v.role,r);dump(review_path(v.id,v.role),r);print('Recorded:',r['verdict'],passed);return
+ ids=[v.id] if v.id else p.ids
+ if any(id not in p.ids for id in ids):a.error('unknown ID')
+ pending=[id for id in ids if not approved(p.packet(id))]
+ print('R6 gate:',len(ids)-len(pending),'/',len(ids),'current three-role records; not semantic certification')
+ if pending:print('Pending:',', '.join(pending));raise SystemExit(1)
+if __name__=='__main__':main()
