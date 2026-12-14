@@ -2,7 +2,7 @@
   "id": "2.1.1",
   "title": "コードの書き方にはなぜ規則があるのか",
   "goal": "Pythonの文法（規則）と構文（記述の形・構造）を、実例から区別する。",
-  "body": "<p><span data-reviewed-term=\"python\">Python</span>で掛け算を表すには <code>3 * 4</code> と書きます。<code>*</code> は掛け算を指定する<span data-reviewed-term=\"symbol\">記号</span>です。星印の左に3、右に4を書くことで、二つの数を指定します。右側の4を書き忘れ、<code>3 *</code> だけで記述を終えた場合は、何を掛けるのか決まらないため、Pythonの<span data-reviewed-term=\"implementation\">処理系</span>（Pythonコードを読み取り実行するソフトウェア）は受け付けません。</p>\n<p>例えば計算で得られた数を画面に表示するには、表示のための機能<span data-reviewed-term=\"print\">print</span>を使います。括弧内に3 * 4と書けば、その積が表示されます。</p><pre><code>print(3 * 4)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12</pre></div><p>右側の4を取り除いた次のコードでは、掛け算の相手を指定していません。</p><pre><code>print(3 * )</code></pre><p>実行を試みると<span data-reviewed-term=\"syntax_error\">構文エラー</span>（SyntaxError）が報告されます。数を掛ける操作に失敗したのではなく、操作を指定する記述が完成していないのです。</p>\n<h3>文法は規則、構文は記述の形・構造</h3>\n<p>Pythonには、数をどう書くか、名前にどんな文字を使えるか、記号をどう組み合わせれば計算を指定できるか、といった決まりがあります。言語の記述の形式を定める規則の体系を<span data-reviewed-term=\"grammar\">文法</span>（grammar）と呼びます。ここでは特に記述を組み立てる規則に注目します。例えば掛け算の左右には、3や4のような数の表記だけでなく、別の計算を表す記述も置けます。値を直接指定したり、計算によって得たりするこれらの記述を<span data-reviewed-term=\"expression\">式</span>（expression）と呼びます。式については2.3節で詳しく説明します。</p>\n<p>例えば掛け算の記述は、単純な数同士の場合なら「左側の数・*・右側の数」という配置を取ります。このようにコードがどのような要素から成り、どう組み合わされているかという形式・構造を<span data-reviewed-term=\"syntax\">構文</span>（syntax）と呼びます。構文という語は、そのような形式を定める規則を指すこともあります。したがって文法と構文は全く別の分野ではありません。例えば「二つの数の掛け算を表す*の左右には式が必要」という決まりは文法の規則です。その規則に従って書いた3 * 4について、左に3、中央に*、右に4があるという組み立て方を構文と呼べます。ただし、構文という語を文法の規則そのものを指して使う資料もあります。</p>\n<div class=\"edu-table\"><table><thead><tr><th>用語</th><th>この例での意味</th></tr></thead><tbody><tr><td>文法（grammar）</td><td>*の左右に式を書くという決まり</td></tr><tr><td>構文（syntax）</td><td>3 * 4の組み立て方。文法の決まりそのものを指す場合もある</td></tr><tr><td>意味</td><td>3と4を掛ける</td></tr></tbody></table></div>\n<h3>構文と意味は異なる観点</h3>\n<p><code>3 + 4</code> と <code>3 * 4</code> はいずれも左右の数と中央の記号を持ちますが、指定する計算は足し算と掛け算で異なります。<b>構文</b>は記述の形を扱い、<b>意味</b>はその記述が何を表し、どう動くかを扱います。記述が何を意味し、どのような動作を指定するかを扱うのが<span data-reviewed-term=\"semantics\">意味論</span>（semantics）です。構文の規則と意味の規則は異なる観点です。</p>\n<h3>プログラミング言語としてのPython</h3>\n<p>例えば人間は「120に3を掛けて」と頼まれれば計算できます。AIに日本語で依頼してPythonコードを作ってもらうこともできます。しかしPython処理系は、人間向けの依頼をそのまま実行するのではなく、Pythonで定められた記述を読み取ります。Pythonはプログラムを書くために設計された<span data-reviewed-term=\"language\">プログラミング言語</span>の一つです。日本語のような<span data-reviewed-term=\"natural\">自然言語</span>とは、規則や利用目的が異なります。</p>\n<pre><code>print(120 * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div>\n<p><code>print(...)</code> は括弧の中で得られた値を表示するために使えます。このコードは360を表示します。下の操作図では120と3の積を表示することが目的です。選んだコードの下の左欄で構文として成立するかを見て、右欄で出力またはエラーを確認します。print(120 * 3)は360、print(120 * )はSyntaxErrorです。print(120 + 3)は構文として成立して123を表示しますが、目的には合いません。書き方が成立することと目的に合うことは別です。</p>",
+  "body": "<p><span data-reviewed-term=\"python\">Python</span>で掛け算を表すには <code>3 * 4</code> と書きます。<code>*</code> は掛け算を指定する<span data-reviewed-term=\"symbol\">記号</span>です。星印の左に3、右に4を書くことで、二つの数を指定します。右側の4を書き忘れ、<code>3 *</code> だけで記述を終えた場合は、何を掛けるのか決まらないため、Pythonの<span data-reviewed-term=\"implementation\">処理系</span>（Pythonコードを読み取り実行するソフトウェア）は受け付けません。</p>\n<p>例えば計算で得られた数を画面に表示するには、表示のための機能<span data-reviewed-term=\"print\">print</span>を使います。括弧内に3 * 4と書けば、その積が表示されます。</p><pre><code>print(3 * 4)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12</pre></div><p>右側の4を取り除いた次のコードでは、掛け算の相手を指定していません。</p><pre><code>print(3 * )</code></pre><p>実行を試みると<span data-reviewed-term=\"syntax_error\">構文エラー</span>（SyntaxError）が報告されます。数を掛ける操作に失敗したのではなく、操作を指定する記述が完成していないのです。</p>\n<h3>文法は規則、構文は規則に従った記述の形・構造</h3>\n<p>Pythonには、数をどう書くか、名前にどんな文字を使えるか、記号をどう組み合わせれば計算を指定できるか、といった決まりがあります。言語の記述の形式を定める規則の体系を<span data-reviewed-term=\"grammar\">文法</span>（grammar）と呼びます。ここでは特に記述を組み立てる規則に注目します。例えば掛け算の左右には、3や4のような数の表記だけでなく、別の計算を表す記述も置けます。値を直接指定したり、計算によって得たりするこれらの記述を<span data-reviewed-term=\"expression\">式</span>（expression）と呼びます。例えば3、4、3 * 4はいずれも式ですが、*だけでは掛け算の対象が指定されていないため式になりません。</p>\n<p>例えば掛け算の記述は、単純な数同士の場合なら「左側の数・*・右側の数」という配置を取ります。このようにコードがどのような要素から成り、どう組み合わされているかという形式・構造を<span data-reviewed-term=\"syntax\">構文</span>（syntax）と呼びます。構文という語は、そのような形式を定める規則を指すこともあります。したがって文法と構文は全く別の分野ではありません。例えば「二つの数の掛け算を表す*の左右には式が必要」という決まりは文法の規則です。その規則に従って書いた3 * 4について、左に3、中央に*、右に4があるという組み立て方を構文と呼べます。ただし、構文という語を文法の規則そのものを指して使う資料もあります。</p>\n<div class=\"edu-table\"><table><thead><tr><th>用語</th><th>この例での意味</th></tr></thead><tbody><tr><td>文法（grammar）</td><td>*の左右に式を書くという決まり</td></tr><tr><td>構文（syntax）</td><td>3 * 4が左右の式と中央の*から成る構造。規則を指す場合もある</td></tr><tr><td>意味</td><td>3と4を掛ける</td></tr></tbody></table></div>\n<h3>構文と意味は異なる観点</h3>\n<p><code>3 + 4</code> と <code>3 * 4</code> はいずれも左右の数と中央の記号を持ちますが、指定する計算は足し算と掛け算で異なります。<b>構文</b>は記述の形を扱い、<b>意味</b>はその記述が何を表し、どう動くかを扱います。記述が何を意味し、どのような動作を指定するかを扱うのが<span data-reviewed-term=\"semantics\">意味論</span>（semantics）です。例えば3 * 4と3 + 4は、どちらも二つの式を演算子で組み合わせた形ですが、評価すると12と7という異なる数を得ます。さらにprint(3 *)は書き方が成立せず、計算まで進めません。</p>\n<h3>プログラミング言語としてのPython</h3>\n<p>例えば人間は「120に3を掛けて」と頼まれれば計算できます。AIに日本語で依頼してPythonコードを作ってもらうこともできます。しかしPython処理系は、人間向けの依頼をそのまま実行するのではなく、Pythonで定められた記述を読み取ります。Pythonはプログラムを書くために設計された<span data-reviewed-term=\"language\">プログラミング言語</span>の一つです。日本語のような<span data-reviewed-term=\"natural\">自然言語</span>とは、規則や利用目的が異なります。</p>\n<pre><code>print(120 * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div>\n<p><code>print(...)</code> は括弧の中で得られた値を表示するために使えます。このコードは360を表示します。下の操作図では120と3の積を表示することが目的です。選んだコードの下の左欄で構文として成立するかを見て、右欄で出力またはエラーを確認します。print(120 * 3)は360、print(120 * )はSyntaxErrorです。print(120 + 3)は構文として成立して123を表示しますが、目的には合いません。書き方が成立することと目的に合うことは別です。</p>",
   "example": "文法は記述の規則、構文は記述の形式・構造（その規則を含む意味でも使う）、意味は指定される動作。",
   "demo": "c2grammar",
   "detail": "<h3>形式言語という別の観点</h3>\n<p>0と1だけを使い、長さ2の並びだけを認める規則を決めると、00、01、10、11が認められます。このようにどの記号列を認めるかを数学的に定めたものを<button class=\"term\" data-term=\"formal\" type=\"button\">形式言語</button>と呼びます。プログラミング言語の構文はこうした形式的な規則を使って記述できます。ただし、形式言語という数学上の概念だけでは、コードがどのように動くかまでは決まりません。Pythonには構文に加え、動作の意味の規則があります。人工言語と形式言語は分類の観点が異なるため、単純な同義語ではありません。</p>",
@@ -64,5 +64,72 @@
         "どちらも表示される出力ではありません。"
       ]
     }
-  ]
+  ],
+  "term_context": {
+    "python": {
+      "definition": "プログラムを書くための言語の一つ。",
+      "explanation": "掛け算には数学の×ではなく*を使うという書き方の規則があります。",
+      "example": "3 * 4"
+    },
+    "symbol": {
+      "definition": "意味や操作を指定する文字や印。",
+      "explanation": "*はこの場合、二つの数の掛け算を指定します。",
+      "example": "*"
+    },
+    "implementation": {
+      "definition": "言語の記述を読み取り、実行や変換を行うソフトウェア。",
+      "explanation": "print(3 *)は右の式がないため処理系に拒否されます。",
+      "example": "CPython"
+    },
+    "print": {
+      "definition": "指定したデータを画面などへ出力する機能。",
+      "explanation": "print(3 * 4)は積12を表示します。",
+      "example": "print(3 * 4)"
+    },
+    "syntax_error": {
+      "definition": "言語の書き方の規則を満たさないときに報告されるエラー。",
+      "explanation": "print(3 *)では掛け算の右側が欠けています。",
+      "example": "SyntaxError"
+    },
+    "grammar": {
+      "definition": "言語の記述の組み立て方を定める規則の体系。",
+      "explanation": "二項の掛け算*の左右には式が必要です。",
+      "example": "左の式 * 右の式"
+    },
+    "expression": {
+      "definition": "正常に評価すると値が得られる記述。",
+      "explanation": "3 * 4は12を得る式ですが、3 * は式として完成していません。",
+      "example": "3 * 4"
+    },
+    "syntax": {
+      "definition": "記述を構成する要素と組み合わせ方。またはその規則。",
+      "explanation": "3 * 4の左右に式3と4があり中央に*があります。",
+      "example": "3 * 4の構造"
+    },
+    "semantics": {
+      "definition": "記述が何を意味し、どう動くかを扱う考え方。",
+      "explanation": "3 * 4は積12を、3 + 4は和7を得ます。",
+      "example": "3 * 4 → 12"
+    },
+    "language": {
+      "definition": "プログラムを書くために設計された言語。",
+      "explanation": "日本語でAIに依頼することと、Pythonコードを処理系に渡すことを区別します。",
+      "example": "Python"
+    },
+    "natural": {
+      "definition": "人間社会で発達してきた言語。",
+      "explanation": "店員やAIへの日本語の依頼に使います。",
+      "example": "日本語"
+    },
+    "artificial": {
+      "definition": "特定の目的に合わせて人が設計した言語。",
+      "explanation": "Pythonはプログラムを書くために設計されています。",
+      "example": "Python"
+    },
+    "formal": {
+      "definition": "特定の基本記号から作られる有限の記号列の集合。",
+      "explanation": "記述の形式を数学的に扱うための概念です。今は保留できます。",
+      "example": "00、01、10、11の集合"
+    }
+  }
 }

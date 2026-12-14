@@ -2,7 +2,7 @@
   "id": "3.1.2",
   "title": "値と表示：画面に出る文字は型を示すのか",
   "goal": "表示された文字と、表示に使われたオブジェクトの値・型を区別する。",
-  "body": "<section class=\"chapter3-essential\"><h2>基礎 ― この節の要点</h2><p>整数3と文字列「3」をprintで表示すると、どちらも画面には3と出ます。<span data-reviewed-term=\"type\">型</span>（type）を確かめたい場合は、表示だけでなく <span data-reviewed-term=\"type_builtin\">type()</span> を使います。</p></section><h2>本編 ― 仕組みと具体例</h2><p>例えば、会員番号3と購入個数3を同じ画面に表示するプログラムを考えます。画面には同じ数字3が現れても、会員番号は文字列として、購入個数は整数として扱っている可能性があります。画面の見た目だけでは、内部のデータの型を判断できません。次の2行はいずれも、画面に3を表示します。</p><pre><code>print(3)\nprint(&quot;3&quot;)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n3</pre></div><p><span data-reviewed-term=\"print\">print</span>という機能は、括弧内の式を評価して得られた対象を、人間が読める文字列として出力（output）する機能です。整数3も文字列3も、通常の表示では同じ文字3になります。しかし表示する前に両者が同じ型へ変更されたわけではありません。</p><p>型とはデータの種類と対応する操作の規則です。intは整数の型、strは文字列の型を表す名前です。type(x)は対象xの型を返し、printは表示します。例えばtype(3)は整数3の型を返します。type(x)と一般的に書く場合、xの位置には調べたい対象を指定する式を置きます。</p><p>整数3と文字列\"3\"をprintに渡したときの画面を示します。上下の各段で左にコード、右の黒い枠に画面表示を置きました。右向きの矢印はそのコードを実行したときの表示を示しており、整数が文字列に置き換わったことを意味しません。引用符は文字列の記法であり、その文字列の内容ではありません。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 123\" width=\"330\" height=\"123\" role=\"img\" aria-label=\"本文で説明した対象とその関係\"><text x=\"10\" y=\"32\" font-size=\"18\" text-anchor=\"start\" class=\"edu-mono\">print(3)</text><path class=\"edu-arrow\" d=\"M123 26L198 26\"/><rect class=\"edu-screen\" x=\"204\" y=\"7\" width=\"111\" height=\"40\" rx=\"4\"/><text x=\"259\" y=\"35\" font-size=\"22\" text-anchor=\"middle\" class=\"edu-screen-text edu-mono\">3</text><text x=\"10\" y=\"91\" font-size=\"18\" text-anchor=\"start\" class=\"edu-mono\">print(\"3\")</text><path class=\"edu-arrow\" d=\"M144 85L198 85\"/><rect class=\"edu-screen\" x=\"204\" y=\"66\" width=\"111\" height=\"40\" rx=\"4\"/><text x=\"259\" y=\"94\" font-size=\"22\" text-anchor=\"middle\" class=\"edu-screen-text edu-mono\">3</text></svg></div><figcaption>異なるデータが同じ表示になる</figcaption></figure><h3>内部の型を調べる</h3><p>型を調べたい場合は<code>type(対象)</code>を使います。例えば<code>print(type(3))</code>は整数3の型を表示します。内側のtypeは型を返し、外側のprintがそれを表示します。</p><pre><code>print(type(3))\nprint(type(&quot;3&quot;))</code></pre><div class=\"edu-table\"><table><thead><tr><th>型を確認するコード</th><th>表示</th></tr></thead><tbody><tr><td><code>print(type(3))</code></td><td><code>&lt;class 'int'&gt;</code></td></tr><tr><td><code>print(type(\"3\"))</code></td><td><code>&lt;class 'str'&gt;</code></td></tr></tbody></table></div><p>また、<span data-reviewed-term=\"repr_builtin\">repr()</span>は対象の確認に向いた文字列表現を返します。<code>print(repr(&quot;3&quot;))</code>では引用符を含む表記が表示されるため、単なるprintより区別しやすくなります。reprの返すものも文字列であり、型そのものではありません。型を確かめる目的ではtypeを使うのが直接的です。</p><h3>画面に出る文字と内部の内容</h3><p>顧客情報に記録された番号3と、注文数3を一覧画面に表示したとします。どちらも同じ形の数字が表示されますが、注文数なら合計でき、識別番号なら文字の並びを保つことが重要です。画面の表示は人間が見るための出力であり、プログラムがどの型でデータを管理しているかまでは自動で伝えてくれません。</p>\n<p>通常のスクリプトでは、単に<code>3</code>と書いて評価するだけでは画面には何も表示されません。<code>print(3)</code>と書くと、Pythonは括弧内の式を評価し、その結果を文字として出力します。表示という操作が付け加わっています。例えばnumber = 3の後でprint(number)を実行しても、numberは整数3を参照したままです。printによって表示用の文字が作られても、numberに別の値が代入されるわけではありません。</p>\n<h3>表示用の文字列を作る操作と、表示する操作</h3><p><code>str(3)</code>は文字列という別の結果を得るための呼び出しです。<code>print(3)</code>は出力を行い、通常はNoneを返す呼び出しです。例えば<code>text = str(3)</code>なら、名前textから文字列3を利用できますが、<code>text = print(3)</code>では画面には3が出ても、textはNoneを指します。戻り値（呼び出しを評価した結果）と出力（画面などに送った文字）を分けて読む必要があります。</p>\n<p>型を表示する場合にも、表示と戻り値（return value）を分けて考える必要があります。<code>type(3)</code>の結果は整数型そのもので、<code>print(type(3))</code>が表示した<code>&lt;class 'int'&gt;</code>はその型を説明する文字列です。型を表す文字列と型オブジェクトを区別すれば、型を比較するコードの意味も理解できます。</p><div class=\"edu-table\"><table><thead><tr><th>呼び出し</th><th>戻り値</th><th>画面出力</th></tr></thead><tbody><tr><td><code>str(3)</code></td><td>文字列3</td><td>なし</td></tr><tr><td><code>print(3)</code></td><td>None</td><td>3</td></tr></tbody></table></div><details class=\"chapter3-layer\"><summary>詳細 ― よくある混同と反例</summary><p>対話モードでは式の結果が自動的に表示されることがあります。これは対話環境が行う追加の動作です。通常のスクリプトと出力の違いを確認するときは、どちらの実行方法を用いたかも確かめてください。<code>repr()</code>は調査に役立つ表記を返しますが、それだけで対象を完全に復元できるとは限りません。</p></details><details class=\"chapter3-layer\"><summary>発展 ― 後で学ぶ仕組み</summary><p>オブジェクトがどのように文字列化されるかは型の仕組みによって定まります。クラスを定義すると、<code>__str__</code>や<code>__repr__</code>でその振る舞いを指定できる場合があります。今は出力の仕組みを自分で定義する必要はありません。</p></details><details class=\"chapter3-layer\"><summary>リファレンス ― 記法と意味</summary><div class=\"concept-table\" style=\"overflow-x:auto\"><table><thead><tr><th>記述・対象</th><th>意味・結果</th></tr></thead><tbody><tr><td><code>print(x)</code></td><td>人間向けの表示。通常の戻り値はNone</td></tr><tr><td><code>str(x)</code></td><td>文字列を返す</td></tr><tr><td><code>repr(x)</code></td><td>調査向けの文字列表現を返す</td></tr><tr><td><code>type(x)</code></td><td>型オブジェクトを返す</td></tr></tbody></table></div></details><aside class=\"chapter3-next\"><h3>この先の学習</h3><p>第10章：関数と戻り値。第14章：クラスと表示の振る舞い。</p></aside>",
+  "body": "<p>会員番号と購入個数を一覧画面に表示するプログラムを考えます。会員番号を文字列3、購入個数を整数3として記録しても、画面だけを見るとどちらも3と表示されます。Pythonで確かめます。</p>\n<pre><code>print(3)\nprint(\"3\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n3</pre></div>\n<p><span data-reviewed-term=\"print\">print</span>は括弧の中に指定した<span data-reviewed-term=\"value\">値</span>を人間が読める文字として出力します。1行目は整数3を表示し、2行目は数字の文字3を一つ含む<span data-reviewed-term=\"string\">文字列</span>を表示します。表示前のデータの種類は異なります。printで整数を表示したからといって、その整数がプログラム内で文字列へ置き換わるわけではありません。</p>\n<p>下の図では上段と下段の左に実行するコード、右の黒い枠に画面を置いています。矢印はコードを実行するとどんな文字が表示されるかを示します。上下の画面の3は同じですが、左のコードでは引用符の有無が違っています。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 123\" width=\"330\" height=\"123\" role=\"img\" aria-label=\"本文で説明した対象とその関係\"><text x=\"10\" y=\"32\" font-size=\"18\" text-anchor=\"start\" class=\"edu-mono\">print(3)</text><path class=\"edu-arrow\" d=\"M123 26L198 26\"/><rect class=\"edu-screen\" x=\"204\" y=\"7\" width=\"111\" height=\"40\" rx=\"4\"/><text x=\"259\" y=\"35\" font-size=\"22\" text-anchor=\"middle\" class=\"edu-screen-text edu-mono\">3</text><text x=\"10\" y=\"91\" font-size=\"18\" text-anchor=\"start\" class=\"edu-mono\">print(\"3\")</text><path class=\"edu-arrow\" d=\"M144 85L198 85\"/><rect class=\"edu-screen\" x=\"204\" y=\"66\" width=\"111\" height=\"40\" rx=\"4\"/><text x=\"259\" y=\"94\" font-size=\"22\" text-anchor=\"middle\" class=\"edu-screen-text edu-mono\">3</text></svg></div><figcaption>異なるデータが同じ表示になる</figcaption></figure>\n<h3>型は画面の見た目でなくtypeで調べる</h3>\n<p>整数や文字列などの種類と利用できる操作を定める仕組みを<span data-reviewed-term=\"type\">型</span>と呼びます。Pythonには、対象を指定するとその型を返す<span data-reviewed-term=\"type_builtin\">type</span>という機能があります。typeの丸括弧の中に調べたい対象を指定します。typeが返すのは型そのものなので、その型を人間が確認できるように外側のprintで表示します。</p>\n<pre><code>print(type(3))\nprint(type(\"3\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>&lt;class 'int'&gt;\n&lt;class 'str'&gt;</pre></div>\n<p>1行目ではtype(3)が整数型intを返すため、外側のprintは<class 'int'>を表示します。2行目ではtype(\"3\")が文字列型strを返すので<class 'str'>が表示されます。classは型に関係するPythonの用語で、次の節で説明します。今はintなら整数、strなら文字列と判断できれば十分です。表示された文字列<class 'int'>と、typeが返した型そのものは区別してください。</p>\n<h3>型の確認と、表示用の文字を作る操作</h3>\n<p>例えばnumber = 3を実行した後でprint(number)と書いても、numberは整数3を指したままです。一方、text = str(number)と書くと、整数3から表示用の文字列3を得て名前textに結び付けます。元のnumberは変わりません。strは型の名前としても、文字列を得るための呼び出しにも利用できます。</p>\n<p>さらに<span data-reviewed-term=\"repr_builtin\">repr</span>という機能を使うと、対象を調べるのに役立つ文字列表現を得られます。例えばprint(repr(\"3\"))は引用符を含む'3'を表示するため、通常のprint(\"3\")より文字列であることを見分けやすくなります。ただしreprが返すのも文字列であって型そのものではありません。型を確かめるにはtypeを使うのが直接的です。</p>\n<h3>呼び出しから得る値と画面への表示</h3>\n<p>str(3)は文字列3を返します。通常のファイルでその記述だけを実行しても画面に表示しません。print(3)は画面に3を表示し、正常終了時にはNoneという特別な値を返します。次の表では呼び出しを一つずつ実行したときの戻り値と出力を分けています。</p>\n<div class=\"edu-table\"><table><thead><tr><th>呼び出し</th><th>戻り値</th><th>画面出力</th></tr></thead><tbody><tr><td><code>str(3)</code></td><td>文字列3</td><td>なし</td></tr><tr><td><code>print(3)</code></td><td>None</td><td>3</td></tr></tbody></table></div>\n<p>例えばtext = print(3)を実行すると3が表示されますが、textから得られる値は文字列3ではなくNoneです。AIが生成したコードを読むときは、何が表示されたかだけでなく、呼び出しから何が返り、その値がどの名前に結び付けられたかも確認します。</p>\n<details class=\"chapter3-layer\"><summary>詳細 ― 表示用の表現</summary><p>reprの結果は必ずしも元の対象を再現するための完全な記述ではありません。また対話モードでは式の評価結果が自動表示されることがあります。通常のファイルで出力があるかを比較する場合は、実行方式を揃えます。</p></details>",
   "example": "printの表示が同じでも、値の種類が同じとは限らない。型を調べるにはtype、表記を確認するにはreprが役立つ。",
   "question": "print(3) と print(\"3\") の表示が同じ理由は？",
   "options": [
@@ -37,11 +37,43 @@
   "source": "Python 3.14 言語リファレンス：データモデル §3.1、字句解析 §2。標準ライブラリ：組み込み型・組み込み関数・例外。図と例題は独自。 増補：Python 3.14 Data model、Built-in Types、Built-in Functions、Built-in Exceptions、Classes。",
   "terms": [
     "print",
-    "type_builtin",
-    "type",
-    "repr_builtin",
     "value",
-    "string"
+    "string",
+    "type",
+    "type_builtin",
+    "repr_builtin"
   ],
-  "track": "python"
+  "track": "python",
+  "term_context": {
+    "print": {
+      "definition": "データを人間が読める文字として外へ出力する機能。",
+      "explanation": "整数3と文字列3を渡すと同じ文字3が表示されます。",
+      "example": "print(3)"
+    },
+    "value": {
+      "definition": "プログラムが実際に扱うデータの内容。",
+      "explanation": "表示前の整数3と文字列3は区別します。",
+      "example": "整数3"
+    },
+    "string": {
+      "definition": "文字を順に並べたデータ。",
+      "explanation": "\"3\"は文字を一つ含む文字列です。",
+      "example": "\"3\""
+    },
+    "type": {
+      "definition": "データの種類と、その種類で可能な操作を定める仕組み。",
+      "explanation": "整数型intと文字列型strをtypeで確認できます。",
+      "example": "int、str"
+    },
+    "type_builtin": {
+      "definition": "引数を一つ渡す場合、指定された対象の型を返す組み込みの機能。",
+      "explanation": "type(\"3\")はstrを返し、print(type(\"3\"))はその型を表示します。",
+      "example": "type(\"3\")"
+    },
+    "repr_builtin": {
+      "definition": "対象を確認するのに役立つ文字列表現を返す機能。",
+      "explanation": "repr(\"3\")は引用符を含む文字列を返します。",
+      "example": "print(repr(\"3\")) → '3'"
+    }
+  }
 }

@@ -2,7 +2,7 @@
   "id": "3.3.3",
   "title": "真偽値bool：条件の判定結果を表す",
   "goal": "TrueとFalse、文字列・数値との違い、条件での扱いを理解する。",
-  "body": "<p>これまで、整数や小数、文字列というデータの種類を学びました。プログラムではそれらのデータから「ある条件を満たしているか」という問いに答え、その答えを別の処理で使うこともあります。ここでは二通りの答えを表すデータについて学びます。</p><h3>判定した結果をデータとして扱う</h3><section class=\"standalone-example\" data-example-id=\"3.3.3-admission\"><p>例えば入場できる年齢は18歳以上と決められている施設で、入場者が20歳の場合と15歳の場合を調べます。年齢自体はさまざまな整数になりますが、18歳以上かという問いの答えは「はい」と「いいえ」の二通りです。Pythonでは、条件が成立する答えをTrue、成立しない答えをFalseという値で表します。</p><pre><code>age = 20\nallowed = age &gt;= 18\nprint(allowed)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True</pre></div><p>1行目で年齢を整数20に設定します。2行目の=の右側にあるage >= 18は、20が18以上かを<span data-reviewed-term=\"comparison\">比較</span>する式です。答えは成立なので、Trueという真偽値を得ます。その値をallowedという名前で利用できるようにして、3行目で表示します。</p><pre><code>age = 15\nallowed = age &gt;= 18\nprint(allowed)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False</pre></div><p>15は18以上ではないので、比較の結果はFalseになります。このFalseはエラーではありません。Pythonは問いに対して正しく「いいえ」と答えています。どちらの場合も年齢を表す整数と、判定の答えを表す値は別のものです。</p><p>この二種類の値を<span data-reviewed-term=\"boolean\">真偽値</span>（Boolean value）と呼びます。Pythonの<span data-reviewed-term=\"bool_type\">真偽値型（bool）</span>はTrueとFalseだけを持つ<span data-reviewed-term=\"type\">型</span>です。整数型intは0、1、2などさまざまな数を持ちますが、bool型の値はこの二つです。比較の結果を名前に代入したように、真偽値も保存したり、後で取り出したりできます。</p></section><h3>表示が同じでも型が違う場合</h3><section class=\"standalone-example\" data-example-id=\"3.3.3-string\"><p>例えば画面にTrueという文字を表示する場合、真偽値Trueをprintに渡す方法と、四文字の文字列\"True\"をprintに渡す方法があります。型とは、データが何の種類に属するかを表すものです。typeという関数を使うと、対象の型を調べられます。</p><pre><code>print(True)\nprint(\"True\")\nprint(type(True))\nprint(type(\"True\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue\n&lt;class 'bool'&gt;\n&lt;class 'str'&gt;</pre></div><p>1、2行目は同じTrueと表示します。しかし3行目の結果は真偽値型bool、4行目は<span data-reviewed-term=\"str_type\">文字列型str</span>です。引用符のないTrueは判定結果を表す値であり、引用符の中の\"True\"はT・r・u・eという四文字の並びです。画面に表示された文字だけでは、元のデータの型が同じとは判断できません。</p></section><h3>真偽値でないデータについて真か偽かを調べる</h3><section class=\"standalone-example\" data-example-id=\"3.3.3-truth\"><p>例えば検索アプリで、検索欄が空かどうかを確かめます。文字が一つでも入っていれば検索できるという取り決めにします。Pythonには、文字列が空か、数が0かなどに応じて、真か偽かを判定する仕組みがあります。その処理を<span data-reviewed-term=\"truth_value\">真偽判定</span>（truth value testing）と呼びます。boolという名前を丸括弧と共に使うと、渡した値を真偽判定した結果をTrueまたはFalseで得られます。</p><pre><code>print(bool(\"\"))\nprint(bool(\"りんご\"))\nprint(bool(\"False\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue</pre></div><p>空文字列は偽、文字が入っている文字列は真と扱われます。そのため1行目はFalse、2行目はTrueです。3行目の文字列\"False\"には五文字があるのでTrueになります。英語のFalseという単語が書かれていても、文字列の内容を英語として読んで判定しているわけではありません。</p></section><section class=\"standalone-example\" data-example-id=\"3.3.3-setting\"><p>例えば設定ファイルから文字列\"no\"を読み取り、利用者が機能の利用を許可したか調べます。許可した場合は\"yes\"、許可しなかった場合は\"no\"という取り決めです。文字列が空かどうかと、yesと同じ内容かどうかは違う問いです。</p><pre><code>print(bool(\"no\"))\nprint(\"no\" == \"yes\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div><p>1行目は空でない文字列なのでTrueです。2行目では\"no\"と\"yes\"という異なる文字列の内容を比較するのでFalseになります。この取り決めでは2行目の比較が必要です。もしyesとno以外の文字列も受け取る可能性があれば、入力が正しいかを確認する処理も別に必要です。</p></section><h3>操作欄で何を判定したかを確認する</h3><p>下の操作欄では点数が60以上かを比較する場合と、文字列を真偽判定する場合を選べます。コードのprintの括弧内が調べる内容で、その下の枠が画面への表示です。75が60以上かという問いなのでTrue、55が60以上かという問いなのでFalseです。文字列\"False\"は空ではないのでTrueになります。「真偽値と文字列の意味」を選ぶと表が現れ、同じ文字列\"no\"について二つの別の問いを調べた結果が並びます。問いの内容が違えば判定結果も違うことを確認します。</p><div id=\"demo\" class=\"demo\"></div><details class=\"chapter3-layer\"><summary>詳細 ― 数値と真偽判定</summary><p>例えば整数0は偽として扱われ、0でない整数は真として扱われます。ただし、整数0そのものと真偽値Falseは型が異なります。今は判定結果を表すための型と、数を扱う型を目的に応じて使い分けます。</p><pre><code>print(bool(0))\nprint(bool(5))\nprint(bool(\"0\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue</pre></div></details><details class=\"chapter3-layer\"><summary>発展 ― 型の関係</summary><p>Pythonではboolはintのサブクラスとして定義されています。そのため数値として比較するとTrue == 1やFalse == 0は成立します。サブクラスは型の関係を表す専門用語で、後の章で学びます。ここではTrueと1の型は違うことを理解できれば十分です。真偽を表すデータは多くの言語にありますが、boolとintのこの関係はPythonの仕様です。</p></details>",
+  "body": "<p>これまで、整数や小数、文字列というデータの種類を学びました。プログラムではそれらのデータから「ある条件を満たしているか」という問いに答え、その答えを別の処理で使うこともあります。ここでは年齢というデータと、入場できるかという判定結果を別々に扱う理由を学びます。</p><h3>判定した結果をデータとして扱う</h3><section class=\"standalone-example\" data-example-id=\"3.3.3-admission\"><p>例えば入場できる年齢は18歳以上と決められている施設で、入場者が20歳の場合と15歳の場合を調べます。年齢自体はさまざまな整数になりますが、18歳以上かという問いの答えは「はい」と「いいえ」の二通りです。Pythonでは、条件が成立する答えをTrue、成立しない答えをFalseという<span data-reviewed-term=\"boolean\">真偽値</span>（boolean value）で表します。</p><pre><code>age = 20\nallowed = age &gt;= 18\nprint(allowed)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True</pre></div><p>1行目で年齢を整数20に設定します。2行目の=の右側にあるage >= 18は、20が18以上かを<span data-reviewed-term=\"comparison\">比較</span>する式です。答えは成立なので、Trueという真偽値を得ます。その値をallowedという名前で利用できるようにして、3行目で表示します。</p><pre><code>age = 15\nallowed = age &gt;= 18\nprint(allowed)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False</pre></div><p>15は18以上ではないので、比較の結果はFalseになります。このFalseはエラーではありません。Pythonは問いに対して正しく「いいえ」と答えています。どちらの場合も年齢を表す整数と、判定の答えを表す値は別のものです。</p><p>この二種類の値を真偽値（Boolean value）と呼びます。Pythonの<span data-reviewed-term=\"bool_type\">真偽値型（bool）</span>はTrueとFalseだけを持つ<span data-reviewed-term=\"type\">型</span>です。整数型intは0、1、2などさまざまな数を持ちますが、bool型の値はこの二つです。比較の結果を名前に代入したように、真偽値も保存したり、後で取り出したりできます。</p></section><h3>表示が同じでも型が違う場合</h3><section class=\"standalone-example\" data-example-id=\"3.3.3-string\"><p>例えば画面にTrueという文字を表示する場合、真偽値Trueをprintに渡す方法と、四文字の文字列\"True\"をprintに渡す方法があります。型とは、データが何の種類に属するかを表すものです。typeという関数を使うと、対象の型を調べられます。</p><pre><code>print(True)\nprint(\"True\")\nprint(type(True))\nprint(type(\"True\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue\n&lt;class 'bool'&gt;\n&lt;class 'str'&gt;</pre></div><p>1、2行目は同じTrueと表示します。しかし3行目の結果は真偽値型bool、4行目は<span data-reviewed-term=\"str_type\">文字列型str</span>です。引用符のないTrueは判定結果を表す値であり、引用符の中の\"True\"はT・r・u・eという四文字の並びです。画面に表示された文字だけでは、元のデータの型が同じとは判断できません。</p></section><h3>真偽値でないデータについて真か偽かを調べる</h3><section class=\"standalone-example\" data-example-id=\"3.3.3-truth\"><p>例えば検索アプリで、検索欄が空かどうかを確かめます。文字が一つでも入っていれば検索できるという取り決めにします。Pythonには、文字列が空か、数が0かなどに応じて、真か偽かを判定する仕組みがあります。その処理を<span data-reviewed-term=\"truth_value\">真偽判定</span>（truth value testing）と呼びます。boolという名前を丸括弧と共に使うと、渡した値を真偽判定した結果をTrueまたはFalseで得られます。</p><pre><code>print(bool(\"\"))\nprint(bool(\"りんご\"))\nprint(bool(\"False\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue</pre></div><p>空文字列は偽、文字が入っている文字列は真と扱われます。そのため1行目はFalse、2行目はTrueです。3行目の文字列\"False\"には五文字があるのでTrueになります。英語のFalseという単語が書かれていても、文字列の内容を英語として読んで判定しているわけではありません。</p></section><section class=\"standalone-example\" data-example-id=\"3.3.3-setting\"><p>例えば設定ファイルから文字列\"no\"を読み取り、利用者が機能の利用を許可したか調べます。許可した場合は\"yes\"、許可しなかった場合は\"no\"という取り決めです。文字列が空かどうかと、yesと同じ内容かどうかは違う問いです。</p><pre><code>print(bool(\"no\"))\nprint(\"no\" == \"yes\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div><p>1行目は空でない文字列なのでTrueです。2行目では\"no\"と\"yes\"という異なる文字列の内容を比較するのでFalseになります。この取り決めでは2行目の比較が必要です。もしyesとno以外の文字列も受け取る可能性があれば、入力が正しいかを確認する処理も別に必要です。</p></section><h3>操作欄で何を判定したかを確認する</h3><p>下の操作欄では点数が60以上かを比較する場合と、文字列を真偽判定する場合を選べます。コードのprintの括弧内が調べる内容で、その下の枠が画面への表示です。75が60以上かという問いなのでTrue、55が60以上かという問いなのでFalseです。文字列\"False\"は空ではないのでTrueになります。「真偽値と文字列の意味」を選ぶと表が現れ、同じ文字列\"no\"について二つの別の問いを調べた結果が並びます。問いの内容が違えば判定結果も違うことを確認します。</p><div id=\"demo\" class=\"demo\"></div><details class=\"chapter3-layer\"><summary>詳細 ― 数値と真偽判定</summary><p>例えば整数0は偽として扱われ、0でない整数は真として扱われます。ただし、整数0そのものと真偽値Falseは型が異なります。今は判定結果を表すための型と、数を扱う型を目的に応じて使い分けます。</p><pre><code>print(bool(0))\nprint(bool(5))\nprint(bool(\"0\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue</pre></div></details><details class=\"chapter3-layer\"><summary>発展 ― 型の関係</summary><p>Pythonではboolはintのサブクラスとして定義されています。そのため数値として比較するとTrue == 1やFalse == 0は成立します。サブクラスは型の関係を表す専門用語で、後の章で学びます。ここではTrueと1の型は違うことを理解できれば十分です。真偽を表すデータは多くの言語にありますが、boolとintのこの関係はPythonの仕様です。</p></details>",
   "example": "boolはTrue/Falseの型。文字列\"False\"は偽の真偽値ではない。",
   "question": "年齢が15歳のとき、age >= 18 を評価すると何が得られますか？",
   "options": [
@@ -43,5 +43,37 @@
     "comparison",
     "str_type"
   ],
-  "track": "python"
+  "track": "python",
+  "term_context": {
+    "bool_type": {
+      "definition": "真偽値を扱う型",
+      "explanation": "TrueとFalseはbool型。",
+      "example": "TrueとFalseはbool型。"
+    },
+    "boolean": {
+      "definition": "真か偽かの二種類の値",
+      "explanation": "18歳以上ならTrue、そうでなければFalse。",
+      "example": "18歳以上ならTrue、そうでなければFalse。"
+    },
+    "truth_value": {
+      "definition": "対象を条件として扱うときの真偽の判断",
+      "explanation": "空文字列は偽、空でない文字列は真。",
+      "example": "空文字列は偽、空でない文字列は真。"
+    },
+    "type": {
+      "definition": "対象の種類と可能な操作の規則",
+      "explanation": "Trueと\"True\"は異なる型。",
+      "example": "Trueと\"True\"は異なる型。"
+    },
+    "comparison": {
+      "definition": "二つの対象の関係を調べる処理",
+      "explanation": "age >= 18は年齢条件を調べる。",
+      "example": "age >= 18は年齢条件を調べる。"
+    },
+    "str_type": {
+      "definition": "文字の並びを扱う型",
+      "explanation": "\"False\"も空でない文字列。",
+      "example": "\"False\"も空でない文字列。"
+    }
+  }
 }

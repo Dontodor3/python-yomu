@@ -2,7 +2,7 @@
   "id": "2.2.1",
   "title": "文字からトークンへ",
   "goal": "文字とトークン、字句解析と構文解析を区別し、名前に空白を入れた場合の結果を説明する。",
-  "body": "<p>売上を集計するプログラムで、単価120円の商品が3個売れたときの金額を記録するとします。Pythonでは例えば<code>total = 120 * 3</code>と書きます。右側の計算で360を求め、その結果をtotalという<span data-reviewed-term=\"name\">名前</span>で後から利用できるようにする記述です。このように名前に<span data-reviewed-term=\"value\">値</span>（この例では整数360）を関連付ける操作を<span data-reviewed-term=\"assignment\">代入</span>と呼びます。値を利用するための名前は<span data-reviewed-term=\"variable\">変数</span>と呼ばれることがあります。名前の仕組みは第4章で詳しく学びます。</p><h3>文字と、コードを読み取るときのまとまり</h3><p>この一行を見たとき、人間はtotalを五つの別々の名前ではなく一つの名前として読み、120を三つの数ではなく一つの数の表記として読み取ります。Pythonの<span data-reviewed-term=\"implementation\">処理系</span>（コードを読み取って実行を可能にするソフトウェア）も、コードの文字を一文字ずつ別の指示として実行するわけではありません。言語の規則に従って、まず文字のどこからどこまでを一まとまりとして扱うかを調べます。この作業が<span data-reviewed-term=\"lexing\">字句解析</span>（lexical analysis）です。そこで認識する単位を<span data-reviewed-term=\"token\">トークン</span>（token）と呼びます。</p><p>下の図ではコードの15文字を上段に一文字ずつ並べています。点は空白を見えるようにした印で、コードに点を書き加えたわけではありません。次に下段を見ると、色付きの帯が一つのトークンに対応する文字の範囲を表しています。totalの五文字、120の三文字は、それぞれ一本の帯になっています。左からtotal、=、120、*、3の五つです。下段の「整数」は整数を表す記述の分類であり、計算後の値を示しているわけではありません。この例では文字と文字の間の空白を独立したトークンとして数えません。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 390 116\" width=\"390\" height=\"116\" role=\"img\" aria-label=\"本文で説明したコードの構造\"><rect class=\"edu-box\" x=\"12\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"24\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">t</text><rect class=\"edu-box\" x=\"36\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"48\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">o</text><rect class=\"edu-box\" x=\"60\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"72\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">t</text><rect class=\"edu-box\" x=\"84\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"96\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">a</text><rect class=\"edu-box\" x=\"108\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"120\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">l</text><rect class=\"edu-muted\" x=\"132\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"144\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">·</text><rect class=\"edu-box\" x=\"156\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"168\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">=</text><rect class=\"edu-muted\" x=\"180\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"192\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">·</text><rect class=\"edu-box\" x=\"204\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"216\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">1</text><rect class=\"edu-box\" x=\"228\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"240\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">2</text><rect class=\"edu-box\" x=\"252\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"264\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">0</text><rect class=\"edu-muted\" x=\"276\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"288\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">·</text><rect class=\"edu-box\" x=\"300\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"312\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">*</text><rect class=\"edu-muted\" x=\"324\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"336\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">·</text><rect class=\"edu-box\" x=\"348\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"360\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">3</text><rect class=\"edu-accent\" x=\"12\" y=\"49\" width=\"120\" height=\"31\" rx=\"4\"/><text x=\"72\" y=\"70\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">total</text><text x=\"72\" y=\"102\" font-size=\"12\" text-anchor=\"middle\" class=\"\">名前</text><rect class=\"edu-accent\" x=\"156\" y=\"49\" width=\"24\" height=\"31\" rx=\"4\"/><text x=\"168\" y=\"70\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">=</text><text x=\"168\" y=\"102\" font-size=\"12\" text-anchor=\"middle\" class=\"\">記号</text><rect class=\"edu-accent\" x=\"204\" y=\"49\" width=\"72\" height=\"31\" rx=\"4\"/><text x=\"240\" y=\"70\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">120</text><text x=\"240\" y=\"102\" font-size=\"12\" text-anchor=\"middle\" class=\"\">整数</text><rect class=\"edu-accent\" x=\"300\" y=\"49\" width=\"24\" height=\"31\" rx=\"4\"/><text x=\"312\" y=\"70\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">*</text><text x=\"312\" y=\"102\" font-size=\"12\" text-anchor=\"middle\" class=\"\">記号</text><rect class=\"edu-accent\" x=\"348\" y=\"49\" width=\"24\" height=\"31\" rx=\"4\"/><text x=\"360\" y=\"70\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">3</text><text x=\"360\" y=\"102\" font-size=\"12\" text-anchor=\"middle\" class=\"\">整数</text></svg></div><figcaption>15文字から五つの主要トークンを認識する</figcaption></figure><p>字句解析で各部分を認識しただけでは、全体がどんな記述になっているかはまだ分かりません。例えば=の右側には120と*と3がありますが、この三つが一緒になって掛け算を指定し、その結果を左側のtotalで利用できるようにする構造だと調べる必要があります。コードとして許される記述の構造を<span data-reviewed-term=\"syntax\">構文</span>と呼びます。トークンの並びからその構造を読み取る作業を<span data-reviewed-term=\"parsing\">構文解析</span>（parsing）と呼びます。この段階では記述の構造を調べています。構造を認識することと、コードが指定した掛け算や名前への代入を実際に行うことは別です。</p><h3>空白を入れる場所で結果が変わる</h3><p>例えば名前totalに整数360を関連付ける場合、=の前後の空白を取り除いても文字のまとまりは変わりません。<code>total=360</code>と<code>total = 360</code>は、この場合同じ意味です。</p><pre><code>total = 360\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div><p>一方、名前の途中に空白を入れると、処理系が認識する名前の数が変わります。</p><pre><code>to tal = 360\nprint(total)</code></pre><p>下の図の色付きの枠は、名前として認識される部分だけを示しています。上段はtotalが一つの枠になっています。下段ではtoとtalが別の枠です。空白によって二つの名前に分かれたことが分かります。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 320 112\" width=\"320\" height=\"112\" role=\"img\" aria-label=\"本文で説明したコードの構造\"><rect class=\"edu-accent\" x=\"12\" y=\"9\" width=\"95\" height=\"30\" rx=\"4\"/><text x=\"59\" y=\"30\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">total</text><text x=\"120\" y=\"30\" font-size=\"16\" text-anchor=\"start\" class=\"edu-mono\">= 360</text><rect class=\"edu-accent\" x=\"12\" y=\"65\" width=\"40\" height=\"30\" rx=\"4\"/><text x=\"32\" y=\"86\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">to</text><rect class=\"edu-accent\" x=\"61\" y=\"65\" width=\"57\" height=\"30\" rx=\"4\"/><text x=\"89\" y=\"86\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">tal</text><text x=\"130\" y=\"86\" font-size=\"16\" text-anchor=\"start\" class=\"edu-mono\">= 360</text></svg></div><figcaption>totalとto talのトークン境界</figcaption></figure><p>二つの名前を空白で並べて=の左側に書くという構文はPythonにはありません。このファイルでは<span data-reviewed-term=\"syntax_error\">構文エラー</span>（SyntaxError）が発生し、printも実行されません。字句解析でトークンを認識できても、構文として成立するとは限らないのです。</p><p>名前以外でも同じことが起こります。<code>==</code>は二つの値が等しいかを調べるための<span data-reviewed-term=\"symbol\">記号</span>です。次のコードではtotalを使って整数120と整数120を比較します。等しいのでTrue（真）が表示されます。</p><pre><code>total = 120\nprint(total == 120)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True</pre></div><p>二つの=を空白で離した場合は、一つの比較記号ではなく二つの別々の記号として認識されます。</p><pre><code>total = 120\nprint(total = = 120)</code></pre><p>このファイルはSyntaxErrorになるため、比較結果を表示できません。</p><p>下の操作図では、選んだ記述のすぐ下にトークンを一枚ずつカードで表示します。その下の二つの欄は主要トークン数と構文の成立可否です。空白なし・空白ありのtotalの例は三枚、to talの例は四枚です。比較では==を一枚、= =を二枚に分けていることを確認します。最後に表示された実行用のコード全体とその結果を対応させると、空白を入れる場所によって動作が変わる理由が分かります。</p>",
+  "body": "<p>売上を集計するプログラムで、単価120円の商品が3個売れたときの金額を記録するとします。Pythonでは例えば<code>total = 120 * 3</code>と書きます。右側の計算で360を求め、その結果をtotalという<span data-reviewed-term=\"name\">名前</span>で後から利用できるようにする記述です。このように名前に<span data-reviewed-term=\"value\">値</span>（この例では整数360）を関連付ける操作を<span data-reviewed-term=\"assignment\">代入</span>と呼びます。プログラム内で値を扱うために使う名前は<span data-reviewed-term=\"variable\">変数</span>と呼ばれることがあります。ここでは代入文の文字がどこで区切られるかに注目します。名前の詳しい仕組みは第4章で学びます。</p><h3>文字と、コードを読み取るときのまとまり</h3><p>この一行を見たとき、人間はtotalを五つの別々の名前ではなく一つの名前として読み、120を三つの数ではなく一つの数の表記として読み取ります。Pythonの<span data-reviewed-term=\"implementation\">処理系</span>（コードを読み取って実行を可能にするソフトウェア）も、コードの文字を一文字ずつ別の指示として実行するわけではありません。言語の規則に従って、まず文字のどこからどこまでを一まとまりとして扱うかを調べます。この作業が<span data-reviewed-term=\"lexing\">字句解析</span>（lexical analysis）です。そこで認識する単位を<span data-reviewed-term=\"token\">トークン</span>（token）と呼びます。</p><p>下の図ではコードの15文字を上段に一文字ずつ並べています。点は空白を見えるようにした印で、コードに点を書き加えたわけではありません。次に下段を見ると、色付きの帯が一つのトークンに対応する文字の範囲を表しています。totalの五文字、120の三文字は、それぞれ一本の帯になっています。左からtotal、=、120、*、3の五つです。下段の「整数」は整数を表す記述の分類であり、計算後の値を示しているわけではありません。この例ではtotalと=の間の空白などは、この一行では独立した主要トークンとして数えません。ただし字下げや行の終わりなど、構造に関わるトークンもあります。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 390 116\" width=\"390\" height=\"116\" role=\"img\" aria-label=\"本文で説明したコードの構造\"><rect class=\"edu-box\" x=\"12\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"24\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">t</text><rect class=\"edu-box\" x=\"36\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"48\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">o</text><rect class=\"edu-box\" x=\"60\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"72\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">t</text><rect class=\"edu-box\" x=\"84\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"96\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">a</text><rect class=\"edu-box\" x=\"108\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"120\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">l</text><rect class=\"edu-muted\" x=\"132\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"144\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">·</text><rect class=\"edu-box\" x=\"156\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"168\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">=</text><rect class=\"edu-muted\" x=\"180\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"192\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">·</text><rect class=\"edu-box\" x=\"204\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"216\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">1</text><rect class=\"edu-box\" x=\"228\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"240\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">2</text><rect class=\"edu-box\" x=\"252\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"264\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">0</text><rect class=\"edu-muted\" x=\"276\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"288\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">·</text><rect class=\"edu-box\" x=\"300\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"312\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">*</text><rect class=\"edu-muted\" x=\"324\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"336\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">·</text><rect class=\"edu-box\" x=\"348\" y=\"9\" width=\"24\" height=\"30\" rx=\"4\"/><text x=\"360\" y=\"31\" font-size=\"17\" text-anchor=\"middle\" class=\"edu-mono\">3</text><rect class=\"edu-accent\" x=\"12\" y=\"49\" width=\"120\" height=\"31\" rx=\"4\"/><text x=\"72\" y=\"70\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">total</text><text x=\"72\" y=\"102\" font-size=\"12\" text-anchor=\"middle\" class=\"\">名前</text><rect class=\"edu-accent\" x=\"156\" y=\"49\" width=\"24\" height=\"31\" rx=\"4\"/><text x=\"168\" y=\"70\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">=</text><text x=\"168\" y=\"102\" font-size=\"12\" text-anchor=\"middle\" class=\"\">記号</text><rect class=\"edu-accent\" x=\"204\" y=\"49\" width=\"72\" height=\"31\" rx=\"4\"/><text x=\"240\" y=\"70\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">120</text><text x=\"240\" y=\"102\" font-size=\"12\" text-anchor=\"middle\" class=\"\">整数</text><rect class=\"edu-accent\" x=\"300\" y=\"49\" width=\"24\" height=\"31\" rx=\"4\"/><text x=\"312\" y=\"70\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">*</text><text x=\"312\" y=\"102\" font-size=\"12\" text-anchor=\"middle\" class=\"\">記号</text><rect class=\"edu-accent\" x=\"348\" y=\"49\" width=\"24\" height=\"31\" rx=\"4\"/><text x=\"360\" y=\"70\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">3</text><text x=\"360\" y=\"102\" font-size=\"12\" text-anchor=\"middle\" class=\"\">整数</text></svg></div><figcaption>15文字から五つの主要トークンを認識する</figcaption></figure><p>字句解析で各部分を認識しただけでは、全体がどんな記述になっているかはまだ分かりません。例えば=の右側には120と*と3がありますが、この三つが一緒になって掛け算を指定し、その結果を左側のtotalで利用できるようにする構造だと調べる必要があります。コードとして許される記述の構造を<span data-reviewed-term=\"syntax\">構文</span>と呼びます。トークンの並びからその構造を読み取る作業を<span data-reviewed-term=\"parsing\">構文解析</span>（parsing）と呼びます。この段階では記述の構造を調べています。構造を認識することと、コードが指定した掛け算や名前への代入を実際に行うことは別です。</p><h3>空白を入れる場所で結果が変わる</h3><p>例えば名前totalに整数360を関連付ける場合、=の前後の空白を取り除いても文字のまとまりは変わりません。<code>total=360</code>と<code>total = 360</code>は、この場合同じ意味です。</p><pre><code>total = 360\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div><p>一方、名前の途中に空白を入れると、処理系が認識する名前の数が変わります。</p><pre><code>to tal = 360\nprint(total)</code></pre><p>下の図の色付きの枠は、名前として認識される部分だけを示しています。上段はtotalが一つの枠になっています。下段ではtoとtalが別の枠です。空白によって二つの名前に分かれたことが分かります。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 320 112\" width=\"320\" height=\"112\" role=\"img\" aria-label=\"本文で説明したコードの構造\"><rect class=\"edu-accent\" x=\"12\" y=\"9\" width=\"95\" height=\"30\" rx=\"4\"/><text x=\"59\" y=\"30\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">total</text><text x=\"120\" y=\"30\" font-size=\"16\" text-anchor=\"start\" class=\"edu-mono\">= 360</text><rect class=\"edu-accent\" x=\"12\" y=\"65\" width=\"40\" height=\"30\" rx=\"4\"/><text x=\"32\" y=\"86\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">to</text><rect class=\"edu-accent\" x=\"61\" y=\"65\" width=\"57\" height=\"30\" rx=\"4\"/><text x=\"89\" y=\"86\" font-size=\"16\" text-anchor=\"middle\" class=\"edu-mono\">tal</text><text x=\"130\" y=\"86\" font-size=\"16\" text-anchor=\"start\" class=\"edu-mono\">= 360</text></svg></div><figcaption>totalとto talのトークン境界</figcaption></figure><p>二つの名前を空白で並べて=の左側に書くという構文はPythonにはありません。このファイルでは<span data-reviewed-term=\"syntax_error\">構文エラー</span>（SyntaxError）が発生し、printも実行されません。toとtalはどちらも単独なら名前として認識できます。しかし二つを空白だけで並べて代入先にする規則はないので、文全体は構文として成立しません。字句解析と構文解析を別の判定として考えます。</p><p>名前以外でも同じことが起こります。<code>==</code>は二つの値が等しいかを調べるための<span data-reviewed-term=\"symbol\">記号</span>です。次のコードではtotalを使って整数120と整数120を比較します。等しいのでTrue（真）が表示されます。</p><pre><code>total = 120\nprint(total == 120)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True</pre></div><p>二つの=を空白で離した場合は、一つの比較記号ではなく二つの別々の記号として認識されます。</p><pre><code>total = 120\nprint(total = = 120)</code></pre><p>このファイルはSyntaxErrorになるため、比較結果を表示できません。</p><p>下の操作図では、選んだ記述のすぐ下にトークンを一枚ずつカードで表示します。その下の二つの欄は主要トークン数と構文の成立可否です。空白なし・空白ありのtotalの例は三枚、to talの例は四枚です。比較では==を一枚、= =を二枚に分けていることを確認します。最後に表示された実行用のコード全体とその結果を対応させると、空白を入れる場所によって動作が変わる理由が分かります。</p>",
   "example": "字句解析は文字をトークンにし、構文解析はトークンから構造を読み取る。名前途中の空白で二つのトークンに分かれても、有効な代入文になるわけではない。",
   "demo": "c2tokens",
   "detail": "<h3>改行なども扱う</h3>\n<p>この教材では読みやすさのため、まずコードに見える主要トークンだけを数えています。実際のPythonでは行の終わりや字下げの変化を示すトークンなども扱います。コメントや空白の取り扱いも、字句解析の規則に含まれます。標準ライブラリの tokenize と言語リファレンスでの分類は完全に同じではありません。</p>",
@@ -66,5 +66,82 @@
         "totalという一つの名前には読み取られません。"
       ]
     }
-  ]
+  ],
+  "term_context": {
+    "name": {
+      "definition": "値などを後から使うための名前。",
+      "explanation": "totalの五文字を一つの名前として読み取ります。",
+      "example": "total"
+    },
+    "value": {
+      "definition": "プログラムが扱うデータの内容。",
+      "explanation": "120 * 3の計算結果は整数360です。",
+      "example": "360"
+    },
+    "assignment": {
+      "definition": "名前と値の対応などを設定する操作。",
+      "explanation": "total = 120 * 3でtotalを360に結び付けます。",
+      "example": "total = 120 * 3"
+    },
+    "variable": {
+      "definition": "値を扱うためにプログラムで使う名前。",
+      "explanation": "totalは計算結果を後で利用する名前です。",
+      "example": "total"
+    },
+    "implementation": {
+      "definition": "言語の記述を読み取り実行や変換を行うソフトウェア。",
+      "explanation": "totalを五つの独立した指示ではなく一つの名前と認識します。",
+      "example": "CPython"
+    },
+    "lexing": {
+      "definition": "コードの文字列から言語が定めるまとまりを認識する処理。",
+      "explanation": "total = 120 * 3では五つの主要なトークンを認識します。",
+      "example": "字句解析"
+    },
+    "token": {
+      "definition": "コードを読み取るときの一まとまりの単位。",
+      "explanation": "120は三文字で一つ、==は二文字で一つの主要トークンです。",
+      "example": "total、=、120、*、3"
+    },
+    "syntax": {
+      "definition": "記述の組み立て方や形式。",
+      "explanation": "to talを二つの名前として認識できても通常の代入先としては成立しません。",
+      "example": "total = 360"
+    },
+    "parsing": {
+      "definition": "トークンの並びを文法に従って構造として読み取る処理。",
+      "explanation": "120 * 3が代入文の右側の掛け算の式だと判断します。",
+      "example": "代入先と右側の式"
+    },
+    "syntax_error": {
+      "definition": "記述が言語の書き方の規則を満たさないときのエラー。",
+      "explanation": "to tal = 360やtotal = = 120は構文として成立しません。",
+      "example": "SyntaxError"
+    },
+    "symbol": {
+      "definition": "意味や操作を指定する印や文字など。",
+      "explanation": "==を一つの比較の印として使います。",
+      "example": "=="
+    },
+    "identifier": {
+      "definition": "コード上で名前を表すための規則に合った文字の並び。",
+      "explanation": "totalは一つの識別子です。",
+      "example": "total"
+    },
+    "literal": {
+      "definition": "値を直接指定するための記法。",
+      "explanation": "120は整数120を指定する整数リテラルです。",
+      "example": "120"
+    },
+    "operator": {
+      "definition": "演算を指定する記号や語。",
+      "explanation": "*は掛け算を指定します。",
+      "example": "*"
+    },
+    "delimiter": {
+      "definition": "記述の範囲や構造などを指定する記号。",
+      "explanation": "通常の=はPython 3.14公式の字句文法では区切り記号です。",
+      "example": "="
+    }
+  }
 }

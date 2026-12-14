@@ -2,7 +2,7 @@
   "id": "3.1.1",
   "title": "値と表記：3 と \"3\" は何が違うか",
   "goal": "コード上の表記と実行時に扱う値を区別する。",
-  "body": "<section class=\"chapter3-essential\"><h2>基礎 ― この節の要点</h2><p>例えば、整数3を使うには、3と直接書くことも、1 + 2と書いて計算することもできます。どちらも同じ整数3を得ますが、値を直接指定する書き方と、計算を指定する書き方は異なります。この節ではコードの書き方と、実行時に得られる値の違いを学びます。</p></section><h2>本編 ― 仕組みと具体例</h2><p>例えば、顧客の会員番号と購入個数を記録するプログラムを作るとします。会員番号にも購入個数にも数字を使いますが、会員番号は顧客を識別するための記号であり、購入個数は合計などの計算に使う数です。数字で書かれたデータをすべて数として扱えばよいわけではありません。例えば3という数と、数字の文字を一つ含む<span data-reviewed-term=\"string\">文字列</span>（string）「3」は、人間には同じように見えます。しかしプログラムで扱うときは、何を表したいかによって書き方を選ぶ必要があります。</p><pre><code>print(3 + 4)\nprint(&quot;3&quot; + &quot;4&quot;)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7\n34</pre></div><p>1行目は数の3と4を足して7を表示します。2行目は文字の3と4を順につなげて34を表示します。この違いは、Pythonが引用符のない3を整数、引用符に囲まれた\"3\"を文字列として扱うからです。文字列とは文字を順番に並べたデータです。</p><p><span data-reviewed-term=\"type\">型</span>（type）は値の種類と対応する操作を定める仕組みです。Pythonでは整数型をint、文字列型をstrと表します。次の表で、引用符の有無によって型と+の結果が変わることを確認します。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>型</th><th>演算した例</th></tr></thead><tbody><tr><td><code>3</code></td><td>int（整数）</td><td><code>3 + 4</code> → 7</td></tr><tr><td><code>\"3\"</code></td><td>str（文字列）</td><td><code>\"3\" + \"4\"</code> → 文字列34</td></tr></tbody></table></div><h3>値とリテラル</h3><p>Pythonが処理するデータの内容を<span data-reviewed-term=\"value\">値</span>（value）と呼びます。例えば数の3や、文字列としての3が値です。コード上で値を直接指定する表記を<span data-reviewed-term=\"literal\">リテラル</span>（literal）と呼びます。<code>3</code>と<code>&quot;3&quot;</code>はいずれもリテラルですが、それぞれ異なる種類の値を指定します。</p><p>一方、<code>1 + 2</code>は整数3を得る式であり、式全体はリテラルではありません。1と2がリテラルで、+が加算を指定する演算子です。名前<code>count</code>もリテラルではなく、どの値を得るかはその時点で名前が指す対象によって決まります。</p><p>例えば購入個数をcountという名前で記録するために count = 3 を実行した後なら、3、1 + 2、count の三つの式からいずれも整数3を得られます。リテラルかどうかは得られる値ではなく、コードの書き方で決まります。</p><h3>現実の情報、値、ソースコードを区別する</h3>\n<p>倉庫の品物が3個あるとき、現実に存在する品物と、個数を表す数3は別です。Pythonのプログラムは品物そのものを受け取るのではなく、個数を表したデータを扱います。数3はそのデータの内容、すなわち値です。コードに書いた文字<code>3</code>は、その値を指定するための表記です。ここでは、倉庫にある3個の商品、個数を表す整数3、コードに書いた文字3を区別します。コードを書き換えても実際の商品数が変わるわけではありません。コードは商品数をプログラムでどのように扱うかを指定するものです。</p>\n<p>例えば部屋番号の「003」を扱うなら、先頭の0も識別に使う文字です。数の3に直してしまうとその情報が失われます。逆に個数が3個なら、他の個数と足し合わせたいので整数が自然です。データをどの型で扱うかは、見た目ではなく、何を表して何をしたいかで決めます。型とは、その対象がどんな値を取り得てどのような操作ができるかを定める種類のことです。</p>\n<h3>「直接指定する」の意味</h3>\n<p>整数リテラル<code>12</code>から整数12を得る際には、別の名前の参照先を調べたり、足し算を行ったりする必要がありません。一方<code>6 + 6</code>は二つの整数を足す操作まで指定しています。両者は評価結果が等しくても、記述の役割が違います。評価とは式の意味に従って結果を得る過程です。例えば6 + 6全体は式ですが、リテラルではありません。その中にある二つの6が整数リテラルです。</p>\n<p>文字列<code>\"12\"</code>を作る引用符も表記の側の記号です。文字列の内容には1と2の二文字だけが含まれます。逆に<code>\"1 + 2\"</code>には足し算の記号も文字として含まれ、評価しても整数3にはなりません。引用符の内外で、同じ記号が異なる役割を持つことが分かります。</p><p>部屋番号003の先頭の0を残す必要がある場合は文字列\"003\"を使います。個数3を計算に使う場合は整数3を使います。</p><details class=\"chapter3-layer\"><summary>詳細 ― よくある混同と反例</summary><p>値は数に限りません。文字列、真偽値、リストなどにも内容があります。また、単独の名前が未定義なら、値が得られるとは限りません。<code>count</code>を評価して3を得るには、あらかじめその名前を3に対応させておく必要があります。リテラルの判定は実行結果ではなくコードの形式を見て行います。</p></details><details class=\"chapter3-layer\"><summary>発展 ― 後で学ぶ仕組み</summary><p>Pythonでは<code>True</code>や<code>None</code>は予約されたキーワードであり、字句上の数値・文字列リテラルとは区別されます。リストを作る<code>[1, 2]</code>も公式文法ではリスト表示（display）です。「リテラル」という通称の範囲が資料によって違う点に注意してください。</p></details><details class=\"chapter3-layer\"><summary>リファレンス ― 記法と意味</summary><div class=\"concept-table\" style=\"overflow-x:auto\"><table><thead><tr><th>記述・対象</th><th>意味・結果</th></tr></thead><tbody><tr><td><code>12</code></td><td>整数リテラル</td></tr><tr><td><code>&quot;12&quot;</code></td><td>文字列リテラル</td></tr><tr><td><code>6 + 6</code></td><td>加算の式</td></tr><tr><td><code>count</code></td><td>名前を評価する式</td></tr><tr><td><code>&quot;1 + 2&quot;</code></td><td>文字列。計算しない</td></tr></tbody></table></div></details><aside class=\"chapter3-next\"><h3>この先の学習</h3><p>第4章：名前と代入。第6章：数値・文字列の表記と変換。</p></aside>",
+  "body": "<p>倉庫の部屋番号を003、倉庫にある商品の個数を3として記録するプログラムを考えます。部屋番号003は先頭の二つの0も含めて部屋を見分けるための文字です。商品の個数3は、別の商品数と足し合わせたり、販売した個数を引いたりするための数です。どちらも数字を使って記録しますが、プログラムに求める処理は違います。</p>\n<h3>数字で書かれていても数とは限らない</h3>\n<p>Pythonでは整数3を指定するには3と書き、数字の文字3を指定するには\"3\"と引用符で囲みます。文字を順に並べたデータを<span data-reviewed-term=\"string\">文字列</span>（string）と呼びます。引用符で囲んだ\"003\"は、0・0・3の三文字からなる文字列です。次の例では、整数同士の+と文字列同士の+を比較します。</p>\n<pre><code>print(3 + 4)\nprint(\"3\" + \"4\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7\n34</pre></div>\n<p>最初の行は整数3と4を足して7を得ます。2行目は文字列\"3\"の後ろに文字列\"4\"をつなぎ、二文字の文字列34を得ます。プログラムが扱うデータの種類と、その種類で利用できる操作を定める仕組みを<span data-reviewed-term=\"type\">型</span>（type）と呼びます。Pythonでは整数型を<span data-reviewed-term=\"int_type\">int</span>、文字列型を<span data-reviewed-term=\"str_type\">str</span>と表します。型が違うため、同じ+でも指定される操作が異なります。</p>\n<p>下の図では上段に数としての3と4、下段に文字列の3と4を置いています。上段では二つの数を足すので7という数が得られます。下段では四角い区画に入った文字を順につなぐので、3と4の二文字を得ます。右の黒い枠はprintが表示する文字です。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 320 150\" width=\"320\" height=\"150\" role=\"img\" aria-label=\"整数の3と4は加算で7、文字列の3と4は連結で34\"><text x=\"8\" y=\"15\" font-size=\"13\">整数：加算</text><rect class=\"edu-box\" x=\"10\" y=\"23\" width=\"42\" height=\"35\" rx=\"4\"/><text x=\"31\" y=\"46\" class=\"edu-mono\" font-size=\"19\" text-anchor=\"middle\">3</text><text x=\"65\" y=\"46\" font-size=\"20\" text-anchor=\"middle\">+</text><rect class=\"edu-box\" x=\"80\" y=\"23\" width=\"42\" height=\"35\" rx=\"4\"/><text x=\"101\" y=\"46\" class=\"edu-mono\" font-size=\"19\" text-anchor=\"middle\">4</text><path d=\"M130 40H176 M170 34L176 40L170 46\" stroke=\"currentColor\" fill=\"none\"/><rect class=\"edu-accent\" x=\"183\" y=\"23\" width=\"44\" height=\"35\" rx=\"4\"/><text x=\"205\" y=\"46\" class=\"edu-mono\" font-size=\"19\" text-anchor=\"middle\">7</text><path d=\"M232 40H255 M249 34L255 40L249 46\" stroke=\"currentColor\" fill=\"none\"/><rect class=\"edu-screen\" x=\"260\" y=\"23\" width=\"51\" height=\"35\" rx=\"4\"/><text x=\"285\" y=\"46\" class=\"edu-screen-text edu-mono\" font-size=\"19\" text-anchor=\"middle\">7</text><text x=\"8\" y=\"85\" font-size=\"13\">文字列：連結</text><rect class=\"edu-box\" x=\"10\" y=\"93\" width=\"42\" height=\"35\"/><text x=\"31\" y=\"116\" class=\"edu-mono\" font-size=\"19\" text-anchor=\"middle\">3</text><text x=\"65\" y=\"116\" font-size=\"20\" text-anchor=\"middle\">+</text><rect class=\"edu-box\" x=\"80\" y=\"93\" width=\"42\" height=\"35\"/><text x=\"101\" y=\"116\" class=\"edu-mono\" font-size=\"19\" text-anchor=\"middle\">4</text><path d=\"M130 110H176 M170 104L176 110L170 116\" stroke=\"currentColor\" fill=\"none\"/><rect class=\"edu-accent\" x=\"183\" y=\"93\" width=\"22\" height=\"35\"/><rect class=\"edu-accent\" x=\"205\" y=\"93\" width=\"22\" height=\"35\"/><text x=\"194\" y=\"116\" class=\"edu-mono\" font-size=\"17\" text-anchor=\"middle\">3</text><text x=\"216\" y=\"116\" class=\"edu-mono\" font-size=\"17\" text-anchor=\"middle\">4</text><path d=\"M232 110H255 M249 104L255 110L249 116\" stroke=\"currentColor\" fill=\"none\"/><rect class=\"edu-screen\" x=\"260\" y=\"93\" width=\"51\" height=\"35\" rx=\"4\"/><text x=\"285\" y=\"116\" class=\"edu-screen-text edu-mono\" font-size=\"18\" text-anchor=\"middle\">34</text></svg></div><figcaption>数字を数として足す操作と、文字として並べる操作を比較する。</figcaption></figure>\n<h3>値と、値を指定する記述を区別する</h3>\n<p>Pythonが扱うデータの内容を<span data-reviewed-term=\"value\">値</span>（value）と呼びます。整数3は数としての値です。文字列\"3\"の値は数字の文字3を一つ含む文字列です。コード上で数や文字列などを直接指定する記述を<span data-reviewed-term=\"literal\">リテラル</span>（literal）と呼びます。3と\"3\"はいずれもリテラルですが、指定する値の型が異なります。</p>\n<p>一方、1 + 2は二つの整数を足して整数3を得る<span data-reviewed-term=\"expression\">式</span>です。式の内部にある1と2は整数リテラルですが、1 + 2全体はリテラルではありません。例えばcount = 3を実行してからcountを評価した場合も整数3を得ます。しかしcountは名前であり、リテラルではありません。値が同じかどうかと、コード上の記述が同じ種類かどうかは別の判断です。</p>\n<h3>現実の物とプログラムのデータ</h3>\n<p>実際に倉庫に商品が3個ある場合、プログラムが取り扱うのは商品そのものではなく、商品数を表すデータです。count = 3と書いたコードをcount = 4に変更しても現実の商品が増えるわけではありません。プログラム内の記録が何を表しているかは、作る人が決め、現実と一致しているかを確かめる必要があります。</p>\n<p>部屋番号003を記録するときは、先頭の0を残せる文字列\"003\"を選びます。購入個数3を計算に使うときは整数3を選びます。数字が書かれているという見た目だけで型を決めず、何を記録し、何の操作に利用するかを考えます。</p>\n<details class=\"chapter3-layer\"><summary>詳細 ― リテラルの厳密な範囲</summary><p>Pythonの公式字句文法では数値・文字列等のリテラルを扱います。True、False、Noneは予約語としても分類される特別な値の記述です。[1, 2]は二つの値を含むリストを作る式であり、公式の式の文法ではリスト表示（list display）と呼びます。入門書によっては広い意味でリテラルと呼ぶ場合もあります。記述の分類は参照する仕様に合わせて考えます。</p></details>",
   "example": "リテラルはコード上の表記、値は処理の対象となる内容。引用符の有無で整数と文字列を区別する。",
   "question": "式全体がリテラルなのはどれですか？",
   "options": [
@@ -36,13 +36,50 @@
   "detail": "<p>厳密な字句規則では、負の数の記述<code>-3</code>は単項演算子-と整数リテラル3の組み合わせです。また、リストを作る記述などはリテラルと通称されることもありますが、Python公式文法の分類と通称は区別します。</p>",
   "source": "Python 3.14 言語リファレンス：データモデル §3.1、字句解析 §2。標準ライブラリ：組み込み型・組み込み関数・例外。図と例題は独自。 増補：Python 3.14 Data model、Built-in Types、Built-in Functions、Built-in Exceptions、Classes。",
   "terms": [
-    "value",
-    "literal",
-    "expression",
     "string",
     "type",
     "int_type",
-    "str_type"
+    "str_type",
+    "value",
+    "literal",
+    "expression"
   ],
-  "track": "python"
+  "track": "python",
+  "term_context": {
+    "string": {
+      "definition": "文字を順に並べたデータ。",
+      "explanation": "\"003\"は0、0、3の三文字を残します。",
+      "example": "\"003\""
+    },
+    "type": {
+      "definition": "対象の種類と、その種類で利用できる操作を定める仕組み。",
+      "explanation": "整数の+は加算、文字列の+は連結です。",
+      "example": "int、str"
+    },
+    "int_type": {
+      "definition": "整数を表すPythonの型。",
+      "explanation": "3や4を足すと整数7を得ます。",
+      "example": "3"
+    },
+    "str_type": {
+      "definition": "文字列を表すPythonの型。",
+      "explanation": "文字列\"3\"と\"4\"をつなぐと二文字の34になります。",
+      "example": "\"34\""
+    },
+    "value": {
+      "definition": "Pythonが扱うデータの内容。",
+      "explanation": "3という整数と数字の文字3は別の値です。",
+      "example": "整数3"
+    },
+    "literal": {
+      "definition": "値を直接指定するための言語上の記法。",
+      "explanation": "3、\"3\"はリテラルですが1 + 2全体はリテラルではありません。",
+      "example": "3、\"3\""
+    },
+    "expression": {
+      "definition": "正常に評価すると値を得る記述。",
+      "explanation": "3、1 + 2、対応が設定されたcountから同じ整数3を得る場合があります。",
+      "example": "1 + 2"
+    }
+  }
 }

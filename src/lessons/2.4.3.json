@@ -2,18 +2,18 @@
   "id": "2.4.3",
   "title": "式文と戻り値・出力の区別",
   "goal": "呼び出しの戻り値、画面出力、式文を区別する。",
-  "body": "<p>Pythonの関数には、求めた値を次の処理へ渡すものや、画面に文字を表示するものがあります。両方の働きを持つ関数もあります。値を次の処理で利用できることと、文字が画面に現れることは異なります。この節ではその違いを確かめます。</p><h3>値を返す関数を使う</h3><section class=\"standalone-example\" data-example-id=\"2.4.3-len\"><p>例えば英単語catの長さを調べ、その長さに1を足した数を表示します。lenは文字列の長さを調べる関数です。len(\"cat\")という<span data-reviewed-term=\"call\">関数呼び出し</span>を評価すると、文字列catの長さである整数3を得られます。</p><pre><code>length = len(\"cat\")\nprint(length + 1)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4</pre></div><p>1行目でlenが処理を終えると、整数3が呼び出した側に渡されます。この値を<span data-reviewed-term=\"return_value\">戻り値</span>（return value）と呼びます。右側から得た3を名前lengthに関連付けます。2行目ではその整数3を取り出して1を足し、4をprintに渡します。printが画面に4を表示します。このように画面など、プログラムの外部にデータを渡すことを<span data-reviewed-term=\"output\">出力</span>（output）と呼びます。</p><p>lenを利用した結果は、lengthという名前で利用できる数です。画面に表示する必要がなければ、printを使わなくても数を別の計算に利用できます。</p></section><h3>printは表示した値を返すのか</h3><section class=\"standalone-example\" data-example-id=\"2.4.3-print\"><p>例えば合計金額360円を画面に表示します。その金額も後で利用したいので、printを呼び出した結果をresultという名前に代入したとします。</p><pre><code>result = print(360)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360\nNone</pre></div><p>最初に1行目の=の右側にあるprint(360)を評価します。printは整数360を受け取り、画面に360を表示します。ところが、処理を終えたprintは整数360を呼び出した側へ返しません。代わりに<span data-reviewed-term=\"none\">None</span>という特別な値を返します。この例のNoneは、意味のある計算結果などを返さないことを示す特別な値です。画面に何も表示されなかったという意味ではありません。Noneについては第3章で詳しく学びます。</p><p>1行目の=の左側のresultに関連付けられるのは、右側の呼び出しから返されたNoneです。そのため2行目でresultをprintに渡すと、Noneという文字が表示されます。360とNoneという二行が表示されますが、最初の360は1行目、次のNoneは2行目のprintによる出力です。</p><p>下の図は1行目だけを実行した際の二つの結果を示します。上段の枠のprint(360)は実際に呼び出す関数です。左下の黒い枠は画面を表し、そこへ360が表示されます。右下の枠は画面ではなく、printから戻ってきた値を使って行う代入を表します。右の矢印の②はNoneを呼び出し元へ返す処理、右下の③はそのNoneを名前resultに関連付ける処理です。左の①は画面への表示を表します。二つの矢印は結果の行き先を区別するためにあり、二つの処理が同時に起こることを表しているのではありません。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 350 190\" width=\"350\" height=\"190\" role=\"img\" aria-label=\"printは360を画面に表示し、Noneを返しresultに関連付ける\"><rect x=\"99\" y=\"9\" width=\"152\" height=\"37\" rx=\"5\" class=\"edu-box\"/><text x=\"175\" y=\"33\" text-anchor=\"middle\" font-size=\"18\" class=\"edu-mono\">print(360)</text><path d=\"M145 47L82 96\" class=\"edu-arrow\"/><path d=\"M205 47L268 96\" class=\"edu-arrow\"/><text x=\"70\" y=\"68\" text-anchor=\"middle\" font-size=\"12\">① 画面に表示</text><text x=\"277\" y=\"68\" text-anchor=\"middle\" font-size=\"12\">② Noneを返す</text><rect x=\"10\" y=\"100\" width=\"143\" height=\"48\" rx=\"5\" class=\"edu-screen\"/><text x=\"81\" y=\"130\" text-anchor=\"middle\" font-size=\"24\" class=\"edu-screen-text edu-mono\">360</text><rect x=\"197\" y=\"100\" width=\"143\" height=\"48\" rx=\"5\" class=\"edu-accent\"/><text x=\"268\" y=\"129\" text-anchor=\"middle\" font-size=\"16\" class=\"edu-mono\">result → None</text><text x=\"81\" y=\"168\" text-anchor=\"middle\" font-size=\"12\">画面への出力</text><text x=\"268\" y=\"168\" text-anchor=\"middle\" font-size=\"12\">③ 名前との対応を設定</text></svg></div><figcaption>printが表示する360と、呼び出し元に返すNoneを区別する。</figcaption></figure><p>整数360を後の処理にも使いたい場合は、printの戻り値を利用するのではなく、元の整数を名前に関連付けておけばよいのです。</p><pre><code>result = 360\nprint(result)\nprint(result + 10)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360\n370</pre></div><p>このコードでは1行目でresultと整数360を関連付けています。2行目はその数を表示するだけなので、名前との対応は変わりません。3行目で同じ360に10を足すことができます。</p></section><h3>値を返す以外の働き</h3><p>下の表は、二種類の呼び出しについて、呼び出し元へ返す値と画面への出力を分けて示しています。lenだけを呼び出しても、3は画面に表示されません。printの呼び出しでは360が画面に表示されますが、返す値はNoneです。</p><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">呼び出し</th><th scope=\"col\">戻り値</th><th scope=\"col\">画面への出力</th></tr></thead><tbody><tr><td><code>len(\"cat\")</code></td><td>整数3</td><td>なし</td></tr><tr><td><code>print(360)</code></td><td>None</td><td>360</td></tr></tbody></table></div><p>値を返すこととは別に、画面に文字を出すなど、処理によってプログラムの状態や外部に変化を起こすことを<span data-reviewed-term=\"side_effect\">副作用</span>（side effect）と呼びます。画面への表示は副作用の一つです。「副作用」という言葉は悪い動作を意味しません。表示を目的としてprintを利用する場合には、まさにその働きが必要です。</p><h3>呼び出しの式を一つの文として書く</h3><section class=\"standalone-example\" data-example-id=\"2.4.3-statement\"><p>例えば数字5を表示するだけなら、次の一行で十分です。</p><pre><code>print(5)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>print(5)は関数の呼び出しを指定する式です。この式を単独で一つの文として書いたものを<span data-reviewed-term=\"expression_statement\">式文</span>（expression statement）と呼びます。式文を実行すると、その式が評価されます。この例ではprintが呼び出されるので5が表示されます。戻り値Noneを名前に代入したり、別の式に渡したりする指示はないため、その戻り値は後で使われません。関数の戻り値と画面出力を区別する考え方はPython以外でも重要ですが、意味のある結果を返さない関数をどのように表すかは言語によって異なります。PythonのprintがNoneを返すのは、この関数の仕様です。</p></section><h3>操作欄で二つの結果を追う</h3><p>下の操作欄はresult = print(360)とprint(result)の二行のコードを扱います。最初はまだ実行しておらず、resultと値との対応もありません。左の枠は名前と値との対応、右の枠は画面出力です。「次の段階」を押すと1行目が強調され、左はresult → None、右は360となります。もう一回押すと2行目が強調され、左は変わらず、右の枠には360に続いてNoneが表示されます。矢印は名前で利用できる値を表しています。画面への出力が増えても名前との対応が変わらない場合があることを確認します。</p><div id=\"demo\" class=\"demo\"></div><details class=\"chapter3-layer\"><summary>詳細 ― 対話型の実行環境</summary><p>通常のPythonファイルでは式を単独で書いても、その値は自動表示されません。対話型の実行環境では、式の評価結果がNoneでなければ自動表示されることがあります。それはprintによる表示とは別の仕組みです。</p></details>",
+  "body": "<p>商品名の長さを調べて後の計算に使う場合と、金額を画面に表示する場合を比べます。Pythonの関数は正常に呼び出しが終わると値を返しますが、画面に文字を表示するかどうかは関数によって違います。</p>\n<h3>関数から返された値を使う</h3>\n<p>lenは文字列の長さを調べる関数です。len(\"cat\")という<span data-reviewed-term=\"call\">関数呼び出し</span>を評価すると、整数3を得ます。その整数をlengthという名前で利用できるようにします。</p>\n<pre><code>length = len(\"cat\")\nprint(length + 1)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4</pre></div>\n<p>1行目ではlenから整数3が返り、名前lengthに結び付けます。呼び出した側が受け取る値を<span data-reviewed-term=\"return_value\">戻り値</span>（return value）と呼びます。1行目は画面表示を行っていません。2行目でlengthから3を得て1を足し、printが4を表示します。データを画面など外部へ伝えることが<span data-reviewed-term=\"output\">出力</span>（output）です。戻り値3は、出力をしなくても次の計算に使えます。</p>\n<h3>printが表示した数は戻り値でもあるのか</h3>\n<p>合計金額360円を表示し、後でも使えるようにしたいとします。そこでprintから返される値をresultに代入するコードを書いた場合を確認します。</p>\n<pre><code>result = print(360)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360\nNone</pre></div>\n<p>1行目の=の右側のprint(360)は、まず画面に360を出力します。その後にprintが返すのは、表示した整数360ではなく<span data-reviewed-term=\"none\">None</span>という特別な値です。1行目の左側のresultは、そのNoneに結び付けられます。2行目はresultからNoneを得て表示します。最初の360は1行目の出力、次のNoneは2行目の出力です。Noneは画面に何も出なかったことを意味するわけではありません。</p>\n<p>下の図は1行目の処理を示します。上の枠は呼び出すprint(360)、左下の黒い枠は画面、右下は名前resultへの代入です。①で360を画面に出力し、②でNoneを呼び出し元に返し、③でresultをNoneに結び付けます。矢印は結果をどこへ渡すかを示しています。①と②は同時に起きるという意味ではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 350 190\" width=\"350\" height=\"190\" role=\"img\" aria-label=\"printは360を画面に表示し、Noneを返しresultに関連付ける\"><rect x=\"99\" y=\"9\" width=\"152\" height=\"37\" rx=\"5\" class=\"edu-box\"/><text x=\"175\" y=\"33\" text-anchor=\"middle\" font-size=\"18\" class=\"edu-mono\">print(360)</text><path d=\"M145 47L82 96\" class=\"edu-arrow\"/><path d=\"M205 47L268 96\" class=\"edu-arrow\"/><text x=\"70\" y=\"68\" text-anchor=\"middle\" font-size=\"12\">① 画面に表示</text><text x=\"277\" y=\"68\" text-anchor=\"middle\" font-size=\"12\">② Noneを返す</text><rect x=\"10\" y=\"100\" width=\"143\" height=\"48\" rx=\"5\" class=\"edu-screen\"/><text x=\"81\" y=\"130\" text-anchor=\"middle\" font-size=\"24\" class=\"edu-screen-text edu-mono\">360</text><rect x=\"197\" y=\"100\" width=\"143\" height=\"48\" rx=\"5\" class=\"edu-accent\"/><text x=\"268\" y=\"129\" text-anchor=\"middle\" font-size=\"16\" class=\"edu-mono\">result → None</text><text x=\"81\" y=\"168\" text-anchor=\"middle\" font-size=\"12\">画面への出力</text><text x=\"268\" y=\"168\" text-anchor=\"middle\" font-size=\"12\">③ 名前との対応を設定</text></svg></div><figcaption>printが表示する360と、呼び出し元に返すNoneを区別する。</figcaption></figure>\n<p>整数360を後でも計算に使いたい場合、最初にその整数を名前resultに結び付けておきます。</p>\n<pre><code>result = 360\nprint(result)\nprint(result + 10)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360\n370</pre></div>\n<p>1行目でresultを整数360に結び付け、2行目ではその値を表示するだけです。名前と整数との対応は変わらないので、3行目で360に10を足すことができます。</p>\n<h3>画面への表示も関数の働きの一つ</h3>\n<p>値を返すこととは別に、外部に文字を表示したり、プログラムの状態を変えたりする働きを<span data-reviewed-term=\"side_effect\">副作用</span>（side effect）と呼びます。printの画面出力は副作用です。副作用は悪い働きという意味ではありません。画面に表示したい場合は、その副作用が必要です。次の表は呼び出しを通常のファイルで単独実行した場合の比較です。</p>\n<div class=\"edu-table\"><table><thead><tr><th>呼び出し</th><th>戻り値</th><th>画面出力</th></tr></thead><tbody><tr><td><code>len(\"cat\")</code></td><td>整数3</td><td>なし</td></tr><tr><td><code>print(360)</code></td><td>None</td><td>360</td></tr></tbody></table></div>\n<h3>戻り値を使わない場合</h3>\n<p>数字5を表示するだけなら次の一行で十分です。</p>\n<pre><code>print(5)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p>この一行は呼び出し式を単独で書いた<span data-reviewed-term=\"expression_statement\">式文</span>（expression statement）です。評価によってprintが5を出力しますが、戻り値Noneを他の式に渡したり名前に代入したりする指定がないため、結果の値は利用されません。表示が必要な場合は、この式文だけで目的を達成できます。</p>\n<h3>操作欄で二つの結果を追う</h3><p>下の操作欄はresult = print(360)とprint(result)の二行のコードを扱います。最初はまだ実行しておらず、resultと値との対応もありません。左の枠は名前と値との対応、右の枠は画面出力です。「次の段階」を押すと1行目が強調され、左はresult → None、右は360となります。もう一回押すと2行目が強調され、左は変わらず、右の枠には360に続いてNoneが表示されます。矢印は名前で利用できる値を表しています。画面への出力が増えても名前との対応が変わらない場合があることを確認します。</p><div id=\"demo\" class=\"demo\"></div><details class=\"chapter3-layer\"><summary>詳細 ― 対話型の実行環境</summary><p>通常のPythonファイルでは式を単独で書いても、その値は自動表示されません。対話型の実行環境では、式の評価結果がNoneでなければ自動表示されることがあります。それはprintによる表示とは別の仕組みです。</p></details>",
   "example": "print(360)の表示は360、戻り値はNone。独立した呼び出し式は式文として使われる。",
   "demo": "c2print",
   "detail": "",
   "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
   "terms": [
-    "none",
-    "side_effect",
-    "expression_statement",
     "call",
     "return_value",
-    "output"
+    "output",
+    "none",
+    "side_effect",
+    "expression_statement"
   ],
   "track": "python",
   "question": "`result = print(360)` を実行した後、resultから得られる値は？",
@@ -55,5 +55,37 @@
         "resultから整数360を何度でも取り出せます。"
       ]
     }
-  ]
+  ],
+  "term_context": {
+    "call": {
+      "definition": "関数を指定してその働きを実際に利用すること。",
+      "explanation": "len(\"cat\")から3を取得し、print(360)は表示を行います。",
+      "example": "print(360)"
+    },
+    "return_value": {
+      "definition": "関数呼び出しが正常に終わったとき呼び出した側が受け取る値。",
+      "explanation": "len(\"cat\")は3を、print(360)はNoneを返します。",
+      "example": "None"
+    },
+    "output": {
+      "definition": "データをプログラム外へ伝えること。",
+      "explanation": "print(360)は画面に360を出します。",
+      "example": "360"
+    },
+    "none": {
+      "definition": "Pythonの特別な値。",
+      "explanation": "printの戻り値はNoneです。表示された360とは別です。",
+      "example": "result = print(360)"
+    },
+    "side_effect": {
+      "definition": "値を返すこととは別に外部や状態に変化を起こす働き。",
+      "explanation": "printによる画面表示は副作用です。悪い働きという意味ではありません。",
+      "example": "画面に360を表示"
+    },
+    "expression_statement": {
+      "definition": "式を単独で一つの文として書いたもの。",
+      "explanation": "print(5)は戻り値を利用せず表示の働きを使う式文です。",
+      "example": "print(5)"
+    }
+  }
 }

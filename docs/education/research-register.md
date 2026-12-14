@@ -153,3 +153,7 @@ Python 3.14の公式字句解析 §2.2, §2.3, §2.4, §2.7 の取得本文、�
 - [英国のComputing学習指導要領](https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study) のKey stage 3取得箇所を確認。状態と振る舞いのモデル、複数アルゴリズムの比較、プログラム設計と評価の扱いを1.4、1.7、1.9の概念範囲の参考にした。
 - [Raspberry Pi Foundation: Computing pedagogy](https://www.raspberrypi.org/teach/pedagogy/) の取得本文（原則、誤概念の検出、具体的な課題による設計と評価、コード読解・追跡）を参照し、第1章の図・設問・AI生成コードの検証へ適用。教育効果の独立実証ではない。
 - [Python 3.14公式チュートリアル §2.1](https://docs.python.org/3.14/tutorial/interpreter.html) の対話型実行とファイル実行の記述、および [IDLE公式資料](https://docs.python.org/3.14/library/idle.html) のShell/Editorと任意モジュールの記述を確認。1.5・1.6の説明を照合。IDLEをすべての環境に付属すると断定しない。
+
+## v14.0-alpha.4（2026-12-14）
+- Python 3.14公式言語リファレンス：字句解析 https://docs.python.org/3.14/reference/lexical_analysis.html 、式 https://docs.python.org/3.14/reference/expressions.html 、単純文 https://docs.python.org/3.14/reference/simple_stmts.html 、データモデル https://docs.python.org/3.14/reference/datamodel.html の取得本文を参照。式・文、代入・代入式、オブジェクトの値・型・同一性、可変性、名前の関係を確認した。細かな字句分類は初心者必須知識から分離。
+- PRIMM https://primmportal.com/ と Sorvaのnotional machine論文の公開要旨を参照。実行前の予測、実行結果の調査、名前と対象の対応の説明を具体例に適用。教材の学習効果を独立に実証したものではない。

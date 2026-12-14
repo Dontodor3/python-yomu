@@ -257,6 +257,22 @@ try:
                 page.locator('#dict-close').click()
                 card_count+=1
         assert card_count==75
+        # Chapters 2–3: verify every authored contextual card against the stored content.
+        context23_count=0
+        for l in [l for l in lessons if l['id'].startswith(('2.','3.'))]:
+            chapter1_go(l['id'])
+            assert set(l['term_context'])==set(l['terms'])
+            page.locator('details.lesson-glossary > summary').click()
+            for key in l['terms']:
+                page.locator('#lesson-glossary button[data-term="'+key+'"]').click()
+                expect(page.locator('#dict-body .definition')).to_have_text(l['term_context'][key]['definition'])
+                page.locator('.dict-faces [data-dict-face="full"]').click()
+                expect(page.locator('#dict-body .related')).to_be_visible()
+                page.locator('.dict-faces [data-dict-face="context"]').click()
+                expect(page.locator('#dict-body .definition')).to_have_text(l['term_context'][key]['definition'])
+                page.locator('#dict-close').click()
+                context23_count+=1
+        assert context23_count==278
         cases=0
         for lid in ('1.2','1.4'):
             chapter1_go(lid)
