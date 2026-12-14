@@ -36,21 +36,21 @@ jobs:
           name: validation-results
           path: test-results/
           retention-days: 7
-      - name: Check out validated reconstruction for learner preview
+      - name: Check out candidate reconstruction for learner preview
         if: github.event_name != 'pull_request'
         uses: actions/checkout@v4
         with:
-          ref: 0ad4291d1c8ceb8499781cdb2307573b1fe97b1b
+          ref: 719c5d8a42a8f0c6dbcca8aac25bcaac41569b68
           path: learner-preview-source
           persist-credentials: false
-      - name: Build separate learner preview
+      - name: Validate candidate and build separate learner preview
         if: github.event_name != 'pull_request'
         run: |
-          python learner-preview-source/scripts/build.py
+          (cd learner-preview-source && python tests/regression.py)
           mkdir -p site/preview
           cp -a learner-preview-source/site/. site/preview/
           test -s site/preview/index.html
-          python -c 'import json; assert json.load(open("site/preview/version.json"))["textbookVersion"] == "14.0-alpha.5"'
+          python -c 'import json; assert json.load(open("site/preview/version.json"))["textbookVersion"] == "14.0-alpha.7"'
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
