@@ -4,7 +4,8 @@ import json,sys
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 url=sys.argv[1] if len(sys.argv)>1 else (root/'r3-build/index.html').as_uri()
-lessons=[l for name in ('chapter1.json','chapter2.json','chapter3.json','chapter4.json') for l in json.loads((root/'src/redesign-r3'/name).read_text())]
+chapter_files=sorted((root/'src/redesign-r3').glob('chapter*.json'),key=lambda p:int(p.stem.removeprefix('chapter')))
+lessons=[l for f in chapter_files for l in json.loads(f.read_text())]
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for width in (360,393,768,1280):
@@ -22,6 +23,7 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,ident)
             buttons=page.locator('#lesson-prose button[data-term]')
             assert buttons.count()==len(l['terms']),(ident,buttons.count(),l['terms'])
+            assert [b.get_attribute('data-term') for b in buttons.all()]==l['terms'],(ident,'dictionary order or target mismatch')
             for i in range(buttons.count()) if width==393 else range(min(1,buttons.count())):
                 buttons.nth(i).click()
                 assert page.locator('#dictionary').is_visible()
@@ -64,7 +66,7 @@ with sync_playwright() as p:
                 assert not folds.first.evaluate('(e)=>e.open')
                 folds.first.locator('summary').click()
                 assert folds.first.evaluate('(e)=>e.open')
-            if l['stable_id'] in ('rebind','call-frame'):
+            if l.get('trace') and l['stable_id']!='precedence':
                 rows=l['trace']['rows']
                 for n in range(1,len(rows)):
                     page.locator('#pilot-next').click()
@@ -95,9 +97,9 @@ with sync_playwright() as p:
         assert '情報数学' in page.locator('.eyebrow').inner_text()
         page.locator('[data-track="python"]').click()
         page.locator('select[aria-label="学習状態"]').select_option('学習済')
-        assert page.evaluate("localStorage.getItem('py-r3-ch14-v1-progress')!==null")
+        assert page.evaluate("localStorage.getItem('py-r6-candidate-v1-progress')!==null")
         assert page.evaluate("localStorage.getItem('py-v5-progress')===null")
         assert not errors,errors
         page.close()
     browser.close()
-print('R3 browser check: all 27 pages at four widths, all contextual/full term cards and answers at 393px, comparison model, archive/math navigation and progress isolation.')
+print(f'R6 browser check: all {len(lessons)} current pages at four widths, all contextual/full term cards and answers at 393px, trace states, comparison model, archive/math navigation and progress isolation.')
