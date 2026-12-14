@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
@@ -22,6 +24,8 @@ jobs:
       - run: pip install -r requirements-test.txt
       - run: python -m playwright install chromium
       - run: python tests/redesign_r3_browser.py
+      - run: python scripts/check_r3_nonregression.py
+      - run: python scripts/inventory_r3_history.py
       - uses: actions/upload-artifact@v4
         with:
           name: r3-chapter1-2-preview
