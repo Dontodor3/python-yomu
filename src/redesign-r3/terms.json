@@ -34,5 +34,139 @@
     "source": "https://docs.python.org/3.14/reference/expressions.html",
     "level": "必須",
     "explain_html": "<p>数学的な整数という概念と、Pythonの整数型int、整数を表すコード上の記法を区別します。負の整数を表す -5 はPythonの字句上は単項マイナスと整数リテラル5からなる式です。</p>"
+  },
+  "function_definition_r3": {
+    "name": "関数定義",
+    "en": "function definition",
+    "section": "R3-4.3",
+    "definition": "関数を作り、名前などを設定する記述。",
+    "category": "関数・設計",
+    "explain": "def double(n): とその本体が関数定義文を構成します。定義しただけでは本体を実行しません。",
+    "example": "def double(n): …",
+    "related": [
+      "function",
+      "call",
+      "statement"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>def double(n): とその本体が関数定義文を構成します。定義しただけでは本体を実行しません。</p>"
+  },
+  "parameter_r3": {
+    "name": "仮引数",
+    "en": "parameter",
+    "section": "R3-4.3",
+    "definition": "関数定義で、呼び出し時に渡される引数を受け取るために指定する名前など。",
+    "category": "関数・設計",
+    "explain": "double(n)のnが仮引数、double(3)で渡される整数3が実引数です。",
+    "example": "n",
+    "related": [
+      "argument",
+      "function_definition_r3",
+      "binding"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>double(n)のnが仮引数、double(3)で渡される整数3が実引数です。</p>"
+  },
+  "function_body_r3": {
+    "name": "関数本体",
+    "en": "function body",
+    "section": "R3-4.3",
+    "definition": "関数が呼び出されたときに実行する文のまとまり。",
+    "category": "関数・設計",
+    "explain": "この例ではreturn n * 2が本体です。",
+    "example": "return n * 2",
+    "related": [
+      "function_definition_r3",
+      "statement"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>この例ではreturn n * 2が本体です。</p>"
+  },
+  "local_variable_r3": {
+    "name": "局所変数",
+    "en": "local variable",
+    "section": "R3-4.4",
+    "definition": "関数などの局所的な範囲に属する変数。",
+    "category": "関数・設計",
+    "explain": "doubleのnやresultは呼び出しごとに別の局所的な対応を持ちます。",
+    "example": "result",
+    "related": [
+      "scope",
+      "binding",
+      "parameter_r3"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>doubleのnやresultは呼び出しごとに別の局所的な対応を持ちます。</p>"
+  },
+  "call_frame_r3": {
+    "name": "呼び出しフレーム",
+    "en": "call frame",
+    "section": "R3-4.4",
+    "definition": "関数呼び出しなどの実行に必要な局所状態と進行情報を扱うまとまり。",
+    "category": "関数・設計",
+    "explain": "double(3)とdouble(5)は別の呼び出しフレームで実行されます。",
+    "example": "double(3)の実行中",
+    "related": [
+      "local_variable_r3",
+      "scope",
+      "call"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>double(3)とdouble(5)は別の呼び出しフレームで実行されます。</p>"
+  },
+  "interface_r3": {
+    "name": "インターフェース",
+    "en": "interface",
+    "section": "R3-4.5",
+    "definition": "ある仕組みを別の仕組みから利用するための接点・規則。",
+    "category": "関数・設計",
+    "explain": "関数の場合、呼び出し方、受け取る引数、戻り値などが利用の取り決めになります。",
+    "example": "double(3)",
+    "related": [
+      "call",
+      "argument",
+      "return_value",
+      "specification"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>関数の場合、呼び出し方、受け取る引数、戻り値などが利用の取り決めになります。</p>"
+  },
+  "precondition_r3": {
+    "name": "前提条件",
+    "en": "precondition",
+    "section": "R3-4.5",
+    "definition": "処理を利用する前に満たすべき条件。",
+    "category": "関数・設計",
+    "explain": "この例では引数が整数であることを求めます。",
+    "example": "整数を一つ渡す",
+    "related": [
+      "specification",
+      "argument"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>この例では引数が整数であることを求めます。</p>"
+  },
+  "postcondition_r3": {
+    "name": "事後条件",
+    "en": "postcondition",
+    "section": "R3-4.5",
+    "definition": "定められた前提条件の下で正常終了した後に満たすべき条件。",
+    "category": "関数・設計",
+    "explain": "ここでは戻り値が引数の2倍の整数であること、余分な画面出力がないことです。",
+    "example": "3 → 6",
+    "related": [
+      "specification",
+      "return_value"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>ここでは戻り値が引数の2倍の整数であること、余分な画面出力がないことです。</p>"
   }
 }
