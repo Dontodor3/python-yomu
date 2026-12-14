@@ -54,4 +54,23 @@ for p in D["previewToMastery"]:
 for route in D["routes"]:
     assert set(route["minimumDependencyClosure"]) == closure(route["requiredExit"])
     assert route["minimumDependencyCount"] == len(route["minimumDependencyClosure"])
+counts = D["tests"]["counts"]
+assert counts["edges"] == len(D["conceptDependencies"])
+assert counts["lessonEdges"] == sum(len(l["requires"]) for l in ls)
+assert counts["previewLinks"] == len(D["previewToMastery"])
+# Local explanations are indexed by displayed section, including chapters whose
+# stable ID differs from their position. A missing mastery destination is stale.
+local = json.loads((ROOT/"docs/education/r3-chapters-1-2-local-introductions.json").read_text(encoding="utf-8"))
+sections = {f"{i}.{j}": ident for i, ch in enumerate(D["chapters"], 1)
+            for j, ident in enumerate(ch["lessons"], 1)}
+introduced_here = set()
+for key, section, destination, explanation in local["entries"]:
+    assert section in sections and destination in by_l, (section, key, destination)
+    source = sections[section]
+    assert pos[source] < pos[destination] and explanation.strip(), (source, key, destination)
+    assert (source, key) not in introduced_here, (source, key)
+    introduced_here.add((source, key))
+for lesson in ls:
+    if "localIntroductions" in lesson:
+        assert set(lesson["localIntroductions"]) == {k for source, k in introduced_here if source == lesson["id"]}, lesson["id"]
 print(f"Curriculum structure OK: {len(D['chapters'])} chapters, {len(ls)} lessons, {len(cs)} labels, {len(D['conceptDependencies'])} concept edges. Pedagogical quality not certified.")

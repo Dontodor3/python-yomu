@@ -1,13 +1,15 @@
 # R3.1 初出・概念依存関係台帳
-848個の候補ラベルには別名、概要、補助語を含む。237個の主要概念候補に308本の明示的な理解前提の辺を設定。すべてのラベルの暗記は求めない。概念の依存関係は学習順とは別。前提を満たすことが理解を保証するわけではない。JSONが正本。下記は可読表示。
+848個の候補ラベルには別名、概要、補助語を含む。237個の主要概念候補に309本の明示的な理解前提の辺を設定。すべてのラベルの暗記は求めない。概念の依存関係は学習順とは別。前提を満たすことが理解を保証するわけではない。JSONが正本。下記は可読表示。
 
 ## 重要概念の依存関係（ターゲット ← 前提）
 |理解する概念|前提|導入節|
 |---|---|---|
+|処理|データ|run|
+|コンピュータ|処理|run|
 |プログラム|コンピュータ|run|
-|ソースコード|プログラム|run|
-|実行|プログラム、ソースコード|run|
-|処理|データ、入力|data-flow|
+|実行|プログラム|run|
+|プログラミング言語|記号|run|
+|ソースコード|プログラム、プログラミング言語|run|
 |言語処理系|プログラミング言語、実行|language|
 |値|データ|value|
 |表記|値|value|
@@ -187,7 +189,7 @@
 - レビューの予告（ai-test）→ コードレビュー（review-diff）
 - パッケージ管理の予告（env）→ pip（install）
 - カプセル化の予告（class-purpose）→ カプセル化（composition）
-- OS（概要）（run-modes）→ OS（computer-system）
+- OS（概要）（run）→ OS（computer-system）
 
 ## 語義の分離
 OSは早期の概要と後半の本学習を分ける。字句トークンと認証トークン、CSVヘッダーとHTTPヘッダー、型プロトコルと通信プロトコル、データ構造のコンテナと実行環境のコンテナ、DB制約と要件上の制約は別概念として管理。用語の完全な定義と既存辞典との対応は執筆時に更新。
@@ -203,14 +205,14 @@ OSは早期の概要と後半の本学習を分ける。字句トークンと認
 |concept-0006|表示|L1|run|supporting-label|
 |concept-0007|出力|L1|run|supporting-label|
 |concept-0008|プログラミング|L1|run|supporting-label|
-|concept-0009|データ|L1|data-flow|core-concept|
-|concept-0010|入力|L1|data-flow|core-concept|
-|concept-0011|処理|L1|data-flow|core-concept|
-|concept-0012|実行結果|L1|data-flow|supporting-label|
+|concept-0009|データ|L1|run|core-concept|
+|concept-0010|入力|L1|run|core-concept|
+|concept-0011|処理|L1|run|core-concept|
+|concept-0012|実行結果|L1|run|supporting-label|
 |concept-0013|入力と出力の境界|L1|data-flow|supporting-label|
 |concept-0014|情報|L2|data-flow|overview|
 |concept-0015|データの表現|L2|data-flow|overview|
-|concept-0016|プログラミング言語|L1|language|core-concept|
+|concept-0016|プログラミング言語|L1|run|core-concept|
 |concept-0017|言語処理系|L1|language|core-concept|
 |concept-0018|記述規則|L1|language|supporting-label|
 |concept-0019|自然言語|L1|language|supporting-label|
@@ -223,7 +225,7 @@ OSは早期の概要と後半の本学習を分ける。字句トークンと認
 |concept-0026|ファイル|L1|run-modes|core-concept|
 |concept-0027|スクリプト|L1|run-modes|supporting-label|
 |concept-0028|対話モード|L1|run-modes|supporting-label|
-|concept-0029|OS（概要）|L2|run-modes|overview|
+|concept-0029|OS（概要）|L2|run|overview|
 |concept-0030|ローカル実行|L2|run-modes|overview|
 |concept-0031|サンドボックス|L2|run-modes|overview|
 |concept-0032|目的|L1|expect|core-concept|
@@ -250,7 +252,7 @@ OSは早期の概要と後半の本学習を分ける。字句トークンと認
 |concept-0053|部分式|L1|expr|core-concept|
 |concept-0054|式の副作用の予告|L2|expr|overview|
 |concept-0055|文字|L1|operator|core-concept|
-|concept-0056|記号|L1|operator|core-concept|
+|concept-0056|記号|L1|run|core-concept|
 |concept-0057|演算|L1|operator|core-concept|
 |concept-0058|演算子|L1|operator|core-concept|
 |concept-0059|被演算子|L1|operator|core-concept|

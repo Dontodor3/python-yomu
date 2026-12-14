@@ -1,0 +1,273 @@
+{
+  "id": "run",
+  "role": "implementation",
+  "fingerprint": "819db556f331f6787567113caa670b37821fbc93562b3b6a8982ff2881928b1a",
+  "verdict": "fail",
+  "summary": "初見予測の答えが既出。技術用語の初出漏れと未導入語があり差し戻す。画面操作は未検証。",
+  "checks": [
+    {
+      "id": 21,
+      "status": "blocked",
+      "anchor": "写真が100枚",
+      "evidence": "R5の算定式で3959字、固定見積1394字の1.5倍を超える。旧1.1の写真100枚と日付比較を保持。旧図の12、13、14日の並べ替えと画像自体を変えない点は現本文で読み取りにくい。全異版照合は未完。",
+      "repair": "旧図の表示順だけが変わる例を実際の日付とともに回収し、他節への移管も確認する。"
+    },
+    {
+      "id": 22,
+      "status": "fail",
+      "anchor": "丸括弧（ ）",
+      "evidence": "数字と+とprintの役割は記載。丸括弧を全角で示す一方、コードは半角。プログラミング言語の説明で「言語とそのコード」と書いた時点ではコードをまだ説明していない。",
+      "repair": "記号を半角で示し、コードの定義を先行させる。"
+    },
+    {
+      "id": 23,
+      "status": "done",
+      "anchor": "print(6 + 5)",
+      "evidence": "CPython 3.12.10のexecで収録3例を独立実行。7+5をprintに渡すと12、足し算だけでは表示なし、続く2行はそれぞれの足し算を表示し9の次に11。本文と一致。",
+      "repair": ""
+    },
+    {
+      "id": 24,
+      "status": "fail",
+      "anchor": "両者は競合するものではなく",
+      "evidence": "図形なし。分類表は3列でCPU等、アプリ、OSを縦に比較する。表前の2例だけではOSとの比較箇所を示せず、表後はすぐ支出額の話に切り替わる。",
+      "repair": "具体例列でCPU、電卓アプリ、Windowsを探し、役割列を比較する読み方と結論を本文に置く。"
+    },
+    {
+      "id": 25,
+      "status": "na",
+      "anchor": "計算するだけ",
+      "evidence": "当節に操作図や状態切替のdemoはない。実行例は23、実際のUIは30に分離。",
+      "repair": ""
+    },
+    {
+      "id": 26,
+      "status": "fail",
+      "anchor": "実行するプログラム",
+      "evidence": "17個の用語IDと節別カードは一致するが実行は初出より後でリンク。実行環境・対話モード等に節別カードがない。全候補の語義はlink_decisions参照。",
+      "repair": "初出位置を直し、必要な語に説明・カード・末尾一覧を揃える。コードは略称で候補抽出外。"
+    },
+    {
+      "id": 27,
+      "status": "fail",
+      "anchor": "コードを書いた紙を机に置いた状態は？",
+      "evidence": "6問18選択肢の正解位置は2,1,2,1,2,2。無表示と0、加算と保存、紙と実行、アプリ切替、OS分類、日付比較の区別は本文と整合。括弧内の仕事への正答解説「足し算の結果9を表示します」は表示まで内側の仕事と読める。",
+      "repair": "内側で9を得て外側のprintで9を表示すると役割を分ける。"
+    },
+    {
+      "id": 28,
+      "status": "fail",
+      "anchor": "上の行から表示順を予測する。",
+      "evidence": "本文で「最初に9、次に11」と先に示した同じコードが予測課題。主問も表示なしと既出で、0との違いの診断はあっても未知の数での予測を検査できない。",
+      "repair": "説明用とは異なる2行を用意し、予測後に実行させ、逆順や結果の持ち越しを診断する。"
+    },
+    {
+      "id": 29,
+      "status": "fail",
+      "anchor": "対話モードでは",
+      "evidence": "前提なしの1.1で対話モードが説明なく出る。1.2は室温データ、1.3は処理系、1.4が対話モード。第4章は関数、第14章は実行環境という計画順に対応。計画の2+3と実物7+5の相違も残る。",
+      "repair": "通常欄と違い入力ごとに答えを見せる使い方をここで短く導入し、1.4を明示。計画を実例と同期する。"
+    },
+    {
+      "id": 30,
+      "status": "blocked",
+      "anchor": "コンピュータの仕事",
+      "evidence": "詳細欄に旧1.1、1.7、1.8のリンク記載を確認。独立審査でブラウザ操作と表示版照合は未実施。",
+      "repair": "各幅でカード両面、開閉、関連語、回答・記録、旧版遷移と実ランタイムを検査する。"
+    }
+  ],
+  "link_decisions": [
+    {
+      "term": "app",
+      "status": "linked",
+      "occurrence": "d9fc1f6f3e6c7615718a",
+      "reason": "写真を整理する利用者向けソフトの最初の例。後段の分類は再出。"
+    },
+    {
+      "term": "data",
+      "status": "linked",
+      "occurrence": "ab7953e74662452d637a",
+      "reason": "記録・伝達・計算のための表現を初めて命名する箇所。"
+    },
+    {
+      "term": "processing",
+      "status": "linked",
+      "occurrence": "3773a6c8caa993f420f9",
+      "reason": "日付比較や加算を含む作業の初定義。中央処理装置内には付けない。"
+    },
+    {
+      "term": "computer",
+      "status": "linked",
+      "occurrence": "25b72985e9bafbfd514a",
+      "reason": "見出しを除き手順に従う装置を定義する箇所。"
+    },
+    {
+      "term": "program",
+      "status": "linked",
+      "occurrence": "54581114cc7c3b968b7f",
+      "reason": "指示や定義をまとめたものと初めて述べる本文。"
+    },
+    {
+      "term": "hardware",
+      "status": "linked",
+      "occurrence": "f69792b49fc0bb230f32",
+      "reason": "CPU等を物理部品としてまとめた初定義。"
+    },
+    {
+      "term": "cpu",
+      "status": "linked",
+      "occurrence": "abd1f759f9c1ee12cdbd",
+      "reason": "電子部品のCPUと中央処理装置は同一箇所の別表記。"
+    },
+    {
+      "term": "memory",
+      "status": "linked",
+      "occurrence": "8feac40f1122b4cde119",
+      "reason": "作業中のデータを保持する部品として初出。"
+    },
+    {
+      "term": "software",
+      "status": "linked",
+      "occurrence": "eb640cf6acc8bd92f304",
+      "reason": "プログラムに付属設定等も含める定義が初出。"
+    },
+    {
+      "term": "os",
+      "status": "linked",
+      "occurrence": "275a5933b12f2d45b3b7",
+      "reason": "装置利用を管理するソフトの名称。macOSの一部は対象外。"
+    },
+    {
+      "term": "programming",
+      "status": "linked",
+      "occurrence": "4f8b17a6004561349b76",
+      "reason": "プログラムを作る活動を指す。後の言語名の一部と区別。"
+    },
+    {
+      "term": "language",
+      "status": "linked",
+      "occurrence": "b13669f7d67e1dc1b80f",
+      "reason": "言語一般からプログラム記述用の言語を限定する初出。"
+    },
+    {
+      "term": "python",
+      "status": "linked",
+      "occurrence": "21ca1e18b2ab4afaf9ba",
+      "reason": "プログラミング言語の具体例として初出。"
+    },
+    {
+      "term": "print",
+      "status": "linked",
+      "occurrence": "524aaefec558a2a0edcb",
+      "reason": "機能を説明する本文中の最初のprint。コードブロックは対象外。"
+    },
+    {
+      "term": "source",
+      "status": "linked",
+      "occurrence": "89c7eafa934644a4e062",
+      "reason": "正式名はここが初出。略称コードを先に出す文は直して定義を先行させること。"
+    },
+    {
+      "term": "output",
+      "status": "linked",
+      "occurrence": "7c526934e1c28cf09c14",
+      "reason": "前の画面出力なしは表示ラベル。外へデータを渡す定義が本文初出。"
+    },
+    {
+      "term": "result",
+      "status": "missing",
+      "occurrence": "f76ffde00aa9ed6332f7",
+      "reason": "写真の表示順は装置が日時を比較して得た結果であり、表示と区別できる。"
+    },
+    {
+      "term": "input",
+      "status": "missing",
+      "occurrence": "26049a128e3f7c0833c8",
+      "reason": "電卓が外から受け取る数を指す。入力欄というUI名ではない。"
+    },
+    {
+      "term": "execution",
+      "status": "missing",
+      "occurrence": "94d9bb88f4c3dbe70530",
+      "reason": "実行するプログラムを変える箇所ですでに装置が指示どおり動く意味。後の定義にしか印がない。"
+    },
+    {
+      "term": "environment",
+      "status": "missing",
+      "occurrence": "1a5b0e53644e9bdf546a",
+      "reason": "装置の構成と並べて予告する実行環境は技術用語。実行だけを切らない。"
+    },
+    {
+      "term": "interactive",
+      "status": "missing",
+      "occurrence": "111a95ff7814d87cff6f",
+      "reason": "通常の実行欄と異なる利用方法を指す固有の用語。"
+    },
+    {
+      "term": "language_general",
+      "status": "missing",
+      "occurrence": "253046fa215a95fc07c9",
+      "reason": "書き方と意味に決まりがある言語を最初に指し、その後プログラミング言語に限定する。"
+    },
+    {
+      "term": "symbol",
+      "status": "missing",
+      "occurrence": "f6be285e187946ce03c5",
+      "reason": "コード中の+や丸括弧等の意味を担う印を指す。正式の式とは区別。"
+    },
+    {
+      "term": "number",
+      "status": "excluded",
+      "occurrence": "",
+      "reason": "算数で既知の数を使い、数学的対象としての数の定義や分類を扱わない。多数・複数も除外。"
+    },
+    {
+      "term": "dict_key",
+      "status": "excluded",
+      "occurrence": "",
+      "reason": "電卓の押しボタンとキーボードであり辞書のキーと異なる。"
+    },
+    {
+      "term": "statement",
+      "status": "excluded",
+      "occurrence": "",
+      "reason": "文章・文字などの一部でPythonの文を指さない。"
+    },
+    {
+      "term": "condition",
+      "status": "excluded",
+      "occurrence": "",
+      "reason": "古い順か新しい順かなど利用者が決める並べ方の指定。成立判定や試験条件を扱わない。"
+    },
+    {
+      "term": "element",
+      "status": "excluded",
+      "occurrence": "",
+      "reason": "ソフトの構成要素であり数学の集合の要素ではない。"
+    },
+    {
+      "term": "collection_element",
+      "status": "excluded",
+      "occurrence": "",
+      "reason": "ソフトの構成要素でありコレクション内の対象ではない。"
+    },
+    {
+      "term": "clause",
+      "status": "excluded",
+      "occurrence": "",
+      "reason": "後の節は教材の区切りであり複合文の節ではない。"
+    },
+    {
+      "term": "name",
+      "status": "excluded",
+      "occurrence": "",
+      "reason": "アプリや言語の呼称でありPythonで束縛される名前ではない。"
+    },
+    {
+      "term": "expression",
+      "status": "excluded",
+      "occurrence": "",
+      "reason": "正式名称の一文字でありPythonの式とは無関係。"
+    }
+  ]
+}

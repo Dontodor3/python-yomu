@@ -1,12 +1,13 @@
 """R6 evidence queue. Candidate detection is NOT semantic approval."""
 import argparse,hashlib,json,re,subprocess,sys
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 from html.parser import HTMLParser
 ROOT=Path(__file__).resolve().parents[1]
 WORK=ROOT/'r6-work'; EDU=ROOT/'docs/education'; REV=EDU/'r6-reviews'; SRC=ROOT/'src'
 ROLES={'source':list(range(1,11)),'reader':list(range(11,21)),'implementation':list(range(21,31))}
-POLICIES=['AGENTS.md','docs/education/authoring-depth-r5.md','docs/education/authoring-nonregression-r4.md','docs/education/r6-autonomous-workflow.md','docs/education/feedback-register.md','docs/education/failure-cases.md','docs/education/curriculum-r3-authoring.md','docs/education/research-register.md','docs/education/review-protocol.md']
+POLICIES=['AGENTS.md','docs/education/r6-inherited-rules.md','docs/education/r6-efficient.md','docs/education/authoring-depth-r5.md','docs/education/authoring-nonregression-r4.md','docs/education/r6-autonomous-workflow.md','docs/education/feedback-register.md','docs/education/failure-cases.md','docs/education/curriculum-r3-authoring.md','docs/education/research-register.md','docs/education/review-protocol.md']
 def load(p):return json.loads(p.read_text(encoding='utf-8'))
 def dump(p,x):
  p.parent.mkdir(parents=True,exist_ok=True)
@@ -22,16 +23,22 @@ class Prose(HTMLParser):
  def __init__(self,body):
   super().__init__(convert_charrefs=True);self.stack=[];self.blocks=[];self.bad=[];self.cur=None;self.feed(body);self.close()
  def handle_starttag(self,tag,attrs):
-  attrs=dict(attrs);exclude=tag in self.excluded or any(x[0] in self.excluded for x in self.stack);block=None;mark=None
+  attrs=dict(attrs)
+  classes=set((attrs.get('class') or '').split())
+  exclude=tag in self.excluded or bool(self.stack and self.stack[-1][3]) or bool(
+   {'r3-no-output','edu-terminal','exercise','demo'} & classes)
+  forbidden=exclude or tag in ('button','a') or 'data-no-term' in attrs or bool(self.stack and self.stack[-1][4])
+  block=None;mark=None
   if tag in ('p','li') and not exclude and self.cur is None:
    block={'index':len(self.blocks),'text':'','markers':[]};self.blocks.append(block);self.cur=block
-  k=attrs.get('data-reviewed-term') or (attrs.get('data-term') if tag=='button' else None)
-  if k:
-   if self.cur is None or exclude:self.bad.append({'term':k,'tag':tag})
+  # linkLessonTerms unwraps legacy buttons. Keep their text for review only.
+  if 'data-reviewed-term' in attrs:
+   k=attrs['data-reviewed-term']
+   if self.cur is None or forbidden or not k or tag in self.void:self.bad.append({'term':k,'tag':tag})
    else:
     m={'term':k,'start':len(self.cur['text']),'end':None};self.cur['markers'].append(m);mark=(self.cur,m)
   if tag=='br' and self.cur and not exclude:self.cur['text']+='\n'
-  if tag not in self.void:self.stack.append((tag,block,mark))
+  if tag not in self.void:self.stack.append((tag,block,mark,exclude,forbidden))
  def handle_startendtag(self,tag,attrs):
   self.handle_starttag(tag,attrs)
   if tag not in self.void:self.handle_endtag(tag)
@@ -39,11 +46,21 @@ class Prose(HTMLParser):
   i=next((i for i in range(len(self.stack)-1,-1,-1) if self.stack[i][0]==tag),None)
   if i is None:return
   removed=self.stack[i:];self.stack=self.stack[:i]
-  for _,block,mark in reversed(removed):
+  for _,block,mark,_,_ in reversed(removed):
    if mark:b,m=mark;m['end']=len(b['text'])
    if block is not None:self.cur=None
  def handle_data(self,s):
-  if self.cur is not None and not any(x[0] in self.excluded for x in self.stack):self.cur['text']+=s
+  if self.cur is not None and not self.stack[-1][3]:self.cur['text']+=s
+
+# Review hints only. Parentheses can also denote a field (e.g. 関数（数学）).
+REVIEW_ALIASES={'ai':('AI','人工知能'),'source':('コード',),
+                'cpu':('CPU','中央処理装置'),'os':('OS','オペレーティングシステム')}
+@lru_cache(maxsize=4096)
+def surface_pattern(s):
+ pat=re.escape(s)
+ if re.fullmatch(r'[A-Za-z0-9_]+',s):pat=r'(?<![A-Za-z0-9_])'+pat+r'(?![A-Za-z0-9_])'
+ return re.compile(pat)
+
 def candidates(body,terms):
  parsed=Prose(body);groups=defaultdict(list);errors=list(parsed.bad)
  for b in parsed.blocks:
@@ -51,14 +68,13 @@ def candidates(body,terms):
   for m in markers:
    if m['end'] is None or m['end']<=m['start'] or m['term'] not in terms:errors.append(m)
   for k,t in terms.items():
-   surfaces=[t.get('name',''),t.get('en','')]
+   surfaces=[t.get('name',''),t.get('en',''),*REVIEW_ALIASES.get(k,())]
    for key in ('aliases','alias','synonyms'):
     v=t.get(key,[]);surfaces.extend([v] if isinstance(v,str) else v if isinstance(v,list) else [])
    found={}
    for s in {s.strip() for s in surfaces if isinstance(s,str) and s.strip()}:
-    pat=re.escape(s)
-    if re.fullmatch(r'[A-Za-z0-9_]+',s):pat=r'(?<![A-Za-z0-9_])'+pat+r'(?![A-Za-z0-9_])'
-    for h in re.finditer(pat,txt):found[(h.start(),h.end())]=h.group()
+    if s in txt:
+     for h in surface_pattern(s).finditer(txt):found[(h.start(),h.end())]=h.group()
    for m in markers:
     if m['term']==k and m['end'] is not None:found[(m['start'],m['end'])]=txt[m['start']:m['end']]
    for (start,end),surface in sorted(found.items()):
@@ -66,6 +82,27 @@ def candidates(body,terms):
  for k,h in groups.items():
   if sum(x['linked'] for x in h)>1:errors.append({'duplicate':k})
  return {'blocks':parsed.blocks,'groups':dict(groups),'structural_errors':errors}
+def impact_hashes(plan, current):
+ """One-hop edges use actual content, never a recursive chain of review hashes."""
+ lessons={l['id']:l for l in plan['lessons']}
+ concepts={c['id']:c for c in plan['concepts']}
+ sources=defaultdict(set)
+ edges=defaultdict(list)
+ for edge in plan['conceptDependencies']:
+  a,b=concepts[edge['conceptId']],concepts[edge['requiresConceptId']]
+  for key in {a['firstLesson'],b['firstLesson']}:
+   edges[key].append(edge)
+  sources[a['firstLesson']].add(b['firstLesson'])
+ content={k:digest(v[1]) for k,v in current.items()}
+ result={}
+ for number,ch in enumerate(plan['chapters'],1):
+  for key in ch['lessons']:
+   deps=sources[key].union(lessons[key]['requires'])-{key}
+   result[key]=digest([number,ch,edges[key],
+    [c for c in concepts.values() if c['firstLesson']==key],
+    {k:[lessons[k],content.get(k)] for k in sorted(deps)}])
+ return result
+
 class Project:
  def __init__(self):
   self.plan=load(EDU/'curriculum-r3.json');self.cat=load(SRC/'catalog.json')
@@ -80,20 +117,40 @@ class Project:
   self.ids=self.order+['math-'+k for k,l in self.legacy.items() if l.get('track')=='math']
   if len(self.ids)!=len(set(self.ids)):raise ValueError('Duplicate queue IDs')
   self.policies={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in POLICIES}
-  self.plan_hash=digest({k:self.plan[k] for k in ('chapters','concepts','conceptDependencies')})
+  self.impact=impact_hashes(self.plan,self.current)
+  self.math_hash=digest(self.ids[len(self.order):])
  def packet(self,id):
   safe(id)
   if id.startswith('math-'):k=id[5:];path=SRC/'lessons'/(k+'.json');l=self.legacy[k];plan=None
   else:path,l=self.current.get(id,(None,None));plan=self.plans[id]
   links=candidates(l['body'],self.terms) if l else {'blocks':[],'groups':{},'structural_errors':[]}
-  x={'id':id,'path':str(path.relative_to(ROOT)) if path else None,'lesson':l,'plan':plan,'links':links,'dictionary':{k:self.terms[k] for k in links['groups']},'policies':self.policies,'plan_hash':self.plan_hash}
+  if l:
+   links['structural_errors'].extend(card_errors(l,links,self.terms))
+  keys=set(links['groups'])|set(l.get('terms',[]) if l else [])
+  x={'id':id,'path':path.relative_to(ROOT).as_posix() if path else None,'lesson':l,'plan':plan,'links':links,'dictionary':{k:self.terms[k] for k in sorted(keys) if k in self.terms},'policies':self.policies,'plan_hash':self.impact.get(id,self.math_hash)}
   x['fingerprint']=digest(x);return x
+def card_errors(lesson,links,terms):
+ # Inline links and the footer have separate rendering paths. A legacy footer
+ # can open the global dictionary even when the lesson face is absent.
+ footer=lesson.get('terms',[])
+ marked=[m['term'] for b in links['blocks'] for m in b['markers']]
+ if marked!=footer:
+  yield {'inline_order':marked,'footer_order':footer}
+ for key in footer:
+  if key not in terms:
+   yield {'unknown_term':key}
+  card=lesson.get('term_context',{}).get(key,{})
+  missing=[field for field in ('definition','explanation','example')
+           if not isinstance(card.get(field),str) or not card[field].strip()]
+  if missing:
+   yield {'term':key,'missing_context':missing}
+
 def review_path(id,role):return REV/safe(id)/(safe(role)+'.json')
 def validate(x,role,r):
  if (r['id'],r['role'],r['fingerprint'])!=(x['id'],role,x['fingerprint']):raise ValueError('Stale review or wrong ID')
  if r['verdict'] not in ('pass','fail','blocked'):raise ValueError('Invalid verdict')
  if sorted(c['id'] for c in r['checks'])!=ROLES[role]:raise ValueError('Missing checks')
- hay=json.dumps(x,ensure_ascii=False)+'\n'+'\n'.join(b['text'] for b in x['links']['blocks'])
+ hay=json.dumps({k:x.get(k) for k in ('lesson','plan','dictionary')},ensure_ascii=False)+'\n'+'\n'.join(b['text'] for b in x['links']['blocks'])
  for c in r['checks']:
   if c['status'] not in ('done','na','fail','blocked') or not c['evidence'].strip():raise ValueError('Invalid evidence')
   if c['status']=='done' and (not c['anchor'].strip() or c['anchor'] not in hay):raise ValueError('Anchor absent in actual packet')

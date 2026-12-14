@@ -2,7 +2,7 @@
   "revision": "R3.2-design",
   "date": "2026-12-14",
   "baseline": "4291c423fa77e3abbaf8541ac95b14022c12d93b",
-  "scope": "全章の設計案。本文未執筆。章・節番号は可変、安定IDは維持",
+  "scope": "全章の設計案。章・節番号は可変、安定IDは維持。実装と審査の進捗はR6の節別記録で照合する。",
   "stages": [
     {
       "id": "I",
@@ -1053,26 +1053,48 @@
       "requires": [],
       "introduces": {
         "L1": [
-          "コンピュータ",
-          "プログラム",
-          "ソースコード",
-          "実行",
-          "Python",
+          "データ",
+          "処理",
+          "入力",
+          "実行結果",
           "表示",
           "出力",
-          "プログラミング"
+          "コンピュータ",
+          "プログラム",
+          "実行",
+          "プログラミング",
+          "記号",
+          "プログラミング言語",
+          "Python",
+          "ソースコード"
         ],
-        "L2": []
+        "L2": [
+          "OS（概要）"
+        ]
       },
       "referenceL3": [
         "実行ボタンの使い方"
       ],
-      "instructionalAnchor": "最初に、電卓で2+3の答えを求める仕事と、コンピュータに記述を渡して同じ答えを表示させる仕事を短く比較。print(2 + 3)の文字、括弧、+の局所的意味をその場で説明して実行し5を確認。",
-      "assessment": "数を変える前に表示結果を予測",
-      "guard": "実行前の必要最小限の導入を省略しない。printを一般関数として分類するのは04。式・型の専門用語を要求しない。電卓の例を別節に引き継がない。",
-      "status": "planned",
-      "reviewStatus": "unwritten",
-      "routeRole": "standard"
+      "instructionalAnchor": "撮影日の比較で写真の表示順と画像の中身を区別する。電卓の7＋5とPythonの print(7 + 5) を比べ、教材の通常欄で 7 + 5 だけの場合も試す。二行の実演と初見の予測を分ける。足し算の依頼に対してAIが提案した print(7 - 5) を読み、依頼と照合する。",
+      "assessment": "写真を並べ替えても変わらないものを挙げる。記述と実行、計算と表示を区別し、通常欄で print(8 + 6) と print(2 + 5) の二行が出す数と順序を答えを見る前に予測する。AIの案が実行できても目的を満たさない理由を説明する。",
+      "guard": "処理を説明してからプログラムを導入し、その指示に従って動くことを実行と呼ぶ。半角の記号と print の働きを先に説明し、式・型・関数の分類は求めない。対話モードとの表示差を明示し、予測の答えを先に出さない。初見の二行で前行の答えを持ち越す誤解を診断する。外部の未確認コードの実行は求めない。",
+      "status": "draft",
+      "reviewStatus": "needs_review",
+      "routeRole": "standard",
+      "localIntroductions": [
+        "app",
+        "cpu",
+        "memory",
+        "hardware",
+        "software",
+        "rule",
+        "language_general",
+        "print",
+        "newline",
+        "environment",
+        "interactive",
+        "ai"
+      ]
     },
     {
       "id": "data-flow",
@@ -1083,10 +1105,6 @@
       ],
       "introduces": {
         "L1": [
-          "データ",
-          "入力",
-          "処理",
-          "実行結果",
           "入力と出力の境界"
         ],
         "L2": [
@@ -1102,7 +1120,13 @@
       "guard": "入力・出力は何の境界かを明示する。コード中の固定値を実行時のユーザー入力と同一視しない。まだinput()を使わない。",
       "status": "planned",
       "reviewStatus": "unwritten",
-      "routeRole": "standard"
+      "routeRole": "standard",
+      "revisits": [
+        "データ",
+        "入力",
+        "処理",
+        "実行結果"
+      ]
     },
     {
       "id": "language",
@@ -1114,7 +1138,6 @@
       ],
       "introduces": {
         "L1": [
-          "プログラミング言語",
           "言語処理系",
           "記述規則",
           "自然言語",
@@ -1134,7 +1157,10 @@
       "guard": "言語一般の定義から具体例へ。処理系を単純な逐次翻訳機と断定しない",
       "status": "planned",
       "reviewStatus": "unwritten",
-      "routeRole": "standard"
+      "routeRole": "standard",
+      "revisits": [
+        "プログラミング言語"
+      ]
     },
     {
       "id": "run-modes",
@@ -1153,7 +1179,6 @@
           "対話モード"
         ],
         "L2": [
-          "OS（概要）",
           "ローカル実行",
           "サンドボックス"
         ]
@@ -1166,7 +1191,10 @@
       "guard": "実環境の秘密・個人ファイルを使わない。OS詳細は環境章",
       "status": "planned",
       "reviewStatus": "unwritten",
-      "routeRole": "standard"
+      "routeRole": "standard",
+      "revisits": [
+        "OS（概要）"
+      ]
     },
     {
       "id": "expect",
@@ -1323,7 +1351,6 @@
       "introduces": {
         "L1": [
           "文字",
-          "記号",
           "演算",
           "演算子",
           "被演算子",
@@ -1342,7 +1369,10 @@
       "guard": "文字・記号を排他的な自然言語分類と断定しない。=は代入で導入",
       "status": "planned",
       "reviewStatus": "unwritten",
-      "routeRole": "standard"
+      "routeRole": "standard",
+      "revisits": [
+        "記号"
+      ]
     },
     {
       "id": "arith",
@@ -6967,7 +6997,7 @@
     {
       "id": "concept-0009",
       "displayLabel": "データ",
-      "firstLesson": "data-flow",
+      "firstLesson": "run",
       "level": "L1",
       "status": "planned",
       "role": "core-concept"
@@ -6975,7 +7005,7 @@
     {
       "id": "concept-0010",
       "displayLabel": "入力",
-      "firstLesson": "data-flow",
+      "firstLesson": "run",
       "level": "L1",
       "status": "planned",
       "role": "core-concept"
@@ -6983,7 +7013,7 @@
     {
       "id": "concept-0011",
       "displayLabel": "処理",
-      "firstLesson": "data-flow",
+      "firstLesson": "run",
       "level": "L1",
       "status": "planned",
       "role": "core-concept"
@@ -6991,7 +7021,7 @@
     {
       "id": "concept-0012",
       "displayLabel": "実行結果",
-      "firstLesson": "data-flow",
+      "firstLesson": "run",
       "level": "L1",
       "status": "planned",
       "role": "supporting-label"
@@ -7023,7 +7053,7 @@
     {
       "id": "concept-0016",
       "displayLabel": "プログラミング言語",
-      "firstLesson": "language",
+      "firstLesson": "run",
       "level": "L1",
       "status": "planned",
       "role": "core-concept"
@@ -7127,7 +7157,7 @@
     {
       "id": "concept-0029",
       "displayLabel": "OS（概要）",
-      "firstLesson": "run-modes",
+      "firstLesson": "run",
       "level": "L2",
       "status": "planned",
       "role": "overview"
@@ -7343,7 +7373,7 @@
     {
       "id": "concept-0056",
       "displayLabel": "記号",
-      "firstLesson": "operator",
+      "firstLesson": "run",
       "level": "L1",
       "status": "planned",
       "role": "core-concept"
@@ -13973,14 +14003,14 @@
   },
   "tests": {
     "structural": "unique lesson and concept IDs/labels, backward prerequisite edges, matching term introduction/levels, explicit concept dependencies incl same-section order and no L1->L2, valid reference/preview links, route closures",
-    "result": "R3.2 in-session persisted R2/R3 data: structure, concepts, same-lesson order, source and promotion references, revisit, route closure checked; no errors",
+    "result": "R6のrun設計同期。構造検査の対象と結果はcurriculum-r3-change-log.mdを参照。",
     "limitations": "自然言語内の暗黙前提、完成本文、全例、学習効果は未検証",
     "counts": {
       "chapters": 28,
       "lessons": 202,
       "conceptLabels": 848,
       "coreConceptLabels": 237,
-      "edges": 308,
+      "edges": 309,
       "lessonEdges": 620,
       "previewLinks": 25
     }
@@ -14629,34 +14659,39 @@
   ],
   "conceptDependencies": [
     {
+      "conceptId": "concept-0011",
+      "requiresConceptId": "concept-0009",
+      "reason": "処理で何を比較し、何を計算するかをデータから説明する。"
+    },
+    {
+      "conceptId": "concept-0001",
+      "requiresConceptId": "concept-0011",
+      "reason": "コンピュータの仕事を、指定された処理を行うことから説明する。"
+    },
+    {
       "conceptId": "concept-0002",
       "requiresConceptId": "concept-0001",
-      "reason": "理解のための直接前提（設計上の指定）"
+      "reason": "どの装置に何をさせる指示かを明示する。"
+    },
+    {
+      "conceptId": "concept-0004",
+      "requiresConceptId": "concept-0002",
+      "reason": "プログラムの指示と、装置がそれに従って動くことを区別する。"
+    },
+    {
+      "conceptId": "concept-0016",
+      "requiresConceptId": "concept-0056",
+      "reason": "記号の使い方と意味の決まりをプログラムの記述に結び付ける。"
     },
     {
       "conceptId": "concept-0003",
       "requiresConceptId": "concept-0002",
-      "reason": "理解のための直接前提（設計上の指定）"
+      "reason": "何を記述したものかを説明する。"
     },
     {
-      "conceptId": "concept-0004",
-      "requiresConceptId": "concept-0002",
-      "reason": "理解のための直接前提（設計上の指定）"
-    },
-    {
-      "conceptId": "concept-0004",
-      "requiresConceptId": "concept-0003",
-      "reason": "理解のための直接前提（設計上の指定）"
-    },
-    {
-      "conceptId": "concept-0011",
-      "requiresConceptId": "concept-0009",
-      "reason": "理解のための直接前提（設計上の指定）"
-    },
-    {
-      "conceptId": "concept-0011",
-      "requiresConceptId": "concept-0010",
-      "reason": "理解のための直接前提（設計上の指定）"
+      "conceptId": "concept-0003",
+      "requiresConceptId": "concept-0016",
+      "reason": "どの言語の規則に従う記述かを説明する。"
     },
     {
       "conceptId": "concept-0017",

@@ -1,18 +1,22 @@
 """Browser check for all new pages, two-face dictionary, questions and comparison model."""
 from pathlib import Path
-import json,sys
+import json,os,sys
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 url=sys.argv[1] if len(sys.argv)>1 else (root/'r3-build/index.html').as_uri()
 chapter_files=sorted((root/'src/redesign-r3').glob('chapter*.json'),key=lambda p:int(p.stem.removeprefix('chapter')))
 lessons=[l for f in chapter_files for l in json.loads(f.read_text())]
+catalog=json.loads((root/'src/catalog.json').read_text())
+terms={key:json.loads((root/'src/terms'/f'{key}.json').read_text()) for key in catalog['terms']}
+terms.update(json.loads((root/'src/redesign-r3/terms.json').read_text()))
 with sync_playwright() as p:
-    browser=p.chromium.launch()
+    browser=p.chromium.launch(channel=os.getenv('R3_BROWSER_CHANNEL'))
     for width in (360,393,768,1280):
         page=browser.new_page(viewport={'width':width,'height':900})
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(url)
+        assert f'R6・第1〜{len(chapter_files)}章 改訂候補' in page.locator('.brand').inner_text()
         page.locator('[data-track="python"]').click()
         for l in lessons:
             ident=l['id']
@@ -24,23 +28,49 @@ with sync_playwright() as p:
             buttons=page.locator('#lesson-prose button[data-term]')
             assert buttons.count()==len(l['terms']),(ident,buttons.count(),l['terms'])
             assert [b.get_attribute('data-term') for b in buttons.all()]==l['terms'],(ident,'dictionary order or target mismatch')
+            glossary=page.locator('#lesson-glossary button[data-term]')
+            assert glossary.evaluate_all('(buttons)=>buttons.map(b=>b.dataset.term)')==l['terms'],ident
+            before=page.evaluate('({...localStorage})')
             for i in range(buttons.count()) if width==393 else range(min(1,buttons.count())):
+                key=l['terms'][i]
                 buttons.nth(i).click()
                 assert page.locator('#dictionary').is_visible()
                 assert page.locator('#dict-body').get_by_text('この節での定義',exact=True).is_visible()
+                assert page.locator('#dict-body .definition').text_content()==l['term_context'][key]['definition'],(ident,key)
                 page.locator('#dict-body [data-dict-face="full"]').first.click()
                 assert page.locator('#dict-body').get_by_text('分類・位置づけ',exact=True).is_visible()
+                assert page.locator('#dict-body .definition').text_content()==terms[key]['definition'],(ident,key)
+                assert page.locator('#dict-body .related button').evaluate_all('(buttons)=>buttons.map(b=>b.dataset.term)')==terms[key]['related'],(ident,key)
                 page.locator('#dict-close').click()
+            assert page.evaluate('({...localStorage})')==before,(ident,'dictionary changed storage')
             assert page.locator('main .exercise').count()==1+len(l['extra_questions'])
             if width==393:
                 for i,q in enumerate([l]+l['extra_questions']):
                     opts=page.locator('main .exercise').nth(i).locator('.answer-option')
-                    opts.nth((q['correct']+1)%len(q['options'])).click()
-                    assert 'もう一度確認' in page.locator('main .exercise').nth(i).locator('.feedback').inner_text()
-                    opts.nth(q['correct']).click()
-                    assert '正解' in page.locator('main .exercise').nth(i).locator('.feedback').inner_text()
+                    assert opts.count()==len(q['options'])==len(q['feedback'])
+                    assert 0<=q['correct']<opts.count()
+                    for j,reason in enumerate(q['feedback']):
+                        assert reason.strip(),(ident,i,j)
+                        opts.nth(j).click()
+                        prefix='正解。' if j==q['correct'] else 'もう一度確認：'
+                        expected=prefix+(reason if i else reason.removeprefix('正解。'))
+                        assert page.locator('main .exercise').nth(i).locator('.feedback').text_content()==expected,(ident,i,j)
+                        assert opts.evaluate_all('(buttons)=>buttons.map(b=>b.ariaPressed)')==['true' if k==j else 'false' for k in range(len(q['options']))],(ident,i,j)
                 for svg in page.locator('#lesson-prose svg').all():
                     assert svg.get_attribute('aria-label')
+                if l['terms']:
+                    selected=page.locator('main .exercise .answer-option[aria-pressed="true"]')
+                    choices=selected.evaluate_all('(bs)=>bs.map(b=>b.getAttribute("aria-labelledby"))')
+                    storage=page.evaluate('({...localStorage})')
+                    toggle=page.locator('details.lesson-glossary summary')
+                    toggle.click()
+                    for i,key in enumerate(l['terms']):
+                        glossary.nth(i).click()
+                        assert page.locator('#dict-body .definition').text_content()==l['term_context'][key]['definition'],(ident,key)
+                        page.locator('#dict-close').click()
+                    toggle.click()
+                    assert selected.evaluate_all('(bs)=>bs.map(b=>b.getAttribute("aria-labelledby"))')==choices,ident
+                    assert page.evaluate('({...localStorage})')==storage,ident
             if l['id']=='R3-1.4':
                 for mode in ('対話モード','スクリプト実行'):
                     for code,answer in [('2 + 3','5'),('print(2 + 3)','5'),('print(4 * 6)','24')]:

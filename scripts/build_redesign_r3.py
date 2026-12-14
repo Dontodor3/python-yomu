@@ -65,7 +65,7 @@ def change(old,new):
 for a,b in [('py-v5-progress','py-r6-candidate-v1-progress'),('py-v8-records','py-r6-candidate-v1-records'),('python-yomu-progress-v8','python-yomu-progress-r6-candidate-v1'),('python-progress-v8.json','python-progress-r6-candidate-v1.json')]:
     change(a,b)
 change("python: 0,","python: 0,\n        archive: lessons.findIndex(x => x.track === 'archive'),")
-change("track === 'math' ? '情報数学｜独立コース' : 'Python本編'","track === 'math' ? '情報数学｜独立コース' : track === 'archive' ? '旧教材（参照）' : '再設計R3・第1〜4章'")
+change("track === 'math' ? '情報数学｜独立コース' : 'Python本編'","track === 'math' ? '情報数学｜独立コース' : track === 'archive' ? '旧教材（参照）' : '再設計R6・第1〜4章'")
 change("track === 'python' && (j === 0","track === 'archive' && (j === 0")
 # Candidate chapter labels and IDs are independent of archive numbering.
 change("function learningLabel(l) {","function learningLabel(l) {\n        if(l.id.startsWith('R3-'))return l.id.slice(3);")
@@ -100,7 +100,7 @@ js=js[:a]+"""        document.getElementById('lesson').innerHTML = `<article id=
 <h1>Pythonを読む — 全体再設計 R6（候補）</h1>
 <p>第1〜4章の27節の試読版です。コードの実行、値・型・式、名前と代入、関数の利用と定義を学びます。後続の新課程は未実装です。旧96節は参照用の別コースとして残し、情報数学17節は変更していません。</p>
 <div class="guide-actions"><button class="primary" onclick="switchTrack('python')">新第1〜4章を学ぶ</button><button onclick="switchTrack('archive')">旧96節を参照する</button><button onclick="switchTrack('math')">情報数学</button></div>
-<p>本文の初出用語を押すと、その節の説明と辞典を確認できます。実行欄は実際のPythonを使います（初回通信が必要）。学習記録はR3第1〜4章専用で旧版を上書きしません。</p>
+<p>本文の初出用語を押すと、その節の説明と辞典を確認できます。実行欄は実際のPythonを使います（初回通信が必要）。学習記録はR6第1〜4章専用で旧版を上書きしません。</p>
 <h2>新しい学習順</h2><ol class="guide-chapters">${lessons.filter(l=>l.track==='python').map(l=>`<li><a href="#lesson/${l.id}">${esc(l.title)}</a></li>`).join('')}</ol>
 <h2>比較と参照</h2><p>新経路と旧経路を切り替えて比較できます。新経路の終了後は旧章を続けて読むことを必須としません。</p>
 <p><a href="https://dontodor3.github.io/python-yomu/preview/">元のalpha.8プレビュー</a></p></article>`;
@@ -108,7 +108,8 @@ js=js[:a]+"""        document.getElementById('lesson').innerHTML = `<article id=
 js=js.replace('@@R6_CHAPTER_TITLES@@',json.dumps(chapter_titles,ensure_ascii=False))
 js=js.replace('第1〜4章の27節',f'第1〜{chapter_count}章の{len(pilot)}節').replace('第1〜4章',f'第1〜{chapter_count}章')
 js=js.replace('後続の新課程は未実装です。', '後続の新課程は未実装です。' if len(pilot)<len(expected) else '新課程の全節を収録しています。')
-shell=(SRC/'shell.html').read_text().replace('v14.0-alpha.8','R6・第1〜4章 改訂候補').replace('Python本編96節・情報数学17節','新第1〜4章27節・旧参照96節・情報数学17節')
+revision=json.loads((ROOT/'site/version.json').read_text())['reviewCandidate']
+shell=(SRC/'shell.html').read_text().replace('v14.0-alpha.8',f'R6・第1〜4章 改訂候補（{revision}）').replace('Python本編96節・情報数学17節','新第1〜4章27節・旧参照96節・情報数学17節')
 shell=shell.replace('Python本編</button','新第1〜4章</button><button data-track="archive" onclick="switchTrack(\'archive\')" type="button">旧教材（参照）</button',1)
 shell=shell.replace('第1〜4章27節',f'第1〜{chapter_count}章{len(pilot)}節').replace('第1〜4章',f'第1〜{chapter_count}章')
 shell=re.sub(r'<script>if\(\'serviceWorker\'.*?</script>','',shell)

@@ -24,6 +24,9 @@ jobs:
       - run: pip install -r requirements-test.txt
       - run: python -m playwright install chromium
       - run: python tests/redesign_r3_browser.py
+      - run: python tests/r6_run_browser.py
+      - run: python tests/r6_math_browser.py
+      - run: python tests/r6_runtime.py
       - run: python scripts/check_r3_nonregression.py
       - run: python scripts/check_r34_review.py
       - uses: actions/upload-artifact@v4

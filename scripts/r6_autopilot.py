@@ -3,6 +3,7 @@ Requires installed/authenticated Codex CLI. Does not publish, push, or authorize
 """
 import argparse,json,shutil,subprocess
 import r6_pipeline as p
+import r6_focus as focus
 
 def schema(role):
  return {'type':'object','additionalProperties':False,'properties':{
@@ -12,11 +13,15 @@ def schema(role):
  'link_decisions':{'type':'array','items':{'type':'object','additionalProperties':False,'properties':{'term':{'type':'string'},'status':{'type':'string','enum':['linked','excluded','missing']},'occurrence':{'type':'string'},'reason':{'type':'string'}},'required':['term','status','occurrence','reason']}},
  'summary':{'type':'string'}},'required':['id','role','fingerprint','verdict','checks','link_decisions','summary']}
 
-def agent(prompt,folder,role=None):
+def agent(prompt,folder,role=None,*,batch=False):
  folder.mkdir(parents=True,exist_ok=True);(folder/'prompt.txt').write_text(prompt,encoding='utf-8')
- cmd=['codex','exec','--sandbox','read-only' if role else 'workspace-write','--ask-for-approval','never']
+ cmd=['codex','--ask-for-approval','never','exec','--sandbox','read-only' if role else 'workspace-write']
  if role:
-  spec=folder/'schema.json';answer=folder/'answer.json';p.dump(spec,schema(role));answer.unlink(missing_ok=True)
+  spec=folder/'schema.json';answer=folder/'answer.json';shape=schema(role)
+  if batch:
+   shape={'type':'object','additionalProperties':False,'required':['reviews'],
+          'properties':{'reviews':{'type':'array','items':shape}}}
+  p.dump(spec,shape);answer.unlink(missing_ok=True)
   cmd+=['--output-schema',str(spec),'--output-last-message',str(answer)]
  with (folder/'agent.log').open('w',encoding='utf-8') as log:
   r=subprocess.run(cmd+['-'],input=prompt,text=True,encoding='utf-8',stdout=log,stderr=subprocess.STDOUT,cwd=p.ROOT,timeout=3600)
@@ -27,41 +32,55 @@ def snapshot(project):
  return {id:p.digest(l) for id,(_,l) in project.current.items()} | {('math-' if l.get('track')=='math' else 'legacy-')+id:p.digest(l) for id,l in project.legacy.items()}
 
 def protected():
- files=[p.ROOT/'scripts/r6_pipeline.py',p.ROOT/'scripts/r6_autopilot.py',p.ROOT/'docs/education/r6-codex-start.md',*p.REV.rglob('*.json'),*[p.ROOT/x for x in p.POLICIES]]
+ files=[p.ROOT/'scripts/r6_chapter.py',p.ROOT/'scripts/r6_pipeline.py',p.ROOT/'scripts/r6_focus.py',p.ROOT/'scripts/r6_autopilot.py',p.ROOT/'docs/education/r6-codex-start.md',*p.REV.rglob('*.json'),*[p.ROOT/x for x in p.POLICIES]]
  return {str(x):p.hashlib.sha256(x.read_bytes()).hexdigest() for x in files if x.is_file()}
 
-def main():
- a=argparse.ArgumentParser();a.add_argument('--max-pages',type=int,default=3);a.add_argument('--max-calls',type=int,default=24);a.add_argument('--max-rounds',type=int,default=3);a.add_argument('--dry-run',action='store_true');v=a.parse_args()
- if min(v.max_pages,v.max_calls,v.max_rounds)<1:a.error('positive limits required')
- project=p.Project();existing=[id for id in project.ids if project.packet(id)['lesson']]
- pending=[id for id in existing if not p.approved(project.packet(id))]+[id for id in project.ids if id not in existing]
- print('Pending:',len(pending),'first:',pending[:v.max_pages],flush=True)
- if v.dry_run:return
- if not shutil.which('codex'):raise SystemExit('Codex CLI unavailable; use the cloud start prompt instead.')
- branch=p.git('branch','--show-current').strip()
- if not branch or branch in ('main','master'):raise SystemExit('Use a review branch, not main.')
- if not (p.WORK/'history-index.json').exists():p.history()
- calls=completed=0
- for id in pending[:v.max_pages]:
-  for round_no in range(1,v.max_rounds+1):
-   project=p.Project();packet=p.write_packet(project,id)
-   if p.approved(packet):break
-   if calls+4>v.max_calls:raise SystemExit('Call limit reached; all work preserved.')
-   base=p.WORK/'runs'/id/(packet['fingerprint'][:12]+f'-round-{round_no}')
+def run_page(ident, budget, rounds):
+ calls=authors=0
+ while True:
+  project=p.Project()
+  x=p.write_packet(project,ident)
+  role=focus.next_role(x)
+  if role=='blocked':return calls,False
+  if role=='approved':
+   if not p.approved(x):raise RuntimeError('Review gate mismatch')
+   return calls,True
+  if calls>=budget or (role=='author' and authors>=rounds):return calls,False
+  focus.prepare(x)
+  base=focus.folder(x)
+  view=base.relative_to(p.ROOT).as_posix()
+  task=f"Only {ident}. Read {view}/lesson.json in full. Apply docs/education/r6-efficient.md and R4/R5/R6. No delegation, commit, push or deployment. "
+  if role=='author':
    before=snapshot(project);guard=protected()
-   agent(f"""AUTHOR ONLY, target {id}. Read full AGENTS.md, R4/R5/R6, and packet r6-work/packets/{id}.json. Inspect relevant historical variants using r6-work/history-index.json; read source, prior feedback, prior failed reviews docs/education/r6-reviews/{id}/. Restore all useful prior explanations, concrete examples and concept links. Implement or repair actual page, context cards and R5 evidence. No other lesson edits. Do not edit protected policies, R6 review records or weaken tests. Use real code/HTML checks, document actual evidence. If blocked, state why. No commit, push, merge or deployment.""",base/'author');calls+=1
-   new=p.Project()
-   if protected()!=guard:raise RuntimeError('Protected files changed; stop without erasing work')
-   after=snapshot(new)
-   if any(before.get(k)!=after.get(k) for k in set(before)|set(after) if k!=id):raise RuntimeError('Other lesson changed; stop without erasing work')
-   packet=p.write_packet(new,id)
-   if not packet['lesson']:raise RuntimeError('Target page still missing')
-   for role,ids in p.ROLES.items():
-    result=agent(f"""INDEPENDENT {role} reviewer; not author. Read R4/R5/R6 and actual packet r6-work/packets/{id}.json. Check R5 items {ids} individually. Use exact packet text for each done anchor; record concrete evidence, fail/block if unverified. Inspect historical sources and actual code/figures/questions; no invented tests. For implementation role decide EVERY candidate group: first technical occurrence ID must match actual marker; use missing if absent or wrongly placed, excluded only if all occurrences are nontechnical/overlap. Explain homonyms and earlier occurrences. If any issue remains verdict must not pass. Do not edit. Return JSON with id={id}, role={role}, fingerprint={packet['fingerprint']}, checks, link_decisions (empty for other roles), summary.""",base/role,role);calls+=1
-    valid=p.validate(packet,role,result);p.dump(p.review_path(id,role),result);print(id,role,valid,flush=True)
-   if p.approved(p.Project().packet(id)):break
-  if not p.approved(p.Project().packet(id)):raise SystemExit('Retries exhausted; unresolved page '+id+' and evidence preserved.')
-  completed+=1;print('Three-role evidence gate passed:',id,flush=True)
- print('Batch complete:',completed,'pages;',calls,'agent calls. Not published.')
- p.scan(p.Project())
-if __name__=='__main__':main()
+   agent(task+f"Author only. Inspect actual prior assets, feedback, policies, research, failed reviews and {view}/links.json. Repair all known issues together, update R5 evidence. Verify real examples and preview. No other lesson or protected edits.",base/'author')
+   calls+=1;authors+=1
+   if protected()!=guard:raise RuntimeError('Protected files changed')
+   after=snapshot(p.Project())
+   if any(before.get(k)!=after.get(k) for k in set(before)|set(after) if k!=ident):raise RuntimeError('Other lesson changed')
+   new=p.write_packet(p.Project(),ident)
+   if not new['lesson'] or new['links']['structural_errors']:raise RuntimeError('Fix missing lesson or marker/card defects before review')
+   if new['fingerprint']==x['fingerprint'] and any(
+     path.exists() and p.load(path)['fingerprint']==x['fingerprint'] and not p.validate(x,r,p.load(path))
+     for r in focus.ORDER for path in [p.review_path(ident,r)]):
+    raise RuntimeError('Unchanged rejected packet. Resolve defects or missing evidence before retrying.')
+   p.dump(focus.folder(new)/'authored.json',{'fingerprint':new['fingerprint']})
+   continue
+  instruction={
+   'reader':'Read in learner order, test assumptions and counterexamples. Do not read other verdicts.',
+   'source':f'Compare historical versions, original references, plans, research and primary sources. Check {view}/terms.json and relevant full entries.',
+   'implementation':f'Inspect real code, UI, diagrams, exercises, tests, {view}/links.json and {view}/dictionary.json. Decide EVERY group with original occurrence IDs, technical first use, exclusions and reasons. Missing or misplaced markers must fail.'
+  }[role]
+  result=agent(task+f"Independent {role} review, R5 items {p.ROLES[role]}. "+instruction+
+   " Read original sources as needed. Exact anchors, concrete evidence, repair for defects. Fail or block unverified items. No edits. Only implementation supplies link_decisions, otherwise []. Return the assigned schema.",base/role,role)
+  calls+=1
+  current=p.Project().packet(ident)
+  if current['fingerprint']!=x['fingerprint']:raise RuntimeError('Page changed during review')
+  valid=p.validate(current,role,result)
+  p.dump(p.review_path(ident,role),result)
+  print(ident,role,result['verdict'],flush=True)
+  if not valid and result['verdict']=='blocked':return calls,False
+
+
+if __name__=='__main__':
+ from r6_chapter import main
+ main()

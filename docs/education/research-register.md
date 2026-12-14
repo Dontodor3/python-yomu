@@ -164,3 +164,12 @@ Python 3.14公式仕様の実行モデル（https://docs.python.org/3.14/referen
 
 ## alpha.8
 Python 3.14公式リファレンスの式（https://docs.python.org/3.14/reference/expressions.html）および単純文（https://docs.python.org/3.14/reference/simple_stmts.html）、組み込み型（https://docs.python.org/3.14/builtins/stdtypes.html）を再照合。式のまとまりと評価順序、累算代入、整数の床除算、論理演算の説明を対象とした。教材の日本語理解可能性の独立検証ではない。
+
+## R6 第1章 run の改稿前調査（2026-12-14）
+
+対象は 4e62a34 の第1節。既習のPython記法を要求せず、記述・実行・計算・表示の違いを、自分で読んだ新しい行の結果とその理由で説明できることを目標にする。以下は採否の根拠で、改稿後の審査は別に行う。
+
+- [Python 3.12 §7.1](https://docs.python.org/3.12/reference/simple_stmts.html#expression-statements) と [3.14 §7.1](https://docs.python.org/3.14/reference/simple_stmts.html#expression-statements) の本文を比較した。標準の対話モードでは、式だけの文の結果が `None` 以外ならその表現を自動で出す。教材の通常欄では `7 + 5` だけで答えは表示されず、画面の「（出力なし）」は教材側の案内である。「表示欄が空」は実際の案内と食い違う。まずこの足し算に範囲を絞り、実行方法の比較は run-modes に委ねる。全環境で同じ表示になるとは教えない。
+- [Python 3.14 Calls](https://docs.python.org/3.14/reference/expressions.html#calls) と [組み込み関数 print](https://docs.python.org/3.14/library/functions.html#print) の引数の評価と出力先、末尾の文字を確認した。追加問1で括弧の内側の仕事を尋ねながら「足し算の結果9を表示します」と解説すると、どこが表示を担うかが曖昧になる。内側で9を得て、`print` が受け取った9を文字として出し、標準の設定では改行する、と分ける。教材ではその文字が画面に現れる。出力先を変更する記法や引数の分類は初回の予測に不要。
+- 国際教材台帳 U01 の [Helsinki Python Programming MOOC 2026, Getting started](https://programming-26.mooc.fi/part-1/1-getting-started/) で、複数の表示を上から追う例と、括弧内に計算を書く例を確認した。一行ごとにどの結果を出すかを追う構成を採る。引用符の有無、掛け算と優先順位まで比較する例は、表示の有無を判断する初回には前提が増える。初回は加算に揃える。[CS50P, Indoor Voice](https://cs50.harvard.edu/python/psets/0/indoor/) の課題文では英字の大小を変え、句読点と空白は保つ。何が変わり何が保たれるかを問う観点を写真の表示順と画像の中身の比較に用いる。対話入力を要する課題そのものは通常欄で扱わない。両教材の採点環境は未検証。
+- 教育研究台帳 R01 の [Lister ほかの公開要旨](https://cseweb.ucsd.edu/~bsimon/pubs/abstracts/iticse2004wg.html) で、7か国の受講者に対する短いコードの結果予測と補完課題の区別を確認。R03 の [PRIMM の授業設計](https://primmportal.com/) で、用意されたコードを読み、予測してから実行して照合する段階を確認した。旧稿で9・11を先に明かした二行は実演に使える。到達確認には別の数を使い、予測前には解答を伏せる。出力順を逆にした場合と、前行の答えを次行に加えた場合を別々に診断する。学校の授業手順を独学に応用する設計判断であり、日本語の初学者やAI利用者への効果は未測定。研究論文の全編を再検証したものではない。
