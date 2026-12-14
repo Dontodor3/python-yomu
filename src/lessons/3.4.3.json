@@ -2,7 +2,7 @@
   "id": "3.4.3",
   "title": "TypeErrorとValueError：何が変換を妨げるのか",
   "goal": "型の不適合と値の不適合を具体的な例から区別する。",
-  "body": "<section class=\"chapter3-essential\"><h2>基礎 ― この節の要点</h2><p>整数への変換が失敗したとき、渡したデータの種類が問題なのか、種類は正しくても内容が問題なのかを区別すると、直すべき箇所を見つけやすくなります。</p></section><h2>本編 ― 仕組みと具体例</h2><p>例えば、アンケートで回答された人数を文字列として受け取り、整数に変換するプログラムを作るとします。回答者が数字以外の文字を入力したり、まだ回答していなかったりする場合もあります。<code>int(&quot;42&quot;)</code>は成功しますが、<code>int(&quot;abc&quot;)</code>は失敗します。さらに<code>int(None)</code>も失敗します。この二つの失敗は同じ原因ではありません。</p><p><span data-reviewed-term=\"type_error\">TypeError</span>は渡した対象の型などが操作の要求に合わない場合、<span data-reviewed-term=\"value_error\">ValueError</span>は対応する型でも値の内容が規則に合わない場合の代表的な例外です。intは文字列の内容が整数の表記なら変換できますが、Noneをそのまま整数には変換できません。文字列abcは受け取れる種類のデータですが整数として読めず、Noneはこの変換で受け取れる種類のデータではないという違いです。</p><div class=\"edu-table\"><table><thead><tr><th>呼び出し</th><th>結果</th><th>理由</th></tr></thead><tbody><tr><td><code>int(\"42\")</code></td><td>42</td><td>整数を表す文字列</td></tr><tr><td><code>int(\"abc\")</code></td><td>ValueError</td><td>整数の表記ではない</td></tr><tr><td><code>int(None)</code></td><td>TypeError</td><td>対応しない型</td></tr></tbody></table></div><h3>型と値のどちらが問題か</h3><p>TypeErrorは、操作に渡した対象の型などが要求に適合しないときに発生する例外です。<code>int(None)</code>ではNoneTypeの対象はintのこの変換に対応しないため失敗します。ValueErrorは、例えばintは文字列を受け取れますが、文字列が整数を表していなければ変換できません。このように型は受け付けられても値の内容が適切でない場合などに発生する例外です。<code>int(&quot;abc&quot;)</code>はstrという型自体には問題がありませんが、abcは整数の表記ではありません。</p><p><code>int(&quot;3.5&quot;)</code>もValueErrorになります。文字列としての3.5は整数の表記ではないからです。一方、<code>int(3.5)</code>はfloatをintへ変換する規則に従って3を得ます。この違いから、画面で見た内容だけでなく型も確かめる必要があります。</p><div class=\"edu-table\"><table><thead><tr><th>呼び出し</th><th>結果</th></tr></thead><tbody><tr><td><code>int(\"3.5\")</code></td><td>ValueError（整数を表す文字列ではない）</td></tr><tr><td><code>int(3.5)</code></td><td>3（小数部分を取り除く）</td></tr></tbody></table></div><h3>例外名だけでなく発生した行と説明文を確認する</h3><p>AIが書いたコードで例外が発生した場合、まずエラー名と発生行を確認し、その行でどの対象が操作に渡されたかを調べます。TypeErrorやValueErrorは大まかな原因の手掛かりですが、名前だけで原因を断定できるとは限りません。例外メッセージも併せて読みます。</p><h3>エラーを入力と操作の関係から考える</h3><p>例えばアンケートの人数欄が文字列で入力されるとします。整数への変換は数字の文字列なら成功しますが、未入力なら空文字列、数が未取得ならNoneが渡されることも考えられます。空文字列はstrという対応する型の対象ですが、整数の表記として読めません。一方Noneは文字列でも数値でもなく、intでそのまま整数へ変換できる対象ではありません。このように失敗の原因を型と内容の両方から考えます。</p>\n<p>例外とは、処理が通常どおり進められない場合などにPythonが伝える異常の情報です。例えば例外を処理する仕組みがない通常のスクリプトでValueErrorが発生すると、その行の処理は完了せず後続の行に進みません。実行結果の画面でエラー名だけでなく、どの行で発生したか、何を理由としているかも確認する必要があります。</p>\n<h3>発生した行から原因を絞る</h3><p>例えば<code>print(int(\"abc\"))</code>と書いて失敗したとき、printが文字を出せないという意味ではありません。printに渡す引数の式<code>int(\"abc\")</code>を評価する途中で例外が起きており、外側のprintを呼び出すまで進まないからです。入れ子の式では内側の操作で失敗している可能性もあります。対象の値と型を個別に確認することで原因を絞れます。</p>\n<p>エラーを消すためにすべての入力を文字列化するのも適切とは限りません。例えばNoneをstrで\"None\"にしてからintへ渡すと、今度はValueErrorになります。例外名は変わりますが、未設定の入力を人数に変換できない問題は残ります。入力の仕様に合わない場合には、入力を求め直す、欠損として扱う、処理を中止するなどの方針を先に決める必要があります。</p><p>print(int(\"abc\"))では、内側のint(\"abc\")でValueErrorが発生します。外側のprintへ渡す引数を得られないため、printによる表示は行われません。</p><details class=\"chapter3-layer\"><summary>詳細 ― よくある混同と反例</summary><p>SyntaxErrorはコードの構文が成立しない場合、TypeErrorやValueErrorはここで扱う例では実行中の操作が失敗した場合です。例えばint(\"abc\")は構文として成立します。例外の分類は全ライブラリにおける厳密な判定手順ではないので、例外のメッセージと仕様を確認します。</p></details><details class=\"chapter3-layer\"><summary>発展 ― 後で学ぶ仕組み</summary><p>例外が発生した場合に特定の対応を行うにはtryとexceptという構文があります。例外を捕まえて無視するだけでは不正データが見逃されるため、何を復旧できるかを設計する必要があります。第11章で本格的に扱います。</p></details><details class=\"chapter3-layer\"><summary>リファレンス ― 記法と意味</summary><div class=\"concept-table\" style=\"overflow-x:auto\"><table><thead><tr><th>記述・対象</th><th>意味・結果</th></tr></thead><tbody><tr><td><code>int(&quot;42&quot;)</code></td><td>成功：42</td></tr><tr><td><code>int(&quot;&quot;)</code></td><td>ValueError</td></tr><tr><td><code>int(&quot;abc&quot;)</code></td><td>ValueError</td></tr><tr><td><code>int(None)</code></td><td>TypeError</td></tr><tr><td><code>int(3.5)</code></td><td>成功：3</td></tr></tbody></table></div></details><aside class=\"chapter3-next\"><h3>この先の学習</h3><p>第11章：例外、エラーメッセージ（error message）、防御的処理。第22章：デバッグ。</p></aside>",
+  "body": "<p>参加人数の欄に入力されたデータを整数に変換する処理を考えます。入力が\"42\"なら42に変換できます。しかし未入力や文字の入力があると、同じ処理でも失敗する場合があります。失敗の種類を区別すると、どこを調べればよいか判断しやすくなります。</p><h3>操作に対応しない型と、型は対応していても不適切な値</h3><p><span data-reviewed-term=\"conversion\">型変換</span>のintは整数の表記をもつ文字列を読み取れます。文字列\"abc\"も<span data-reviewed-term=\"type\">型</span>はstrですが、その<span data-reviewed-term=\"value\">値</span>は整数の表記ではありません。この場合は<span data-reviewed-term=\"value_error\">ValueError</span>が発生します。Noneはstrでも数でもなく、intが受け付ける型ではないため<span data-reviewed-term=\"type_error\">TypeError</span>が発生します。</p><table><thead><tr><th>式</th><th>結果</th><th>原因</th></tr></thead><tbody><tr><td>int(\"42\")</td><td>42</td><td>整数の表記として読める</td></tr><tr><td>int(\"abc\")</td><td>ValueError</td><td>文字列だが整数の表記ではない</td></tr><tr><td>int(None)</td><td>TypeError</td><td>対象の型が操作に適さない</td></tr><tr><td>int(3.5)</td><td>3</td><td>浮動小数点数からの変換規則がある</td></tr><tr><td>int(\"3.5\")</td><td>ValueError</td><td>整数の表記として読めない</td></tr></tbody></table><p>数字の見た目が同じでも、3.5という数と\"3.5\"という文字列には異なる変換規則が適用されます。int(3.5)が成功するからといって、int(\"3.5\")も成功するとは限りません。</p><h3>式の書き方が正しくても実行に失敗する</h3><p>TypeErrorやValueErrorは実行中に発生する<span data-reviewed-term=\"exception\">例外</span>です。int(\"abc\")という記述は文法上成立しています。これに対し、int( とだけ書いて括弧を閉じなければ<span data-reviewed-term=\"syntax_error\">SyntaxError</span>が報告されます。後者は書き方の段階での問題です。</p><p>例外が起きた場合、変換の対象を確認してください。無条件に0に置き換えると、未入力や誤入力を実際の0人と混同してしまいます。入力をどう扱うかは、プログラムの要求に沿って決めます。例外を処理して実行を続ける方法は後の章で扱います。</p>",
   "example": "TypeErrorとValueErrorは実行時の例外。型が適合するか、値の内容が適合するかを区別する。",
   "question": "int(\"abc\") で発生する例外は？",
   "options": [
@@ -44,5 +44,42 @@
     "type",
     "value"
   ],
-  "track": "python"
+  "track": "python",
+  "term_context": {
+    "type_error": {
+      "definition": "操作に適さない型などによる例外",
+      "explanation": "Noneからintへの直接変換はできない。",
+      "example": "int(None)"
+    },
+    "value_error": {
+      "definition": "適切な型でも内容が不適切な場合などの例外",
+      "explanation": "abcは整数の表記ではない。",
+      "example": "int(\"abc\")"
+    },
+    "exception": {
+      "definition": "処理の通常の進行を中断する仕組み",
+      "explanation": "変換に失敗して値を返せない。",
+      "example": "ValueError"
+    },
+    "syntax_error": {
+      "definition": "文法上成立しない記述などに対する例外",
+      "explanation": "括弧が閉じていない。",
+      "example": "int("
+    },
+    "conversion": {
+      "definition": "別の型の値を得る処理",
+      "explanation": "文字列から整数を読む。",
+      "example": "int(\"42\")"
+    },
+    "type": {
+      "definition": "対象の種類",
+      "explanation": "数3.5と文字列3.5は型が異なる。",
+      "example": "float、str"
+    },
+    "value": {
+      "definition": "対象が表す内容",
+      "explanation": "abcと42は同じstrでも内容が違う。",
+      "example": "\"abc\""
+    }
+  }
 }

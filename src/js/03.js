@@ -86,6 +86,11 @@
         } catch (e) {}
         nav();
       }
+      function learningLabel(l) {
+        if (!l.id.startsWith('2.')) return l.id;
+        const position=lessons.filter(x=>x.id.startsWith('2.')).findIndex(x=>x.id===l.id)+1;
+        return '2章 '+String(position).padStart(2,'0')+'／20';
+      }
       function nav() {
         const track = lessons[index].track,
           group = lessons
@@ -96,13 +101,13 @@
           group
             .map(
               ([x, i], j) =>
-                `${track === 'python' && (j === 0 || group[j - 1][0].id.split('.')[0] !== x.id.split('.')[0]) ? `<h2 class="mathhead">第${x.id.split('.')[0]}章 ${x.id.startsWith('8.') ? 'コレクションとデータ構造' : x.id.startsWith('7.') ? '条件分岐と制御の流れ' : x.id.startsWith('6.') ? '数値・文字列・型変換' : x.id.startsWith('5.') ? '演算・評価順序・呼び出し・出力' : x.id.startsWith('4.') ? '名前・変数・代入・参照' : x.id.startsWith('3.') ? '値・オブジェクト・型' : x.id.startsWith('2.') ? '式と文' : 'コンピュータとPython'}</h2>` : ''}<button class="${states[x.id] === '学習済' ? 'done' : ''}" aria-current="${i === index ? 'page' : 'false'}" onclick="go(${i})">${x.id}　${esc(x.title)}</button>`
+                `${track === 'python' && (j === 0 || group[j - 1][0].id.split('.')[0] !== x.id.split('.')[0]) ? `<h2 class="mathhead">第${x.id.split('.')[0]}章 ${x.id.startsWith('8.') ? 'コレクションとデータ構造' : x.id.startsWith('7.') ? '条件分岐と制御の流れ' : x.id.startsWith('6.') ? '数値・文字列・型変換' : x.id.startsWith('5.') ? '演算・評価順序・呼び出し・出力' : x.id.startsWith('4.') ? '名前・変数・代入・参照' : x.id.startsWith('3.') ? '値・オブジェクト・型' : x.id.startsWith('2.') ? 'コード読解の基礎' : 'コンピュータとPython'}</h2>` : ''}<button class="${states[x.id] === '学習済' ? 'done' : ''}" aria-current="${i === index ? 'page' : 'false'}" onclick="go(${i})">${learningLabel(x)}　${esc(x.title)}</button>`
             )
             .join('');
         document.getElementById('jump').innerHTML = group
           .map(
             ([x, i]) =>
-              `<option value="${i}" ${i === index ? 'selected' : ''}>${x.id} ${esc(x.title)}</option>`
+              `<option value="${i}" ${i === index ? 'selected' : ''}>${learningLabel(x)} ${esc(x.title)}</option>`
           )
           .join('');
         document.getElementById('count').textContent =
@@ -124,7 +129,7 @@
         let l = lessons[index];
         nav();
         document.getElementById('lesson').innerHTML =
-          `<div class="eyebrow">${l.track === 'math' ? '情報数学｜独立拡張コース' : `Python｜第${l.id.split('.')[0]}章`} / ${l.id}</div><h1>${esc(l.title)}</h1><div class="goal">学ぶこと：${esc(l.goal)}</div><div id="lesson-prose">${bodyWithDemo(l)}</div>${l.track === 'math' ? '<details><summary>数学教材・Pythonとの対応</summary><p>' + esc(l.mathLink || '関連するPythonの章が完成した段階で相互参照を追加します。') + '</p></details>' : l.id === '1.1' || l.id === '1.3' ? '<p class="small">関連コース：<button class="term" onclick="switchTrack(\'math\')">情報数学</button>（独立した学習コース）</p>' : ''}<aside class="worked"><div class="label">例の整理</div><p>${l.example}</p></aside><section class="exercise"><h2>理解確認</h2><p>${l.question}</p><div class="options">${l.options.map((o, j) => answerOption(o,j,`answer(${j})`, "main")).join('')}</div><div class="feedback" id="feedback" role="status"></div><button id="reveal" onclick="answer(${l.correct})" style="margin-top:8px">解答・解説を見る</button></section>${l.extra_questions ? extraQuestions(l.extra_questions) : ''}${l.detail ? `<details><summary>詳しい説明（任意）</summary>${l.detail}</details>` : ''}<details class="lesson-glossary"><summary>ここで登場した用語（${l.terms.length}語）</summary><div id="lesson-glossary" class="lesson-term-list"></div></details><details><summary>参照資料・説明の範囲</summary><p>${esc(l.source)}</p></details><footer><button onclick="go(index-1)" ${index === 0 || lessons[index - 1].track !== l.track ? 'disabled' : ''}>前へ</button><select aria-label="学習状態" onchange="save(this.value)">${['未学習', '学習済', '理解保留', '要復習'].map(s => `<option ${s === (states[l.id] || '未学習') ? 'selected' : ''}>${s}</option>`).join('')}</select><button class="primary" onclick="go(index+1)" ${index === lessons.length - 1 || lessons[index + 1].track !== l.track ? 'disabled' : ''}>次へ</button></footer>`;
+          `<div class="eyebrow">${l.track === 'math' ? '情報数学｜独立拡張コース' : `Python｜第${l.id.split('.')[0]}章`} / ${l.id.startsWith("2.")?learningLabel(l)+"（参照ID "+l.id+"）":l.id}</div><h1>${esc(l.title)}</h1><div class="goal">学ぶこと：${esc(l.goal)}</div><div id="lesson-prose">${bodyWithDemo(l)}</div>${l.track === 'math' ? '<details><summary>数学教材・Pythonとの対応</summary><p>' + esc(l.mathLink || '関連するPythonの章が完成した段階で相互参照を追加します。') + '</p></details>' : l.id === '1.1' || l.id === '1.3' ? '<p class="small">関連コース：<button class="term" onclick="switchTrack(\'math\')">情報数学</button>（独立した学習コース）</p>' : ''}<aside class="worked"><div class="label">例の整理</div><p>${l.example}</p></aside><section class="exercise"><h2>理解確認</h2><p>${l.question}</p><div class="options">${l.options.map((o, j) => answerOption(o,j,`answer(${j})`, "main")).join('')}</div><div class="feedback" id="feedback" role="status"></div><button id="reveal" onclick="answer(${l.correct})" style="margin-top:8px">解答・解説を見る</button></section>${l.extra_questions ? extraQuestions(l.extra_questions) : ''}${l.detail ? `<details><summary>詳しい説明（任意）</summary>${l.detail}</details>` : ''}<details class="lesson-glossary"><summary>ここで登場した用語（${l.terms.length}語）</summary><div id="lesson-glossary" class="lesson-term-list"></div></details><details><summary>参照資料・説明の範囲</summary><p>${esc(l.source)}</p></details><footer><button onclick="go(index-1)" ${index === 0 || lessons[index - 1].track !== l.track ? 'disabled' : ''}>前へ</button><select aria-label="学習状態" onchange="save(this.value)">${['未学習', '学習済', '理解保留', '要復習'].map(s => `<option ${s === (states[l.id] || '未学習') ? 'selected' : ''}>${s}</option>`).join('')}</select><button class="primary" onclick="go(index+1)" ${index === lessons.length - 1 || lessons[index + 1].track !== l.track ? 'disabled' : ''}>次へ</button></footer>`;
         decorateEducationalVisuals(document.getElementById('lesson'));
         if (l.demo) demo(l.demo);
         linkLessonTerms();

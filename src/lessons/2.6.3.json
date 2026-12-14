@@ -2,7 +2,7 @@
   "id": "2.6.3",
   "title": "コメント・文字列・コードの違い",
   "goal": "コメント、文字列として記録したコード、実行されるコードを区別する。",
-  "body": "<p>コードを他の人に渡すとき、何のための計算なのかを書いておくと読みやすくなります。しかし説明文は計算や表示の指示とは異なります。Pythonは、説明として書かれた文字、データとして扱う文字、実行する指示を文法に従って区別します。</p><h3>人間のための説明を書く</h3><section class=\"standalone-example\" data-example-id=\"2.6.3-comment\"><p>単価120円の商品を3個購入した場合の合計金額を表示します。コードを読む人に計算の目的が伝わるよう、最初の行に説明を書きます。</p><pre><code># 商品3個の代金を計算する\nprint(120 * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div><p>1行目は<span data-reviewed-term=\"comment\">コメント</span>（comment）です。Pythonでは文字列の中ではない場所にある # から物理行の末尾までがコメントになります。コメントは通常の文として実行されず、2行目のprintだけが計算結果360を表示します。コメントに「商品4個」と書き換えても、2行目が変わらなければ表示は360のままです。AIが書いたコメントも実際のコードと照合する必要があります。</p></section><h3>文字列の中に書かれた記号はデータ</h3><section class=\"standalone-example\" data-example-id=\"2.6.3-string\"><p>計算結果ではなく、計算式の文字そのものを画面に表示したい場合を考えます。</p><pre><code>print(&quot;120 * 3&quot;)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>120 * 3</pre></div><p>引用符で囲まれた <code>\"120 * 3\"</code> は<span data-reviewed-term=\"string\">文字列</span>（string）を直接指定する<span data-reviewed-term=\"literal\">リテラル</span>（literal）です。引用符の内側の * はこの文字列の一文字であり、掛け算の演算子として実行されません。printは文字の並びを受け取り、そのまま表示します。</p></section><h3># やprintが書かれているだけでは実行されない</h3><div class=\"edu-table\"><table><thead><tr><th>記述</th><th>意味</th><th>通常のファイルでの出力</th></tr></thead><tbody><tr><td><code># print(5)</code></td><td>コメント</td><td>なし</td></tr><tr><td><code>\"print(5)\"</code></td><td>文字列を指定する式</td><td>なし</td></tr><tr><td><code>print(\"print(5)\")</code></td><td>文字列を表示する呼び出し</td><td>print(5)</td></tr><tr><td><code>print(5)</code></td><td>整数を表示する呼び出し</td><td>5</td></tr><tr><td><code>print(\"# hello\")</code></td><td>#を含む文字列を表示</td><td># hello</td></tr></tbody></table></div><p>2行目の記述は文字列を指定する式を単独で書いた<span data-reviewed-term=\"expression_statement\">式文</span>です。通常のファイルでは、値を得ても自動表示はされません。3行目では外側のprintを呼び出しますが、内側のprint(5)は文字列の一部です。最後の例では # も引用符の中にあるためコメントではありません。</p><p>操作図で五つの記述を切り替え、記述の分類、値、画面出力を照合できます。コメントの記法は言語ごとに異なり、例えばC言語では // や /* と */ を使います。ここで学ぶ # の規則はPythonのものです。</p>",
+  "body": "<p>AIに代金を計算するコードを作ってもらったとき、コードの中に日本語の説明が書かれている場合があります。説明の文字がPythonに実行されるのか、画面に表示されるのか、人間が読むだけなのかを見分ける方法を学びます。</p><h3>人間のための説明を書く</h3><section class=\"standalone-example\" data-example-id=\"2.6.3-comment\"><p>単価120円の商品を3個購入した場合の合計金額を表示します。コードを読む人に計算の目的が伝わるよう、最初の行に説明を書きます。</p><pre><code># 商品3個の代金を計算する\nprint(120 * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div><p>1行目は<span data-reviewed-term=\"comment\">コメント</span>（comment）です。Pythonでは文字列の中ではない場所にある # から実際の改行で区切られた行（物理行）の末尾までがコメントになります。コメントは通常の文として実行されず、2行目のprintだけが計算結果360を表示します。コメントに「商品4個」と書き換えても、2行目が変わらなければ表示は360のままです。AIが書いたコメントも実際のコードと照合する必要があります。</p></section><h3>文字列の中に書かれた記号はデータ</h3><section class=\"standalone-example\" data-example-id=\"2.6.3-string\"><p>計算結果ではなく、計算式の文字そのものを画面に表示したい場合を考えます。</p><pre><code>print(&quot;120 * 3&quot;)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>120 * 3</pre></div><p>引用符で囲まれた <code>\"120 * 3\"</code> は<span data-reviewed-term=\"string\">文字列</span>（string）を直接指定する<span data-reviewed-term=\"literal\">リテラル</span>（literal）です。引用符の内側の * はこの文字列の一文字であり、掛け算の演算子として実行されません。printは文字の並びを受け取り、そのまま表示します。</p></section><h3># やprintが書かれているだけでは実行されない</h3><div class=\"edu-table\"><table><thead><tr><th>記述</th><th>意味</th><th>通常のファイルでの出力</th></tr></thead><tbody><tr><td><code># print(5)</code></td><td>コメント</td><td>なし</td></tr><tr><td><code>\"print(5)\"</code></td><td>文字列を指定する式</td><td>なし</td></tr><tr><td><code>print(\"print(5)\")</code></td><td>文字列を表示する呼び出し</td><td>print(5)</td></tr><tr><td><code>print(5)</code></td><td>整数を表示する呼び出し</td><td>5</td></tr><tr><td><code>print(\"# hello\")</code></td><td>#を含む文字列を表示</td><td># hello</td></tr></tbody></table></div><p>表の二つ目の記述、\"print(5)\"は文字列を指定する式を単独で書いた<span data-reviewed-term=\"expression_statement\">式文</span>です。通常のファイルでは、値を得ても自動表示はされません。表の三つ目のprint(\"print(5)\")では外側のprintだけを呼び出します。引用符で囲まれた内側のprint(5)は8文字の文字列の内容です。最後の例では # も引用符の中にあるためコメントではありません。</p><p>操作図で五つの記述を切り替え、記述の分類、値、画面出力を照合できます。コメントの記法は言語ごとに異なり、例えばC言語では // や /* と */ を使います。ここで学ぶ # の規則はPythonのものです。</p>",
   "example": "コメントは説明として残すもの。文字列は値を表す。文字列の内容が自動で実行されるわけではない。",
   "demo": "c2comments",
   "detail": "<p>文字列の中に <code>#</code> がある場合、文字列の一部になります。例えば <code>print(&quot;# hello&quot;)</code> は # hello を表示します。Pythonには文字列をコードとして処理する機能もありますが、自動的に実行されるわけではなく、安全性の問題もあります。初心者向けの演習では使用しません。</p>",
@@ -39,5 +39,27 @@
         "この行はコメントであり表示を行いません。"
       ]
     }
-  ]
+  ],
+  "term_context": {
+    "comment": {
+      "definition": "人間向けの説明などに使う、通常の文として実行されない記述。",
+      "explanation": "文字列の外の#から行末までがコメントです。コメントの説明だけを変えても計算は変わりません。",
+      "example": "# 商品3個の代金"
+    },
+    "string": {
+      "definition": "文字を順に並べたデータ。",
+      "explanation": "\"120 * 3\"にある*は文字列の内容なので掛け算は行いません。",
+      "example": "\"120 * 3\""
+    },
+    "literal": {
+      "definition": "値を直接指定するための表記。",
+      "explanation": "引用符で囲んだ\"120 * 3\"は文字列リテラルです。",
+      "example": "\"120 * 3\""
+    },
+    "expression_statement": {
+      "definition": "式を単独で一つの文として書いたもの。",
+      "explanation": "\"print(5)\"だけをファイルに書いても通常は画面に表示されません。",
+      "example": "\"print(5)\""
+    }
+  }
 }

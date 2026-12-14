@@ -2,7 +2,7 @@
   "id": "2.1.2",
   "title": "構文と意味・三種類の問題",
   "goal": "構文の誤り、実行時の例外、目的と動作の不一致を区別する。",
-  "body": "<p>プログラムを検査するとき、書き方が言語の規則に合っているか、実行が正常に終わるか、求める結果が得られるかは別の問題です。例えば、1個120円の商品を3個買うときの合計金額を表示するコードをAIに作ってもらったとします。目的に合うコードなら、計算結果の360を画面に表示するはずです。</p>\n<p>この例では、まず書き方が規則に合っているか、次に処理が正常に終わるか、最後に期待した360が表示されるかを調べます。コードの書き方や組み立て方を<span data-reviewed-term=\"syntax\">構文</span>と呼びます。<span data-reviewed-term=\"print\">print</span>は括弧内で得た<span data-reviewed-term=\"value\">値</span>（この例では計算で得た数）を画面に表示する機能です。</p>\n<h3>① 構文エラー</h3>\n<pre><code>print(120 * )</code></pre>\n<p>掛け算の右側が欠けています。Pythonの<span data-reviewed-term=\"implementation\">処理系</span>（コードを読み取って動かすソフトウェア）は、掛け算の右側に値を指定する記述がないため、<code>SyntaxError</code> を報告します。これを<span data-reviewed-term=\"syntax_error\">構文エラー</span>（syntax error）と呼びます。このファイルでは計算も表示も始まりません。</p>\n<h3>② 実行中に起きる例外</h3>\n<pre><code>print(120 / 0)</code></pre>\n<p>掛け算ではなく誤って割り算を書いた例です。左右に数があるので、除算の記述としては成立します。しかし0で割ることはできません。処理系は計算しようとした段階で <code>ZeroDivisionError</code> を発生させます。処理中に起きた問題などを知らせ、通常の処理の流れを変える仕組みが<span data-reviewed-term=\"exception\">例外</span>（exception）です。</p>\n<h3>③ 目的と違う結果</h3>\n<pre><code>print(120 + 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123</pre></div>\n<p>足し算の記述として成立し、正常に実行されて123が表示されます。しかし要求は掛け算なので目的を果たしていません。プログラムの欠陥を<span data-reviewed-term=\"bug\">バグ</span>と呼びます。バグは構文エラーや例外を起こすこともありますが、エラーが出ないバグもあります。</p>\n<p>目的通りの記述も実際に確かめます。</p><pre><code>print(120 * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div><p>四つの記述を並べて比較します。表の中央列のエラー名はprintが表示した値ではなく、処理系からの報告です。</p><div class=\"edu-table\"><table><thead><tr><th>コード</th><th>実行結果</th><th>期待する360か</th></tr></thead><tbody><tr><td><code>print(120 *)</code></td><td>SyntaxError</td><td>確認不可</td></tr><tr><td><code>print(120 / 0)</code></td><td>ZeroDivisionError</td><td>確認不可</td></tr><tr><td><code>print(120 + 3)</code></td><td>123</td><td>いいえ</td></tr><tr><td><code>print(120 * 3)</code></td><td>360</td><td>はい</td></tr></tbody></table></div>\n<p>例えば120 + 3の意味は二つの数を足すことであり、120 * 3の意味は二つの数を掛けることです。このように、正しく書かれたコードが何を表し、どのように実行されるかを扱うのが<span data-reviewed-term=\"semantics\">意味論</span>（semantics）です。構文が成立しても、動作が目的に合うとは限りません。下の操作図ではコードを選ぶと左の欄に構文の成立可否、右の欄に出力またはエラーが示されます。右欄の結果が123なら構文は成立し実行も終わっていますが、360という期待には合いません。SyntaxErrorとZeroDivisionErrorの場合には、期待する数を表示する段階まで進んでいません。最後の360はこの例での目的に合っています。</p><h3>エラーの発生する段階をさらに確かめる</h3><p>二つの行からなるファイルで、最初の行は文字列「開始」を表示する指示です。次の行は掛け算の記述が不完全です。</p><pre><code>print(\"開始\")\nprint(120 * )</code></pre><p>通常のPythonファイルをまとめて実行する場合は、まず構文が調べられます。そのためこのファイルでは最初のprintも実行されず、何も表示しないままSyntaxErrorになります。</p><p>一方、二行目が正しい書き方の割り算でも、0で割ると実行中に例外が発生します。</p><pre><code>print(\"開始\")\nprint(120 / 0)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>開始</pre></div><p>このファイルでは「開始」が出力された後、ZeroDivisionErrorが報告されます。エラーが報告されることは共通でも、どこまで実行されたかが違います。ここでは二行を含むファイルを一度に実行する場合を扱っています。対話モードで一行ずつ入力する場合とは区別します。</p>",
+  "body": "<p>プログラムを検査するとき、書き方が言語の規則に合っているか、実行が正常に終わるか、求める結果が得られるかは別の問題です。例えば、1個120円の商品を3個買うときの合計金額を表示するコードをAIに作ってもらったとします。目的に合うコードなら、計算結果の360を画面に表示するはずです。</p>\n<p>この例では、まず書き方が規則に合っているか、次に処理が正常に終わるか、最後に期待した360が表示されるかを調べます。コードの書き方や組み立て方を<span data-reviewed-term=\"syntax\">構文</span>と呼びます。<span data-reviewed-term=\"print\">print</span>は括弧内で得た<span data-reviewed-term=\"value\">値</span>（この例では計算で得た数）を画面に表示する機能です。</p>\n<h3>① 構文エラー</h3>\n<pre><code>print(120 * )</code></pre>\n<p>掛け算の右側が欠けています。Pythonの<span data-reviewed-term=\"implementation\">処理系</span>（コードを読み取って動かすソフトウェア）は、掛け算の右側に値を指定する記述がないため、<code>SyntaxError</code> を報告します。これを<span data-reviewed-term=\"syntax_error\">構文エラー</span>（syntax error）と呼びます。このファイルでは計算も表示も始まりません。</p>\n<h3>② 実行中に起きる例外</h3>\n<pre><code>print(120 / 0)</code></pre>\n<p>掛け算ではなく誤って割り算を書いた例です。左右に数があるので、除算の記述としては成立します。しかし0で割ることはできません。処理系は計算しようとした段階で <code>ZeroDivisionError</code> を発生させます。ここでのZeroDivisionErrorはprintが返す文字ではありません。処理中に起きた問題などを知らせ、通常の処理の流れを変える仕組みが<span data-reviewed-term=\"exception\">例外</span>（exception）です。</p>\n<h3>③ 目的と違う結果</h3>\n<pre><code>print(120 + 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123</pre></div>\n<p>足し算の記述として成立し、正常に実行されて123が表示されます。しかし要求は掛け算なので目的を果たしていません。目的に合わない処理を行う原因となるプログラムの欠陥を<span data-reviewed-term=\"bug\">バグ</span>と呼びます。バグは構文エラーや例外を起こすこともありますが、エラーが出ないバグもあります。</p>\n<p>目的通りの記述も実際に確かめます。</p><pre><code>print(120 * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div><p>四つの記述を並べて比較します。表の中央列のエラー名はprintが表示した値ではなく、処理系からの報告です。</p><div class=\"edu-table\"><table><thead><tr><th>コード</th><th>実行結果</th><th>要求された360を表示したか</th></tr></thead><tbody><tr><td><code>print(120 *)</code></td><td>SyntaxError</td><td>確認不可</td></tr><tr><td><code>print(120 / 0)</code></td><td>ZeroDivisionError</td><td>確認不可</td></tr><tr><td><code>print(120 + 3)</code></td><td>123</td><td>いいえ</td></tr><tr><td><code>print(120 * 3)</code></td><td>360</td><td>はい</td></tr></tbody></table></div>\n<p>例えば120 + 3の意味は二つの数を足すことであり、120 * 3の意味は二つの数を掛けることです。このように、正しく書かれたコードが何を表し、どのように実行されるかを扱うのが<span data-reviewed-term=\"semantics\">意味論</span>（semantics）です。構文が成立しても、動作が目的に合うとは限りません。下の操作図ではコードを選ぶと左の欄に構文の成立可否、右の欄に出力またはエラーが示されます。右欄の結果が123なら構文は成立し実行も終わっていますが、360という期待には合いません。SyntaxErrorとZeroDivisionErrorの場合には、期待する数を表示する段階まで進んでいません。最後の360はこの例での目的に合っています。</p><h3>エラーの発生する段階をさらに確かめる</h3><p>通常のPythonファイルを丸ごと実行する場合を比べます。二つの行からなるファイルで、最初の行は文字列「開始」を表示する指示です。次の行は掛け算の記述が不完全です。</p><pre><code>print(\"開始\")\nprint(120 * )</code></pre><p>通常のPythonファイルをまとめて実行する場合は、まず構文が調べられます。そのためこのファイルでは最初のprintも実行されず、何も表示しないままSyntaxErrorになります。</p><p>一方、二行目が正しい書き方の割り算でも、0で割ると実行中に例外が発生します。</p><pre><code>print(\"開始\")\nprint(120 / 0)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>開始</pre></div><p>このファイルでは「開始」が出力された後、ZeroDivisionErrorが報告されます。エラーが報告されることは共通でも、どこまで実行されたかが違います。ここでは二行を含むファイルを一度に実行する場合を扱っています。対話モードで一行ずつ入力する場合とは区別します。</p>",
   "example": "書き方が正しくても実行に失敗することがあり、実行が成功しても仕様通りとは限らない。",
   "demo": "c2errors",
   "detail": "<p>PythonではSyntaxErrorも例外の一種です。ここでの三つは排他的な例外の分類ではなく、問題を見つけるための観点です。普通のPythonファイルでは、実行に先立ってファイルの構文を調べます。一方、実行中に新たなコードを読み取る場合には、その時点でSyntaxErrorが起きることもあります。また、例外が起きても例外に対処する記述があれば、プログラムを続けられる場合があります。</p>",
@@ -59,5 +59,47 @@
         "二行目の掛け算の記述は完成していません。"
       ]
     }
-  ]
+  ],
+  "term_context": {
+    "syntax": {
+      "definition": "コードを構成する要素と組み合わせ方。またはその規則。",
+      "explanation": "print(120 *)では掛け算に必要な右側の式がないため構文が成立しません。",
+      "example": "print(120 * 3)"
+    },
+    "print": {
+      "definition": "指定したデータを画面などへ表示する機能。",
+      "explanation": "括弧の内側から値を得られない場合、この呼び出しでは表示が起きません。",
+      "example": "print(120 / 0)"
+    },
+    "value": {
+      "definition": "プログラムが扱うデータの内容。",
+      "explanation": "正しい積360や間違った和123も、それぞれ整数の値です。",
+      "example": "360"
+    },
+    "implementation": {
+      "definition": "言語のコードを読み取って実行するなどのソフトウェア。",
+      "explanation": "構文上の問題や評価中の例外を報告します。",
+      "example": "CPython"
+    },
+    "syntax_error": {
+      "definition": "書き方が言語の規則に合わない場合のエラー。",
+      "explanation": "通常のファイルではprint(\"開始\")より後ろに構文エラーがあっても、最初の文から実行されません。",
+      "example": "SyntaxError"
+    },
+    "exception": {
+      "definition": "通常の処理の流れを中断または変更して状況を知らせる仕組み。",
+      "explanation": "120 / 0の式を評価するとZeroDivisionErrorが起きます。",
+      "example": "ZeroDivisionError"
+    },
+    "bug": {
+      "definition": "プログラムが目的通りに動くことを妨げる欠陥。",
+      "explanation": "積を求めるべきなのに和を求めるコードは正常終了してもバグがあります。",
+      "example": "print(120 + 3)"
+    },
+    "semantics": {
+      "definition": "記述の意味や指定する動作を扱う考え方。",
+      "explanation": "120 + 3は足し算、120 * 3は掛け算を指定します。",
+      "example": "123と360"
+    }
+  }
 }

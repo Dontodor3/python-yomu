@@ -2,7 +2,7 @@
   "id": "1.5",
   "title": "言語・Python・処理系",
   "goal": "自然言語と人工言語、Python、コード、処理系の位置づけを説明できる。",
-  "body": "<p><span data-reviewed-term=\"python\">Python</span>は、コンピュータで行う処理を記述するための<span data-reviewed-term=\"language\">プログラミング言語</span>（programming language）の一つです。計算、ファイルの整理、データの集計など、さまざまな処理を記述できます。ここでは、プログラミング言語とはどのようなものか、書かれた記述を実際に動かす仕組みとは何かを区別します。</p>\n<h3>なぜ専用の書き方が必要なのか</h3>\n<p>店員に「120円の飲み物を3本買った代金を教えてください」と頼めば、日本語を理解している相手なら意味を読み取れます。同じ依頼でも、例えば「120円のを3つでいくら？」と短く言って通じる場合があります。言葉の意味や、いま何について話しているかを人間同士で共有できるためです。</p>\n<p>一方、普通の電卓にこの文章を直接渡すことはできません。数字や掛け算のキーを使って、電卓が受け付ける形で指定します。Pythonの<span data-reviewed-term=\"source\">コード</span>にも同じように、受け付ける書き方と、その書き方が何を意味するかについての決まりがあります。</p>\n<p>例えば、Pythonでこの計算結果を表示するには次のように書けます。電卓の掛け算の印×に当たるものが、Pythonでは星印*です。</p>\n<pre><code>print(120 * 3)</code></pre>\n<div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div>\n<p>このコードを理解するには、まず括弧の中の計算を確認します。120と3は数で、Pythonでは星印 <code>*</code> が掛け算を指定します。<span data-reviewed-term=\"print\"><code>print</code></span> は括弧の中の結果を文字として出力する機能の名前です。ここでは、括弧内の計算結果360を表示するように指定しています。printのように、必要なデータを渡して、あらかじめ用意された処理を呼び出せるものの一種を<span data-reviewed-term=\"function\">関数</span>（function）と呼びます。printの詳しい仕組みは関数の章で学ぶので、今はこの読み方で十分です。</p>\n<h3>記号によって何かを表す</h3><p>駅の案内板に矢印が描かれていれば、その矢印を見て進む方向を判断できます。矢印自体が通路なのではなく、進む方向を表しています。このように、何かを表したり伝えたりする働きを持つ文字、印、音などを、広い意味で<span data-reviewed-term=\"symbol\">記号</span>と呼びます。</p><p>例えば紙に3と書いても、紙の上に三つの物が置かれるわけではありません。3という文字は三つという数を表します。数学では×、Pythonでは*を掛け算の指定に使うように、同じ内容を異なる記号で表すこともできます。記号の形と、それが何を表すかは区別して考えます。</p><h3>言語という共通点と、言語の種類</h3>\n<p>日本語の文章も、上のPythonの一行も、文字や記号をある決まりに従って組み合わせ、内容を表しています。このように記号と規則を用いて内容を表す仕組みを、広い意味で<span data-reviewed-term=\"language_general\">言語</span>と呼びます。ただし、日本語とPythonでは成り立ちも使い道も違います。</p>\n<p>日本語や英語は、長い間、人間同士が生活や交流の中で使い、変化してきた言語です。このような言語を<span data-reviewed-term=\"natural\">自然言語</span>（natural language）と呼びます。人間の交流だけでなく、コンピュータへの指示など特定の目的に合わせて、人が意図的に設計した言語もあります。これを広い意味で<span data-reviewed-term=\"artificial\">人工言語</span>（artificial language）と呼びます。人工言語には、人間同士の交流を目的に設計されたエスペラントもあります。</p>\n<p>Pythonは、人がプログラムを記述する目的で設計したプログラミング言語の一つです。プログラミング言語にはCやJavaなどもあり、書き方や使える仕組みは異なります。表では、成り立ちによる分類と用途を別の列に整理しています。</p>\n<table><thead><tr><th>言語の例</th><th>成り立ち</th><th>用途の例</th></tr></thead><tbody><tr><td>日本語</td><td>自然言語</td><td>人間の交流</td></tr><tr><td>エスペラント</td><td>人工言語</td><td>人間の交流</td></tr><tr><td>Python</td><td>人工言語</td><td>プログラムの記述</td></tr></tbody></table>\n<p>プログラミング言語では、機械で扱えるよう、書き方の規則とその意味が厳密に定められています。ただし自然言語にも文法はあり、AIが自然言語の依頼を受け取れることと、Pythonがコードを実行することは別です。コードとして許される書き方や構造を<span data-reviewed-term=\"syntax\">構文</span>（syntax）、その記述が何を意味するかを定める規則を<span data-reviewed-term=\"semantics\">意味論</span>（semantics）と呼びます。数学では記号の並びに着目する<span data-reviewed-term=\"formal\">形式言語</span>という考え方もあります。詳しい説明では、0と1だけで作る形式言語を例にして、意味と記号列の違いを説明します。</p>\n<h3>言語・コード・実際に動かすソフトウェア</h3>\n<p>上の一行のように、プログラミング言語で記述したテキストをソースコード（source code）と呼びます。Pythonは言語の名前、print(120 * 3)はPythonで書かれたコードです。</p>\n<p>例えば、ChatGPTからコードを受け取っただけでは、そのコードを使った計算はまだ行われていません。実際に計算するには、コードを受け取り、Pythonで決められた意味に従って処理を行わせる仕組みが必要です。あるプログラミング言語のコードを読み取り、実行や実行用の形式への変換を行う<span data-reviewed-term=\"software\">ソフトウェア</span>（コンピュータで使うプログラムなどのまとまり）を<span data-reviewed-term=\"implementation\">処理系（言語処理系）</span>（language implementation）と呼びます。代表的なPythonの処理系には<span data-reviewed-term=\"cpython\">CPython</span>があります。例えばPCにCPythonをインストールし、Pythonのコードを実行すると、計算結果を得られます。実物に近い実行画面は次節で示します。</p>\n<p>例えば、同じソースコードを文書に貼り付けた場合は文字が見えるだけですが、Pythonの処理系に実行させると計算結果が表示されます。この節の下にあるPython実行欄を使えば、この違いを確認できます。</p>\n<p>処理系は言語そのものではなく、言語を利用可能にするソフトウェアです。装置の電子部品と処理系の関係は1.7・1.8で扱います。</p><p>言語は書き方と意味の約束、コードはその約束に従って書いた具体的な文字の並び、処理系はコードの意味を実現するソフトウェアです。例えば同じPythonコードを異なる対応処理系で実行できる場合があります。言語そのものを装置やアプリと混同しないことが重要です。</p>",
+  "body": "<p>店員に「120円の飲み物を3本買ったらいくらですか」と尋ねれば、日本語を理解できる店員は120に3を掛けて360円と答えられます。しかし普通の電卓には日本語の質問をそのまま入力できません。数字のキーを使って120と3を伝え、掛け算のキーで計算の方法を指定します。電卓にどのような仕事をさせたいかを、電卓が受け付ける形式で伝える必要があるためです。</p>\n<h3>コンピュータへの指示を書くための言語</h3>\n<p>電卓と同じように、コンピュータで処理を行わせるためにも、指示を書く方法が必要です。例えば、数をどう書くか、掛け算をどのような印で指定するか、計算結果をどう表示するかについて決まりを用意します。プログラムを記述するために設計された言語を<span data-reviewed-term=\"language\">プログラミング言語</span>（programming language）と呼びます。<span data-reviewed-term=\"python\">Python</span>はその一つです。</p>\n<p>プログラミング言語で書いた具体的な記述を<span data-reviewed-term=\"source\">ソースコード</span>（source code）、または単にコードと呼びます。Pythonでは、120円の商品3本の合計金額を画面に表示するために、次のコードを書けます。</p>\n<pre><code>print(120 * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div>\n<p>コードの丸括弧（ ）の内側にある120 * 3から読みます。120と3は数を指定しています。Pythonでは中央にある星印*が掛け算を指定します。*の左右に書かれた120と3を掛けると360です。丸括弧の前にある<span data-reviewed-term=\"print\">print</span>は、括弧内に指定したデータを画面などへ出力するためにPythonに用意されている機能です。ここでは計算結果の360を画面に表示します。</p>\n<p>printのように、必要なデータを渡して、用意された処理を利用できる仕組みの一つを<span data-reviewed-term=\"function\">関数</span>（function）と呼びます。例えば表示のための処理を毎回細かく書かなくても、printという名前を使って利用できます。関数の詳細は後で学びます。今はprintの括弧内で表示したいデータを指定する書き方を理解できれば十分です。</p>\n<h3>記号と、それが表している内容</h3>\n<p>駅の案内板に右向きの矢印が描かれているとします。右向きの矢印自体が通路なのではなく、右へ進むように伝えるための印です。このように何かを表したり伝えたりする働きを持つ印や文字などを、広い意味で<span data-reviewed-term=\"symbol\">記号</span>（sign / symbol）と呼びます。紙に3と書いても、三つの物が紙に置かれるわけではありません。3という文字が三つという数を表しています。</p>\n<p>数学で掛け算を表す印×とPythonで掛け算を表す印*は、形が異なっていても、どちらも掛け算を指定できます。形の違う印が同じ操作を表せるのは、どの印を何の操作に使うかを決めているからです。</p>\n<p>下の図は、数学の表記とPythonの表記の対応を示しています。上の行の中央は数学で使う掛け算の印、下の行の中央はPythonで使う掛け算の印です。点線で結んだ二つの印は同じ掛け算を指定します。左右の数は変えていません。右端の枠にある360はどちらの表記が指定している計算でも得られる数です。中央の点線は記号の対応、右に向かう線は計算と結果の対応であり、実行順序を表す線ではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 320 146\" width=\"320\" height=\"146\" role=\"img\" aria-label=\"数学の120×3とPythonの120*3は同じ掛け算を表す\"><text x=\"10\" y=\"23\" font-size=\"12\">数学</text><text x=\"10\" y=\"108\" font-size=\"12\">Python</text><text x=\"104\" y=\"37\" font-size=\"19\" class=\"edu-mono\" text-anchor=\"middle\">120</text><rect x=\"132\" y=\"13\" width=\"35\" height=\"35\" rx=\"4\" class=\"edu-accent\"/><text x=\"149\" y=\"37\" font-size=\"22\" text-anchor=\"middle\">×</text><text x=\"188\" y=\"37\" font-size=\"19\" class=\"edu-mono\" text-anchor=\"middle\">3</text><path d=\"M149 48V93\" stroke=\"currentColor\" stroke-dasharray=\"3 4\"/><text x=\"161\" y=\"73\" font-size=\"12\">同じ操作</text><text x=\"104\" y=\"117\" font-size=\"19\" class=\"edu-mono\" text-anchor=\"middle\">120</text><rect x=\"132\" y=\"93\" width=\"35\" height=\"35\" rx=\"4\" class=\"edu-accent\"/><text x=\"149\" y=\"117\" font-size=\"22\" class=\"edu-mono\" text-anchor=\"middle\">*</text><text x=\"188\" y=\"117\" font-size=\"19\" class=\"edu-mono\" text-anchor=\"middle\">3</text><path d=\"M204 31H225 L252 61 M204 111H225 L252 81\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"255\" y=\"51\" width=\"59\" height=\"40\" rx=\"4\" class=\"edu-box\"/><text x=\"284\" y=\"76\" font-size=\"18\" class=\"edu-mono\" text-anchor=\"middle\">360</text></svg></div><figcaption>記号の形と、その記号が指定する操作は別。</figcaption></figure>\n<h3>書き方の決まりと、実際に動かす仕組みは別</h3>\n<p>日本語では言葉の意味や会話の流れを使って、相手が何を頼んでいるか判断できます。Pythonでは、コードとして認められる書き方や、その記述が指定する処理について決まりがあります。例えば数学の掛け算の印×を使った記述をそのままPythonの掛け算として実行することはできません。Pythonの掛け算には*を使うという決まりがあるためです。</p>\n<p>ただし、Pythonの規則を知ってコードを書くだけでは計算は始まりません。例えば上のprint(120 * 3)をノートに書いても、画面に360は現れません。そのコードを読み取り、Pythonの決まりに従って動かす<span data-reviewed-term=\"software\">ソフトウェア</span>が必要です。プログラミング言語の記述を読み取って実行したり、実行できる形式へ変換したりするソフトウェアを<span data-reviewed-term=\"implementation\">処理系</span>（language implementation）と呼びます。<span data-reviewed-term=\"cpython\">CPython</span>はPythonの代表的な処理系です。</p>\n<p>Pythonという言語はコードの書き方や意味の決まり、print(120 * 3)はその決まりに従って書いた文字の並び、CPythonはそのコードを扱って実際に動かせるようにするソフトウェアです。言語そのものがコンピュータの部品や実行用のアプリなのではありません。</p>\n<h3>言語にはどのような種類があるのか</h3>\n<p>日本語の文章もPythonのコードも、文字などの記号を一定の決まりに従って組み合わせ、内容を表しています。このような仕組みを広い意味で<span data-reviewed-term=\"language_general\">言語</span>と呼びます。日本語や英語のように、人間の社会で長い時間をかけて使われ変化してきた言語を<span data-reviewed-term=\"natural\">自然言語</span>（natural language）と呼びます。特定の目的のために人が意図的に設計した言語を、広い意味で<span data-reviewed-term=\"artificial\">人工言語</span>（artificial language）と呼びます。Pythonのようなプログラミング言語は人工言語の例です。人間同士の会話のために設計されたエスペラントも人工言語の一例であり、人工言語がすべてプログラミング言語というわけではありません。</p>\n<p>AIへの日本語の依頼は、AIに何を作ってほしいかを伝える文章です。AIが生成したPythonコードは、処理系が実行するための記述です。AIへの依頼とコンピュータに実際に行わせる処理を区別できることが、生成されたコードを検証するための出発点になります。</p>",
   "example": "Python＝言語。print(120 * 3)＝ソースコード。CPython＝その言語を実現する処理系。",
   "question": "Pythonで書かれたコードの意味に従って処理を行うためのソフトウェアはどれですか？",
   "options": [
@@ -17,24 +17,24 @@
     "コードは何を行うかという記述です。実行する仕組みとは別です。"
   ],
   "demo": "",
-  "detail": "<p>記号が対象を表す仕組みを研究する学問を記号論（semiotics）と呼びます。例えばパースの記号論では、記号、それが指す対象、記号から生じる解釈の関係を考えます。案内板の矢印、実際に進む方向、矢印を見て方向を理解することは別です。英語のsignとsymbolは分野によって範囲が違い、symbolを慣習や規則に基づく記号に限る理論もあります。</p><p>数学では記号の並びそのものを研究することもあります。例えば使用する記号を0と1に限定し、長さ2の並びを全部集めると、00、01、10、11になります。このように、ある記号の集合から作れる有限の記号列の集合を形式言語（formal language）と呼びます。使用できる基本記号の集合をアルファベットと呼びます。形式言語の定義だけでは個々の記号列の意味は定まりません。</p><p>プログラミング言語では、許される記述の構造を構文（syntax）、その記述が何を表しどのような処理を指定するかを定める規則を意味論（semantics）と呼びます。例えば掛け算を表す*の左右に数を指定する記述を置くことは構文に関わり、二つの整数の積を求めることは意味論に関わります。第2章で詳しく学びます。</p>",
+  "detail": "<h3>書き方の構造と意味</h3><p>例えば3 * 4は星印*の左右に数を指定しており、Pythonが認める掛け算の記述です。3 *だけでは掛け算の右側が欠けています。コードがどの要素から成り、どう組み合わされるかという形式・構造を構文（syntax）と呼びます。その記述が何を意味しどのように動くかを扱うのが意味論（semantics）です。3 * 4が書き方の規則を満たすことと、その記述が3と4を掛ける意味を持つことを区別します。第2章で詳しく扱います。</p><h3>記号の並びだけを研究する場合</h3><p>例えば使用する記号を0と1に限定し、長さ2の並びを全部集めると00、01、10、11という四つの並びの集合になります。数学では、使用可能な基本記号の集合をアルファベット、その記号から作れる有限の記号列のうち特定のものを集めた集合を形式言語（formal language）と呼びます。形式言語の定義だけでは、00や11にどんな意味を持たせるかは決まりません。これは文法や言語理論の詳しい学習に用いる考え方です。今は覚えなくても先に進めます。</p><p>記号とそれが表す対象との関係を扱う学問には記号論があります。signとsymbolの範囲は分野ごとに異なるため、本文では広い意味の記号として説明しています。</p>",
   "source": "Python 3.14 Tutorial / Using the Python Interpreter、Python Glossary、一般言語・形式言語の区別は教育上の整理。 Python公式チュートリアル 2.1・2.1.2 https://docs.python.org/3.14/tutorial/interpreter.html",
   "terms": [
-    "python",
     "language",
+    "python",
     "source",
     "print",
     "function",
     "symbol",
+    "software",
+    "implementation",
+    "cpython",
     "language_general",
     "natural",
     "artificial",
     "syntax",
     "semantics",
-    "formal",
-    "software",
-    "implementation",
-    "cpython"
+    "formal"
   ],
   "track": "python",
   "extra_questions": [
@@ -52,5 +52,82 @@
         "実際の処理は記号を読み取った装置や処理系が行います。"
       ]
     }
-  ]
+  ],
+  "term_context": {
+    "language": {
+      "definition": "プログラムを書くために設計された言語。",
+      "explanation": "Pythonでは*を掛け算の指定に使うなどの規則があります。",
+      "example": "Python"
+    },
+    "python": {
+      "definition": "プログラミング言語の一つ。",
+      "explanation": "Pythonは言語の名前で、コードを実行するソフトウェアの名前とは区別します。",
+      "example": "print(120 * 3)"
+    },
+    "source": {
+      "definition": "プログラミング言語で書かれた具体的な記述。",
+      "explanation": "print(120 * 3)はPythonという言語で書かれたコードです。",
+      "example": "print(120 * 3)"
+    },
+    "print": {
+      "definition": "指定したデータを画面などに表示するための機能。",
+      "explanation": "括弧内の掛け算の結果360を表示します。",
+      "example": "print(120 * 3) → 360"
+    },
+    "function": {
+      "definition": "名前などで利用できる処理のまとまり。",
+      "explanation": "printは表示の処理を利用するための関数です。詳しい呼び出し方は後で学びます。",
+      "example": "print"
+    },
+    "symbol": {
+      "definition": "何かを表したり伝えたりする働きを持つ印や文字など。",
+      "explanation": "数学の×もPythonの*も掛け算を指定します。",
+      "example": "×、*"
+    },
+    "software": {
+      "definition": "コンピュータで使うプログラムや関連データなどのまとまり。",
+      "explanation": "Pythonのコードを動かすCPythonもソフトウェアです。",
+      "example": "CPython"
+    },
+    "implementation": {
+      "definition": "言語のコードを読み取り、実行や変換を行うソフトウェア。",
+      "explanation": "Pythonの決まりに従ってprint(120 * 3)を動かす仕組みです。",
+      "example": "CPython"
+    },
+    "cpython": {
+      "definition": "Pythonの代表的な処理系。",
+      "explanation": "Pythonという言語を実現するソフトウェアです。",
+      "example": "CPython"
+    },
+    "language_general": {
+      "definition": "記号と規則を用いて内容を表す仕組み。",
+      "explanation": "日本語とPythonはいずれも言語ですが、用途や成り立ちは異なります。",
+      "example": "日本語、Python"
+    },
+    "natural": {
+      "definition": "人間社会で自然に発達してきた言語。",
+      "explanation": "店員への日本語の質問など、人間同士で使う言語です。",
+      "example": "日本語"
+    },
+    "artificial": {
+      "definition": "人が特定の目的のために意図的に設計した言語。",
+      "explanation": "プログラムを書くPython、人間同士で使うエスペラントなどがあります。",
+      "example": "Python、エスペラント"
+    },
+    "syntax": {
+      "definition": "コードを構成する要素の組み合わせ方や形式。",
+      "explanation": "3 * 4のように*の左右に数を指定する構造です。詳細欄で学べます。",
+      "example": "3 * 4"
+    },
+    "semantics": {
+      "definition": "記述が何を意味するかを扱う考え方。",
+      "explanation": "3 * 4の意味は二つの数を掛けることです。",
+      "example": "3 * 4 → 12"
+    },
+    "formal": {
+      "definition": "ある基本記号から作られる有限の記号列の集合。",
+      "explanation": "0と1から作った二文字の並び00、01、10、11の集合が例です。",
+      "example": "00、01、10、11の集合"
+    }
+  }
 }

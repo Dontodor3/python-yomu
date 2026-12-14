@@ -132,7 +132,7 @@ Python 3.14.11公式 Lexical analysis（https://docs.python.org/3.14/reference/l
 - Variables in Practice (2023) https://doi.org/10.1145/3587102.3588857 、Surveying Upper-Secondary Teachers on Programming Misconceptions (2025) https://doi.org/10.1145/3702652.3744227 の検索結果：箱の比喩、代入でオブジェクトが複製される誤解、変数が式を保持する誤解を確認。名前と対象を分ける説明を優先。論文全文精読ではない。
 
 ## v13.22 追加参照（2026-12-13）
-- Python 3.14.11 Expressions（https://docs.python.org/3.14/reference/expressions.html）、Built-in Types（https://docs.python.org/3.14/builtins/stdtypes.html）、Built-in Functions（https://docs.python.org/3.14/library/functions.html）：剰余、連鎖比較、論理演算、丸め、split、スライス、入出力の規則を確認。splitの連続区切りは公式該当箇所を確認。
+- Python 3.14.11 Expressions（https://docs.python.org/3.14/reference/expressions.html）、Built-in Types（https://docs.python.org/3.14/library/stdtypes.html）、Built-in Functions（https://docs.python.org/3.14/library/functions.html）：剰余、連鎖比較、論理演算、丸め、split、スライス、入出力の規則を確認。splitの連続区切りは公式該当箇所を確認。
 - Python Floating-Point Arithmetic（https://docs.python.org/3.14/tutorial/floatingpoint.html）、decimal（https://docs.python.org/3.14/library/decimal.html）：有限精度と表示、十進計算にも丸めが生じる場合を区別。
 - Python Lexical analysis（https://docs.python.org/3.14/reference/lexical_analysis.html）、Unicode guide（https://docs.python.org/3.14/howto/unicode.html）：raw文字列、f文字列、Unicode符号位置と符号化を確認。
 - cppreference C arithmetic operators（https://cppreference.com/c/language/operator_arithmetic）、Order of evaluation（https://en.cppreference.com/c/language/eval_order）：C99以降の整数除算と通常の二項加算の評価順序。比較は必要箇所に限定。
@@ -140,8 +140,23 @@ Python 3.14.11公式 Lexical analysis（https://docs.python.org/3.14/reference/l
 
 ## v13.23 追加参照（2026-12-14）
 - Python 3.14.11 Compound statements https://docs.python.org/3.14/reference/compound_stmts.html §8.1の取得本文を参照。複数節のifの評価順序と未評価、順次・分岐・反復を区別。
-- Python 3.14.11 Data structures https://docs.python.org/3.14/tutorial/datastructures.html 、Built-in Types https://docs.python.org/3.14/builtins/stdtypes.html 、copy https://docs.python.org/3.14/library/copy.html 、Glossary https://docs.python.org/3.14/glossary.html の取得内容を参照。組み込みコレクション、参照、辞書キー、set、浅い/深いコピーの規則を確認。copyのmemoによる共有保持の説明を8.5に適用。
+- Python 3.14.11 Data structures https://docs.python.org/3.14/tutorial/datastructures.html 、Built-in Types https://docs.python.org/3.14/library/stdtypes.html 、copy https://docs.python.org/3.14/library/copy.html 、Glossary https://docs.python.org/3.14/glossary.html の取得内容を参照。組み込みコレクション、参照、辞書キー、set、浅い/深いコピーの規則を確認。copyのmemoによる共有保持の説明を8.5に適用。
 - Helsinki Python MOOC 2026 Part 4 https://programming-26.mooc.fi/part-4/ と Part 5 https://programming-26.mooc.fi/part-5/ の構成を参照。リスト・参照・辞書・タプルの教育上の順序比較に利用。
 - Explain Trace: Misconceptions of Control-Flow Statements (2023) https://www.mdpi.com/2073-431x/12/10/192 の方法・結果・考察・限界を読んだ。67人の大学初年次学生、10,799件の回答から条件の順序・複数分岐の実行・ブロックの終端などの誤概念が報告された。第7章の未評価、実行経路、分岐後の文の説明と診断問題の検討に適用。単一教育機関の調査なので本教材の対象者への頻度の一般化はしない。
 - Naude, Denny, Luxton-Reilly (2024) Anti-patterns in students’ conditional statements https://hdl.handle.net/10044/1/118527 の公開要旨。独立if/else・入れ子・条件式の理解とコードの読みやすさを比較する資料。ICER 2025 https://doi.org/10.1145/3702652.3744227 の検索結果から、条件の否定を使った二つのifとif/elseが副作用のため等価とは限らない点を7.5に適用。ACM本文は取得不可。全文精読・本教材の効果検証ではない。
 - cppreference C Array declaration https://en.cppreference.com/c/language/array 、Other operators https://en.cppreference.com/c/language/operator_other 、if statement https://en.cppreference.com/c/language/if の検索結果を参照。配列の要素型・長さ、条件演算子の条件先行評価、中括弧の比較を確認。
+## v14.0-alpha.1（2026-12-14）
+Python 3.14の公式字句解析 §2.2, §2.3, §2.4, §2.7 の取得本文、式 §6.2、単純文 §7.1–7.2 の取得本文を参照。3.12との分類差を明示する。3.14: NAMEに識別子/通常・ソフトキーワード、+=等はassignment_operator、=はother_delimiter。公式自身が演算子/区切り記号に明確な形式境界がないと説明。式と文は構文の分類、出力は処理の一種として区別する。PRIMMポータル https://primmportal.com/ の説明を参照し、予測→実行→各部の調査を重視。過去の設計文書 education_design_v2.md（全67行）を読み返し、初期構想の学習順を再設計に採用。過去の参照の誤URL（3.14/builtins/stdtypes.html）を正しいlibrary/stdtypes.htmlに修正した。
+
+## v14.0-alpha.3（2026-12-14）
+- [英国Teach Computing: Understanding Computer Systems](https://teachcomputing.org/courses/CO212/understanding-computer-systems) の取得検索結果。中等教育の入力・処理・出力モデル、ハードウェア・ソフトウェア、OSの機能を扱うことを確認。第1章の学習範囲比較に利用。コース教材全体の精読ではない。
+- [英国のComputing学習指導要領](https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study) のKey stage 3取得箇所を確認。状態と振る舞いのモデル、複数アルゴリズムの比較、プログラム設計と評価の扱いを1.4、1.7、1.9の概念範囲の参考にした。
+- [Raspberry Pi Foundation: Computing pedagogy](https://www.raspberrypi.org/teach/pedagogy/) の取得本文（原則、誤概念の検出、具体的な課題による設計と評価、コード読解・追跡）を参照し、第1章の図・設問・AI生成コードの検証へ適用。教育効果の独立実証ではない。
+- [Python 3.14公式チュートリアル §2.1](https://docs.python.org/3.14/tutorial/interpreter.html) の対話型実行とファイル実行の記述、および [IDLE公式資料](https://docs.python.org/3.14/library/idle.html) のShell/Editorと任意モジュールの記述を確認。1.5・1.6の説明を照合。IDLEをすべての環境に付属すると断定しない。
+
+## v14.0-alpha.4（2026-12-14）
+- Python 3.14公式言語リファレンス：字句解析 https://docs.python.org/3.14/reference/lexical_analysis.html 、式 https://docs.python.org/3.14/reference/expressions.html 、単純文 https://docs.python.org/3.14/reference/simple_stmts.html 、データモデル https://docs.python.org/3.14/reference/datamodel.html の取得本文を参照。式・文、代入・代入式、オブジェクトの値・型・同一性、可変性、名前の関係を確認した。細かな字句分類は初心者必須知識から分離。
+- PRIMM https://primmportal.com/ と Sorvaのnotional machine論文の公開要旨を参照。実行前の予測、実行結果の調査、名前と対象の対応の説明を具体例に適用。教材の学習効果を独立に実証したものではない。
+
+## alpha.5
+Python 3.14公式仕様の実行モデル（https://docs.python.org/3.14/reference/executionmodel.html）、単純文§7.2・7.2.1（https://docs.python.org/3.14/reference/simple_stmts.html）、式§6.5・6.10・6.11・6.16（https://docs.python.org/3.14/reference/expressions.html）、組み込み関数（https://docs.python.org/3.14/library/functions.html）を確認。通常代入と累算代入の評価順序、代入先の評価回数、名前の束縛、累乗と単項演算、比較と論理演算の意味を照合。OpenStax Introduction to Python Programming §3.3 Variables revisited（https://openstax.org/books/introduction-python-programming/pages/3-3-variables-revisited）の参照図・オブジェクト特性・コード追跡の教育例を比較資料として参照。本文・図は独自作成。学習効果の独立実証ではない。

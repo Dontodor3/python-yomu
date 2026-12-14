@@ -20,6 +20,12 @@ def read_group(name):
             raise ValueError(f'Lesson ID mismatch: {key}')
     return list(values.values()) if name=='lessons' else values
 groups={key:read_group(key) for key in ['lessons','terms','examples','diagrams']}
+for lesson in groups['lessons']:
+    for key, item in lesson.get('term_context', {}).items():
+        assert key in lesson['terms'] and key in groups['terms'], (lesson['id'], key)
+        assert all(isinstance(item.get(field), str) and item[field].strip() for field in ('definition','explanation','example')), (lesson['id'], key)
+    if lesson.get('term_context'):
+        assert set(lesson['term_context']) == set(lesson['terms']), (lesson['id'], 'context cards must cover the authored glossary')
 self_test()
 check_education(groups)
 from check_review_examples import check_review_examples

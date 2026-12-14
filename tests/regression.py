@@ -49,7 +49,17 @@ try:
         lessons, terms, examples = ds['lessons'], ds['terms'], ds['examples']
         catalog = json.loads((ROOT/'src/catalog.json').read_text(encoding='utf-8'))
         assert [l['id'] for l in lessons] == catalog['lessons']
-        assert [l['id'] for l in lessons if l['id'] in baseline['lesson_ids']] == baseline['lesson_ids']
+        # Preserve every historical ID and the order outside chapter 2.
+        assert set(baseline['lesson_ids']) <= {l['id'] for l in lessons}
+        assert [l['id'] for l in lessons if l['id'] in baseline['lesson_ids'] and not l['id'].startswith('2.')] == [i for i in baseline['lesson_ids'] if not i.startswith('2.')]
+        expected_ch2 = ["2.3.1","2.3.2","2.4.2","2.2.3","2.3.3","2.3.4","2.4.1","2.4.3","2.4.4","2.5.2","2.6.2","2.6.3","2.2.2","2.1.1","2.1.2","2.6.1","2.2.1","2.3.5","2.5.1","2.7"]
+        assert [l['id'] for l in lessons if l['id'].startswith('2.')] == expected_ch2
+        page.evaluate("() => go(lessons.findIndex(l => l.id === '2.3.1'))")
+        expect(page.locator('#lesson .eyebrow')).to_contain_text('2章 01／20')
+        page.locator('#lesson footer button').last.click()
+        expect(page.locator('#lesson .eyebrow')).to_contain_text('2章 02／20')
+        assert '数・文字列・名前・比較' in page.locator('#lesson h1').inner_text()
+        page.evaluate("() => go(lessons.findIndex(l => l.id === '1.1'))")
         assert len([l for l in lessons if l['id'].startswith('4.')])==10
         assert len(lessons) == 113 and sum(l['track']=='python' for l in lessons)==96
         assert len([l for l in lessons if l['id'].startswith('8.')])==12
@@ -218,6 +228,128 @@ try:
             results['widths'][str(width)] = {'viewed':113,'exercise_explanations':113,'code_whitespace':'preserved','page_overflow':False}
             page.screenshot(path=str(out/f'width-{width}.png'))
             print(f'width {width}: 113 lessons OK',flush=True)
+        # Context card and full dictionary are independently navigable.
+        page.evaluate("() => go(lessons.findIndex(l => l.id === '2.2.2'))")
+        page.locator('#lesson-prose button[data-term="identifier"]').click()
+        expect(page.locator('#dict-body h2')).to_have_text('識別子')
+        expect(page.locator('#dict-body .definition')).to_contain_text('規則に合った文字の並び')
+        page.locator('.dict-faces [data-dict-face="full"]').click()
+        expect(page.locator('#dict-body .related')).to_be_visible()
+        page.locator('.dict-faces [data-dict-face="context"]').click()
+        expect(page.locator('#dict-body .definition')).to_contain_text('規則に合った文字の並び')
+        page.locator('#dict-close').click()
+        # Chapter 1: check the authored context of every term and every finite demo case.
+        page.set_viewport_size({'width':393,'height':900})
+        def chapter1_go(lid):
+            page.evaluate('(lid)=>go(lessons.findIndex(l=>l.id===lid))',lid)
+        card_count=0
+        for l in [l for l in lessons if l['id'].startswith('1.')]:
+            chapter1_go(l['id'])
+            assert set(l['term_context'])==set(l['terms'])
+            page.locator('details.lesson-glossary > summary').click()
+            for key in l['terms']:
+                page.locator('#lesson-glossary button[data-term="'+key+'"]').click()
+                expect(page.locator('#dict-body .definition')).to_have_text(l['term_context'][key]['definition'])
+                page.locator('.dict-faces [data-dict-face="full"]').click()
+                expect(page.locator('#dict-body .related')).to_be_visible()
+                page.locator('.dict-faces [data-dict-face="context"]').click()
+                expect(page.locator('#dict-body .definition')).to_have_text(l['term_context'][key]['definition'])
+                page.locator('#dict-close').click()
+                card_count+=1
+        assert card_count==75
+        # Chapters 2–3: verify every authored contextual card against the stored content.
+        context23_count=0
+        for l in [l for l in lessons if l['id'].startswith(('2.','3.'))]:
+            chapter1_go(l['id'])
+            assert set(l['term_context'])==set(l['terms'])
+            page.locator('details.lesson-glossary > summary').click()
+            for key in l['terms']:
+                page.locator('#lesson-glossary button[data-term="'+key+'"]').click()
+                expect(page.locator('#dict-body .definition')).to_have_text(l['term_context'][key]['definition'])
+                page.locator('.dict-faces [data-dict-face="full"]').click()
+                expect(page.locator('#dict-body .related')).to_be_visible()
+                page.locator('.dict-faces [data-dict-face="context"]').click()
+                expect(page.locator('#dict-body .definition')).to_have_text(l['term_context'][key]['definition'])
+                page.locator('#dict-close').click()
+                context23_count+=1
+        assert context23_count==278
+        # Chapters 4–5: verify every authored contextual card against the stored content.
+        context45_count=0
+        for l in [l for l in lessons if l['id'].startswith(('4.','5.'))]:
+            chapter1_go(l['id'])
+            assert set(l['term_context'])==set(l['terms'])
+            page.locator('details.lesson-glossary > summary').click()
+            for key in l['terms']:
+                page.locator('#lesson-glossary button[data-term="'+key+'"]').click()
+                expect(page.locator('#dict-body .definition')).to_have_text(l['term_context'][key]['definition'])
+                page.locator('.dict-faces [data-dict-face="full"]').click()
+                expect(page.locator('#dict-body .related')).to_be_visible()
+                page.locator('.dict-faces [data-dict-face="context"]').click()
+                expect(page.locator('#dict-body .definition')).to_have_text(l['term_context'][key]['definition'])
+                page.locator('#dict-close').click()
+                context45_count+=1
+        assert context45_count==156
+        cases=0
+        for lid in ('1.2','1.4'):
+            chapter1_go(lid)
+            for q in range(1,6):
+                page.locator('#demo #qty').select_option(str(q))
+                page.locator('#demo #reset-step').click()
+                display=page.locator('#demo .edu-calc-display' if lid=='1.2' else '#demo .edu-receipt strong').last
+                expected_initial='120 × '+str(q) if lid=='1.2' else '—'
+                expect(display).to_have_text(expected_initial)
+                page.locator('#demo #next-step').click()
+                expect(display).to_have_text(expected_initial)
+                expect(page.locator('#demo #visual')).to_contain_text(str(120*q))
+                page.locator('#demo #next-step').click()
+                expect(display).to_have_text(str(120*q) if lid=='1.2' else str(120*q)+' 円')
+                expect(page.locator('#demo #next-step')).to_be_disabled()
+                cases+=3
+        chapter1_go('1.3')
+        for i,meaning in enumerate(('何についての数か不明','室温の記録が25℃','商品の個数の記録が25個','年齢の記録が25歳')):
+            page.locator('#demo #context').select_option(index=i)
+            expect(page.locator('#demo #visual')).to_contain_text(meaning)
+            cases+=1
+        chapter1_go('1.6')
+        for mode in ('対話モード','スクリプト実行'):
+            for snippet,expected in (('2 + 3','5'),('print(2 + 3)','5'),('print(4 * 6)','24')):
+                page.locator('#demo #mode').select_option(mode)
+                page.locator('#demo #snippet').select_option(snippet)
+                page.locator('#demo #run-code').click()
+                screen=page.locator('#demo .mock-screen pre').last
+                if mode=='スクリプト実行':
+                    expect(screen).to_have_text('（何も表示されない）' if snippet=='2 + 3' else expected)
+                else:
+                    assert screen.inner_text().splitlines()[1]==expected
+                cases+=1
+        chapter1_go('1.7')
+        for state in range(4):
+            expect(page.locator('#demo #disk figure')).to_have_count(2 if state==3 else 1)
+            expect(page.locator('#demo #ram figure')).to_have_count(0 if state==0 else 1)
+            if state:
+                expect(page.locator('#demo #ram figcaption')).to_have_text('元画像' if state==1 else '加工後の画像')
+            if state<3:
+                page.locator('#demo #photo-next').click()
+            cases+=1
+        expect(page.locator('#demo #photo-next')).to_be_disabled()
+        page.locator('#demo #photo-reset').click()
+        expect(page.locator('#demo #ram figure')).to_have_count(0)
+        chapter1_go('1.9')
+        for price in (120,200,350):
+            for qty in range(1,6):
+                for method,actual in (('足し算',price+qty),('いつも3個',price*3),('入力した個数を掛ける',price*qty)):
+                    page.locator('#demo #price').select_option(str(price))
+                    page.locator('#demo #qty').select_option(str(qty))
+                    page.locator('#demo #method').select_option(method)
+                    page.locator('#demo #test-run').click()
+                    expect(page.locator('#demo #visual .two > div').first).to_contain_text(str(price*qty)+'円')
+                    expect(page.locator('#demo #visual .two > div').last).to_contain_text(str(actual)+'円')
+                    assert page.locator('#demo output').inner_text().startswith('一致。' if actual==price*qty else '不一致。')
+                    cases+=1
+        assert cases==89
+        results['chapter1_v14']={'context_cards':card_count,'demo_states':cases,'width':393}
+        # Restore desktop viewport for the existing dictionary and runtime checks.
+        page.set_viewport_size({'width':1280,'height':900})
         # All glossary entries render, including references.
         for key in terms:
             page.evaluate('(key)=>openDict(key)',key)

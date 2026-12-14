@@ -1,63 +1,141 @@
 {
   "id": "2.2.2",
   "title": "識別子・キーワード・リテラル",
-  "goal": "識別子・キーワード・リテラルの役割を実際のコードから見分ける。",
-  "body": "<p>Pythonで数120を使いたいときは、コードに120と書く方法と、あらかじめ120を利用できる<span data-reviewed-term=\"name\">名前</span>を設定してからその名前を書く方法があります。例えば、商品の価格120円を <code>price</code> という名前で使えるようにし、その<span data-reviewed-term=\"value\">値</span>（プログラムが扱うデータの内容。この例では整数120）を表示するコードを見てみます。</p>\n<p>次のコードでは、priceという名前で価格120を使えるようにしてから、引用符（文字の並びを囲む「\"」のような印）がある場合とない場合の違いを確かめます。文字を順番に並べたデータを<span data-reviewed-term=\"string\">文字列</span>（string）と呼びます。</p><pre><code>price = 120\nprint(price)\nprint(&quot;price&quot;)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>120\nprice</pre></div><p>1行目で名前priceを整数120に関連付けます。この操作を<span data-reviewed-term=\"assignment\">代入</span>と呼びます。2行目はその名前から整数120を得て表示します。3行目は引用符で囲まれた5文字priceをそのまま表示します。</p>\n<p>引用符がないpriceは名前から整数120を得る記述です。引用符付きの記述は名前から何かを得るのではなく、五文字の並びpriceを直接指定します。</p>\n<h3>識別子：名前の表記</h3>\n<p>数に名前を付けると、同じ数をコードの複数箇所で使えます。コード上で名前を表すために使う、言語の規則に合った文字の並びを<span data-reviewed-term=\"identifier\">識別子</span>（identifier）と呼びます。<code>price</code> や <code>item_count</code> は識別子として利用できます。一方 <code>3items</code> は数字で始まるため一つの識別子としては成立しません。名前そのものと、名前が現在指している数などの対象は別です。</p>\n<h3>キーワード：言語の決めた語</h3>\n<p>例えば在庫が0個より多いときだけ商品を販売できるという案内を表示したいとします。このように条件によって処理を行うかどうかを選ぶため、Pythonでは<code>if</code>という語を使う記法が用意されています。この語はプログラマーが自由に選んだ名前ではなく、Pythonがあらかじめ役割を決めた語です。このように特別な構文上の役割がある語を<span data-reviewed-term=\"keyword\">キーワード</span>（keyword）と呼びます。通常の予約語 <code>if</code> を価格などを表す自由な名前に使うことはできません。</p>\n<div class=\"edu-table\"><table><thead><tr><th>名前の候補</th><th>使用できるか</th></tr></thead><tbody><tr><td><code>price</code></td><td>可</td></tr><tr><td><code>item_count</code></td><td>可</td></tr><tr><td><code>3items</code></td><td>不可：先頭が数字</td></tr><tr><td><code>if</code></td><td>不可：予約語</td></tr></tbody></table></div>\n<h3>リテラル：値の直接表記</h3>\n<p><code>120</code> は数を直接指定します。<code>\"120\"</code> は1・2・0という三つの文字の並びを指定します。このように数値や文字列などの値を直接指定するために、言語が認める表記を<span data-reviewed-term=\"literal\">リテラル</span>（literal）と呼びます。リテラルはコード上の記述であり、その記述によって指定される値そのものとは区別します。整数120と三文字の文字列120は、画面に同じように表示されることがあっても異なるデータです。</p>\n<div class=\"edu-table\"><table><thead><tr><th>記述</th><th>トークンの種類</th></tr></thead><tbody><tr><td><code>price</code></td><td>識別子</td></tr><tr><td><code>if</code></td><td>キーワード</td></tr><tr><td><code>120</code></td><td>整数リテラル</td></tr><tr><td><code>\"120\"</code></td><td>文字列リテラル</td></tr></tbody></table></div>\n<p>整数と文字列は異なる種類のデータです。このようにデータの種類と利用できる操作を定めるものを<span data-reviewed-term=\"type\">型</span>と呼びます。型の違いによって、同じ記号で指定する操作が変わる場合があります。</p><pre><code>print(120 + 3)\nprint(\"120\" + \"3\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123\n1203</pre></div><p>1行目は整数120と3の足し算です。2行目は文字列120と文字列3を順につなぎ、四文字の1203を得ます。引用符があるかどうかで、指定するデータの種類が変わり、それに応じて+の働きも変わります。</p><p>操作図では、上段の記述を選ぶと下の二つの欄に分類と役割が表示されます。priceと\"price\"、120と\"120\"を比べてください。同じ文字を含んでいても引用符の有無によって分類が異なります。ifは言語が役割を決めた語、3itemsは一つの識別子として成立しない記述です。</p>",
-  "example": "識別子は名前の表記。キーワードは文法上の役割を持つ語。リテラルは値を直接指定する表記。",
+  "goal": "名前を使う理由を理解し、名前の表記・予約語・値を直接表す記述を区別する。",
+  "body": "<p>売店の商品価格が120円から150円に変わったとします。価格を表示する箇所がプログラムに何か所もある場合、すべての箇所に120と書いていると、価格が変わるたびに書き直さなければなりません。そこで、価格を表す<span data-reviewed-term=\"name\">名前</span>を一つ決め、その名前から現在の価格を取り出せるようにします。</p>\n<h3>1. 名前を使ってデータを扱う</h3>\n<p>Pythonでは次のように書くことができます。<span data-reviewed-term=\"print\">print</span>は括弧の中に指定したデータを画面に表示するための機能です。まず4行を実行し、表示される二つの数を見てください。</p>\n<pre><code>price = 120\nprint(price)\nprice = 150\nprint(price)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>120\n150</pre></div>\n<p>1行目の<code>price = 120</code>は、priceという名前を数120と結び付ける指示です。priceという5文字を名前として選んだことで、プログラムはpriceから数120を後で取り出せるようになります。プログラムが実際に扱う数や文字の並びなどのデータの内容を<span data-reviewed-term=\"value\">値</span>と呼びます。この例で最初にpriceが指している値は整数120です。</p>\n<p>名前に値を結び付ける操作を<span data-reviewed-term=\"assignment\">代入</span>（assignment）と呼びます。Pythonのこの書き方では、左側に名前、右側に値を指定する記述を置き、間に<code>=</code>を書きます。2行目ではpriceを調べると整数120が得られるので、printが120を表示します。3行目でpriceと結び付く値を整数150に変更します。4行目は2行目と全く同じ記述ですが、今度は150が表示されます。</p>\n<p>プログラムの実行中に値を扱うために使う名前を、入門教材では<span data-reviewed-term=\"variable\">変数</span>（variable）と呼びます。この例ではpriceが変数です。ここで変更されたのは整数120そのものではなく、名前priceがどの値を指しているかです。第4章でPythonの変数の仕組みを詳しく学びます。</p>\n<p>下の図は1行目を実行した後と3行目を実行した後を並べています。左の白い枠にあるpriceは名前、右の枠の数はその名前を使ったときに得られる値です。矢印は名前と値の対応を示します。上段と下段で名前は同じですが、矢印の先にある値が異なります。記憶装置の内部配置を表した図ではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 320 190\" width=\"320\" height=\"190\" role=\"img\" aria-label=\"priceという名前は1行目の後に120、3行目の後に150を指す\"><text x=\"14\" y=\"19\" font-size=\"13\">1行目の後：price = 120</text><rect x=\"15\" y=\"29\" width=\"107\" height=\"40\" rx=\"5\" class=\"edu-box\"/><text x=\"68\" y=\"55\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"19\">price</text><path d=\"M122 49 H200 M193 43 L200 49 L193 55\" stroke=\"currentColor\" fill=\"none\"/><rect x=\"204\" y=\"29\" width=\"100\" height=\"40\" rx=\"5\" class=\"edu-accent\"/><text x=\"254\" y=\"55\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"19\">120</text><text x=\"68\" y=\"84\" text-anchor=\"middle\" font-size=\"12\">名前</text><text x=\"254\" y=\"84\" text-anchor=\"middle\" font-size=\"12\">値</text><text x=\"14\" y=\"109\" font-size=\"13\">3行目の後：price = 150</text><rect x=\"15\" y=\"119\" width=\"107\" height=\"40\" rx=\"5\" class=\"edu-box\"/><text x=\"68\" y=\"145\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"19\">price</text><path d=\"M122 139 H200 M193 133 L200 139 L193 145\" stroke=\"currentColor\" fill=\"none\"/><rect x=\"204\" y=\"119\" width=\"100\" height=\"40\" rx=\"5\" class=\"edu-accent\"/><text x=\"254\" y=\"145\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"19\">150</text><text x=\"68\" y=\"176\" text-anchor=\"middle\" font-size=\"12\">同じ名前</text><text x=\"254\" y=\"176\" text-anchor=\"middle\" font-size=\"12\">変更後の対応先</text></svg></div><figcaption>同じ名前priceから、代入の前後で異なる数を取得できる。</figcaption></figure>\n<h3>2. 名前をコードに書くときの規則</h3>\n<p>priceのように、名前を表すためにコードに書く文字の並びを<span data-reviewed-term=\"identifier\">識別子</span>（identifier）と呼びます。名前を設定して使うという仕組みと、その名前をコード上でどう表記するかは別の話です。例えばpriceという5文字は識別子であり、その名前を使って得られる120は整数です。整数120は識別子priceの文字の一部ではありません。</p>\n<p>プログラムを読むソフトウェアは、名前を表す文字の並びを決められた規則で認識します。英字、数字、下線（_）だけを使う場合、Pythonでは次の規則があります。最初の文字には英字か下線を使い、2文字目以降には英字・数字・下線を使えます。大文字と小文字は区別され、空白は一つの名前に含められません。ただし英字だけでできていても、Pythonがあらかじめ特別な役割を定めた語は、自由な名前として使えない場合があります。次の具体例で確認します。</p>\n<div class=\"edu-table\"><table><thead><tr><th>名前の候補</th><th>規則に合うか・理由</th></tr></thead><tbody><tr><td><code>price</code></td><td>合う：英字のみ</td></tr><tr><td><code>item_count</code></td><td>合う：途中の下線は可</td></tr><tr><td><code>items3</code></td><td>合う：途中・末尾の数字は可</td></tr><tr><td><code>3items</code></td><td>合わない：最初の文字が数字</td></tr><tr><td><code>item count</code></td><td>合わない：途中に空白がある</td></tr></tbody></table></div>\n<p>実際に<code>3items</code>という名前に5を結び付けようとします。最初の文字が数字なので、Pythonの名前の規則に合いません。</p>\n<pre><code>3items = 5</code></pre>\n<p>この記述を実行しようとすると、<span data-reviewed-term=\"syntax_error\">構文エラー</span>（SyntaxError）が報告されます。5という数が間違っているのではなく、代入の左側が一つの名前として認められる書き方ではないためです。例えばitems3と書けば名前の規則を満たします。</p>\n<h3>3. Pythonがあらかじめ役割を決めている語</h3>\n<p>例えば在庫が残っている場合にだけ「販売中」と表示するプログラムでは、在庫が0個より多いかどうかによって、表示を行うかを選ぶ必要があります。Pythonにはそのための書き方があり、ifという語を使います。</p>\n<pre><code>stock = 1\nif stock &gt; 0:\n    print(\"販売中\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>販売中</pre></div>\n<p>1行目で在庫数1を名前stockに結び付けます。2行目の<code>if stock &gt; 0:</code>はstockから得た数が0より大きいかを調べる指示です。<code>&gt;</code>は左の数が右の数より大きいかを調べる印です。2行目の末尾のコロン（:）は、次に条件付きの処理を書くことを示す印です。3行目の先頭に空白を入れることで、条件が成立した場合に表示する行だと示しています。今回は在庫が1個なので販売中と表示されます。ifの詳細な使い方は第7章で扱います。</p>\n<p>ifという2文字はpriceのようにプログラマーが自由に決めた名前ではありません。Pythonが条件によって処理を選ぶ書き方に使うと決めた語です。このように言語の文法上の役割があらかじめ定められた語を<span data-reviewed-term=\"keyword\">キーワード</span>（keyword）と呼びます。ifのように自由な名前として使うことが禁止されている通常のキーワードを予約語と呼びます。ifは英字だけでできていますが、名前として使うことはできません。</p>\n<pre><code>if = 120</code></pre>\n<p>このコードもSyntaxErrorになります。3itemsの場合は最初の文字が名前の規則に合わなかったのに対し、ifの場合は文字の並びが英字だけでも予約語であることが理由です。printは予約語ではなく、Pythonがあらかじめ表示機能を利用できるようにしている名前です。</p>\n<h3>4. 名前を調べる場合と、値を直接指定する場合</h3>\n<p>商品の価格を表示するのではなく、文字としてpriceという5文字を表示したい場合を考えます。Pythonでは文字の並びをシングルクォート（'）またはダブルクォート（\"）で囲んで指定できます。これらの囲む印を引用符と呼び、文字を順番に並べたデータを<span data-reviewed-term=\"string\">文字列</span>（string）と呼びます。</p>\n<pre><code>price = 120\nprint(price)\nprint(\"price\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>120\nprice</pre></div>\n<p>2行目の括弧の中には引用符がないため、Pythonはpriceという名前を調べ、その名前と結び付いている整数120をprintに渡します。3行目の括弧の中は引用符で囲まれているため、Pythonは名前priceを調べません。引用符の内側の5文字p・r・i・c・eをそのままデータとしてprintに渡します。</p>\n<p>数を直接指定する<code>120</code>や、文字列を直接指定する<code>\"price\"</code>のように、値をコードに直接書き表すために言語が認めている表記を<span data-reviewed-term=\"literal\">リテラル</span>（literal）と呼びます。名前priceは、代入によって対応先が変わるため、値を取得するには現在の名前の対応を調べる必要があります。整数リテラル120は、その記述によって数120を直接指定します。</p>\n<h3>5. 表示が同じでもデータは同じとは限らない</h3>\n<p>例えば整数120を計算に使いたい場合と、商品番号として1・2・0の3文字を扱いたい場合を考えます。画面に表示すると、次の二つの値は同じように見えます。</p>\n<pre><code>print(120)\nprint(\"120\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>120\n120</pre></div>\n<p>1行目の<code>120</code>は数を表す整数リテラルです。2行目の<code>\"120\"</code>は文字列リテラルです。文字列の内容は数字に見える3文字ですが、数の120ではありません。printはどちらも人間に読める文字として画面に表示するので、出力欄を見るだけでは元のデータの種類を判別できません。</p>\n<p>違いを確かめるため、今度はそれぞれの値に3を組み合わせます。コード中の<code>+</code>というプラスの印は、Pythonにデータを組み合わせる操作を指定する<span data-reviewed-term=\"symbol\">記号</span>です。左右が整数なら足し算、左右が文字列なら文字の並びをつなぐ処理になります。</p>\n<pre><code>print(120 + 3)\nprint(\"120\" + \"3\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123\n1203</pre></div>\n<p>1行目は整数120と整数3を足して整数123を得ます。2行目は3文字の文字列120の後ろに1文字の文字列3をつなぎ、4文字の文字列1203を得ます。データが整数なのか文字列なのかといった種類、およびその種類で利用できる操作を定める仕組みを<span data-reviewed-term=\"type\">型</span>（type）と呼びます。+という記号は同じでも、左右に指定したデータの型によって処理の内容が異なることがあります。</p>\n<p>下の図では上段に整数同士の足し算、下段に文字列同士をつなぐ処理を並べています。上段の二つの枠は数120と3、下段の一文字ずつの小さな枠は文字列を構成する文字を表します。どちらにもプラスの印がありますが、右端の結果を比べると、数を足すことと文字を順に並べることの違いが分かります。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 320 184\" width=\"320\" height=\"184\" role=\"img\" aria-label=\"整数120と3の加算は123、文字列120と3の連結は1203\"><text x=\"10\" y=\"17\" font-size=\"13\">整数同士：数を足す</text><rect x=\"10\" y=\"25\" width=\"71\" height=\"38\" rx=\"5\" class=\"edu-box\"/><text x=\"45\" y=\"49\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"19\">120</text><text x=\"95\" y=\"49\" text-anchor=\"middle\" font-size=\"19\">+</text><rect x=\"109\" y=\"25\" width=\"37\" height=\"38\" rx=\"5\" class=\"edu-box\"/><text x=\"127\" y=\"49\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"19\">3</text><path d=\"M156 44 H200 M193 38 L200 44 L193 50\" stroke=\"currentColor\" fill=\"none\"/><rect x=\"208\" y=\"25\" width=\"100\" height=\"38\" rx=\"5\" class=\"edu-accent\"/><text x=\"258\" y=\"49\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"19\">123</text><text x=\"10\" y=\"95\" font-size=\"13\">文字列同士：文字を順につなぐ</text><rect x=\"10\" y=\"104\" width=\"23\" height=\"36\" class=\"edu-box\"/><text x=\"21.5\" y=\"127\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"17\">1</text><rect x=\"33\" y=\"104\" width=\"23\" height=\"36\" class=\"edu-box\"/><text x=\"44.5\" y=\"127\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"17\">2</text><rect x=\"56\" y=\"104\" width=\"23\" height=\"36\" class=\"edu-box\"/><text x=\"67.5\" y=\"127\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"17\">0</text><text x=\"94\" y=\"127\" text-anchor=\"middle\" font-size=\"19\">+</text><rect x=\"109\" y=\"104\" width=\"23\" height=\"36\" class=\"edu-box\"/><text x=\"120.5\" y=\"127\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"17\">3</text><path d=\"M143 122 H200 M193 116 L200 122 L193 128\" stroke=\"currentColor\" fill=\"none\"/><rect x=\"208\" y=\"104\" width=\"25\" height=\"36\" class=\"edu-accent\"/><text x=\"220.5\" y=\"127\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"17\">1</text><rect x=\"233\" y=\"104\" width=\"25\" height=\"36\" class=\"edu-accent\"/><text x=\"245.5\" y=\"127\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"17\">2</text><rect x=\"258\" y=\"104\" width=\"25\" height=\"36\" class=\"edu-accent\"/><text x=\"270.5\" y=\"127\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"17\">0</text><rect x=\"283\" y=\"104\" width=\"25\" height=\"36\" class=\"edu-accent\"/><text x=\"295.5\" y=\"127\" text-anchor=\"middle\" class=\"edu-mono\" font-size=\"17\">3</text><text x=\"258\" y=\"158\" font-size=\"12\" text-anchor=\"middle\">4文字の並び</text></svg></div><figcaption>同じ+でも、整数の加算と文字列の連結は別の操作。</figcaption></figure>\n<h3>6. コードに現れる三種類の記述を見分ける</h3>\n<p>この節では、コード上の表記を三つの観点から区別しました。名前を表すprice、言語の決まりとして用意されたif、数や文字列を直接表す120や\"120\"です。下の操作欄では、表示された記述を一つ選ぶと、分類とその記述の働きが表示されます。priceと\"price\"では引用符の有無を、120と\"120\"では指定する値の種類を、3itemsでは名前の最初の文字を確認してください。</p>\n<div id=\"demo\" class=\"demo\"></div>",
+  "example": "識別子priceは名前の表記。ifは予約語。120は整数リテラル、\"120\"は文字列リテラル。値の種類は表示だけでなく、指定する表記や実際の操作から確認する。",
   "demo": "c2word",
-  "detail": "<h3>仕様上の注意</h3>\n<p>識別子にはUnicodeの文字も使えます。細かな許可文字やソフトキーワードは参照事項です。<code>print</code> は予約語ではなく、通常は組み込み関数を指す名前です。<code>True</code>、<code>False</code>、<code>None</code> は予約語であり、式の中では特別な値を表します。リテラルという語は入門教材によってこれらも含めることがありますが、公式の字句文法で numeric/string literals と予約語は区別されます。</p>",
-  "source": "Python 3.14 言語リファレンス（字句解析・式・単純文・複合文・完全な文法）。図・例題は本教材独自。",
+  "detail": "<h3>詳しい分類：今は飛ばしてもよい</h3><p>英字・数字・下線以外にも、日本語など一定のUnicode文字を識別子に使えます。厳密な許可文字はPythonの字句規則で定められています。ソフトキーワードは、特定の文脈だけで特別な役割を持ち、それ以外では通常の名前として利用できます。例えばmatchです。</p><p>Python 3.14の公式字句説明では、名前に関するNAMEトークンの説明の下で識別子とキーワードを扱います。True、False、Noneは予約語であり、式として使うと対応する組み込み定数が得られます。入門書ではこれらをリテラルと呼ぶ場合もありますが、公式文法上の数値・文字列リテラルとは区別します。また-3のマイナスは数値リテラル3とは別の記号で、負の数を得る式全体を構成します。式と文の分類は2.3〜2.4節で詳しく扱います。</p>",
+  "source": "Python 3.14公式：字句解析 §2.3, §2.4、式 §6.2、単純文 §7.2。本文は中高生向けの具体例から再構築。",
   "terms": [
+    "print",
     "name",
     "value",
-    "string",
     "assignment",
+    "variable",
     "identifier",
+    "syntax_error",
     "keyword",
+    "string",
     "literal",
+    "symbol",
     "type"
   ],
   "track": "python",
-  "question": "`price = 120` で価格を表す名前として使っている識別子は？",
+  "question": "price = 120 を実行した後で print(price) を実行すると、何が表示される？",
   "options": [
+    "120",
     "price",
-    "=",
-    "120"
+    "何も表示されない"
   ],
   "correct": 0,
   "feedback": [
-    "priceは名前を記述しています。",
-    "=は代入文の記号です。",
-    "120は整数リテラルです。"
+    "priceという名前を調べると整数120が得られます。",
+    "引用符付きの\"price\"なら5文字が表示されます。",
+    "printは指定されたデータを画面に表示します。"
   ],
   "extra_questions": [
     {
-      "question": "`\"price\"` という記述は何ですか？",
+      "question": "名前として使用できる書き方はどれ？",
       "options": [
-        "名前priceの参照",
-        "文字列リテラル",
-        "キーワード"
+        "3items",
+        "items3",
+        "if"
       ],
       "correct": 1,
       "feedback": [
-        "引用符の内側の文字を名前として調べるわけではありません。",
-        "文字の並びpriceを直接表します。",
-        "予約された語ではなく文字列の表記です。"
+        "最初の文字を数字にはできません。",
+        "英字から始まり、途中や末尾の数字は使えます。",
+        "ifは予約語です。"
       ]
     },
     {
-      "question": "print(\"120\" + \"3\") の結果が123にならない理由は何ですか？",
+      "question": "120と\"120\"をprintで表示すると、どちらも120と見える。元のデータの種類も同じ？",
       "options": [
-        "文字列同士の+は文字の並びをつなぐ操作だから",
-        "Pythonでは120と3の足し算ができないから",
-        "引用符も数として足されるから"
+        "同じ",
+        "異なる"
       ],
-      "correct": 0,
+      "correct": 1,
       "feedback": [
-        "整数の加算と文字列の連結は別の操作です。",
-        "整数120と3なら加算できます。",
-        "引用符は文字列の表記の一部で、ここでは文字列の内容には含まれません。"
+        "表示だけでは整数と文字列を区別できません。",
+        "120は整数、\"120\"は3文字の文字列です。"
+      ]
+    },
+    {
+      "question": "print(\"120\" + \"3\") の出力は？",
+      "options": [
+        "123",
+        "1203",
+        "120"
+      ],
+      "correct": 1,
+      "feedback": [
+        "整数同士の加算の場合は123になります。",
+        "3文字と1文字を順につなぎ、1203という4文字になります。",
+        "右の文字列も連結します。"
       ]
     }
-  ]
+  ],
+  "term_context": {
+    "print": {
+      "definition": "指定したデータを画面に表示するための機能。",
+      "explanation": "print(price)は名前priceから得た数を表示します。print(\"price\")なら5文字を表示します。",
+      "example": "print(120) → 120"
+    },
+    "name": {
+      "definition": "値を後から利用するために、プログラム内で使う名前。",
+      "explanation": "price = 120の後、priceという名前から整数120を取得できます。price = 150を実行すれば、同じ名前で150を取得できます。",
+      "example": "price"
+    },
+    "value": {
+      "definition": "プログラムが実際に扱うデータの内容。",
+      "explanation": "price = 120ではpriceは名前、整数120が値です。",
+      "example": "整数120、文字列price"
+    },
+    "assignment": {
+      "definition": "名前と値の対応を設定・変更する操作。",
+      "explanation": "price = 120では左側の名前priceから右側の整数120を利用できるようにします。",
+      "example": "price = 120"
+    },
+    "variable": {
+      "definition": "この節では、値を扱うためにプログラムで使う名前。",
+      "explanation": "priceが変数です。price = 120の後でprice = 150と書くと、同じ名前から別の数を取得できます。",
+      "example": "price = 150"
+    },
+    "identifier": {
+      "definition": "コード上で名前を表すための、規則に合った文字の並び。",
+      "explanation": "priceやitems3は名前を表せます。3itemsは先頭が数字で、ifは予約語なので自由な名前にできません。",
+      "example": "price、items3"
+    },
+    "syntax_error": {
+      "definition": "コードが言語の書き方の規則に合わないときに報告されるエラー。",
+      "explanation": "3items = 5では名前の書き方が規則に合いません。if = 120も予約語を自由な名前に使えないため不正です。",
+      "example": "3items = 5 → SyntaxError"
+    },
+    "keyword": {
+      "definition": "言語が文法上の役割を決めている語。",
+      "explanation": "ifは条件に応じて処理を選ぶ書き方に使う予約語です。priceのような自由な名前にはできません。",
+      "example": "if stock > 0:"
+    },
+    "string": {
+      "definition": "文字を順番に並べたデータ。",
+      "explanation": "\"120\"は1・2・0の3文字です。数120と同じ表示になっても足し算と文字をつなぐ処理は異なります。",
+      "example": "\"120\" + \"3\" → \"1203\""
+    },
+    "literal": {
+      "definition": "値をコードに直接書き表すための記法。",
+      "explanation": "120は数を直接指定し、\"price\"は5文字を直接指定します。引用符のないpriceは名前を調べる記述です。",
+      "example": "120、\"price\""
+    },
+    "symbol": {
+      "definition": "この節では、コードに書いて操作や意味を指定する印。",
+      "explanation": "+は左右の整数の足し算や文字列の連結を指定します。印の形が同じでもデータによって処理が変わる場合があります。",
+      "example": "+"
+    },
+    "type": {
+      "definition": "データの種類と、その種類で使える操作を定める仕組み。",
+      "explanation": "120は整数、\"120\"は文字列です。整数同士の+は加算、文字列同士の+は連結です。",
+      "example": "整数と文字列"
+    }
+  }
 }
