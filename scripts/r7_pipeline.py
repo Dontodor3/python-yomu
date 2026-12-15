@@ -212,9 +212,12 @@ def chapter2_batch(p):
     ids=chapter_ids(p,'2')
     old=load(R/'baselines/chapter2-r63.json')
     current=[p.current[i][1] for i in ids]
-    assert old[6]['examples']==current[6]['examples'], 'chapter-end examples changed'
+    reviewed=load(R/'baselines/chapter2-round1.json')
+    for i in (0,1,3,4):
+        assert reviewed[i]==current[i], ('unaffected approved lesson changed', ids[i])
+    assert old[6]['examples']==current[6]['examples'][:len(old[6]['examples'])], 'chapter-end examples changed'
     for a,b in zip(old[:3],current[:3]):
-        assert a['stable_id']==b['stable_id'] and a['examples']==b['examples']
+        assert a['stable_id']==b['stable_id'] and a['examples']==b['examples'][:len(a['examples'])]
         assert [q['question'] for q in [a]+a['extra_questions']]==[q['question'] for q in ([b]+b['extra_questions'])[:1+len(a['extra_questions'])]]
     questions=[q for l in current[:3] for q in [l]+l['extra_questions']]
     for q in questions:question_signature(q)

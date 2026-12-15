@@ -306,7 +306,7 @@ with sync_playwright() as p:
         s=page.locator('[data-assessment-summary="R3-2.7"]').inner_text()
         page.locator('#records-close').click()
         return s
-    assert '正解 0/8・誤答 0・解答確認 0・未回答 8' in summary()
+    assert '正解 0/10・誤答 0・解答確認 0・未回答 10' in summary()
     exercises=page.locator('main .exercise')
     def choose(i,correct=True):
         ex=exercises.nth(i)
@@ -317,8 +317,8 @@ with sync_playwright() as p:
         ex.locator('.answer-option').nth(j).click()
     choose(0);choose(7,False);choose(7);choose(8);exercises.nth(9).locator(':scope > button').click()
     s=summary()
-    assert '正解 1/8・誤答 1・解答確認 1・未回答 5' in s,s
-    assert '章末評価 2/8 正解・復習 1/7 正解' in s,s
+    assert '正解 1/10・誤答 1・解答確認 1・未回答 7' in s,s
+    assert '章末評価 2/10 正解・復習 1/7 正解' in s,s
     page.reload();page.wait_for_function("()=>document.querySelector('#lesson h1')?.textContent==='第2章の読解・予測・診断'")
     assert summary()==s
     page.locator('#records-open').click()
@@ -344,7 +344,7 @@ with sync_playwright() as p:
     assert rec['answers']['R3-2.7/11']['first_status']=='unknown',rec
     page.locator('#records-close').click()
     s=summary()
-    assert '正解 1/8・誤答 1・解答確認 2・未回答 3・初回不明 1' in s,s
+    assert '正解 1/10・誤答 1・解答確認 2・未回答 5・初回不明 1' in s,s
     assert '旧版回答履歴あり 1問' in s,s
     choose(11)
     assert page.evaluate(get_records)['answers']['R3-2.7/11']['first_status']=='unknown'
