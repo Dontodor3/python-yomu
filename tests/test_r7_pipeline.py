@@ -54,6 +54,19 @@ class Mutation(unittest.TestCase):
      self.assertNotEqual(r.returncode,0)
      self.assertIn(case['error'],r.stderr)
     else:self.assertEqual(r.returncode,0,r.stderr)
+ def test_chapter2_print_value_and_file_progress(self):
+  import contextlib, io
+  for source,expected in [('print(3 + 5)','8\n'),('print(print(8))','8\nNone\n'),('print(print(14 + 5))','19\nNone\n')]:
+   out=io.StringIO()
+   with contextlib.redirect_stdout(out): value=eval(source)
+   self.assertIsNone(value,source)
+   self.assertEqual(out.getvalue(),expected,source)
+  # Interactive one-line submission is distinct from compiling a whole file.
+  out=io.StringIO()
+  with contextlib.redirect_stdout(out):
+   exec(compile('print("受付")','<interactive>','single'))
+   with self.assertRaises(SyntaxError): compile('print(40 *)','<interactive>','single')
+  self.assertEqual(out.getvalue(),'受付\n')
  def test_choice_cue_mutation(self):
   bad=[{'options':['short','much longer correct answer','other'],'correct':1} for _ in range(8)]
   self.assertRaises(AssertionError,p.check_choice_cues,bad)

@@ -243,7 +243,7 @@ def chapter2_batch(p):
     report={'chapter':2,'batch':'A','fingerprints':{id:fingerprint(p,id) for id in ids[:3]},'choice_cues':cues,'candidate_groups':candidates,'resolved_term_decisions':resolved,'term_errors':pending,'scope':'mechanical coverage and author candidate decisions only; not independent approval'}
     dump(W/'chapter2-batch-a.json',report)
     print('CHAPTER2_BATCH_A',json.dumps(report,ensure_ascii=False))
-    assert not pending,pending
+    pending_a=pending[:]
     for a,b in zip(old[3:6],current[3:6]):
         assert a['stable_id']==b['stable_id'] and a['examples']==b['examples'][:len(a['examples'])]
         assert [q['question'] for q in [a]+a['extra_questions']]==[q['question'] for q in ([b]+b['extra_questions'])[:1+len(a['extra_questions'])]]
@@ -255,6 +255,16 @@ def chapter2_batch(p):
         assert a['stable_id']==b['stable_id']
         assert a['examples']==b['examples'][:len(a['examples'])]
         assert [q['question'] for q in [a]+a['extra_questions']]==[q['question'] for q in ([b]+b['extra_questions'])[:1+len(a['extra_questions'])]]
+    for a,b in zip(reviewed,current):
+        assert a['examples']==b['examples'][:len(a['examples'])], ('reviewed examples changed',a['stable_id'])
+        before=[a]+a['extra_questions']; after=[b]+b['extra_questions']
+        for i,(q,r) in enumerate(zip(before,after)):
+            if q.get('assessment')=='type-purpose':
+                assert q['feedback'][2]=='掛け算では合計個数78となってしまいます。'
+                q={**q,'feedback':q['feedback'][:2]+['掛け算の結果は78で、求める合計19とは一致しません。']}
+            assert question_signature(q)==question_signature(r), ('reviewed question changed',a['stable_id'],i)
+            for key in ('revision','assessment','assessment_cases','practice_cases'):
+                assert q.get(key)==r.get(key), (a['stable_id'],i,key)
     check_assessment(current)
     authored=load(R/'reviews/chapter2-bc-term-decisions.json')
     groups={}; resolved={}; pending=[]
@@ -275,7 +285,7 @@ def chapter2_batch(p):
     report={'chapter':2,'batch':'BC','fingerprints':{id:fingerprint(p,id) for id in ids},'choice_cues':check_choice_cues([q for l in current for q in [l]+l['extra_questions']]),'initial_cues':check_choice_cues([q for q in current[-1]['extra_questions'] if q.get('assessment')]),'candidate_groups':groups,'resolved_term_decisions':resolved,'term_errors':pending}
     dump(W/'chapter2-bc.json',report)
     print('CHAPTER2_BC',json.dumps(report,ensure_ascii=False))
-    assert not pending,pending
+    assert not pending_a and not pending,pending_a+pending
 
 def main():
     a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate','chapter2-batch']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
