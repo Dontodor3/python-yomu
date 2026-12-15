@@ -1,0 +1,322 @@
+{
+  "chapter": 3,
+  "round": 1,
+  "role": "independent_ai",
+  "session_ref": "2026-12-15 第3・4章一括独立教育審査（執筆側と別セッション）",
+  "reviewed_commit": "8d34c2f77a78fca72725a63c5c7d16ad5a7198e8",
+  "manuscript_commit": "f626d24add1a3f2c234cb9b46101b51775660a33",
+  "manuscript_blob": "ac45cf525e174918aa892fe2fa97e3d5ad007e15",
+  "mechanical_commit": "f626d24add1a3f2c234cb9b46101b51775660a33",
+  "mechanical_run": "https://github.com/Dontodor3/python-yomu/actions/runs/49490225435",
+  "scope": {
+    "current": "全14節の本文・詳細・実行例・設問を取得し、主要局所カード、除外53件、SVG、trace、操作模型JS、旧基準版実行例と問題文、旧資産索引・関連旧実文を照合。CIログから14指紋、term_errors/structural_errors空、全28工程成功を確認。著者結論は根拠にしない。",
+    "limits": "全314カードの全フィールドを個別精査したとはしない。全旧版/全旧節の再取得、原典の再取得、独立ブラウザ実行、fingerprint独自再生成、Python record、人間試読、実機は未実施。時間・トークン未計測。前回の審査側と同一、盲検ではない。",
+    "version_check": "候補から審査開始HEADまでは管理記録のみ。CIログの14指紋を確定し保存。"
+  },
+  "lessons": {
+    "name": {
+      "fingerprint": "2da6a8bbafde005d4376ebf19b4ece05062c3d649ea69e06b4b03da8864d02e0",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "横の長さが10mになれば",
+          "evidence": "重複変更の必要から名前・代入・文へ導く。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "右側は値を得る式",
+          "evidence": "右辺評価→名前設定、名前と文字列の区別が正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "幅を設定する行だけを変更",
+          "evidence": "旧幅変更とC宣言比較、可変模型を回収。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "幅を一か所で設定する利点は？",
+          "evidence": "4問の役割・引用符・一か所設定・新例を確認。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "矢印は名前を式として使うと",
+          "evidence": "名前と対象のSVG、幅8/10の模型の計算が対応。"
+        }
+      },
+      "defects": []
+    },
+    "name-rules": {
+      "fingerprint": "b2f87ef6d04fc22d332df9b0d435d2800cd11f065438bc5af30b5775f2a75225",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "名前を自分で選べるといっても",
+          "evidence": "識別子定義の後に規則・例・失敗・命名を説明。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "最初の文字には英字またはアンダースコア",
+          "evidence": "ASCIIに限定しUnicodeを詳細へ。予約語と利用可能性を分ける。"
+        },
+        "legacy": {
+          "status": "fail",
+          "anchor": "文字の規則を満たすことと",
+          "evidence": "旧4.1.2の組込み名衝突の診断機能が未回収（C3-01）。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "半角英字・数字・_の範囲で識別子として使える候補は？",
+          "evidence": "4問の正答・誤答解説は妥当。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "名前を選ぶ際は",
+          "evidence": "局所カードと文字規則表の対応を確認。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C3-01",
+          "severity": "medium",
+          "anchor": "名前の文字の規則だけで使える名前が決まらない理由の一つです。",
+          "reason": "旧4.1.2では予約語と、文法上有効だが組込みの名前を覆い隠すprintへの代入を区別し、合法名・不正名・組込み名を選択する操作と失敗例を用意していた。現3.2は詳細でprintの再束縛を避けるよう述べるのみ、4.3でdef/returnの予約語は説明するが、4.1で関数オブジェクトと呼び出しを導入した後にも組込み名の衝突の診断例がない。",
+          "impact": "名前の規則に合うこと、名前の束縛があること、呼び出せる対象を指すことを混同し、AIコードでlen/printを整数などに再束縛した場合のTypeErrorを診断できない。",
+          "required_fix": "3.2から4.1の既習範囲に合わせ、予約語と組込み名を区別する短い説明を置き、4.1でlen等を再束縛する独立した誤例と診断・修正を示す。3.2では未習の呼び出し仕様を前提にせず後続参照を置く。旧の操作教材は等価な読解練習で代替可。"
+        }
+      ]
+    },
+    "object-min": {
+      "fingerprint": "139b94a18f98bba44842b7b451603184141fc999912b2ab7657569fb8c06f189",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "名前は実行中に扱う具体的な対象に結び付けられます。",
+          "evidence": "名前→対象→値/型/同一性→束縛の順。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "三つの別々の対象を指すわけではありません。",
+          "evidence": "b=aの共有と動的型付けを区別。クラスとインスタンスは排他的でない。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "整数オブジェクトの再利用の有無を",
+          "evidence": "旧3.2.1の三性質と型/クラス説明を保持。可変性詳細は後置。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "b = a が行うことは？",
+          "evidence": "4問の共有、型、図、複製の誤解を確認。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "左の二つの白い枠が名前",
+          "evidence": "SVGは二名から一対象、物理配置ではない。"
+        }
+      },
+      "defects": []
+    },
+    "rebind": {
+      "fingerprint": "b6772278da5681da6f8181d1188308797887685c9490e5af977f6291e6f0c632",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "右辺の計算が終わってから名前が変わる",
+          "evidence": "結果予測から再束縛、不変、状態へ。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "右辺の評価が失敗した場合には",
+          "evidence": "右辺評価直後と代入後、失敗で束縛が変わらない例が正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "右辺の評価と名前の変更の間にも段階",
+          "evidence": "段階模型と逐次状態表を維持。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "x = 3 の後、x = x + 1 の右辺の評価直後（代入前）は？",
+          "evidence": "4問の正答・誤答解説を確認。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "状態表は実際のメモリ全体の表ではなく",
+          "evidence": "trace6行と段階選択のJSが説明と一致。"
+        }
+      },
+      "defects": []
+    },
+    "statement": {
+      "fingerprint": "1f346764553eeda13bfe2ceef133548f3d923f24789ea0e3bab17f28c4cd864e",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "同じコードが両方の観点で説明される場合",
+          "evidence": "式→式文→代入文→行→コメントの順が明瞭。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "通常の代入文全体は式ではありません。",
+          "evidence": "print全体Noneと表示を区別、物理/論理行の例は正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "この例は4物理行、2論理行、2文です。",
+          "evidence": "旧2.4.1/2.5.2の分類と行の比較を維持。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "x = 7; y = 9 は何物理行・何論理行・何文？",
+          "evidence": "4問は分類・無出力・コメント・行数を測る。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "ファイルに記録された改行",
+          "evidence": "newlineカードがファイル内改行でなくprint末尾改行を説明（C3-02）。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C3-02",
+          "severity": "medium",
+          "anchor": "ファイルに記録された改行",
+          "reason": "局所用語カードに他節の例が残る。3.5 newlineの説明はprintが末尾改行する話で、ファイル中の物理行の改行を説明する本文の初出と不整合。3.6 stateの『この演習では各行の実行後のa,bの参照先を追います』は本節にa,bの例がない。4.2/4.4/4.7にも同じstate説明、4.3 newlineに同じprint説明が混入。",
+          "impact": "初出ポップアップを読んでも現節の概念と具体例が対応せず、ページ独立性と文脈に適した辞典の要件に違反。",
+          "required_fix": "列挙したカードおよび同型の使い回しを両章横断で確認し、定義は保持して説明・例を各節に合わせる。3.5/4.3 newlineはコードの物理行や括弧内改行、3.6 stateは未束縛/None/0/空文字列、4.2はxと画面、4.4はn/resultの呼び出し、4.7は仮引数と局所状態。"
+        }
+      ]
+    },
+    "unbound": {
+      "fingerprint": "2900f829af51bbb04da8e99f98339a0119799bfb36b2e443473d9a9bacc8bae1",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "名前がコードに書いてあることと",
+          "evidence": "未設定→大小文字→0/空文字列/Noneを対照。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "名前がNoneに結び付いていれば",
+          "evidence": "新しい環境、先行行失敗、未束縛とNoneを区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "空文字列のprintは改行を出すので",
+          "evidence": "旧NameErrorと未束縛比較の模型を回収。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "print(total) の後に total = 12 がある。新しい環境で実行すると？",
+          "evidence": "4問は失敗理由と値設定の区別を測る。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "名前が見つからない状態とは異なります。",
+          "evidence": "stateカードのa,b例は現節にない（C3-02）。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C3-02",
+          "severity": "medium",
+          "anchor": "名前が見つからない状態とは異なります。",
+          "reason": "局所用語カードに他節の例が残る。3.5 newlineの説明はprintが末尾改行する話で、ファイル中の物理行の改行を説明する本文の初出と不整合。3.6 stateの『この演習では各行の実行後のa,bの参照先を追います』は本節にa,bの例がない。4.2/4.4/4.7にも同じstate説明、4.3 newlineに同じprint説明が混入。",
+          "impact": "初出ポップアップを読んでも現節の概念と具体例が対応せず、ページ独立性と文脈に適した辞典の要件に違反。",
+          "required_fix": "列挙したカードおよび同型の使い回しを両章横断で確認し、定義は保持して説明・例を各節に合わせる。3.5/4.3 newlineはコードの物理行や括弧内改行、3.6 stateは未束縛/None/0/空文字列、4.2はxと画面、4.4はn/resultの呼び出し、4.7は仮引数と局所状態。"
+        }
+      ]
+    },
+    "state-check": {
+      "fingerprint": "fc372e34038b147e08913bfd8f2a30d74b10e931d1b2020e03d79cb93c288031",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "fail",
+          "anchor": "次の短い例の1行目と2行目を文として分類した上で",
+          "evidence": "問題3の要求する二行の分類の解答がない（C3-03）。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "修正するならcoutをcountに変更します。",
+          "evidence": "状態追跡、更新前保存、NameErrorの修正自体は正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "before = scoreが更新の後にあるので",
+          "evidence": "旧例題を復習に保持、別条件の検証を促す。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "復習と章末評価",
+          "evidence": "復習4問/初見8問、位置12/12/12、初見コード重複なし。新規問題の正答解説は妥当。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "理由の自己説明は採点しません。",
+          "evidence": "状態表と閉じた解答の導入は対応。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C3-03",
+          "severity": "minor",
+          "anchor": "次の短い例の1行目と2行目を文として分類した上で",
+          "reason": "3.7問題3では二行の文の分類と失敗箇所を要求するが、解説はcoutの修正とNameErrorだけで、1行目が代入文、2行目が呼び出し式を置いた式文という回答が欠ける。",
+          "impact": "自己説明の答え合わせが一部できない。",
+          "required_fix": "問題3の解説に二行の分類と括弧内の式が失敗する点を明記。"
+        }
+      ]
+    }
+  },
+  "chapter_verdict": "fail",
+  "summary": "第3章：2/7節合格、5/7差戻し。C3-01/02/03。",
+  "assessment_audit": {
+    "questions": 36,
+    "initial_assessments": 8,
+    "positions": [
+      12,
+      12,
+      12
+    ],
+    "longest_first": [
+      16,
+      36
+    ],
+    "longest_last": [
+      19,
+      36
+    ],
+    "shortest_first": [
+      7,
+      36
+    ],
+    "shortest_last": [
+      9,
+      36
+    ],
+    "initial_longest_first": [
+      3,
+      8
+    ],
+    "initial_longest_last": [
+      4,
+      8
+    ],
+    "initial_shortest_first": [
+      1,
+      8
+    ],
+    "initial_shortest_last": [
+      2,
+      8
+    ],
+    "exact_assessment_code_reuse": 0
+  }
+}
