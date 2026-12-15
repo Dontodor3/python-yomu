@@ -1,0 +1,297 @@
+{
+  "chapter": 1,
+  "role": "independent_ai",
+  "session_ref": "2026-12-15 第1章独立教育審査担当チャット（第1回審査と同じ独立審査セッション、執筆セッションとは別。内部会話IDは取得不可）",
+  "round": 2,
+  "reviewed_commit": "3f0b9ce2738aecf75e2d3c70d46e95ead9af65c2",
+  "manuscript_commit": "66602de5a1764588f69239d6fa195380ce7e03a3",
+  "manuscript_blob": "7afa71ac8c1f515a3454c03e657ba23dda41250e",
+  "mechanical_commit": "66602de5a1764588f69239d6fa195380ce7e03a3",
+  "mechanical_run": "https://github.com/Dontodor3/python-yomu/actions/runs/49436128454",
+  "previous_review_archive": "docs/education/r7/reviews/chapter1-independent-round1-2cb3165.json",
+  "previous_review_blob": "4f7001b4041db1e2a4677b155f02c7cb8239517c",
+  "scope": {
+    "current": "第1回に全文読解済みの原稿と現行原稿の全6節・本文と詳細の差分を照合し、現行の全42問と選択肢・解説、21実行例、125局所カード（変更項目とマーカーを再照合）、新規SVG/操作模型の記述と生成JS・旧test/modes実装、評価表示と回答記録実装を確認。新規初見評価のコードと既出本文/詳細/実行例/復習問題を文字列照合。旧1.1〜1.9、R6.3の既確認実物と資産索引の証拠を再利用。現行の判断を行い前回8件と対応。",
+    "limits": "前回と同じ審査担当チャットのため前回指摘を知らない盲検ではない。著者判定を根拠にしない。全履歴の逐語再調査、全体辞典全項目の再取得、人間試読、実機独立操作は未実施。CIは実行記録を確認、今回の独立審査でブラウザは再実行していない。Python recordコマンドは実行環境なし、アンカーと保存fingerprint整合を別検査。利用量/所要時間未計測。",
+    "version_check": "HEADは指定3f0b9ce、対象原稿blob一致。66602deからの変更は管理文書と証拠/進捗のみ。PROGRESS、pilot-status、rereview-evidenceの6 fingerprint一致。",
+    "specifications": [
+      "https://docs.python.org/3.14/reference/simple_stmts.html#expression-statements",
+      "https://docs.python.org/3.14/library/functions.html#print",
+      "https://docs.python.org/3.14/library/sys.html#sys.displayhook",
+      "https://docs.python.org/3.14/tutorial/interpreter.html"
+    ],
+    "prior_scope": "旧版移管予定（photo、名前を使った誤り、自由入力など）は後続章で検証。移管完了とは扱わない。"
+  },
+  "lessons": {
+    "run": {
+      "fingerprint": "f694855d102fe7c13e5ee4a5b69f3f29067edc3807377ea74051ec1076f06701",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "まず駅の写真を選び",
+          "evidence": "写真の日付比較を実際にたどった後、データ、処理、装置、指示、実行、言語、コードの順に説明。本文は前回版と同一で、既確認の導入の連続性を保持。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "このコードは7と5の和を表していて、その数は12です。",
+          "evidence": "通常実行の無出力と0を区別し、処理系の実装上の最適化を排除しない表現。ソースの局所定義も誤りを含む記述に拡張。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "表示する順番を変えても",
+          "evidence": "旧写真・電卓・OS、温度・旅費の例が本文または詳細に残り、前回の5例8問の意味を保持。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "次の二行を本教材の通常の実行欄で動かしたときに",
+          "evidence": "解答付き例と別数の予測を区別、選択肢の並べ替え後の正解・フィードバックも一致。節内は練習として成立。章全体の選択肢長による評価欠陥はentry-checkのC1-09で集約。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "中央の「具体例」でCPU、電卓アプリ、Windowsを順に探します。",
+          "evidence": "分類表の読み方・26カードと本文マーカーの対応を保持。局所sourceカードを改めた。"
+        }
+      },
+      "defects": []
+    },
+    "data-flow": {
+      "fingerprint": "03c74c0a406a2baa10b826275a7421f26e4c4df074dee78c88ab631a4471dd6a",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "実際の室温は23℃だったかもしれません。",
+          "evidence": "記録の意味→記録の真偽→温度差→境界へ進む。記録が正しいことを別に確認する理由が具体的。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "何を記録した数かが分かることと、その記録が現実と一致することは別です。",
+          "evidence": "数21に意味を与えることと実測の信頼性を区別。時系列、途中の不明、入力と出力の関係も適切。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "数を選び直すと最初の段階に戻ります。",
+          "evidence": "旧flow・meaningに対応する2操作を新本編へ回収。pilotDataModelsの選択・reset・3段階表示・意味変更を確認。音声ファイルの境界SVGも復元。旧実装の完全同一ではないが目的を満たす。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "降水量を記録する装置が測定の記録を送信し",
+          "evidence": "録音以外の事例で境界を適用。故障した温度計の記録の意味と正しさの問題も追加。6問の正解・解説を確認。章横断の長さ偏りはC1-09。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "中央の枠に入る矢印は録音アプリからの出力",
+          "evidence": "録音から文字起こしの枠と矢印を説明し、ファイルを定義。意味模型の見出し、電卓画面と内部差、ボタンの動作が本文と生成JSで対応。14局所カード。"
+        }
+      },
+      "defects": []
+    },
+    "language": {
+      "fingerprint": "57e6b23ca59951c9d91c1c30a1dc93bb8566c784fbf28aca908636265c8e5520",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "エスペラントは人工言語ですが",
+          "evidence": "言語分類の軸を分け、反例で包含を説明した後、具体的記述・処理系・コンパイラ/インタプリタへ進む。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "書き方を間違えた記述もコードと呼びますが",
+          "evidence": "ソースコードと妥当な構文の区別が本文と局所カードで明確になり、意図したSyntaxError例と整合。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "星印そのものが掛け算を行っているのではなく",
+          "evidence": "旧記号対応図の機能は具体的な数学記号とPythonの記号、誤例で保持。形式言語の別軸と処理系の内部は詳細と本文で保持。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "人工言語とプログラミング言語の関係として適切なのは？",
+          "evidence": "4問は説明済みの概念を問う練習として成立。章末には別コードの処理系分類も追加。長さの偏りはC1-09。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "コードが言語の構文（コードの書き方や組み合わせの規則）を満たさないことに関わるエラー。",
+          "evidence": "SyntaxErrorカードの構文の語義補足で未習概念の飛躍を回避。27カードを保持し、言語・コード・処理系図の点線/実線の意味を本文で区別。"
+        }
+      },
+      "defects": []
+    },
+    "run-modes": {
+      "fingerprint": "e4da7cbd76c77e0db8e3305130dab2e0bf595ee016606db59b3207794512f85d",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "利用者が入力するのはその右側だけで",
+          "evidence": "対話の入力待ち印→入力コード→答え→次の待機を順に読む。ファイルの導入も具体的。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "None",
+          "evidence": "標準対話ではNone以外の式の値を自動表示する仕様（Python 3.14 simple_stmts 7.1）。printによる出力とNoneを返すことを分ける。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "これは画面を再現した学習用モデル",
+          "evidence": "旧modesの操作を保持。新ビルドでcalc.pyに名前を合わせる。写真加工・ストレージの詳しい操作は後続へ移管予定のまま。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "標準の対話モードと通常のスクリプト実行で、それぞれ print(3 + 4)",
+          "evidence": "4問の既習範囲・正解・解説の対応を確認。異なる数のprintが一度表示される理由を判断する練習。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "選択を変えたら「実行する」を押し直して比較してください。",
+          "evidence": "操作手順、表示欄、モデルと実行欄の違いを説明。22局所カード、sourceカードの修正。"
+        }
+      },
+      "defects": []
+    },
+    "expect": {
+      "fingerprint": "138dde533bcdb0b3d6bcc5699c97d8d0ecad1fadb0e7a3b2a9f25a019aa2868f",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "まずコード内に数を直接書く試作でこの働きを確かめます。",
+          "evidence": "必要な仕様、計算方法、期待、実際、修正、検証の順を維持。試作と完成した道具の関係を本文で明示。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "一つの完成した道具に別の数を入力して試した記録ではありません。",
+          "evidence": "別コードの結果表を『各試作の出力』に変更。単価/個数を選べる同一実装の模型と区別し、print(480)のコードがある場合と観測だけの場合を別々に扱う。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "方法を変えずに入力だけを変えることと、道具の方法自体を修正することを区別してください。",
+          "evidence": "旧test模型を本編に戻し、価格・個数・方法のselectと実行ボタンで固定3個と入力個数を比較できることをsrc/js/04.jsで確認。固定単価と入力の区別は詳細に保持。名前を使った旧誤例の後置は妥当。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "単価と個数を変えて使える道具のコードが print(480) だけでした。",
+          "evidence": "コードの提示がある場合に仕様不適合を断定し、出力のみでは断定できない別問も追加。5問の正答理由を確認。章横断の評価の手掛かりはC1-09。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "左欄は仕様から求めた期待結果、右欄は選んだ方法での実際の結果です。",
+          "evidence": "表と模型の目的、読み順、操作、選べる条件、実Pythonではない点を説明。22カードの対応を維持。"
+        }
+      },
+      "defects": []
+    },
+    "entry-check": {
+      "fingerprint": "5738e19f4571abf694b19db8965819b1337527df27d023f6bc14b654361989ab",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "前半はここまでの復習、後半は初めて見た場面についての判断です。",
+          "evidence": "本文は解答付き例・予測・偶然一致の理由を説明し、その後に復習7問と初見8問を分離する。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "最初の条件だけでは違いを見つけられなかった理由",
+          "evidence": "初見8問の計算・入出力・言語・仕様・同一実装・識別テスト・データ意味・符号の正答とフィードバックは正確。新規コードは既出本文、詳細、例、復習問に同一文字列なし。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "各列の台数は2台に保ち、列の数だけを3に変えます。",
+          "evidence": "偶然一致の検証機能と旧7問を復習として維持。初見8問の追加で題材の幅を拡張。"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "後半では、まだ解答を見ずに自分で予想し、選んだ後で理由を確かめてください。",
+          "evidence": "初見問題の重複と正解位置偏りは解消。しかし42問の選択肢文字数（JS length、同長なら先頭）で最長だけ選ぶと35/42正答、初見8問では7/8正答。6節別6/8,5/6,4/4,2/4,5/5,13/15。正解に理由を含め、誤答は短い断言が多い。初回記録は各問題にfirst_statusを保存するが、学習記録一覧は直近statusの正解を全15問で集計し、初見8問の初回成績の独立集計を表示しない。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "左の「観点」を質問として読み",
+          "evidence": "表の読み順と各観点を保持。14カードの対応、source定義の修正確認。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C1-09",
+          "severity": "major",
+          "anchor": "後半では、まだ解答を見ずに自分で予想し、選んだ後で理由を確かめてください。",
+          "reason": "選択肢の最長（同長時は最初）を選ぶだけで全42問35問、初見8問7問に正答。初見の例：modeの選択肢文字数22/41/23で正解は41、languageは29/28/57で正解57、same-implementationは18/31/22で正解31。正解位置は改善済みだが、正解だけが複数条件と理由を詳述する形式上の手掛かりが強い。修正で生じたと断定せず、前回の見落としを含む新規検出とする。",
+          "impact": "内容理解がなくても初見評価87.5%、全問83.3%を得られるため、章の到達度評価として重大。正答位置だけ検査しても防げない。",
+          "required_fix": "正誤の選択肢を同じ粒度・構文・理由の有無に揃える。機械的な文字数合わせではなく、実際に初学者が持ち得る誤解を同程度の説明で表す。全42問を再点検し、初見8問を優先。選択肢順序・長さのみのベースラインを回帰検査し、選択肢以外で理由を生成する課題も適切に併用（採点しない場合は自己説明と明記）。正答・誤答理由・既存記録の対応を保全。"
+        },
+        {
+          "id": "C1-10",
+          "severity": "medium",
+          "anchor": "以下は二種類の問いです。前半はここまでの復習、後半は初めて見た場面についての判断です。",
+          "reason": "生成JSの個別問題ではfirst_statusを保存して初回と今回を表示する。しかしsrc/js/07.jsの学習記録一覧は a.filter(([, v]) => v.status === 'correct').length を全15問で集計し、復習7問と初見8問の初回成績を分離しない。初回誤答→再回答正解も一覧の正解数を増やす。",
+          "impact": "個別には履歴が残るが一覧の正解数から初見到達度は読み取れない。復習の成果と初回の測定値を混同しやすい。",
+          "required_fix": "章末初見評価について初回正解/誤答/解答確認/未回答を別集計し、復習・最新回答成績とは明示的に分離する。初回8問が全て未回答の段階から再回答、再読込、記録インポートまで回帰確認。自由記述の理由は測っていない旨も表示。"
+        }
+      ]
+    }
+  },
+  "prior_defect_resolution": [
+    {
+      "id": "C1-01",
+      "status": "resolved",
+      "evidence": "1.2温度計故障例と記録の真偽、カード、問題を追加。"
+    },
+    {
+      "id": "C1-02",
+      "status": "resolved",
+      "evidence": "新本編のmeaning/flowを実装、音声ファイル境界図、降水量の転移問。"
+    },
+    {
+      "id": "C1-03",
+      "status": "resolved",
+      "evidence": "1.3本文と全6節のsourceカードで誤記を含む旨明示。"
+    },
+    {
+      "id": "C1-04",
+      "status": "resolved",
+      "evidence": "SyntaxErrorカードに構文の局所定義。"
+    },
+    {
+      "id": "C1-05",
+      "status": "resolved",
+      "evidence": "別試作の表と同一実装の入力テストを分離し旧test模型を復元。"
+    },
+    {
+      "id": "C1-06",
+      "status": "resolved",
+      "evidence": "print(480)を見た場合の断定と出力のみの判断不能を別問化。"
+    },
+    {
+      "id": "C1-07",
+      "status": "resolved",
+      "evidence": "旧問題を復習7問に分離、初見8問と新規コードを確認。形式的手掛かりと記録集計は新規C1-09/10。"
+    },
+    {
+      "id": "C1-08",
+      "status": "resolved",
+      "evidence": "位置偏りは42問の分布1=14、2=13、3=14、4=0、5=1（5択の一問のみ）へ改善。長さによる偏りは別欠陥C1-09。"
+    }
+  ],
+  "assessment_audit": {
+    "questions": 42,
+    "initial_assessments": 8,
+    "answer_positions": [
+      14,
+      13,
+      14,
+      0,
+      1
+    ],
+    "longest_first_tie_policy": "各選択肢のJS文字列length、同長なら最初の選択肢を選択",
+    "longest_correct": 35,
+    "initial_longest_correct": 7,
+    "tied_items": 4,
+    "initial_questions_have_same_code_in_prior_content": 0,
+    "scope": "テキスト・生成コードの決定的集計。実際の学習者がこの戦略を使う割合や学習効果は未測定。"
+  },
+  "chapter_verdict": "fail",
+  "summary": "前回8件の個別修正要求は解消。節固有の本文・仕様・操作・練習は1.1〜1.5合格、章末評価は新規検出C1-09（重大）とC1-10（中）で差戻し。1.6の評価が章全体に及ぶため章承認は保留。全42問の選択肢改訂の影響範囲も再審査する。人間試読未実施。"
+}
