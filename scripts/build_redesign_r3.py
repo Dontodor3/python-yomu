@@ -184,13 +184,13 @@ function pilotNameFunctionModels(){
     const render=()=>{const data=paint(select.value,phase);el.querySelector('code').textContent=data[0];el.querySelector('.r7-model-text').textContent=data[1];el.querySelector('output').textContent=data[2];if(btn)btn.disabled=phase>=2;};
     select.onchange=()=>{phase=0;render()};if(btn)btn.onclick=()=>{phase=Math.min(2,phase+1);render()};render();
   }
-  model('r7-width','横幅（m）',['8','10'],s=>{const w=Number(s);return ['width = '+s+'\nheight = 5\nprint(width * height)\nprint(2 * (width + height))\nprint("width")','width → 整数'+s,'画面出力：\n'+w*5+'\n'+2*(w+5)+'\nwidth']});
-  model('r7-rebind-stage','段階',['右辺評価前','右辺評価直後','代入完了'],s=>['x = 3\nx = x + 1',['x → 3、右辺：未評価','x → 3、右辺：4','x → 4、右辺：4'][['右辺評価前','右辺評価直後','代入完了'].indexOf(s)],'画面出力なし']);
-  model('r7-line-model','記述',['括弧内で改行','セミコロンで区切る'],s=>s==='括弧内で改行'?['x = (\n    2 + 3\n)','物理行3・論理行1・代入文1','画面出力なし']:['x = 2; y = 3','物理行1・論理行1・代入文2','画面出力なし']);
-  model('r7-name-status','名前の状態',['未設定','None','0','空文字列'],s=>{const v=s==='空文字列'?'""':s;return [(s==='未設定'?'':'total = '+v+'\n')+'print(total)',s==='未設定'?'total → 対応なし':'total → '+v,s==='未設定'?'画面出力なし／NameError':s==='空文字列'?'画面出力：改行1個':'画面出力：'+s]});
-  model('r7-call-model','文字列',['cat','apple','banana'],(s,p)=>['print(len("'+s+'"))','文字： '+Array.from(s).map(c=>'['+c+']').join(' ')+'\nlenの戻り値：'+(p?s.length:'未評価'),'画面出力：'+(p===2?s.length:'なし')+'\nprint全体の戻り値：'+(p===2?'None':'未評価')],true);
-  model('r7-return-model','呼び出し',['abs(-3)','print(3)'],s=>['x = '+s+'\nprint(x)','右辺の戻り値・xの参照先：'+(s==='abs(-3)'?'整数3':'None'),'画面出力：\n'+(s==='abs(-3)'?'3':'3\nNone')]);
-  model('r7-fee-model','入力文字列',['3','4','0','abc'],s=>['text = "'+s+'"\npeople = int(text)\nprint(1200 / people)','変換結果：'+(s==='abc'?'ValueError':s)+'\n除算の評価結果：'+(s==='abc'?'未実行':s==='0'?'ZeroDivisionError':(1200/Number(s)).toFixed(1)),'画面出力：'+(s==='abc'||s==='0'?'なし':(1200/Number(s)).toFixed(1))]);
+  model('r7-width','横幅（m）',['8','10'],s=>{const w=Number(s);return ['width = '+s+'\\nheight = 5\\nprint(width * height)\\nprint(2 * (width + height))\\nprint("width")','width → 整数'+s,'画面出力：\\n'+w*5+'\\n'+2*(w+5)+'\\nwidth']});
+  model('r7-rebind-stage','段階',['右辺評価前','右辺評価直後','代入完了'],s=>['x = 3\\nx = x + 1',['x → 3、右辺：未評価','x → 3、右辺：4','x → 4、右辺：4'][['右辺評価前','右辺評価直後','代入完了'].indexOf(s)],'画面出力なし']);
+  model('r7-line-model','記述',['括弧内で改行','セミコロンで区切る'],s=>s==='括弧内で改行'?['x = (\\n    2 + 3\\n)','物理行3・論理行1・代入文1','画面出力なし']:['x = 2; y = 3','物理行1・論理行1・代入文2','画面出力なし']);
+  model('r7-name-status','名前の状態',['未設定','None','0','空文字列'],s=>{const v=s==='空文字列'?'""':s;return [(s==='未設定'?'':'total = '+v+'\\n')+'print(total)',s==='未設定'?'total → 対応なし':'total → '+v,s==='未設定'?'画面出力なし／NameError':s==='空文字列'?'画面出力：改行1個':'画面出力：'+s]});
+  model('r7-call-model','文字列',['cat','apple','banana'],(s,p)=>['print(len("'+s+'"))','文字： '+Array.from(s).map(c=>'['+c+']').join(' ')+'\\nlenの戻り値：'+(p?s.length:'未評価'),'画面出力：'+(p===2?s.length:'なし')+'\\nprint全体の戻り値：'+(p===2?'None':'未評価')],true);
+  model('r7-return-model','呼び出し',['abs(-3)','print(3)'],s=>['x = '+s+'\\nprint(x)','右辺の戻り値・xの参照先：'+(s==='abs(-3)'?'整数3':'None'),'画面出力：\\n'+(s==='abs(-3)'?'3':'3\\nNone')]);
+  model('r7-fee-model','入力文字列',['3','4','0','abc'],s=>['text = "'+s+'"\\npeople = int(text)\\nprint(1200 / people)','変換結果：'+(s==='abc'?'ValueError':s)+'\\n除算の評価結果：'+(s==='abc'?'未実行':s==='0'?'ZeroDivisionError':(1200/Number(s)).toFixed(1)),'画面出力：'+(s==='abc'||s==='0'?'なし':(1200/Number(s)).toFixed(1))]);
 }
 function pilotTrace(trace){
   const el=document.getElementById('pilot-trace');

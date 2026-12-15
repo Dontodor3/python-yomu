@@ -6,10 +6,13 @@
     "title": "名前を使って処理を呼び出す",
     "goal": "関数と呼び出し式を区別し、引数・評価結果を追える。",
     "track": "python",
-    "body": "<p>数の絶対値を求める、<span data-reviewed-term=\"string\">文字列</span>の長さを調べる、結果を表示する、といった仕事には、<span data-reviewed-term=\"python\">Python</span>にあらかじめ用意されている機能を利用できます。毎回その処理の手順をすべて書く必要はありません。まず、数の正負にかかわらず0からの距離（絶対値）を求める機能absを使います。例えば-3の絶対値は3です。</p>\n<p>このように、利用する側が呼び出して仕事を実行できるまとまりの一種を<span data-reviewed-term=\"function\">関数</span>（function）と呼びます。Pythonの関数は数学の関数に似て値を対応させることもありますが、表示など別の働きも行えます。absという<span data-reviewed-term=\"name\">名前</span>の直後に丸括弧を書き、内側に処理に使う<span data-reviewed-term=\"value\">値</span>を得る<span data-reviewed-term=\"expression\">式</span>を書きます。</p>\n<pre><code>n = abs(-3)\nprint(n + 1)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4</pre></div>\n<p>1行目の<code>abs(-3)</code>は<span data-reviewed-term=\"integer_r3\">整数</span>-3を指定してabsの処理を実行し、整数3を得ます。この整数がnに<span data-reviewed-term=\"assignment\">代入</span>されるので2行目では4が表示されます。関数を指定し、その働きを実際に利用することを<span data-reviewed-term=\"call\">関数呼び出し</span>（function call）と呼びます。呼び出す際に渡す値が<span data-reviewed-term=\"argument\">引数</span>（argument、実引数ともいう）です。引数を指定する式を<span data-reviewed-term=\"evaluation\">評価</span>して得た値を関数へ渡します。関数の正常終了時に呼び出した側が受け取る値を<span data-reviewed-term=\"return_value\">戻り値</span>と呼びます。その値を得る記述全体が呼び出し式です。</p>\n<h3>呼び出し式の中に別の呼び出し式がある</h3>\n<p>文字列の長さを調べるlenを使います。lenに三文字の文字列を渡すと整数3を得ます。その整数を外側の<span data-reviewed-term=\"print\">print</span>に渡せば表示できます。</p>\n<pre><code>print(len(\"cat\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3</pre></div>\n<p>下の図はこの一行の働きを説明する模型です。上のコードで括弧の組を確認します。内側の括弧にある文字列をlenに渡すと3が得られます。青い枠はその整数、下の枠はprintの処理、黒い枠は画面の文字を示します。外側のprint全体の戻り値は<span data-reviewed-term=\"none\">None</span>であり、黒い枠の3とは別です（この図ではそのNoneの経路を省略しています）。縦の矢印は値を次の処理に利用する流れであり、コードを書き換えているわけではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 320 234\" role=\"img\" aria-label=\"lenにcatを渡し整数3を得てprintへ渡し画面に3を表示\" style=\"width:100%;max-width:420px\"><g fill=\"#f2f5f9\" stroke=\"#8798ad\"><rect x=\"40\" y=\"8\" width=\"240\" height=\"39\" rx=\"5\"/><rect x=\"70\" y=\"137\" width=\"180\" height=\"38\" rx=\"5\"/></g><rect x=\"100\" y=\"74\" width=\"120\" height=\"35\" rx=\"5\" fill=\"#e3eefc\" stroke=\"#7398c5\"/><rect x=\"105\" y=\"201\" width=\"110\" height=\"28\" rx=\"4\" fill=\"#223241\"/><g stroke=\"#41699d\" stroke-width=\"2\" fill=\"none\"><path d=\"M160 47V71m-5 -6 5 6 5 -6M160 109V134m-5 -6 5 6 5 -6M160 175V198m-5 -6 5 6 5 -6\"/></g><g text-anchor=\"middle\" font-size=\"14\" fill=\"#23364a\"><text x=\"160\" y=\"32\" font-family=\"monospace\">len(\"cat\")</text><text x=\"160\" y=\"96\">整数 3</text><text x=\"160\" y=\"161\" font-family=\"monospace\">print に渡す</text><text x=\"160\" y=\"220\" fill=\"white\">画面：3</text></g></svg></div><figcaption>lenの処理結果をprintが利用する。</figcaption></figure><p>例えばlen(\"cat\") + 1という式も書けます。lenの呼び出し式から得た3を加算に使って4を得ます。関数の結果は表示するだけでなく、代入や別の計算に利用できます。</p>\n<h3>関数そのものと、呼び出しを区別する</h3><p>lenは関数を指す名前です。名前を評価しただけでは文字列の長さを調べません。例えば別の名前measureでもその関数を利用できるようにするには、右辺に括弧を付けずlenと書きます。次の2行目で初めて文字列を渡して呼び出します。</p><pre><code>measure = len\nprint(measure(\"cat\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3</pre></div><p>関数もPythonが扱う<span data-reviewed-term=\"object\">オブジェクト</span>です。名前measureとlenが同じ関数を指しているため、どちらの名前でも呼び出せます。</p><h3>丸括弧の二つの役割</h3>\n<div class=\"edu-table\"><table><thead><tr><th>記述</th><th>括弧の役割</th></tr></thead><tbody><tr><td><code>(2 + 3) * 4</code></td><td>2 + 3を一つにまとめる</td></tr><tr><td><code>len(\"cat\")</code></td><td>呼び出す関数に渡す式を指定する</td></tr><tr><td><code>print(len(\"cat\"))</code></td><td>内外の二つの呼び出しの範囲</td></tr></tbody></table></div>\n<p>Pythonに最初から備わっている関数を<span data-reviewed-term=\"builtin_function\">組み込み関数</span>（built-in function）と呼びます。Pythonで呼び出せる対象は関数だけではありません。型を調べるtypeや整数に変換するintは、通常の関数とは異なる呼び出し可能な<span data-reviewed-term=\"type\">型</span>の例です。今は丸括弧だけで全ての呼び出し対象を関数と判断しないことが重要です。</p>\n<p>下の操作欄で文字列を選びます。上段のコードは内側のlenから数を得て外側のprintに渡す式です。一文字ごとの区画を数え、「次の段階」を押すとlenの戻り値、次に画面出力とprint全体の戻り値が現れます。文字列を選び直すと初期段階に戻ります。</p><div id=\"r7-call-model\" class=\"demo\"></div>",
+    "body": "<p>数の絶対値を求める、<span data-reviewed-term=\"string\">文字列</span>の長さを調べる、<span data-reviewed-term=\"result\">結果</span>を表示する、といった仕事には、<span data-reviewed-term=\"python\">Python</span>にあらかじめ用意されている機能を利用できます。毎回その<span data-reviewed-term=\"processing\">処理</span>の手順をすべて書く必要はありません。まず、数の正負にかかわらず0からの距離（絶対値）を求める機能absを使います。例えば-3の絶対値は3です。</p>\n<p>このように、利用する側が呼び出して仕事を<span data-reviewed-term=\"execution\">実行</span>できるまとまりの一種を<span data-reviewed-term=\"function\">関数</span>（function）と呼びます。Pythonの関数は数学の関数に似て値を対応させることもありますが、表示など別の働きも行えます。absという<span data-reviewed-term=\"name\">名前</span>の直後に丸括弧を書き、内側に処理に使う<span data-reviewed-term=\"value\">値</span>を得る<span data-reviewed-term=\"expression\">式</span>を書きます。</p>\n<pre><code>n = abs(-3)\nprint(n + 1)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4</pre></div>\n<p>1行目の<code>abs(-3)</code>は<span data-reviewed-term=\"integer_r3\">整数</span>-3を指定してabsの処理を実行し、整数3を得ます。この整数がnに<span data-reviewed-term=\"assignment\">代入</span>されるので2行目では4が表示されます。関数を指定し、その働きを実際に利用することを<span data-reviewed-term=\"call\">関数呼び出し</span>（function call）と呼びます。呼び出す際に渡す値が<span data-reviewed-term=\"argument\">引数</span>（argument、実引数ともいう）です。引数を指定する式を<span data-reviewed-term=\"evaluation\">評価</span>して得た値を関数へ渡します。関数の正常終了時に呼び出した側が受け取る値を<span data-reviewed-term=\"return_value\">戻り値</span>と呼びます。その値を得る記述全体が呼び出し式です。</p>\n<h3>呼び出し式の中に別の呼び出し式がある</h3>\n<p>文字列の長さを調べるlenを使います。lenに三文字の文字列を渡すと整数3を得ます。その整数を外側の<span data-reviewed-term=\"print\">print</span>に渡せば表示できます。</p>\n<pre><code>print(len(\"cat\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3</pre></div>\n<p>下の図はこの一行の働きを説明する模型です。上の<span data-reviewed-term=\"source\">コード</span>で括弧の組を確認します。内側の括弧にある文字列をlenに渡すと3が得られます。青い枠はその整数、下の枠はprintの処理、黒い枠は画面の文字を示します。外側のprint全体の戻り値は<span data-reviewed-term=\"none\">None</span>であり、黒い枠の3とは別です（この図ではそのNoneの経路を省略しています）。縦の矢印は値を次の処理に利用する流れであり、コードを書き換えているわけではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 320 234\" role=\"img\" aria-label=\"lenにcatを渡し整数3を得てprintへ渡し画面に3を表示\" style=\"width:100%;max-width:420px\"><g fill=\"#f2f5f9\" stroke=\"#8798ad\"><rect x=\"40\" y=\"8\" width=\"240\" height=\"39\" rx=\"5\"/><rect x=\"70\" y=\"137\" width=\"180\" height=\"38\" rx=\"5\"/></g><rect x=\"100\" y=\"74\" width=\"120\" height=\"35\" rx=\"5\" fill=\"#e3eefc\" stroke=\"#7398c5\"/><rect x=\"105\" y=\"201\" width=\"110\" height=\"28\" rx=\"4\" fill=\"#223241\"/><g stroke=\"#41699d\" stroke-width=\"2\" fill=\"none\"><path d=\"M160 47V71m-5 -6 5 6 5 -6M160 109V134m-5 -6 5 6 5 -6M160 175V198m-5 -6 5 6 5 -6\"/></g><g text-anchor=\"middle\" font-size=\"14\" fill=\"#23364a\"><text x=\"160\" y=\"32\" font-family=\"monospace\">len(\"cat\")</text><text x=\"160\" y=\"96\">整数 3</text><text x=\"160\" y=\"161\" font-family=\"monospace\">print に渡す</text><text x=\"160\" y=\"220\" fill=\"white\">画面：3</text></g></svg></div><figcaption>lenの処理結果をprintが利用する。</figcaption></figure><p>例えばlen(\"cat\") + 1という式も書けます。lenの呼び出し式から得た3を加算に使って4を得ます。関数の結果は表示するだけでなく、代入や別の計算に利用できます。</p>\n<h3>関数そのものと、呼び出しを区別する</h3><p>lenは関数を指す名前です。名前を評価しただけでは文字列の長さを調べません。例えば別の名前measureでもその関数を利用できるようにするには、右辺に括弧を付けずlenと書きます。次の2行目で初めて文字列を渡して呼び出します。</p><pre><code>measure = len\nprint(measure(\"cat\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3</pre></div><p>関数もPythonが扱う<span data-reviewed-term=\"object\">オブジェクト</span>です。名前measureとlenが同じ関数を指しているため、どちらの名前でも呼び出せます。</p><h3>丸括弧の二つの役割</h3>\n<div class=\"edu-table\"><table><thead><tr><th>記述</th><th>括弧の役割</th></tr></thead><tbody><tr><td><code>(2 + 3) * 4</code></td><td>2 + 3を一つにまとめる</td></tr><tr><td><code>len(\"cat\")</code></td><td>呼び出す関数に渡す式を指定する</td></tr><tr><td><code>print(len(\"cat\"))</code></td><td>内外の二つの呼び出しの範囲</td></tr></tbody></table></div>\n<p>Pythonに最初から備わっている関数を<span data-reviewed-term=\"builtin_function\">組み込み関数</span>（built-in function）と呼びます。Pythonで呼び出せる対象は関数だけではありません。型を調べる<span data-reviewed-term=\"type_builtin\">type</span>や整数に変換するintは、通常の関数とは異なる呼び出し可能な<span data-reviewed-term=\"type\">型</span>の例です。今は丸括弧だけで全ての呼び出し対象を関数と判断しないことが重要です。</p>\n<p>下の操作欄で文字列を選びます。上段のコードは内側のlenから数を得て外側のprintに渡す式です。一文字ごとの区画を数え、「次の段階」を押すとlenの戻り値、次に画面<span data-reviewed-term=\"output\">出力</span>とprint全体の戻り値が現れます。文字列を選び直すと初期段階に戻ります。</p><div id=\"r7-call-model\" class=\"demo\"></div>",
     "terms": [
       "string",
+      "result",
       "python",
+      "processing",
+      "execution",
       "function",
       "name",
       "value",
@@ -21,10 +24,13 @@
       "evaluation",
       "return_value",
       "print",
+      "source",
       "none",
       "object",
       "builtin_function",
-      "type"
+      "type_builtin",
+      "type",
+      "output"
     ],
     "term_context": {
       "function": {
@@ -111,6 +117,36 @@
         "definition": "対象が取り得る値や対応する操作を定める種類。",
         "explanation": "intなどは型を表す対象で、通常の関数とは区別します。",
         "example": "int"
+      },
+      "processing": {
+        "definition": "データなどを使い計算・比較・変換などの仕事を行うこと。",
+        "explanation": "書き方が成立しても処理が失敗する場合があります。",
+        "example": "5 / 0"
+      },
+      "result": {
+        "definition": "処理によって得られる内容。",
+        "explanation": "演算に使う値と結果を区別します。",
+        "example": "8 * 5 → 40"
+      },
+      "execution": {
+        "definition": "プログラムに従い実際に処理を行うこと。",
+        "explanation": "呼び出しの進行状況を考えます。",
+        "example": "double(3)"
+      },
+      "source": {
+        "definition": "プログラムを書くためにプログラミング言語で記述した文字のまとまり。誤りのある記述も含む。",
+        "explanation": "与えられた処理が仕様を満たすか読解します。",
+        "example": "def adjust(x):"
+      },
+      "type_builtin": {
+        "definition": "対象の型を調べるために使える組み込みの型。",
+        "explanation": "対象を渡すとその型を表すオブジェクトが得られます。",
+        "example": "type(x)"
+      },
+      "output": {
+        "definition": "装置やプログラムから外へデータを渡すこと。",
+        "explanation": "画面など外部へデータを渡すことです。",
+        "example": "print(3)"
       }
     },
     "example": "この節の到達目標：関数と呼び出し式を区別し、引数・評価結果を追える。",
@@ -208,21 +244,34 @@
     "title": "値を返すことと表示すること",
     "goal": "戻り値・画面出力・副作用を区別し、Noneを扱う。",
     "track": "python",
-    "body": "<p><span data-reviewed-term=\"function\">関数</span>の<span data-reviewed-term=\"call\">呼び出し</span>では、呼び出し元へ渡す<span data-reviewed-term=\"value\">値</span>と、画面に表示する内容を別々に考えます。absは絶対値を求めますが、それだけでは通常のスクリプトで画面に数を表示しません。<span data-reviewed-term=\"print\">print</span>は数を画面に表示します。この二つを<span data-reviewed-term=\"assignment\">代入</span>と組み合わせて比較します。</p>\n<p>関数が正常に終了した際、呼び出した側に渡す値を<span data-reviewed-term=\"return_value\">戻り値</span>（return value）と呼びます。戻り値は画面表示と異なり、呼び出し式の<span data-reviewed-term=\"evaluation\">評価</span>結果として後続の処理に利用できます。</p>\n<pre><code>x = abs(-3)\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3</pre></div>\n<p>一方、printは指定した内容を<span data-reviewed-term=\"output\">出力</span>した後、<span data-reviewed-term=\"python\">Python</span>の特別な値<span data-reviewed-term=\"none\">None</span>を返します。次の1行目でprint(3)を実行すると3が画面に表示され、その呼び出しから返ったNoneがxに代入されます。</p>\n<pre><code>x = print(3)\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\nNone</pre></div>\n<p>1行目で表示された3がxに代入されるわけではありません。2行目ではxの値Noneを表示したため、文字としてNoneが出力されます。Noneは<span data-reviewed-term=\"string\">文字列</span>\"None\"でも<span data-reviewed-term=\"integer_r3\">整数</span>0でもありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th>呼び出し式</th><th>評価結果（戻り値）</th><th>呼び出し自体の画面出力</th></tr></thead><tbody><tr><td><code>abs(-3)</code></td><td>整数3</td><td>なし</td></tr><tr><td><code>print(3)</code></td><td>None</td><td>3</td></tr></tbody></table></div>\n<p>計算結果を返す以外に、画面へ表示する、ファイルに書き込むなど、外部の状態などに変化を及ぼす働きを<span data-reviewed-term=\"side_effect\">副作用</span>（side effect）と呼びます。副作用は悪いという意味ではなく、プログラムの目的に必要な働きの場合もあります。printは画面表示が目的の関数です。</p>\n<h3>Noneと、名前が見つからない状態を区別する</h3>\n<p>温度の測定値を記録する場面では、まだ測定していないことをNoneで表すという設計もできます。0度と未測定は別の情報です。</p>\n<pre><code>temperature = None\nprint(temperature)\ntemperature = 0\nprint(temperature)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None\n0</pre></div>\n<p>どちらの表示も正常に実行されます。temperatureにはNoneまたは0という対象が結び付いているためです。これに対し、設定していない名前から値を得ようとすれば、その名前が見つからずNameErrorになる場合があります。Noneは値が未設定であることそのものではなく、例えば「測定結果がまだない」という意味をプログラムで表すために使える値です。</p>\n<p>なお、標準Pythonの対話モードでは通常Noneの評価結果を自動表示しません。print(3)を対話モードで実行しても3の次にNoneが自動的に現れるわけではありません。明示的にprint(None)と書けばNoneを表示できます。</p>\n<p>下の操作欄では二つの独立したコードを切り替えます。上の枠は代入文、中央は右辺の呼び出しが返す値とxの参照先、下は画面出力です。どちらも3が画面に現れますが、次のprint(x)が何を表示するかは異なります。</p><div id=\"r7-return-model\" class=\"demo\"></div>",
+    "body": "<p><span data-reviewed-term=\"function\">関数</span>の<span data-reviewed-term=\"call\">呼び出し</span>では、呼び出し元へ渡す<span data-reviewed-term=\"value\">値</span>と、画面に表示する内容を別々に考えます。absは絶対値を求めますが、それだけでは通常の<span data-reviewed-term=\"script\">スクリプト</span>で画面に数を表示しません。<span data-reviewed-term=\"print\">print</span>は数を画面に表示します。この二つを<span data-reviewed-term=\"assignment\">代入</span>と組み合わせて比較します。</p>\n<p>関数が正常に終了した際、呼び出した側に渡す値を<span data-reviewed-term=\"return_value\">戻り値</span>（return value）と呼びます。戻り値は画面表示と異なり、呼び出し<span data-reviewed-term=\"expression\">式</span>の<span data-reviewed-term=\"evaluation\">評価</span>結果として後続の<span data-reviewed-term=\"processing\">処理</span>に利用できます。</p>\n<pre><code>x = abs(-3)\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3</pre></div>\n<p>一方、printは指定した内容を<span data-reviewed-term=\"output\">出力</span>した後、<span data-reviewed-term=\"python\">Python</span>の特別な値<span data-reviewed-term=\"none\">None</span>を返します。次の1行目でprint(3)を<span data-reviewed-term=\"execution\">実行</span>すると3が画面に表示され、その呼び出しから返ったNoneがxに代入されます。</p>\n<pre><code>x = print(3)\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\nNone</pre></div>\n<p>1行目で表示された3がxに代入されるわけではありません。2行目ではxの値Noneを表示したため、文字としてNoneが出力されます。Noneは<span data-reviewed-term=\"string\">文字列</span>\"None\"でも<span data-reviewed-term=\"integer_r3\">整数</span>0でもありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th>呼び出し式</th><th>評価結果（戻り値）</th><th>呼び出し自体の画面出力</th></tr></thead><tbody><tr><td><code>abs(-3)</code></td><td>整数3</td><td>なし</td></tr><tr><td><code>print(3)</code></td><td>None</td><td>3</td></tr></tbody></table></div>\n<p>計算結果を返す以外に、画面へ表示する、<span data-reviewed-term=\"file\">ファイル</span>に書き込むなど、外部の<span data-reviewed-term=\"state\">状態</span>などに変化を及ぼす働きを<span data-reviewed-term=\"side_effect\">副作用</span>（side effect）と呼びます。副作用は悪いという意味ではなく、<span data-reviewed-term=\"program\">プログラム</span>の目的に必要な働きの場合もあります。printは画面表示が目的の関数です。</p>\n<h3>Noneと、名前が見つからない状態を区別する</h3>\n<p>温度の測定値を記録する場面では、まだ測定していないことをNoneで表すという設計もできます。0度と未測定は別の情報です。</p>\n<pre><code>temperature = None\nprint(temperature)\ntemperature = 0\nprint(temperature)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None\n0</pre></div>\n<p>どちらの表示も正常に実行されます。temperatureにはNoneまたは0という対象が結び付いているためです。これに対し、設定していない<span data-reviewed-term=\"name\">名前</span>から値を得ようとすれば、その名前が見つからず<span data-reviewed-term=\"name_error\">NameError</span>になる場合があります。Noneは値が未設定であることそのものではなく、例えば「測定結果がまだない」という意味をプログラムで表すために使える値です。</p>\n<p>なお、標準Pythonの<span data-reviewed-term=\"interactive\">対話モード</span>では通常Noneの評価結果を自動表示しません。print(3)を対話モードで実行しても3の次にNoneが自動的に現れるわけではありません。明示的にprint(None)と書けばNoneを表示できます。</p>\n<p>下の操作欄では二つの独立した<span data-reviewed-term=\"source\">コード</span>を切り替えます。上の枠は<span data-reviewed-term=\"assignment_stmt_r3\">代入文</span>、中央は右辺の呼び出しが返す値とxの<span data-reviewed-term=\"reference\">参照</span>先、下は画面出力です。どちらも3が画面に現れますが、次のprint(x)が何を表示するかは異なります。</p><div id=\"r7-return-model\" class=\"demo\"></div>",
     "terms": [
       "function",
       "call",
       "value",
+      "script",
       "print",
       "assignment",
       "return_value",
+      "expression",
       "evaluation",
+      "processing",
       "output",
       "python",
       "none",
+      "execution",
       "string",
       "integer_r3",
-      "side_effect"
+      "file",
+      "state",
+      "side_effect",
+      "program",
+      "name",
+      "name_error",
+      "interactive",
+      "source",
+      "assignment_stmt_r3",
+      "reference"
     ],
     "term_context": {
       "return_value": {
@@ -289,6 +338,71 @@
         "definition": "0、正の整数、負の整数からなる数。",
         "explanation": "Noneは整数0ではありません。",
         "example": "0"
+      },
+      "script": {
+        "definition": "実行するためにまとめたコード。ここではPythonコードをファイルに保存して実行する場合を指す。",
+        "explanation": "コードをまとめて実行するために用意した記述です。",
+        "example": "9 + 4"
+      },
+      "expression": {
+        "definition": "評価によって値を得る種類の記述。",
+        "explanation": "returnの右に返す値を得る記述を書きます。",
+        "example": "n * 2"
+      },
+      "processing": {
+        "definition": "データなどを使い計算・比較・変換などの仕事を行うこと。",
+        "explanation": "書き方が成立しても処理が失敗する場合があります。",
+        "example": "5 / 0"
+      },
+      "execution": {
+        "definition": "プログラムに従い実際に処理を行うこと。",
+        "explanation": "呼び出しの進行状況を考えます。",
+        "example": "double(3)"
+      },
+      "program": {
+        "definition": "処理の指示や必要な定義などを実行できる形にまとめたもの。",
+        "explanation": "処理の指示をまとめたものです。",
+        "example": "人数で料金を割る処理"
+      },
+      "file": {
+        "definition": "名前で区別してひとまとまりとして保存・読み書きするデータ。",
+        "explanation": "通常はファイル全体を一度に実行します。",
+        "example": "コードを保存したファイル"
+      },
+      "state": {
+        "definition": "ある時点の名前と対象の対応などの実行状況。",
+        "explanation": "この演習では各行の実行後のa,bの参照先を追います。",
+        "example": "a → 16、b → 8"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "呼び出しごとに異なる対応を持つ名前です。",
+        "example": "result"
+      },
+      "name_error": {
+        "definition": "名前を解決できないときなどに発生する例外。",
+        "explanation": "代入前にtotalを参照すると発生します。",
+        "example": "print(total)"
+      },
+      "interactive": {
+        "definition": "コードを入力するたびに処理し、次の入力を待つ実行方式。",
+        "explanation": "一行目の入力をすでに実行してから二行目を入力する場合は、二行目の構文エラーで一行目の出力は取り消されません。",
+        "example": "Pythonの対話モード"
+      },
+      "source": {
+        "definition": "プログラムを書くためにプログラミング言語で記述した文字のまとまり。誤りのある記述も含む。",
+        "explanation": "与えられた処理が仕様を満たすか読解します。",
+        "example": "def adjust(x):"
+      },
+      "assignment_stmt_r3": {
+        "definition": "代入を指定する文。",
+        "explanation": "通常の代入文全体は式ではありません。",
+        "example": "width = 8"
+      },
+      "reference": {
+        "definition": "対象を指して利用する関係。",
+        "explanation": "名前の評価で対応する対象を得ます。",
+        "example": "b → 整数3"
       }
     },
     "example": "この節の到達目標：戻り値・画面出力・副作用を区別し、Noneを扱う。",
@@ -391,13 +505,15 @@
     "title": "自分の関数を定義する",
     "goal": "関数定義・呼び出し・仮引数・return・字下げの役割を説明する。",
     "track": "python",
-    "body": "<p>同じ計算を別の数でも行うため、処理を一つの<span data-reviewed-term=\"function\">関数</span>として用意することができます。例えば受け取った数を2倍する処理です。<span data-reviewed-term=\"integer_r3\">整数</span>3なら6、整数5なら10を返す関数を作れば、同じ手順を何度も書かずに呼び出せます。</p>\n<p><span data-reviewed-term=\"python\">Python</span>でこのような関数を作る記述を<span data-reviewed-term=\"function_definition_r3\">関数定義</span>と呼びます。ここでは関数を定義するために先頭にdefと書き、その後に関数名double、丸括弧内に受け取った<span data-reviewed-term=\"value\">値</span>を利用するための名前n、末尾にコロン（:）を書きます。次の行では行頭に空白を入れて右にずらし、関数に属する処理を記述します。値を呼び出し元へ返す指示には<span data-reviewed-term=\"return_stmt_r3\">return</span>を使い、その右に返したい値を得る<span data-reviewed-term=\"expression\">式</span>を書きます。</p>\n<pre><code>def double(n):\n    return n * 2\n\nprint(double(3))\nprint(double(5))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n10</pre></div>\n<p>最初の行のnを<span data-reviewed-term=\"parameter_r3\">仮引数</span>（parameter）と呼びます。呼び出し側で渡す値である<span data-reviewed-term=\"argument\">実引数</span>とは別です。double(3)を呼び出すとnは整数3に結び付きます。</p>\n<p>関数が<span data-reviewed-term=\"execution\">実行</span>する処理のまとまりを<span data-reviewed-term=\"function_body_r3\">関数本体</span>と呼びます。行頭の空白で開始位置を右へずらすことを<span data-reviewed-term=\"indentation\">インデント</span>（字下げ）と呼びます。関数本体に属する文は同じ深さに字下げし、関数の外の文は元の位置へ戻します。通常は空白4個を使います。ここでは字下げされた文のまとまりをブロックと呼びます。空白4個は推奨であり、文法が必ず4個と決めているわけではありません。括弧の途中で改行するための空白とは役割が違います。</p>\n<p>下の表は、最初のコードのどの部分が何を指定しているかを示します。実行する順番の表ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th>記述</th><th>役割</th></tr></thead><tbody><tr><td><code>def double(n):</code></td><td>関数定義の先頭行。名前と仮引数を指定</td></tr><tr><td><code>    return n * 2</code></td><td>字下げされた本体。nを2倍した値を返す</td></tr><tr><td><code>print(double(3))</code></td><td>関数の外。整数3を渡して呼び出し、結果を表示</td></tr></tbody></table></div>\n<h3>定義と呼び出しは別の時点</h3>\n<p>次のコードでは、呼び出したときにだけ「実行」という文字が表示されるように、関数本体に<span data-reviewed-term=\"print\">print</span>を置きます。続くreturnは計算結果を返す指示です。定義だけでは本体のprintは実行されません。</p>\n<pre><code>def double(n):\n    print(\"実行\")\n    return n * 2\n\nprint(\"準備完了\")\nprint(double(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>準備完了\n実行\n6</pre></div>\n<p>最初に関数定義文が実行され、doubleという名前で関数を利用できるようになります。関数の外側にあるprintが準備完了を表示し、次にdouble(3)を<span data-reviewed-term=\"evaluation\">評価</span>すると本体のprintが実行されます。その後n * 2が評価され、整数6が呼び出し元へ返ります。最後に外側のprintが6を表示します。</p>\n<p>defの先頭行と本体を合わせた全体は、内部に別の文を含む文です。こうした種類の文を<span data-reviewed-term=\"compound_statement\">複合文</span>と呼びます。字下げされた本体のprintやreturnはその内部の単純文です。defやreturnのようにPythonが文法上の役割をあらかじめ定めた語を<span data-reviewed-term=\"keyword\">キーワード</span>と呼びます。これらは自由な名前として使えない予約語です。例えば名前defに整数を代入するつもりで <code>def = 3</code> と書いても、関数定義のために予約された語なので通常の代入文として成立しません。名前の文字の規則だけで使える名前が決まらない理由の一つです。</p>\n<h3>returnの後の処理</h3>\n<p>returnが実行されると、その呼び出しは終了し、指定された値が返ります。次の例ではreturnより後にも本体の文が書かれていますが、その呼び出しでは実行されません。</p>\n<pre><code>def double(n):\n    return n * 2\n    print(\"後の行\")\n\nprint(double(4))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8</pre></div>\n<p>また、returnで値を明示しないまま通常の関数の本体が最後まで実行されると、<span data-reviewed-term=\"return_value\">戻り値</span>は<span data-reviewed-term=\"none\">None</span>になります。次の節以降で、この違いが実行結果にどう関係するかを学びます。</p>\n<h3>字下げでどの文が関数に属するかが変わる</h3><p>二つのファイルを比較します。どちらも同じ関数を定義しますが、文字「準備」を表示する文が関数の外にあるか内にあるかだけが違います。関数を呼び出さなければ、内部の文は動きません。</p><pre><code>def ready():\n    print(\"開始\")\nprint(\"準備\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>準備</pre></div><pre><code>def ready():\n    print(\"開始\")\n    print(\"準備\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre></pre></div><p>一つ目は外側のprintが動きます。二つ目の二つのprintはどちらも関数本体の文なので定義しただけでは表示されません。<code>ready()</code> のように引数なしで呼び出せば、その本体を実行できます。</p>",
+    "body": "<p>同じ計算を別の数でも行うため、<span data-reviewed-term=\"processing\">処理</span>を一つの<span data-reviewed-term=\"function\">関数</span>として用意することができます。例えば受け取った数を2倍する処理です。<span data-reviewed-term=\"integer_r3\">整数</span>3なら6、整数5なら10を返す関数を作れば、同じ手順を何度も書かずに呼び出せます。</p>\n<p><span data-reviewed-term=\"python\">Python</span>でこのような関数を作る記述を<span data-reviewed-term=\"function_definition_r3\">関数定義</span>と呼びます。ここでは関数を定義するために先頭にdefと書き、その後に関数名double、丸括弧内に受け取った<span data-reviewed-term=\"value\">値</span>を利用するための<span data-reviewed-term=\"name\">名前</span>n、末尾にコロン（:）を書きます。次の行では行頭に空白を入れて右にずらし、関数に属する処理を記述します。値を呼び出し元へ返す指示には<span data-reviewed-term=\"return_stmt_r3\">return</span>を使い、その右に返したい値を得る<span data-reviewed-term=\"expression\">式</span>を書きます。</p>\n<pre><code>def double(n):\n    return n * 2\n\nprint(double(3))\nprint(double(5))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n10</pre></div>\n<p>最初の行のnを<span data-reviewed-term=\"parameter_r3\">仮引数</span>（parameter）と呼びます。呼び出し側で渡す値である<span data-reviewed-term=\"argument\">実引数</span>とは別です。double(3)を呼び出すとnは整数3に結び付きます。</p>\n<p>関数が<span data-reviewed-term=\"execution\">実行</span>する処理のまとまりを<span data-reviewed-term=\"function_body_r3\">関数本体</span>と呼びます。行頭の空白で開始位置を右へずらすことを<span data-reviewed-term=\"indentation\">インデント</span>（字下げ）と呼びます。関数本体に属する<span data-reviewed-term=\"statement\">文</span>は同じ深さに字下げし、関数の外の文は元の位置へ戻します。通常は空白4個を使います。ここでは字下げされた文のまとまりをブロックと呼びます。空白4個は推奨であり、<span data-reviewed-term=\"grammar\">文法</span>が必ず4個と決めているわけではありません。括弧の途中で<span data-reviewed-term=\"newline\">改行</span>するための空白とは役割が違います。</p>\n<p>下の表は、最初の<span data-reviewed-term=\"source\">コード</span>のどの部分が何を指定しているかを示します。実行する順番の表ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th>記述</th><th>役割</th></tr></thead><tbody><tr><td><code>def double(n):</code></td><td>関数定義の先頭行。名前と仮引数を指定</td></tr><tr><td><code>    return n * 2</code></td><td>字下げされた本体。nを2倍した値を返す</td></tr><tr><td><code>print(double(3))</code></td><td>関数の外。整数3を渡して呼び出し、結果を表示</td></tr></tbody></table></div>\n<h3>定義と呼び出しは別の時点</h3>\n<p>次のコードでは、呼び出したときにだけ「実行」という文字が表示されるように、関数本体に<span data-reviewed-term=\"print\">print</span>を置きます。続くreturnは計算<span data-reviewed-term=\"result\">結果</span>を返す指示です。定義だけでは本体のprintは実行されません。</p>\n<pre><code>def double(n):\n    print(\"実行\")\n    return n * 2\n\nprint(\"準備完了\")\nprint(double(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>準備完了\n実行\n6</pre></div>\n<p>最初に関数定義文が実行され、doubleという名前で関数を利用できるようになります。関数の外側にあるprintが準備完了を表示し、次にdouble(3)を<span data-reviewed-term=\"evaluation\">評価</span>すると本体のprintが実行されます。その後n * 2が評価され、整数6が呼び出し元へ返ります。最後に外側のprintが6を表示します。</p>\n<p>defの先頭行と本体を合わせた全体は、内部に別の文を含む文です。こうした種類の文を<span data-reviewed-term=\"compound_statement\">複合文</span>と呼びます。字下げされた本体のprintやreturnはその内部の<span data-reviewed-term=\"simple_statement\">単純文</span>です。defやreturnのようにPythonが文法上の役割をあらかじめ定めた語を<span data-reviewed-term=\"keyword\">キーワード</span>と呼びます。これらは自由な名前として使えない予約語です。例えば名前defに整数を代入するつもりで <code>def = 3</code> と書いても、関数定義のために予約された語なので通常の<span data-reviewed-term=\"assignment_stmt_r3\">代入文</span>として成立しません。名前の文字の<span data-reviewed-term=\"rule\">規則</span>だけで使える名前が決まらない理由の一つです。</p>\n<h3>returnの後の処理</h3>\n<p>returnが実行されると、その呼び出しは終了し、指定された値が返ります。次の例ではreturnより後にも本体の文が書かれていますが、その呼び出しでは実行されません。</p>\n<pre><code>def double(n):\n    return n * 2\n    print(\"後の行\")\n\nprint(double(4))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8</pre></div>\n<p>また、returnで値を明示しないまま通常の関数の本体が最後まで実行されると、<span data-reviewed-term=\"return_value\">戻り値</span>は<span data-reviewed-term=\"none\">None</span>になります。次の節以降で、この違いが実行結果にどう関係するかを学びます。</p>\n<h3>字下げでどの文が関数に属するかが変わる</h3><p>二つの<span data-reviewed-term=\"file\">ファイル</span>を比較します。どちらも同じ関数を定義しますが、文字「準備」を表示する文が関数の外にあるか内にあるかだけが違います。関数を呼び出さなければ、内部の文は動きません。</p><pre><code>def ready():\n    print(\"開始\")\nprint(\"準備\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>準備</pre></div><pre><code>def ready():\n    print(\"開始\")\n    print(\"準備\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre></pre></div><p>一つ目は外側のprintが動きます。二つ目の二つのprintはどちらも関数本体の文なので定義しただけでは表示されません。<code>ready()</code> のように引数なしで呼び出せば、その本体を実行できます。</p>",
     "terms": [
+      "processing",
       "function",
       "integer_r3",
       "python",
       "function_definition_r3",
       "value",
+      "name",
       "return_stmt_r3",
       "expression",
       "parameter_r3",
@@ -405,12 +521,21 @@
       "execution",
       "function_body_r3",
       "indentation",
+      "statement",
+      "grammar",
+      "newline",
+      "source",
       "print",
+      "result",
       "evaluation",
       "compound_statement",
+      "simple_statement",
       "keyword",
+      "assignment_stmt_r3",
+      "rule",
       "return_value",
-      "none"
+      "none",
+      "file"
     ],
     "term_context": {
       "function_definition_r3": {
@@ -502,6 +627,61 @@
         "definition": "結果がないなどを表すために使われる特別な値。",
         "explanation": "意味のある計算結果がないことなどを表す値です。",
         "example": "None"
+      },
+      "processing": {
+        "definition": "データなどを使い計算・比較・変換などの仕事を行うこと。",
+        "explanation": "書き方が成立しても処理が失敗する場合があります。",
+        "example": "5 / 0"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "呼び出しごとに異なる対応を持つ名前です。",
+        "example": "result"
+      },
+      "statement": {
+        "definition": "Pythonの規則に従って処理を指定する実行単位。",
+        "explanation": "代入文と式文を区別し、処理順を追います。",
+        "example": "a = 6"
+      },
+      "grammar": {
+        "definition": "言語の記述形式を定める規則の体系。",
+        "explanation": "二つの数を足す+には左右に式が必要です。",
+        "example": "3 + 5 は規則に合う"
+      },
+      "newline": {
+        "definition": "行を区切って次の行へ移ること。",
+        "explanation": "この節では print が指定された内容の後に改行を出力します。続く表示は次の行から始まります。",
+        "example": "9を表示して改行し、次の行に11を表示する。"
+      },
+      "source": {
+        "definition": "プログラムを書くためにプログラミング言語で記述した文字のまとまり。誤りのある記述も含む。",
+        "explanation": "与えられた処理が仕様を満たすか読解します。",
+        "example": "def adjust(x):"
+      },
+      "result": {
+        "definition": "処理によって得られる内容。",
+        "explanation": "演算に使う値と結果を区別します。",
+        "example": "8 * 5 → 40"
+      },
+      "assignment_stmt_r3": {
+        "definition": "代入を指定する文。",
+        "explanation": "通常の代入文全体は式ではありません。",
+        "example": "width = 8"
+      },
+      "rule": {
+        "definition": "記述の書き方や使い方などを定める決まり。",
+        "explanation": "名前に使える文字などの決まりです。",
+        "example": "total"
+      },
+      "simple_statement": {
+        "definition": "一つの論理行内に収まる種類の文。",
+        "explanation": "通常の代入文や式文が該当します。",
+        "example": "x = 2"
+      },
+      "file": {
+        "definition": "名前で区別してひとまとまりとして保存・読み書きするデータ。",
+        "explanation": "通常はファイル全体を一度に実行します。",
+        "example": "コードを保存したファイル"
       }
     },
     "example": "この節の到達目標：関数定義・呼び出し・仮引数・return・字下げの役割を説明する。",
@@ -611,7 +791,7 @@
     "title": "呼び出すたびに名前はどうなるか",
     "goal": "関数内の名前と外の名前、呼び出しごとの局所状態を区別する。",
     "track": "python",
-    "body": "<p><span data-reviewed-term=\"function\">関数</span>を呼び出すと、渡した<span data-reviewed-term=\"value\">値</span>を受け取る<span data-reviewed-term=\"parameter_r3\">仮引数</span>に対応が作られます。仮引数の<span data-reviewed-term=\"name\">名前</span>nと同じ名前nが関数の外側にもある場合を考えます。外側の値が上書きされるのでしょうか。次の関数は引数を2倍して返し、呼び出し側のnも別に表示します。</p>\n<pre class=\"prediction\"><code>n = 100\n\ndef double(n):\n    result = n * 2\n    return result\n\nprint(double(3))\nprint(double(5))\nprint(n)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>n = 100\n\ndef double(n):\n    result = n * 2\n    return result\n\nprint(double(3))\nprint(double(5))\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n10\n100</pre></div></details>\n<p>呼び出しの際に仮引数nに<span data-reviewed-term=\"integer_r3\">整数</span>3が結び付くのは、関数内で利用する名前の対応です。外側のnとは別です。関数内で設定され、その関数の内部で利用する名前を<span data-reviewed-term=\"local_variable_r3\">局所変数</span>（local variable）と呼びます。名前をどの範囲で利用できるかという性質を<span data-reviewed-term=\"scope\">スコープ</span>（scope）と呼びます。</p>\n<p>関数を呼び出すたびに、仮引数の対応や処理の進行状況などを保持する<span data-reviewed-term=\"execution\">実行</span>上のまとまりが用意されます。これを<span data-reviewed-term=\"call_frame_r3\">呼び出しフレーム</span>と呼びます。下の図はdouble(3)の本体でresult = n * 2が終わった直後です。左の枠は外側の名前、右は現在の呼び出しの局所的な名前です。nが両方に書かれていても、それぞれ別の対応を持っています。枠は物理的なメモリの配置ではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 148\" role=\"img\" aria-label=\"外側のnは100、doubleの呼び出しのnは3、resultは6\" style=\"width:100%;max-width:460px\"><rect x=\"9\" y=\"10\" width=\"146\" height=\"128\" rx=\"7\" fill=\"#f2f5f9\" stroke=\"#8798ad\"/><rect x=\"175\" y=\"10\" width=\"146\" height=\"128\" rx=\"7\" fill=\"#e3eefc\" stroke=\"#7398c5\"/><g text-anchor=\"middle\" fill=\"#23364a\" font-size=\"12\"><text x=\"82\" y=\"31\" font-weight=\"bold\">外側の名前</text><text x=\"248\" y=\"31\" font-weight=\"bold\">double(3)の内部</text><text x=\"82\" y=\"65\">n → 100</text><text x=\"82\" y=\"91\">double → 関数</text><text x=\"248\" y=\"65\">n → 3</text><text x=\"248\" y=\"91\">result → 6</text><text x=\"248\" y=\"116\">returnの直前</text></g></svg></div><figcaption>同じ綴りnでも、外側の対応と局所的な対応は別。</figcaption></figure><p>下の操作表は、最初の呼び出しと次の呼び出しの状態を順に示します。「—」はその関数が実行中ではないことを示し、<span data-reviewed-term=\"none\">None</span>という値を意味しません。外側のnは全段階で100です。「次の段階」で呼び出し開始、計算、戻り値を返した後を比較してください。</p>\n<div id=\"pilot-trace\"></div>\n<p>呼び出しが正常に終わると、呼び出し側は返された値を利用して続きの処理を行います。次に同じ関数を呼び出すと、今回渡した値に基づく新しい局所的な対応が使われます。以前のresultという名前をそのまま利用するわけではありません。名前と対象の対応の集まりを<span data-reviewed-term=\"namespace\">名前空間</span>と呼びます。スコープは名前を利用できる範囲の概念であり、呼び出しフレームは一回の実行を管理するまとまりです。同じ関数の同じスコープに対して、呼び出しごとに異なるフレームが用意されます。</p>\n<p>このモデルは通常の短い関数について説明しています。関数内部の名前が全て局所変数とは限らず、外側で設定された名前を参照できる場合もあります。名前を探す詳しい規則や、関数から別の関数を呼び出す際のフレームの重なりは第12章で整理します。</p>\n",
+    "body": "<p><span data-reviewed-term=\"function\">関数</span>を呼び出すと、渡した<span data-reviewed-term=\"value\">値</span>を受け取る<span data-reviewed-term=\"parameter_r3\">仮引数</span>に対応が作られます。仮引数の<span data-reviewed-term=\"name\">名前</span>nと同じ名前nが関数の外側にもある場合を考えます。外側の値が上書きされるのでしょうか。次の関数は引数を2倍して返し、呼び出し側のnも別に表示します。</p>\n<pre class=\"prediction\"><code>n = 100\n\ndef double(n):\n    result = n * 2\n    return result\n\nprint(double(3))\nprint(double(5))\nprint(n)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>n = 100\n\ndef double(n):\n    result = n * 2\n    return result\n\nprint(double(3))\nprint(double(5))\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n10\n100</pre></div></details>\n<p>呼び出しの際に仮引数nに<span data-reviewed-term=\"integer_r3\">整数</span>3が結び付くのは、関数内で利用する名前の対応です。外側のnとは別です。関数内で設定され、その関数の内部で利用する名前を<span data-reviewed-term=\"local_variable_r3\">局所変数</span>（local variable）と呼びます。名前をどの範囲で利用できるかという性質を<span data-reviewed-term=\"scope\">スコープ</span>（scope）と呼びます。</p>\n<p>関数を呼び出すたびに、仮引数の対応や<span data-reviewed-term=\"processing\">処理</span>の進行状況などを保持する<span data-reviewed-term=\"execution\">実行</span>上のまとまりが用意されます。これを<span data-reviewed-term=\"call_frame_r3\">呼び出しフレーム</span>と呼びます。下の図はdouble(3)の本体でresult = n * 2が終わった直後です。左の枠は外側の名前、右は現在の呼び出しの局所的な名前です。nが両方に書かれていても、それぞれ別の対応を持っています。枠は物理的なメモリの配置ではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 148\" role=\"img\" aria-label=\"外側のnは100、doubleの呼び出しのnは3、resultは6\" style=\"width:100%;max-width:460px\"><rect x=\"9\" y=\"10\" width=\"146\" height=\"128\" rx=\"7\" fill=\"#f2f5f9\" stroke=\"#8798ad\"/><rect x=\"175\" y=\"10\" width=\"146\" height=\"128\" rx=\"7\" fill=\"#e3eefc\" stroke=\"#7398c5\"/><g text-anchor=\"middle\" fill=\"#23364a\" font-size=\"12\"><text x=\"82\" y=\"31\" font-weight=\"bold\">外側の名前</text><text x=\"248\" y=\"31\" font-weight=\"bold\">double(3)の内部</text><text x=\"82\" y=\"65\">n → 100</text><text x=\"82\" y=\"91\">double → 関数</text><text x=\"248\" y=\"65\">n → 3</text><text x=\"248\" y=\"91\">result → 6</text><text x=\"248\" y=\"116\">returnの直前</text></g></svg></div><figcaption>同じ綴りnでも、外側の対応と局所的な対応は別。</figcaption></figure><p>下の操作表は、最初の呼び出しと次の呼び出しの<span data-reviewed-term=\"state\">状態</span>を順に示します。「—」はその関数が実行中ではないことを示し、<span data-reviewed-term=\"none\">None</span>という値を意味しません。外側のnは全段階で100です。「次の段階」で呼び出し開始、計算、<span data-reviewed-term=\"return_value\">戻り値</span>を返した後を比較してください。</p>\n<div id=\"pilot-trace\"></div>\n<p>呼び出しが正常に終わると、呼び出し側は返された値を利用して続きの処理を行います。次に同じ関数を呼び出すと、今回渡した値に基づく新しい局所的な対応が使われます。以前のresultという名前をそのまま利用するわけではありません。名前と対象の対応の集まりを<span data-reviewed-term=\"namespace\">名前空間</span>と呼びます。スコープは名前を利用できる範囲の概念であり、呼び出しフレームは一回の実行を管理するまとまりです。同じ関数の同じスコープに対して、呼び出しごとに異なるフレームが用意されます。</p>\n<p>このモデルは通常の短い関数について説明しています。関数内部の名前が全て局所変数とは限らず、外側で設定された名前を<span data-reviewed-term=\"reference\">参照</span>できる場合もあります。名前を探す詳しい<span data-reviewed-term=\"rule\">規則</span>や、関数から別の関数を呼び出す際のフレームの重なりは第12章で整理します。</p>\n",
     "terms": [
       "function",
       "value",
@@ -620,10 +800,15 @@
       "integer_r3",
       "local_variable_r3",
       "scope",
+      "processing",
       "execution",
       "call_frame_r3",
+      "state",
       "none",
-      "namespace"
+      "return_value",
+      "namespace",
+      "reference",
+      "rule"
     ],
     "term_context": {
       "local_variable_r3": {
@@ -680,6 +865,31 @@
         "definition": "結果がないなどを表すために使われる特別な値。",
         "explanation": "フレームの表の—はNoneの値ではありません。",
         "example": "None"
+      },
+      "processing": {
+        "definition": "データなどを使い計算・比較・変換などの仕事を行うこと。",
+        "explanation": "書き方が成立しても処理が失敗する場合があります。",
+        "example": "5 / 0"
+      },
+      "state": {
+        "definition": "ある時点の名前と対象の対応などの実行状況。",
+        "explanation": "この演習では各行の実行後のa,bの参照先を追います。",
+        "example": "a → 16、b → 8"
+      },
+      "return_value": {
+        "definition": "正常終了した関数から呼び出し側へ返される値。",
+        "explanation": "本体のreturnで得る値です。",
+        "example": "adjust(4) → 18"
+      },
+      "reference": {
+        "definition": "対象を指して利用する関係。",
+        "explanation": "名前の評価で対応する対象を得ます。",
+        "example": "b → 整数3"
+      },
+      "rule": {
+        "definition": "記述の書き方や使い方などを定める決まり。",
+        "explanation": "名前に使える文字などの決まりです。",
+        "example": "total"
       }
     },
     "example": "この節の到達目標：関数内の名前と外の名前、呼び出しごとの局所状態を区別する。",
@@ -823,10 +1033,11 @@
     "title": "何を受け取って何を返す関数か",
     "goal": "関数の利用条件と期待する戻り値を仕様として定め、実装を検証する。",
     "track": "python",
-    "body": "<p><span data-reviewed-term=\"function\">関数</span>を利用する側が必要とするのは、関数内部の全ての計算手順を覚えることではなく、何を渡すと何が得られるか、ほかにどのような働きがあるかを知ることです。例えば距離を表す数を2倍する関数を、別の計算から何度も使いたいとします。</p>\n<p>利用する側と提供する側の接点となる取り決めを、広く<span data-reviewed-term=\"interface_r3\">インターフェース</span>と呼びます。関数の場合は、名前や<span data-reviewed-term=\"argument\">引数</span>の渡し方に加えて、その働きについて<span data-reviewed-term=\"specification\">仕様</span>を定めておくことが重要です。</p>\n<p>ここでは<span data-reviewed-term=\"integer_r3\">整数</span>を一つ受け取り、元の整数の2倍に等しい整数を返し、画面には何も表示しないという仕様にします。利用前に満たすべき条件を<span data-reviewed-term=\"precondition_r3\">前提条件</span>、正常終了後に満たすべき条件を<span data-reviewed-term=\"postcondition_r3\">事後条件</span>と呼びます。</p>\n<p>引数が3なら<span data-reviewed-term=\"return_value\">戻り値</span>6、-2なら-4、0なら0です。これらは関数の<span data-reviewed-term=\"source\">コード</span>を見る前に仕様から求めた<span data-reviewed-term=\"expected\">期待結果</span>です。</p>\n<div class=\"edu-table\"><table><thead><tr><th>実引数</th><th>期待する戻り値</th><th>関数自身の画面出力</th></tr></thead><tbody><tr><td>3</td><td>6</td><td>なし</td></tr><tr><td>-2</td><td>-4</td><td>なし</td></tr><tr><td>0</td><td>0</td><td>なし</td></tr></tbody></table></div>\n<h3>実装が違っても仕様を満たせる</h3>\n<p>2倍を求める方法として2を掛ける方法と、自分自身を足す方法が考えられます。ここでは後者の実装を使い、戻り値を変数に代入して確認します。最後の<span data-reviewed-term=\"print\">print</span>は検査する側の表示のために置いたもので、double自身の画面出力ではありません。</p>\n<pre><code>def double(n):\n    return n + n\n\nx = double(3)\ny = double(-2)\nz = double(0)\nprint(x)\nprint(y)\nprint(z)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n-4\n0</pre></div>\n<p>どの呼び出しも整数を返し、最後の3行までは表示を行いません。ここで確認した三つの条件については仕様を満たしています。なお、前提条件として整数を要求することは、Pythonが自動的に整数以外を拒否するという意味ではありません。必要ならその確認を行うコードを設計することになります。</p>\n<h3>表示だけする関数は同じ仕様を満たすか</h3>\n<p><span data-reviewed-term=\"ai\">AI</span>が次の実装を提案したとします。double(3)から得た値をresultに代入して、その後resultを表示します。期待する戻り値と、画面に出る文字を区別してから実行してください。</p>\n<pre class=\"prediction\"><code>def double(n):\n    print(n * 2)\n\nresult = double(3)\nprint(result)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def double(n):\n    print(n * 2)\n\nresult = double(3)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\nNone</pre></div></details>\n<p>doubleの本体は6を表示しますが、値を返すreturnがないため、戻り値は<span data-reviewed-term=\"none\">None</span>です。resultに整数6を得るという仕様を満たしていません。また関数自身が表示しないという条件にも違反します。print(n * 2)をreturn n * 2へ変えると、後続処理に計算結果を利用できます。</p>\n<p>三つの入力で期待した値を得たことは、調べた三つの入力に対する証拠です。仕様を満たすすべての整数について正しいことは、それだけでは証明できません。この例のn+nは整数の加算の規則から2倍になると説明できます。AIが作った長い関数では、仕様から期待結果を求めることと実装を読むことの両方が必要です。</p>",
+    "body": "<p><span data-reviewed-term=\"function\">関数</span>を利用する側が必要とするのは、関数内部の全ての計算手順を覚えることではなく、何を渡すと何が得られるか、ほかにどのような働きがあるかを知ることです。例えば距離を表す数を2倍する関数を、別の計算から何度も使いたいとします。</p>\n<p>利用する側と提供する側の接点となる取り決めを、広く<span data-reviewed-term=\"interface_r3\">インターフェース</span>と呼びます。関数の場合は、<span data-reviewed-term=\"name\">名前</span>や<span data-reviewed-term=\"argument\">引数</span>の渡し方に加えて、その働きについて<span data-reviewed-term=\"specification\">仕様</span>を定めておくことが重要です。</p>\n<p>ここでは<span data-reviewed-term=\"integer_r3\">整数</span>を一つ受け取り、元の整数の2倍に等しい整数を返し、画面には何も表示しないという仕様にします。利用前に満たすべき条件を<span data-reviewed-term=\"precondition_r3\">前提条件</span>、正常終了後に満たすべき条件を<span data-reviewed-term=\"postcondition_r3\">事後条件</span>と呼びます。</p>\n<p>引数が3なら<span data-reviewed-term=\"return_value\">戻り値</span>6、-2なら-4、0なら0です。これらは関数の<span data-reviewed-term=\"source\">コード</span>を見る前に仕様から求めた<span data-reviewed-term=\"expected\">期待結果</span>です。</p>\n<div class=\"edu-table\"><table><thead><tr><th>実引数</th><th>期待する戻り値</th><th>関数自身の画面出力</th></tr></thead><tbody><tr><td>3</td><td>6</td><td>なし</td></tr><tr><td>-2</td><td>-4</td><td>なし</td></tr><tr><td>0</td><td>0</td><td>なし</td></tr></tbody></table></div>\n<h3>実装が違っても仕様を満たせる</h3>\n<p>2倍を求める方法として2を掛ける方法と、自分自身を足す方法が考えられます。ここでは後者の実装を使い、戻り値を<span data-reviewed-term=\"variable\">変数</span>に代入して確認します。最後の<span data-reviewed-term=\"print\">print</span>は検査する側の表示のために置いたもので、double自身の画面<span data-reviewed-term=\"output\">出力</span>ではありません。</p>\n<pre><code>def double(n):\n    return n + n\n\nx = double(3)\ny = double(-2)\nz = double(0)\nprint(x)\nprint(y)\nprint(z)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n-4\n0</pre></div>\n<p>どの呼び出しも整数を返し、最後の3行までは表示を行いません。ここで確認した三つの条件については仕様を満たしています。なお、前提条件として整数を要求することは、<span data-reviewed-term=\"python\">Python</span>が自動的に整数以外を拒否するという意味ではありません。必要ならその確認を行うコードを設計することになります。</p>\n<h3>表示だけする関数は同じ仕様を満たすか</h3>\n<p><span data-reviewed-term=\"ai\">AI</span>が次の実装を提案したとします。double(3)から得た<span data-reviewed-term=\"value\">値</span>をresultに代入して、その後resultを表示します。期待する戻り値と、画面に出る文字を区別してから<span data-reviewed-term=\"execution\">実行</span>してください。</p>\n<pre class=\"prediction\"><code>def double(n):\n    print(n * 2)\n\nresult = double(3)\nprint(result)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def double(n):\n    print(n * 2)\n\nresult = double(3)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\nNone</pre></div></details>\n<p>doubleの本体は6を表示しますが、値を返すreturnがないため、戻り値は<span data-reviewed-term=\"none\">None</span>です。resultに整数6を得るという仕様を満たしていません。また関数自身が表示しないという条件にも違反します。print(n * 2)をreturn n * 2へ変えると、後続<span data-reviewed-term=\"processing\">処理</span>に計算結果を利用できます。</p>\n<p>三つの<span data-reviewed-term=\"input\">入力</span>で期待した値を得たことは、調べた三つの入力に対する証拠です。仕様を満たすすべての整数について正しいことは、それだけでは証明できません。この例のn+nは整数の加算の<span data-reviewed-term=\"rule\">規則</span>から2倍になると説明できます。AIが作った長い関数では、仕様から期待結果を求めることと実装を読むことの両方が必要です。</p>",
     "terms": [
       "function",
       "interface_r3",
+      "name",
       "argument",
       "specification",
       "integer_r3",
@@ -835,9 +1046,17 @@
       "return_value",
       "source",
       "expected",
+      "variable",
       "print",
+      "output",
+      "python",
       "ai",
-      "none"
+      "value",
+      "execution",
+      "none",
+      "processing",
+      "input",
+      "rule"
     ],
     "term_context": {
       "interface_r3": {
@@ -904,6 +1123,51 @@
         "definition": "結果がないなどを表すために使われる特別な値。",
         "explanation": "本体で表示だけして正常終了するとNoneを返します。",
         "example": "None"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "呼び出しごとに異なる対応を持つ名前です。",
+        "example": "result"
+      },
+      "output": {
+        "definition": "装置やプログラムから外へデータを渡すこと。",
+        "explanation": "画面など外部へデータを渡すことです。",
+        "example": "print(3)"
+      },
+      "variable": {
+        "definition": "プログラム中で値を扱うための名前など。",
+        "explanation": "名前の文字の規則とは別の実行時の対応があります。",
+        "example": "item3"
+      },
+      "value": {
+        "definition": "対象が表す内容。",
+        "explanation": "各呼び出しで得られる局所的な値を追います。",
+        "example": "6"
+      },
+      "python": {
+        "definition": "プログラムを記述するための言語の一つ。",
+        "explanation": "inputで文字列を受け取りintで整数化できます。",
+        "example": "input()"
+      },
+      "execution": {
+        "definition": "プログラムに従い実際に処理を行うこと。",
+        "explanation": "呼び出しの進行状況を考えます。",
+        "example": "double(3)"
+      },
+      "processing": {
+        "definition": "データなどを使い計算・比較・変換などの仕事を行うこと。",
+        "explanation": "書き方が成立しても処理が失敗する場合があります。",
+        "example": "5 / 0"
+      },
+      "input": {
+        "definition": "外部からデータや指示を渡すこと。",
+        "explanation": "利用者などからデータを受け取ることです。",
+        "example": "12と入力"
+      },
+      "rule": {
+        "definition": "記述の書き方や使い方などを定める決まり。",
+        "explanation": "名前に使える文字などの決まりです。",
+        "example": "total"
       }
     },
     "example": "この節の到達目標：関数の利用条件と期待する戻り値を仕様として定め、実装を検証する。",
@@ -995,7 +1259,7 @@
     "title": "入力を受け取って計算する",
     "goal": "inputの戻り値、型変換、変換失敗と仕様上の条件を区別する。",
     "track": "python",
-    "body": "<p>これまでの例では数や文字を<span data-reviewed-term=\"source\">コード</span>に直接書いてきました。実際の道具では利用者が<span data-reviewed-term=\"input\">入力</span>した内容を使って計算したい場合があります。ここでは入力された数に1を加えて表示する小さな<span data-reviewed-term=\"program\">プログラム</span>を考えます。</p>\n<p>標準的な<span data-reviewed-term=\"python\">Python</span>では<span data-reviewed-term=\"builtin_function\">組み込み関数</span><span data-reviewed-term=\"input_builtin\">input</span>を利用できます。丸括弧内に案内の<span data-reviewed-term=\"string\">文字列</span>を指定すると、その案内が表示され、入力を受け取るまで待ちます。入力した文字が12でも、<span data-reviewed-term=\"return_value\">戻り値</span>は<span data-reviewed-term=\"integer_r3\">整数</span>12ではなく文字列\"12\"です。</p>\n<p>数の加算をするには、整数の表記である文字列を整数として読み取る必要があります。Pythonでは<code>int(text)</code>でその変換を行えます。<span data-reviewed-term=\"int_type\">int</span>は整数型を表す対象で、丸括弧を使って呼び出すことで、変換された整数を得られます。ある型の対象から別の型の<span data-reviewed-term=\"value\">値</span>を得る操作を<span data-reviewed-term=\"conversion\">型変換</span>（type conversion）と呼びます。</p>\n<p>次のコードは通常の端末などでPythonを動かす場合の例です。利用者が12と入力してEnterを押した場合、案内の後に計算結果13を表示します。入力した12そのものは環境によって端末に表示されることがありますが、プログラムが出した文字とは区別します。</p>\n<pre><code>text = input(\"数を入力: \")\nn = int(text)\nprint(n + 1)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>数を入力: 13</pre></div>\n<p>本教材の実行欄は現時点で実行中の対話入力に未対応です。上の結果は標準Pythonに12という入力を渡したときの出力です。代わりに、入力によって受け取るはずの文字列をコード内で設定し、入力後の処理を実際に試せるようにします。</p>\n<pre><code>text = \"12\"\nn = int(text)\nprint(n + 1)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>13</pre></div>\n<p>1行目でtextは文字列を指します。2行目で文字列から整数12を得てnに結び付けます。text自体は元の文字列を指したままです。3行目ではnから数を得て1を足し、13を表示します。</p>\n<h3>変換を省くとどうなるか</h3><p>数を掛ける操作に文字列を渡しても、必ずエラーになるとは限りません。例えば整数と文字列を * で組み合わせると、Pythonでは指定された回数だけ文字列を繰り返す操作になります。</p><pre><code>text = \"7\"\nprint(text * 3)\nprint(int(text) * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>777\n21</pre></div><p>最初の表示は文字列の7を3回並べたものです。次の表示は整数7を3倍した結果です。エラーなしで実行されても、使う値の型が<span data-reviewed-term=\"specification\">仕様</span>と合っているかを確認する必要があります。</p><h3>型変換によって元の情報が失われる場合</h3>\n<p>例えば番号の0012を文字列として受け取った場合、数に変換すると先頭の0は数としての意味を持たないので整数12になります。整数から文字列を作るには<span data-reviewed-term=\"str_type\">str</span>を呼び出すことができますが、失われた0が自動的に復元されるわけではありません。</p>\n<pre><code>text = \"0012\"\nn = int(text)\nprint(text)\nprint(str(n))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0012\n12</pre></div>\n<h3>変換できない入力を調べる</h3>\n<p>intはどんな文字列でも整数にできるわけではありません。例えばabcは整数の表記ではありません。型が適していても、具体的な値が操作の条件に合わないと失敗する場合があります。</p>\n<pre><code>print(int(\"abc\"))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：ValueError</p>\n<p>この場合に報告される<span data-reviewed-term=\"value_error\">ValueError</span>は、intがその値を整数として読み取れないことを示します。対してint(<span data-reviewed-term=\"none\">None</span>)は、この操作が受け付けない型を渡すため<span data-reviewed-term=\"type_error\">TypeError</span>になります。</p>\n<pre><code>print(int(None))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：TypeError</p>\n<div class=\"edu-table\"><table><thead><tr><th>記述</th><th>結果</th><th>理由</th></tr></thead><tbody><tr><td><code>int(\"12\")</code></td><td>整数12</td><td>整数の表記</td></tr><tr><td><code>int(\"abc\")</code></td><td>ValueError</td><td>表記が不適切</td></tr><tr><td><code>int(None)</code></td><td>TypeError</td><td>型が不適切</td></tr><tr><td><code>int(\"3.5\")</code></td><td>ValueError</td><td>整数の表記ではない</td></tr><tr><td><code>int(3.5)</code></td><td>整数3</td><td>数から整数への変換規則</td></tr></tbody></table></div>\n<p>浮動小数点数3.5から整数を得る場合は、小数部分を取り除いて0の方向に丸めます。-3.5なら-3です。床除算の小さい側に丸める操作とは違います。変換に成功しても、例えば人数として-2を許してよいとは限りません。変換可能性と仕様上の入力条件は別です。条件を満たす入力だけを受け付ける処理は第5・11章で学びます。</p>\n<h3>同じ割り算が入力に応じて成功したり失敗したりする</h3><p>会場利用料1200円を参加者で均等に分けます。入力された人数の文字列をintで整数に変換し、その値をpeopleに結び付けます。人数が3人なら一人400円、4人なら300円です。通常の除算では結果が浮動小数点数になります。</p><pre><code>text = \"3\"\npeople = int(text)\nprint(1200 / people)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>400.0</pre></div><pre><code>text = \"0\"\npeople = int(text)\nprint(1200 / people)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：ZeroDivisionError</p><p>0の文字列は整数に変換できますが、1200を0で割る式の<span data-reviewed-term=\"evaluation\">評価</span>は失敗します。書き方が成立するか、変換できるか、除算に成功するか、人数が仕様を満たすかは別々の判断です。</p><p>下の操作欄では3、4、0、abcの文字列を選びます。上のコードは最初の文字列だけが変わり、下の欄は変換結果、除算の評価結果、画面出力を示します。0人では変換成功後に除算が失敗し、abcでは変換段階で失敗します。どちらも画面に商は出力されません。これは入力後の処理を説明する模型で、実際のinputを実行する欄ではありません。人数は正の整数という仕様です。範囲外の値をどう扱うかは第5・11章で設計します。</p><div id=\"r7-fee-model\" class=\"demo\"></div>",
+    "body": "<p>これまでの例では数や文字を<span data-reviewed-term=\"source\">コード</span>に直接書いてきました。実際の道具では利用者が<span data-reviewed-term=\"input\">入力</span>した内容を使って計算したい場合があります。ここでは入力された数に1を加えて表示する小さな<span data-reviewed-term=\"program\">プログラム</span>を考えます。</p>\n<p>標準的な<span data-reviewed-term=\"python\">Python</span>では<span data-reviewed-term=\"builtin_function\">組み込み関数</span><span data-reviewed-term=\"input_builtin\">input</span>を利用できます。丸括弧内に案内の<span data-reviewed-term=\"string\">文字列</span>を指定すると、その案内が表示され、入力を受け取るまで待ちます。入力した文字が12でも、<span data-reviewed-term=\"return_value\">戻り値</span>は<span data-reviewed-term=\"integer_r3\">整数</span>12ではなく文字列\"12\"です。</p>\n<p>数の加算をするには、整数の表記である文字列を整数として読み取る必要があります。Pythonでは<code>int(text)</code>でその変換を行えます。<span data-reviewed-term=\"int_type\">int</span>は整数<span data-reviewed-term=\"type\">型</span>を表す対象で、丸括弧を使って呼び出すことで、変換された整数を得られます。ある型の対象から別の型の<span data-reviewed-term=\"value\">値</span>を得る操作を<span data-reviewed-term=\"conversion\">型変換</span>（type conversion）と呼びます。</p>\n<p>次のコードは通常の端末などでPythonを動かす場合の例です。利用者が12と入力してEnterを押した場合、案内の後に計算<span data-reviewed-term=\"result\">結果</span>13を表示します。入力した12そのものは環境によって端末に表示されることがありますが、プログラムが出した文字とは区別します。</p>\n<pre><code>text = input(\"数を入力: \")\nn = int(text)\nprint(n + 1)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>数を入力: 13</pre></div>\n<p>本教材の<span data-reviewed-term=\"execution\">実行</span>欄は現時点で実行中の対話入力に未対応です。上の結果は標準Pythonに12という入力を渡したときの<span data-reviewed-term=\"output\">出力</span>です。代わりに、入力によって受け取るはずの文字列をコード内で設定し、入力後の<span data-reviewed-term=\"processing\">処理</span>を実際に試せるようにします。</p>\n<pre><code>text = \"12\"\nn = int(text)\nprint(n + 1)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>13</pre></div>\n<p>1行目でtextは文字列を指します。2行目で文字列から整数12を得てnに結び付けます。text自体は元の文字列を指したままです。3行目ではnから数を得て1を足し、13を表示します。</p>\n<h3>変換を省くとどうなるか</h3><p>数を掛ける操作に文字列を渡しても、必ずエラーになるとは限りません。例えば整数と文字列を * で組み合わせると、Pythonでは指定された回数だけ文字列を繰り返す操作になります。</p><pre><code>text = \"7\"\nprint(text * 3)\nprint(int(text) * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>777\n21</pre></div><p>最初の表示は文字列の7を3回並べたものです。次の表示は整数7を3倍した結果です。エラーなしで実行されても、使う値の型が<span data-reviewed-term=\"specification\">仕様</span>と合っているかを確認する必要があります。</p><h3>型変換によって元の情報が失われる場合</h3>\n<p>例えば番号の0012を文字列として受け取った場合、数に変換すると先頭の0は数としての意味を持たないので整数12になります。整数から文字列を作るには<span data-reviewed-term=\"str_type\">str</span>を呼び出すことができますが、失われた0が自動的に復元されるわけではありません。</p>\n<pre><code>text = \"0012\"\nn = int(text)\nprint(text)\nprint(str(n))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0012\n12</pre></div>\n<h3>変換できない入力を調べる</h3>\n<p>intはどんな文字列でも整数にできるわけではありません。例えばabcは整数の表記ではありません。型が適していても、具体的な値が操作の条件に合わないと失敗する場合があります。</p>\n<pre><code>print(int(\"abc\"))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：ValueError</p>\n<p>この場合に報告される<span data-reviewed-term=\"value_error\">ValueError</span>は、intがその値を整数として読み取れないことを示します。対してint(<span data-reviewed-term=\"none\">None</span>)は、この操作が受け付けない型を渡すため<span data-reviewed-term=\"type_error\">TypeError</span>になります。</p>\n<pre><code>print(int(None))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：TypeError</p>\n<div class=\"edu-table\"><table><thead><tr><th>記述</th><th>結果</th><th>理由</th></tr></thead><tbody><tr><td><code>int(\"12\")</code></td><td>整数12</td><td>整数の表記</td></tr><tr><td><code>int(\"abc\")</code></td><td>ValueError</td><td>表記が不適切</td></tr><tr><td><code>int(None)</code></td><td>TypeError</td><td>型が不適切</td></tr><tr><td><code>int(\"3.5\")</code></td><td>ValueError</td><td>整数の表記ではない</td></tr><tr><td><code>int(3.5)</code></td><td>整数3</td><td>数から整数への変換規則</td></tr></tbody></table></div>\n<p>浮動小数点数3.5から整数を得る場合は、小数部分を取り除いて0の方向に<span data-reviewed-term=\"rounding\">丸め</span>ます。-3.5なら-3です。<span data-reviewed-term=\"floor_division\">床除算</span>の小さい側に丸める操作とは違います。変換に成功しても、例えば人数として-2を許してよいとは限りません。変換可能性と仕様上の入力条件は別です。条件を満たす入力だけを受け付ける処理は第5・11章で学びます。</p>\n<h3>同じ割り算が入力に応じて成功したり失敗したりする</h3><p>会場利用料1200円を参加者で均等に分けます。入力された人数の文字列をintで整数に変換し、その値をpeopleに結び付けます。人数が3人なら一人400円、4人なら300円です。通常の除算では結果が浮動小数点数になります。</p><pre><code>text = \"3\"\npeople = int(text)\nprint(1200 / people)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>400.0</pre></div><pre><code>text = \"0\"\npeople = int(text)\nprint(1200 / people)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：ZeroDivisionError</p><p>0の文字列は整数に変換できますが、1200を0で割る<span data-reviewed-term=\"expression\">式</span>の<span data-reviewed-term=\"evaluation\">評価</span>は失敗します。書き方が成立するか、変換できるか、除算に成功するか、人数が仕様を満たすかは別々の判断です。</p><p>下の操作欄では3、4、0、abcの文字列を選びます。上のコードは最初の文字列だけが変わり、下の欄は変換結果、除算の評価結果、画面出力を示します。0人では変換成功後に除算が失敗し、abcでは変換段階で失敗します。どちらも画面に商は出力されません。これは入力後の処理を説明する模型で、実際のinputを実行する欄ではありません。人数は正の整数という仕様です。範囲外の値をどう扱うかは第5・11章で設計します。</p><div id=\"r7-fee-model\" class=\"demo\"></div>",
     "terms": [
       "source",
       "input",
@@ -1007,13 +1271,21 @@
       "return_value",
       "integer_r3",
       "int_type",
+      "type",
       "value",
       "conversion",
+      "result",
+      "execution",
+      "output",
+      "processing",
       "specification",
       "str_type",
       "value_error",
       "none",
       "type_error",
+      "rounding",
+      "floor_division",
+      "expression",
       "evaluation"
     ],
     "term_context": {
@@ -1106,6 +1378,46 @@
         "definition": "結果がないなどを表すために使われる特別な値。",
         "explanation": "Noneは整数の表記を持つ文字列ではありません。",
         "example": "None"
+      },
+      "type": {
+        "definition": "対象が取り得る値や対応する操作を定める種類。",
+        "explanation": "参照先の型によって演算の働きが決まります。",
+        "example": "str、int"
+      },
+      "result": {
+        "definition": "処理によって得られる内容。",
+        "explanation": "演算に使う値と結果を区別します。",
+        "example": "8 * 5 → 40"
+      },
+      "execution": {
+        "definition": "プログラムに従い実際に処理を行うこと。",
+        "explanation": "呼び出しの進行状況を考えます。",
+        "example": "double(3)"
+      },
+      "output": {
+        "definition": "装置やプログラムから外へデータを渡すこと。",
+        "explanation": "画面など外部へデータを渡すことです。",
+        "example": "print(3)"
+      },
+      "processing": {
+        "definition": "データなどを使い計算・比較・変換などの仕事を行うこと。",
+        "explanation": "書き方が成立しても処理が失敗する場合があります。",
+        "example": "5 / 0"
+      },
+      "rounding": {
+        "definition": "値を決まった規則に従って別の表現可能な値へ置き換えること。",
+        "explanation": "整数同士の床除算は商以下の最大の整数を選びます。",
+        "example": "-3.5 → -4"
+      },
+      "floor_division": {
+        "definition": "商を小さい側へ丸める除算。整数同士では商以下の最大の整数を得る。",
+        "explanation": "満杯の束の数を求めます。",
+        "example": "18 // 4 → 4"
+      },
+      "expression": {
+        "definition": "評価によって値を得る種類の記述。",
+        "explanation": "returnの右に返す値を得る記述を書きます。",
+        "example": "n * 2"
       }
     },
     "example": "この節の到達目標：inputの戻り値、型変換、変換失敗と仕様上の条件を区別する。",
@@ -1158,6 +1470,15 @@
             "code": "people = int(\"0\")\nprint(1200 / people)",
             "stdout": "",
             "error": "ZeroDivisionError"
+          },
+          {
+            "code": "people = int(\"4\")\nprint(1200 / people)",
+            "stdout": "300.0\n"
+          },
+          {
+            "code": "people = int(\"abc\")\nprint(1200 / people)",
+            "stdout": "",
+            "error": "ValueError"
           }
         ]
       }
@@ -1246,11 +1567,12 @@
     "title": "短い関数を初見で読む",
     "goal": "関数の引数・局所状態・戻り値を追い、AI生成コードの仕様違反を見つける。",
     "track": "python",
-    "body": "<p>この章では<span data-reviewed-term=\"function\">関数</span>を利用する方法と自分で関数を定義する方法を学びました。以下の解答付き例題は、記法を何も見ずに書けるかではなく、与えられた<span data-reviewed-term=\"source\">コード</span>を理解し、必要な条件を満たしているかを判定できるかを確かめます。</p>\n<h3>問題1：二回の呼び出しを追う</h3>\n<p>次の関数は受け取った<span data-reviewed-term=\"integer_r3\">整数</span>に2を足し、その結果を3倍して返します。各呼び出しで<span data-reviewed-term=\"parameter_r3\">仮引数</span>xが何を指すか、resultの<span data-reviewed-term=\"value\">値</span>、<span data-reviewed-term=\"return_value\">戻り値</span>、画面に出る文字を予測してから結果を確認します。</p>\n<pre class=\"prediction\"><code>def adjust(x):\n    result = x + 2\n    return result * 3\n\nprint(adjust(4))\nprint(adjust(0))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def adjust(x):\n    result = x + 2\n    return result * 3\n\nprint(adjust(4))\nprint(adjust(0))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>18\n6</pre></div></details>\n<details class=\"chapter3-layer\"><summary>読解の根拠</summary><p>1回目はxが4、resultが6、戻り値が18です。2回目はxが0、resultが2、戻り値が6です。各呼び出しの局所的な<span data-reviewed-term=\"name\">名前</span>の対応は別々で、外側の<span data-reviewed-term=\"print\">print</span>が戻り値を表示します。</p></details><h3>問題2：表示と戻り値の取り違え</h3>\n<p>整数を一つ渡すとその数に10を足した整数を返す関数を作りたいとします。関数自身は表示しないという<span data-reviewed-term=\"specification\">仕様</span>です。<span data-reviewed-term=\"ai\">AI</span>が次のコードを提案しました。最後の行で戻り値をさらに2倍したいのですが、どの行が問題になるでしょうか。</p>\n<pre class=\"prediction\"><code>def add_ten(n):\n    print(n + 10)\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def add_ten(n):\n    print(n + 10)\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>15</pre></div><p class=\"r3-error\">エラーの種類：TypeError</p></details>\n<details class=\"chapter3-layer\"><summary>原因と修正指示</summary><p>本体のprintは15を表示しますが、関数は<span data-reviewed-term=\"none\">None</span>を返すためanswerはNoneです。Noneと整数2の乗算はできません。「本体のprintをreturnに変更し、整数の戻り値を後の計算で使えるようにする」と指示します。</p></details><pre><code>def add_ten(n):\n    return n + 10\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>30</pre></div>\n<h3>問題3：受け取った文字を変換して渡す</h3>\n<p>入力で<span data-reviewed-term=\"string\">文字列</span>として受け取った数の3倍を整数として求めたいとします。次のコードは入力後の固定文字列を使う試作です。<span data-reviewed-term=\"argument\">引数</span>の<span data-reviewed-term=\"type\">型</span>、関数の戻り値の型、出力を予測してから実行してください。</p>\n<pre class=\"prediction\"><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(text))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(text))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>777</pre></div></details>\n<details class=\"chapter3-layer\"><summary>修正案と理由</summary><p>引数は文字列\"7\"なのでn * 3は文字列を3回繰り返します。数の3倍が必要なら呼び出す前にint(text)で整数へ<span data-reviewed-term=\"conversion\">変換</span>し、triple(int(text))とします。abcのような入力は変換に失敗するため、正常な整数の表記を前提とするか、異常時の扱いも仕様に定める必要があります。</p></details><pre><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(int(text)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>21</pre></div>\n<p>この章で分かるようになったことは、処理を名前でまとめて利用すること、呼び出すたびに状態を追うこと、値を渡すことと表示することの区別です。次の章では、比較の結果によって実行する文を選ぶ仕組みを学びます。</p>\n<h3>復習と章末評価</h3><p>上の解答付き例題と下の復習問題で読解方法を確認します。その後に別のコードを使う章末評価8問へ進みます。最初の回答を記録するので、選択肢を開く前に答えと理由を考えてください。理由の自己説明は採点しません。初回と最新の成績は別々に集計します。</p>",
+    "body": "<p>この章では<span data-reviewed-term=\"function\">関数</span>を利用する方法と自分で関数を定義する方法を学びました。以下の解答付き例題は、記法を何も見ずに書けるかではなく、与えられた<span data-reviewed-term=\"source\">コード</span>を理解し、必要な条件を満たしているかを判定できるかを確かめます。</p>\n<h3>問題1：二回の呼び出しを追う</h3>\n<p>次の関数は受け取った<span data-reviewed-term=\"integer_r3\">整数</span>に2を足し、その<span data-reviewed-term=\"result\">結果</span>を3倍して返します。各呼び出しで<span data-reviewed-term=\"parameter_r3\">仮引数</span>xが何を指すか、resultの<span data-reviewed-term=\"value\">値</span>、<span data-reviewed-term=\"return_value\">戻り値</span>、画面に出る文字を予測してから結果を確認します。</p>\n<pre class=\"prediction\"><code>def adjust(x):\n    result = x + 2\n    return result * 3\n\nprint(adjust(4))\nprint(adjust(0))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def adjust(x):\n    result = x + 2\n    return result * 3\n\nprint(adjust(4))\nprint(adjust(0))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>18\n6</pre></div></details>\n<details class=\"chapter3-layer\"><summary>読解の根拠</summary><p>1回目はxが4、resultが6、戻り値が18です。2回目はxが0、resultが2、戻り値が6です。各呼び出しの局所的な<span data-reviewed-term=\"name\">名前</span>の対応は別々で、外側の<span data-reviewed-term=\"print\">print</span>が戻り値を表示します。</p></details><h3>問題2：表示と戻り値の取り違え</h3>\n<p>整数を一つ渡すとその数に10を足した整数を返す関数を作りたいとします。関数自身は表示しないという<span data-reviewed-term=\"specification\">仕様</span>です。<span data-reviewed-term=\"ai\">AI</span>が次のコードを提案しました。最後の行で戻り値をさらに2倍したいのですが、どの行が問題になるでしょうか。</p>\n<pre class=\"prediction\"><code>def add_ten(n):\n    print(n + 10)\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def add_ten(n):\n    print(n + 10)\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>15</pre></div><p class=\"r3-error\">エラーの種類：<span data-reviewed-term=\"type_error\">TypeError</span></p></details>\n<details class=\"chapter3-layer\"><summary>原因と修正指示</summary><p>本体のprintは15を表示しますが、関数は<span data-reviewed-term=\"none\">None</span>を返すためanswerはNoneです。Noneと整数2の乗算はできません。「本体のprintをreturnに変更し、整数の戻り値を後の計算で使えるようにする」と指示します。</p></details><pre><code>def add_ten(n):\n    return n + 10\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>30</pre></div>\n<h3>問題3：受け取った文字を変換して渡す</h3>\n<p><span data-reviewed-term=\"input\">入力</span>で<span data-reviewed-term=\"string\">文字列</span>として受け取った数の3倍を整数として求めたいとします。次のコードは入力後の固定文字列を使う試作です。<span data-reviewed-term=\"argument\">引数</span>の<span data-reviewed-term=\"type\">型</span>、関数の戻り値の型、<span data-reviewed-term=\"output\">出力</span>を予測してから<span data-reviewed-term=\"execution\">実行</span>してください。</p>\n<pre class=\"prediction\"><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(text))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(text))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>777</pre></div></details>\n<details class=\"chapter3-layer\"><summary>修正案と理由</summary><p>引数は文字列\"7\"なのでn * 3は文字列を3回繰り返します。数の3倍が必要なら呼び出す前にint(text)で整数へ<span data-reviewed-term=\"conversion\">変換</span>し、triple(int(text))とします。abcのような入力は変換に失敗するため、正常な整数の表記を前提とするか、異常時の扱いも仕様に定める必要があります。</p></details><pre><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(int(text)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>21</pre></div>\n<p>この章で分かるようになったことは、<span data-reviewed-term=\"processing\">処理</span>を名前でまとめて利用すること、呼び出すたびに<span data-reviewed-term=\"state\">状態</span>を追うこと、値を渡すことと表示することの区別です。次の章では、比較の結果によって実行する文を選ぶ仕組みを学びます。</p>\n<h3>復習と章末評価</h3><p>上の解答付き例題と下の復習問題で読解方法を確認します。その後に別のコードを使う章末評価8問へ進みます。最初の回答を記録するので、選択肢を開く前に答えと理由を考えてください。理由の自己説明は採点しません。初回と最新の成績は別々に集計します。</p>",
     "terms": [
       "function",
       "source",
       "integer_r3",
+      "result",
       "parameter_r3",
       "value",
       "return_value",
@@ -1258,11 +1580,17 @@
       "print",
       "specification",
       "ai",
+      "type_error",
       "none",
+      "input",
       "string",
       "argument",
       "type",
-      "conversion"
+      "output",
+      "execution",
+      "conversion",
+      "processing",
+      "state"
     ],
     "term_context": {
       "function": {
@@ -1339,6 +1667,41 @@
         "definition": "指定した内容を文字として画面などへ出力するPythonの機能。",
         "explanation": "関数が返した値を画面に表示します。",
         "example": "print(adjust(4))"
+      },
+      "result": {
+        "definition": "処理によって得られる内容。",
+        "explanation": "演算に使う値と結果を区別します。",
+        "example": "8 * 5 → 40"
+      },
+      "type_error": {
+        "definition": "対象の型がその操作に適さない場合などに発生するPythonのエラー。",
+        "explanation": "この例では整数変換が受け付けない型を使っています。",
+        "example": "int(None)"
+      },
+      "input": {
+        "definition": "外部からデータや指示を渡すこと。",
+        "explanation": "利用者などからデータを受け取ることです。",
+        "example": "12と入力"
+      },
+      "output": {
+        "definition": "装置やプログラムから外へデータを渡すこと。",
+        "explanation": "画面など外部へデータを渡すことです。",
+        "example": "print(3)"
+      },
+      "execution": {
+        "definition": "プログラムに従い実際に処理を行うこと。",
+        "explanation": "呼び出しの進行状況を考えます。",
+        "example": "double(3)"
+      },
+      "processing": {
+        "definition": "データなどを使い計算・比較・変換などの仕事を行うこと。",
+        "explanation": "書き方が成立しても処理が失敗する場合があります。",
+        "example": "5 / 0"
+      },
+      "state": {
+        "definition": "ある時点の名前と対象の対応などの実行状況。",
+        "explanation": "この演習では各行の実行後のa,bの参照先を追います。",
+        "example": "a → 16、b → 8"
       }
     },
     "example": "この節の到達目標：関数の引数・局所状態・戻り値を追い、AI生成コードの仕様違反を見つける。",
