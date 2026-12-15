@@ -12,5 +12,8 @@
 新規の独立セッションで docs/education/r7/reviews/chapter1-review-request.md に従い、src/redesign-r3/chapter1.json の全6節・例・図・設問、assets/chapter1.md、関連する旧実文と辞典を確認する。章パケットは python scripts/r7_pipeline.py prepare --chapter 1 で生成可能。著者の評価を根拠とせず欠陥を特定し、現行fingerprintに対応する chapter1-independent.json を実際に審査した場合のみ保存。判定記録の検証後に編集担当が欠陥修正・差分再検査を行う。同一セッションで代用しない。独立セッションに移るまで承認保留。
 次段階はR7評価（欠陥検出、利用量・作業量、手戻り）、続いて第2章。第1章の重大欠陥を残したまま依存章を承認しない。
 
+## 制作統括・役割分担
+制作統括専用チャットの運用、独立審査の後にR7の実効性を評価する基準、基本読解ルートを優先する方針を CONTINUITY.md の「制作統括・教育設計の担当」に保存。統括による確認時点のHEADは ac9a15ad471d、原稿検査コミットとの差分はAGENTS/HANDOFF/CONTINUITYの文書のみ。CI 49421650266 の全工程成功を確認。独立審査は未実施のまま。次工程は変更しない。
+
 ## 読む場所
 AGENTS.md → docs/education/r7/WORKFLOW.md・CONTINUITY.md・PROGRESS.json → 対象章の資産索引と原稿。必要時のみ旧版や研究原典。以前のR6/R5運用をそのまま復活させない。説明資産と具体例を守り、用語の技術的初出カードを省略しない。正式公開は別承認。利用者は個別校正・ファイル操作を担当しない。
