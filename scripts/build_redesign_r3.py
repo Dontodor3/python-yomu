@@ -112,7 +112,15 @@ change("      function mountRecord() {", """      function mergeCandidateRecords
         const items=qs.map((q,i)=>({q,i,key:l.id+'/'+i}));
         const assess=items.filter(x=>x.q.assessment);
         const practice=items.filter(x=>!x.q.assessment);
-        if(!assess.length)return null;
+        const required=items.filter(x=>x.q.required!==false);
+        const optional=items.filter(x=>x.q.required===false);
+        const tally=(xs,first=false)=>{const c={correct:0,wrong:0,revealed:0,unknown:0,unanswered:0};for(const {key} of xs){const rec=records[key];c[rec?(first?(rec.first_status||'unknown'):rec.status):'unanswered']++}return c};
+        const format=(c,n)=>'正解 '+c.correct+'/'+n+'・誤答 '+c.wrong+'・解答確認 '+c.revealed+'・未回答 '+c.unanswered+(c.unknown?'・初回不明 '+c.unknown:'');
+        const countRequired=assess.length?assess.filter(x=>x.q.required!==false):required;
+        const countOptional=assess.length?assess.filter(x=>x.q.required===false):optional;
+        const mandatory='<span data-required-summary="'+esc(l.id)+'">必須'+(assess.length?'章末評価（初回）':'問題（最新）')+'：'+format(tally(countRequired,!!assess.length),countRequired.length)+(assess.length?' ｜ 最新 '+tally(countRequired).correct+'/'+countRequired.length+' 正解':'')+'</span>';
+        const opt='<span data-optional-summary="'+esc(l.id)+'">任意'+(assess.length?'章末評価':'問題')+'：'+format(tally(countOptional,!!assess.length),countOptional.length)+'（未回答は必須の成績に含めない）</span>';
+        if(!assess.length)return l.id.startsWith('R3-')?mandatory+'<br>'+opt:null;
         const counts={correct:0,wrong:0,revealed:0,unknown:0,unanswered:0};
         let exposed=0;
         for(const {key} of assess){
@@ -121,17 +129,19 @@ change("      function mountRecord() {", """      function mergeCandidateRecords
           if(Object.keys(legacyArchive).some(k=>k.startsWith('r7:retired-answer:'+key+':')))exposed++;
         }
         const currentCorrect=items=>items.filter(x=>records[x.key]?.status==='correct').length;
-        return '<span class="assessment-record-summary" data-assessment-summary="'+esc(l.id)+'">章末評価（現版初回）：正解 '+counts.correct+'/'+assess.length+'・誤答 '+counts.wrong+'・解答確認 '+counts.revealed+'・未回答 '+counts.unanswered+(counts.unknown?'・初回不明 '+counts.unknown:'')+'<br>旧版回答履歴あり '+exposed+'問（初見とは限らない）<br>最新回答：章末評価 '+currentCorrect(assess)+'/'+assess.length+' 正解・復習 '+currentCorrect(practice)+'/'+practice.length+' 正解</span>';
+        return '<span class="assessment-record-summary" data-assessment-summary="'+esc(l.id)+'">'+mandatory+'<br>'+opt+'<br>全問（任意含む）・章末評価（現版初回）：正解 '+counts.correct+'/'+assess.length+'・誤答 '+counts.wrong+'・解答確認 '+counts.revealed+'・未回答 '+counts.unanswered+(counts.unknown?'・初回不明 '+counts.unknown:'')+'<br>旧版回答履歴あり '+exposed+'問（初見とは限らない）<br>全問（任意含む）の最新回答：章末評価 '+currentCorrect(assess)+'/'+assess.length+' 正解・復習 '+currentCorrect(practice)+'/'+practice.length+' 正解</span>';
       }
       function mountRecord() {""")
 change("正解 ${a.filter(([, v]) => v.status === 'correct').length}/${1 + (l.extra_questions?.length || 0)}", "${assessmentRecordSummary(l) || ('正解 '+a.filter(([,v])=>v.status==='correct').length+'/'+(1+(l.extra_questions?.length||0)))}")
 change("旧教材の記録は保存しても、新版の学習済みには自動変換しません。", "旧教材の記録は保存しても、新版の学習済みには自動変換しません。章末評価の現版初回と最新回答は別集計です。理由の自己説明は採点しません。記録の読み込みで初回結果が競合した場合はこの端末の初回を保持し、双方を履歴に残します。")
 change("correct:'正解',wrong:'誤答',revealed:'解答確認'", "correct:'正解',wrong:'誤答',revealed:'解答確認',unknown:'不明'")
-change("ここから初見の8問です。解答や実行結果を先に見ず、答えと理由を考えて選びます。初回に正解できた問いを数え、理由も説明できるか確認します。誤答・解答確認は初回正答に含めません。後のやり直しは復習として記録します。", "ここから章末評価です。初めて解く場合は解答や実行結果を見ずに予測してください。選択肢を開く前に答えと理由を自分の言葉で考えます。理由の自己説明は採点しません。初回と最新回答は学習記録で別々に集計します。旧版を解いたことがある場合は初見評価とは限りません。")
-change('<p>${esc(q.question)}</p><div class="options">${q.options.map((o, j) => answerOption(o,j,', '<p>${esc(q.question)}</p>${q.assessment?\'<details class="assessment-choices"><summary>答えと理由を考えたら選択肢を開く</summary>\':""}<div class="options">${q.options.map((o, j) => answerOption(o,j,')
-change('"extra-"+i)).join(\'\')}</div><div class="feedback"', '"extra-"+i)).join(\'\')}</div>${q.assessment?"</details>":""}<div class="feedback"')
+change("ここから初見の8問です。解答や実行結果を先に見ず、答えと理由を考えて選びます。初回に正解できた問いを数え、理由も説明できるか確認します。誤答・解答確認は初回正答に含めません。後のやり直しは復習として記録します。", "ここから章末評価です。必須問題で基本の理解を確認します。任意の問題や上の復習は飛ばして次章へ進めます。初めて解く場合は解答や実行結果を見ずに予測してください。答える前に理由も考えてください。理由の自己説明は採点しません。初回と最新回答は学習記録で別々に集計します。旧版を解いたことがある場合は初見評価とは限りません。")
+change("<p>${esc(q.question)}</p><div class=\"options\">","${exercisePrompt(q)}<div class=\"options\">")
+change("<div id=\"lesson-prose\">${bodyWithDemo(l)}</div>","${l.practice_count?chapterEndGuide(l):\"\"}<div id=\"lesson-prose\">${bodyWithDemo(l)}</div>")
+change("<section class=\"exercise extra-exercise\"><h2>","<section class=\"exercise extra-exercise\" id=\"exercise-${i+1}\"><h2>")
+change("      function extraQuestions(qs) {","      function chapterEndGuide(l){\n        const a=l.extra_questions.filter(q=>q.assessment), n=a.filter(q=>q.required!==false).length;\n        return '<aside class=\"worked chapter-assessment-guide\"><strong>この章の確認</strong><p>解答付き例題と復習問題は任意です。章末評価は必須'+n+'問、任意'+(a.length-n)+'問。任意の問題は飛ばして構いません。</p><button type=\"button\" onclick=\"document.getElementById(\\'exercise-'+l.practice_count+'\\').scrollIntoView({block:\\'start\\'})\">章末評価の最初へ移動</button></aside>';\n      }\n      function exercisePrompt(q){\n        const kind=typeof q.required==='boolean'?'<p class=\"question-requirement\" data-required=\"'+q.required+'\">'+(q.required?'必須':'任意・飛ばしてよい')+'</p>':'';\n        const blocks=(q.question_code||[]).map(x=>(x.label?'<div class=\"label\">コード '+esc(x.label)+'</div>':'')+'<pre class=\"question-code\"><code>'+esc(x.code)+'</code></pre>').join('');\n        return kind+'<p class=\"question-text\">'+esc(q.question)+'</p>'+blocks;\n      }\n      function extraQuestions(qs) {")
 # Escape candidate question text; the legacy renderer expects some markup.
-change("<p>${l.question}</p>","<p>${l.id.startsWith('R3-')?esc(l.question):l.question}</p>")
+change("<p>${l.question}</p>","${l.id.startsWith('R3-')?exercisePrompt(l):'<p>'+l.question+'</p>'}")
 change("l.track==='python' && l.body.includes","l.track!=='math' && l.body.includes")
 change("const groups = ['python', 'math'];","const groups = ['python', 'archive', 'math'];")
 change("t === 'python' ? 'Python本編' : '情報数学'","t === 'python' ? '再設計R3' : t === 'archive' ? '旧教材（参照）' : '情報数学'")
@@ -239,7 +249,7 @@ shell=re.sub(r'<script>if\(\'serviceWorker\'.*?</script>','',shell)
 shell=re.sub(r'<link rel="manifest"[^>]*>','',shell)
 groups={'LESSONS':all_lessons,'TERMS':terms,'EXAMPLES':examples,'DIAGRAMS':diagrams}
 replace={k:json.dumps(v,ensure_ascii=False) for k,v in groups.items()}
-replace.update(STYLE=(SRC/'style.css').read_text()+'\n.r3-no-output,.r3-error{font-size:.9em;color:inherit}.edu-canvas svg{max-width:100%;height:auto} ',WORKER=(SRC/'worker.js').read_text(),APP=js)
+replace.update(STYLE=(SRC/'style.css').read_text()+'\n.question-requirement{font-size:13px;font-weight:600;color:var(--muted);margin:2px 0 8px}.question-code{max-width:100%;overflow-x:auto;white-space:pre}.exercise{scroll-margin-top:100px}.chapter-assessment-guide{margin-top:8px}.r3-no-output,.r3-error{font-size:.9em;color:inherit}.edu-canvas svg{max-width:100%;height:auto} ',WORKER=(SRC/'worker.js').read_text(),APP=js)
 for k,v in replace.items():
     assert shell.count('@@'+k+'@@')==1,k
     shell=shell.replace('@@'+k+'@@',v)

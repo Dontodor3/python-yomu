@@ -52,7 +52,21 @@ with sync_playwright() as p:
                 for fold in reversed(opened):fold.query_selector('summary').click()
             assert page.evaluate('({...localStorage})')==before,(ident,'dictionary changed storage')
             assert page.locator('main .exercise').count()==1+len(l['extra_questions'])
+            for i,q in enumerate([l]+l['extra_questions']):
+                item=page.locator('main .exercise').nth(i)
+                assert item.locator('.question-text').text_content()==q['question'],(ident,i)
+                assert item.locator('.question-requirement').text_content()==('必須' if q['required'] else '任意・飛ばしてよい'),(ident,i)
+                assert item.locator('.answer-option').count()==len(q['options'])
+                assert all(x.is_visible() for x in item.locator('.answer-option').all()),(ident,i,'choices hidden')
+                assert item.locator('details.assessment-choices').count()==0
+                codes=item.locator('.question-code code')
+                assert codes.all_text_contents()==[x['code'] for x in q.get('question_code',[])],(ident,i,'code mismatch')
+                for code in codes.all():
+                    assert code.is_visible()
+                    assert code.evaluate("(e)=>getComputedStyle(e).whiteSpace")=='pre'
+                    assert code.locator('..').evaluate("(e)=>['auto','scroll'].includes(getComputedStyle(e).overflowX) || e.scrollWidth<=e.clientWidth")
             if l.get('practice_count'):
+                assert page.locator('.chapter-assessment-guide').is_visible()
                 exercises=page.locator('main .exercise')
                 n=l['practice_count']
                 assert exercises.nth(0).locator('h2').inner_text()=='復習 1'
@@ -65,7 +79,7 @@ with sync_playwright() as p:
                         assert not any(case['code'] in t for t in page.locator('#live-example option').all_inner_texts())
                 assert all(not x for x in exercises.locator('.feedback').all_text_contents())
                 if width==393:
-                    q=l['extra_questions'][n-1]; exercises.nth(n).locator('.assessment-choices summary').click(); opts=exercises.nth(n).locator('.answer-option')
+                    q=l['extra_questions'][n-1]; opts=exercises.nth(n).locator('.answer-option')
                     wrong=next(i for i in range(len(q['options'])) if i!=q['correct'])
                     opts.nth(wrong).click();opts.nth(q['correct']).click()
                     key=l['id']+'/'+str(n)
@@ -77,8 +91,6 @@ with sync_playwright() as p:
             if width==393:
                 for i,q in enumerate([l]+l['extra_questions']):
                     item=page.locator('main .exercise').nth(i)
-                    if q.get('assessment') and not item.locator('.assessment-choices').evaluate('(e)=>e.open'):
-                        item.locator('.assessment-choices summary').click()
                     opts=item.locator('.answer-option')
                     assert opts.count()==len(q['options'])==len(q['feedback'])
                     assert 0<=q['correct']<opts.count()
@@ -318,8 +330,6 @@ with sync_playwright() as p:
     def choose(i,correct=True):
         ex=exercises.nth(i)
         q=l if i==0 else l['extra_questions'][i-1]
-        if q.get('assessment') and not ex.locator('.assessment-choices').evaluate('(e)=>e.open'):
-            ex.locator('.assessment-choices summary').click()
         j=q['correct'] if correct else next(j for j in range(len(q['options'])) if j!=q['correct'])
         ex.locator('.answer-option').nth(j).click()
     choose(0);choose(7,False);choose(7);choose(8);exercises.nth(9).locator(':scope > button').click()
@@ -377,8 +387,6 @@ with sync_playwright() as p:
     def choose(i,correct=True):
         ex=exercises.nth(i)
         q=l if i==0 else l['extra_questions'][i-1]
-        if q.get('assessment') and not ex.locator('.assessment-choices').evaluate('(e)=>e.open'):
-            ex.locator('.assessment-choices summary').click()
         j=q['correct'] if correct else next(j for j in range(len(q['options'])) if j!=q['correct'])
         ex.locator('.answer-option').nth(j).click()
     choose(0);choose(7,False);choose(7);choose(8);exercises.nth(9).locator(':scope > button').click()
@@ -417,5 +425,37 @@ with sync_playwright() as p:
     page.reload();page.wait_for_function("()=>document.querySelector('#lesson h1')?.textContent==='第2章の読解・予測・診断'")
     assert summary()==s
     page.close()
+    # F27: skipping or answering optional questions must not change the required score.
+    for l in [x for x in lessons if x.get('practice_count')]:
+        page=browser.new_page(viewport={'width':393,'height':900})
+        page.goto(url)
+        page.evaluate("(id)=>location.hash='#lesson/'+id",l['id'])
+        page.wait_for_function("(title)=>document.querySelector('#lesson h1')?.textContent===title",arg=l['title'])
+        qs=[l]+l['extra_questions']
+        req=[i for i,q in enumerate(qs) if q.get('assessment') and q['required']]
+        opt=[i for i,q in enumerate(qs) if q.get('assessment') and not q['required']]
+        assert req and opt
+        page.locator('.chapter-assessment-guide button').click()
+        assert page.evaluate('location.hash')=='#lesson/'+l['id']
+        def score():
+            page.locator('#records-open').click()
+            x=page.locator('[data-required-summary="'+l['id']+'"]').inner_text()
+            y=page.locator('[data-optional-summary="'+l['id']+'"]').inner_text()
+            page.locator('#records-close').click()
+            return x,y
+        for i in req:
+            page.locator('main .exercise').nth(i).locator('.answer-option').nth(qs[i]['correct']).click()
+        before,optional=score()
+        assert '正解 '+str(len(req))+'/'+str(len(req)) in before and '未回答 0' in before,before
+        assert '未回答 '+str(len(opt)) in optional,optional
+        i=opt[0];page.locator('main .exercise').nth(i).locator('.answer-option').nth(next(j for j in range(len(qs[i]['options'])) if j!=qs[i]['correct'])).click()
+        after,optional=score()
+        assert after==before and '誤答 1' in optional,(before,after,optional)
+        page.reload()
+        page.wait_for_function("(title)=>document.querySelector('#lesson h1')?.textContent===title",arg=l['title'])
+        assert score()[0]==before
+        if l!=lessons[-1]:
+            page.locator('main footer button.primary').click()
+        page.close()
     browser.close()
 print(f'R6 browser check: all {len(lessons)} current pages at four widths, all contextual/full term cards and answers at 393px, trace states, comparison model, archive/math navigation and progress isolation.')
