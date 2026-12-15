@@ -1,0 +1,611 @@
+{
+  "role": "independent_ai",
+  "session_ref": "2026-12-15 F25-F27限定独立再審査（前回審査担当継続）",
+  "reviewed_commit": "849255a56c9405fc7e719fc8590456fc7a390920",
+  "candidate_commit": "7697aef311cb84a97cc319979fb8cd742b925b4a",
+  "previous_review_blob": "be82b92dcbaa85fcbd6eb547968fd353b66349cc",
+  "previous_review": "docs/education/r7/reviews/assessment-f25-f27-independent.json",
+  "ci": {
+    "run": 49541844108,
+    "job": 152532822901,
+    "conclusion": "success",
+    "steps_success": 24,
+    "fingerprints_match": 42,
+    "old_failed_run": 49539431118,
+    "version_match": true
+  },
+  "scope": {
+    "sections": 42,
+    "questions": 239,
+    "required": 150,
+    "optional": 89,
+    "old_question_count": 237,
+    "existing_id_order_correct_preserved": true,
+    "added": 2,
+    "promoted": 16,
+    "changed_body": [
+      "value-check",
+      "state-check",
+      "function-check",
+      "boundary",
+      "control-check",
+      "slice",
+      "sequence-check"
+    ],
+    "changed_question_content": [
+      {
+        "lesson": "type",
+        "index": 2,
+        "fields": [
+          "requirement_reason",
+          "question",
+          "options",
+          "feedback",
+          "revision",
+          "practice_cases"
+        ]
+      },
+      {
+        "lesson": "expr",
+        "index": 3,
+        "fields": [
+          "options",
+          "requirement_reason"
+        ]
+      },
+      {
+        "lesson": "name-rules",
+        "index": 1,
+        "fields": [
+          "feedback",
+          "requirement_reason"
+        ]
+      },
+      {
+        "lesson": "state-check",
+        "index": 10,
+        "fields": [
+          "question",
+          "feedback",
+          "revision",
+          "assessment_cases",
+          "requirement_reason"
+        ]
+      },
+      {
+        "lesson": "return-value",
+        "index": 2,
+        "fields": [
+          "options",
+          "feedback",
+          "revision"
+        ]
+      },
+      {
+        "lesson": "function-contract",
+        "index": 1,
+        "fields": [
+          "question",
+          "requirement_reason",
+          "revision"
+        ]
+      },
+      {
+        "lesson": "method",
+        "index": 3,
+        "fields": [
+          "question"
+        ]
+      }
+    ],
+    "dependency_impact": [
+      {
+        "from": [
+          "expr",
+          "type",
+          "name-rules"
+        ],
+        "to": [
+          "value-check",
+          "state-check",
+          "function-check",
+          "sequence-check"
+        ],
+        "check": "値・型・式・名前の区別に関係する既存説明・設問のみ。"
+      },
+      {
+        "from": [
+          "state-check",
+          "return-value",
+          "function-contract"
+        ],
+        "to": [
+          "function-check",
+          "control-check",
+          "sequence-check"
+        ],
+        "check": "更新前の値、None、引数なし呼び出し、表示と戻り値の整合。"
+      },
+      {
+        "from": [
+          "compare",
+          "boolean-logic",
+          "boundary"
+        ],
+        "to": [
+          "control-check",
+          "if-basic",
+          "if-else",
+          "short-circuit",
+          "nested-if"
+        ],
+        "check": "代入と等価比較、not、or、真偽結果と分岐経路、境界検査。"
+      },
+      {
+        "from": [
+          "slice"
+        ],
+        "to": [
+          "index",
+          "mutate",
+          "method",
+          "text-ops",
+          "sequence-check"
+        ],
+        "check": "取得・表示・戻り値、範囲と単一要素、半開範囲・別リストと参照共有の説明のみ。"
+      }
+    ],
+    "reuse": "前回の237問・第5/6章全文・旧第1〜4章非影響部分の独立審査証拠。候補と前回原稿の全42節・全設問フィールドを比較。変更本文、変更/追加設問、150必須の目標対応、89任意理由、UI/集計/履歴移行の実装と回帰を確認。",
+    "limits": "独立ブラウザ再実行・人間試読・実機・fingerprint独自再生成・Python record未実施。CI実測ログ照合と重点コードの独立CPython実行。旧版全履歴や原典再取得は省略。利用量未計測。"
+  },
+  "results": [
+    {
+      "id": "F25-01",
+      "verdict": "pass",
+      "evidence": "第3章state-check index10はoldへの更新前値保存と最後の2表示文の位置・順序を条件に追加。独立CPythonで原例31/31 old31、誤答2は35/31 old31、正答は35/31 old35、誤答1は31/31 old31。正答のみ新条件を満たす。revision更新、4件の旧回答移行のCIテスト成功。"
+    },
+    {
+      "id": "F25-02",
+      "verdict": "pass",
+      "evidence": "return-value index2はNoneオブジェクトを正答とし、対象と名前の分類一致。function-contract index1は引数なしanswer()の仕様を明示。両者revision更新。"
+    },
+    {
+      "id": "F25-03",
+      "verdict": "pass",
+      "evidence": "method index3はlenの整数表示、expr index3は整数8の評価、name-rules index1は識別子として成立を明記。"
+    },
+    {
+      "id": "F26-01",
+      "verdict": "pass",
+      "evidence": "第2・3・4・5・6章末の可視本文と全解答foldの内容を確認。対象8折りたたみは正答・修正版・解説のみ、問題・コードは可視。第2章の解説例は解答付きと明示。4幅のCIで開閉・可視性・用語カード・選択肢を検査。"
+    },
+    {
+      "id": "F27-01",
+      "verdict": "partial",
+      "evidence": "全150必須の個別理由、16件の昇格・2件追加、全89任意理由と既存目標を照合。notと=／==追加、orの包含的意味を必須化、全42節に必須あり。必須分類・基本内容のカバーは改善され、重大な欠落を再発見しなかったが、5件の理由が実際に問う目標と一致しない。具体的な文言のみ訂正（remaining）。出題・採点・分類・評価版の変更不要。"
+    },
+    {
+      "id": "F27-02",
+      "verdict": "pass",
+      "evidence": "任意初回/最新の明示と別集計、必須不変、任意の誤答→正答→解答確認・再読込の全章CI、旧版回答の起動時移行と保存の回帰テスト成功。"
+    },
+    {
+      "id": "C5-01",
+      "verdict": "pass",
+      "evidence": "boundary本文・詳細は比較結果の真偽両方の検査と明示if/else経路の検査を区別し、境界の適合は別と明示。"
+    },
+    {
+      "id": "C6-01",
+      "verdict": "pass",
+      "evidence": "slice本文はvalues[1]とvalues[1:3]の評価値、print出力と全体の戻り値Noneを区別。独立CPython確認。依存する6章の例は取得・表示・変更の区別を維持。"
+    },
+    {
+      "id": "C6-02",
+      "verdict": "pass",
+      "evidence": "半開範囲の個数end-startを非負・範囲内・順方向・step1に限定。隣接範囲0:2,2:4の重複抜けなしを説明し、独立CPythonで例を確認。"
+    },
+    {
+      "id": "C6-03",
+      "verdict": "pass",
+      "evidence": "sequence-checkの解答に表示時点の1個／2個・各名前の参照先、text/cleaned/partsの内容と型を明示。解答fold内部に配置。"
+    }
+  ],
+  "remaining": {
+    "id": "F27-01",
+    "severity": "minor",
+    "finding": "5件のrequirement_reasonが出題内容に不一致。本文・問題・選択肢・正答・必須任意分類には再修正要求なし。",
+    "fixes": [
+      {
+        "lesson": "rebind",
+        "index": 1,
+        "field": "requirement_reason",
+        "before": "必須の到達目標：右辺評価時と代入後の値。",
+        "after": "必須の到達目標：代入前の名前の参照先と右辺の評価値の区別。",
+        "anchor": "次のコードの2行目で、右辺の足し算の評価を終えた直後、まだ代入を行う前のxの参照先と右辺の値はそれぞれ何ですか？"
+      },
+      {
+        "lesson": "call-frame",
+        "index": 1,
+        "field": "requirement_reason",
+        "before": "必須の到達目標：呼び出しごとの引数と戻り値。",
+        "after": "必須の到達目標：呼び出しごとに仮引数に対応する値を追う。",
+        "anchor": "次のコードでdouble(3)に続いてdouble(5)を呼び出します。2回目の呼び出しで、関数内部の名前nはどの整数を指しますか？"
+      },
+      {
+        "lesson": "text-ops",
+        "index": 3,
+        "field": "requirement_reason",
+        "before": "必須の到達目標：replaceと文字列の連結を含む処理結果。",
+        "after": "必須の到達目標：replaceの戻り値を使わない場合に元の文字列が変わらないこと。",
+        "anchor": "次のコードを順に実行すると、最後のprintは何を表示しますか？"
+      },
+      {
+        "lesson": "sequence-check",
+        "index": 3,
+        "field": "requirement_reason",
+        "before": "必須の到達目標：位置から要素を取得。",
+        "after": "必須の到達目標：重複する値を含むリストの要素数。",
+        "anchor": "次のコードを実行すると、画面には何が表示されますか？"
+      },
+      {
+        "lesson": "sequence-check",
+        "index": 5,
+        "field": "requirement_reason",
+        "before": "必須の到達目標：範囲外を含むスライス。",
+        "after": "必須の到達目標：終了位置を含まない一要素のスライスと単一要素取得の区別。",
+        "anchor": "次のコードを実行すると、画面に何が表示されますか？"
+      }
+    ],
+    "acceptance": "5フィールドのみ修正し、関連する厳密差分台帳・目標対応記録を整合。非影響内容同一、42fingerprint・必要CI証拠の確認。次回独立再審査はこの5件・変更の同一性と機械検査のみに限定。"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "questions": 42,
+      "required": 21,
+      "lessons": [
+        {
+          "id": "run",
+          "fingerprint": "5bb507b1ce2dc66526ae3eed040bc4feaed927b64a878705cb0697f866cc835b",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "data-flow",
+          "fingerprint": "ecb2eb6bc877534e9cfa32fee801c04d9d4a97842becfff5e9849e0315772288",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "language",
+          "fingerprint": "6de0060b1260828da881706f9056db07f1ed8bd4f220dc7b77b6bb2ec336834d",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "run-modes",
+          "fingerprint": "a4e1f4856e78049cb60f48e8d11f1dd727a1b960cc6535a5af76711d8ac7ec4a",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "expect",
+          "fingerprint": "aaca4cb47e48abec5e04f065ce5439c27e150be1c38a7b1f8d86668da385380c",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "entry-check",
+          "fingerprint": "49ab57c61dd3c76b2330e8169f34d9798c466e2270ea2f6a584f685c5f181cf4",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "questions": 56,
+      "required": 34,
+      "lessons": [
+        {
+          "id": "value",
+          "fingerprint": "ab11b6bf57ffdcc763d3b28c756a6358ebbecc08f45c899eefdaf2438f09a023",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "type",
+          "fingerprint": "95ca73315db2c192d0d864f5ffb1e366e853ebd0e15a20d48c7a47e304532a97",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "expr",
+          "fingerprint": "dce2960074c61651756f7387b9f7285beb5c364f3d6aec3bf7f782644ebf0e68",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "operator",
+          "fingerprint": "e96f5e90b85c00005c00820a2591b4efc910974204484d84681c7b883eb2fc7d",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "arith",
+          "fingerprint": "0989be23f1d926f9256bf609d6c972e063e82a6efcc2482b11535896f13a9197",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "precedence",
+          "fingerprint": "c2e2124f4068c4b018d62305aac1d6976ce24eca70ea9f03b8335426c628553a",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "value-check",
+          "fingerprint": "1a0357ea10af07e83c2052668aadf1c867019c5b5081ca4dc23dbc6e7f439481",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "questions": 36,
+      "required": 23,
+      "lessons": [
+        {
+          "id": "name",
+          "fingerprint": "b0d38bdbd9e5eeb7786553cdb3f83c253f0223e681c72004fedbd1b4e026fcc7",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "name-rules",
+          "fingerprint": "dbb1dfeaf89563a8ed3769d1b925c13b8eed12a93481238023aa2a759f71782e",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "object-min",
+          "fingerprint": "3f89c4fd3a4ca2269461cf5028fa0fa23862e488695d89c5b67578208e96637a",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "rebind",
+          "fingerprint": "76ba1c8ea2a758608635101e4e7506af75facfff0b1a2994ccb7f161af695c24",
+          "verdict": "fail",
+          "defects": [
+            "F27-01"
+          ],
+          "evidence": "到達目標メタデータのみ部分未解消。"
+        },
+        {
+          "id": "statement",
+          "fingerprint": "83bf39961bc6bf92cfe6c75aaefcc3f7420f07f669ff9421ed705f3c4b6b87be",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "unbound",
+          "fingerprint": "0731cec2d6b40dd3f36f1a08b88a87a6e9443a25995dfec41de18ecac283784c",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "state-check",
+          "fingerprint": "f8f2ba297277b5119cc80cbbaaae201fccd8eb772232a0f5ca1182c93c75afa2",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "questions": 39,
+      "required": 23,
+      "lessons": [
+        {
+          "id": "call",
+          "fingerprint": "d81dc114ada2aacebd17a5a0c98b79692784aca2523d1531b77b0f7b7a424d2f",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "return-value",
+          "fingerprint": "dc9c576739e8621d5a76e99daaa0b4f08663ed538cd49a65ff9c4d013dde1904",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "define",
+          "fingerprint": "c105ef9e03ac28ef00d05b3a1076f9d0291ce955be44c316a2125608b852888c",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "call-frame",
+          "fingerprint": "1c081c156e4f9108b398d8cc0a26d19c2a4afaf1d45eae25986cae225a11b6ac",
+          "verdict": "fail",
+          "defects": [
+            "F27-01"
+          ],
+          "evidence": "到達目標メタデータのみ部分未解消。"
+        },
+        {
+          "id": "function-contract",
+          "fingerprint": "798853e271ffccc2d77888a3a1f5a4f74b1ffcd7d78c87a52f3512e6706ba11d",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "input-convert",
+          "fingerprint": "ed725ceb9737c1b79d52ddb376aa6f6b9716bc1652815ec4604c6a40980385d7",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "function-check",
+          "fingerprint": "8bc8197a342e80862809d4f34a2f8098bdf496df071acffe7dfb2ec8069551f0",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "questions": 34,
+      "required": 24,
+      "lessons": [
+        {
+          "id": "compare",
+          "fingerprint": "8e6b06e8e2a43a0f5a641e1f1e67b34a9eb897ccbaa1ba1eba8bbf42f67f07bf",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "if-basic",
+          "fingerprint": "5af8b4a90c7fa4233ead90c0946a0505434b3a0a8d2df1993d289c6a37874859",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "if-else",
+          "fingerprint": "0f5d26bac31df2ef91fbc8c8e6f9cbd5b5d0b4b50980b18d0494176817c842eb",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "boolean-logic",
+          "fingerprint": "fd11e7e56d3aa9061810fe95f280af54b724d8a5353f8f3da996c704dbbe08d3",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "short-circuit",
+          "fingerprint": "23f0800e7ef2503ccecaa6d2a34c464ffe99fda3cb373a30ff8f17e6228b1a9d",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "nested-if",
+          "fingerprint": "bea7879969c78a953afef3712d5e74b5a29b4665a07cfef9fc310af06dbc5a80",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "boundary",
+          "fingerprint": "02419d6991b4b661f3d5f56b886e5eb194cc7385048ecfafe3bb16b07926977e",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "control-check",
+          "fingerprint": "f7909a2701ced817461d02cf5c0a33b4b5d05f692d081d2f93443a5d7e150d1a",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "questions": 32,
+      "required": 25,
+      "lessons": [
+        {
+          "id": "sequence",
+          "fingerprint": "81f5a2d19fead02388458d866d92c68cb3048c1fb217beeec3cd29a2046f3924",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "index",
+          "fingerprint": "8c6296a6fed6f3a7f5a06e077a7f910004e33916b68b56025a2d71bf49626fbb",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "slice",
+          "fingerprint": "b98778abd1c736d38d9a00323749c1e3f6fa4fdf34141a7f2a504b611f232806",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "mutate",
+          "fingerprint": "8733a19bda4d7ea4b02d8e6f1b95252141a6c4322acf8903e2efba2c43d7000e",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "method",
+          "fingerprint": "fad0d5a11a1c8859cc5f8b842d00742fd04d779dc6991ec180e38224c7df1d1b",
+          "verdict": "pass",
+          "defects": [],
+          "evidence": "前回非影響証拠と今回差分審査・共通UI/機械検査から局所合格。統合ゲートは保留。"
+        },
+        {
+          "id": "text-ops",
+          "fingerprint": "bf686a1b42878b3f69489e176518c1dd58fdfd32d2c7f1e8f311fd393117e3c6",
+          "verdict": "fail",
+          "defects": [
+            "F27-01"
+          ],
+          "evidence": "到達目標メタデータのみ部分未解消。"
+        },
+        {
+          "id": "sequence-check",
+          "fingerprint": "eb20ea17ddeed5b2b88cb4c61aa388ea2119befd9e4eb77dd31971f012dd4dfd",
+          "verdict": "fail",
+          "defects": [
+            "F27-01"
+          ],
+          "evidence": "到達目標メタデータのみ部分未解消。"
+        }
+      ]
+    }
+  ],
+  "verdict": "fail",
+  "approval": "withheld_all_six",
+  "publication": "prohibited",
+  "next": "5件の理由メタデータのみ修正。再審査は当該5件と版・CI同一性のみ。"
+}
