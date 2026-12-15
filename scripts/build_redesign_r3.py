@@ -89,6 +89,16 @@ change("          const r = records[key];","          const r = records[key];\n 
 # Candidate-only assessment record aggregation and import conflict handling.
 change("(question.assessment && ['correct','wrong','revealed'].includes(v.first_status)?{first_status:v.first_status}:{})", "(question.assessment?{first_status:['correct','wrong','revealed','unknown'].includes(v.first_status)?v.first_status:'unknown'}:{})")
 change("retiredAnswerRecords['r7:retired-answer:'+k+':'+version+':'+v.status]={questionKey:k,version,status:v.status};", "const priorFirst=question.assessment?(['correct','wrong','revealed','unknown'].includes(v.first_status)?v.first_status:'unknown'):null;\n                retiredAnswerRecords['r7:retired-answer:'+k+':'+version+':'+v.status+(priorFirst?':'+priorFirst:'')]={questionKey:k,version,status:v.status,...(priorFirst?{first_status:priorFirst}:{})};")
+# Persist startup migration even on the course guide (no lesson navigation).
+# Keep the previous lastId and leave unrelated progress state untouched.
+change("      let storageOK = true;", """      let storageOK = true;
+      if(Object.keys(retiredAnswerRecords).length){
+        try {
+          localStorage.setItem(recordKey,JSON.stringify({answers:records,last:lastId,legacyArchive}));
+        } catch {
+          storageOK=false;
+        }
+      }""")
 change("records = { ...records, ...cleanRecords(x.answers) };", "records = mergeCandidateRecords(records,cleanRecords(x.answers));")
 change("      function mountRecord() {", """      function mergeCandidateRecords(current,incoming) {
         const merged={...current};

@@ -341,18 +341,24 @@ with sync_playwright() as p:
       last:'R3-3.7',legacyArchive:{'older-history':{saved:true}}
     }))""")
     page.reload()
+    page.locator('#course-guide').wait_for(state='visible')
     rec=page.evaluate(get_records)
+    assert rec['last']=='R3-3.7',rec
     for key in ('R3-3.7/10','R3-4.2/2','R3-4.5/1','R3-2.2/2'):
         assert key not in rec['answers'],rec
         assert any(x.startswith('r7:retired-answer:'+key+':') for x in rec['legacyArchive']),rec
     assert rec['legacyArchive']['r7:retired-answer:R3-3.7/10:r7-c3-v1:correct:wrong']['first_status']=='wrong',rec
     assert rec['legacyArchive']['older-history']=={'saved':True},rec
     assert rec['answers']['R3-3.7/11']['status']=='correct',rec
+    page.reload()
+    page.locator('#course-guide').wait_for(state='visible')
+    assert page.evaluate(get_records)==rec
     page.evaluate("()=>location.hash='#lesson/R3-3.7'")
     l=next(l for l in lessons if l['stable_id']=='state-check')
     page.wait_for_function("(title)=>document.querySelector('#lesson h1')?.textContent===title",arg=l['title'])
     page.locator('main .exercise').nth(10).locator('.answer-option').nth(l['extra_questions'][9]['correct']).click()
     page.reload()
+    page.wait_for_function("(title)=>document.querySelector('#lesson h1')?.textContent===title",arg=l['title'])
     rec=page.evaluate(get_records)
     assert rec['answers']['R3-3.7/10']=={'status':'correct','first_status':'correct','revision':'r7-c3-before-after-v2'},rec
     assert rec['legacyArchive']['r7:retired-answer:R3-3.7/10:r7-c3-v1:correct:wrong']['first_status']=='wrong',rec
