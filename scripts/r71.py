@@ -413,6 +413,7 @@ def main():
     ap.add_argument('--packet',type=Path,default=WORK/'packet');ap.add_argument('--out',type=Path,default=WORK/'review')
     ap.add_argument('--case');ap.add_argument('--run',action='store_true');ap.add_argument('--repair',action='store_true');ap.add_argument('--model');ap.add_argument('--effort',choices=['medium','high','xhigh'],default='high');ap.add_argument('--adjudication',type=Path);ap.add_argument('--answer',type=Path);ap.add_argument('--session-ref');ap.add_argument('--activity-ref');ap.add_argument('--attestation',type=Path)
     a=ap.parse_args()
+    require(load(OPS/'pilot.json').get('status')!='paused_by_user','R7.1 paused by user; use normal ChatGPT two-chapter workflow')
     if a.command=='prepare':print(prepare(a.packet))
     elif a.command=='review':print(run_review(a.packet,a.out,a.model,a.effort)[2])
     elif a.command=='capture-cloud':
