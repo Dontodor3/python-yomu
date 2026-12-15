@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-15",
+  "implementation_commit": "d3d3588ebc5e2a056735eba61504b9cf034383d6",
+  "original_r7_full_ci": {
+    "run": 49458652627,
+    "job": 152249943176,
+    "commit": "6659b066ca6397cac264dc7599f1a1a6e77dfcf9",
+    "conclusion": "success",
+    "seven_fingerprints": {
+      "value": "8bb72ddfab13f148ef5756bf9b007bc2114d68347fd0609142e1722005bcf709",
+      "type": "1389c445ab44a1254fce53554547552219cd8f24597f9ea00a1f6c12f164ef00",
+      "expr": "afeb0be753c05dad5db11548b5ec21893e0789ecbd8bbefd2300b3b06451a040",
+      "operator": "458b65b9b67717187f04628e05ec8c7d27de688160d5038344900b5adae37037",
+      "arith": "7b1ee4d182cdc28e5a46c7d55949864059a67a87c2d7c8fff1d0de2bc7260e4c",
+      "precedence": "baecb7cecdc1fdde55c5627e3c6d4767818905f8948cf6690ea35fe6248b7bc6",
+      "value-check": "ac517d91f6c5fa5aca25136a1bfab8a6064281ff35b6a9c20fad2e0bbb1792c1"
+    }
+  },
+  "r71_ci": {
+    "run": 49462351222,
+    "job": 152262262862,
+    "conclusion": "success",
+    "test_count": 12,
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python -m py_compile scripts/r71.py tests/test_r71.py",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python tests/test_r71.py",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "changed_paths_since_original": [
+    ".codex/agents/r71-author.toml",
+    ".codex/agents/r71-reviewer.toml",
+    ".codex/agents/r71-spec.toml",
+    ".codex/config.toml",
+    ".github/workflows/r71-check.yml",
+    "AGENTS.md",
+    "HANDOFF.md",
+    "docs/education/r7/CONTINUITY.md",
+    "docs/education/r7/PROGRESS.json",
+    "docs/education/r7/r71/README.md",
+    "docs/education/r7/r71/START.md",
+    "docs/education/r7/r71/adjudication.schema.json",
+    "docs/education/r7/r71/benchmarks.json",
+    "docs/education/r7/r71/pilot.json",
+    "docs/education/r7/r71/review-prompt.txt",
+    "docs/education/r7/r71/review.schema.json",
+    "docs/education/r7/reviews/chapter2-repair-round1.md",
+    "docs/education/r7/reviews/chapter2-rereview-evidence.json",
+    "docs/education/r7/reviews/chapter2-round1-evidence.json",
+    "docs/education/r7/reviews/pilot-status.json",
+    "scripts/r71.py",
+    "tests/test_r71.py"
+  ],
+  "unchanged": [
+    "src/",
+    "R7 WORKFLOW.md",
+    "r7_pipeline.py",
+    "R7 existing validation workflow"
+  ],
+  "verified": [
+    "R7.1 Python compilation and tests",
+    "production packet exact scope and all seven fingerprints",
+    "three historical packet generation",
+    "missing/stale/duplicate anchor/defect guard",
+    "packet and result hash binding",
+    "Cloud capture evidence binding",
+    "scope reuse",
+    "benchmark scoring guard",
+    "checkpoint archive/reuse",
+    "TOML parsing and schema check"
+  ],
+  "not_run": [
+    "real Codex CLI authentication or model execution",
+    "Cloud subagent delegation",
+    "actual independent review and calibration",
+    "real seal and remote sync",
+    "human trial",
+    "actual token/allowance measurement"
+  ],
+  "additional_full_ci": {
+    "run": 49462351206,
+    "status": "in_progress",
+    "conclusion": null,
+    "note": "No change to previously validated R7 manuscript/runtime/test inputs. Original full CI 49458652627 succeeded."
+  },
+  "publication": "not_authorized"
+}
