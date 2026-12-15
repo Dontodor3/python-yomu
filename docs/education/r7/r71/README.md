@@ -14,7 +14,7 @@
 4. 統括が生の審査結果を保存し、別セッションの識別情報、対象指紋、根拠アンカー、全必要行を検証。CLIでは `assemble` がR7互換レビュー候補を生成する。これは教育的正しさや独立性の機械認証ではない。
 5. 差戻しは著者へまとめて渡す。CLI cycleは1回の実行で最大3回の新規審査、最大2回の修正。修正前後の差分とチェックポイントを保存し、許可パス外変更・HEAD変更・無変更・既承認部の変更・同じ欠陥の未解消・機械失敗・利用枠/認証/タイムアウト・新規重大な前提変更では停止。ローカル検査で通らなければ承認不可。既存CIの検査を弱めて通さない。範囲外修正が必要なら理由を保存し統括へ戻す。終了時は未保存の差分を消さない。
 6. 版を確定しGitHubに保存するのは統括のみ。CLIスクリプトはpush・merge・公開しない。Cloudタスクで許可済みGitHub書込みが使えるなら、最新リモートHEADを照合し通常のfast-forwardでrebuild/r7のみに候補コミットを保存。push不能なら作業差分/PRと未同期の明示。レビュー後に内容変更した場合、候補の機械CIを完遂し、指紋と全検査版を照合。検査証拠は実際のrun/job/commit、全工程結果、fingerprint。審査結果が同じ内容に対するものかを検査。CI失敗、審査未確認、未解消欠陥、較正未合格は承認しない。
-7. 試行の内部章承認：既存のR7形式のレビューを独立結果から生成し、著者と区別したまま保存する。初回Codex較正の合格と試行結果の統括監査を要求。 `assemble` は正本を更新しない。統括が全CIと対象版、較正、独立セッションの証拠を確認し、過去審査を別名保存して `r7_pipeline.py record --input <candidate.json>`、PROGRESS/pilot-status/HANDOFF、chapter2-gate.jsonを更新する。第1章の判定と既存ルールは保護。正式公開は別承認。試行中は後続章を勝手に開始しない。
+7. 試行の内部章承認：既存のR7形式のレビューを独立結果から生成し、著者と区別したまま保存する。初回Codex較正の合格と試行結果の統括監査を要求。 `assemble` は正本を更新しない。統括が全CIと対象版、較正、独立セッションの証拠を確認してから `seal` を使う。旧審査、raw審査、較正・採点・版・統括の根拠を保全し、PROGRESS/pilot-status/HANDOFF、chapter2-gate.jsonを一括更新する。書込み後のコミットは統括が行う。第1章の判定と既存ルールは保護。正式公開は別承認。試行中は後続章を勝手に開始しない。
 
 ## CLIの具体的な動作
 - `prepare`：実本文/候補語/辞典/前提/旧実文/R7規約/実行UI、以前の審査欠陥と今回の対象範囲から、限定された読み取り資料をr7-work/r71/packet/へ作る。著者評価や正解となる審査結果はコピーしない。JSONの全節は読むが、報告行は必要な節のみ。原稿指紋を記録。
@@ -27,3 +27,14 @@
 原則1教育審査/章、必要時のみ1仕様審査。ユーザー報告は2〜3基礎章、後半3〜5章を目安、内部の依存ゲートは省略しない。Plusの残利用量を事前/事後で測定可能なら記録。Cloud/CLI/Workを切り替えても別枠とは限らない。利用枠制約では保存・停止、追加購入/従量課金しない。試行の回数上限は経費ではなく暴走防止の暫定値。較正の費用も含めて実測後に調整。既知欠陥試験と修正済み第2章の審査は別タスク/別スレッドとし、既知の答えを著者・レビュー担当へ不用意に混ぜない。
 
 参照（2026-12-15確認）： https://learn.chatgpt.com/docs/agent-configuration/subagents 、 https://learn.chatgpt.com/docs/developer-commands?surface=cli 、 https://help.openai.com/en/articles/20001545-using-codex-cloud 、 https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits 、 https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex 。Codex実機・契約枠消費・較正・独立審査は未実施のまま開始する。自動化プログラムのテストは教育審査の実測ではない。
+
+## Cloud統括用の実行レシピ（利用者に個別操作させない）
+以下は統括エージェントが実行する工程。利用者が各コマンドを貼る必要はない。
+1. Gitの履歴と最新HEAD、環境、利用可能なサブエージェント機能を確認。独立した3つの較正スレッドを用意し、最大2同時で `python scripts/r71.py benchmark --case case-a` 等（a/b/c）を実行して各packetだけを渡す。歴史的な版番号・期待欠陥・正解ファイルを審査者に明示しない。各agentはreview-prompt.txtとschemaに従いJSONを返す。サブエージェントは同じ環境の読み取り能力を持ち得るため、厳格な隔離ではない。goldを読んでいないことを活動記録で確認。不明なら較正未完。
+2. 各結果を一旦別ファイルに固定し、`python scripts/r71.py capture-cloud --packet r7-work/r71/bench/case-a/packet --out r7-work/r71/bench/case-a/result --answer <raw.json> --session-ref <実際の別スレッド識別子> --activity-ref <実際の活動記録>` を使用。識別子を捏造しない。CLIなら benchmark --run が自動で同等の証拠を保存する。生出力が揃うまで採点役にgoldを渡さない。
+3. 別の採点セッションに生出力とgold、実物を渡す。各報告欠陥の (lesson, index) ごとに label=match/partial/valid_new/false_positive/unresolved/negative_control、gold_id（非対応は空文字）、reason を記録する。adjudication.jsonは {"adjudicator_session_ref":"実際の識別子","cases":{"case-a":{"review_sha256":"provenanceのhash","findings":[...]}, "case-b":{...}, "case-c":{...}}}。 `python scripts/r71.py calibrate --adjudication <file>` で集計。重大/中の見逃し0、未裁定0、既知負例の誤差戻し0、その他の誤検出1件以下。試行条件であり恒久評価基準ではない。
+4. 較正とは別の独立スレッドで第2章packetを審査。prepare/capture-cloud/assembleを使う。修正が必要なら著者に差戻し、CLI cycleと同じ上限を適用。CloudでローカルCLIの認証が既にあることを確認できるならCLIを利用可。ない場合は無理にログインさせない。新規修正は候補版を保存してGitHub CIを確認し、レビュー時の原稿指紋と照合。GitHubのrun.head_sha、job全工程、ログCHAPTER2_BC、原稿、差分を実際に確認し、既存evidenceのcandidate_commit/fingerprints/ciを更新する。旧CIの合格を新原稿に転用しない。
+5. 合格候補と較正が揃った場合、統括は実際の根拠から attestation.json を作る。review_session_ref/review_sha256/adjudication_sha256、coordinator_session_ref、independence_evidence（具体的な活動記録）、benchmark_evidence（別スレッドと後採点）、mechanical_evidence（実測CI・版の照合）、ci_run/ci_commit、author_is_not_reviewer=true を記録。 `python scripts/r71.py seal --packet <packet> --out <result> --adjudication <file> --attestation <file>`。書き込み前に全証拠と対象を検査。CI証拠の実在やCloudの実スレッド独立性は統括による照合が必要（機械の形式検査だけでは証明できない）。GitHub上の旧審査は維持し、raw結果と判定をコミットして最新HEAD確認。mainや正式公開は一切行わない。途中で止まった場合、既存進捗を承認に変更しない。
+
+## 試行の限界
+CLI実行の実測、Cloudでの実際のサブエージェント起動、モデル利用量、審査能力は未測定。CLIの自動修正は第2章の狭い許可パスだけ。新たな広範囲欠陥で旧問保護などの検査を変更する必要がある場合、独立した変更台帳・検査を先に設計し、ループは停止する。負例の実際のコード中に改訂版IDなどの手掛かりが残ることはある。ラベルを与えない試験であって、完全な盲検とは称さない。

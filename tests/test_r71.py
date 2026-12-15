@@ -47,6 +47,22 @@ class TestR71(unittest.TestCase):
         with self.assertRaises(ValueError):x.score(case,a,[])
         self.assertEqual(x.score(case,a,[{'lesson':'a','index':0,'label':'match','gold_id':'C','reason':'actual evidence'}])['detected'],['C'])
         self.assertEqual(x.score(case,a,[{'lesson':'a','index':0,'label':'partial','gold_id':'C','reason':'incomplete'}])['missed_major_medium'],['C'])
+    def test_operations_allowlist(self):
+        self.assertTrue(x.operations_only(['AGENTS.md','scripts/r71.py','.codex/agents/r71-reviewer.toml']))
+        for path in ('src/redesign-r3/chapter2.json','docs/education/r7/WORKFLOW.md','scripts/build_redesign_r3.py','.github/workflows/r7-pilot.yml'):
+            self.assertFalse(x.operations_only([path]))
+    def test_cloud_capture_binding(self):
+        p,s,a=self.fixture()
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);folder=root/'packet';folder.mkdir()
+            x.save(folder/'packet.json',p);x.save(folder/'scope.json',s);x.save(folder/'manifest.json',x.manifest(folder))
+            x.save(root/'answer.json',a)
+            with self.assertRaises(ValueError):x.capture_cloud(folder,root/'bad',root/'answer.json','codex-exec:fake','activity')
+            x.capture_cloud(folder,root/'out',root/'answer.json','actual-thread','activity-ref')
+            _,m=x.load_bound_review(folder,root/'out')
+            self.assertEqual(m['session_ref'],'cloud:actual-thread')
+            x.save(root/'out'/'review.json',{})
+            with self.assertRaises(ValueError):x.load_bound_review(folder,root/'out')
     def test_production_packet(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'packet';s=x.prepare(p);x.verify_manifest(p)

@@ -51,6 +51,20 @@ def populate(folder,chapter,reader):
         write_bytes(folder,path,reader(path))
     write_bytes(folder,'review.schema.json',(OPS/'review.schema.json').read_bytes())
     write_bytes(folder,'review-prompt.txt',(OPS/'review-prompt.txt').read_bytes())
+# The old full CI can cover an unchanged teaching/runtime/test snapshot.
+# Only these metadata and orchestration additions may differ.
+OPS_ONLY={'AGENTS.md','HANDOFF.md','docs/education/r7/CONTINUITY.md','docs/education/r7/PROGRESS.json',
+          'docs/education/r7/reviews/pilot-status.json','docs/education/r7/reviews/chapter2-rereview-evidence.json',
+          'docs/education/r7/reviews/chapter2-round1-evidence.json','scripts/r71.py','tests/test_r71.py','.github/workflows/r71-check.yml'}
+def operations_only(paths):
+    return all(p in OPS_ONLY or p.startswith('docs/education/r7/r71/') or p.startswith('.codex/') for p in paths)
+def ci_matches(ev,fingerprints):
+    ci=ev['ci'];candidate=ev['candidate_commit']
+    if not ev['fingerprints']==fingerprints or current_changes() or ci['status']!='completed' or ci['conclusion']!='success' or not ci.get('steps') or any(s['status']!='completed' or s['conclusion']!='success' for s in ci['steps']):
+        return False
+    if not re.fullmatch(r'[0-9a-f]{40}',candidate):return False
+    if subprocess.run(['git','merge-base','--is-ancestor',candidate,head()],cwd=ROOT).returncode:return False
+    return operations_only(git('diff','--name-only',candidate,head(),'--').splitlines())
 def prepare(folder):
     # Scope is derived from manuscript and previous independent version, not author claims.
     p=r7.r6.Project();packet=r7.prepare(p,'2')
@@ -72,7 +86,7 @@ def prepare(folder):
     save(folder/'scope.json',scope)
     ev=load(R/'reviews/chapter2-rereview-evidence.json')
     # Never present a stale success as current CI.
-    ci=ev['ci'] if ev['fingerprints']==packet['fingerprints'] and not current_changes() else {'status':'not_verified_for_this_packet'}
+    ci=ev['ci'] if ci_matches(ev,packet['fingerprints']) else {'status':'not_verified_for_this_packet'}
     save(folder/'mechanical.json',ci)
     save(folder/'manifest.json',manifest(folder))
     return scope
@@ -156,11 +170,32 @@ def run_review(folder,out,model=None,effort='high'):
     answer=load(raw)
     passed=review_shape(load(folder/'packet.json'),load(folder/'scope.json'),answer)
     return answer,meta,passed
-def assemble(folder,out):
-    verify_manifest(folder);packet=load(folder/'packet.json');scope=load(folder/'scope.json');answer=load(out/'review.json');meta=load(out/'provenance.json')
-    require(scope['mode']=='rereview','historical benchmark cannot produce production approval')
+def load_bound_review(folder,out):
+    verify_manifest(folder)
+    answer=load(out/'review.json');meta=load(out/'provenance.json')
     require(meta['packet_manifest_sha256']==hash_bytes((folder/'manifest.json').read_bytes()) and meta['review_sha256']==hash_bytes((out/'review.json').read_bytes()),'review/packet evidence mismatch')
     require(meta.get('session_ref','').strip() and meta.get('separation','').strip(),'missing independent provenance (not machine-certified)')
+    return answer,meta
+def capture_cloud(folder,out,answer_file,session_ref,activity_ref):
+    """Import an actual separate Cloud thread result; a coordinator must inspect activity."""
+    verify_manifest(folder)
+    require(session_ref.strip() and activity_ref.strip(),'actual thread and activity reference required')
+    require(not session_ref.startswith('codex-exec:'),'cannot claim CLI provenance for a Cloud thread')
+    answer=load(answer_file)
+    review_shape(load(folder/'packet.json'),load(folder/'scope.json'),answer)
+    out.mkdir(parents=True,exist_ok=False)
+    save(out/'review.json',answer)
+    meta={'session_ref':'cloud:'+session_ref,'activity_ref':activity_ref,'separation':'separate Cloud thread reported by coordinator; parent tools/permissions shared; not machine-certified','auth':'Cloud; coordinator attestation','packet_manifest_sha256':hash_bytes((folder/'manifest.json').read_bytes()),'review_sha256':hash_bytes((out/'review.json').read_bytes()),'usage':None}
+    save(out/'provenance.json',meta)
+    return meta
+def verify_live_inputs(folder):
+    for path in RULES+RUNTIME+[f'src/lessons/{id}.json' for id in LEGACY[2]]:
+        require((folder/path).read_bytes()==(ROOT/path).read_bytes(),f'review input changed: {path}')
+    require((folder/'prerequisite-chapter.json').read_bytes()==(ROOT/'src/redesign-r3/chapter1.json').read_bytes(),'prerequisite chapter changed')
+def assemble(folder,out):
+    packet=load(folder/'packet.json');scope=load(folder/'scope.json');answer,meta=load_bound_review(folder,out)
+    require(scope['mode']=='rereview','historical benchmark cannot produce production approval')
+    verify_live_inputs(folder)
     passed=review_shape(packet,scope,answer)
     p=r7.r6.Project();now={id:r7.fingerprint(p,id) for id in r7.chapter_ids(p,'2')}
     require(now==packet['fingerprints'],'current manuscript/dependency fingerprint changed')
@@ -246,14 +281,84 @@ def score(case,answer,adjudication):
     require(seen==findings,'every finding needs adjudication')
     missing=sorted(set(expected)-detected)
     return {'detected':sorted(detected),'missing':missing,'missed_major_medium':sorted(k for k in missing if expected[k]['severity'] in ('major','medium')),'false_positives':false_positives,'unresolved':unknown,'negative_control_failures':sorted(negative_failures),'adjudication_is_semantic_not_machine_proof':True}
+def calibrate(adjudication):
+    """Adjudicator reads gold only after all three separate raw answers are frozen."""
+    data=load(adjudication);cases=load(OPS/'benchmarks.json')['cases'];refs=set();scores={}
+    require(set(data['cases'])=={c['id'] for c in cases},'three benchmark cases required')
+    require(data.get('adjudicator_session_ref','').strip(),'independent post-review adjudicator reference required')
+    for case in cases:
+        id=case['id'];folder=WORK/'bench'/id/'packet';out=folder.parent/'result'
+        answer,meta=load_bound_review(folder,out);scope=load(folder/'scope.json')
+        require(scope['mode']=='independent_chapter_review' and not scope['prior_defects'],'not a blind-packet benchmark')
+        review_shape(load(folder/'packet.json'),scope,answer)
+        require(meta['session_ref'] not in refs,'benchmark sessions must be distinct');refs.add(meta['session_ref'])
+        mapping=data['cases'][id];require(mapping['review_sha256']==meta['review_sha256'],'adjudication for wrong raw answer')
+        scores[id]={'score':score(case,answer,mapping['findings']),'session_ref':meta['session_ref'],'review_sha256':meta['review_sha256'],'packet_manifest_sha256':meta['packet_manifest_sha256']}
+    require(data['adjudicator_session_ref'] not in refs,'adjudicator must be separate from test reviewers')
+    values=[x['score'] for x in scores.values()]
+    accepted=all(not x['missed_major_medium'] and not x['unresolved'] and not x['negative_control_failures'] for x in values) and sum(x['false_positives'] for x in values)<=1
+    return {'accepted':accepted,'scores':scores,'adjudicator_session_ref':data['adjudicator_session_ref'],'adjudication_sha256':hash_bytes(Path(adjudication).read_bytes()),'limits':'known historical sample, semantic adjudication not machine-certified; at most one other adjudicated false positive allowed; no claim of human learning'}
+def seal(folder,out,adjudication,attestation):
+    """Internal pilot gate. Writes files only after all evidence checks; no Git/network writes."""
+    require(git('branch','--show-current').strip()=='rebuild/r7' and not current_changes(),'seal only from a clean canonical branch checkpoint')
+    review=assemble(folder,out);require(review['chapter_verdict']=='pass','independent review has not passed')
+    calibration=calibrate(adjudication);require(calibration['accepted'],'benchmark calibration failed')
+    refs={v['session_ref'] for v in calibration['scores'].values()}|{calibration['adjudicator_session_ref']}
+    require(review['session_ref'] not in refs,'production review must be separate from benchmark and adjudication')
+    # Human/AI controller attestation is evidence, not something the script can certify.
+    att=load(attestation)
+    require(att['review_session_ref']==review['session_ref'] and att['review_sha256']==review['provenance']['review_sha256'] and att['adjudication_sha256']==calibration['adjudication_sha256'],'attestation refers to another run')
+    for k in ('coordinator_session_ref','independence_evidence','benchmark_evidence','mechanical_evidence'):
+        require(isinstance(att.get(k),str) and att[k].strip(),f'missing attestation {k}')
+    require(att['coordinator_session_ref']!=review['session_ref'] and att.get('author_is_not_reviewer') is True,'author/reviewer separation not affirmed')
+    ev=load(R/'reviews/chapter2-rereview-evidence.json')
+    require(ci_matches(ev,{id:row['fingerprint'] for id,row in review['lessons'].items()}),'new or mismatched CI evidence; stop and verify latest full GitHub Actions run before sealing')
+    # The pinned pilot CI was verified against actual GitHub API/logs before this program was committed.
+    # For a new manuscript, the coordinator must first save a new verified CI record and attestation.
+    require(att.get('ci_run')==ev['ci']['run'] and att.get('ci_commit')==ev['candidate_commit'],'attestation CI mismatch')
+    root=R/'reviews';old=root/'chapter2-independent.json';archive=root/'chapter2-independent-round1.json'
+    require(load(old)['round']==1 and not archive.exists(),'round 1 already archived or changed; do not overwrite')
+    evidence=root/'r71-chapter2-pilot';require(not evidence.exists(),'pilot evidence directory already exists')
+    progress=load(R/'PROGRESS.json');status=load(root/'pilot-status.json')
+    require(progress['chapter_gates']['1']['status']=='approved','chapter 1 gate missing')
+    before=head()
+    for id,row in review['lessons'].items():
+        state={'fingerprint':row['fingerprint'],'author':'reviewed','mechanical':'structure_passed','independent_ai':'passed','human_trial':'not_run'}
+        next(p for p in progress['rows'] if p['id']==id).update(state);status['lessons'][id]=state
+    progress['independent_approved']=sum(r['independent_ai']=='passed' for r in progress['rows'])
+    progress['chapter_gates']['2']={'status':'approved','evidence':'docs/education/r7/reviews/chapter2-gate.json'}
+    progress['next']='第2章内部承認、R7.1試行結果を統括確認後に第3章へ。正式公開禁止。'
+    gate={'chapter':2,'gate':'approved','scope':'internal R7.1 pilot, not publication','reviewed_commit':before,'manuscript_blob':git('rev-parse',f'{before}:src/redesign-r3/chapter2.json').strip(),'independent_verdict':'pass','fingerprints':ev['fingerprints'],'mechanical':{'run':ev['ci']['run'],'job':ev['ci']['job'],'conclusion':'success','all_steps_success':True,'candidate_commit':ev['candidate_commit']},'calibration':'docs/education/r7/reviews/r71-chapter2-pilot/calibration.json','human_trial':'not_run','publication':'not_authorized'}
+    review['mechanical_gate']='verified CI '+str(ev['ci']['run']);review['mechanical_run']=ev['ci']['run'];review['manuscript_blob']=gate['manuscript_blob']
+    # All validation precedes writes. Commit all files together; interruptions leave visible uncommitted files.
+    archive.write_bytes(old.read_bytes());evidence.mkdir()
+    for name in ('review.json','provenance.json'):shutil.copy2(out/name,evidence/name)
+    shutil.copy2(folder/'manifest.json',evidence/'production-packet-manifest.json')
+    for case in load(OPS/'benchmarks.json')['cases']:
+        id=case['id'];d=evidence/id;d.mkdir()
+        for name in ('review.json','provenance.json'):shutil.copy2(WORK/'bench'/id/'result'/name,d/name)
+        shutil.copy2(WORK/'bench'/id/'packet'/'manifest.json',d/'packet-manifest.json')
+    save(evidence/'calibration.json',calibration);shutil.copy2(adjudication,evidence/'adjudication.json');shutil.copy2(attestation,evidence/'attestation.json')
+    save(old,review);save(root/'chapter2-gate.json',gate);save(root/'pilot-status.json',status);save(R/'PROGRESS.json',progress)
+    (ROOT/'HANDOFF.md').write_text('# Pythonを読む — 最新引き継ぎ\n第1章・第2章内部承認済み。第2章R7.1試行の独立審査、較正、CI '+str(ev['ci']['run'])+' と全指紋を照合。reviews/chapter2-gate.json と reviews/r71-chapter2-pilot/ を参照。統括が試行の限界・実測を確認後、第3章の制作を開始。第4章input-convertの旧模型移管未実装。人間試読0、正式公開・mainマージ禁止。\n',encoding='utf-8')
+    print('Internal gate files written. Review and commit together; no push or deployment performed.')
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('command',choices=['prepare','review','assemble','cycle','benchmark','score'])
+    ap=argparse.ArgumentParser();ap.add_argument('command',choices=['prepare','review','capture-cloud','assemble','cycle','benchmark','score','calibrate','seal'])
     ap.add_argument('--packet',type=Path,default=WORK/'packet');ap.add_argument('--out',type=Path,default=WORK/'review')
-    ap.add_argument('--case');ap.add_argument('--run',action='store_true');ap.add_argument('--repair',action='store_true');ap.add_argument('--model');ap.add_argument('--effort',choices=['medium','high','xhigh'],default='high');ap.add_argument('--adjudication',type=Path)
+    ap.add_argument('--case');ap.add_argument('--run',action='store_true');ap.add_argument('--repair',action='store_true');ap.add_argument('--model');ap.add_argument('--effort',choices=['medium','high','xhigh'],default='high');ap.add_argument('--adjudication',type=Path);ap.add_argument('--answer',type=Path);ap.add_argument('--session-ref');ap.add_argument('--activity-ref');ap.add_argument('--attestation',type=Path)
     a=ap.parse_args()
     if a.command=='prepare':print(prepare(a.packet))
     elif a.command=='review':print(run_review(a.packet,a.out,a.model,a.effort)[2])
+    elif a.command=='capture-cloud':
+        require(a.answer and a.session_ref and a.activity_ref,'answer and actual Cloud session/activity references required')
+        print(capture_cloud(a.packet,a.out,a.answer,a.session_ref,a.activity_ref))
     elif a.command=='assemble':print(assemble(a.packet,a.out)['chapter_verdict'])
+    elif a.command=='calibrate':
+        require(a.adjudication,'post-review adjudication file required')
+        result=calibrate(a.adjudication);save(WORK/'calibration.json',result);print(json.dumps(result,ensure_ascii=False))
+    elif a.command=='seal':
+        require(a.adjudication and a.attestation,'post-review adjudication and coordinator attestation required')
+        seal(a.packet,a.out,a.adjudication,a.attestation)
     elif a.command=='cycle':cycle(a)
     else:
         case=next((x for x in load(OPS/'benchmarks.json')['cases'] if x['id']==a.case),None);require(case,'select case-a, case-b or case-c')
