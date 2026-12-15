@@ -203,7 +203,7 @@ function pilotChoiceModel(model){
   (row.cells||[]).forEach(c=>{const box=document.createElement('div');box.style.cssText='border:1px solid currentColor;border-radius:4px;padding:6px;text-align:center;min-width:50px';if(c.selected)box.style.borderWidth='3px';const label=document.createElement('div');label.textContent=c.label;const value=document.createElement('strong');value.textContent=c.value;box.append(label,value);if(c.selected){const picked=document.createElement('div');picked.textContent='取得';box.append(picked)}cells.append(box)});
   root.querySelector('.r7-model-text').textContent=row.state;
   root.querySelector('output').textContent='画面出力：'+(row.stdout==='\\n'?'改行1個':row.stdout?'\\n'+row.stdout.replace(/\\n$/,''):'なし')+(row.error?'\\nエラー：'+row.error:'');
- }select.onchange=paint;paint();
+ }select.addEventListener('input',paint);select.addEventListener('change',paint);paint();
 }
 function pilotTrace(trace){
   const el=document.getElementById('pilot-trace');
