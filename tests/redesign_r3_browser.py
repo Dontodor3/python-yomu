@@ -188,11 +188,16 @@ with sync_playwright() as p:
                 model=page.locator('#r7-choice-model')
                 for j,row in enumerate(l['r7_model']['rows']):
                     model.locator('select').select_option(str(j))
-                    assert model.locator('code').inner_text()==row['code']
-                    assert model.locator('.r7-model-text').inner_text()==row['state']
+                    code=model.locator('code')
+                    assert code.is_visible()
+                    assert code.text_content()==row['code'], (l['id'],j,repr(code.text_content()),repr(row['code']))
+                    assert code.evaluate("(e)=>getComputedStyle(e).whiteSpace")=='pre'
+                    assert model.locator('pre').evaluate("(e)=>['auto','scroll'].includes(getComputedStyle(e).overflowX) || e.scrollWidth<=e.clientWidth")
+                    assert model.locator('.r7-model-text').text_content()==row['state'], (l['id'],j,'state')
                     out='画面出力：'+('改行1個' if row['stdout']=='\n' else '\n'+row['stdout'].rstrip('\n') if row['stdout'] else 'なし')
                     if row.get('error'):out+='\nエラー：'+row['error']
-                    assert model.locator('output').inner_text()==out
+                    assert model.locator('output').is_visible()
+                    assert model.locator('output').text_content()==out, (l['id'],j,'output')
                     assert model.locator('.r7-cells strong').count()==len(row.get('cells',[]))
                     for i,cell in enumerate(row.get('cells',[])):
                         box=model.locator('.r7-cells > div').nth(i)
