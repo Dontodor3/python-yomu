@@ -54,6 +54,14 @@ class Mutation(unittest.TestCase):
   p.verify_assessment_revision(b,n,ledger)
   n[0]['body']+='unexpected change'
   self.assertRaises(AssertionError,p.verify_assessment_revision,b,n,ledger)
+ def test_chapter2_batch_a_figure_geometry(self):
+  from xml.etree import ElementTree as ET
+  import re
+  body=self.project.current['value'][1]['body']
+  svg=ET.fromstring(re.search(r'<svg .*?</svg>',body,re.S).group())
+  upper=next(x for x in svg.findall('rect') if x.get('x')=='12' and x.get('y')=='24')
+  self.assertEqual(upper.get('width'),'120')
+  self.assertTrue(any('L208 120' in x.get('d','') for x in svg.findall('path')))
  def test_chapter2_batch_a_practice(self):
   lessons=[self.project.current[i][1] for i in p.chapter_ids(self.project,'2')[:3]]
   for l in lessons:

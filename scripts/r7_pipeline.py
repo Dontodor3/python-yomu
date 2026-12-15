@@ -155,6 +155,12 @@ def status(p):
         fresh=cur is not None and s.get('fingerprint')==cur
         rows.append({'id':i,'implemented':implemented,'fingerprint':cur,'author':'reviewed' if fresh and s.get('author')=='reviewed' else 'pending','independent_ai':{'pass':'passed','fail':'failed','blocked':'blocked'}.get(independent.get(i),'pending'),'mechanical':s.get('mechanical','pending') if fresh else 'pending','human_trial':s.get('human_trial','not_run') if fresh else 'not_run'})
     data={'workflow':'R7-pilot','planned_python':len(p.order),'implemented_python':len(p.current),'math':len(p.ids)-len(p.order),'independent_approved':sum(r['independent_ai']=='passed' for r in rows),'human_tested':sum(r['human_trial']=='passed' for r in rows),'next':'第1章の統合独立教育審査（未実施なら保留）。CIの結果と差戻しを確認後、修正・再審査。','rows':rows}
+    if (R/'reviews'/'chapter1-gate.json').exists():
+        try:
+            check_chapter1_gate(p)
+            data['chapter_gates']={'1':{'status':'approved','evidence':'docs/education/r7/reviews/chapter1-gate.json'}}
+        except (AssertionError,KeyError,ValueError,TypeError):
+            data['chapter_gates']={'1':{'status':'pending','reason':'stored gate does not match current version'}}
     dump(R/'PROGRESS.json',data);print({k:v for k,v in data.items() if k!='rows'});return data
 
 def check_assessment(lessons):
@@ -192,8 +198,17 @@ def pilot(p):
     report={'chapter':1,'fingerprints':{i:fingerprint(p,i) for i in ids},'examples_preserved':sum(len(x['examples']) for x in before),'questions_preserved':sum(1+len(x['extra_questions']) for x in before),'examples_total':sum(len(x['examples']) for x in after),'questions_total':sum(1+len(x['extra_questions']) for x in after),'answer_positions':distribution,'choice_cues':choice_cue_audit([q for l in after for q in [l]+l['extra_questions']]),'initial_choice_cues':choice_cue_audit([q for l in after for q in l['extra_questions'] if q.get('assessment')]),'unseen_assessment_count':assessment_count,'cards':sum(len(x['terms']) for x in after),'candidate_decisions':sum(len(x) for x in decisions.values()),'errors':errs,'scope':'structural and pilot nondeletion only; not education approval'}
     dump(W/'pilot-structure.json',report);print(report);assert not errs,errs
 
+def check_chapter1_gate(p):
+    gate=load(R/'reviews'/'chapter1-gate.json')
+    review=validate_review(p,load(R/'reviews'/'chapter1-independent.json'))
+    assert gate['gate']=='approved' and gate['mechanical']['conclusion']=='success'
+    assert all(row['verdict']=='pass' for row in review['lessons'].values())
+    assert gate['fingerprints']=={id:fingerprint(p,id) for id in chapter_ids(p,'1')},'chapter 1 gate stale'
+    return gate
+
 def chapter2_batch(p):
     """Batch A non-regression, question-cue audit and candidates for human/AI decisions."""
+    check_chapter1_gate(p)
     ids=chapter_ids(p,'2')
     old=load(R/'baselines/chapter2-r63.json')
     current=[p.current[i][1] for i in ids]
