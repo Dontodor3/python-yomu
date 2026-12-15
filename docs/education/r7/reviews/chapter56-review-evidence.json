@@ -1,0 +1,287 @@
+{
+  "chapters": [
+    5,
+    6
+  ],
+  "round": 1,
+  "candidate_commit": "fd9f14e3c4fdca9973609e2934839f91e9c60767",
+  "scope": "15節、章末独立評価各8問。第1〜4章の内部承認を維持。",
+  "fingerprints": {
+    "compare": "2d56ed915d4daabe845bf242f88a7ef1d7ee0242b0b738d644d720934fd0e3a0",
+    "if-basic": "c8ca53c74b6e647a7b662c8e750d8c6d434a97fae4a0df8b4520fef665a0ce95",
+    "if-else": "392637e6ea0231263760b24a2cd6db6b4cc7197a0c07a671f9c6949d67dd2c68",
+    "boolean-logic": "f9a876e01d2646f3348280a931bfecf0330ddf6b9c62316794ff77e604827ba7",
+    "short-circuit": "af21794fcea0e9b6e7a937bf0345f6ae792eb6f2e244d2fa5562f67a38fec195",
+    "nested-if": "5374825d40b88d0591356348fa1a5e0b4a1d276328e0f86b535af2ff8af3848d",
+    "boundary": "be7423cfcd2d3bb1a93e9208342f8cd1688af3865997587f12f6ff9d95afea3a",
+    "control-check": "a234161112de5d0a778277d04bc5aabb32361b34dede1b33fd2e07895830d33b",
+    "sequence": "9b6c0777ae403ca2f8ad2e7ae5da0fd36512d4c52cd276a6ab8c60c2845e6dd0",
+    "index": "b7742ed0f9d354cab830f7a996a8154d34a72c23787599fc82e5a473c57c416f",
+    "slice": "993bc04ff976759e09930d522c5f9dff5d4db203068a82e6746bb0f851de9c77",
+    "mutate": "2bc55df456ae759075c10c0e3b69c275255d4bd8985830c8b7e9e257c2aab94d",
+    "method": "9eda515a8980480924addd98673c9972f79f11ce64561f79df1825f1fbdc2689",
+    "text-ops": "e1e8868278a9b6d40037c132ec97caae16d51c54902c653189a05a03df0466b6",
+    "sequence-check": "6e702c9380fd486388205ede3dddbadd45240e27968beb8f5c7e2e6fadcd872c"
+  },
+  "fingerprint_source": {
+    "run": 49511546357,
+    "job": 152427302143,
+    "note": "直前CIで実測。教材JSON・辞典・カリキュラム・資産・依存関係は変更せず、新模型の描画とブラウザ試験のみ変更。最新CIでも照合する。"
+  },
+  "ci": {
+    "run": 49511857900,
+    "job": 152428403085,
+    "status": "in_progress",
+    "conclusion": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/check_curriculum_r3.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python tests/test_r6_pipeline.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python tests/test_r7_pipeline.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py pilot",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py prepare --chapter 1",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py chapter2-batch",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py prepare --chapter 2",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py chapter34",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py prepare --chapter 3",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py prepare --chapter 4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py chapter56",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py prepare --chapter 5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py prepare --chapter 6",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/build_redesign_r3.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/build_redesign_r3.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run pip install -r requirements-test.txt",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python -m playwright install --with-deps chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python tests/redesign_r3_browser.py",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/r6_run_browser.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/r6_math_browser.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/r6_runtime.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Verify original assets and old version regression",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "pending",
+        "conclusion": null
+      }
+    ],
+    "previous_browser_failures": [
+      49510671416,
+      49511293788,
+      49511546357
+    ]
+  },
+  "term_decisions": {
+    "path": "docs/education/r7/reviews/chapter56-term-decisions.json",
+    "candidates": 306,
+    "linked": 242,
+    "excluded": 64,
+    "errors": []
+  },
+  "counts": {
+    "sections": 15,
+    "examples": 68,
+    "questions": 64,
+    "fresh_questions": 16,
+    "models": 12,
+    "model_cases": 49
+  },
+  "assessment": [
+    {
+      "chapter": "5",
+      "initial": {
+        "n": 8,
+        "positions": {
+          "0": 2,
+          "1": 3,
+          "2": 3
+        },
+        "longest_first": 3,
+        "longest_last": 5,
+        "shortest_first": 1,
+        "shortest_last": 4
+      },
+      "all": {
+        "n": 32,
+        "positions": {
+          "0": 10,
+          "1": 11,
+          "2": 11
+        },
+        "longest_first": 13,
+        "longest_last": 14,
+        "shortest_first": 7,
+        "shortest_last": 11
+      }
+    },
+    {
+      "chapter": "6",
+      "initial": {
+        "n": 8,
+        "positions": {
+          "0": 2,
+          "1": 3,
+          "2": 3
+        },
+        "longest_first": 1,
+        "longest_last": 3,
+        "shortest_first": 2,
+        "shortest_last": 2
+      },
+      "all": {
+        "n": 32,
+        "positions": {
+          "0": 10,
+          "1": 11,
+          "2": 11
+        },
+        "longest_first": 11,
+        "longest_last": 10,
+        "shortest_first": 10,
+        "shortest_last": 4
+      }
+    }
+  ],
+  "author": "docs/education/r7/reviews/chapter56-author.json",
+  "assets": [
+    "docs/education/r7/assets/chapter5.md",
+    "docs/education/r7/assets/chapter6.md"
+  ],
+  "preview": {
+    "artifact": 16865395638,
+    "run": 49511857900,
+    "publication": "no"
+  },
+  "status": "handoff_prepared_ci_gate_pending",
+  "limits": [
+    "人間試読・実機未実施",
+    "真偽判定一般・条件式・深いコピー等の詳細は後続章。旧教材は保全。",
+    "最終CI全項目合格は未確定。独立審査着手前に確認する。"
+  ],
+  "publication": "forbidden"
+}
