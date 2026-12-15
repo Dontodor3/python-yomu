@@ -43,6 +43,17 @@ class Mutation(unittest.TestCase):
    for case in q.get('assessment_cases',[]):
     r=subprocess.run([sys.executable,'-c',f"exec(compile({case['code']!r}, '<assessment>', {case['mode']!r}))"],capture_output=True,text=True,timeout=10,check=True)
     self.assertEqual(r.stdout,case['stdout'],q['assessment'])
+ def test_choice_cue_mutation(self):
+  bad=[{'options':['short','much longer correct answer','other'],'correct':1} for _ in range(8)]
+  self.assertRaises(AssertionError,p.check_choice_cues,bad)
+  bad=[{'options':['longer wrong answer','yes','another long answer'],'correct':1} for _ in range(8)]
+  self.assertRaises(AssertionError,p.check_choice_cues,bad)
+ def test_assessment_revision_scope(self):
+  b=p.load(p.R/'baselines/chapter1-round2.json');n=[copy.deepcopy(self.project.current[i][1]) for i in p.chapter_ids(self.project,'1')]
+  ledger=p.load(p.R/'reviews/chapter1-assessment-revision.json')['changes']
+  p.verify_assessment_revision(b,n,ledger)
+  n[0]['body']+='unexpected change'
+  self.assertRaises(AssertionError,p.verify_assessment_revision,b,n,ledger)
  def test_script_and_interactive_display(self):
   for source,script,interactive in [('2 + 3','','5\n'),('print(2 + 3)','5\n','5\n'),('print(3 + 4)','7\n','7\n')]:
    for mode,expected in [('exec',script),('single',interactive)]:

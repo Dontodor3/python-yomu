@@ -67,6 +67,49 @@ def verify_legacy_examples(before,after,repairs=(),allow_reorder=False):
             assert actual==expected,(l['stable_id'],'extra_questions','changed/removed pilot asset')
     assert used==set(slots),('unused or invalid repair',set(slots)-used)
 
+def verify_assessment_revision(before,after,ledger):
+    """Exact assessment-only diff; preserve all teaching content and old assessment provenance."""
+    import copy
+    expected=copy.deepcopy(before)
+    by_id={l['stable_id']:l for l in expected}
+    keys=('question','options','correct','feedback','revision')
+    def fields(q):return {k:q[k] for k in keys if k in q}
+    seen=set()
+    for row in ledger:
+        key=(row['stable_id'],row['index'])
+        assert key not in seen,key
+        seen.add(key)
+        l=by_id[key[0]]
+        q=l if key[1]==0 else l['extra_questions'][key[1]-1]
+        assert fields(q)==row['before'],key
+        assert row['before']['question']==row['after']['question'] and row['before']['correct']==row['after']['correct'],key
+        for k in keys:q.pop(k,None)
+        q.update(row['after'])
+        question_signature(q)
+    assert expected==after,'unrecorded change outside assessment revision'
+
+def choice_cue_audit(questions):
+    from collections import Counter
+    n=len(questions)
+    assert n
+    def size(s):return len(s.encode('utf-16-le'))//2
+    def score(kind,tie):
+        count=0
+        for q in questions:
+            sizes=list(map(size,q['options']))
+            target=(max if kind=='longest' else min)(sizes)
+            matches=[i for i,x in enumerate(sizes) if x==target]
+            count+=int(matches[0 if tie=='first' else -1]==q['correct'])
+        return count
+    return {'n':n,'positions':dict(Counter(q['correct'] for q in questions)),
+            **{kind+'_'+tie:score(kind,tie) for kind in ('longest','shortest') for tie in ('first','last')}}
+
+def check_choice_cues(questions):
+    result=choice_cue_audit(questions)
+    # Screening threshold, not proof of educational validity.
+    assert max(result[k] for k in ('longest_first','longest_last','shortest_first','shortest_last'))<=result['n']*0.625,result
+    return result
+
 def prepare(p,chapter):
     ids=chapter_ids(p,chapter);packets=[p.packet(i) for i in ids]; terms={k:v for x in packets for k,v in x['dictionary'].items()}
     new_terms=load(r6.SRC/'redesign-r3/terms.json')
@@ -137,15 +180,16 @@ def check_assessment(lessons):
         for code in codes:
             assert code not in prior and code not in seen,(q['assessment'],code,'reused code')
         seen.update(codes)
+    check_choice_cues(questions);check_choice_cues(fresh)
     return dict(Counter(q['correct'] for q in questions)),len(fresh)
 
 def pilot(p):
-    ids=chapter_ids(p,'1');before=load(R/'baselines/chapter1-r63.json');after=[p.current[i][1] for i in ids];verify_legacy_examples(before,after,load(R/'reviews/chapter1-question-repairs.json')['repairs'],allow_reorder=True)
+    ids=chapter_ids(p,'1');before=load(R/'baselines/chapter1-r63.json');after=[p.current[i][1] for i in ids];round2=load(R/'baselines/chapter1-round2.json');verify_legacy_examples(before,round2,load(R/'reviews/chapter1-question-repairs.json')['repairs'],allow_reorder=True);verify_assessment_revision(round2,after,load(R/'reviews/chapter1-assessment-revision.json')['changes'])
     distribution,assessment_count=check_assessment(after)
     decisions=load(R/'reviews/term-decisions.json');errs=[]
     for i in ids:
         x=p.packet(i);es=check_cards(x,decisions[i]);errs.extend([{'id':i,'issue':e} for e in es])
-    report={'chapter':1,'fingerprints':{i:fingerprint(p,i) for i in ids},'examples_preserved':sum(len(x['examples']) for x in before),'questions_preserved':sum(1+len(x['extra_questions']) for x in before),'examples_total':sum(len(x['examples']) for x in after),'questions_total':sum(1+len(x['extra_questions']) for x in after),'answer_positions':distribution,'unseen_assessment_count':assessment_count,'cards':sum(len(x['terms']) for x in after),'candidate_decisions':sum(len(x) for x in decisions.values()),'errors':errs,'scope':'structural and pilot nondeletion only; not education approval'}
+    report={'chapter':1,'fingerprints':{i:fingerprint(p,i) for i in ids},'examples_preserved':sum(len(x['examples']) for x in before),'questions_preserved':sum(1+len(x['extra_questions']) for x in before),'examples_total':sum(len(x['examples']) for x in after),'questions_total':sum(1+len(x['extra_questions']) for x in after),'answer_positions':distribution,'choice_cues':choice_cue_audit([q for l in after for q in [l]+l['extra_questions']]),'initial_choice_cues':choice_cue_audit([q for l in after for q in l['extra_questions'] if q.get('assessment')]),'unseen_assessment_count':assessment_count,'cards':sum(len(x['terms']) for x in after),'candidate_decisions':sum(len(x) for x in decisions.values()),'errors':errs,'scope':'structural and pilot nondeletion only; not education approval'}
     dump(W/'pilot-structure.json',report);print(report);assert not errs,errs
 
 def main():
