@@ -1,4 +1,5 @@
 # Pythonを読む — R7 最新引き継ぎ
-第1〜6章統合内部承認正本 docs/education/r7/reviews/assessment-f25-f27-final-independent.json（42節239問）を保全。第7・8章15節77問（必須57、任意20）、章末初見評価20問、実行例49、新章限定辞典26語、資産索引・著者修正を保存。status()の統合承認照合、既承認原稿の厳密比較、章78の実行・評価検査、ブラウザの追加辞典/解答開閉を整備。
-検査候補 4711035afc493c760150a0a40f2affb67b90bab7、CI 49665786067、job 152976338967。機械的な章78検査・統合承認照合・prepare・両Python版build成功。全CIは実行中、15fingerprint確定・独立審査引き渡しは未完。審査資料 docs/education/r7/reviews/chapter78-evidence.json。
-次：この候補のCI全工程成功、CHAPTER78/ASSESSMENT_REFRESHログの既承認42一致、新規15fingerprint・件数を検証し、PROGRESS/pilot-status/審査資料/HANDOFFを同時保存（[skip ci]）して最新HEADで確認。失敗時は既承認原稿を変更せず修正・再検査。成功保存後に既存審査チャット1へ7/8一括独立審査を引き渡す。人間試読・実機未実施。正式公開・mainマージ・Codex禁止。
+正本 Dontodor3/python-yomu rebuild/r7。手動運用（CONTINUITY.md「手動運用への統一」）：実行チャットでは「R7を再開してください」だけで現在段階を継続。自動確認タスク停止済み。
+第1〜6章42節239問の統合内部承認正本 docs/education/r7/reviews/assessment-f25-f27-final-independent.json は不変。第7・8章15節77問（必須57、任意20）、章末初見20問（必須17）、実行例49、新章辞典26語の制作・著者点検・全機械検査完了。検査候補 4711035afc493c760150a0a40f2affb67b90bab7、CI 49665786067、job 152976338967、全25工程成功。CHAPTER78/ASSESSMENT_REFRESH実ログで旧42fingerprint全件一致、新15件確定。質問・モデル実行70ケース、全57節4画面幅、実Pyodide全236例確認。審査資料 docs/education/r7/reviews/chapter78-evidence.json、資産索引 docs/education/r7/assets/chapter7.md・chapter8.md、prepare packet artifact 16940995006。新15節は独立未審査、既承認42節の根拠再利用。人間試読・実機未実施。旧版全意味単位との完全比較は未実施。
+次の担当：審査チャット1。R7を再開してください。最新HANDOFF.mdとdocs/education/r7/reviews/chapter78-evidence.jsonに従い、第7・8章の全15節を一括独立教育審査してください。実原稿・章別審査資料・資産索引・CIとfingerprintを照合し、全教育品質基準（F25〜F27を含む）に基づいて判定してください。第1〜6章の既承認42節は旧審査根拠を再利用し、全文再審査は不要です。欠陥は一括記録し、全合格なら第7・8章の内部承認を確定してください。原稿の修正は実行担当へ戻し、審査結果とHANDOFFを保存してください。Codex休止・正式公開・mainマージ禁止。
+審査の保存後は実行チャットで「R7を再開してください」。差戻し時は影響範囲を一括修正・必要な再検査、全合格時は第9・10章へ。既承認記録を維持し、不要な再審査・管理を省く。Codex休止・正式公開・mainマージ禁止。
