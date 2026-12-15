@@ -1,7 +1,7 @@
 {
   "status": "ci_pending",
   "baseline": "9182328da8e543015cde2cf85dfb421a9d755326",
-  "candidate_commit": null,
+  "candidate_commit": "4711035afc493c760150a0a40f2affb67b90bab7",
   "prior_approval": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
   "scope": {
     "chapters": [
@@ -50,7 +50,33 @@
     "prior_content": "42 approved lessons unchanged, glossary additions scoped to new chapters, integrated gate verified against fingerprints",
     "review_instruction": "独立担当は7/8の実原稿・章別prepare packet・資産索引・CIを確認。著者の判定を合格根拠にしない。前章の全本文・239問再読不要。新規用語の初出候補を文脈で評価。F25–27、正答一意性、任意、初見性、図・操作と説明の整合を確認。"
   },
-  "ci": null,
+  "ci": {
+    "run_id": 49665786067,
+    "job_id": 152976338967,
+    "status": "in_progress",
+    "conclusion": null,
+    "completed_success": [
+      "Set up job",
+      "Run actions/checkout@v4",
+      "Run actions/setup-python@v5",
+      "Run python scripts/check_curriculum_r3.py",
+      "Run python tests/test_r6_pipeline.py",
+      "Run python tests/test_r7_pipeline.py",
+      "Run python scripts/r7_pipeline.py assessment-refresh",
+      "Run python scripts/r7_pipeline.py chapter78",
+      "Run for chapter in 1 2 3 4 5 6 7 8; do",
+      "Run python scripts/build_redesign_r3.py",
+      "Run actions/setup-python@v5",
+      "Run python scripts/build_redesign_r3.py",
+      "Run actions/upload-artifact@v4",
+      "Run pip install -r requirements-test.txt",
+      "Run python -m playwright install --with-deps chromium"
+    ],
+    "active": [
+      "Run python tests/redesign_r3_browser.py"
+    ],
+    "preview_artifact": 16939660714
+  },
   "fingerprints": null,
   "author_review": {
     "status": "reviewed",
