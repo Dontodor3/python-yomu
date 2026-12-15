@@ -1,0 +1,365 @@
+{
+  "chapter": 4,
+  "round": 1,
+  "role": "independent_ai",
+  "session_ref": "2026-12-15 第3・4章一括独立教育審査（執筆側と別セッション）",
+  "reviewed_commit": "8d34c2f77a78fca72725a63c5c7d16ad5a7198e8",
+  "manuscript_commit": "f626d24add1a3f2c234cb9b46101b51775660a33",
+  "manuscript_blob": "758aa77ec46d6ac201f2dc74a47fe3a193cecacd",
+  "mechanical_commit": "f626d24add1a3f2c234cb9b46101b51775660a33",
+  "mechanical_run": "https://github.com/Dontodor3/python-yomu/actions/runs/49490225435",
+  "scope": {
+    "current": "全14節の本文・詳細・実行例・設問を取得し、主要局所カード、除外53件、SVG、trace、操作模型JS、旧基準版実行例と問題文、旧資産索引・関連旧実文を照合。CIログから14指紋、term_errors/structural_errors空、全28工程成功を確認。著者結論は根拠にしない。",
+    "limits": "全314カードの全フィールドを個別精査したとはしない。全旧版/全旧節の再取得、原典の再取得、独立ブラウザ実行、fingerprint独自再生成、Python record、人間試読、実機は未実施。時間・トークン未計測。前回の審査側と同一、盲検ではない。",
+    "version_check": "候補から審査開始HEADまでは管理記録のみ。CIログの14指紋を確定し保存。"
+  },
+  "lessons": {
+    "call": {
+      "fingerprint": "c50f56fdf4c7245886bd5b7af21779d1528c44e5a48821e6f0a5875c8efcf3b9",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "数の正負にかかわらず0からの距離",
+          "evidence": "absの具体例→関数→引数→戻り値→入れ子。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "関数もPythonが扱うオブジェクトです。",
+          "evidence": "関数オブジェクトと呼び出し、型も呼出可能を区別。"
+        },
+        "legacy": {
+          "status": "fail",
+          "anchor": "Pythonで呼び出せる対象は関数だけではありません。",
+          "evidence": "旧呼び出し模型は回収したが組込み名の再束縛の診断欠落（C3-01波及）。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "measure = len の右辺は何を得る？",
+          "evidence": "4問は引数、戻り値、括弧、関数そのものを測る。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "縦の矢印は値を次の処理に利用する流れ",
+          "evidence": "len模型の三段階・None省略の注記を確認。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C3-01",
+          "severity": "medium",
+          "anchor": "関数もPythonが扱うオブジェクトです。",
+          "reason": "旧4.1.2では予約語と、文法上有効だが組込みの名前を覆い隠すprintへの代入を区別し、合法名・不正名・組込み名を選択する操作と失敗例を用意していた。現3.2は詳細でprintの再束縛を避けるよう述べるのみ、4.3でdef/returnの予約語は説明するが、4.1で関数オブジェクトと呼び出しを導入した後にも組込み名の衝突の診断例がない。",
+          "impact": "名前の規則に合うこと、名前の束縛があること、呼び出せる対象を指すことを混同し、AIコードでlen/printを整数などに再束縛した場合のTypeErrorを診断できない。",
+          "required_fix": "3.2から4.1の既習範囲に合わせ、予約語と組込み名を区別する短い説明を置き、4.1でlen等を再束縛する独立した誤例と診断・修正を示す。3.2では未習の呼び出し仕様を前提にせず後続参照を置く。旧の操作教材は等価な読解練習で代替可。"
+        }
+      ]
+    },
+    "return-value": {
+      "fingerprint": "00c3f3a20010bacf55d11a45f74d832c8cef39d078e006e8f2b1628eed28e2be",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "戻り値は画面表示と異なり",
+          "evidence": "absとprintを代入して比較し、副作用とNoneを説明。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "1行目で表示された3がxに代入されるわけではありません。",
+          "evidence": "戻り値/出力、None/0/未束縛が正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "標準Pythonの対話モードでは通常Noneの評価結果を自動表示しません。",
+          "evidence": "旧3.3.4等のNoneと戻り値の区別を回収。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "x = print(3) を実行した直後、xは何を指す？",
+          "evidence": "4問の正答と誤答解説を確認。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "外部の状態などに変化を及ぼす働き",
+          "evidence": "stateカードのa,b例は本節にない（C3-02）。模型自体は正確。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C3-02",
+          "severity": "medium",
+          "anchor": "外部の状態などに変化を及ぼす働き",
+          "reason": "局所用語カードに他節の例が残る。3.5 newlineの説明はprintが末尾改行する話で、ファイル中の物理行の改行を説明する本文の初出と不整合。3.6 stateの『この演習では各行の実行後のa,bの参照先を追います』は本節にa,bの例がない。4.2/4.4/4.7にも同じstate説明、4.3 newlineに同じprint説明が混入。",
+          "impact": "初出ポップアップを読んでも現節の概念と具体例が対応せず、ページ独立性と文脈に適した辞典の要件に違反。",
+          "required_fix": "列挙したカードおよび同型の使い回しを両章横断で確認し、定義は保持して説明・例を各節に合わせる。3.5/4.3 newlineはコードの物理行や括弧内改行、3.6 stateは未束縛/None/0/空文字列、4.2はxと画面、4.4はn/resultの呼び出し、4.7は仮引数と局所状態。"
+        }
+      ]
+    },
+    "define": {
+      "fingerprint": "f7e5d908f3b9b6898c0909d645f1b35730857d59f77a8b3be37edbddc6efa6f2",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "受け取った数を2倍する処理です。",
+          "evidence": "具体的な反復計算からdef、仮引数、本体、returnへ。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "定義だけでは本体のprintは実行されません。",
+          "evidence": "定義時と呼出時、複合文、予約語、return後を正しく区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "字下げでどの文が関数に属するかが変わる",
+          "evidence": "旧インデント資産を実際の所属差に再構成。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "return n * 2 の役割は？",
+          "evidence": "4問は定義時点・仮引数・returnを識別。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "括弧の途中で改行するための空白とは役割が違います。",
+          "evidence": "newlineカードの説明がprint末尾改行で本文のコード改行に不対応（C3-02）。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C3-02",
+          "severity": "medium",
+          "anchor": "括弧の途中で改行するための空白とは役割が違います。",
+          "reason": "局所用語カードに他節の例が残る。3.5 newlineの説明はprintが末尾改行する話で、ファイル中の物理行の改行を説明する本文の初出と不整合。3.6 stateの『この演習では各行の実行後のa,bの参照先を追います』は本節にa,bの例がない。4.2/4.4/4.7にも同じstate説明、4.3 newlineに同じprint説明が混入。",
+          "impact": "初出ポップアップを読んでも現節の概念と具体例が対応せず、ページ独立性と文脈に適した辞典の要件に違反。",
+          "required_fix": "列挙したカードおよび同型の使い回しを両章横断で確認し、定義は保持して説明・例を各節に合わせる。3.5/4.3 newlineはコードの物理行や括弧内改行、3.6 stateは未束縛/None/0/空文字列、4.2はxと画面、4.4はn/resultの呼び出し、4.7は仮引数と局所状態。"
+        }
+      ]
+    },
+    "call-frame": {
+      "fingerprint": "5d955e42e78168369b221ac14f06511eecc98a33844da7c0d5410473089a6d98",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "外側の値が上書きされるのでしょうか。",
+          "evidence": "外側nと仮引数nの対照から局所名、scope、frameへ。"
+        },
+        "accuracy": {
+          "status": "fail",
+          "anchor": "関数内部の名前が全て局所変数とは限らず",
+          "evidence": "外側名を読む例・局所名を外から読めない例が不足（C4-02）。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "同じ関数の同じスコープに対して",
+          "evidence": "旧状態追跡を呼出フレームへ展開。詳細スタックは後置。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "double(5)を次に呼び出したとき内部のnは？",
+          "evidence": "4問は二つの呼び出しと外側名の分離を測るが探索方向の対照不足。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "外側のnは全段階で100です。",
+          "evidence": "図とtrace8行は正確。stateカードにa,bの別節例（C3-02）。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C4-02",
+          "severity": "medium",
+          "anchor": "関数を呼び出すたびに、仮引数の対応や",
+          "reason": "4.4の局所変数説明は仮引数とresultの分離を示すが、同じ綴りの外側の名前を参照できる場合があると述べるだけで具体例がなく、関数の外から局所名を評価した場合のNameErrorも例示しない。3.6の名前未設定と4.4のスコープを結ぶ最小限の対照が不足。",
+          "impact": "初学者が『関数内の名前はすべて局所』『関数終了後に局所名を外から利用できる』『外側の値は関数から常に読めない』のどれかに誤って一般化しやすい。",
+          "required_fix": "外側の既設定名を読むだけの通常関数と、関数内だけで設定した局所名を外から読む誤例を短く対照し、局所/外側・呼び出しの終了・名前探索の区別を説明。global/nonlocal/LEGBの体系は第12章でよい。新規読解問を一つ追加または統合。"
+        },
+        {
+          "id": "C3-02",
+          "severity": "medium",
+          "anchor": "外側のnは全段階で100です。",
+          "reason": "局所用語カードに他節の例が残る。3.5 newlineの説明はprintが末尾改行する話で、ファイル中の物理行の改行を説明する本文の初出と不整合。3.6 stateの『この演習では各行の実行後のa,bの参照先を追います』は本節にa,bの例がない。4.2/4.4/4.7にも同じstate説明、4.3 newlineに同じprint説明が混入。",
+          "impact": "初出ポップアップを読んでも現節の概念と具体例が対応せず、ページ独立性と文脈に適した辞典の要件に違反。",
+          "required_fix": "列挙したカードおよび同型の使い回しを両章横断で確認し、定義は保持して説明・例を各節に合わせる。3.5/4.3 newlineはコードの物理行や括弧内改行、3.6 stateは未束縛/None/0/空文字列、4.2はxと画面、4.4はn/resultの呼び出し、4.7は仮引数と局所状態。"
+        }
+      ]
+    },
+    "function-contract": {
+      "fingerprint": "25ff6e391cb60fa3ab6982b842202673a8081f58bf70af5806cfe3d85c69a2b8",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "何を渡すと何が得られるか",
+          "evidence": "目的からインターフェース・仕様・条件・期待結果へ。"
+        },
+        "accuracy": {
+          "status": "fail",
+          "anchor": "利用前に満たすべき条件を",
+          "evidence": "事後条件と実行中の表示禁止の区別を補う（C4-03）。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "三つの入力で期待した値を得たことは",
+          "evidence": "旧期待結果と異条件検査を回収。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "前提条件を整数と決めることは？",
+          "evidence": "4問は前提条件の自動検査との区別、戻り値と出力、実装差を測る。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "正常終了後に満たすべき条件",
+          "evidence": "表の期待結果はコードより先。カードは条件の区別以外は対応。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C4-03",
+          "severity": "minor",
+          "anchor": "例えば距離を表す数を2倍する関数を",
+          "reason": "4.5 postconditionのカードは『正常終了した後に満たすべき条件』として『余分な画面出力がないこと』を含むが、表示しない条件は実行中の振る舞いに関する制約でもあり、終了時の状態だけでは判断できない。",
+          "impact": "戻り値・副作用・正常終了後の条件の区別がやや曖昧。",
+          "required_fix": "事後条件は正常終了時の戻り値等の条件とし、実行中に表示しないことは副作用に関する仕様として別に示す。履歴を観測する形の事後条件として扱う場合は明示。"
+        }
+      ]
+    },
+    "input-convert": {
+      "fingerprint": "b5a1a0d07b118abbd45193df5cb21711fb74eca12b1175d05ff15537b0813845",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "入力した文字が12でも",
+          "evidence": "inputの目的・文字列→整数→演算→失敗の段階が明瞭。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "変換に成功しても、例えば人数として-2を許してよいとは限りません。",
+          "evidence": "整数変換・0方向丸め・情報損失・TypeError/ValueErrorは正確。"
+        },
+        "legacy": {
+          "status": "fail",
+          "anchor": "同じ割り算が入力に応じて成功したり失敗したりする",
+          "evidence": "旧2.3.5模型を回収。旧6.10の正常変換/計算だが仕様不適合と小数の黙った切捨て対照が不足（C4-01）。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "int(\\\"abc\\\") の失敗原因は？",
+          "evidence": "4問は変換と除算の失敗を測る。仕様不適合の追加診断を要求。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "浮動小数点数3.5から整数を得る場合は",
+          "evidence": "fee模型3/4/0/abcのJSは正確。rounding/floor_division局所カードが対照に不対応（C4-04）。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C4-01",
+          "severity": "medium",
+          "anchor": "変換に成功しても、例えば人数として-2を許してよいとは限りません。",
+          "reason": "4.6の人数模型は3/4/0/abcを扱い、旧2.3.5の成功・除算失敗は回収。しかし旧6.10の重要な診断例は負数など変換も計算も成功するが仕様不適合な値を模型で比較していた。現模型に負数なし、0は除算失敗するため『エラーなしでも仕様不適合』の独立した軸を操作で識別できない。旧6.10のfloat(\"3.5\")とint(float(\"3.5\"))の対照も現表にない。整数入力を求めるとき小数の黙った切捨てが不適切という旧説明を弱めている。",
+          "impact": "AIが例外を消すために小数を切り捨てたり負数の計算を許すと、動作しても仕様を破ることを診断する練習が不足する。",
+          "required_fix": "人数模型に負の整数文字列（例-2）を追加し、変換成功・除算成功・仕様不適合を別欄で比較。0/abc/正常例も保持。float(\"3.5\")とint(float(\"3.5\"))の最小限の比較を追加し、整数を要求する仕様では切捨てを自動的な修正としない。実行例・模型・評価・用語を整合。"
+        },
+        {
+          "id": "C4-04",
+          "severity": "medium",
+          "anchor": "浮動小数点数3.5から整数を得る場合は",
+          "reason": "4.7局所type_errorカードが『この例では整数変換が受け付けない型を使っています』と説明するが、実際の初出はanswer * 2のNoneと整数の乗算。stateカードもa,bの別節例。4.6 rounding/floor_divisionカードの説明が満杯の束や床除算のみで、本文のint(±3.5)の0方向丸めとの対照を説明しない。",
+          "impact": "ポップアップで別のエラー原因や例を提示し、診断の根拠を誤認させる。",
+          "required_fix": "4.7 type_errorをNoneと整数の乗算の説明に修正。4.6 rounding/floor_divisionは0方向と小さい側の比較に合わせる。C3-02の横断修正と一括し、4.7 state等も直す。"
+        }
+      ]
+    },
+    "function-check": {
+      "fingerprint": "446dc2567251d8a758ee72aac68ad322d9f4bb1fe1f61419457c01751f104a4e",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "各呼び出しで仮引数xが何を指すか",
+          "evidence": "呼び出し→出力/戻り値誤用→型変換の順。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "Noneと整数2の乗算はできません。",
+          "evidence": "3例の計算、修正、エラー原因は正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "文字列を3回繰り返します。",
+          "evidence": "旧例題を復習として保持し別条件を検証。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "復習と章末評価",
+          "evidence": "復習4/初見8、位置12/12/12、既出コード重複なし。新規問正答確認。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "エラーの種類：TypeError",
+          "evidence": "type_errorの局所説明が整数変換の別例、stateもa,b例（C4-04）。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C4-04",
+          "severity": "medium",
+          "anchor": "以下の解答付き例題は",
+          "reason": "4.7局所type_errorカードが『この例では整数変換が受け付けない型を使っています』と説明するが、実際の初出はanswer * 2のNoneと整数の乗算。stateカードもa,bの別節例。4.6 rounding/floor_divisionカードの説明が満杯の束や床除算のみで、本文のint(±3.5)の0方向丸めとの対照を説明しない。",
+          "impact": "ポップアップで別のエラー原因や例を提示し、診断の根拠を誤認させる。",
+          "required_fix": "4.7 type_errorをNoneと整数の乗算の説明に修正。4.6 rounding/floor_divisionは0方向と小さい側の比較に合わせる。C3-02の横断修正と一括し、4.7 state等も直す。"
+        }
+      ]
+    }
+  },
+  "chapter_verdict": "fail",
+  "summary": "第4章：0/7節合格、7/7差戻し。C3-01/02の波及とC4-01〜04。",
+  "assessment_audit": {
+    "questions": 36,
+    "initial_assessments": 8,
+    "positions": [
+      12,
+      12,
+      12
+    ],
+    "longest_first": [
+      14,
+      36
+    ],
+    "longest_last": [
+      16,
+      36
+    ],
+    "shortest_first": [
+      12,
+      36
+    ],
+    "shortest_last": [
+      14,
+      36
+    ],
+    "initial_longest_first": [
+      2,
+      8
+    ],
+    "initial_longest_last": [
+      3,
+      8
+    ],
+    "initial_shortest_first": [
+      3,
+      8
+    ],
+    "initial_shortest_last": [
+      4,
+      8
+    ],
+    "exact_assessment_code_reuse": 0
+  }
+}
