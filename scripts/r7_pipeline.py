@@ -490,7 +490,7 @@ def assessment_refresh(p):
         reports.append({'chapter':ch,'fingerprints':{id:fingerprint(p,id) for id in ids},'questions':len(qs),'required':sum(q['required'] for q in qs),'fresh':len(fresh),'fresh_required':len(required),'choice_cues':choice_cue_audit(qs),'fresh_cues':choice_cue_audit(fresh)})
     assert len(ledger['rows'])==237
     assert sum(x['questions'] for x in reports)==corrections['questions']==239
-    assert sum(x['required'] for x in reports)==corrections['required']==135
+    assert sum(x['required'] for x in reports)==corrections['required']==150
     assert all(q['requirement_reason']!='この節または章の到達目標に必要な基本理解・判断を確認する。' for ch in range(1,7) for id in chapter_ids(p,str(ch)) for l in [p.current[id][1]] for q in [l]+l['extra_questions'] if q['required'])
     dump(W/'assessment-refresh.json',reports)
     print('ASSESSMENT_REFRESH',json.dumps(reports,ensure_ascii=False))

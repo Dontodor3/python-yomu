@@ -25,6 +25,24 @@ with sync_playwright() as p:
             page.wait_for_function("(title)=>document.querySelector('#lesson h1')?.textContent===title",arg=l['title'])
             assert page.locator('#lesson-prose').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,ident)
+            # F26: the prompt must remain visible while answer-only content is closed.
+            answer_counts={'R3-2.7':2,'R3-3.7':2,'R3-4.7':2,'R3-5.8':1,'R3-6.7':1}
+            folds=page.locator('#lesson-prose details[data-r7-answer]')
+            assert folds.count()==answer_counts.get(ident,0),(ident,'answer fold count')
+            if ident in answer_counts:
+                prompts=page.locator('#lesson-prose pre.prediction')
+                assert prompts.count() and all(x.is_visible() for x in prompts.all()),(ident,'prompt hidden')
+                for fold in folds.all():
+                    summary=fold.locator(':scope > summary')
+                    contents=fold.locator(':scope > :not(summary)')
+                    assert summary.is_visible() and contents.count()
+                    assert all(not x.is_visible() for x in contents.all()),(ident,'answer exposed')
+                    summary.click()
+                    assert all(x.is_visible() for x in contents.all()),(ident,'answer cannot be opened')
+                    assert all(x.is_visible() for x in prompts.all())
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,ident,'answer overflow')
+                    summary.click()
+                    assert all(not x.is_visible() for x in contents.all())
             buttons=page.locator('#lesson-prose button[data-term]')
             assert buttons.count()==len(l['terms']),(ident,buttons.count(),l['terms'])
             assert [b.get_attribute('data-term') for b in buttons.all()]==l['terms'],(ident,'dictionary order or target mismatch')
@@ -313,6 +331,32 @@ with sync_playwright() as p:
     assert rec['answers']['R3-1.5/1']=={'status':'correct','revision':'r7-c1-06'},rec
     assert 'r7:retired-answer:R3-1.5/1:unversioned:correct' in rec['legacyArchive'],rec
     page.close()
+    # F25: retire ambiguous or semantically revised answers without dropping historical first result.
+    page=browser.new_page(viewport={'width':393,'height':900})
+    page.goto(url)
+    page.evaluate("""()=>localStorage.setItem('py-r6-candidate-v1-records',JSON.stringify({
+      answers:{'R3-3.7/10':{status:'correct',first_status:'wrong',revision:'r7-c3-v1'},
+               'R3-4.2/2':{status:'correct'},'R3-4.5/1':{status:'wrong'},'R3-2.2/2':{status:'correct'},
+               'R3-3.7/11':{status:'correct',first_status:'correct',revision:'r7-c3-v1'}},
+      last:'R3-3.7',legacyArchive:{'older-history':{saved:true}}
+    }))""")
+    page.reload()
+    rec=page.evaluate(get_records)
+    for key in ('R3-3.7/10','R3-4.2/2','R3-4.5/1','R3-2.2/2'):
+        assert key not in rec['answers'],rec
+        assert any(x.startswith('r7:retired-answer:'+key+':') for x in rec['legacyArchive']),rec
+    assert rec['legacyArchive']['r7:retired-answer:R3-3.7/10:r7-c3-v1:correct:wrong']['first_status']=='wrong',rec
+    assert rec['legacyArchive']['older-history']=={'saved':True},rec
+    assert rec['answers']['R3-3.7/11']['status']=='correct',rec
+    page.evaluate("()=>location.hash='#lesson/R3-3.7'")
+    l=next(l for l in lessons if l['stable_id']=='state-check')
+    page.wait_for_function("(title)=>document.querySelector('#lesson h1')?.textContent===title",arg=l['title'])
+    page.locator('main .exercise').nth(10).locator('.answer-option').nth(l['extra_questions'][9]['correct']).click()
+    page.reload()
+    rec=page.evaluate(get_records)
+    assert rec['answers']['R3-3.7/10']=={'status':'correct','first_status':'correct','revision':'r7-c3-before-after-v2'},rec
+    assert rec['legacyArchive']['r7:retired-answer:R3-3.7/10:r7-c3-v1:correct:wrong']['first_status']=='wrong',rec
+    page.close()
     # First-attempt summary: a clean session, all statuses, retry, reload, actual import/export.
     page=browser.new_page(viewport={'width':393,'height':900},accept_downloads=True)
     page.on('dialog',lambda d:d.accept())
@@ -456,6 +500,10 @@ with sync_playwright() as p:
         after,optional=score()
         first,latest=optional.split(' ｜ 任意章末評価（最新）：')
         assert after==before and '誤答 1' in first and '正解 1/'+str(len(opt)) in latest,(after,optional)
+        page.locator('main .exercise').nth(i).locator(':scope > button').click()
+        after,optional=score()
+        first,latest=optional.split(' ｜ 任意章末評価（最新）：')
+        assert after==before and '誤答 1' in first and '解答確認 1' in latest,(after,optional)
         page.reload()
         page.wait_for_function("(title)=>document.querySelector('#lesson h1')?.textContent===title",arg=l['title'])
         assert score()==(before,optional)
