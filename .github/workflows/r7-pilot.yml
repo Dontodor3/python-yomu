@@ -26,8 +26,9 @@ jobs:
       # Old exact-question gates are historical; run the current delta and all-item
       # tests rather than treating an obsolete approval as a current gate.
       - run: python scripts/r7_pipeline.py assessment-refresh
+      - run: python scripts/r7_pipeline.py chapter78
       - run: |
-          for chapter in 1 2 3 4 5 6; do
+          for chapter in 1 2 3 4 5 6 7 8; do
             python scripts/r7_pipeline.py prepare --chapter "$chapter"
           done
       - run: python scripts/build_redesign_r3.py

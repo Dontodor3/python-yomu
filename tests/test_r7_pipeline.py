@@ -7,6 +7,16 @@ class Mutation(unittest.TestCase):
  def setUpClass(cls):cls.project=p.r6.Project();cls.decisions=p.load(p.R/'reviews/term-decisions.json')
  def packet(self,l):
   d=copy.deepcopy(l);d['links']=p.r6.candidates(d['lesson']['body'],self.project.terms);d['links']['structural_errors'].extend(p.r6.card_errors(d['lesson'],d['links'],self.project.terms));return d
+ def test_integrated_approval_preserved(self):
+  path=p.R/'reviews'/'assessment-f25-f27-final-independent.json'
+  if not path.exists():self.skipTest('no integrated review yet')
+  review=p.check_integrated_approval(self.project)
+  self.assertEqual(len(review['fingerprints']),42)
+  status=p.status(self.project,write=False)
+  self.assertTrue(all(status['chapter_gates'][str(ch)]['status']=='approved' for ch in range(1,7)))
+  self.assertTrue(all(next(x for x in status['rows'] if x['id']==id)['independent_ai']=='passed' for id in review['fingerprints']))
+  stale=copy.deepcopy(review);stale['fingerprints']['run']='stale'
+  self.assertRaises(AssertionError,p.check_integrated_approval,self.project,stale)
  def test_removed_marker(self):
   x=self.project.packet('run');x['lesson']['body']=x['lesson']['body'].replace('<span data-reviewed-term="cpu">CPU</span>','CPU',1);x=self.packet(x);self.assertTrue(p.check_cards(x,self.decisions['run']))
  def test_wrong_marker_location(self):

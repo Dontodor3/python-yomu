@@ -107,6 +107,12 @@ class Project:
  def __init__(self):
   self.plan=load(EDU/'curriculum-r3.json');self.cat=load(SRC/'catalog.json')
   self.terms={k:load(SRC/'terms'/(k+'.json')) for k in self.cat['terms']};self.terms.update(load(SRC/'redesign-r3/terms.json'))
+  self.chapter_terms={}
+  for path in sorted((SRC/'redesign-r3').glob('terms-chapter*.json')):
+   chapter=int(path.stem.removeprefix('terms-chapter')); entries=load(path)
+   assert not (set(entries)&set(self.terms)), 'supplemental dictionary overlaps existing keys'
+   assert not any(set(entries)&set(v) for v in self.chapter_terms.values()), 'duplicate supplemental term'
+   self.chapter_terms[chapter]=entries
   self.plans={x['id']:x for x in self.plan['lessons']};self.current={}
   for f in sorted((SRC/'redesign-r3').glob('chapter*.json')):
    for l in load(f):
@@ -123,11 +129,16 @@ class Project:
   safe(id)
   if id.startswith('math-'):k=id[5:];path=SRC/'lessons'/(k+'.json');l=self.legacy[k];plan=None
   else:path,l=self.current.get(id,(None,None));plan=self.plans[id]
-  links=candidates(l['body'],self.terms) if l else {'blocks':[],'groups':{},'structural_errors':[]}
+  terms=self.terms
+  if l and l['id'].startswith('R3-'):
+   chapter=int(l['id'].split('.')[0].removeprefix('R3-'))
+   extra={k:v for n,d in self.chapter_terms.items() if n<=chapter for k,v in d.items()}
+   if extra:terms={**self.terms,**extra}
+  links=candidates(l['body'],terms) if l else {'blocks':[],'groups':{},'structural_errors':[]}
   if l:
-   links['structural_errors'].extend(card_errors(l,links,self.terms))
+   links['structural_errors'].extend(card_errors(l,links,terms))
   keys=set(links['groups'])|set(l.get('terms',[]) if l else [])
-  x={'id':id,'path':path.relative_to(ROOT).as_posix() if path else None,'lesson':l,'plan':plan,'links':links,'dictionary':{k:self.terms[k] for k in sorted(keys) if k in self.terms},'policies':self.policies,'plan_hash':self.impact.get(id,self.math_hash)}
+  x={'id':id,'path':path.relative_to(ROOT).as_posix() if path else None,'lesson':l,'plan':plan,'links':links,'dictionary':{k:terms[k] for k in sorted(keys) if k in terms},'policies':self.policies,'plan_hash':self.impact.get(id,self.math_hash)}
   x['fingerprint']=digest(x);return x
 def card_errors(lesson,links,terms):
  # Inline links and the footer have separate rendering paths. A legacy footer

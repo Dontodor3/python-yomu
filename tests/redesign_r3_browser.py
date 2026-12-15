@@ -9,6 +9,7 @@ lessons=[l for f in chapter_files for l in json.loads(f.read_text())]
 catalog=json.loads((root/'src/catalog.json').read_text())
 terms={key:json.loads((root/'src/terms'/f'{key}.json').read_text()) for key in catalog['terms']}
 terms.update(json.loads((root/'src/redesign-r3/terms.json').read_text()))
+for term_file in sorted((root/'src/redesign-r3').glob('terms-chapter*.json')):terms.update(json.loads(term_file.read_text()))
 with sync_playwright() as p:
     browser=p.chromium.launch(channel=os.getenv('R3_BROWSER_CHANNEL'))
     for width in (360,393,768,1280):
@@ -26,7 +27,7 @@ with sync_playwright() as p:
             assert page.locator('#lesson-prose').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,ident)
             # F26: the prompt must remain visible while answer-only content is closed.
-            answer_counts={'R3-2.7':2,'R3-3.7':2,'R3-4.7':2,'R3-5.8':1,'R3-6.7':1}
+            answer_counts={'R3-2.7':2,'R3-3.7':2,'R3-4.7':2,'R3-5.8':1,'R3-6.7':1,'R3-7.8':2,'R3-8.7':2}
             folds=page.locator('#lesson-prose details[data-r7-answer]')
             assert folds.count()==answer_counts.get(ident,0),(ident,'answer fold count')
             if ident in answer_counts:

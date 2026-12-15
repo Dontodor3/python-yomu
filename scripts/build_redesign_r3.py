@@ -18,6 +18,8 @@ terms_extra=json.loads((SRC/'redesign-r3'/'terms.json').read_text())
 original=[read('lessons',k) for k in cat['lessons']]
 terms={k:read('terms',k) for k in cat['terms']}
 terms.update(terms_extra)
+for term_file in sorted((SRC/'redesign-r3').glob('terms-chapter*.json')):
+    entries=json.loads(term_file.read_text()); assert not set(entries)&set(terms),term_file; terms.update(entries)
 # Link the candidate dictionary back to its first new lesson, without modifying archived data on disk.
 first={}
 for l in pilot:

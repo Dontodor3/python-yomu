@@ -113,6 +113,7 @@ def check_choice_cues(questions):
 def prepare(p,chapter):
     ids=chapter_ids(p,chapter);packets=[p.packet(i) for i in ids]; terms={k:v for x in packets for k,v in x['dictionary'].items()}
     new_terms=load(r6.SRC/'redesign-r3/terms.json')
+    scoped_sources={k:'src/redesign-r3/terms-chapter'+str(n)+'.json' for n,d in p.chapter_terms.items() for k in d}
     # Human/AI reading packet: full prose and questions once, dictionary definition once.
     # Exact occurrence details remain available in the deterministic source packet.
     lessons=[]
@@ -122,7 +123,7 @@ def prepare(p,chapter):
             chosen=next((h for h in hs if h['linked']),hs[0]); b=links['blocks'][chosen['block']]['text']
             summary[k]={'count':len(hs),'chosen':chosen,'excerpt':b[max(0,chosen['start']-24):chosen['end']+24], 'first':hs[0]}
         lessons.append({'id':x['id'],'path':x['path'],'lesson':l,'plan':x['plan'],'candidate_summary':summary,'structural_errors':links['structural_errors']})
-    data={'chapter':chapter,'fingerprints':{x['id']:fingerprint(p,x['id'],x) for x in packets},'lessons':lessons,'dictionary':{k:{'name':v['name'],'definition':v['definition'],'related':v.get('related',[]),'source_path':('src/redesign-r3/terms.json' if k in new_terms else 'src/terms/'+k+'.json')} for k,v in terms.items()},'asset_index':str((R/'assets'/f'chapter{chapter}.md').relative_to(ROOT)),'review_instruction':'独立セッションで全文を読む。章の資料・読解・非退行・辞典・図・演習・依存の実質を評価。著者の合格宣言を根拠にしない。各節の具体的な根拠と重大/軽微欠陥を記録。候補の詳細と辞典全文は原典を必要時に開く。未確認を合格にしない。機械合格と人間試読は別。'}
+    data={'chapter':chapter,'fingerprints':{x['id']:fingerprint(p,x['id'],x) for x in packets},'lessons':lessons,'dictionary':{k:{'name':v['name'],'definition':v['definition'],'related':v.get('related',[]),'source_path':scoped_sources.get(k,'src/redesign-r3/terms.json' if k in new_terms else 'src/terms/'+k+'.json')} for k,v in terms.items()},'asset_index':str((R/'assets'/f'chapter{chapter}.md').relative_to(ROOT)),'review_instruction':'独立セッションで全文を読む。章の資料・読解・非退行・辞典・図・演習・依存の実質を評価。著者の合格宣言を根拠にしない。各節の具体的な根拠と重大/軽微欠陥を記録。候補の詳細と辞典全文は原典を必要時に開く。未確認を合格にしない。機械合格と人間試読は別。'}
     dump(W/f'chapter{chapter}-packet.json',data);print('Review packet bytes:',(W/f'chapter{chapter}-packet.json').stat().st_size);return data
 
 def validate_review(p,review):
@@ -142,12 +143,33 @@ def validate_review(p,review):
         else:assert row['defects'],(id,'missing defect')
     return review
 
-def status(p):
+def check_integrated_approval(p,rec=None):
+    """Validate the current integrated six-chapter gate against actual fingerprints."""
+    if rec is None:rec=load(R/'reviews'/'assessment-f25-f27-final-independent.json')
+    assert rec['role']=='independent_ai' and rec['session_ref'] and rec['approval']=='approved_all_six' and rec['verdict']=='pass'
+    assert rec['ci']['conclusion']=='success' and rec['ci']['all_steps_success']
+    ids=[id for ch in range(1,7) for id in chapter_ids(p,str(ch))]
+    assert len(ids)==42 and rec['fingerprints']=={id:fingerprint(p,id) for id in ids},'integrated gate stale'
+    assert [c['chapter'] for c in rec['chapters']]==list(range(1,7))
+    for ch in rec['chapters']:
+        assert ch['gate']=='approved' and ch['verdict']=='pass'
+        assert [x['id'] for x in ch['lessons']]==chapter_ids(p,str(ch['chapter']))
+        assert all(x['verdict']=='pass' and not x['defects'] and x['fingerprint']==rec['fingerprints'][x['id']] for x in ch['lessons'])
+    return rec
+
+def status(p,write=True):
     path=R/'reviews'/'pilot-status.json'; saved=load(path) if path.exists() else {}; rows=[]; independent={}
     for f in (R/'reviews').glob('chapter*-independent.json'):
         try:
             rec=validate_review(p,load(f));independent.update({k:v['verdict'] for k,v in rec['lessons'].items()})
         except (AssertionError,KeyError,ValueError,TypeError):continue
+    integrated_path=R/'reviews'/'assessment-f25-f27-final-independent.json'
+    integrated=None
+    if integrated_path.exists():
+        for id in [id for ch in range(1,7) for id in chapter_ids(p,str(ch))]:independent.pop(id,None)
+        try:
+            integrated=check_integrated_approval(p);independent.update({id:'pass' for id in integrated['fingerprints']})
+        except (AssertionError,KeyError,ValueError,TypeError):pass
     for i in p.ids:
         implemented= i in p.current or i.startswith('math-')
         cur=fingerprint(p,i) if implemented else None
@@ -174,7 +196,23 @@ def status(p):
                 data.setdefault('chapter_gates',{})[chapter]={'status':'approved','evidence':f'docs/education/r7/reviews/chapter{chapter}-gate.json'}
             except (AssertionError,KeyError,ValueError,TypeError):
                 data.setdefault('chapter_gates',{})[chapter]={'status':'pending','reason':'stored gate does not match current version'}
-    dump(R/'PROGRESS.json',data);print({k:v for k,v in data.items() if k!='rows'});return data
+    previous=load(R/'PROGRESS.json') if (R/'PROGRESS.json').exists() else {}
+    if integrated_path.exists():
+        if 'prior_chapter_gates' in previous:data['prior_chapter_gates']=previous['prior_chapter_gates']
+        if 'assessment_review' in previous:data['assessment_review']=dict(previous['assessment_review'])
+        for ch in range(1,7):
+            data.setdefault('chapter_gates',{})[str(ch)]=({'status':'approved','evidence':str(integrated_path.relative_to(ROOT)),'candidate_commit':integrated['candidate_commit'],'ci_run':integrated['ci']['run']} if integrated else {'status':'pending','reason':'integrated approval is stale or invalid','evidence':str(integrated_path.relative_to(ROOT))})
+        if not integrated and 'assessment_review' in data:
+            data['assessment_review'].update(status='stale',approval='withheld')
+        elif integrated:
+            data['assessment_review']=dict(previous.get('assessment_review',{}),status='approved',approval='approved_all_six',review=str(integrated_path.relative_to(ROOT)))
+        if 'chapter78_review' in previous:data['chapter78_review']=previous['chapter78_review']
+        for ch in ('7','8'):
+            if all(id in p.current for id in chapter_ids(p,ch)):
+                data.setdefault('chapter_gates',{})[ch]={'status':'pending','reason':'independent chapter gate not yet certified'}
+        data['next']=previous.get('next',data['next']) if integrated else '統合承認の版不一致を解決する。'
+    if write:dump(R/'PROGRESS.json',data);print({k:v for k,v in data.items() if k!='rows'})
+    return data
 
 def check_assessment(lessons):
     """Check placement, choice distribution, and exact-code non-reuse. Not a learning-effect test."""
@@ -495,13 +533,57 @@ def assessment_refresh(p):
     dump(W/'assessment-refresh.json',reports)
     print('ASSESSMENT_REFRESH',json.dumps(reports,ensure_ascii=False))
 
+def chapter78(p):
+    import subprocess
+    approved=check_integrated_approval(p)
+    baseline='9182328da8e543015cde2cf85dfb421a9d755326'
+    # Strong byte-level protection of all existing lesson and glossary assets.
+    for path in [f'src/redesign-r3/chapter{i}.json' for i in range(1,7)]+['src/redesign-r3/terms.json','docs/education/r7/reviews/assessment-f25-f27-final-independent.json','docs/education/curriculum-r3.json']:
+        assert (ROOT/path).read_bytes()==subprocess.check_output(['git','show',baseline+':'+path],cwd=ROOT),path
+    reports=[]
+    for chapter in ('7','8'):
+        ids=chapter_ids(p,chapter); lessons=[p.current[id][1] for id in ids]
+        check_assessment(lessons)
+        allq=[q for lesson in lessons for q in [lesson]+lesson['extra_questions']]
+        fresh=[q for q in allq if q.get('assessment')]
+        assert all(isinstance(q['required'],bool) and q['requirement_reason'].strip() and q['question'].strip() and all(x.strip() for x in q['options']+q['feedback']) for q in allq)
+        assert all(not q['required'] for q in ([lessons[-1]]+lessons[-1]['extra_questions'])[:lessons[-1]['practice_count']])
+        assert 6<=sum(q['required'] for q in fresh)<len(fresh)
+        visible=lambda s:re.sub(r'\s+','',html.unescape(s))
+        prior=visible('\n'.join(lesson['body']+'\n'+'\n'.join(x['code'] for x in lesson['examples']) for lesson in lessons))
+        prior+=visible('\n'.join(c['code'] for q in allq if not q.get('assessment') for c in q.get('question_code',[])))
+        for q in fresh:
+            assert q.get('revision') and q.get('question_code'),q['assessment']
+            assert all(visible(c['code']) not in prior for c in q['question_code']),q['assessment']
+        cases=0
+        for lesson in lessons:
+            packet=p.packet(lesson['stable_id'])
+            assert not packet['links']['structural_errors'],(lesson['id'],packet['links']['structural_errors'])
+            assert len(lesson['terms'])==len(set(lesson['terms'])) and set(lesson['terms'])==set(lesson['term_context'])
+            for q in [lesson]+lesson['extra_questions']:
+                assert len(q['options'])==3
+                for c in q.get('question_code',[]):assert c['code'].strip()
+            rows=[c for q in [lesson]+lesson['extra_questions'] for c in q.get('assessment_cases',[])+q.get('practice_cases',[])]+lesson.get('r7_model',{}).get('rows',[])
+            for case in rows:
+                mode=case.get('mode','exec')
+                result=subprocess.run([sys.executable,'-c',f'exec(compile({case["code"]!r}, "<chapter78>", {mode!r}))'],capture_output=True,text=True,timeout=10)
+                assert result.stdout==case['stdout'],(lesson['id'],case,result.stdout)
+                assert (result.returncode!=0 and case['error']+':' in result.stderr) if case.get('error') else result.returncode==0,(lesson['id'],case,result.stderr)
+                cases+=1
+        reports.append({'chapter':int(chapter),'fingerprints':{id:fingerprint(p,id) for id in ids},'questions':len(allq),'required':sum(q['required'] for q in allq),'fresh':len(fresh),'fresh_required':sum(q['required'] for q in fresh),'choice_cues':choice_cue_audit(allq),'fresh_cues':choice_cue_audit(fresh),'executed_question_model_cases':cases,'examples':sum(len(l['examples']) for l in lessons),'terms':sum(len(l['terms']) for l in lessons)})
+    assert len(p.current)>=57
+    data={'approved_fingerprints':approved['fingerprints'],'reports':reports,'approved_count':42,'new_count':15}
+    dump(W/'chapter78-report.json',data)
+    print('CHAPTER78',json.dumps(data,ensure_ascii=False))
+
 def main():
-    a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate','chapter2-batch','chapter34','chapter56','assessment-refresh']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
+    a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate','chapter2-batch','chapter34','chapter56','chapter78','assessment-refresh']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
     if args.cmd=='prepare':prepare(p,args.chapter)
     elif args.cmd=='pilot':pilot(p)
     elif args.cmd=='chapter2-batch':chapter2_batch(p)
     elif args.cmd=='chapter34':chapter34(p)
     elif args.cmd=='chapter56':chapter56(p)
+    elif args.cmd=='chapter78':chapter78(p)
     elif args.cmd=='assessment-refresh':assessment_refresh(p)
     elif args.cmd=='record':
         assert args.input is not None,'--input required'; review=validate_review(p,load(args.input));dump(R/'reviews'/f"chapter{review['chapter']}-independent.json",review);print('Review format and current fingerprints verified; independent provenance not machine-certified.');status(p)
