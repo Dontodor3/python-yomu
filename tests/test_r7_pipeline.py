@@ -43,6 +43,17 @@ class Mutation(unittest.TestCase):
    for case in q.get('assessment_cases',[]):
     r=subprocess.run([sys.executable,'-c',f"exec(compile({case['code']!r}, '<assessment>', {case['mode']!r}))"],capture_output=True,text=True,timeout=10,check=True)
     self.assertEqual(r.stdout,case['stdout'],q['assessment'])
+ def test_chapter2_assessment(self):
+  lessons=[self.project.current[i][1] for i in p.chapter_ids(self.project,'2')]
+  p.check_assessment(lessons)
+  for q in lessons[-1]['extra_questions']:
+   for case in q.get('assessment_cases',[]):
+    r=subprocess.run([sys.executable,'-c',case['code']],capture_output=True,text=True,timeout=10)
+    self.assertEqual(r.stdout,case['stdout'],q['assessment'])
+    if case.get('error'):
+     self.assertNotEqual(r.returncode,0)
+     self.assertIn(case['error'],r.stderr)
+    else:self.assertEqual(r.returncode,0,r.stderr)
  def test_choice_cue_mutation(self):
   bad=[{'options':['short','much longer correct answer','other'],'correct':1} for _ in range(8)]
   self.assertRaises(AssertionError,p.check_choice_cues,bad)

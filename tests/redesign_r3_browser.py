@@ -58,7 +58,7 @@ with sync_playwright() as p:
                 assert exercises.nth(0).locator('h2').inner_text()=='復習 1'
                 assert exercises.nth(n-1).locator('h2').inner_text()==f'復習 {n}'
                 assert exercises.nth(n).locator('h2').inner_text()=='章末評価 1'
-                assert exercises.last.locator('h2').inner_text()=='章末評価 8'
+                assert exercises.last.locator('h2').inner_text()==f'章末評価 {len(l["extra_questions"])+1-n}'
                 for q in l['extra_questions'][n-1:]:
                     for case in q.get('assessment_cases',[]):
                         assert case['code'] not in page.locator('#lesson-prose').inner_text()

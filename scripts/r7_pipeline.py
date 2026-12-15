@@ -212,7 +212,7 @@ def chapter2_batch(p):
     ids=chapter_ids(p,'2')
     old=load(R/'baselines/chapter2-r63.json')
     current=[p.current[i][1] for i in ids]
-    assert old[6]==current[6], 'out of batch change'
+    assert old[6]['examples']==current[6]['examples'], 'chapter-end examples changed'
     for a,b in zip(old[:3],current[:3]):
         assert a['stable_id']==b['stable_id'] and a['examples']==b['examples']
         assert [q['question'] for q in [a]+a['extra_questions']]==[q['question'] for q in ([b]+b['extra_questions'])[:1+len(a['extra_questions'])]]
@@ -248,14 +248,31 @@ def chapter2_batch(p):
     for q in questions:question_signature(q)
     cues=check_choice_cues(questions)
     assert max(cues['positions'].values())<=len(questions)*0.5,cues
-    groups={}
-    for id in ids[3:6]:
+    for a,b in zip(old,current):
+        assert a['stable_id']==b['stable_id']
+        assert a['examples']==b['examples'][:len(a['examples'])]
+        assert [q['question'] for q in [a]+a['extra_questions']]==[q['question'] for q in ([b]+b['extra_questions'])[:1+len(a['extra_questions'])]]
+    check_assessment(current)
+    authored=load(R/'reviews/chapter2-bc-term-decisions.json')
+    groups={}; resolved={}; pending=[]
+    for id in ids[3:]:
         x=p.packet(id)
-        assert not x['links']['structural_errors'],(id,x['links']['structural_errors'])
         groups[id]={k:{'first':hs[0],'marked':next((h for h in hs if h['linked']),None),'count':len(hs)} for k,hs in x['links']['groups'].items()}
-    report={'chapter':2,'batch':'B','fingerprints':{id:fingerprint(p,id) for id in ids[3:6]},'choice_cues':cues,'candidate_groups':groups,'scope':'mechanical only; semantic term decisions pending'}
-    dump(W/'chapter2-batch-b.json',report)
-    print('CHAPTER2_BATCH_B',json.dumps(report,ensure_ascii=False))
+        resolved[id]={}
+        for k,d in authored[id].items():
+            if k not in groups[id]:
+                pending.append({'id':id,'stale_decision':k});continue
+            d=dict(d);m=groups[id][k]['marked']
+            if d['status']=='linked':
+                if not m or m['surface']!=d.pop('surface'):
+                    pending.append({'id':id,'marker_mismatch':k});continue
+                d['occurrence']=m['id']
+            resolved[id][k]=d
+        pending.extend({'id':id,'issue':err} for err in check_cards(x,resolved[id]))
+    report={'chapter':2,'batch':'BC','fingerprints':{id:fingerprint(p,id) for id in ids},'choice_cues':check_choice_cues([q for l in current for q in [l]+l['extra_questions']]),'initial_cues':check_choice_cues([q for q in current[-1]['extra_questions'] if q.get('assessment')]),'candidate_groups':groups,'resolved_term_decisions':resolved,'term_errors':pending}
+    dump(W/'chapter2-bc.json',report)
+    print('CHAPTER2_BC',json.dumps(report,ensure_ascii=False))
+    assert not pending,pending
 
 def main():
     a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate','chapter2-batch']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
