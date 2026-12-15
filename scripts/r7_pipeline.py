@@ -305,6 +305,7 @@ def chapter34(p):
     import subprocess
     check_chapter1_gate(p);check_chapter2_gate(p)
     reports=[]
+    authored=load(R/'reviews'/'chapter34-term-decisions.json')
     for chapter in ('3','4'):
         ids=chapter_ids(p,chapter);lessons=[p.current[id][1] for id in ids]
         before=load(R/'baselines'/f'chapter{chapter}-r7-start.json')
@@ -319,10 +320,25 @@ def chapter34(p):
         for id in ids:
             x=p.packet(id);errors.extend({'id':id,'issue':e} for e in x['links']['structural_errors'])
             groups[id]={k:{'first':hs[0],'marked':next((h for h in hs if h['linked']),None),'count':len(hs),'excerpt':x['links']['blocks'][hs[0]['block']]['text'][max(0,hs[0]['start']-15):hs[0]['end']+15]} for k,hs in x['links']['groups'].items()}
-        report={'chapter':chapter,'fingerprints':{id:fingerprint(p,id) for id in ids},'candidate_groups':groups,'structural_errors':errors,'choice_cues':choice_cue_audit([q for l in lessons for q in [l]+l['extra_questions']]),'initial_cues':choice_cue_audit([q for q in lessons[-1]['extra_questions'] if q.get('assessment')]),'examples':sum(len(l['examples']) for l in lessons),'author_semantic_term_review':'pending'}
+        term_errors=[]
+        for id in ids:
+            x=p.packet(id); decisions={}
+            for k,hs in x['links']['groups'].items():
+                if k not in authored[id]:
+                    term_errors.append({'id':id,'unclassified':k,'first':hs[0]});continue
+                d=dict(authored[id][k]);m=next((h for h in hs if h['linked']),None)
+                if d['status']=='linked':
+                    if not m or m['surface']!=d.pop('surface'):
+                        term_errors.append({'id':id,'marker_mismatch':k});continue
+                    d['occurrence']=m['id']
+                decisions[k]=d
+            for k in sorted(set(authored[id])-set(x['links']['groups'])):
+                term_errors.append({'id':id,'stale_decision':k})
+            term_errors.extend({'id':id,'issue':e} for e in check_cards(x,decisions))
+        report={'chapter':chapter,'fingerprints':{id:fingerprint(p,id) for id in ids},'candidate_groups':groups,'structural_errors':errors,'choice_cues':choice_cue_audit([q for l in lessons for q in [l]+l['extra_questions']]),'initial_cues':choice_cue_audit([q for q in lessons[-1]['extra_questions'] if q.get('assessment')]),'examples':sum(len(l['examples']) for l in lessons),'term_errors':term_errors,'author_semantic_term_review':'recorded; not independent approval'}
         dump(W/f'chapter{chapter}-r7.json',report);print('CHAPTER'+chapter+'_R7',json.dumps(report,ensure_ascii=False));reports.append(report)
         check_assessment(lessons)
-    assert not any(x['structural_errors'] for x in reports),[x['structural_errors'] for x in reports]
+    assert not any(x['structural_errors'] or x['term_errors'] for x in reports),[(x['structural_errors'],x['term_errors']) for x in reports]
 
 def main():
     a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate','chapter2-batch','chapter34']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
