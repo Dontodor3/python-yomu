@@ -393,13 +393,92 @@ def chapter56(p):
         check_assessment(lessons)
     assert not any(x['term_errors'] for x in reports),[(x['chapter'],x['term_errors']) for x in reports]
 
+
+# F25-F27: exact historical baseline preservation plus current all-item checks.
+ASSESSMENT_BASELINE='5363f89eb489aed3ef8f09d49fa7073736a11e43'
+def historical_lessons(chapter):
+    import subprocess
+    return json.loads(subprocess.check_output(['git','show',ASSESSMENT_BASELINE+':src/redesign-r3/chapter'+str(chapter)+'.json'],cwd=ROOT,text=True))
+def validate_assessment_delta(before,after,ledger):
+    import copy
+    expected=copy.deepcopy(before)
+    fields={'question','options','feedback','question_code','required','requirement_reason'}
+    by={x['stable_id']:x for x in expected}
+    seen=set()
+    for row in ledger:
+        if row['lesson'] not in by:continue
+        l=by[row['lesson']];i=row['index'];key=(row['lesson'],i)
+        assert key not in seen and 0<=i<=len(l['extra_questions']),key
+        seen.add(key)
+        q=l if i==0 else l['extra_questions'][i-1]
+        assert set(row['after'])<=fields,key
+        assert len(q['options'])==len(row['after']['options']),key
+        q.update(row['after'])
+        question_signature(q)
+        assert q['question'].strip() and all(x.strip() for x in q['options']+q['feedback']),key
+        assert isinstance(q['required'],bool) and q['requirement_reason'].strip(),key
+        for code in q.get('question_code',[]):
+            assert set(code)<= {'label','code'} and code['code'].strip(),key
+    for l in expected:
+        assert all((l['stable_id'],i) in seen for i in range(1+len(l['extra_questions']))),l['stable_id']
+        l['body']=l['body'].replace('選択肢を開く前に','回答する前に')
+    last=expected[-1]
+    last['body']=re.sub(r'<h3>([^<]+)</h3>',lambda m:m.group(0) if m.group(1)=='復習と章末評価' else '<h3>'+m.group(1)+'（任意・飛ばしてよい）</h3>',last['body'])
+    assert expected==after,'Unrecorded change (nonassessment content or question identity)'
+def assessment_refresh(p):
+    import subprocess
+    ledger=load(R/'reviews'/'assessment-f25-f27-ledger.json')
+    assert ledger['baseline']==ASSESSMENT_BASELINE
+    # Immutable comparison of all reference source files and concept data.
+    for path in ['src/catalog.json','src/redesign-r3/terms.json','docs/education/curriculum-r3.json']:
+        assert (ROOT/path).read_bytes()==subprocess.check_output(['git','show',ASSESSMENT_BASELINE+':'+path],cwd=ROOT),path
+    reports=[]
+    # Old machine evidence applies to unchanged content; no old approval is granted.
+    for ch in range(1,7):
+        old=historical_lessons(ch)
+        ids=chapter_ids(p,str(ch));current=[p.current[id][1] for id in ids]
+        validate_assessment_delta(old,current,ledger['rows'])
+        check_assessment(current)
+        prior='\n'.join(l['body']+'\n'+'\n'.join(x['code'] for x in l['examples']) for l in current)
+        prior+='\n'.join(x['code'] for l in current for q in [l]+l['extra_questions'] if not q.get('assessment') for x in q.get('question_code',[]))
+        normalized=lambda s:re.sub(r'\s+','',html.unescape(s))
+        for l in current:
+            id=l['stable_id'];x=p.packet(id)
+            assert not x['links']['structural_errors'],(id,x['links']['structural_errors'])
+            old_l=next(z for z in old if z['stable_id']==id)
+            old_links=r6.candidates(old_l['body'],p.terms)
+            shape=lambda groups:{k:[(h['surface'],h['linked']) for h in hs] for k,hs in groups.items()}
+            assert shape(x['links']['groups'])==shape(old_links['groups']),(id,'technical term candidates changed')
+            for q in [l]+l['extra_questions']:
+                if q.get('assessment'):
+                    for code in q.get('question_code',[]):
+                        assert normalized(code['code']) not in normalized(prior),(id,q['assessment'],'visible question code reused')
+                for case in q.get('assessment_cases',[])+q.get('practice_cases',[]):
+                    mode=case.get('mode','exec')
+                    run=subprocess.run([sys.executable,'-c',f'exec(compile({case["code"]!r}, "<assessment>", {mode!r}))'],capture_output=True,text=True,timeout=10)
+                    assert run.stdout==case['stdout'],(id,case,run.stdout)
+                    assert (run.returncode!=0 and case['error'] in run.stderr) if case.get('error') else run.returncode==0,(id,case,run.stderr)
+            for case in l.get('r7_model',{}).get('rows',[]):
+                run=subprocess.run([sys.executable,'-c',case['code']],capture_output=True,text=True,timeout=10)
+                assert run.stdout==case['stdout'],(id,case,run.stdout)
+                assert (run.returncode!=0 and case['error'] in run.stderr) if case.get('error') else run.returncode==0,(id,case,run.stderr)
+        qs=[q for l in current for q in [l]+l['extra_questions']]
+        fresh=[q for q in qs if q.get('assessment')]
+        required=[q for q in fresh if q['required']]
+        assert len(required)>=6 and len(required)<len(fresh)
+        reports.append({'chapter':ch,'fingerprints':{id:fingerprint(p,id) for id in ids},'questions':len(qs),'required':sum(q['required'] for q in qs),'fresh':len(fresh),'fresh_required':len(required),'choice_cues':choice_cue_audit(qs),'fresh_cues':choice_cue_audit(fresh)})
+    assert sum(x['questions'] for x in reports)==len(ledger['rows'])==237
+    dump(W/'assessment-refresh.json',reports)
+    print('ASSESSMENT_REFRESH',json.dumps(reports,ensure_ascii=False))
+
 def main():
-    a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate','chapter2-batch','chapter34','chapter56']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
+    a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate','chapter2-batch','chapter34','chapter56','assessment-refresh']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
     if args.cmd=='prepare':prepare(p,args.chapter)
     elif args.cmd=='pilot':pilot(p)
     elif args.cmd=='chapter2-batch':chapter2_batch(p)
     elif args.cmd=='chapter34':chapter34(p)
     elif args.cmd=='chapter56':chapter56(p)
+    elif args.cmd=='assessment-refresh':assessment_refresh(p)
     elif args.cmd=='record':
         assert args.input is not None,'--input required'; review=validate_review(p,load(args.input));dump(R/'reviews'/f"chapter{review['chapter']}-independent.json",review);print('Review format and current fingerprints verified; independent provenance not machine-certified.');status(p)
     else:

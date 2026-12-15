@@ -73,11 +73,22 @@ class Mutation(unittest.TestCase):
   bad=[{'options':['longer wrong answer','yes','another long answer'],'correct':1} for _ in range(8)]
   self.assertRaises(AssertionError,p.check_choice_cues,bad)
  def test_assessment_revision_scope(self):
-  b=p.load(p.R/'baselines/chapter1-round2.json');n=[copy.deepcopy(self.project.current[i][1]) for i in p.chapter_ids(self.project,'1')]
+  b=p.load(p.R/'baselines/chapter1-round2.json');n=p.historical_lessons(1)
   ledger=p.load(p.R/'reviews/chapter1-assessment-revision.json')['changes']
   p.verify_assessment_revision(b,n,ledger)
   n[0]['body']+='unexpected change'
   self.assertRaises(AssertionError,p.verify_assessment_revision,b,n,ledger)
+ def test_assessment_refresh_scope(self):
+  ledger=p.load(p.R/'reviews/assessment-f25-f27-ledger.json')['rows']
+  for ch in range(1,7):
+   before=p.historical_lessons(ch)
+   after=[copy.deepcopy(self.project.current[i][1]) for i in p.chapter_ids(self.project,str(ch))]
+   p.validate_assessment_delta(before,after,ledger)
+   after[0]['body']+='unexpected change'
+   self.assertRaises(AssertionError,p.validate_assessment_delta,before,after,ledger)
+   after=[copy.deepcopy(self.project.current[i][1]) for i in p.chapter_ids(self.project,str(ch))]
+   after[0]['correct']=(after[0]['correct']+1)%len(after[0]['options'])
+   self.assertRaises(AssertionError,p.validate_assessment_delta,before,after,ledger)
  def test_chapter2_batch_a_figure_geometry(self):
   from xml.etree import ElementTree as ET
   import re
