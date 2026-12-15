@@ -294,5 +294,62 @@ with sync_playwright() as p:
     page.reload();page.wait_for_function("()=>document.querySelector('#lesson h1')?.textContent==='第1章の読解・実行チェック'")
     assert summary()==s
     page.close()
+    # Chapter 2 first-attempt summary: a clean session, all statuses, retry, reload, actual import/export.
+    page=browser.new_page(viewport={'width':393,'height':900},accept_downloads=True)
+    page.on('dialog',lambda d:d.accept())
+    page.goto(url)
+    page.evaluate("()=>location.hash='#lesson/R3-2.7'")
+    page.wait_for_function("()=>document.querySelector('#lesson h1')?.textContent==='第2章の読解・予測・診断'")
+    l=next(l for l in lessons if l['stable_id']=='value-check')
+    def summary():
+        page.locator('#records-open').click()
+        s=page.locator('[data-assessment-summary="R3-2.7"]').inner_text()
+        page.locator('#records-close').click()
+        return s
+    assert '正解 0/8・誤答 0・解答確認 0・未回答 8' in summary()
+    exercises=page.locator('main .exercise')
+    def choose(i,correct=True):
+        ex=exercises.nth(i)
+        q=l if i==0 else l['extra_questions'][i-1]
+        if q.get('assessment') and not ex.locator('.assessment-choices').evaluate('(e)=>e.open'):
+            ex.locator('.assessment-choices summary').click()
+        j=q['correct'] if correct else next(j for j in range(len(q['options'])) if j!=q['correct'])
+        ex.locator('.answer-option').nth(j).click()
+    choose(0);choose(7,False);choose(7);choose(8);exercises.nth(9).locator(':scope > button').click()
+    s=summary()
+    assert '正解 1/8・誤答 1・解答確認 1・未回答 5' in s,s
+    assert '章末評価 2/8 正解・復習 1/7 正解' in s,s
+    page.reload();page.wait_for_function("()=>document.querySelector('#lesson h1')?.textContent==='第2章の読解・予測・診断'")
+    assert summary()==s
+    page.locator('#records-open').click()
+    with page.expect_download() as dl:
+        page.locator('#export-progress').click()
+    exported=json.loads(Path(dl.value.path()).read_text())
+    assert exported['answers']['R3-2.7/7']['first_status']=='wrong',exported
+    # Old assessment answer and old C1-06 answer, current conflicting answer and unknown first.
+    incoming={'format':exported['format'],'states':{},'answers':{
+        'R3-2.7/7':{'status':'correct','first_status':'correct','revision':'r7-c2-v1'},
+        'R3-2.7/10':{'status':'correct','first_status':'wrong'},
+        'R3-2.7/11':{'status':'correct','revision':'r7-c2-v1'},
+        'R3-2.7/12':{'status':'revealed','first_status':'revealed','revision':'r7-c2-v1'}
+    },'legacyArchive':{'old-history':{'saved':True}}}
+    page.locator('#progress-file').set_input_files({'name':'import.json','mimeType':'application/json','buffer':json.dumps(incoming).encode()})
+    page.wait_for_function("()=>document.querySelector('#import-status')?.textContent==='読み込みました。'")
+    rec=page.evaluate(get_records)
+    assert rec['answers']['R3-2.7/7']['first_status']=='wrong',rec
+    assert 'R3-2.7/10' not in rec['answers'],rec
+    assert rec['legacyArchive']['r7:retired-answer:R3-2.7/10:unversioned:correct:wrong']['first_status']=='wrong',rec
+    assert rec['legacyArchive']['r7:import-conflict:R3-2.7/7:r7-c2-v1:correct:correct']['first_status']=='correct',rec
+    assert rec['legacyArchive']['old-history']=={'saved':True},rec
+    assert rec['answers']['R3-2.7/11']['first_status']=='unknown',rec
+    page.locator('#records-close').click()
+    s=summary()
+    assert '正解 1/8・誤答 1・解答確認 2・未回答 3・初回不明 1' in s,s
+    assert '旧版回答履歴あり 1問' in s,s
+    choose(11)
+    assert page.evaluate(get_records)['answers']['R3-2.7/11']['first_status']=='unknown'
+    page.reload();page.wait_for_function("()=>document.querySelector('#lesson h1')?.textContent==='第2章の読解・予測・診断'")
+    assert summary()==s
+    page.close()
     browser.close()
 print(f'R6 browser check: all {len(lessons)} current pages at four widths, all contextual/full term cards and answers at 393px, trace states, comparison model, archive/math navigation and progress isolation.')
