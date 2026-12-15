@@ -1,5 +1,4 @@
 # Pythonを読む — R7 最新引き継ぎ
-F27-01のrequirement_reason 5件のみ修正済み（rebind/1、call-frame/1、text-ops/3、sequence-check/3・5）。基準 a1bcec29ff8931e7aa9712bfb69789363256ee03、修正候補 c9d1d27e30b75ee43230efdd6f374a34d3832f33、CI 49633222804 全24工程成功、42節239問（必須150・任意89）。3原稿JSONを指定5置換後の期待値と厳密比較し全一致、本文・設問・分類・採点・評価版・UI・旧記録不変。差分台帳・目標対応も一致。
-fingerprint 9件変化の原因確定：直接変更4節（rebind、call-frame、text-ops、sequence-check）、前提節全体のJSON digestを含む一段依存でのみ変化5節（statement、unbound、state-check、function-check、mutate）。予測9件と実測9件一致、残り33件一致、説明不能0件。依存5節は自節原稿不変。ハッシュ仕様は変更せず、追加の教材修正・CI再起動なし。新42fingerprintをPROGRESS・pilot-status・evidenceへ保存。33節は旧独立根拠保全、9節の新fingerprint判定保留。
-審査正本 docs/education/r7/reviews/assessment-f25-f27-corrections-independent.json、差分台帳 docs/education/r7/reviews/assessment-f25-f27-corrections.json、CI・依存分析・旧新fingerprint・最終限定再審査資料 docs/education/r7/reviews/assessment-f25-f27-corrections-evidence.json。限定独立再審査へ引き渡し確定。
-次：審査チャット1で5件の理由・依存5節の同一性と意味不変・全CI/fingerprint証拠のみ最終独立審査。全合格なら第1〜6章新版内部承認。 全239問や非影響本文の再読不要。人間試読・実機未実施。新版内部承認まで第7・8章制作禁止。Codex休止、正式公開・mainマージ禁止。
+第1〜6章新版の内部承認確定。42/42節、239問（必須150・任意89）、旧10欠陥全解消。候補 c9d1d27e30b75ee43230efdd6f374a34d3832f33、CI 49633222804全24工程成功、全42fingerprint一致。最終独立再審査は5理由の適合、直接4節の指定差分、依存のみ5節の原稿同一性と意味不変、CI証拠に限定。33節の旧合格根拠再利用。予測9fingerprint変化と実測9一致、説明不能0、本文・設問・採点・分類・UI変更なし。正式公開なし。
+承認正本 docs/education/r7/reviews/assessment-f25-f27-final-independent.json（6章別/42節別判定、全欠陥解消、版・証拠・承認）。corrections-evidence、PROGRESS、pilot-status更新済み。旧審査・旧ゲートは履歴として保全。
+次：実行担当チャット2で第7・8章一括制作、著者点検、必要CI、fingerprint、独立審査資料保存。まず最新HEAD・規約・設計と対象章の旧資産・前提を確認。F25〜F27恒久基準、2章単位、Codex休止。status()は旧章別審査/ゲートのみ参照するため、PROGRESS再生成時に統合承認正本のfingerprint照合と承認保全を最小限整備・検証。既存承認を無条件に継承しない。非影響本文や239問の再審査不要。人間試読・実機・独立ブラウザ再実行未実施。正式公開・mainマージ禁止。
