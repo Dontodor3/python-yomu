@@ -189,5 +189,33 @@ with sync_playwright() as p:
         assert page.evaluate("localStorage.getItem('py-v5-progress')===null")
         assert not errors,errors
         page.close()
+    # Old candidate answer to the corrected question must not count as current.
+    page=browser.new_page(viewport={'width':393,'height':900})
+    page.goto(url)
+    page.evaluate("""()=>localStorage.setItem('py-r6-candidate-v1-records', JSON.stringify({
+      answers:{'R3-1.5/1':{status:'correct'},'R3-1.5/0':{status:'correct'}},
+      last:'R3-1.5',legacyArchive:{'existing-history':{saved:true}}
+    }))""")
+    page.reload()
+    page.evaluate("()=>location.hash='#lesson/R3-1.5'")
+    page.wait_for_function("()=>document.querySelector('#lesson h1')?.textContent==='AIが作ったコードを何に照らして確かめるか'")
+    get_records="()=>JSON.parse(localStorage.getItem('py-r6-candidate-v1-records'))"
+    rec=page.evaluate(get_records)
+    assert 'R3-1.5/1' not in rec['answers'],rec
+    assert rec['answers']['R3-1.5/0']=={'status':'correct'},rec
+    assert rec['legacyArchive']['existing-history']=={'saved':True},rec
+    assert rec['legacyArchive']['r7:retired-answer:R3-1.5/1:unversioned:correct']['status']=='correct',rec
+    exercise=page.locator('main .exercise').nth(1)
+    assert '以前の回答は履歴として保存' in exercise.inner_text()
+    q=next(l for l in lessons if l['stable_id']=='expect')['extra_questions'][0]
+    exercise.locator('.answer-option').nth(q['correct']).click()
+    rec=page.evaluate(get_records)
+    assert rec['answers']['R3-1.5/1']=={'status':'correct','revision':'r7-c1-06'},rec
+    page.reload()
+    page.wait_for_function("()=>document.querySelector('#lesson h1')?.textContent==='AIが作ったコードを何に照らして確かめるか'")
+    rec=page.evaluate(get_records)
+    assert rec['answers']['R3-1.5/1']=={'status':'correct','revision':'r7-c1-06'},rec
+    assert 'r7:retired-answer:R3-1.5/1:unversioned:correct' in rec['legacyArchive'],rec
+    page.close()
     browser.close()
 print(f'R6 browser check: all {len(lessons)} current pages at four widths, all contextual/full term cards and answers at 393px, trace states, comparison model, archive/math navigation and progress isolation.')
