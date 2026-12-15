@@ -190,7 +190,7 @@ function pilotNameFunctionModels(){
   model('r7-name-status','名前の状態',['未設定','None','0','空文字列'],s=>{const v=s==='空文字列'?'""':s;return [(s==='未設定'?'':'total = '+v+'\\n')+'print(total)',s==='未設定'?'total → 対応なし':'total → '+v,s==='未設定'?'画面出力なし／NameError':s==='空文字列'?'画面出力：改行1個':'画面出力：'+s]});
   model('r7-call-model','文字列',['cat','apple','banana'],(s,p)=>['print(len("'+s+'"))','文字： '+Array.from(s).map(c=>'['+c+']').join(' ')+'\\nlenの戻り値：'+(p?s.length:'未評価'),'画面出力：'+(p===2?s.length:'なし')+'\\nprint全体の戻り値：'+(p===2?'None':'未評価')],true);
   model('r7-return-model','呼び出し',['abs(-3)','print(3)'],s=>['x = '+s+'\\nprint(x)','右辺の戻り値・xの参照先：'+(s==='abs(-3)'?'整数3':'None'),'画面出力：\\n'+(s==='abs(-3)'?'3':'3\\nNone')]);
-  model('r7-fee-model','入力文字列',['3','4','0','abc'],s=>['text = "'+s+'"\\npeople = int(text)\\nprint(1200 / people)','変換結果：'+(s==='abc'?'ValueError':s)+'\\n除算の評価結果：'+(s==='abc'?'未実行':s==='0'?'ZeroDivisionError':(1200/Number(s)).toFixed(1)),'画面出力：'+(s==='abc'||s==='0'?'なし':(1200/Number(s)).toFixed(1))]);
+  model('r7-fee-model','入力文字列',['3','4','0','-2','3.5','abc'],s=>{const invalid=s==='abc'||s==='3.5';const failed=invalid||s==='0';return ['text = "'+s+'"\\npeople = int(text)\\nprint(1200 / people)','変換結果：'+(invalid?'ValueError':s)+'\\n除算の評価結果：'+(invalid?'未実行':s==='0'?'ZeroDivisionError':(1200/Number(s)).toFixed(1))+'\\n人数の仕様：'+(invalid?'不適合（整数の表記でない）':Number(s)>0?'適合':'不適合（正の整数でない）'),'画面出力：'+(failed?'なし':(1200/Number(s)).toFixed(1))]});
 }
 function pilotTrace(trace){
   const el=document.getElementById('pilot-trace');

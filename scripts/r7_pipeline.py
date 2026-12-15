@@ -306,10 +306,16 @@ def chapter34(p):
     check_chapter1_gate(p);check_chapter2_gate(p)
     reports=[]
     authored=load(R/'reviews'/'chapter34-term-decisions.json')
+    repair=load(R/'reviews'/'chapter34-repair-round1.json')
     for chapter in ('3','4'):
         ids=chapter_ids(p,chapter);lessons=[p.current[id][1] for id in ids]
         before=load(R/'baselines'/f'chapter{chapter}-r7-start.json')
         verify_legacy_examples(before,lessons,allow_reorder=True)
+        reviewed=load(R/'baselines'/f'chapter{chapter}-round1.json')
+        verify_legacy_examples(reviewed,lessons,allow_reorder=True)
+        for l in lessons:
+            if l['stable_id'] not in repair['changed_lessons']:
+                assert l==next(x for x in reviewed if x['stable_id']==l['stable_id']),'unchanged lesson modified'
         for l in lessons:
             for q in [l]+l['extra_questions']:
                 for case in q.get('assessment_cases',[])+q.get('practice_cases',[]):

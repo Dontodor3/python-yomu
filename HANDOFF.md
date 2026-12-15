@@ -1,4 +1,2 @@
 # Pythonを読む — 最新引き継ぎ
-第1・2章内部承認済み。第3・4章一括独立審査終了、双方差戻し（第3章2/7、第4章0/7節合格）。CI 49490225435全28工程成功、CHAPTER3_R7/CHAPTER4_R7のterm_errors/structural_errors空、全14fingerprint確定・PROGRESS/pilot-status/evidence保存済み。候補 f626d24add1a3f2c234cb9b46101b51775660a33。審査開始HEAD 8d34c2f77a78fca72725a63c5c7d16ad5a7198e8。原稿未変更。
-審査正本 reviews/chapter3-independent.json、chapter4-independent.json。C3-01 組込み名の再束縛と予約語の区別・診断を3.2/4.1へ、C3-02 局所カードの別節例混入を両章横断で修正、C3-03 3.7問題3の文分類の解答補完。C4-01 4.6の負数入力・仕様不適合と小数変換の旧資産回収、C4-02 4.4の外側名の参照/局所名の外部参照失敗の具体例、C4-03 4.5事後条件と表示禁止の区別、C4-04 4.7 type_errorと4.6丸めカード等の文脈修正。詳細・影響範囲は審査記録。
-次：執筆担当が両章の欠陥を一括修正、著者点検、必要な全CI、指紋と変更・依存範囲の確定、再審査資料保存。非影響合格証拠再利用。両章承認後に第5・6章制作。Codex休止。人間試読・実機・独立ブラウザ再実行・指紋独自再生成未実施。正式公開・mainマージ禁止。
+第1・2章内部承認済み。第3・4章の初回独立審査C3-01〜03/C4-01〜04を一括修正。旧審査正本は保持。変更・著者点検は reviews/chapter34-repair-round1.json、前回版は baselines/chapter3-round1.json/chapter4-round1.json。3.1・3.3原稿は不変、3.4の別節カードも横断修正。次：修正版CIのCHAPTER3_R7/CHAPTER4_R7の候補決定差分と全検査、指紋、依存影響範囲を確定。失敗時は必要差分のみ修正し、合格後は影響限定の独立再審査へ。閲覧専用HTML artifact r7-preview-html をCIに追加（公開なし）。Codex休止。正式公開・mainマージ禁止、人間試読・実機未実施。

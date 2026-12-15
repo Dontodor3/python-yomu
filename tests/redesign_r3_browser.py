@@ -191,10 +191,11 @@ with sync_playwright() as p:
                     assert model.locator('output').inner_text()==f'画面出力：\n{int(w)*5}\n{2*(int(w)+5)}\nwidth'
             if l['stable_id']=='input-convert':
                 model=page.locator('#r7-fee-model')
-                for s,v in [('3','400.0'),('4','300.0'),('0','なし'),('abc','なし')]:
+                for s,v in [('3','400.0'),('4','300.0'),('0','なし'),('-2','-600.0'),('3.5','なし'),('abc','なし')]:
                     model.locator('select').select_option(s)
                     assert model.locator('output').inner_text()=='画面出力：'+v
-                    assert ('ZeroDivisionError' if s=='0' else 'ValueError' if s=='abc' else v) in model.locator('.r7-model-text').inner_text()
+                    assert ('ZeroDivisionError' if s=='0' else 'ValueError' if s in ('3.5','abc') else v) in model.locator('.r7-model-text').inner_text()
+                    assert ('人数の仕様：適合' if s in ('3','4') else '人数の仕様：不適合') in model.locator('.r7-model-text').inner_text()
             if l['stable_id']=='call':
                 model=page.locator('#r7-call-model')
                 for s,n in [('cat',3),('apple',5),('banana',6)]:
