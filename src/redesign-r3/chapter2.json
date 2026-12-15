@@ -110,7 +110,7 @@
     "example": "この節の到達目標：数と文字列、コード上の表記、実行中の値、表示を区別する。",
     "detail": "<p>リテラルの種類や負の数の記法の厳密な分類は、第2章後半と第10章で整理します。Pythonでは内部で数や文字列をオブジェクトとして扱います。対象と値の関係は第3章、第9章で段階的に説明します。</p><p>関連する旧教材の説明・図・操作：<a href=\"#lesson/2.3.2\">数・文字列の区別</a>、<a href=\"#lesson/6.1\">整数と数の表記</a>。未習の記法を含む箇所は必要になった時点で参照してください。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
-    "question": "print(\"12\" + \"3\") の表示は？",
+    "question": "次のコードを実行すると画面にどの文字が表示されますか？",
     "options": [
       "123",
       "15",
@@ -124,7 +124,7 @@
     ],
     "extra_questions": [
       {
-        "question": "print(12) と print(\"12\") は同じ表示。何が違う？",
+        "question": "次の二行は画面に同じ文字を表示します。二つのprintに渡している値にはどのような違いがありますか？",
         "options": [
           "表示が同じなので値も同じ",
           "画面に引用符が出るかどうかが異なる",
@@ -135,10 +135,17 @@
           "表示が一致しても元の値は区別されます。",
           "この例の引用符は表示されません。",
           "正解。操作の結果でも違いが現れます。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(12)\nprint(\"12\")"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "商品番号0012の文字の並びを保ちたいとき、どの記述が適切？",
+        "question": "4文字の商品番号0012を、先頭の0も含めて保持したいとします。どの記述が適切ですか？",
         "options": [
           "12",
           "\"12\"",
@@ -149,10 +156,12 @@
           "整数12は先頭の0という文字の並びを保持しません。",
           "二文字しか指定していません。",
           "正解。四文字すべてが保たれます。"
-        ]
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "12、12 + 3、\"12\" のうち、値を直接書き表すリテラルは？",
+        "question": "次の三つの記述のうち、値を直接表すリテラルに当たるものを選んでください。",
         "options": [
           "12だけ",
           "12と\"12\"",
@@ -163,10 +172,26 @@
           "文字列も直接指定できます。",
           "正解。12 + 3は計算する記述です。",
           "計算で得られる値と直接指定する記法を区別します。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "12",
+            "label": "A"
+          },
+          {
+            "code": "12 + 3",
+            "label": "B"
+          },
+          {
+            "code": "\"12\"",
+            "label": "C"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "print(\"4\" + \"6\") は何を表示する？",
+        "question": "次のコードを実行したとき、画面には何が表示されますか？",
         "options": [
           "10",
           "46",
@@ -183,10 +208,17 @@
             "code": "print(\"4\" + \"6\")",
             "stdout": "46\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(\"4\" + \"6\")"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "文字列連結の反復"
       },
       {
-        "question": "出荷先を識別する4文字のコード0075を保持するには？",
+        "question": "出荷先を識別するコード0075を、4文字のまま保持したいとします。どの記述が適切ですか？",
         "options": [
           "\"0075\"",
           "0075",
@@ -208,7 +240,9 @@
             "stdout": "",
             "error": "SyntaxError"
           }
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "識別番号の追加例"
       }
     ],
     "prerequisites": [
@@ -243,7 +277,14 @@
         "stdout": "0012\n",
         "task": "記録したい文字の並びを確かめる。"
       }
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "print(\"12\" + \"3\")"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-2.2",
@@ -368,7 +409,7 @@
     "example": "この節の到達目標：int・str・floatを区別し、型と操作・結果・エラーの関係を説明する。",
     "detail": "<p>この段階では値の種類を型として理解します。Pythonの厳密なデータモデルでは各オブジェクトに型・値・同一性があります。型そのものもPythonが扱う対象です。第3章・第9章で詳しく説明し、型を調べる <code>type</code> の使用例は上の任意欄にあります。呼び出しの仕組みは第4章で学びます。</p><p>関連する旧教材の説明・図・操作：<a href=\"#lesson/3.2.1\">オブジェクト・値・型の関係</a>、<a href=\"#lesson/6.2\">浮動小数点数・近似と誤差</a>。未習の記法を含む箇所は必要になった時点で参照してください。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
-    "question": "int と str を区別する根拠として適切なのは？",
+    "question": "Pythonで整数の型intと文字列の型strを区別するのはなぜですか？",
     "options": [
       "画面に出る文字はいつも異なる",
       "取り得る値と対応する操作が異なる",
@@ -382,7 +423,7 @@
     ],
     "extra_questions": [
       {
-        "question": "print(7 + \"2\") はどうなる？",
+        "question": "次のコードを実行すると、何が表示されるか、またはどのような失敗が起こりますか？",
         "options": [
           "TypeError",
           "9",
@@ -393,10 +434,17 @@
           "正解。この型の組み合わせでは+を行えません。",
           "文字列は自動で整数に変わりません。",
           "整数は自動で文字列にも変わりません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(7 + \"2\")"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "print(3 + 0.5) の結果は？",
+        "question": "次のコードを実行すると画面に何が表示されますか？",
         "options": [
           "30.5",
           "型の組み合わせでエラー",
@@ -407,10 +455,17 @@
           "数値なので連結ではありません。",
           "この二つの数値型は+で組み合わせられます。",
           "正解。基本的な数値演算では整数とfloatを組み合わせられます。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(3 + 0.5)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "print(4 + \"6\") が失敗した。二つの数量の合計10を表示する修正は？",
+        "question": "二つの数量4と6の合計10を表示したいのですが、次のコードは失敗します。どのように修正すればよいですか？",
         "options": [
           "print(\"4\" + \"6\")",
           "print(4 + 6)",
@@ -432,10 +487,17 @@
             "code": "print(4 + 6)",
             "stdout": "10\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(4 + \"6\")"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "print(4 + 0.5) の結果は？",
+        "question": "次のコードを実行すると画面に何が表示されますか？",
         "options": [
           "40.5",
           "型エラー",
@@ -452,7 +514,14 @@
             "code": "print(4 + 0.5)",
             "stdout": "4.5\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(4 + 0.5)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "異なる数値型の加算の反復"
       }
     ],
     "prerequisites": [
@@ -493,7 +562,9 @@
         "stdout": "0.30000000000000004\n",
         "task": "数学での答え0.3と比べて、表示の違いを確かめる。"
       }
-    ]
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-2.3",
@@ -666,7 +737,7 @@
     "example": "この節の到達目標：値を得る記述とその結果を区別し、式・部分式・非式を識別する。",
     "detail": "<p>式はPythonの構文上の分類です。厳密には評価で得られるのはPythonのオブジェクトであり、エラーなどで正常に終わらないことがあります。式には値を直接指定するもの、名前、関数の呼び出しなども含まれます。名前は第3章、呼び出しは第4章、文との関係や完全な分類は第3章・第10章で扱います。式の評価に伴い、値を得る以外の動作が起きる場合もあります。</p><p>関連する旧教材の説明・図・操作：<a href=\"#lesson/2.1.1\">文法・構文・意味</a>、<a href=\"#lesson/2.3.1\">式の定義・評価・表示</a>、<a href=\"#lesson/2.3.5\">式の成立と評価失敗</a>。未習の記法を含む箇所は必要になった時点で参照してください。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
-    "question": "3 がPythonの式でもある理由は？",
+    "question": "数字3を一つ書いただけの記述も、Pythonでは式に分類されます。その理由は何ですか？",
     "options": [
       "足し算の操作を含んでいるから",
       "画面に3を出す指示があるから",
@@ -680,7 +751,7 @@
     ],
     "extra_questions": [
       {
-        "question": "3 + 5 の部分式は？",
+        "question": "次の足し算の式を構成する、左側と右側の部分式はどれですか？",
         "options": [
           "3 と5",
           "中央の+だけ",
@@ -691,10 +762,17 @@
           "正解。両方が値を指定する式です。",
           "+は操作を指定する印で単独の式ではありません。",
           "全体は二つの部分式から構成されています。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "3 + 5"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "7 + \"2\" について正しい説明は？",
+        "question": "次の記述はPythonの式として成立しますか。また、評価に成功しますか？",
         "options": [
           "式としての書き方が成立しない",
           "式として成立するが評価に失敗する",
@@ -705,10 +783,17 @@
           "左右に値を指定する式があり、書き方は成立しています。",
           "正解。実際の型の組み合わせが問題です。",
           "文字列は自動で数に変わりません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "7 + \"2\""
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "通常の実行で3 + 5だけを動かしたとき、評価結果と出力は？",
+        "question": "次の一行を通常のスクリプトとして実行した場合、式の評価で得られる値と画面への出力はどうなりますか？",
         "options": [
           "値は0になり画面出力もない",
           "画面出力がないので式ではない",
@@ -719,10 +804,17 @@
           "表示なしは0とは違います。",
           "値を得る式です。",
           "正解。評価と出力は別です。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "3 + 5"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "文法・構文・意味の区別として適切なのは？",
+        "question": "Pythonの記述が規則に合うか、どのような構造を持つか、何を意味するかは別の観点です。これらの区別を正しく説明しているものはどれですか？",
         "options": [
           "3 + 5の構造と足して8を得ることは別の観点",
           "式の形が成立すれば目的にも必ず合う",
@@ -733,10 +825,12 @@
           "正解。記述の組み立て方と動作を区別します。",
           "文法に合っていても異なる演算や誤った値を使う場合があります。",
           "記述の形が不正なら計算まで進まない場合があります。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "文法と意味の分類の追加確認"
       },
       {
-        "question": "5 + 6、5 + \"6\"、5 + を順に分類すると？",
+        "question": "次の三つの記述をそれぞれ独立に調べます。式の書き方が成立するか、成立する場合には評価に成功するかを、A、B、Cの順に分類してください。",
         "options": [
           "成功、評価失敗、式として不成立",
           "成功、式として不成立、評価失敗",
@@ -763,10 +857,26 @@
             "stdout": "",
             "error": "SyntaxError"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "5 + 6",
+            "label": "A"
+          },
+          {
+            "code": "5 + \"6\"",
+            "label": "B"
+          },
+          {
+            "code": "5 +",
+            "label": "C"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "失敗種類の追加比較"
       },
       {
-        "question": "通常の実行で 8 + 2 と print(8 + 2) を別々に動かした場合、画面への出力は？",
+        "question": "次のA、Bを通常のスクリプトとして別々に実行します。各実行で画面に何が表示されますか？",
         "options": [
           "両方とも10を表示",
           "最初は0、次は10を表示",
@@ -787,14 +897,26 @@
             "code": "print(8 + 2)",
             "stdout": "10\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "8 + 2",
+            "label": "A"
+          },
+          {
+            "code": "print(8 + 2)",
+            "label": "B"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "画面表示の反復"
       },
       {
-        "question": "print(9 * 3) について、括弧内の評価結果／print全体の評価結果／画面に出る文字の順に選ぶと？",
+        "question": "次のコードについて、①丸括弧内の式が得る値、②printの呼び出し式全体が返す値、③画面に表示される文字を、この順で選んでください。",
         "options": [
-          "27、None、27",
-          "27、27、27",
-          "27、None、None"
+          "①27、②None、③27",
+          "①27、②27、③27",
+          "①27、②None、③None"
         ],
         "correct": 0,
         "feedback": [
@@ -807,7 +929,14 @@
             "code": "print(9 * 3)",
             "stdout": "27\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(9 * 3)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       }
     ],
     "prerequisites": [
@@ -856,7 +985,14 @@
         "stdout": "8\nNone\n",
         "task": "内側の出力と内側・外側の評価結果を区別する。"
       }
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "3"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-2.4",
@@ -1023,7 +1159,7 @@
     "example": "この節の到達目標：記号一般、演算・演算子・被演算子、単項と二項の違いを理解する。",
     "detail": "<p>Python 3.14の公式字句文法（コードの文字を意味のある単位に区切る規則）では、通常の=は区切り記号、+=と:=は代入演算子に分類されています。字句分類と構文・動作上の役割は別の観点です。通常の代入で使う =、比較の ==、代入式の := などはそれぞれを理解してから、第10章・第16章で公式仕様に照らして分類します。ここでは未学習の記号の一覧を暗記する必要はありません。</p><p>演算は算術だけではありません。例えば二つの数が等しいかを調べる比較も演算です。比較結果は真偽を表す値になります。比較のコードと真偽値は第5章で、複数文字や語で書く演算子・区切り記号・字句上の分類は第10章で扱います。</p><p>関連する旧教材の説明・図・操作：<a href=\"#lesson/2.2.3\">演算子・被演算子・区切り記号</a>、<a href=\"#lesson/5.1\">単項演算子・二項演算子</a>。未習の記法を含む箇所は必要になった時点で参照してください。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
-    "question": "8 * 5 の演算子と被演算子は？",
+    "question": "次の式では、どの記号が演算子で、どの記述が被演算子（演算の対象を指定する式）ですか？",
     "options": [
       "演算子8と5、被演算子*",
       "演算子*、被演算子8と5",
@@ -1037,7 +1173,7 @@
     ],
     "extra_questions": [
       {
-        "question": "-5 の - は何項の演算子？",
+        "question": "次の式のマイナス記号は、一つの式に働く単項演算子ですか、それとも二つの式に働く二項演算子ですか？",
         "options": [
           "二項",
           "演算子ではない",
@@ -1048,10 +1184,17 @@
           "二つの対象を引く形ではありません。",
           "この-は符号反転を指定します。",
           "正解。5一つに働きます。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "-5"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "\"abc\" の引用符はこの記述で何をする？",
+        "question": "次の記述の引用符は、Pythonでどのような役割を持ちますか？",
         "options": [
           "文字列の範囲を指定する印",
           "文字を足す演算子",
@@ -1062,10 +1205,17 @@
           "正解。記号であることと演算子であることは別です。",
           "加算を指定していません。",
           "この文字列に両端の引用符は含まれません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "\"abc\""
+          }
+        ],
+        "required": false,
+        "requirement_reason": "引用符の分類の追加確認"
       },
       {
-        "question": "printという五文字と、Pythonが読むまとまりの関係は？",
+        "question": "printは五つの文字で書かれています。Pythonはこれをどのようなまとまりとして読み取りますか？",
         "options": [
           "五文字なので五つの別々の処理",
           "五文字でも一つの機能を指定するまとまりとして読む",
@@ -1076,10 +1226,12 @@
           "文字数と意味のまとまりの数は別です。",
           "正解。記述の構造を読むときは意味のあるまとまりに注目します。",
           "文字も記号として使えます。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "文字と字句の追加確認"
       },
       {
-        "question": "9 + -4 の+と-は何項の演算子？",
+        "question": "次の式にあるプラス記号とマイナス記号は、それぞれ単項演算子と二項演算子のどちらですか？",
         "options": [
           "+は単項、-は二項",
           "+は二項、-は単項",
@@ -1096,10 +1248,17 @@
             "code": "print(9 + -4)",
             "stdout": "5\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "9 + -4"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "print(\"3 + 4\") の+は何をしている？",
+        "question": "次のコードの引用符の内側にあるプラス記号は、どのような役割を持ちますか？",
         "options": [
           "文字列の内容の一文字",
           "二つの整数を足す演算子",
@@ -1116,7 +1275,14 @@
             "code": "print(\"3 + 4\")",
             "stdout": "3 + 4\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(\"3 + 4\")"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "引用符内の記号の追加例"
       }
     ],
     "prerequisites": [
@@ -1157,7 +1323,14 @@
         "stdout": "13\n85\n",
         "task": "左右の値の種類と結果を比較する。"
       }
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "8 * 5"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-2.5",
@@ -1312,7 +1485,7 @@
     "example": "この節の到達目標：数値演算の記法と結果を区別し、床除算と剰余、ゼロ除算を説明する。",
     "detail": "<p>整数同士の // と % では整数結果が得られます（割る数が0でない場合）。割る数が負の場合も、元の整数は「床除算の結果×割る数＋剰余」で復元できます。例えば <code>7 // -2</code> は-4、<code>7 % -2</code> は-1で、(-4)×(-2)+(-1)=7です。0でない剰余は割る数と同じ符号です。<code>7.0 // 2</code> はfloatの3.0になります。C言語（C99以降）の整数同士の / は0に近い側の整数を選ぶので、Pythonの床除算とは負の数で結果が異なる場合があります。今はCの記法を学ぶ必要はありません。浮動小数点数を含む演算では結果の型や丸め誤差に注意が必要です。数学的な床除算の定義、数値型の組み合わせ、浮動小数点での精度は公式仕様と第17章で参照します。%は数値演算以外の用途にも使われることがあります。</p><p>関連する旧教材の説明・図・操作：<a href=\"#lesson/5.2\">箱数の操作図・数直線・演算一覧</a>。未習の記法を含む箇所は必要になった時点で参照してください。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
-    "question": "17個を5個ずつ箱に入れる。満杯の箱の数を求める式は？",
+    "question": "17個の商品を5個ずつ箱に詰めます。5個で満杯になった箱の数を求める式はどれですか？",
     "options": [
       "17 // 5",
       "17 / 5",
@@ -1326,7 +1499,7 @@
     ],
     "extra_questions": [
       {
-        "question": "-7 // 2 の結果は？",
+        "question": "次の床除算の式を評価すると、どの整数が得られますか？",
         "options": [
           "-3",
           "-3.5",
@@ -1337,10 +1510,17 @@
           "-3は数学上の商-3.5より大きい数です。",
           "通常の/の結果です。",
           "正解。-3.5以下で最大の整数です。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "-7 // 2"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "2 ** 3 の結果は？",
+        "question": "次の累乗の式を評価すると、どの値が得られますか？",
         "options": [
           "6",
           "8",
@@ -1351,10 +1531,17 @@
           "2 * 3の答えです。",
           "正解。2×2×2です。",
           "3の2乗とは異なります。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "2 ** 3"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "累乗の追加確認"
       },
       {
-        "question": "print(7 / 0) は？",
+        "question": "次のコードを実行したとき、どのような失敗が起きるか、または何が表示されますか？",
         "options": [
           "式として成立するがZeroDivisionError",
           "0が表示される",
@@ -1365,10 +1552,17 @@
           "正解。値によって評価に失敗します。",
           "0で割ることはできません。",
           "左右に値を指定する式があり、書き方は成立しています。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(7 / 0)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "29個を6個ずつ箱に詰める。満杯の箱数と余りを求める式は？",
+        "question": "29個の商品を6個ずつ箱に詰めます。満杯になった箱の数と、満杯の箱に入らず残る個数を、この順で求める式はどれですか？",
         "options": [
           "29 / 6 と 29 % 6",
           "29 % 6 と 29 // 6",
@@ -1385,10 +1579,12 @@
             "code": "print(29 // 6)\nprint(29 % 6)",
             "stdout": "4\n5\n"
           }
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "箱詰め計算の反復"
       },
       {
-        "question": "-9 // 4 の値と理由は？",
+        "question": "次の床除算の式を評価して得られる値と、その理由を選んでください。",
         "options": [
           "-3。商-2.25以下の最大の整数",
           "-2。商-2.25の小数部分を除く",
@@ -1405,7 +1601,14 @@
             "code": "print(-9 // 4)",
             "stdout": "-3\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "-9 // 4"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "負の床除算の詳細"
       }
     ],
     "prerequisites": [
@@ -1461,7 +1664,9 @@
         "task": "割る数が0なら剰余も失敗する。",
         "error": "ZeroDivisionError"
       }
-    ]
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-2.6",
@@ -1616,7 +1821,7 @@
     "example": "この節の到達目標：優先順位、結合規則、部分式のまとまり、評価順序との違いを理解する。",
     "detail": "<p>単項マイナスと累乗を組み合わせる場合の細則は必要時にこの参照と公式仕様を確認します。例えば <code>-2 ** 2</code> は <code>-(2 ** 2)</code> と解釈され-4、<code>(-2) ** 2</code> は4、<code>2 ** -2</code> は <code>2 ** (-2)</code> と解釈され0.25です。累乗の左側と右側では単項の-とのまとまり方が異なります。演算子の優先順位には例外的な規則もあるので、全表の暗記を要求しません。</p><p>関連する旧教材の説明・図・操作：<a href=\"#lesson/2.3.3\">部分式・構文木の操作図</a>、<a href=\"#lesson/5.3\">優先順位・結合規則の比較操作</a>。未習の記法を含む箇所は必要になった時点で参照してください。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
-    "question": "2 + 3 * 4 と同じ構造になる式は？",
+    "question": "次の式がPythonでどのようなまとまりとして読まれるかを、丸括弧を使って表したものはどれですか？",
     "options": [
       "(2 + 3) * 4",
       "(2 + 3 * 4) * 4",
@@ -1630,7 +1835,7 @@
     ],
     "extra_questions": [
       {
-        "question": "2 + 3 * 4 の中で、2 + 3 は一つの部分式になっている？",
+        "question": "次の式を演算子の優先順位に従って読むと、2 + 3 は一つの部分式になっていますか？",
         "options": [
           "なっていない",
           "なっている"
@@ -1639,10 +1844,17 @@
         "feedback": [
           "正解。構造上のまとまりを見ます。",
           "文字は連続していても、優先順位により3 * 4がまとまります。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "2 + 3 * 4"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "8 - 3 - 2 の値は？",
+        "question": "次の式をPythonの演算子の規則に従って評価すると、どの値が得られますか？",
         "options": [
           "7",
           "3",
@@ -1653,10 +1865,17 @@
           "右からまとめた別の式の値です。",
           "正解。左からまとまり、5 - 2で3です。",
           "この結果にはなりません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "8 - 3 - 2"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "優先順位が直接決めるものは？",
+        "question": "演算子の優先順位は、式のどのような性質を直接決める規則ですか？",
         "options": [
           "コンピュータがすべての処理を開始する時間順",
           "コードを保存する場所",
@@ -1667,10 +1886,12 @@
           "評価の時間順には別の規則があります。",
           "ファイルの保存とは関係ありません。",
           "正解。構造と時間順を区別します。"
-        ]
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "構文木の枝は何を表す？",
+        "question": "式の構造を示す構文木では、枝で結ばれた二つの部分はどのような関係にありますか？",
         "options": [
           "式全体を構成する部分式との関係",
           "実行開始の時刻順",
@@ -1681,10 +1902,12 @@
           "正解。全体の演算と左右の部分式の関係です。",
           "優先順位・構造と時間順は別です。",
           "記憶領域を示す図ではありません。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "構文木の追加確認"
       },
       {
-        "question": "4 + 5 * 2 の足し算の右側の部分式は？",
+        "question": "次の式の足し算について、プラス記号の右側全体を構成する部分式はどれですか？",
         "options": [
           "5",
           "5 * 2",
@@ -1701,10 +1924,17 @@
             "code": "print(4 + 5 * 2)",
             "stdout": "14\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "4 + 5 * 2"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "部分式の反復"
       },
       {
-        "question": "18 - 4 - 3 の構造と結果は？",
+        "question": "次の式がどのようなまとまりとして読まれるかを括弧で表し、その評価結果と組み合わせて選んでください。",
         "options": [
           "18 - (4 - 3)、17",
           "(18 - 4) - 3、11",
@@ -1721,10 +1951,17 @@
             "code": "print(18 - 4 - 3)",
             "stdout": "11\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "18 - 4 - 3"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "結合の反復"
       },
       {
-        "question": "24 // 4 * 3 + 2 ** 3 の構造と値は？",
+        "question": "次の式について、演算子の優先順位と結合の規則に従った括弧の付け方、および評価結果の組合せを選んでください。",
         "options": [
           "24 // (4 * 3) + (2 ** 3)、10",
           "((24 // 4) * 3) + (2 ** 3)、26",
@@ -1741,7 +1978,14 @@
             "code": "print(24 // 4 * 3 + 2 ** 3)",
             "stdout": "26\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "24 // 4 * 3 + 2 ** 3"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "複数演算子を含む発展"
       }
     ],
     "prerequisites": [
@@ -1810,7 +2054,14 @@
           "512"
         ]
       ]
-    }
+    },
+    "question_code": [
+      {
+        "code": "2 + 3 * 4"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-2.7",
@@ -1819,7 +2070,7 @@
     "title": "第2章の読解・予測・診断",
     "goal": "未知の短い記述から値・型・式・演算の構造を判定し、失敗の原因を説明する。",
     "track": "python",
-    "body": "<p>第2章の復習です。<span data-reviewed-term=\"value\">値</span>（<span data-reviewed-term=\"number\">数</span>や文字の並びなど、<span data-reviewed-term=\"data\">データ</span>の内容）と<span data-reviewed-term=\"type\">型</span>、<span data-reviewed-term=\"expression\">式</span>の構造、<span data-reviewed-term=\"operation\">演算</span>をまとめて確かめます。まず解答付き例題と練習に取り組み、その後に別の<span data-reviewed-term=\"source\">コード</span>を使う章末評価へ進みます。解答する前に、画面に現れる文字だけでなく、括弧内で得る値、その値の型、使われる演算を確認します。第1章で学んだように、<span data-reviewed-term=\"expected\">期待結果</span>を実際の表示とは独立に考えることも必要です。</p>\n<h3>解答付き例題：同じ表示から元の値を判断する</h3>\n<p><span data-reviewed-term=\"python\">Python</span>の<span data-reviewed-term=\"print\">print</span>は括弧内で得た内容を画面へ<span data-reviewed-term=\"output\">出力</span>する機能です。次の二行では、括弧内の記述が何を指定しているかを調べ、表示する文字を予測します。</p>\n<pre><code>print(6 + 2)\nprint(\"8\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8\n8</pre></div>\n<p>一行目の6 + 2は<span data-reviewed-term=\"integer_r3\">整数</span>6と2の加算なので、整数8を得ます。二行目の <code>\"8\"</code> は<span data-reviewed-term=\"string\">文字列</span>を直接指定し、一文字の「8」を得ます。両方とも正常に<span data-reviewed-term=\"evaluation\">評価</span>できれば値が得られる記述なので式です。しかし、括弧内の式から得た値の型（取り得る値と対応する操作を定める種類）は一行目が<span data-reviewed-term=\"int_type\">int（整数型）</span>、二行目が<span data-reviewed-term=\"str_type\">str（文字列型）</span>です。画面への表示はどちらも8ですが、括弧内の値は区別されます。どちらのprint全体も式で、正常終了時の評価結果は表示した値ではなく <span data-reviewed-term=\"none\">None</span> です。Noneは意味のある結果がないことなどを表す特別な値です。</p>\n<p>この例の判断手順は、まず引用符の有無や<span data-reviewed-term=\"operator\">演算子</span>を確認し、次に値を求め、その<span data-reviewed-term=\"result\">結果</span>を表示するという流れです。コードの中に+が見えても、引用符の内側なら文字列の一部として扱われる場合があります。次の一行では、プラスの印そのものが文字列の内容です。</p>\n<pre><code>print(\"6 + 2\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6 + 2</pre></div>\n<p>引用符の内側は<span data-reviewed-term=\"digit\">数字</span>と空白とプラスの印の並びを指定しており、足し算ではありません。コードに同じ形の印があっても、その印がどこに書かれているかによって働きが違います。</p>\n<h3>練習例題：式を構造から読む</h3>\n<p>次の二行では、数5、2、3を使っています。まず括弧の有無を見て、どの部分が一つの計算になるかを判断してください。</p>\n<p><code>print(5 + 2 * 3)</code></p><p><code>print((5 + 2) * 3)</code></p><p>それぞれの内側の<span data-reviewed-term=\"subexpression\">部分式</span>、評価結果、画面表示を自分の言葉で説明してから、練習の<span data-reviewed-term=\"execution\">実行</span>結果を確認してください。</p><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>print(5 + 2 * 3)\nprint((5 + 2) * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>11\n21</pre></div></details>\n<details class=\"chapter3-layer\"><summary>解答と理由</summary><p>一行目では掛け算の<span data-reviewed-term=\"precedence\">優先順位</span>が高いので、右側の2 * 3から6を得て5を足し、11になります。二行目では(5 + 2)が一つの部分式なので7を得て、3を掛けて21になります。どちらも括弧内の式が整数を得て、printがその値を表示します。print全体の評価結果はどちらもNoneです。</p></details>\n<h3>書き方の誤りか、評価中の失敗か</h3>\n<p><span data-reviewed-term=\"ai\">AI</span>が作ったコードを実行したとき、エラーが起きたとします。次の三例について、書き方が完成しているか、実際に演算が可能かを別々に考えます。誤例はそれぞれ独立して実行する例です。</p>\n<p>例A：<code>print(5 +)</code><br>例B：<code>print(5 + \"3\")</code><br>例C：<code>print(5 / 0)</code></p><details class=\"chapter3-layer\"><summary>実行結果と失敗の理由を確認</summary><pre><code>print(5 +)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>SyntaxError</code></p>\n<pre><code>print(5 + \"3\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>TypeError</code></p>\n<pre><code>print(5 / 0)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>ZeroDivisionError</code></p>\n<p>最初の例は + の右側がないため、式の書き方が成立せずSyntaxErrorになります。二番目は左右が値を指定する式ですが、整数と文字列の組み合わせでは+ができないため<span data-reviewed-term=\"type_error\">TypeError</span>になります。最後は整数同士の除算の式として成立していますが、割る数が0なのでZeroDivisionErrorになります。</p>\n</details>\n<p>三つのエラーは、必要な修正が異なります。<span data-reviewed-term=\"environment\">実行環境</span>が報告するエラー名と、printで出力する内容を区別します。最初は不足した記述を補う必要があります。二番目はどんな値として扱うべきか<span data-reviewed-term=\"specification\">仕様</span>に照らして判断します。最後は0で割るような条件が起きないか、起きたときにどうするかを考えます。単にエラーが出ないように書き換えるだけでは、目的に合わなくなることがあります。</p>\n<p>これらの失敗と、実行が正常に終わっても目的に合わない場合を区別します。例えば8と4を掛ける必要があるのに <code>print(8 + 4)</code> と書けば、書き方は成立し、評価も成功し、12が表示されます。しかし期待する32とは違います。①書き方が<span data-reviewed-term=\"rule\">規則</span>に合うか、②<span data-reviewed-term=\"processing\">処理</span>が正常に終わるか、③仕様を満たすか、という三つの問いを別々に調べると、修正すべき箇所を絞れます。</p>\n<h3>二行のファイルでは、どこまで処理が進むか</h3><p>通常のPython<span data-reviewed-term=\"file\">ファイル</span>を二行まとめて動かす場合を比べます。どちらも最初の行で文字列「受付」を表示する記述を置き、二行目だけを変えます。まず書き方が成立しているかと、一行目の出力が残るかを予測します。</p><pre><code>print(\"受付\")\nprint(40 *)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>SyntaxError</code></p><p>二行目の掛け算の右側が欠けています。このようなファイルをまとめて実行すると、書き方を調べる段階で失敗するため、一行目も実行されず「受付」は出力されません。</p><pre><code>print(\"受付\")\nprint(40 / 0)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>受付</pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>ZeroDivisionError</code></p><p>こちらは二行とも書き方として成立します。一行目で「受付」を出力した後、二行目の0で割る式の評価に失敗します。実行中に起きた問題などを知らせて通常の処理の流れを変える仕組みを<span data-reviewed-term=\"exception\">例外</span>と呼びます。この例ではZeroDivisionErrorが報告されます。二行目のprintは値を受け取れず表示しませんが、一行目の出力は取り消されません。エラー名はprintで出力した文字ではありません。</p><p>この比較はファイル全体を一度に実行する場合です。<span data-reviewed-term=\"interactive\">対話モード</span>では一行ずつ<span data-reviewed-term=\"input\">入力</span>・実行できるので、最初の行をすでに実行した後で不完全な二行目を入力しても、先行出力は残ります。</p><h3>小さな仕様に合う式を選ぶ</h3>\n<p>18枚のカードを1束4枚ずつに分け、満杯の束の数と残りの枚数をそれぞれ表示するという仕様を考えます。18 ÷ 4は4.5です。しかし求めたいのは満杯の束4、余り2です。どの演算を使うべきか考えます。</p>\n<pre><code>print(18 // 4)\nprint(18 % 4)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4\n2</pre></div>\n<p>上のコードは満杯の束の数を<span data-reviewed-term=\"floor_division\">床除算</span>で求め、余りを<span data-reviewed-term=\"remainder\">剰余</span>で求めます。実際に表示される二つの数を確認し、別の枚数でも同じ判断ができることを確かめます。コードが短くても、仕様・期待結果・式の構造・演算結果の四つを照合する習慣が重要です。</p>\n<p>以下の復習7問は例題の内容を確かめる問題です。復習後、章末評価10問に進みます。章末評価では選択肢を開く前に答えと理由を考え、最初の回答を記録します。理由を言葉で説明できるかは自己点検します（自動採点の対象ではありません）。誤答や解答確認の後に正解しても初回正解には変わりません。復習と章末評価の成績は学習記録で分かれます。次の章では、同じ値を何度もコードに書かずに利用するための名前と代入を学びます。</p>",
+    "body": "<p>第2章の復習です。<span data-reviewed-term=\"value\">値</span>（<span data-reviewed-term=\"number\">数</span>や文字の並びなど、<span data-reviewed-term=\"data\">データ</span>の内容）と<span data-reviewed-term=\"type\">型</span>、<span data-reviewed-term=\"expression\">式</span>の構造、<span data-reviewed-term=\"operation\">演算</span>をまとめて確かめます。まず解答付き例題と練習に取り組み、その後に別の<span data-reviewed-term=\"source\">コード</span>を使う章末評価へ進みます。解答する前に、画面に現れる文字だけでなく、括弧内で得る値、その値の型、使われる演算を確認します。第1章で学んだように、<span data-reviewed-term=\"expected\">期待結果</span>を実際の表示とは独立に考えることも必要です。</p>\n<h3>解答付き例題：同じ表示から元の値を判断する</h3>\n<p><span data-reviewed-term=\"python\">Python</span>の<span data-reviewed-term=\"print\">print</span>は括弧内で得た内容を画面へ<span data-reviewed-term=\"output\">出力</span>する機能です。次の二行では、括弧内の記述が何を指定しているかを調べ、表示する文字を予測します。</p>\n<pre><code>print(6 + 2)\nprint(\"8\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8\n8</pre></div>\n<p>一行目の6 + 2は<span data-reviewed-term=\"integer_r3\">整数</span>6と2の加算なので、整数8を得ます。二行目の <code>\"8\"</code> は<span data-reviewed-term=\"string\">文字列</span>を直接指定し、一文字の「8」を得ます。両方とも正常に<span data-reviewed-term=\"evaluation\">評価</span>できれば値が得られる記述なので式です。しかし、括弧内の式から得た値の型（取り得る値と対応する操作を定める種類）は一行目が<span data-reviewed-term=\"int_type\">int（整数型）</span>、二行目が<span data-reviewed-term=\"str_type\">str（文字列型）</span>です。画面への表示はどちらも8ですが、括弧内の値は区別されます。どちらのprint全体も式で、正常終了時の評価結果は表示した値ではなく <span data-reviewed-term=\"none\">None</span> です。Noneは意味のある結果がないことなどを表す特別な値です。</p>\n<p>この例の判断手順は、まず引用符の有無や<span data-reviewed-term=\"operator\">演算子</span>を確認し、次に値を求め、その<span data-reviewed-term=\"result\">結果</span>を表示するという流れです。コードの中に+が見えても、引用符の内側なら文字列の一部として扱われる場合があります。次の一行では、プラスの印そのものが文字列の内容です。</p>\n<pre><code>print(\"6 + 2\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6 + 2</pre></div>\n<p>引用符の内側は<span data-reviewed-term=\"digit\">数字</span>と空白とプラスの印の並びを指定しており、足し算ではありません。コードに同じ形の印があっても、その印がどこに書かれているかによって働きが違います。</p>\n<h3>練習例題：式を構造から読む</h3>\n<p>次の二行では、数5、2、3を使っています。まず括弧の有無を見て、どの部分が一つの計算になるかを判断してください。</p>\n<p><code>print(5 + 2 * 3)</code></p><p><code>print((5 + 2) * 3)</code></p><p>それぞれの内側の<span data-reviewed-term=\"subexpression\">部分式</span>、評価結果、画面表示を自分の言葉で説明してから、練習の<span data-reviewed-term=\"execution\">実行</span>結果を確認してください。</p><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>print(5 + 2 * 3)\nprint((5 + 2) * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>11\n21</pre></div></details>\n<details class=\"chapter3-layer\"><summary>解答と理由</summary><p>一行目では掛け算の<span data-reviewed-term=\"precedence\">優先順位</span>が高いので、右側の2 * 3から6を得て5を足し、11になります。二行目では(5 + 2)が一つの部分式なので7を得て、3を掛けて21になります。どちらも括弧内の式が整数を得て、printがその値を表示します。print全体の評価結果はどちらもNoneです。</p></details>\n<h3>書き方の誤りか、評価中の失敗か</h3>\n<p><span data-reviewed-term=\"ai\">AI</span>が作ったコードを実行したとき、エラーが起きたとします。次の三例について、書き方が完成しているか、実際に演算が可能かを別々に考えます。誤例はそれぞれ独立して実行する例です。</p>\n<p>例A：<code>print(5 +)</code><br>例B：<code>print(5 + \"3\")</code><br>例C：<code>print(5 / 0)</code></p><details class=\"chapter3-layer\"><summary>実行結果と失敗の理由を確認</summary><pre><code>print(5 +)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>SyntaxError</code></p>\n<pre><code>print(5 + \"3\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>TypeError</code></p>\n<pre><code>print(5 / 0)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>ZeroDivisionError</code></p>\n<p>最初の例は + の右側がないため、式の書き方が成立せずSyntaxErrorになります。二番目は左右が値を指定する式ですが、整数と文字列の組み合わせでは+ができないため<span data-reviewed-term=\"type_error\">TypeError</span>になります。最後は整数同士の除算の式として成立していますが、割る数が0なのでZeroDivisionErrorになります。</p>\n</details>\n<p>三つのエラーは、必要な修正が異なります。<span data-reviewed-term=\"environment\">実行環境</span>が報告するエラー名と、printで出力する内容を区別します。最初は不足した記述を補う必要があります。二番目はどんな値として扱うべきか<span data-reviewed-term=\"specification\">仕様</span>に照らして判断します。最後は0で割るような条件が起きないか、起きたときにどうするかを考えます。単にエラーが出ないように書き換えるだけでは、目的に合わなくなることがあります。</p>\n<p>これらの失敗と、実行が正常に終わっても目的に合わない場合を区別します。例えば8と4を掛ける必要があるのに <code>print(8 + 4)</code> と書けば、書き方は成立し、評価も成功し、12が表示されます。しかし期待する32とは違います。①書き方が<span data-reviewed-term=\"rule\">規則</span>に合うか、②<span data-reviewed-term=\"processing\">処理</span>が正常に終わるか、③仕様を満たすか、という三つの問いを別々に調べると、修正すべき箇所を絞れます。</p>\n<h3>二行のファイルでは、どこまで処理が進むか</h3><p>通常のPython<span data-reviewed-term=\"file\">ファイル</span>を二行まとめて動かす場合を比べます。どちらも最初の行で文字列「受付」を表示する記述を置き、二行目だけを変えます。まず書き方が成立しているかと、一行目の出力が残るかを予測します。</p><pre><code>print(\"受付\")\nprint(40 *)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>SyntaxError</code></p><p>二行目の掛け算の右側が欠けています。このようなファイルをまとめて実行すると、書き方を調べる段階で失敗するため、一行目も実行されず「受付」は出力されません。</p><pre><code>print(\"受付\")\nprint(40 / 0)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>受付</pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>ZeroDivisionError</code></p><p>こちらは二行とも書き方として成立します。一行目で「受付」を出力した後、二行目の0で割る式の評価に失敗します。実行中に起きた問題などを知らせて通常の処理の流れを変える仕組みを<span data-reviewed-term=\"exception\">例外</span>と呼びます。この例ではZeroDivisionErrorが報告されます。二行目のprintは値を受け取れず表示しませんが、一行目の出力は取り消されません。エラー名はprintで出力した文字ではありません。</p><p>この比較はファイル全体を一度に実行する場合です。<span data-reviewed-term=\"interactive\">対話モード</span>では一行ずつ<span data-reviewed-term=\"input\">入力</span>・実行できるので、最初の行をすでに実行した後で不完全な二行目を入力しても、先行出力は残ります。</p><h3>小さな仕様に合う式を選ぶ</h3>\n<p>18枚のカードを1束4枚ずつに分け、満杯の束の数と残りの枚数をそれぞれ表示するという仕様を考えます。18 ÷ 4は4.5です。しかし求めたいのは満杯の束4、余り2です。どの演算を使うべきか考えます。</p>\n<pre><code>print(18 // 4)\nprint(18 % 4)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4\n2</pre></div>\n<p>上のコードは満杯の束の数を<span data-reviewed-term=\"floor_division\">床除算</span>で求め、余りを<span data-reviewed-term=\"remainder\">剰余</span>で求めます。実際に表示される二つの数を確認し、別の枚数でも同じ判断ができることを確かめます。コードが短くても、仕様・期待結果・式の構造・演算結果の四つを照合する習慣が重要です。</p>\n<p>以下の復習7問は例題の内容を確かめる問題です。復習後、章末評価10問に進みます。章末評価では回答する前に答えと理由を考え、最初の回答を記録します。理由を言葉で説明できるかは自己点検します（自動採点の対象ではありません）。誤答や解答確認の後に正解しても初回正解には変わりません。復習と章末評価の成績は学習記録で分かれます。次の章では、同じ値を何度もコードに書かずに利用するための名前と代入を学びます。</p>",
     "terms": [
       "value",
       "number",
@@ -2037,7 +2288,7 @@
     "example": "この節の到達目標：未知の短い記述から値・型・式・演算の構造を判定し、失敗の原因を説明する。",
     "detail": "<p>復習先：値と表記は2.1、型は2.2、式・評価・部分式は2.3、記号と演算子は2.4、数値演算は2.5、式の構造は2.6。理解が保留のものは復習先を参照しながら進めます。</p><p>関連する旧教材の説明・図・操作：<a href=\"#lesson/2.1.2\">構文と意味・三種類の問題</a>、<a href=\"#lesson/2.3.5\">評価失敗の比較</a>。未習の記法を含む箇所は必要になった時点で参照してください。</p>",
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
-    "question": "print(\"4 + 6\") が表示するのは？",
+    "question": "次のコードを実行すると画面に何が表示されますか？",
     "options": [
       "4 + 6",
       "10",
@@ -2051,7 +2302,7 @@
     ],
     "extra_questions": [
       {
-        "question": "print(6 + 2 * 4) の結果は？",
+        "question": "次のコードを実行すると画面に何が表示されますか？",
         "options": [
           "32",
           "24",
@@ -2062,10 +2313,17 @@
           "左の足し算を先にまとめた別の式の値です。",
           "24は6と4を掛けた数ですが、この式は2 * 4の結果を6に足します。",
           "正解。2 * 4の8を6に足します。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(6 + 2 * 4)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "優先順位の復習"
       },
       {
-        "question": "6 と 2 * 4 を値を得る記述として見た場合、どちらが式？",
+        "question": "数字を直接指定する記述6と、掛け算を指定する記述2 * 4のうち、Pythonの式に分類されるものはどれですか？",
         "options": [
           "2 * 4だけ",
           "両方",
@@ -2076,10 +2334,12 @@
           "6も整数6を直接指定する式です。",
           "正解。値を直接指定することも演算することもできます。",
           "両方ともPythonの式です。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "式の定義の復習"
       },
       {
-        "question": "print(5 + \"3\") が失敗する理由は？",
+        "question": "次のコードは実行時に失敗します。その原因は何ですか？",
         "options": [
           "整数と文字列を+で組み合わせられない",
           "書き方が足りず構文エラー",
@@ -2090,10 +2350,17 @@
           "正解。型の組み合わせによる評価の失敗です。",
           "左右に値を指定する記述があります。",
           "割り算は行っていません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(5 + \"3\")"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "型の不適合の復習"
       },
       {
-        "question": "23個を5個ずつ分けたときの満杯の箱数と余りを求める式は？",
+        "question": "23個の商品を5個ずつ箱に入れます。満杯の箱数と、満杯の箱に入らず余る個数を、この順で求める式はどれですか？",
         "options": [
           "23 / 5 と23 * 5",
           "23 % 5 と23 // 5（この順）",
@@ -2104,10 +2371,12 @@
           "普通の商と掛け算は求める二つの値ではありません。",
           "剰余と床除算の結果を逆にしています。",
           "正解。満杯4箱、余り3個です。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "箱数と余りの復習"
       },
       {
-        "question": "AIが修正してTypeErrorがなくなった。次に確認すべきことは？",
+        "question": "AIがコードを修正した結果、TypeErrorが発生しなくなりました。仕様に合うよう修正されたかどうか、さらに何を確認しますか？",
         "options": [
           "エラーがないので終了",
           "仕様に合う値と型が得られ、別条件でも正しいか",
@@ -2118,25 +2387,34 @@
           "動くことと仕様適合は別です。",
           "正解。値の意味と処理の正しさを確認します。",
           "表示だけでは元の値や操作を判断できません。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "検証の復習"
       },
       {
-        "question": "新しい式 print((10 - 4) * 2) の括弧内の部分式と結果は？",
+        "question": "次のコードの掛け算の左側にある部分式はどれですか。また、掛け算全体を評価して得る値は何ですか？",
         "options": [
-          "10 - 4、全体6",
-          "10 - 4、全体12",
-          "4 * 2、全体2"
+          "10 - 4、掛け算の値6",
+          "10 - 4、掛け算の値12",
+          "4 * 2、掛け算の値2"
         ],
         "correct": 1,
         "feedback": [
-          "6は内側の部分式の値で、全体の値は12です。",
-          "正解。10 - 4の6を2倍して12です。",
-          "括弧は10 - 4をまとめます。"
-        ]
+          "6は引き算の値です。掛け算はその値を2倍します。",
+          "括弧内の引き算で6を得て、2を掛けるので12です。",
+          "括弧の中の10 - 4が掛け算の左側です。"
+        ],
+        "question_code": [
+          {
+            "code": "print((10 - 4) * 2)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "部分式の復習"
       },
       {
         "assessment": "identifier-value",
-        "question": "ロッカー番号「0068」の4文字を保持する仕様です。AIの候補 print(68) と print(\"0068\") を比較すると？",
+        "question": "ロッカー番号0068を先頭の0も含めて4文字のまま保持したいとします。AとBをそれぞれ実行したときの表示と、仕様に合うコードの組合せを選んでください。",
         "options": [
           "前者は68、後者は0068。後者が仕様に合う",
           "両方とも0068。整数の先頭の0は保存される",
@@ -2160,11 +2438,23 @@
             "mode": "exec",
             "stdout": "0068\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(68)",
+            "label": "A"
+          },
+          {
+            "code": "print(\"0068\")",
+            "label": "B"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "type-purpose",
-        "question": "棚Aに13個、棚Bに6個ある。合計を表示するAIの案 print(\"13\" + \"6\") の診断と修正は？",
+        "question": "棚Aには13個、棚Bには6個の商品があります。合計個数を表示してほしいのですが、AIは次のコードを提案しました。実際の表示と適切な修正の組合せを選んでください。",
         "options": [
           "表示は19。引用符の内側も数として計算されるので修正不要",
           "表示は136。print(13 + 6) に直す",
@@ -2188,11 +2478,18 @@
             "mode": "exec",
             "stdout": "19\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(\"13\" + \"6\")"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "expression-failure",
-        "question": "別々に実行する A: print(11 *)、B: print(11 + \"箱\")、C: print(11 / 0)。書き方が成立しないのは？",
+        "question": "次のA、B、Cを独立したファイルとして別々に実行します。実行前の書き方の検査で失敗するものはどれですか？",
         "options": [
           "AとB。数以外を使うと書き方が成立しない",
           "AとC。どちらも正常な数値を得られない",
@@ -2224,11 +2521,27 @@
             "stdout": "",
             "error": "ZeroDivisionError"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(11 *)",
+            "label": "A"
+          },
+          {
+            "code": "print(11 + \"箱\")",
+            "label": "B"
+          },
+          {
+            "code": "print(11 / 0)",
+            "label": "C"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "sign-operator",
-        "question": "print(15 - -6) の二つの-の役割と表示は？",
+        "question": "次のコードに二つあるマイナス記号は、それぞれ単項・二項のどちらの演算子ですか。また、画面には何が表示されますか？",
         "options": [
           "左は二項、右は単項。21を表示",
           "左は単項、右は二項。21を表示",
@@ -2247,11 +2560,18 @@
             "mode": "exec",
             "stdout": "21\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(15 - -6)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "quotient-remainder",
-        "question": "74枚の用紙を9枚ずつにまとめる。満杯の束数、残りの枚数、全部を入れるのに必要な束数の順に選ぶと？",
+        "question": "74枚の用紙を9枚ずつ束にします。9枚で満杯になった束の数、残りの枚数、残りも含めて全ての用紙を入れるために必要な束の数を、この順に選んでください。",
         "options": [
           "8、2、8",
           "8、2、9",
@@ -2270,11 +2590,13 @@
             "mode": "exec",
             "stdout": "8\n2\n"
           }
-        ]
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "negative-floor",
-        "question": "print(-19 // 6) と print(-19 % 6) を順に実行する。結果の組は？",
+        "question": "次の二行を通常の実行欄で実行します。表示される二つの数と、その結果になる理由の組合せを選んでください。",
         "options": [
           "-3 と -1。商の小数部分を取り除いて0に近い整数を選ぶ",
           "-4 と -5。負の数なので余りも負",
@@ -2293,15 +2615,22 @@
             "mode": "exec",
             "stdout": "-4\n5\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(-19 // 6)\nprint(-19 % 6)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "負の床除算の詳細"
       },
       {
         "assessment": "grouping-structure",
-        "question": "料金は基本料45円と1個12円の品物7個分の合計です。AIの案 print((45 + 12) * 7) の診断は？",
+        "question": "基本料金45円に、1個12円の商品7個分の代金を足した金額を表示したいとします。AIは次のコードを提案しました。実際の表示と修正方法を選んでください。",
         "options": [
-          "399を表示。基本料は括弧の外に出す",
-          "399を表示。基本料と単価の合計を7倍すればよい",
-          "129を表示。掛け算の優先順位により12だけが7倍される"
+          "399を表示。45 + 12 * 7 に修正する",
+          "399を表示。基本料も7倍するので修正不要",
+          "129を表示。12だけを7倍するので修正不要"
         ],
         "correct": 0,
         "feedback": [
@@ -2321,11 +2650,18 @@
             "mode": "exec",
             "stdout": "129\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print((45 + 12) * 7)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "association-output",
-        "question": "通常の実行で 3 ** 2 ** 3 だけを書く場合と print(3 ** 2 ** 3) を書く場合を比較すると？",
+        "question": "次のA、Bを通常のスクリプトとして別々に実行します。画面に何が表示されるか、および累乗のまとまり方について正しい説明を選んでください。",
         "options": [
           "前者は無出力、後者は729。左から順にまとまる",
           "前者は無出力、後者は6561。右からまとまる",
@@ -2349,11 +2685,23 @@
             "mode": "exec",
             "stdout": "6561\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "3 ** 2 ** 3",
+            "label": "A"
+          },
+          {
+            "code": "print(3 ** 2 ** 3)",
+            "label": "B"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "累乗の結合規則と表示の発展"
       },
       {
         "assessment": "print-result",
-        "question": "通常の実行で print(print(14 + 5)) を一行だけ動かす。内側のprint全体が返す値と画面出力は？",
+        "question": "次の一行を実行します。内側のprintの呼び出し式全体が返す値は何ですか。また、画面には何がどの順番で表示されますか？",
         "options": [
           "整数19を返し、19を二度表示する",
           "Noneを返し、Noneだけを表示する",
@@ -2372,11 +2720,18 @@
             "mode": "exec",
             "stdout": "19\nNone\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(print(14 + 5))"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "file-progress",
-        "question": "二行のファイルAは print(\"確認\") に続き print(23 +)、ファイルBは同じ最初の行に続き print(23 / 0)。それぞれを一括実行すると「確認」は表示される？",
+        "question": "次のA、Bをそれぞれ別のファイルとして先頭から一括実行します。エラーになる前に「確認」という文字が画面に表示されるのはどちらですか？",
         "options": [
           "Aは表示なし、Bは表示される",
           "AもBも最初の行は表示される",
@@ -2402,7 +2757,19 @@
             "stdout": "確認\n",
             "error": "ZeroDivisionError"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(\"確認\")\nprint(23 +)",
+            "label": "A"
+          },
+          {
+            "code": "print(\"確認\")\nprint(23 / 0)",
+            "label": "B"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       }
     ],
     "prerequisites": [
@@ -2476,6 +2843,13 @@
         "error": "ZeroDivisionError"
       }
     ],
-    "practice_count": 7
+    "practice_count": 7,
+    "question_code": [
+      {
+        "code": "print(\"4 + 6\")"
+      }
+    ],
+    "required": false,
+    "requirement_reason": "文字列の表示の復習"
   }
 ]
