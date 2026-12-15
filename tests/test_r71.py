@@ -47,6 +47,28 @@ class TestR71(unittest.TestCase):
         with self.assertRaises(ValueError):x.score(case,a,[])
         self.assertEqual(x.score(case,a,[{'lesson':'a','index':0,'label':'match','gold_id':'C','reason':'actual evidence'}])['detected'],['C'])
         self.assertEqual(x.score(case,a,[{'lesson':'a','index':0,'label':'partial','gold_id':'C','reason':'incomplete'}])['missed_major_medium'],['C'])
+    def test_incomplete_review_checkpoint(self):
+        p,s,a=self.fixture()
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);folder=root/'packet';folder.mkdir()
+            x.save(folder/'packet.json',p);x.save(folder/'scope.json',s);x.save(folder/'manifest.json',x.manifest(folder))
+            out=root/'result';out.mkdir();x.save(out/'review.json',a)
+            self.assertFalse(x.existing_review(folder,out))
+            self.assertFalse(out.exists())
+            self.assertEqual(len(list(root.glob('result-incomplete-*'))),1)
+            x.save(root/'answer.json',a)
+            x.capture_cloud(folder,out,root/'answer.json','actual-thread','activity')
+            self.assertTrue(x.existing_review(folder,out))
+    def test_config_and_schemas(self):
+        import tomllib
+        with (x.ROOT/'.codex/config.toml').open('rb') as f:conf=tomllib.load(f)
+        self.assertEqual(conf['agents']['max_depth'],1)
+        self.assertEqual(conf['agents']['max_threads'],2)
+        for name in ('r71-reviewer','r71-author','r71-spec'):
+            with (x.ROOT/'.codex/agents'/f'{name}.toml').open('rb') as f:agent=tomllib.load(f)
+            self.assertEqual(agent['name'],name);self.assertTrue(agent['developer_instructions'])
+        s=x.load(x.OPS/'adjudication.schema.json')
+        self.assertEqual(set(s['properties']['cases']['properties']),{'case-a','case-b','case-c'})
     def test_operations_allowlist(self):
         self.assertTrue(x.operations_only(['AGENTS.md','scripts/r71.py','.codex/agents/r71-reviewer.toml']))
         for path in ('src/redesign-r3/chapter2.json','docs/education/r7/WORKFLOW.md','scripts/build_redesign_r3.py','.github/workflows/r7-pilot.yml'):

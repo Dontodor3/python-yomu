@@ -28,7 +28,7 @@ def historic(commit,path):
 def write_bytes(root,path,content):
     dest=root/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(content)
 def manifest(folder):
-    return {p.relative_to(folder).as_posix():hash_bytes(p.read_bytes()) for p in sorted(folder.rglob('*')) if p.is_file() and p.name!='manifest.json'}
+    return {p.relative_to(folder).as_posix():hash_bytes(p.read_bytes()) for p in sorted(folder.rglob('*')) if p.is_file() and p!=folder/'manifest.json'}
 def verify_manifest(folder):
     require(load(folder/'manifest.json')==manifest(folder),'review packet changed')
 def dedup_defects(prior,ids):
@@ -110,6 +110,7 @@ def benchmark_packet(case,folder):
     save(folder/'mechanical.json',{'status':'historical case; no current CI claim; inspect actual code'})
     save(folder/'manifest.json',manifest(folder))
 def review_shape(packet,scope,answer):
+    require(set(answer)=={'rows','resolutions','limitations'} and isinstance(answer['limitations'],list) and all(isinstance(v,str) for v in answer['limitations']),'invalid review envelope')
     ids=scope['required_ids'];rows=answer['rows']
     require(len(rows)==len(ids) and {x['id'] for x in rows}==set(ids),'missing, duplicate or extra required review rows')
     actual={x['id']:x['lesson'] for x in packet['lessons']}
@@ -184,7 +185,7 @@ def capture_cloud(folder,out,answer_file,session_ref,activity_ref):
     answer=load(answer_file)
     review_shape(load(folder/'packet.json'),load(folder/'scope.json'),answer)
     out.mkdir(parents=True,exist_ok=False)
-    save(out/'review.json',answer)
+    shutil.copy2(answer_file,out/'review.json')
     meta={'session_ref':'cloud:'+session_ref,'activity_ref':activity_ref,'separation':'separate Cloud thread reported by coordinator; parent tools/permissions shared; not machine-certified','auth':'Cloud; coordinator attestation','packet_manifest_sha256':hash_bytes((folder/'manifest.json').read_bytes()),'review_sha256':hash_bytes((out/'review.json').read_bytes()),'usage':None}
     save(out/'provenance.json',meta)
     return meta
@@ -263,6 +264,7 @@ def cycle(args):
         raise
     finally:
         state['changes']=sorted(current_changes());save(run/'state.json',state);print(run/'state.json')
+    return run
 def score(case,answer,adjudication):
     # Adjudication is performed *after* the raw answer is frozen; not automated semantic grading.
     findings={(x['id'],i) for x in answer['rows'] for i,_ in enumerate(x['defects'])}
@@ -342,8 +344,72 @@ def seal(folder,out,adjudication,attestation):
     save(old,review);save(root/'chapter2-gate.json',gate);save(root/'pilot-status.json',status);save(R/'PROGRESS.json',progress)
     (ROOT/'HANDOFF.md').write_text('# Pythonを読む — 最新引き継ぎ\n第1章・第2章内部承認済み。第2章R7.1試行の独立審査、較正、CI '+str(ev['ci']['run'])+' と全指紋を照合。reviews/chapter2-gate.json と reviews/r71-chapter2-pilot/ を参照。統括が試行の限界・実測を確認後、第3章の制作を開始。第4章input-convertの旧模型移管未実装。人間試読0、正式公開・mainマージ禁止。\n',encoding='utf-8')
     print('Internal gate files written. Review and commit together; no push or deployment performed.')
+def existing_review(folder,out):
+    # Incomplete results are not approvals; preserve them before an explicit rerun.
+    if not out.exists():return False
+    if not (out/'review.json').is_file() or not (out/'provenance.json').is_file():
+        archived=out.with_name(out.name+'-incomplete-'+time.strftime('%Y%m%d-%H%M%S'))
+        out.rename(archived);return False
+    answer,meta=load_bound_review(folder,out)
+    review_shape(load(folder/'packet.json'),load(folder/'scope.json'),answer)
+    return True
+def run_adjudicator(cases,out,model,effort):
+    # Gold and raw answers are provided only to this new scoring session.
+    out.mkdir(parents=True,exist_ok=False)
+    with tempfile.TemporaryDirectory(prefix='r71-adjudication-') as tmp:
+        folder=Path(tmp)
+        write_bytes(folder,'benchmarks.json',(OPS/'benchmarks.json').read_bytes())
+        for case in cases:
+            id=case['id'];src=WORK/'bench'/id
+            shutil.copytree(src/'packet',folder/id/'packet')
+            shutil.copytree(src/'result',folder/id/'result')
+        write_bytes(folder,'adjudication.schema.json',(OPS/'adjudication.schema.json').read_bytes())
+        m=execute(folder,'Independently adjudicate the already-frozen benchmark raw reviews. Read benchmarks.json, all actual packets and raw results. Do not grade by matching words only: verify the same concrete conceptual defect and its impact. For each finding use lesson ID and zero-based index in its defects array, label match/partial/valid_new/false_positive/unresolved/negative_control, gold_id if relevant, and concrete reason in Japanese. Do not classify an unknown but real issue as a false positive. Copy each review_sha256 from provenance.json. Return only the schema JSON. Do not edit files.',out/'adjudication-raw.json',sandbox='read-only',schema=folder/'adjudication.schema.json',model=model,effort=effort)
+    answer=load(out/'adjudication-raw.json')
+    answer['adjudicator_session_ref']=m['session_ref']
+    save(out/'adjudication.json',answer);save(out/'provenance.json',m)
+    return out/'adjudication.json'
+def trial(args):
+    # One explicit invocation, no polling or hidden API spending; completed cases are reused.
+    require(git('branch','--show-current').strip()=='rebuild/r7' and not current_changes(),'trial starts from a clean rebuild/r7 checkpoint')
+    chatgpt_login()
+    cases=load(OPS/'benchmarks.json')['cases'];statepath=WORK/'trial-state.json'
+    old_state=load(statepath) if statepath.exists() else None
+    if old_state and old_state.get('status') in ('calibration_failed','production_finished'):
+        print('Previous trial is finished or failed calibration. Preserve evidence; coordinator must evaluate before starting a new trial.')
+        return
+    state={'status':'calibrating','base':head(),'cases':{},'approval':False,'published':False}
+    save(statepath,state)
+    try:
+        for case in cases:
+            id=case['id'];folder=WORK/'bench'/id/'packet';out=folder.parent/'result'
+            if not folder.exists():benchmark_packet(case,folder)
+            verify_manifest(folder)
+            if not existing_review(folder,out):run_review(folder,out,args.model,args.effort)
+            _,meta=load_bound_review(folder,out)
+            state['cases'][id]={'session_ref':meta['session_ref'],'review_sha256':meta['review_sha256']};save(statepath,state)
+        out=WORK/'adjudication';adj=out/'adjudication.json'
+        if not adj.exists():
+            if out.exists():out.rename(out.with_name(out.name+'-incomplete-'+time.strftime('%Y%m%d-%H%M%S')))
+            adj=run_adjudicator(cases,out,args.model,args.effort)
+        result=calibrate(adj);save(WORK/'calibration.json',result)
+        state['calibration']=result['accepted']
+        if not result['accepted']:
+            state['status']='calibration_failed';return
+        state['status']='production_review';save(statepath,state)
+        # If an earlier production run exists, do not silently restart it and consume more allowance.
+        prior_cycles=sorted(WORK.glob('cycle-*/state.json'))
+        if prior_cycles:
+            state['status']='existing_production_checkpoint';state['production']=str(prior_cycles[-1].relative_to(ROOT));return
+        args.repair=True
+        run=cycle(args);state['production']=str((run/'state.json').relative_to(ROOT))
+        state['status']='production_finished'
+    except Exception as e:
+        state['status']='blocked';state['reason']=str(e);raise
+    finally:
+        save(statepath,state);print(statepath)
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('command',choices=['prepare','review','capture-cloud','assemble','cycle','benchmark','score','calibrate','seal'])
+    ap=argparse.ArgumentParser();ap.add_argument('command',choices=['prepare','review','capture-cloud','assemble','cycle','benchmark','score','calibrate','seal','trial'])
     ap.add_argument('--packet',type=Path,default=WORK/'packet');ap.add_argument('--out',type=Path,default=WORK/'review')
     ap.add_argument('--case');ap.add_argument('--run',action='store_true');ap.add_argument('--repair',action='store_true');ap.add_argument('--model');ap.add_argument('--effort',choices=['medium','high','xhigh'],default='high');ap.add_argument('--adjudication',type=Path);ap.add_argument('--answer',type=Path);ap.add_argument('--session-ref');ap.add_argument('--activity-ref');ap.add_argument('--attestation',type=Path)
     a=ap.parse_args()
@@ -360,6 +426,7 @@ def main():
         require(a.adjudication and a.attestation,'post-review adjudication and coordinator attestation required')
         seal(a.packet,a.out,a.adjudication,a.attestation)
     elif a.command=='cycle':cycle(a)
+    elif a.command=='trial':trial(a)
     else:
         case=next((x for x in load(OPS/'benchmarks.json')['cases'] if x['id']==a.case),None);require(case,'select case-a, case-b or case-c')
         if a.command=='benchmark':
