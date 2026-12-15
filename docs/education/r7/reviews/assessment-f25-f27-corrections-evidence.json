@@ -1,5 +1,5 @@
 {
-  "candidate_commit": null,
+  "candidate_commit": "7697aef311cb84a97cc319979fb8cd742b925b4a",
   "previous_reviewed_commit": "641c6486cbefe66440df4d48c2a80ec5dfa7d395",
   "previous_independent_review": "assessment-f25-f27-independent.json",
   "exact_change_ledger": "assessment-f25-f27-corrections.json",
@@ -155,8 +155,134 @@
     "reuse": "前回横断独立審査における個別欠陥なしの非影響本文・図・辞典・設問の根拠を再利用。旧合格を新版へ自動移行しない。変更後の用語候補は章別prepare資料で独立確認。"
   },
   "ci": {
-    "status": "not_yet_identified",
-    "conclusion": null
+    "run_id": 49541844108,
+    "job_id": 152532822901,
+    "status": "in_progress",
+    "conclusion": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/check_curriculum_r3.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python tests/test_r6_pipeline.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python tests/test_r7_pipeline.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py assessment-refresh",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run for chapter in 1 2 3 4 5 6; do",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/build_redesign_r3.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/build_redesign_r3.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run pip install -r requirements-test.txt",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Run python -m playwright install --with-deps chromium",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/redesign_r3_browser.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/r6_run_browser.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/r6_math_browser.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/r6_runtime.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Verify original assets and old version regression",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "pending",
+        "conclusion": null
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "r7-preview-html",
+        "id": 16880486699,
+        "expired": false
+      }
+    ]
   },
   "fingerprints": {
     "run": "5bb507b1ce2dc66526ae3eed040bc4feaed927b64a878705cb0697f866cc835b",
@@ -202,7 +328,7 @@
     "text-ops": "bf686a1b42878b3f69489e176518c1dd58fdfd32d2c7f1e8f311fd393117e3c6",
     "sequence-check": "eb20ea17ddeed5b2b88cb4c61aa388ea2119befd9e4eb77dd31971f012dd4dfd"
   },
-  "fingerprint_status": "42 retrieved from CI 49539431118; lesson content unchanged, reverify new run before approval",
+  "fingerprint_status": "42 fingerprints measured in prior CI; no lesson change; current CI comparison pending",
   "log_error": null,
   "author_review": "変更箇所、全42節の必須目標対応、6章のprintと取得式の類例、旧IDと評価版を点検。独立審査と別。",
   "human_trial": "not_run",
@@ -210,7 +336,7 @@
   "independent_review": "pending",
   "approval": "withheld_all_six",
   "publication": "prohibited",
-  "next": "新候補の全CIを確認。失敗CIから取得済み42fingerprintと新CIの実測値を照合、全合格後に限定独立再審査へ。",
+  "next": "CI 49541844108 の全工程と42fingerprintの一致を確認。失敗時は修正・再検査。全合格まで独立再審査開始不可。",
   "previous_failed_ci": {
     "run_id": 49539431118,
     "job_id": 152524527474,
