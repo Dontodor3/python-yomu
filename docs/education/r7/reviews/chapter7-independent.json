@@ -1,0 +1,520 @@
+{
+  "role": "independent_ai",
+  "session_ref": "2026-12-16 審査チャット1 第7・8章一括独立教育審査",
+  "reviewed_commit": "7b83025e56a5ff83c1c56a7a61352841d0c6006b",
+  "manuscript_commit": "4711035afc493c760150a0a40f2affb67b90bab7",
+  "mechanical_commit": "4711035afc493c760150a0a40f2affb67b90bab7",
+  "mechanical_run": 49665786067,
+  "scope": "全15節本文・詳細・全77問・49例・局所辞典100カード・新辞典26語・資産索引・関連旧原稿・prepare候補一覧・CI/原稿同一性・共通UI。既承認42節は同一fingerprintと承認記録を照合して再利用。",
+  "prior_approval": {
+    "path": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+    "blob": "b52e867b578adbbcc2ed656ccf790404835a7336",
+    "unchanged_count": 42
+  },
+  "mechanical": {
+    "run": 49665786067,
+    "job": 152976338967,
+    "steps_success": 25,
+    "all_fingerprints_match": 57,
+    "artifact": 16940995006,
+    "packet_source_git_blob_match": true,
+    "independent_cpython_cases": 119,
+    "independent_cpython_errors": 0,
+    "exact_normalized_fresh_code_reuse": 0
+  },
+  "limits": "CIのブラウザ・実Pyodide証拠を再利用。独立ブラウザ再実行、fingerprint独自再生成、Python recordコマンド、人間試読、物理端末、旧教材全意味単位の完全比較、公式原典全再取得は未実施。既調査公式仕様は再利用し、独立CPythonで有限例・演習実行ケース・モデル計119を実行。利用量未計測。",
+  "publication": "prohibited",
+  "chapter": 7,
+  "manuscript_blob": "504672a98d41de0249cf2fe4c5eaba54bfee7e9a",
+  "lessons": {
+    "for-items": {
+      "fingerprint": "bd5e28532cc17dc7b7d22384c84bc30a125a6bcb6030faa268fd19c934a31935",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "fail",
+          "anchor": "件数が変わるたびにコードを変更する必要があります",
+          "evidence": "for文とnの対応、空リスト時の既存n、字下げを具体的に説明。 修正要求：C7-01"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "件数が変わるたびにコードを変更する必要があります",
+          "evidence": "空の反復・名前の範囲・要素順は正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "件数が変わるたびにコードを変更する必要があります",
+          "evidence": "新規反復章。前章list/名前の既習知識に接続。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "件数が変わるたびにコードを変更する必要があります",
+          "evidence": "4問、必須3。要素/位置・重複・空を測る。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "件数が変わるたびにコードを変更する必要があります",
+          "evidence": "状態表は2,4,6、反復後6と一致。 修正要求：C78-01"
+        }
+      },
+      "defects": [
+        {
+          "id": "C7-01",
+          "severity": "medium",
+          "sections": [
+            "for-items"
+          ],
+          "category": "readability",
+          "anchor": "件数が変わるたびにコードを変更する必要があります",
+          "finding": "冒頭は商品3種類の入荷数2/4/6と、処理対象の種類数・記録件数を混同する表現。各入荷数を変えるだけならprintの文数は変わらない。設計でL1導入予定の「走査」は定義なしで後続7.4に「走査元」が出る。イテラブルはL2の予告なのに新辞典で必須。",
+          "fix": "固定3件を個別に表示する場合と、記録の件数が増減しても同じforを使う場合を明確に対比する。走査を要素を順次調べる操作として局所導入（または7.4の語を既習表現へ）。イテラブルは概要・後続詳細とし、順に取得可能でも元が順序付きとは限らないことを短く限定。"
+        },
+        {
+          "id": "C78-01",
+          "severity": "minor",
+          "sections": [
+            "for-items",
+            "range",
+            "accumulate",
+            "dict-walk",
+            "sets",
+            "nested-data"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "件数が変わるたびにコードを変更する必要があります",
+          "finding": "章別prepare候補一覧では学習上重要な既習用語への初出解説リンクが不足する例がある：7.1 NameError/文字列、7.2 シーケンス/ValueError、7.3 参照/NameError、8.3 メソッド/タプル、8.4 ハッシュ値/KeyError、8.5 キー（最初の用例の意味を修正してリンク）/IndexError/KeyError。新辞典のrangeと複合代入が一律compound_stmtsを出典とするため参照先が直接の仕様ではない。",
+          "fix": "単なる一般語や部分一致はリンクしない。上記の節内初出の意味ある専門語を文脈判定して局所説明・リンクを追加。既存辞典の旧章定義は変更しない。rangeは標準型range、複合代入はsimple_stmtsの該当仕様を新章辞典に参照。章内初出の要件を満たし、旧42節のfingerprint保全。"
+        }
+      ]
+    },
+    "range": {
+      "fingerprint": "8ea43b2524cd7350369f3c62e5fe3470519b093dcf1728dad7bbf2665e289aec",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "fail",
+          "anchor": "range(3)の3は最後に使う整数ではなく",
+          "evidence": "開始・終了を含まない規則と負stepを説明。 修正要求：C7-02"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "range(3)の3は最後に使う整数ではなく",
+          "evidence": "rangeとlistの実行例および3モデル正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "range(3)の3は最後に使う整数ではなく",
+          "evidence": "新規反復章。第6章半開範囲と接続。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "range(3)の3は最後に使う整数ではなく",
+          "evidence": "4問、必須3。終了と回数、仕様の境界。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "range(3)の3は最後に使う整数ではなく",
+          "evidence": "操作モデル3状態は正確。表説明の修正必要。 修正要求：C78-01"
+        }
+      },
+      "defects": [
+        {
+          "id": "C7-02",
+          "severity": "medium",
+          "sections": [
+            "range"
+          ],
+          "category": "readability",
+          "anchor": "range(3)の3は最後に使う整数ではなく",
+          "finding": "5回同じメッセージの目的から、説明なしにrange(3)で0,1,2を表示する別の例に飛ぶ。図表説明「列は順に取り出される整数」「終了の列だけ」は実際の3列（記述、取り出す整数、回数）と一致しない。list(r)も初出の変換を実例後にしか説明しない。節内index2正答解説「開始1、終了7を除外します」は開始1も除外するように読める。",
+          "fix": "最初の例の目的と実際のコードを一致。表の1行をどう読み、なぜ終了値が整数列にないかを説明。list(r)は取り出した値を新しいリストにする操作と先に導入。range型とrange(...)が得る対象を明確に区別。解説を「開始1を含み、終了7を含まない」に修正。"
+        },
+        {
+          "id": "C78-01",
+          "severity": "minor",
+          "sections": [
+            "for-items",
+            "range",
+            "accumulate",
+            "dict-walk",
+            "sets",
+            "nested-data"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "range(3)の3は最後に使う整数ではなく",
+          "finding": "章別prepare候補一覧では学習上重要な既習用語への初出解説リンクが不足する例がある：7.1 NameError/文字列、7.2 シーケンス/ValueError、7.3 参照/NameError、8.3 メソッド/タプル、8.4 ハッシュ値/KeyError、8.5 キー（最初の用例の意味を修正してリンク）/IndexError/KeyError。新辞典のrangeと複合代入が一律compound_stmtsを出典とするため参照先が直接の仕様ではない。",
+          "fix": "単なる一般語や部分一致はリンクしない。上記の節内初出の意味ある専門語を文脈判定して局所説明・リンクを追加。既存辞典の旧章定義は変更しない。rangeは標準型range、複合代入はsimple_stmtsの該当仕様を新章辞典に参照。章内初出の要件を満たし、旧42節のfingerprint保全。"
+        }
+      ]
+    },
+    "accumulate": {
+      "fingerprint": "1af67e429fa2230776d94a664e922438880e497ea9d130a989767b368577bf23",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "この例でbが変わるのは",
+          "evidence": "合計0から開始し状態表を追跡。"
+        },
+        "accuracy": {
+          "status": "fail",
+          "anchor": "この例でbが変わるのは",
+          "evidence": "初期化内外・整数+=とリスト+=の出力は正確。 修正要求：C7-03"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "この例でbが変わるのは",
+          "evidence": "旧8.12の固定件数処理を可変件数へ一般化する基礎。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "この例でbが変わるのは",
+          "evidence": "4問、必須3。初期値・初期化位置・空。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "この例でbが変わるのは",
+          "evidence": "表の更新前後0→2→6→12は一致。 修正要求：C78-01"
+        }
+      },
+      "defects": [
+        {
+          "id": "C7-03",
+          "severity": "medium",
+          "sections": [
+            "accumulate",
+            "loop-control",
+            "nested-loop"
+          ],
+          "category": "accuracy",
+          "anchor": "この例でbが変わるのは",
+          "finding": "7.3の「bが変わる」は名前bの束縛が変化したように読める。7.6のfound例はprintによる表示だが「Falseを返せます」と説明する。7.7「関数の戻り値で処理を終える」は戻り値自体とreturn文の制御効果を混同。7.6詳細の「breakで抜けなかった場合」にelseが実行されるという説明はreturnや例外で途中離脱する場合を含んでしまう。既習の参照・表示/戻り値の区別の退行。",
+          "fix": "bの参照先は同一、共有対象の内容が変化とする。foundはFalseを保持し表示する、関数ならreturnで返すと区別。return文で関数呼出しを終了する旨を明記。loop-elseはforの要素尽了またはwhile条件が偽となる通常終了時で、break・return・例外の途中離脱では実行しないことを詳細で限定。continueの次回も取得可能/条件成立時に限る。"
+        },
+        {
+          "id": "C78-01",
+          "severity": "minor",
+          "sections": [
+            "for-items",
+            "range",
+            "accumulate",
+            "dict-walk",
+            "sets",
+            "nested-data"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "この例でbが変わるのは",
+          "finding": "章別prepare候補一覧では学習上重要な既習用語への初出解説リンクが不足する例がある：7.1 NameError/文字列、7.2 シーケンス/ValueError、7.3 参照/NameError、8.3 メソッド/タプル、8.4 ハッシュ値/KeyError、8.5 キー（最初の用例の意味を修正してリンク）/IndexError/KeyError。新辞典のrangeと複合代入が一律compound_stmtsを出典とするため参照先が直接の仕様ではない。",
+          "fix": "単なる一般語や部分一致はリンクしない。上記の節内初出の意味ある専門語を文脈判定して局所説明・リンクを追加。既存辞典の旧章定義は変更しない。rangeは標準型range、複合代入はsimple_stmtsの該当仕様を新章辞典に参照。章内初出の要件を満たし、旧42節のfingerprint保全。"
+        }
+      ]
+    },
+    "count-filter": {
+      "fingerprint": "199d63859c6501ed6961e2478d8b8d67fb4c541fbddcc34e1cc1ff55e70e0113",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "件数を数えるなら1を足し",
+          "evidence": "件数、合計、値の収集を別目的として自然に対照。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "件数を数えるなら1を足し",
+          "evidence": "if内外の字下げ、空結果と順序の保持が正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "件数を数えるなら1を足し",
+          "evidence": "新規章。走査元保全を明示。上流7.1の走査導入の修正は依存確認。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "件数を数えるなら1を足し",
+          "evidence": "4問、必須3。count/append/所属の差を問う。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "件数を数えるなら1を足し",
+          "evidence": "表は各回の真偽とcount/selectedに一致。"
+        }
+      },
+      "defects": []
+    },
+    "while-loop": {
+      "fingerprint": "7b12d21ac34f07a2854e5a836ce7329d69bafdbe56c0ed85b878d5f05bfb91b5",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "終了条件",
+          "evidence": "継続条件と終了条件、表と例を区別。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "終了条件",
+          "evidence": "更新後の状態・境界・初回偽は正確。無限例を実行ケースから除外。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "終了条件",
+          "evidence": "新規章。条件・再束縛を応用。"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "終了条件",
+          "evidence": "4問、必須3。更新欠如と初回偽。境界の直接確認を必須化。 修正要求：C7-04"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "終了条件",
+          "evidence": "状態表の偽行で更新なし、無限例は予測のみ。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C7-04",
+          "severity": "medium",
+          "sections": [
+            "while-loop",
+            "loop-check"
+          ],
+          "category": "assessment",
+          "anchor": "終了条件",
+          "finding": "F27：7.5の設計目標は「更新欠如、境界の違いを指摘」。境界違い（>=0対>0）の直接確認index3が任意。章末の必須8問はすべて短い出力・回数の予測で、章目標「期待・状態・修正を説明し新しい入力で確認」の関数の診断と検査入力選択はindex10の任意問だけ。しかも選択肢に期待値・実測値を全て書き、コードを読まなくても差がある選択肢を選べる。累積途中の状態は表だけで必須評価が最終値に偏る。",
+          "fix": "既存問の統合/昇格を優先し、必須ルートに境界条件の差、累積途中の値、関数中の初期化または早いreturnの原因と検査入力選択を含める。index10は選択肢に正答の根拠となる期待・実際を先出しせず、入力/理由を自分で判断させる。新規追加は必要最小限。必須理由を出題内容と一致させる。"
+        }
+      ]
+    },
+    "loop-control": {
+      "fingerprint": "ab5c42e4e8a79cfbe0bcf83df8f1d106b5380f04d5a196a45067da513d980b30",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "Falseを返せます",
+          "evidence": "線形探索と欠測除外の目的に対応。"
+        },
+        "accuracy": {
+          "status": "fail",
+          "anchor": "Falseを返せます",
+          "evidence": "break/continueの出力は正確。return/else表現に欠陥。 修正要求：C7-03"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "Falseを返せます",
+          "evidence": "新規章。探索の一致なしも導入。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "Falseを返せます",
+          "evidence": "4問、必須3。break/continueと一致なし。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "Falseを返せます",
+          "evidence": "表の範囲は基本例に対応。次回が存在する条件を限定。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C7-03",
+          "severity": "medium",
+          "sections": [
+            "accumulate",
+            "loop-control",
+            "nested-loop"
+          ],
+          "category": "accuracy",
+          "anchor": "Falseを返せます",
+          "finding": "7.3の「bが変わる」は名前bの束縛が変化したように読める。7.6のfound例はprintによる表示だが「Falseを返せます」と説明する。7.7「関数の戻り値で処理を終える」は戻り値自体とreturn文の制御効果を混同。7.6詳細の「breakで抜けなかった場合」にelseが実行されるという説明はreturnや例外で途中離脱する場合を含んでしまう。既習の参照・表示/戻り値の区別の退行。",
+          "fix": "bの参照先は同一、共有対象の内容が変化とする。foundはFalseを保持し表示する、関数ならreturnで返すと区別。return文で関数呼出しを終了する旨を明記。loop-elseはforの要素尽了またはwhile条件が偽となる通常終了時で、break・return・例外の途中離脱では実行しないことを詳細で限定。continueの次回も取得可能/条件成立時に限る。"
+        }
+      ]
+    },
+    "nested-loop": {
+      "fingerprint": "e1a82167040ae154be61f91458d9930846109a0702ffc6d24942ac4e3ef9d7a4",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "関数の戻り値で処理を終える",
+          "evidence": "外側と内側の完了順を小さな例で説明。"
+        },
+        "accuracy": {
+          "status": "fail",
+          "anchor": "関数の戻り値で処理を終える",
+          "evidence": "回数積の条件、最内側breakは正確。return表現を修正。 修正要求：C7-03"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "関数の戻り値で処理を終える",
+          "evidence": "新規章。後続の入れ子データへ接続。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "関数の戻り値で処理を終える",
+          "evidence": "4問、必須3。回数・順序・break範囲。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "関数の戻り値で処理を終える",
+          "evidence": "表のday/hourと6出力対応。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C7-03",
+          "severity": "medium",
+          "sections": [
+            "accumulate",
+            "loop-control",
+            "nested-loop"
+          ],
+          "category": "accuracy",
+          "anchor": "関数の戻り値で処理を終える",
+          "finding": "7.3の「bが変わる」は名前bの束縛が変化したように読める。7.6のfound例はprintによる表示だが「Falseを返せます」と説明する。7.7「関数の戻り値で処理を終える」は戻り値自体とreturn文の制御効果を混同。7.6詳細の「breakで抜けなかった場合」にelseが実行されるという説明はreturnや例外で途中離脱する場合を含んでしまう。既習の参照・表示/戻り値の区別の退行。",
+          "fix": "bの参照先は同一、共有対象の内容が変化とする。foundはFalseを保持し表示する、関数ならreturnで返すと区別。return文で関数呼出しを終了する旨を明記。loop-elseはforの要素尽了またはwhile条件が偽となる通常終了時で、break・return・例外の途中離脱では実行しないことを詳細で限定。continueの次回も取得可能/条件成立時に限る。"
+        }
+      ]
+    },
+    "loop-check": {
+      "fingerprint": "e0271f29254b4e3e7d0dd925831808a289d2757b906bbdb5091aeb7113b3499c",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "どの入力ならreturnの位置の誤りを発見できますか",
+          "evidence": "正の合計と空入力の例題で検証を導入。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "どの入力ならreturnの位置の誤りを発見できますか",
+          "evidence": "初期化の誤り4と修正版6/0は正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "どの入力ならreturnの位置の誤りを発見できますか",
+          "evidence": "旧8.12の一般化・別入力検査につながる。"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "どの入力ならreturnの位置の誤りを発見できますか",
+          "evidence": "12問、必須8、初見10。初見関数診断の必須化不足。 修正要求：C7-04"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "どの入力ならreturnの位置の誤りを発見できますか",
+          "evidence": "2例題は問題・コード可視、答え折りたたみ。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C7-04",
+          "severity": "medium",
+          "sections": [
+            "while-loop",
+            "loop-check"
+          ],
+          "category": "assessment",
+          "anchor": "どの入力ならreturnの位置の誤りを発見できますか",
+          "finding": "F27：7.5の設計目標は「更新欠如、境界の違いを指摘」。境界違い（>=0対>0）の直接確認index3が任意。章末の必須8問はすべて短い出力・回数の予測で、章目標「期待・状態・修正を説明し新しい入力で確認」の関数の診断と検査入力選択はindex10の任意問だけ。しかも選択肢に期待値・実測値を全て書き、コードを読まなくても差がある選択肢を選べる。累積途中の状態は表だけで必須評価が最終値に偏る。",
+          "fix": "既存問の統合/昇格を優先し、必須ルートに境界条件の差、累積途中の値、関数中の初期化または早いreturnの原因と検査入力選択を含める。index10は選択肢に正答の根拠となる期待・実際を先出しせず、入力/理由を自分で判断させる。新規追加は必要最小限。必須理由を出題内容と一致させる。"
+        }
+      ]
+    }
+  },
+  "defects": [
+    {
+      "id": "C7-01",
+      "severity": "medium",
+      "sections": [
+        "for-items"
+      ],
+      "category": "readability",
+      "anchor": "件数が変わるたびにコードを変更する必要があります",
+      "finding": "冒頭は商品3種類の入荷数2/4/6と、処理対象の種類数・記録件数を混同する表現。各入荷数を変えるだけならprintの文数は変わらない。設計でL1導入予定の「走査」は定義なしで後続7.4に「走査元」が出る。イテラブルはL2の予告なのに新辞典で必須。",
+      "fix": "固定3件を個別に表示する場合と、記録の件数が増減しても同じforを使う場合を明確に対比する。走査を要素を順次調べる操作として局所導入（または7.4の語を既習表現へ）。イテラブルは概要・後続詳細とし、順に取得可能でも元が順序付きとは限らないことを短く限定。"
+    },
+    {
+      "id": "C7-02",
+      "severity": "medium",
+      "sections": [
+        "range"
+      ],
+      "category": "readability",
+      "anchor": "同じ確認メッセージを5回表示",
+      "finding": "5回同じメッセージの目的から、説明なしにrange(3)で0,1,2を表示する別の例に飛ぶ。図表説明「列は順に取り出される整数」「終了の列だけ」は実際の3列（記述、取り出す整数、回数）と一致しない。list(r)も初出の変換を実例後にしか説明しない。節内index2正答解説「開始1、終了7を除外します」は開始1も除外するように読める。",
+      "fix": "最初の例の目的と実際のコードを一致。表の1行をどう読み、なぜ終了値が整数列にないかを説明。list(r)は取り出した値を新しいリストにする操作と先に導入。range型とrange(...)が得る対象を明確に区別。解説を「開始1を含み、終了7を含まない」に修正。"
+    },
+    {
+      "id": "C7-03",
+      "severity": "medium",
+      "sections": [
+        "accumulate",
+        "loop-control",
+        "nested-loop"
+      ],
+      "category": "accuracy",
+      "anchor": "この例でbが変わるのは",
+      "finding": "7.3の「bが変わる」は名前bの束縛が変化したように読める。7.6のfound例はprintによる表示だが「Falseを返せます」と説明する。7.7「関数の戻り値で処理を終える」は戻り値自体とreturn文の制御効果を混同。7.6詳細の「breakで抜けなかった場合」にelseが実行されるという説明はreturnや例外で途中離脱する場合を含んでしまう。既習の参照・表示/戻り値の区別の退行。",
+      "fix": "bの参照先は同一、共有対象の内容が変化とする。foundはFalseを保持し表示する、関数ならreturnで返すと区別。return文で関数呼出しを終了する旨を明記。loop-elseはforの要素尽了またはwhile条件が偽となる通常終了時で、break・return・例外の途中離脱では実行しないことを詳細で限定。continueの次回も取得可能/条件成立時に限る。"
+    },
+    {
+      "id": "C7-04",
+      "severity": "medium",
+      "sections": [
+        "while-loop",
+        "loop-check"
+      ],
+      "category": "assessment",
+      "anchor": "任意：早すぎるreturnの追加診断。",
+      "finding": "F27：7.5の設計目標は「更新欠如、境界の違いを指摘」。境界違い（>=0対>0）の直接確認index3が任意。章末の必須8問はすべて短い出力・回数の予測で、章目標「期待・状態・修正を説明し新しい入力で確認」の関数の診断と検査入力選択はindex10の任意問だけ。しかも選択肢に期待値・実測値を全て書き、コードを読まなくても差がある選択肢を選べる。累積途中の状態は表だけで必須評価が最終値に偏る。",
+      "fix": "既存問の統合/昇格を優先し、必須ルートに境界条件の差、累積途中の値、関数中の初期化または早いreturnの原因と検査入力選択を含める。index10は選択肢に正答の根拠となる期待・実際を先出しせず、入力/理由を自分で判断させる。新規追加は必要最小限。必須理由を出題内容と一致させる。"
+    },
+    {
+      "id": "C78-01",
+      "severity": "minor",
+      "sections": [
+        "for-items",
+        "range",
+        "accumulate",
+        "dict-walk",
+        "sets",
+        "nested-data"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "イテラブル",
+      "finding": "章別prepare候補一覧では学習上重要な既習用語への初出解説リンクが不足する例がある：7.1 NameError/文字列、7.2 シーケンス/ValueError、7.3 参照/NameError、8.3 メソッド/タプル、8.4 ハッシュ値/KeyError、8.5 キー（最初の用例の意味を修正してリンク）/IndexError/KeyError。新辞典のrangeと複合代入が一律compound_stmtsを出典とするため参照先が直接の仕様ではない。",
+      "fix": "単なる一般語や部分一致はリンクしない。上記の節内初出の意味ある専門語を文脈判定して局所説明・リンクを追加。既存辞典の旧章定義は変更しない。rangeは標準型range、複合代入はsimple_stmtsの該当仕様を新章辞典に参照。章内初出の要件を満たし、旧42節のfingerprint保全。"
+    }
+  ],
+  "assessment_audit": {
+    "questions": 40,
+    "required": 29,
+    "optional": 11,
+    "fresh": 10,
+    "fresh_required": 8,
+    "required_fresh_correct_positions": [
+      4,
+      3,
+      1
+    ],
+    "required_fresh_length_cues": [
+      3,
+      3,
+      3,
+      1
+    ],
+    "cue_order": "longest-first,longest-last,shortest-first,shortest-last",
+    "exact_code_reuse": 0,
+    "interpretation": "章末必須の正答位置4/3/1。修正時に偏りを改善。"
+  },
+  "chapter_verdict": "fail",
+  "summary": {
+    "sections": 8,
+    "passed": 1,
+    "failed": 7,
+    "defect_groups": 5
+  }
+}
