@@ -1,0 +1,297 @@
+{
+  "candidate_commit": "e37e4dc2aaaca6072c8a4863a6f64e5ea86e0385",
+  "previous_reviewed_commit": "641c6486cbefe66440df4d48c2a80ec5dfa7d395",
+  "previous_independent_review": "assessment-f25-f27-independent.json",
+  "exact_change_ledger": "assessment-f25-f27-corrections.json",
+  "status": "ci_pending",
+  "questions": 239,
+  "required": 150,
+  "optional": 89,
+  "scope": {
+    "changed_bodies": [
+      "value-check",
+      "state-check",
+      "function-check",
+      "boundary",
+      "control-check",
+      "slice",
+      "sequence-check"
+    ],
+    "changed_question_content": [
+      {
+        "lesson": "type",
+        "index": 2,
+        "fields": [
+          "requirement_reason",
+          "question",
+          "options",
+          "feedback",
+          "revision",
+          "practice_cases"
+        ]
+      },
+      {
+        "lesson": "expr",
+        "index": 3,
+        "fields": [
+          "options",
+          "requirement_reason"
+        ]
+      },
+      {
+        "lesson": "name-rules",
+        "index": 1,
+        "fields": [
+          "feedback",
+          "requirement_reason"
+        ]
+      },
+      {
+        "lesson": "state-check",
+        "index": 10,
+        "fields": [
+          "question",
+          "feedback",
+          "revision",
+          "assessment_cases",
+          "requirement_reason"
+        ]
+      },
+      {
+        "lesson": "return-value",
+        "index": 2,
+        "fields": [
+          "options",
+          "feedback",
+          "revision"
+        ]
+      },
+      {
+        "lesson": "function-contract",
+        "index": 1,
+        "fields": [
+          "question",
+          "requirement_reason",
+          "revision"
+        ]
+      },
+      {
+        "lesson": "method",
+        "index": 3,
+        "fields": [
+          "question"
+        ]
+      }
+    ],
+    "added_questions": [
+      {
+        "lesson": "compare",
+        "count": 1
+      },
+      {
+        "lesson": "boolean-logic",
+        "count": 1
+      }
+    ],
+    "classification_and_rationale": "42節、全150必須問題の個別目標、従来から任意→必須の16問と新規2問を確認。必須ルートでのカバーと任意省略の妥当性を評価。",
+    "chapter_end_ui": "全6章の必須/任意初回・最新集計、全問一覧・任意未回答の影響、8個の修正した解答折りたたみ、旧評価版履歴・再回答・再読込。",
+    "dependency_impact": [
+      {
+        "from": [
+          "expr",
+          "type",
+          "name-rules"
+        ],
+        "to": [
+          "value-check",
+          "state-check",
+          "function-check",
+          "sequence-check"
+        ],
+        "check": "値・型・式・名前の区別に関係する既存説明・設問のみ。"
+      },
+      {
+        "from": [
+          "state-check",
+          "return-value",
+          "function-contract"
+        ],
+        "to": [
+          "function-check",
+          "control-check",
+          "sequence-check"
+        ],
+        "check": "更新前の値、None、引数なし呼び出し、表示と戻り値の整合。"
+      },
+      {
+        "from": [
+          "compare",
+          "boolean-logic",
+          "boundary"
+        ],
+        "to": [
+          "control-check",
+          "if-basic",
+          "if-else",
+          "short-circuit",
+          "nested-if"
+        ],
+        "check": "代入と等価比較、not、or、真偽結果と分岐経路、境界検査。"
+      },
+      {
+        "from": [
+          "slice"
+        ],
+        "to": [
+          "index",
+          "mutate",
+          "method",
+          "text-ops",
+          "sequence-check"
+        ],
+        "check": "取得・表示・戻り値、範囲と単一要素、半開範囲・別リストと参照共有の説明のみ。"
+      }
+    ],
+    "reuse": "前回横断独立審査における個別欠陥なしの非影響本文・図・辞典・設問の根拠を再利用。旧合格を新版へ自動移行しない。変更後の用語候補は章別prepare資料で独立確認。"
+  },
+  "ci": {
+    "run_id": 49539431118,
+    "job_id": 152524527474,
+    "status": "in_progress",
+    "conclusion": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/check_curriculum_r3.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python tests/test_r6_pipeline.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python tests/test_r7_pipeline.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py assessment-refresh",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run for chapter in 1 2 3 4 5 6; do",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/build_redesign_r3.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/build_redesign_r3.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run pip install -r requirements-test.txt",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python -m playwright install --with-deps chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python tests/redesign_r3_browser.py",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/r6_run_browser.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/r6_math_browser.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/r6_runtime.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Verify original assets and old version regression",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "pending",
+        "conclusion": null
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16879038218,
+        "name": "r7-preview-html",
+        "expired": false
+      }
+    ]
+  },
+  "fingerprints": null,
+  "fingerprint_status": "not_yet_retrieved",
+  "log_error": null,
+  "author_review": "変更箇所、全42節の必須目標対応、6章のprintと取得式の類例、旧IDと評価版を点検。独立審査と別。",
+  "human_trial": "not_run",
+  "physical_device": "not_run",
+  "independent_review": "pending",
+  "approval": "withheld_all_six",
+  "publication": "prohibited",
+  "next": "現行CIの残りの工程を確定、ログから42fingerprintを保存。失敗時は修正・再検査。独立審査開始はCI確定後。"
+}
