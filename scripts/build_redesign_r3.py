@@ -119,7 +119,7 @@ change("      function mountRecord() {", """      function mergeCandidateRecords
         const countRequired=assess.length?assess.filter(x=>x.q.required!==false):required;
         const countOptional=assess.length?assess.filter(x=>x.q.required===false):optional;
         const mandatory='<span data-required-summary="'+esc(l.id)+'">必須'+(assess.length?'章末評価（初回）':'問題（最新）')+'：'+format(tally(countRequired,!!assess.length),countRequired.length)+(assess.length?' ｜ 最新 '+tally(countRequired).correct+'/'+countRequired.length+' 正解':'')+'</span>';
-        const opt='<span data-optional-summary="'+esc(l.id)+'">任意'+(assess.length?'章末評価':'問題')+'：'+format(tally(countOptional,!!assess.length),countOptional.length)+'（未回答は必須の成績に含めない）</span>';
+        const opt='<span data-optional-summary="'+esc(l.id)+'">任意'+(assess.length?'章末評価（初回）':'問題（最新）')+'：'+format(tally(countOptional,!!assess.length),countOptional.length)+(assess.length?' ｜ 任意章末評価（最新）：'+format(tally(countOptional),countOptional.length):'')+'（未回答は必須の成績に含めない）</span>';
         if(!assess.length)return l.id.startsWith('R3-')?mandatory+'<br>'+opt:null;
         const counts={correct:0,wrong:0,revealed:0,unknown:0,unanswered:0};
         let exposed=0;

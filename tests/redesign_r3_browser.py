@@ -451,9 +451,14 @@ with sync_playwright() as p:
         i=opt[0];page.locator('main .exercise').nth(i).locator('.answer-option').nth(next(j for j in range(len(qs[i]['options'])) if j!=qs[i]['correct'])).click()
         after,optional=score()
         assert after==before and '誤答 1' in optional,(before,after,optional)
+        assert '任意章末評価（初回）' in optional and '任意章末評価（最新）' in optional,optional
+        page.locator('main .exercise').nth(i).locator('.answer-option').nth(qs[i]['correct']).click()
+        after,optional=score()
+        first,latest=optional.split(' ｜ 任意章末評価（最新）：')
+        assert after==before and '誤答 1' in first and '正解 1/'+str(len(opt)) in latest,(after,optional)
         page.reload()
         page.wait_for_function("(title)=>document.querySelector('#lesson h1')?.textContent===title",arg=l['title'])
-        assert score()[0]==before
+        assert score()==(before,optional)
         if l!=lessons[-1]:
             page.locator('main footer button.primary').click()
         page.close()

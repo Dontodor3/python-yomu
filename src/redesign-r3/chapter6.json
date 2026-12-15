@@ -197,7 +197,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "空リストの識別を確認する。"
       }
     ],
     "question": "次の代入文を実行した直後、名前readingsを評価して得られる対象は何ですか？",
@@ -218,7 +218,7 @@
       }
     ],
     "required": true,
-    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+    "requirement_reason": "複数要素を持つ一つのリストを確認する。"
   },
   {
     "id": "R3-6.2",
@@ -385,7 +385,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "負の位置番号から取得を確認する。"
       },
       {
         "question": "次の二行目の式を評価すると、どの値が得られますか？",
@@ -636,7 +636,7 @@
       }
     ],
     "required": true,
-    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+    "requirement_reason": "0始まりの位置から取得を確認する。"
   },
   {
     "id": "R3-6.3",
@@ -653,7 +653,7 @@
     "introduces": [
       "slice"
     ],
-    "body": "<p>測定記録から二日目と三日目だけを別のまとまりとして取り出したいとします。一つの位置から一つの<span data-reviewed-term=\"value\">値</span>を得るのでなく、指定範囲の値を順に含む<span data-reviewed-term=\"result\">結果</span>が必要です。<span data-reviewed-term=\"slice_concept\">スライス</span>は角括弧の内側に開始と終了の位置をコロンで区切って書きます。開始位置は含み終了位置は含みません。</p>\n<p>valuesという<span data-reviewed-term=\"name\">名前</span>に[10, 20, 30, 40]を設定します。最初の位置は0なので二番目と三番目の<span data-reviewed-term=\"collection_element\">要素</span>を含む範囲は1:3です。</p>\n<pre><code>values = [10, 20, 30, 40]\nprint(values[1])\nprint(values[1:3])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>20\n[20, 30]</pre></div>\n<p>2行目は<span data-reviewed-term=\"integer_r3\">整数</span>20を取得する<span data-reviewed-term=\"expression\">式</span>です。3行目は位置1から位置3の直前まで、つまり位置1と2を含む新しい<span data-reviewed-term=\"list_type\">リスト</span>を得ます。元のリストを短くする操作ではありません。図の上段は<span data-reviewed-term=\"index_concept\">インデックス</span>、青い二枠は取り出す要素です。左端の縦線は開始、右端は含めない終了境界です。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 115\" role=\"img\" aria-label=\"スライス1:3は位置1と2を含む\" style=\"max-width:440px;width:100%\"><text x=\"52\" y=\"21\" text-anchor=\"middle\">0</text><rect x=\"17\" y=\"30\" width=\"70\" height=\"43\" rx=\"4\" class=\"edu-box\"/><text x=\"52\" y=\"57\" text-anchor=\"middle\">10</text><text x=\"127\" y=\"21\" text-anchor=\"middle\">1</text><rect x=\"92\" y=\"30\" width=\"70\" height=\"43\" rx=\"4\" class=\"edu-accent\"/><text x=\"127\" y=\"57\" text-anchor=\"middle\">20</text><text x=\"202\" y=\"21\" text-anchor=\"middle\">2</text><rect x=\"167\" y=\"30\" width=\"70\" height=\"43\" rx=\"4\" class=\"edu-accent\"/><text x=\"202\" y=\"57\" text-anchor=\"middle\">30</text><text x=\"277\" y=\"21\" text-anchor=\"middle\">3</text><rect x=\"242\" y=\"30\" width=\"70\" height=\"43\" rx=\"4\" class=\"edu-box\"/><text x=\"277\" y=\"57\" text-anchor=\"middle\">40</text><path d=\"M90 25V82M240 25V82M90 83H240\" class=\"edu-arrow\"/><text x=\"90\" y=\"100\" text-anchor=\"middle\" font-size=\"11\">開始1</text><text x=\"240\" y=\"100\" text-anchor=\"middle\" font-size=\"11\">終了3（含めない）</text></svg></div><figcaption>開始1を含み終了3の直前まで。</figcaption></figure>\n<h3>省略と範囲外</h3>\n<p>開始を省略した[:2]は先頭から位置2の直前まで、終了を省略した[2:]は位置2から最後までです。終了が長さを超える通常のスライスは範囲内へ調整されます。開始と終了が同じなら取り出す位置がなく空リストです。</p>\n<pre><code>values = [10, 20, 30, 40]\nprint(values[:2])\nprint(values[2:])\nprint(values[2:10])\nprint(values[2:2])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[10, 20]\n[30, 40]\n[30, 40]\n[]</pre></div>\n<p><span data-reviewed-term=\"string\">文字列</span>をスライスすると文字列を得ます。一文字だけを取得する場合も文字列では結果は文字列です。</p>\n<pre><code>text = \"ABCDE\"\nprint(text[:2])\nprint(text[1:3])\nprint(text[-2:])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>AB\nBC\nDE</pre></div>\n<h3>間隔を指定する</h3>\n<p>一件おきに測定値を取り出すなら、values[0:4:2]の最後の2で間隔を指定できます。この<span data-reviewed-term=\"slice_step\">ステップ</span>の既定値は1です。負の間隔は逆向きに位置を選びます。</p>\n<pre><code>values = [10, 20, 30, 40]\nprint(values[0:4:2])\nprint(values[::-1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[10, 30]\n[40, 30, 20, 10]</pre></div>\n<p>操作欄で範囲指定を切り替えます。枠の上は位置、枠内は値、「取得」は選択した枠です。逆順では枠の配置は変えず中央に取得する順序を明示します。結果は下の表示で確認します。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n",
+    "body": "<p>測定記録から二日目と三日目だけを別のまとまりとして取り出したいとします。一つの位置から一つの<span data-reviewed-term=\"value\">値</span>を得るのでなく、指定範囲の値を順に含む<span data-reviewed-term=\"result\">結果</span>が必要です。<span data-reviewed-term=\"slice_concept\">スライス</span>は角括弧の内側に開始と終了の位置をコロンで区切って書きます。開始位置は含み終了位置は含みません。</p>\n<p>valuesという<span data-reviewed-term=\"name\">名前</span>に[10, 20, 30, 40]を設定します。最初の位置は0なので二番目と三番目の<span data-reviewed-term=\"collection_element\">要素</span>を含む範囲は1:3です。</p>\n<pre><code>values = [10, 20, 30, 40]\nprint(values[1])\nprint(values[1:3])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>20\n[20, 30]</pre></div>\n<p>2行目の括弧内の<code>values[1]</code>は<span data-reviewed-term=\"integer_r3\">整数</span>20を取得する<span data-reviewed-term=\"expression\">式</span>です。3行目の括弧内の<code>values[1:3]</code>は位置1から位置3の直前まで、つまり位置1と2を含む新しい<span data-reviewed-term=\"list_type\">リスト</span>を得ます。外側の<code>print</code>はそれぞれを表示します。<code>print(values[1])</code>と<code>print(values[1:3])</code>という呼び出し式全体の戻り値は、いずれも<code>None</code>です。元のリストを短くする操作ではありません。図の上段は<span data-reviewed-term=\"index_concept\">インデックス</span>、青い二枠は取り出す要素です。左端の縦線は開始、右端は含めない終了境界です。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 115\" role=\"img\" aria-label=\"スライス1:3は位置1と2を含む\" style=\"max-width:440px;width:100%\"><text x=\"52\" y=\"21\" text-anchor=\"middle\">0</text><rect x=\"17\" y=\"30\" width=\"70\" height=\"43\" rx=\"4\" class=\"edu-box\"/><text x=\"52\" y=\"57\" text-anchor=\"middle\">10</text><text x=\"127\" y=\"21\" text-anchor=\"middle\">1</text><rect x=\"92\" y=\"30\" width=\"70\" height=\"43\" rx=\"4\" class=\"edu-accent\"/><text x=\"127\" y=\"57\" text-anchor=\"middle\">20</text><text x=\"202\" y=\"21\" text-anchor=\"middle\">2</text><rect x=\"167\" y=\"30\" width=\"70\" height=\"43\" rx=\"4\" class=\"edu-accent\"/><text x=\"202\" y=\"57\" text-anchor=\"middle\">30</text><text x=\"277\" y=\"21\" text-anchor=\"middle\">3</text><rect x=\"242\" y=\"30\" width=\"70\" height=\"43\" rx=\"4\" class=\"edu-box\"/><text x=\"277\" y=\"57\" text-anchor=\"middle\">40</text><path d=\"M90 25V82M240 25V82M90 83H240\" class=\"edu-arrow\"/><text x=\"90\" y=\"100\" text-anchor=\"middle\" font-size=\"11\">開始1</text><text x=\"240\" y=\"100\" text-anchor=\"middle\" font-size=\"11\">終了3（含めない）</text></svg></div><figcaption>開始1を含み終了3の直前まで。</figcaption></figure>\n<h3>終了位置を含めない利点</h3>\n<p>開始と終了が0以上でリストの長さ以下、開始が終了以下、先頭から末尾へ1個ずつ進む場合には、取り出す個数は「終了 − 開始」です。例えば<code>values[1:3]</code>なら3 − 1 = 2個です。また<code>values[0:2]</code>は位置0と1、<code>values[2:4]</code>は位置2と3を選びます。終了と次の開始を同じ2にすると、重複も抜けもなく隣り合う二つの範囲に分けられます。終了位置を含まない範囲を半開区間と呼ぶことがあります。この個数の計算は、負の位置や範囲外、1以外の間隔にはそのまま適用できません。</p>\n<h3>省略と範囲外</h3>\n<p>開始を省略した[:2]は先頭から位置2の直前まで、終了を省略した[2:]は位置2から最後までです。終了が長さを超える通常のスライスは範囲内へ調整されます。開始と終了が同じなら取り出す位置がなく空リストです。</p>\n<pre><code>values = [10, 20, 30, 40]\nprint(values[:2])\nprint(values[2:])\nprint(values[2:10])\nprint(values[2:2])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[10, 20]\n[30, 40]\n[30, 40]\n[]</pre></div>\n<p><span data-reviewed-term=\"string\">文字列</span>をスライスすると文字列を得ます。一文字だけを取得する場合も文字列では結果は文字列です。</p>\n<pre><code>text = \"ABCDE\"\nprint(text[:2])\nprint(text[1:3])\nprint(text[-2:])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>AB\nBC\nDE</pre></div>\n<h3>間隔を指定する</h3>\n<p>一件おきに測定値を取り出すなら、values[0:4:2]の最後の2で間隔を指定できます。この<span data-reviewed-term=\"slice_step\">ステップ</span>の既定値は1です。負の間隔は逆向きに位置を選びます。</p>\n<pre><code>values = [10, 20, 30, 40]\nprint(values[0:4:2])\nprint(values[::-1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[10, 30]\n[40, 30, 20, 10]</pre></div>\n<p>操作欄で範囲指定を切り替えます。枠の上は位置、枠内は値、「取得」は選択した枠です。逆順では枠の配置は変えず中央に取得する順序を明示します。結果は下の表示で確認します。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n",
     "detail": "<p>負の開始・終了、負のステップ、境界の調整は標準型のシーケンス規則を参照します。ステップ0はValueErrorになります。リストのスライスは外側の新しいリストを作りますが内側の対象まで複製しません。共有と複製は次節と第9章で扱います。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/6.6\">旧6.6</a>、<a href=\"#lesson/8.2\">旧8.2</a>。</p>",
     "examples": [
       {
@@ -771,7 +771,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "終了を省略した範囲を確認する。"
       },
       {
         "question": "次のコードを実行すると、画面に何が表示されますか？",
@@ -992,7 +992,7 @@
       }
     ],
     "required": true,
-    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+    "requirement_reason": "開始を含み終了を含まない範囲を確認する。"
   },
   {
     "id": "R3-6.4",
@@ -1233,7 +1233,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "再束縛と元のリストを確認する。"
       },
       {
         "question": "次のコードを実行します。内容の等しさを調べる比較と、同じ一つのリストかを調べる比較は、それぞれどの真偽値を表示しますか？",
@@ -1254,7 +1254,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "リストの同一性を確認する。"
       },
       {
         "question": "次のコードを実行して、文字列の最初の文字をXに変更できますか？",
@@ -1331,7 +1331,7 @@
       }
     ],
     "required": true,
-    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+    "requirement_reason": "参照共有と要素変更を確認する。"
   },
   {
     "id": "R3-6.5",
@@ -1558,7 +1558,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "popの変更と戻り値を確認する。"
       },
       {
         "question": "名前aが指すリストの末尾に整数3を追加したいとします。追加後も名前aからそのリストを利用できるようにするには、どのコードが適切ですか？",
@@ -1579,10 +1579,10 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "元リストを使い続ける追加を確認する。"
       },
       {
-        "question": "次のコードを実行すると、画面にはいくつの要素を持つリストであることが表示されますか？",
+        "question": "次のコードを実行すると、最後のprintはどの整数を表示しますか？ その整数はリストaの要素数を表します。",
         "options": [
           "3",
           "4",
@@ -1651,7 +1651,7 @@
       }
     ],
     "required": true,
-    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+    "requirement_reason": "appendの対象変更とNoneを確認する。"
   },
   {
     "id": "R3-6.6",
@@ -1848,7 +1848,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "splitの戻り値の型を確認する。"
       },
       {
         "question": "次の式を評価すると、どのような値が得られますか？",
@@ -1940,7 +1940,7 @@
       }
     ],
     "required": true,
-    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+    "requirement_reason": "文字列操作と元の不変性を確認する。"
   },
   {
     "id": "R3-6.7",
@@ -1961,7 +1961,7 @@
     "introduces": [
       "sequence-check"
     ],
-    "body": "<p>複数の<span data-reviewed-term=\"value\">値</span>をまとめた記録を読む際に、<span data-reviewed-term=\"name\">名前</span>の<span data-reviewed-term=\"reference\">参照</span>先、<span data-reviewed-term=\"index_concept\">インデックス</span>、取得する範囲、対象自身の変更と<span data-reviewed-term=\"return_value\">戻り値</span>を区別します。実行結果を開く前に予測してください。</p>\n<h3>問題1：取り出す範囲と型（任意・飛ばしてよい）</h3>\n<p>四日分の配送数から二日目と三日目を取り出します。単一の位置を取得した結果と、範囲を取得した結果を比較します。</p>\n<pre class=\"prediction\"><code>counts = [8, 12, 6, 10]\nprint(counts[1])\nprint(counts[1:3])\nprint(counts[3:9])</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>counts = [8, 12, 6, 10]\nprint(counts[1])\nprint(counts[1:3])\nprint(counts[3:9])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n[12, 6]\n[10]</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>位置1の<span data-reviewed-term=\"integer_r3\">整数</span>12を得る<span data-reviewed-term=\"expression\">式</span>と、位置1と2を含む新しいリストを得る式は異なります。3:9の<span data-reviewed-term=\"slice_concept\">スライス</span>は存在する位置3だけを取り出します。</p>\n</details>\n<h3>問題2：共有した記録の変更（任意・飛ばしてよい）</h3>\n<p>二つの名前で同じ在庫記録を利用します。一方から最初の<span data-reviewed-term=\"collection_element\">要素</span>を更新し、その後もう一方の名前に別のリストを代入します。各表示時点でリストがいくつあり、どの名前がどれを指すか説明します。</p>\n<pre class=\"prediction\"><code>stock = [2, 5]\nbackup = stock\nstock[0] = 9\nprint(backup)\nbackup = [2, 5]\nprint(stock)\nprint(stock is backup)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>stock = [2, 5]\nbackup = stock\nstock[0] = 9\nprint(backup)\nbackup = [2, 5]\nprint(stock)\nprint(stock is backup)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[9, 5]\n[9, 5]\nFalse</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>2行目で同じリストを共有し3行目でその内容を変えます。<span data-reviewed-term=\"aliasing\">参照共有</span>なので最初の表示は[9, 5]です。5行目はbackupだけ別のリストへ結び直すためstockは[9, 5]のままで<span data-reviewed-term=\"identity\">同一性</span>はFalseです。</p>\n</details>\n<h3>問題3：AIが作った追加処理（任意・飛ばしてよい）</h3>\n<p>元のリストを使い続けながら末尾に値を追加したいという<span data-reviewed-term=\"specification\">仕様</span>に対し次の案が出ました。何が変更され、何が代入されるか考えます。</p>\n<pre class=\"prediction\"><code>items = [2, 4]\nitems = items.append(6)\nprint(items)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>items = [2, 4]\nitems = items.append(6)\nprint(items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p><span data-reviewed-term=\"append_r7\">append</span>は既存のリストを変更し戻り値として<span data-reviewed-term=\"none\">None</span>を返します。itemsがNoneを指すため変更後のリストをitemsから利用できません。items.append(6)だけを書けばよいです。</p>\n</details>\n<pre><code>items = [2, 4]\nitems.append(6)\nprint(items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[2, 4, 6]</pre></div>\n<h3>問題4：文字列から項目へ（任意・飛ばしてよい）</h3>\n<p>前後の空白を除いた後コンマで分割し最初の項目を表示する仕様です。text、cleaned、partsの種類と内容を予測します。</p>\n<pre class=\"prediction\"><code>text = \" red,blue \"\ncleaned = text.strip()\nparts = cleaned.split(\",\")\nprint(parts[0])\nprint(\"|\" + text + \"|\")</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>text = \" red,blue \"\ncleaned = text.strip()\nparts = cleaned.split(\",\")\nprint(parts[0])\nprint(\"|\" + text + \"|\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>red\n| red,blue |</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p><span data-reviewed-term=\"strip_r7\">strip</span>の結果cleanedは<span data-reviewed-term=\"string\">文字列</span>、<span data-reviewed-term=\"split_r7\">split</span>の結果partsはリスト、parts[0]は文字列redです。元のtextは空白付きの文字列のままです。<span data-reviewed-term=\"type\">型</span>にも注意します。</p>\n</details>\n<p>復習の後、別の<span data-reviewed-term=\"source\">コード</span>を使う章末評価8問に進みます。回答する前に答えと理由を考えます。初回と最新の正誤を別々に記録し、理由の自己説明は採点しません。</p>\n",
+    "body": "<p>複数の<span data-reviewed-term=\"value\">値</span>をまとめた記録を読む際に、<span data-reviewed-term=\"name\">名前</span>の<span data-reviewed-term=\"reference\">参照</span>先、<span data-reviewed-term=\"index_concept\">インデックス</span>、取得する範囲、対象自身の変更と<span data-reviewed-term=\"return_value\">戻り値</span>を区別します。実行結果を開く前に予測してください。</p>\n<h3>問題1：取り出す範囲と型（任意・飛ばしてよい）</h3>\n<p>四日分の配送数から二日目と三日目を取り出します。単一の位置を取得した結果と、範囲を取得した結果を比較します。</p>\n<pre class=\"prediction\"><code>counts = [8, 12, 6, 10]\nprint(counts[1])\nprint(counts[1:3])\nprint(counts[3:9])</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>counts = [8, 12, 6, 10]\nprint(counts[1])\nprint(counts[1:3])\nprint(counts[3:9])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n[12, 6]\n[10]</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>位置1の<span data-reviewed-term=\"integer_r3\">整数</span>12を得る<span data-reviewed-term=\"expression\">式</span>と、位置1と2を含む新しいリストを得る式は異なります。3:9の<span data-reviewed-term=\"slice_concept\">スライス</span>は存在する位置3だけを取り出します。</p>\n</details>\n<h3>問題2：共有した記録の変更（任意・飛ばしてよい）</h3>\n<p>二つの名前で同じ在庫記録を利用します。一方から最初の<span data-reviewed-term=\"collection_element\">要素</span>を更新し、その後もう一方の名前に別のリストを代入します。各表示時点でリストがいくつあり、どの名前がどれを指すか説明します。</p>\n<pre class=\"prediction\"><code>stock = [2, 5]\nbackup = stock\nstock[0] = 9\nprint(backup)\nbackup = [2, 5]\nprint(stock)\nprint(stock is backup)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>stock = [2, 5]\nbackup = stock\nstock[0] = 9\nprint(backup)\nbackup = [2, 5]\nprint(stock)\nprint(stock is backup)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[9, 5]\n[9, 5]\nFalse</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>2行目で同じリストを共有し3行目でその内容を変えます。<span data-reviewed-term=\"aliasing\">参照共有</span>なので4行目の表示時点ではstockとbackupが指すリストは1個で、両方とも[9, 5]を指します。5行目はbackupだけ別のリストへ結び直します。6行目と7行目の表示時点ではリストは2個あり、stockは[9, 5]、backupは[2, 5]を指します。二つは別の対象なので<span data-reviewed-term=\"identity\">同一性</span>はFalseです。</p>\n</details>\n<h3>問題3：AIが作った追加処理（任意・飛ばしてよい）</h3>\n<p>元のリストを使い続けながら末尾に値を追加したいという<span data-reviewed-term=\"specification\">仕様</span>に対し次の案が出ました。何が変更され、何が代入されるか考えます。</p>\n<pre class=\"prediction\"><code>items = [2, 4]\nitems = items.append(6)\nprint(items)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>items = [2, 4]\nitems = items.append(6)\nprint(items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p><span data-reviewed-term=\"append_r7\">append</span>は既存のリストを変更し戻り値として<span data-reviewed-term=\"none\">None</span>を返します。itemsがNoneを指すため変更後のリストをitemsから利用できません。items.append(6)だけを書けばよいです。</p>\n\n<pre><code>items = [2, 4]\nitems.append(6)\nprint(items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[2, 4, 6]</pre></div>\n</details>\n<h3>問題4：文字列から項目へ（任意・飛ばしてよい）</h3>\n<p>前後の空白を除いた後コンマで分割し最初の項目を表示する仕様です。text、cleaned、partsの種類と内容を予測します。</p>\n<pre class=\"prediction\"><code>text = \" red,blue \"\ncleaned = text.strip()\nparts = cleaned.split(\",\")\nprint(parts[0])\nprint(\"|\" + text + \"|\")</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>text = \" red,blue \"\ncleaned = text.strip()\nparts = cleaned.split(\",\")\nprint(parts[0])\nprint(\"|\" + text + \"|\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>red\n| red,blue |</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p><span data-reviewed-term=\"strip_r7\">strip</span>の結果cleanedは前後の空白が除かれた<span data-reviewed-term=\"string\">文字列</span>、<span data-reviewed-term=\"split_r7\">split</span>の結果partsはリストです。名前ごとの内容と<span data-reviewed-term=\"type\">型</span>は、textが<code>\" red,blue \"</code>（str）、cleanedが<code>\"red,blue\"</code>（str）、partsが<code>[\"red\", \"blue\"]</code>（list）です。parts[0]は文字列redなので最初にredが表示され、元のtextは前後に空白を残すため次は<code>| red,blue |</code>が表示されます。</p>\n</details>\n<p>復習の後、別の<span data-reviewed-term=\"source\">コード</span>を使う章末評価8問に進みます。回答する前に答えと理由を考えます。初回と最新の正誤を別々に記録し、理由の自己説明は採点しません。</p>\n",
     "detail": "<p>対象の型・位置・内容・同一性・戻り値を別々に記録します。複数の処理を連鎖させたコードでは一段ずつの値を予測します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/4.3.2\">旧4.3.2</a>、<a href=\"#lesson/8.2\">旧8.2</a>、<a href=\"#lesson/8.3\">旧8.3</a>、<a href=\"#lesson/8.4\">旧8.4</a>、<a href=\"#lesson/6.7\">旧6.7</a>。</p>",
     "examples": [
       {
@@ -2184,7 +2184,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "位置から要素を取得を確認する。"
       },
       {
         "question": "次のコードを実行すると、何が表示されるか、またはどのような失敗が起こりますか？",
@@ -2215,7 +2215,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "範囲外の単一取得の失敗を確認する。"
       },
       {
         "question": "次のコードを実行すると、画面に何が表示されますか？",
@@ -2245,7 +2245,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "範囲外を含むスライスを確認する。"
       },
       {
         "question": "次のコードを順に実行すると、最後のprintでリストはどのように表示されますか？",
@@ -2275,7 +2275,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "共有リストの要素変更を確認する。"
       },
       {
         "question": "次のコードを先頭から実行すると、最後の二つのprintは何をどの順番で表示しますか？",
@@ -2305,7 +2305,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "別リストと同一性を確認する。"
       },
       {
         "question": "次のコードでリストの一つの要素を取り除きます。取り除いた値と変更後のリストが、画面にどの順番で表示されますか？",
@@ -2365,7 +2365,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "対象変更と戻り値を確認する。"
       },
       {
         "question": "次のコードでは文字列を加工して分割します。最後のprintは何を表示しますか？",
@@ -2395,7 +2395,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "文字列処理の段階的追跡を確認する。"
       }
     ],
     "question": "次の二行目にあるスライスを評価すると、どの型の対象が得られますか？",

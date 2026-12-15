@@ -424,6 +424,23 @@ def validate_assessment_delta(before,after,ledger):
         l['body']=l['body'].replace('選択肢を開く前に','回答する前に')
     last=expected[-1]
     last['body']=re.sub(r'<h3>([^<]+)</h3>',lambda m:m.group(0) if m.group(1)=='復習と章末評価' else '<h3>'+m.group(1)+'（任意・飛ばしてよい）</h3>',last['body'])
+    # Preserve the original refresh check against its immutable reviewed candidate.
+    prior=json.loads(__import__('subprocess').check_output(['git','show','641c6486cbefe66440df4d48c2a80ec5dfa7d395:src/redesign-r3/chapter'+str(expected[0]['id'].split('-')[1].split('.')[0])+'.json'],cwd=ROOT,text=True))
+    assert expected==prior,'Original refresh delta changed'
+    corrections=load(R/'reviews'/'assessment-f25-f27-corrections.json')
+    assert corrections['baseline']=='641c6486cbefe66440df4d48c2a80ec5dfa7d395'
+    for row in corrections['rows']:
+        if row['lesson'] not in by: continue
+        l=by[row['lesson']]
+        assert set(row['fields'])<={'body','detail','requirement_reason'}
+        l.update(row['fields'])
+        for fix in row['questions']:
+            q=l['extra_questions'][fix['index']-1]
+            assert set(fix['after'])<={'question','options','feedback','correct','question_code','required','requirement_reason','revision','assessment_cases','practice_cases'}
+            if 'correct' in fix['after'] or 'assessment_cases' in fix['after']:
+                assert fix['after'].get('revision') and fix['after']['revision']!=q.get('revision')
+            q.update(fix['after'])
+        l['extra_questions'].extend(row['appended'])
     assert expected==after,'Unrecorded change (nonassessment content or question identity)'
 def assessment_refresh(p):
     import subprocess
@@ -432,6 +449,8 @@ def assessment_refresh(p):
     # Immutable comparison of all reference source files and concept data.
     for path in ['src/catalog.json','src/redesign-r3/terms.json','docs/education/curriculum-r3.json']:
         assert (ROOT/path).read_bytes()==subprocess.check_output(['git','show',ASSESSMENT_BASELINE+':'+path],cwd=ROOT),path
+    corrections=load(R/'reviews'/'assessment-f25-f27-corrections.json')
+    body_changes={row['lesson'] for row in corrections['rows'] if 'body' in row['fields']}
     reports=[]
     # Old machine evidence applies to unchanged content; no old approval is granted.
     for ch in range(1,7):
@@ -448,7 +467,9 @@ def assessment_refresh(p):
             old_l=next(z for z in old if z['stable_id']==id)
             old_links=r6.candidates(old_l['body'],p.terms)
             shape=lambda groups:{k:[(h['surface'],h['linked']) for h in hs] for k,hs in groups.items()}
-            assert shape(x['links']['groups'])==shape(old_links['groups']),(id,'technical term candidates changed')
+            if id not in body_changes:
+                assert shape(x['links']['groups'])==shape(old_links['groups']),(id,'technical term candidates changed')
+            # Changed bodies have exact delta checks above; independently review changed term candidates.
             for q in [l]+l['extra_questions']:
                 if q.get('assessment'):
                     for code in q.get('question_code',[]):
@@ -467,7 +488,10 @@ def assessment_refresh(p):
         required=[q for q in fresh if q['required']]
         assert len(required)>=6 and len(required)<len(fresh)
         reports.append({'chapter':ch,'fingerprints':{id:fingerprint(p,id) for id in ids},'questions':len(qs),'required':sum(q['required'] for q in qs),'fresh':len(fresh),'fresh_required':len(required),'choice_cues':choice_cue_audit(qs),'fresh_cues':choice_cue_audit(fresh)})
-    assert sum(x['questions'] for x in reports)==len(ledger['rows'])==237
+    assert len(ledger['rows'])==237
+    assert sum(x['questions'] for x in reports)==corrections['questions']==239
+    assert sum(x['required'] for x in reports)==corrections['required']==135
+    assert all(q['requirement_reason']!='この節または章の到達目標に必要な基本理解・判断を確認する。' for ch in range(1,7) for id in chapter_ids(p,str(ch)) for l in [p.current[id][1]] for q in [l]+l['extra_questions'] if q['required'])
     dump(W/'assessment-refresh.json',reports)
     print('ASSESSMENT_REFRESH',json.dumps(reports,ensure_ascii=False))
 

@@ -89,6 +89,22 @@ class Mutation(unittest.TestCase):
    after=[copy.deepcopy(self.project.current[i][1]) for i in p.chapter_ids(self.project,str(ch))]
    after[0]['correct']=(after[0]['correct']+1)%len(after[0]['options'])
    self.assertRaises(AssertionError,p.validate_assessment_delta,before,after,ledger)
+ def test_corrections_unique_inventory_and_required_coverage(self):
+  import contextlib, io
+  l=self.project.current['state-check'][1];q=l['extra_questions'][9]
+  self.assertEqual(q['assessment'],'before-after')
+  self.assertEqual(q['revision'],'r7-c3-before-after-v2')
+  self.assertIn('oldに保存',q['question'])
+  self.assertIn('位置と順序',q['question'])
+  for case in q['assessment_cases']:
+   ns={};out=io.StringIO()
+   with contextlib.redirect_stdout(out):exec(case['code'],ns)
+   self.assertEqual(out.getvalue(),case['stdout'])
+   valid=ns.get('old')==35 and ns.get('stock')==31 and out.getvalue()=='35\n31\n' and case['code'].endswith('print(old)\nprint(stock)')
+   self.assertEqual(valid,case is q['assessment_cases'][0])
+  for ident,needle in [('compare','=='),('boolean-logic','not blocked')]:
+   l=self.project.current[ident][1];qs=[l]+l['extra_questions']
+   self.assertTrue(any(q.get('required') and needle in q['question'] for q in qs))
  def test_chapter2_batch_a_figure_geometry(self):
   from xml.etree import ElementTree as ET
   import re

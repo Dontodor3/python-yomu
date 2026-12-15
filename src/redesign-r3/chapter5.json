@@ -220,7 +220,7 @@
           "以上なので10を含みます。"
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "境界を含む比較式を確認する。"
       },
       {
         "question": "次のコードを実行したとき、何が表示されますか？",
@@ -242,6 +242,34 @@
         ],
         "required": false,
         "requirement_reason": "異なる型の等価比較の追加例"
+      },
+      {
+        "question": "次のコードで、1行目の=と2行目の==はそれぞれ何を行いますか？",
+        "options": [
+          "=は代入、==は等しいかの比較",
+          "=は比較、==は代入",
+          "どちらも整数8を代入"
+        ],
+        "correct": 0,
+        "feedback": [
+          "1行目は名前countを整数8に束縛し、2行目は等しいかを調べてTrueを得ます。",
+          "Pythonでは=を代入に、==を等価比較に使います。",
+          "2行目は比較式なのでcountへの代入ではありません。"
+        ],
+        "question_code": [
+          {
+            "code": "count = 8\ncount == 8"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "count = 8\nprint(count == 8)",
+            "stdout": "True\n"
+          }
+        ],
+        "required": true,
+        "revision": "r7-compare-assignment-v1",
+        "requirement_reason": "代入の=と等価比較の==を確認する。"
       }
     ],
     "r7_model": {
@@ -285,7 +313,7 @@
       }
     ],
     "required": true,
-    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+    "requirement_reason": "比較式の評価結果と比較対象を確認する。"
   },
   {
     "id": "R3-5.2",
@@ -499,7 +527,7 @@
       }
     ],
     "required": true,
-    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+    "requirement_reason": "偽の条件でif本体だけを省略を確認する。"
   },
   {
     "id": "R3-5.3",
@@ -642,7 +670,7 @@
           "先が真なら後を調べません。"
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "独立したifと排他的分岐を確認する。"
       },
       {
         "question": "名前feeがまだ設定されていない環境で、次のコードを先頭から実行します。最後の行で何が起こりますか？",
@@ -719,7 +747,7 @@
       }
     ],
     "required": true,
-    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+    "requirement_reason": "最初に真となった本体を選ぶを確認する。"
   },
   {
     "id": "R3-5.4",
@@ -855,8 +883,8 @@
           "Aを反転します。",
           "片方または両方が真ならTrueです。"
         ],
-        "required": false,
-        "requirement_reason": "論理和の追加確認"
+        "required": true,
+        "requirement_reason": "orによる片方または両方の成立を確認する。"
       },
       {
         "question": "memberは会員か、validは期限内か、specialは特別許可があるかを表す真偽値です。会員であることが必須で、さらに期限内か特別許可の少なくとも一方を満たすときだけTrueを得たいとします。どの式が適切ですか？",
@@ -872,7 +900,35 @@
           "会員だけで許可されます。"
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "andとorの括弧による組合せを確認する。"
+      },
+      {
+        "question": "blockedは利用が禁止されているかを表す真偽値です。次のコードでは、禁止されていないことを表す式not blockedの値は何になりますか？",
+        "options": [
+          "False",
+          "None",
+          "True"
+        ],
+        "correct": 2,
+        "feedback": [
+          "blockedがFalseなのでnot blockedはTrueです。",
+          "notは真偽を反転し、真偽値を得ます。",
+          "禁止されていないのでnot blockedはTrueです。"
+        ],
+        "question_code": [
+          {
+            "code": "blocked = False\nnot blocked"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "blocked = False\nprint(not blocked)\nblocked = True\nprint(not blocked)",
+            "stdout": "True\nFalse\n"
+          }
+        ],
+        "required": true,
+        "revision": "r7-boolean-not-v1",
+        "requirement_reason": "notによる真偽反転を確認する。"
       }
     ],
     "r7_model": {
@@ -922,7 +978,7 @@
       }
     ],
     "required": true,
-    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+    "requirement_reason": "andによる両方の成立を確認する。"
   },
   {
     "id": "R3-5.5",
@@ -1065,7 +1121,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "orの左が真なら右の呼び出し省略を確認する。"
       },
       {
         "question": "次の式では、andの右側がFalseであることによって、左側の0で割る計算の失敗を防ぐことができますか？",
@@ -1130,7 +1186,7 @@
       }
     ],
     "required": true,
-    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+    "requirement_reason": "andの左が偽なら右は未評価を確認する。"
   },
   {
     "id": "R3-5.6",
@@ -1231,7 +1287,7 @@
           "名前は関係しません。"
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "字下げによるelseの所属を確認する。"
       },
       {
         "question": "次のコードを先頭から実行すると、画面に何がどの順番で表示されますか？",
@@ -1302,7 +1358,7 @@
       }
     ],
     "required": true,
-    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+    "requirement_reason": "外側の偽により内側は未評価を確認する。"
   },
   {
     "id": "R3-5.7",
@@ -1321,8 +1377,8 @@
     "introduces": [
       "boundary"
     ],
-    "body": "<p>配送できる荷物の重さは100kg以下とし、<span data-reviewed-term=\"integer_r3\">整数</span>の重さを受け取るとします。100kgも許可し101kgは拒否します。<span data-reviewed-term=\"program\">プログラム</span>が何をすべきかという<span data-reviewed-term=\"specification\">仕様</span>から、<span data-reviewed-term=\"expected\">期待結果</span>を求めます。許可ならTrue、拒否ならFalseです。</p>\n<p>判定が切り替わる境目の<span data-reviewed-term=\"value\">値</span>を<span data-reviewed-term=\"boundary_value\">境界値</span>と呼びます。整数なら100のすぐ前は99、すぐ後は101です。表の<span data-reviewed-term=\"input\">入力</span>と期待結果を実装を見る前に決めます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">重さ（kg）</th><th scope=\"col\">許可するか</th><th scope=\"col\">期待する戻り値</th></tr></thead><tbody><tr><td>99</td><td>許可</td><td>True</td></tr><tr><td>100</td><td>許可</td><td>True</td></tr><tr><td>101</td><td>拒否</td><td>False</td></tr></tbody></table></div>\n<p><span data-reviewed-term=\"ai\">AI</span>が以下の<span data-reviewed-term=\"function\">関数</span>を提案しました。引数weightを受け取って比較の答えを返し、外側の<span data-reviewed-term=\"print\">print</span>は答えを表示するための検査です。</p>\n<pre class=\"prediction\"><code>def allowed(weight):\n    return weight &lt; 100\n\nprint(allowed(99))\nprint(allowed(100))\nprint(allowed(101))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def allowed(weight):\n    return weight &lt; 100\n\nprint(allowed(99))\nprint(allowed(100))\nprint(allowed(101))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse</pre></div></details>\n<p>関数の<span data-reviewed-term=\"return_value\">戻り値</span>を表の期待と照合します。99と101は一致、100はFalseです。100より小さいと100以下の違いです。&lt;=に修正します。</p>\n<pre><code>def allowed(weight):\n    return weight &lt;= 100\n\nprint(allowed(99))\nprint(allowed(100))\nprint(allowed(101))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue\nFalse</pre></div>\n<p>検査する<span data-reviewed-term=\"testcase\">テストケース</span>を決めるとき、通常の利用<span data-reviewed-term=\"condition\">条件</span>内の例（正常ケース）と、不適切な入力などの例（異常ケース）を区別することがあります。101kgを受け取ってFalseを返すことも仕様通りの正常な動作です。拒否という答えと<span data-reviewed-term=\"exception\">例外</span>は別です。負の重さや<span data-reviewed-term=\"string\">文字列</span>を渡した場合の仕様はここでは未定義で、この検査だけで全入力に対応できるとは言えません。</p>\n<p>下の操作欄で99・100・101を選びます。中央は仕様から求めた期待と二種類の比較の実際の結果、下は誤例と修正版の表示です。比較<span data-reviewed-term=\"symbol\">記号</span>の違いが観測できる値を選ぶことが重要です。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>経路を一度通るだけでは不十分</h3>\n<p>99と101だけを試すと許可と拒否の両方が現れます。しかし誤例でも期待と一致します。条件付きの<span data-reviewed-term=\"processing\">処理</span>の各経路を通したかと、境目で正しい答えになるかは別です。連続的な数値では99.9、100、100.1のような例も考えます。どの値を試すかは許容する入力の<span data-reviewed-term=\"type\">型</span>や範囲によって決めます。</p>\n",
-    "detail": "<p>同じ扱いを受ける入力の集まりから代表例を選ぶ同値分割や、境界前後を調べる境界値分析を後続で扱います。分岐カバレッジだけでは境界の誤りを検出できないことがあります。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/5.5\">旧5.5</a>、<a href=\"#lesson/7.4\">旧7.4</a>、<a href=\"#lesson/7.10\">旧7.10</a>。</p>",
+    "body": "<p>配送できる荷物の重さは100kg以下とし、<span data-reviewed-term=\"integer_r3\">整数</span>の重さを受け取るとします。100kgも許可し101kgは拒否します。<span data-reviewed-term=\"program\">プログラム</span>が何をすべきかという<span data-reviewed-term=\"specification\">仕様</span>から、<span data-reviewed-term=\"expected\">期待結果</span>を求めます。許可ならTrue、拒否ならFalseです。</p>\n<p>判定が切り替わる境目の<span data-reviewed-term=\"value\">値</span>を<span data-reviewed-term=\"boundary_value\">境界値</span>と呼びます。整数なら100のすぐ前は99、すぐ後は101です。表の<span data-reviewed-term=\"input\">入力</span>と期待結果を実装を見る前に決めます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">重さ（kg）</th><th scope=\"col\">許可するか</th><th scope=\"col\">期待する戻り値</th></tr></thead><tbody><tr><td>99</td><td>許可</td><td>True</td></tr><tr><td>100</td><td>許可</td><td>True</td></tr><tr><td>101</td><td>拒否</td><td>False</td></tr></tbody></table></div>\n<p><span data-reviewed-term=\"ai\">AI</span>が以下の<span data-reviewed-term=\"function\">関数</span>を提案しました。引数weightを受け取って比較の答えを返し、外側の<span data-reviewed-term=\"print\">print</span>は答えを表示するための検査です。</p>\n<pre class=\"prediction\"><code>def allowed(weight):\n    return weight &lt; 100\n\nprint(allowed(99))\nprint(allowed(100))\nprint(allowed(101))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def allowed(weight):\n    return weight &lt; 100\n\nprint(allowed(99))\nprint(allowed(100))\nprint(allowed(101))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse</pre></div></details>\n<p>関数の<span data-reviewed-term=\"return_value\">戻り値</span>を表の期待と照合します。99と101は一致、100はFalseです。100より小さいと100以下の違いです。&lt;=に修正します。</p>\n<pre><code>def allowed(weight):\n    return weight &lt;= 100\n\nprint(allowed(99))\nprint(allowed(100))\nprint(allowed(101))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue\nFalse</pre></div>\n<p>検査する<span data-reviewed-term=\"testcase\">テストケース</span>を決めるとき、通常の利用<span data-reviewed-term=\"condition\">条件</span>内の例（正常ケース）と、不適切な入力などの例（異常ケース）を区別することがあります。101kgを受け取ってFalseを返すことも仕様通りの正常な動作です。拒否という答えと<span data-reviewed-term=\"exception\">例外</span>は別です。負の重さや<span data-reviewed-term=\"string\">文字列</span>を渡した場合の仕様はここでは未定義で、この検査だけで全入力に対応できるとは言えません。</p>\n<p>下の操作欄で99・100・101を選びます。中央は仕様から求めた期待と二種類の比較の実際の結果、下は誤例と修正版の表示です。比較<span data-reviewed-term=\"symbol\">記号</span>の違いが観測できる値を選ぶことが重要です。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>真偽の両方を試すだけでは不十分</h3>\n<p>99と101だけを試すと許可と拒否の両方が現れます。しかし誤例でも期待と一致します。この関数は比較結果をそのまま返すため、明示的なif文で二つの実行経路を選ぶ例ではありません。ここでは真と偽の両結果を確認しても境目の誤りを見落とします。ifとelseを用いる条件付きの<span data-reviewed-term=\"processing\">処理</span>でも、それぞれの本体を一度実行したか（分岐の検査）と、境目で仕様どおりの結果になるか（境界の検査）は別です。連続的な数値では99.9、100、100.1のような例も考えます。どの値を試すかは許容する入力の<span data-reviewed-term=\"type\">型</span>や範囲によって決めます。</p>\n",
+    "detail": "<p>同じ扱いを受ける入力の集まりから代表例を選ぶ同値分割や、境界前後を調べる境界値分析を後続で扱います。明示的なifとelseの両方を通したかを調べる検査（分岐カバレッジ）でも、境界で仕様に適合するかは別に検査します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/5.5\">旧5.5</a>、<a href=\"#lesson/7.4\">旧7.4</a>、<a href=\"#lesson/7.10\">旧7.10</a>。</p>",
     "examples": [
       {
         "title": "境界を含まない誤例",
@@ -1464,7 +1520,7 @@
           "境界の結果は別です。"
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "境界の前後だけの検査の限界を確認する。"
       },
       {
         "question": "100kg以下の荷物を許可する仕様で、101kgを受け取った関数がFalseを返しました。この動作について正しい説明はどれですか？",
@@ -1524,7 +1580,7 @@
       }
     ],
     "required": true,
-    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+    "requirement_reason": "境界の検査入力を選択を確認する。"
   },
   {
     "id": "R3-5.8",
@@ -1547,7 +1603,7 @@
     "introduces": [
       "control-check"
     ],
-    "body": "<p>ここでは<span data-reviewed-term=\"condition\">条件</span>付きの<span data-reviewed-term=\"function\">関数</span>を読み、どの<span data-reviewed-term=\"execution_path\">実行経路</span>が選ばれ、何を返すかを考えます。正しい<span data-reviewed-term=\"source\">コード</span>の予測と<span data-reviewed-term=\"specification\">仕様</span>との比較による診断を行います。</p>\n<h3>問題1：料金を決める関数（任意・飛ばしてよい）</h3>\n<p>6歳未満は0円、6歳以上18歳未満は500円、それ以外は900円の施設です。年齢は0以上の<span data-reviewed-term=\"integer_r3\">整数</span>とします。5、6、18を渡したときの表示と調べられる条件を予測します。returnは今回の呼び出しを終えて<span data-reviewed-term=\"value\">値</span>を返す<span data-reviewed-term=\"statement\">文</span>です。</p>\n<pre class=\"prediction\"><code>def fee(age):\n    if age &lt; 6:\n        return 0\n    elif age &lt; 18:\n        return 500\n    else:\n        return 900\n\nprint(fee(5))\nprint(fee(6))\nprint(fee(18))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def fee(age):\n    if age &lt; 6:\n        return 0\n    elif age &lt; 18:\n        return 500\n    else:\n        return 900\n\nprint(fee(5))\nprint(fee(6))\nprint(fee(18))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0\n500\n900</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>5は最初が真なので0を返して終了、elifは未<span data-reviewed-term=\"evaluation\">評価</span>です。6は最初が偽、次が真で500。18は二つとも偽で900です。<span data-reviewed-term=\"return_value\">戻り値</span>を外側の<span data-reviewed-term=\"print\">print</span>が表示します。</p>\n</details>\n<h3>問題2：実行できても仕様に反する（任意・飛ばしてよい）</h3>\n<p>0以上の整数を受け取り65歳以上ならTrueを返す関数が必要です。<span data-reviewed-term=\"ai\">AI</span>の案を65で調べます。<span data-reviewed-term=\"expected\">期待結果</span>を先に決め、実際の答えとの違いを説明します。</p>\n<pre class=\"prediction\"><code>def eligible(age):\n    return age &gt; 65\n\nprint(eligible(65))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def eligible(age):\n    return age &gt; 65\n\nprint(eligible(65))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>65は65より大きくないのでFalseですが仕様上はTrueです。age &gt;= 65に修正します。<span data-reviewed-term=\"boundary_value\">境界値</span>だけでなく64、66でも期待を求めます。</p>\n</details>\n<pre><code>def eligible(age):\n    return age &gt;= 65\n\nprint(eligible(64))\nprint(eligible(65))\nprint(eligible(66))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue</pre></div>\n<h3>問題3：条件の右側が必要か（任意・飛ばしてよい）</h3>\n<p>在庫が正で費用60を在庫数で割ると10以下のときTrueを返します。0、6を渡すとどうなるでしょうか。左が偽ならandの右側は評価しない<span data-reviewed-term=\"rule\">規則</span>に注目します。</p>\n<pre class=\"prediction\"><code>def accepted(stock):\n    return stock &gt; 0 and 60 / stock &lt;= 10\n\nprint(accepted(0))\nprint(accepted(6))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def accepted(stock):\n    return stock &gt; 0 and 60 / stock &lt;= 10\n\nprint(accepted(0))\nprint(accepted(6))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>0では左が偽で、<span data-reviewed-term=\"short_circuit\">短絡評価</span>により除算を行いません。6では左が真、60 / 6は10.0で右も真です。順番を反対にすると0の場合に失敗します。</p>\n</details>\n<p>解答付き例題と復習の後、別のコードを使う章末評価8問へ進みます。回答する前に答えと理由を考えます。初回と最新の回答を別々に記録します。理由は自己説明で自動採点されません。</p>\n",
+    "body": "<p>ここでは<span data-reviewed-term=\"condition\">条件</span>付きの<span data-reviewed-term=\"function\">関数</span>を読み、どの<span data-reviewed-term=\"execution_path\">実行経路</span>が選ばれ、何を返すかを考えます。正しい<span data-reviewed-term=\"source\">コード</span>の予測と<span data-reviewed-term=\"specification\">仕様</span>との比較による診断を行います。</p>\n<h3>問題1：料金を決める関数（任意・飛ばしてよい）</h3>\n<p>6歳未満は0円、6歳以上18歳未満は500円、それ以外は900円の施設です。年齢は0以上の<span data-reviewed-term=\"integer_r3\">整数</span>とします。5、6、18を渡したときの表示と調べられる条件を予測します。returnは今回の呼び出しを終えて<span data-reviewed-term=\"value\">値</span>を返す<span data-reviewed-term=\"statement\">文</span>です。</p>\n<pre class=\"prediction\"><code>def fee(age):\n    if age &lt; 6:\n        return 0\n    elif age &lt; 18:\n        return 500\n    else:\n        return 900\n\nprint(fee(5))\nprint(fee(6))\nprint(fee(18))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def fee(age):\n    if age &lt; 6:\n        return 0\n    elif age &lt; 18:\n        return 500\n    else:\n        return 900\n\nprint(fee(5))\nprint(fee(6))\nprint(fee(18))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0\n500\n900</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>5は最初が真なので0を返して終了、elifは未<span data-reviewed-term=\"evaluation\">評価</span>です。6は最初が偽、次が真で500。18は二つとも偽で900です。<span data-reviewed-term=\"return_value\">戻り値</span>を外側の<span data-reviewed-term=\"print\">print</span>が表示します。</p>\n</details>\n<h3>問題2：実行できても仕様に反する（任意・飛ばしてよい）</h3>\n<p>0以上の整数を受け取り65歳以上ならTrueを返す関数が必要です。<span data-reviewed-term=\"ai\">AI</span>の案を65で調べます。<span data-reviewed-term=\"expected\">期待結果</span>を先に決め、実際の答えとの違いを説明します。</p>\n<pre class=\"prediction\"><code>def eligible(age):\n    return age &gt; 65\n\nprint(eligible(65))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def eligible(age):\n    return age &gt; 65\n\nprint(eligible(65))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>65は65より大きくないのでFalseですが仕様上はTrueです。age &gt;= 65に修正します。<span data-reviewed-term=\"boundary_value\">境界値</span>だけでなく64、66でも期待を求めます。</p>\n\n<pre><code>def eligible(age):\n    return age &gt;= 65\n\nprint(eligible(64))\nprint(eligible(65))\nprint(eligible(66))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue</pre></div>\n</details>\n<h3>問題3：条件の右側が必要か（任意・飛ばしてよい）</h3>\n<p>在庫が正で費用60を在庫数で割ると10以下のときTrueを返します。0、6を渡すとどうなるでしょうか。左が偽ならandの右側は評価しない<span data-reviewed-term=\"rule\">規則</span>に注目します。</p>\n<pre class=\"prediction\"><code>def accepted(stock):\n    return stock &gt; 0 and 60 / stock &lt;= 10\n\nprint(accepted(0))\nprint(accepted(6))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def accepted(stock):\n    return stock &gt; 0 and 60 / stock &lt;= 10\n\nprint(accepted(0))\nprint(accepted(6))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>0では左が偽で、<span data-reviewed-term=\"short_circuit\">短絡評価</span>により除算を行いません。6では左が真、60 / 6は10.0で右も真です。順番を反対にすると0の場合に失敗します。</p>\n</details>\n<p>解答付き例題と復習の後、別のコードを使う章末評価8問へ進みます。回答する前に答えと理由を考えます。初回と最新の回答を別々に記録します。理由は自己説明で自動採点されません。</p>\n",
     "detail": "<p>入力条件→各比較の評価→所属する文→return・外部出力→仕様との一致の順に考えます。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/7.9\">旧7.9</a>、<a href=\"#lesson/7.10\">旧7.10</a>、<a href=\"#lesson/5.9\">旧5.9</a>。</p>",
     "examples": [
       {
@@ -1746,7 +1802,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "境界の真偽を確認する。"
       },
       {
         "question": "次のコードを先頭から実行すると、画面に何がどの順番で表示されますか？",
@@ -1776,7 +1832,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "if本体と後続文を確認する。"
       },
       {
         "question": "次のコードを先頭から実行すると、画面には何が表示されますか？",
@@ -1806,7 +1862,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "最初に真の本体を確認する。"
       },
       {
         "question": "次のコードを先頭から実行すると、画面には何が表示されますか？",
@@ -1836,7 +1892,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "複合条件の評価を確認する。"
       },
       {
         "question": "次のコードを先頭から実行すると、画面に何がどの順番で表示されますか？",
@@ -1866,7 +1922,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "短絡評価と省略を確認する。"
       },
       {
         "question": "次のコードを先頭から実行します。画面にはどの文字が、どの順番で表示されますか？",
@@ -1896,7 +1952,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "入れ子と文の所属を確認する。"
       },
       {
         "question": "商品数が20個以上ならTrueを返す関数が必要です。しかしAIが提案した関数は次のとおりです。どの数を引数として渡すと、仕様と異なる結果になることを確認できますか？",
@@ -1926,7 +1982,7 @@
           }
         ],
         "required": true,
-        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
+        "requirement_reason": "境界条件の仕様違反を確認する。"
       },
       {
         "question": "名前priceがまだ設定されていない環境で次のコードを先頭から実行します。最後のprintでは何が起こりますか？",
