@@ -2,7 +2,7 @@
   "baseline": "641c6486cbefe66440df4d48c2a80ec5dfa7d395",
   "review_head": "120162ef1f5c8509789e7ea5a20697ce30125c28",
   "source_review": "assessment-f25-f27-independent.json",
-  "status": "author_corrections_candidate_ci_pending",
+  "status": "reason_only_followup_ci_pending",
   "questions": 239,
   "required": 150,
   "optional": 89,
@@ -493,7 +493,7 @@
         {
           "index": 1,
           "after": {
-            "requirement_reason": "必須の到達目標：右辺評価時と代入後の値。"
+            "requirement_reason": "必須の到達目標：代入前の名前の参照先と右辺の評価値の区別。"
           }
         },
         {
@@ -712,7 +712,7 @@
         {
           "index": 1,
           "after": {
-            "requirement_reason": "必須の到達目標：呼び出しごとの引数と戻り値。"
+            "requirement_reason": "必須の到達目標：呼び出しごとに仮引数に対応する値を追う。"
           }
         }
       ],
@@ -1168,7 +1168,7 @@
           "index": 3,
           "after": {
             "required": true,
-            "requirement_reason": "必須の到達目標：replaceと文字列の連結を含む処理結果。"
+            "requirement_reason": "必須の到達目標：replaceの戻り値を使わない場合に元の文字列が変わらないこと。"
           }
         }
       ],
@@ -1183,7 +1183,7 @@
         {
           "index": 3,
           "after": {
-            "requirement_reason": "必須の到達目標：位置から要素を取得。"
+            "requirement_reason": "必須の到達目標：重複する値を含むリストの要素数。"
           }
         },
         {
@@ -1195,7 +1195,7 @@
         {
           "index": 5,
           "after": {
-            "requirement_reason": "必須の到達目標：範囲外を含むスライス。"
+            "requirement_reason": "必須の到達目標：終了位置を含まない一要素のスライスと単一要素取得の区別。"
           }
         },
         {
@@ -1267,7 +1267,7 @@
       },
       "text-ops": {
         "2": "joinの戻り値となる文字列",
-        "3": "replaceと文字列の連結を含む処理結果"
+        "3": "replaceの戻り値を使わない場合に元の文字列が変わらないこと"
       }
     },
     "required_indices": {
@@ -1533,5 +1533,57 @@
       }
     ],
     "limits": "Coverage mapping is author judgment; independent review needed. Not proof of human mastery."
+  },
+  "metadata_followup": {
+    "source": "docs/education/r7/reviews/assessment-f25-f27-corrections-independent.json",
+    "baseline": "a1bcec29ff8931e7aa9712bfb69789363256ee03",
+    "changes": [
+      {
+        "lesson": "rebind",
+        "index": 1,
+        "field": "requirement_reason",
+        "before": "必須の到達目標：右辺評価時と代入後の値。",
+        "after": "必須の到達目標：代入前の名前の参照先と右辺の評価値の区別。",
+        "anchor": "次のコードの2行目で、右辺の足し算の評価を終えた直後、まだ代入を行う前のxの参照先と右辺の値はそれぞれ何ですか？",
+        "path": "src/redesign-r3/chapter3.json"
+      },
+      {
+        "lesson": "call-frame",
+        "index": 1,
+        "field": "requirement_reason",
+        "before": "必須の到達目標：呼び出しごとの引数と戻り値。",
+        "after": "必須の到達目標：呼び出しごとに仮引数に対応する値を追う。",
+        "anchor": "次のコードでdouble(3)に続いてdouble(5)を呼び出します。2回目の呼び出しで、関数内部の名前nはどの整数を指しますか？",
+        "path": "src/redesign-r3/chapter4.json"
+      },
+      {
+        "lesson": "text-ops",
+        "index": 3,
+        "field": "requirement_reason",
+        "before": "必須の到達目標：replaceと文字列の連結を含む処理結果。",
+        "after": "必須の到達目標：replaceの戻り値を使わない場合に元の文字列が変わらないこと。",
+        "anchor": "次のコードを順に実行すると、最後のprintは何を表示しますか？",
+        "path": "src/redesign-r3/chapter6.json"
+      },
+      {
+        "lesson": "sequence-check",
+        "index": 3,
+        "field": "requirement_reason",
+        "before": "必須の到達目標：位置から要素を取得。",
+        "after": "必須の到達目標：重複する値を含むリストの要素数。",
+        "anchor": "次のコードを実行すると、画面には何が表示されますか？",
+        "path": "src/redesign-r3/chapter6.json"
+      },
+      {
+        "lesson": "sequence-check",
+        "index": 5,
+        "field": "requirement_reason",
+        "before": "必須の到達目標：範囲外を含むスライス。",
+        "after": "必須の到達目標：終了位置を含まない一要素のスライスと単一要素取得の区別。",
+        "anchor": "次のコードを実行すると、画面に何が表示されますか？",
+        "path": "src/redesign-r3/chapter6.json"
+      }
+    ],
+    "scope": "exactly five requirement_reason fields; required indices, IDs, scoring, revisions and all other lesson fields unchanged"
   }
 }

@@ -1,9 +1,9 @@
 {
-  "candidate_commit": "7697aef311cb84a97cc319979fb8cd742b925b4a",
+  "candidate_commit": null,
   "previous_reviewed_commit": "641c6486cbefe66440df4d48c2a80ec5dfa7d395",
   "previous_independent_review": "assessment-f25-f27-independent.json",
   "exact_change_ledger": "assessment-f25-f27-corrections.json",
-  "status": "limited_review_failed_metadata_only",
+  "status": "reason_only_followup_ci_pending",
   "questions": 239,
   "required": 150,
   "optional": 89,
@@ -152,147 +152,69 @@
         "check": "取得・表示・戻り値、範囲と単一要素、半開範囲・別リストと参照共有の説明のみ。"
       }
     ],
-    "reuse": "前回横断独立審査における個別欠陥なしの非影響本文・図・辞典・設問の根拠を再利用。旧合格を新版へ自動移行しない。変更後の用語候補は章別prepare資料で独立確認。"
+    "reuse": "前回横断独立審査における個別欠陥なしの非影響本文・図・辞典・設問の根拠を再利用。旧合格を新版へ自動移行しない。変更後の用語候補は章別prepare資料で独立確認。",
+    "final_re_review": {
+      "only": [
+        {
+          "lesson": "rebind",
+          "index": 1,
+          "field": "requirement_reason",
+          "before": "必須の到達目標：右辺評価時と代入後の値。",
+          "after": "必須の到達目標：代入前の名前の参照先と右辺の評価値の区別。",
+          "anchor": "次のコードの2行目で、右辺の足し算の評価を終えた直後、まだ代入を行う前のxの参照先と右辺の値はそれぞれ何ですか？",
+          "path": "src/redesign-r3/chapter3.json"
+        },
+        {
+          "lesson": "call-frame",
+          "index": 1,
+          "field": "requirement_reason",
+          "before": "必須の到達目標：呼び出しごとの引数と戻り値。",
+          "after": "必須の到達目標：呼び出しごとに仮引数に対応する値を追う。",
+          "anchor": "次のコードでdouble(3)に続いてdouble(5)を呼び出します。2回目の呼び出しで、関数内部の名前nはどの整数を指しますか？",
+          "path": "src/redesign-r3/chapter4.json"
+        },
+        {
+          "lesson": "text-ops",
+          "index": 3,
+          "field": "requirement_reason",
+          "before": "必須の到達目標：replaceと文字列の連結を含む処理結果。",
+          "after": "必須の到達目標：replaceの戻り値を使わない場合に元の文字列が変わらないこと。",
+          "anchor": "次のコードを順に実行すると、最後のprintは何を表示しますか？",
+          "path": "src/redesign-r3/chapter6.json"
+        },
+        {
+          "lesson": "sequence-check",
+          "index": 3,
+          "field": "requirement_reason",
+          "before": "必須の到達目標：位置から要素を取得。",
+          "after": "必須の到達目標：重複する値を含むリストの要素数。",
+          "anchor": "次のコードを実行すると、画面には何が表示されますか？",
+          "path": "src/redesign-r3/chapter6.json"
+        },
+        {
+          "lesson": "sequence-check",
+          "index": 5,
+          "field": "requirement_reason",
+          "before": "必須の到達目標：範囲外を含むスライス。",
+          "after": "必須の到達目標：終了位置を含まない一要素のスライスと単一要素取得の区別。",
+          "anchor": "次のコードを実行すると、画面に何が表示されますか？",
+          "path": "src/redesign-r3/chapter6.json"
+        }
+      ],
+      "affected_lessons": [
+        "rebind",
+        "call-frame",
+        "text-ops",
+        "sequence-check"
+      ],
+      "unchanged_lessons": 38,
+      "prior_independent_review": "docs/education/r7/reviews/assessment-f25-f27-corrections-independent.json",
+      "review_limit": "five reasons, exact source delta, fresh CI and fingerprint evidence only; reuse all other independent evidence"
+    }
   },
   "ci": {
-    "run_id": 49541844108,
-    "job_id": 152532822901,
-    "status": "completed",
-    "conclusion": "success",
-    "steps": [
-      {
-        "name": "Set up job",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run actions/checkout@v4",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run actions/setup-python@v5",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run python scripts/check_curriculum_r3.py",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run python tests/test_r6_pipeline.py",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run python tests/test_r7_pipeline.py",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run python scripts/r7_pipeline.py assessment-refresh",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run for chapter in 1 2 3 4 5 6; do",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run python scripts/build_redesign_r3.py",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run actions/setup-python@v5",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run python scripts/build_redesign_r3.py",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run actions/upload-artifact@v4",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run pip install -r requirements-test.txt",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run python -m playwright install --with-deps chromium",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run python tests/redesign_r3_browser.py",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run python tests/r6_run_browser.py",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run python tests/r6_math_browser.py",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run python tests/r6_runtime.py",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Verify original assets and old version regression",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Run actions/upload-artifact@v4",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Post Run actions/setup-python@v5",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Post Run actions/setup-python@v5",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Post Run actions/checkout@v4",
-        "status": "completed",
-        "conclusion": "success"
-      },
-      {
-        "name": "Complete job",
-        "status": "completed",
-        "conclusion": "success"
-      }
-    ],
-    "artifacts": [
-      {
-        "name": "r7-pilot-evidence",
-        "id": 16880957535,
-        "expired": false
-      },
-      {
-        "name": "r7-preview-html",
-        "id": 16880486699,
-        "expired": false
-      }
-    ]
+    "status": "not_yet_identified",
+    "conclusion": null
   },
   "fingerprints": {
     "run": "5bb507b1ce2dc66526ae3eed040bc4feaed927b64a878705cb0697f866cc835b",
@@ -311,14 +233,14 @@
     "name": "b0d38bdbd9e5eeb7786553cdb3f83c253f0223e681c72004fedbd1b4e026fcc7",
     "name-rules": "dbb1dfeaf89563a8ed3769d1b925c13b8eed12a93481238023aa2a759f71782e",
     "object-min": "3f89c4fd3a4ca2269461cf5028fa0fa23862e488695d89c5b67578208e96637a",
-    "rebind": "76ba1c8ea2a758608635101e4e7506af75facfff0b1a2994ccb7f161af695c24",
+    "rebind": null,
     "statement": "83bf39961bc6bf92cfe6c75aaefcc3f7420f07f669ff9421ed705f3c4b6b87be",
     "unbound": "0731cec2d6b40dd3f36f1a08b88a87a6e9443a25995dfec41de18ecac283784c",
     "state-check": "f8f2ba297277b5119cc80cbbaaae201fccd8eb772232a0f5ca1182c93c75afa2",
     "call": "d81dc114ada2aacebd17a5a0c98b79692784aca2523d1531b77b0f7b7a424d2f",
     "return-value": "dc9c576739e8621d5a76e99daaa0b4f08663ed538cd49a65ff9c4d013dde1904",
     "define": "c105ef9e03ac28ef00d05b3a1076f9d0291ce955be44c316a2125608b852888c",
-    "call-frame": "1c081c156e4f9108b398d8cc0a26d19c2a4afaf1d45eae25986cae225a11b6ac",
+    "call-frame": null,
     "function-contract": "798853e271ffccc2d77888a3a1f5a4f74b1ffcd7d78c87a52f3512e6706ba11d",
     "input-convert": "ed725ceb9737c1b79d52ddb376aa6f6b9716bc1652815ec4604c6a40980385d7",
     "function-check": "8bc8197a342e80862809d4f34a2f8098bdf496df071acffe7dfb2ec8069551f0",
@@ -335,24 +257,18 @@
     "slice": "b98778abd1c736d38d9a00323749c1e3f6fa4fdf34141a7f2a504b611f232806",
     "mutate": "8733a19bda4d7ea4b02d8e6f1b95252141a6c4322acf8903e2efba2c43d7000e",
     "method": "fad0d5a11a1c8859cc5f8b842d00742fd04d779dc6991ec180e38224c7df1d1b",
-    "text-ops": "bf686a1b42878b3f69489e176518c1dd58fdfd32d2c7f1e8f311fd393117e3c6",
-    "sequence-check": "eb20ea17ddeed5b2b88cb4c61aa388ea2119befd9e4eb77dd31971f012dd4dfd"
+    "text-ops": null,
+    "sequence-check": null
   },
-  "fingerprint_status": "42 current CI fingerprints match previous CI and saved records",
+  "fingerprint_status": "38 unaffected fingerprints retained; four changed fingerprints pending fresh CI log",
   "log_error": null,
   "author_review": "変更箇所、全42節の必須目標対応、6章のprintと取得式の類例、旧IDと評価版を点検。独立審査と別。",
   "human_trial": "not_run",
   "physical_device": "not_run",
-  "independent_review": {
-    "status": "failed_metadata_only",
-    "record": "docs/education/r7/reviews/assessment-f25-f27-corrections-independent.json",
-    "resolved": 9,
-    "remaining": 1,
-    "remaining_fields": 5
-  },
+  "independent_review": "pending_reason_only",
   "approval": "withheld_all_six",
   "publication": "prohibited",
-  "next": "F27-01の5件の理由メタデータのみ修正・差分台帳整合・必要CI・42fingerprint確定。限定再審査は5件と版/検査証拠のみ。全合格まで統合内部承認保留。",
+  "next": "新CI全工程と42fingerprintを確認（38一致・4変更）、5項目のみの差分証拠を保存。全合格後に審査チャット1へ最終限定再審査を引き渡す。",
   "previous_failed_ci": {
     "run_id": 49539431118,
     "job_id": 152524527474,
@@ -549,51 +465,240 @@
     "lesson_changes": 0
   },
   "prior_candidate_commit": "e37e4dc2aaaca6072c8a4863a6f64e5ea86e0385",
-  "verification": {
+  "verification": null,
+  "previous_round": {
     "candidate_commit": "7697aef311cb84a97cc319979fb8cd742b925b4a",
-    "verified_head": "e9badaf3e5210eefdc09a160b77dd223317a4676",
-    "post_candidate_files": [
-      "HANDOFF.md",
-      "docs/education/r7/PROGRESS.json",
-      "docs/education/r7/reviews/assessment-f25-f27-corrections-evidence.json"
-    ],
-    "questions": 239,
-    "required": 150,
-    "optional": 89,
-    "fingerprint_count": 42,
-    "mismatches": 0,
-    "chapters": [
-      {
-        "chapter": 1,
-        "questions": 42,
-        "required": 21
-      },
-      {
-        "chapter": 2,
-        "questions": 56,
-        "required": 34
-      },
-      {
-        "chapter": 3,
-        "questions": 36,
-        "required": 23
-      },
-      {
-        "chapter": 4,
-        "questions": 39,
-        "required": 23
-      },
-      {
-        "chapter": 5,
-        "questions": 34,
-        "required": 24
-      },
-      {
-        "chapter": 6,
-        "questions": 32,
-        "required": 25
-      }
-    ],
-    "all_steps_passed": true
+    "ci": {
+      "run_id": 49541844108,
+      "job_id": 152532822901,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/check_curriculum_r3.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tests/test_r6_pipeline.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tests/test_r7_pipeline.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/r7_pipeline.py assessment-refresh",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run for chapter in 1 2 3 4 5 6; do",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/build_redesign_r3.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python scripts/build_redesign_r3.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pip install -r requirements-test.txt",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tests/redesign_r3_browser.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tests/r6_run_browser.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tests/r6_math_browser.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tests/r6_runtime.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify original assets and old version regression",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "r7-pilot-evidence",
+          "id": 16880957535,
+          "expired": false
+        },
+        {
+          "name": "r7-preview-html",
+          "id": 16880486699,
+          "expired": false
+        }
+      ]
+    },
+    "fingerprints": {
+      "run": "5bb507b1ce2dc66526ae3eed040bc4feaed927b64a878705cb0697f866cc835b",
+      "data-flow": "ecb2eb6bc877534e9cfa32fee801c04d9d4a97842becfff5e9849e0315772288",
+      "language": "6de0060b1260828da881706f9056db07f1ed8bd4f220dc7b77b6bb2ec336834d",
+      "run-modes": "a4e1f4856e78049cb60f48e8d11f1dd727a1b960cc6535a5af76711d8ac7ec4a",
+      "expect": "aaca4cb47e48abec5e04f065ce5439c27e150be1c38a7b1f8d86668da385380c",
+      "entry-check": "49ab57c61dd3c76b2330e8169f34d9798c466e2270ea2f6a584f685c5f181cf4",
+      "value": "ab11b6bf57ffdcc763d3b28c756a6358ebbecc08f45c899eefdaf2438f09a023",
+      "type": "95ca73315db2c192d0d864f5ffb1e366e853ebd0e15a20d48c7a47e304532a97",
+      "expr": "dce2960074c61651756f7387b9f7285beb5c364f3d6aec3bf7f782644ebf0e68",
+      "operator": "e96f5e90b85c00005c00820a2591b4efc910974204484d84681c7b883eb2fc7d",
+      "arith": "0989be23f1d926f9256bf609d6c972e063e82a6efcc2482b11535896f13a9197",
+      "precedence": "c2e2124f4068c4b018d62305aac1d6976ce24eca70ea9f03b8335426c628553a",
+      "value-check": "1a0357ea10af07e83c2052668aadf1c867019c5b5081ca4dc23dbc6e7f439481",
+      "name": "b0d38bdbd9e5eeb7786553cdb3f83c253f0223e681c72004fedbd1b4e026fcc7",
+      "name-rules": "dbb1dfeaf89563a8ed3769d1b925c13b8eed12a93481238023aa2a759f71782e",
+      "object-min": "3f89c4fd3a4ca2269461cf5028fa0fa23862e488695d89c5b67578208e96637a",
+      "rebind": "76ba1c8ea2a758608635101e4e7506af75facfff0b1a2994ccb7f161af695c24",
+      "statement": "83bf39961bc6bf92cfe6c75aaefcc3f7420f07f669ff9421ed705f3c4b6b87be",
+      "unbound": "0731cec2d6b40dd3f36f1a08b88a87a6e9443a25995dfec41de18ecac283784c",
+      "state-check": "f8f2ba297277b5119cc80cbbaaae201fccd8eb772232a0f5ca1182c93c75afa2",
+      "call": "d81dc114ada2aacebd17a5a0c98b79692784aca2523d1531b77b0f7b7a424d2f",
+      "return-value": "dc9c576739e8621d5a76e99daaa0b4f08663ed538cd49a65ff9c4d013dde1904",
+      "define": "c105ef9e03ac28ef00d05b3a1076f9d0291ce955be44c316a2125608b852888c",
+      "call-frame": "1c081c156e4f9108b398d8cc0a26d19c2a4afaf1d45eae25986cae225a11b6ac",
+      "function-contract": "798853e271ffccc2d77888a3a1f5a4f74b1ffcd7d78c87a52f3512e6706ba11d",
+      "input-convert": "ed725ceb9737c1b79d52ddb376aa6f6b9716bc1652815ec4604c6a40980385d7",
+      "function-check": "8bc8197a342e80862809d4f34a2f8098bdf496df071acffe7dfb2ec8069551f0",
+      "compare": "8e6b06e8e2a43a0f5a641e1f1e67b34a9eb897ccbaa1ba1eba8bbf42f67f07bf",
+      "if-basic": "5af8b4a90c7fa4233ead90c0946a0505434b3a0a8d2df1993d289c6a37874859",
+      "if-else": "0f5d26bac31df2ef91fbc8c8e6f9cbd5b5d0b4b50980b18d0494176817c842eb",
+      "boolean-logic": "fd11e7e56d3aa9061810fe95f280af54b724d8a5353f8f3da996c704dbbe08d3",
+      "short-circuit": "23f0800e7ef2503ccecaa6d2a34c464ffe99fda3cb373a30ff8f17e6228b1a9d",
+      "nested-if": "bea7879969c78a953afef3712d5e74b5a29b4665a07cfef9fc310af06dbc5a80",
+      "boundary": "02419d6991b4b661f3d5f56b886e5eb194cc7385048ecfafe3bb16b07926977e",
+      "control-check": "f7909a2701ced817461d02cf5c0a33b4b5d05f692d081d2f93443a5d7e150d1a",
+      "sequence": "81f5a2d19fead02388458d866d92c68cb3048c1fb217beeec3cd29a2046f3924",
+      "index": "8c6296a6fed6f3a7f5a06e077a7f910004e33916b68b56025a2d71bf49626fbb",
+      "slice": "b98778abd1c736d38d9a00323749c1e3f6fa4fdf34141a7f2a504b611f232806",
+      "mutate": "8733a19bda4d7ea4b02d8e6f1b95252141a6c4322acf8903e2efba2c43d7000e",
+      "method": "fad0d5a11a1c8859cc5f8b842d00742fd04d779dc6991ec180e38224c7df1d1b",
+      "text-ops": "bf686a1b42878b3f69489e176518c1dd58fdfd32d2c7f1e8f311fd393117e3c6",
+      "sequence-check": "eb20ea17ddeed5b2b88cb4c61aa388ea2119befd9e4eb77dd31971f012dd4dfd"
+    },
+    "verification": {
+      "candidate_commit": "7697aef311cb84a97cc319979fb8cd742b925b4a",
+      "verified_head": "e9badaf3e5210eefdc09a160b77dd223317a4676",
+      "post_candidate_files": [
+        "HANDOFF.md",
+        "docs/education/r7/PROGRESS.json",
+        "docs/education/r7/reviews/assessment-f25-f27-corrections-evidence.json"
+      ],
+      "questions": 239,
+      "required": 150,
+      "optional": 89,
+      "fingerprint_count": 42,
+      "mismatches": 0,
+      "chapters": [
+        {
+          "chapter": 1,
+          "questions": 42,
+          "required": 21
+        },
+        {
+          "chapter": 2,
+          "questions": 56,
+          "required": 34
+        },
+        {
+          "chapter": 3,
+          "questions": 36,
+          "required": 23
+        },
+        {
+          "chapter": 4,
+          "questions": 39,
+          "required": 23
+        },
+        {
+          "chapter": 5,
+          "questions": 34,
+          "required": 24
+        },
+        {
+          "chapter": 6,
+          "questions": 32,
+          "required": 25
+        }
+      ],
+      "all_steps_passed": true
+    },
+    "independent_review": "docs/education/r7/reviews/assessment-f25-f27-corrections-independent.json"
   }
 }
