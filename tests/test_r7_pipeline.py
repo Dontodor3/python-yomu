@@ -21,6 +21,14 @@ class Mutation(unittest.TestCase):
   b=p.load(p.R/'baselines/chapter1-r63.json');n=copy.deepcopy(b);n[0]['extra_questions'].append(copy.deepcopy(n[0]['extra_questions'][0]));p.verify_legacy_examples(b,n)
  def test_changed_old_answer_rejected(self):
   b=p.load(p.R/'baselines/chapter1-r63.json');n=copy.deepcopy(b);n[0]['extra_questions'][0]['correct']=99;self.assertRaises(AssertionError,p.verify_legacy_examples,b,n)
+ def test_exact_recorded_question_correction(self):
+  b=p.load(p.R/'baselines/chapter1-r63.json');n=copy.deepcopy(b);repairs=p.load(p.R/'reviews/chapter1-question-repairs.json')['repairs']
+  for fix in repairs:
+   l=next(x for x in n if x['stable_id']==fix['stable_id']);l['extra_questions'][fix['extra_index']]=copy.deepcopy(fix['after'])
+  p.verify_legacy_examples(b,n,repairs)
+  self.assertRaises(AssertionError,p.verify_legacy_examples,b,n)
+  n[4]['extra_questions'][0]['correct']=0
+  self.assertRaises(AssertionError,p.verify_legacy_examples,b,n,repairs)
  def test_script_and_interactive_display(self):
   for source,script,interactive in [('2 + 3','','5\n'),('print(2 + 3)','5\n','5\n'),('print(3 + 4)','7\n','7\n')]:
    for mode,expected in [('exec',script),('single',interactive)]:

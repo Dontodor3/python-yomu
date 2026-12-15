@@ -86,6 +86,23 @@ with sync_playwright() as p:
                                 assert '出力なし' in screen or '何も' in screen
                             else:
                                 assert answer in screen
+            if l['id']=='R3-1.5':
+                page.locator('#price').select_option('120')
+                page.locator('#method').select_option('いつも3個')
+                page.locator('#qty').select_option('3')
+                assert 'まだ実行していません' in page.locator('#visual').inner_text()
+                page.locator('#test-run').click()
+                assert '360円' in page.locator('#visual').inner_text()
+                page.locator('#qty').select_option('4')
+                assert 'まだ実行していません' in page.locator('#visual').inner_text()
+                page.locator('#test-run').click()
+                assert '480円' in page.locator('#visual').inner_text() and '360円' in page.locator('#visual').inner_text()
+                page.locator('#method').select_option('入力した個数を掛ける')
+                page.locator('#test-run').click()
+                assert '120 * 4 = 480円' in page.locator('#visual').inner_text()
+                page.locator('#price').select_option('200')
+                page.locator('#test-run').click()
+                assert '200 * 4 = 800円' in page.locator('#visual').inner_text()
             if l['id']=='R3-1.3':
                 body=page.locator('#lesson-prose').inner_text()
                 assert '広義の人工言語の一種' in body and 'エスペラント' in body

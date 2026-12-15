@@ -31,14 +31,28 @@ def check_cards(x,decisions):
         else:errs.append({'unresolved':k})
     return errs
 
-def verify_legacy_examples(before,after):
-    """Pilot only: all authored example/question records must remain. Later substitutions need review."""
+def verify_legacy_examples(before,after,repairs=()):
+    """Retain all pilot assets except exact, recorded defect corrections."""
+    slots={}
+    for repair in repairs:
+        key=(repair['stable_id'],repair['extra_index'])
+        assert key not in slots and repair['defect'] and repair['reason'].strip(),('invalid repair',key)
+        slots[key]=repair
+    used=set()
     for l in before:
         n=next(z for z in after if z['stable_id']==l['stable_id'])
         for field in ('question','options','correct','feedback'):
             assert n[field]==l[field],(l['stable_id'],field,'changed/removed pilot asset')
-        for field in ('examples','extra_questions'):
-            assert n[field][:len(l[field])]==l[field],(l['stable_id'],field,'changed/removed pilot asset')
+        assert n['examples'][:len(l['examples'])]==l['examples'],(l['stable_id'],'examples','changed/removed pilot asset')
+        expected=list(l['extra_questions'])
+        for j,q in enumerate(expected):
+            key=(l['stable_id'],j)
+            if key in slots:
+                repair=slots[key]
+                assert repair['before']==q and repair['after']!=q,(key,'repair does not match baseline')
+                expected[j]=repair['after'];used.add(key)
+        assert n['extra_questions'][:len(expected)]==expected,(l['stable_id'],'extra_questions','changed/removed pilot asset')
+    assert used==set(slots),('unused or invalid repair',set(slots)-used)
 
 def prepare(p,chapter):
     ids=chapter_ids(p,chapter);packets=[p.packet(i) for i in ids]; terms={k:v for x in packets for k,v in x['dictionary'].items()}
@@ -88,7 +102,7 @@ def status(p):
     dump(R/'PROGRESS.json',data);print({k:v for k,v in data.items() if k!='rows'});return data
 
 def pilot(p):
-    ids=chapter_ids(p,'1');before=load(R/'baselines/chapter1-r63.json');after=[p.current[i][1] for i in ids];verify_legacy_examples(before,after)
+    ids=chapter_ids(p,'1');before=load(R/'baselines/chapter1-r63.json');after=[p.current[i][1] for i in ids];verify_legacy_examples(before,after,load(R/'reviews/chapter1-question-repairs.json')['repairs'])
     decisions=load(R/'reviews/term-decisions.json');errs=[]
     for i in ids:
         x=p.packet(i);es=check_cards(x,decisions[i]);errs.extend([{'id':i,'issue':e} for e in es])
