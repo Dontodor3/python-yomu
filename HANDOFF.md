@@ -1,2 +1,3 @@
 # Pythonを読む — 最新引き継ぎ
-第1章内部承認済み。第2章第1回独立審査4/7、C2-01〜04を2.3/2.6/2.7に修正、旧2.3.5模型はinput-convertへ具体的移管予定（未実装）。合格4節は不変。旧審査記録は保持。次：CI、用語候補、著者点検、最新fingerprint、影響範囲証拠の確定。第3章は第2章承認後、正式公開禁止。
+第1章内部承認済み。第2章第1回独立審査4/7のC2-01〜04を一括修正・著者点検済み。原稿 6659b066ca6397cac264dc7599f1a1a6e77dfcf9、blob e30bd5cefbae79528a9422802c5858134ddab727。CI 49458652627 構造・用語・実行・両版ビルド成功、最終ブラウザ/回帰終了未確認。審査正本 chapter2-independent.json（第1回判定）を維持、旧版原稿 baselines/chapter2-round1.json、改訂記録 reviews/chapter2-repair-round1.md、再審査証拠 reviews/chapter2-rereview-evidence.json。第2章2.1/2.2/2.5は同一指紋で審査証拠再利用可能。2.4は原稿同一、2.3依存指紋変更のみ。2.3/2.6/2.7は変更箇所と影響範囲の再審査。旧2.3.5 c2failure模型は第4章 input-convert へ移管予定（未実装、chapter2-rereview-evidence.jsonのdeferred_assets参照）。
+次：CI 49458652627の全工程成功とCHAPTER2_BCの最新fingerprintを確定、記録更新後に影響限定独立再審査。 機械検査失敗時は修正担当へ戻す。第3章への移行は第2章承認後。正式公開・mainマージ禁止。人間試読0。
