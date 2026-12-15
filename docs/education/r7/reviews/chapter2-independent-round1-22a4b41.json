@@ -1,0 +1,342 @@
+{
+  "chapter": 2,
+  "round": 1,
+  "role": "independent_ai",
+  "session_ref": "2026-12-15 第2章独立教育審査担当チャット（執筆側とは別、内部会話ID取得不可）",
+  "reviewed_commit": "d52676cebb741d70dce837e1935097746b62f4fc",
+  "manuscript_commit": "6a889462beaac41f03679daf9086e1f462872db9",
+  "manuscript_blob": "803fabfbe4225bf4e06b5e43434287900bd13581",
+  "mechanical_commit": "6a889462beaac41f03679daf9086e1f462872db9",
+  "mechanical_run": "https://github.com/Dontodor3/python-yomu/actions/runs/49452283984",
+  "scope": {
+    "current": "全7節本文・詳細・36例・52問・158局所カードを取得し読解。SVG座標/文言、模型生成JS、trace、章末記録実装・専用ブラウザテスト、カリキュラム章目標、資産索引、R6基準原稿、旧2.3.1/2.3.5/2.2.3/5.2/5.3/2.3.2/6.1/3.2.1/6.2/2.3.3/2.1.2関連実文を照合。旧31例同一レコード、32問の問題文保持を検査。第1章C1-07〜10を独立集計・実装確認。",
+    "limits": "全旧履歴、全体辞典全項目、全183候補語の除外理由の個別再審査、旧2.1.1/5.1の全実文、研究全原典の再取得は未実施。旧6.1/6.2は関連部分。独立ブラウザ再実行、実機、人間試読、Python recordコマンド、fingerprint再生成未実施。保存三資料とアンカーを照合。盲検ではない。時間/利用量未計測。",
+    "version_check": "HEAD d52676c、候補6a88946から管理文書のみ。原稿blob一致、PROGRESS/pilot-status/evidence全7fingerprint一致。指定CI全工程成功。",
+    "specifications": [
+      "https://docs.python.org/3.14/reference/datamodel.html",
+      "https://docs.python.org/3.14/reference/lexical_analysis.html",
+      "https://docs.python.org/3.14/reference/expressions.html",
+      "https://docs.python.org/3.14/library/functions.html#print"
+    ],
+    "deferred": "名前・同一性・比較・進法・浮動小数点精度の体系は後置を認めるが移管先実装未承認。"
+  },
+  "lessons": {
+    "value": {
+      "fingerprint": "8bb72ddfab13f148ef5756bf9b007bc2114d68347fd0609142e1722005bcf709",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "商品番号の最初の0を取り除くと別の商品の番号になる場合があります。",
+          "evidence": "在庫数と識別番号から値、整数、文字列、引用符、操作へ進む。東京という非数字例も導入。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "引用符を外して",
+          "evidence": "非ゼロ十進整数先頭0不可、表記と内容と表示、リテラルと計算を区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "同じ画面表示に至る二つの経路を比べます。",
+          "evidence": "旧2.3.2/6.1の二経路・番号・表記比較を回収。進法と名前は後置。旧4例4問保全。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "出荷先を識別する4文字のコード0075を保持するには？",
+          "evidence": "6問正誤と解説を確認。新例46/0075で同一原理適用、章末の別事例と分離。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "右の黒い枠は画面で、矢印はprintによる表示を表します。",
+          "evidence": "SVG二経路、枠、矢印が説明通り。16局所カードと局所例を確認。"
+        }
+      },
+      "defects": []
+    },
+    "type": {
+      "fingerprint": "1389c445ab44a1254fce53554547552219cd8f24597f9ea00a1f6c12f164ef00",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "どんな処理ができるかは、使う値の種類によって違います。",
+          "evidence": "加算/連結から型、float、混在失敗、目的による型選択。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "floatは小数部分がある数だけの型ではありません。",
+          "evidence": "4.0と整数4、数値型混在、TypeError、有限精度、object/型の詳細が正確。型変換の仕組みは後置。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "内部では2を基準とする数の表現を有限の桁数で使っているため",
+          "evidence": "旧3.2.1の型と操作、旧6.2の近似例を保持。オブジェクト同一性と二進小数は後章。旧5例3問保全。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "二つの数量の合計10を表示する修正は？",
+          "evidence": "5問正答・解説を確認。目的と型選択が対応、型名暗記に限定しない。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "ここで学んだ三つの型を、扱う内容と代表的な操作で比較したものです。",
+          "evidence": "表の比較軸、18局所カード。type/class例は任意で未習語を必須にしない。"
+        }
+      },
+      "defects": []
+    },
+    "expr": {
+      "fingerprint": "aa54d78d8d9cba9522c462d084d744fb1dbe129094c33e22ef8996ef36e415c8",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "fail",
+          "anchor": "式であることは記述の分類であり、評価がいつでも成功するという意味ではありません。",
+          "evidence": "値を直接指定する記述と計算、式の成立と評価失敗は明瞭。ただしprint全体の分類を確定しない（C2-01）。"
+        },
+        "accuracy": {
+          "status": "fail",
+          "anchor": "元のコードが",
+          "evidence": "式・評価・リテラル・文法/構文/意味・最適化への配慮は妥当。括弧内の結果、呼び出し全体の結果、画面出力の三者を分けない（C2-01）。"
+        },
+        "legacy": {
+          "status": "fail",
+          "anchor": "式の評価に伴い、値を得る以外の動作が起きる場合もあります。",
+          "evidence": "旧2.3.1の図、旧2.3.5の三者対照、旧5例5問は回収。旧print返値と入れ子例が欠落（C2-01）。名前のある旧模型は具体的移管を要す。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "を順に分類すると？",
+          "evidence": "7問の正誤と解説を確認。式成立と評価失敗、評価と無出力の練習は妥当。全体の評価結果の診断はC2-01で要求。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "枠は記述の範囲、線は値を計算に使う関係を示します。",
+          "evidence": "24カードと二つのSVGを確認。図が書換えを示さない旨明記。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C2-01",
+          "severity": "major",
+          "anchor": "式であることは記述の分類であり、評価がいつでも成功するという意味ではありません。",
+          "reason": "2.3の中心例print(3 + 5)は括弧内の整数8と画面の文字8を分けるが、呼び出し全体も式であり正常終了時の評価結果がNoneという第三の内容を説明しない。旧2.3.1詳細にprint(8)の返値Noneとprint(print(8))がある。第1章1.4ではNoneを既習。2.7の『その値の型…一行目がint、二行目がstr』『どちらも整数の値を得る式で、printがその値を表示します』は括弧内の式と一行全体の評価結果の指示対象が曖昧。",
+          "impact": "式と文を分類する第3章の前に、print全体は式ではない、または表示した整数を返すという誤概念を招く。章目標の評価・値・出力の区別に直結。",
+          "required_fix": "2.3本編で3 + 5、print(3 + 5)、各評価結果と画面出力を明示的に区別。既習Noneを短く再導入。旧入れ子例または等価な説明を回収し、図・カード・2.7の指示対象を明確化。新規コードで括弧内/全体/出力を識別する評価を追加または統合。関数体系と式文体系は後章。"
+        }
+      ]
+    },
+    "operator": {
+      "fingerprint": "5a7367ef6abe013d6e9c10a77b79ca9763c9b7de946c27995449dc87368a3b27",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "文字の個数と意味を持つまとまりの個数は同じとは限りません。",
+          "evidence": "文字/記号、操作と対象、演算/演算子/被演算子、単項二項、区切りの順。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "Pythonでは-5は一つの整数",
+          "evidence": "負数とリテラル、単項二項、引用符内の*、型による+が適切。詳細の3.14字句分類=と+=/:=は公式2.7と一致。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "中央の演算子を選び直す模型です。",
+          "evidence": "旧2.2.3の演算子と対象の図、同じ記号の役割、操作模型を回収。比較・代入は後置。旧2例4問保全。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "9 + -4 の+と-は何項の演算子？",
+          "evidence": "6問の正答と解説確認。項数と文字数、引用符内の印を区別。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "左右の青い枠は値を指定する式、中央の橙色の枠は演算子です。",
+          "evidence": "SVGの左右式と演算子・下段の値対応、25カード。operandの構造と実行の用法。JSで8/5固定演算子切替。"
+        }
+      },
+      "defects": []
+    },
+    "arith": {
+      "fingerprint": "7b1ee4d182cdc28e5a46c7d55949864059a67a87c2d7c8fff1d0de2bc7260e4c",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "満杯の箱の数3と、必要な箱数4を混同しないようにします。",
+          "evidence": "目的の差から/ // %、正整数から負の商、演算一覧、0除算。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "整数同士の床除算は「小数部分を取り除く」操作ではなく",
+          "evidence": "商以下最大整数、剰余復元、負の除数の詳細、浮動小数点の限定、ゼロ除算3種、累乗を確認。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "品物の個数が0以上の整数で、箱の容量が正の整数の場合に限り",
+          "evidence": "旧5.2の箱詰め・必要箱数・負の数直線・C比較・負除数を復元。int変換は後置。旧5例4問保全。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "29個を6個ずつ箱に詰める。満杯の箱数と余りを求める式は？",
+          "evidence": "6問正答解説、負床除算とゼロ除算の分類、箱数と余り。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "青い丸五つを囲む枠は満杯の箱、茶色の丸は余った品物です。",
+          "evidence": "SVG15青丸2茶丸、数直線、JS容量5と0,4,12,17,23の表示が一致。23カード。"
+        }
+      },
+      "defects": []
+    },
+    "precedence": {
+      "fingerprint": "f4238f57965c316be37c9c15f5d24bb80bcf10d61758c78329b5980255d6d574",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "文字が連続していることと、構造上の一つのまとまりであることは別です。",
+          "evidence": "異なる結果から優先順位、括弧、構文木、結合規則、時間順へ。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "通常の二項の算術演算では、左側の式を評価し、次に右側の式を評価し、その値を使って演算します。",
+          "evidence": "公式6.16/6.17と一致。**右結合、単項符号非対称も正確。"
+        },
+        "legacy": {
+          "status": "fail",
+          "anchor": "優先順位表や、単項マイナスと累乗を組み合わせる場合の細則は必要時に公式仕様を参照します。",
+          "evidence": "旧構文木、括弧対照、段階表、結合規則、旧3例5問を保持。ただし旧5.3の算術全体の優先順位参照機能欠落（C2-03）。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "18 - 4 - 3 の構造と結果は？",
+          "evidence": "7問正誤解説確認。既習算術全体の構造予測追加をC2-03で要求。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "枝は式を構成する関係を示し",
+          "evidence": "二つのSVG・trace4行、22カード確認。構文木は本文定義済み、個別辞典項目は未確認。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C2-03",
+          "severity": "medium",
+          "anchor": "優先順位表や、単項マイナスと累乗を組み合わせる場合の細則は必要時に公式仕様を参照します。",
+          "reason": "2.6は*と+、-左結合、**右結合、評価順、詳細に単項-と**の例を示すが、旧5.3の既習算術演算の優先順位の参照（累乗、単項符号、* / // %、二項+ -）が欠落。除算系と乗算の同順位、累乗と乗除算の順位は現本文から判断できない。",
+          "impact": "12 // 3 * 2、7 + 2 ** 3、20 - 6 / 2等の既習演算子だけのAIコードでも判断に必要な参照が足りない。",
+          "required_fix": "既習算術演算だけのコンパクトな優先順位・結合方向の参照を回収し、累乗と単項符号の非対称を維持。乗除算系同順位と累乗を混ぜた新例/練習を追加。暗記不要、構造と時間順を区別。"
+        }
+      ]
+    },
+    "value-check": {
+      "fingerprint": "5b34b0eeeb2de16479eb164d9ac3ab4ddecfc330a029e43f663f71ecefcf4ae4",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "fail",
+          "anchor": "どちらも整数の値を得る式で、printがその値を表示します。",
+          "evidence": "復習から評価へ進む順序は良い。print全体と括弧内の式の指示対象が曖昧（C2-01）。"
+        },
+        "accuracy": {
+          "status": "fail",
+          "anchor": "その値の型（取り得る値と対応する操作を定める種類）は一行目が",
+          "evidence": "括弧内の結果の型と一行全体の結果を明確化（C2-01）。他の計算・分類は正確。『合計個数78』はC2-04。"
+        },
+        "legacy": {
+          "status": "fail",
+          "anchor": "誤例はそれぞれ独立して実行する例です。",
+          "evidence": "旧7例7問保全、旧2.1.2の三者対照を説明するが複数行の先行処理差を失う（C2-02）。"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "以下の復習7問は例題の内容を確かめる問題です。",
+          "evidence": "全15問確認、復習7/初見8分離、14コード既出同一なし。C1-07〜10の再発なし。C2-01/02の診断を評価へ反映、C2-04の誤答解説修正。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "理由を言葉で説明できるかは自己点検します",
+          "evidence": "30カード、開閉式解答、選択肢前自己説明と初回記録。エラー報告と標準出力を分ける。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C2-02",
+          "severity": "medium",
+          "anchor": "誤例はそれぞれ独立して実行する例です。",
+          "reason": "2.7の三誤例は各一行で標準出力なし。旧2.1.2の通常ファイル一括実行では、最初のprint(開始)の後に不完全な掛け算またはゼロ除算を置き、構文エラーでは先行行も実行されず、実行中の例外なら先行出力が残ることを対照した。現2.3/2.7ではこの診断機能がない。旧2.3.5の同一除算構造で人数だけ変える模型は名前未習のため移管可能だが、具体的移管先を確認できない。",
+          "impact": "複数行のAIコードでエラーが起きた際、どこまで処理が進んだか判断できない。旧資産の重要な診断機能の低下。",
+          "required_fix": "既習printだけの二行ファイル一括実行対照を本編に復元。対話モードとの範囲差、標準出力とエラー報告を説明し、先行出力を予測する新規問題を追加/統合。例外の最小語義を必要時に補う。旧c2failureは具体的安定IDへ移管記録または未習構文不要の同等模型を回収。"
+        },
+        {
+          "id": "C2-04",
+          "severity": "minor",
+          "anchor": "棚Aに13個、棚Bに6個ある。",
+          "reason": "初見type-purposeの誤答解説『掛け算では合計個数78となってしまいます。』は積78を合計個数と呼ぶ。正答・実行結果は正しい。",
+          "impact": "期待する合計と実際の演算結果を区別する教育目標に反する表現。",
+          "required_fix": "掛け算の結果は78で、求める合計19とは一致しない等に訂正。"
+        },
+        {
+          "id": "C2-01",
+          "severity": "major",
+          "anchor": "どちらも整数の値を得る式で、printがその値を表示します。",
+          "reason": "2.3のC2-01が波及。括弧内の整数を求める式とprint全体が返すNoneを区別しない曖昧な表現。",
+          "impact": "式と文を分類する第3章の前に、print全体は式ではない、または表示した整数を返すという誤概念を招く。章目標の評価・値・出力の区別に直結。",
+          "required_fix": "2.3と連動し一行/括弧内/全体を明確化、評価へ反映。"
+        }
+      ]
+    }
+  },
+  "assessment_audit": {
+    "questions": 52,
+    "initial_assessments": 8,
+    "positions": [
+      18,
+      18,
+      16
+    ],
+    "initial_positions": [
+      3,
+      3,
+      2
+    ],
+    "longest_first": [
+      21,
+      52
+    ],
+    "longest_last": [
+      23,
+      52
+    ],
+    "shortest_first": [
+      12,
+      52
+    ],
+    "shortest_last": [
+      15,
+      52
+    ],
+    "initial_longest_first": [
+      2,
+      8
+    ],
+    "initial_longest_last": [
+      1,
+      8
+    ],
+    "initial_shortest_first": [
+      4,
+      8
+    ],
+    "initial_shortest_last": [
+      2,
+      8
+    ],
+    "exact_assessment_code_reuse": 0,
+    "scope": "JS文字数同長なら先頭/末尾。実学習者の結果ではない。近い転移、自己説明は採点なし。C1-07〜10の重大な再発なし。第2章専用ブラウザ検査成功。"
+  },
+  "chapter_verdict": "fail",
+  "summary": "4/7節合格。C2-01重大、C2-02/03中、C2-04軽微（C2-01は関連節へ波及）。章差戻し、第3章依存制作保留。機械検査全工程成功、人間試読未実施。"
+}
