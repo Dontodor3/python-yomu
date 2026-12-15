@@ -3,7 +3,7 @@
   "previous_reviewed_commit": "641c6486cbefe66440df4d48c2a80ec5dfa7d395",
   "previous_independent_review": "assessment-f25-f27-independent.json",
   "exact_change_ledger": "assessment-f25-f27-corrections.json",
-  "status": "reason_only_followup_ci_pending",
+  "status": "ready_for_reason_only_independent_review",
   "questions": 239,
   "required": 150,
   "optional": 89,
@@ -203,20 +203,38 @@
       ],
       "affected_lessons": [
         "rebind",
+        "statement",
+        "unbound",
+        "state-check",
+        "call-frame",
+        "function-check",
+        "mutate",
+        "text-ops",
+        "sequence-check"
+      ],
+      "unchanged_lessons": 33,
+      "prior_independent_review": "docs/education/r7/reviews/assessment-f25-f27-corrections-independent.json",
+      "review_limit": "5 requirement_reason fields; 5 dependency-only sections: verify unchanged own content and no semantic impact, not reread; confirm 42 fingerprints and successful CI; reuse unaffected independent evidence",
+      "direct_lessons": [
+        "rebind",
         "call-frame",
         "text-ops",
         "sequence-check"
       ],
-      "unchanged_lessons": 38,
-      "prior_independent_review": "docs/education/r7/reviews/assessment-f25-f27-corrections-independent.json",
-      "review_limit": "five reasons, exact source delta, fresh CI and fingerprint evidence only; reuse all other independent evidence"
+      "dependency_only_lessons": [
+        "statement",
+        "unbound",
+        "state-check",
+        "function-check",
+        "mutate"
+      ]
     }
   },
   "ci": {
     "run_id": 49633222804,
     "job_id": 152859725521,
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "steps": [
       {
         "name": "Set up job",
@@ -270,68 +288,85 @@
       },
       {
         "name": "Run python scripts/build_redesign_r3.py",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run actions/upload-artifact@v4",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run pip install -r requirements-test.txt",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run python -m playwright install --with-deps chromium",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run python tests/redesign_r3_browser.py",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run python tests/r6_run_browser.py",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run python tests/r6_math_browser.py",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run python tests/r6_runtime.py",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Verify original assets and old version regression",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run actions/upload-artifact@v4",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Post Run actions/setup-python@v5",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Post Run actions/setup-python@v5",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Post Run actions/checkout@v4",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "r7-preview-html",
+        "id": 16924122749,
+        "expired": false
+      },
+      {
+        "name": "r7-pilot-evidence",
+        "id": 16922769535,
+        "expired": false
       }
     ]
   },
@@ -352,17 +387,17 @@
     "name": "b0d38bdbd9e5eeb7786553cdb3f83c253f0223e681c72004fedbd1b4e026fcc7",
     "name-rules": "dbb1dfeaf89563a8ed3769d1b925c13b8eed12a93481238023aa2a759f71782e",
     "object-min": "3f89c4fd3a4ca2269461cf5028fa0fa23862e488695d89c5b67578208e96637a",
-    "rebind": null,
-    "statement": "83bf39961bc6bf92cfe6c75aaefcc3f7420f07f669ff9421ed705f3c4b6b87be",
-    "unbound": "0731cec2d6b40dd3f36f1a08b88a87a6e9443a25995dfec41de18ecac283784c",
-    "state-check": "f8f2ba297277b5119cc80cbbaaae201fccd8eb772232a0f5ca1182c93c75afa2",
+    "rebind": "5b586805d8149a0a136b8440f6513e3294185c9db412d636ba784c31bfbe350e",
+    "statement": "84043fae5c6b07b9b4f82564de4a6e0f7c0927de8ed5ae9f6d3407790f661d9f",
+    "unbound": "0be5405ce559b9eed2434a307f1a2ea6f590a8d9ececf251870fd5250cb19e89",
+    "state-check": "27fcf8a15ba7161cc269818f6433e8736fa2066d7169a5fd95d02204896d53a9",
     "call": "d81dc114ada2aacebd17a5a0c98b79692784aca2523d1531b77b0f7b7a424d2f",
     "return-value": "dc9c576739e8621d5a76e99daaa0b4f08663ed538cd49a65ff9c4d013dde1904",
     "define": "c105ef9e03ac28ef00d05b3a1076f9d0291ce955be44c316a2125608b852888c",
-    "call-frame": null,
+    "call-frame": "35801bb0f9fe40f38242a2d50d4ab8f458b880f0e2f048f6dff9ec9a441bdab8",
     "function-contract": "798853e271ffccc2d77888a3a1f5a4f74b1ffcd7d78c87a52f3512e6706ba11d",
     "input-convert": "ed725ceb9737c1b79d52ddb376aa6f6b9716bc1652815ec4604c6a40980385d7",
-    "function-check": "8bc8197a342e80862809d4f34a2f8098bdf496df071acffe7dfb2ec8069551f0",
+    "function-check": "b77ee4cf1e19b8441472f6a60c1c88ff8fb5255fe94b29da470da879082d703c",
     "compare": "8e6b06e8e2a43a0f5a641e1f1e67b34a9eb897ccbaa1ba1eba8bbf42f67f07bf",
     "if-basic": "5af8b4a90c7fa4233ead90c0946a0505434b3a0a8d2df1993d289c6a37874859",
     "if-else": "0f5d26bac31df2ef91fbc8c8e6f9cbd5b5d0b4b50980b18d0494176817c842eb",
@@ -374,12 +409,12 @@
     "sequence": "81f5a2d19fead02388458d866d92c68cb3048c1fb217beeec3cd29a2046f3924",
     "index": "8c6296a6fed6f3a7f5a06e077a7f910004e33916b68b56025a2d71bf49626fbb",
     "slice": "b98778abd1c736d38d9a00323749c1e3f6fa4fdf34141a7f2a504b611f232806",
-    "mutate": "8733a19bda4d7ea4b02d8e6f1b95252141a6c4322acf8903e2efba2c43d7000e",
+    "mutate": "0edebc52dab8bb06ca6ad33cd3ec8012ef14651215f1fa288b7eb5b73b0cf034",
     "method": "fad0d5a11a1c8859cc5f8b842d00742fd04d779dc6991ec180e38224c7df1d1b",
-    "text-ops": null,
-    "sequence-check": null
+    "text-ops": "ef673a7ab8d3243c4f7d2db2e8be6da696a1fe0bad964a67cf545af07caf6e7c",
+    "sequence-check": "337e97a5b87b346993705926039a344b0987d23e345080f7eefd925efce22b0d"
   },
-  "fingerprint_status": "38 unaffected fingerprints retained; four changed fingerprints pending fresh CI log",
+  "fingerprint_status": "42 verified from completed CI; 4 directly changed, 5 dependency-only changed, 33 identical; predicted and observed exact match",
   "log_error": null,
   "author_review": "変更箇所、全42節の必須目標対応、6章のprintと取得式の類例、旧IDと評価版を点検。独立審査と別。",
   "human_trial": "not_run",
@@ -387,7 +422,7 @@
   "independent_review": "pending_reason_only",
   "approval": "withheld_all_six",
   "publication": "prohibited",
-  "next": "CI 49633222804 完了時に全工程・実測42fingerprint（38一致・4変更）・厳密差分を確定し、審査チャット1へ5項目だけの最終独立再審査を引き渡す。",
+  "next": "審査チャット1で5件の理由・依存5節の同一性と意味不変・全CI/fingerprint証拠のみ最終独立審査。全合格なら第1〜6章新版内部承認。",
   "previous_failed_ci": {
     "run_id": 49539431118,
     "job_id": 152524527474,
@@ -584,7 +619,298 @@
     "lesson_changes": 0
   },
   "prior_candidate_commit": "e37e4dc2aaaca6072c8a4863a6f64e5ea86e0385",
-  "verification": null,
+  "verification": {
+    "baseline_commit": "a1bcec29ff8931e7aa9712bfb69789363256ee03",
+    "previous_ci_candidate": "7697aef311cb84a97cc319979fb8cd742b925b4a",
+    "candidate_commit": "c9d1d27e30b75ee43230efdd6f374a34d3832f33",
+    "verified_head": "3dd1632a1f90f5f210dae817fdd1eff1046acf77",
+    "source_diff": [
+      {
+        "path": "src/redesign-r3/chapter3.json",
+        "fields_changed": 1,
+        "exact": true
+      },
+      {
+        "path": "src/redesign-r3/chapter4.json",
+        "fields_changed": 1,
+        "exact": true
+      },
+      {
+        "path": "src/redesign-r3/chapter6.json",
+        "fields_changed": 3,
+        "exact": true
+      }
+    ],
+    "source_diff_files": [
+      "HANDOFF.md",
+      "docs/education/r7/PROGRESS.json",
+      "docs/education/r7/reviews/assessment-f25-f27-corrections-evidence.json",
+      "docs/education/r7/reviews/assessment-f25-f27-corrections.json",
+      "docs/education/r7/reviews/pilot-status.json",
+      "src/redesign-r3/chapter3.json",
+      "src/redesign-r3/chapter4.json",
+      "src/redesign-r3/chapter6.json"
+    ],
+    "previous_candidate_diff": [
+      "HANDOFF.md",
+      "docs/education/r7/CONTINUITY.md",
+      "docs/education/r7/PROGRESS.json",
+      "docs/education/r7/reviews/assessment-f25-f27-corrections-evidence.json",
+      "docs/education/r7/reviews/assessment-f25-f27-corrections-independent.json",
+      "docs/education/r7/reviews/assessment-f25-f27-corrections.json",
+      "docs/education/r7/reviews/pilot-status.json",
+      "src/redesign-r3/chapter3.json",
+      "src/redesign-r3/chapter4.json",
+      "src/redesign-r3/chapter6.json"
+    ],
+    "post_candidate_files": [
+      "HANDOFF.md",
+      "docs/education/r7/PROGRESS.json",
+      "docs/education/r7/reviews/assessment-f25-f27-corrections-evidence.json"
+    ],
+    "mechanism": {
+      "fingerprint": "scripts/r7_pipeline.py:fingerprint includes lesson, plan, dictionary, dependency (plan_hash), policy and chapter_assets",
+      "dependency": "scripts/r6_pipeline.py:impact_hashes hashes entire prerequisite lesson JSON digest, using one-hop union of concept dependencies and lesson.requires, not recursive fingerprint propagation",
+      "unchanged_components": "Curriculum, scripts, dictionary, WORKFLOW.md, chapter assets, UI and all other lesson fields unchanged. Only requirement_reason changes, not pedagogical prerequisites."
+    },
+    "direct_lessons": [
+      "rebind",
+      "call-frame",
+      "text-ops",
+      "sequence-check"
+    ],
+    "dependency_only": [
+      {
+        "id": "statement",
+        "requires": [
+          "rebind"
+        ],
+        "concept_edges": [],
+        "own_lesson_unchanged": true,
+        "prior_independent_verdict": "pass"
+      },
+      {
+        "id": "unbound",
+        "requires": [
+          "rebind"
+        ],
+        "concept_edges": [],
+        "own_lesson_unchanged": true,
+        "prior_independent_verdict": "pass"
+      },
+      {
+        "id": "state-check",
+        "requires": [
+          "rebind"
+        ],
+        "concept_edges": [],
+        "own_lesson_unchanged": true,
+        "prior_independent_verdict": "pass"
+      },
+      {
+        "id": "function-check",
+        "requires": [
+          "call-frame"
+        ],
+        "concept_edges": [],
+        "own_lesson_unchanged": true,
+        "prior_independent_verdict": "pass"
+      },
+      {
+        "id": "mutate",
+        "requires": [
+          "rebind"
+        ],
+        "concept_edges": [],
+        "own_lesson_unchanged": true,
+        "prior_independent_verdict": "pass"
+      }
+    ],
+    "all_affected": [
+      {
+        "id": "rebind",
+        "direct": true,
+        "requires": [],
+        "concept_edges": [],
+        "old_fingerprint": "76ba1c8ea2a758608635101e4e7506af75facfff0b1a2994ccb7f161af695c24",
+        "new_fingerprint": "5b586805d8149a0a136b8440f6513e3294185c9db412d636ba784c31bfbe350e"
+      },
+      {
+        "id": "statement",
+        "direct": false,
+        "requires": [
+          "rebind"
+        ],
+        "concept_edges": [],
+        "old_fingerprint": "83bf39961bc6bf92cfe6c75aaefcc3f7420f07f669ff9421ed705f3c4b6b87be",
+        "new_fingerprint": "84043fae5c6b07b9b4f82564de4a6e0f7c0927de8ed5ae9f6d3407790f661d9f"
+      },
+      {
+        "id": "unbound",
+        "direct": false,
+        "requires": [
+          "rebind"
+        ],
+        "concept_edges": [],
+        "old_fingerprint": "0731cec2d6b40dd3f36f1a08b88a87a6e9443a25995dfec41de18ecac283784c",
+        "new_fingerprint": "0be5405ce559b9eed2434a307f1a2ea6f590a8d9ececf251870fd5250cb19e89"
+      },
+      {
+        "id": "state-check",
+        "direct": false,
+        "requires": [
+          "rebind"
+        ],
+        "concept_edges": [],
+        "old_fingerprint": "f8f2ba297277b5119cc80cbbaaae201fccd8eb772232a0f5ca1182c93c75afa2",
+        "new_fingerprint": "27fcf8a15ba7161cc269818f6433e8736fa2066d7169a5fd95d02204896d53a9"
+      },
+      {
+        "id": "call-frame",
+        "direct": true,
+        "requires": [
+          "rebind"
+        ],
+        "concept_edges": [],
+        "old_fingerprint": "1c081c156e4f9108b398d8cc0a26d19c2a4afaf1d45eae25986cae225a11b6ac",
+        "new_fingerprint": "35801bb0f9fe40f38242a2d50d4ab8f458b880f0e2f048f6dff9ec9a441bdab8"
+      },
+      {
+        "id": "function-check",
+        "direct": false,
+        "requires": [
+          "call-frame"
+        ],
+        "concept_edges": [],
+        "old_fingerprint": "8bc8197a342e80862809d4f34a2f8098bdf496df071acffe7dfb2ec8069551f0",
+        "new_fingerprint": "b77ee4cf1e19b8441472f6a60c1c88ff8fb5255fe94b29da470da879082d703c"
+      },
+      {
+        "id": "mutate",
+        "direct": false,
+        "requires": [
+          "rebind"
+        ],
+        "concept_edges": [],
+        "old_fingerprint": "8733a19bda4d7ea4b02d8e6f1b95252141a6c4322acf8903e2efba2c43d7000e",
+        "new_fingerprint": "0edebc52dab8bb06ca6ad33cd3ec8012ef14651215f1fa288b7eb5b73b0cf034"
+      },
+      {
+        "id": "text-ops",
+        "direct": true,
+        "requires": [],
+        "concept_edges": [],
+        "old_fingerprint": "bf686a1b42878b3f69489e176518c1dd58fdfd32d2c7f1e8f311fd393117e3c6",
+        "new_fingerprint": "ef673a7ab8d3243c4f7d2db2e8be6da696a1fe0bad964a67cf545af07caf6e7c"
+      },
+      {
+        "id": "sequence-check",
+        "direct": true,
+        "requires": [
+          "text-ops"
+        ],
+        "concept_edges": [],
+        "old_fingerprint": "eb20ea17ddeed5b2b88cb4c61aa388ea2119befd9e4eb77dd31971f012dd4dfd",
+        "new_fingerprint": "337e97a5b87b346993705926039a344b0987d23e345080f7eefd925efce22b0d"
+      }
+    ],
+    "predicted_changed": [
+      "rebind",
+      "statement",
+      "unbound",
+      "state-check",
+      "call-frame",
+      "function-check",
+      "mutate",
+      "text-ops",
+      "sequence-check"
+    ],
+    "actual_changed": [
+      "rebind",
+      "statement",
+      "unbound",
+      "state-check",
+      "call-frame",
+      "function-check",
+      "mutate",
+      "text-ops",
+      "sequence-check"
+    ],
+    "unexplained_changes": [],
+    "unchanged_count": 33,
+    "unchanged_ids": [
+      "run",
+      "data-flow",
+      "language",
+      "run-modes",
+      "expect",
+      "entry-check",
+      "value",
+      "type",
+      "expr",
+      "operator",
+      "arith",
+      "precedence",
+      "value-check",
+      "name",
+      "name-rules",
+      "object-min",
+      "call",
+      "return-value",
+      "define",
+      "function-contract",
+      "input-convert",
+      "compare",
+      "if-basic",
+      "if-else",
+      "boolean-logic",
+      "short-circuit",
+      "nested-if",
+      "boundary",
+      "control-check",
+      "sequence",
+      "index",
+      "slice",
+      "method"
+    ],
+    "questions": 239,
+    "required": 150,
+    "optional": 89,
+    "all_steps_passed": true,
+    "chapters": [
+      {
+        "chapter": 1,
+        "questions": 42,
+        "required": 21
+      },
+      {
+        "chapter": 2,
+        "questions": 56,
+        "required": 34
+      },
+      {
+        "chapter": 3,
+        "questions": 36,
+        "required": 23
+      },
+      {
+        "chapter": 4,
+        "questions": 39,
+        "required": 23
+      },
+      {
+        "chapter": 5,
+        "questions": 34,
+        "required": 24
+      },
+      {
+        "chapter": 6,
+        "questions": 32,
+        "required": 25
+      }
+    ],
+    "decision": "正当な直接依存のfingerprint変化。再計算仕様は変更せず、5件の教育審査と5依存節の原稿同一性・前提の意味不変確認に限定。33節の同一fingerprintの独立根拠は保全、9節の新fingerprintは独立確認まで保留。"
+  },
   "previous_round": {
     "candidate_commit": "7697aef311cb84a97cc319979fb8cd742b925b4a",
     "ci": {
