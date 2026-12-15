@@ -192,10 +192,33 @@ def pilot(p):
     report={'chapter':1,'fingerprints':{i:fingerprint(p,i) for i in ids},'examples_preserved':sum(len(x['examples']) for x in before),'questions_preserved':sum(1+len(x['extra_questions']) for x in before),'examples_total':sum(len(x['examples']) for x in after),'questions_total':sum(1+len(x['extra_questions']) for x in after),'answer_positions':distribution,'choice_cues':choice_cue_audit([q for l in after for q in [l]+l['extra_questions']]),'initial_choice_cues':choice_cue_audit([q for l in after for q in l['extra_questions'] if q.get('assessment')]),'unseen_assessment_count':assessment_count,'cards':sum(len(x['terms']) for x in after),'candidate_decisions':sum(len(x) for x in decisions.values()),'errors':errs,'scope':'structural and pilot nondeletion only; not education approval'}
     dump(W/'pilot-structure.json',report);print(report);assert not errs,errs
 
+def chapter2_batch(p):
+    """Batch A non-regression, question-cue audit and candidates for human/AI decisions."""
+    ids=chapter_ids(p,'2')
+    old=load(R/'baselines/chapter2-r63.json')
+    current=[p.current[i][1] for i in ids]
+    assert all(a==b for a,b in zip(old[3:],current[3:])), 'out of batch change'
+    for a,b in zip(old[:3],current[:3]):
+        assert a['stable_id']==b['stable_id'] and a['examples']==b['examples']
+        assert [q['question'] for q in [a]+a['extra_questions']]==[q['question'] for q in ([b]+b['extra_questions'])[:1+len(a['extra_questions'])]]
+    questions=[q for l in current[:3] for q in [l]+l['extra_questions']]
+    for q in questions:question_signature(q)
+    cues=check_choice_cues(questions)
+    assert max(cues['positions'].values())<=len(questions)*0.5,cues
+    candidates={}
+    for id in ids[:3]:
+        x=p.packet(id)
+        assert not x['links']['structural_errors'],(id,x['links']['structural_errors'])
+        candidates[id]={k:{'first':hs[0],'marked':next((h for h in hs if h['linked']),None),'count':len(hs)} for k,hs in x['links']['groups'].items()}
+    report={'chapter':2,'batch':'A','fingerprints':{id:fingerprint(p,id) for id in ids[:3]},'choice_cues':cues,'candidate_groups':candidates,'scope':'mechanical only; semantic term decisions pending'}
+    dump(W/'chapter2-batch-a.json',report)
+    print('CHAPTER2_BATCH_A',json.dumps(report,ensure_ascii=False))
+
 def main():
-    a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
+    a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate','chapter2-batch']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
     if args.cmd=='prepare':prepare(p,args.chapter)
     elif args.cmd=='pilot':pilot(p)
+    elif args.cmd=='chapter2-batch':chapter2_batch(p)
     elif args.cmd=='record':
         assert args.input is not None,'--input required'; review=validate_review(p,load(args.input));dump(R/'reviews'/f"chapter{review['chapter']}-independent.json",review);print('Review format and current fingerprints verified; independent provenance not machine-certified.');status(p)
     else:

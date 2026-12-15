@@ -54,6 +54,17 @@ class Mutation(unittest.TestCase):
   p.verify_assessment_revision(b,n,ledger)
   n[0]['body']+='unexpected change'
   self.assertRaises(AssertionError,p.verify_assessment_revision,b,n,ledger)
+ def test_chapter2_batch_a_practice(self):
+  lessons=[self.project.current[i][1] for i in p.chapter_ids(self.project,'2')[:3]]
+  for l in lessons:
+   for q in l['extra_questions']:
+    for case in q.get('practice_cases',[]):
+     r=subprocess.run([sys.executable,'-c',case['code']],capture_output=True,text=True,timeout=10)
+     self.assertEqual(r.stdout,case['stdout'],case['code'])
+     if case.get('error'):
+      self.assertNotEqual(r.returncode,0)
+      self.assertIn(case['error'],r.stderr)
+     else:self.assertEqual(r.returncode,0,r.stderr)
  def test_script_and_interactive_display(self):
   for source,script,interactive in [('2 + 3','','5\n'),('print(2 + 3)','5\n','5\n'),('print(3 + 4)','7\n','7\n')]:
    for mode,expected in [('exec',script),('single',interactive)]:

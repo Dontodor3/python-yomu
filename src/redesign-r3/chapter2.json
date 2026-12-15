@@ -6,11 +6,15 @@
     "title": "値とそれを表す記述",
     "goal": "数と文字列、コード上の表記、実行中の値、表示を区別する。",
     "track": "python",
-    "body": "<p>商品の在庫数を12個と記録する場合と、商品を識別するための番号を「0012」と記録する場合を考えます。在庫数は別の在庫数と足して合計を求めることができます。一方、商品番号の最初の0を取り除くと別の商品の番号になる場合があります。商品番号は数字が並んでいても、数の大きさではなく文字の並び自体を記録したいことがあります。</p>\n<p>プログラムが扱う数や文字の並びなど、データの具体的な内容を<span data-reviewed-term=\"value\">値</span>（value）と呼びます。数12と、文字の「1」「2」をこの順に並べた内容は別の値です。Pythonではコード上の書き方によって、どちらの内容を指定するかを区別できます。</p>\n<h3>数を指定する書き方と文字を指定する書き方</h3>\n<p>…、-2、-1、0、1、2、…のような数を<span data-reviewed-term=\"integer_r3\">整数</span>（integer）と呼びます。例えば正の整数12はコードに <code>12</code> と書きます。文字を順に並べたデータを<span data-reviewed-term=\"string\">文字列</span>（string）と呼びます。Pythonでは二重引用符 <code>\"</code> で内容の両端を囲むと、囲まれた文字の並びを指定できます。例えば <code>\"12\"</code> は二文字の文字列です。両端の引用符は文字列の範囲を示すコード上の印で、この文字列の内容には含まれません。</p>\n<p>以下のコードは、一行目で整数12、二行目で文字列「12」を表示します。二つの行で異なるのは <code>12</code> と <code>\"12\"</code> の部分です。</p>\n<pre><code>print(12)\nprint(\"12\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n12</pre></div>\n<p>二行とも画面には12と表示されます。しかし、整数12を表示する場合は数を人が読める文字にして表示し、文字列「12」を表示する場合はその二文字を表示します。画面の文字だけでは、どちらの値が使われたのか判定できません。</p>\n<h3>値の違いが現れる操作</h3>\n<p>そこで、同じプラスの印 <code>+</code> を使って二つの値を組み合わせます。整数どうしなら足し算、文字列どうしなら左側の文字列の後ろに右側の文字列をつなげる操作になります。</p>\n<pre><code>print(12 + 3)\nprint(\"12\" + \"3\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>15\n123</pre></div>\n<p>一行目は整数12と整数3を足して整数15を得ます。二行目は二文字の「12」の後ろに一文字の「3」を付けて、三文字の「123」を得ます。この文字列は数の百二十三を計算した結果ではありません。どんな値を使うかによって、同じ <code>+</code> でも行われる操作が違います。</p>\n<p>下の表は、コード上の記述、実行中に扱う値、画面に出る文字を分けて比較したものです。左から順に読むと、記述が異なり、指定する値も異なるのに、表示だけは一致する場合があることが分かります。</p>\n<table><thead><tr><th>コード上の記述</th><th>扱う値</th><th>画面に出る文字</th></tr></thead><tbody><tr><td><code>12</code></td><td>整数12</td><td>12</td></tr><tr><td><code>\"12\"</code></td><td>「1」「2」の二文字</td><td>12</td></tr><tr><td><code>\"0012\"</code></td><td>「0」「0」「1」「2」の四文字</td><td>0012</td></tr></tbody></table>\n<p>商品番号の先頭の0を保つ必要がある場合は、次のように文字列として指定します。整数12が表す数の大きさとは違い、四文字の並び「0012」をそのまま保持できます。</p><pre><code>print(\"0012\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0012</pre></div>\n<h3>記述・値・意味を別々に考える</h3>\n<p>一つの値をどんな文字や印で書き表すかを<span data-reviewed-term=\"representation\">表記</span>と呼びます。例えば文字列は一重引用符 <code>'</code> で囲んでも指定できます。次の二行は異なる引用符を使っていますが、どちらも三文字の「abc」を指定します。</p>\n<pre><code>print(\"abc\")\nprint('abc')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>abc\nabc</pre></div>\n<p>表記が違っていても同じ値を指定する場合があります。反対に、同じように表示されても異なる値を指定する場合があります。さらに、整数12が在庫数を表すのか室温を表すのかは、値だけから決まりません。プログラムがどの値を扱い、その値が何を意味し、どんな処理をする必要があるかを、別々に考えます。</p>\n<p>このように、数や文字列の値を直接書き表す記法を<span data-reviewed-term=\"literal\">リテラル</span>（literal）と呼びます。リテラルは値そのものではなく、コードに書く記法です。例えば <code>12 + 3</code> は15を計算する記述であり、整数15を直接指定するリテラルではありません。リテラルのコード上の詳しい分類は第10章で整理します。この節では、引用符の有無が何を変えるのか、数と文字列の違いを操作によって説明できることが目標です。</p>",
+    "body": "<p>商品の在庫数を12個と記録する場合と、商品を識別するための番号を「0012」と記録する場合を考えます。在庫数は別の在庫数と足して合計を求めることができます。一方、商品番号の最初の0を取り除くと別の商品の番号になる場合があります。商品番号は数字が並んでいても、数の大きさではなく文字の並び自体を記録したいことがあります。</p>\n<p><span data-reviewed-term=\"program\">プログラム</span>が扱う数や文字の並びなど、データの具体的な内容を<span data-reviewed-term=\"value\">値</span>（value）と呼びます。数12と、文字の「1」「2」をこの順に並べた内容は別の値です。<span data-reviewed-term=\"python\">Python</span>では<span data-reviewed-term=\"source\">コード</span>上の書き方によって、どちらの内容を指定するかを区別できます。</p>\n<h3>数を指定する書き方と文字を指定する書き方</h3>\n<p>…、-2、-1、0、1、2、…のような数を<span data-reviewed-term=\"integer_r3\">整数</span>（integer）と呼びます。例えば正の整数12はコードに <code>12</code> と書きます。文字を順に並べたデータを<span data-reviewed-term=\"string\">文字列</span>（string）と呼びます。Pythonでは二重引用符 <code>\"</code> で内容の両端を囲むと、囲まれた文字の並びを指定できます。例えば <code>\"12\"</code> は二文字の文字列です。両端の引用符は文字列の範囲を示すコード上の印で、この文字列の内容には含まれません。</p>\n<p>数字以外の文字も同じ書き方で指定できます。例えば「東京」という二文字は <code>\"東京\"</code> と書きます。<code><span data-reviewed-term=\"print\">print</span></code> は括弧の中に指定した内容を画面などへ出力する機能です。以下のコードは、一行目で整数12、二行目で文字列「12」を表示します。二つの行で異なるのは <code>12</code> と <code>\"12\"</code> の部分です。</p>\n<pre><code>print(12)\nprint(\"12\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n12</pre></div>\n<p>二行とも画面には12と表示されます。しかし、整数12を表示する場合は数を人が読める文字にして表示し、文字列「12」を表示する場合はその二文字を表示します。画面の文字だけでは、どちらの値が使われたのか判定できません。</p>\n<p>次の図で、同じ画面表示に至る二つの経路を比べます。上段の左枠は整数12という一つの数、下段の左の二つの小枠は「1」「2」を順に並べた一つの文字列を表します。右の黒い枠は画面で、矢印はprintによる表示を表します。上段と下段をそれぞれ左から右へたどってください。右だけ見れば区別できなくても、左では数と文字の並びを区別していることが分かります。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 320 150\" width=\"320\" height=\"150\" role=\"img\" aria-label=\"整数12と文字列12が同じ画面表示12になる\"><text x=\"12\" y=\"17\" font-size=\"13\">整数</text><rect class=\"edu-box\" x=\"12\" y=\"24\" width=\"12\" height=\"36\" rx=\"4\"/><text x=\"72\" y=\"47\" font-size=\"19\" class=\"edu-mono\" text-anchor=\"middle\">12</text><text x=\"176\" y=\"35\" font-size=\"12\" text-anchor=\"middle\">print</text><path d=\"M138 44 H216 M208 38 L216 44 L208 50\" fill=\"none\" stroke=\"currentColor\"/><rect class=\"edu-screen\" x=\"222\" y=\"24\" width=\"86\" height=\"36\" rx=\"4\"/><text x=\"265\" y=\"47\" font-size=\"19\" text-anchor=\"middle\" class=\"edu-screen-text edu-mono\">12</text><text x=\"12\" y=\"87\" font-size=\"13\">文字列</text><rect class=\"edu-box\" x=\"12\" y=\"94\" width=\"60\" height=\"36\"/><text x=\"42\" y=\"117\" font-size=\"19\" text-anchor=\"middle\" class=\"edu-mono\">1</text><rect class=\"edu-box\" x=\"72\" y=\"94\" width=\"60\" height=\"36\"/><text x=\"102\" y=\"117\" font-size=\"19\" text-anchor=\"middle\" class=\"edu-mono\">2</text><text x=\"176\" y=\"105\" font-size=\"12\" text-anchor=\"middle\">print</text><path d=\"M138 114 H216 M208 108 L216 114 L208 12\" fill=\"none\" stroke=\"currentColor\"/><rect class=\"edu-screen\" x=\"222\" y=\"94\" width=\"86\" height=\"36\" rx=\"4\"/><text x=\"265\" y=\"117\" font-size=\"19\" text-anchor=\"middle\" class=\"edu-screen-text edu-mono\">12</text></svg></div><figcaption>同じ画面の12に至る二つの経路。左の値は異なる。</figcaption></figure><h3>値の違いが現れる操作</h3>\n<p>そこで、同じプラスの印 <code>+</code> を使って二つの値を組み合わせます。整数どうしなら足し算、文字列どうしなら左側の文字列の後ろに右側の文字列をつなげる操作になります。</p>\n<pre><code>print(12 + 3)\nprint(\"12\" + \"3\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>15\n123</pre></div>\n<p>一行目は整数12と整数3を足して整数15を得ます。二行目は二文字の「12」の後ろに一文字の「3」を付けて、三文字の「123」を得ます。この文字列は数の百二十三を計算した結果ではありません。どんな値を使うかによって、同じ <code>+</code> でも行われる操作が違います。</p>\n<p>下の表は、コード上の記述、実行中に扱う値、画面に出る文字を分けて比較したものです。左から順に読むと、記述が異なり、指定する値も異なるのに、表示だけは一致する場合があることが分かります。</p>\n<table><thead><tr><th>コード上の記述</th><th>扱う値</th><th>画面に出る文字</th></tr></thead><tbody><tr><td><code>12</code></td><td>整数12</td><td>12</td></tr><tr><td><code>\"12\"</code></td><td>「1」「2」の二文字</td><td>12</td></tr><tr><td><code>\"0012\"</code></td><td>「0」「0」「1」「2」の四文字</td><td>0012</td></tr></tbody></table>\n<p>商品番号の先頭の0を保つ必要がある場合は、次のように文字列として指定します。整数12が表す数の大きさとは違い、四文字の並び「0012」をそのまま保持できます。引用符を外して <code>0012</code> と書けば整数12になるわけではありません。Pythonで通常の十進整数を数字だけで記述するとき、0以外の数の先頭に0を付ける書き方は認められていません。番号の文字を保つなら引用符が必要です。</p><pre><code>print(\"0012\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0012</pre></div>\n<h3>記述・値・意味を別々に考える</h3>\n<p>一つの値をどんな文字や印で書き表すかを<span data-reviewed-term=\"representation\">表記</span>と呼びます。例えば文字列は一重引用符 <code>'</code> で囲んでも指定できます。次の二行は異なる引用符を使っていますが、どちらも三文字の「abc」を指定します。</p>\n<pre><code>print(\"abc\")\nprint('abc')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>abc\nabc</pre></div>\n<p>表記が違っていても同じ値を指定する場合があります。反対に、同じように表示されても異なる値を指定する場合があります。さらに、整数12が在庫数を表すのか室温を表すのかは、値だけから決まりません。プログラムがどの値を扱い、その値が何を意味し、どんな処理をする必要があるかを、別々に考えます。</p>\n<p>このように、数や文字列の値を直接書き表す記法を<span data-reviewed-term=\"literal\">リテラル</span>（literal）と呼びます。リテラルは値そのものではなく、コードに書く記法です。例えば <code>12 + 3</code> は15を計算する記述であり、整数15を直接指定するリテラルではありません。リテラルのコード上の詳しい分類は第10章で整理します。この節では、引用符の有無が何を変えるのか、数と文字列の違いを操作によって説明できることが目標です。</p>",
     "terms": [
+      "program",
       "value",
+      "python",
+      "source",
       "integer_r3",
       "string",
+      "print",
       "representation",
       "literal"
     ],
@@ -39,6 +43,26 @@
         "definition": "数値や文字列などを直接指定する記法。",
         "explanation": "12や引用符で囲んだ文字列は値を直接指定します。",
         "example": "12、\"12\""
+      },
+      "program": {
+        "definition": "処理の指示や必要な定義などを実行できる形にまとめたもの。",
+        "explanation": "商品を管理するプログラムでは在庫数と商品番号を目的に応じて扱い分けます。",
+        "example": "在庫の合計を求めるプログラム"
+      },
+      "python": {
+        "definition": "プログラムを記述するための言語の一つ。",
+        "explanation": "数と文字列を異なる書き方で指定します。",
+        "example": "12 と \"12\""
+      },
+      "source": {
+        "definition": "プログラムを書くためにプログラミング言語で記述した文字のまとまり。書き方に誤りがあるものも含む。",
+        "explanation": "コードに書く引用符と、文字列の内容を区別します。",
+        "example": "print(\"12\")"
+      },
+      "print": {
+        "definition": "指定した内容を文字として画面などに出力するPythonの機能。",
+        "explanation": "数12も二文字の12も画面には12と出ます。",
+        "example": "print(12)"
       }
     },
     "example": "この節の到達目標：数と文字列、コード上の表記、実行中の値、表示を区別する。",
@@ -46,43 +70,43 @@
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
     "question": "print(\"12\" + \"3\") の表示は？",
     "options": [
-      "15",
       "123",
+      "15",
       "\"123\""
     ],
-    "correct": 1,
+    "correct": 0,
     "feedback": [
-      "数の足し算ではなく文字列の連結です。",
       "正解。三文字の123が表示されます。",
+      "数の足し算ではなく文字列の連結です。",
       "引用符はコード上の範囲の印で、文字列の内容ではありません。"
     ],
     "extra_questions": [
       {
         "question": "print(12) と print(\"12\") は同じ表示。何が違う？",
         "options": [
-          "何も違わない",
-          "指定する値が整数と文字列で異なる",
-          "引用符が画面に表示されるかどうか"
+          "表示が同じなので値も同じ",
+          "画面に引用符が出るかどうかが異なる",
+          "指定した値は整数と文字列で異なる"
         ],
-        "correct": 1,
+        "correct": 2,
         "feedback": [
           "表示が一致しても元の値は区別されます。",
-          "正解。操作の結果でも違いが現れます。",
-          "この例の引用符は表示されません。"
+          "この例の引用符は表示されません。",
+          "正解。操作の結果でも違いが現れます。"
         ]
       },
       {
         "question": "商品番号0012の文字の並びを保ちたいとき、どの記述が適切？",
         "options": [
-          "\"0012\"",
           "12",
-          "\"12\""
+          "\"12\"",
+          "\"0012\""
         ],
-        "correct": 0,
+        "correct": 2,
         "feedback": [
-          "正解。四文字すべてが保たれます。",
           "整数12は先頭の0という文字の並びを保持しません。",
-          "二文字しか指定していません。"
+          "二文字しか指定していません。",
+          "正解。四文字すべてが保たれます。"
         ]
       },
       {
@@ -97,6 +121,51 @@
           "文字列も直接指定できます。",
           "正解。12 + 3は計算する記述です。",
           "計算で得られる値と直接指定する記法を区別します。"
+        ]
+      },
+      {
+        "question": "print(\"4\" + \"6\") は何を表示する？",
+        "options": [
+          "10",
+          "46",
+          "\"46\""
+        ],
+        "correct": 1,
+        "feedback": [
+          "引用符で囲んだ値は整数ではありません。",
+          "文字列の連結で二文字の46を得て表示します。",
+          "この例では引用符は文字列の範囲を示す印です。"
+        ],
+        "practice_cases": [
+          {
+            "code": "print(\"4\" + \"6\")",
+            "stdout": "46\n"
+          }
+        ]
+      },
+      {
+        "question": "出荷先を識別する4文字のコード0075を保持するには？",
+        "options": [
+          "\"0075\"",
+          "0075",
+          "\"75\""
+        ],
+        "correct": 0,
+        "feedback": [
+          "四文字を直接指定できます。",
+          "この十進整数の書き方は認められず、先頭0も文字として指定できません。",
+          "先頭の二つの0が失われます。"
+        ],
+        "practice_cases": [
+          {
+            "code": "print(\"0075\")",
+            "stdout": "0075\n"
+          },
+          {
+            "code": "print(0075)",
+            "stdout": "",
+            "error": "SyntaxError"
+          }
         ]
       }
     ],
@@ -141,8 +210,13 @@
     "title": "型によってできることが変わる",
     "goal": "int・str・floatを区別し、型と操作・結果・エラーの関係を説明する。",
     "track": "python",
-    "body": "<p>Pythonで数を使うときは加算や乗算ができます。文字の並びを扱うときは文字をつなぐことができます。どんな処理ができるかは、使う値の種類によって違います。例えば、次の二行はどちらも <code>+</code> を使っています。</p>\n<pre><code>print(7 + 2)\nprint(\"7\" + \"2\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9\n72</pre></div>\n<p>一行目の7と2は整数であり、二つの数を足します。二行目の <code>\"7\"</code> と <code>\"2\"</code> はそれぞれ一文字の文字列であり、二文字を順につなげます。このように、対象がどんな値を取り、どんな操作を利用できるかを定める種類を<span data-reviewed-term=\"type\">型</span>（type）と呼びます。Pythonでは整数の型を<span data-reviewed-term=\"int_type\">int（整数型）</span>、文字列の型を<span data-reviewed-term=\"str_type\">str（文字列型）</span>と呼びます。</p>\n<h3>小数を含む数を扱う</h3>\n<p>長さ3.5mと0.5mの合計など、小数部分を含む数も扱いたい場合があります。Pythonで小数点のある数を <code>3.5</code> や <code>0.5</code> のように書くと、通常は<span data-reviewed-term=\"float_type\">float（浮動小数点数型）</span>という数値型の値を指定します。これは整数や小数などの数を有限の精度で表す仕組みです。すべての小数を数学と同じ精度で正確に表せるわけではありませんが、その詳しい理由は第17章で学びます。</p>\n<pre><code>print(7 + 2)\nprint(3.5 + 0.5)\nprint(3 + 0.5)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9\n4.0\n3.5</pre></div>\n<p>一行目では整数の7と2を足して整数9を得ます。二行目は3.5と0.5を足し、floatの4.0を得ます。三行目は整数3とfloatの0.5を足し、floatの3.5を得ます。Pythonの基本的な数値演算では、整数とfloatを組み合わせられる場合があります。整数と文字列をそのまま足す場合とは異なります。</p>\n<p>次の表は、ここで学んだ三つの型を、扱う内容と代表的な操作で比較したものです。型の名前を覚えるだけでなく、何ができるかと結果がどうなるかを対応させてください。</p>\n<table><thead><tr><th>型</th><th>扱う内容・例</th><th>+ の操作</th></tr></thead><tbody><tr><td><code>int</code></td><td>整数 7、2</td><td>加算 → 9</td></tr><tr><td><code>str</code></td><td>文字列 \"7\"、\"2\"</td><td>連結 → \"72\"</td></tr><tr><td><code>float</code></td><td>浮動小数点数 3.5、0.5</td><td>加算 → 4.0</td></tr></tbody></table>\n<details class=\"chapter3-layer\"><summary>任意：Pythonで型を調べる</summary><p>必要なら、Pythonに用意されている <code>type</code> という機能を使って値の型を確かめられます。例えば <code>type(7)</code> は括弧内の整数7の型を調べ、<code>print</code> は調べた結果を画面に出します。次の三行の表示に含まれる <code>int</code>、<code>str</code>、<code>float</code> が型の名前です。表示にある <code>class</code> などの語や入れ子になった括弧の仕組みは後で学びます。この例は型の確認方法を知るための任意の例であり、今すぐ書ける必要はありません。</p><pre><code>print(type(7))\nprint(type(\"7\"))\nprint(type(7.0))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>&lt;class 'int'&gt;\n&lt;class 'str'&gt;\n&lt;class 'float'&gt;</pre></div></details>\n<h3>書き方が読めても、操作ができるとは限らない</h3>\n<p>次は、整数7と文字列「2」を <code>+</code> で組み合わせようとする例です。整数だけの場合と文字列だけの場合をすでに確認したので、混ぜた場合の動作を比べます。</p>\n<pre><code>print(7 + \"2\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>TypeError</code></p>\n<p>Pythonは、この組み合わせについて整数と文字列のどちらかへ自動で変えて足し算や連結をするのではなく、<code>TypeError</code> というエラーを報告します。対応していない型の組み合わせなどによって処理を行えない問題を<span data-reviewed-term=\"type_error\">型エラー</span>と呼ぶことがあります。括弧内で結果を得られないため、<code>print</code> に表示する答えは渡りません。</p>\n<p>この記述はPythonにとって足し算や連結を行う形として読むことができます。しかし、実際に指定された値を使って処理しようとすると失敗します。コードの書き方が規則に合うかと、実際の処理が成功するかを区別します。次の節で、この違いをさらに考えます。</p>\n<h3>どんな値として扱うべきか</h3>\n<p>例えば「7」と「2」が数量の記録なら、数として7と2を足す必要があります。商品番号の文字なら、勝手に数に直すと情報が失われる場合があります。エラーが出たからといって、常に数に変えればよいわけではありません。どんな処理をしたいのかに照らして、使う型を判断する必要があります。型を変える具体的な方法は第4章で扱います。</p>\n<p>Pythonの型はこの三つだけではありません。後の章で、真偽を表す型、複数の値をまとめる型などを学びます。ここでの三種類は最初に使う例であり、型の完全な一覧ではありません。</p>\n<details class=\"chapter3-layer\"><summary>任意：小数の計算結果が少しずれる場合</summary><p>数学では0.1と0.2の和は0.3です。しかし、この教材のPythonでfloatとして扱うと、次の表示になります。内部では2を基準とする数の表現を有限の桁数で使っているため、一部の小数は近い数で表され、計算結果にも小さな差が現れることがあります。ここでは、floatがすべての小数を厳密に表せる型ではないことだけ確認してください。</p><pre><code>print(0.1 + 0.2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0.30000000000000004</pre></div></details>",
+    "body": "<p><span data-reviewed-term=\"python\">Python</span>で扱う数や文字の並びなどの具体的な内容が<span data-reviewed-term=\"value\">値</span>です。数の7は<span data-reviewed-term=\"integer_r3\">整数</span>、二つの引用符で囲んだ <code>\"7\"</code> は一文字の<span data-reviewed-term=\"string\">文字列</span>を指定する記述です。数は足したり掛けたりでき、文字列は文字をつなぐことができます。どんな処理ができるかは、使う値の種類によって違います。次の二行はどちらも <code>+</code> を使い、<code><span data-reviewed-term=\"print\">print</span></code> で結果を表示します。</p>\n<pre><code>print(7 + 2)\nprint(\"7\" + \"2\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9\n72</pre></div>\n<p>一行目の7と2は整数であり、二つの数を足します。二行目の <code>\"7\"</code> と <code>\"2\"</code> はそれぞれ一文字の文字列であり、二文字を順につなげます。このように、Pythonが扱う対象の種類で、取り得る値や対応する操作を定めるものを<span data-reviewed-term=\"type\">型</span>（type）と呼びます。Pythonでは整数の型を<span data-reviewed-term=\"int_type\">int（整数型）</span>、文字列の型を<span data-reviewed-term=\"str_type\">str（文字列型）</span>と呼びます。</p>\n<h3>小数を含む数を扱う</h3>\n<p>長さ3.5mと0.5mの合計など、小数部分を含む数も扱いたい場合があります。Pythonで小数点のある数を <code>3.5</code> や <code>0.5</code> のように書くと、通常は<span data-reviewed-term=\"float_type\">float（浮動小数点数型）</span>という数値型の値を指定します。これは整数や小数などの数を有限の精度で表す仕組みです。すべての小数を数学と同じ精度で正確に表せるわけではありませんが、その詳しい理由は第17章で学びます。</p>\n<pre><code>print(7 + 2)\nprint(3.5 + 0.5)\nprint(3 + 0.5)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9\n4.0\n3.5</pre></div>\n<p>一行目では整数の7と2を足して整数9を得ます。二行目は3.5と0.5を足し、floatの4.0を得ます。数学上は整数の4に等しい数ですが、Pythonではこの結果もfloatです。floatは小数部分がある数だけの型ではありません。三行目は整数3とfloatの0.5を足し、floatの3.5を得ます。Pythonの基本的な数値演算では、整数とfloatを組み合わせられる場合があります。整数と文字列をそのまま足す場合とは異なります。</p>\n<p>次の表は、ここで学んだ三つの型を、扱う内容と代表的な操作で比較したものです。型の名前を覚えるだけでなく、何ができるかと結果がどうなるかを対応させてください。</p>\n<table><thead><tr><th>型</th><th>扱う内容・例</th><th>+ の操作</th></tr></thead><tbody><tr><td><code>int</code></td><td>整数 7、2</td><td>加算 → 9</td></tr><tr><td><code>str</code></td><td>文字列 \"7\"、\"2\"</td><td>連結 → \"72\"</td></tr><tr><td><code>float</code></td><td>浮動小数点数 3.5、0.5</td><td>加算 → 4.0</td></tr></tbody></table>\n<details class=\"chapter3-layer\"><summary>任意：Pythonで型を調べる</summary><p>必要なら、Pythonに用意されている <code>type</code> という機能を使って値の型を確かめられます。例えば <code>type(7)</code> は括弧内の整数7の型を調べ、<code>print</code> は調べた結果を画面に出します。次の三行の表示に含まれる <code>int</code>、<code>str</code>、<code>float</code> が型の名前です。表示にある <code>class</code> などの語や入れ子になった括弧の仕組みは後で学びます。この例は型の確認方法を知るための任意の例であり、今すぐ書ける必要はありません。</p><pre><code>print(type(7))\nprint(type(\"7\"))\nprint(type(7.0))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>&lt;class 'int'&gt;\n&lt;class 'str'&gt;\n&lt;class 'float'&gt;</pre></div></details>\n<h3>書き方が読めても、操作ができるとは限らない</h3>\n<p>次は、整数7と文字列「2」を <code>+</code> で組み合わせようとする例です。整数だけの場合と文字列だけの場合をすでに確認したので、混ぜた場合の動作を比べます。</p>\n<pre><code>print(7 + \"2\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>TypeError</code></p>\n<p>Pythonは、この組み合わせについて整数と文字列のどちらかへ自動で変えて足し算や連結をするのではなく、<code>TypeError</code> というエラーを報告します。対応していない型の組み合わせなどによって処理を行えない問題を<span data-reviewed-term=\"type_error\">型エラー</span>と呼ぶことがあります。括弧内で結果を得られないため、<code>print</code> に表示する答えは渡りません。</p>\n<p>この記述はPythonにとって足し算や連結を行う形として読むことができます。しかし、実際に指定された値を使って処理しようとすると失敗します。コードの書き方が規則に合うかと、実際の処理が成功するかを区別します。次の節で、この違いをさらに考えます。</p>\n<p>この違いを診断に利用できます。まずコードの引用符を見て、どんな値を指定したかを区別します。次に、+がその組み合わせに対応するかを考えます。対応していないなら、期待する処理が数の加算なのか文字の連結なのかを確認します。エラーの名前だけではどちらに直すべきかは分かりません。</p><h3>どんな値として扱うべきか</h3>\n<p>例えば「7」と「2」が数量の記録なら、数として7と2を足す必要があります。商品番号の文字なら、勝手に数に直すと情報が失われる場合があります。エラーが出たからといって、常に数に変えればよいわけではありません。どんな処理をしたいのかに照らして、使う型を判断する必要があります。型を変える具体的な方法は第4章で扱います。</p>\n<p>Pythonの型はこの三つだけではありません。後の章で、真偽を表す型、複数の値をまとめる型などを学びます。ここでの三種類は最初に使う例であり、型の完全な一覧ではありません。</p>\n<details class=\"chapter3-layer\"><summary>任意：小数の計算結果が少しずれる場合</summary><p>数学では0.1と0.2の和は0.3です。しかし、この教材のPythonでfloatとして扱うと、次の表示になります。内部では2を基準とする数の表現を有限の桁数で使っているため、一部の小数は近い数で表され、計算結果にも小さな差が現れることがあります。ここでは、floatがすべての小数を厳密に表せる型ではないことだけ確認してください。</p><pre><code>print(0.1 + 0.2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0.30000000000000004</pre></div></details>",
     "terms": [
+      "python",
+      "value",
+      "integer_r3",
+      "string",
+      "print",
       "type",
       "int_type",
       "str_type",
@@ -151,7 +225,7 @@
     ],
     "term_context": {
       "type": {
-        "definition": "対象が取り得る値や対応する操作を定める種類。",
+        "definition": "Pythonが扱う対象の種類で、取り得る値と対応する操作を定めるもの。",
         "explanation": "同じ+でも、整数なら加算、文字列なら連結になります。",
         "example": "int、str、float"
       },
@@ -174,6 +248,31 @@
         "definition": "対象の型がその操作に適さないために生じるエラー。",
         "explanation": "この例では整数と文字列の+を実行できません。",
         "example": "7 + \"2\" → TypeError"
+      },
+      "python": {
+        "definition": "プログラムを記述するための言語の一つ。",
+        "explanation": "整数・文字列・浮動小数点数の記述と操作の規則があります。",
+        "example": "print(7 + 2)"
+      },
+      "value": {
+        "definition": "プログラムが扱うデータの内容に着目する概念。",
+        "explanation": "数の7と一文字の7は異なる内容です。",
+        "example": "7、\"7\""
+      },
+      "integer_r3": {
+        "definition": "0、正の整数、負の整数からなる数。",
+        "explanation": "整数の7と2を足して整数9を得ます。",
+        "example": "7"
+      },
+      "string": {
+        "definition": "文字を順に並べたデータ。",
+        "explanation": "文字列どうしの+では左の文字列の後ろに右の文字列を付けます。",
+        "example": "\"7\" + \"2\""
+      },
+      "print": {
+        "definition": "指定した内容を文字として画面などに出力するPythonの機能。",
+        "explanation": "括弧の内側で得られた結果を表示します。",
+        "example": "print(7 + 2)"
       }
     },
     "example": "この節の到達目標：int・str・floatを区別し、型と操作・結果・エラーの関係を説明する。",
@@ -181,9 +280,9 @@
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
     "question": "int と str を区別する根拠として適切なのは？",
     "options": [
-      "画面の文字が常に異なる",
-      "取り得る値やできる操作が異なる",
-      "必ず使うコンピュータが異なる"
+      "画面に出る文字はいつも異なる",
+      "取り得る値と対応する操作が異なる",
+      "処理を行うコンピュータが必ず異なる"
     ],
     "correct": 1,
     "feedback": [
@@ -195,29 +294,74 @@
       {
         "question": "print(7 + \"2\") はどうなる？",
         "options": [
+          "TypeError",
           "9",
-          "72",
-          "TypeError"
+          "72"
         ],
-        "correct": 2,
+        "correct": 0,
         "feedback": [
+          "正解。この型の組み合わせでは+を行えません。",
           "文字列は自動で整数に変わりません。",
-          "整数は自動で文字列にも変わりません。",
-          "正解。この型の組み合わせでは+を行えません。"
+          "整数は自動で文字列にも変わりません。"
         ]
       },
       {
         "question": "print(3 + 0.5) の結果は？",
         "options": [
-          "3.5",
           "30.5",
-          "必ずエラー"
+          "型の組み合わせでエラー",
+          "3.5"
         ],
-        "correct": 0,
+        "correct": 2,
         "feedback": [
-          "正解。基本的な数値演算では整数とfloatを組み合わせられます。",
           "数値なので連結ではありません。",
-          "この二つの数値型は+で組み合わせられます。"
+          "この二つの数値型は+で組み合わせられます。",
+          "正解。基本的な数値演算では整数とfloatを組み合わせられます。"
+        ]
+      },
+      {
+        "question": "print(4 + \"6\") が失敗した。二つの数量の合計10を表示する修正は？",
+        "options": [
+          "print(\"4\" + \"6\")",
+          "print(4 + 6)",
+          "print(\"4 + 6\")"
+        ],
+        "correct": 1,
+        "feedback": [
+          "文字列の連結なので46になります。",
+          "整数どうしの加算にすれば10になります。",
+          "4 + 6という文字の並びを表示します。"
+        ],
+        "practice_cases": [
+          {
+            "code": "print(4 + \"6\")",
+            "stdout": "",
+            "error": "TypeError"
+          },
+          {
+            "code": "print(4 + 6)",
+            "stdout": "10\n"
+          }
+        ]
+      },
+      {
+        "question": "print(4 + 0.5) の結果は？",
+        "options": [
+          "40.5",
+          "型エラー",
+          "4.5"
+        ],
+        "correct": 2,
+        "feedback": [
+          "数値同士の加算であり連結ではありません。",
+          "この二つの数値型は組み合わせられます。",
+          "整数4とfloatの0.5を加算するとfloatの4.5になります。"
+        ],
+        "practice_cases": [
+          {
+            "code": "print(4 + 0.5)",
+            "stdout": "4.5\n"
+          }
         ]
       }
     ],
@@ -268,10 +412,15 @@
     "title": "式と評価：何が式なのか",
     "goal": "値を得る記述とその結果を区別し、式・部分式・非式を識別する。",
     "track": "python",
-    "body": "<p>同じ数を表示するために、Pythonでは異なる記述を使えます。例えば次の二行はどちらも8を表示します。</p>\n<pre><code>print(8)\nprint(3 + 5)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8\n8</pre></div>\n<p>一行目では括弧内の8という記述によって整数8を直接指定します。二行目では、括弧内に3と5を足すという記述があり、足し算をして8を求めます。括弧内の書き方は異なりますが、どちらも整数8が得られ、その8を表示します。</p>\n<p>Pythonの書き方の規則に従い、正常に処理できる場合に値を得られる記述を<span data-reviewed-term=\"expression\">式</span>（expression）と呼びます。式の意味に従って値を得る処理を<span data-reviewed-term=\"evaluation\">評価</span>（evaluation）、評価によって正常に得られた値を評価結果と呼びます。</p>\n<h3>数字一つでも式なのはなぜか</h3>\n<p>算数で式と言うと、足し算や掛け算などの計算を書くことを思い浮かべるかもしれません。Pythonでは計算する記述だけでなく、数や文字列を直接指定する記述も式です。例えば <code>3</code> は整数3を得るための有効な記述で、<code>print(3)</code> のように、値が必要な箇所で使うことができます。<code>\"abc\"</code> も三文字の文字列を得る記述なので式です。演算の印があることは式の必要条件ではありません。2.1で学んだリテラルは値を直接指定する記法であり、例えば8や\"abc\"はリテラルであると同時に式です。一方、3 + 5は式ですが、値を直接書き表すリテラルではありません。</p>\n<pre><code>print(3)\nprint(\"abc\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\nabc</pre></div>\n<p>一方、<code>+</code> は操作を指定する印で、単独ではどんな値に操作をするか指定していません。<code>3 +</code> も右側が欠けているため、足し算を行う式として完成していません。次は意図的に書き方を間違えた例です。</p>\n<pre><code>print(3 +)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>SyntaxError</code></p>\n<p><code>SyntaxError</code> は書き方がPythonの規則に合わないことを知らせるエラーの名前です。この例では、足し算の右側に値を得る記述がないため、計算に進む前に失敗します。日本語の文章「3と5を足す」も、人には意味が伝わりますがPythonの式ではありません。</p>\n<h3>文法・構文・意味の違い</h3><p>今の二つの記述 <code>3 + 5</code> と <code>3 +</code> を区別するには、Pythonがどのような書き方を認めているかを知る必要があります。記述の形式を定める規則の体系を<span data-reviewed-term=\"grammar\">文法</span>（grammar）と呼びます。例えば二つの値の足し算を表す+の左右には、それぞれ値を得る式を書く必要があります。</p><p>記述の組み立て方や構造を<span data-reviewed-term=\"syntax\">構文</span>（syntax）と呼びます。構文という語は、書き方の規則自体を指す場合もあります。文法は規則、構文は具体的な構造という区別はこの説明のための使い分けです。<code>3 + 5</code> という記述の構造が成立しているかという問いと、その記述が足し算を指定し8を得るという意味の問いは別です。記述が何を意味するかを扱う考え方を<span data-reviewed-term=\"semantics\">意味論</span>（semantics）と呼びます。</p><p>例えば <code>3 + 5</code> と <code>3 * 5</code> はどちらも左右の式と中央の演算の印を持ちますが、指定する操作と結果が違います。書き方として成立することだけでは、どんな動作をするのかや、目的に合うかは決まりません。</p>\n<h3>式の中に別の式がある</h3>\n<p>例えば <code>3 + 5</code> を評価するときには、まず足す対象となる数が必要です。左の3は整数3を得る式、右の5は整数5を得る式です。この二つの式を <code>+</code> で組み合わせて、足し算を指定する大きな式を作っています。ある式の構造に含まれる別の式を、その全体に対する<span data-reviewed-term=\"subexpression\">部分式</span>（subexpression）と呼びます。</p>\n<p>下の図は <code>3 + 5</code> という式の構造を示します。外側の枠は式全体、内側の青い枠は二つの部分式です。中央の + は足し算を指定する印です。下段はそれぞれの部分から得られる値と、その足し算によって得られる値を示しています。枠は記述の範囲、線は値を計算に使う関係を示します。図によってコードの文字が書き換えられるという意味ではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 184\" role=\"img\" aria-label=\"式3+5の中に部分式3と5があり、それぞれの値から8を得る\" style=\"width:100%;max-width:420px\"><rect x=\"51\" y=\"17\" width=\"228\" height=\"72\" rx=\"7\" fill=\"#f3f6fa\" stroke=\"#697f9a\"/><rect x=\"70\" y=\"40\" width=\"64\" height=\"35\" rx=\"5\" fill=\"#dcecff\" stroke=\"#7297c5\"/><rect x=\"196\" y=\"40\" width=\"64\" height=\"35\" rx=\"5\" fill=\"#dcecff\" stroke=\"#7297c5\"/><g text-anchor=\"middle\" fill=\"#24364a\"><text x=\"165\" y=\"32\" font-size=\"11\">式全体</text><text x=\"102\" y=\"63\" font-size=\"19\">3</text><text x=\"165\" y=\"63\" font-size=\"20\">+</text><text x=\"228\" y=\"63\" font-size=\"19\">5</text><text x=\"102\" y=\"107\" font-size=\"11\">整数3</text><text x=\"228\" y=\"107\" font-size=\"11\">整数5</text><text x=\"165\" y=\"143\" font-size=\"12\">足し算</text><text x=\"165\" y=\"173\" font-size=\"20\">8</text></g><g fill=\"none\" stroke=\"#466d9d\" stroke-width=\"1.5\"><path d=\"M102 75V93M228 75V93M102 112L145 131M228 112L185 131M165 147V155\"/></g></svg></div><figcaption>3と5は式全体の一部であり、単独でも値を指定する式です。</figcaption></figure>\n<h3>式として成立することと、評価できることは違う</h3>\n<p>次の <code>7 + \"2\"</code> は、左側と右側がともに値を指定する記述であり、+で組み合わせられています。式としての書き方は成立していますが、整数と文字列をこの方法で組み合わせることはできません。</p>\n<pre><code>print(7 + \"2\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>TypeError</code></p>\n<p>したがって式であるかは、実行して値を得られたかだけでは判断しません。正常に評価できる場合に値を得る記述であるか、という書き方の分類と、実際にその評価が成功するか、という動作の問題は別です。</p>\n<p>さらに、式の評価と出力は別です。普通の実行で <code>3 + 5</code> を単独で動かしても画面に答えは現れません。<code>print(3 + 5)</code> なら値を求めて表示します。式が値を得ることと、得られた値を画面に出すことを混同しないようにしてください。</p>\n<pre><code>3 + 5</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre></pre></div><p class=\"r3-no-output\">画面出力なし</p>",
+    "body": "<p><span data-reviewed-term=\"python\">Python</span>で扱う数や文字列などの具体的な内容が<span data-reviewed-term=\"value\">値</span>です。<code><span data-reviewed-term=\"print\">print</span></code> は括弧の中に指定した内容を画面などへ出力する機能です。同じ数を表示するために、Pythonでは異なる記述を使えます。例えば次の二行はどちらも8を表示します。</p>\n<pre><code>print(8)\nprint(3 + 5)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8\n8</pre></div>\n<p>一行目では括弧内の8という記述によって整数8を直接指定します。二行目では、括弧内に3と5を足すという記述があり、足し算をして8を求めます。括弧内の書き方は異なりますが、どちらも整数8が得られ、その8を表示します。</p>\n<p>Pythonの書き方の規則に従う記述のうち、値を得るための種類の記述を<span data-reviewed-term=\"expression\">式</span>（expression）と呼びます。式の意味に従って値を得る処理を<span data-reviewed-term=\"evaluation\">評価</span>（evaluation）、評価によって正常に得られた値を評価結果と呼びます。式であることは記述の分類であり、評価がいつでも成功するという意味ではありません。</p>\n<h3>数字一つでも式なのはなぜか</h3>\n<p>算数で式と言うと、足し算や掛け算などの計算を書くことを思い浮かべるかもしれません。Pythonでは計算する記述だけでなく、数や文字列を直接指定する記述も式です。例えば <code>3</code> は整数3を得るための有効な記述で、<code>print(3)</code> のように、値が必要な箇所で使うことができます。<code>\"abc\"</code> も三文字の文字列を得る記述なので式です。演算の印があることは式の必要条件ではありません。値を直接書き表す記法を<span data-reviewed-term=\"literal\">リテラル</span>（literal）と呼びます。リテラルは値を直接指定する記法であり、例えば8や\"abc\"はリテラルであると同時に式です。一方、3 + 5は式ですが、値を直接書き表すリテラルではありません。</p>\n<pre><code>print(3)\nprint(\"abc\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\nabc</pre></div>\n<p>一方、<code>+</code> は操作を指定する印で、単独ではどんな値に操作をするか指定していません。<code>3 +</code> も右側が欠けているため、足し算を行う式として完成していません。次は意図的に書き方を間違えた例です。</p>\n<pre><code>print(3 +)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>SyntaxError</code></p>\n<p><code>SyntaxError</code> はコードの書き方や組み立て方がPythonの規則に合わないことを知らせるエラーの名前です。このような問題を<span data-reviewed-term=\"syntax_error\">構文エラー</span>と呼びます。この例では、足し算の右側に値を得る記述がないため、計算に進む前に失敗します。日本語の文章「3と5を足す」も、人には意味が伝わりますがPythonの式ではありません。</p>\n<h3>文法・構文・意味の違い</h3><p>今の二つの記述 <code>3 + 5</code> と <code>3 +</code> を区別するには、Pythonがどのような書き方を認めているかを知る必要があります。記述の形式を定める規則の体系を<span data-reviewed-term=\"grammar\">文法</span>（grammar）と呼びます。例えば二つの値の足し算を表す+の左右には、それぞれ値を得る式を書く必要があります。</p><p>記述の組み立て方や構造を<span data-reviewed-term=\"syntax\">構文</span>（syntax）と呼びます。構文という語は、書き方の規則自体を指す場合もあります。文法は規則、構文は具体的な構造という区別はこの説明のための使い分けです。<code>3 + 5</code> という記述の構造が成立しているかという問いと、その記述が足し算を指定し8を得るという意味の問いは別です。記述が何を意味するかを扱う考え方を<span data-reviewed-term=\"semantics\">意味論</span>（semantics）と呼びます。</p><p>例えば <code>3 + 5</code> と <code>3 * 5</code> はどちらも左右の式と中央の演算の印を持ちますが、指定する操作と結果が違います。書き方として成立することだけでは、どんな動作をするのかや、目的に合うかは決まりません。</p>\n<h3>値を求めることと、表示を行うこと</h3><p>次の図は <code>print(3 + 5)</code> の括弧内から整数8を得て、それをprintが画面に出す関係を示しています。上段は元のコードです。下向きの矢印は括弧内から値を求めることを、右向きの矢印は得た数を表示に使うことを表します。下段の青い枠は整数8という値、黒い枠は画面の文字8です。元のコードが <code>print(8)</code> に書き換わるわけではありません。</p><figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 160\" role=\"img\" aria-label=\"printの括弧内から整数8を得て画面に文字8を表示する\" style=\"width:100%;max-width:420px\"><rect x=\"12\" y=\"8\" width=\"306\" height=\"38\" rx=\"5\" class=\"edu-box\"/><text x=\"165\" y=\"32\" text-anchor=\"middle\" font-size=\"18\" class=\"edu-mono\">print(3 + 5)</text><path d=\"M85 46V72\" class=\"edu-arrow\"/><text x=\"100\" y=\"62\" font-size=\"12\">括弧内を評価</text><rect x=\"12\" y=\"77\" width=\"142\" height=\"41\" rx=\"5\" class=\"edu-accent\"/><text x=\"83\" y=\"103\" text-anchor=\"middle\" font-size=\"16\">整数 8</text><path d=\"M155 97H211\" class=\"edu-arrow\"/><text x=\"183\" y=\"86\" font-size=\"11\" text-anchor=\"middle\">print</text><rect x=\"215\" y=\"77\" width=\"103\" height=\"41\" rx=\"4\" class=\"edu-screen\"/><text x=\"267\" y=\"104\" text-anchor=\"middle\" font-size=\"23\" class=\"edu-screen-text edu-mono\">8</text><text x=\"83\" y=\"139\" text-anchor=\"middle\" font-size=\"12\">評価で得た値</text><text x=\"267\" y=\"139\" text-anchor=\"middle\" font-size=\"12\">画面</text></svg></div><figcaption>括弧内の評価結果と画面の表示を区別する。</figcaption></figure><h3>式の中に別の式がある</h3>\n<p>例えば <code>3 + 5</code> を評価するときには、まず足す対象となる数が必要です。左の3は整数3を得る式、右の5は整数5を得る式です。この二つの式を <code>+</code> で組み合わせて、足し算を指定する大きな式を作っています。ある式の構造に含まれる別の式を、その全体に対する<span data-reviewed-term=\"subexpression\">部分式</span>（subexpression）と呼びます。</p>\n<p>下の図は <code>3 + 5</code> という式の構造を示します。外側の枠は式全体、内側の青い枠は二つの部分式です。中央の + は足し算を指定する印です。下段はそれぞれの部分から得られる値と、その足し算によって得られる値を示しています。枠は記述の範囲、線は値を計算に使う関係を示します。図によってコードの文字が書き換えられるという意味ではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 184\" role=\"img\" aria-label=\"式3+5の中に部分式3と5があり、それぞれの値から8を得る\" style=\"width:100%;max-width:420px\"><rect x=\"51\" y=\"17\" width=\"228\" height=\"72\" rx=\"7\" fill=\"#f3f6fa\" stroke=\"#697f9a\"/><rect x=\"70\" y=\"40\" width=\"64\" height=\"35\" rx=\"5\" fill=\"#dcecff\" stroke=\"#7297c5\"/><rect x=\"196\" y=\"40\" width=\"64\" height=\"35\" rx=\"5\" fill=\"#dcecff\" stroke=\"#7297c5\"/><g text-anchor=\"middle\" fill=\"#24364a\"><text x=\"165\" y=\"32\" font-size=\"11\">式全体</text><text x=\"102\" y=\"63\" font-size=\"19\">3</text><text x=\"165\" y=\"63\" font-size=\"20\">+</text><text x=\"228\" y=\"63\" font-size=\"19\">5</text><text x=\"102\" y=\"107\" font-size=\"11\">整数3</text><text x=\"228\" y=\"107\" font-size=\"11\">整数5</text><text x=\"165\" y=\"143\" font-size=\"12\">足し算</text><text x=\"165\" y=\"173\" font-size=\"20\">8</text></g><g fill=\"none\" stroke=\"#466d9d\" stroke-width=\"1.5\"><path d=\"M102 75V93M228 75V93M102 112L145 131M228 112L185 131M165 147V155\"/></g></svg></div><figcaption>3と5は式全体の一部であり、単独でも値を指定する式です。</figcaption></figure>\n<h3>式として成立することと、評価できることは違う</h3>\n<p>次の <code>7 + \"2\"</code> は、左側と右側がともに値を指定する記述であり、+で組み合わせられています。式としての書き方は成立していますが、整数と文字列をこの方法で組み合わせることはできません。</p>\n<pre><code>print(7 + \"2\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\"><strong>エラーの種類：</strong><code>TypeError</code></p>\n<p>したがって式であるかは、実行して値を得られたかだけでは判断しません。正常に評価できる場合に値を得る記述であるか、という書き方の分類と、実際にその評価が成功するか、という動作の問題は別です。</p>\n<p>次の表は、見た目が似ていても問題の種類が異なる三つの記述を比べます。まず中央の列で式として成立するかを判断し、それから右の列で評価の成功・失敗を調べます。<code>3 +</code> は右側が欠けているので、評価以前の問題です。</p><table><thead><tr><th>記述</th><th>式として成立するか</th><th>評価の結果</th></tr></thead><tbody><tr><td><code>3 + 5</code></td><td>成立</td><td>整数8</td></tr><tr><td><code>7 + \"2\"</code></td><td>成立</td><td>TypeError（型の組み合わせ）</td></tr><tr><td><code>3 +</code></td><td>不成立</td><td>評価に進まない（SyntaxError）</td></tr></tbody></table><p>さらに、式の評価と出力は別です。普通の実行で <code>3 + 5</code> を単独で動かしても画面に答えは現れません。<code>print(3 + 5)</code> なら値を求めて表示します。式が値を得ることと、得られた値を画面に出すことを区別します。処理系が定数だけの計算を事前にまとめる場合もありますが、コードが指定する意味は変わりません。</p>\n<pre><code>3 + 5</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre></pre></div><p class=\"r3-no-output\">画面出力なし</p>",
     "terms": [
+      "python",
+      "value",
+      "print",
       "expression",
       "evaluation",
+      "literal",
+      "syntax_error",
       "grammar",
       "syntax",
       "semantics",
@@ -307,6 +456,31 @@
         "definition": "言語で書かれた記述の意味を扱う考え方。",
         "explanation": "式の形が成立するかとは別に、その式がどのような処理や値を指定するかを考えます。",
         "example": "3 + 5は加算を指定し8を得る"
+      },
+      "python": {
+        "definition": "プログラムを記述するための言語の一つ。",
+        "explanation": "Pythonの規則に従い、式を組み立てます。",
+        "example": "3 + 5"
+      },
+      "value": {
+        "definition": "プログラムが扱うデータの内容に着目する概念。",
+        "explanation": "3 + 5は記述であり、正常な評価によって得られる整数8が値です。",
+        "example": "整数8"
+      },
+      "print": {
+        "definition": "指定した内容を文字として画面などに出力するPythonの機能。",
+        "explanation": "括弧内の式から得た整数8を画面に出します。",
+        "example": "print(3 + 5)"
+      },
+      "literal": {
+        "definition": "数や文字列などの値を直接指定する記法。",
+        "explanation": "8は直接値を指定するリテラルであり、式でもあります。3 + 5は計算を指定する式です。",
+        "example": "8、\"abc\""
+      },
+      "syntax_error": {
+        "definition": "コードの書き方や組み合わせの規則を満たさないことに関わるエラー。",
+        "explanation": "3 + の右側が欠けているため、計算に進む前にSyntaxErrorが報告されます。",
+        "example": "print(3 +)"
       }
     },
     "example": "この節の到達目標：値を得る記述とその結果を区別し、式・部分式・非式を識別する。",
@@ -314,15 +488,15 @@
     "source": "Python 3.14公式言語リファレンス（https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/datamodel.html）・チュートリアル（https://docs.python.org/3.14/tutorial/introduction.html）。教育上の採否理由はR3第1・2章監査記録。",
     "question": "3 がPythonの式でもある理由は？",
     "options": [
-      "必ず足し算を含むから",
-      "整数3という値を得るための有効な記述だから",
-      "画面に3が表示されるから"
+      "足し算の操作を含んでいるから",
+      "画面に3を出す指示があるから",
+      "整数3を直接指定する記述だから"
     ],
-    "correct": 1,
+    "correct": 2,
     "feedback": [
       "3には演算の印がありません。",
-      "正解。値を直接指定する式もあります。",
-      "表示は別の処理です。"
+      "表示は別の処理です。",
+      "正解。値を直接指定する式もあります。"
     ],
     "extra_questions": [
       {
@@ -342,9 +516,9 @@
       {
         "question": "7 + \"2\" について正しい説明は？",
         "options": [
-          "式として成立しない",
+          "式としての書き方が成立しない",
           "式として成立するが評価に失敗する",
-          "整数9が得られる"
+          "評価して整数9を得る式である"
         ],
         "correct": 1,
         "feedback": [
@@ -356,29 +530,83 @@
       {
         "question": "通常の実行で3 + 5だけを動かしたとき、評価結果と出力は？",
         "options": [
-          "8を得る記述だが表示はない",
-          "評価結果が0",
-          "式ではない"
+          "値は0になり画面出力もない",
+          "画面出力がないので式ではない",
+          "値は8を表すが画面出力はない"
         ],
-        "correct": 0,
+        "correct": 2,
         "feedback": [
-          "正解。評価と出力は別です。",
           "表示なしは0とは違います。",
-          "値を得る式です。"
+          "値を得る式です。",
+          "正解。評価と出力は別です。"
         ]
       },
       {
         "question": "文法・構文・意味の区別として適切なのは？",
         "options": [
-          "3 + 5の構造と、足して8を得ることは別の観点",
+          "3 + 5の構造と足して8を得ることは別の観点",
           "式の形が成立すれば目的にも必ず合う",
-          "構文エラーは常に計算の途中で発生する"
+          "構文エラーは計算の途中にだけ発生する"
         ],
         "correct": 0,
         "feedback": [
           "正解。記述の組み立て方と動作を区別します。",
           "文法に合っていても異なる演算や誤った値を使う場合があります。",
           "記述の形が不正なら計算まで進まない場合があります。"
+        ]
+      },
+      {
+        "question": "5 + 6、5 + \"6\"、5 + を順に分類すると？",
+        "options": [
+          "成功、評価失敗、式として不成立",
+          "成功、式として不成立、評価失敗",
+          "三つとも式として成立し評価に成功"
+        ],
+        "correct": 0,
+        "feedback": [
+          "最初は整数の加算、次は型エラー、最後は右側がない構文エラーです。",
+          "二番目は左右があるので式としては成立します。",
+          "二番目と三番目は正常に評価できません。"
+        ],
+        "practice_cases": [
+          {
+            "code": "5 + 6",
+            "stdout": ""
+          },
+          {
+            "code": "5 + \"6\"",
+            "stdout": "",
+            "error": "TypeError"
+          },
+          {
+            "code": "5 +",
+            "stdout": "",
+            "error": "SyntaxError"
+          }
+        ]
+      },
+      {
+        "question": "通常の実行で 8 + 2 と print(8 + 2) を別々に動かした場合、画面への出力は？",
+        "options": [
+          "両方とも10を表示",
+          "最初は0、次は10を表示",
+          "最初は出力なし、次は10を表示"
+        ],
+        "correct": 2,
+        "feedback": [
+          "最初には出力の指定がありません。",
+          "出力なしは数0を表示したこととは違います。",
+          "同じ計算でも後者にだけ表示の指定があります。"
+        ],
+        "practice_cases": [
+          {
+            "code": "8 + 2",
+            "stdout": ""
+          },
+          {
+            "code": "print(8 + 2)",
+            "stdout": "10\n"
+          }
         ]
       }
     ],
