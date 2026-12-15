@@ -63,7 +63,7 @@ class Mutation(unittest.TestCase):
   self.assertEqual(upper.get('width'),'120')
   self.assertTrue(any('L208 120' in x.get('d','') for x in svg.findall('path')))
  def test_chapter2_batch_a_practice(self):
-  lessons=[self.project.current[i][1] for i in p.chapter_ids(self.project,'2')[:3]]
+  lessons=[self.project.current[i][1] for i in p.chapter_ids(self.project,'2')[:6]]
   for l in lessons:
    for q in l['extra_questions']:
     for case in q.get('practice_cases',[]):

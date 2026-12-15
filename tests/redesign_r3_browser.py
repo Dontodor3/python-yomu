@@ -33,7 +33,14 @@ with sync_playwright() as p:
             before=page.evaluate('({...localStorage})')
             for i in range(buttons.count()) if width==393 else range(min(1,buttons.count())):
                 key=l['terms'][i]
-                buttons.nth(i).click()
+                target=buttons.nth(i)
+                opened=[]
+                closed=target.locator('xpath=ancestor::details[not(@open)]')
+                while closed.count():
+                    fold=closed.first.element_handle()
+                    fold.query_selector('summary').click()
+                    opened.append(fold)
+                target.click()
                 assert page.locator('#dictionary').is_visible()
                 assert page.locator('#dict-body').get_by_text('この節での定義',exact=True).is_visible()
                 assert page.locator('#dict-body .definition').text_content()==l['term_context'][key]['definition'],(ident,key)
@@ -42,6 +49,7 @@ with sync_playwright() as p:
                 assert page.locator('#dict-body .definition').text_content()==terms[key]['definition'],(ident,key)
                 assert page.locator('#dict-body .related button').evaluate_all('(buttons)=>buttons.map(b=>b.dataset.term)')==terms[key]['related'],(ident,key)
                 page.locator('#dict-close').click()
+                for fold in reversed(opened):fold.query_selector('summary').click()
             assert page.evaluate('({...localStorage})')==before,(ident,'dictionary changed storage')
             assert page.locator('main .exercise').count()==1+len(l['extra_questions'])
             if l.get('practice_count'):
@@ -157,7 +165,7 @@ with sync_playwright() as p:
                 assert not folds.first.evaluate('(e)=>e.open')
                 folds.first.locator('summary').click()
                 assert folds.first.evaluate('(e)=>e.open')
-            if l.get('trace') and l['stable_id']!='precedence':
+            if l.get('trace'):
                 rows=l['trace']['rows']
                 for n in range(1,len(rows)):
                     page.locator('#pilot-next').click()
@@ -176,12 +184,19 @@ with sync_playwright() as p:
                 assert not fold.evaluate('(e)=>e.open')
                 fold.locator('summary').click()
                 assert fold.evaluate('(e)=>e.open')
-            if l['stable_id']=='precedence':
-                page.locator('#pilot-next').click()
-                assert '20' in page.locator('#pilot-trace').inner_text()
-                assert page.locator('#pilot-next').is_disabled()
-                page.locator('#pilot-prev').click()
-                assert page.locator('#pilot-prev').is_disabled()
+            if l['stable_id']=='operator':
+                model=page.locator('#r7-operator-model')
+                for op,result in [('+','13'),('-','3'),('*','40')]:
+                    model.locator('select').select_option(op)
+                    assert model.locator('output').inner_text()==f'8 {op} 5 → {result}'
+            if l['stable_id']=='arith':
+                model=page.locator('#r7-packing')
+                for n in (0,4,12,17,23):
+                    model.locator('select').select_option(str(n))
+                    assert model.locator('.r7-packed-box').count()==n//5
+                    assert model.locator('.r7-leftover').count()==n%5
+                    assert model.locator('output').inner_text()==f'{n} // 5 → {n//5}、{n} % 5 → {n%5}'
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
         page.locator('[data-track="archive"]').click()
         assert 'コンピュータ' in page.locator('h1').inner_text()
         page.locator('[data-track="math"]').click()

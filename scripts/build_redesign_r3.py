@@ -137,7 +137,7 @@ change("const groups = ['python', 'math'];","const groups = ['python', 'archive'
 change("t === 'python' ? 'Python本編' : '情報数学'","t === 'python' ? '再設計R3' : t === 'archive' ? '旧教材（参照）' : '情報数学'")
 change("l.id === '1.5'","l.id === 'R3-1.1'")
 change("l.id==='1.5'","l.id==='R3-1.1'")
-change("if (l.demo) demo(l.demo);","if (l.demo) demo(l.demo); if(l.trace) pilotTrace(l.trace); if(l.stable_id==='data-flow') pilotDataModels();")
+change("if (l.demo) demo(l.demo);","if (l.demo) demo(l.demo); if(l.trace) pilotTrace(l.trace); if(l.stable_id==='data-flow') pilotDataModels(); if(l.stable_id==='operator'||l.stable_id==='arith') pilotArithmeticModels();")
 change('shopping.py（保存したコード）','calc.py（保存したコード）')
 js=js+"""
 
@@ -162,6 +162,18 @@ function pilotDataModels(){
   next.onclick=()=>{if(step<2)step++;paint();};f.querySelector('#r7-reset').onclick=reset;paint();
 }
 
+function pilotArithmeticModels(){
+  const op=document.getElementById('r7-operator-model');
+  if(op){
+    op.innerHTML='<label>演算子 <select><option>+</option><option>-</option><option>*</option></select></label><div class="actions" style="justify-content:center"><span style="padding:8px;border:1px solid #7297c5">8</span><span style="padding:8px;border:1px solid #bc8849" id="r7-op"></span><span style="padding:8px;border:1px solid #7297c5">5</span></div><output aria-live="polite"></output>';
+    const select=op.querySelector('select');const paint=()=>{const s=select.value;op.querySelector('#r7-op').textContent=s;op.querySelector('output').textContent='8 '+s+' 5 → '+({'+':13,'-':3,'*':40}[s]);};select.onchange=paint;paint();
+  }
+  const pack=document.getElementById('r7-packing');
+  if(pack){
+    pack.innerHTML='<label>品物の個数 <select>'+[0,4,12,17,23].map(n=>'<option '+(n===17?'selected':'')+'>'+n+'</option>').join('')+'</select></label><div id="r7-boxes" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"></div><p id="r7-left"></p><output aria-live="polite"></output>';
+    const select=pack.querySelector('select');const paint=()=>{const n=Number(select.value),q=Math.floor(n/5),r=n%5;pack.querySelector('#r7-boxes').innerHTML=Array.from({length:q},(_,i)=>'<span class="r7-packed-box" style="border:1px solid #7297c5;border-radius:5px;padding:6px;color:#447ab9;white-space:nowrap" aria-label="満杯の箱 '+(i+1)+'">●●●●●</span>').join('');pack.querySelector('#r7-left').innerHTML='余り：'+(r?'<span class="r7-leftover" style="color:#b77932">●</span>'.repeat(r):'なし');pack.querySelector('output').textContent=n+' // 5 → '+q+'、'+n+' % 5 → '+r;};select.onchange=paint;paint();
+  }
+}
 function pilotTrace(trace){
   const el=document.getElementById('pilot-trace');
   if(!el)return;
