@@ -184,6 +184,28 @@ with sync_playwright() as p:
                 assert not fold.evaluate('(e)=>e.open')
                 fold.locator('summary').click()
                 assert fold.evaluate('(e)=>e.open')
+            if l['stable_id']=='name':
+                model=page.locator('#r7-width')
+                for w in ('8','10'):
+                    model.locator('select').select_option(w)
+                    assert model.locator('output').inner_text()==f'画面出力：\n{int(w)*5}\n{2*(int(w)+5)}\nwidth'
+            if l['stable_id']=='input-convert':
+                model=page.locator('#r7-fee-model')
+                for s,v in [('3','400.0'),('4','300.0'),('0','なし'),('abc','なし')]:
+                    model.locator('select').select_option(s)
+                    assert model.locator('output').inner_text()=='画面出力：'+v
+                    assert ('ZeroDivisionError' if s=='0' else 'ValueError' if s=='abc' else v) in model.locator('.r7-model-text').inner_text()
+            if l['stable_id']=='call':
+                model=page.locator('#r7-call-model')
+                for s,n in [('cat',3),('apple',5),('banana',6)]:
+                    model.locator('select').select_option(s)
+                    assert '未評価' in model.locator('output').inner_text()
+                    model.locator('button').click()
+                    assert str(n) in model.locator('.r7-model-text').inner_text()
+                    assert '画面出力：なし' in model.locator('output').inner_text()
+                    model.locator('button').click()
+                    assert f'画面出力：{n}' in model.locator('output').inner_text()
+                    assert 'None' in model.locator('output').inner_text()
             if l['stable_id']=='operator':
                 model=page.locator('#r7-operator-model')
                 for op,result in [('+','13'),('-','3'),('*','40')]:

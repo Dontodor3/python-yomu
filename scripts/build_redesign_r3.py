@@ -137,7 +137,7 @@ change("const groups = ['python', 'math'];","const groups = ['python', 'archive'
 change("t === 'python' ? 'Python本編' : '情報数学'","t === 'python' ? '再設計R3' : t === 'archive' ? '旧教材（参照）' : '情報数学'")
 change("l.id === '1.5'","l.id === 'R3-1.1'")
 change("l.id==='1.5'","l.id==='R3-1.1'")
-change("if (l.demo) demo(l.demo);","if (l.demo) demo(l.demo); if(l.trace) pilotTrace(l.trace); if(l.stable_id==='data-flow') pilotDataModels(); if(l.stable_id==='operator'||l.stable_id==='arith') pilotArithmeticModels();")
+change("if (l.demo) demo(l.demo);","if (l.demo) demo(l.demo); if(l.trace) pilotTrace(l.trace); if(l.stable_id==='data-flow') pilotDataModels(); if(l.stable_id==='operator'||l.stable_id==='arith') pilotArithmeticModels(); pilotNameFunctionModels();")
 change('shopping.py（保存したコード）','calc.py（保存したコード）')
 js=js+"""
 
@@ -173,6 +173,24 @@ function pilotArithmeticModels(){
     pack.innerHTML='<label>品物の個数 <select>'+[0,4,12,17,23].map(n=>'<option '+(n===17?'selected':'')+'>'+n+'</option>').join('')+'</select></label><div id="r7-boxes" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"></div><p id="r7-left"></p><output aria-live="polite"></output>';
     const select=pack.querySelector('select');const paint=()=>{const n=Number(select.value),q=Math.floor(n/5),r=n%5;pack.querySelector('#r7-boxes').innerHTML=Array.from({length:q},(_,i)=>'<span class="r7-packed-box" style="border:1px solid #7297c5;border-radius:5px;padding:6px;color:#447ab9;white-space:nowrap" aria-label="満杯の箱 '+(i+1)+'">●●●●●</span>').join('');pack.querySelector('#r7-left').innerHTML='余り：'+(r?'<span class="r7-leftover" style="color:#b77932">●</span>'.repeat(r):'なし');pack.querySelector('output').textContent=n+' // 5 → '+q+'、'+n+' % 5 → '+r;};select.onchange=paint;paint();
   }
+}
+function pilotNameFunctionModels(){
+  function model(id,label,choices,paint,step=false){
+    const el=document.getElementById(id); if(!el)return;
+    el.innerHTML='<label></label><select aria-label="'+label+'"></select><pre><code></code></pre><div class="r7-model-text" style="white-space:pre-wrap"></div><output aria-live="polite" style="white-space:pre-wrap"></output>'+(step?'<div class="actions"><button type="button">次の段階</button></div>':'');
+    el.querySelector('label').textContent=label;
+    const select=el.querySelector('select');choices.forEach(v=>{const opt=document.createElement('option');opt.value=v;opt.textContent=v;select.append(opt)});
+    let phase=0;const btn=el.querySelector('button');
+    const render=()=>{const data=paint(select.value,phase);el.querySelector('code').textContent=data[0];el.querySelector('.r7-model-text').textContent=data[1];el.querySelector('output').textContent=data[2];if(btn)btn.disabled=phase>=2;};
+    select.onchange=()=>{phase=0;render()};if(btn)btn.onclick=()=>{phase=Math.min(2,phase+1);render()};render();
+  }
+  model('r7-width','横幅（m）',['8','10'],s=>{const w=Number(s);return ['width = '+s+'\nheight = 5\nprint(width * height)\nprint(2 * (width + height))\nprint("width")','width → 整数'+s,'画面出力：\n'+w*5+'\n'+2*(w+5)+'\nwidth']});
+  model('r7-rebind-stage','段階',['右辺評価前','右辺評価直後','代入完了'],s=>['x = 3\nx = x + 1',['x → 3、右辺：未評価','x → 3、右辺：4','x → 4、右辺：4'][['右辺評価前','右辺評価直後','代入完了'].indexOf(s)],'画面出力なし']);
+  model('r7-line-model','記述',['括弧内で改行','セミコロンで区切る'],s=>s==='括弧内で改行'?['x = (\n    2 + 3\n)','物理行3・論理行1・代入文1','画面出力なし']:['x = 2; y = 3','物理行1・論理行1・代入文2','画面出力なし']);
+  model('r7-name-status','名前の状態',['未設定','None','0','空文字列'],s=>{const v=s==='空文字列'?'""':s;return [(s==='未設定'?'':'total = '+v+'\n')+'print(total)',s==='未設定'?'total → 対応なし':'total → '+v,s==='未設定'?'画面出力なし／NameError':s==='空文字列'?'画面出力：改行1個':'画面出力：'+s]});
+  model('r7-call-model','文字列',['cat','apple','banana'],(s,p)=>['print(len("'+s+'"))','文字： '+Array.from(s).map(c=>'['+c+']').join(' ')+'\nlenの戻り値：'+(p?s.length:'未評価'),'画面出力：'+(p===2?s.length:'なし')+'\nprint全体の戻り値：'+(p===2?'None':'未評価')],true);
+  model('r7-return-model','呼び出し',['abs(-3)','print(3)'],s=>['x = '+s+'\nprint(x)','右辺の戻り値・xの参照先：'+(s==='abs(-3)'?'整数3':'None'),'画面出力：\n'+(s==='abs(-3)'?'3':'3\nNone')]);
+  model('r7-fee-model','入力文字列',['3','4','0','abc'],s=>['text = "'+s+'"\npeople = int(text)\nprint(1200 / people)','変換結果：'+(s==='abc'?'ValueError':s)+'\n除算の評価結果：'+(s==='abc'?'未実行':s==='0'?'ZeroDivisionError':(1200/Number(s)).toFixed(1)),'画面出力：'+(s==='abc'||s==='0'?'なし':(1200/Number(s)).toFixed(1))]);
 }
 function pilotTrace(trace){
   const el=document.getElementById('pilot-trace');

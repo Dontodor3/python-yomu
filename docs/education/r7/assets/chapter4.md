@@ -1,0 +1,3 @@
+# 第4章 R7 教育資産
+基準 3ad7117052de2ad905c0f800e2d20afbef0557ac。R3.4資産対照 docs/education/r34-review-assets.json の4.1〜4.7、旧2.3.5。旧見出し・操作概要・設問と2.3.4/3.4.2/6.10/2.3.5の本文を照合。公式 https://docs.python.org/3.14/reference/compound_stmts.html 、 https://docs.python.org/3.14/library/functions.html 、 https://docs.python.org/3.14/reference/executionmodel.html 。2026-12-15。
+4.1 lenの引数・戻り値・出力の段階操作、関数/呼出し可能な型の区別。4.2 Noneと表示/戻り値の比較模型。4.3 定義と呼出し、字下げの対照例。4.4 スコープ・名前空間・フレームを区別。4.5 仕様・期待結果・検査範囲。4.6 旧2.3.5の1200円を3/4/0人で割る模型を固定文字列の入力後処理に移植し、abcの変換失敗も追加。4.7 旧例題を復習とし新規章末8問。旧リスト/詳細な引数/スコープ/例外・型は既存後続章で回収。実inputは標準CPythonのstdin例、ブラウザは固定文字列の模型。全候補語の文脈判定は未完。

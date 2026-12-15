@@ -1,0 +1,852 @@
+[
+  {
+    "id": "R3-3.1",
+    "stable_id": "name",
+    "chapter": "第3章",
+    "title": "値を後で使うために名前を付ける",
+    "goal": "名前と値を区別し、名前への代入と名前の評価を説明できる。",
+    "track": "python",
+    "body": "<p>横8m、縦5mの長方形について、面積と周囲の長さを求めます。面積は横と縦の積、周囲の長さは横と縦の和の2倍です。第2章で学んだ式を使うと、次のように計算できます。</p>\n<pre><code>print(8 * 5)\nprint(2 * (8 + 5))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>40\n26</pre></div>\n<p>横の長さが10mになれば、両方の行で8を10に変更する必要があります。片方だけ変更すると、同じ長方形について異なる長さで計算してしまいます。そこで、長さを一度指定し、後の計算ではその数を決まった呼び名で利用できるようにします。</p>\n<h3>名前に値を結び付ける</h3>\n<p>Pythonでは、値を後から利用するために<span data-reviewed-term=\"name\">名前</span>（name）を設定できます。横幅を<code>width</code>、縦幅を<code>height</code>という名前で扱うことにします。名前と数の対応を設定するために、左側に名前、右側に数を指定する式を書き、その間に<code>=</code>を置きます。</p>\n<pre><code>width = 8\nheight = 5\nprint(width * height)\nprint(2 * (width + height))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>40\n26</pre></div>\n<p>1行目は<code>width</code>を整数8に、2行目は<code>height</code>を整数5に結び付けます。3行目では名前から8と5を得て掛け、4行目でも同じ名前から数を得て計算します。名前を利用すること自体は対応を変えません。名前と値の対応を設定する操作を<span data-reviewed-term=\"assignment\">代入</span>（assignment）と呼びます。</p>\n<p>Pythonの文法に従って一つの処理を指定するまとまりを<span data-reviewed-term=\"statement\">文</span>（statement）と呼びます。<code>width = 8</code>全体は代入を指定する文、すなわち<span data-reviewed-term=\"assignment_stmt_r3\">代入文</span>（assignment statement）です。右側は値を得る式（右辺）、左側は値をどこに割り当てるかを示す<span data-reviewed-term=\"assignment_target\">代入先</span>です。数学の等号と違い、ここでの = は左右が等しいと主張する記号ではありません。</p>\n<p>次の表は一行ずつ何が指定されるかを分けたものです。右辺の式を先に評価し、得た対象と名前の対応を設定します。</p>\n<div class=\"edu-table\"><table><thead><tr><th>記述</th><th>役割</th><th>結果</th></tr></thead><tbody><tr><td><code>width</code></td><td>代入先</td><td>名前を指定する</td></tr><tr><td><code>=</code></td><td>代入文の記号</td><td>対応を設定する指示</td></tr><tr><td><code>8</code></td><td>右辺の式</td><td>整数8を得る</td></tr></tbody></table></div>\n<h3>名前と文字列は違う</h3>\n<p>次の二行では、同じ綴りを引用符で囲むかどうかを比べます。引用符がない<code>width</code>は現在の対応を調べる式です。<code>\"width\"</code>は文字の並びを直接指定するリテラルです。</p>\n<pre><code>width = 8\nprint(width)\nprint(\"width\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8\nwidth</pre></div>\n<p>プログラム中で値を利用するためのこのような名前や、その対応の仕組みを、入門段階では<span data-reviewed-term=\"variable\">変数</span>（variable）と呼びます。変数は必ず変化させなければならないわけではありません。名前が何を指しているかは実行時の対応で決まり、コードに同じ名前が書かれていても、後に別の値を得ることがあります。</p>\n",
+    "terms": [
+      "name",
+      "assignment",
+      "statement",
+      "assignment_stmt_r3",
+      "assignment_target",
+      "variable"
+    ],
+    "term_context": {
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "widthを使ってその時点で結び付いている数を取得します。",
+        "example": "width"
+      },
+      "assignment": {
+        "definition": "名前への値の割当てなどを行う操作。",
+        "explanation": "ここでは右側の式を評価して得た対象を左側の名前に関連付けます。",
+        "example": "width = 8"
+      },
+      "statement": {
+        "definition": "Pythonの文法上、実行の単位となる記述。",
+        "explanation": "一つの文に値を得る式を含むことがあります。",
+        "example": "width = 8"
+      },
+      "assignment_target": {
+        "definition": "代入によって値を割り当てる対象を指定する記述。",
+        "explanation": "ここでは名前width。後には要素などへの代入も学びます。",
+        "example": "width = 8 の width"
+      },
+      "variable": {
+        "definition": "プログラム中で値を扱うための名前など。",
+        "explanation": "Pythonの名前は別の対象にも結び付け直せます。常に値そのものを入れる物理的な箱ではありません。",
+        "example": "width"
+      },
+      "assignment_stmt_r3": {
+        "definition": "代入を指定する文。",
+        "explanation": "通常の代入文全体は式ではありません。",
+        "example": "width = 8"
+      }
+    },
+    "example": "この節の到達目標：名前と値を区別し、名前への代入と名前の評価を説明できる。",
+    "detail": "<p>代入には名前以外を対象とする書き方もあります。ここでは名前への通常の代入だけを対象とします。通常の代入文全体は式ではなく、右辺の記述が式です。この区別は3.5で詳しく扱います。=と==の比較は第5章、字句分類は第10章、複数代入と累算代入は第16章で扱います。</p><p>関連する旧教材（未習の記法は後で参照）：<a href=\"#lesson/4.1.1\">旧4.1.1</a>、<a href=\"#lesson/2.4.2\">旧2.4.2</a>、<a href=\"#lesson/2.4.1\">旧2.4.1</a>。</p>",
+    "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：4.1.1、2.4.2、2.4.1。",
+    "extra_questions": [
+      {
+        "question": "width = 8 の後で print(\"width\") を実行すると？",
+        "options": [
+          "8",
+          "width",
+          "NameError"
+        ],
+        "correct": 1,
+        "feedback": [
+          "引用符なしの場合です。",
+          "正解。引用符内は文字列です。",
+          "文字列を直接指定しています。"
+        ]
+      },
+      {
+        "question": "幅を一か所で設定する利点は？",
+        "options": [
+          "幅を利用する計算で同じ設定値を使える",
+          "数の掛け算が不要になる",
+          "すべての出力が同じになる"
+        ],
+        "correct": 0,
+        "feedback": [
+          "正解。対応を変更する箇所を一つにできます。",
+          "面積の掛け算は必要です。",
+          "用途ごとの式は異なります。"
+        ]
+      }
+    ],
+    "prerequisites": [
+      "expr",
+      "value"
+    ],
+    "introduces": [
+      "name"
+    ],
+    "examples": [
+      {
+        "title": "数を直接書く",
+        "code": "print(8 * 5)\nprint(2 * (8 + 5))",
+        "stdout": "40\n26\n",
+        "task": "横の長さを10にするには、どの箇所を変更する必要があるか考える。"
+      },
+      {
+        "title": "名前を使う",
+        "code": "width = 8\nheight = 5\nprint(width * height)\nprint(2 * (width + height))",
+        "stdout": "40\n26\n",
+        "task": "widthの設定だけを10に変更し、面積50と周囲30を確かめる。"
+      },
+      {
+        "title": "名前と文字列",
+        "code": "width = 8\nprint(width)\nprint(\"width\")",
+        "stdout": "8\nwidth\n",
+        "task": "引用符の有無による結果の違いを説明する。"
+      }
+    ],
+    "question": "width = 8 の右辺の役割は？",
+    "options": [
+      "名前を指定する",
+      "整数8を得る式",
+      "値を画面に表示する"
+    ],
+    "correct": 1,
+    "feedback": [
+      "左側のwidthが代入先です。",
+      "正解。右側の式から整数8を得ます。",
+      "この文に表示の指定はありません。"
+    ]
+  },
+  {
+    "id": "R3-3.2",
+    "stable_id": "name-rules",
+    "chapter": "第3章",
+    "title": "どんな名前が使えるか",
+    "goal": "識別子の基本規則と、読みやすい名前の選び方を区別する。",
+    "track": "python",
+    "body": "<p>名前を自分で選べるといっても、任意の文字の並びを名前として使えるわけではありません。例えば二つの数を区別するためにitem_countとitem3という名前を使うことはできますが、空白を含むitem countは一つの名前として扱われません。これは、Pythonがどこからどこまでを一つの名前として読むかについて規則を持つためです。</p>\n<p>コードに名前を表すために書く文字の並びを<span data-reviewed-term=\"identifier\">識別子</span>（identifier）と呼びます。識別子は名前の書き方に関する概念であり、変数が現在指す整数や文字列そのものではありません。</p>\n<h3>英字・数字・アンダースコアで書く</h3>\n<p>まずよく使う半角の英字、数字、アンダースコア（_）に範囲を限定します。最初の文字には英字またはアンダースコアを使い、2文字目以降にはそれらに加えて数字も使えます。途中に空白やハイフンを入れることはできません。次の表は文字の規則に注目した比較です。</p>\n<div class=\"edu-table\"><table><thead><tr><th>候補</th><th>判定</th><th>理由</th></tr></thead><tbody><tr><td>item_count</td><td>可</td><td>英字と_</td></tr><tr><td>item3</td><td>可</td><td>数字は2文字目以降</td></tr><tr><td>_count</td><td>可</td><td>_で始められる</td></tr><tr><td>3items</td><td>不可</td><td>数字で始まる</td></tr><tr><td>item count</td><td>不可</td><td>途中に空白</td></tr><tr><td>item-count</td><td>不可</td><td>-は引き算などの記号</td></tr></tbody></table></div>\n<p>この規則に合う名前で代入を試します。</p>\n<pre><code>item3 = 5\nprint(item3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p>一方、次は意図的な誤例です。数字で始まる3itemsは一つの識別子にならず、代入文として成立しません。</p>\n<pre><code>3items = 5</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：SyntaxError</p>\n<h3>大文字・小文字と、名前を利用できる条件</h3>\n<p>Pythonでは大文字と小文字を区別します。次の例ではscoreとScoreは別の名前です。</p>\n<pre><code>score = 10\nScore = 20\nprint(score)\nprint(Score)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>10\n20</pre></div>\n<p>ただし、文字の規則を満たすことと、その名前を使って値を得られることは別です。例えばtotalが正しく書ける名前でも、実行時にその名前と対象の対応がなければ値を得られません。これは3.6で調べます。また、Python自身が特別な役割を与えた語の一部は文字の規則に合っていても自由な名前にできません。第4章で実例を見た後にその分類を学びます。</p>\n<h3>人間に分かる名前</h3>\n<p>例えば在庫数を<code>x</code>と呼ぶことも<code>stock_count</code>と呼ぶこともできます。後者の方が意味を推測しやすい場合があります。名前の選び方のうち、読みやすく一貫させるための慣習を<span data-reviewed-term=\"naming_convention\">命名慣習</span>（naming convention）と呼びます。文法上使える名前であることと、意味を伝えやすい名前であることは別の判断です。</p>\n",
+    "terms": [
+      "identifier",
+      "naming_convention"
+    ],
+    "term_context": {
+      "identifier": {
+        "definition": "言語の規則で名前を表す文字の並び。",
+        "explanation": "item_countという記述と、その名前が指す対象は別です。",
+        "example": "item_count"
+      },
+      "naming_convention": {
+        "definition": "名前を読みやすく統一するための慣習。",
+        "explanation": "Pythonでよく使う変数名は小文字とアンダースコアの組合せです。規則とは別です。",
+        "example": "stock_count"
+      }
+    },
+    "example": "この節の到達目標：識別子の基本規則と、読みやすい名前の選び方を区別する。",
+    "detail": "<p>日本語なども一定のUnicode文字であれば識別子に使えます。全ての文字が使えるわけではありません。Pythonは識別子をNFKCという正規化方式で扱うため、文字の見た目と同一性に注意が必要です。厳密な規則・通常のキーワードとソフトキーワードは第10章で整理します。組込みのprintなどを別の値に結び付けることは避けます。</p><p>関連する旧教材（未習の記法は後で参照）：<a href=\"#lesson/4.1.2\">旧4.1.2</a>、<a href=\"#lesson/2.2.2\">旧2.2.2</a>。</p>",
+    "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：4.1.2、2.2.2。",
+    "extra_questions": [
+      {
+        "question": "score と Score は？",
+        "options": [
+          "同じ名前",
+          "別の名前",
+          "両方とも不正"
+        ],
+        "correct": 1,
+        "feedback": [
+          "大小文字を区別します。",
+          "正解。二つの対応を個別に設定できます。",
+          "両方とも使用できる文字列です。"
+        ]
+      },
+      {
+        "question": "読みやすい名前を選ぶ理由は？",
+        "options": [
+          "実行速度が必ず上がる",
+          "コードを読む人が用途を推測しやすい",
+          "名前を付ければ型が固定される"
+        ],
+        "correct": 1,
+        "feedback": [
+          "名前の意味の分かりやすさと速度は別です。",
+          "正解。人間が目的と処理を照合しやすくなります。",
+          "名前に固定の型が付くわけではありません。"
+        ]
+      }
+    ],
+    "prerequisites": [
+      "name",
+      "operator"
+    ],
+    "introduces": [
+      "name-rules"
+    ],
+    "examples": [
+      {
+        "title": "名前の候補",
+        "code": "item3 = 5\nprint(item3)",
+        "stdout": "5\n",
+        "task": "名前を変えるときは代入先と利用箇所を同じ名前にする。"
+      },
+      {
+        "title": "名前の規則に違反",
+        "code": "3items = 5",
+        "stdout": "",
+        "task": "エラーの原因は右側の値ではなく左側の書き方であると確認する。",
+        "error": "SyntaxError"
+      },
+      {
+        "title": "大文字小文字の区別",
+        "code": "score = 10\nScore = 20\nprint(score)\nprint(Score)",
+        "stdout": "10\n20\n",
+        "task": "二つの名前が別々に扱われることを確認する。"
+      }
+    ],
+    "question": "半角英字・数字・_の範囲で識別子として使える候補は？",
+    "options": [
+      "2total",
+      "total_2",
+      "total-2"
+    ],
+    "correct": 1,
+    "feedback": [
+      "先頭が数字です。",
+      "正解。英字で始まり後続に数字と_を使えます。",
+      "-は一つの名前の構成文字ではありません。"
+    ]
+  },
+  {
+    "id": "R3-3.3",
+    "stable_id": "object-min",
+    "chapter": "第3章",
+    "title": "名前が指す対象と値",
+    "goal": "名前・対象・値・型の関係を区別し、二つの名前が同じ対象を指す仕組みを説明する。",
+    "track": "python",
+    "body": "<p>これまで、名前に値を結び付けると説明してきました。Pythonでは、より厳密に言うと、名前は実行中に扱う具体的な対象に結び付けられます。値はその対象の内容に着目した概念です。この違いは、同じ対象を複数の名前で利用するコードを理解するために重要です。</p>\n<p>Pythonが実行中に扱う個々の対象を<span data-reviewed-term=\"object\">オブジェクト</span>（object）と呼びます。整数3の場合、数としての内容が<span data-reviewed-term=\"value\">値</span>、その種類が<span data-reviewed-term=\"type\">型</span>です。さらに、対象を個体として区別できる性質があります。これを<span data-reviewed-term=\"identity\">同一性</span>（identity）と呼びます。値・型・同一性は、一つのオブジェクトについての三つの観点であり、三つの別々の対象を指すわけではありません。</p>\n<p>例えば a = 3 を実行すると、右側の式から整数3のオブジェクトを得て、名前aに関連付けます。次の行でb = aと書くと、その時点でaから得られる同じオブジェクトをbにも関連付けます。</p>\n<pre><code>a = 3\nb = a\nprint(a)\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n3</pre></div>\n<p>名前とオブジェクトを結び付ける操作や、その結び付き自体を<span data-reviewed-term=\"binding\">束縛</span>（binding）と呼びます。名前からその対象を指して利用する関係を<span data-reviewed-term=\"reference\">参照</span>（reference）と呼びます。代入は束縛を作ったり変更したりする方法の一つです。</p>\n<p>下の図は2行目を実行し終えた時点です。左の二つの白い枠が名前、右の青い枠が一つのオブジェクトです。枠内はその値と型を示します。矢印は名前からどの対象を利用できるかを表し、値が左から右に移動するという意味ではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 136\" role=\"img\" aria-label=\"名前aとbが同じ整数3を参照\" style=\"width:100%;max-width:440px\"><g fill=\"#fff\" stroke=\"#8798ad\"><rect x=\"12\" y=\"17\" width=\"75\" height=\"40\" rx=\"6\"/><rect x=\"12\" y=\"81\" width=\"75\" height=\"40\" rx=\"6\"/></g><rect x=\"194\" y=\"32\" width=\"124\" height=\"74\" rx=\"7\" fill=\"#e3eefc\" stroke=\"#7398c5\"/><g stroke=\"#41699d\" fill=\"none\" stroke-width=\"2\"><path d=\"M87 37L190 62m-8 -6 8 6-10 2M87 101L190 78m-10 -2 10 2-8 6\"/></g><g font-size=\"14\" fill=\"#23364a\" text-anchor=\"middle\"><text x=\"49\" y=\"42\">a</text><text x=\"49\" y=\"106\">b</text><text x=\"256\" y=\"56\">オブジェクト</text><text x=\"256\" y=\"76\">値：3</text><text x=\"256\" y=\"95\">型：int</text></g></svg></div><figcaption>二つの名前が一つの対象を参照する。物理的なメモリ配置を示す図ではない。</figcaption></figure><p>このように複数の名前などが同じ対象を指す関係を<span data-reviewed-term=\"aliasing\">参照の共有</span>（aliasing）と呼びます。bの参照先はaという文字や名前そのものではありません。したがって、後でaだけを別の対象に結び付けても、bが自動的に追従するわけではありません。次の節で確かめます。</p>\n<h3>コード・データ・対象を区別する</h3><p>例えば在庫を記録する場合、現実の商品そのものではなく、個数を表すデータを扱います。<code>count = 7</code> という文字の並びはソースコード、右辺の <code>7</code> は整数を直接指定するリテラルであり式でもあります。実行中に得られる整数7という対象はオブジェクトで、その数としての内容が値7です。<code>count</code> はその対象を利用するための名前です。<code>print(count)</code> は整数を人間が読める文字として出力します。</p><pre><code>count = 7\nprint(count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7</pre></div><p>オブジェクトは「値と型と名前を一つにまとめたもの」ではありません。例えば <code>print(3 + 4)</code> では加算結果を新たな名前に代入せず利用しています。名前がなくても対象を利用でき、反対に一つの対象に複数の名前が対応することもあります。また整数の値が7であることと、7が在庫数なのか人数なのかという用途は別です。すべてのオブジェクトが一つの単純な数や文字列を内部に格納しているわけではなく、どんなオブジェクトからも一律に「値だけ」を取り出す仕組みがあるわけではありません。</p><h3>型が付くのは何か</h3>\n<p>Pythonでは通常の名前を、ある一つの型の対象だけに限定して宣言する必要はありません。名前を異なる型の対象に結び付け直すことができます。次の例では表示が同じでも型が違います。typeは対象の型を調べる機能です。</p>\n<pre><code>x = 10\nprint(type(x))\nx = \"10\"\nprint(type(x))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>&lt;class 'int'&gt;\n&lt;class 'str'&gt;</pre></div>\n<p>整数10の型が文字列型に変わったのではなく、xの参照先が変わっています。このように実行時の対象の型を使って処理の可否などを判断する性質を<span data-reviewed-term=\"dynamic_typing\">動的型付け</span>と呼びます。型が存在しないという意味ではありません。詳しくは第9章で整理します。</p>\n",
+    "terms": [
+      "object",
+      "value",
+      "type",
+      "identity",
+      "binding",
+      "reference",
+      "aliasing",
+      "dynamic_typing"
+    ],
+    "term_context": {
+      "object": {
+        "definition": "Pythonがデータなどを扱う個々の対象。",
+        "explanation": "整数3や文字列abcもオブジェクトです。値・型・同一性を持ちます。",
+        "example": "整数3のオブジェクト"
+      },
+      "value": {
+        "definition": "対象が表す内容。",
+        "explanation": "整数3の数としての内容は3です。値を表す記述とは別です。",
+        "example": "3"
+      },
+      "type": {
+        "definition": "対象が取り得る値や対応する操作を定める種類。",
+        "explanation": "整数3の型はint、文字列の3の型はstrです。",
+        "example": "int"
+      },
+      "binding": {
+        "definition": "名前とオブジェクトの結び付き。",
+        "explanation": "b = aはaから得た対象をbにも結び付けます。",
+        "example": "a → 整数3"
+      },
+      "reference": {
+        "definition": "対象を指して利用する関係。",
+        "explanation": "名前の評価で対応する対象を得ます。",
+        "example": "b → 整数3"
+      },
+      "aliasing": {
+        "definition": "複数の名前などから同じ対象を参照すること。",
+        "explanation": "b = aは対象を複製する指示ではありません。",
+        "example": "a = 3; b = a"
+      },
+      "identity": {
+        "definition": "対象を個体として区別する性質。",
+        "explanation": "等しい値を持つ対象が常に同じ一つの対象とは限りません。",
+        "example": "aとbが同じ対象を指す"
+      },
+      "dynamic_typing": {
+        "definition": "実行時の対象の型に基づいて操作などを判断する仕組み。",
+        "explanation": "通常の名前を別の型の対象へ結び付け直せます。",
+        "example": "xが整数10から文字列10を指すようになる"
+      }
+    },
+    "example": "この節の到達目標：名前・対象・値・型の関係を区別し、二つの名前が同じ対象を指す仕組みを説明する。",
+    "detail": "<h3>任意：型とクラス・インスタンス</h3><p>整数7と整数12は異なる値ですが、どちらも整数型intです。Pythonで型を実現する仕組みを備えたオブジェクトをクラス（class）と呼びます。そのクラスに属する個々の対象をインスタンス（instance）と呼びます。整数7はオブジェクトであり、intのインスタンスでもあります。オブジェクトは対象自体に注目する語、インスタンスはクラスとの関係に注目する語です。型を表すint自身もオブジェクトです。type(7)はintという型オブジェクトを返し、文字列\"int\"を返すわけではありません。さらにint自身もtypeのインスタンスです。したがってオブジェクトをクラスとインスタンスという排他的な二種類に分類できるわけではありません。型の厳密化、同一性、可変性、クラス同士の関係は第9章・第20章で本格的に学びます。クラスを自作できる必要はまだありません。</p><p>オブジェクト・型・クラス・インスタンスの関係、同一性と等価性、可変と不変の厳密な扱いは第9章、クラス定義は第20章。ここでは整数や文字列を扱うための最小限のモデルを用います。整数オブジェクトの再利用の有無をコードから仮定しません。b = aによって同じ対象が得られることだけが必要です。</p><p>関連する旧教材（未習の記法は後で参照）：<a href=\"#lesson/3.2.1\">旧3.2.1</a>、<a href=\"#lesson/4.3.1\">旧4.3.1</a>、<a href=\"#lesson/3.5.1\">旧3.5.1</a>、<a href=\"#lesson/3.5.3\">旧3.5.3</a>。</p>",
+    "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：3.2.1、4.3.1、3.5.1、3.5.3。",
+    "extra_questions": [
+      {
+        "question": "オブジェクトの型と名前の関係は？",
+        "options": [
+          "通常の名前に型が固定される",
+          "名前の参照先の型によって可能な操作が変わる",
+          "型は画面に出る文字数"
+        ],
+        "correct": 1,
+        "feedback": [
+          "別の型の対象に結び付け直せます。",
+          "正解。型は対象の性質です。",
+          "画面表示とは異なります。"
+        ]
+      },
+      {
+        "question": "図の矢印は何を表す？",
+        "options": [
+          "メモリ番地",
+          "値が移動する時間順",
+          "名前と参照先との関係"
+        ],
+        "correct": 2,
+        "feedback": [
+          "物理配置の図ではありません。",
+          "関係を示します。",
+          "正解。二つの名前は同じ対象を指せます。"
+        ]
+      }
+    ],
+    "prerequisites": [
+      "name",
+      "type"
+    ],
+    "introduces": [
+      "object-min"
+    ],
+    "examples": [
+      {
+        "title": "二つの名前で同じ対象を使う",
+        "code": "a = 3\nb = a\nprint(a)\nprint(b)",
+        "stdout": "3\n3\n",
+        "task": "二つの名前が同じ対象を使うことを確認する。"
+      },
+      {
+        "title": "同じ名前と異なる型",
+        "code": "x = 10\nprint(type(x))\nx = \"10\"\nprint(type(x))",
+        "stdout": "<class 'int'>\n<class 'str'>\n",
+        "task": "xが指す対象の型の違いを確認する。"
+      },
+      {
+        "title": "記述・名前・対象を区別する",
+        "code": "count = 7\nprint(count)",
+        "stdout": "7\n",
+        "task": "コード上の表記と名前と対象と出力を区別する。"
+      }
+    ],
+    "question": "b = a が行うことは？",
+    "options": [
+      "aという文字列をbに入れる",
+      "aの参照先と同じ対象にbを結び付ける",
+      "必ず別の対象を複製する"
+    ],
+    "correct": 1,
+    "feedback": [
+      "引用符付きなら文字列です。",
+      "正解。右辺の名前を評価して得た対象を利用します。",
+      "普通の名前への代入は複製を指示しません。"
+    ]
+  },
+  {
+    "id": "R3-3.4",
+    "stable_id": "rebind",
+    "chapter": "第3章",
+    "title": "代入を一行ずつ追う",
+    "goal": "右辺の評価と再束縛を分け、実行途中の状態を追跡できる。",
+    "track": "python",
+    "body": "<p>名前が指す対象を変更する代入を<span data-reviewed-term=\"rebinding\">再束縛</span>（rebinding）、日常的には再代入と呼びます。二つの名前が同じ整数を指している場合、一方だけを別の整数に結び付け直すとどうなるでしょうか。</p>\n<p>次のコードではaとbを順に設定してからaだけを8に変更します。表示を予測してから結果を開いてください。</p>\n<pre class=\"prediction\"><code>a = 3\nb = a\na = 8\nprint(b)\nprint(a)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>a = 3\nb = a\na = 8\nprint(b)\nprint(a)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n8</pre></div></details>\n<p>1行目ではaが整数3を指します。2行目ではbもその整数を指します。3行目では右辺の8を評価して、aを整数8に結び付け直します。整数3そのものを8に変更しているわけではありません。Pythonの整数は作られた対象の数としての内容を後から変更できない型です。このような性質を不変（immutable）と呼びます。整数だけでなく文字列も不変です。後に学ぶリストなどには、同じ対象のまま内容を変更できるものがあります。bの束縛には触れていないので、bからは3が得られます。</p>\n<p>プログラムがある時点で保持する名前と対象の対応や処理の状況などを<span data-reviewed-term=\"state\">状態</span>（state）と呼びます。下の操作表では「次の段階」を押すたびに1行実行した後の記録を一行追加します。「未設定」はまだその名前の対応がないこと、出力欄はその時点までに表示した文字を示します。</p>\n<div id=\"pilot-trace\"></div>\n<p>このように、この例では上から順に文を実行します（逐次実行）。ただし第4章で学ぶ関数定義の内部などは、上から無条件にすべて動くわけではありません。状態表は実際のメモリ全体の表ではなく、読解に必要な名前と出力を取り出した模型です。</p>\n<h3>右辺の計算が終わってから名前が変わる</h3>\n<p>例えば数を1増やすには<code>x = x + 1</code>と書けます。数学の等式と考えると矛盾しますが、Pythonでは右側のxから現在の値を取得して計算し、その結果を左側のxに結び付けます。</p>\n<pre><code>x = 3\nx = x + 1\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4</pre></div>\n<p>2行目の途中ではまずxから3を得て、3 + 1の結果4を得ます。この時点ではxはまだ3を指します。その後、名前xを4に結び付け直します。左側のxは代入先を指定する役割、右側のxは値を得る式としての役割です。</p>\n<div class=\"edu-table\"><table><thead><tr><th>時点</th><th>xの参照先の値</th><th>右辺の評価結果</th></tr></thead><tbody><tr><td>1行目の後</td><td>3</td><td>—</td></tr><tr><td>2行目の右辺を評価した直後</td><td>3</td><td>4</td></tr><tr><td>2行目の代入完了後</td><td>4</td><td>4</td></tr></tbody></table></div>\n<h3>右辺を評価できなかったら</h3>\n<p>右辺の評価が失敗した場合には、通常の名前への代入は完了しません。次の誤例では0で割るために失敗し、最後のprintまで進みません。</p>\n<pre><code>x = 3\nprint(x)\nx = 9 / 0\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>3</pre></div><p class=\"r3-error\">エラーの種類：ZeroDivisionError</p>\n<p>エラーが発生する直前までxは3を指しており、失敗した代入によって別の値に変更されたわけではありません。エラーを処理して実行を続ける書き方は第11章で学びます。</p>\n",
+    "terms": [
+      "rebinding",
+      "state"
+    ],
+    "term_context": {
+      "rebinding": {
+        "definition": "すでに束縛された名前を別の対象に結び付け直すこと。",
+        "explanation": "a = 8でaの参照先だけを変更します。",
+        "example": "a = 3 の後に a = 8"
+      },
+      "state": {
+        "definition": "ある時点でのプログラムのデータや実行状況。",
+        "explanation": "この節の状態表は名前の対応と表示された内容に限定しています。",
+        "example": "a → 8、b → 3"
+      }
+    },
+    "example": "この節の到達目標：右辺の評価と再束縛を分け、実行途中の状態を追跡できる。",
+    "detail": "<p>整数を増やすx += 1という書き方もあります。この例ではx = x + 1と同じ結果ですが、可変な対象の場合に常に同じとは限りません。累算代入・複数代入は第16章で正式に扱います。共有しているリストの内容を変更する例は第6・9章へ移します。</p><p>関連する旧教材（未習の記法は後で参照）：<a href=\"#lesson/4.2.1\">旧4.2.1</a>、<a href=\"#lesson/4.2.2\">旧4.2.2</a>、<a href=\"#lesson/2.4.2\">旧2.4.2</a>、<a href=\"#lesson/4.4.2\">旧4.4.2</a>。</p>",
+    "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：4.2.1、4.2.2、2.4.2、4.4.2。",
+    "extra_questions": [
+      {
+        "question": "x = 3 の後、x = x + 1 の右辺の評価直後（代入前）は？",
+        "options": [
+          "xは4、右辺も4",
+          "xは3、右辺は4",
+          "xは未設定"
+        ],
+        "correct": 1,
+        "feedback": [
+          "名前の変更は計算の後です。",
+          "正解。右辺の結果を得た後に再束縛します。",
+          "既存の束縛はあります。"
+        ]
+      },
+      {
+        "question": "x = 3 の後 x = 9 / 0 が失敗したら？",
+        "options": [
+          "xが0になる",
+          "xが9になる",
+          "この代入ではxの束縛を変更しない"
+        ],
+        "correct": 2,
+        "feedback": [
+          "右辺の評価結果は得られません。",
+          "9は割られる数であり代入結果ではありません。",
+          "正解。右辺が失敗するため再束縛しません。"
+        ]
+      }
+    ],
+    "prerequisites": [
+      "object-min",
+      "arith"
+    ],
+    "introduces": [
+      "rebind"
+    ],
+    "examples": [
+      {
+        "title": "再束縛の予測",
+        "code": "a = 3\nb = a\na = 8\nprint(b)\nprint(a)",
+        "stdout": "3\n8\n",
+        "task": "aだけを別の対象に結び付け直した後、bとaの表示を予測する。"
+      },
+      {
+        "title": "現在の値を使う",
+        "code": "x = 3\nx = x + 1\nprint(x)",
+        "stdout": "4\n",
+        "task": "2行目の右辺のxが指す値と代入完了後の値を区別する。"
+      },
+      {
+        "title": "右辺の評価失敗",
+        "code": "x = 3\nprint(x)\nx = 9 / 0\nprint(x)",
+        "stdout": "3\n",
+        "task": "最初の表示だけが残り、右辺の評価に失敗することを確認する。",
+        "error": "ZeroDivisionError"
+      }
+    ],
+    "trace": {
+      "headers": [
+        "実行した文",
+        "aの値",
+        "bの値",
+        "画面出力"
+      ],
+      "rows": [
+        [
+          "実行前",
+          "未設定",
+          "未設定",
+          "なし"
+        ],
+        [
+          "a = 3",
+          "3",
+          "未設定",
+          "なし"
+        ],
+        [
+          "b = a",
+          "3",
+          "3",
+          "なし"
+        ],
+        [
+          "a = 8",
+          "8",
+          "3",
+          "なし"
+        ],
+        [
+          "print(b)",
+          "8",
+          "3",
+          "3"
+        ],
+        [
+          "print(a)",
+          "8",
+          "3",
+          "3、8（別々の行）"
+        ]
+      ]
+    },
+    "question": "a = 3、b = a、a = 8 をこの順で実行の後、bから得る数は？",
+    "options": [
+      "8",
+      "3",
+      "未設定"
+    ],
+    "correct": 1,
+    "feedback": [
+      "aだけを再束縛しました。",
+      "正解。bは以前の整数3を参照し続けます。",
+      "bの束縛は設定済みです。"
+    ]
+  },
+  {
+    "id": "R3-3.5",
+    "stable_id": "statement",
+    "chapter": "第3章",
+    "title": "式と文の関係",
+    "goal": "式、式文、代入文、コメント、行を別の観点から識別する。",
+    "track": "python",
+    "body": "<p>第2章では値を得る記述を式と呼び、第3章では処理を実行する文という単位を導入しました。ここで、同じコードが両方の観点で説明される場合を整理します。</p>\n<p>例えば<code>3 + 4</code>は7を得る<span data-reviewed-term=\"expression\">式</span>です。これを通常のPythonファイルに単独で一行書くと、その式を評価する指示として実行されます。このように式を単独で文として書いたものを<span data-reviewed-term=\"expression_statement\">式文</span>（expression statement）と呼びます。</p>\n<pre><code>3 + 4</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre></pre></div><p class=\"r3-no-output\">画面出力なし</p>\n<p>一方<code>x = 3 + 4</code>は、値を得る右辺の式と代入先を組み合わせた<span data-reviewed-term=\"statement\">文</span>です。通常の代入文全体は式ではありません。次の例では代入してから表示します。</p>\n<pre><code>x = 3 + 4\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7</pre></div>\n<p>2行目のprint(x)は、値を指定して表示機能を利用する式です（関数呼び出しの詳説は第4章）。その式を単独で書いて実行しているので式文にもなります。式と文は常に排他的な分類ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th>コード</th><th>式の観点</th><th>文の観点</th></tr></thead><tbody><tr><td><code>3 + 4</code></td><td>全体が式</td><td>単独で実行すれば式文</td></tr><tr><td><code>x = 3 + 4</code></td><td>右辺が式</td><td>全体は代入文</td></tr><tr><td><code>print(x)</code></td><td>全体が呼び出し式</td><td>単独で実行すれば式文</td></tr></tbody></table></div>\n<h3>行の数と文の数は必ずしも同じではない</h3>\n<p>ファイルに記録された改行で区切る行を<span data-reviewed-term=\"physical_line\">物理行</span>、Pythonが行継続の規則によって一行として扱うまとまりを<span data-reviewed-term=\"logical_line\">論理行</span>と呼びます。これまでの代入文や式文は<span data-reviewed-term=\"simple_statement\">単純文</span>（simple statement）です。一つの文を括弧内で改行して書く場合もあります。次の代入文は右辺の括弧の途中で改行しているだけなので、全体で一つの代入文です。</p>\n<pre><code>x = (\n    2 + 3\n)\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p>この例は4物理行、2論理行、2文です。反対にセミコロン ; で区切って一つの論理行に複数の単純文を書くこともできます。例えば <code>x = 2; y = 3</code> は一つの物理行・論理行に二つの代入文を書いた例です。画面幅のために文字が折り返されても、ファイルに改行が増えたわけではありません。読みやすさのため、普段は一行に一つずつ書くことを推奨します。第4章では複数の文を内部に含む複合文を学びます。</p>\n<h3>コメントは人間が読む説明</h3>\n<p>コードの途中に人間向けの説明を書けます。Pythonでは文字列の外側にある # から物理行の末尾までが<span data-reviewed-term=\"comment\">コメント</span>（comment）になります。</p>\n<pre><code># 2個分を表示\nprint(5 * 3)\nprint(\"# hello\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>15\n# hello</pre></div>\n<p>1行目は2個分と書いてありますが、2行目は5を3倍して15を表示します。コメントを変更するだけでは計算は変わりません。最後の行では#が引用符の内側にあるため文字列の内容として表示されます。AIの説明やコメントがコードと一致しているかも確かめます。</p>\n",
+    "terms": [
+      "expression",
+      "expression_statement",
+      "statement",
+      "physical_line",
+      "logical_line",
+      "simple_statement",
+      "comment"
+    ],
+    "term_context": {
+      "expression": {
+        "definition": "評価によって値を得る種類の記述。",
+        "explanation": "正常に評価できない場合もあります。",
+        "example": "3 + 4"
+      },
+      "expression_statement": {
+        "definition": "式を評価する文。",
+        "explanation": "3 + 4だけの行もprint(7)だけの行も式文です。",
+        "example": "3 + 4"
+      },
+      "statement": {
+        "definition": "Pythonの規則に従って処理を指定する実行単位。",
+        "explanation": "代入文や式文などがあります。",
+        "example": "x = 3 + 4"
+      },
+      "simple_statement": {
+        "definition": "一つの論理行内に収まる種類の文。",
+        "explanation": "通常の代入文や式文が該当します。",
+        "example": "x = 2"
+      },
+      "comment": {
+        "definition": "コードに添える人間向けの説明など。",
+        "explanation": "通常は実行する文ではありません。文字列内の#とは異なります。",
+        "example": "# 合計を求める"
+      },
+      "physical_line": {
+        "definition": "ファイルに記録された改行で区切られる行。",
+        "explanation": "画面の折り返しとは別です。",
+        "example": "x = ( の行"
+      },
+      "logical_line": {
+        "definition": "行継続の規則に従いPythonが一行として扱うまとまり。",
+        "explanation": "括弧の内部では複数物理行が一つの論理行になる場合があります。",
+        "example": "x = (…)"
+      }
+    },
+    "example": "この節の到達目標：式、式文、代入文、コメント、行を別の観点から識別する。",
+    "detail": "<p>行・文・インデントは第4章と第10章、構文木の文の分類は第10章で詳しく整理します。代入式 := は通常の代入文とは違う式であり第16章に置きます。式文の評価値Noneは標準対話モードでも自動表示されないことを第4章で確認します。</p><p>関連する旧教材（未習の記法は後で参照）：<a href=\"#lesson/2.4.1\">旧2.4.1</a>、<a href=\"#lesson/2.4.3\">旧2.4.3</a>、<a href=\"#lesson/2.5.2\">旧2.5.2</a>、<a href=\"#lesson/2.6.3\">旧2.6.3</a>、<a href=\"#lesson/2.6.1\">旧2.6.1</a>。</p>",
+    "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：2.4.1、2.4.3、2.5.2、2.6.3、2.6.1。",
+    "extra_questions": [
+      {
+        "question": "通常の実行で3 + 4だけを書くと？",
+        "options": [
+          "式文として評価されるが画面出力なし",
+          "文ではないので構文エラー",
+          "7が自動表示される"
+        ],
+        "correct": 0,
+        "feedback": [
+          "正解。表示の指示がない式文です。",
+          "式を単独で文として書けます。",
+          "標準対話モードの表示とは別です。"
+        ]
+      },
+      {
+        "question": "print(\"# hello\") の # は？",
+        "options": [
+          "コメントの開始",
+          "文字列の内容",
+          "代入記号"
+        ],
+        "correct": 1,
+        "feedback": [
+          "引用符の中です。",
+          "正解。文字の並びに含まれます。",
+          "代入の指示ではありません。"
+        ]
+      }
+    ],
+    "prerequisites": [
+      "name",
+      "rebind",
+      "expr"
+    ],
+    "introduces": [
+      "statement"
+    ],
+    "examples": [
+      {
+        "title": "計算だけを指定",
+        "code": "3 + 4",
+        "stdout": "",
+        "task": "式を評価することと画面に出すことが別だと確認する。"
+      },
+      {
+        "title": "代入文と式文",
+        "code": "x = 3 + 4\nprint(x)",
+        "stdout": "7\n",
+        "task": "代入文の内部にある式と、単独で書かれた式を区別する。"
+      },
+      {
+        "title": "複数行の代入文",
+        "code": "x = (\n    2 + 3\n)\nprint(x)",
+        "stdout": "5\n",
+        "task": "最初の3行で一つの文、最後の1行で一つの文であることを確認する。"
+      },
+      {
+        "title": "コメントと文字列",
+        "code": "# 2個分を表示\nprint(5 * 3)\nprint(\"# hello\")",
+        "stdout": "15\n# hello\n",
+        "task": "コメントの内容と実際の計算が一致していないことを見つける。"
+      }
+    ],
+    "question": "x = 3 + 4 の分類は？",
+    "options": [
+      "全体が値を返す式",
+      "代入文で、右側に式がある",
+      "コメント"
+    ],
+    "correct": 1,
+    "feedback": [
+      "通常の代入文全体は式ではありません。",
+      "正解。右辺は評価され、得た対象がxに結び付きます。",
+      "コメントではありません。"
+    ]
+  },
+  {
+    "id": "R3-3.6",
+    "stable_id": "unbound",
+    "chapter": "第3章",
+    "title": "名前が見つからないとき",
+    "goal": "名前の綴りの正しさと束縛の有無を区別し、NameErrorを診断できる。",
+    "track": "python",
+    "body": "<p>正しい識別子でも、その名前がその時点で利用できるとは限りません。例えば合計を表示したいのに、名前への代入より先に表示する行を書いたとします。各実行例は新しい実行環境で独立して動かすものです。</p>\n<pre><code>print(total)\ntotal = 12</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：NameError</p>\n<p>1行目の括弧内のtotalを評価しようとしても、まだ対応する対象が見つかりません。Pythonがこのような場合に報告するエラーの一つが<span data-reviewed-term=\"name_error\">NameError</span>です。名前がコードに書いてあることと、その名前の束縛が実行時に存在することは別です。この例では値が0や空文字列という意味でもありません。</p>\n<p>失敗した行の後にある代入はまだ実行されていません。処理されていないエラーでこの実行は中断されるため、順序を変えることで解決できます。</p>\n<pre><code>total = 12\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12</pre></div>\n<h3>似た名前でも別の名前</h3>\n<p>次は代入した名前と表示する名前の大文字・小文字が違います。文字の規則は満たしていますが、Totalという名前は設定していません。</p>\n<pre><code>total = 12\nprint(Total)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：NameError</p>\n<p>エラーを調べる際は、種類と説明文（エラーメッセージ）を読み、該当する行でどの名前が使われているかを確認します。標準Pythonのエラー表示は実行環境によって多少異なりますが、例えば name 'Total' is not defined のような説明が含まれます。エラーの発生箇所までの実行経路を示す表示をトレースバックと呼びます。詳しい読み方は第11章です。</p>\n<h3>未設定と、値が設定されていること</h3>\n<p>整数0や空文字列は、内容がゼロまたは長さゼロでも、Pythonで利用できる値です。次の例はどちらも名前が設定されているので失敗しません。</p>\n<pre><code>count = 0\ntext = \"\"\nprint(count)\nprint(text)\nprint(5)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0\n\n5</pre></div>\n<p>1行目でcountは0に、2行目でtextは空文字列に結び付いています。print(text)は文字を持たない内容を出し、通常は改行を一つ付けるので、0と5の間に空の行が現れます。名前が見つからない状態とは異なります。第4章で「結果がない」などを表すために使う特別な値Noneを学び、さらに区別します。</p>\n",
+    "terms": [
+      "name_error"
+    ],
+    "term_context": {
+      "name_error": {
+        "definition": "名前を解決できないときなどに発生する例外。",
+        "explanation": "代入前にtotalを参照すると発生します。",
+        "example": "print(total)"
+      }
+    },
+    "example": "この節の到達目標：名前の綴りの正しさと束縛の有無を区別し、NameErrorを診断できる。",
+    "detail": "<p>旧教材で扱ったNoneと未束縛の違いは4.2で再登場します。delによる名前との結び付きの解除、関数内部でのUnboundLocalErrorは第9・12章で詳しく扱います。ここでは最上位の短いスクリプトを対象とします。</p><p>関連する旧教材（未習の記法は後で参照）：<a href=\"#lesson/4.2.3\">旧4.2.3</a>、<a href=\"#lesson/4.1.2\">旧4.1.2</a>。</p>",
+    "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：4.2.3、4.1.2。",
+    "extra_questions": [
+      {
+        "question": "total = 12 の後で print(Total) が失敗する理由は？",
+        "options": [
+          "12が文字列だから",
+          "名前は大小文字を区別するから",
+          "括弧を使っているから"
+        ],
+        "correct": 1,
+        "feedback": [
+          "12は整数です。",
+          "正解。Totalはtotalとは別の名前です。",
+          "括弧の書き方は成立しています。"
+        ]
+      },
+      {
+        "question": "text = \"\" の後のtextは？",
+        "options": [
+          "束縛がない",
+          "空文字列を指す",
+          "必ずNameErrorになる"
+        ],
+        "correct": 1,
+        "feedback": [
+          "空文字列という対象に束縛されています。",
+          "正解。内容の長さが0でも対象は存在します。",
+          "名前が設定済みです。"
+        ]
+      }
+    ],
+    "prerequisites": [
+      "rebind",
+      "name-rules",
+      "statement"
+    ],
+    "introduces": [
+      "unbound"
+    ],
+    "examples": [
+      {
+        "title": "代入前に名前を使う",
+        "code": "print(total)\ntotal = 12",
+        "stdout": "",
+        "task": "最初の行で失敗し、その後の代入に到達しないことを確認する。",
+        "error": "NameError"
+      },
+      {
+        "title": "先に名前を設定",
+        "code": "total = 12\nprint(total)",
+        "stdout": "12\n",
+        "task": "設定してから利用する順序を確認する。"
+      },
+      {
+        "title": "名前の綴りが違う",
+        "code": "total = 12\nprint(Total)",
+        "stdout": "",
+        "task": "どの名前が設定されていないか確認する。",
+        "error": "NameError"
+      },
+      {
+        "title": "0と空文字列",
+        "code": "count = 0\ntext = \"\"\nprint(count)\nprint(text)\nprint(5)",
+        "stdout": "0\n\n5\n",
+        "task": "空文字列の表示は空の行になり、エラーとは異なることを確認する。"
+      }
+    ],
+    "question": "print(total) の後に total = 12 がある。新しい環境で実行すると？",
+    "options": [
+      "12を表示",
+      "最初の行でNameError",
+      "0を表示"
+    ],
+    "correct": 1,
+    "feedback": [
+      "後の代入はまだ実行されていません。",
+      "正解。名前に対応する対象がないため失敗します。",
+      "未設定は0ではありません。"
+    ]
+  },
+  {
+    "id": "R3-3.7",
+    "stable_id": "state-check",
+    "chapter": "第3章",
+    "title": "名前・状態・文の読解演習",
+    "goal": "未見のコードを追跡し、状態・出力・仕様不一致を自力で説明する。",
+    "track": "python",
+    "body": "<p>ここでは用語を暗記することではなく、短いコードを初めて見たときに、各文が名前の対応をどう変更するかを説明できることを確認します。実行途中の<span data-reviewed-term=\"state\">状態</span>を表にする場合は、変更された名前とその時点までの出力だけを記録すれば十分です。</p>\n<h3>問題1：二つの名前の変化</h3>\n<p>次のコードを一行ずつ追い、3行目と4行目の直後のa、bの値、最後の二つの表示を予測してください。実行結果を見る前に理由を説明します。</p>\n<pre class=\"prediction\"><code>a = 6\nb = a + 2\na = b * 2\nb = b - 1\nprint(a)\nprint(b)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>a = 6\nb = a + 2\na = b * 2\nb = b - 1\nprint(a)\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>16\n7</pre></div></details>\n<details class=\"chapter3-layer\"><summary>状態表と理由</summary><p>2行目は6+2の結果8をbに設定。3行目は8×2の結果16をaに設定。4行目は8−1の結果7をbに設定します。aは16のままです。</p><table><thead><tr><th>実行後</th><th>a</th><th>b</th></tr></thead><tbody><tr><td>1行目</td><td>6</td><td>未設定</td></tr><tr><td>2行目</td><td>6</td><td>8</td></tr><tr><td>3行目</td><td>16</td><td>8</td></tr><tr><td>4行目</td><td>16</td><td>7</td></tr></tbody></table></details><h3>問題2：更新前の記録を残す</h3>\n<p>現在の得点20に5点を加え、更新前の得点20と更新後の25を順に表示する<span data-reviewed-term=\"specification\">仕様</span>です。AIが次のコードを提案しました。エラーがないことではなく、二つの表示が仕様と一致するかを確かめてください。</p>\n<pre class=\"prediction\"><code>score = 20\nscore = score + 5\nbefore = score\nprint(before)\nprint(score)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>score = 20\nscore = score + 5\nbefore = score\nprint(before)\nprint(score)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>25\n25</pre></div></details>\n<details class=\"chapter3-layer\"><summary>原因・修正案</summary><p>before = scoreが更新の後にあるので、beforeはすでに25を指しています。更新の前にこの文を移動します。整数20を25に書き換える処理ではないため、先に束縛したbeforeは20を指し続けます。</p></details><p>次の修正版は、更新前に別の名前を設定する方法です。別の条件でも確認してください。</p>\n<pre><code>score = 20\nbefore = score\nscore = score + 5\nprint(before)\nprint(score)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>20\n25</pre></div>\n<h3>問題3：コードの分類とエラーの診断</h3>\n<p>次の短い例の1行目と2行目を文として分類した上で、正常に実行されるか、失敗するならどの行で何が問題になるか調べてください。</p>\n<pre class=\"prediction\"><code>count = 4\nprint(cout + 1)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>count = 4\nprint(cout + 1)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：NameError</p></details>\n<p>修正するならcoutをcountに変更します。構文エラーではなく、実行時に名前が見つからない問題です。修正後はcountから4を得て、右側の1を足し、5が表示されます。</p>\n",
+    "terms": [
+      "state",
+      "specification"
+    ],
+    "term_context": {
+      "state": {
+        "definition": "ある時点の名前と対象の対応などの実行状況。",
+        "explanation": "この演習では各行の実行後のa,bの参照先を追います。",
+        "example": "a → 16、b → 8"
+      },
+      "specification": {
+        "definition": "プログラムが満たすべき動作・条件。",
+        "explanation": "更新前と更新後の両方を表示する必要があります。",
+        "example": "20、25を順に表示"
+      }
+    },
+    "example": "この節の到達目標：未見のコードを追跡し、状態・出力・仕様不一致を自力で説明する。",
+    "detail": "<p>関連する旧教材（未習の記法は後で参照）：<a href=\"#lesson/4.5\">旧4.5</a>、<a href=\"#lesson/4.2.2\">旧4.2.2</a>、<a href=\"#lesson/2.4.1\">旧2.4.1</a>。</p>",
+    "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：4.5、4.2.2、2.4.1。",
+    "extra_questions": [
+      {
+        "question": "問題2の修正指示として最も適切なのは？",
+        "options": [
+          "printを削除する",
+          "beforeへの代入をscore更新の前へ移す",
+          "25を20に書き換えて固定する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "仕様は二つの表示を要求しています。",
+          "正解。更新前の参照先を別の名前に残します。",
+          "別条件に対応できません。"
+        ]
+      },
+      {
+        "question": "問題3の修正理由は？",
+        "options": [
+          "coutは整数でない",
+          "coutは対応する名前が設定されていない",
+          "+は代入記号"
+        ],
+        "correct": 1,
+        "feedback": [
+          "その名前から値を取得できていません。",
+          "正解。設定済みのcountを使います。",
+          "+は加算です。"
+        ]
+      },
+      {
+        "question": "x = 2 * 3 の中で値6を得る式は？",
+        "options": [
+          "文全体",
+          "2 * 3",
+          "="
+        ],
+        "correct": 1,
+        "feedback": [
+          "全体は代入文です。",
+          "正解。右辺を評価します。",
+          "代入文を構成する記号です。"
+        ]
+      }
+    ],
+    "prerequisites": [
+      "name-rules",
+      "rebind",
+      "statement",
+      "unbound"
+    ],
+    "introduces": [
+      "state-check"
+    ],
+    "examples": [
+      {
+        "title": "状態を予測する",
+        "code": "a = 6\nb = a + 2\na = b * 2\nb = b - 1\nprint(a)\nprint(b)",
+        "stdout": "16\n7\n",
+        "task": "途中の状態と最終出力を予測する。"
+      },
+      {
+        "title": "仕様不一致",
+        "code": "score = 20\nscore = score + 5\nbefore = score\nprint(before)\nprint(score)",
+        "stdout": "25\n25\n",
+        "task": "なぜ更新前の得点が残らないか考える。"
+      },
+      {
+        "title": "修正案",
+        "code": "score = 20\nbefore = score\nscore = score + 5\nprint(before)\nprint(score)",
+        "stdout": "20\n25\n",
+        "task": "最初の得点と加える数を変更して別条件で検証する。"
+      },
+      {
+        "title": "名前の問題を診断",
+        "code": "count = 4\nprint(cout + 1)",
+        "stdout": "",
+        "task": "誤った名前を特定し、修正を説明する。",
+        "error": "NameError"
+      }
+    ],
+    "question": "問題1の3行目の直後は？",
+    "options": [
+      "a=16、b=8",
+      "a=16、b=16",
+      "a=6、b=8"
+    ],
+    "correct": 0,
+    "feedback": [
+      "正解。aにbの2倍を代入し、bは変更しません。",
+      "bへの代入はありません。",
+      "aは更新されています。"
+    ]
+  }
+]
