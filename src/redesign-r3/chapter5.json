@@ -207,7 +207,7 @@
     },
     "extra_questions": [
       {
-        "question": "10個以上なら許可する。ちょうど10個でも真になる比較は？",
+        "question": "商品数countが10個以上なら許可するという仕様です。10個の場合もTrueになるようにするには、どの比較式が適切ですか？",
         "options": [
           "count > 10",
           "count < 10",
@@ -218,10 +218,12 @@
           "10を含みません。",
           "10より小さい場合です。",
           "以上なので10を含みます。"
-        ]
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "print(\"3\" == 3) の結果は？",
+        "question": "次のコードを実行したとき、何が表示されますか？",
         "options": [
           "False",
           "True",
@@ -232,7 +234,14 @@
           "この比較では整数と文字列は等しくありません。",
           "表示が同じでも等価性は別です。",
           "等価比較は可能です。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(\"3\" == 3)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "異なる型の等価比較の追加例"
       }
     ],
     "r7_model": {
@@ -258,7 +267,7 @@
         }
       ]
     },
-    "question": "stock = 5 の後の stock == 5 は何を得る？",
+    "question": "次の一行目を実行した後、二行目の比較式を評価すると、どの値が得られますか？",
     "options": [
       "整数5",
       "True",
@@ -266,10 +275,17 @@
     ],
     "correct": 1,
     "feedback": [
-      "比較の答えは整数5ではありません。",
-      "等しいので真偽値Trueです。",
-      "名前は比較対象を得るために評価します。"
-    ]
+      "整数5は比較する対象です。",
+      "stockが指す整数5と右側の5は等しいのでTrueです。",
+      "名前stockを評価して得た値を比較します。"
+    ],
+    "question_code": [
+      {
+        "code": "stock = 5\nstock == 5"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-5.2",
@@ -394,7 +410,7 @@
     },
     "extra_questions": [
       {
-        "question": "if stock == 0: と字下げしたprintのまとまりは？",
+        "question": "次の二行全体は、Pythonの文法上どのようなまとまりに分類されますか？",
         "options": [
           "内部に文を含む複合文",
           "真偽値を得る式だけ",
@@ -405,10 +421,17 @@
           "本体を条件で制御する文です。",
           "条件部分は式ですが全体は文です。",
           "代入文ではありません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "if stock == 0:\n    print(\"補充\")"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "複合文の分類の追加確認"
       },
       {
-        "question": "n = 2、if n > 0: の本体がprint(\"A\")、外側がprint(\"B\")。表示は？",
+        "question": "次のコードを先頭から実行すると、画面には何がどの順番で表示されますか？",
         "options": [
           "Bだけ",
           "A、B",
@@ -425,7 +448,14 @@
             "code": "n = 2\nif n > 0:\n    print(\"A\")\nprint(\"B\")",
             "stdout": "A\nB\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "n = 2\nif n > 0:\n    print(\"A\")\nprint(\"B\")"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "本体と外側の反復"
       }
     ],
     "r7_model": {
@@ -451,18 +481,25 @@
         }
       ]
     },
-    "question": "stockが5で上のif文の条件が偽なら？",
+    "question": "次のコードでは2行目の条件が偽になります。その後、3行目と4行目のどちらが実行されますか？",
     "options": [
       "実行時エラーになる",
-      "3行目と4行目を省略",
-      "3行目だけ省略して4行目へ"
+      "3行目も4行目も実行しない",
+      "3行目は省略し、4行目を実行する"
     ],
     "correct": 2,
     "feedback": [
       "偽は正常な判定結果です。",
       "4行目は外側です。",
       "本体だけが省略されます。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "stock = 5\nif stock == 0:\n    print(\"補充\")\nprint(stock)"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-5.3",
@@ -592,7 +629,7 @@
     },
     "extra_questions": [
       {
-        "question": "温度と圧力の警告を両方出す可能性があるなら？",
+        "question": "温度が基準以上なら温度警告を、圧力が基準以上なら圧力警告を表示したいとします。両方の条件を満たす場合には両方の警告が必要です。どのような条件分岐の構造が適していますか？",
         "options": [
           "独立した二つのif",
           "一つのifとelse",
@@ -603,10 +640,12 @@
           "独立して判定します。",
           "一方しか選びません。",
           "先が真なら後を調べません。"
-        ]
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "ifの本体だけでfeeを設定、条件はFalse、外側のfeeは未設定。print(fee)すると？",
+        "question": "名前feeがまだ設定されていない環境で、次のコードを先頭から実行します。最後の行で何が起こりますか？",
         "options": [
           "Noneと表示",
           "料金0円を表示",
@@ -617,7 +656,14 @@
           "Noneを設定していません。",
           "代入は実行されません。",
           "名前が見つかりません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "member = False\nif member:\n    fee = 0\nprint(fee)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "未設定名と条件分岐の応用"
       }
     ],
     "r7_model": {
@@ -655,18 +701,25 @@
         }
       ]
     },
-    "question": "85点、ifが80以上、elifが60以上を調べる場合は？",
+    "question": "次のコードを実行すると、ifとelifのどちらの本体が実行されますか？",
     "options": [
-      "ifとelifの両方を実行",
-      "ifの本体だけを実行",
-      "elifの本体だけを実行"
+      "ifとelifの両方の本体を実行する",
+      "ifの本体だけを実行する",
+      "elifの本体だけを実行する"
     ],
     "correct": 1,
     "feedback": [
       "一つのif文は本体を一つ選びます。",
       "最初が真なのでelifは未評価です。",
       "最初を先に調べます。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "score = 85\nif score >= 80:\n    print(\"A\")\nelif score >= 60:\n    print(\"B\")"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-5.4",
@@ -790,7 +843,7 @@
     },
     "extra_questions": [
       {
-        "question": "AとBの少なくとも一方が真なら真としたい。どの式？",
+        "question": "AとBはそれぞれ真偽値です。少なくとも一方がTrueならTrue、両方がFalseならFalseを得たい場合、どの式が適切ですか？",
         "options": [
           "A and B",
           "not A",
@@ -801,10 +854,12 @@
           "両方の成立を求めます。",
           "Aを反転します。",
           "片方または両方が真ならTrueです。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "論理和の追加確認"
       },
       {
-        "question": "会員memberが必須で、validかspecialのどちらかも必要。適切なまとまりは？",
+        "question": "memberは会員か、validは期限内か、specialは特別許可があるかを表す真偽値です。会員であることが必須で、さらに期限内か特別許可の少なくとも一方を満たすときだけTrueを得たいとします。どの式が適切ですか？",
         "options": [
           "member and (valid or special)",
           "(member and valid) or special",
@@ -815,7 +870,9 @@
           "会員が偽なら全体が偽になります。",
           "specialだけで許可されます。",
           "会員だけで許可されます。"
-        ]
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       }
     ],
     "r7_model": {
@@ -847,7 +904,7 @@
         }
       ]
     },
-    "question": "AがTrue、BがFalse。A and Bは？",
+    "question": "次の二つの真偽値をandで組み合わせた式を評価すると、どの値が得られますか？",
     "options": [
       "True",
       "False",
@@ -858,7 +915,14 @@
       "両方が真ではありません。",
       "一方が偽なのでFalseです。",
       "この例は真偽値です。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "A = True\nB = False\nA and B"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-5.5",
@@ -983,32 +1047,46 @@
     },
     "extra_questions": [
       {
-        "question": "True or check()でcheckは呼び出される？",
+        "question": "次の式を評価するとき、右側のcheck()は呼び出されますか？",
         "options": [
-          "必ず呼び出す",
-          "未定義なら必ずエラー",
-          "呼び出さない"
+          "check()を必ず呼び出す",
+          "checkが未定義なら必ずエラーになる",
+          "check()は呼び出さない"
         ],
         "correct": 2,
         "feedback": [
           "左が真なら省略します。",
           "右側の名前も評価しません。",
           "orの短絡評価です。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "True or check()"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "andの左で0除算をする場合、右の偽で防げる？",
+        "question": "次の式では、andの右側がFalseであることによって、左側の0で割る計算の失敗を防ぐことができますか？",
         "options": [
-          "常に防げる",
-          "防げない。左側から評価する",
-          "andの優先順位で防げる"
+          "右側がFalseなら必ず防げる",
+          "防げない。左側を先に評価する",
+          "andの優先順位によって防げる"
         ],
         "correct": 1,
         "feedback": [
           "左を先に評価します。",
           "左の失敗は短絡より先です。",
           "まとまりと評価順序は別です。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "1200 / 0 <= 500 and False"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "評価順序の追加確認"
       }
     ],
     "r7_model": {
@@ -1034,18 +1112,25 @@
         }
       ]
     },
-    "question": "people = 0、people > 0 and 1200 / people <= 500 の右側は？",
+    "question": "次のコードのandの右側にある比較式は、どのように扱われますか？",
     "options": [
-      "未評価",
-      "Falseと評価",
-      "ZeroDivisionError"
+      "右側は評価されない",
+      "右側を評価してFalseを得る",
+      "右側の評価でZeroDivisionErrorになる"
     ],
     "correct": 0,
     "feedback": [
       "左の偽で結果が決まります。",
       "右の答えを得ていません。",
       "右の除算は行われません。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "people = 0\npeople > 0 and 1200 / people <= 500"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-5.6",
@@ -1133,7 +1218,7 @@
     },
     "extra_questions": [
       {
-        "question": "内側のelseがどのifに属するかを主に決めるものは？",
+        "question": "ifの本体に別のifがある場合、内側のelseがどのifに対応しているかは、コードの何を見れば判断できますか？",
         "options": [
           "行番号の偶奇",
           "字下げの深さ",
@@ -1144,10 +1229,12 @@
           "行番号ではありません。",
           "対応するifと同じ深さです。",
           "名前は関係しません。"
-        ]
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "地域外で注文額4000円。上の例の出力は？",
+        "question": "次のコードを先頭から実行すると、画面に何がどの順番で表示されますか？",
         "options": [
           "配送不可、受付終了",
           "送料0円、受付終了",
@@ -1158,7 +1245,14 @@
           "外側のelseを実行します。",
           "内側は未評価です。",
           "配送不可も表示します。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "in_area = False\namount = 4000\nif in_area:\n    if amount >= 3000:\n        print(\"送料0円\")\n    else:\n        print(\"送料500円\")\nelse:\n    print(\"配送不可\")\nprint(\"受付終了\")"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "入れ子の出力の反復"
       }
     ],
     "r7_model": {
@@ -1190,18 +1284,25 @@
         }
       ]
     },
-    "question": "対象地域外の場合、内側の金額比較は？",
+    "question": "次のコードではin_areaがFalse（対象地域外）です。4行目の注文金額を調べる比較式は、実行時にどう扱われますか？",
     "options": [
-      "Falseに決まる",
-      "金額によって必ず真",
-      "未評価"
+      "内側の比較を評価してFalseを得る",
+      "内側の比較を評価して必ずTrueを得る",
+      "内側の比較は評価されない"
     ],
     "correct": 2,
     "feedback": [
       "比較を行いません。",
       "内側には進みません。",
       "外側の本体に入りません。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "in_area = False\namount = 2500\nif in_area:\n    if amount >= 3000:\n        print(\"送料0円\")\n    else:\n        print(\"送料500円\")\nelse:\n    print(\"配送不可\")\nprint(\"受付終了\")"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-5.7",
@@ -1350,21 +1451,23 @@
     },
     "extra_questions": [
       {
-        "question": "99と101で期待通りだった。何がいえる？",
+        "question": "100kg以下ならTrueを返すプログラムを、99kgと101kgで試したところ期待通りでした。この検査結果からどこまで正しいと言えますか？",
         "options": [
-          "試した二つは一致。100は別に確認",
-          "全入力を検査した",
-          "100も正しいと証明した"
+          "試した二つは期待と一致した。100kgは別に確認する必要がある",
+          "すべての入力について検査できた",
+          "100kgでの正しさも証明できた"
         ],
         "correct": 0,
         "feedback": [
           "境界を試す必要があります。",
           "全入力を証明していません。",
           "境界の結果は別です。"
-        ]
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "101kgにFalseを返すことは？",
+        "question": "100kg以下の荷物を許可する仕様で、101kgを受け取った関数がFalseを返しました。この動作について正しい説明はどれですか？",
         "options": [
           "必ず実行時エラー",
           "仕様どおりの拒否",
@@ -1375,7 +1478,9 @@
           "偽と例外を区別します。",
           "拒否を返すことも正常です。",
           "101は条件を満たしません。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "仕様どおりの拒否の追加確認"
       }
     ],
     "r7_model": {
@@ -1401,7 +1506,7 @@
         }
       ]
     },
-    "question": "100以下を許可する仕様でweight < 100の誤りを直接示す入力は？",
+    "question": "100kg以下の荷物を許可する仕様です。しかしAIはweight < 100という比較式を使いました。次のうち、仕様から求める答えとこの式の評価結果が異なることを直接確認できる重さはどれですか？",
     "options": [
       "99",
       "101",
@@ -1412,7 +1517,14 @@
       "両方でTrueです。",
       "両方でFalseです。",
       "仕様はTrue、誤例はFalseです。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "weight < 100"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-5.8",
@@ -1435,7 +1547,7 @@
     "introduces": [
       "control-check"
     ],
-    "body": "<p>ここでは<span data-reviewed-term=\"condition\">条件</span>付きの<span data-reviewed-term=\"function\">関数</span>を読み、どの<span data-reviewed-term=\"execution_path\">実行経路</span>が選ばれ、何を返すかを考えます。正しい<span data-reviewed-term=\"source\">コード</span>の予測と<span data-reviewed-term=\"specification\">仕様</span>との比較による診断を行います。</p>\n<h3>問題1：料金を決める関数</h3>\n<p>6歳未満は0円、6歳以上18歳未満は500円、それ以外は900円の施設です。年齢は0以上の<span data-reviewed-term=\"integer_r3\">整数</span>とします。5、6、18を渡したときの表示と調べられる条件を予測します。returnは今回の呼び出しを終えて<span data-reviewed-term=\"value\">値</span>を返す<span data-reviewed-term=\"statement\">文</span>です。</p>\n<pre class=\"prediction\"><code>def fee(age):\n    if age &lt; 6:\n        return 0\n    elif age &lt; 18:\n        return 500\n    else:\n        return 900\n\nprint(fee(5))\nprint(fee(6))\nprint(fee(18))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def fee(age):\n    if age &lt; 6:\n        return 0\n    elif age &lt; 18:\n        return 500\n    else:\n        return 900\n\nprint(fee(5))\nprint(fee(6))\nprint(fee(18))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0\n500\n900</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>5は最初が真なので0を返して終了、elifは未<span data-reviewed-term=\"evaluation\">評価</span>です。6は最初が偽、次が真で500。18は二つとも偽で900です。<span data-reviewed-term=\"return_value\">戻り値</span>を外側の<span data-reviewed-term=\"print\">print</span>が表示します。</p>\n</details>\n<h3>問題2：実行できても仕様に反する</h3>\n<p>0以上の整数を受け取り65歳以上ならTrueを返す関数が必要です。<span data-reviewed-term=\"ai\">AI</span>の案を65で調べます。<span data-reviewed-term=\"expected\">期待結果</span>を先に決め、実際の答えとの違いを説明します。</p>\n<pre class=\"prediction\"><code>def eligible(age):\n    return age &gt; 65\n\nprint(eligible(65))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def eligible(age):\n    return age &gt; 65\n\nprint(eligible(65))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>65は65より大きくないのでFalseですが仕様上はTrueです。age &gt;= 65に修正します。<span data-reviewed-term=\"boundary_value\">境界値</span>だけでなく64、66でも期待を求めます。</p>\n</details>\n<pre><code>def eligible(age):\n    return age &gt;= 65\n\nprint(eligible(64))\nprint(eligible(65))\nprint(eligible(66))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue</pre></div>\n<h3>問題3：条件の右側が必要か</h3>\n<p>在庫が正で費用60を在庫数で割ると10以下のときTrueを返します。0、6を渡すとどうなるでしょうか。左が偽ならandの右側は評価しない<span data-reviewed-term=\"rule\">規則</span>に注目します。</p>\n<pre class=\"prediction\"><code>def accepted(stock):\n    return stock &gt; 0 and 60 / stock &lt;= 10\n\nprint(accepted(0))\nprint(accepted(6))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def accepted(stock):\n    return stock &gt; 0 and 60 / stock &lt;= 10\n\nprint(accepted(0))\nprint(accepted(6))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>0では左が偽で、<span data-reviewed-term=\"short_circuit\">短絡評価</span>により除算を行いません。6では左が真、60 / 6は10.0で右も真です。順番を反対にすると0の場合に失敗します。</p>\n</details>\n<p>解答付き例題と復習の後、別のコードを使う章末評価8問へ進みます。選択肢を開く前に答えと理由を考えます。初回と最新の回答を別々に記録します。理由は自己説明で自動採点されません。</p>\n",
+    "body": "<p>ここでは<span data-reviewed-term=\"condition\">条件</span>付きの<span data-reviewed-term=\"function\">関数</span>を読み、どの<span data-reviewed-term=\"execution_path\">実行経路</span>が選ばれ、何を返すかを考えます。正しい<span data-reviewed-term=\"source\">コード</span>の予測と<span data-reviewed-term=\"specification\">仕様</span>との比較による診断を行います。</p>\n<h3>問題1：料金を決める関数</h3>\n<p>6歳未満は0円、6歳以上18歳未満は500円、それ以外は900円の施設です。年齢は0以上の<span data-reviewed-term=\"integer_r3\">整数</span>とします。5、6、18を渡したときの表示と調べられる条件を予測します。returnは今回の呼び出しを終えて<span data-reviewed-term=\"value\">値</span>を返す<span data-reviewed-term=\"statement\">文</span>です。</p>\n<pre class=\"prediction\"><code>def fee(age):\n    if age &lt; 6:\n        return 0\n    elif age &lt; 18:\n        return 500\n    else:\n        return 900\n\nprint(fee(5))\nprint(fee(6))\nprint(fee(18))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def fee(age):\n    if age &lt; 6:\n        return 0\n    elif age &lt; 18:\n        return 500\n    else:\n        return 900\n\nprint(fee(5))\nprint(fee(6))\nprint(fee(18))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0\n500\n900</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>5は最初が真なので0を返して終了、elifは未<span data-reviewed-term=\"evaluation\">評価</span>です。6は最初が偽、次が真で500。18は二つとも偽で900です。<span data-reviewed-term=\"return_value\">戻り値</span>を外側の<span data-reviewed-term=\"print\">print</span>が表示します。</p>\n</details>\n<h3>問題2：実行できても仕様に反する</h3>\n<p>0以上の整数を受け取り65歳以上ならTrueを返す関数が必要です。<span data-reviewed-term=\"ai\">AI</span>の案を65で調べます。<span data-reviewed-term=\"expected\">期待結果</span>を先に決め、実際の答えとの違いを説明します。</p>\n<pre class=\"prediction\"><code>def eligible(age):\n    return age &gt; 65\n\nprint(eligible(65))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def eligible(age):\n    return age &gt; 65\n\nprint(eligible(65))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>65は65より大きくないのでFalseですが仕様上はTrueです。age &gt;= 65に修正します。<span data-reviewed-term=\"boundary_value\">境界値</span>だけでなく64、66でも期待を求めます。</p>\n</details>\n<pre><code>def eligible(age):\n    return age &gt;= 65\n\nprint(eligible(64))\nprint(eligible(65))\nprint(eligible(66))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue</pre></div>\n<h3>問題3：条件の右側が必要か</h3>\n<p>在庫が正で費用60を在庫数で割ると10以下のときTrueを返します。0、6を渡すとどうなるでしょうか。左が偽ならandの右側は評価しない<span data-reviewed-term=\"rule\">規則</span>に注目します。</p>\n<pre class=\"prediction\"><code>def accepted(stock):\n    return stock &gt; 0 and 60 / stock &lt;= 10\n\nprint(accepted(0))\nprint(accepted(6))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def accepted(stock):\n    return stock &gt; 0 and 60 / stock &lt;= 10\n\nprint(accepted(0))\nprint(accepted(6))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>0では左が偽で、<span data-reviewed-term=\"short_circuit\">短絡評価</span>により除算を行いません。6では左が真、60 / 6は10.0で右も真です。順番を反対にすると0の場合に失敗します。</p>\n</details>\n<p>解答付き例題と復習の後、別のコードを使う章末評価8問へ進みます。回答する前に答えと理由を考えます。初回と最新の回答を別々に記録します。理由は自己説明で自動採点されません。</p>\n",
     "detail": "<p>入力条件→各比較の評価→所属する文→return・外部出力→仕様との一致の順に考えます。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/7.9\">旧7.9</a>、<a href=\"#lesson/7.10\">旧7.10</a>、<a href=\"#lesson/5.9\">旧5.9</a>。</p>",
     "examples": [
       {
@@ -1565,7 +1677,7 @@
     },
     "extra_questions": [
       {
-        "question": "問題2の修正は？",
+        "question": "65歳以上ならTrueを返す仕様ですが、次の関数は65を渡すとFalseを返します。returnの右側をどの式に修正すればよいですか？",
         "options": [
           "age < 65",
           "age == 65だけ",
@@ -1576,24 +1688,38 @@
           "65未満を真にします。",
           "66以上を拒否します。",
           "65以上を含めます。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def eligible(age):\n    return age > 65"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "境界値例題の復習"
       },
       {
-        "question": "問題3でstockが0のときは？",
+        "question": "次の関数に整数0を渡した場合、どのような処理が行われ、何が返されますか？",
         "options": [
-          "左が偽なのでFalseを返す",
-          "右がTrueになる",
-          "右で例外が発生"
+          "左の比較が偽なので右を評価せずFalseを返す",
+          "右の比較がTrueになる",
+          "右の除算で例外が発生する"
         ],
         "correct": 0,
         "feedback": [
           "正常にFalseを返します。",
           "右は未評価です。",
           "右を評価しません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def accepted(stock):\n    return stock > 0 and 60 / stock <= 10\n\naccepted(0)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "短絡評価例題の復習"
       },
       {
-        "question": "a = 12 の後、print(a <= 12)、print(a != 12)の順に表示される値は？",
+        "question": "次のコードを先頭から実行すると、画面にどの真偽値がどの順番で表示されますか？",
         "options": [
           "False、True",
           "True、False",
@@ -1613,10 +1739,17 @@
             "mode": "exec",
             "stdout": "True\nFalse\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "a = 12\nprint(a <= 12)\nprint(a != 12)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "n = 4、if n == 0: の本体がprint(\"X\")、外側がprint(\"Y\")。表示は？",
+        "question": "次のコードを先頭から実行すると、画面に何がどの順番で表示されますか？",
         "options": [
           "Yだけ",
           "X、Y",
@@ -1636,10 +1769,17 @@
             "mode": "exec",
             "stdout": "Y\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "n = 4\nif n == 0:\n    print(\"X\")\nprint(\"Y\")"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "if x >= 10:、elif x >= 5:、else: の本体が順にA、B、Cを表示する。x = 10なら？",
+        "question": "次のコードを先頭から実行すると、画面には何が表示されますか？",
         "options": [
           "A、B",
           "Bだけ",
@@ -1659,10 +1799,17 @@
             "mode": "exec",
             "stdout": "A\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "x = 10\nif x >= 10:\n    print(\"A\")\nelif x >= 5:\n    print(\"B\")\nelse:\n    print(\"C\")"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "a = True、b = False、c = False。print(a and (b or c))の結果は？",
+        "question": "次のコードを先頭から実行すると、画面には何が表示されますか？",
         "options": [
           "False",
           "True",
@@ -1682,10 +1829,17 @@
             "mode": "exec",
             "stdout": "False\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "a = True\nb = False\nc = False\nprint(a and (b or c))"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "def probe(): の本体がprint(\"P\")、return False。print(True or probe())は？",
+        "question": "次のコードを先頭から実行すると、画面に何がどの順番で表示されますか？",
         "options": [
           "P、True",
           "Trueだけ",
@@ -1705,10 +1859,17 @@
             "mode": "exec",
             "stdout": "True\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def probe():\n    print(\"P\")\n    return False\n\nprint(True or probe())"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "outer = True、inner = False。外側ifの中のif inner:がA、内側elseがB、外側elseがC、最後にDを表示。結果は？",
+        "question": "次のコードを先頭から実行します。画面にはどの文字が、どの順番で表示されますか？",
         "options": [
           "B、C、D",
           "A、D",
@@ -1728,10 +1889,17 @@
             "mode": "exec",
             "stdout": "B\nD\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "outer = True\ninner = False\n\nif outer:\n    if inner:\n        print(\"A\")\n    else:\n        print(\"B\")\nelse:\n    print(\"C\")\n\nprint(\"D\")"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "20個以上を受け付ける仕様に対し return n > 20 とした。仕様違反を示す入力は？",
+        "question": "商品数が20個以上ならTrueを返す関数が必要です。しかしAIが提案した関数は次のとおりです。どの数を引数として渡すと、仕様と異なる結果になることを確認できますか？",
         "options": [
           "19",
           "21",
@@ -1751,10 +1919,17 @@
             "mode": "exec",
             "stdout": "False\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def ok(n):\n    return n > 20"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "ready = False、if ready: の本体だけでprice = 50を設定する。外側でpriceを表示すると？（開始時にpriceは未設定）",
+        "question": "名前priceがまだ設定されていない環境で次のコードを先頭から実行します。最後のprintでは何が起こりますか？",
         "options": [
           "None",
           "NameError",
@@ -1762,9 +1937,9 @@
         ],
         "correct": 1,
         "feedback": [
-          "Noneを設定していません。",
-          "未設定の名前を評価します。",
-          "本体は省略されます。"
+          "条件が偽でもNoneが自動的に設定されるわけではありません。",
+          "代入文が実行されずpriceが未設定なので、最後の行でNameErrorになります。",
+          "条件が偽のためprice = 50は実行されません。"
         ],
         "assessment": "branch-name",
         "revision": "r7-c5-v1",
@@ -1775,14 +1950,21 @@
             "stdout": "",
             "error": "NameError"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "ready = False\nif ready:\n    price = 50\nprint(price)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "未設定名と条件分岐の組合せの応用"
       }
     ],
-    "question": "問題1でfee(5)を呼ぶとelifの比較は？",
+    "question": "次の関数を最後の行で呼び出します。年齢は5です。elifの条件age < 18はどのように扱われますか？",
     "options": [
-      "True",
-      "未評価",
-      "False"
+      "評価されてTrueになる",
+      "評価されない",
+      "評価されてFalseになる"
     ],
     "correct": 1,
     "feedback": [
@@ -1790,6 +1972,13 @@
       "最初でreturnします。",
       "偽という答えも得ていません。"
     ],
-    "practice_count": 3
+    "practice_count": 3,
+    "question_code": [
+      {
+        "code": "def fee(age):\n    if age < 6:\n        return 0\n    elif age < 18:\n        return 500\n    else:\n        return 900\n\nfee(5)"
+      }
+    ],
+    "required": false,
+    "requirement_reason": "本文例題の復習"
   }
 ]
