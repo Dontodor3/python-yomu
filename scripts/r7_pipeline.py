@@ -220,14 +220,27 @@ def chapter2_batch(p):
     for q in questions:question_signature(q)
     cues=check_choice_cues(questions)
     assert max(cues['positions'].values())<=len(questions)*0.5,cues
-    candidates={}
+    candidates={}; resolved={}; pending=[]
+    authored=load(R/'reviews/chapter2-batch-a-term-decisions.json')
     for id in ids[:3]:
         x=p.packet(id)
         assert not x['links']['structural_errors'],(id,x['links']['structural_errors'])
         candidates[id]={k:{'first':hs[0],'marked':next((h for h in hs if h['linked']),None),'count':len(hs)} for k,hs in x['links']['groups'].items()}
-    report={'chapter':2,'batch':'A','fingerprints':{id:fingerprint(p,id) for id in ids[:3]},'choice_cues':cues,'candidate_groups':candidates,'scope':'mechanical only; semantic term decisions pending'}
+        resolved[id]={}
+        for k,d in authored[id].items():
+            if k not in candidates[id]:
+                pending.append({'id':id,'stale_decision':k});continue
+            d=dict(d);m=candidates[id][k]['marked']
+            if d['status']=='linked':
+                if not m or m['surface']!=d.pop('surface'):
+                    pending.append({'id':id,'marker_mismatch':k});continue
+                d['occurrence']=m['id']
+            resolved[id][k]=d
+        pending.extend({'id':id,'issue':err} for err in check_cards(x,resolved[id]))
+    report={'chapter':2,'batch':'A','fingerprints':{id:fingerprint(p,id) for id in ids[:3]},'choice_cues':cues,'candidate_groups':candidates,'resolved_term_decisions':resolved,'term_errors':pending,'scope':'mechanical coverage and author candidate decisions only; not independent approval'}
     dump(W/'chapter2-batch-a.json',report)
     print('CHAPTER2_BATCH_A',json.dumps(report,ensure_ascii=False))
+    assert not pending,pending
 
 def main():
     a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate','chapter2-batch']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
