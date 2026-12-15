@@ -1,5 +1,5 @@
 {
-  "status": "ready_for_independent_review",
+  "status": "independent_review_failed",
   "baseline": "9182328da8e543015cde2cf85dfb421a9d755326",
   "candidate_commit": "4711035afc493c760150a0a40f2affb67b90bab7",
   "prior_approval": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
@@ -220,7 +220,32 @@
   },
   "human_trial": "not_run",
   "physical_device": "not_run",
-  "independent_review": "pending",
+  "independent_review": {
+    "status": "failed",
+    "records": [
+      "docs/education/r7/reviews/chapter7-independent.json",
+      "docs/education/r7/reviews/chapter8-independent.json"
+    ],
+    "defects": [
+      "C7-01",
+      "C7-02",
+      "C7-03",
+      "C7-04",
+      "C8-01",
+      "C8-02",
+      "C8-03",
+      "C8-04",
+      "C8-05",
+      "C8-06",
+      "C78-01"
+    ],
+    "defect_groups": 11,
+    "sections": 15,
+    "section_passed": 1,
+    "question_count": 77,
+    "independent_cpython_cases": 119,
+    "packet_blob_verified": true
+  },
   "publication": "prohibited",
   "verification": {
     "candidate_commit": "4711035afc493c760150a0a40f2affb67b90bab7",
@@ -383,10 +408,12 @@
     "review_packets": "r7-pilot-evidence artifact (prepare chapters 7 and 8); repository manuscripts and asset indexes are canonical"
   },
   "next": {
-    "role": "independent_ai",
-    "chat": "審査チャット1",
-    "instruction": "R7を再開してください。最新HANDOFF.mdとdocs/education/r7/reviews/chapter78-evidence.jsonに従い、第7・8章の全15節を一括独立教育審査してください。実原稿・章別審査資料・資産索引・CIとfingerprintを照合し、全教育品質基準（F25〜F27を含む）に基づいて判定してください。第1〜6章の既承認42節は旧審査根拠を再利用し、全文再審査は不要です。欠陥は一括記録し、全合格なら第7・8章の内部承認を確定してください。原稿の修正は実行担当へ戻し、審査結果とHANDOFFを保存してください。Codex休止・正式公開・mainマージ禁止。"
+    "role": "author",
+    "chat": "実行チャット2",
+    "instruction": "R7を再開してください",
+    "scope": "実行チャット2でR7を再開。第7・8章の独立審査11欠陥グループを一括修正・著者点検・必要CI・fingerprint・変更/依存影響限定再審査資料保存。全合格まで第9・10章制作へ進まない。第1〜6章42節の統合承認・旧資産・記録を保全。"
   },
   "fingerprint_status": "15 new fingerprints measured in successful CHAPTER78 log; 42 prior approved fingerprints unchanged across both log reports, approval record and saved progress",
-  "operation": "manual"
+  "operation": "manual",
+  "approval": "withheld_chapters_7_8"
 }
