@@ -1,14 +1,13 @@
 # Pythonを読む — 最新引き継ぎ
-更新日: 2026-12-15。Dontodor3/python-yomu / rebuild/r7。バッチ3開始時HEAD 1932ff2010998e52c0d53ac5728936213042b9db。最新HEADとCI・原稿を照合。
+更新日: 2026-12-15。Dontodor3/python-yomu / rebuild/r7。
 
 ## 現状
-- 旧版の独立審査原本 docs/education/r7/reviews/chapter1-independent.json（2合格/4差戻し・C1-01〜08）を保持。現原稿未承認、人間試読0、原稿27/202節。
-- バッチ1・2: C1-05〜08修正適用、CI 49433669501全工程成功。バッチ3: C1-01〜04を原稿へ適用。記録の意味と真偽、温度差と意味切替の操作図、二アプリ境界図、追加問題2問、6節のコード定義、SyntaxErrorカード。CI 49435855009 は file 未判定で失敗、初出説明と局所カードを追加して修正。再CI 49435984239 は name 未判定で失敗、ファイル名の日常的用法として除外を記録し再CIを起動。詳細 docs/education/r7/reviews/chapter1-repair-batch3.md。
-- 全8件の修正案は実原稿へ適用済み、解消判定は独立再審査待ち。章末初見8問と旧復習7問を保持、全章42問。旧版・情報数学・main・公開未変更。
-- 全章の著者点検は未完。訂正前C1-06の候補版回答記録を別履歴に移し、新回答に版IDを付与する改訂を適用。CIで移行と再読込を検査する。PROGRESSのfingerprintは新CIで取得後更新。
+- 第1章の独立再審査対象原稿: 66602de5a1764588f69239d6fa195380ce7e03a3、blob 7afa71ac8c1f515a3454c03e657ba23dda41250e。最新HEADを取得して対象原稿・規約・検査範囲を照合すること。
+- C1-01〜08に対する改訂済み原稿は CI 49436128454 の全工程成功。6節・21実行例・42問（初見8問）・125局所カード・159用語判定。機械検査の証拠と最新fingerprint: docs/education/r7/reviews/chapter1-rereview-evidence.json。著者点検は別記録として保存。PROGRESSとpilot-status更新済み。
+- 前回の独立審査は docs/education/r7/reviews/chapter1-independent.json に保持。現原稿は独立未承認、人間試読0。旧版・数学・公開版未変更。
+- 旧回答移行と再読込はブラウザ検査済み。訂正設問の版不明回答のJSONインポート専用回帰は未実施。実端末試読なし。
 
-## 次の作業
-1. 最新CIを確認、候補語・非退行・動作・学習記録の不具合を直す。C1-06旧回答の移行・再読込とインポートの検査。
-2. 第1章全6節の実本文、例、カード、図、設問を逐次再読し著者点検。最新版fingerprintと機械結果を取得・保存、独立再審査用の引き継ぎを準備。
-3. 別セッションで第1章独立再審査。重大欠陥解消まで第2章へ進まない。統括でR7の効果評価、第2章準備済み資産 docs/education/r7/assets/chapter2.md を再利用。
-AGENTS.md、WORKFLOW.md、CONTINUITY.md、PROGRESS.json、実原稿と審査記録を確認。正式公開は禁止。
+## 次の担当: 独立教育審査
+1. AGENTS.md、WORKFLOW.md、CONTINUITY.md、PROGRESS.json、chapter1-rereview-evidence.jsonを読み、実原稿と指紋を照合。Actionsのprepare成果物または実JSON、関連辞典・旧資産・原典を取得。
+2. 全6節の独立再審査。著者評価を先に読んで合格根拠にしない。自分の判定と証拠を作り、前回8件と照合。重大・軽微欠陥、新規欠陥を記録。
+3. 前回の審査原本を別ファイルに保全してから、現在版の独立審査を保存し、PROGRESSとHANDOFFを更新。合格なら統括へ、差戻しなら執筆へ。正式公開は別承認。第2章の実制作は重大欠陥解消まで保留。
