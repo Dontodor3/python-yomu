@@ -1,2 +1,2 @@
 # Pythonを読む — R7 最新引き継ぎ
-第1〜6章新版の統合内部承認は docs/education/r7/reviews/assessment-f25-f27-final-independent.json に固定（42節239問）。正式公開禁止。第7・8章制作中、第7章8節の初稿・辞典・資産索引を保存した。第7章は未検査・未承認。第8章7節、辞典統合、統合承認保全のstatus()修正、CI、著者点検、fingerprint・審査証拠が残る。両章の機械検査完了まで独立審査に渡さない。第1〜6章の原稿/承認記録/旧96節/数学17節変更禁止。Codex休止、mainマージ・正式公開禁止。
+第1〜6章新版の統合内部承認は docs/education/r7/reviews/assessment-f25-f27-final-independent.json に固定（42節239問）。第7・8章15節の原稿・辞典・資産索引を保存。新原稿は未機械検査・未承認。次：新辞典の範囲限定統合、status()の統合承認照合、章7/8専用検査・CI・著者点検・fingerprintと審査資料を確定。正式公開・mainマージ・Codex禁止。

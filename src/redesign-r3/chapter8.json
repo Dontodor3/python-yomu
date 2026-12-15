@@ -1,0 +1,1552 @@
+[
+  {
+    "id": "R3-8.1",
+    "stable_id": "tuple",
+    "chapter": "第8章",
+    "title": "固定された並びと複数の結果",
+    "goal": "タプルの順序と不変性、複数の値の組と代入、関数が返す一つのタプルを区別する。",
+    "track": "python",
+    "example": "この節の到達目標：タプルの順序と不変性、複数の値の組と代入、関数が返す一つのタプルを区別する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/datastructures.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/expressions.html",
+    "prerequisites": [
+      "sequence",
+      "return-value"
+    ],
+    "introduces": [
+      "tuple"
+    ],
+    "body": "<p>地図上の位置を横3、縦5の組で表します。二つの数を一つの対象として保持し、位置ごとの意味を変更しないデータとして扱いたい場合、<span data-reviewed-term=\"tuple\">タプル</span>（tuple）が使えます。タプルはリストと同じく順序を持つ<span data-reviewed-term=\"sequence_concept\">シーケンス</span>ですが、作成したタプルの各位置の参照先を置き換えられません。</p>\n<pre><code>point = (3, 5)\nprint(point[0])\nprint(point[1])\nprint(type(point))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n5\n&lt;class 'tuple'&gt;</pre></div>\n<p>括弧とコンマを使って組を表します。複数の値を一つのタプルにまとめることを<span data-reviewed-term=\"packing_r7\">パッキング</span>と呼びます。括弧だけでなくコンマが重要です。次の表は一要素の場合と空の場合も区別しています。各行は独立した式です。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">式</th><th scope=\"col\">得られる対象</th></tr></thead><tbody><tr><td>(3, 5)</td><td>二要素のタプル</td></tr><tr><td>(3)</td><td>整数3</td></tr><tr><td>(3,)</td><td>一要素のタプル</td></tr><tr><td>()</td><td>空のタプル</td></tr></tbody></table></div>\n<h3>組の各要素を別の名前で使う</h3>\n<p>一つの組から各値を順に取り出して別々の名前に関連付ける操作を<span data-reviewed-term=\"unpacking\">アンパッキング</span>と呼びます。次の2行目では左側に二つの名前をコンマで並べています。右側のタプルの要素が順番に対応します。</p>\n<pre><code>point = (3, 5)\nx, y = point\nprint(x)\nprint(y)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n5</pre></div>\n<p>このように二つの名前を指定すると、右側の要素数も二つである必要があります。個数が合わなければValueErrorです。タプルだけでなくリストからも同じ操作ができます。</p>\n<p>関数で二つの結果を使いたいときも、二つの値を一つのタプルとして返す方法があります。returnの後ろにコンマで二つの式を書くと一つのタプルを得ます。<span data-reviewed-term=\"return_value\">戻り値</span>はその一つのタプルです。</p>\n<pre><code>def calculate(a, b):\n    return a + b, a - b\nresult = calculate(8, 2)\nprint(result)\nx, y = result\nprint(x, y)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>(10, 6)\n10 6</pre></div>\n<h3>不変であることと名前を変更すること</h3>\n<p>タプル自身が<span data-reviewed-term=\"immutable\">不変</span>であることは、その名前が別のタプルを参照できないという意味ではありません。point[0] = 9は位置0を変更しようとしてTypeErrorになりますが、point = (9, 5)は名前の参照先を変更するので可能です。</p>\n<pre><code>point = (3, 5)\nold = point\npoint = (9, 5)\nprint(old)\nprint(point)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>(3, 5)\n(9, 5)</pre></div>\n<pre><code>t = ([1, 2], 3)\nt[0].append(9)\nprint(t)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>([1, 2, 9], 3)</pre></div>\n<p>最後の例ではt[0]が得るリストを変更しています。タプルの位置に記録された参照は変わっていません。不変性は内部の全対象に自動的に広がるわけではありません。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/8.6\">旧8.6 タプル</a>。複数の代入先の詳細な構文は公式仕様を参照。</p>\n",
+    "examples": [
+      {
+        "title": "座標を一つのタプルで持つ",
+        "code": "point = (3, 5)\nprint(point[0])\nprint(point[1])\nprint(type(point))",
+        "stdout": "3\n5\n<class 'tuple'>\n",
+        "task": "位置0と1から整数を得る。タプル全体の型はtuple。"
+      },
+      {
+        "title": "座標の二つの値を取り出す",
+        "code": "point = (3, 5)\nx, y = point\nprint(x)\nprint(y)",
+        "stdout": "3\n5\n",
+        "task": "xは3、yは5を指す。"
+      },
+      {
+        "title": "合計と差の組",
+        "code": "def calculate(a, b):\n    return a + b, a - b\nresult = calculate(8, 2)\nprint(result)\nx, y = result\nprint(x, y)",
+        "stdout": "(10, 6)\n10 6\n",
+        "task": "一つの戻り値を得てから二つの要素に分ける。"
+      },
+      {
+        "title": "タプルを別の対象へ結び直す",
+        "code": "point = (3, 5)\nold = point\npoint = (9, 5)\nprint(old)\nprint(point)",
+        "stdout": "(3, 5)\n(9, 5)\n",
+        "task": "古いタプルを変更せず、新しいタプルを参照する。"
+      },
+      {
+        "title": "タプル内のリストを変更する",
+        "code": "t = ([1, 2], 3)\nt[0].append(9)\nprint(t)",
+        "stdout": "([1, 2, 9], 3)\n",
+        "task": "タプルの位置の参照は同じまま、内側のリストの内容が変わる。"
+      }
+    ],
+    "terms": [
+      "tuple",
+      "sequence_concept",
+      "packing_r7",
+      "unpacking",
+      "return_value",
+      "immutable"
+    ],
+    "term_context": {
+      "tuple": {
+        "definition": "順序を持ち、位置の参照を作成後に置き換えられない型tuple。",
+        "explanation": "順序を持ち、位置の参照を作成後に置き換えられない型tuple。",
+        "example": "(3, 5)"
+      },
+      "sequence_concept": {
+        "definition": "順序を持ち位置で対象を取得できる系列の型の概念。",
+        "explanation": "順序を持ち位置で対象を取得できる系列の型の概念。",
+        "example": "list、tuple、str"
+      },
+      "packing_r7": {
+        "definition": "複数の値を一つのタプルなどのまとまりとして組にすること。",
+        "explanation": "複数の値を一つのタプルなどのまとまりとして組にすること。",
+        "example": "point = 3, 5"
+      },
+      "unpacking": {
+        "definition": "まとまりから対応する各要素を取り出して複数の代入先へ対応付ける操作。",
+        "explanation": "まとまりから対応する各要素を取り出して複数の代入先へ対応付ける操作。",
+        "example": "x, y = point"
+      },
+      "return_value": {
+        "definition": "正常終了した関数から呼び出し側に返される対象。",
+        "explanation": "正常終了した関数から呼び出し側に返される対象。",
+        "example": "return (3, 5)"
+      },
+      "immutable": {
+        "definition": "オブジェクト自身の内容を作成後に変更できない性質。",
+        "explanation": "オブジェクト自身の内容を作成後に変更できない性質。",
+        "example": "tuple自身の要素の参照先は置換不可"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "int、tupleの型表示",
+      "tuple、tupleの型表示",
+      "int、intの型表示"
+    ],
+    "correct": 0,
+    "feedback": [
+      "コンマを含む方は一要素タプルです。",
+      "括弧だけではタプルではありません。",
+      "(7,)はタプルです。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：一要素タプルの記法。",
+    "question_code": [
+      {
+        "code": "print(type((7)))\nprint(type((7,)))"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "print(type((7)))\nprint(type((7,)))",
+        "stdout": "<class 'int'>\n<class 'tuple'>\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "(9, 4)",
+          "4 9",
+          "9 4"
+        ],
+        "correct": 1,
+        "feedback": [
+          "組をそのまま表示していません。",
+          "右の要素を順に対応させ、表示順をy,xにしています。",
+          "表示順は逆です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：アンパッキングの対応。",
+        "question_code": [
+          {
+            "code": "x, y = (9, 4)\nprint(y, x)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "x, y = (9, 4)\nprint(y, x)",
+            "stdout": "4 9\n"
+          }
+        ]
+      },
+      {
+        "question": "次の関数の呼び出しが返す対象は何ですか？",
+        "options": [
+          "独立した戻り値二つ",
+          "二要素のリスト一つ",
+          "二要素のタプル一つ"
+        ],
+        "correct": 2,
+        "feedback": [
+          "関数の戻り値は一つです。",
+          "角括弧を用いたリストではありません。",
+          "コンマで組を作った一つのタプルを返します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：一つの戻り値と複数要素。",
+        "question_code": [
+          {
+            "code": "def pair():\n    return 2, 7"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "([5, 6], 2)",
+          "([5], 2)",
+          "TypeError"
+        ],
+        "correct": 0,
+        "feedback": [
+          "位置が指すリストの変更です。",
+          "内側のリストは可変です。",
+          "タプルの位置を置換していません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：内部の可変対象の追加確認。",
+        "question_code": [
+          {
+            "code": "t = ([5], 2)\nt[0].append(6)\nprint(t)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "t = ([5], 2)\nt[0].append(6)\nprint(t)",
+            "stdout": "([5, 6], 2)\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-8.2",
+    "stable_id": "dictionary",
+    "chapter": "第8章",
+    "title": "番号でなくキーで値を引く",
+    "goal": "キーと値の対応を理解し、取得・更新・追加・存在しないキーを区別する。",
+    "track": "python",
+    "example": "この節の到達目標：キーと値の対応を理解し、取得・更新・追加・存在しないキーを区別する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/datastructures.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/expressions.html",
+    "prerequisites": [
+      "sequence",
+      "index",
+      "mutate"
+    ],
+    "introduces": [
+      "dictionary"
+    ],
+    "body": "<p>商品コードA12の商品は120円、B05の商品は250円とします。価格だけを順にリストへ入れると、どの位置がどの商品を表すかも管理しなければなりません。コードから対応する価格を直接取得したい場合は<span data-reviewed-term=\"dict_type\">辞書</span>（dict）が適しています。</p>\n<p>対応関係を表す構造を<span data-reviewed-term=\"mapping_concept\">マッピング</span>と呼びます。検索する識別情報が<span data-reviewed-term=\"dict_key\">キー</span>、対応する対象が<span data-reviewed-term=\"dict_value\">値</span>です。波括弧の内側にキー: 値という組をコンマで区切って書きます。一組を辞書の<span data-reviewed-term=\"dict_item\">項目</span>と呼びます。</p>\n<pre><code>prices = {\"A12\": 120, \"B05\": 250}\nprint(prices[\"B05\"])\nprint(len(prices))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>250\n2</pre></div>\n<p>角括弧を使う点はリストと似ていますが、辞書で指定するのは順番の位置ではなくキーです。下の表は各キーと値の対応を示しています。B05を指定した場合、キーがB05の行から右の250を取得します。行番号を指定しているわけではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">キー</th><th scope=\"col\">対応する価格</th></tr></thead><tbody><tr><td>\"A12\"</td><td>120</td></tr><tr><td>\"B05\"</td><td>250</td></tr></tbody></table></div>\n<pre><code>stock = {10: 4, 0: 7}\nprint(stock[0])\nprint(stock[10])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7\n4</pre></div>\n<h3>更新・追加・削除</h3>\n<pre><code>stock = {\"A12\": 10}\nstock[\"A12\"] = 13\nstock[\"B05\"] = 5\nprint(stock)\ndel stock[\"A12\"]\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'A12': 13, 'B05': 5}\n{'B05': 5}</pre></div>\n<p>既存キーへの代入は対応する値を置き換え、存在しないキーへの代入は組を追加します。delは指定キーの組を削除する文です。一つのキーには一つの値が対応します。同じキーを重ねて指定すれば後の値が残ります。同じ値を持つ異なるキーは使えます。現在のPythonの辞書は挿入順序を保持しますが、それは整数の位置で取得できるという意味ではありません。</p>\n<h3>キーが存在しない場合</h3>\n<pre><code>prices = {\"A12\": 120}\nprint(prices[\"C31\"])</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：KeyError</p>\n\n<p>存在しないキーで角括弧による取得を行うと<span data-reviewed-term=\"key_error\">KeyError</span>が発生します。0やNoneが自動的に返るわけではありません。キーの存在を調べてから取得する方法を次節で扱います。{}は空の辞書です。通常、整数や文字列をキーとして使えますが、リストはキーにできません。正式な条件の説明はハッシュを扱う後続章へ分けます。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/8.7\">旧8.7 辞書</a>、<a href=\"#lesson/8.8\">旧8.8 辞書の操作</a>。ハッシュ可能性の詳細は旧8.9または後続章。</p>\n",
+    "examples": [
+      {
+        "title": "商品コードで価格を取得",
+        "code": "prices = {\"A12\": 120, \"B05\": 250}\nprint(prices[\"B05\"])\nprint(len(prices))",
+        "stdout": "250\n2\n",
+        "task": "キーB05の値と、対応の組数を得る。"
+      },
+      {
+        "title": "整数のキーも位置番号ではない",
+        "code": "stock = {10: 4, 0: 7}\nprint(stock[0])\nprint(stock[10])",
+        "stdout": "7\n4\n",
+        "task": "0は最初の位置ではなく整数0のキー。"
+      },
+      {
+        "title": "同じ辞書を更新",
+        "code": "stock = {\"A12\": 10}\nstock[\"A12\"] = 13\nstock[\"B05\"] = 5\nprint(stock)\ndel stock[\"A12\"]\nprint(stock)",
+        "stdout": "{'A12': 13, 'B05': 5}\n{'B05': 5}\n",
+        "task": "既存キーの値を更新し、新規キーを追加する。delで一組を削除する。"
+      },
+      {
+        "title": "未登録の商品",
+        "code": "prices = {\"A12\": 120}\nprint(prices[\"C31\"])",
+        "stdout": "",
+        "task": "未登録キーを直接取得するとエラーになる。",
+        "error": "KeyError"
+      }
+    ],
+    "terms": [
+      "dict_type",
+      "mapping_concept",
+      "dict_key",
+      "dict_value",
+      "dict_item",
+      "key_error"
+    ],
+    "term_context": {
+      "dict_type": {
+        "definition": "キーと値の対応を保持する可変の型dict。",
+        "explanation": "キーと値の対応を保持する可変の型dict。",
+        "example": "{\"A\": 3}"
+      },
+      "mapping_concept": {
+        "definition": "キーによって対応する値を取得できる構造。",
+        "explanation": "キーによって対応する値を取得できる構造。",
+        "example": "辞書"
+      },
+      "dict_key": {
+        "definition": "対応する値を識別し取得するために使う対象。",
+        "explanation": "対応する値を識別し取得するために使う対象。",
+        "example": "商品コード\"A\""
+      },
+      "dict_value": {
+        "definition": "辞書内であるキーに対応する対象。",
+        "explanation": "辞書内であるキーに対応する対象。",
+        "example": "\"A\"に対応する整数3"
+      },
+      "dict_item": {
+        "definition": "辞書内の一つのキーと対応する値の組。",
+        "explanation": "辞書内の一つのキーと対応する値の組。",
+        "example": "(\"A\", 3)"
+      },
+      "key_error": {
+        "definition": "辞書などで指定されたキーが存在しない場合などに発生する例外。",
+        "explanation": "辞書などで指定されたキーが存在しない場合などに発生する例外。",
+        "example": "空辞書のd[\"A\"]"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "4",
+      "12",
+      "80"
+    ],
+    "correct": 1,
+    "feedback": [
+      "別のキーです。",
+      "キー0の対応値を得ます。",
+      "位置0を得る操作ではありません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：キーと位置の区別。",
+    "question_code": [
+      {
+        "code": "d = {4: 80, 0: 12}\nprint(d[0])"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "d = {4: 80, 0: 12}\nprint(d[0])",
+        "stdout": "12\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "3",
+          "1",
+          "2"
+        ],
+        "correct": 2,
+        "feedback": [
+          "既存キーを追加していません。",
+          "異なるキーは同じ値を持てます。",
+          "Aの値は更新、Bは追加で二組です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：更新と追加・組数。",
+        "question_code": [
+          {
+            "code": "d = {\"A\": 4}\nd[\"A\"] = 9\nd[\"B\"] = 9\nprint(len(d))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "d = {\"A\": 4}\nd[\"A\"] = 9\nd[\"B\"] = 9\nprint(len(d))",
+            "stdout": "2\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードで生じることは何ですか？",
+        "options": [
+          "KeyErrorが発生する",
+          "整数0を表示する",
+          "Noneを表示する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "Yは登録されていないキーです。",
+          "Xの値です。",
+          "角括弧ではNoneを返しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：未登録キーの診断。",
+        "question_code": [
+          {
+            "code": "d = {\"X\": 0}\nprint(d[\"Y\"])"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "d = {\"X\": 0}\nprint(d[\"Y\"])",
+            "stdout": "",
+            "error": "KeyError"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "6 3",
+          "6 2",
+          "1 3"
+        ],
+        "correct": 1,
+        "feedback": [
+          "項目数は二つです。",
+          "最後のAの値が残り、キーは二つです。",
+          "同じキーは一組です。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：重複するキーの追加確認。",
+        "question_code": [
+          {
+            "code": "d = {\"A\": 1, \"A\": 6, \"B\": 6}\nprint(d[\"A\"], len(d))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "d = {\"A\": 1, \"A\": 6, \"B\": 6}\nprint(d[\"A\"], len(d))",
+            "stdout": "6 2\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-8.3",
+    "stable_id": "dict-walk",
+    "chapter": "第8章",
+    "title": "辞書を調べ、数える",
+    "goal": "キーの所属、未登録と登録値の区別、キーと項目の反復、頻度集計を説明する。",
+    "track": "python",
+    "example": "この節の到達目標：キーの所属、未登録と登録値の区別、キーと項目の反復、頻度集計を説明する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/datastructures.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/expressions.html",
+    "prerequisites": [
+      "dictionary",
+      "for-items",
+      "accumulate",
+      "tuple"
+    ],
+    "introduces": [
+      "dict-walk"
+    ],
+    "body": "<p>商品Aの在庫が0個、商品Bが未登録だとします。どちらも入荷が必要かもしれませんが、0個という登録値と登録自体がない状態は別です。辞書のキーの存在と対応する値を区別する方法を学びます。</p>\n<p>inは辞書のキーを調べる<span data-reviewed-term=\"membership_test\">包含判定</span>です。<span data-reviewed-term=\"get_r7\">get</span>メソッドはキーがあればその値、なければ第2引数で指定した値を返します。第2引数を省略した場合、キーがなければ<span data-reviewed-term=\"none\">None</span>を返します。</p>\n<pre><code>stock = {\"A\": 0, \"B\": None}\nprint(\"A\" in stock)\nprint(\"C\" in stock)\nprint(stock.get(\"A\", 99))\nprint(stock.get(\"B\", 99))\nprint(stock.get(\"C\", 99))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\n0\nNone\n99</pre></div>\n<p>getは辞書へ値を追加しません。0やNoneが返ったことだけではキーが登録されているかを必ず判定できません。値が0かNoneの場合にも対応が必要ならinを使って存在を確認します。</p>\n<h3>キーと値の組を順に取得する</h3>\n<p><span data-reviewed-term=\"for_r7\">for文</span>で辞書をそのまま指定するとキーを順に取り出します。現在のPythonの辞書は挿入順序を保つため、登録順で取得できます。値を取り出すにはキーで取得するか、<span data-reviewed-term=\"items_r7\">items</span>メソッドを使います。itemsはキーと値を組にした二要素タプルを順に利用できる<span data-reviewed-term=\"dict_view\">辞書ビュー</span>を返します。</p>\n<pre><code>prices = {\"A\": 120, \"B\": 250}\nfor key in prices:\n    print(key)\nfor key, price in prices.items():\n    print(key, price)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nA 120\nB 250</pre></div>\n<p>for key, price in prices.items()の左側では各回の二要素を二つの名前へアンパッキングします。keys()、values()、items()はそれぞれキー、値、組を利用できるビューを返します。</p>\n<h3>各種類の件数を数える</h3>\n<p>注文記録[\"A\", \"B\", \"A\"]について各商品が何件登場したかを知りたいとします。種類ごとに出現回数を数えることを<span data-reviewed-term=\"frequency_r7\">頻度集計</span>と呼びます。辞書のキーを商品名、値を件数にします。</p>\n<pre><code>orders = [\"A\", \"B\", \"A\"]\ncounts = {}\nfor item in orders:\n    counts[item] = counts.get(item, 0) + 1\nprint(counts)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'A': 2, 'B': 1}</pre></div>\n<p>表は各回のキー、getで得る値、代入後の辞書です。最初のAでは未登録なので0を取得し1を代入します。二回目のAでは既存の1を得て2を代入します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">item</th><th scope=\"col\">getの結果</th><th scope=\"col\">代入後counts</th></tr></thead><tbody><tr><td>A</td><td>0</td><td>{'A': 1}</td></tr><tr><td>B</td><td>0</td><td>{'A': 1, 'B': 1}</td></tr><tr><td>A</td><td>1</td><td>{'A': 2, 'B': 1}</td></tr></tbody></table></div>\n<p>辞書を反復している最中にキーを追加・削除するとエラーや意図しない動作につながるため、この例では注文リストを反復し、別の辞書を更新します。</p>\n<p>下の操作欄ではキーを選びます。コード欄に存在判定とgetを示し、説明欄に取得の理由、出力欄に真偽値と値が表示されます。登録済み0、登録済みNone、未登録を順に比べてください。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>",
+    "detail": "<p>keys()で得たビューからlist()でリストを作れば、その時点のキーの並びを得られます。ビューそのものは辞書の変更を反映します。値が可変の場合、リストを作っても内部の対象が共有されることがあります。関連旧教材：<a href=\"#lesson/8.8\">旧8.8</a>。</p>\n",
+    "examples": [
+      {
+        "title": "在庫0と未登録を区別",
+        "code": "stock = {\"A\": 0, \"B\": None}\nprint(\"A\" in stock)\nprint(\"C\" in stock)\nprint(stock.get(\"A\", 99))\nprint(stock.get(\"B\", 99))\nprint(stock.get(\"C\", 99))",
+        "stdout": "True\nFalse\n0\nNone\n99\n",
+        "task": "キーAとBは登録されており、既定値99はCだけに使う。"
+      },
+      {
+        "title": "キーだけとキー・値の組",
+        "code": "prices = {\"A\": 120, \"B\": 250}\nfor key in prices:\n    print(key)\nfor key, price in prices.items():\n    print(key, price)",
+        "stdout": "A\nB\nA 120\nB 250\n",
+        "task": "最初の反復はキーのみ、次の反復では二つの名前に組の要素を対応させる。"
+      },
+      {
+        "title": "商品別の件数",
+        "code": "orders = [\"A\", \"B\", \"A\"]\ncounts = {}\nfor item in orders:\n    counts[item] = counts.get(item, 0) + 1\nprint(counts)",
+        "stdout": "{'A': 2, 'B': 1}\n",
+        "task": "存在しないキーは0として計算し、代入で件数を追加・更新する。"
+      }
+    ],
+    "terms": [
+      "membership_test",
+      "get_r7",
+      "none",
+      "for_r7",
+      "items_r7",
+      "dict_view",
+      "frequency_r7"
+    ],
+    "term_context": {
+      "membership_test": {
+        "definition": "ある対象がまとまりに含まれるかどうかの判定。",
+        "explanation": "ある対象がまとまりに含まれるかどうかの判定。",
+        "example": "\"A\" in d"
+      },
+      "get_r7": {
+        "definition": "指定キーに対応する値を返し、キーがなければ指定した既定値（省略時None）を返す辞書のメソッド。",
+        "explanation": "指定キーに対応する値を返し、キーがなければ指定した既定値（省略時None）を返す辞書のメソッド。",
+        "example": "d.get(\"A\", 0)"
+      },
+      "none": {
+        "definition": "結果がないことなどを表すためにも使われる特別な値。",
+        "explanation": "結果がないことなどを表すためにも使われる特別な値。",
+        "example": "未登録キーのgetの既定結果"
+      },
+      "for_r7": {
+        "definition": "反復可能な対象から要素を順に得て、各要素について本体を実行する複合文。",
+        "explanation": "反復可能な対象から要素を順に得て、各要素について本体を実行する複合文。",
+        "example": "for k in d:"
+      },
+      "items_r7": {
+        "definition": "辞書のキーと値の組を表すビューを返すメソッド。",
+        "explanation": "辞書のキーと値の組を表すビューを返すメソッド。",
+        "example": "d.items()"
+      },
+      "dict_view": {
+        "definition": "辞書のキー、値、項目などを反映して利用できる専用オブジェクト。",
+        "explanation": "辞書のキー、値、項目などを反映して利用できる専用オブジェクト。",
+        "example": "d.items()"
+      },
+      "frequency_r7": {
+        "definition": "各種類の値が何回出現したかを数える処理。",
+        "explanation": "各種類の値が何回出現したかを数える処理。",
+        "example": "品目名をキー、件数を値にする。"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "False、5（2行）",
+      "True、5（2行）",
+      "True、0（2行）"
+    ],
+    "correct": 2,
+    "feedback": [
+      "値が0でもキーは存在します。",
+      "既定値は未登録のときだけです。",
+      "登録済みなので0を取得します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：登録済み0と欠損。",
+    "question_code": [
+      {
+        "code": "d = {\"A\": 0}\nprint(\"A\" in d)\nprint(d.get(\"A\", 5))"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "d = {\"A\": 0}\nprint(\"A\" in d)\nprint(d.get(\"A\", 5))",
+        "stdout": "True\n0\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "A、B（2行）",
+          "2、6（2行）",
+          "A 2、B 6（2行）"
+        ],
+        "correct": 0,
+        "feedback": [
+          "辞書を直接反復するとキーを取得します。",
+          "値を反復するにはvalues等が必要です。",
+          "組はitemsで利用します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：辞書の反復対象。",
+        "question_code": [
+          {
+            "code": "d = {\"A\": 2, \"B\": 6}\nfor k in d:\n    print(k)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "d = {\"A\": 2, \"B\": 6}\nfor k in d:\n    print(k)",
+            "stdout": "A\nB\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "3",
+          "2",
+          "1"
+        ],
+        "correct": 1,
+        "feedback": [
+          "全体の件数ではありません。",
+          "Xの出現二回に対応します。",
+          "二回目で既存値を更新します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：キー別の累積。",
+        "question_code": [
+          {
+            "code": "counts = {}\nfor item in [\"X\", \"X\", \"Y\"]:\n    counts[item] = counts.get(item, 0) + 1\nprint(counts[\"X\"])"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "counts = {}\nfor item in [\"X\", \"X\", \"Y\"]:\n    counts[item] = counts.get(item, 0) + 1\nprint(counts[\"X\"])",
+            "stdout": "2\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "['A']、['A', 'B']",
+          "['A', 'B']、['A', 'B']",
+          "['A', 'B']、['A']"
+        ],
+        "correct": 2,
+        "feedback": [
+          "ビューとリストが逆です。",
+          "リストにBは自動追加されません。",
+          "ビューは更新を反映し、先のリストは別の並びです。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：ビューの追加確認。",
+        "question_code": [
+          {
+            "code": "d = {\"A\": 3}\nview = d.keys()\nsnapshot = list(view)\nd[\"B\"] = 5\nprint(list(view))\nprint(snapshot)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "d = {\"A\": 3}\nview = d.keys()\nsnapshot = list(view)\nd[\"B\"] = 5\nprint(list(view))\nprint(snapshot)",
+            "stdout": "['A', 'B']\n['A']\n"
+          }
+        ]
+      }
+    ],
+    "r7_model": {
+      "label": "登録状態による取得",
+      "rows": [
+        {
+          "choice": "登録済み0",
+          "code": "d = {\"A\": 0, \"B\": None}\nprint(\"A\" in d)\nprint(d.get(\"A\", 99))",
+          "state": "キーは存在。登録された値0を返す。",
+          "stdout": "True\n0\n"
+        },
+        {
+          "choice": "登録済みNone",
+          "code": "d = {\"A\": 0, \"B\": None}\nprint(\"B\" in d)\nprint(d.get(\"B\", 99))",
+          "state": "キーは存在。登録されたNoneを返す。",
+          "stdout": "True\nNone\n"
+        },
+        {
+          "choice": "未登録",
+          "code": "d = {\"A\": 0, \"B\": None}\nprint(\"C\" in d)\nprint(d.get(\"C\", 99))",
+          "state": "キーが存在しない。既定値99を返す。",
+          "stdout": "False\n99\n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "R3-8.4",
+    "stable_id": "sets",
+    "chapter": "第8章",
+    "title": "重複を除き所属を調べる",
+    "goal": "集合型を用いて所属・重複除去・二集合の関係を判断し、順序や件数が必要な用途と区別する。",
+    "track": "python",
+    "example": "この節の到達目標：集合型を用いて所属・重複除去・二集合の関係を判断し、順序や件数が必要な用途と区別する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/datastructures.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/expressions.html",
+    "prerequisites": [
+      "sequence",
+      "dict-walk"
+    ],
+    "introduces": [
+      "sets"
+    ],
+    "body": "<p>受付記録が101、205、101、310の四件で、異なる参加者の人数を求めたいとします。同じ番号が二回記録されていても人数としては一人です。<span data-reviewed-term=\"set_type\">集合型</span>（set）は等しい<span data-reviewed-term=\"collection_element\">要素</span>を重複なく保持する型です。数学の<span data-reviewed-term=\"set\">集合</span>と同様、何が含まれるかを扱い、位置や登場回数を区別しません。</p>\n<pre><code>records = [101, 205, 101, 310]\nunique = set(records)\nprint(len(records))\nprint(len(unique))\nprint(205 in unique)\nprint(sorted(unique))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4\n3\nTrue\n[101, 205, 310]</pre></div>\n<p>set(records)は新しい集合を作ります。sortedは比較可能な対象を順に並べたリストを返すため、画面出力の順番を一定にできます。集合自体は順序を保証せず、位置番号による取得もできません。元の記録順や登場回数を後で使う場合はリストを残してください。</p>\n<pre><code>s = set()\ns.add(5)\ns.add(5)\ns.add(8)\ns.discard(8)\nprint(sorted(s))\nprint(type({}))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[5]\n&lt;class 'dict'&gt;</pre></div>\n<p>非空の集合は{5, 8}のようにコロンなしの波括弧で作れます。{}は辞書なので空集合を作るときはset()を使います。addは等しい対象がすでにあれば増やさず、discardは対象がなくてもエラーになりません。removeは対象がなければKeyErrorです。</p>\n<h3>二つの集合から対象を選ぶ</h3>\n<p>講習Aの参加者が1と2、講習Bが2と3だったとします。少なくとも一方にいる人を選ぶ<span data-reviewed-term=\"union\">和集合</span>は|、両方にいる人を選ぶ<span data-reviewed-term=\"intersection\">共通部分</span>は&amp;、Aだけにいる人を選ぶ<span data-reviewed-term=\"set_difference\">差集合</span>は-、片方だけにいる人を選ぶ<span data-reviewed-term=\"symmetric_difference\">対称差</span>は^で求めます。</p>\n<pre><code>a = {1, 2}\nb = {2, 3}\nprint(sorted(a | b))\nprint(sorted(a &amp; b))\nprint(sorted(a - b))\nprint(sorted(a ^ b))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3]\n[2]\n[1]\n[1, 3]</pre></div>\n<p>下の図では左の円がA、右の円がBです。重なりは両方に含まれる番号を示し、青い2は共通部分の結果です。左だけの1、右だけの3と区別します。円の面積に数の意味はありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 300 125\" role=\"img\" aria-label=\"Aだけ1、両方2、Bだけ3\"><circle cx=\"110\" cy=\"65\" r=\"52\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"185\" cy=\"65\" r=\"52\" fill=\"none\" stroke=\"currentColor\"/><text x=\"91\" y=\"16\" text-anchor=\"middle\">A</text><text x=\"204\" y=\"16\" text-anchor=\"middle\">B</text><text x=\"91\" y=\"70\" text-anchor=\"middle\">1</text><rect x=\"135\" y=\"49\" width=\"25\" height=\"30\" rx=\"4\" class=\"edu-accent\"/><text x=\"147.5\" y=\"70\" text-anchor=\"middle\">2</text><text x=\"204\" y=\"70\" text-anchor=\"middle\">3</text></svg></div><figcaption>共通部分は両方に含まれる2。差集合の左右は交換できない場合がある。</figcaption></figure><p>a - bは左にあり右にない対象、b - aは逆なので結果が異なります。&amp;と|は真偽値に使うandやorではなく、ここでは集合型の演算子です。</p>\n<p>左の集合の全要素が右にも含まれるなら、左は右の<span data-reviewed-term=\"subset_concept\">部分集合</span>です。<=で判定できます。</p>\n<pre><code>required = {\"read\", \"write\"}\ngranted = {\"read\", \"write\", \"export\"}\nprint(required &lt;= granted)\nprint(granted &lt;= required)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div>\n<p>集合型に含めるには<span data-reviewed-term=\"hashable\">ハッシュ可能</span>という条件を満たす必要があります。通常、整数や文字列は使えますがリストは使えません。仕組みは後続章で学びます。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/8.10\">旧8.10 集合</a>、<a href=\"#lesson/8.11\">旧8.11 集合演算</a>。frozensetは要素の追加・削除ができない集合型です。a |= b等は元のsetを変更し得るのでa = a | bと区別します。詳細は公式標準型を参照。</p>\n",
+    "examples": [
+      {
+        "title": "重複を除いて所属を確認",
+        "code": "records = [101, 205, 101, 310]\nunique = set(records)\nprint(len(records))\nprint(len(unique))\nprint(205 in unique)\nprint(sorted(unique))",
+        "stdout": "4\n3\nTrue\n[101, 205, 310]\n",
+        "task": "記録は四件、異なる番号は三つ。sortedで表示用のリストを得る。"
+      },
+      {
+        "title": "空集合と追加・削除",
+        "code": "s = set()\ns.add(5)\ns.add(5)\ns.add(8)\ns.discard(8)\nprint(sorted(s))\nprint(type({}))",
+        "stdout": "[5]\n<class 'dict'>\n",
+        "task": "set()は空集合。addで追加、discardであれば除去。{}は空の辞書。"
+      },
+      {
+        "title": "集合演算を比較",
+        "code": "a = {1, 2}\nb = {2, 3}\nprint(sorted(a | b))\nprint(sorted(a & b))\nprint(sorted(a - b))\nprint(sorted(a ^ b))",
+        "stdout": "[1, 2, 3]\n[2]\n[1]\n[1, 3]\n",
+        "task": "集合演算の結果はset。sortedで表示用に整列する。"
+      },
+      {
+        "title": "必要権限が含まれるか",
+        "code": "required = {\"read\", \"write\"}\ngranted = {\"read\", \"write\", \"export\"}\nprint(required <= granted)\nprint(granted <= required)",
+        "stdout": "True\nFalse\n",
+        "task": "左のすべてが右に含まれるかを調べる。"
+      }
+    ],
+    "terms": [
+      "set_type",
+      "collection_element",
+      "set",
+      "union",
+      "intersection",
+      "set_difference",
+      "symmetric_difference",
+      "subset_concept",
+      "hashable"
+    ],
+    "term_context": {
+      "set_type": {
+        "definition": "等しい要素を重複なく保持し、位置番号では取得しない可変の組み込み型set。",
+        "explanation": "等しい要素を重複なく保持し、位置番号では取得しない可変の組み込み型set。",
+        "example": "set([1, 1, 2])"
+      },
+      "collection_element": {
+        "definition": "まとまりの中の個々の対象。",
+        "explanation": "まとまりの中の個々の対象。",
+        "example": "集合に含まれる整数"
+      },
+      "set": {
+        "definition": "何が含まれるかを考え、順序や重複を区別しない数学の概念。",
+        "explanation": "何が含まれるかを考え、順序や重複を区別しない数学の概念。",
+        "example": "{1, 2}"
+      },
+      "union": {
+        "definition": "少なくとも一方の集合に含まれる要素を集めた集合。",
+        "explanation": "少なくとも一方の集合に含まれる要素を集めた集合。",
+        "example": "a | b"
+      },
+      "intersection": {
+        "definition": "両方の集合に含まれる要素を集めた集合。",
+        "explanation": "両方の集合に含まれる要素を集めた集合。",
+        "example": "a & b"
+      },
+      "set_difference": {
+        "definition": "左の集合に含まれ、右の集合に含まれない要素の集合。",
+        "explanation": "左の集合に含まれ、右の集合に含まれない要素の集合。",
+        "example": "a - b"
+      },
+      "symmetric_difference": {
+        "definition": "どちらか一方の集合にだけ含まれる要素の集合。",
+        "explanation": "どちらか一方の集合にだけ含まれる要素の集合。",
+        "example": "a ^ b"
+      },
+      "subset_concept": {
+        "definition": "すべての要素が別の集合にも含まれる集合。",
+        "explanation": "すべての要素が別の集合にも含まれる集合。",
+        "example": "a <= b"
+      },
+      "hashable": {
+        "definition": "生存中に変わらないハッシュ値を持ち、等しい対象同士は同じハッシュ値を持つ性質。",
+        "explanation": "生存中に変わらないハッシュ値を持ち、等しい対象同士は同じハッシュ値を持つ性質。",
+        "example": "整数や文字列"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "4 3",
+      "3 4",
+      "3 3"
+    ],
+    "correct": 0,
+    "feedback": [
+      "元は四件、異なる要素は三つです。",
+      "件数と種類数が逆です。",
+      "元のリストには重複があります。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：件数と種類数。",
+    "question_code": [
+      {
+        "code": "records = [3, 5, 3, 8]\nprint(len(records), len(set(records)))"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "records = [3, 5, 3, 8]\nprint(len(records), len(set(records)))",
+        "stdout": "4 3\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[2, 6]",
+          "[4]",
+          "[2, 4, 6]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "対称差です。",
+          "両方に含まれるのは4です。",
+          "和集合です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：共通部分。",
+        "question_code": [
+          {
+            "code": "a = {2, 4}\nb = {4, 6}\nprint(sorted(a & b))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "a = {2, 4}\nb = {4, 6}\nprint(sorted(a & b))",
+            "stdout": "[4]\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[7]",
+          "[5]",
+          "[2]"
+        ],
+        "correct": 2,
+        "feedback": [
+          "b-aの結果です。",
+          "共通部分です。",
+          "Aだけにある2です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：差集合の向き。",
+        "question_code": [
+          {
+            "code": "a = {2, 5}\nb = {5, 7}\nprint(sorted(a - b))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "a = {2, 5}\nb = {5, 7}\nprint(sorted(a - b))",
+            "stdout": "[2]\n"
+          }
+        ]
+      },
+      {
+        "question": "受付の時刻順と同じ人の再受付も後から調べる必要があります。元の記録をsetだけに置き換えると何が失われますか？",
+        "options": [
+          "元の順序と出現回数",
+          "参加者番号そのもの",
+          "異なる参加者の人数"
+        ],
+        "correct": 0,
+        "feedback": [
+          "順序と重複が保存されません。",
+          "番号の所属は残ります。",
+          "lenで種類数を得られます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：データ損失の判断。"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "dict、dictの型表示",
+          "dict、setの型表示",
+          "set、setの型表示"
+        ],
+        "correct": 1,
+        "feedback": [
+          "set()は集合を作ります。",
+          "{}は空辞書、set()は空集合です。",
+          "{}は集合ではありません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：空集合の記法。",
+        "question_code": [
+          {
+            "code": "print(type({}))\nprint(type(set()))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "print(type({}))\nprint(type(set()))",
+            "stdout": "<class 'dict'>\n<class 'set'>\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-8.5",
+    "stable_id": "nested-data",
+    "chapter": "第8章",
+    "title": "データのまとまりを入れ子にする",
+    "goal": "入れ子のリスト・辞書を段階的に読み、取得した対象の型と参照共有を説明する。",
+    "track": "python",
+    "example": "この節の到達目標：入れ子のリスト・辞書を段階的に読み、取得した対象の型と参照共有を説明する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/datastructures.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/expressions.html",
+    "prerequisites": [
+      "dictionary",
+      "sequence",
+      "index"
+    ],
+    "introduces": [
+      "nested-data"
+    ],
+    "body": "<p>二人の受講者について名前と点数を管理します。一件分の情報をまとめた記録を<span data-reviewed-term=\"record_r7\">レコード</span>と呼ぶことがあります。名前と点数をキーにした辞書を一件分の記録に使い、その辞書をリストへ並べます。このように一つの構造の中に別の構造を含む形を<span data-reviewed-term=\"nested_data_r7\">入れ子</span>と呼びます。</p>\n<pre><code>records = [{\"name\": \"A\", \"score\": 72}, {\"name\": \"B\", \"score\": 86}]\nrecord = records[1]\nprint(record)\nprint(record[\"score\"])\nprint(records[1][\"score\"])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'name': 'B', 'score': 86}\n86\n86</pre></div>\n<p>1行目で一つの<span data-reviewed-term=\"list_type\">リスト</span>の中に二つの<span data-reviewed-term=\"dict_type\">辞書</span>を持たせています。2行目のrecords[1]は<span data-reviewed-term=\"index_concept\">インデックス</span>1にある辞書を得ます。続いてrecord[\"score\"]はその辞書のscoreという<span data-reviewed-term=\"dict_key\">キー</span>に対応する整数86を得ます。最後の式は二段階の取得を連続して行います。</p>\n<p>図の左枠は外側のリストの位置、右枠はそれぞれの辞書です。矢印は位置から辞書を利用する<span data-reviewed-term=\"reference\">参照</span>の関係です。左の位置1から右下の辞書を選び、その中のscoreの行から86を取り出します。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 152\" role=\"img\" aria-label=\"records位置0はA点数72、位置1はB点数86\"><rect x=\"5\" y=\"15\" width=\"92\" height=\"120\" class=\"edu-box\" rx=\"4\"/><text x=\"51\" y=\"30\" text-anchor=\"middle\">records</text><rect x=\"15\" y=\"38\" width=\"72\" height=\"31\" class=\"edu-box\"/><text x=\"51\" y=\"58\" text-anchor=\"middle\">位置0</text><rect x=\"15\" y=\"85\" width=\"72\" height=\"31\" class=\"edu-accent\"/><text x=\"51\" y=\"105\" text-anchor=\"middle\">位置1</text><path d=\"M87 53H141m-6 -4 6 4-6 4 M87 100H141m-6 -4 6 4-6 4\" class=\"edu-arrow\"/><rect x=\"144\" y=\"8\" width=\"178\" height=\"61\" class=\"edu-box\" rx=\"4\"/><text x=\"233\" y=\"29\" text-anchor=\"middle\">name : A</text><text x=\"233\" y=\"51\" text-anchor=\"middle\">score : 72</text><rect x=\"144\" y=\"78\" width=\"178\" height=\"61\" class=\"edu-box\" rx=\"4\"/><text x=\"233\" y=\"99\" text-anchor=\"middle\">name : B</text><rect x=\"181\" y=\"105\" width=\"104\" height=\"25\" class=\"edu-accent\"/><text x=\"233\" y=\"123\" text-anchor=\"middle\">score : 86</text></svg></div><figcaption>位置を選んでから、その辞書のキーを選ぶ。</figcaption></figure><h3>反復の一回で得る対象も辞書</h3>\n<pre><code>records = [{\"name\": \"A\", \"score\": 72}, {\"name\": \"B\", \"score\": 86}]\ntotal = 0\nfor record in records:\n    total += record[\"score\"]\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>158</pre></div>\n<p>外の構造と内の構造によって取り出す方法が異なります。外側のリストで位置が存在しなければIndexError、内側の辞書でキーがなければKeyErrorです。入力が同じ形式とは限らない場合は記録ごとの必要項目を確認します。</p>\n<h3>内側の対象を変更した場合</h3>\n<p>record = records[0]で得た辞書は別の辞書のコピーではありません。<span data-reviewed-term=\"aliasing\">参照共有</span>なので、その辞書の内容を変更すると元のリストから見える内容も変わります。</p>\n<pre><code>records = [{\"score\": 60}]\nrecord = records[0]\nrecord[\"score\"] = 90\nprint(records)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[{'score': 90}]</pre></div>\n<p>外側だけをコピーする<span data-reviewed-term=\"shallow_copy\">浅いコピー</span>でも内側の辞書が共有される場合があります。</p>\n<pre><code>a = [{\"score\": 60}]\nb = a.copy()\nb[0][\"score\"] = 90\nprint(a)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[{'score': 90}]\nFalse</pre></div>\n<p>内側も独立させる方法は後続章で詳しく学びます。入れ子のデータは、内側の型と共有される対象を一段ずつ確認することが重要です。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/8.5\">旧8.5 入れ子・参照共有・コピー</a>。内側も複製する深いコピーの利用法・共有を残す必要がある場合の設計は後続章へ分離。レコードの必須項目・型等を決める仕様をスキーマと呼ぶことがある。</p>\n",
+    "examples": [
+      {
+        "title": "受講記録から二人目の点数を得る",
+        "code": "records = [{\"name\": \"A\", \"score\": 72}, {\"name\": \"B\", \"score\": 86}]\nrecord = records[1]\nprint(record)\nprint(record[\"score\"])\nprint(records[1][\"score\"])",
+        "stdout": "{'name': 'B', 'score': 86}\n86\n86\n",
+        "task": "外のリストで位置を指定し、内の辞書でキーを指定する。"
+      },
+      {
+        "title": "各受講者の点数を合計",
+        "code": "records = [{\"name\": \"A\", \"score\": 72}, {\"name\": \"B\", \"score\": 86}]\ntotal = 0\nfor record in records:\n    total += record[\"score\"]\nprint(total)",
+        "stdout": "158\n",
+        "task": "一回ごとに辞書を得て、scoreの値を加える。"
+      },
+      {
+        "title": "内側の辞書を変更",
+        "code": "records = [{\"score\": 60}]\nrecord = records[0]\nrecord[\"score\"] = 90\nprint(records)",
+        "stdout": "[{'score': 90}]\n",
+        "task": "元のリストが参照している辞書そのものが変更される。"
+      },
+      {
+        "title": "外側をコピーした場合",
+        "code": "a = [{\"score\": 60}]\nb = a.copy()\nb[0][\"score\"] = 90\nprint(a)\nprint(a is b)",
+        "stdout": "[{'score': 90}]\nFalse\n",
+        "task": "外側のリストは別だが内側の辞書は同じ。"
+      }
+    ],
+    "terms": [
+      "record_r7",
+      "nested_data_r7",
+      "list_type",
+      "dict_type",
+      "index_concept",
+      "dict_key",
+      "reference",
+      "aliasing",
+      "shallow_copy"
+    ],
+    "term_context": {
+      "record_r7": {
+        "definition": "一件の対象について複数の関連情報をまとめた記録。",
+        "explanation": "一件の対象について複数の関連情報をまとめた記録。",
+        "example": "名前と点数を持つ辞書"
+      },
+      "list_type": {
+        "definition": "順序を持ち、作成後に内容を変更できる型list。",
+        "explanation": "順序を持ち、作成後に内容を変更できる型list。",
+        "example": "[\"A\", \"B\", \"A\"]"
+      },
+      "dict_type": {
+        "definition": "キーと値の対応を保持する可変の型dict。",
+        "explanation": "キーと値の対応を保持する可変の型dict。",
+        "example": "{\"A\": 3}"
+      },
+      "index_concept": {
+        "definition": "シーケンス内の位置を指定する整数番号。",
+        "explanation": "シーケンス内の位置を指定する整数番号。",
+        "example": "位置0"
+      },
+      "dict_key": {
+        "definition": "対応する値を識別し取得するために使う対象。",
+        "explanation": "対応する値を識別し取得するために使う対象。",
+        "example": "商品コード\"A\""
+      },
+      "reference": {
+        "definition": "対象を指して利用する関係。",
+        "explanation": "対象を指して利用する関係。",
+        "example": "リスト内の位置から辞書を利用"
+      },
+      "aliasing": {
+        "definition": "複数の名前や位置などから同じオブジェクトを参照する関係。",
+        "explanation": "複数の名前や位置などから同じオブジェクトを参照する関係。",
+        "example": "recordとrecords[0]"
+      },
+      "shallow_copy": {
+        "definition": "外側の新しいまとまりを作り、内側の対象への参照を共有するコピー。",
+        "explanation": "外側の新しいまとまりを作り、内側の対象への参照を共有するコピー。",
+        "example": "リストのcopy()"
+      },
+      "nested_data_r7": {
+        "definition": "ある構造の中に別の構造が含まれている形。",
+        "explanation": "ある構造の中に別の構造が含まれている形。",
+        "example": "辞書を含むリスト"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "3",
+      "{'x': 8}",
+      "8"
+    ],
+    "correct": 2,
+    "feedback": [
+      "位置0の値です。",
+      "さらにキーで値を得ています。",
+      "位置1の辞書からキーxの値を得ます。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：二段階の取得。",
+    "question_code": [
+      {
+        "code": "data = [{\"x\": 3}, {\"x\": 8}]\nprint(data[1][\"x\"])"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "data = [{\"x\": 3}, {\"x\": 8}]\nprint(data[1][\"x\"])",
+        "stdout": "8\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "6",
+          "4",
+          "2"
+        ],
+        "correct": 0,
+        "feedback": [
+          "二件のnを累積します。",
+          "最後の値だけではありません。",
+          "最初の値だけではありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：入れ子の反復と累積。",
+        "question_code": [
+          {
+            "code": "rows = [{\"n\": 2}, {\"n\": 4}]\ntotal = 0\nfor row in rows:\n    total += row[\"n\"]\nprint(total)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "rows = [{\"n\": 2}, {\"n\": 4}]\ntotal = 0\nfor row in rows:\n    total += row[\"n\"]\nprint(total)",
+            "stdout": "6\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードで最後の式を評価すると、どの例外が発生しますか？",
+        "options": [
+          "TypeError",
+          "KeyError",
+          "IndexError"
+        ],
+        "correct": 1,
+        "feedback": [
+          "辞書にキーを指定する型は適合します。",
+          "位置0は存在しますがキーyがありません。",
+          "外側の位置は有効です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：欠損位置と欠損キー。",
+        "question_code": [
+          {
+            "code": "data = [{\"x\": 1}]\nprint(data[0][\"y\"])"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "data = [{\"x\": 1}]\nprint(data[0][\"y\"])",
+            "stdout": "",
+            "error": "KeyError"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[{'x': 1}]",
+          "{'x': 7}",
+          "[{'x': 7}]"
+        ],
+        "correct": 2,
+        "feedback": [
+          "内側はコピーされていません。",
+          "aはリストです。",
+          "外側のコピーは内側の辞書を共有しています。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：浅いコピーの追加確認。",
+        "question_code": [
+          {
+            "code": "a = [{\"x\": 1}]\nb = a.copy()\nb[0][\"x\"] = 7\nprint(a)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "a = [{\"x\": 1}]\nb = a.copy()\nb[0][\"x\"] = 7\nprint(a)",
+            "stdout": "[{'x': 7}]\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-8.6",
+    "stable_id": "choose-structure",
+    "chapter": "第8章",
+    "title": "目的に応じた構造の選択",
+    "goal": "順序・重複・キー・更新要否を仕様から判断して構造を選び、変換で失われる情報を説明する。",
+    "track": "python",
+    "example": "この節の到達目標：順序・重複・キー・更新要否を仕様から判断して構造を選び、変換で失われる情報を説明する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/datastructures.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/expressions.html",
+    "prerequisites": [
+      "tuple",
+      "dict-walk",
+      "sets",
+      "nested-data"
+    ],
+    "introduces": [
+      "choose-structure"
+    ],
+    "body": "<p>配送順がA、B、Aの三件あり、配送先ごとの送料はAが100円、Bが200円とします。配送した件数、送料の合計、異なる配送先数を求めます。このようにデータをどのように組織化し利用するかという仕組みを<span data-reviewed-term=\"data_structure\">データ構造</span>と呼びます。必要な処理が何かによって適切な構造は異なります。</p>\n<p>順番と重複を残す配送記録には<span data-reviewed-term=\"list_type\">リスト</span>、配送先から送料を取得する対応表には<span data-reviewed-term=\"dict_type\">辞書</span>、重複を除いた配送先の集合には<span data-reviewed-term=\"set_type\">集合型</span>が適します。順序を持ち変更不要な固定の組には<span data-reviewed-term=\"tuple\">タプル</span>も選べます。次の表は構造を選ぶ際の判断材料です。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">型</th><th scope=\"col\">順序・位置</th><th scope=\"col\">重複</th><th scope=\"col\">主な取得方法</th></tr></thead><tbody><tr><td>list</td><td>順序あり・位置あり</td><td>残す</td><td>位置</td></tr><tr><td>tuple</td><td>順序あり・位置あり</td><td>残す</td><td>位置</td></tr><tr><td>dict</td><td>挿入順あり・位置なし</td><td>キーは一意</td><td>キー</td></tr><tr><td>set</td><td>順序保証なし・位置なし</td><td>残さない</td><td>所属の判定</td></tr></tbody></table></div>\n<p>listは要素の追加・削除・置換が可能、tuple自身の各位置の参照先は変更できません。dictはキーと値の組を更新可能、setは要素の追加・削除が可能です。辞書の挿入順序が保証されてもキーの整数が位置番号になるわけではありません。</p>\n<pre><code>deliveries = [\"A\", \"B\", \"A\"]\nfees = {\"A\": 100, \"B\": 200}\ntotal = 0\nfor dest in deliveries:\n    total += fees[dest]\nprint(len(deliveries))\nprint(total)\nprint(len(set(deliveries)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n400\n2</pre></div>\n<p>三つの結果は件数3、送料400、種類数2です。先にsetへ変換してそれだけで送料を計算すると、同じ配送先への二件目が消えてしまいます。集合への変換は必要な情報の一部を捨てる処理であり、後でlistに戻しても元の順序や重複は復元できません。</p>\n<pre><code>deliveries = [\"A\", \"B\", \"A\"]\nunique = set(deliveries)\nprint(len(deliveries))\nprint(len(unique))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n2</pre></div>\n<h3>何を保存するかと何をできるか</h3>\n<p>構造を選ぶとき、どの操作が必要かも確認します。具体的な内部実装とは分けて、データと提供する操作の性質を定めたものを<span data-reviewed-term=\"abstract_type_r7\">抽象データ型</span>と呼びます。例えば最後に入れたものを先に取り出す<span data-reviewed-term=\"stack_r7\">スタック</span>、先に入れたものを先に取り出す<span data-reviewed-term=\"queue_r7\">キュー</span>という考え方があります。両者の違いは取出し順です。Pythonのリストで履歴の追加と末尾の取出しは表現できますが、実装方法や性能の詳細は後続章で扱います。</p>\n<p>AIに処理を依頼する場合も、最初に順序・重複・一意な識別・更新の要否を明示します。同じ商品コードでも、販売履歴なら繰り返しを残す必要があり、価格表ならコードから価格への対応、登録済み判定だけなら所属が必要です。データの見た目だけから構造を決めないようにします。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/8.1\">旧8.1</a>、<a href=\"#lesson/8.12\">旧8.12</a>。キューの実装ではcollections.deque等の選択肢がある。計算量・性能比較は後続章。</p>\n",
+    "examples": [
+      {
+        "title": "配送記録を構造ごとに利用",
+        "code": "deliveries = [\"A\", \"B\", \"A\"]\nfees = {\"A\": 100, \"B\": 200}\ntotal = 0\nfor dest in deliveries:\n    total += fees[dest]\nprint(len(deliveries))\nprint(total)\nprint(len(set(deliveries)))",
+        "stdout": "3\n400\n2\n",
+        "task": "元の配送記録を一件ずつ集計し、異なる配送先数だけを集合化する。"
+      },
+      {
+        "title": "元の記録を残す",
+        "code": "deliveries = [\"A\", \"B\", \"A\"]\nunique = set(deliveries)\nprint(len(deliveries))\nprint(len(unique))",
+        "stdout": "3\n2\n",
+        "task": "元の順序と重複を保持しながら種類数も求められる。"
+      }
+    ],
+    "terms": [
+      "data_structure",
+      "list_type",
+      "dict_type",
+      "set_type",
+      "tuple",
+      "abstract_type_r7",
+      "stack_r7",
+      "queue_r7"
+    ],
+    "term_context": {
+      "data_structure": {
+        "definition": "データを組織化し、利用するための仕組み。",
+        "explanation": "データを組織化し、利用するための仕組み。",
+        "example": "リスト、辞書、集合型"
+      },
+      "list_type": {
+        "definition": "順序を持ち、作成後に内容を変更できる型list。",
+        "explanation": "順序を持ち、作成後に内容を変更できる型list。",
+        "example": "[\"A\", \"B\", \"A\"]"
+      },
+      "dict_type": {
+        "definition": "キーと値の対応を保持する可変の型dict。",
+        "explanation": "キーと値の対応を保持する可変の型dict。",
+        "example": "{\"A\": 3}"
+      },
+      "set_type": {
+        "definition": "等しい要素を重複なく保持し、位置番号では取得しない可変の組み込み型set。",
+        "explanation": "等しい要素を重複なく保持し、位置番号では取得しない可変の組み込み型set。",
+        "example": "set([1, 1, 2])"
+      },
+      "tuple": {
+        "definition": "順序を持ち、位置の参照を作成後に置き換えられない型tuple。",
+        "explanation": "順序を持ち、位置の参照を作成後に置き換えられない型tuple。",
+        "example": "(3, 5)"
+      },
+      "abstract_type_r7": {
+        "definition": "具体的な内部実装から分離し、データと提供する操作の性質によって定める概念。",
+        "explanation": "具体的な内部実装から分離し、データと提供する操作の性質によって定める概念。",
+        "example": "後から入れたものを先に取り出すスタック"
+      },
+      "stack_r7": {
+        "definition": "最後に入れた対象を最初に取り出す操作を基本とする抽象データ型。",
+        "explanation": "最後に入れた対象を最初に取り出す操作を基本とする抽象データ型。",
+        "example": "積み重ねた作業履歴"
+      },
+      "queue_r7": {
+        "definition": "先に入れた対象を先に取り出す操作を基本とする抽象データ型。",
+        "explanation": "先に入れた対象を先に取り出す操作を基本とする抽象データ型。",
+        "example": "到着順の待ち行列"
+      }
+    },
+    "question": "配送順が必要で、同じ配送先への複数の配送も全件保存する必要があります。三つの型のうち最も自然なのはどれですか？",
+    "options": [
+      "list",
+      "set",
+      "dict（配送先をキー）"
+    ],
+    "correct": 0,
+    "feedback": [
+      "順序と重複をそのまま保持できます。",
+      "順序と重複が失われます。",
+      "同じ配送先のキーは一意です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：順序と重複から選択。",
+    "extra_questions": [
+      {
+        "question": "社員番号を指定して、その社員の部署を取得したい場合、最も自然な型はどれですか？",
+        "options": [
+          "tuple",
+          "dict",
+          "set"
+        ],
+        "correct": 1,
+        "feedback": [
+          "位置ではなく識別情報から取得したい仕様です。",
+          "番号と部署を対応付けます。",
+          "所属だけでは部署との対応を保持しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：キーと値の対応から選択。"
+      },
+      {
+        "question": "同じ会員が複数回申し込んでも、一人の会員として所属だけを管理したい場合、最も自然な型はどれですか？",
+        "options": [
+          "list",
+          "tuple",
+          "set"
+        ],
+        "correct": 2,
+        "feedback": [
+          "出現回数や順序は今回不要です。",
+          "固定の順序付きの組ではありません。",
+          "重複をなくして所属を確認する用途です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：所属と一意性から選択。"
+      },
+      {
+        "question": "最新の操作から順に取り消す機能で、必要になる取出し順はどれですか？",
+        "options": [
+          "最後に追加したものから",
+          "最初に追加したものから",
+          "常に番号が小さいものから"
+        ],
+        "correct": 0,
+        "feedback": [
+          "最新の操作から戻すので後入れ先出しです。",
+          "先入れ先出しは待ち行列などです。",
+          "操作番号の大小は仕様ではありません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：抽象データ型の追加理解。"
+      }
+    ]
+  },
+  {
+    "id": "R3-8.7",
+    "stable_id": "structure-check",
+    "chapter": "第8章",
+    "title": "複数構造の読解と選択",
+    "goal": "複数の構造を組み合わせた処理の出力・欠損・重複・仕様違反を初見コードで判断する。",
+    "track": "python",
+    "example": "この節の到達目標：複数の構造を組み合わせた処理の出力・欠損・重複・仕様違反を初見コードで判断する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/datastructures.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/expressions.html",
+    "prerequisites": [
+      "choose-structure",
+      "loop-check"
+    ],
+    "introduces": [
+      "structure-check"
+    ],
+    "body": "<p>複数の構造を含むコードを検証する際は、まず<span data-reviewed-term=\"specification\">仕様</span>を整理します。次に元データを保持する構造、キーで取得する対応関係、重複を除いた結果を区別します。以下の例題は任意です。コードは先に読めます。期待する結果を考えてから解答を開いてください。</p>\n<h3>例題1（任意・飛ばしてよい）：件数と種類数を混同したコード</h3>\n<p>注文コードの記録がX、Y、X、単価がXは80円、Yは120円とします。注文一件ごとの料金を加算して合計280円を求める仕様です。AIが次のようなコードを生成したとします。どの記録が計算から消えるか考えます。</p>\n<pre class=\"prediction\"><code>orders = [\"X\", \"Y\", \"X\"]\nprices = {\"X\": 80, \"Y\": 120}\ntotal = 0\nfor key in set(orders):\n    total += prices[key]\nprint(total)</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><pre><code>orders = [\"X\", \"Y\", \"X\"]\nprices = {\"X\": 80, \"Y\": 120}\ntotal = 0\nfor key in set(orders):\n    total += prices[key]\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>200</pre></div><p>集合を反復するためXの二件目を数えない。必要な処理は元のリストを反復すること。</p>\n</details>\n<h3>例題2（任意・飛ばしてよい）：未登録を無料扱いしない</h3>\n<p>注文のコードが価格表にない場合には料金を返さずNoneを返す仕様とします。空の注文なら0です。次の関数で未登録コードを発見するとどこへ進むでしょうか。</p>\n<pre class=\"prediction\"><code>def cost(orders, prices):\n    total = 0\n    for key in orders:\n        if key not in prices:\n            return None\n        total += prices[key]\n    return total\nprint(cost([\"X\", \"Z\"], {\"X\": 80}))\nprint(cost([], {\"X\": 80}))</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><pre><code>def cost(orders, prices):\n    total = 0\n    for key in orders:\n        if key not in prices:\n            return None\n        total += prices[key]\n    return total\nprint(cost([\"X\", \"Z\"], {\"X\": 80}))\nprint(cost([], {\"X\": 80}))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None\n0</pre></div><p>未登録キーがあれば関数全体を終了しNoneを返す。空リストなら初期値0を返す。</p>\n</details>\n<p>検査のための<span data-reviewed-term=\"testcase\">テストケース</span>では、空、一件、重複あり、未登録キーあり、登録値0などを区別します。元データの順序や重複が必要か、取得する値の型が適切か、仕様に合わない入力にどのような結果を返すかを先に決めてください。次の章末評価は独立したコードを扱います。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/8.12\">旧8.12 構造の選択と検証</a>。元記録と派生データを区別し、空や未登録などの仕様を明示して検査します。</p>\n",
+    "examples": [
+      {
+        "title": "重複除去を誤った集計",
+        "code": "orders = [\"X\", \"Y\", \"X\"]\nprices = {\"X\": 80, \"Y\": 120}\ntotal = 0\nfor key in set(orders):\n    total += prices[key]\nprint(total)",
+        "stdout": "200\n",
+        "task": "集合を反復するためXの二件目を数えない。必要な処理は元のリストを反復すること。"
+      },
+      {
+        "title": "欠損キーに対応する関数",
+        "code": "def cost(orders, prices):\n    total = 0\n    for key in orders:\n        if key not in prices:\n            return None\n        total += prices[key]\n    return total\nprint(cost([\"X\", \"Z\"], {\"X\": 80}))\nprint(cost([], {\"X\": 80}))",
+        "stdout": "None\n0\n",
+        "task": "未登録キーがあれば関数全体を終了しNoneを返す。空リストなら初期値0を返す。"
+      }
+    ],
+    "terms": [
+      "specification",
+      "testcase"
+    ],
+    "term_context": {
+      "specification": {
+        "definition": "プログラムが満たすべき働きや条件。",
+        "explanation": "プログラムが満たすべき働きや条件。",
+        "example": "送料を各荷物について加算する"
+      },
+      "testcase": {
+        "definition": "入力と期待する結果などを組にした検査条件。",
+        "explanation": "入力と期待する結果などを組にした検査条件。",
+        "example": "未登録商品ならNone"
+      }
+    },
+    "question": "例題1で注文一件ごとの合計を求めるには、何をforの対象にすればよいですか？",
+    "options": [
+      "prices",
+      "orders",
+      "set(orders)"
+    ],
+    "correct": 1,
+    "feedback": [
+      "価格表のキーは注文履歴と異なります。",
+      "注文一件ずつを処理するため元のリストを使います。",
+      "重複が消えます。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：本文例題の復習。",
+    "extra_questions": [
+      {
+        "question": "例題2の関数で未登録コードを見つけた場合、戻り値は何ですか？",
+        "options": [
+          "0",
+          "KeyError",
+          "None"
+        ],
+        "correct": 2,
+        "feedback": [
+          "空注文の戻り値です。",
+          "取得する前に存在を確認しています。",
+          "return Noneに達します。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：欠損時の処理の復習。"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "3",
+          "-3",
+          "(6, 9)"
+        ],
+        "correct": 0,
+        "feedback": [
+          "9から6を引きます。",
+          "引く順が逆です。",
+          "整数の演算結果です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：タプルの要素対応。",
+        "question_code": [
+          {
+            "code": "a, b = (6, 9)\nprint(b - a)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "a, b = (6, 9)\nprint(b - a)",
+            "stdout": "3\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "tuple",
+        "revision": "r7-c8-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "12 2",
+          "7 2",
+          "20 3"
+        ],
+        "correct": 1,
+        "feedback": [
+          "キー9の旧値ではありません。",
+          "キー0の値と二つの組の数です。",
+          "既存キー更新なので三組にはなりません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：キーによる取得と更新。",
+        "question_code": [
+          {
+            "code": "prices = {9: 12, 0: 7}\nprices[9] = 20\nprint(prices[0], len(prices))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "prices = {9: 12, 0: 7}\nprices[9] = 20\nprint(prices[0], len(prices))",
+            "stdout": "7 2\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "dict",
+        "revision": "r7-c8-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "4、4（2行）",
+          "0、0（2行）",
+          "0、4（2行）"
+        ],
+        "correct": 2,
+        "feedback": [
+          "Kは登録済みです。",
+          "Lは未登録なので4です。",
+          "登録値0と未登録時の既定値4です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：登録値と既定値。",
+        "question_code": [
+          {
+            "code": "d = {\"K\": 0}\nprint(d.get(\"K\", 4))\nprint(d.get(\"L\", 4))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "d = {\"K\": 0}\nprint(d.get(\"K\", 4))\nprint(d.get(\"L\", 4))",
+            "stdout": "0\n4\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "missing",
+        "revision": "r7-c8-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "3 2",
+          "2 3",
+          "1 1"
+        ],
+        "correct": 0,
+        "feedback": [
+          "P三回、Q二回を累積します。",
+          "出現回数が逆です。",
+          "出現ごとに1ずつ加えます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：頻度集計。",
+        "question_code": [
+          {
+            "code": "counts = {}\nfor k in [\"P\", \"Q\", \"P\", \"Q\", \"P\"]:\n    counts[k] = counts.get(k, 0) + 1\nprint(counts[\"P\"], counts[\"Q\"])"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "counts = {}\nfor k in [\"P\", \"Q\", \"P\", \"Q\", \"P\"]:\n    counts[k] = counts.get(k, 0) + 1\nprint(counts[\"P\"], counts[\"Q\"])",
+            "stdout": "3 2\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "freq",
+        "revision": "r7-c8-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "4 4",
+          "4 3",
+          "3 3"
+        ],
+        "correct": 1,
+        "feedback": [
+          "集合で5の重複を除きます。",
+          "元は四件、異なる値は三つです。",
+          "元には重複を残します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：重複を含む件数と種類数。",
+        "question_code": [
+          {
+            "code": "items = [5, 1, 5, 9]\nprint(len(items), len(set(items)))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "items = [5, 1, 5, 9]\nprint(len(items), len(set(items)))",
+            "stdout": "4 3\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "set",
+        "revision": "r7-c8-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "5",
+          "3",
+          "7"
+        ],
+        "correct": 2,
+        "feedback": [
+          "更新前の値です。",
+          "一件目の値です。",
+          "二件目の辞書のqtyを更新しています。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：入れ子の取得・更新。",
+        "question_code": [
+          {
+            "code": "rows = [{\"qty\": 3}, {\"qty\": 5}]\nrows[1][\"qty\"] = 7\nprint(rows[1][\"qty\"])"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "rows = [{\"qty\": 3}, {\"qty\": 5}]\nrows[1][\"qty\"] = 7\nprint(rows[1][\"qty\"])",
+            "stdout": "7\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "nested",
+        "revision": "r7-c8-v1"
+      },
+      {
+        "question": "次のコードが商品一件ごとの合計を求める仕様に合わない理由はどれですか？",
+        "options": [
+          "重複するPの一件分が消える",
+          "Pに対応する価格を得られない",
+          "priceにQのキーが存在しない"
+        ],
+        "correct": 0,
+        "feedback": [
+          "130円が必要ですが、実際は100円です。",
+          "キーPは存在します。",
+          "Qのキーは登録されています。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：構造選択による集計誤り。",
+        "question_code": [
+          {
+            "code": "sales = [\"P\", \"P\", \"Q\"]\nprice = {\"P\": 30, \"Q\": 70}\ntotal = 0\nfor k in set(sales):\n    total += price[k]\nprint(total)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "sales = [\"P\", \"P\", \"Q\"]\nprice = {\"P\": 30, \"Q\": 70}\ntotal = 0\nfor k in set(sales):\n    total += price[k]\nprint(total)",
+            "stdout": "100\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "loss",
+        "revision": "r7-c8-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[5]",
+          "[1, 7]",
+          "[9]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "共通部分です。",
+          "aだけの1と7が残ります。",
+          "b-aです。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：集合演算の追加転移。",
+        "question_code": [
+          {
+            "code": "a = {1, 5, 7}\nb = {5, 9}\nprint(sorted(a - b))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "a = {1, 5, 7}\nb = {5, 9}\nprint(sorted(a - b))",
+            "stdout": "[1, 7]\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "difference",
+        "revision": "r7-c8-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "N M、4 6",
+          "4 N、6 M",
+          "N 4、M 6"
+        ],
+        "correct": 2,
+        "feedback": [
+          "それぞれ別々の並びではありません。",
+          "組の対応順が逆です。",
+          "各回のキーと値を順に取得します。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：項目反復の追加確認。",
+        "question_code": [
+          {
+            "code": "d = {\"N\": 4, \"M\": 6}\nfor key, value in d.items():\n    print(key, value)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "d = {\"N\": 4, \"M\": 6}\nfor key, value in d.items():\n    print(key, value)",
+            "stdout": "N 4\nM 6\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "items",
+        "revision": "r7-c8-v1"
+      }
+    ],
+    "practice_count": 2
+  }
+]
