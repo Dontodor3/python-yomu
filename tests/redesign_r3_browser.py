@@ -187,9 +187,10 @@ with sync_playwright() as p:
             if l.get('r7_model'):
                 model=page.locator('#r7-choice-model')
                 for j,row in enumerate(l['r7_model']['rows']):
-                    selection=model.locator('select')
-                    selection.select_option(str(j))
-                    assert selection.input_value()==str(j), (l['id'],j,'selection')
+                    choice=model.locator(f'button[data-model-choice="{j}"]')
+                    choice.click()
+                    assert choice.get_attribute('aria-pressed')=='true', (l['id'],j,'selection')
+                    assert model.locator('button[aria-pressed="true"]').count()==1
                     page.wait_for_function("(expected)=>document.querySelector('#r7-choice-model code')?.textContent===expected",arg=row['code'],timeout=2000)
                     code=model.locator('code')
                     assert code.is_visible()

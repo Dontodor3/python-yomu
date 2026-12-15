@@ -194,16 +194,16 @@ function pilotNameFunctionModels(){
 }
 function pilotChoiceModel(model){
  const root=document.getElementById('r7-choice-model');if(!root)return;
- root.innerHTML='<label></label><select aria-label="模型の選択"></select><pre><code></code></pre><div class="r7-cells" style="display:flex;gap:6px;flex-wrap:wrap"></div><div class="r7-model-text" style="white-space:pre-wrap"></div><output aria-live="polite" style="white-space:pre-wrap"></output>';
- const select=root.querySelector('select');root.querySelector('label').textContent=model.label;select.setAttribute('aria-label',model.label);
- model.rows.forEach((row,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=row.choice;select.append(opt)});
- function paint(){
-  const row=model.rows[Number(select.value)];root.querySelector('code').textContent=row.code;
+ root.innerHTML='<div class="label"></div><div class="r7-model-choices actions" role="group" style="display:flex;flex-wrap:wrap;gap:6px"></div><pre><code></code></pre><div class="r7-cells" style="display:flex;gap:6px;flex-wrap:wrap"></div><div class="r7-model-text" style="white-space:pre-wrap"></div><output aria-live="polite" style="white-space:pre-wrap"></output>';
+ const choices=root.querySelector('.r7-model-choices');root.querySelector('.label').textContent=model.label;choices.setAttribute('aria-label',model.label);
+ model.rows.forEach((row,i)=>{const button=document.createElement('button');button.type='button';button.textContent=row.choice;button.dataset.modelChoice=String(i);button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>paint(i));choices.append(button)});
+ function paint(i){
+  const row=model.rows[i];for(const button of choices.children)button.setAttribute('aria-pressed',String(Number(button.dataset.modelChoice)===i));root.querySelector('code').textContent=row.code;
   const cells=root.querySelector('.r7-cells');cells.replaceChildren();
   (row.cells||[]).forEach(c=>{const box=document.createElement('div');box.style.cssText='border:1px solid currentColor;border-radius:4px;padding:6px;text-align:center;min-width:50px';if(c.selected)box.style.borderWidth='3px';const label=document.createElement('div');label.textContent=c.label;const value=document.createElement('strong');value.textContent=c.value;box.append(label,value);if(c.selected){const picked=document.createElement('div');picked.textContent='取得';box.append(picked)}cells.append(box)});
   root.querySelector('.r7-model-text').textContent=row.state;
   root.querySelector('output').textContent='画面出力：'+(row.stdout==='\\n'?'改行1個':row.stdout?'\\n'+row.stdout.replace(/\\n$/,''):'なし')+(row.error?'\\nエラー：'+row.error:'');
- }select.addEventListener('input',paint);select.addEventListener('change',paint);paint();
+ }paint(0);
 }
 function pilotTrace(trace){
   const el=document.getElementById('pilot-trace');
