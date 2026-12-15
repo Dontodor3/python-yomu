@@ -1,0 +1,253 @@
+{
+  "type": "object",
+  "properties": {
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "blocked"
+            ]
+          },
+          "checks": {
+            "type": "object",
+            "properties": {
+              "readability": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "blocked"
+                    ]
+                  },
+                  "anchor": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "anchor",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "accuracy": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "blocked"
+                    ]
+                  },
+                  "anchor": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "anchor",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "legacy": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "blocked"
+                    ]
+                  },
+                  "anchor": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "anchor",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "assessment": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "blocked"
+                    ]
+                  },
+                  "anchor": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "anchor",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "terms_and_figures": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "blocked"
+                    ]
+                  },
+                  "anchor": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "anchor",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "readability",
+              "accuracy",
+              "legacy",
+              "assessment",
+              "terms_and_figures"
+            ],
+            "additionalProperties": false
+          },
+          "defects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "major",
+                    "medium",
+                    "minor"
+                  ]
+                },
+                "anchor": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "impact": {
+                  "type": "string"
+                },
+                "required_fix": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "severity",
+                "anchor",
+                "reason",
+                "impact",
+                "required_fix"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "fingerprint",
+          "verdict",
+          "checks",
+          "defects"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "resolutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "unresolved",
+              "blocked"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "rows",
+    "resolutions",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

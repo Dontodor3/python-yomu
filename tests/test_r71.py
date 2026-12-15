@@ -1,0 +1,66 @@
+import sys, unittest, tempfile, json, copy
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+import r71 as x
+class TestR71(unittest.TestCase):
+    def fixture(self):
+        l={'stable_id':'a','body':'<p>actual anchor</p>'}
+        p={'fingerprints':{'a':'f'},'lessons':[{'id':'a','lesson':l}]}
+        scope={'required_ids':['a'],'prior_defects':[]}
+        row={'id':'a','fingerprint':'f','verdict':'pass','checks':{k:{'status':'pass','anchor':'actual anchor','evidence':'reason'} for k in x.CATEGORIES},'defects':[]}
+        return p,scope,{'rows':[row],'resolutions':[],'limitations':[]}
+    def test_review_guards(self):
+        p,s,a=self.fixture();self.assertTrue(x.review_shape(p,s,a))
+        for edit in ('stale','anchor','duplicate','missing','defect'):
+            b=copy.deepcopy(a)
+            if edit=='stale':b['rows'][0]['fingerprint']='old'
+            if edit=='anchor':b['rows'][0]['checks']['accuracy']['anchor']='invented'
+            if edit=='duplicate':b['rows']*=2
+            if edit=='missing':del b['rows'][0]['checks']['assessment']
+            if edit=='defect':b['rows'][0]['checks']['accuracy']['status']='fail'
+            with self.assertRaises(ValueError):x.review_shape(p,s,b)
+    def test_prior_resolution(self):
+        p,s,a=self.fixture();s['prior_defects']=[{'id':'D1'}]
+        with self.assertRaises(ValueError):x.review_shape(p,s,a)
+        a['resolutions']=[{'id':'D1','status':'unresolved','evidence':'not fixed'}]
+        self.assertFalse(x.review_shape(p,s,a))
+    def test_scope_reuse(self):
+        p,_,a=self.fixture();l=p['lessons'][0]['lesson']
+        prior={'lessons':{'a':{'fingerprint':'f','verdict':'pass'}}}
+        self.assertEqual(x.scopes(p,prior,[l]),([],['a']))
+        self.assertEqual(x.scopes(p,prior,[{**l,'body':'different'}]),(['a'],[]))
+        prior['lessons']['a']['fingerprint']='old'
+        self.assertEqual(x.scopes(p,prior,[l]),(['a'],[]))
+    def test_events(self):
+        s='\n'.join(map(json.dumps,[{'type':'thread.started','thread_id':'session-1'},{'type':'turn.completed','usage':{'input_tokens':5}}]))
+        self.assertEqual(x.events_meta(s)['session_ref'],'codex-exec:session-1')
+        with self.assertRaises(ValueError):x.events_meta('not an event')
+        with self.assertRaises(ValueError):x.events_meta(s+'\n{"type":"thread.started","thread_id":"session-2"}')
+    def test_manifest_mutation(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);(p/'packet.json').write_text('{}');x.save(p/'manifest.json',x.manifest(p));x.verify_manifest(p)
+            (p/'packet.json').write_text('changed')
+            with self.assertRaises(ValueError):x.verify_manifest(p)
+    def test_score_no_unadjudicated(self):
+        case={'expected':[{'id':'C','severity':'major'}]}
+        a={'rows':[{'id':'a','defects':[{}]}]}
+        with self.assertRaises(ValueError):x.score(case,a,[])
+        self.assertEqual(x.score(case,a,[{'lesson':'a','index':0,'label':'match','gold_id':'C','reason':'actual evidence'}])['detected'],['C'])
+        self.assertEqual(x.score(case,a,[{'lesson':'a','index':0,'label':'partial','gold_id':'C','reason':'incomplete'}])['missed_major_medium'],['C'])
+    def test_production_packet(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'packet';s=x.prepare(p);x.verify_manifest(p)
+            self.assertEqual(set(s['required_ids']),{'expr','operator','precedence','value-check'})
+            self.assertEqual(set(s['reused_ids']),{'value','type','arith'})
+            self.assertEqual({v['id'] for v in s['prior_defects']},{'C2-01','C2-02','C2-03','C2-04'})
+            self.assertEqual(s['fingerprints'],x.load(x.OPS/'pilot.json')['fingerprints'])
+            self.assertFalse((p/'.git').exists());self.assertFalse((p/'docs/education/r7/reviews').exists())
+    def test_historical_packets(self):
+        for case in x.load(x.OPS/'benchmarks.json')['cases']:
+            with tempfile.TemporaryDirectory() as d:
+                p=Path(d)/'packet';x.benchmark_packet(case,p);x.verify_manifest(p)
+                self.assertFalse((p/'.git').exists());self.assertFalse((p/'docs/education/r7/reviews').exists())
+                s=x.load(p/'scope.json');self.assertEqual(s['prior_defects'],[])
+                self.assertEqual(s['required_ids'],list(s['fingerprints']))
+                self.assertNotIn('expected',s)
+if __name__=='__main__':unittest.main()

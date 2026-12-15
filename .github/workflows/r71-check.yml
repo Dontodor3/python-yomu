@@ -1,0 +1,26 @@
+name: R7.1 orchestration unit checks (no AI calls or deployment)
+on:
+  push:
+    branches: ['rebuild/r7']
+    paths:
+      - 'scripts/r71.py'
+      - 'tests/test_r71.py'
+      - '.codex/**'
+      - 'docs/education/r7/r71/**'
+      - '.github/workflows/r71-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m py_compile scripts/r71.py tests/test_r71.py
+      - run: python tests/test_r71.py
