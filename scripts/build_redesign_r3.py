@@ -86,9 +86,31 @@ change("const groups = ['python', 'math'];","const groups = ['python', 'archive'
 change("t === 'python' ? 'Python本編' : '情報数学'","t === 'python' ? '再設計R3' : t === 'archive' ? '旧教材（参照）' : '情報数学'")
 change("l.id === '1.5'","l.id === 'R3-1.1'")
 change("l.id==='1.5'","l.id==='R3-1.1'")
-change("if (l.demo) demo(l.demo);","if (l.demo) demo(l.demo); if(l.trace) pilotTrace(l.trace);")
+change("if (l.demo) demo(l.demo);","if (l.demo) demo(l.demo); if(l.trace) pilotTrace(l.trace); if(l.stable_id==='data-flow') pilotDataModels();")
 change('shopping.py（保存したコード）','calc.py（保存したコード）')
 js=js+"""
+
+function pilotDataModels(){
+  const m=document.getElementById('r7-meaning'), f=document.getElementById('r7-flow');
+  if(!m||!f)return;
+  m.innerHTML='<div class="label">操作図解｜同じ数と異なる意味</div><label>見出し <select id="r7-context"><option>見出しなし</option><option>室温（℃）</option><option>商品数（個）</option><option>年齢（歳）</option></select></label><div class="two"><div><b>記録</b><p id="r7-record"></p></div><div><b>読み取れる内容</b><p id="r7-meaning-out" aria-live="polite"></p></div></div>';
+  const context=m.querySelector('select');
+  const meaning=()=>{const i=context.selectedIndex;
+    m.querySelector('#r7-record').textContent=(i?context.value+'：':'')+'21';
+    m.querySelector('#r7-meaning-out').textContent=['数は21。何についての数か不明。','室温の記録は21℃。','商品の個数の記録は21個。','年齢の記録は21歳。'][i];
+  };context.onchange=meaning;meaning();
+  f.innerHTML='<div class="label">操作図解｜電卓の三つの段階</div><div class="actions"><label>朝 <select id="r7-morning"><option>18</option><option selected>21</option><option>24</option></select> ℃</label><label>昼 <select id="r7-noon"><option>21</option><option selected>24</option><option>27</option></select> ℃</label></div><div class="edu-calculator"><div class="edu-device-title">電卓の画面</div><div class="edu-calc-display" id="r7-display"></div></div><p id="r7-internal" aria-live="polite"></p><div class="actions"><button id="r7-next" type="button"></button><button id="r7-reset" type="button">最初に戻る</button></div>';
+  const morning=f.querySelector('#r7-morning'), noon=f.querySelector('#r7-noon'), next=f.querySelector('#r7-next');
+  let step=0;
+  function paint(){const a=Number(morning.value), b=Number(noon.value), diff=b-a;
+    f.querySelector('#r7-display').textContent=step===2?String(diff):b+' − '+a;
+    f.querySelector('#r7-internal').textContent=['入力：二つの数と引き算の指定を受け取った。まだ計算していない。','処理：'+b+' − '+a+' = '+diff+'。内部で差を求めたが、画面にはまだ答えを表示していない。','出力：画面に '+diff+' を表示した。'][step];
+    next.textContent=['計算へ進む','表示へ進む','完了'][step];next.disabled=step===2;
+  }
+  const reset=()=>{step=0;paint();};morning.onchange=noon.onchange=reset;
+  next.onclick=()=>{if(step<2)step++;paint();};f.querySelector('#r7-reset').onclick=reset;paint();
+}
+
 function pilotTrace(trace){
   const el=document.getElementById('pilot-trace');
   if(!el)return;

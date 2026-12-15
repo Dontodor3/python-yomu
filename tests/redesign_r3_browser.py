@@ -108,6 +108,25 @@ with sync_playwright() as p:
                                 assert '出力なし' in screen or '何も' in screen
                             else:
                                 assert answer in screen
+            if l['id']=='R3-1.2':
+                meaning=page.locator('#r7-meaning')
+                for label,content in [('見出しなし','何についての数か不明'),('室温（℃）','21℃'),('商品数（個）','21個'),('年齢（歳）','21歳')]:
+                    meaning.locator('select').select_option(label)
+                    assert '21' in meaning.locator('#r7-record').inner_text()
+                    assert content in meaning.locator('#r7-meaning-out').inner_text()
+                flow=page.locator('#r7-flow')
+                for noon,expected in [('24','3'),('27','6'),('21','0')]:
+                    flow.locator('#r7-noon').select_option(noon)
+                    display=flow.locator('#r7-display')
+                    assert display.inner_text()==noon+' − 21'
+                    assert 'まだ計算していない' in flow.locator('#r7-internal').inner_text()
+                    flow.locator('#r7-next').click()
+                    assert display.inner_text()==noon+' − 21'
+                    assert '= '+expected in flow.locator('#r7-internal').inner_text()
+                    flow.locator('#r7-next').click()
+                    assert display.inner_text()==expected
+                    assert flow.locator('#r7-next').is_disabled()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
             if l['id']=='R3-1.5':
                 page.locator('#price').select_option('120')
                 page.locator('#method').select_option('いつも3個')
