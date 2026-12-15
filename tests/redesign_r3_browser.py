@@ -206,6 +206,26 @@ with sync_playwright() as p:
                     model.locator('button').click()
                     assert f'画面出力：{n}' in model.locator('output').inner_text()
                     assert 'None' in model.locator('output').inner_text()
+            if l['stable_id']=='rebind':
+                model=page.locator('#r7-rebind-stage')
+                for s,v in [('右辺評価前','x → 3、右辺：未評価'),('右辺評価直後','x → 3、右辺：4'),('代入完了','x → 4、右辺：4')]:
+                    model.locator('select').select_option(s)
+                    assert model.locator('.r7-model-text').inner_text()==v
+            if l['stable_id']=='statement':
+                model=page.locator('#r7-line-model')
+                for s,v in [('括弧内で改行','物理行3・論理行1・代入文1'),('セミコロンで区切る','物理行1・論理行1・代入文2')]:
+                    model.locator('select').select_option(s)
+                    assert model.locator('.r7-model-text').inner_text()==v
+            if l['stable_id']=='unbound':
+                model=page.locator('#r7-name-status')
+                for s,v in [('未設定','NameError'),('None','画面出力：None'),('0','画面出力：0'),('空文字列','改行1個')]:
+                    model.locator('select').select_option(s)
+                    assert v in model.locator('output').inner_text()
+            if l['stable_id']=='return-value':
+                model=page.locator('#r7-return-model')
+                for s,v in [('abs(-3)','整数3'),('print(3)','None')]:
+                    model.locator('select').select_option(s)
+                    assert v in model.locator('.r7-model-text').inner_text()
             if l['stable_id']=='operator':
                 model=page.locator('#r7-operator-model')
                 for op,result in [('+','13'),('-','3'),('*','40')]:
