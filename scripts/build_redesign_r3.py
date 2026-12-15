@@ -137,7 +137,7 @@ change("const groups = ['python', 'math'];","const groups = ['python', 'archive'
 change("t === 'python' ? 'Python本編' : '情報数学'","t === 'python' ? '再設計R3' : t === 'archive' ? '旧教材（参照）' : '情報数学'")
 change("l.id === '1.5'","l.id === 'R3-1.1'")
 change("l.id==='1.5'","l.id==='R3-1.1'")
-change("if (l.demo) demo(l.demo);","if (l.demo) demo(l.demo); if(l.trace) pilotTrace(l.trace); if(l.stable_id==='data-flow') pilotDataModels(); if(l.stable_id==='operator'||l.stable_id==='arith') pilotArithmeticModels(); pilotNameFunctionModels();")
+change("if (l.demo) demo(l.demo);","if (l.demo) demo(l.demo); if(l.trace) pilotTrace(l.trace); if(l.stable_id==='data-flow') pilotDataModels(); if(l.stable_id==='operator'||l.stable_id==='arith') pilotArithmeticModels(); pilotNameFunctionModels(); if(l.r7_model) pilotChoiceModel(l.r7_model);")
 change('shopping.py（保存したコード）','calc.py（保存したコード）')
 js=js+"""
 
@@ -192,6 +192,19 @@ function pilotNameFunctionModels(){
   model('r7-return-model','呼び出し',['abs(-3)','print(3)'],s=>['x = '+s+'\\nprint(x)','右辺の戻り値・xの参照先：'+(s==='abs(-3)'?'整数3':'None'),'画面出力：\\n'+(s==='abs(-3)'?'3':'3\\nNone')]);
   model('r7-fee-model','入力文字列',['3','4','0','-2','3.5','abc'],s=>{const invalid=s==='abc'||s==='3.5';const failed=invalid||s==='0';return ['text = "'+s+'"\\npeople = int(text)\\nprint(1200 / people)','変換結果：'+(invalid?'ValueError':s)+'\\n除算の評価結果：'+(invalid?'未実行':s==='0'?'ZeroDivisionError':(1200/Number(s)).toFixed(1))+'\\n人数の仕様：'+(invalid?'不適合（整数の表記でない）':Number(s)>0?'適合':'不適合（正の整数でない）'),'画面出力：'+(failed?'なし':(1200/Number(s)).toFixed(1))]});
 }
+function pilotChoiceModel(model){
+ const root=document.getElementById('r7-choice-model');if(!root)return;
+ root.innerHTML='<label></label><select aria-label="模型の選択"></select><pre><code></code></pre><div class="r7-cells" style="display:flex;gap:6px;flex-wrap:wrap"></div><div class="r7-model-text" style="white-space:pre-wrap"></div><output aria-live="polite" style="white-space:pre-wrap"></output>';
+ const select=root.querySelector('select');root.querySelector('label').textContent=model.label;select.setAttribute('aria-label',model.label);
+ model.rows.forEach((row,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=row.choice;select.append(opt)});
+ function paint(){
+  const row=model.rows[Number(select.value)];root.querySelector('code').textContent=row.code;
+  const cells=root.querySelector('.r7-cells');cells.replaceChildren();
+  (row.cells||[]).forEach(c=>{const box=document.createElement('div');box.style.cssText='border:1px solid currentColor;border-radius:4px;padding:6px;text-align:center;min-width:50px';if(c.selected)box.style.borderWidth='3px';const label=document.createElement('div');label.textContent=c.label;const value=document.createElement('strong');value.textContent=c.value;box.append(label,value);if(c.selected){const picked=document.createElement('div');picked.textContent='取得';box.append(picked)}cells.append(box)});
+  root.querySelector('.r7-model-text').textContent=row.state;
+  root.querySelector('output').textContent='画面出力：'+(row.stdout==='\\n'?'改行1個':row.stdout?'\\n'+row.stdout.replace(/\\n$/,''):'なし')+(row.error?'\\nエラー：'+row.error:'');
+ }select.onchange=paint;paint();
+}
 function pilotTrace(trace){
   const el=document.getElementById('pilot-trace');
   if(!el)return;
@@ -208,7 +221,7 @@ a=js.index("        document.getElementById('lesson').innerHTML = `<article id=\
 b=js.index("        if(push && location.hash",a)
 js=js[:a]+"""        document.getElementById('lesson').innerHTML = `<article id="course-guide">
 <h1>Pythonを読む — 全体再設計 R6（候補）</h1>
-<p>第1〜4章の27節の試読版です。コードの実行、値・型・式、名前と代入、関数の利用と定義を学びます。後続の新課程は未実装です。旧96節は参照用の別コースとして残し、情報数学17節は変更していません。</p>
+<p>第1〜4章の27節の試読版です。コードの実行、値・型・式、名前と代入、関数の利用と定義、比較と条件分岐、リストと文字列の読解を学びます。後続の新課程は未実装です。旧96節は参照用の別コースとして残し、情報数学17節は変更していません。</p>
 <div class="guide-actions"><button class="primary" onclick="switchTrack('python')">新第1〜4章を学ぶ</button><button onclick="switchTrack('archive')">旧96節を参照する</button><button onclick="switchTrack('math')">情報数学</button></div>
 <p>本文の初出用語を押すと、その節の説明と辞典を確認できます。実行欄は実際のPythonを使います（初回通信が必要）。学習記録はR6第1〜4章専用で旧版を上書きしません。</p>
 <h2>新しい学習順</h2><ol class="guide-chapters">${lessons.filter(l=>l.track==='python').map(l=>`<li><a href="#lesson/${l.id}">${esc(l.title)}</a></li>`).join('')}</ol>

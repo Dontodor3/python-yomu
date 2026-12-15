@@ -167,6 +167,13 @@ def status(p):
             data.setdefault('chapter_gates',{})['2']={'status':'approved','evidence':'docs/education/r7/reviews/chapter2-gate.json'}
         except (AssertionError,KeyError,ValueError,TypeError):
             data.setdefault('chapter_gates',{})['2']={'status':'pending','reason':'stored gate does not match current version'}
+    for chapter in ('3','4'):
+        if (R/'reviews'/f'chapter{chapter}-gate.json').exists():
+            try:
+                check_chapter34_gate(p,chapter)
+                data.setdefault('chapter_gates',{})[chapter]={'status':'approved','evidence':f'docs/education/r7/reviews/chapter{chapter}-gate.json'}
+            except (AssertionError,KeyError,ValueError,TypeError):
+                data.setdefault('chapter_gates',{})[chapter]={'status':'pending','reason':'stored gate does not match current version'}
     dump(R/'PROGRESS.json',data);print({k:v for k,v in data.items() if k!='rows'});return data
 
 def check_assessment(lessons):
@@ -210,6 +217,14 @@ def check_chapter2_gate(p):
     assert gate['gate']=='approved' and gate['mechanical']['conclusion']=='success' and gate['mechanical']['all_steps_success']
     assert all(row['verdict']=='pass' for row in review['lessons'].values())
     assert gate['fingerprints']=={id:fingerprint(p,id) for id in chapter_ids(p,'2')},'chapter 2 gate stale'
+    return gate
+
+def check_chapter34_gate(p,chapter):
+    gate=load(R/'reviews'/f'chapter{chapter}-gate.json')
+    review=validate_review(p,load(R/'reviews'/f'chapter{chapter}-independent.json'))
+    assert gate['gate']=='approved' and gate['mechanical']['conclusion']=='success' and gate['mechanical']['all_steps_success']
+    assert all(row['verdict']=='pass' for row in review['lessons'].values())
+    assert gate['fingerprints']=={id:fingerprint(p,id) for id in chapter_ids(p,chapter)},'prior gate stale'
     return gate
 
 def check_chapter1_gate(p):
@@ -346,12 +361,45 @@ def chapter34(p):
         check_assessment(lessons)
     assert not any(x['structural_errors'] or x['term_errors'] for x in reports),[(x['structural_errors'],x['term_errors']) for x in reports]
 
+def chapter56(p):
+    import subprocess
+    check_chapter1_gate(p);check_chapter2_gate(p)
+    for chapter in ('3','4'):check_chapter34_gate(p,chapter)
+    authored=load(R/'reviews'/'chapter56-term-decisions.json');reports=[]
+    for chapter in ('5','6'):
+        ids=chapter_ids(p,chapter);lessons=[p.current[id][1] for id in ids]
+        errors=[];groups={}
+        for l in lessons:
+            id=l['stable_id'];x=p.packet(id);decisions={}
+            groups[id]={k:{'first':hs[0],'marked':next((h for h in hs if h['linked']),None),'count':len(hs),'excerpt':x['links']['blocks'][hs[0]['block']]['text'][max(0,hs[0]['start']-18):hs[0]['end']+18]} for k,hs in x['links']['groups'].items()}
+            for k,hs in x['links']['groups'].items():
+                if k not in authored[id]:continue
+                d=dict(authored[id][k]);m=next((h for h in hs if h['linked']),None)
+                if d['status']=='linked':
+                    if not m or m['surface']!=d.pop('surface'):
+                        errors.append({'id':id,'marker_mismatch':k});continue
+                    d['occurrence']=m['id']
+                decisions[k]=d
+            for k in sorted(set(authored[id])-set(x['links']['groups'])):errors.append({'id':id,'stale_decision':k})
+            errors.extend({'id':id,'issue':e} for e in check_cards(x,decisions))
+            cases=[c for q in [l]+l['extra_questions'] for c in q.get('assessment_cases',[])+q.get('practice_cases',[])]
+            cases+=l.get('r7_model',{}).get('rows',[])
+            for case in cases:
+                run=subprocess.run([sys.executable,'-c',case['code']],capture_output=True,text=True,timeout=10)
+                assert run.stdout==case['stdout'],(id,case,run.stdout)
+                assert (run.returncode!=0 and case['error']+':' in run.stderr) if case.get('error') else run.returncode==0,(id,case,run.stderr)
+        report={'chapter':chapter,'fingerprints':{id:fingerprint(p,id) for id in ids},'candidate_groups':groups,'term_errors':errors,'choice_cues':choice_cue_audit([q for l in lessons for q in [l]+l['extra_questions']]),'initial_cues':choice_cue_audit([q for q in lessons[-1]['extra_questions'] if q.get('assessment')]),'examples':sum(len(l['examples']) for l in lessons),'model_cases':sum(len(l.get('r7_model',{}).get('rows',[])) for l in lessons)}
+        dump(W/f'chapter{chapter}-r7.json',report);print('CHAPTER'+chapter+'_R7',json.dumps(report,ensure_ascii=False));reports.append(report)
+        check_assessment(lessons)
+    assert not any(x['term_errors'] for x in reports),[(x['chapter'],x['term_errors']) for x in reports]
+
 def main():
-    a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate','chapter2-batch','chapter34']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
+    a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate','chapter2-batch','chapter34','chapter56']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
     if args.cmd=='prepare':prepare(p,args.chapter)
     elif args.cmd=='pilot':pilot(p)
     elif args.cmd=='chapter2-batch':chapter2_batch(p)
     elif args.cmd=='chapter34':chapter34(p)
+    elif args.cmd=='chapter56':chapter56(p)
     elif args.cmd=='record':
         assert args.input is not None,'--input required'; review=validate_review(p,load(args.input));dump(R/'reviews'/f"chapter{review['chapter']}-independent.json",review);print('Review format and current fingerprints verified; independent provenance not machine-certified.');status(p)
     else:

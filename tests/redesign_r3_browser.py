@@ -184,6 +184,20 @@ with sync_playwright() as p:
                 assert not fold.evaluate('(e)=>e.open')
                 fold.locator('summary').click()
                 assert fold.evaluate('(e)=>e.open')
+            if l.get('r7_model'):
+                model=page.locator('#r7-choice-model')
+                for j,row in enumerate(l['r7_model']['rows']):
+                    model.locator('select').select_option(str(j))
+                    assert model.locator('code').inner_text()==row['code']
+                    assert model.locator('.r7-model-text').inner_text()==row['state']
+                    out='画面出力：'+('改行1個' if row['stdout']=='\n' else '\n'+row['stdout'].rstrip('\n') if row['stdout'] else 'なし')
+                    if row.get('error'):out+='\nエラー：'+row['error']
+                    assert model.locator('output').inner_text()==out
+                    assert model.locator('.r7-cells strong').count()==len(row.get('cells',[]))
+                    for i,cell in enumerate(row.get('cells',[])):
+                        box=model.locator('.r7-cells > div').nth(i)
+                        assert box.locator('strong').inner_text()==cell['value']
+                        assert ('取得' in box.inner_text())==cell['selected']
             if l['stable_id']=='name':
                 model=page.locator('#r7-width')
                 for w in ('8','10'):
