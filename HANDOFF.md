@@ -1,3 +1,3 @@
 # Pythonを読む — R7 最新引き継ぎ
-手動運用。第7・8章の独立審査11欠陥グループの原稿・辞典・索引修正を保存。差分台帳 docs/education/r7/reviews/chapter78-corrections.json。既承認42節・統合承認正本変更なし。新章は独立再審査未実施。
-次：管理文書・必要な検査の整合、CI開始、実ログ・全57 fingerprint・旧42不変を確認し、限定独立再審査資料を確定。第9/10章制作禁止、Codex休止、正式公開・mainマージ禁止。
+手動運用：実行チャット2で「R7を再開してください」。第7・8章独立審査の11欠陥グループを一括修正、著者点検済み。新章15節83問（必須65・任意18）、章末初見21問（必須19）、実行例56。既存77問のID順保全、内容を変更した問はrevision更新、追加6問は末尾。差分台帳 docs/education/r7/reviews/chapter78-corrections.json、審査資料 docs/education/r7/reviews/chapter78-evidence.json、旧独立審査 chapter7/8-independent.json は保全。旧42節統合承認正本・教材原稿・既存辞典不変。第9章copy/hashableへの移管先を両章資産索引に明記。章別資産索引の変更で新15fingerprintすべて変化することを予測。
+次：この修正候補のCI全工程・差分台帳検査・CHAPTER78/ASSESSMENT_REFRESH実ログを確認。旧42一致、新15fingerprint確定・管理文書保存・リモートHEAD確認後、審査チャット1へ11件と変更/依存影響限定再審査を引き渡す。失敗時は修正。人間試読・実機・旧全意味単位比較は未実施。全合格まで第9/10章制作禁止、Codex休止、正式公開・mainマージ禁止。

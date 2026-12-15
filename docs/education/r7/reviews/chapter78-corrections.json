@@ -26,7 +26,12 @@
         "terms",
         "term_context"
       ],
-      "questions": []
+      "questions": [],
+      "examples_added": [],
+      "terms_added": [
+        "string",
+        "name_error"
+      ]
     },
     {
       "lesson": "range",
@@ -36,7 +41,48 @@
         "term_context",
         "extra_questions"
       ],
-      "questions": []
+      "questions": [
+        {
+          "index": 2,
+          "before": {
+            "question": "1番から6番まで一度ずつ扱うためのrangeの指定はどれですか？",
+            "options": [
+              "range(1, 6)",
+              "range(6)",
+              "range(1, 7)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "6を取得できません。",
+              "0から5を取得します。",
+              "開始1、終了7を除外します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：仕様に合う境界。"
+          },
+          "after": {
+            "question": "1番から6番まで一度ずつ扱うためのrangeの指定はどれですか？",
+            "options": [
+              "range(1, 6)",
+              "range(6)",
+              "range(1, 7)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "6を取得できません。",
+              "0から5を取得します。",
+              "開始1を含み、終了7を含まないため、1から6まで取得します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：仕様に合う境界。"
+          }
+        }
+      ],
+      "examples_added": [],
+      "terms_added": [
+        "sequence_concept",
+        "value_error"
+      ]
     },
     {
       "lesson": "accumulate",
@@ -45,14 +91,21 @@
         "terms",
         "term_context"
       ],
-      "questions": []
+      "questions": [],
+      "examples_added": [],
+      "terms_added": [
+        "reference",
+        "name_error"
+      ]
     },
     {
       "lesson": "count-filter",
       "fields": [
         "body"
       ],
-      "questions": []
+      "questions": [],
+      "examples_added": [],
+      "terms_added": []
     },
     {
       "lesson": "while-loop",
@@ -62,11 +115,64 @@
       "questions": [
         {
           "index": 3,
-          "changed": false,
-          "new": false,
-          "required": true
+          "before": {
+            "question": "次のコードを実行すると、画面には何が表示されますか？",
+            "question_code": [
+              {
+                "code": "n = 1\nwhile n >= 0:\n    print(n)\n    n -= 1"
+              }
+            ],
+            "options": [
+              "1（1行）",
+              "1、0、-1（3行）",
+              "1、0（2行）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "0でも本体を実行します。",
+              "-1で条件が偽です。",
+              "0は条件を満たし、-1は満たしません。"
+            ],
+            "required": false,
+            "requirement_reason": "任意：境界の追加確認。",
+            "practice_cases": [
+              {
+                "code": "n = 1\nwhile n >= 0:\n    print(n)\n    n -= 1",
+                "stdout": "1\n0\n"
+              }
+            ]
+          },
+          "after": {
+            "question": "次のコードを実行すると、画面には何が表示されますか？",
+            "question_code": [
+              {
+                "code": "n = 1\nwhile n >= 0:\n    print(n)\n    n -= 1"
+              }
+            ],
+            "options": [
+              "1（1行）",
+              "1、0、-1（3行）",
+              "1、0（2行）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "0でも本体を実行します。",
+              "-1で条件が偽です。",
+              "0は条件を満たし、-1は満たしません。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：whileの継続条件に0を含める場合の境界と実行回数。",
+            "practice_cases": [
+              {
+                "code": "n = 1\nwhile n >= 0:\n    print(n)\n    n -= 1",
+                "stdout": "1\n0\n"
+              }
+            ]
+          }
         }
-      ]
+      ],
+      "examples_added": [],
+      "terms_added": []
     },
     {
       "lesson": "loop-control",
@@ -74,14 +180,18 @@
         "body",
         "detail"
       ],
-      "questions": []
+      "questions": [],
+      "examples_added": [],
+      "terms_added": []
     },
     {
       "lesson": "nested-loop",
       "fields": [
         "body"
       ],
-      "questions": []
+      "questions": [],
+      "examples_added": [],
+      "terms_added": []
     },
     {
       "lesson": "loop-check",
@@ -91,19 +201,153 @@
       "questions": [
         {
           "index": 4,
-          "changed": true,
-          "new": false,
-          "required": true,
-          "revision": "r7-c7-v2"
+          "before": {
+            "question": "次のコードを実行すると、画面には何が表示されますか？",
+            "question_code": [
+              {
+                "code": "total = 1\nfor n in [8, 2, 5]:\n    total += n\nprint(total)"
+              }
+            ],
+            "options": [
+              "15",
+              "6",
+              "16"
+            ],
+            "correct": 2,
+            "feedback": [
+              "初期値1を含めていません。",
+              "最後だけではありません。",
+              "1+8+2+5です。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：初期値と累積。",
+            "assessment": "sum",
+            "assessment_cases": [
+              {
+                "code": "total = 1\nfor n in [8, 2, 5]:\n    total += n\nprint(total)",
+                "stdout": "16\n",
+                "mode": "exec"
+              }
+            ],
+            "revision": "r7-c7-v1"
+          },
+          "after": {
+            "question": "次のコードで、2回目のtotal += nを実行した直後のtotalと、最後に表示されるtotalの組はどれですか？",
+            "question_code": [
+              {
+                "code": "total = 1\nfor n in [8, 2, 5]:\n    total += n\nprint(total)"
+              }
+            ],
+            "options": [
+              "16、16",
+              "10、15",
+              "11、16"
+            ],
+            "correct": 2,
+            "feedback": [
+              "2回目にはまだ5を加えていません。",
+              "初期値1を含めていません。",
+              "初期値1から8、2を加えると11、さらに5を加えると16です。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：累積途中の状態と最終結果の区別。",
+            "assessment": "sum",
+            "assessment_cases": [
+              {
+                "code": "total = 1\nfor n in [8, 2, 5]:\n    total += n\nprint(total)",
+                "stdout": "16\n",
+                "mode": "exec"
+              }
+            ],
+            "revision": "r7-c7-v2"
+          }
         },
         {
           "index": 10,
-          "changed": true,
-          "new": false,
-          "required": true,
-          "revision": "r7-c7-v2"
+          "before": {
+            "question": "次の関数は正の値を数える仕様です。どの入力ならreturnの位置の誤りを発見できますか？",
+            "question_code": [
+              {
+                "code": "def count_pos(values):\n    count = 0\n    for n in values:\n        if n > 0:\n            count += 1\n        return count"
+              }
+            ],
+            "options": [
+              "[-2]（期待0、実際0）",
+              "[4]（期待1、実際1）",
+              "[4, 5]（期待2、実際1）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "この一件だけでは一致します。",
+              "この一件だけでは一致します。",
+              "二件目を調べる前に関数を抜けます。"
+            ],
+            "required": false,
+            "requirement_reason": "任意：早すぎるreturnの追加診断。",
+            "assessment": "early-return",
+            "assessment_cases": [
+              {
+                "code": "def count_pos(values):\n    count = 0\n    for n in values:\n        if n > 0:\n            count += 1\n        return count\nprint(count_pos([4, 5]))",
+                "mode": "exec",
+                "stdout": "1\n"
+              },
+              {
+                "code": "def count_pos(values):\n    count = 0\n    for n in values:\n        if n > 0:\n            count += 1\n        return count\nprint(count_pos([4]))",
+                "mode": "exec",
+                "stdout": "1\n"
+              },
+              {
+                "code": "def count_pos(values):\n    count = 0\n    for n in values:\n        if n > 0:\n            count += 1\n        return count\nprint(count_pos([-2]))",
+                "mode": "exec",
+                "stdout": "0\n"
+              }
+            ],
+            "revision": "r7-c7-v1"
+          },
+          "after": {
+            "question": "次の関数は、リスト内の正の値の件数を返す仕様です。次の三つの入力のうち、仕様どおりの件数と実際の戻り値が異なるものはどれですか？",
+            "question_code": [
+              {
+                "code": "def count_pos(values):\n    count = 0\n    for n in values:\n        if n > 0:\n            count += 1\n        return count"
+              }
+            ],
+            "options": [
+              "[4]",
+              "[4, 5]",
+              "[-2]"
+            ],
+            "correct": 1,
+            "feedback": [
+              "一件だけなので、期待も実際も1です。",
+              "二件とも正なので期待は2ですが、最初の回でreturnするため1です。returnをforの外へ移すと両方を数えられます。",
+              "一件だけで正ではないので、期待も実際も0です。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：関数の早すぎるreturnの原因と誤りを検出する入力。",
+            "assessment": "early-return",
+            "assessment_cases": [
+              {
+                "code": "def count_pos(values):\n    count = 0\n    for n in values:\n        if n > 0:\n            count += 1\n        return count\nprint(count_pos([4, 5]))",
+                "mode": "exec",
+                "stdout": "1\n"
+              },
+              {
+                "code": "def count_pos(values):\n    count = 0\n    for n in values:\n        if n > 0:\n            count += 1\n        return count\nprint(count_pos([4]))",
+                "mode": "exec",
+                "stdout": "1\n"
+              },
+              {
+                "code": "def count_pos(values):\n    count = 0\n    for n in values:\n        if n > 0:\n            count += 1\n        return count\nprint(count_pos([-2]))",
+                "mode": "exec",
+                "stdout": "0\n"
+              }
+            ],
+            "revision": "r7-c7-v2"
+          }
         }
-      ]
+      ],
+      "examples_added": [],
+      "terms_added": []
     },
     {
       "lesson": "tuple",
@@ -113,12 +357,49 @@
       "questions": [
         {
           "index": 4,
-          "changed": true,
-          "new": true,
-          "required": true,
-          "revision": "r7-c8-v2"
+          "before": null,
+          "after": {
+            "question": "次のコード1とコード2を、それぞれ独立して実行します。2行目の処理の違いとして正しいものはどれですか？",
+            "question_code": [
+              {
+                "label": "コード1",
+                "code": "point = (3, 5)\npoint[0] = 9"
+              },
+              {
+                "label": "コード2",
+                "code": "point = (3, 5)\npoint = (9, 5)"
+              }
+            ],
+            "options": [
+              "1は成功、2はTypeError",
+              "1はTypeError、2は別のタプルに参照先を変更",
+              "1も2も既存のタプルの内容を変更"
+            ],
+            "correct": 1,
+            "feedback": [
+              "不変なのはタプル自身で、名前は変更できます。",
+              "タプルの位置を置き換えることはできませんが、名前は別のタプルを指せます。",
+              "2は新しいタプルを得て名前を結び直します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：タプル自身の不変性と名前の再束縛。",
+            "practice_cases": [
+              {
+                "code": "point = (3, 5)\npoint[0] = 9",
+                "stdout": "",
+                "error": "TypeError"
+              },
+              {
+                "code": "point = (3, 5)\nold = point\npoint = (9, 5)\nprint(old, point)",
+                "stdout": "(3, 5) (9, 5)\n"
+              }
+            ],
+            "revision": "r7-c8-v2"
+          }
         }
-      ]
+      ],
+      "examples_added": [],
+      "terms_added": []
     },
     {
       "lesson": "dictionary",
@@ -126,7 +407,11 @@
         "body",
         "examples"
       ],
-      "questions": []
+      "questions": [],
+      "examples_added": [
+        "異なる型でも同じキー"
+      ],
+      "terms_added": []
     },
     {
       "lesson": "dict-walk",
@@ -136,7 +421,14 @@
         "terms",
         "term_context"
       ],
-      "questions": []
+      "questions": [],
+      "examples_added": [
+        "Noneと未登録の区別"
+      ],
+      "terms_added": [
+        "method_concept",
+        "tuple"
+      ]
     },
     {
       "lesson": "sets",
@@ -151,18 +443,54 @@
       "questions": [
         {
           "index": 5,
-          "changed": true,
-          "new": true,
-          "required": true,
-          "revision": "r7-c8-v2"
+          "before": null,
+          "after": {
+            "question": "講習Aの参加者は2、4、講習Bは4、6です。和集合と対称差をこの順に示した組はどれですか？",
+            "options": [
+              "{4} と {2, 6}",
+              "{2, 6} と {2, 4, 6}",
+              "{2, 4, 6} と {2, 6}"
+            ],
+            "correct": 2,
+            "feedback": [
+              "最初は共通部分で、和集合ではありません。",
+              "和集合と対称差が逆です。",
+              "和集合は少なくとも一方、対称差は片方だけにいる人です。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：和集合と対称差の意味。",
+            "revision": "r7-c8-v2"
+          }
         },
         {
           "index": 6,
-          "changed": true,
-          "new": true,
-          "required": true,
-          "revision": "r7-c8-v2"
+          "before": null,
+          "after": {
+            "question": "requiredとgrantedは権限名を要素とする集合型です。requiredの全要素がgrantedにも含まれるかを調べる判定はどれですか？",
+            "options": [
+              "required in granted",
+              "required <= granted",
+              "granted <= required"
+            ],
+            "correct": 1,
+            "feedback": [
+              "inは一つの対象の所属を判定するもので、集合全体の包含ではありません。",
+              "左のすべてが右に含まれるかを判定します。",
+              "右の全要素が左に含まれるかという逆の問いです。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：部分集合と一要素の所属判定の区別。",
+            "revision": "r7-c8-v2"
+          }
         }
+      ],
+      "examples_added": [
+        "異なる型の等しい要素",
+        "結果の型と元の集合"
+      ],
+      "terms_added": [
+        "key_error",
+        "hash_value"
       ]
     },
     {
@@ -173,7 +501,14 @@
         "terms",
         "term_context"
       ],
-      "questions": []
+      "questions": [],
+      "examples_added": [
+        "外側と内側の同一性"
+      ],
+      "terms_added": [
+        "index_error",
+        "key_error"
+      ]
     },
     {
       "lesson": "choose-structure",
@@ -186,18 +521,53 @@
       "questions": [
         {
           "index": 4,
-          "changed": true,
-          "new": true,
-          "required": true,
-          "revision": "r7-c8-v2"
+          "before": null,
+          "after": {
+            "question": "横座標と縦座標を順序のある固定の二要素の組として扱い、作成後に各位置の参照を変更しない型を選びます。最も自然な型はどれですか？",
+            "options": [
+              "list",
+              "set",
+              "tuple"
+            ],
+            "correct": 2,
+            "feedback": [
+              "順序はありますが、位置の参照を変更できます。",
+              "位置による取得ができません。",
+              "位置で取得でき、タプル自身の位置の参照を置き換えられません。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：固定した順序付きの組の型選択。",
+            "revision": "r7-c8-v2"
+          }
         },
         {
           "index": 5,
-          "changed": true,
-          "new": true,
-          "required": true,
-          "revision": "r7-c8-v2"
+          "before": null,
+          "after": {
+            "question": "抽象データ型の説明として適切なのはどれですか？",
+            "options": [
+              "Pythonの一つの具体的な型の名前だけを指す",
+              "内部実装とは分けて、データと操作の性質を定める",
+              "データを表示するときの色や並び方だけを定める"
+            ],
+            "correct": 1,
+            "feedback": [
+              "具体的な実装型とは区別する概念です。",
+              "例えば後入れ先出しの性質は複数の実装で実現できます。",
+              "表示方法ではなくデータに対する操作の性質を扱います。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：抽象データ型と具体的実装の区別。",
+            "revision": "r7-c8-v2"
+          }
         }
+      ],
+      "examples_added": [],
+      "terms_added": [
+        "collection_concept",
+        "container_concept",
+        "sequence_concept",
+        "mapping_concept"
       ]
     },
     {
@@ -210,12 +580,54 @@
       "questions": [
         {
           "index": 12,
-          "changed": true,
-          "new": true,
-          "required": true,
-          "revision": "r7-c8-v2"
+          "before": null,
+          "after": {
+            "question": "次の関数は未登録の商品コードが一つでもあればNoneを返し、それ以外は合計を返す仕様です。価格表pricesに対して、仕様違反を発見できる入力keysはどれですか？",
+            "question_code": [
+              {
+                "code": "def fee(keys, prices):\n    total = 0\n    for k in keys:\n        total += prices.get(k, 0)\n    return total\nprices = {\"J\": 45, \"K\": 0}"
+              }
+            ],
+            "options": [
+              "[\"K\"]",
+              "[\"J\", \"J\"]",
+              "[\"M\"]"
+            ],
+            "correct": 2,
+            "feedback": [
+              "Kは登録済み0円なので、期待も実際も0です。",
+              "J二件の合計は期待も実際も90です。",
+              "Mは未登録なので期待はNoneですが、getの既定値0を加算して0を返します。キーの存在確認が必要です。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：未登録と登録値0の区別、欠損応答の仕様適合を検査する入力。",
+            "assessment": "missing-contract",
+            "assessment_cases": [
+              {
+                "code": "def fee(keys, prices):\n    total = 0\n    for k in keys:\n        total += prices.get(k, 0)\n    return total\nprices = {\"J\": 45, \"K\": 0}\nprint(fee([\"M\"], prices))",
+                "mode": "exec",
+                "stdout": "0\n"
+              },
+              {
+                "code": "def fee(keys, prices):\n    total = 0\n    for k in keys:\n        total += prices.get(k, 0)\n    return total\nprices = {\"J\": 45, \"K\": 0}\nprint(fee([\"K\"], prices))",
+                "mode": "exec",
+                "stdout": "0\n"
+              },
+              {
+                "code": "def fee(keys, prices):\n    total = 0\n    for k in keys:\n        total += prices.get(k, 0)\n    return total\nprices = {\"J\": 45, \"K\": 0}\nprint(fee([\"J\", \"J\"], prices))",
+                "mode": "exec",
+                "stdout": "90\n"
+              }
+            ],
+            "revision": "r7-c8-v2"
+          }
         }
-      ]
+      ],
+      "examples_added": [
+        "注文一件ずつ正しく集計",
+        "五種類の入力で仕様を検査"
+      ],
+      "terms_added": []
     }
   ],
   "count": [
@@ -228,8 +640,8 @@
       "cues": {
         "n": 40,
         "positions": [
-          15,
-          13,
+          14,
+          14,
           12
         ],
         "cues": [
@@ -242,8 +654,8 @@
       "freshCues": {
         "n": 10,
         "positions": [
-          6,
-          3,
+          5,
+          4,
           1
         ],
         "cues": [
@@ -291,5 +703,9 @@
     }
   ],
   "scope": "第7/8章のみ。既存設問順序を保持し追加末尾、変更設問revision更新。資産索引の変更で全15 fingerprint変化を予測。既承認42節の不変はCIで確認。独立審査未実施。",
-  "status": "author_corrected_ci_pending"
+  "status": "author_corrected_ci_pending",
+  "author_check": {
+    "scope": "修正箇所と新規/変更問を読み直し、出力・正答・誤答説明、前提、用語順、章末の問題可視/解答折りたたみ、旧質問順・版、選択肢の長さ/位置を点検。機械的な実行結果はCI待ち。",
+    "remaining": "独立再審査、人間試読、物理端末、旧教材全意味単位の完全比較は未実施。"
+  }
 }

@@ -209,7 +209,22 @@ def status(p,write=True):
         if 'chapter78_review' in previous:data['chapter78_review']=previous['chapter78_review']
         for ch in ('7','8'):
             if all(id in p.current for id in chapter_ids(p,ch)):
-                data.setdefault('chapter_gates',{})[ch]={'status':'pending','reason':'independent chapter gate not yet certified'}
+                gate={'status':'pending','reason':'independent chapter gate not yet certified'}
+                try:
+                    evidence=load(R/'reviews'/'chapter78-evidence.json')
+                    ci=evidence['ci']; assert ci['status']=='completed' and ci['conclusion']=='success'
+                    assert ci['steps'] and all(step['conclusion']=='success' for step in ci['steps'])
+                    assert evidence['verification']['approved_mismatch']==[]
+                    ids=[id for chapter in ('7','8') for id in chapter_ids(p,chapter)]
+                    assert evidence['fingerprints']=={id:fingerprint(p,id) for id in ids}
+                    for chapter in ('7','8'):
+                        review=validate_review(p,load(R/'reviews'/f'chapter{chapter}-independent.json'))
+                        assert review['verdict']=='pass' and not review['defects']
+                        assert all(row['verdict']=='pass' for row in review['lessons'].values())
+                        assert review['mechanical_run']==ci['run_id'] and review['manuscript_commit']==evidence['candidate_commit']
+                    gate={'status':'approved','evidence':f'docs/education/r7/reviews/chapter{ch}-independent.json','candidate_commit':evidence['candidate_commit'],'ci_run':ci['run_id']}
+                except (AssertionError,KeyError,ValueError,TypeError,FileNotFoundError):pass
+                data.setdefault('chapter_gates',{})[ch]=gate
         data['next']=previous.get('next',data['next']) if integrated else '統合承認の版不一致を解決する。'
     if write:dump(R/'PROGRESS.json',data);print({k:v for k,v in data.items() if k!='rows'})
     return data
@@ -533,6 +548,39 @@ def assessment_refresh(p):
     dump(W/'assessment-refresh.json',reports)
     print('ASSESSMENT_REFRESH',json.dumps(reports,ensure_ascii=False))
 
+def check_chapter78_corrections(p):
+    """Check the author delta against actual manuscripts, not against verdict claims."""
+    import subprocess
+    ledger=load(R/'reviews'/'chapter78-corrections.json')
+    fields=('question','question_code','options','correct','feedback','required','requirement_reason','practice_cases','assessment','assessment_cases','revision')
+    question=lambda q:{k:q[k] for k in fields if k in q}
+    for chapter in (7,8):
+        path=f'src/redesign-r3/chapter{chapter}.json'
+        before=json.loads(subprocess.check_output(['git','show',ledger['baseline']+':'+path],cwd=ROOT,text=True))
+        after=load(ROOT/path)
+        assert len(before)==len(after)
+        for a,b in zip(before,after):
+            assert a['id']==b['id'] and a['stable_id']==b['stable_id']
+            row=next(x for x in ledger['changes'] if x['lesson']==b['stable_id'])
+            assert set(row['fields'])=={k for k in set(a)|set(b) if a.get(k)!=b.get(k)},b['id']
+            old=[a]+a['extra_questions']; new=[b]+b['extra_questions']
+            assert len(new)>=len(old)
+            actual=[]
+            for i,q in enumerate(new):
+                prior=question(old[i]) if i<len(old) else None
+                current=question(q)
+                if prior!=current:
+                    actual.append({'index':i,'before':prior,'after':current})
+                    if prior is not None:
+                        assert prior.get('assessment')==current.get('assessment'),(b['id'],i)
+                        signature=lambda z:{k:z.get(k) for k in ('question','question_code','options','correct','assessment_cases','practice_cases')}
+                        if signature(prior)!=signature(current):
+                            assert current.get('revision') and current.get('revision')!=prior.get('revision'),(b['id'],i,'stale revision')
+            assert actual==row['questions'],b['id']
+            assert a['examples']==b['examples'][:len(a['examples'])],b['id']
+            assert [x['title'] for x in b['examples'][len(a['examples']):]]==row['examples_added']
+    return ledger
+
 def chapter78(p):
     import subprocess
     approved=check_integrated_approval(p)
@@ -540,6 +588,7 @@ def chapter78(p):
     # Strong byte-level protection of all existing lesson and glossary assets.
     for path in [f'src/redesign-r3/chapter{i}.json' for i in range(1,7)]+['src/redesign-r3/terms.json','docs/education/r7/reviews/assessment-f25-f27-final-independent.json','docs/education/curriculum-r3.json']:
         assert (ROOT/path).read_bytes()==subprocess.check_output(['git','show',baseline+':'+path],cwd=ROOT),path
+    if (R/'reviews'/'chapter78-corrections.json').exists():check_chapter78_corrections(p)
     reports=[]
     for chapter in ('7','8'):
         ids=chapter_ids(p,chapter); lessons=[p.current[id][1] for id in ids]

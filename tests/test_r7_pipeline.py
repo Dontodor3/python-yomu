@@ -17,6 +17,14 @@ class Mutation(unittest.TestCase):
   self.assertTrue(all(next(x for x in status['rows'] if x['id']==id)['independent_ai']=='passed' for id in review['fingerprints']))
   stale=copy.deepcopy(review);stale['fingerprints']['run']='stale'
   self.assertRaises(AssertionError,p.check_integrated_approval,self.project,stale)
+ def test_chapter78_correction_delta(self):
+  path=p.R/'reviews'/'chapter78-corrections.json'
+  if not path.exists():self.skipTest('no chapter 7/8 correction ledger')
+  ledger=p.check_chapter78_corrections(self.project)
+  self.assertEqual(len(ledger['defect_groups']),11)
+  status=p.status(self.project,write=False)
+  if p.load(p.R/'reviews'/'chapter78-evidence.json')['status']=='correction_ci_pending':
+   self.assertTrue(all(status['chapter_gates'][str(ch)]['status']=='pending' for ch in (7,8)))
  def test_removed_marker(self):
   x=self.project.packet('run');x['lesson']['body']=x['lesson']['body'].replace('<span data-reviewed-term="cpu">CPU</span>','CPU',1);x=self.packet(x);self.assertTrue(p.check_cards(x,self.decisions['run']))
  def test_wrong_marker_location(self):
