@@ -86,6 +86,50 @@ change("      if (validMap(importedArchive))\n        legacyArchive = { ...impor
 change("            if (validMap(x.legacyArchive))\n              legacyArchive = { ...legacyArchive, ...x.legacyArchive };","            if (validMap(x.legacyArchive))\n              legacyArchive = { ...legacyArchive, ...x.legacyArchive };\n            legacyArchive={...legacyArchive,...retiredAnswerRecords};")
 change("records[key]={status,...(q.assessment?{first_status:first||status}:{})};","records[key]={status,...(q.assessment?{first_status:first||status}:{}),...(q.revision?{revision:q.revision}:{})};")
 change("          const r = records[key];","          const r = records[key];\n          if(!r && Object.keys(legacyArchive).some(k=>k.startsWith('r7:retired-answer:'+key+':'))){\n            const p=document.createElement('p');p.className='small';p.textContent='この問題は訂正済みです。版を確認できない以前の回答は履歴として保存し、現在の回答とは区別しています。';q.querySelector('h2').after(p);\n          }")
+# Candidate-only assessment record aggregation and import conflict handling.
+change("(question.assessment && ['correct','wrong','revealed'].includes(v.first_status)?{first_status:v.first_status}:{})", "(question.assessment?{first_status:['correct','wrong','revealed','unknown'].includes(v.first_status)?v.first_status:'unknown'}:{})")
+change("retiredAnswerRecords['r7:retired-answer:'+k+':'+version+':'+v.status]={questionKey:k,version,status:v.status};", "const priorFirst=question.assessment?(['correct','wrong','revealed','unknown'].includes(v.first_status)?v.first_status:'unknown'):null;\n                retiredAnswerRecords['r7:retired-answer:'+k+':'+version+':'+v.status+(priorFirst?':'+priorFirst:'')]={questionKey:k,version,status:v.status,...(priorFirst?{first_status:priorFirst}:{})};")
+change("records = { ...records, ...cleanRecords(x.answers) };", "records = mergeCandidateRecords(records,cleanRecords(x.answers));")
+change("      function mountRecord() {", """      function mergeCandidateRecords(current,incoming) {
+        const merged={...current};
+        for(const [key,record] of Object.entries(incoming)){
+          const prior=current[key];
+          if(prior?.first_status && record.first_status){
+            // Import cannot establish which of two devices attempted the item first.
+            // Keep the local first result, archive the conflicting snapshots.
+            if(prior.first_status!==record.first_status || prior.status!==record.status){
+              const stem='r7:import-conflict:'+key+':'+(prior.revision||'unversioned');
+              legacyArchive[stem+':'+prior.status+':'+prior.first_status]={questionKey:key,...prior};
+              legacyArchive[stem+':'+record.status+':'+record.first_status]={questionKey:key,...record};
+            }
+            merged[key]={...record,first_status:prior.first_status};
+          }else merged[key]=record;
+        }
+        return merged;
+      }
+      function assessmentRecordSummary(l){
+        const qs=[l,...(l.extra_questions||[])];
+        const items=qs.map((q,i)=>({q,i,key:l.id+'/'+i}));
+        const assess=items.filter(x=>x.q.assessment);
+        const practice=items.filter(x=>!x.q.assessment);
+        if(!assess.length)return null;
+        const counts={correct:0,wrong:0,revealed:0,unknown:0,unanswered:0};
+        let exposed=0;
+        for(const {key} of assess){
+          const v=records[key];
+          counts[v?(v.first_status||'unknown'):'unanswered']++;
+          if(Object.keys(legacyArchive).some(k=>k.startsWith('r7:retired-answer:'+key+':')))exposed++;
+        }
+        const currentCorrect=items=>items.filter(x=>records[x.key]?.status==='correct').length;
+        return '<span class="assessment-record-summary" data-assessment-summary="'+esc(l.id)+'">章末評価（現版初回）：正解 '+counts.correct+'/'+assess.length+'・誤答 '+counts.wrong+'・解答確認 '+counts.revealed+'・未回答 '+counts.unanswered+(counts.unknown?'・初回不明 '+counts.unknown:'')+'<br>旧版回答履歴あり '+exposed+'問（初見とは限らない）<br>最新回答：章末評価 '+currentCorrect(assess)+'/'+assess.length+' 正解・復習 '+currentCorrect(practice)+'/'+practice.length+' 正解</span>';
+      }
+      function mountRecord() {""")
+change("正解 ${a.filter(([, v]) => v.status === 'correct').length}/${1 + (l.extra_questions?.length || 0)}", "${assessmentRecordSummary(l) || ('正解 '+a.filter(([,v])=>v.status==='correct').length+'/'+(1+(l.extra_questions?.length||0)))}")
+change("旧教材の記録は保存しても、新版の学習済みには自動変換しません。", "旧教材の記録は保存しても、新版の学習済みには自動変換しません。章末評価の現版初回と最新回答は別集計です。理由の自己説明は採点しません。記録の読み込みで初回結果が競合した場合はこの端末の初回を保持し、双方を履歴に残します。")
+change("correct:'正解',wrong:'誤答',revealed:'解答確認'", "correct:'正解',wrong:'誤答',revealed:'解答確認',unknown:'不明'")
+change("ここから初見の8問です。解答や実行結果を先に見ず、答えと理由を考えて選びます。初回に正解できた問いを数え、理由も説明できるか確認します。誤答・解答確認は初回正答に含めません。後のやり直しは復習として記録します。", "ここから章末評価です。初めて解く場合は解答や実行結果を見ずに予測してください。選択肢を開く前に答えと理由を自分の言葉で考えます。理由の自己説明は採点しません。初回と最新回答は学習記録で別々に集計します。旧版を解いたことがある場合は初見評価とは限りません。")
+change('<p>${esc(q.question)}</p><div class="options">${q.options.map((o, j) => answerOption(o,j,', '<p>${esc(q.question)}</p>${q.assessment?\'<details class="assessment-choices"><summary>答えと理由を考えたら選択肢を開く</summary>\':""}<div class="options">${q.options.map((o, j) => answerOption(o,j,')
+change('"extra-"+i)).join(\'\')}</div><div class="feedback"', '"extra-"+i)).join(\'\')}</div>${q.assessment?"</details>":""}<div class="feedback"')
 # Escape candidate question text; the legacy renderer expects some markup.
 change("<p>${l.question}</p>","<p>${l.id.startsWith('R3-')?esc(l.question):l.question}</p>")
 change("l.track==='python' && l.body.includes","l.track!=='math' && l.body.includes")

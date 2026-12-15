@@ -57,18 +57,21 @@ with sync_playwright() as p:
                         assert not any(case['code'] in t for t in page.locator('#live-example option').all_inner_texts())
                 assert all(not x for x in exercises.locator('.feedback').all_text_contents())
                 if width==393:
-                    q=l['extra_questions'][n-1]; opts=exercises.nth(n).locator('.answer-option')
+                    q=l['extra_questions'][n-1]; exercises.nth(n).locator('.assessment-choices summary').click(); opts=exercises.nth(n).locator('.answer-option')
                     wrong=next(i for i in range(len(q['options'])) if i!=q['correct'])
                     opts.nth(wrong).click();opts.nth(q['correct']).click()
                     key=l['id']+'/'+str(n)
                     rec=page.evaluate("(key)=>JSON.parse(localStorage.getItem('py-r6-candidate-v1-records')).answers[key]",key)
-                    assert rec=={'status':'correct','first_status':'wrong'},rec
+                    assert rec=={'status':'correct','first_status':'wrong','revision':q['revision']},rec
                     exercises.nth(n).locator(':scope > button').click()
                     rec=page.evaluate("(key)=>JSON.parse(localStorage.getItem('py-r6-candidate-v1-records')).answers[key]",key)
-                    assert rec=={'status':'revealed','first_status':'wrong'},rec
+                    assert rec=={'status':'revealed','first_status':'wrong','revision':q['revision']},rec
             if width==393:
                 for i,q in enumerate([l]+l['extra_questions']):
-                    opts=page.locator('main .exercise').nth(i).locator('.answer-option')
+                    item=page.locator('main .exercise').nth(i)
+                    if q.get('assessment') and not item.locator('.assessment-choices').evaluate('(e)=>e.open'):
+                        item.locator('.assessment-choices summary').click()
+                    opts=item.locator('.answer-option')
                     assert opts.count()==len(q['options'])==len(q['feedback'])
                     assert 0<=q['correct']<opts.count()
                     for j,reason in enumerate(q['feedback']):
@@ -216,6 +219,65 @@ with sync_playwright() as p:
     rec=page.evaluate(get_records)
     assert rec['answers']['R3-1.5/1']=={'status':'correct','revision':'r7-c1-06'},rec
     assert 'r7:retired-answer:R3-1.5/1:unversioned:correct' in rec['legacyArchive'],rec
+    page.close()
+    # First-attempt summary: a clean session, all statuses, retry, reload, actual import/export.
+    page=browser.new_page(viewport={'width':393,'height':900},accept_downloads=True)
+    page.on('dialog',lambda d:d.accept())
+    page.goto(url)
+    page.evaluate("()=>location.hash='#lesson/R3-1.6'")
+    page.wait_for_function("()=>document.querySelector('#lesson h1')?.textContent==='第1章の読解・実行チェック'")
+    l=next(l for l in lessons if l['stable_id']=='entry-check')
+    def summary():
+        page.locator('#records-open').click()
+        s=page.locator('[data-assessment-summary="R3-1.6"]').inner_text()
+        page.locator('#records-close').click()
+        return s
+    assert '正解 0/8・誤答 0・解答確認 0・未回答 8' in summary()
+    exercises=page.locator('main .exercise')
+    def choose(i,correct=True):
+        ex=exercises.nth(i)
+        q=l if i==0 else l['extra_questions'][i-1]
+        if q.get('assessment') and not ex.locator('.assessment-choices').evaluate('(e)=>e.open'):
+            ex.locator('.assessment-choices summary').click()
+        j=q['correct'] if correct else next(j for j in range(len(q['options'])) if j!=q['correct'])
+        ex.locator('.answer-option').nth(j).click()
+    choose(0);choose(7,False);choose(7);choose(8);exercises.nth(9).locator(':scope > button').click()
+    s=summary()
+    assert '正解 1/8・誤答 1・解答確認 1・未回答 5' in s,s
+    assert '章末評価 2/8 正解・復習 1/7 正解' in s,s
+    page.reload();page.wait_for_function("()=>document.querySelector('#lesson h1')?.textContent==='第1章の読解・実行チェック'")
+    assert summary()==s
+    page.locator('#records-open').click()
+    with page.expect_download() as dl:
+        page.locator('#export-progress').click()
+    exported=json.loads(Path(dl.value.path()).read_text())
+    assert exported['answers']['R3-1.6/7']['first_status']=='wrong',exported
+    # Old assessment answer and old C1-06 answer, current conflicting answer and unknown first.
+    incoming={'format':exported['format'],'states':{},'answers':{
+        'R3-1.6/7':{'status':'correct','first_status':'correct','revision':'r7-c1-09'},
+        'R3-1.6/10':{'status':'correct','first_status':'wrong'},
+        'R3-1.6/11':{'status':'correct','revision':'r7-c1-09'},
+        'R3-1.5/1':{'status':'correct'},
+        'R3-1.6/12':{'status':'revealed','first_status':'revealed','revision':'r7-c1-09'}
+    },'legacyArchive':{'old-history':{'saved':True}}}
+    page.locator('#progress-file').set_input_files({'name':'import.json','mimeType':'application/json','buffer':json.dumps(incoming).encode()})
+    page.wait_for_function("()=>document.querySelector('#import-status')?.textContent==='読み込みました。'")
+    rec=page.evaluate(get_records)
+    assert rec['answers']['R3-1.6/7']['first_status']=='wrong',rec
+    assert 'R3-1.6/10' not in rec['answers'],rec
+    assert rec['legacyArchive']['r7:retired-answer:R3-1.6/10:unversioned:correct:wrong']['first_status']=='wrong',rec
+    assert rec['legacyArchive']['r7:retired-answer:R3-1.5/1:unversioned:correct']['status']=='correct',rec
+    assert rec['legacyArchive']['r7:import-conflict:R3-1.6/7:r7-c1-09:correct:correct']['first_status']=='correct',rec
+    assert rec['legacyArchive']['old-history']=={'saved':True},rec
+    assert rec['answers']['R3-1.6/11']['first_status']=='unknown',rec
+    page.locator('#records-close').click()
+    s=summary()
+    assert '正解 1/8・誤答 1・解答確認 2・未回答 3・初回不明 1' in s,s
+    assert '旧版回答履歴あり 1問' in s,s
+    choose(11)
+    assert page.evaluate(get_records)['answers']['R3-1.6/11']['first_status']=='unknown'
+    page.reload();page.wait_for_function("()=>document.querySelector('#lesson h1')?.textContent==='第1章の読解・実行チェック'")
+    assert summary()==s
     page.close()
     browser.close()
 print(f'R6 browser check: all {len(lessons)} current pages at four widths, all contextual/full term cards and answers at 393px, trace states, comparison model, archive/math navigation and progress isolation.')
