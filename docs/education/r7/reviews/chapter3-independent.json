@@ -1,17 +1,17 @@
 {
   "chapter": 3,
-  "round": 1,
+  "round": 2,
   "role": "independent_ai",
   "session_ref": "2026-12-15 第3・4章一括独立教育審査（執筆側と別セッション）",
-  "reviewed_commit": "8d34c2f77a78fca72725a63c5c7d16ad5a7198e8",
-  "manuscript_commit": "f626d24add1a3f2c234cb9b46101b51775660a33",
-  "manuscript_blob": "ac45cf525e174918aa892fe2fa97e3d5ad007e15",
-  "mechanical_commit": "f626d24add1a3f2c234cb9b46101b51775660a33",
-  "mechanical_run": "https://github.com/Dontodor3/python-yomu/actions/runs/49490225435",
+  "reviewed_commit": "bab3333db8c5bd83c630dd09ad0094f949de4e02",
+  "manuscript_commit": "f82e2c4adaa711fe9dd253f6e77d680bb984f588",
+  "manuscript_blob": "35b2d7ac04a164fcabdffa7e7757e989c286017b",
+  "mechanical_commit": "f82e2c4adaa711fe9dd253f6e77d680bb984f588",
+  "mechanical_run": "https://github.com/Dontodor3/python-yomu/actions/runs/49499305979",
   "scope": {
-    "current": "全14節の本文・詳細・実行例・設問を取得し、主要局所カード、除外53件、SVG、trace、操作模型JS、旧基準版実行例と問題文、旧資産索引・関連旧実文を照合。CIログから14指紋、term_errors/structural_errors空、全28工程成功を確認。著者結論は根拠にしない。",
-    "limits": "全314カードの全フィールドを個別精査したとはしない。全旧版/全旧節の再取得、原典の再取得、独立ブラウザ実行、fingerprint独自再生成、Python record、人間試読、実機は未実施。時間・トークン未計測。前回の審査側と同一、盲検ではない。",
-    "version_check": "候補から審査開始HEADまでは管理記録のみ。CIログの14指紋を確定し保存。"
+    "current": "第1回審査差分と依存影響限定。3.1/3.3のJSON・fingerprint同一、3.4は局所カードのみ変更。残りの変更本文、追加6例/3問、変更・追加カード、fee模型JSを確認。旧53例・72問の選択肢/正答/解説維持、現59例・75問、章末各8問既出重複なし。CI全29工程成功、全14指紋・構造/用語エラー0。",
+    "limits": "独立ブラウザ再実行、fingerprint独自再生成、Python record、人間試読、実機、非影響の全文と全カード再読は未実施。旧資産・原典は第1回証拠再利用。時間/トークン未計測。",
+    "version_check": "候補から審査開始HEADまで管理文書のみ。CIログと全指紋照合。"
   },
   "lessons": {
     "name": {
@@ -44,11 +44,12 @@
           "evidence": "名前と対象のSVG、幅8/10の模型の計算が対応。"
         }
       },
-      "defects": []
+      "defects": [],
+      "rereview_scope": "同一fingerprint：旧合格証拠再利用"
     },
     "name-rules": {
-      "fingerprint": "b2f87ef6d04fc22d332df9b0d435d2800cd11f065438bc5af30b5775f2a75225",
-      "verdict": "fail",
+      "fingerprint": "551062152476c7c5cd603d7f4d4bd070d4f43fa39f26cc6878ab9b2521ac5d3c",
+      "verdict": "pass",
       "checks": {
         "readability": {
           "status": "pass",
@@ -61,9 +62,9 @@
           "evidence": "ASCIIに限定しUnicodeを詳細へ。予約語と利用可能性を分ける。"
         },
         "legacy": {
-          "status": "fail",
-          "anchor": "文字の規則を満たすことと",
-          "evidence": "旧4.1.2の組込み名衝突の診断機能が未回収（C3-01）。"
+          "status": "pass",
+          "anchor": "一方、printやlenは最初から利用できる名前ですが",
+          "evidence": "旧資産の予約語と組み込み名の区別を3.2/4.1で回収。"
         },
         "assessment": {
           "status": "pass",
@@ -72,20 +73,12 @@
         },
         "terms_and_figures": {
           "status": "pass",
-          "anchor": "名前を選ぶ際は",
-          "evidence": "局所カードと文字規則表の対応を確認。"
+          "anchor": "予約語",
+          "evidence": "keyword/printカードは合法な名前の再束縛と予約語の区別に対応。"
         }
       },
-      "defects": [
-        {
-          "id": "C3-01",
-          "severity": "medium",
-          "anchor": "名前の文字の規則だけで使える名前が決まらない理由の一つです。",
-          "reason": "旧4.1.2では予約語と、文法上有効だが組込みの名前を覆い隠すprintへの代入を区別し、合法名・不正名・組込み名を選択する操作と失敗例を用意していた。現3.2は詳細でprintの再束縛を避けるよう述べるのみ、4.3でdef/returnの予約語は説明するが、4.1で関数オブジェクトと呼び出しを導入した後にも組込み名の衝突の診断例がない。",
-          "impact": "名前の規則に合うこと、名前の束縛があること、呼び出せる対象を指すことを混同し、AIコードでlen/printを整数などに再束縛した場合のTypeErrorを診断できない。",
-          "required_fix": "3.2から4.1の既習範囲に合わせ、予約語と組込み名を区別する短い説明を置き、4.1でlen等を再束縛する独立した誤例と診断・修正を示す。3.2では未習の呼び出し仕様を前提にせず後続参照を置く。旧の操作教材は等価な読解練習で代替可。"
-        }
-      ]
+      "defects": [],
+      "rereview_scope": "変更・依存影響を審査、非変更カテゴリの旧合格証拠を再利用"
     },
     "object-min": {
       "fingerprint": "139b94a18f98bba44842b7b451603184141fc999912b2ab7657569fb8c06f189",
@@ -117,10 +110,11 @@
           "evidence": "SVGは二名から一対象、物理配置ではない。"
         }
       },
-      "defects": []
+      "defects": [],
+      "rereview_scope": "同一fingerprint：旧合格証拠再利用"
     },
     "rebind": {
-      "fingerprint": "b6772278da5681da6f8181d1188308797887685c9490e5af977f6291e6f0c632",
+      "fingerprint": "4846a0af65e80c3c7b7d12613375927f4ef51919314df0f265b4ffd30663b731",
       "verdict": "pass",
       "checks": {
         "readability": {
@@ -146,14 +140,15 @@
         "terms_and_figures": {
           "status": "pass",
           "anchor": "状態表は実際のメモリ全体の表ではなく",
-          "evidence": "trace6行と段階選択のJSが説明と一致。"
+          "evidence": "変更6カードは再束縛と現在の状態に整合。図・trace・本文は不変。"
         }
       },
-      "defects": []
+      "defects": [],
+      "rereview_scope": "変更・依存影響を審査、非変更カテゴリの旧合格証拠を再利用"
     },
     "statement": {
-      "fingerprint": "1f346764553eeda13bfe2ceef133548f3d923f24789ea0e3bab17f28c4cd864e",
-      "verdict": "fail",
+      "fingerprint": "0bb4e235ab91b72a22cf88b6b29dc35e866491b08eb668af421b5604bb0d8202",
+      "verdict": "pass",
       "checks": {
         "readability": {
           "status": "pass",
@@ -176,25 +171,17 @@
           "evidence": "4問は分類・無出力・コメント・行数を測る。"
         },
         "terms_and_figures": {
-          "status": "fail",
+          "status": "pass",
           "anchor": "ファイルに記録された改行",
-          "evidence": "newlineカードがファイル内改行でなくprint末尾改行を説明（C3-02）。"
+          "evidence": "newlineカードを物理行/論理行の説明に整合。他変更8カードも実例と対応。"
         }
       },
-      "defects": [
-        {
-          "id": "C3-02",
-          "severity": "medium",
-          "anchor": "ファイルに記録された改行",
-          "reason": "局所用語カードに他節の例が残る。3.5 newlineの説明はprintが末尾改行する話で、ファイル中の物理行の改行を説明する本文の初出と不整合。3.6 stateの『この演習では各行の実行後のa,bの参照先を追います』は本節にa,bの例がない。4.2/4.4/4.7にも同じstate説明、4.3 newlineに同じprint説明が混入。",
-          "impact": "初出ポップアップを読んでも現節の概念と具体例が対応せず、ページ独立性と文脈に適した辞典の要件に違反。",
-          "required_fix": "列挙したカードおよび同型の使い回しを両章横断で確認し、定義は保持して説明・例を各節に合わせる。3.5/4.3 newlineはコードの物理行や括弧内改行、3.6 stateは未束縛/None/0/空文字列、4.2はxと画面、4.4はn/resultの呼び出し、4.7は仮引数と局所状態。"
-        }
-      ]
+      "defects": [],
+      "rereview_scope": "変更・依存影響を審査、非変更カテゴリの旧合格証拠を再利用"
     },
     "unbound": {
-      "fingerprint": "2900f829af51bbb04da8e99f98339a0119799bfb36b2e443473d9a9bacc8bae1",
-      "verdict": "fail",
+      "fingerprint": "9077a59e3980ba7db9f69e2339eb7a18c342e7b385aac1d4aaf3a6fa25cd6767",
+      "verdict": "pass",
       "checks": {
         "readability": {
           "status": "pass",
@@ -217,30 +204,22 @@
           "evidence": "4問は失敗理由と値設定の区別を測る。"
         },
         "terms_and_figures": {
-          "status": "fail",
+          "status": "pass",
           "anchor": "名前が見つからない状態とは異なります。",
-          "evidence": "stateカードのa,b例は現節にない（C3-02）。"
+          "evidence": "stateカードは未設定/None/0/空文字列、newlineは空文字列のprintに対応。"
         }
       },
-      "defects": [
-        {
-          "id": "C3-02",
-          "severity": "medium",
-          "anchor": "名前が見つからない状態とは異なります。",
-          "reason": "局所用語カードに他節の例が残る。3.5 newlineの説明はprintが末尾改行する話で、ファイル中の物理行の改行を説明する本文の初出と不整合。3.6 stateの『この演習では各行の実行後のa,bの参照先を追います』は本節にa,bの例がない。4.2/4.4/4.7にも同じstate説明、4.3 newlineに同じprint説明が混入。",
-          "impact": "初出ポップアップを読んでも現節の概念と具体例が対応せず、ページ独立性と文脈に適した辞典の要件に違反。",
-          "required_fix": "列挙したカードおよび同型の使い回しを両章横断で確認し、定義は保持して説明・例を各節に合わせる。3.5/4.3 newlineはコードの物理行や括弧内改行、3.6 stateは未束縛/None/0/空文字列、4.2はxと画面、4.4はn/resultの呼び出し、4.7は仮引数と局所状態。"
-        }
-      ]
+      "defects": [],
+      "rereview_scope": "変更・依存影響を審査、非変更カテゴリの旧合格証拠を再利用"
     },
     "state-check": {
-      "fingerprint": "fc372e34038b147e08913bfd8f2a30d74b10e931d1b2020e03d79cb93c288031",
-      "verdict": "fail",
+      "fingerprint": "fe7db39354c53fac6bc5ff90a17f06c3d438e0f79880fd99149798a570966e01",
+      "verdict": "pass",
       "checks": {
         "readability": {
-          "status": "fail",
-          "anchor": "次の短い例の1行目と2行目を文として分類した上で",
-          "evidence": "問題3の要求する二行の分類の解答がない（C3-03）。"
+          "status": "pass",
+          "anchor": "1行目のcount = 4は代入文です。",
+          "evidence": "要求された文分類を解答し、括弧内評価失敗とprint未到達を説明。"
         },
         "accuracy": {
           "status": "pass",
@@ -259,24 +238,16 @@
         },
         "terms_and_figures": {
           "status": "pass",
-          "anchor": "理由の自己説明は採点しません。",
-          "evidence": "状態表と閉じた解答の導入は対応。"
+          "anchor": "2行目はprintの呼び出しを単独で置いた式文です。",
+          "evidence": "新規4カードと変更3カードは問題3の分類とNameError等の文脈に対応。"
         }
       },
-      "defects": [
-        {
-          "id": "C3-03",
-          "severity": "minor",
-          "anchor": "次の短い例の1行目と2行目を文として分類した上で",
-          "reason": "3.7問題3では二行の文の分類と失敗箇所を要求するが、解説はcoutの修正とNameErrorだけで、1行目が代入文、2行目が呼び出し式を置いた式文という回答が欠ける。",
-          "impact": "自己説明の答え合わせが一部できない。",
-          "required_fix": "問題3の解説に二行の分類と括弧内の式が失敗する点を明記。"
-        }
-      ]
+      "defects": [],
+      "rereview_scope": "変更・依存影響を審査、非変更カテゴリの旧合格証拠を再利用"
     }
   },
-  "chapter_verdict": "fail",
-  "summary": "第3章：2/7節合格、5/7差戻し。C3-01/02/03。",
+  "chapter_verdict": "pass",
+  "summary": "第3章全7節独立合格。前回欠陥解消、CI全29工程成功。内部承認可。正式公開禁止。",
   "assessment_audit": {
     "questions": 36,
     "initial_assessments": 8,
@@ -284,6 +255,11 @@
       12,
       12,
       12
+    ],
+    "initial_positions": [
+      3,
+      2,
+      3
     ],
     "longest_first": [
       16,
@@ -317,6 +293,26 @@
       2,
       8
     ],
-    "exact_assessment_code_reuse": 0
-  }
+    "exact_assessment_code_reuse": 0,
+    "old_examples_questions_preserved": true
+  },
+  "previous_review_archive": "docs/education/r7/reviews/chapter3-independent-round1-18f2244.json",
+  "previous_review_blob": "9b29c704fef550ecc418063a86c9696c46ddadbf",
+  "prior_defect_resolution": [
+    {
+      "id": "C3-01",
+      "status": "resolved",
+      "evidence": "3.2で予約語と既存の組み込み名を区別し、4.1でlen=5→呼び出しTypeError、修正版、独立練習を追加。"
+    },
+    {
+      "id": "C3-02",
+      "status": "resolved",
+      "evidence": "変更カードを実物差分で確認。3.4/3.5/3.6/3.7/4.1〜4.7の対象カードの例・説明が現節の内容に対応。"
+    },
+    {
+      "id": "C3-03",
+      "status": "resolved",
+      "evidence": "3.7問題3に代入文/式文の分類とcout+1評価失敗・print未到達を明記。"
+    }
+  ]
 }
