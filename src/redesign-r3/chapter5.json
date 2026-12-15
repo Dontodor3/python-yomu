@@ -16,7 +16,7 @@
     "introduces": [
       "compare"
     ],
-    "body": "<p>冷蔵庫の温度が8℃を超えたら警告する仕組みを考えます。測定値が9℃なら、差の1℃を求める計算と、8℃を超えたかという判断は別です。判断の答えを後の<span data-reviewed-term=\"processing\">処理</span>で使えるようにします。Pythonでは真（成立）をTrue、偽（不成立）をFalseという<span data-reviewed-term=\"boolean\">真偽値</span>で表します。この二つの値を持つ<span data-reviewed-term=\"type\">型</span>が<span data-reviewed-term=\"bool_type\">bool</span>です。</p>\n<p>次の<span data-reviewed-term=\"source\">コード</span>では1行目でtemperatureという<span data-reviewed-term=\"name\">名前</span>に9を<span data-reviewed-term=\"assignment\">代入</span>します。&gt;は左側が右側より大きいか、==は左右の値が等しいかを調べる<span data-reviewed-term=\"operator\">比較演算子</span>です。これらを用いた<span data-reviewed-term=\"comparison\">比較式</span>を<span data-reviewed-term=\"print\">print</span>に渡します。</p>\n<pre><code>temperature = 9\nprint(temperature &gt; 8)\nprint(temperature == 8)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div>\n<p>9は8より大きいのでTrue、9と8は等しくないのでFalseです。比較式を<span data-reviewed-term=\"evaluation\">評価</span>した<span data-reviewed-term=\"result\">結果</span>も他の<span data-reviewed-term=\"value\">値</span>と同様に名前に結び付けられます。比較で元の測定値は変わりません。</p>\n<pre><code>stock = 5\navailable = stock == 5\nprint(available)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\n5</pre></div>\n<p>2行目は通常の<span data-reviewed-term=\"assignment_stmt_r3\">代入文</span>です。==は比較し、=は名前を設定します。左右の内容が比較の規則で等しいと判定される関係を<span data-reviewed-term=\"equality\">等価性</span>と呼びます。</p>\n<h3>比較記号と境界</h3>\n<p>表は整数5を左側、右側を4または5として比較した例です。「以上」「以下」は境目の値を含み、「より大きい」「より小さい」は含みません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">演算子</th><th scope=\"col\">問い</th><th scope=\"col\">例</th><th scope=\"col\">評価結果</th></tr></thead><tbody><tr><td>==</td><td>等しい</td><td>5 == 5</td><td>True</td></tr><tr><td>!=</td><td>等しくない</td><td>5 != 5</td><td>False</td></tr><tr><td>&lt;</td><td>より小さい</td><td>5 &lt; 5</td><td>False</td></tr><tr><td>&lt;=</td><td>以下</td><td>5 &lt;= 5</td><td>True</td></tr><tr><td>&gt;</td><td>より大きい</td><td>5 &gt; 4</td><td>True</td></tr><tr><td>&gt;=</td><td>以上</td><td>5 &gt;= 5</td><td>True</td></tr></tbody></table></div>\n<p>例えば長さが10cm以上なら合格という<span data-reviewed-term=\"condition\">条件</span>では10cmそのものも合格です。下の操作欄で9・10・11を選びます。上のコードは二つの比較を表示し、中央はそれぞれの問いへの答え、下は<span data-reviewed-term=\"output\">画面出力</span>です。10のときだけ二つの答えが異なります。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>値の型も確認する</h3>\n<p>数としての<span data-reviewed-term=\"integer_r3\">整数</span>と<span data-reviewed-term=\"string\">文字列</span>を比較します。Trueと文字列\"True\"も表示は同じですが別の型です。typeを呼び出すと型を調べられます。</p>\n<pre><code>print(3 == \"3\")\nprint(True)\nprint(\"True\")\nprint(type(True))\nprint(type(\"True\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue\n&lt;class 'bool'&gt;\n&lt;class 'str'&gt;</pre></div>\n<p>等しくないという答えと、大小を比較できないという失敗は別です。整数3と文字列\"3\"の大小は比較できません。</p>\n<pre><code>print(3 &lt; \"3\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：TypeError</p>\n<p>この失敗は<span data-reviewed-term=\"type_error\">TypeError</span>です。異なる型でも比較できる組合せはあります。整数3と浮動小数点数3.0は数値として等しいと判定されます。</p>\n<pre><code>print(3 == 3.0)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True</pre></div>\n<p>温度が18℃以上26℃以下のように二つの境目がある場合、18 &lt;= temp &lt;= 26と書けます。これを<span data-reviewed-term=\"chained_comparison\">比較の連鎖</span>と呼びます。両方が成立して初めてTrueになります。</p>\n<pre><code>temp = 26\nprint(18 &lt;= temp &lt;= 26)\nprint(18 &lt;= temp &lt; 26)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div>\n",
+    "body": "<p>冷蔵庫の温度が8℃を超えたら警告する仕組みを考えます。測定値が9℃なら、差の1℃を求める計算と、8℃を超えたかという判断は別です。判断の答えを後の<span data-reviewed-term=\"processing\">処理</span>で使えるようにします。<span data-reviewed-term=\"python\">Python</span>では真（成立）をTrue、偽（不成立）をFalseという<span data-reviewed-term=\"boolean\">真偽値</span>で表します。この二つの値を持つ<span data-reviewed-term=\"type\">型</span>が<span data-reviewed-term=\"bool_type\">bool</span>です。</p>\n<p>次の<span data-reviewed-term=\"source\">コード</span>では1行目でtemperatureという<span data-reviewed-term=\"name\">名前</span>に9を<span data-reviewed-term=\"assignment\">代入</span>します。&gt;は左側が右側より大きいか、==は左右の値が等しいかを調べる<span data-reviewed-term=\"operator\">比較演算子</span>です。これらを用いた<span data-reviewed-term=\"comparison\">比較式</span>を<span data-reviewed-term=\"print\">print</span>に渡します。</p>\n<pre><code>temperature = 9\nprint(temperature &gt; 8)\nprint(temperature == 8)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div>\n<p>9は8より大きいのでTrue、9と8は等しくないのでFalseです。比較式を<span data-reviewed-term=\"evaluation\">評価</span>した<span data-reviewed-term=\"result\">結果</span>も他の<span data-reviewed-term=\"value\">値</span>と同様に名前に結び付けられます。比較で元の測定値は変わりません。</p>\n<pre><code>stock = 5\navailable = stock == 5\nprint(available)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\n5</pre></div>\n<p>2行目は通常の<span data-reviewed-term=\"assignment_stmt_r3\">代入文</span>です。==は比較し、=は名前を設定します。左右の内容が比較の<span data-reviewed-term=\"rule\">規則</span>で等しいと判定される関係を<span data-reviewed-term=\"equality\">等価性</span>と呼びます。</p>\n<h3>比較記号と境界</h3>\n<p>表は<span data-reviewed-term=\"integer_r3\">整数</span>5を左側、右側を4または5として比較した例です。「以上」「以下」は境目の値を含み、「より大きい」「より小さい」は含みません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">演算子</th><th scope=\"col\">問い</th><th scope=\"col\">例</th><th scope=\"col\">評価結果</th></tr></thead><tbody><tr><td>==</td><td>等しい</td><td>5 == 5</td><td>True</td></tr><tr><td>!=</td><td>等しくない</td><td>5 != 5</td><td>False</td></tr><tr><td>&lt;</td><td>より小さい</td><td>5 &lt; 5</td><td>False</td></tr><tr><td>&lt;=</td><td>以下</td><td>5 &lt;= 5</td><td>True</td></tr><tr><td>&gt;</td><td>より大きい</td><td>5 &gt; 4</td><td>True</td></tr><tr><td>&gt;=</td><td>以上</td><td>5 &gt;= 5</td><td>True</td></tr></tbody></table></div>\n<p>例えば長さが10cm以上なら合格という<span data-reviewed-term=\"condition\">条件</span>では10cmそのものも合格です。下の操作欄で9・10・11を選びます。上のコードは二つの比較を表示し、中央はそれぞれの問いへの答え、下は<span data-reviewed-term=\"output\">画面出力</span>です。10のときだけ二つの答えが異なります。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>値の型も確認する</h3>\n<p>数としての整数と<span data-reviewed-term=\"string\">文字列</span>を比較します。Trueと文字列\"True\"も表示は同じですが別の型です。<span data-reviewed-term=\"type_builtin\">type</span>を呼び出すと型を調べられます。</p>\n<pre><code>print(3 == \"3\")\nprint(True)\nprint(\"True\")\nprint(type(True))\nprint(type(\"True\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue\n&lt;class 'bool'&gt;\n&lt;class 'str'&gt;</pre></div>\n<p>等しくないという答えと、大小を比較できないという失敗は別です。整数3と文字列\"3\"の大小は比較できません。</p>\n<pre><code>print(3 &lt; \"3\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：TypeError</p>\n<p>この失敗は<span data-reviewed-term=\"type_error\">TypeError</span>です。異なる型でも比較できる組合せはあります。整数3と浮動小数点数3.0は数値として等しいと判定されます。</p>\n<pre><code>print(3 == 3.0)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True</pre></div>\n<p>温度が18℃以上26℃以下のように二つの境目がある場合、18 &lt;= temp &lt;= 26と書けます。これを<span data-reviewed-term=\"chained_comparison\">比較の連鎖</span>と呼びます。両方が成立して初めてTrueになります。</p>\n<pre><code>temp = 26\nprint(18 &lt;= temp &lt;= 26)\nprint(18 &lt;= temp &lt; 26)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div>\n",
     "detail": "<p>Pythonのboolはintのサブクラス（型の継承関係）のためTrue == 1、False == 0は成立しますが、型は別です。比較の連鎖では中央の式は一度だけ評価され、左の比較が偽なら右へ進みません。同一性と包含判定は第6章へ。一般の真偽判定は後続章で扱います。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/3.3.3\">旧3.3.3</a>、<a href=\"#lesson/5.5\">旧5.5</a>。</p>",
     "examples": [
       {
@@ -59,6 +59,7 @@
     ],
     "terms": [
       "processing",
+      "python",
       "boolean",
       "type",
       "bool_type",
@@ -72,11 +73,13 @@
       "result",
       "value",
       "assignment_stmt_r3",
+      "rule",
       "equality",
+      "integer_r3",
       "condition",
       "output",
-      "integer_r3",
       "string",
+      "type_builtin",
       "type_error",
       "chained_comparison"
     ],
@@ -185,6 +188,21 @@
         "definition": "複数の比較演算子を続けて記述する比較式。",
         "explanation": "隣り合う値について各比較を成立させる書き方です。",
         "example": "18 <= temp <= 26"
+      },
+      "python": {
+        "definition": "プログラミング言語の一つ。",
+        "explanation": "この節では比較演算子で判定を記述します。",
+        "example": "9 > 8"
+      },
+      "rule": {
+        "definition": "記述や動作について定められた決まり。",
+        "explanation": "比較の答えは対象と演算子の規則で決まります。",
+        "example": "3 == \"3\" → False"
+      },
+      "type_builtin": {
+        "definition": "対象の型を調べるために使える組み込みの型。",
+        "explanation": "対象の型を調べる組み込み機能です。",
+        "example": "type(True)"
       }
     },
     "extra_questions": [
@@ -270,7 +288,7 @@
     "introduces": [
       "if-basic"
     ],
-    "body": "<p>商品の在庫が0個になったときだけ「補充」と表示し、在庫数は毎回表示したいとします。単にTrueまたはFalseを表示するのでなく、答えによって行う<span data-reviewed-term=\"processing\">処理</span>を選びます。成立するか調べる事柄が<span data-reviewed-term=\"condition\">条件</span>、答えはTrue（真）かFalse（偽）の<span data-reviewed-term=\"boolean\">真偽値</span>です。</p>\n<p>条件に応じて処理を選ぶことを<span data-reviewed-term=\"conditional_branching\">条件分岐</span>と呼びます。Pythonの<span data-reviewed-term=\"if_statement\">if文</span>はそのための<span data-reviewed-term=\"statement\">文</span>です。条件の後にコロン（:）を書き、次の行を字下げします。以下は条件から真偽値が得られる例に限定します。</p>\n<pre><code>stock = 0\nif stock == 0:\n    print(\"補充\")\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>補充\n0</pre></div>\n<p>2行目ではstock == 0という<span data-reviewed-term=\"comparison\">比較式</span>を<span data-reviewed-term=\"evaluation\">評価</span>します。3行目の先頭には空白が4個あります。この<span data-reviewed-term=\"indentation\">字下げ</span>によって3行目が本体に属します。4行目は左端に戻っているためifの外側です。条件がTrueなので3行目を<span data-reviewed-term=\"execution\">実行</span>し、次に4行目を実行します。</p>\n<pre><code>stock = 5\nif stock == 0:\n    print(\"補充\")\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p>今度は条件がFalseです。3行目を実行せず4行目へ進みます。Falseはエラーでも後続全行を止める指示でもありません。どの処理がどの順で行われるかを<span data-reviewed-term=\"control_flow\">制御の流れ</span>と呼びます。</p>\n<p>次の図は2〜4行目の流れです。ひし形は条件、下の白い枠は実行する文です。左の矢印はTrueなら3行目へ、右の矢印はFalseなら3行目を飛ばす経路です。両方とも最後のprint(stock)へ合流することを上から下へ確認します。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 216\" role=\"img\" aria-label=\"条件分岐の二経路\" style=\"max-width:440px;width:100%\"><polygon points=\"170,8 292,48 170,88 48,48\" class=\"edu-accent\"/><text x=\"170\" y=\"52\" text-anchor=\"middle\" class=\"edu-mono\">stock == 0</text><path d=\"M110 68V111m-5 -8 5 8 5 -8\" class=\"edu-arrow\"/><text x=\"50\" y=\"96\">True</text><rect x=\"20\" y=\"114\" width=\"180\" height=\"34\" rx=\"4\" class=\"edu-box\"/><text x=\"110\" y=\"135\" text-anchor=\"middle\" class=\"edu-mono\">print(\"補充\")</text><path d=\"M230 68V165H170V178m-5 -8 5 8 5 -8M110 148V165H170\" class=\"edu-arrow\"/><text x=\"240\" y=\"100\">False</text><rect x=\"60\" y=\"180\" width=\"220\" height=\"30\" rx=\"4\" class=\"edu-box\"/><text x=\"170\" y=\"199\" text-anchor=\"middle\" class=\"edu-mono\">print(stock)</text></svg></div><figcaption>本体を通る経路と飛ばす経路はif文の後で合流する。</figcaption></figure>\n<p>内部に文のまとまりを持つ文を<span data-reviewed-term=\"compound_statement\">複合文</span>と呼びます。先頭の条件を示す行と字下げした本体を区別します。下の操作欄で0・1・5を選びます。中央は通った行と省略した行、下は画面に出た文字です。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n",
+    "body": "<p>商品の在庫が0個になったときだけ「補充」と表示し、在庫数は毎回表示したいとします。単にTrueまたはFalseを表示するのでなく、答えによって行う<span data-reviewed-term=\"processing\">処理</span>を選びます。成立するか調べる事柄が<span data-reviewed-term=\"condition\">条件</span>、答えはTrue（真）かFalse（偽）の<span data-reviewed-term=\"boolean\">真偽値</span>です。</p>\n<p>条件に応じて処理を選ぶことを<span data-reviewed-term=\"conditional_branching\">条件分岐</span>と呼びます。<span data-reviewed-term=\"python\">Python</span>の<span data-reviewed-term=\"if_statement\">if文</span>はそのための<span data-reviewed-term=\"statement\">文</span>です。条件の後にコロン（:）を書き、次の行を字下げします。以下は条件から真偽値が得られる例に限定します。</p>\n<pre><code>stock = 0\nif stock == 0:\n    print(\"補充\")\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>補充\n0</pre></div>\n<p>2行目ではstock == 0という<span data-reviewed-term=\"comparison\">比較式</span>を<span data-reviewed-term=\"evaluation\">評価</span>します。3行目の先頭には空白が4個あります。この<span data-reviewed-term=\"indentation\">字下げ</span>によって3行目が本体に属します。4行目は左端に戻っているためifの外側です。条件がTrueなので3行目を<span data-reviewed-term=\"execution\">実行</span>し、次に4行目を実行します。</p>\n<pre><code>stock = 5\nif stock == 0:\n    print(\"補充\")\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p>今度は条件がFalseです。3行目を実行せず4行目へ進みます。Falseはエラーでも後続全行を止める指示でもありません。どの処理がどの順で行われるかを<span data-reviewed-term=\"control_flow\">制御の流れ</span>と呼びます。</p>\n<p>次の図は2〜4行目の流れです。ひし形は条件、下の白い枠は実行する文です。左の矢印はTrueなら3行目へ、右の矢印はFalseなら3行目を飛ばす経路です。両方とも最後の<span data-reviewed-term=\"print\">print</span>(stock)へ合流することを上から下へ確認します。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 216\" role=\"img\" aria-label=\"条件分岐の二経路\" style=\"max-width:440px;width:100%\"><polygon points=\"170,8 292,48 170,88 48,48\" class=\"edu-accent\"/><text x=\"170\" y=\"52\" text-anchor=\"middle\" class=\"edu-mono\">stock == 0</text><path d=\"M110 68V111m-5 -8 5 8 5 -8\" class=\"edu-arrow\"/><text x=\"50\" y=\"96\">True</text><rect x=\"20\" y=\"114\" width=\"180\" height=\"34\" rx=\"4\" class=\"edu-box\"/><text x=\"110\" y=\"135\" text-anchor=\"middle\" class=\"edu-mono\">print(\"補充\")</text><path d=\"M230 68V165H170V178m-5 -8 5 8 5 -8M110 148V165H170\" class=\"edu-arrow\"/><text x=\"240\" y=\"100\">False</text><rect x=\"60\" y=\"180\" width=\"220\" height=\"30\" rx=\"4\" class=\"edu-box\"/><text x=\"170\" y=\"199\" text-anchor=\"middle\" class=\"edu-mono\">print(stock)</text></svg></div><figcaption>本体を通る経路と飛ばす経路はif文の後で合流する。</figcaption></figure>\n<p>内部に文のまとまりを持つ文を<span data-reviewed-term=\"compound_statement\">複合文</span>と呼びます。先頭の条件を示す行と字下げした本体を区別します。下の操作欄で0・1・5を選びます。中央は通った行と省略した行、下は画面に出た文字です。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n",
     "detail": "<p>ifの先頭行をヘッダー、制御される文のまとまりをスイートといいます。関数定義も複合文です。一般のif条件には真偽値以外の式も書けます。真偽判定の一般則は後続で扱います。字下げは一貫して行い、例では空白4個に統一します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/7.1\">旧7.1</a>、<a href=\"#lesson/7.2\">旧7.2</a>。</p>",
     "examples": [
       {
@@ -291,6 +309,7 @@
       "condition",
       "boolean",
       "conditional_branching",
+      "python",
       "if_statement",
       "statement",
       "comparison",
@@ -298,6 +317,7 @@
       "indentation",
       "execution",
       "control_flow",
+      "print",
       "compound_statement"
     ],
     "term_context": {
@@ -360,6 +380,16 @@
         "definition": "内部に他の文のまとまりを含む文。",
         "explanation": "if文全体は複合文で、内部のprintを条件で制御します。",
         "example": "if stock == 0: と本体"
+      },
+      "python": {
+        "definition": "プログラミング言語の一つ。",
+        "explanation": "この言語ではifの本体の所属を字下げで示します。",
+        "example": "if stock == 0:"
+      },
+      "print": {
+        "definition": "指定した内容を文字として画面などへ出力するPythonの機能。",
+        "explanation": "条件が偽でも外側の表示は行われます。",
+        "example": "print(stock)"
       }
     },
     "extra_questions": [
@@ -449,7 +479,7 @@
     "introduces": [
       "if-else"
     ],
-    "body": "<p>試験で60点以上なら「合格」、それ以外なら「不合格」と表示する仕組みを作ります。これはどちらか一方を表示するという<span data-reviewed-term=\"specification\">仕様</span>です。score &gt;= 60という<span data-reviewed-term=\"condition\">条件</span>がTrue（真）ならifの本体、False（偽）ならelseの本体を実行します。<span data-reviewed-term=\"else_clause\">else節</span>には別の条件を書きません。</p>\n<pre><code>score = 54\nif score &gt;= 60:\n    print(\"合格\")\nelse:\n    print(\"不合格\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>不合格\n終了</pre></div>\n<p>ifの<span data-reviewed-term=\"execution\">実行</span>では最初の本体を飛ばしelseの内側を実行します。else:はifと同じ深さに書き、内部の文は字下げします。選ばれる<span data-reviewed-term=\"execution_path\">実行経路</span>は一方だけです。どちらでも最後の表示を行います。</p>\n<h3>三つ以上の候補</h3>\n<p>80点以上がA、60点以上80点未満がB、60点未満がCという分類です。最初の条件が偽の場合に次の条件を調べる<span data-reviewed-term=\"elif_clause\">elif節</span>を追加します。</p>\n<pre><code>score = 85\nif score &gt;= 80:\n    print(\"A\")\nelif score &gt;= 60:\n    print(\"B\")\nelse:\n    print(\"C\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\n終了</pre></div>\n<p>85は80以上なので最初の本体を実行します。85は60以上でもありますが、elifの比較はそもそも<span data-reviewed-term=\"evaluation\">評価</span>されません。一つのif文で複数の本体が同時に選ばれることはありません。順番も重要です。先に60以上を調べると85点もその本体を選んでしまいます。</p>\n<p>操作欄では59・60・79・80・85を選びます。中央に各条件の真・偽・未評価と選ばれた本体、下に表示を示します。未評価は偽という答えを得たことではありません。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>独立したif文との違い</h3>\n<p>温度30℃以上なら温度警告、圧力100以上なら圧力警告を出す装置では両方の警告が必要な場合があります。ここでは別々の<span data-reviewed-term=\"if_statement\">if文</span>を使います。</p>\n<pre><code>temp = 31\npressure = 110\nif temp &gt;= 30:\n    print(\"温度\")\nif pressure &gt;= 100:\n    print(\"圧力\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>温度\n圧力</pre></div>\n<pre><code>temp = 31\npressure = 110\nif temp &gt;= 30:\n    print(\"温度\")\nelif pressure &gt;= 100:\n    print(\"圧力\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>温度</pre></div>\n<p>後者はエラーなく動きますが両方を知らせる仕様には反します。一つの候補を選ぶのか、複数の判定を独立に行うのかで構造を選びます。</p>\n<h3>分岐の後で使う名前</h3>\n<p>会員なら料金0円、それ以外なら500円を設定して表示したいとします。次の誤例ではmemberに会員でないというFalseを設定しています。料金を設定する文が動かないことに注目します。</p>\n<pre><code>member = False\nif member:\n    fee = 0\nprint(fee)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：NameError</p>\n<p>feeという<span data-reviewed-term=\"name\">名前</span>は外側にも設定されていないため、最後の行で<span data-reviewed-term=\"name_error\">NameError</span>になります。elseの本体でもfeeを設定すればどちらの正常な経路でも利用できます。</p>\n<pre><code>member = False\nif member:\n    fee = 0\nelse:\n    fee = 500\nprint(fee)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>500</pre></div>\n",
+    "body": "<p>試験で60点以上なら「合格」、それ以外なら「不合格」と表示する仕組みを作ります。これはどちらか一方を表示するという<span data-reviewed-term=\"specification\">仕様</span>です。score &gt;= 60という<span data-reviewed-term=\"condition\">条件</span>がTrue（真）ならifの本体、False（偽）ならelseの本体を<span data-reviewed-term=\"execution\">実行</span>します。<span data-reviewed-term=\"else_clause\">else節</span>には別の条件を書きません。</p>\n<pre><code>score = 54\nif score &gt;= 60:\n    print(\"合格\")\nelse:\n    print(\"不合格\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>不合格\n終了</pre></div>\n<p>ifの実行では最初の本体を飛ばしelseの内側を実行します。else:はifと同じ深さに書き、内部の<span data-reviewed-term=\"statement\">文</span>は字下げします。選ばれる<span data-reviewed-term=\"execution_path\">実行経路</span>は一方だけです。どちらでも最後の表示を行います。</p>\n<h3>三つ以上の候補</h3>\n<p>80点以上がA、60点以上80点未満がB、60点未満がCという分類です。最初の条件が偽の場合に次の条件を調べる<span data-reviewed-term=\"elif_clause\">elif節</span>を追加します。</p>\n<pre><code>score = 85\nif score &gt;= 80:\n    print(\"A\")\nelif score &gt;= 60:\n    print(\"B\")\nelse:\n    print(\"C\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\n終了</pre></div>\n<p>85は80以上なので最初の本体を実行します。85は60以上でもありますが、elifの比較はそもそも<span data-reviewed-term=\"evaluation\">評価</span>されません。一つの<span data-reviewed-term=\"if_statement\">if文</span>で複数の本体が同時に選ばれることはありません。順番も重要です。先に60以上を調べると85点もその本体を選んでしまいます。</p>\n<p>操作欄では59・60・79・80・85を選びます。中央に各条件の真・偽・未評価と選ばれた本体、下に表示を示します。未評価は偽という答えを得たことではありません。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>独立したif文との違い</h3>\n<p>温度30℃以上なら温度警告、圧力100以上なら圧力警告を出す装置では両方の警告が必要な場合があります。ここでは別々のif文を使います。</p>\n<pre><code>temp = 31\npressure = 110\nif temp &gt;= 30:\n    print(\"温度\")\nif pressure &gt;= 100:\n    print(\"圧力\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>温度\n圧力</pre></div>\n<pre><code>temp = 31\npressure = 110\nif temp &gt;= 30:\n    print(\"温度\")\nelif pressure &gt;= 100:\n    print(\"圧力\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>温度</pre></div>\n<p>後者はエラーなく動きますが両方を知らせる仕様には反します。一つの候補を選ぶのか、複数の判定を独立に行うのかで構造を選びます。</p>\n<h3>分岐の後で使う名前</h3>\n<p>会員なら料金0円、それ以外なら500円を設定して表示したいとします。次の誤例ではmemberに会員でないというFalseを設定しています。料金を設定する文が動かないことに注目します。</p>\n<pre><code>member = False\nif member:\n    fee = 0\nprint(fee)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：NameError</p>\n<p>feeという<span data-reviewed-term=\"name\">名前</span>は外側にも設定されていないため、最後の行で<span data-reviewed-term=\"name_error\">NameError</span>になります。elseの本体でもfeeを設定すればどちらの正常な経路でも利用できます。</p>\n<pre><code>member = False\nif member:\n    fee = 0\nelse:\n    fee = 500\nprint(fee)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>500</pre></div>\n",
     "detail": "<p>elifは複数置け、elseは省略できます。一つのif文の各節の先頭行は同じ字下げです。候補を一つ選ぶ構造と複数の独立した判定を区別します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/7.3\">旧7.3</a>、<a href=\"#lesson/7.4\">旧7.4</a>、<a href=\"#lesson/7.5\">旧7.5</a>、<a href=\"#lesson/7.9\">旧7.9</a>。</p>",
     "examples": [
       {
@@ -493,8 +523,9 @@
     "terms": [
       "specification",
       "condition",
-      "else_clause",
       "execution",
+      "else_clause",
+      "statement",
       "execution_path",
       "elif_clause",
       "evaluation",
@@ -552,6 +583,11 @@
         "definition": "名前を解決できないときなどに発生するPythonの例外。",
         "explanation": "偽の経路でfeeが未設定のままです。",
         "example": "print(fee)"
+      },
+      "statement": {
+        "definition": "Pythonの規則に従って処理を指定する実行単位。",
+        "explanation": "字下げにより各本体に所属します。",
+        "example": "print(\"合格\")"
       }
     },
     "extra_questions": [
@@ -648,7 +684,7 @@
     "introduces": [
       "boolean-logic"
     ],
-    "body": "<p>入館には年齢が18歳以上で会員であることも必要だとします。二つの判断がTrueまたはFalseという<span data-reviewed-term=\"boolean\">真偽値</span>で得られる場合、その組合せから最終的な判断を求めます。ここでは左右の値が真偽値になる場合だけを扱います。</p>\n<p>両方が真であるという判断を<span data-reviewed-term=\"and\">論理積</span>と呼び、andと書きます。少なくとも一方が真である判断を<span data-reviewed-term=\"or\">論理和</span>と呼び、orと書きます。真偽を反対にする<span data-reviewed-term=\"not\">否定</span>にはnotを使います。これらは<span data-reviewed-term=\"boolean_operator\">論理演算子</span>です。</p>\n<pre><code>adult = True\nmember = False\nprint(adult and member)\nprint(adult or member)\nprint(not member)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue</pre></div>\n<p>adultとmemberは名前で、それぞれTrueとFalseに対応します。andは片方が偽なのでFalse、orは一方が真なのでTrue、not memberはTrueです。下の<span data-reviewed-term=\"truth_table\">真理値表</span>は左から二つの入力とand・orの<span data-reviewed-term=\"result\">結果</span>を示します。notはTrueとFalseを交換します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">A</th><th scope=\"col\">B</th><th scope=\"col\">A and B</th><th scope=\"col\">A or B</th></tr></thead><tbody><tr><td>False</td><td>False</td><td>False</td><td>False</td></tr><tr><td>False</td><td>True</td><td>False</td><td>True</td></tr><tr><td>True</td><td>False</td><td>False</td><td>True</td></tr><tr><td>True</td><td>True</td><td>True</td><td>True</td></tr></tbody></table></div>\n<h3>比較の答えを組み合わせる</h3>\n<p>室温が18℃以上26℃以下なら範囲内という<span data-reviewed-term=\"condition\">条件</span>を考えます。二つの<span data-reviewed-term=\"comparison\">比較式</span>の答えをandで組み合わせます。括弧で二つの比較を明示します。</p>\n<pre><code>temp = 26\nprint((temp &gt;= 18) and (temp &lt;= 26))\nprint((temp &gt;= 18) and (temp &lt; 26))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div>\n<p>次に会員であることを必須とし、期限内または特別許可のどちらかが必要な場合を考えます。<span data-reviewed-term=\"precedence\">優先順位</span>は比較、not、and、orの順で結び付きが強いです。意図する組合せは括弧で明示します。</p>\n<pre><code>member = False\nvalid = True\nspecial = True\nprint(member and (valid or special))\nprint(member and valid or special)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div>\n<p>二つ目は(member and valid) or specialというまとまりになるため、会員でなくてもspecialが真ならTrueです。実行できるだけでは要求を満たしません。操作欄では二つの真偽値を選び、and、or、notの答えを見比べます。中央のA、Bは選んだ値、下は三つの表示です。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n",
+    "body": "<p>入館には年齢が18歳以上で会員であることも必要だとします。二つの判断がTrueまたはFalseという<span data-reviewed-term=\"boolean\">真偽値</span>で得られる場合、その組合せから最終的な判断を求めます。ここでは左右の値が真偽値になる場合だけを扱います。</p>\n<p>両方が真であるという判断を<span data-reviewed-term=\"and\">論理積</span>と呼び、andと書きます。少なくとも一方が真である判断を<span data-reviewed-term=\"or\">論理和</span>と呼び、orと書きます。真偽を反対にする<span data-reviewed-term=\"not\">否定</span>にはnotを使います。これらは<span data-reviewed-term=\"boolean_operator\">論理演算子</span>です。</p>\n<pre><code>adult = True\nmember = False\nprint(adult and member)\nprint(adult or member)\nprint(not member)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue</pre></div>\n<p>adultとmemberは<span data-reviewed-term=\"name\">名前</span>で、それぞれTrueとFalseに対応します。andは片方が偽なのでFalse、orは一方が真なのでTrue、not memberはTrueです。下の<span data-reviewed-term=\"truth_table\">真理値表</span>は左から二つの<span data-reviewed-term=\"input\">入力</span>とand・orの<span data-reviewed-term=\"result\">結果</span>を示します。notはTrueとFalseを交換します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">A</th><th scope=\"col\">B</th><th scope=\"col\">A and B</th><th scope=\"col\">A or B</th></tr></thead><tbody><tr><td>False</td><td>False</td><td>False</td><td>False</td></tr><tr><td>False</td><td>True</td><td>False</td><td>True</td></tr><tr><td>True</td><td>False</td><td>False</td><td>True</td></tr><tr><td>True</td><td>True</td><td>True</td><td>True</td></tr></tbody></table></div>\n<h3>比較の答えを組み合わせる</h3>\n<p>室温が18℃以上26℃以下なら範囲内という<span data-reviewed-term=\"condition\">条件</span>を考えます。二つの<span data-reviewed-term=\"comparison\">比較式</span>の答えをandで組み合わせます。括弧で二つの比較を明示します。</p>\n<pre><code>temp = 26\nprint((temp &gt;= 18) and (temp &lt;= 26))\nprint((temp &gt;= 18) and (temp &lt; 26))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div>\n<p>次に会員であることを必須とし、期限内または特別許可のどちらかが必要な場合を考えます。<span data-reviewed-term=\"precedence\">優先順位</span>は比較、not、and、orの順で結び付きが強いです。意図する組合せは括弧で明示します。</p>\n<pre><code>member = False\nvalid = True\nspecial = True\nprint(member and (valid or special))\nprint(member and valid or special)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div>\n<p>二つ目は(member and valid) or specialというまとまりになるため、会員でなくてもspecialが真ならTrueです。<span data-reviewed-term=\"execution\">実行</span>できるだけでは要求を満たしません。操作欄では二つの真偽値を選び、and、or、notの答えを見比べます。中央のA、Bは選んだ値、下は三つの表示です。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n",
     "detail": "<p>一般のandとorは左右の値の一方を返し、常にboolを返すわけではありません。0 or 7は整数7、0 and 7は整数0です。notは真偽値を返します。右側が評価されない場合は次節で確認します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/5.6\">旧5.6</a>、<a href=\"#lesson/7.6\">旧7.6</a>。</p>",
     "examples": [
       {
@@ -676,11 +712,14 @@
       "or",
       "not",
       "boolean_operator",
+      "name",
       "truth_table",
+      "input",
       "result",
       "condition",
       "comparison",
-      "precedence"
+      "precedence",
+      "execution"
     ],
     "term_context": {
       "boolean": {
@@ -732,6 +771,21 @@
         "definition": "演算子を含む式のまとまりを決める規則。",
         "explanation": "括弧を省いた場合に式をどう組み立てるかの規則です。",
         "example": "andはorより先に結び付く"
+      },
+      "input": {
+        "definition": "処理のため外部などから受け取るデータ。",
+        "explanation": "真理値表の入力は演算の左右の真偽値です。",
+        "example": "A=True、B=False"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "判定の答えを名前から利用できます。",
+        "example": "adult"
+      },
+      "execution": {
+        "definition": "プログラムに従い実際に処理を行うこと。",
+        "explanation": "実行できても仕様に合うとは限りません。",
+        "example": "member and valid or special"
       }
     },
     "extra_questions": [
@@ -822,7 +876,7 @@
     "introduces": [
       "short-circuit"
     ],
-    "body": "<p>会場費1200円を参加者で割り、一人当たり500円以下なら許可したいとします。人数は正の整数でなければなりません。0人では割り算ができないため、人数が正かを先に調べ、必要な場合だけ金額を調べます。</p>\n<p>people &gt; 0 と 1200 / people &lt;= 500 の二つの<span data-reviewed-term=\"comparison\">比較式</span>は両方成立する必要があります。and（<span data-reviewed-term=\"and\">論理積</span>）では左を先に<span data-reviewed-term=\"evaluation\">評価</span>し、左が偽なら右を評価しません。これを<span data-reviewed-term=\"short_circuit\">短絡評価</span>と呼びます。</p>\n<pre><code>people = 0\nprint(people &gt; 0 and 1200 / people &lt;= 500)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False</pre></div>\n<p>peopleは0なので左はFalseです。右の除算を行わず全体はFalseになります。右の答えがFalseになったわけではなく、右から値を得ていません。</p>\n<pre><code>people = 3\nprint(people &gt; 0 and 1200 / people &lt;= 500)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True</pre></div>\n<p>3人なら左はTrue、右は400 &lt;= 500なのでTrueです。操作欄で0・2・3を選びます。中央は左の判定、右の判定（未評価の場合はそう表示）、下は全体の表示です。2人では左が真、右が偽になります。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>順序を変えると失敗する</h3>\n<p>同じ二つの比較でも左側を除算にすると、0人では先に割り算が失敗します。</p>\n<pre><code>people = 0\nprint(1200 / people &lt;= 500 and people &gt; 0)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：ZeroDivisionError</p>\n<p><span data-reviewed-term=\"precedence\">優先順位</span>は式のまとまりを決めます。一方、短絡評価は<span data-reviewed-term=\"evaluation_order\">評価順序</span>に関する仕組みです。割り算の優先順位が高くても、右側が未評価なら行われません。</p>\n<h3>orでも右側を省略する</h3>\n<p>管理者なら特別な確認を省略できる取り決めを考えます。or（<span data-reviewed-term=\"or\">論理和</span>）では左が真なら右側を評価しません。次は右側が呼び出されたことを表示する小さな関数です。戻り値はTrueです。</p>\n<pre><code>def check():\n    print(\"確認\")\n    return True\n\nprint(True or check())\nprint(False or check())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\n確認\nTrue</pre></div>\n<p>最初のorではcheckの本体に入らずTrueだけが表示されます。二つ目は左が偽なのでcheckを呼び、確認を表示した後Trueを得ます。短絡評価はエラーを防ぐためだけでなく、関数の呼び出しや画面表示を行うかにも影響します。ここでは左右から真偽値を得る場合を扱っています。</p>\n",
+    "body": "<p>会場費1200円を参加者で割り、一人当たり500円以下なら許可したいとします。人数は正の<span data-reviewed-term=\"integer_r3\">整数</span>でなければなりません。0人では割り算ができないため、人数が正かを先に調べ、必要な場合だけ金額を調べます。</p>\n<p>people &gt; 0 と 1200 / people &lt;= 500 の二つの<span data-reviewed-term=\"comparison\">比較式</span>は両方成立する必要があります。and（<span data-reviewed-term=\"and\">論理積</span>）では左を先に<span data-reviewed-term=\"evaluation\">評価</span>し、左が偽なら右を評価しません。これを<span data-reviewed-term=\"short_circuit\">短絡評価</span>と呼びます。</p>\n<pre><code>people = 0\nprint(people &gt; 0 and 1200 / people &lt;= 500)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False</pre></div>\n<p>peopleは0なので左はFalseです。右の除算を行わず全体はFalseになります。右の答えがFalseになったわけではなく、右から<span data-reviewed-term=\"value\">値</span>を得ていません。</p>\n<pre><code>people = 3\nprint(people &gt; 0 and 1200 / people &lt;= 500)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True</pre></div>\n<p>3人なら左はTrue、右は400 &lt;= 500なのでTrueです。操作欄で0・2・3を選びます。中央は左の判定、右の判定（未評価の場合はそう表示）、下は全体の表示です。2人では左が真、右が偽になります。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>順序を変えると失敗する</h3>\n<p>同じ二つの比較でも左側を除算にすると、0人では先に割り算が失敗します。</p>\n<pre><code>people = 0\nprint(1200 / people &lt;= 500 and people &gt; 0)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：ZeroDivisionError</p>\n<p><span data-reviewed-term=\"precedence\">優先順位</span>は式のまとまりを決めます。一方、短絡評価は<span data-reviewed-term=\"evaluation_order\">評価順序</span>に関する仕組みです。割り算の優先順位が高くても、右側が未評価なら行われません。</p>\n<h3>orでも右側を省略する</h3>\n<p>管理者なら特別な確認を省略できる取り決めを考えます。or（<span data-reviewed-term=\"or\">論理和</span>）では左が真なら右側を評価しません。次は右側が呼び出されたことを表示する小さな<span data-reviewed-term=\"function\">関数</span>です。<span data-reviewed-term=\"return_value\">戻り値</span>はTrueです。</p>\n<pre><code>def check():\n    print(\"確認\")\n    return True\n\nprint(True or check())\nprint(False or check())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\n確認\nTrue</pre></div>\n<p>最初のorではcheckの本体に入らずTrueだけが表示されます。二つ目は左が偽なのでcheckを呼び、確認を表示した後Trueを得ます。短絡評価はエラーを防ぐためだけでなく、関数の呼び出しや画面表示を行うかにも影響します。ここでは左右から<span data-reviewed-term=\"boolean\">真偽値</span>を得る場合を扱っています。</p>\n",
     "detail": "<p>一般のandは左が偽なら左の値、真なら右の値を返し、orは左が真なら左の値、偽なら右の値を返します。真偽判定の一般則は後続章で体系化します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/5.4\">旧5.4</a>、<a href=\"#lesson/5.6\">旧5.6</a>、<a href=\"#lesson/7.6\">旧7.6</a>。</p>",
     "examples": [
       {
@@ -852,13 +906,18 @@
       }
     ],
     "terms": [
+      "integer_r3",
       "comparison",
       "and",
       "evaluation",
       "short_circuit",
+      "value",
       "precedence",
       "evaluation_order",
-      "or"
+      "or",
+      "function",
+      "return_value",
+      "boolean"
     ],
     "term_context": {
       "comparison": {
@@ -895,6 +954,31 @@
         "definition": "少なくとも一方が真という論理和。Pythonのorは左が真なら左、偽なら右を返す。",
         "explanation": "左が真なら全体の判断が決まります。",
         "example": "True or False → True"
+      },
+      "integer_r3": {
+        "definition": "0、正の整数、負の整数からなる数。",
+        "explanation": "人数の仕様は正の整数です。0も整数ですが正ではありません。",
+        "example": "people = 0"
+      },
+      "value": {
+        "definition": "対象が表す内容。",
+        "explanation": "右辺が省略された場合は右辺の値は得ていません。",
+        "example": "False and 1200 / 0 <= 500"
+      },
+      "function": {
+        "definition": "呼び出して処理を行い、正常終了時に値を返す対象の一種。",
+        "explanation": "呼ばれたことを表示する処理を一つにまとめた例です。",
+        "example": "check()"
+      },
+      "return_value": {
+        "definition": "正常終了した関数から呼び出し側へ返される値。",
+        "explanation": "checkが呼び出された場合に返す答えです。",
+        "example": "True"
+      },
+      "boolean": {
+        "definition": "判断の真または偽を表す値。",
+        "explanation": "andの左右の比較が返す真または偽です。",
+        "example": "people > 0"
       }
     },
     "extra_questions": [
@@ -979,7 +1063,7 @@
     "introduces": [
       "nested-if"
     ],
-    "body": "<p>宅配では対象地域内の場合だけ注文金額を調べ、3000円以上なら送料0円、それ未満なら500円にします。地域外なら配送不可、最後に受付終了を毎回表示します。地域の<span data-reviewed-term=\"condition\">条件</span>と金額の条件があります。</p>\n<p>一つのifの本体の中に別のifを置く構造を<span data-reviewed-term=\"nesting\">入れ子</span>と呼びます。in_areaは地域内ならTrue、地域外ならFalseという名前とします。</p>\n<pre><code>in_area = True\namount = 2500\nif in_area:\n    if amount &gt;= 3000:\n        print(\"送料0円\")\n    else:\n        print(\"送料500円\")\nelse:\n    print(\"配送不可\")\nprint(\"受付終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>送料500円\n受付終了</pre></div>\n<p>外側のifは左端、内側は空白4個、内側の表示文は空白8個の深さです。<span data-reviewed-term=\"indentation\">字下げ</span>は見た目だけではありません。elseは対応するifと同じ深さです。内側のelseは金額、外側のelseは地域に対応します。</p>\n<p>図は行の所属を示します。左の長い線は外側のifとelse、中央の短い線は内側のifとelseに対応します。行番号と字下げを合わせて読み、「受付終了」がどちらの本体にも属さないことを確認します。線は実行順を示す矢印ではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 350 220\" role=\"img\" aria-label=\"内外のifとelseの所属\" style=\"max-width:500px;width:100%\"><path d=\"M15 12V172M15 18H34M15 147H34M39 43V124M39 45H58M39 95H58\" class=\"edu-arrow\" fill=\"none\"/><g class=\"edu-mono\" font-size=\"11\"><text x=\"36\" y=\"20\">3 if in_area:</text><text x=\"60\" y=\"46\">4 if amount &gt;= 3000:</text><text x=\"83\" y=\"70\">5 print(\"送料0円\")</text><text x=\"60\" y=\"96\">6 else:</text><text x=\"83\" y=\"120\">7 print(\"送料500円\")</text><text x=\"36\" y=\"147\">8 else:</text><text x=\"60\" y=\"170\">9 print(\"配送不可\")</text><text x=\"36\" y=\"198\">10 print(\"受付終了\")</text></g><text x=\"4\" y=\"215\" font-size=\"10\">左：外側　中央：内側</text></svg></div><figcaption>外側と内側の節は字下げの深さで区別する。</figcaption></figure>\n<p>地域内では外側が真なので内側を調べます。2500円は3000円未満なので内側のelseを<span data-reviewed-term=\"execution\">実行</span>します。外側elseは省略します。地域外では内側の比較自体が未評価です。操作欄で地域と金額を選び、通った行と表示を比較します。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>一つの条件にまとめられるか</h3>\n<p>地域内かつ3000円以上だけ「無料」と表示し、それ以外は何もしない仕様ならandで表せます。ところが上の仕様では地域外と金額不足で異なる表示が必要です。andで一つの真偽値にまとめるだけでは、偽となった理由に応じた表示は選べません。</p>\n<pre><code>in_area = True\namount = 3000\nif in_area and amount &gt;= 3000:\n    print(\"無料\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>無料</pre></div>\n",
+    "body": "<p>宅配では対象地域内の場合だけ注文金額を調べ、3000円以上なら送料0円、それ未満なら500円にします。地域外なら配送不可、最後に受付終了を毎回表示します。地域の<span data-reviewed-term=\"condition\">条件</span>と金額の条件があります。</p>\n<p>一つのifの本体の中に別のifを置く構造を<span data-reviewed-term=\"nesting\">入れ子</span>と呼びます。in_areaは地域内ならTrue、地域外ならFalseという<span data-reviewed-term=\"name\">名前</span>とします。</p>\n<pre><code>in_area = True\namount = 2500\nif in_area:\n    if amount &gt;= 3000:\n        print(\"送料0円\")\n    else:\n        print(\"送料500円\")\nelse:\n    print(\"配送不可\")\nprint(\"受付終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>送料500円\n受付終了</pre></div>\n<p>外側のifは左端、内側は空白4個、内側の表示文は空白8個の深さです。<span data-reviewed-term=\"indentation\">字下げ</span>は見た目だけではありません。elseは対応するifと同じ深さです。内側のelseは金額、外側のelseは地域に対応します。</p>\n<p>図は行の所属を示します。左の長い線は外側のifとelse、中央の短い線は内側のifとelseに対応します。行番号と字下げを合わせて読み、「受付終了」がどちらの本体にも属さないことを確認します。線は実行順を示す矢印ではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 350 220\" role=\"img\" aria-label=\"内外のifとelseの所属\" style=\"max-width:500px;width:100%\"><path d=\"M15 12V172M15 18H34M15 147H34M39 43V124M39 45H58M39 95H58\" class=\"edu-arrow\" fill=\"none\"/><g class=\"edu-mono\" font-size=\"11\"><text x=\"36\" y=\"20\">3 if in_area:</text><text x=\"60\" y=\"46\">4 if amount &gt;= 3000:</text><text x=\"83\" y=\"70\">5 print(\"送料0円\")</text><text x=\"60\" y=\"96\">6 else:</text><text x=\"83\" y=\"120\">7 print(\"送料500円\")</text><text x=\"36\" y=\"147\">8 else:</text><text x=\"60\" y=\"170\">9 print(\"配送不可\")</text><text x=\"36\" y=\"198\">10 print(\"受付終了\")</text></g><text x=\"4\" y=\"215\" font-size=\"10\">左：外側　中央：内側</text></svg></div><figcaption>外側と内側の節は字下げの深さで区別する。</figcaption></figure>\n<p>地域内では外側が真なので内側を調べます。2500円は3000円未満なので内側のelseを<span data-reviewed-term=\"execution\">実行</span>します。外側elseは省略します。地域外では内側の比較自体が未<span data-reviewed-term=\"evaluation\">評価</span>です。操作欄で地域と金額を選び、通った行と表示を比較します。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>一つの条件にまとめられるか</h3>\n<p>地域内かつ3000円以上だけ「無料」と表示し、それ以外は何もしない<span data-reviewed-term=\"specification\">仕様</span>ならandで表せます。ところが上の仕様では地域外と金額不足で異なる表示が必要です。andで一つの<span data-reviewed-term=\"boolean\">真偽値</span>にまとめるだけでは、偽となった理由に応じた表示は選べません。</p>\n<pre><code>in_area = True\namount = 3000\nif in_area and amount &gt;= 3000:\n    print(\"無料\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>無料</pre></div>\n",
     "detail": "<p>条件によって関数の途中でreturnする構造も利用します。字下げの細則は第10章で整理します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/7.7\">旧7.7</a>、<a href=\"#lesson/7.6\">旧7.6</a>。</p>",
     "examples": [
       {
@@ -998,8 +1082,12 @@
     "terms": [
       "condition",
       "nesting",
+      "name",
       "indentation",
-      "execution"
+      "execution",
+      "evaluation",
+      "specification",
+      "boolean"
     ],
     "term_context": {
       "condition": {
@@ -1021,6 +1109,26 @@
         "definition": "プログラムに従い実際に処理を行うこと。",
         "explanation": "選んだ本体の表示を実際に行います。",
         "example": "送料500円"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "対象地域かどうかを表す真偽値と結び付きます。",
+        "example": "in_area"
+      },
+      "evaluation": {
+        "definition": "式の意味に従って値を得る処理。",
+        "explanation": "地域外では内側の比較を行いません。",
+        "example": "amount >= 3000（未評価）"
+      },
+      "boolean": {
+        "definition": "判断の真または偽を表す値。",
+        "explanation": "条件の判定の答えを表す二つの値です。",
+        "example": "True、False"
+      },
+      "specification": {
+        "definition": "プログラムが満たすべき動作・条件。",
+        "explanation": "条件によって必要な表示を定めます。",
+        "example": "地域外は配送不可"
       }
     },
     "extra_questions": [
@@ -1112,7 +1220,7 @@
     "introduces": [
       "boundary"
     ],
-    "body": "<p>配送できる荷物の重さは100kg以下とし、整数の重さを受け取るとします。100kgも許可し101kgは拒否します。プログラムが何をすべきかという<span data-reviewed-term=\"specification\">仕様</span>から、<span data-reviewed-term=\"expected\">期待結果</span>を求めます。許可ならTrue、拒否ならFalseです。</p>\n<p>判定が切り替わる境目の値を<span data-reviewed-term=\"boundary_value\">境界値</span>と呼びます。整数なら100のすぐ前は99、すぐ後は101です。表の入力と期待結果を実装を見る前に決めます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">重さ（kg）</th><th scope=\"col\">許可するか</th><th scope=\"col\">期待する戻り値</th></tr></thead><tbody><tr><td>99</td><td>許可</td><td>True</td></tr><tr><td>100</td><td>許可</td><td>True</td></tr><tr><td>101</td><td>拒否</td><td>False</td></tr></tbody></table></div>\n<p><span data-reviewed-term=\"ai\">AI</span>が以下の関数を提案しました。引数weightを受け取って比較の答えを返し、外側のprintは答えを表示するための検査です。</p>\n<pre class=\"prediction\"><code>def allowed(weight):\n    return weight &lt; 100\n\nprint(allowed(99))\nprint(allowed(100))\nprint(allowed(101))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def allowed(weight):\n    return weight &lt; 100\n\nprint(allowed(99))\nprint(allowed(100))\nprint(allowed(101))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse</pre></div></details>\n<p>関数の<span data-reviewed-term=\"return_value\">戻り値</span>を表の期待と照合します。99と101は一致、100はFalseです。100より小さいと100以下の違いです。&lt;=に修正します。</p>\n<pre><code>def allowed(weight):\n    return weight &lt;= 100\n\nprint(allowed(99))\nprint(allowed(100))\nprint(allowed(101))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue\nFalse</pre></div>\n<p>検査する<span data-reviewed-term=\"testcase\">テストケース</span>を決めるとき、通常の利用条件内の例（正常ケース）と、不適切な入力などの例（異常ケース）を区別することがあります。101kgを受け取ってFalseを返すことも仕様通りの正常な動作です。拒否という答えと例外は別です。負の重さや文字列を渡した場合の仕様はここでは未定義で、この検査だけで全入力に対応できるとは言えません。</p>\n<p>下の操作欄で99・100・101を選びます。中央は仕様から求めた期待と二種類の比較の実際の結果、下は誤例と修正版の表示です。比較記号の違いが観測できる値を選ぶことが重要です。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>経路を一度通るだけでは不十分</h3>\n<p>99と101だけを試すと許可と拒否の両方が現れます。しかし誤例でも期待と一致します。条件付きの処理の各経路を通したかと、境目で正しい答えになるかは別です。連続的な数値では99.9、100、100.1のような例も考えます。どの値を試すかは許容する入力の型や範囲によって決めます。</p>\n",
+    "body": "<p>配送できる荷物の重さは100kg以下とし、<span data-reviewed-term=\"integer_r3\">整数</span>の重さを受け取るとします。100kgも許可し101kgは拒否します。<span data-reviewed-term=\"program\">プログラム</span>が何をすべきかという<span data-reviewed-term=\"specification\">仕様</span>から、<span data-reviewed-term=\"expected\">期待結果</span>を求めます。許可ならTrue、拒否ならFalseです。</p>\n<p>判定が切り替わる境目の<span data-reviewed-term=\"value\">値</span>を<span data-reviewed-term=\"boundary_value\">境界値</span>と呼びます。整数なら100のすぐ前は99、すぐ後は101です。表の<span data-reviewed-term=\"input\">入力</span>と期待結果を実装を見る前に決めます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">重さ（kg）</th><th scope=\"col\">許可するか</th><th scope=\"col\">期待する戻り値</th></tr></thead><tbody><tr><td>99</td><td>許可</td><td>True</td></tr><tr><td>100</td><td>許可</td><td>True</td></tr><tr><td>101</td><td>拒否</td><td>False</td></tr></tbody></table></div>\n<p><span data-reviewed-term=\"ai\">AI</span>が以下の<span data-reviewed-term=\"function\">関数</span>を提案しました。引数weightを受け取って比較の答えを返し、外側の<span data-reviewed-term=\"print\">print</span>は答えを表示するための検査です。</p>\n<pre class=\"prediction\"><code>def allowed(weight):\n    return weight &lt; 100\n\nprint(allowed(99))\nprint(allowed(100))\nprint(allowed(101))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def allowed(weight):\n    return weight &lt; 100\n\nprint(allowed(99))\nprint(allowed(100))\nprint(allowed(101))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse</pre></div></details>\n<p>関数の<span data-reviewed-term=\"return_value\">戻り値</span>を表の期待と照合します。99と101は一致、100はFalseです。100より小さいと100以下の違いです。&lt;=に修正します。</p>\n<pre><code>def allowed(weight):\n    return weight &lt;= 100\n\nprint(allowed(99))\nprint(allowed(100))\nprint(allowed(101))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue\nFalse</pre></div>\n<p>検査する<span data-reviewed-term=\"testcase\">テストケース</span>を決めるとき、通常の利用<span data-reviewed-term=\"condition\">条件</span>内の例（正常ケース）と、不適切な入力などの例（異常ケース）を区別することがあります。101kgを受け取ってFalseを返すことも仕様通りの正常な動作です。拒否という答えと<span data-reviewed-term=\"exception\">例外</span>は別です。負の重さや<span data-reviewed-term=\"string\">文字列</span>を渡した場合の仕様はここでは未定義で、この検査だけで全入力に対応できるとは言えません。</p>\n<p>下の操作欄で99・100・101を選びます。中央は仕様から求めた期待と二種類の比較の実際の結果、下は誤例と修正版の表示です。比較<span data-reviewed-term=\"symbol\">記号</span>の違いが観測できる値を選ぶことが重要です。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>経路を一度通るだけでは不十分</h3>\n<p>99と101だけを試すと許可と拒否の両方が現れます。しかし誤例でも期待と一致します。条件付きの<span data-reviewed-term=\"processing\">処理</span>の各経路を通したかと、境目で正しい答えになるかは別です。連続的な数値では99.9、100、100.1のような例も考えます。どの値を試すかは許容する入力の<span data-reviewed-term=\"type\">型</span>や範囲によって決めます。</p>\n",
     "detail": "<p>同じ扱いを受ける入力の集まりから代表例を選ぶ同値分割や、境界前後を調べる境界値分析を後続で扱います。分岐カバレッジだけでは境界の誤りを検出できないことがあります。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/5.5\">旧5.5</a>、<a href=\"#lesson/7.4\">旧7.4</a>、<a href=\"#lesson/7.10\">旧7.10</a>。</p>",
     "examples": [
       {
@@ -1129,12 +1237,24 @@
       }
     ],
     "terms": [
+      "integer_r3",
+      "program",
       "specification",
       "expected",
+      "value",
       "boundary_value",
+      "input",
       "ai",
+      "function",
+      "print",
       "return_value",
-      "testcase"
+      "testcase",
+      "condition",
+      "exception",
+      "string",
+      "symbol",
+      "processing",
+      "type"
     ],
     "term_context": {
       "specification": {
@@ -1166,6 +1286,66 @@
         "definition": "検証のために指定する入力、条件、期待結果などの組。",
         "explanation": "入力と期待結果を組として定めます。",
         "example": "100kg → True"
+      },
+      "program": {
+        "definition": "処理の指示や必要な定義などを実行できる形にまとめたもの。",
+        "explanation": "荷物を受け付ける条件を実装して検査します。",
+        "example": "def allowed(weight):"
+      },
+      "integer_r3": {
+        "definition": "0、正の整数、負の整数からなる数。",
+        "explanation": "重量を整数として扱う前提で境界前後を決めます。",
+        "example": "99、100、101"
+      },
+      "input": {
+        "definition": "処理のため外部などから受け取るデータ。",
+        "explanation": "関数に渡す検査用の重さです。",
+        "example": "100kg"
+      },
+      "value": {
+        "definition": "対象が表す内容。",
+        "explanation": "判定が切り替わる重さを検査します。",
+        "example": "100"
+      },
+      "print": {
+        "definition": "指定した内容を文字として画面などへ出力するPythonの機能。",
+        "explanation": "返された判定を画面に出します。",
+        "example": "print(allowed(100))"
+      },
+      "function": {
+        "definition": "呼び出して処理を行い、正常終了時に値を返す対象の一種。",
+        "explanation": "重量を受け取り、許可するかを返す処理です。",
+        "example": "allowed(100)"
+      },
+      "condition": {
+        "definition": "満たすべき事柄や判定の基準。",
+        "explanation": "検査では条件と入力を区別して考えます。",
+        "example": "weight <= 100"
+      },
+      "exception": {
+        "definition": "処理を通常の流れで継続できないなどの状況を伝える仕組み。",
+        "explanation": "Falseという正しい拒否とは別に、通常どおり処理できない場合があります。",
+        "example": "異なる型の値を比較した際のTypeError"
+      },
+      "string": {
+        "definition": "文字を順に並べたデータ。",
+        "explanation": "重さを表す文字の並びは整数の重さとは異なります。",
+        "example": "\"100\""
+      },
+      "symbol": {
+        "definition": "意味を表すために用いられる文字や記号。",
+        "explanation": "境界を含めるかどうかを指定する記号です。",
+        "example": "< と <="
+      },
+      "processing": {
+        "definition": "データなどを使い計算・比較・変換などの仕事を行うこと。",
+        "explanation": "判定で選ばれる処理が仕様に合うか確かめます。",
+        "example": "100kgの許可"
+      },
+      "type": {
+        "definition": "対象が取り得る値や対応する操作を定める種類。",
+        "explanation": "検査する入力の型によって境界の前後の例が変わります。",
+        "example": "整数と浮動小数点数"
       }
     },
     "extra_questions": [
@@ -1255,7 +1435,7 @@
     "introduces": [
       "control-check"
     ],
-    "body": "<p>ここでは条件付きの関数を読み、どの<span data-reviewed-term=\"execution_path\">実行経路</span>が選ばれ、何を返すかを考えます。正しいコードの予測と<span data-reviewed-term=\"specification\">仕様</span>との比較による診断を行います。</p>\n<h3>問題1：料金を決める関数</h3>\n<p>6歳未満は0円、6歳以上18歳未満は500円、それ以外は900円の施設です。年齢は0以上の整数とします。5、6、18を渡したときの表示と調べられる条件を予測します。returnは今回の呼び出しを終えて値を返す文です。</p>\n<pre class=\"prediction\"><code>def fee(age):\n    if age &lt; 6:\n        return 0\n    elif age &lt; 18:\n        return 500\n    else:\n        return 900\n\nprint(fee(5))\nprint(fee(6))\nprint(fee(18))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def fee(age):\n    if age &lt; 6:\n        return 0\n    elif age &lt; 18:\n        return 500\n    else:\n        return 900\n\nprint(fee(5))\nprint(fee(6))\nprint(fee(18))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0\n500\n900</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>5は最初が真なので0を返して終了、elifは未評価です。6は最初が偽、次が真で500。18は二つとも偽で900です。<span data-reviewed-term=\"return_value\">戻り値</span>を外側のprintが表示します。</p>\n</details>\n<h3>問題2：実行できても仕様に反する</h3>\n<p>0以上の整数を受け取り65歳以上ならTrueを返す関数が必要です。AIの案を65で調べます。<span data-reviewed-term=\"expected\">期待結果</span>を先に決め、実際の答えとの違いを説明します。</p>\n<pre class=\"prediction\"><code>def eligible(age):\n    return age &gt; 65\n\nprint(eligible(65))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def eligible(age):\n    return age &gt; 65\n\nprint(eligible(65))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>65は65より大きくないのでFalseですが仕様上はTrueです。age &gt;= 65に修正します。<span data-reviewed-term=\"boundary_value\">境界値</span>だけでなく64、66でも期待を求めます。</p>\n</details>\n<pre><code>def eligible(age):\n    return age &gt;= 65\n\nprint(eligible(64))\nprint(eligible(65))\nprint(eligible(66))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue</pre></div>\n<h3>問題3：条件の右側が必要か</h3>\n<p>在庫が正で費用60を在庫数で割ると10以下のときTrueを返します。0、6を渡すとどうなるでしょうか。左が偽ならandの右側は評価しない規則に注目します。</p>\n<pre class=\"prediction\"><code>def accepted(stock):\n    return stock &gt; 0 and 60 / stock &lt;= 10\n\nprint(accepted(0))\nprint(accepted(6))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def accepted(stock):\n    return stock &gt; 0 and 60 / stock &lt;= 10\n\nprint(accepted(0))\nprint(accepted(6))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>0では左が偽で、<span data-reviewed-term=\"short_circuit\">短絡評価</span>により除算を行いません。6では左が真、60 / 6は10.0で右も真です。順番を反対にすると0の場合に失敗します。</p>\n</details>\n<p>解答付き例題と復習の後、別のコードを使う章末評価8問へ進みます。選択肢を開く前に答えと理由を考えます。初回と最新の回答を別々に記録します。理由は自己説明で自動採点されません。</p>\n",
+    "body": "<p>ここでは<span data-reviewed-term=\"condition\">条件</span>付きの<span data-reviewed-term=\"function\">関数</span>を読み、どの<span data-reviewed-term=\"execution_path\">実行経路</span>が選ばれ、何を返すかを考えます。正しい<span data-reviewed-term=\"source\">コード</span>の予測と<span data-reviewed-term=\"specification\">仕様</span>との比較による診断を行います。</p>\n<h3>問題1：料金を決める関数</h3>\n<p>6歳未満は0円、6歳以上18歳未満は500円、それ以外は900円の施設です。年齢は0以上の<span data-reviewed-term=\"integer_r3\">整数</span>とします。5、6、18を渡したときの表示と調べられる条件を予測します。returnは今回の呼び出しを終えて<span data-reviewed-term=\"value\">値</span>を返す<span data-reviewed-term=\"statement\">文</span>です。</p>\n<pre class=\"prediction\"><code>def fee(age):\n    if age &lt; 6:\n        return 0\n    elif age &lt; 18:\n        return 500\n    else:\n        return 900\n\nprint(fee(5))\nprint(fee(6))\nprint(fee(18))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def fee(age):\n    if age &lt; 6:\n        return 0\n    elif age &lt; 18:\n        return 500\n    else:\n        return 900\n\nprint(fee(5))\nprint(fee(6))\nprint(fee(18))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0\n500\n900</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>5は最初が真なので0を返して終了、elifは未<span data-reviewed-term=\"evaluation\">評価</span>です。6は最初が偽、次が真で500。18は二つとも偽で900です。<span data-reviewed-term=\"return_value\">戻り値</span>を外側の<span data-reviewed-term=\"print\">print</span>が表示します。</p>\n</details>\n<h3>問題2：実行できても仕様に反する</h3>\n<p>0以上の整数を受け取り65歳以上ならTrueを返す関数が必要です。<span data-reviewed-term=\"ai\">AI</span>の案を65で調べます。<span data-reviewed-term=\"expected\">期待結果</span>を先に決め、実際の答えとの違いを説明します。</p>\n<pre class=\"prediction\"><code>def eligible(age):\n    return age &gt; 65\n\nprint(eligible(65))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def eligible(age):\n    return age &gt; 65\n\nprint(eligible(65))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>65は65より大きくないのでFalseですが仕様上はTrueです。age &gt;= 65に修正します。<span data-reviewed-term=\"boundary_value\">境界値</span>だけでなく64、66でも期待を求めます。</p>\n</details>\n<pre><code>def eligible(age):\n    return age &gt;= 65\n\nprint(eligible(64))\nprint(eligible(65))\nprint(eligible(66))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue\nTrue</pre></div>\n<h3>問題3：条件の右側が必要か</h3>\n<p>在庫が正で費用60を在庫数で割ると10以下のときTrueを返します。0、6を渡すとどうなるでしょうか。左が偽ならandの右側は評価しない<span data-reviewed-term=\"rule\">規則</span>に注目します。</p>\n<pre class=\"prediction\"><code>def accepted(stock):\n    return stock &gt; 0 and 60 / stock &lt;= 10\n\nprint(accepted(0))\nprint(accepted(6))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def accepted(stock):\n    return stock &gt; 0 and 60 / stock &lt;= 10\n\nprint(accepted(0))\nprint(accepted(6))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>0では左が偽で、<span data-reviewed-term=\"short_circuit\">短絡評価</span>により除算を行いません。6では左が真、60 / 6は10.0で右も真です。順番を反対にすると0の場合に失敗します。</p>\n</details>\n<p>解答付き例題と復習の後、別のコードを使う章末評価8問へ進みます。選択肢を開く前に答えと理由を考えます。初回と最新の回答を別々に記録します。理由は自己説明で自動採点されません。</p>\n",
     "detail": "<p>入力条件→各比較の評価→所属する文→return・外部出力→仕様との一致の順に考えます。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/7.9\">旧7.9</a>、<a href=\"#lesson/7.10\">旧7.10</a>、<a href=\"#lesson/5.9\">旧5.9</a>。</p>",
     "examples": [
       {
@@ -1284,11 +1464,21 @@
       }
     ],
     "terms": [
+      "condition",
+      "function",
       "execution_path",
+      "source",
       "specification",
+      "integer_r3",
+      "value",
+      "statement",
+      "evaluation",
       "return_value",
+      "print",
+      "ai",
       "expected",
       "boundary_value",
+      "rule",
       "short_circuit"
     ],
     "term_context": {
@@ -1321,6 +1511,56 @@
         "definition": "左側の評価だけで結果が決まる場合に右側を評価しない仕組み。",
         "explanation": "左だけで答えが決まり右の式を評価しない仕組みです。",
         "example": "stock = 0 の右側は未評価"
+      },
+      "source": {
+        "definition": "プログラムを書くためにプログラミング言語で記述した文字のまとまり。誤りのある記述も含む。",
+        "explanation": "年齢区分を判定する処理を記述しています。",
+        "example": "def fee(age):"
+      },
+      "function": {
+        "definition": "呼び出して処理を行い、正常終了時に値を返す対象の一種。",
+        "explanation": "年齢を受け取り料金を返す処理です。",
+        "example": "fee(6)"
+      },
+      "condition": {
+        "definition": "満たすべき事柄や判定の基準。",
+        "explanation": "どの経路を通るかを決める問いです。",
+        "example": "age < 6"
+      },
+      "statement": {
+        "definition": "Pythonの規則に従って処理を指定する実行単位。",
+        "explanation": "returnは呼び出しを終了して値を返す文です。",
+        "example": "return 0"
+      },
+      "value": {
+        "definition": "対象が表す内容。",
+        "explanation": "関数が返す料金などの内容です。",
+        "example": "500"
+      },
+      "integer_r3": {
+        "definition": "0、正の整数、負の整数からなる数。",
+        "explanation": "年齢は0以上の整数という仕様です。",
+        "example": "5、6、18"
+      },
+      "print": {
+        "definition": "指定した内容を文字として画面などへ出力するPythonの機能。",
+        "explanation": "呼び出しから得た料金を表示します。",
+        "example": "print(fee(6))"
+      },
+      "evaluation": {
+        "definition": "式の意味に従って値を得る処理。",
+        "explanation": "最初の条件で返った場合、後の条件を評価しません。",
+        "example": "age < 18（5歳の場合は未評価）"
+      },
+      "ai": {
+        "definition": "人の知的な仕事の一部を行うコンピュータ技術。",
+        "explanation": "仕様に合うコードか、人が検査します。",
+        "example": "65歳以上の判定案"
+      },
+      "rule": {
+        "definition": "記述や動作について定められた決まり。",
+        "explanation": "短絡評価では左の判定だけで答えが決まると右を省略します。",
+        "example": "stock > 0 and 60 / stock <= 10"
       }
     },
     "extra_questions": [
