@@ -136,7 +136,7 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：4.1.1、2.4.2、2.4.1。",
     "extra_questions": [
       {
-        "question": "width = 8 の後で print(\"width\") を実行すると？",
+        "question": "次の二行を上から順に実行すると、画面には何が表示されますか？",
         "options": [
           "width",
           "8",
@@ -147,10 +147,17 @@
           "正解。引用符内は文字列です。",
           "引用符なしの場合です。",
           "文字列を直接指定しています。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "width = 8\nprint(\"width\")"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "幅を一か所で設定する利点は？",
+        "question": "同じ幅を面積や周囲の長さなど複数の計算で使います。幅を一つの名前に設定しておく利点は何ですか？",
         "options": [
           "すべての出力が同じになる",
           "数の掛け算が不要になる",
@@ -161,10 +168,12 @@
           "用途ごとの式は異なります。",
           "面積の掛け算は必要です。",
           "正解。対応を変更する箇所を一つにできます。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "命名の利点の追加確認"
       },
       {
-        "question": "price = 12 の後で print(price + 3) が表示するのは？",
+        "question": "次のコードを実行すると何が表示されますか？",
         "options": [
           "15",
           "priceという文字",
@@ -181,7 +190,14 @@
             "code": "price = 12\nprint(price + 3)",
             "stdout": "15\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "price = 12\nprint(price + 3)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "名前を使う計算の反復"
       }
     ],
     "prerequisites": [
@@ -211,7 +227,7 @@
         "task": "引用符の有無による結果の違いを説明する。"
       }
     ],
-    "question": "width = 8 の右辺の役割は？",
+    "question": "次の代入文で、イコールの右側の8はどのような役割を持っていますか？",
     "options": [
       "名前を指定する",
       "整数8を得る式",
@@ -222,7 +238,14 @@
       "左側のwidthが代入先です。",
       "正解。右側の式から整数8を得ます。",
       "この文に表示の指定はありません。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "width = 8"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-3.2",
@@ -349,7 +372,7 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：4.1.2、2.2.2。",
     "extra_questions": [
       {
-        "question": "score と Score は？",
+        "question": "PythonではscoreとScoreを同じ名前として扱いますか、それとも別の名前として扱いますか？",
         "options": [
           "同じ名前",
           "別の名前",
@@ -360,10 +383,12 @@
           "大小文字を区別します。",
           "正解。二つの対応を個別に設定できます。",
           "両方とも使用できる文字列です。"
-        ]
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "読みやすい名前を選ぶ理由は？",
+        "question": "価格や個数などを表すために、意味の分かりやすい名前を選ぶ利点は何ですか？",
         "options": [
           "実行速度が必ず上がる",
           "コードを読む人が用途を推測しやすい",
@@ -374,10 +399,12 @@
           "名前の意味の分かりやすさと速度は別です。",
           "正解。人間が目的と処理を照合しやすくなります。",
           "名前に固定の型が付くわけではありません。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "可読性の追加確認"
       },
       {
-        "question": "半角の名前 _a2 と a-2 を比べると？",
+        "question": "次の二つの文字の並びのうち、一つの識別子として成立するものはどれですか？",
         "options": [
           "どちらも一つの識別子",
           "a-2だけが一つの識別子",
@@ -388,7 +415,19 @@
           "ハイフンは名前の構成文字にできません。",
           "数字は後続に使用できます。",
           "_は先頭に使え、-は引き算の記号です。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "_a2",
+            "label": "A"
+          },
+          {
+            "code": "a-2",
+            "label": "B"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "識別子規則の反復"
       }
     ],
     "prerequisites": [
@@ -419,7 +458,7 @@
         "task": "二つの名前が別々に扱われることを確認する。"
       }
     ],
-    "question": "半角英字・数字・_の範囲で識別子として使える候補は？",
+    "question": "Pythonの名前を半角英字、数字、アンダースコアで書くとします。次のうち、一つの識別子として使えるものはどれですか？",
     "options": [
       "total-2",
       "2total",
@@ -430,7 +469,9 @@
       "-は一つの名前の構成文字ではありません。",
       "先頭が数字です。",
       "正解。英字で始まり後続に数字と_を使えます。"
-    ]
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-3.3",
@@ -599,7 +640,7 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：3.2.1、4.3.1、3.5.1、3.5.3。",
     "extra_questions": [
       {
-        "question": "オブジェクトの型と名前の関係は？",
+        "question": "Pythonで通常の名前に対応する対象を利用するとき、対象の型と可能な操作について正しい説明はどれですか？",
         "options": [
           "通常の名前に型が固定される",
           "型は画面に出る文字数",
@@ -610,10 +651,12 @@
           "別の型の対象に結び付け直せます。",
           "画面表示とは異なります。",
           "正解。型は対象の性質です。"
-        ]
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "図の矢印は何を表す？",
+        "question": "本文の参照関係の図では、名前の枠から対象の枠へ矢印が伸びています。この矢印は何を表していますか？",
         "options": [
           "メモリ番地",
           "名前と参照先との関係",
@@ -624,10 +667,12 @@
           "物理配置の図ではありません。",
           "正解。二つの名前は同じ対象を指せます。",
           "関係を示します。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "参照図の読み方の追加確認"
       },
       {
-        "question": "a = 6、b = a の直後、対象の個数について言えることは？",
+        "question": "次の二行を実行した直後、名前aと名前bは同じ対象を指していますか、それとも別の対象を指していますか？",
         "options": [
           "aとbは同じ対象を指す",
           "bは名前aという文字を指す",
@@ -638,7 +683,14 @@
           "通常の名前への代入は複製を指示しません。",
           "右辺のaは対象を得る式です。",
           "右辺の評価で得た対象がbに対応します。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "a = 6\nb = a"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "共有の反復"
       }
     ],
     "prerequisites": [
@@ -674,7 +726,7 @@
         "task": "整数の加算と文字列の連結を区別する。"
       }
     ],
-    "question": "b = a が行うことは？",
+    "question": "名前aは既にあるオブジェクトを指しています。次の代入文を実行すると、名前bは何を指すようになりますか？",
     "options": [
       "aの参照先と同じ対象にbを結び付ける",
       "aという文字列をbに入れる",
@@ -685,7 +737,14 @@
       "正解。右辺の名前を評価して得た対象を利用します。",
       "引用符付きなら文字列です。",
       "普通の名前への代入は複製を指示しません。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "b = a"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-3.4",
@@ -836,7 +895,7 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：4.2.1、4.2.2、2.4.2、4.4.2。",
     "extra_questions": [
       {
-        "question": "x = 3 の後、x = x + 1 の右辺の評価直後（代入前）は？",
+        "question": "次のコードの2行目で、右辺の足し算の評価を終えた直後、まだ代入を行う前のxの参照先と右辺の値はそれぞれ何ですか？",
         "options": [
           "xは4、右辺も4",
           "xは未設定",
@@ -847,10 +906,17 @@
           "名前の変更は計算の後です。",
           "既存の束縛はあります。",
           "正解。右辺の結果を得た後に再束縛します。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "x = 3\nx = x + 1"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "x = 3 の後 x = 9 / 0 が失敗したら？",
+        "question": "次の二行目は0で割るため評価に失敗します。この時点で、既に設定されていた名前xの参照先はどうなっていますか？",
         "options": [
           "xが0になる",
           "この代入ではxの束縛を変更しない",
@@ -861,10 +927,17 @@
           "右辺の評価結果は得られません。",
           "正解。右辺が失敗するため再束縛しません。",
           "9は割られる数であり代入結果ではありません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "x = 3\nx = 9 / 0"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "x = 5 の後に x = x * 2 を実行。右辺の評価直後（代入前）のxは？",
+        "question": "次の2行目で掛け算の評価を終え、まだ代入していない時点では、名前xはどの整数を指していますか？",
         "options": [
           "未設定",
           "10",
@@ -875,7 +948,14 @@
           "xは既に5を指しています。",
           "10は右辺の評価結果です。",
           "代入が完了する前なので5です。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "x = 5\nx = x * 2"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "代入前の状態の反復"
       }
     ],
     "prerequisites": [
@@ -952,7 +1032,7 @@
         ]
       ]
     },
-    "question": "a = 3、b = a、a = 8 をこの順で実行の後、bから得る数は？",
+    "question": "次の三行を順番に実行します。最後の行を実行した直後、名前bから得られる整数は何ですか？",
     "options": [
       "3",
       "8",
@@ -963,7 +1043,14 @@
       "正解。bは以前の整数3を参照し続けます。",
       "aだけを再束縛しました。",
       "bの束縛は設定済みです。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "a = 3\nb = a\na = 8"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-3.5",
@@ -1138,7 +1225,7 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：2.4.1、2.4.3、2.5.2、2.6.3、2.6.1。",
     "extra_questions": [
       {
-        "question": "通常の実行で3 + 4だけを書くと？",
+        "question": "次の一行だけを通常のスクリプトとして実行します。この記述は文として成立しますか。また、画面には何が表示されますか？",
         "options": [
           "文ではないので構文エラー",
           "式文として評価されるが画面出力なし",
@@ -1149,10 +1236,17 @@
           "式を単独で文として書けます。",
           "正解。表示の指示がない式文です。",
           "標準対話モードの表示とは別です。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "3 + 4"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "print(\"# hello\") の # は？",
+        "question": "次のコードでは、引用符の内側にある#はどのような役割を持っていますか？",
         "options": [
           "文字列の内容",
           "代入記号",
@@ -1163,10 +1257,17 @@
           "正解。文字の並びに含まれます。",
           "代入の指示ではありません。",
           "引用符の中です。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(\"# hello\")"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "コメントと文字列の追加確認"
       },
       {
-        "question": "x = 7; y = 9 は何物理行・何論理行・何文？",
+        "question": "次の記述は改行のない一行です。物理行の数、論理行の数、文の数を、この順で選んでください。",
         "options": [
           "1・2・2",
           "1・1・2",
@@ -1177,7 +1278,14 @@
           "セミコロンは論理行を二つにしません。",
           "同じ論理行に二つの単純文があります。",
           "二つの代入文があります。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "x = 7; y = 9"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "物理行と論理行の詳細"
       }
     ],
     "prerequisites": [
@@ -1214,7 +1322,7 @@
         "task": "コメントの内容と実際の計算が一致していないことを見つける。"
       }
     ],
-    "question": "x = 3 + 4 の分類は？",
+    "question": "次の一行全体と、その右辺の文法上の分類について正しい説明はどれですか？",
     "options": [
       "代入文で、右側に式がある",
       "全体が値を返す式",
@@ -1225,7 +1333,14 @@
       "正解。右辺は評価され、得た対象がxに結び付きます。",
       "通常の代入文全体は式ではありません。",
       "コメントではありません。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "x = 3 + 4"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-3.6",
@@ -1364,7 +1479,7 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：4.2.3、4.1.2。",
     "extra_questions": [
       {
-        "question": "total = 12 の後で print(Total) が失敗する理由は？",
+        "question": "次のコードは2行目で失敗します。その理由は何ですか？",
         "options": [
           "12が文字列だから",
           "名前は大小文字を区別するから",
@@ -1375,24 +1490,38 @@
           "12は整数です。",
           "正解。Totalはtotalとは別の名前です。",
           "括弧の書き方は成立しています。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "total = 12\nprint(Total)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "text = \"\" の後のtextは？",
+        "question": "次の代入文を実行した後、名前textにはどのような対象が対応していますか？",
         "options": [
-          "束縛がない",
+          "名前と対象の対応が設定されていない",
           "必ずNameErrorになる",
-          "空文字列を指す"
+          "空文字列を指している"
         ],
         "correct": 2,
         "feedback": [
           "空文字列という対象に束縛されています。",
           "名前が設定済みです。",
           "正解。内容の長さが0でも対象は存在します。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "text = \"\""
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "amount = None の直後に print(amount) を実行すると？",
+        "question": "次の二行を実行すると画面に何が表示されますか？",
         "options": [
           "None",
           "NameError",
@@ -1409,7 +1538,14 @@
             "code": "amount = None\nprint(amount)",
             "stdout": "None\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "amount = None\nprint(amount)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "Noneの追加確認"
       }
     ],
     "prerequisites": [
@@ -1454,7 +1590,7 @@
         "task": "未設定の名前と、Noneが設定された名前を区別する。"
       }
     ],
-    "question": "print(total) の後に total = 12 がある。新しい環境で実行すると？",
+    "question": "名前totalにまだ値を設定していない環境で、次のコードを先頭から実行します。何が表示されるか、またはどのような失敗が起こりますか？",
     "options": [
       "0を表示",
       "12を表示",
@@ -1465,7 +1601,14 @@
       "未設定は0ではありません。",
       "後の代入はまだ実行されていません。",
       "正解。名前に対応する対象がないため失敗します。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "print(total)\ntotal = 12"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-3.7",
@@ -1474,7 +1617,7 @@
     "title": "名前・状態・文の読解演習",
     "goal": "未見のコードを追跡し、状態・出力・仕様不一致を自力で説明する。",
     "track": "python",
-    "body": "<p>ここでは用語を暗記することではなく、短い<span data-reviewed-term=\"source\">コード</span>を読んだときに、各<span data-reviewed-term=\"statement\">文</span>が<span data-reviewed-term=\"name\">名前</span>の対応をどう変更するかを説明できることを確認します。<span data-reviewed-term=\"execution\">実行</span>途中の<span data-reviewed-term=\"state\">状態</span>を表にする場合は、変更された名前とその時点までの<span data-reviewed-term=\"output\">出力</span>だけを記録すれば十分です。</p>\n<h3>問題1：二つの名前の変化</h3>\n<p>次のコードを一行ずつ追い、3行目と4行目の直後のa、bの<span data-reviewed-term=\"value\">値</span>、最後の二つの表示を予測してください。実行<span data-reviewed-term=\"result\">結果</span>を見る前に理由を説明します。</p>\n<pre class=\"prediction\"><code>a = 6\nb = a + 2\na = b * 2\nb = b - 1\nprint(a)\nprint(b)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>a = 6\nb = a + 2\na = b * 2\nb = b - 1\nprint(a)\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>16\n7</pre></div></details>\n<details class=\"chapter3-layer\"><summary>状態表と理由</summary><p>2行目は6+2の結果8をbに設定。3行目は8×2の結果16をaに設定。4行目は8−1の結果7をbに設定します。aは16のままです。</p><table><thead><tr><th>実行後</th><th>a</th><th>b</th></tr></thead><tbody><tr><td>1行目</td><td>6</td><td>未設定</td></tr><tr><td>2行目</td><td>6</td><td>8</td></tr><tr><td>3行目</td><td>16</td><td>8</td></tr><tr><td>4行目</td><td>16</td><td>7</td></tr></tbody></table></details><h3>問題2：更新前の記録を残す</h3>\n<p>現在の得点20に5点を加え、更新前の得点20と更新後の25を順に表示する<span data-reviewed-term=\"specification\">仕様</span>です。<span data-reviewed-term=\"ai\">AI</span>が次のコードを提案しました。エラーがないことではなく、二つの表示が仕様と一致するかを確かめてください。</p>\n<pre class=\"prediction\"><code>score = 20\nscore = score + 5\nbefore = score\nprint(before)\nprint(score)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>score = 20\nscore = score + 5\nbefore = score\nprint(before)\nprint(score)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>25\n25</pre></div></details>\n<details class=\"chapter3-layer\"><summary>原因・修正案</summary><p>before = scoreが更新の後にあるので、beforeはすでに25を指しています。更新の前にこの文を移動します。<span data-reviewed-term=\"integer_r3\">整数</span>20を25に書き換える<span data-reviewed-term=\"processing\">処理</span>ではないため、先に<span data-reviewed-term=\"binding\">束縛</span>したbeforeは20を指し続けます。</p></details><p>次の修正版は、更新前に別の名前を設定する方法です。別の条件でも確認してください。</p>\n<pre><code>score = 20\nbefore = score\nscore = score + 5\nprint(before)\nprint(score)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>20\n25</pre></div>\n<h3>問題3：コードの分類とエラーの診断</h3>\n<p>次の短い例の1行目と2行目を文として分類した上で、正常に実行されるか、失敗するならどの行で何が問題になるか調べてください。</p>\n<pre class=\"prediction\"><code>count = 4\nprint(cout + 1)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>count = 4\nprint(cout + 1)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：<span data-reviewed-term=\"name_error\">NameError</span></p></details>\n<p>1行目のcount = 4は<span data-reviewed-term=\"assignment_stmt_r3\">代入文</span>です。2行目は<span data-reviewed-term=\"print\">print</span>の呼び出しを単独で置いた<span data-reviewed-term=\"expression_statement\">式文</span>です。括弧内の<span data-reviewed-term=\"expression\">式</span>cout + 1を評価しようとした時にcoutが見つからず、printの働きに進む前に失敗します。修正するならcoutをcountに変更します。<span data-reviewed-term=\"syntax_error\">構文エラー</span>ではなく、実行時に名前が見つからない問題です。修正後はcountから4を得て、右側の1を足し、5が表示されます。</p>\n<h3>復習と章末評価</h3><p>上の解答付き例題と下の復習問題で読解方法を確認します。その後に別のコードを使う章末評価8問へ進みます。最初の回答を記録するので、選択肢を開く前に答えと理由を考えてください。理由の自己説明は採点しません。初回と最新の成績は別々に集計します。</p>",
+    "body": "<p>ここでは用語を暗記することではなく、短い<span data-reviewed-term=\"source\">コード</span>を読んだときに、各<span data-reviewed-term=\"statement\">文</span>が<span data-reviewed-term=\"name\">名前</span>の対応をどう変更するかを説明できることを確認します。<span data-reviewed-term=\"execution\">実行</span>途中の<span data-reviewed-term=\"state\">状態</span>を表にする場合は、変更された名前とその時点までの<span data-reviewed-term=\"output\">出力</span>だけを記録すれば十分です。</p>\n<h3>問題1：二つの名前の変化</h3>\n<p>次のコードを一行ずつ追い、3行目と4行目の直後のa、bの<span data-reviewed-term=\"value\">値</span>、最後の二つの表示を予測してください。実行<span data-reviewed-term=\"result\">結果</span>を見る前に理由を説明します。</p>\n<pre class=\"prediction\"><code>a = 6\nb = a + 2\na = b * 2\nb = b - 1\nprint(a)\nprint(b)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>a = 6\nb = a + 2\na = b * 2\nb = b - 1\nprint(a)\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>16\n7</pre></div></details>\n<details class=\"chapter3-layer\"><summary>状態表と理由</summary><p>2行目は6+2の結果8をbに設定。3行目は8×2の結果16をaに設定。4行目は8−1の結果7をbに設定します。aは16のままです。</p><table><thead><tr><th>実行後</th><th>a</th><th>b</th></tr></thead><tbody><tr><td>1行目</td><td>6</td><td>未設定</td></tr><tr><td>2行目</td><td>6</td><td>8</td></tr><tr><td>3行目</td><td>16</td><td>8</td></tr><tr><td>4行目</td><td>16</td><td>7</td></tr></tbody></table></details><h3>問題2：更新前の記録を残す</h3>\n<p>現在の得点20に5点を加え、更新前の得点20と更新後の25を順に表示する<span data-reviewed-term=\"specification\">仕様</span>です。<span data-reviewed-term=\"ai\">AI</span>が次のコードを提案しました。エラーがないことではなく、二つの表示が仕様と一致するかを確かめてください。</p>\n<pre class=\"prediction\"><code>score = 20\nscore = score + 5\nbefore = score\nprint(before)\nprint(score)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>score = 20\nscore = score + 5\nbefore = score\nprint(before)\nprint(score)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>25\n25</pre></div></details>\n<details class=\"chapter3-layer\"><summary>原因・修正案</summary><p>before = scoreが更新の後にあるので、beforeはすでに25を指しています。更新の前にこの文を移動します。<span data-reviewed-term=\"integer_r3\">整数</span>20を25に書き換える<span data-reviewed-term=\"processing\">処理</span>ではないため、先に<span data-reviewed-term=\"binding\">束縛</span>したbeforeは20を指し続けます。</p></details><p>次の修正版は、更新前に別の名前を設定する方法です。別の条件でも確認してください。</p>\n<pre><code>score = 20\nbefore = score\nscore = score + 5\nprint(before)\nprint(score)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>20\n25</pre></div>\n<h3>問題3：コードの分類とエラーの診断</h3>\n<p>次の短い例の1行目と2行目を文として分類した上で、正常に実行されるか、失敗するならどの行で何が問題になるか調べてください。</p>\n<pre class=\"prediction\"><code>count = 4\nprint(cout + 1)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>count = 4\nprint(cout + 1)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：<span data-reviewed-term=\"name_error\">NameError</span></p></details>\n<p>1行目のcount = 4は<span data-reviewed-term=\"assignment_stmt_r3\">代入文</span>です。2行目は<span data-reviewed-term=\"print\">print</span>の呼び出しを単独で置いた<span data-reviewed-term=\"expression_statement\">式文</span>です。括弧内の<span data-reviewed-term=\"expression\">式</span>cout + 1を評価しようとした時にcoutが見つからず、printの働きに進む前に失敗します。修正するならcoutをcountに変更します。<span data-reviewed-term=\"syntax_error\">構文エラー</span>ではなく、実行時に名前が見つからない問題です。修正後はcountから4を得て、右側の1を足し、5が表示されます。</p>\n<h3>復習と章末評価</h3><p>上の解答付き例題と下の復習問題で読解方法を確認します。その後に別のコードを使う章末評価8問へ進みます。最初の回答を記録するので、回答する前に答えと理由を考えてください。理由の自己説明は採点しません。初回と最新の成績は別々に集計します。</p>",
     "terms": [
       "source",
       "statement",
@@ -1598,7 +1741,7 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/datamodel.html）。旧教材の対応節：4.5、4.2.2、2.4.1。",
     "extra_questions": [
       {
-        "question": "問題2の修正指示として最も適切なのは？",
+        "question": "得点に5を加える前と加えた後の得点を順に表示したいとします。しかし次のコードでは25が二度表示されます。修正方法として適切なのはどれですか？",
         "options": [
           "printを削除する",
           "beforeへの代入をscore更新の前へ移す",
@@ -1609,24 +1752,38 @@
           "仕様は二つの表示を要求しています。",
           "正解。更新前の参照先を別の名前に残します。",
           "別条件に対応できません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "score = 20\nscore = score + 5\nbefore = score\nprint(before)\nprint(score)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "本文の例題の復習"
       },
       {
-        "question": "問題3の修正理由は？",
+        "question": "次のコードで在庫数に1を足した値を表示するつもりですが、2行目で失敗します。どの説明が原因を正しく示していますか？",
         "options": [
-          "coutは対応する名前が設定されていない",
-          "+は代入記号",
-          "coutは整数でない"
+          "名前coutが設定されていない",
+          "+は代入を指定する記号である",
+          "名前coutは整数以外の値を指している"
         ],
         "correct": 0,
         "feedback": [
-          "正解。設定済みのcountを使います。",
-          "+は加算です。",
-          "その名前から値を取得できていません。"
-        ]
+          "設定した名前はcountです。coutをcountに直します。",
+          "+はこの式では足し算を指定します。",
+          "coutからは値を得られていません。"
+        ],
+        "question_code": [
+          {
+            "code": "count = 4\nprint(cout + 1)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "本文の例題の復習"
       },
       {
-        "question": "x = 2 * 3 の中で値6を得る式は？",
+        "question": "次の代入文の中で、整数6を得るために評価される式はどの部分ですか？",
         "options": [
           "文全体",
           "2 * 3",
@@ -1637,11 +1794,18 @@
           "全体は代入文です。",
           "正解。右辺を評価します。",
           "代入文を構成する記号です。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "x = 2 * 3"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "式と文の復習"
       },
       {
         "assessment": "binding-and-literal",
-        "question": "length = 14 の後、print(length - 2) と print(\"length\") を順に実行すると？",
+        "question": "次のコードを上から順に実行すると、画面に何がどの順番で表示されますか？",
         "options": [
           "12、length",
           "14、length",
@@ -1660,11 +1824,18 @@
             "mode": "exec",
             "stdout": "12\nlength\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "length = 14\nprint(length - 2)\nprint(\"length\")"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "name-rule",
-        "question": "次の候補で通常の名前として使えるのは？",
+        "question": "次の三つの候補のうち、Pythonで通常の名前として使用できるものはどれですか？",
         "options": [
           "box-4",
           "4box",
@@ -1683,11 +1854,13 @@
             "mode": "exec",
             "stdout": "9\n"
           }
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "識別子規則は節内でも確認"
       },
       {
         "assessment": "shared-object",
-        "question": "p = 19、q = p、p = 24 を順に実行した直後の参照先は？",
+        "question": "次の三行を順に実行した直後、名前pと名前qはそれぞれどの整数を指していますか？",
         "options": [
           "pとqはともに24",
           "pは19、qは24",
@@ -1706,15 +1879,22 @@
             "mode": "exec",
             "stdout": "24\n19\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "p = 19\nq = p\np = 24"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "failed-assignment",
-        "question": "m = 21、print(m)、m = 18 / 0、print(m) の順に実行したファイルの結果は？",
+        "question": "次のコードを一つのファイルとして先頭から実行します。画面に何が表示され、どの段階で失敗しますか？",
         "options": [
-          "21を表示後、代入の評価で失敗",
-          "何も表示せず、書き方の検査で失敗",
-          "21を二度表示し、mは未設定"
+          "21を表示した後、3行目の右辺の評価で失敗",
+          "何も表示せず、実行前の構文検査で失敗",
+          "21を二度表示し、最後にmは未設定になる"
         ],
         "correct": 0,
         "feedback": [
@@ -1730,11 +1910,18 @@
             "stdout": "21\n",
             "error": "ZeroDivisionError"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "m = 21\nprint(m)\nm = 18 / 0\nprint(m)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "失敗した代入の複合的な読解"
       },
       {
         "assessment": "statement-kind",
-        "question": "size = 4 * 6 と print(size) の分類は？",
+        "question": "次の1行目と2行目はそれぞれどの種類の文に分類されますか？",
         "options": [
           "どちらも代入文で、全体が式",
           "前者は代入文、後者は呼び出し式を置いた式文",
@@ -1753,11 +1940,18 @@
             "mode": "exec",
             "stdout": "24\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "size = 4 * 6\nprint(size)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "undefined-name",
-        "question": "items = 16 の後に print(Items) と書いた。失敗の理由は？",
+        "question": "新しい実行環境で次の二行を実行すると、2行目で失敗します。その理由は何ですか？",
         "options": [
           "Itemsとitemsは別の名前で、Itemsが未設定",
           "整数16の値は名前によって参照することができない",
@@ -1777,15 +1971,22 @@
             "stdout": "",
             "error": "NameError"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "items = 16\nprint(Items)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "before-after",
-        "question": "在庫35を4個減らす前と後の値を順に表示したい。更新後に old = stock とした結果、31が二度表示された。何を変える？",
+        "question": "35個の在庫から4個を減らす前と減らした後の個数を順に表示したいとします。しかし次のコードは31を二度表示します。どのように修正すればよいですか？",
         "options": [
-          "stockの名前をoldにすべて置換する",
-          "最後のprintだけを更新の前に置く",
-          "oldへの代入を在庫更新の前に置く"
+          "stockという名前をすべてoldに置き換える",
+          "最後のprintだけを在庫更新より前に移す",
+          "old = stock を在庫更新より前に移す"
         ],
         "correct": 2,
         "feedback": [
@@ -1800,11 +2001,18 @@
             "mode": "exec",
             "stdout": "35\n31\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "stock = 35\nstock = stock - 4\nold = stock\nprint(old)\nprint(stock)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "value-type-change",
-        "question": "v = 15、v = \"15\"、print(v + v) と続けた結果は？",
+        "question": "次の三行を順に実行します。画面の表示と、その結果になる理由を選んでください。",
         "options": [
           "30。最初の型を使う",
           "1515。現在の参照先は文字列",
@@ -1823,7 +2031,14 @@
             "mode": "exec",
             "stdout": "1515\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "v = 15\nv = \"15\"\nprint(v + v)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       }
     ],
     "prerequisites": [
@@ -1862,7 +2077,7 @@
         "error": "NameError"
       }
     ],
-    "question": "問題1の3行目の直後は？",
+    "question": "次のコードの3行目までを実行した直後、名前aと名前bはそれぞれどの整数を指していますか？",
     "options": [
       "a=6、b=8",
       "a=16、b=16",
@@ -1874,6 +2089,13 @@
       "bへの代入はありません。",
       "正解。aにbの2倍を代入し、bは変更しません。"
     ],
-    "practice_count": 4
+    "practice_count": 4,
+    "question_code": [
+      {
+        "code": "a = 6\nb = a + 2\na = b * 2"
+      }
+    ],
+    "required": false,
+    "requirement_reason": "本文の例題の復習"
   }
 ]

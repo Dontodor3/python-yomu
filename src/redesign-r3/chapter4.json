@@ -178,7 +178,7 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions、https://docs.python.org/3.14/reference/expressions.html#calls）・組み込み関数（https://docs.python.org/3.14/library/functions.html）。",
     "extra_questions": [
       {
-        "question": "print(len(\"abcd\")) でprintに渡る値は？",
+        "question": "次のコードで、外側のprintに渡される値は何ですか？",
         "options": [
           "整数4",
           "文字列abcd",
@@ -189,10 +189,17 @@
           "正解。内側のlenが整数4を返します。",
           "lenに渡るのが文字列です。",
           "関数の名前は引数ではありません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(len(\"abcd\"))"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "丸括弧を含む記述は全て呼び出し式？",
+        "question": "Pythonで丸括弧を含む記述は、すべて関数の呼び出し式に分類されますか？",
         "options": [
           "はい",
           "いいえ。式のグループ化にも使う",
@@ -203,10 +210,12 @@
           "括弧の役割は文脈で決まります。",
           "正解。(2 + 3)はグループ化です。",
           "値の型だけで分類できません。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "丸括弧の分類の追加確認"
       },
       {
-        "question": "measure = len の右辺は何を得る？",
+        "question": "次の代入文で、右辺のlenを評価して得られる対象は何ですか？",
         "options": [
           "文字列の長さを表す整数",
           "関数オブジェクト",
@@ -217,10 +226,17 @@
           "長さを求めるには引数を渡して呼び出します。",
           "名前から関数オブジェクトを得ます。",
           "引用符で囲んでいません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "measure = len"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "関数オブジェクトの詳細"
       },
       {
-        "question": "len = 5 の後で len(\"abc\") を評価すると失敗する。理由は？",
+        "question": "次のコードは2行目で失敗します。名前lenの参照先に注目して、失敗の原因を選んでください。",
         "options": [
           "名前lenは存在するが、整数は呼び出せない",
           "lenが予約語で、最初の代入文が成立しない",
@@ -238,7 +254,14 @@
             "stdout": "",
             "error": "TypeError"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "len = 5\nprint(len(\"abc\"))"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "名前の衝突の追加確認"
       }
     ],
     "prerequisites": [
@@ -282,7 +305,7 @@
         "task": "保存した整数と関数の働きを区別する。"
       }
     ],
-    "question": "abs(-3) の引数と評価結果は？",
+    "question": "次の関数の呼び出し式では、absに渡す引数と呼び出しから得る値はそれぞれ何ですか？",
     "options": [
       "引数abs、結果3",
       "引数3、結果-3",
@@ -293,7 +316,14 @@
       "absは呼び出す関数の名前です。",
       "符号が逆です。",
       "正解。絶対値を求めます。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "abs(-3)"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-4.2",
@@ -480,7 +510,7 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions、https://docs.python.org/3.14/reference/expressions.html#calls）・組み込み関数（https://docs.python.org/3.14/library/functions.html）。",
     "extra_questions": [
       {
-        "question": "abs(-3) をスクリプトに単独で書くと？",
+        "question": "次の一行だけを通常のスクリプトとして実行します。absが返す値と画面への出力はどうなりますか？",
         "options": [
           "3を返すが画面出力なし",
           "3を必ず表示する",
@@ -491,10 +521,17 @@
           "正解。評価結果と画面出力は別です。",
           "通常の実行では自動表示されません。",
           "absの戻り値は整数3です。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "abs(-3)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "temperature = None の後のtemperatureは？",
+        "question": "次の代入文を実行すると、名前temperatureにはどのような対象が対応しますか？",
         "options": [
           "存在しない名前",
           "整数0",
@@ -505,10 +542,17 @@
           "名前は束縛されています。",
           "Noneと0は異なる値です。",
           "正解。Noneもオブジェクトです。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "temperature = None"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "Noneと未設定の追加確認"
       },
       {
-        "question": "a = print(11) の直後、aの参照先は？",
+        "question": "次の代入文を実行した直後、名前aはどの値を指していますか？",
         "options": [
           "整数11",
           "None",
@@ -525,7 +569,14 @@
             "code": "a = print(11)\nprint(a)",
             "stdout": "11\nNone\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "a = print(11)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "printの戻り値の反復"
       }
     ],
     "prerequisites": [
@@ -555,7 +606,7 @@
         "task": "Noneが設定された名前と、整数0が設定された名前を区別する。"
       }
     ],
-    "question": "x = print(3) を実行した直後、xは何を指す？",
+    "question": "次の代入文を実行した直後、名前xはどの値を指していますか？",
     "options": [
       "整数3",
       "文字列3",
@@ -566,7 +617,14 @@
       "3は画面に出た内容です。",
       "戻り値は文字列ではありません。",
       "正解。printの戻り値が代入されます。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "x = print(3)"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-4.3",
@@ -759,7 +817,7 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions、https://docs.python.org/3.14/reference/expressions.html#calls）・組み込み関数（https://docs.python.org/3.14/library/functions.html）。",
     "extra_questions": [
       {
-        "question": "double(3)で整数3が対応する仮引数は？",
+        "question": "次のように定義した関数を呼び出します。呼び出し時に渡した整数3は、どの仮引数に対応しますか？",
         "options": [
           "double",
           "n",
@@ -770,10 +828,17 @@
           "doubleは関数名です。",
           "正解。定義で指定したnに対応します。",
           "returnは値を返す文のキーワードです。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def double(n):\n    return n * 2\n\ndouble(3)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "return n * 2 の役割は？",
+        "question": "次の関数の本体にあるreturnの文には、どのような役割がありますか？",
         "options": [
           "評価結果を呼び出し側に返して本体を終了する",
           "nを自動的に2へ変更する",
@@ -784,10 +849,17 @@
           "正解。呼び出し式の値として利用できます。",
           "nを変更する代入はありません。",
           "表示の指定ではありません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def double(n):\n    return n * 2"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "関数を定義しただけでは本体の通常の文は？",
+        "question": "次のコードは関数を定義するだけで、呼び出していません。字下げされた本体のprintはいつ実行されますか？",
         "options": [
           "関数の定義時に一度実行する",
           "同じコードを二度実行する",
@@ -798,7 +870,14 @@
           "定義と呼び出しの時点は別です。",
           "定義だけでは本体に入りません。",
           "呼び出しで本体の処理が行われます。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def ready():\n    print(\"準備完了\")"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "定義と実行の反復"
       }
     ],
     "prerequisites": [
@@ -841,7 +920,7 @@
         "task": "字下げで所属が変わると表示されない。"
       }
     ],
-    "question": "def double(n): の本体が実行される時点は？",
+    "question": "次の関数を定義します。字下げされた本体の計算とreturnは、いつ実行されますか？",
     "options": [
       "double(3)などで呼び出したとき",
       "定義の時点で必ず一度",
@@ -852,7 +931,14 @@
       "正解。呼び出しによって本体が実行されます。",
       "定義では関数を作り名前を設定します。",
       "保存と実行は別です。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "def double(n):\n    return n * 2"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-4.4",
@@ -979,7 +1065,7 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions、https://docs.python.org/3.14/reference/expressions.html#calls）・組み込み関数（https://docs.python.org/3.14/library/functions.html）。",
     "extra_questions": [
       {
-        "question": "double(5)を次に呼び出したとき内部のnは？",
+        "question": "次のコードでdouble(3)に続いてdouble(5)を呼び出します。2回目の呼び出しで、関数内部の名前nはどの整数を指しますか？",
         "options": [
           "5",
           "3",
@@ -990,10 +1076,17 @@
           "正解。今回の引数5が対応します。",
           "前の呼び出しの仮引数ではありません。",
           "外側の名前とは別です。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def double(n):\n    return n * 2\n\ndouble(3)\ndouble(5)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "図の二つの枠は何を示す？",
+        "question": "本文の関数呼び出しの図では、名前を保持する二つの枠を分けて描いています。この二つの枠は何を示していますか？",
         "options": [
           "物理メモリ番地",
           "外側と内部の名前の対応",
@@ -1004,10 +1097,12 @@
           "実行状態の概念図です。",
           "正解。別の範囲の名前を比較しています。",
           "大小を比べる図ではありません。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "図の読み方の追加確認"
       },
       {
-        "question": "外側のnが8のとき、仮引数nで関数に整数2を渡したら？",
+        "question": "次のコードの最後の行で関数を呼び出したとき、関数内部の仮引数nと外側の名前nはそれぞれ何を指しますか？",
         "options": [
           "内部2、外側8",
           "外側と内部のnがともに2",
@@ -1018,10 +1113,17 @@
           "別の名前の対応が用意されます。",
           "仮引数への束縛は外側を更新しません。",
           "外側への削除の指示はありません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "n = 8\ndef double(n):\n    return n * 2\n\ndouble(2)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "局所名の反復"
       },
       {
-        "question": "外側にfee = 20、関数内に result = fee * n と return result。print(total(2)) の後で print(result) は？",
+        "question": "次のコードを先頭から実行します。画面に何が表示されるか、またはどのような失敗が起こるかを選んでください。",
         "options": [
           "40を表示してからNameError",
           "40を二度表示して正常終了",
@@ -1039,7 +1141,14 @@
             "stdout": "40\n",
             "error": "NameError"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "fee = 20\ndef total(n):\n    result = fee * n\n    return result\n\nprint(total(2))\nprint(result)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "局所名と外側の名前の発展"
       }
     ],
     "prerequisites": [
@@ -1129,7 +1238,7 @@
         ]
       ]
     },
-    "question": "double(3) の実行中、外側のn=100は？",
+    "question": "次のコードの最後の行でdouble(3)を呼び出します。関数の本体を実行している間、関数の外側の名前nは何を指していますか？",
     "options": [
       "削除される",
       "3になる",
@@ -1140,7 +1249,14 @@
       "名前を削除する指示はありません。",
       "仮引数nは別の局所的な対応です。",
       "正解。外側への代入をしていません。"
-    ]
+    ],
+    "question_code": [
+      {
+        "code": "n = 100\ndef double(n):\n    result = n * 2\n    return result\n\ndouble(3)"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-4.5",
@@ -1297,7 +1413,7 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions、https://docs.python.org/3.14/reference/expressions.html#calls）・組み込み関数（https://docs.python.org/3.14/library/functions.html）。",
     "extra_questions": [
       {
-        "question": "戻り値が整数6という仕様でprint(6)だけを実行する関数は？",
+        "question": "整数を返す関数が必要で、ある入力について期待する戻り値は6です。次の関数はこの条件を満たしていますか？",
         "options": [
           "満たす",
           "6が見えれば戻り値は不要",
@@ -1308,24 +1424,33 @@
           "表示と戻り値は別です。",
           "後の計算に整数6が必要な仕様です。",
           "正解。呼び出し結果が仕様と異なります。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def answer():\n    print(6)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "同じ仕様をn+nとn*2の両方で満たせる？",
+        "question": "整数nを受け取って2倍を返す仕様を考えます。n + nとn * 2という異なる式を用いて同じ仕様を実現できますか？",
         "options": [
-          "コードの文字が同じ場合のみ可能",
-          "整数の範囲で可能",
-          "常に不可能"
+          "コードの文字が同じ場合だけ可能",
+          "整数を引数とする仕様なら可能",
+          "異なる式では常に不可能"
         ],
         "correct": 1,
         "feedback": [
           "仕様は実装の文字の一致を求めていません。",
           "正解。定めた整数の範囲では結果が同じです。",
           "要求と実現方法を区別します。"
-        ]
+        ],
+        "required": false,
+        "requirement_reason": "同じ仕様の別実装の追加確認"
       },
       {
-        "question": "整数を返し、表示しない仕様で、本体がprint(4)のみなら？",
+        "question": "整数4を戻り値として返し、関数自身は何も表示しないという仕様です。次の関数は二つの条件をどのように満たしますか？",
         "options": [
           "整数を返すという条件だけ満たす",
           "画面に表示しないという条件だけ満たす",
@@ -1336,7 +1461,14 @@
           "戻り値はNoneです。",
           "画面への表示も行われます。",
           "画面に4を表示し、Noneを返すので両条件に反します。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def answer():\n    print(4)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       }
     ],
     "prerequisites": [
@@ -1361,18 +1493,20 @@
         "task": "関数の画面出力と戻り値の両方を確認する。"
       }
     ],
-    "question": "前提条件を整数と決めることは？",
+    "question": "関数に渡す引数は整数でなければならない、という前提条件を仕様として決めました。これは何を意味しますか？",
     "options": [
-      "Pythonが必ず他の型を拒否する",
-      "利用する側が満たすべき条件を定めること",
-      "結果を表示する指示"
+      "Pythonが必ず整数以外の入力を拒否する",
+      "関数を利用する側が満たすべき条件を定める",
+      "結果を画面に表示することを指定する"
     ],
     "correct": 1,
     "feedback": [
       "仕様と自動検査は別です。",
       "正解。必要なら実装で型や条件を確認します。",
       "戻り値の仕様とは別です。"
-    ]
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-4.6",
@@ -1565,21 +1699,28 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions、https://docs.python.org/3.14/reference/expressions.html#calls）・組み込み関数（https://docs.python.org/3.14/library/functions.html）。",
     "extra_questions": [
       {
-        "question": "int(\"0012\") をstrで文字列に戻すと？",
+        "question": "次のコードを実行したとき、画面にどの文字が表示されますか？",
         "options": [
           "12",
           "0012",
-          "エラー"
+          "変換でエラーになる"
         ],
         "correct": 0,
         "feedback": [
           "正解。整数12の表記を新しく作ります。",
           "先頭の0は整数への変換で失われています。",
           "この変換は正常に行われます。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(str(int(\"0012\")))"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "変換と表記の追加確認"
       },
       {
-        "question": "int(\"abc\") の失敗原因は？",
+        "question": "次の変換を実行するとValueErrorになります。その理由は何ですか？",
         "options": [
           "str型がintに一切対応していない",
           "名前abcが未定義",
@@ -1590,10 +1731,17 @@
           "整数の表記なら文字列から変換可能です。",
           "引用符の中は名前ではありません。",
           "正解。ValueErrorが起きます。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "int(\"abc\")"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "人数の入力が文字列\"0\"の場合、intで変換して1200を割ると？",
+        "question": "会場費1200円を人数で割ります。利用者が入力した文字列が\"0\"である場合を、次のコードで再現します。どの段階でどのような失敗が起こりますか？",
         "options": [
           "文字列が整数の表記でないので変換でValueError",
           "変換成功後にZeroDivisionError",
@@ -1620,10 +1768,17 @@
             "stdout": "",
             "error": "ValueError"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "people = int(\"0\")\nprint(1200 / people)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
-        "question": "会場費1200円を正の整数の人数で割る仕様。文字列\"-2\"をintで変換して割る場合は？",
+        "question": "会場費1200円を、正の整数の参加者数で割るという仕様です。利用者の入力が\"-2\"の場合を次のコードで再現します。変換と計算の成功・失敗、および仕様への適合について正しい説明を選んでください。",
         "options": [
           "変換でValueErrorとなり計算に進まない",
           "変換・除算に成功するが人数の仕様には反する",
@@ -1640,7 +1795,14 @@
             "code": "people = int(\"-2\")\nprint(1200 / people)",
             "stdout": "-600.0\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "people = int(\"-2\")\nprint(1200 / people)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "入力仕様の追加確認"
       }
     ],
     "prerequisites": [
@@ -1719,7 +1881,7 @@
         "task": "負数は変換・計算に成功するが人数の仕様に不適合。"
       }
     ],
-    "question": "利用者がinputで12と入力したときの通常の戻り値は？",
+    "question": "inputで利用者が12と入力して確定した場合、inputの呼び出しが通常返す値は何ですか？",
     "options": [
       "文字列\"12\"",
       "整数12",
@@ -1730,7 +1892,9 @@
       "正解。入力した文字を受け取ります。",
       "整数への変換が必要です。",
       "入力の内容を返します。"
-    ]
+    ],
+    "required": true,
+    "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
   },
   {
     "id": "R3-4.7",
@@ -1739,7 +1903,7 @@
     "title": "短い関数を初見で読む",
     "goal": "関数の引数・局所状態・戻り値を追い、AI生成コードの仕様違反を見つける。",
     "track": "python",
-    "body": "<p>この章では<span data-reviewed-term=\"function\">関数</span>を利用する方法と自分で関数を定義する方法を学びました。以下の解答付き例題は、記法を何も見ずに書けるかではなく、与えられた<span data-reviewed-term=\"source\">コード</span>を理解し、必要な<span data-reviewed-term=\"condition\">条件</span>を満たしているかを判定できるかを確かめます。</p>\n<h3>問題1：二回の呼び出しを追う</h3>\n<p>次の関数は受け取った<span data-reviewed-term=\"integer_r3\">整数</span>に2を足し、その<span data-reviewed-term=\"result\">結果</span>を3倍して返します。各呼び出しで<span data-reviewed-term=\"parameter_r3\">仮引数</span>xが何を指すか、resultの<span data-reviewed-term=\"value\">値</span>、<span data-reviewed-term=\"return_value\">戻り値</span>、画面に出る文字を予測してから結果を確認します。</p>\n<pre class=\"prediction\"><code>def adjust(x):\n    result = x + 2\n    return result * 3\n\nprint(adjust(4))\nprint(adjust(0))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def adjust(x):\n    result = x + 2\n    return result * 3\n\nprint(adjust(4))\nprint(adjust(0))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>18\n6</pre></div></details>\n<details class=\"chapter3-layer\"><summary>読解の根拠</summary><p>1回目はxが4、resultが6、戻り値が18です。2回目はxが0、resultが2、戻り値が6です。各呼び出しの局所的な<span data-reviewed-term=\"name\">名前</span>の対応は別々で、外側の<span data-reviewed-term=\"print\">print</span>が戻り値を表示します。</p></details><h3>問題2：表示と戻り値の取り違え</h3>\n<p>整数を一つ渡すとその数に10を足した整数を返す関数を作りたいとします。関数自身は表示しないという<span data-reviewed-term=\"specification\">仕様</span>です。<span data-reviewed-term=\"ai\">AI</span>が次のコードを提案しました。最後の行で戻り値をさらに2倍したいのですが、どの行が問題になるでしょうか。</p>\n<pre class=\"prediction\"><code>def add_ten(n):\n    print(n + 10)\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def add_ten(n):\n    print(n + 10)\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>15</pre></div><p class=\"r3-error\">エラーの種類：<span data-reviewed-term=\"type_error\">TypeError</span></p></details>\n<details class=\"chapter3-layer\"><summary>原因と修正指示</summary><p>本体のprintは15を表示しますが、関数は<span data-reviewed-term=\"none\">None</span>を返すためanswerはNoneです。Noneと整数2の乗算はできません。「本体のprintをreturnに変更し、整数の戻り値を後の計算で使えるようにする」と指示します。</p></details><pre><code>def add_ten(n):\n    return n + 10\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>30</pre></div>\n<h3>問題3：受け取った文字を変換して渡す</h3>\n<p><span data-reviewed-term=\"input\">入力</span>で<span data-reviewed-term=\"string\">文字列</span>として受け取った数の3倍を整数として求めたいとします。次のコードは入力後の固定文字列を使う試作です。<span data-reviewed-term=\"argument\">引数</span>の<span data-reviewed-term=\"type\">型</span>、関数の戻り値の型、<span data-reviewed-term=\"output\">出力</span>を予測してから<span data-reviewed-term=\"execution\">実行</span>してください。</p>\n<pre class=\"prediction\"><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(text))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(text))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>777</pre></div></details>\n<details class=\"chapter3-layer\"><summary>修正案と理由</summary><p>引数は文字列\"7\"なのでn * 3は文字列を3回繰り返します。数の3倍が必要なら呼び出す前にint(text)で整数へ<span data-reviewed-term=\"conversion\">変換</span>し、triple(int(text))とします。abcのような入力は変換に失敗するため、正常な整数の表記を前提とするか、異常時の扱いも仕様に定める必要があります。</p></details><pre><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(int(text)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>21</pre></div>\n<p>この章で分かるようになったことは、<span data-reviewed-term=\"processing\">処理</span>を名前でまとめて利用すること、呼び出すたびに<span data-reviewed-term=\"state\">状態</span>を追うこと、値を渡すことと表示することの区別です。次の章では、比較の結果によって実行する文を選ぶ仕組みを学びます。</p>\n<h3>復習と章末評価</h3><p>上の解答付き例題と下の復習問題で読解方法を確認します。その後に別のコードを使う章末評価8問へ進みます。最初の回答を記録するので、選択肢を開く前に答えと理由を考えてください。理由の自己説明は採点しません。初回と最新の成績は別々に集計します。</p>",
+    "body": "<p>この章では<span data-reviewed-term=\"function\">関数</span>を利用する方法と自分で関数を定義する方法を学びました。以下の解答付き例題は、記法を何も見ずに書けるかではなく、与えられた<span data-reviewed-term=\"source\">コード</span>を理解し、必要な<span data-reviewed-term=\"condition\">条件</span>を満たしているかを判定できるかを確かめます。</p>\n<h3>問題1：二回の呼び出しを追う</h3>\n<p>次の関数は受け取った<span data-reviewed-term=\"integer_r3\">整数</span>に2を足し、その<span data-reviewed-term=\"result\">結果</span>を3倍して返します。各呼び出しで<span data-reviewed-term=\"parameter_r3\">仮引数</span>xが何を指すか、resultの<span data-reviewed-term=\"value\">値</span>、<span data-reviewed-term=\"return_value\">戻り値</span>、画面に出る文字を予測してから結果を確認します。</p>\n<pre class=\"prediction\"><code>def adjust(x):\n    result = x + 2\n    return result * 3\n\nprint(adjust(4))\nprint(adjust(0))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def adjust(x):\n    result = x + 2\n    return result * 3\n\nprint(adjust(4))\nprint(adjust(0))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>18\n6</pre></div></details>\n<details class=\"chapter3-layer\"><summary>読解の根拠</summary><p>1回目はxが4、resultが6、戻り値が18です。2回目はxが0、resultが2、戻り値が6です。各呼び出しの局所的な<span data-reviewed-term=\"name\">名前</span>の対応は別々で、外側の<span data-reviewed-term=\"print\">print</span>が戻り値を表示します。</p></details><h3>問題2：表示と戻り値の取り違え</h3>\n<p>整数を一つ渡すとその数に10を足した整数を返す関数を作りたいとします。関数自身は表示しないという<span data-reviewed-term=\"specification\">仕様</span>です。<span data-reviewed-term=\"ai\">AI</span>が次のコードを提案しました。最後の行で戻り値をさらに2倍したいのですが、どの行が問題になるでしょうか。</p>\n<pre class=\"prediction\"><code>def add_ten(n):\n    print(n + 10)\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def add_ten(n):\n    print(n + 10)\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>15</pre></div><p class=\"r3-error\">エラーの種類：<span data-reviewed-term=\"type_error\">TypeError</span></p></details>\n<details class=\"chapter3-layer\"><summary>原因と修正指示</summary><p>本体のprintは15を表示しますが、関数は<span data-reviewed-term=\"none\">None</span>を返すためanswerはNoneです。Noneと整数2の乗算はできません。「本体のprintをreturnに変更し、整数の戻り値を後の計算で使えるようにする」と指示します。</p></details><pre><code>def add_ten(n):\n    return n + 10\n\nanswer = add_ten(5)\nprint(answer * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>30</pre></div>\n<h3>問題3：受け取った文字を変換して渡す</h3>\n<p><span data-reviewed-term=\"input\">入力</span>で<span data-reviewed-term=\"string\">文字列</span>として受け取った数の3倍を整数として求めたいとします。次のコードは入力後の固定文字列を使う試作です。<span data-reviewed-term=\"argument\">引数</span>の<span data-reviewed-term=\"type\">型</span>、関数の戻り値の型、<span data-reviewed-term=\"output\">出力</span>を予測してから<span data-reviewed-term=\"execution\">実行</span>してください。</p>\n<pre class=\"prediction\"><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(text))</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(text))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>777</pre></div></details>\n<details class=\"chapter3-layer\"><summary>修正案と理由</summary><p>引数は文字列\"7\"なのでn * 3は文字列を3回繰り返します。数の3倍が必要なら呼び出す前にint(text)で整数へ<span data-reviewed-term=\"conversion\">変換</span>し、triple(int(text))とします。abcのような入力は変換に失敗するため、正常な整数の表記を前提とするか、異常時の扱いも仕様に定める必要があります。</p></details><pre><code>def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(int(text)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>21</pre></div>\n<p>この章で分かるようになったことは、<span data-reviewed-term=\"processing\">処理</span>を名前でまとめて利用すること、呼び出すたびに<span data-reviewed-term=\"state\">状態</span>を追うこと、値を渡すことと表示することの区別です。次の章では、比較の結果によって実行する文を選ぶ仕組みを学びます。</p>\n<h3>復習と章末評価</h3><p>上の解答付き例題と下の復習問題で読解方法を確認します。その後に別のコードを使う章末評価8問へ進みます。最初の回答を記録するので、回答する前に答えと理由を考えてください。理由の自己説明は採点しません。初回と最新の成績は別々に集計します。</p>",
     "terms": [
       "function",
       "source",
@@ -1887,7 +2051,7 @@
     "source": "Python 3.14 言語リファレンス（https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions、https://docs.python.org/3.14/reference/expressions.html#calls）・組み込み関数（https://docs.python.org/3.14/library/functions.html）。",
     "extra_questions": [
       {
-        "question": "問題2のanswerがNoneになる理由は？",
+        "question": "次のコードでは最初に15が表示され、その後の掛け算で失敗します。名前answerがNoneを指す理由は何ですか？",
         "options": [
           "add_tenが結果を明示的に返していない",
           "printが整数をNoneに変換した",
@@ -1898,10 +2062,17 @@
           "正解。本体は表示だけして正常終了し、Noneを返します。",
           "整数15自体が変更されたわけではありません。",
           "整数5は指定されています。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def add_ten(n):\n    print(n + 10)\n\nanswer = add_ten(5)\nprint(answer * 2)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "本文の例題の復習"
       },
       {
-        "question": "問題3でtriple(text)が777を表示した理由は？",
+        "question": "整数7の3倍を求めるつもりで次のコードを実行しましたが、777が表示されました。なぜですか？",
         "options": [
           "整数7を3倍して777になった",
           "関数が3回呼ばれた",
@@ -1912,10 +2083,17 @@
           "整数なら21です。",
           "呼び出しは一回です。",
           "正解。型に応じた乗算の動作です。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def triple(n):\n    return n * 3\n\ntext = \"7\"\nprint(triple(text))"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "本文の例題の復習"
       },
       {
-        "question": "triple(int(text))で text = \"abc\" の場合、最初に失敗する処理は？",
+        "question": "次のコードを先頭から実行します。どの処理で最初に失敗しますか？",
         "options": [
           "int(text)の変換",
           "triple内部の乗算",
@@ -1926,11 +2104,18 @@
           "正解。文字列abcは整数の表記ではありません。",
           "関数に渡す値を得る前に失敗します。",
           "表示の呼び出しまで進みません。"
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def triple(n):\n    return n * 3\n\ntext = \"abc\"\nprint(triple(int(text)))"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "変換失敗の復習"
       },
       {
         "assessment": "nested-calls",
-        "question": "print(len(\"desk\") + 2) の内側の呼び出しの戻り値と画面出力は？",
+        "question": "次のコードについて、内側のlenの呼び出しが返す値と、外側のprintが画面に表示する数を、この順に選んでください。",
         "options": [
           "None、6",
           "6、4",
@@ -1949,11 +2134,18 @@
             "mode": "exec",
             "stdout": "6\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "print(len(\"desk\") + 2)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "return-versus-output",
-        "question": "def inc(x): の本体が print(x + 4) だけで、外側で a = inc(7)、print(a) とすると？",
+        "question": "次のコードを先頭から実行します。画面に表示される内容と、最後に名前aが指す値を選んでください。",
         "options": [
           "11だけを表示し、aは11",
           "11とNoneを表示し、aはNone",
@@ -1972,11 +2164,18 @@
             "mode": "exec",
             "stdout": "11\nNone\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def inc(x):\n    print(x + 4)\n\na = inc(7)\nprint(a)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "definition-timing",
-        "question": "def greet(): の本体に print(\"中\")、その外に print(\"外\") がある。呼び出しを書かない場合は？",
+        "question": "次のコードではgreetを呼び出していません。ファイルを実行すると画面に何が表示されますか？",
         "options": [
           "外だけを表示",
           "何も表示しない",
@@ -1995,11 +2194,18 @@
             "mode": "exec",
             "stdout": "外\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def greet():\n    print(\"中\")\n\nprint(\"外\")"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "local-frame",
-        "question": "外側のkが50。関数calc(k)はkに3を足して返す。print(calc(8))、print(k) の順に実行すると？",
+        "question": "次のコードを実行します。最後の二つのprintによって、どの数がどの順で表示されますか？",
         "options": [
           "53、50",
           "11、11",
@@ -2018,11 +2224,18 @@
             "mode": "exec",
             "stdout": "11\n50\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "k = 50\ndef calc(k):\n    return k + 3\n\nprint(calc(8))\nprint(k)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "return-ends",
-        "question": "def calc(n): の本体が return n - 2、続いて print(\"完了\") である。print(calc(15)) の表示は？",
+        "question": "次のコードを実行したとき、画面に何がどの順番で表示されますか？",
         "options": [
           "13、完了",
           "13だけ",
@@ -2041,15 +2254,22 @@
             "mode": "exec",
             "stdout": "13\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def calc(n):\n    return n - 2\n    print(\"完了\")\n\nprint(calc(15))"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "return後の到達不能な文の追加確認"
       },
       {
         "assessment": "contract",
-        "question": "整数を一つ受け取り、3倍を返し、自身は表示しない仕様。AIの案 def triple_cost(x): の本体 return x + 3 は？",
+        "question": "整数を一つ受け取り、その3倍を返す関数が必要です。関数自身は何も表示してはいけません。AIは次の関数を提案しました。整数4を渡す場合も考え、仕様に合うか判断してください。",
         "options": [
-          "仕様適合。整数を3倍することは3を加えることと同じ",
-          "表示なしの条件は満たすが、4で7を返すため不適合",
-          "仕様適合。表示せず、4を渡すと12が得られる"
+          "3倍と3を加えることは同じなので仕様を満たす",
+          "表示しない条件は満たすが、4を渡すと7を返すので不適合",
+          "関数自身は表示せず、4を渡すと12を返すので適合"
         ],
         "correct": 1,
         "feedback": [
@@ -2064,11 +2284,18 @@
             "mode": "exec",
             "stdout": "7\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def triple_cost(x):\n    return x + 3\n\nprint(triple_cost(4))"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "input-conversion",
-        "question": "text = \"18\"、n = int(text)、print(n + 4) の出力とtextの参照先は？",
+        "question": "次のコードを実行すると何が表示されますか。また、実行後も名前textはどの値を指していますか？",
         "options": [
           "22、文字列\"18\"",
           "184、整数18",
@@ -2087,11 +2314,18 @@
             "mode": "exec",
             "stdout": "22\n"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "text = \"18\"\nn = int(text)\nprint(n + 4)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "この節または章の到達目標に必要な基本理解・判断を確認する。"
       },
       {
         "assessment": "bad-input",
-        "question": "def half(n): の本体 return n / 2、外側 print(half(int(\"2.5\"))) の失敗箇所は？",
+        "question": "次のコードを先頭から実行します。最初に失敗する処理とエラーの種類を選んでください。",
         "options": [
           "half内の除算でZeroDivisionError",
           "外側のprintでNameError",
@@ -2111,7 +2345,14 @@
             "stdout": "",
             "error": "ValueError"
           }
-        ]
+        ],
+        "question_code": [
+          {
+            "code": "def half(n):\n    return n / 2\n\nprint(half(int(\"2.5\")))"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "入れ子の変換失敗の発展"
       }
     ],
     "prerequisites": [
@@ -2156,7 +2397,7 @@
         "task": "別の整数の表記で試し、戻り値の型を推測する。"
       }
     ],
-    "question": "問題1の2回目の呼び出しでresultは？",
+    "question": "次のコードではadjustを二回呼び出します。2回目の呼び出しで、関数本体のresult = x + 2を実行した直後、resultは何を指していますか？",
     "options": [
       "6",
       "2",
@@ -2168,6 +2409,13 @@
       "正解。x=0なので0+2です。",
       "resultはxに2を足した数です。"
     ],
-    "practice_count": 4
+    "practice_count": 4,
+    "question_code": [
+      {
+        "code": "def adjust(x):\n    result = x + 2\n    return result * 3\n\nprint(adjust(4))\nprint(adjust(0))"
+      }
+    ],
+    "required": false,
+    "requirement_reason": "本文の例題の復習"
   }
 ]
