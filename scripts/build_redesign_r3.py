@@ -72,6 +72,13 @@ change("function learningLabel(l) {","function learningLabel(l) {\n        if(l.
 change("track === 'archive' && (j === 0","track === 'python' && (j === 0 || group[j-1][0].id.split('.')[0]!==x.id.split('.')[0]) ? '<h2 class=\"mathhead\">'+(@@R6_CHAPTER_TITLES@@[Number(x.id.slice(3).split('.')[0])-1])+'</h2>' : track === 'archive' && (j === 0")
 change("Python｜第${l.id.split('.')[0]}章","Python｜第${l.id.startsWith('R3-')?l.id.slice(3).split('.')[0]:l.id.split('.')[0]}章")
 change(':l.id}</div><h1>',':learningLabel(l)}</div><h1>')
+# Separate chapter-end assessment and preserve its first attempt in the candidate only.
+change("<h2>理解確認</h2><p>${l.question}</p>","<h2>${l.practice_count?\"復習 1\":\"理解確認\"}</h2><p>${l.question}</p>")
+change("<h2>理解確認 ${i + 2}</h2>","<h2>${q.assessment?\"章末評価 \"+(i+2-lessons[index].practice_count):lessons[index].practice_count?\"復習 \"+(i+2):\"理解確認 \"+(i+2)}</h2>${q.assessment && i+1===lessons[index].practice_count ? '<p class=\"small\">ここから初見の8問です。解答や実行結果を先に見ず、答えと理由を考えて選びます。初回に正解できた問いを数え、理由も説明できるか確認します。誤答・解答確認は初回正答に含めません。後のやり直しは復習として記録します。</p>' : \"\"}")
+change("y[k] = { status: v.status };","y[k] = { status: v.status, ...(question.assessment && ['correct','wrong','revealed'].includes(v.first_status) ? {first_status:v.first_status}: {}) };")
+change("        records[l.id + '/' + i] = {\n          status: revealed ? 'revealed' : j === q.correct ? 'correct' : 'wrong',\n        };","        const key=l.id+'/'+i, status=revealed?'revealed':j===q.correct?'correct':'wrong';\n        const first=records[key]?.first_status;\n        records[key]={status,...(q.assessment?{first_status:first||status}:{})};")
+change("}[r.status];","}[r.status] + (r.first_status ? ' ｜ 初回：'+({correct:'正解',wrong:'誤答',revealed:'解答確認'}[r.first_status]) : '');")
+change("}[records[l.id + '/' + i].status];","}[records[l.id + '/' + i].status] + (q.assessment ? ' ｜ 初回：'+({correct:'正解',wrong:'誤答',revealed:'解答確認'}[records[l.id+'/'+i].first_status]) : '');")
 # Escape candidate question text; the legacy renderer expects some markup.
 change("<p>${l.question}</p>","<p>${l.id.startsWith('R3-')?esc(l.question):l.question}</p>")
 change("l.track==='python' && l.body.includes","l.track!=='math' && l.body.includes")

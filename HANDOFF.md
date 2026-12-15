@@ -1,14 +1,14 @@
 # Pythonを読む — 最新引き継ぎ
-更新日: 2026-12-15。Dontodor3/python-yomu / rebuild/r7。差戻し修正開始時HEAD 2cb3165956937a80733ca7c85b3248c181db169a、独立審査対象原稿blob 9841586de1970ca828b0ee2d399fa7e194a279db。原稿は今回変更。開始時は最新HEAD・差分・CIを確認。
+更新日: 2026-12-15。Dontodor3/python-yomu / rebuild/r7。バッチ2開始時HEAD 9b59a8a52ab3fed3bfca9b2096fa348aed6c33ef。最新HEADとCI・原稿を照合すること。
 
 ## 現状
-- 第1章独立審査（旧版）2節合格・4節差戻し、C1-01〜08。審査原本 docs/education/r7/reviews/chapter1-independent.json を保持。章全体不承認。改訂版への判定移行なし。人間試読0、原稿27/202節。
-- バッチ1: C1-05/06の修正案を実原稿に適用。別コードの試作と同一道具への入力変更を分離し、旧test操作模型を統合、誤問を二問に分離。旧質問・訂正を chapter1-question-repairs.json に記録。検査の例外は記録済み訂正のみ。詳細: docs/education/r7/reviews/chapter1-repair-batch1.md。
-- CPython 3.13.5の5コードの出力確認済み。リポジトリ全体のローカル検査は直接Git接続不可のため未実施。新CIと候補語整合・ブラウザ結果は未確認。PROGRESSの変更対象fingerprintは未確定（次の機械結果で更新）、独立承認0。旧原稿のCI 49421650266 は新原稿の証拠にしない。
+- 第1章の独立審査原本 docs/education/r7/reviews/chapter1-independent.json（旧原稿2合格/4差戻し・C1-01〜08）を保持。現原稿は未承認、人間試読0、原稿27/202節。
+- バッチ1: C1-05/06の修正適用。CI 49432582832 は単体テスト成功、用語判定 type 不足でpilot失敗、後続検査未実行。今回除外理由を記録。バッチ2: C1-07/08修正適用。旧7問を復習、初見8問追加、40問の選択肢位置調整、初回回答記録・検査追加。詳細 docs/education/r7/reviews/chapter1-repair-batch2.md。元のJS・旧教材は変更なし。
+- 新原稿のCIは未確認、全章のfingerprint・教育承認は保留。C1-06訂正前の候補版回答記録の移行も要確認。独立再審査は未実施。
 
 ## 次の作業
-1. 最新CIを確認し、C1-05/06修正の候補語・非退行・動作を検査して問題を解消する。
-2. C1-07/08：旧問は復習として保全し、未見の章末評価を別に設け、正答位置偏りを全章で是正。採点・学習記録の回帰を検査。
-3. C1-01〜04：データの真偽と解釈、操作模型、別文脈の受け渡し、コード・SyntaxError局所カードの修正。章全体著者点検・機械検査と別セッションの独立再審査。第2章移行・承認は保留。
-4. 統括でR7を評価。第2章準備済み資産 docs/education/r7/assets/chapter2.md を次工程で再利用。
-AGENTS.md、WORKFLOW.md、CONTINUITY.md、PROGRESS.json、審査・修正記録と実原稿を読む。旧版・情報数学・main・正式公開は変更しない。利用者に個別校正やファイル操作を委ねない。
+1. 最新CIの結果を確認し、不具合を修正。候補語、非退行、実行、表示、記録を検査。
+2. C1-01〜04を修正：記録の真偽と解釈、旧操作模型・別文脈の入出力、コード・SyntaxErrorの局所カード定義。
+3. 第1章全体の著者点検・機械検査、最新版fingerprintを取得して別セッションへ独立再審査。第2章移行・承認は保留。
+4. 統括でR7を評価後、第2章準備済み docs/education/r7/assets/chapter2.md を再利用。
+AGENTS.md、WORKFLOW.md、CONTINUITY.md、PROGRESS.json、実原稿と審査記録を確認。main・正式公開は禁止。

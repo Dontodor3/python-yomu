@@ -31,7 +31,13 @@ def check_cards(x,decisions):
         else:errs.append({'unresolved':k})
     return errs
 
-def verify_legacy_examples(before,after,repairs=()):
+def question_signature(q):
+    """A choice permutation must keep every option paired with its feedback and correctness."""
+    options=q['options']; feedback=q['feedback']; correct=q['correct']
+    assert len(options)==len(feedback) and len(set(options))==len(options) and 0<=correct<len(options)
+    return (q['question'],sorted((o,feedback[i],i==correct) for i,o in enumerate(options)))
+
+def verify_legacy_examples(before,after,repairs=(),allow_reorder=False):
     """Retain all pilot assets except exact, recorded defect corrections."""
     slots={}
     for repair in repairs:
@@ -41,8 +47,11 @@ def verify_legacy_examples(before,after,repairs=()):
     used=set()
     for l in before:
         n=next(z for z in after if z['stable_id']==l['stable_id'])
-        for field in ('question','options','correct','feedback'):
-            assert n[field]==l[field],(l['stable_id'],field,'changed/removed pilot asset')
+        if allow_reorder:
+            assert question_signature(n)==question_signature(l),(l['stable_id'],'main question changed')
+        else:
+            for field in ('question','options','correct','feedback'):
+                assert n[field]==l[field],(l['stable_id'],field,'changed/removed pilot asset')
         assert n['examples'][:len(l['examples'])]==l['examples'],(l['stable_id'],'examples','changed/removed pilot asset')
         expected=list(l['extra_questions'])
         for j,q in enumerate(expected):
@@ -51,7 +60,11 @@ def verify_legacy_examples(before,after,repairs=()):
                 repair=slots[key]
                 assert repair['before']==q and repair['after']!=q,(key,'repair does not match baseline')
                 expected[j]=repair['after'];used.add(key)
-        assert n['extra_questions'][:len(expected)]==expected,(l['stable_id'],'extra_questions','changed/removed pilot asset')
+        actual=n['extra_questions'][:len(expected)]
+        if allow_reorder:
+            assert len(actual)==len(expected) and all(question_signature(a)==question_signature(b) for a,b in zip(actual,expected)),(l['stable_id'],'extra questions changed')
+        else:
+            assert actual==expected,(l['stable_id'],'extra_questions','changed/removed pilot asset')
     assert used==set(slots),('unused or invalid repair',set(slots)-used)
 
 def prepare(p,chapter):
@@ -101,12 +114,38 @@ def status(p):
     data={'workflow':'R7-pilot','planned_python':len(p.order),'implemented_python':len(p.current),'math':len(p.ids)-len(p.order),'independent_approved':sum(r['independent_ai']=='passed' for r in rows),'human_tested':sum(r['human_trial']=='passed' for r in rows),'next':'第1章の統合独立教育審査（未実施なら保留）。CIの結果と差戻しを確認後、修正・再審査。','rows':rows}
     dump(R/'PROGRESS.json',data);print({k:v for k,v in data.items() if k!='rows'});return data
 
+def check_assessment(lessons):
+    """Check placement, choice distribution, and exact-code non-reuse. Not a learning-effect test."""
+    from collections import Counter
+    questions=[q for l in lessons for q in [l]+l['extra_questions']]
+    for q in questions: question_signature(q)
+    counts=Counter(q['correct'] for q in questions if len(q['options'])>=3)
+    assert min(counts.get(i,0) for i in range(3))>=len(questions)//5,counts
+    assert max(counts.values())<=len(questions)*0.45,counts
+    last=lessons[-1]; n=last['practice_count']; assert n>=1
+    practice=([last]+last['extra_questions'])[:n]
+    fresh=([last]+last['extra_questions'])[n:]
+    assert all(not q.get('assessment') for q in practice)
+    assert len(fresh)>=8 and len({q['assessment'] for q in fresh})==len(fresh)
+    assert len(set(q['correct'] for q in fresh))>=3
+    normalize=lambda s:re.sub(r'\s+','',html.unescape(s))
+    prior=normalize('\n'.join(l['body']+'\n'+'\n'.join(x['code'] for x in l['examples']) for l in lessons))
+    prior+=normalize('\n'.join(q['question']+'\n'+'\n'.join(q['options'])+'\n'+'\n'.join(q['feedback']) for q in questions if not q.get('assessment')))
+    seen=set()
+    for q in fresh:
+        codes={normalize(case['code']) for case in q.get('assessment_cases',[])}
+        for code in codes:
+            assert code not in prior and code not in seen,(q['assessment'],code,'reused code')
+        seen.update(codes)
+    return dict(Counter(q['correct'] for q in questions)),len(fresh)
+
 def pilot(p):
-    ids=chapter_ids(p,'1');before=load(R/'baselines/chapter1-r63.json');after=[p.current[i][1] for i in ids];verify_legacy_examples(before,after,load(R/'reviews/chapter1-question-repairs.json')['repairs'])
+    ids=chapter_ids(p,'1');before=load(R/'baselines/chapter1-r63.json');after=[p.current[i][1] for i in ids];verify_legacy_examples(before,after,load(R/'reviews/chapter1-question-repairs.json')['repairs'],allow_reorder=True)
+    distribution,assessment_count=check_assessment(after)
     decisions=load(R/'reviews/term-decisions.json');errs=[]
     for i in ids:
         x=p.packet(i);es=check_cards(x,decisions[i]);errs.extend([{'id':i,'issue':e} for e in es])
-    report={'chapter':1,'fingerprints':{i:fingerprint(p,i) for i in ids},'examples_preserved':sum(len(x['examples']) for x in before),'questions_preserved':sum(1+len(x['extra_questions']) for x in before),'examples_total':sum(len(x['examples']) for x in after),'questions_total':sum(1+len(x['extra_questions']) for x in after),'cards':sum(len(x['terms']) for x in after),'candidate_decisions':sum(len(x) for x in decisions.values()),'errors':errs,'scope':'structural and pilot nondeletion only; not education approval'}
+    report={'chapter':1,'fingerprints':{i:fingerprint(p,i) for i in ids},'examples_preserved':sum(len(x['examples']) for x in before),'questions_preserved':sum(1+len(x['extra_questions']) for x in before),'examples_total':sum(len(x['examples']) for x in after),'questions_total':sum(1+len(x['extra_questions']) for x in after),'answer_positions':distribution,'unseen_assessment_count':assessment_count,'cards':sum(len(x['terms']) for x in after),'candidate_decisions':sum(len(x) for x in decisions.values()),'errors':errs,'scope':'structural and pilot nondeletion only; not education approval'}
     dump(W/'pilot-structure.json',report);print(report);assert not errs,errs
 
 def main():

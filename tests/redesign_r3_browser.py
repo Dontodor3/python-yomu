@@ -44,6 +44,28 @@ with sync_playwright() as p:
                 page.locator('#dict-close').click()
             assert page.evaluate('({...localStorage})')==before,(ident,'dictionary changed storage')
             assert page.locator('main .exercise').count()==1+len(l['extra_questions'])
+            if l.get('practice_count'):
+                exercises=page.locator('main .exercise')
+                n=l['practice_count']
+                assert exercises.nth(0).locator('h2').inner_text()=='復習 1'
+                assert exercises.nth(n-1).locator('h2').inner_text()==f'復習 {n}'
+                assert exercises.nth(n).locator('h2').inner_text()=='章末評価 1'
+                assert exercises.last.locator('h2').inner_text()=='章末評価 8'
+                for q in l['extra_questions'][n-1:]:
+                    for case in q.get('assessment_cases',[]):
+                        assert case['code'] not in page.locator('#lesson-prose').inner_text()
+                        assert not any(case['code'] in t for t in page.locator('#live-example option').all_inner_texts())
+                assert all(not x for x in exercises.locator('.feedback').all_text_contents())
+                if width==393:
+                    q=l['extra_questions'][n-1]; opts=exercises.nth(n).locator('.answer-option')
+                    wrong=next(i for i in range(len(q['options'])) if i!=q['correct'])
+                    opts.nth(wrong).click();opts.nth(q['correct']).click()
+                    key=l['id']+'/'+str(n)
+                    rec=page.evaluate("(key)=>JSON.parse(localStorage.getItem('py-r6-candidate-v1-records')).answers[key]",key)
+                    assert rec=={'status':'correct','first_status':'wrong'},rec
+                    exercises.nth(n).locator(':scope > button').click()
+                    rec=page.evaluate("(key)=>JSON.parse(localStorage.getItem('py-r6-candidate-v1-records')).answers[key]",key)
+                    assert rec=={'status':'revealed','first_status':'wrong'},rec
             if width==393:
                 for i,q in enumerate([l]+l['extra_questions']):
                     opts=page.locator('main .exercise').nth(i).locator('.answer-option')

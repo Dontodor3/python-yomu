@@ -29,6 +29,20 @@ class Mutation(unittest.TestCase):
   self.assertRaises(AssertionError,p.verify_legacy_examples,b,n)
   n[4]['extra_questions'][0]['correct']=0
   self.assertRaises(AssertionError,p.verify_legacy_examples,b,n,repairs)
+ def test_permutation_preserves_semantic_pairs(self):
+  b=p.load(p.R/'baselines/chapter1-r63.json');n=copy.deepcopy(b)
+  q=n[0];order=list(reversed(range(len(q['options']))))
+  q['options']=[q['options'][i] for i in order];q['feedback']=[q['feedback'][i] for i in order];q['correct']=order.index(q['correct'])
+  p.verify_legacy_examples(b,n,allow_reorder=True)
+  q['feedback'][0]='wrong pairing'
+  self.assertRaises(AssertionError,p.verify_legacy_examples,b,n,(),True)
+ def test_chapter1_assessment(self):
+  lessons=[self.project.current[i][1] for i in p.chapter_ids(self.project,'1')]
+  p.check_assessment(lessons)
+  for q in lessons[-1]['extra_questions']:
+   for case in q.get('assessment_cases',[]):
+    r=subprocess.run([sys.executable,'-c',f"exec(compile({case['code']!r}, '<assessment>', {case['mode']!r}))"],capture_output=True,text=True,timeout=10,check=True)
+    self.assertEqual(r.stdout,case['stdout'],q['assessment'])
  def test_script_and_interactive_display(self):
   for source,script,interactive in [('2 + 3','','5\n'),('print(2 + 3)','5\n','5\n'),('print(3 + 4)','7\n','7\n')]:
    for mode,expected in [('exec',script),('single',interactive)]:
