@@ -1,0 +1,467 @@
+{
+  "chapter": 13,
+  "role": "independent_ai",
+  "session_ref": "審査チャット2 2026-12-16 第11〜16章集約独立教育審査",
+  "round": 1,
+  "reviewed_commit": "a036806b498625069213942d11e4aa49c22ec77c",
+  "manuscript_commit": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
+  "manuscript_blob": "d6d9075075405132fe7a99f4e155d8329f944059",
+  "mechanical_commit": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
+  "mechanical_run": 49725769656,
+  "previous_review": null,
+  "preliminary_record": "docs/education/r7/reviews/chapter111213141516-preliminary-independent.json",
+  "scope": "全節本文・設問・選択肢・解説、局所カード、章限定辞典、資産索引・旧実本文抜粋、個別目標・guardを評価。F25〜F27。",
+  "prior_approval": {
+    "count": 72,
+    "unchanged": true
+  },
+  "mechanical": {
+    "run": 49725769656,
+    "job": 153179913583,
+    "verify_conclusion": "success",
+    "finalize_job": 153185552833,
+    "finalize_conclusion": "success",
+    "verify_steps": 30,
+    "finalize_steps": 9,
+    "all_steps_passed": true,
+    "old_fingerprints_match": 72,
+    "new_fingerprints_match": 44,
+    "browser_checks": 464,
+    "artifact": 16965778282,
+    "independent_execution": "not_run"
+  },
+  "assessment_audit": {
+    "questions": 28,
+    "required": 25,
+    "optional": 3,
+    "fresh": 9,
+    "fresh_required": 7,
+    "F25": "fail",
+    "F26": "pass_existing_ui_and_ci_evidence",
+    "F27": "pass",
+    "all_questions_read": true,
+    "independent_browser_run": false
+  },
+  "lessons": {
+    "test-oracle": {
+      "fingerprint": "e4c8a0228a5808668ed31a915db447e93b39ac442840281591ab5241a1bf23db",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "税抜1200円",
+          "evidence": "10円倍数と税率10%を指定し、手計算1320と誤実装1440を対照。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "税抜1200円",
+          "evidence": "独立した期待値を用い、二条件合格の限界を明示。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "税抜1200円",
+          "evidence": "旧1.9/5.9の独立期待値・誤った演算・複数条件を回収。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "税抜1200円",
+          "evidence": "800円/600円の新しい期待値と試した条件の限界を測る。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "税抜1200円",
+          "evidence": "7カード・税額表の対応を確認。実装カードの税額/税込価格と初出を修正。 欠陥: C13-02"
+        }
+      },
+      "defects": [
+        {
+          "id": "C13-02",
+          "severity": "minor",
+          "status": "open",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "sections": [
+            "test-oracle",
+            "partition",
+            "assertion",
+            "test-quality",
+            "ai-test",
+            "core-gate"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "期待結果",
+          "finding": "用語カードの文脈審査。13.1で期待結果・戻り値の意味ある初出が未リンクで後続表記のみリンク。実装カード/辞典の説明が『税額を計算して返す』だが関数は税込価格を返す。13.2の戻り値・仕様と例外、13.3の例外/ValueError、13.5 AssertionError、13.6の仕様・戻り値、13.7の仕様と検証証拠は文脈上重要なのに参照が不足。",
+          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+          "fix": "既存語の意味を維持し、意味ある節内初出に局所カードを設置。13.1の実装カード/章辞典は税込価格と税額を区別。章末では中心概念だけ選び一般語への機械リンクを避ける。旧辞典・既承認指紋を保全。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "partition": {
+      "fingerprint": "2e1a6b0a2673c55af5bec550bf13ac286820e2915b29f399fc9e0c28723d2109",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "会議室を15分以上90分以下",
+          "evidence": "整数の入力範囲、3分類、代表例と境界前後を具体化。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "会議室を15分以上90分以下",
+          "evidence": "14/15/16/45/89/90/91の戻り値・正常系と異常系を区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "会議室を15分以上90分以下",
+          "evidence": "旧7.10の境界の選定と旧6.11の仕様分類に接続。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "会議室を15分以上90分以下",
+          "evidence": "上限19/20/21、8の誤り、正常な拒否を判定。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "会議室を15分以上90分以下",
+          "evidence": "表は代表値、境界、期待値を説明。既習重要語の参照不足。 欠陥: C13-02"
+        }
+      },
+      "defects": [
+        {
+          "id": "C13-02",
+          "severity": "minor",
+          "status": "open",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "sections": [
+            "test-oracle",
+            "partition",
+            "assertion",
+            "test-quality",
+            "ai-test",
+            "core-gate"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "期待結果",
+          "finding": "用語カードの文脈審査。13.1で期待結果・戻り値の意味ある初出が未リンクで後続表記のみリンク。実装カード/辞典の説明が『税額を計算して返す』だが関数は税込価格を返す。13.2の戻り値・仕様と例外、13.3の例外/ValueError、13.5 AssertionError、13.6の仕様・戻り値、13.7の仕様と検証証拠は文脈上重要なのに参照が不足。",
+          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+          "fix": "既存語の意味を維持し、意味ある節内初出に局所カードを設置。13.1の実装カード/章辞典は税込価格と税額を区別。章末では中心概念だけ選び一般語への機械リンクを避ける。旧辞典・既承認指紋を保全。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "assertion": {
+      "fingerprint": "151aec4a289bacb4f60facdf537f06ceab8bdf596c9e6df63d4a9e90be860877",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "1個180円",
+          "evidence": "成功時無表示、失敗時例外、関数定義と呼出しを順に説明。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "1個180円",
+          "evidence": "assert最適化省略、本番入力/認可と区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "1個180円",
+          "evidence": "旧検証例をassertとテスト関数に拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "1個180円",
+          "evidence": "例外・本番の拒否・正常表示を必須で判定。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "1個180円",
+          "evidence": "3章辞典カードは対応するがValueError等の参照不足。 欠陥: C13-02"
+        }
+      },
+      "defects": [
+        {
+          "id": "C13-02",
+          "severity": "minor",
+          "status": "open",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "sections": [
+            "test-oracle",
+            "partition",
+            "assertion",
+            "test-quality",
+            "ai-test",
+            "core-gate"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "期待結果",
+          "finding": "用語カードの文脈審査。13.1で期待結果・戻り値の意味ある初出が未リンクで後続表記のみリンク。実装カード/辞典の説明が『税額を計算して返す』だが関数は税込価格を返す。13.2の戻り値・仕様と例外、13.3の例外/ValueError、13.5 AssertionError、13.6の仕様・戻り値、13.7の仕様と検証証拠は文脈上重要なのに参照が不足。",
+          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+          "fix": "既存語の意味を維持し、意味ある節内初出に局所カードを設置。13.1の実装カード/章辞典は税込価格と税額を区別。章末では中心概念だけ選び一般語への機械リンクを避ける。旧辞典・既承認指紋を保全。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "test-level": {
+      "fingerprint": "19230b43cbaa7af3023155e70f4a27888f731e4a2b05cdfb20e9aab8086e2f09",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "商品代金の合計が3000円以上",
+          "evidence": "subtotal/shipping/totalを個別→結合の誤り→修正へ進める。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "商品代金の合計が3000円以上",
+          "evidence": "個別合格と結合不合格、受入条件と回帰の目的を区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "商品代金の合計が3000円以上",
+          "evidence": "旧1.9/5.9の複数条件・11/12章の契約を拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "商品代金の合計が3000円以上",
+          "evidence": "受け渡し、退行、受入を3問で判定。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "商品代金の合計が3000円以上",
+          "evidence": "5カードは送料例と整合し、実行例を説明。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "test-quality": {
+      "fingerprint": "587a3e295a357fd0352cd329ef642709a99e90d440f289aafad0cc36348efcdd",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "購入金額が5000円以上",
+          "evidence": "6000だけでは見逃す→4999で失敗、偽陽性/陰性を具体化。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "購入金額が5000円以上",
+          "evidence": "カバレッジ100%は証明ではない、判定の根拠も点検。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "購入金額が5000円以上",
+          "evidence": "旧5.9の境界と期待値、旧1.9のテスト不足を拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "購入金額が5000円以上",
+          "evidence": "高額側だけ、恒真assert、全分岐を評価。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "購入金額が5000円以上",
+          "evidence": "3カードは実例に適合するがAssertionErrorの参照不足。 欠陥: C13-02"
+        }
+      },
+      "defects": [
+        {
+          "id": "C13-02",
+          "severity": "minor",
+          "status": "open",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "sections": [
+            "test-oracle",
+            "partition",
+            "assertion",
+            "test-quality",
+            "ai-test",
+            "core-gate"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "期待結果",
+          "finding": "用語カードの文脈審査。13.1で期待結果・戻り値の意味ある初出が未リンクで後続表記のみリンク。実装カード/辞典の説明が『税額を計算して返す』だが関数は税込価格を返す。13.2の戻り値・仕様と例外、13.3の例外/ValueError、13.5 AssertionError、13.6の仕様・戻り値、13.7の仕様と検証証拠は文脈上重要なのに参照が不足。",
+          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+          "fix": "既存語の意味を維持し、意味ある節内初出に局所カードを設置。13.1の実装カード/章辞典は税込価格と税額を区別。章末では中心概念だけ選び一般語への機械リンクを避ける。旧辞典・既承認指紋を保全。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "ai-test": {
+      "fingerprint": "b4829845503897b718d5e1a0770d8ff3008d1646d4a6f89db260000dcdbcb632",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "商品の個数が4個以上",
+          "evidence": "4の不具合、5/3の既成功、修正前後表から証拠を読む。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "商品の個数が4個以上",
+          "evidence": ">=4と>=3を区別、版・入力・期待・実結果が必要。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "商品の個数が4個以上",
+          "evidence": "旧1.9/7.10の非退行・境界をAI作業へ接続。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "商品の個数が4個以上",
+          "evidence": "5個境界の退行、失敗入力、AI報告の証拠を判定。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "商品の個数が4個以上",
+          "evidence": "3カードと回帰表は整合。仕様・戻り値の参照不足。 欠陥: C13-02"
+        }
+      },
+      "defects": [
+        {
+          "id": "C13-02",
+          "severity": "minor",
+          "status": "open",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "sections": [
+            "test-oracle",
+            "partition",
+            "assertion",
+            "test-quality",
+            "ai-test",
+            "core-gate"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "期待結果",
+          "finding": "用語カードの文脈審査。13.1で期待結果・戻り値の意味ある初出が未リンクで後続表記のみリンク。実装カード/辞典の説明が『税額を計算して返す』だが関数は税込価格を返す。13.2の戻り値・仕様と例外、13.3の例外/ValueError、13.5 AssertionError、13.6の仕様・戻り値、13.7の仕様と検証証拠は文脈上重要なのに参照が不足。",
+          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+          "fix": "既存語の意味を維持し、意味ある節内初出に局所カードを設置。13.1の実装カード/章辞典は税込価格と税額を区別。章末では中心概念だけ選び一般語への機械リンクを避ける。旧辞典・既承認指紋を保全。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "core-gate": {
+      "fingerprint": "1521c529ff68b9bf7175d92af94ec1f4c15b21334952c5acf588623d06643552",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "第1〜13章で学んだ",
+          "evidence": "正数/0/負/空の数え上げ例、任意AI制作を基本ルートと区別。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "第1〜13章で学んだ",
+          "evidence": "期待値と実値、条件修正、元リスト保全を分ける。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "第1〜13章で学んだ",
+          "evidence": "旧4.5の共有検査の同一性確認が必須問で弱まった。"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "第1〜13章で学んだ",
+          "evidence": "9初見・7必須。共有問は別オブジェクト契約検査不足。 欠陥: C13-01"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "第1〜13章で学んだ",
+          "evidence": "例題の解答開閉と任意制作の明示、中心用語参照を補う。 欠陥: C13-02"
+        }
+      },
+      "defects": [
+        {
+          "id": "C13-01",
+          "severity": "minor",
+          "status": "open",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "sections": [
+            "core-gate"
+          ],
+          "category": "assessment",
+          "anchor": "元のリストを変更せず、先頭を0にした別のリストを返す仕様です。",
+          "finding": "PRE13-01確定。正答『元の内容と戻り値を比較』だけでは別オブジェクトという契約を検査しない。入力が空の場合の扱いも未指定。提示コードでは旧内容変更を検出できるが、例えば先頭0の入力で同一リストを返す誤実装を内容比較のみでは見逃す。",
+          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+          "fix": "入力は空でない整数リストと明示（または空の契約を決定）。呼出し前の内容保存、元の内容不変、結果の期待内容、new is not oldを検査する選択肢・解説へ改訂。既習の同一性と結ぶ。revision更新、先頭0もケース候補。"
+        },
+        {
+          "id": "C13-02",
+          "severity": "minor",
+          "status": "open",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "sections": [
+            "test-oracle",
+            "partition",
+            "assertion",
+            "test-quality",
+            "ai-test",
+            "core-gate"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "期待結果",
+          "finding": "用語カードの文脈審査。13.1で期待結果・戻り値の意味ある初出が未リンクで後続表記のみリンク。実装カード/辞典の説明が『税額を計算して返す』だが関数は税込価格を返す。13.2の戻り値・仕様と例外、13.3の例外/ValueError、13.5 AssertionError、13.6の仕様・戻り値、13.7の仕様と検証証拠は文脈上重要なのに参照が不足。",
+          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+          "fix": "既存語の意味を維持し、意味ある節内初出に局所カードを設置。13.1の実装カード/章辞典は税込価格と税額を区別。章末では中心概念だけ選び一般語への機械リンクを避ける。旧辞典・既承認指紋を保全。"
+        }
+      ],
+      "source_unchanged": false
+    }
+  },
+  "defects": [
+    {
+      "id": "C13-01",
+      "severity": "minor",
+      "status": "open",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "sections": [
+        "core-gate"
+      ],
+      "category": "assessment",
+      "anchor": "元のリストを変更せず、先頭を0にした別のリストを返す仕様です。",
+      "finding": "PRE13-01確定。正答『元の内容と戻り値を比較』だけでは別オブジェクトという契約を検査しない。入力が空の場合の扱いも未指定。提示コードでは旧内容変更を検出できるが、例えば先頭0の入力で同一リストを返す誤実装を内容比較のみでは見逃す。",
+      "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+      "fix": "入力は空でない整数リストと明示（または空の契約を決定）。呼出し前の内容保存、元の内容不変、結果の期待内容、new is not oldを検査する選択肢・解説へ改訂。既習の同一性と結ぶ。revision更新、先頭0もケース候補。"
+    },
+    {
+      "id": "C13-02",
+      "severity": "minor",
+      "status": "open",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "sections": [
+        "test-oracle",
+        "partition",
+        "assertion",
+        "test-quality",
+        "ai-test",
+        "core-gate"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "期待結果",
+      "finding": "用語カードの文脈審査。13.1で期待結果・戻り値の意味ある初出が未リンクで後続表記のみリンク。実装カード/辞典の説明が『税額を計算して返す』だが関数は税込価格を返す。13.2の戻り値・仕様と例外、13.3の例外/ValueError、13.5 AssertionError、13.6の仕様・戻り値、13.7の仕様と検証証拠は文脈上重要なのに参照が不足。",
+      "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+      "fix": "既存語の意味を維持し、意味ある節内初出に局所カードを設置。13.1の実装カード/章辞典は税込価格と税額を区別。章末では中心概念だけ選び一般語への機械リンクを避ける。旧辞典・既承認指紋を保全。"
+    }
+  ],
+  "prior_defect_resolution": [],
+  "verdict": "fail",
+  "chapter_verdict": "fail",
+  "summary": {
+    "sections": 7,
+    "passed": 1,
+    "failed": 6,
+    "defect_groups": 2
+  },
+  "limits": "現行版CIのverify30工程とfinalize9工程全成功を実APIで確認。実ログの旧72・新44指紋、2版ビルド、464画面チェック、章別193問・98例・125ケースを保存記録と照合。暫定審査の全本文/119問読解を再利用し、現行原稿・局所カード/章辞典・重点設問・旧資産索引・関連旧実本文抜粋と各節目標を確認。旧資産の全意味単位の網羅照合、全辞典候補の個別除外理由台帳、独立CPython実行、独立ブラウザ再実行、実機、人間試読、指紋/成果物ハッシュ独自再生成、公式原典全再取得は未実施。CIの実行結果は機械証拠であり独立実行とは区別。14章記録は模擬であり実機証拠ではない。利用量未計測。",
+  "publication": "prohibited"
+}

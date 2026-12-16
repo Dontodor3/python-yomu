@@ -1,42 +1,51 @@
 {
+  "chapter": 12,
   "role": "independent_ai",
-  "session_ref": "2026-12-16 審査チャット2 第11・12章限定独立再審査",
-  "round": 2,
-  "reviewed_commit": "e5a69c4f7bca6684c319ee1d2ab2c94b51e7b890",
-  "manuscript_commit": "b5a023534fe4ca14ab886dd8e6d6cee14edeea92",
-  "mechanical_commit": "b5a023534fe4ca14ab886dd8e6d6cee14edeea92",
-  "mechanical_run": 49714941857,
-  "scope": "9欠陥グループ・変更6問/新規1問・追加3例・全14節の変更/依存影響限定再審査。現行原稿と旧4d5d86fの全フィールドおよび設問差分を台帳と独立照合、既存例保全を確認。章限定辞典、局所カード、旧資産索引、実CIログ、新14/旧72指紋、PROGRESS照合。非影響設問・本文・旧資産の旧審査根拠を再利用。F25〜F27を適用。",
+  "session_ref": "審査チャット2 2026-12-16 第11〜16章集約独立教育審査",
+  "round": 3,
+  "reviewed_commit": "a036806b498625069213942d11e4aa49c22ec77c",
+  "manuscript_commit": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
+  "manuscript_blob": "eeb091237b3843a29889328c92d05635cab090a2",
+  "mechanical_commit": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
+  "mechanical_run": 49725769656,
+  "previous_review": {
+    "path": "docs/education/r7/reviews/chapter12-independent-round2-b5a0235.json",
+    "blob": "8b263d4a735a56f5ecee1f0a2b4d3477a63a7b80",
+    "reviewed_commit": "e5a69c4f7bca6684c319ee1d2ab2c94b51e7b890"
+  },
+  "preliminary_record": "docs/education/r7/reviews/chapter111213141516-preliminary-independent.json",
+  "scope": "旧局所合格13節の非影響根拠を再利用、11.6仕様カード修正と11.7依存影響の限定再審査、12指紋不変。",
   "prior_approval": {
     "count": 72,
     "unchanged": true
   },
   "mechanical": {
-    "run": 49714941857,
-    "job": 153144269470,
+    "run": 49725769656,
+    "job": 153179913583,
     "verify_conclusion": "success",
-    "finalize_conclusion": "failure",
-    "manual_verified_recovery": true,
+    "finalize_job": 153185552833,
+    "finalize_conclusion": "success",
+    "verify_steps": 30,
+    "finalize_steps": 9,
     "all_steps_passed": true,
-    "new_fingerprints_match": 14,
     "old_fingerprints_match": 72,
-    "browser_checks": 344,
-    "ci_question_model_cases": 69,
-    "ci_examples": 356,
-    "independent_cpython_version": "3.13.5",
-    "independent_selected_cases": 10,
-    "independent_cpython_errors": 0,
-    "artifact": 16962536301
+    "new_fingerprints_match": 44,
+    "browser_checks": 464,
+    "artifact": 16965778282,
+    "independent_execution": "not_run"
   },
-  "specifications": [
-    "https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement",
-    "https://docs.python.org/3.14/reference/executionmodel.html#resolution-of-names",
-    "https://docs.python.org/3.14/reference/expressions.html#calls"
-  ],
-  "limits": "CPython3.13.5で追加例3、スコープ新問、送料修正前後、正常設計A/B、人数検証、tracebackの計10ケースを独立実行（コードの意味を保持して転記した重点ケース）。CI実ログと保存fingerprint照合、原稿差分は独立比較。artifact内packetの生ハッシュ、fingerprint独自再生成、独立ブラウザ再実行、物理端末・人間試読、旧全意味単位比較、全候補語個別除外理由台帳、Python record/status全体実行は未実施。既存公式確認を再利用。自動finalizer通し成功は別課題。利用量未計測。",
-  "publication": "prohibited",
-  "chapter": 12,
-  "manuscript_blob": "eeb091237b3843a29889328c92d05635cab090a2",
+  "assessment_audit": {
+    "questions": 38,
+    "required": 34,
+    "optional": 4,
+    "fresh": 12,
+    "fresh_required": 11,
+    "F25": "pass",
+    "F26": "pass_existing_ui_and_ci_evidence",
+    "F27": "pass",
+    "all_questions_read": true,
+    "independent_browser_run": false
+  },
   "lessons": {
     "decompose": {
       "fingerprint": "56920f595310096346b09b13426fb5ce6ad314eb1fa1fa3219c253acbc658f0d",
@@ -45,31 +54,31 @@
         "readability": {
           "status": "pass",
           "anchor": "表示の契約は同じでも",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。一体型と分割型、抽象化・再利用を具体例から説明。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。一体型と分割型、抽象化・再利用を具体例から説明。"
         },
         "accuracy": {
           "status": "pass",
           "anchor": "表示の契約は同じでも",
-          "evidence": "負数があれば正常な合計を表示しないという契約へ修正。一体型は120を加算してから負数を検出、分割型は先に全件検証。処理順と表示契約を区別。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。負数があれば正常な合計を表示しないという契約へ修正。一体型は120を加算してから負数を検出、分割型は先に全件検証。処理順と表示契約を区別。"
         },
         "legacy": {
           "status": "pass",
           "anchor": "表示の契約は同じでも",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。旧5.7/5.8の値と表示を設計に統合。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。旧5.7/5.8の値と表示を設計に統合。"
         },
         "assessment": {
           "status": "pass",
           "anchor": "表示の契約は同じでも",
-          "evidence": "index1/2の選択肢位置だけを変更し正解と解説を対応させ、局所偏りを解消。revision更新。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。index1/2の選択肢位置だけを変更し正解と解説を対応させ、局所偏りを解消。revision更新。"
         },
         "terms_and_figures": {
           "status": "pass",
           "anchor": "表示の契約は同じでも",
-          "evidence": "例外・ValueErrorの局所カードが負数検証に対応。非変更カードの0以上は各金額条件に合う。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。例外・ValueErrorの局所カードが負数検証に対応。非変更カードの0以上は各金額条件に合う。"
         }
       },
       "defects": [],
-      "source_unchanged": false
+      "source_unchanged": true
     },
     "scope": {
       "fingerprint": "5e2f24f06e8d6675b7f1d2e7f069f3304329e94aa4bdbc0d888b50be81f675cd",
@@ -78,31 +87,31 @@
         "readability": {
           "status": "pass",
           "anchor": "コード上の定義位置",
-          "evidence": "outer/innerの囲む定義とread_rate/callerの動的呼出しを対照。LEGBの各名称と仮引数の局所性を説明。旧未束縛例と外部リスト変更へ連続。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。outer/innerの囲む定義とread_rate/callerの動的呼出しを対照。LEGBの各名称と仮引数の局所性を説明。旧未束縛例と外部リスト変更へ連続。"
         },
         "accuracy": {
           "status": "pass",
           "anchor": "コード上の定義位置",
-          "evidence": "定義位置で探索、呼出し元の局所を探索しない。追加2例を独立実行して30/10を確認。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。定義位置で探索、呼出し元の局所を探索しない。追加2例を独立実行して30/10を確認。"
         },
         "legacy": {
           "status": "pass",
           "anchor": "コード上の定義位置",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。第4章の局所名とフレーム、第9章の共有を統合。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。第4章の局所名とフレーム、第9章の共有を統合。"
         },
         "assessment": {
           "status": "pass",
           "anchor": "コード上の定義位置",
-          "evidence": "新規index4必須。get_pointsとlocal_pointsの8/15を選び、独立実行で合計23を確認。全誤答の理由とrevisionを確認。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。新規index4必須。get_pointsとlocal_pointsの8/15を選び、独立実行で合計23を確認。全誤答の理由とrevisionを確認。"
         },
         "terms_and_figures": {
           "status": "pass",
           "anchor": "コード上の定義位置",
-          "evidence": "NameError/UnboundLocalErrorと再束縛のリンク・カードは文脈に適合。公式名前探索参照。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。NameError/UnboundLocalErrorと再束縛のリンク・カードは文脈に適合。公式名前探索参照。"
         }
       },
       "defects": [],
-      "source_unchanged": false
+      "source_unchanged": true
     },
     "arguments": {
       "fingerprint": "259659907f7ddc5fb13a9b9e76072279600b87e84952abf3a9936557acc1bb45",
@@ -111,31 +120,31 @@
         "readability": {
           "status": "pass",
           "anchor": "エラーの種類",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。省略と位置/キーワード対応、誤った呼出しを順に説明。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。省略と位置/キーワード対応、誤った呼出しを順に説明。"
         },
         "accuracy": {
           "status": "pass",
           "anchor": "エラーの種類",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。既定値の使用、重複、必須値不足のTypeErrorが正確。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。既定値の使用、重複、必須値不足のTypeErrorが正確。"
         },
         "legacy": {
           "status": "pass",
           "anchor": "エラーの種類",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。旧5.7の引数評価と呼出しは4.1で回収済み。名前指定・既定値を発展。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。旧5.7の引数評価と呼出しは4.1で回収済み。名前指定・既定値を発展。"
         },
         "assessment": {
           "status": "pass",
           "anchor": "エラーの種類",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。4問全必須、具体コードで対応・重複・不足を判断。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。4問全必須、具体コードで対応・重複・不足を判断。"
         },
         "terms_and_figures": {
           "status": "pass",
           "anchor": "エラーの種類",
-          "evidence": "TypeErrorのエラー種類表示で局所リンク、引数不足・重複をカードで確認。公式呼出し参照。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。TypeErrorのエラー種類表示で局所リンク、引数不足・重複をカードで確認。公式呼出し参照。"
         }
       },
       "defects": [],
-      "source_unchanged": false
+      "source_unchanged": true
     },
     "defaults": {
       "fingerprint": "3070f978b50fb71e698578392c4be2f8205645a517ab286286f383eba28c7d66",
@@ -144,31 +153,31 @@
         "readability": {
           "status": "pass",
           "anchor": "def文が実行されて関数が作られる時点",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。同じリストを用いる結果から定義時評価→None契約へ導く。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。同じリストを用いる結果から定義時評価→None契約へ導く。"
         },
         "accuracy": {
           "status": "pass",
           "anchor": "def文が実行されて関数が作られる時点",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。定義時の評価、再束縛、明示リスト変更、数の既定値6/15が正確。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。定義時の評価、再束縛、明示リスト変更、数の既定値6/15が正確。"
         },
         "legacy": {
           "status": "pass",
           "anchor": "def文が実行されて関数が作られる時点",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。第9章の同一性・共有資産を実例と操作で継承。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。第9章の同一性・共有資産を実例と操作で継承。"
         },
         "assessment": {
           "status": "pass",
           "anchor": "def文が実行されて関数が作られる時点",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。4問全必須、共有・別個体・明示指定。章末にも定義時評価の任意転移。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。4問全必須、共有・別個体・明示指定。章末にも定義時評価の任意転移。"
         },
         "terms_and_figures": {
           "status": "pass",
           "anchor": "def文が実行されて関数が作られる時点",
-          "evidence": "仮引数の既定値、内容を変更できる性質、None、参照、不変を初出で意味に沿ってリンク。Noneの契約と定義時評価を保持。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。仮引数の既定値、内容を変更できる性質、None、参照、不変を初出で意味に沿ってリンク。Noneの契約と定義時評価を保持。"
         }
       },
       "defects": [],
-      "source_unchanged": false
+      "source_unchanged": true
     },
     "effects": {
       "fingerprint": "c5b5b94246f9d97b6e2f4c3c36e147c6977201c66b053890a076858f1b5323b8",
@@ -177,31 +186,31 @@
         "readability": {
           "status": "pass",
           "anchor": "戻り値が引数以外の状態に依存するか",
-          "evidence": "比較軸を戻り値・外への変更・戻り値の引数外依存と統一、with_bonus行を追加し、呼出し側printと関数自体を分離。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。比較軸を戻り値・外への変更・戻り値の引数外依存と統一、with_bonus行を追加し、呼出し側printと関数自体を分離。"
         },
         "accuracy": {
           "status": "pass",
           "anchor": "戻り値が引数以外の状態に依存するか",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。例は正確、純粋関数の定義は整数入力に限定。表の外部依存の軸を揃える。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。例は正確、純粋関数の定義は整数入力に限定。表の外部依存の軸を揃える。"
         },
         "legacy": {
           "status": "pass",
           "anchor": "戻り値が引数以外の状態に依存するか",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。旧3.5.2/8.5の共有、旧5.8のprintのNoneを回収。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。旧3.5.2/8.5の共有、旧5.8のprintのNoneを回収。"
         },
         "assessment": {
           "status": "pass",
           "anchor": "戻り値が引数以外の状態に依存するか",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。4問必須3、副作用/状態依存/純粋計算。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。4問必須3、副作用/状態依存/純粋計算。"
         },
         "terms_and_figures": {
           "status": "pass",
           "anchor": "戻り値が引数以外の状態に依存するか",
-          "evidence": "5関数比較表が直前例と対応。Noneを無作用と混同しないカード、整数リストの入力前提を確認。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。5関数比較表が直前例と対応。Noneを無作用と混同しないカード、整数リストの入力前提を確認。"
         }
       },
       "defects": [],
-      "source_unchanged": false
+      "source_unchanged": true
     },
     "recursion": {
       "fingerprint": "77b48a16711b76882d321e0442338b0b829fe2482827d548566a5b9659984403",
@@ -210,31 +219,31 @@
         "readability": {
           "status": "pass",
           "anchor": "RecursionError",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。3までの合計から小問題、基底条件、戻りの順を段階化。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。3までの合計から小問題、基底条件、戻りの順を段階化。"
         },
         "accuracy": {
           "status": "pass",
           "anchor": "RecursionError",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。入力前提・局所名・基底条件到達・再帰深さ制限の説明が正確。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。入力前提・局所名・基底条件到達・再帰深さ制限の説明が正確。"
         },
         "legacy": {
           "status": "pass",
           "anchor": "RecursionError",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。既習呼出しフレームとfor累積を接続。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。既習呼出しフレームとfor累積を接続。"
         },
         "assessment": {
           "status": "pass",
           "anchor": "RecursionError",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。4問全必須、基底条件/伝播/別呼出し/停止。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。4問全必須、基底条件/伝播/別呼出し/停止。"
         },
         "terms_and_figures": {
           "status": "pass",
           "anchor": "RecursionError",
-          "evidence": "RecursionErrorを局所カードと章限定辞典に追加し、呼出しフレーム・基底条件と接続、公式例外定義への直接リンク。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。RecursionErrorを局所カードと章限定辞典に追加し、呼出しフレーム・基底条件と接続、公式例外定義への直接リンク。"
         }
       },
       "defects": [],
-      "source_unchanged": false
+      "source_unchanged": true
     },
     "design-check": {
       "fingerprint": "c52616d54bf7fa59eaa4b2f2f74dd845da64a4a4c9c9e0121716c6fdca0aa7eb",
@@ -243,48 +252,41 @@
         "readability": {
           "status": "pass",
           "anchor": "補正結果を一覧として他の処理で",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。任意例題と新規初見評価を分離。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。任意例題と新規初見評価を分離。"
         },
         "accuracy": {
           "status": "pass",
           "anchor": "補正結果を一覧として他の処理で",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。各関数の出力・例外・戻り値・再帰の正答は正確。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。各関数の出力・例外・戻り値・再帰の正答は正確。"
         },
         "legacy": {
           "status": "pass",
           "anchor": "補正結果を一覧として他の処理で",
-          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。旧5.7/5.8と共有の設計への適用。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。旧審査の非影響根拠を再利用。差分と依存影響を照合。旧5.7/5.8と共有の設計への適用。"
         },
         "assessment": {
           "status": "pass",
           "anchor": "補正結果を一覧として他の処理で",
-          "evidence": "index1必須初見。正常なA/B両案の面積28表示を独立確認。Bはrectangle_areaの値を再利用でき、表示変更・計算検査の責務を区別、追加利用の13も確認。要件に対し正答が一意。revision更新。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。index1必須初見。正常なA/B両案の面積28表示を独立確認。Bはrectangle_areaの値を再利用でき、表示変更・計算検査の責務を区別、追加利用の13も確認。要件に対し正答が一意。revision更新。"
         },
         "terms_and_figures": {
           "status": "pass",
           "anchor": "補正結果を一覧として他の処理で",
-          "evidence": "元リストを変更しない気温補正仕様と再利用の局所カードが対応。任意例題の解答foldと一覧表示の非変更根拠を再利用。"
+          "evidence": "現行と旧指紋一致（またはvalidateの非影響フィールド不変）。旧独立根拠を再利用。元リストを変更しない気温補正仕様と再利用の局所カードが対応。任意例題の解答foldと一覧表示の非変更根拠を再利用。"
         }
       },
       "defects": [],
-      "source_unchanged": false
+      "source_unchanged": true
     }
   },
   "defects": [],
-  "assessment_audit": {
-    "questions": 38,
-    "required": 34,
-    "optional": 4,
-    "fresh": 12,
-    "fresh_required": 11,
-    "changed_or_added": 4,
-    "all_changed_pass": true,
-    "previous_nonchanged_review_reused": true,
-    "chapter_ui_unchanged": true,
-    "F25": "pass",
-    "F26": "pass",
-    "F27": "pass"
-  },
+  "prior_defect_resolution": [
+    {
+      "id": "C1112-01",
+      "verdict": "pass",
+      "evidence": "11.6仕様カードが1〜6の整数を受理し0/7拒否へ修正。11.7原稿不変、依存指紋のみ更新。残り12指紋同一。"
+    }
+  ],
   "verdict": "pass",
   "chapter_verdict": "pass",
   "summary": {
@@ -293,37 +295,6 @@
     "failed": 0,
     "defect_groups": 0
   },
-  "previous_review": {
-    "path": "docs/education/r7/reviews/chapter12-independent-round1-4d5d86f.json",
-    "blob": "c4ee281509e7a5bfdd363643451e7c4d27673fb1",
-    "review_commit": "e8b4b57f885b1c9262d1dcd8048776c59d5309a6",
-    "reviewed_commit": "500e8fb83d7497b272dc07dc921d5a3574a349f9"
-  },
-  "prior_defect_resolution": [
-    {
-      "id": "C12-01",
-      "verdict": "pass",
-      "evidence": "一体型の部分集計を許容する表示契約と分割型の全件検証先行を明記。選択肢位置も改善。"
-    },
-    {
-      "id": "C12-02",
-      "verdict": "pass",
-      "evidence": "LEGB・定義位置と呼出し元の2例、新規必須評価で区別。独立実行確認。"
-    },
-    {
-      "id": "C12-03",
-      "verdict": "pass",
-      "evidence": "with_bonus行追加、戻り値の引数外状態への依存で列統一、表示副作用と外部状態読み取りを分離。"
-    },
-    {
-      "id": "C12-04",
-      "verdict": "pass",
-      "evidence": "章末index1で両正常案の数値再利用・独立検査・表示変更を比較。独立実行確認。"
-    },
-    {
-      "id": "C1112-01",
-      "verdict": "partial",
-      "evidence": "指定された用語マーカー、局所カード、章限定RecursionError、公式参照は改善。11.6仕様カードの0以上のみ残存。"
-    }
-  ]
+  "limits": "現行版CIのverify30工程とfinalize9工程全成功を実APIで確認。実ログの旧72・新44指紋、2版ビルド、464画面チェック、章別193問・98例・125ケースを保存記録と照合。暫定審査の全本文/119問読解を再利用し、現行原稿・局所カード/章辞典・重点設問・旧資産索引・関連旧実本文抜粋と各節目標を確認。旧資産の全意味単位の網羅照合、全辞典候補の個別除外理由台帳、独立CPython実行、独立ブラウザ再実行、実機、人間試読、指紋/成果物ハッシュ独自再生成、公式原典全再取得は未実施。CIの実行結果は機械証拠であり独立実行とは区別。14章記録は模擬であり実機証拠ではない。利用量未計測。",
+  "publication": "prohibited"
 }

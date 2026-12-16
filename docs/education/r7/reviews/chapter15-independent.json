@@ -1,0 +1,403 @@
+{
+  "chapter": 15,
+  "role": "independent_ai",
+  "session_ref": "審査チャット2 2026-12-16 第11〜16章集約独立教育審査",
+  "round": 1,
+  "reviewed_commit": "a036806b498625069213942d11e4aa49c22ec77c",
+  "manuscript_commit": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
+  "manuscript_blob": "ffdb8a3b8f40ae0995bfc7af6cc9662d845e908b",
+  "mechanical_commit": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
+  "mechanical_run": 49725769656,
+  "previous_review": null,
+  "preliminary_record": "docs/education/r7/reviews/chapter111213141516-preliminary-independent.json",
+  "scope": "全節本文・設問・選択肢・解説、局所カード、章限定辞典、資産索引・旧実本文抜粋、個別目標・guardを評価。F25〜F27。",
+  "prior_approval": {
+    "count": 72,
+    "unchanged": true
+  },
+  "mechanical": {
+    "run": 49725769656,
+    "job": 153179913583,
+    "verify_conclusion": "success",
+    "finalize_job": 153185552833,
+    "finalize_conclusion": "success",
+    "verify_steps": 30,
+    "finalize_steps": 9,
+    "all_steps_passed": true,
+    "old_fingerprints_match": 72,
+    "new_fingerprints_match": 44,
+    "browser_checks": 464,
+    "artifact": 16965778282,
+    "independent_execution": "not_run"
+  },
+  "assessment_audit": {
+    "questions": 28,
+    "required": 25,
+    "optional": 3,
+    "fresh": 9,
+    "fresh_required": 7,
+    "F25": "fail",
+    "F26": "pass_existing_ui_and_ci_evidence",
+    "F27": "fail_essential_coverage",
+    "all_questions_read": true,
+    "independent_browser_run": false
+  },
+  "lessons": {
+    "algorithm": {
+      "fingerprint": "2736e187b63c6e4cd22faec51ae46d653d3baf61e73a75d39396ba7478dacc64",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "測定した温度のリスト",
+          "evidence": "問題・仕様・疑似コード・実装・実行状態を順に区別。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "測定した温度のリスト",
+          "evidence": "空でない整数リスト、最大候補更新、maxの既存機能。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "測定した温度のリスト",
+          "evidence": "旧5.7のmax、8.12の目的とデータを発展。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "測定した温度のリスト",
+          "evidence": "アルゴリズム/コード、最小値仕様、空入力前提を判定。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "測定した温度のリスト",
+          "evidence": "3カードと疑似コードを実コードと区別。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "correctness": {
+      "fingerprint": "24ac00fb4c8304126140c7be8f1302bdfad867a73f06266f61f7d504d4a9c5f6",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "整数リストの合計",
+          "evidence": "開始前→各反復→全体、終了性を具体的な値で説明。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "整数リストの合計",
+          "evidence": "不変な性質と変わるs、有限リストと証明/テストの違い。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "整数リストの合計",
+          "evidence": "旧境界とループの学習を不変条件へ発展。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "整数リストの合計",
+          "evidence": "不変条件、2回後の値、終了性の必須3問。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "整数リストの合計",
+          "evidence": "状態表は適切。不変条件カードの例は性質を示すべき。 欠陥: C15-03"
+        }
+      },
+      "defects": [
+        {
+          "id": "C15-03",
+          "severity": "minor",
+          "status": "open",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "sections": [
+            "correctness",
+            "sort"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "ループ不変条件",
+          "finding": "不変条件カードの例『3、8、6』は変化する値そのものを例示し、不変な性質と取り違える恐れ。15.4で選択ソートを新規に定義するが局所カード/辞典参照なし。",
+          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+          "fix": "カード例を『各反復後、sは処理済み要素の合計』にし、3/8/6は観察値と明示。選択ソートの章限定カードを付け、手順理解と実装暗記不要を区別。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "search": {
+      "fingerprint": "e5b86eb4c96e2c28b642ce54e51b90851dff859b192d648e1ab419534ec2ffde",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "整数のリストに指定値",
+          "evidence": "線形→整列済みの範囲縮小→空/不在を説明。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "整数のリストに指定値",
+          "evidence": "lo/hi両端、midの除外、未整列反例、準備費用。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "整数のリストに指定値",
+          "evidence": "旧8.12の順序とデータ目的を探索選択へ発展。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "整数のリストに指定値",
+          "evidence": "未整列、中央の比較、範囲終了を判定。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "整数のリストに指定値",
+          "evidence": "候補範囲の添字表と4カードが具体例に対応。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "sort": {
+      "fingerprint": "62b03ceb37a3b533b57aa88eb689468f9b6ada111a4a71e260757c331d0a3268",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "測定値を小さい順",
+          "evidence": "選択ソートの内外反復、交換、既存機能比較。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "測定値を小さい順",
+          "evidence": "sorted新リスト、sort元変更・None、安定性と反例。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "測定値を小さい順",
+          "evidence": "旧8.12/5.7の整列利用を手順と契約へ発展。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "測定値を小さい順",
+          "evidence": "新リスト、None、安定性の必須3問。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "測定値を小さい順",
+          "evidence": "5カード・反復表示は対応。選択ソートの参照不足。 欠陥: C15-03"
+        }
+      },
+      "defects": [
+        {
+          "id": "C15-03",
+          "severity": "minor",
+          "status": "open",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "sections": [
+            "correctness",
+            "sort"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "ループ不変条件",
+          "finding": "不変条件カードの例『3、8、6』は変化する値そのものを例示し、不変な性質と取り違える恐れ。15.4で選択ソートを新規に定義するが局所カード/辞典参照なし。",
+          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+          "fix": "カード例を『各反復後、sは処理済み要素の合計』にし、3/8/6は観察値と明示。選択ソートの章限定カードを付け、手順理解と実装暗記不要を区別。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "complexity": {
+      "fingerprint": "e2f695580e982ea0a067d2bd304c287fcbe240fde3bdfec0a764140252465be7",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "100個のデータ",
+          "evidence": "n,n²,半減の操作回数を表にし数学の意味を導入。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "100個のデータ",
+          "evidence": "Big Oは上限、緩い上限の包含、実測と追加記憶量の簡略モデルを区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "100個のデータ",
+          "evidence": "旧反復・データ目的から増加傾向へ発展。"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "100個のデータ",
+          "evidence": "倍増・半減は適切。上限比較設問が本文の区別を弱める。 欠陥: C15-01"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "100個のデータ",
+          "evidence": "4カードと操作回数表の対応を確認。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C15-01",
+          "severity": "minor",
+          "status": "open",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "sections": [
+            "complexity"
+          ],
+          "category": "assessment",
+          "anchor": "O(n)とO(n²)の比較で適切な説明はどれですか？",
+          "finding": "PRE15-01確定。本文はO(n)⊂O(n²)の上限関係を正しく説明するのに、正答『大規模入力での増加傾向の違い』は上限だけから実際の増加が異なると読める。",
+          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+          "fix": "実際にn回とn²回（またはΘの増加）と明示した2方式を比較させるか、上限記法そのものの包含を測る問いに変更。実測の速さとは区別。revision更新。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "measure": {
+      "fingerprint": "308d7eec3ef62a1716fa6ff70705602ab8fdda5b675e77be0cda06404ef01909",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "同じ探索でも目標が先頭",
+          "evidence": "実行時間より比較回数、架空測定表、準備費用。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "同じ探索でも目標が先頭",
+          "evidence": "入力分布、条件の統一、ボトルネックと全体の効果。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "同じ探索でも目標が先頭",
+          "evidence": "旧データ目的・検証から性能比較へ発展。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "同じ探索でも目標が先頭",
+          "evidence": "同条件測定、読込み、整列費用/検索回数を判定。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "同じ探索でも目標が先頭",
+          "evidence": "2カード、測定値が架空と明示。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "algo-check": {
+      "fingerprint": "cde54b5289731e013c78bd1dda5ab225e67feacb4fda8a291a63e32d5ad0606a",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "この章では同じ問題に複数の解決手順",
+          "evidence": "線形探索を存在・不在・空で確認し方式選択につなぐ。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "この章では同じ問題に複数の解決手順",
+          "evidence": "本文は整列前提・前処理・順序維持を扱う。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "この章では同じ問題に複数の解決手順",
+          "evidence": "旧境界/データ選択を総合評価に接続。"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "この章では同じ問題に複数の解決手順",
+          "evidence": "9初見7必須。不変条件の時点、整数nの表現、正常方式の統合比較評価に欠陥。 欠陥: C15-02"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "この章では同じ問題に複数の解決手順",
+          "evidence": "解答折畳み、任意問題の扱いと本文の例の区別。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C15-02",
+          "severity": "minor",
+          "status": "open",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "sections": [
+            "algo-check"
+          ],
+          "category": "assessment",
+          "anchor": "次のコードで反復終了時の不変条件として適切な説明はどれですか？",
+          "finding": "PRE15-02確定。各反復の終了時かループ全体の終了時か曖昧。別の必須問『要素を一つずつ減らす』は実際は整数nを減らす。また章目標は複数方式を正しさと効率から比較だが、章末必須は個別の前提・回数・追加領域の読解に留まり、正しい複数方式の比較判断が必須初見として不足。",
+          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+          "fix": "各反復終了時と明記し、整数nを1ずつ減らすと修正。整列済み/未整列、準備費用と検索回数、順序維持などから正常な2方式を比較する必須初見問を既存問に統合または追加。revisionと実行ケース更新。"
+        }
+      ],
+      "source_unchanged": false
+    }
+  },
+  "defects": [
+    {
+      "id": "C15-01",
+      "severity": "minor",
+      "status": "open",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "sections": [
+        "complexity"
+      ],
+      "category": "assessment",
+      "anchor": "O(n)とO(n²)の比較で適切な説明はどれですか？",
+      "finding": "PRE15-01確定。本文はO(n)⊂O(n²)の上限関係を正しく説明するのに、正答『大規模入力での増加傾向の違い』は上限だけから実際の増加が異なると読める。",
+      "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+      "fix": "実際にn回とn²回（またはΘの増加）と明示した2方式を比較させるか、上限記法そのものの包含を測る問いに変更。実測の速さとは区別。revision更新。"
+    },
+    {
+      "id": "C15-02",
+      "severity": "minor",
+      "status": "open",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "sections": [
+        "algo-check"
+      ],
+      "category": "assessment",
+      "anchor": "次のコードで反復終了時の不変条件として適切な説明はどれですか？",
+      "finding": "PRE15-02確定。各反復の終了時かループ全体の終了時か曖昧。別の必須問『要素を一つずつ減らす』は実際は整数nを減らす。また章目標は複数方式を正しさと効率から比較だが、章末必須は個別の前提・回数・追加領域の読解に留まり、正しい複数方式の比較判断が必須初見として不足。",
+      "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+      "fix": "各反復終了時と明記し、整数nを1ずつ減らすと修正。整列済み/未整列、準備費用と検索回数、順序維持などから正常な2方式を比較する必須初見問を既存問に統合または追加。revisionと実行ケース更新。"
+    },
+    {
+      "id": "C15-03",
+      "severity": "minor",
+      "status": "open",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "sections": [
+        "correctness",
+        "sort"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "ループ不変条件",
+      "finding": "不変条件カードの例『3、8、6』は変化する値そのものを例示し、不変な性質と取り違える恐れ。15.4で選択ソートを新規に定義するが局所カード/辞典参照なし。",
+      "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
+      "fix": "カード例を『各反復後、sは処理済み要素の合計』にし、3/8/6は観察値と明示。選択ソートの章限定カードを付け、手順理解と実装暗記不要を区別。"
+    }
+  ],
+  "prior_defect_resolution": [],
+  "verdict": "fail",
+  "chapter_verdict": "fail",
+  "summary": {
+    "sections": 7,
+    "passed": 3,
+    "failed": 4,
+    "defect_groups": 3
+  },
+  "limits": "現行版CIのverify30工程とfinalize9工程全成功を実APIで確認。実ログの旧72・新44指紋、2版ビルド、464画面チェック、章別193問・98例・125ケースを保存記録と照合。暫定審査の全本文/119問読解を再利用し、現行原稿・局所カード/章辞典・重点設問・旧資産索引・関連旧実本文抜粋と各節目標を確認。旧資産の全意味単位の網羅照合、全辞典候補の個別除外理由台帳、独立CPython実行、独立ブラウザ再実行、実機、人間試読、指紋/成果物ハッシュ独自再生成、公式原典全再取得は未実施。CIの実行結果は機械証拠であり独立実行とは区別。14章記録は模擬であり実機証拠ではない。利用量未計測。",
+  "publication": "prohibited"
+}

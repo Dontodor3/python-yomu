@@ -1,0 +1,355 @@
+{
+  "role": "independent_ai",
+  "session_ref": "2026-12-16 審査チャット2 第11・12章限定独立再審査",
+  "round": 2,
+  "reviewed_commit": "e5a69c4f7bca6684c319ee1d2ab2c94b51e7b890",
+  "manuscript_commit": "b5a023534fe4ca14ab886dd8e6d6cee14edeea92",
+  "mechanical_commit": "b5a023534fe4ca14ab886dd8e6d6cee14edeea92",
+  "mechanical_run": 49714941857,
+  "scope": "9欠陥グループ・変更6問/新規1問・追加3例・全14節の変更/依存影響限定再審査。現行原稿と旧4d5d86fの全フィールドおよび設問差分を台帳と独立照合、既存例保全を確認。章限定辞典、局所カード、旧資産索引、実CIログ、新14/旧72指紋、PROGRESS照合。非影響設問・本文・旧資産の旧審査根拠を再利用。F25〜F27を適用。",
+  "prior_approval": {
+    "count": 72,
+    "unchanged": true
+  },
+  "mechanical": {
+    "run": 49714941857,
+    "job": 153144269470,
+    "verify_conclusion": "success",
+    "finalize_conclusion": "failure",
+    "manual_verified_recovery": true,
+    "all_steps_passed": true,
+    "new_fingerprints_match": 14,
+    "old_fingerprints_match": 72,
+    "browser_checks": 344,
+    "ci_question_model_cases": 69,
+    "ci_examples": 356,
+    "independent_cpython_version": "3.13.5",
+    "independent_selected_cases": 10,
+    "independent_cpython_errors": 0,
+    "artifact": 16962536301
+  },
+  "specifications": [
+    "https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement",
+    "https://docs.python.org/3.14/reference/executionmodel.html#resolution-of-names",
+    "https://docs.python.org/3.14/reference/expressions.html#calls"
+  ],
+  "limits": "CPython3.13.5で追加例3、スコープ新問、送料修正前後、正常設計A/B、人数検証、tracebackの計10ケースを独立実行（コードの意味を保持して転記した重点ケース）。CI実ログと保存fingerprint照合、原稿差分は独立比較。artifact内packetの生ハッシュ、fingerprint独自再生成、独立ブラウザ再実行、物理端末・人間試読、旧全意味単位比較、全候補語個別除外理由台帳、Python record/status全体実行は未実施。既存公式確認を再利用。自動finalizer通し成功は別課題。利用量未計測。",
+  "publication": "prohibited",
+  "chapter": 11,
+  "manuscript_blob": "1111e68079a1a05eaafcc1737f14e7200420faa9",
+  "lessons": {
+    "failure-kinds": {
+      "fingerprint": "53bb2b3d09e5725b9d07822c7352f22e4a372db6896117994ae0951d67780065",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "期待結果を先に決めなければ",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。正常例→構文/実行中/論理の失敗対照と環境の区別。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "期待結果を先に決めなければ",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。SyntaxErrorも例外型である点と実行前の検出を区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "期待結果を先に決めなければ",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。旧5.2の0除算・旧5.9の期待値対照を保持、旧全資産の再読は不要。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "期待結果を先に決めなければ",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。4問必須3、構文・例外・仕様不一致を測り任意は追加確認。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "期待結果を先に決めなければ",
+          "evidence": "期待結果・仕様・実行環境を実例の意味ある初出でリンク。等分600/3とカードが対応し、公式参照も直接リンク。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "traceback": {
+      "fingerprint": "ac8d760021429a540d6a8f0efa33287f39794886e41d46cab573b8b8d1946246",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "最終行のコロンより前にあるZeroDivisionError",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。正常6.0→失敗例→エラー抜粋→末尾から呼出し元へ。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "最終行のコロンより前にあるZeroDivisionError",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。7/5/2行と関数名が実コードと一致。根本原因を検出行と区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "最終行のコロンより前にあるZeroDivisionError",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。既習呼出しフレームを重なりとして接続。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "最終行のコロンより前にあるZeroDivisionError",
+          "evidence": "章末debug-check index10に型・メッセージ・2行目・run_reportの必須読解が確保されたため節目標を充足。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "最終行のコロンより前にあるZeroDivisionError",
+          "evidence": "CPythonの表示差を説明した局所カードと公式参照を確認。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "debug": {
+      "fingerprint": "288bbedac0087f7d228cac9d0517ef65a97f5e98961b3cc7d8119975e134a2d5",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "反復前に",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。期待400と50、観察点、仮説、修正と再実行を順序化。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "反復前に",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。加算前後の0/100/250/50と修正後400/90/0が正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "反復前に",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。旧5.9の期待値と別ケース検査を新しい具体例で回収。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "反復前に",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。4問必須3、観察・境界・原因切分け。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "反復前に",
+          "evidence": "期待結果400、戻り値、反復前初期化、空リスト合計0の仕様が初出と文脈に対応。pdbは発展参照。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "handle": {
+      "fingerprint": "8494736bf7150d2a9291051b229f2b91be7a4f08b54b2c71d32c6ec10567ea2e",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "ZeroDivisionErrorはArithmeticError",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。成功と失敗を独立例で示しtry/exceptを導入。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "ZeroDivisionErrorはArithmeticError",
+          "evidence": "第9章のbool/int派生型を接続し、ZeroDivisionErrorがArithmeticErrorに対応する実例とexcept順を明示。独立実行で計算失敗を確認。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "ZeroDivisionErrorはArithmeticError",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。旧6.10の変換失敗を例外処理に発展。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "ZeroDivisionErrorはArithmeticError",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。4問必須3。正常/失敗/型不一致の結果と理由は一意。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "ZeroDivisionErrorはArithmeticError",
+          "evidence": "本文・c11_except・c11_catchの局所カード・章限定辞典が同一型または派生型の捕捉で整合。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "raise-cleanup": {
+      "fingerprint": "15dfacad884f68d00304838d9d7209bdd02d5b102b6292ad3740dcd8f68326f6",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "例外を表すオブジェクト",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。負数の契約からraise、else/finallyへ自然に導入。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "例外を表すオブジェクト",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。例外とreturn、捕捉と後始末、return時のfinallyの出力は正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "例外を表すオブジェクト",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。既習関数契約、None/表示を保全。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "例外を表すオブジェクト",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。4問必須3、伝播とfinallyの関係、正常経路。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "例外を表すオブジェクト",
+          "evidence": "ValueErrorの意味とraiseの関係が局所カードと本文で一致。try文の公式参照を直接リンク。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "validate": {
+      "fingerprint": "bce1d6c7b46c84e3fff4fb34839ff8cc2cf69d2b2309402d05388160913ad93e",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "受け付ける人数は1〜6人",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。1〜6人の文字列変換と範囲確認、二つの契約を対照。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "受け付ける人数は1〜6人",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。変換失敗時に範囲比較未実施、intの受理表記、境界値が正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "受け付ける人数は1〜6人",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。旧6.10の型変換/許容値を回収。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "受け付ける人数は1〜6人",
+          "evidence": "index3必須化。文字列入力、1〜6の成功整数、不正時ValueError、予約画面のみ再入力と管理画面の伝播の条件から選択肢3が一意。各誤答の解説とrevisionを確認。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "受け付ける人数は1〜6人",
+          "evidence": "文字列・exceptの局所リンクとint公式参照は改善。しかし仕様カードの例0以上と本文1〜6が矛盾。C1112-01残存。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C1112-01",
+          "severity": "minor",
+          "sections": [
+            "validate"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "0以上の整数を受理",
+          "finding": "11.6の局所specificationカードの例が「0以上の整数を受理」のまま。本文の「受け付ける人数は1〜6人」、check_people/parse_people、0の範囲外判定および必須問題の契約と矛盾する。C1112-01の文脈に適合するカードという要求がこの箇所で未達。",
+          "impact": "クリック確認時に、本文の明示した0の拒否と矛盾する仕様を示し、変換可能性と受理条件の区別を曖昧にする。",
+          "fix": "validateのterm_context.specification.exampleを「人数は1〜6の整数を受理し、0と7は拒否」等に変更。定義・本文・全設問・章別辞典・非影響節は維持し、旧版との差分台帳を更新。依存fingerprintの変化を検査し、変更・影響範囲のみ再審査。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "debug-check": {
+      "fingerprint": "e74519040d7aa5d6f10b1eac54061c4871e58adc5f14f713fa1411a9a0a82d03",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "修正後は境界の前",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。例題は任意・問題コード可視・解答折りたたみ。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "修正後は境界の前",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。温度境界の修正・新規初見コードの各正答は正確。比較の連鎖は5.1既習。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "修正後は境界の前",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。旧5.9の仕様・境界検査を接続。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "修正後は境界の前",
+          "evidence": "index4の5kg境界は>=を>へ変更、4/5/6kg=300/300/500を再確認。index10は型・メッセージ・失敗行・呼出し元を区別。両問必須・revision更新、コードと表示分離。変更後コード・tracebackの独立実行確認。任意例題と初見問の別コードを維持。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "修正後は境界の前",
+          "evidence": "論理誤り・30以上警告という仕様カードが文脈に一致。不要な一律detailを削除。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    }
+  },
+  "defects": [
+    {
+      "id": "C1112-01",
+      "severity": "minor",
+      "sections": [
+        "validate"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "0以上の整数を受理",
+      "finding": "11.6の局所specificationカードの例が「0以上の整数を受理」のまま。本文の「受け付ける人数は1〜6人」、check_people/parse_people、0の範囲外判定および必須問題の契約と矛盾する。C1112-01の文脈に適合するカードという要求がこの箇所で未達。",
+      "impact": "クリック確認時に、本文の明示した0の拒否と矛盾する仕様を示し、変換可能性と受理条件の区別を曖昧にする。",
+      "fix": "validateのterm_context.specification.exampleを「人数は1〜6の整数を受理し、0と7は拒否」等に変更。定義・本文・全設問・章別辞典・非影響節は維持し、旧版との差分台帳を更新。依存fingerprintの変化を検査し、変更・影響範囲のみ再審査。"
+    }
+  ],
+  "assessment_audit": {
+    "questions": 36,
+    "required": 29,
+    "optional": 7,
+    "fresh": 12,
+    "fresh_required": 11,
+    "changed_or_added": 3,
+    "all_changed_pass": true,
+    "previous_nonchanged_review_reused": true,
+    "chapter_ui_unchanged": true,
+    "F25": "pass",
+    "F26": "pass",
+    "F27": "pass"
+  },
+  "verdict": "fail",
+  "chapter_verdict": "fail",
+  "summary": {
+    "sections": 7,
+    "passed": 6,
+    "failed": 1,
+    "defect_groups": 1
+  },
+  "previous_review": {
+    "path": "docs/education/r7/reviews/chapter11-independent-round1-4d5d86f.json",
+    "blob": "cc82129bcd6b47a80f70d0439a62d3316561a903",
+    "review_commit": "e8b4b57f885b1c9262d1dcd8048776c59d5309a6",
+    "reviewed_commit": "500e8fb83d7497b272dc07dc921d5a3574a349f9"
+  },
+  "prior_defect_resolution": [
+    {
+      "id": "C11-01",
+      "verdict": "pass",
+      "evidence": "章末index10の必須読解で型・メッセージ・失敗行・呼出し元を一体で測る。独立traceback照合。"
+    },
+    {
+      "id": "C11-02",
+      "verdict": "pass",
+      "evidence": "章末index4で失敗入力5、原因>=、修正>、既成功4・6の再確認を測る。独立実行で結果一致。"
+    },
+    {
+      "id": "C11-03",
+      "verdict": "pass",
+      "evidence": "本文、章辞典、局所カードが派生型捕捉で一致。ArithmeticError例を独立実行。"
+    },
+    {
+      "id": "C11-04",
+      "verdict": "pass",
+      "evidence": "validate index3必須化。変換関数の契約と画面側の再入力・伝播の分離を測定。"
+    },
+    {
+      "id": "C1112-01",
+      "verdict": "partial",
+      "evidence": "指定された用語マーカー、局所カード、章限定RecursionError、公式参照は改善。11.6仕様カードの0以上のみ残存。"
+    }
+  ]
+}
