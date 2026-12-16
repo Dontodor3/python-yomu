@@ -1,2 +1,4 @@
 # 第23章 資産索引（初稿）
 第21章のID/データモデル、第19章のCSV・JSON・保存保全、第13章の仕様と検証を接続。SQLite公式 https://www.sqlite.org/lang_select.html、https://www.sqlite.org/foreignkeys.html、https://www.sqlite.org/lang_transaction.html、https://www.sqlite.org/datatype3.html、Python sqlite3 https://docs.python.org/3.14/library/sqlite3.html を確認。旧直接対応節の全意味単位比較未完。全DB例はメモリDBで外部ファイル/実サービスを変更しない。外部キーは明示的に有効化。実行例7件はexternal_only（CPython実行を予定）。7節、27問。著者点検・機械検査・独立審査未完。
+
+著者再読：本文と全設問、選択肢・解説、例と前提の対応を点検し、変更をchapter21222324-author.jsonへ保存。旧全意味単位比較、候補語個別除外台帳、独立審査・実機・人間試読は未完。公式確認追加：RFC 9110、Python 3.14 sqlite3、SQLite quirks、WCAG 2.2 error identification。
