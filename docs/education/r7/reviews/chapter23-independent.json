@@ -1,0 +1,460 @@
+{
+  "chapter": 23,
+  "role": "independent_ai",
+  "session_ref": "審査チャット2 2026-12-16 第21〜24章独立教育審査",
+  "round": 1,
+  "reviewed_commit": "a9776545e087631993c3d3c76c1e8c926be72958",
+  "manuscript_commit": "0aa0ef32a780bf42d2146306ea6992ed20186265",
+  "manuscript_blob": "d5390af661b6f44340886f1af312b9f8b6f62f34",
+  "mechanical_commit": "0aa0ef32a780bf42d2146306ea6992ed20186265",
+  "mechanical_run": 49749795123,
+  "scope": "全節・全設問、局所辞典、資産索引、関連旧実本文抜粋・依存、F25〜F27",
+  "prior_approval": {
+    "count": 148,
+    "unchanged": true
+  },
+  "mechanical": {
+    "run": 49749795123,
+    "job": 153258259210,
+    "verify_conclusion": "success",
+    "verify_steps": 31,
+    "finalize_job": 153267501866,
+    "finalize_conclusion": "success",
+    "finalize_steps": 9,
+    "old_fingerprints_match": 148,
+    "new_fingerprints_match": 27,
+    "browser_checks": 700,
+    "artifact": 16977361341,
+    "independent_execution": "focused 6 checks CPython3.13.5; one contract scope counterexample"
+  },
+  "assessment_audit": {
+    "questions": 27,
+    "required": 24,
+    "optional": 3,
+    "fresh": 8,
+    "fresh_required": 6,
+    "F25": "fail",
+    "F26": "pass_existing_ui_and_ci_evidence",
+    "F27": "fail_essential_coverage",
+    "all_questions_read": true,
+    "independent_browser_run": false
+  },
+  "lessons": {
+    "db": {
+      "fingerprint": "6da73b30434808f7ec9686b5b299e50573088dce30658461067a6fd5b0712331",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "fail",
+          "anchor": "データ、管理ソフト、表、ファイルと永続化を区別する。",
+          "evidence": "CSVからDB/DBMS、永続化、関係表、sqlite3メモリ例。 指摘：C23-01"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "データ、管理ソフト、表、ファイルと永続化を区別する。",
+          "evidence": "DBとDBMS、メモリDBの寿命、SQL/Python文字列の区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "データ、管理ソフト、表、ファイルと永続化を区別する。",
+          "evidence": "第19章のファイル保全と第21章モデルを拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "データ、管理ソフト、表、ファイルと永続化を区別する。",
+          "evidence": "3必須：SQLite、専用サーバ不要、メモリDB消失。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "データ、管理ソフト、表、ファイルと永続化を区別する。",
+          "evidence": "SQL初出リンクと初回実行環境の補足が必要。 指摘：C23-02"
+        }
+      },
+      "defects": [
+        {
+          "id": "C23-01",
+          "sections": [
+            "db",
+            "schema"
+          ],
+          "category": "readability",
+          "anchor": "次はSQLiteのメモリDBで外部キー制約を有効にし",
+          "finding": "23.1でautocommit引数を初めて示すがPython3.12以降の記法であることは23.5まで明記されない。23.2の表には書籍titleがあるのに、直後のCREATE TABLE booksにはtitleがなく、なぜ省いたか説明なし。初学者は表設計と実コードが同じだと考える。",
+          "fix": "初回のsqlite3例の直前にPython3.12以降の記法/実行環境を示し、autocommit=Trueの意味は23.5へ誘導。23.2は外部キーだけを観察するためtitleを省いた独立した簡略例と明記するか、titleを実表と一致させる。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        },
+        {
+          "id": "C23-02",
+          "sections": [
+            "db",
+            "schema",
+            "write-db",
+            "python-db"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "SQLはデータベースに表の作成",
+          "finding": "SQLは23.1で初出・説明されるが局所リンクは23.3までない。23.2のIntegrityErrorと23.5のCHECK制約は、制約違反とトランザクション取消を読む重要語だが参照なし。23.6のカーソルのカード例db.execute(...).fetchall()は取得結果のリストで、カーソル自体の例として曖昧。",
+          "fix": "章限定SQL定義を23.1にも文脈リンク、IntegrityError/CHECKの章限定カードまたは参照欄を整備。カーソル例をcursor=db.execute(...)としcursor.fetchall()が結果取得であることを区別。既承認辞典を変更しない。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "schema": {
+      "fingerprint": "4189fab638bdb9e389a14842377227aeadd70b1fa3b882c825a282e4abc6a087",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "fail",
+          "anchor": "スキーマ、行の識別、参照、欠損、制約を区別する。",
+          "evidence": "著者と書籍の重複→主キー/外部キー→制約実例→NULL。 指摘：C23-01"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "スキーマ、行の識別、参照、欠損、制約を区別する。",
+          "evidence": "99拒否とNULL許容を独立SQLite実行で確認。主キー/型制約のSQLite例外に留保。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "スキーマ、行の識別、参照、欠損、制約を区別する。",
+          "evidence": "第21章の記録IDと既習Noneを参照整合性へ拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "スキーマ、行の識別、参照、欠損、制約を区別する。",
+          "evidence": "3必須：主キー、外部キー違反、NULLと空文字。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "スキーマ、行の識別、参照、欠損、制約を区別する。",
+          "evidence": "表とコードのtitle差の説明、IntegrityError参照を補う。 指摘：C23-02"
+        }
+      },
+      "defects": [
+        {
+          "id": "C23-01",
+          "sections": [
+            "db",
+            "schema"
+          ],
+          "category": "readability",
+          "anchor": "次はSQLiteのメモリDBで外部キー制約を有効にし",
+          "finding": "23.1でautocommit引数を初めて示すがPython3.12以降の記法であることは23.5まで明記されない。23.2の表には書籍titleがあるのに、直後のCREATE TABLE booksにはtitleがなく、なぜ省いたか説明なし。初学者は表設計と実コードが同じだと考える。",
+          "fix": "初回のsqlite3例の直前にPython3.12以降の記法/実行環境を示し、autocommit=Trueの意味は23.5へ誘導。23.2は外部キーだけを観察するためtitleを省いた独立した簡略例と明記するか、titleを実表と一致させる。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        },
+        {
+          "id": "C23-02",
+          "sections": [
+            "db",
+            "schema",
+            "write-db",
+            "python-db"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "SQLはデータベースに表の作成",
+          "finding": "SQLは23.1で初出・説明されるが局所リンクは23.3までない。23.2のIntegrityErrorと23.5のCHECK制約は、制約違反とトランザクション取消を読む重要語だが参照なし。23.6のカーソルのカード例db.execute(...).fetchall()は取得結果のリストで、カーソル自体の例として曖昧。",
+          "fix": "章限定SQL定義を23.1にも文脈リンク、IntegrityError/CHECKの章限定カードまたは参照欄を整備。カーソル例をcursor=db.execute(...)としcursor.fetchall()が結果取得であることを区別。既承認辞典を変更しない。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "select": {
+      "fingerprint": "bbecf941f181fbc7f455f5f1d5a0c643128a398f846f1d518b9c8f277bcd68b2",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "SELECT、条件、並べ替え、集約が結果をどう変えるか予測する。",
+          "evidence": "商品表→SELECT/FROM/WHERE/ORDER BY→件数。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "SELECT、条件、並べ替え、集約が結果をどう変えるか予測する。",
+          "evidence": "B,Cの順、COUNT(*)と一要素タプル、ORDER BYなし順序不保証。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "SELECT、条件、並べ替え、集約が結果をどう変えるか予測する。",
+          "evidence": "既習条件・反復・タプルからSQL読解へ。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "SELECT、条件、並べ替え、集約が結果をどう変えるか予測する。",
+          "evidence": "3必須：WHERE、順序不保証、3件。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "SELECT、条件、並べ替え、集約が結果をどう変えるか予測する。",
+          "evidence": "6カード、結果と元表を区別。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "join-db": {
+      "fingerprint": "0262848ae54c3e0c3fb37de5aff0f66354c04088c0531994c832809cb4a4a339",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "行の対応関係、結合条件、欠損を含む結果の違いを理解する。",
+          "evidence": "二表と対応条件→INNER/LEFT→元表不変→多対多。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "行の対応関係、結合条件、欠損を含む結果の違いを理解する。",
+          "evidence": "NULLのない対応/不一致、LEFTのNone、固定SQL句と外部入力を区別。独立LEFT実測。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "行の対応関係、結合条件、欠損を含む結果の違いを理解する。",
+          "evidence": "第21章の関係モデルと第19章データ契約を拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "行の対応関係、結合条件、欠損を含む結果の違いを理解する。",
+          "evidence": "3必須：LEFT、元2行、一対多。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "行の対応関係、結合条件、欠損を含む結果の違いを理解する。",
+          "evidence": "二表、ON条件、結果の意味を説明。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "write-db": {
+      "fingerprint": "b635968e5354d4ada6542a309a380ae6ff972b43f6224bdfcf8e9e96f5d2f058",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "変更範囲と確定・取消、途中失敗の処理を説明する。",
+          "evidence": "INSERT/UPDATE/DELETE→対象確認→BEGIN/COMMIT/ROLLBACK→失敗例。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "変更範囲と確定・取消、途中失敗の処理を説明する。",
+          "evidence": "3.12以降autocommit=TrueでSQL文による管理、二更新取消を独立実測。確定済みは通常ROLLBACK不可。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "変更範囲と確定・取消、途中失敗の処理を説明する。",
+          "evidence": "第11章例外・19章途中失敗/保全をDB変更へ。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "変更範囲と確定・取消、途中失敗の処理を説明する。",
+          "evidence": "3必須：WHERE欠落、ROLLBACK、確定済み。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "変更範囲と確定・取消、途中失敗の処理を説明する。",
+          "evidence": "7カード。CHECK制約の参照を補う。 指摘：C23-02"
+        }
+      },
+      "defects": [
+        {
+          "id": "C23-02",
+          "sections": [
+            "db",
+            "schema",
+            "write-db",
+            "python-db"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "SQLはデータベースに表の作成",
+          "finding": "SQLは23.1で初出・説明されるが局所リンクは23.3までない。23.2のIntegrityErrorと23.5のCHECK制約は、制約違反とトランザクション取消を読む重要語だが参照なし。23.6のカーソルのカード例db.execute(...).fetchall()は取得結果のリストで、カーソル自体の例として曖昧。",
+          "fix": "章限定SQL定義を23.1にも文脈リンク、IntegrityError/CHECKの章限定カードまたは参照欄を整備。カーソル例をcursor=db.execute(...)としcursor.fetchall()が結果取得であることを区別。既承認辞典を変更しない。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "python-db": {
+      "fingerprint": "5a7d4326784e8d75659cfba5c2c155c8713a5432c52d97809ad2c3a3e30d2ce0",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "SQL文と入力値の分離、接続、結果取得と安全性を説明する。",
+          "evidence": "引用符入り名前→値のパラメータ化→構造と値→カーソル/ORM。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "SQL文と入力値の分離、接続、結果取得と安全性を説明する。",
+          "evidence": "O'Neil検索を独立実測、表名や列名は別方式、認可は別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "SQL文と入力値の分離、接続、結果取得と安全性を説明する。",
+          "evidence": "既習文字列、契約、認可とDB更新を結ぶ。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "SQL文と入力値の分離、接続、結果取得と安全性を説明する。",
+          "evidence": "3必須：パラメータ、第二引数、範囲/認可。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "SQL文と入力値の分離、接続、結果取得と安全性を説明する。",
+          "evidence": "カーソル自体とfetchall結果のカード例を区別。 指摘：C23-02"
+        }
+      },
+      "defects": [
+        {
+          "id": "C23-02",
+          "sections": [
+            "db",
+            "schema",
+            "write-db",
+            "python-db"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "SQLはデータベースに表の作成",
+          "finding": "SQLは23.1で初出・説明されるが局所リンクは23.3までない。23.2のIntegrityErrorと23.5のCHECK制約は、制約違反とトランザクション取消を読む重要語だが参照なし。23.6のカーソルのカード例db.execute(...).fetchall()は取得結果のリストで、カーソル自体の例として曖昧。",
+          "fix": "章限定SQL定義を23.1にも文脈リンク、IntegrityError/CHECKの章限定カードまたは参照欄を整備。カーソル例をcursor=db.execute(...)としcursor.fetchall()が結果取得であることを区別。既承認辞典を変更しない。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "db-check": {
+      "fingerprint": "e94da29db3bc6582813704d9ccf18eee5da6537e975a0f84b561b912647739ce",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "ID・制約・問い合わせ・更新・復元・パラメータ指定を独立問題から判断する。",
+          "evidence": "重複ID拒否の例題と8初見を分離。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "ID・制約・問い合わせ・更新・復元・パラメータ指定を独立問題から判断する。",
+          "evidence": "SQLite一文の拒否とトランザクション全体の取消を区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "ID・制約・問い合わせ・更新・復元・パラメータ指定を独立問題から判断する。",
+          "evidence": "既習保全とSQLの結果を総合。"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "ID・制約・問い合わせ・更新・復元・パラメータ指定を独立問題から判断する。",
+          "evidence": "6必須2任意。参照整合性を必須評価に入れる必要。他の全選択肢・解説確認。 指摘：C23-03"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "ID・制約・問い合わせ・更新・復元・パラメータ指定を独立問題から判断する。",
+          "evidence": "foldと一覧のCI成功。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C23-03",
+          "sections": [
+            "db-check"
+          ],
+          "category": "assessment",
+          "anchor": "集約の追加確認と外部キーの設定診断は任意",
+          "finding": "章末目標はID・制約・問い合わせ・更新・復元・パラメータ指定。必須初見には主キーの識別はあるが、参照整合性・外部キーの制約を実際に判定する問題がない。設定診断は任意であり、章末必須だけでは重要な参照制約の理解を測定しない。",
+          "fix": "外部キーの必須初見評価を追加または任意診断を必須化して改善（存在しない非NULL参照の拒否、NULLを許す条件、設定が有効という前提）。章末必須/任意案内も更新。任意集約は維持。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        }
+      ],
+      "source_unchanged": false
+    }
+  },
+  "defects": [
+    {
+      "id": "C23-01",
+      "sections": [
+        "db",
+        "schema"
+      ],
+      "category": "readability",
+      "anchor": "次はSQLiteのメモリDBで外部キー制約を有効にし",
+      "finding": "23.1でautocommit引数を初めて示すがPython3.12以降の記法であることは23.5まで明記されない。23.2の表には書籍titleがあるのに、直後のCREATE TABLE booksにはtitleがなく、なぜ省いたか説明なし。初学者は表設計と実コードが同じだと考える。",
+      "fix": "初回のsqlite3例の直前にPython3.12以降の記法/実行環境を示し、autocommit=Trueの意味は23.5へ誘導。23.2は外部キーだけを観察するためtitleを省いた独立した簡略例と明記するか、titleを実表と一致させる。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "open",
+      "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+    },
+    {
+      "id": "C23-02",
+      "sections": [
+        "db",
+        "schema",
+        "write-db",
+        "python-db"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "SQLはデータベースに表の作成",
+      "finding": "SQLは23.1で初出・説明されるが局所リンクは23.3までない。23.2のIntegrityErrorと23.5のCHECK制約は、制約違反とトランザクション取消を読む重要語だが参照なし。23.6のカーソルのカード例db.execute(...).fetchall()は取得結果のリストで、カーソル自体の例として曖昧。",
+      "fix": "章限定SQL定義を23.1にも文脈リンク、IntegrityError/CHECKの章限定カードまたは参照欄を整備。カーソル例をcursor=db.execute(...)としcursor.fetchall()が結果取得であることを区別。既承認辞典を変更しない。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "open",
+      "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+    },
+    {
+      "id": "C23-03",
+      "sections": [
+        "db-check"
+      ],
+      "category": "assessment",
+      "anchor": "集約の追加確認と外部キーの設定診断は任意",
+      "finding": "章末目標はID・制約・問い合わせ・更新・復元・パラメータ指定。必須初見には主キーの識別はあるが、参照整合性・外部キーの制約を実際に判定する問題がない。設定診断は任意であり、章末必須だけでは重要な参照制約の理解を測定しない。",
+      "fix": "外部キーの必須初見評価を追加または任意診断を必須化して改善（存在しない非NULL参照の拒否、NULLを許す条件、設定が有効という前提）。章末必須/任意案内も更新。任意集約は維持。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "open",
+      "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+    }
+  ],
+  "verdict": "fail",
+  "chapter_verdict": "fail",
+  "summary": {
+    "sections": 7,
+    "passed": 2,
+    "failed": 5,
+    "defect_groups": 3
+  },
+  "limits": "第21〜24章の全27節本文、108問の問い・全選択肢・解説・必須任意・コード欄、局所カードと129章限定語、資産索引、各節goal/guardを取得して読解。旧8.12/7.10実本文抜粋と既承認章との接続を確認。CI実ログの旧148/新27指紋、2版ビルド、175節×4幅700画面、108問27例6質問/模型ケースを保存証拠とPROGRESSへ照合。候補から現HEADまでsrc/scripts/tests変更なし。CPython3.13.5で重点6検査（totalリスト/iterator対照、urlencode、外部キー99/NULL、LEFT JOIN、SQL ROLLBACK、パラメータ値）を転記実行し、集計の契約不明を発見。独立ブラウザ再実行、全例/全問の独立実行、実機、人間試読、旧全意味単位比較、全候補語除外台帳、全公式原典再取得、指紋/packet生ハッシュ独自生成は未実施。HTTP/3 RFC9114、Python3.14 sqlite3、SQLite foreignkeysの公開公式記述は再確認。利用量未計測。",
+  "publication": "prohibited"
+}

@@ -1,0 +1,387 @@
+{
+  "chapter": 21,
+  "role": "independent_ai",
+  "session_ref": "審査チャット2 2026-12-16 第21〜24章独立教育審査",
+  "round": 1,
+  "reviewed_commit": "a9776545e087631993c3d3c76c1e8c926be72958",
+  "manuscript_commit": "0aa0ef32a780bf42d2146306ea6992ed20186265",
+  "manuscript_blob": "ed2ee066cdee6f24b853d71ceef02b22e011e143",
+  "mechanical_commit": "0aa0ef32a780bf42d2146306ea6992ed20186265",
+  "mechanical_run": 49749795123,
+  "scope": "全節・全設問、局所辞典、資産索引、関連旧実本文抜粋・依存、F25〜F27",
+  "prior_approval": {
+    "count": 148,
+    "unchanged": true
+  },
+  "mechanical": {
+    "run": 49749795123,
+    "job": 153258259210,
+    "verify_conclusion": "success",
+    "verify_steps": 31,
+    "finalize_job": 153267501866,
+    "finalize_conclusion": "success",
+    "finalize_steps": 9,
+    "old_fingerprints_match": 148,
+    "new_fingerprints_match": 27,
+    "browser_checks": 700,
+    "artifact": 16977361341,
+    "independent_execution": "focused 6 checks CPython3.13.5; one contract scope counterexample"
+  },
+  "assessment_audit": {
+    "questions": 25,
+    "required": 22,
+    "optional": 3,
+    "fresh": 9,
+    "fresh_required": 7,
+    "F25": "fail",
+    "F26": "pass_existing_ui_and_ci_evidence",
+    "F27": "pass",
+    "all_questions_read": true,
+    "independent_browser_run": false
+  },
+  "lessons": {
+    "requirements": {
+      "fingerprint": "54fb84aa5ed02005fede748626f580a02a96e4230aa6ae1542b73aadc6d7311b",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "利用者の目的、要件、実装手段、未確定条件を区別する。",
+          "evidence": "売上集計の目的→関係者→入力/処理/出力/未確定条件の表。手段を後に選ぶ。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "利用者の目的、要件、実装手段、未確定条件を区別する。",
+          "evidence": "要件と仕様の教材内区別、機能/非機能/制約の重複を説明。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "利用者の目的、要件、実装手段、未確定条件を区別する。",
+          "evidence": "旧8.12の目的→データ→期待結果、旧7.10の入力範囲を設計へ接続。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "利用者の目的、要件、実装手段、未確定条件を区別する。",
+          "evidence": "3必須：集計対象、負数扱い、測定可能な性能条件。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "利用者の目的、要件、実装手段、未確定条件を区別する。",
+          "evidence": "7カード。制約の例と仕様の参照を修正。 指摘：C21-03"
+        }
+      },
+      "defects": [
+        {
+          "id": "C21-03",
+          "sections": [
+            "requirements",
+            "acceptance",
+            "design-model"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "要件上の制約",
+          "finding": "局所カードの例『インターネット接続不要』は『外部にデータを送信しない』と同義ではない。21.2の受入基準例120/80は本文500/200、返金の例と異なり、21.3のカード『品名』は本文の作業名と不一致。仕様・期待結果・契約という既習の重要語も意味ある初出で参照がない。",
+          "fix": "局所カードを外部送信禁止、500と-100で400、作業名へ合わせる。仕様/期待結果/契約など意味上必要な既習語の局所カードとリンクを文脈で設置し、一般語の機械的リンクは避ける。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "acceptance": {
+      "fingerprint": "02e6b8b3fe2eacb8e38f85e6646f4b9d72cef3300f3d89c35e4cfa058b488038",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "要件から検証条件を作り、実際の結果と独立に期待値を決める。",
+          "evidence": "返金込みの新例で要件Rと検査Tの対応、期待値を先に決める。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "要件から検証条件を作り、実際の結果と独立に期待値を決める。",
+          "evidence": "400/0の期待と500/0の実際を区別、元内容保全の検査も別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "要件から検証条件を作り、実際の結果と独立に期待値を決める。",
+          "evidence": "旧7.10の境界と13章の期待値独立性を保持。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "要件から検証条件を作り、実際の結果と独立に期待値を決める。",
+          "evidence": "3必須：400、処理前後の元内容、要件との不一致。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "要件から検証条件を作り、実際の結果と独立に期待値を決める。",
+          "evidence": "表のR/Tの番号意味が明示。カード例と既習語リンクの改善。 指摘：C21-03"
+        }
+      },
+      "defects": [
+        {
+          "id": "C21-03",
+          "sections": [
+            "requirements",
+            "acceptance",
+            "design-model"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "要件上の制約",
+          "finding": "局所カードの例『インターネット接続不要』は『外部にデータを送信しない』と同義ではない。21.2の受入基準例120/80は本文500/200、返金の例と異なり、21.3のカード『品名』は本文の作業名と不一致。仕様・期待結果・契約という既習の重要語も意味ある初出で参照がない。",
+          "fix": "局所カードを外部送信禁止、500と-100で400、作業名へ合わせる。仕様/期待結果/契約など意味上必要な既習語の局所カードとリンクを文脈で設置し、一般語の機械的リンクは避ける。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "design-model": {
+      "fingerprint": "5208ffe52cc481f60ded99b060e4716f0500f0eed0a16b07c46ea644eb2fa30f",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "記録の項目、ID、状態、操作とコードの対応を説明する。",
+          "evidence": "同名二件をIDで区別し、項目表→辞書リスト→操作契約→状態表。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "記録の項目、ID、状態、操作とコードの対応を説明する。",
+          "evidence": "ID一意を前提と明示、未存在拒否、繰返し完了の状態不変。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "記録の項目、ID、状態、操作とコードの対応を説明する。",
+          "evidence": "旧8.12の目的別構造選択と19章保全をモデルに拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "記録の項目、ID、状態、操作とコードの対応を説明する。",
+          "evidence": "3必須：一意ID、未存在時不変、矢印の操作。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "記録の項目、ID、状態、操作とコードの対応を説明する。",
+          "evidence": "状態表の列と矢印を説明。品名/作業名のカードの文脈を修正。 指摘：C21-03"
+        }
+      },
+      "defects": [
+        {
+          "id": "C21-03",
+          "sections": [
+            "requirements",
+            "acceptance",
+            "design-model"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "要件上の制約",
+          "finding": "局所カードの例『インターネット接続不要』は『外部にデータを送信しない』と同義ではない。21.2の受入基準例120/80は本文500/200、返金の例と異なり、21.3のカード『品名』は本文の作業名と不一致。仕様・期待結果・契約という既習の重要語も意味ある初出で参照がない。",
+          "fix": "局所カードを外部送信禁止、500と-100で400、作業名へ合わせる。仕様/期待結果/契約など意味上必要な既習語の局所カードとリンクを文脈で設置し、一般語の機械的リンクは避ける。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "tradeoffs": {
+      "fingerprint": "481d13a274629a8eb3b89f18a069b2d8f9148b45057aa8fc9d65811dde746677",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "規模、データの形、変更の可能性から設計案を選ぶ。",
+          "evidence": "CSV/JSON比較から関数分離の実例へ。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "規模、データの形、変更の可能性から設計案を選ぶ。",
+          "evidence": "結合度、凝集度、変更容易性、分割負担を条件で判断。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "規模、データの形、変更の可能性から設計案を選ぶ。",
+          "evidence": "旧8.12と12章のデータ・処理分離を拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "規模、データの形、変更の可能性から設計案を選ぶ。",
+          "evidence": "3必須：表計算互換、再利用、分割費用。正答一意。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "規模、データの形、変更の可能性から設計案を選ぶ。",
+          "evidence": "比較表と5カードは文脈に対応。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "plan": {
+      "fingerprint": "f75b1c98657e9c9e3ab6712a4c7f060c00c5d126d6ad4e99cb8e491f645fbe38",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "タスクの順序、依存、完了条件と変更履歴を計画する。",
+          "evidence": "A→B/C→D→Eの表、前提列・完了証拠、反復開発。"
+        },
+        "accuracy": {
+          "status": "fail",
+          "anchor": "タスクの順序、依存、完了条件と変更履歴を計画する。",
+          "evidence": "リストなら7、iteratorなら0の独立反例。入力契約の範囲を明確化。 指摘：C21-01"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "タスクの順序、依存、完了条件と変更履歴を計画する。",
+          "evidence": "旧7.10の条件を小さな実装単位の完了証拠へ。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "タスクの順序、依存、完了条件と変更履歴を計画する。",
+          "evidence": "3必須：B/C並行、検査範囲、変更影響。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "タスクの順序、依存、完了条件と変更履歴を計画する。",
+          "evidence": "前提列を明示、タスクカードと表は概ね整合。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C21-01",
+          "sections": [
+            "plan"
+          ],
+          "category": "accuracy",
+          "anchor": "0以上の組み込み整数だけを受け取る契約",
+          "finding": "total(values)はanyでvaluesを反復した後sumで再度反復する。リストでは7になるが、全要素が非負の組み込み整数であるiter([3,4])では0を返す。第16章で使い切りイテレータを既習。契約に入力の型/再反復可能性がなく、正常例だけでは実際の保証範囲を誤解させる。CPython3.13.5実測7と0。",
+          "fix": "この例の入力契約を非負の組み込み整数のリスト（または再反復可能な具体的な型）に明示限定し、範囲外型の扱いを記す。または入力を一度だけ反復する実装に変更し、リスト/イテレータ/空/負数を実行確認。Bの完了条件と表のAを一致させる。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "design-review": {
+      "fingerprint": "14e0abe6ba3a00385fd3182d3990a653c14ef15bd2c13387003de5ba45e9fcfd",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "不足要件、設計の選択、依存、受入基準を独立した課題で判定する。",
+          "evidence": "例題と初見評価、個別条件、模擬記録を区別。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "不足要件、設計の選択、依存、受入基準を独立した課題で判定する。",
+          "evidence": "要求・設計・検査を比較。仕様変更と結果の逆転を防ぐ。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "不足要件、設計の選択、依存、受入基準を独立した課題で判定する。",
+          "evidence": "旧7.10/8.12の期待結果と仕様、保全を総合。"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "不足要件、設計の選択、依存、受入基準を独立した課題で判定する。",
+          "evidence": "9初見7必須。境界問題は20.9と同型で答え露出、改善必要。他の選択肢・解説を確認。 指摘：C21-02"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "不足要件、設計の選択、依存、受入基準を独立した課題で判定する。",
+          "evidence": "fold、一覧、任意案内のCI合格。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C21-02",
+          "sections": [
+            "design-review"
+          ],
+          "category": "assessment",
+          "anchor": "数量は1以上の整数とする仕様です。",
+          "finding": "必須c21境界問は第20.9のc20-base-testと実質同一（valid/acceptedの改名、n>=0、選択肢0/1/2の並べ替え、printで0を直接試す）。新規転移を測れず、問題自身が検出入力を示している。既習の境界概念を要件設計で応用する必要がある。",
+          "fix": "別の状況と境界を使い、正答となる入力がコード欄に既に書かれていない問題にする。例：上限を含む予約可能件数に対し、上限直前/上限/上限超えのどのケースで仕様と実装が食い違うか、期待結果と比較。安定ID保全、revision更新。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        }
+      ],
+      "source_unchanged": false
+    }
+  },
+  "defects": [
+    {
+      "id": "C21-01",
+      "sections": [
+        "plan"
+      ],
+      "category": "accuracy",
+      "anchor": "0以上の組み込み整数だけを受け取る契約",
+      "finding": "total(values)はanyでvaluesを反復した後sumで再度反復する。リストでは7になるが、全要素が非負の組み込み整数であるiter([3,4])では0を返す。第16章で使い切りイテレータを既習。契約に入力の型/再反復可能性がなく、正常例だけでは実際の保証範囲を誤解させる。CPython3.13.5実測7と0。",
+      "fix": "この例の入力契約を非負の組み込み整数のリスト（または再反復可能な具体的な型）に明示限定し、範囲外型の扱いを記す。または入力を一度だけ反復する実装に変更し、リスト/イテレータ/空/負数を実行確認。Bの完了条件と表のAを一致させる。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "open",
+      "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+    },
+    {
+      "id": "C21-02",
+      "sections": [
+        "design-review"
+      ],
+      "category": "assessment",
+      "anchor": "数量は1以上の整数とする仕様です。",
+      "finding": "必須c21境界問は第20.9のc20-base-testと実質同一（valid/acceptedの改名、n>=0、選択肢0/1/2の並べ替え、printで0を直接試す）。新規転移を測れず、問題自身が検出入力を示している。既習の境界概念を要件設計で応用する必要がある。",
+      "fix": "別の状況と境界を使い、正答となる入力がコード欄に既に書かれていない問題にする。例：上限を含む予約可能件数に対し、上限直前/上限/上限超えのどのケースで仕様と実装が食い違うか、期待結果と比較。安定ID保全、revision更新。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "open",
+      "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+    },
+    {
+      "id": "C21-03",
+      "sections": [
+        "requirements",
+        "acceptance",
+        "design-model"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "要件上の制約",
+      "finding": "局所カードの例『インターネット接続不要』は『外部にデータを送信しない』と同義ではない。21.2の受入基準例120/80は本文500/200、返金の例と異なり、21.3のカード『品名』は本文の作業名と不一致。仕様・期待結果・契約という既習の重要語も意味ある初出で参照がない。",
+      "fix": "局所カードを外部送信禁止、500と-100で400、作業名へ合わせる。仕様/期待結果/契約など意味上必要な既習語の局所カードとリンクを文脈で設置し、一般語の機械的リンクは避ける。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "open",
+      "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+    }
+  ],
+  "verdict": "fail",
+  "chapter_verdict": "fail",
+  "summary": {
+    "sections": 6,
+    "passed": 1,
+    "failed": 5,
+    "defect_groups": 3
+  },
+  "limits": "第21〜24章の全27節本文、108問の問い・全選択肢・解説・必須任意・コード欄、局所カードと129章限定語、資産索引、各節goal/guardを取得して読解。旧8.12/7.10実本文抜粋と既承認章との接続を確認。CI実ログの旧148/新27指紋、2版ビルド、175節×4幅700画面、108問27例6質問/模型ケースを保存証拠とPROGRESSへ照合。候補から現HEADまでsrc/scripts/tests変更なし。CPython3.13.5で重点6検査（totalリスト/iterator対照、urlencode、外部キー99/NULL、LEFT JOIN、SQL ROLLBACK、パラメータ値）を転記実行し、集計の契約不明を発見。独立ブラウザ再実行、全例/全問の独立実行、実機、人間試読、旧全意味単位比較、全候補語除外台帳、全公式原典再取得、指紋/packet生ハッシュ独自生成は未実施。HTTP/3 RFC9114、Python3.14 sqlite3、SQLite foreignkeysの公開公式記述は再確認。利用量未計測。",
+  "publication": "prohibited"
+}
