@@ -1,6 +1,6 @@
 {
   "role": "author",
-  "candidate": "5d3b288bbe56b5071b28b4a343fe7dad52f7463d",
+  "candidate": "ed51fd81b0356bca7e78bce37123d73988e0ef64",
   "decisions": {
     "computer-system": {
       "statement": {
@@ -54,11 +54,54 @@
         ],
         "reason": "教材の節を指し、Python複合文の節ではない。"
       }
+    },
+    "syntax": {
+      "element": {
+        "status": "excluded",
+        "allowed": [
+          "構成要素"
+        ],
+        "reason": "加算式を構成する記述の部分を指す。数学の集合の要素ではない。"
+      },
+      "collection_element": {
+        "status": "excluded",
+        "allowed": [
+          "構成要素"
+        ],
+        "reason": "加算式の構文上の構成部分を指す。コレクションの要素ではない。"
+      },
+      "edge": {
+        "status": "excluded",
+        "allowed": [
+          "左辺",
+          "右辺"
+        ],
+        "reason": "代入文の左右を示す語の一部で、グラフの辺ではない。"
+      }
+    },
+    "lines": {
+      "dict_key": {
+        "status": "excluded",
+        "allowed": [
+          "キーワード"
+        ],
+        "reason": "言語のキーワードという語の一部。辞書のキーを意味しない。"
+      }
+    },
+    "assignment-symbol": {
+      "dict_key": {
+        "status": "excluded",
+        "allowed": [
+          "キーワード"
+        ],
+        "reason": "キーワード引数/キーワードという用語の一部。辞書のキーではない。"
+      }
     }
   },
   "limits": [
     "実本文を読んだ6候補群。正規の候補検出器による全出現照合が必要。許容文脈外の出現が一つでもあれば未決へ戻す。",
     "既存リンクのない技術的用例（例：computer-systemの名前と値）は除外にしない。",
-    "全候補群の人手意味判定ではない。"
+    "全候補群の人手意味判定ではない。",
+    "第10章の5群を追加。実際の検出器で全出現を照合するまで暫定。前回の6群も成果物取得後に検証する。"
   ]
 }
