@@ -24,7 +24,10 @@
     "X-19",
     "X-20",
     "X-21",
-    "X-22"
+    "X-22",
+    "X-23",
+    "X-24",
+    "X-25"
   ],
   "changes": [
     {
@@ -1105,6 +1108,229 @@
         "revision": "r7-whole-correction-4"
       },
       "reason": "独立した状況と現実的な誤答を明示"
+    },
+    {
+      "issue": "X-23",
+      "chapter": 13,
+      "lesson": "test-oracle",
+      "path": "body",
+      "before": "<p>税抜価格から税込価格を計算する<span data-reviewed-term=\"function\">関数</span>をAIに作ってもらいます。入力は10円の倍数である0以上の整数円、税率は10%、<span data-reviewed-term=\"return_value\">戻り値</span>は税込価格の整数円という<span data-reviewed-term=\"specification\">仕様</span>です。この例では税の端数が生じません。税抜1200円なら税額は120円なので、税込価格は1320円です。このように指定した条件で正しく得られるべき結果を<span data-reviewed-term=\"expected\">期待結果</span>と呼びます。結果が数などの値であるときは、それを期待値と呼びます。</p><p>正しいかどうかを判定する根拠や仕組みを<span data-reviewed-term=\"c13_oracle\">テストオラクル</span>と呼びます。仕様から手計算した結果、信頼できる別の実装、既知の正しいデータなどが判定の根拠になります。検査対象のコードが返した値をそのまま期待値にしてはいけません。</p><h3>実行できるコードも誤っていることがある</h3><pre><code>def total(price):\n    return price + price // 5\n\nprint(total(1200))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1440</pre></div><p>totalはpriceにprice // 5を加えています。1200 // 5は240なので実際の戻り値は1440です。例外は発生していませんが期待値1320と異なります。コードが20%の税額を加えているためです。ここで1440を期待値として採用すると、誤りを正しいと判定してしまいます。</p><p>一回の検査に用いる条件と期待する振る舞いを組にしたものを<span data-reviewed-term=\"testcase\">テストケース</span>と呼びます。下の表では左列の入力に対して中央列の税額を手計算し、右列に期待する戻り値を示します。</p><div class=\"edu-table\"><table><thead><tr><th>税抜価格</th><th>税額</th><th>期待値</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1200</td><td>120</td><td>1320</td></tr><tr><td>2500</td><td>250</td><td>2750</td></tr></tbody></table></div><p>仕様を具体的なコードで実現したものを<span data-reviewed-term=\"c13_implementation\">実装</span>と呼びます。実装を修正し、先に求めた期待値と比較します。</p><pre><code>def total(price):\n    return price + price // 10\n\nprint(total(1200) == 1320)\nprint(total(2500) == 2750)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue</pre></div><p>==の左辺は関数が実際に返した値、右辺は仕様から求めた値です。二つのTrueは試した二条件で一致したことを示します。まだ試していない全入力の正しさを保証するわけではありません。検査する条件の選び方を次節で学びます。</p>",
+      "after": "<p>税抜価格から税込価格を計算する<span data-reviewed-term=\"function\">関数</span>をAIに作ってもらいます。入力は10円の倍数である0以上の整数円、税率は10%、<span data-reviewed-term=\"return_value\">戻り値</span>は税込価格の整数円という<span data-reviewed-term=\"specification\">仕様</span>です。この例では税の端数が生じません。税抜1200円なら税額は120円なので、税込価格は1320円です。このように指定した条件で正しく得られるべき結果を<span data-reviewed-term=\"expected\">期待結果</span>と呼びます。結果が数などの値であるときは、それを期待値と呼びます。</p><p>正しいかどうかを判定する根拠や仕組みを<span data-reviewed-term=\"c13_oracle\">テストオラクル</span>と呼びます。仕様から手計算した結果、信頼できる別の実装、既知の正しいデータなどが判定の根拠になります。検査対象のコードが返した値をそのまま期待値にしてはいけません。</p><h3>実行できるコードも誤っていることがある</h3><pre><code>def total(price):\n    return price + price // 5\n\nprint(total(1200))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1440</pre></div><p>totalはpriceにprice // 5を加えています。1200 // 5は240なので実際の戻り値は1440です。例外は発生していませんが期待値1320と異なります。コードが20%の税額を加えているためです。ここで1440を期待値として採用すると、誤りを正しいと判定してしまいます。</p><p>一回の検査に用いる条件と期待する振る舞いを組にしたものを<span data-reviewed-term=\"testcase\">テストケース</span>と呼びます。下の表では左列の入力に対して中央列の税額を手計算し、右列に期待する戻り値を示します。</p><div class=\"edu-table\"><table><thead><tr><th>税抜価格</th><th>税額</th><th>期待値</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1200</td><td>120</td><td>1320</td></tr><tr><td>2500</td><td>250</td><td>2750</td></tr></tbody></table></div><p>仕様を具体的なコードで実現したものを<span data-reviewed-term=\"c13_implementation\">実装</span>と呼びます。実装を修正し、先に求めた期待値と比較します。</p><pre><code>def total(price):\n    return price + price // 10\n\nprint(total(1200) == 1320)\nprint(total(2500) == 2750)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue</pre></div><p>==の左辺は関数が実際に返した値、右辺は仕様から求めた値です。二つのTrueは試した二条件で一致したことを示します。まだ試していない全入力の正しさを保証するわけではありません。検査する条件の選び方を次節で学びます。</p>\n<h3>期待値を独立に決める理由</h3><p>例えばAIに実装とテストを同時に作らせると、実装が20%の税額を加え、テストも同じ20%を期待することがあります。この場合はテストが成功しても、10%という仕様に反します。先に仕様から1200円なら1320円と決めておけば、実装が1440円を返したときに誤りを発見できます。期待値を別の計算から得る場合も、その計算が仕様に合っているかを確認します。テストの成功・失敗は、比較相手と検査条件が妥当であるときに意味を持ちます。</p>",
+      "reason": "具体的な比較・理由・概念間の関係を補強"
+    },
+    {
+      "issue": "X-23",
+      "chapter": 13,
+      "lesson": "test-level",
+      "path": "body",
+      "before": "<p>通販で商品代金の合計が3000円以上なら送料無料、それ未満なら送料300円とします。価格と個数は0以上の整数で、subtotalは商品代金、shippingは送料、totalは送料込みの金額を返す<span data-reviewed-term=\"function\">関数</span>です。</p><pre><code>def subtotal(price, n):\n    return price * n\n\ndef shipping(amount):\n    if amount &gt;= 3000:\n        return 0\n    return 300\n\ndef total(price, n):\n    amount = subtotal(price, n)\n    return amount + shipping(n)\n\nprint(subtotal(1500, 2))\nprint(shipping(3000))\nprint(total(1500, 2))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3000\n0\n3300</pre></div><p>最初の二つは商品代金3000円、送料0円という期待に一致します。個別の関数など小さな部分を分けて確かめる<span data-reviewed-term=\"c13_unit\">単体テスト</span>ではこれらの振る舞いを検査できます。しかし最後の合計は3300円で、期待する3000円とは異なります。totalのreturn文でshippingに渡しているのは商品代金amountでなく個数nです。送料関数が個数2を金額として扱ってしまいます。</p><p>複数の部分を組み合わせて受け渡しなどを調べる<span data-reviewed-term=\"c13_integration\">結合テスト</span>は、このような問題を検出します。関数を個別に検査して合格しても、組合せが正しいとは限りません。</p><pre><code>def subtotal(price, n):\n    return price * n\n\ndef shipping(amount):\n    if amount &gt;= 3000:\n        return 0\n    return 300\n\ndef total(price, n):\n    amount = subtotal(price, n)\n    return amount + shipping(amount)\n\nassert total(1500, 2) == 3000\nassert total(900, 2) == 2100\nprint('OK')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>OK</pre></div><p>shipping(amount)に修正しました。最初のassertは送料無料、次は1800円の商品代金に送料300円を加える条件です。利用者が求めた結果や条件を満たすか確認する<span data-reviewed-term=\"c13_acceptance\">受入テスト</span>では、例えば注文全体の金額を検査します。アプリによっては画面や実際の注文処理まで含みます。</p><p>以前正しかった有料条件が修正で壊れていないか確かめる<span data-reviewed-term=\"c13_regression\">回帰テスト</span>も必要です。回帰という名称は検査する目的を表すため、単体テストにも結合テストにも適用できます。単体・結合・受入は必ずしも排他的な分類ではありません。何を確認したいのかを先に決め、結果の適用範囲を判断します。</p>",
+      "after": "<p>通販で商品代金の合計が3000円以上なら送料無料、それ未満なら送料300円とします。価格と個数は0以上の整数で、subtotalは商品代金、shippingは送料、totalは送料込みの金額を返す<span data-reviewed-term=\"function\">関数</span>です。</p><pre><code>def subtotal(price, n):\n    return price * n\n\ndef shipping(amount):\n    if amount &gt;= 3000:\n        return 0\n    return 300\n\ndef total(price, n):\n    amount = subtotal(price, n)\n    return amount + shipping(n)\n\nprint(subtotal(1500, 2))\nprint(shipping(3000))\nprint(total(1500, 2))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3000\n0\n3300</pre></div><p>最初の二つは商品代金3000円、送料0円という期待に一致します。個別の関数など小さな部分を分けて確かめる<span data-reviewed-term=\"c13_unit\">単体テスト</span>ではこれらの振る舞いを検査できます。しかし最後の合計は3300円で、期待する3000円とは異なります。totalのreturn文でshippingに渡しているのは商品代金amountでなく個数nです。送料関数が個数2を金額として扱ってしまいます。</p><p>複数の部分を組み合わせて受け渡しなどを調べる<span data-reviewed-term=\"c13_integration\">結合テスト</span>は、このような問題を検出します。関数を個別に検査して合格しても、組合せが正しいとは限りません。</p><pre><code>def subtotal(price, n):\n    return price * n\n\ndef shipping(amount):\n    if amount &gt;= 3000:\n        return 0\n    return 300\n\ndef total(price, n):\n    amount = subtotal(price, n)\n    return amount + shipping(amount)\n\nassert total(1500, 2) == 3000\nassert total(900, 2) == 2100\nprint('OK')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>OK</pre></div><p>shipping(amount)に修正しました。最初のassertは送料無料、次は1800円の商品代金に送料300円を加える条件です。利用者が求めた結果や条件を満たすか確認する<span data-reviewed-term=\"c13_acceptance\">受入テスト</span>では、例えば注文全体の金額を検査します。アプリによっては画面や実際の注文処理まで含みます。</p><p>以前正しかった有料条件が修正で壊れていないか確かめる<span data-reviewed-term=\"c13_regression\">回帰テスト</span>も必要です。回帰という名称は検査する目的を表すため、単体テストにも結合テストにも適用できます。単体・結合・受入は必ずしも排他的な分類ではありません。何を確認したいのかを先に決め、結果の適用範囲を判断します。</p>\n<h3>検査の範囲と目的は別の観点</h3><p>例えば送料関数だけの境界を確認する検査と、注文の合計金額まで求める検査では、対象の範囲が異なります。一方、変更後に以前と同じ条件を再検査するという回帰検査の目的は、どちらの範囲にも当てはまります。単体テストは単体だけを扱うという範囲の説明であり、回帰テストは何のために再確認するかという目的の説明です。分類名を一つだけ選ぶことより、どの条件で何を検査し、何が未確認かを記録することが重要です。</p>",
+      "reason": "具体的な比較・理由・概念間の関係を補強"
+    },
+    {
+      "issue": "X-24",
+      "chapter": 15,
+      "lesson": "correctness",
+      "path": "body",
+      "before": "<p>整数リストの合計を求める手順が、なぜどんな有限リストにも使えるのかを考えます。三つの<span data-reviewed-term=\"test\">テスト</span>が成功しても、それだけで全入力の正しさを示したことにはなりません。コードが保つ性質から理由を組み立てます。</p><pre><code>def total(nums):\n    s = 0\n    for n in nums:\n        s += n\n        print(s)\n    return s\n\nprint('結果', total([3, 5, -2]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n8\n6\n結果 6</pre></div><p>反復の前はsが0で、まだ処理した要素がありません。最初の3を加えると3、次の5を加えると8、最後の-2を加えると6です。下の表は処理済みの範囲とsの対応です。各行は反復を終えた時点の状態で、別々のリストを作る処理ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>時点</th><th>処理済み</th><th>s</th></tr></thead><tbody><tr><td>開始前</td><td>なし</td><td>0</td></tr><tr><td>1回後</td><td>3</td><td>3</td></tr><tr><td>2回後</td><td>3, 5</td><td>8</td></tr><tr><td>3回後</td><td>3, 5, -2</td><td>6</td></tr></tbody></table></div><p>開始前と各反復終了時に「sは処理済みの要素の合計である」という性質が成立します。このような性質を<span data-reviewed-term=\"c15_invariant\">ループ不変条件</span>と呼びます。不変とはsの値が変わらないという意味ではなく、sについて述べた性質が保たれるという意味です。</p><p>初めは空の部分の合計0なので成立します。各回で次の要素を一つだけ加えるので、その性質は次の回でも成立します。全要素を処理した時点では、処理済み部分がリスト全体であるためsが全体の合計です。これが求めた結果が正しい理由です。</p><p>さらに有限のリストを順に調べるので、反復が終わります。手順が有限の処理で終わる性質を<span data-reviewed-term=\"c15_termination\">終了性</span>と呼びます。終わることだけでは答えの<span data-reviewed-term=\"c15_correctness\">正しさ</span>は保証されず、正しい値を保持することだけでも終わるとは限りません。両方が必要です。</p><p>実際の検証ではこの理由が成り立つ前提を確かめ、空のリスト、負数、複数要素などのテストも行います。論理的な説明と具体的なテストは互いを補います。</p>",
+      "after": "<p>整数リストの合計を求める手順が、なぜどんな有限リストにも使えるのかを考えます。三つの<span data-reviewed-term=\"test\">テスト</span>が成功しても、それだけで全入力の正しさを示したことにはなりません。コードが保つ性質から理由を組み立てます。</p><pre><code>def total(nums):\n    s = 0\n    for n in nums:\n        s += n\n        print(s)\n    return s\n\nprint('結果', total([3, 5, -2]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n8\n6\n結果 6</pre></div><p>反復の前はsが0で、まだ処理した要素がありません。最初の3を加えると3、次の5を加えると8、最後の-2を加えると6です。下の表は処理済みの範囲とsの対応です。各行は反復を終えた時点の状態で、別々のリストを作る処理ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>時点</th><th>処理済み</th><th>s</th></tr></thead><tbody><tr><td>開始前</td><td>なし</td><td>0</td></tr><tr><td>1回後</td><td>3</td><td>3</td></tr><tr><td>2回後</td><td>3, 5</td><td>8</td></tr><tr><td>3回後</td><td>3, 5, -2</td><td>6</td></tr></tbody></table></div><p>開始前と各反復終了時に「sは処理済みの要素の合計である」という性質が成立します。このような性質を<span data-reviewed-term=\"c15_invariant\">ループ不変条件</span>と呼びます。不変とはsの値が変わらないという意味ではなく、sについて述べた性質が保たれるという意味です。</p><p>初めは空の部分の合計0なので成立します。各回で次の要素を一つだけ加えるので、その性質は次の回でも成立します。全要素を処理した時点では、処理済み部分がリスト全体であるためsが全体の合計です。これが求めた結果が正しい理由です。</p><p>さらに有限のリストを順に調べるので、反復が終わります。手順が有限の処理で終わる性質を<span data-reviewed-term=\"c15_termination\">終了性</span>と呼びます。終わることだけでは答えの<span data-reviewed-term=\"c15_correctness\">正しさ</span>は保証されず、正しい値を保持することだけでも終わるとは限りません。両方が必要です。</p><p>実際の検証ではこの理由が成り立つ前提を確かめ、空のリスト、負数、複数要素などのテストも行います。論理的な説明と具体的なテストは互いを補います。</p>\n<h3>他の手順にも同じ考え方を適用する</h3><p>最大値を求める前節の手順なら、最初の値を候補とし、調べ終えた部分の最大値をbestに保つことを考えます。次の値がbestより大きいときだけ更新するので、この性質を維持できます。すべての要素を調べ終えれば、bestは全体の最大値です。ただし、空でないという入力前提が必要です。初期値を0に変更すると、負数だけのリストでは性質を最初から満たしません。このように、開始時に成立するか、一回の反復で維持されるか、終了時に目的の答えとなるかを順に確認します。</p>",
+      "reason": "具体的な比較・理由・概念間の関係を補強"
+    },
+    {
+      "issue": "X-24",
+      "chapter": 15,
+      "lesson": "complexity",
+      "path": "body",
+      "before": "<p>100個のデータならすぐ終わる処理が、100万個では長くかかるかもしれません。リストの要素数など、入力の大きさを表す尺度を<span data-reviewed-term=\"c15_size\">入力規模</span>と呼び、ここではnで表します。線形探索は見つからない場合に全n要素を調べます。各要素を他の全要素と組み合わせる二重反復はn×n回になります。</p><pre><code>for n in [4, 8, 16]:\n    count = 0\n    for i in range(n):\n        for j in range(n):\n            count += 1\n    print(n, count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4 16\n8 64\n16 256</pre></div><p>左が要素数n、右が内側でcountを増やした回数です。nが2倍になると右は4倍です。基本操作の回数などが入力規模に従ってどう増えるかを調べる<span data-reviewed-term=\"c15_time\">時間計算量</span>では、この違いが重要です。</p><p>入力が十分大きいとき、増加を定数倍の上限で表す記法に<span data-reviewed-term=\"c15_big_o\">Big O</span>があります。ここではnに比例する回数をO(n)、n²に比例する回数をO(n²)と表します。Oは正確な秒数を表しません。厳密には上限なので、O(n)と表せる処理はより緩い上限O(n²)でも表せます。方式比較ではよりきつい上限を示すのが有用です。</p><pre><code>for n in [8, 16, 32]:\n    count = 0\n    while n &gt; 1:\n        n //= 2\n        count += 1\n    print(count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n4\n5</pre></div><p>この例は8、16、32を1になるまで半分にした回数を表示します。それぞれ3、4、5回です。2を何回掛ければnになるかを表す対数log₂ nと対応します。二分探索の比較回数の最悪の場合はO(log n)と表せます。</p><div class=\"edu-table\"><table><thead><tr><th>n</th><th>n回</th><th>n²回</th><th>半減回数</th></tr></thead><tbody><tr><td>8</td><td>8</td><td>64</td><td>3</td></tr><tr><td>16</td><td>16</td><td>256</td><td>4</td></tr><tr><td>32</td><td>32</td><td>1024</td><td>5</td></tr></tbody></table></div><p>表は実測秒数ではなく代表的な操作回数です。入力を2倍にしたとき各列がどう変わるか読みます。実際の時間は各操作の費用、環境、データの内容にも左右されます。</p><p>必要な記憶領域の増加を見る<span data-reviewed-term=\"c15_space\">空間計算量</span>もあります。元の入力以外に使う追加領域として考えるなら、固定個数の整数変数を使う探索は通常O(1)、n要素の新しいリストを作る処理はO(n)です（ここでは各要素や添字の記憶費用を一定とする簡略モデル）。時間と追加領域の両方から方式を比較します。</p>",
+      "after": "<p>100個のデータならすぐ終わる処理が、100万個では長くかかるかもしれません。リストの要素数など、入力の大きさを表す尺度を<span data-reviewed-term=\"c15_size\">入力規模</span>と呼び、ここではnで表します。線形探索は見つからない場合に全n要素を調べます。各要素を他の全要素と組み合わせる二重反復はn×n回になります。</p><pre><code>for n in [4, 8, 16]:\n    count = 0\n    for i in range(n):\n        for j in range(n):\n            count += 1\n    print(n, count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4 16\n8 64\n16 256</pre></div><p>左が要素数n、右が内側でcountを増やした回数です。nが2倍になると右は4倍です。基本操作の回数などが入力規模に従ってどう増えるかを調べる<span data-reviewed-term=\"c15_time\">時間計算量</span>では、この違いが重要です。</p><p>入力が十分大きいとき、増加を定数倍の上限で表す記法に<span data-reviewed-term=\"c15_big_o\">Big O</span>があります。ここではnに比例する回数をO(n)、n²に比例する回数をO(n²)と表します。Oは正確な秒数を表しません。厳密には上限なので、O(n)と表せる処理はより緩い上限O(n²)でも表せます。方式比較ではよりきつい上限を示すのが有用です。</p><pre><code>for n in [8, 16, 32]:\n    count = 0\n    while n &gt; 1:\n        n //= 2\n        count += 1\n    print(count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n4\n5</pre></div><p>この例は8、16、32を1になるまで半分にした回数を表示します。それぞれ3、4、5回です。2を何回掛ければnになるかを表す対数log₂ nと対応します。二分探索の比較回数の最悪の場合はO(log n)と表せます。</p><div class=\"edu-table\"><table><thead><tr><th>n</th><th>n回</th><th>n²回</th><th>半減回数</th></tr></thead><tbody><tr><td>8</td><td>8</td><td>64</td><td>3</td></tr><tr><td>16</td><td>16</td><td>256</td><td>4</td></tr><tr><td>32</td><td>32</td><td>1024</td><td>5</td></tr></tbody></table></div><p>表は実測秒数ではなく代表的な操作回数です。入力を2倍にしたとき各列がどう変わるか読みます。実際の時間は各操作の費用、環境、データの内容にも左右されます。</p><p>必要な記憶領域の増加を見る<span data-reviewed-term=\"c15_space\">空間計算量</span>もあります。元の入力以外に使う追加領域として考えるなら、固定個数の整数変数を使う探索は通常O(1)、n要素の新しいリストを作る処理はO(n)です（ここでは各要素や添字の記憶費用を一定とする簡略モデル）。時間と追加領域の両方から方式を比較します。</p>\n<h3>入力規模と計測時間の違い</h3><p>例えば二つの実装の操作回数がそれぞれ100nとn²に比例するとします。nが10なら1000回と100回ですが、nが1000なら100000回と1000000回です。入力規模によって有利な方式が変わり得ます。Big Oは十分大きな入力に対する増加の上限を表すため、具体的な回数の係数や実行秒数を表すものではありません。最悪の場合の回数なのか、ある入力での回数なのかも区別し、実際の選択では利用する規模と準備の費用を考えます。</p>",
+      "reason": "具体的な比較・理由・概念間の関係を補強"
+    },
+    {
+      "issue": "X-25",
+      "chapter": 17,
+      "lesson": "number-model",
+      "path": "body",
+      "before": "<p>同じ数5を5という記号でも五という漢字でも表せます。記号そのものと表す値は別です。コンピュータでは物理的に区別できる二つの状態を0と1に対応させてデータを記録します。この二つの状態を区別する一桁分を<span data-reviewed-term=\"bit\">ビット</span>、8ビットのまとまりを<span data-reviewed-term=\"byte\">バイト</span>と呼びます。0と1の並びは、数として読む規則がなければただの記録です。</p><p>0と1だけで数を表す<span data-reviewed-term=\"binary\">二進法</span>では、整数の右端から1、2、4、8と位の重みが倍になります。101なら4+0+1で5です。小数点の右は逆に1/2、1/4、1/8と半分になります。</p><div class=\"edu-table\"><table><thead><tr><th>小数点右の位</th><th>1/2</th><th>1/4</th><th>1/8</th></tr></thead><tbody><tr><th>記録する数字</th><td>1</td><td>0</td><td>1</td></tr><tr><th>表す量</th><td>0.5</td><td>0</td><td>0.125</td></tr></tbody></table></div><p>表は二進小数0.101を一桁ずつ読む例です。下段の値を足すと0.625になります。十進法で1/3が有限桁にならないのと同様に、二進法では1/10（0.1）は有限桁になりません。分母10に因数5があり、2の累乗を分母にした分数で正確に表せないためです。</p><p>Pythonの<span data-reviewed-term=\"int_type\">整数型</span>は利用可能な記憶量などの範囲で大きな整数も正確に扱えます。一方<span data-reviewed-term=\"float_type\">浮動小数点数型</span>は一般的なCPython（代表的なPython処理系）で有限桁の二進浮動小数点形式を使います。</p><pre><code>print(1 + 2 == 3)\nprint(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\nprint(0.625 + 0.125)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\n0.30000000000000004\nFalse\n0.75</pre></div><p>整数の1+2は3と一致します。0.1と0.2は表現できる近いfloatへそれぞれ変換され、加算結果も丸められます。0.3を直接指定した値とは異なるので==はFalseです。0.625と0.125は二進で正確に表せ、この例の合計も正確です。</p><p>有限の有効桁数による数の区別の程度を<span data-reviewed-term=\"c17_precision\">精度</span>、近い値へ置き換えた際の差を<span data-reviewed-term=\"rounding_error\">丸め誤差</span>と呼びます。floatは通常、値の大きさに応じて小数点の位置に相当する指数を変える方式です。例えば整数部分を0に固定し、小数点以下を3ビットまで記録する架空の方式では、0、0.125、0.25、0.375、0.5、0.625、0.75、0.875の8値を選べます。正確な0.3と0.25との差は0.05、0.375との差は0.075です。最も近い値を選ぶ規則なら0.25になります。実際のfloatはもっと多くの桁を使い、刻み幅も値の大きさに応じて変わります。</p><pre><code>print(format(0.1, '.20f'))\nprint(format(0.1 + 0.2, '.20f'))\nprint(format(0.3, '.20f'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0.10000000000000000555\n0.30000000000000004441\n0.29999999999999998890</pre></div><p>formatの'.20f'は小数点以下20桁の文字列を作る指定です。表示桁を増やすと通常の短い表示で見えない差が分かりますが、元のfloatの精度が増すわけではありません。情報数学の二進法・位取りは必要に応じて参照してください。</p>",
+      "after": "<p>同じ数5を5という記号でも五という漢字でも表せます。記号そのものと表す値は別です。コンピュータでは物理的に区別できる二つの状態を0と1に対応させてデータを記録します。この二つの状態を区別する一桁分を<span data-reviewed-term=\"bit\">ビット</span>、8ビットのまとまりを<span data-reviewed-term=\"byte\">バイト</span>と呼びます。0と1の並びは、数として読む規則がなければただの記録です。</p><p>0と1だけで数を表す<span data-reviewed-term=\"binary\">二進法</span>では、整数の右端から1、2、4、8と位の重みが倍になります。101なら4+0+1で5です。小数点の右は逆に1/2、1/4、1/8と半分になります。</p><div class=\"edu-table\"><table><thead><tr><th>小数点右の位</th><th>1/2</th><th>1/4</th><th>1/8</th></tr></thead><tbody><tr><th>記録する数字</th><td>1</td><td>0</td><td>1</td></tr><tr><th>表す量</th><td>0.5</td><td>0</td><td>0.125</td></tr></tbody></table></div><p>表は二進小数0.101を一桁ずつ読む例です。下段の値を足すと0.625になります。十進法で1/3が有限桁にならないのと同様に、二進法では1/10（0.1）は有限桁になりません。分母10に因数5があり、2の累乗を分母にした分数で正確に表せないためです。</p><p>Pythonの<span data-reviewed-term=\"int_type\">整数型</span>は利用可能な記憶量などの範囲で大きな整数も正確に扱えます。一方<span data-reviewed-term=\"float_type\">浮動小数点数型</span>は一般的なCPython（代表的なPython処理系）で有限桁の二進浮動小数点形式を使います。</p><pre><code>print(1 + 2 == 3)\nprint(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\nprint(0.625 + 0.125)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\n0.30000000000000004\nFalse\n0.75</pre></div><p>整数の1+2は3と一致します。0.1と0.2は表現できる近いfloatへそれぞれ変換され、加算結果も丸められます。0.3を直接指定した値とは異なるので==はFalseです。0.625と0.125は二進で正確に表せ、この例の合計も正確です。</p><p>有限の有効桁数による数の区別の程度を<span data-reviewed-term=\"c17_precision\">精度</span>、近い値へ置き換えた際の差を<span data-reviewed-term=\"rounding_error\">丸め誤差</span>と呼びます。floatは通常、値の大きさに応じて小数点の位置に相当する指数を変える方式です。例えば整数部分を0に固定し、小数点以下を3ビットまで記録する架空の方式では、0、0.125、0.25、0.375、0.5、0.625、0.75、0.875の8値を選べます。正確な0.3と0.25との差は0.05、0.375との差は0.075です。最も近い値を選ぶ規則なら0.25になります。実際のfloatはもっと多くの桁を使い、刻み幅も値の大きさに応じて変わります。</p><pre><code>print(format(0.1, '.20f'))\nprint(format(0.1 + 0.2, '.20f'))\nprint(format(0.3, '.20f'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0.10000000000000000555\n0.30000000000000004441\n0.29999999999999998890</pre></div><p>formatの'.20f'は小数点以下20桁の文字列を作る指定です。表示桁を増やすと通常の短い表示で見えない差が分かりますが、元のfloatの精度が増すわけではありません。情報数学の二進法・位取りは必要に応じて参照してください。</p>\n<h3>なぜ0.1を二進法で正確に表せないのか</h3><p>二進小数が小数点以下三桁までなら、1/8を単位として0から7/8までを表せます。四桁なら1/16が単位です。一般に小数点以下k桁で表せる数は整数を2のk乗で割った形です。1/10をその形にするには分母の因数5を消す必要がありますが、2を何回掛けても因数5は現れません。そのため桁を増やせば0.1に近づけても、有限桁で完全に一致させることはできません。計算を行う前の値の記録と、計算後の結果の丸めを分けて考えると、誤差が生じる過程が理解できます。</p>",
+      "reason": "具体的な比較・理由・概念間の関係を補強"
+    },
+    {
+      "issue": "X-25",
+      "chapter": 17,
+      "lesson": "rounding",
+      "path": "body",
+      "before": "<p>測定値を案内板に最も近い整数で示す場合と、料金を規則に従って計算する場合では、必要な精度や数の選び方が違います。値を規則に従って選び直すことを<span data-reviewed-term=\"rounding\">丸め</span>と呼びます。</p><pre><code>print(round(2.5), round(3.5))\nprint(round(-3.8), int(-3.8))\nprint(round(2.675, 2))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2 4\n-4 -3\n2.67</pre></div><p>組み込み数値型のroundは最も近い値を選び、ちょうど中間なら偶数側を選びます。この<span data-reviewed-term=\"round_half_even\">偶数丸め</span>では2.5は2、3.5は4です。負の-3.8は近い整数-4になりますが、intは小数部分を除いて0に近い-3にします。floatの2.675は実際には正確な中間値よりわずかに小さいため、round(2.675, 2)は2.67です。学校の四捨五入と同じ規則だと思い込まないようにします。</p><h3>差が十分小さいか判定する</h3><p>測定の仕様として、期待値との差が0.000001 m未満なら合格と決めます。この許してよい差の上限を<span data-reviewed-term=\"c17_tolerance\">許容誤差</span>と呼びます。absは数の絶対値（0からの距離）を返します。差の大きさを基準にする<span data-reviewed-term=\"c17_close\">近似比較</span>を実装します。</p><pre><code>result = 0.1 + 0.2\nprint(result == 0.3)\nprint(abs(result - 0.3) &lt; 0.000001)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div><p>==は値の厳密な一致を調べるためFalseです。二つ目は差の大きさが仕様の上限未満なのでTrueです。大きな数と小さな数では同じ絶対差の意味が変わることがあります。math.iscloseは比率として許す差（相対許容差）と、数値の単位で許す差（絶対許容差）を指定できる機能です。使い方は第18章のモジュールの学習後に参照できます。許容差の数値はデータの単位と用途から決めます。</p><h3>小数の正確さが必要な場合</h3><p>金額の最小単位が1円なら整数円で保持できます。0.1円のような単位を扱うなら、単位を0.1円に変更して整数で表す設計や、<span data-reviewed-term=\"c17_decimal\">Decimal</span>を使う設計もあります。次のfrom decimal import Decimalは、Pythonに備わるdecimalという機能からDecimalを利用できるようにする記述です。構文の詳細は第18章で学びます。</p><pre><code>from decimal import Decimal\nx = Decimal('0.1')\ny = Decimal('0.2')\nprint(x + y)\nprint(x + y == Decimal('0.3'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0.3\nTrue</pre></div><p>Decimal('0.1')は文字列の十進数を直接指定します。Decimal(0.1)は既に二進で近似されたfloatの値を渡すため、同じ意図には適しません。Decimalでも1/3のような結果や設定された精度を超える計算には丸めが必要です。金銭の処理では許容誤差で違う金額を同じ扱いにせず、単位・端数処理・比較規則を仕様から決めます。</p>",
+      "after": "<p>測定値を案内板に最も近い整数で示す場合と、料金を規則に従って計算する場合では、必要な精度や数の選び方が違います。値を規則に従って選び直すことを<span data-reviewed-term=\"rounding\">丸め</span>と呼びます。</p><pre><code>print(round(2.5), round(3.5))\nprint(round(-3.8), int(-3.8))\nprint(round(2.675, 2))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2 4\n-4 -3\n2.67</pre></div><p>組み込み数値型のroundは最も近い値を選び、ちょうど中間なら偶数側を選びます。この<span data-reviewed-term=\"round_half_even\">偶数丸め</span>では2.5は2、3.5は4です。負の-3.8は近い整数-4になりますが、intは小数部分を除いて0に近い-3にします。floatの2.675は実際には正確な中間値よりわずかに小さいため、round(2.675, 2)は2.67です。学校の四捨五入と同じ規則だと思い込まないようにします。</p><h3>差が十分小さいか判定する</h3><p>測定の仕様として、期待値との差が0.000001 m未満なら合格と決めます。この許してよい差の上限を<span data-reviewed-term=\"c17_tolerance\">許容誤差</span>と呼びます。absは数の絶対値（0からの距離）を返します。差の大きさを基準にする<span data-reviewed-term=\"c17_close\">近似比較</span>を実装します。</p><pre><code>result = 0.1 + 0.2\nprint(result == 0.3)\nprint(abs(result - 0.3) &lt; 0.000001)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div><p>==は値の厳密な一致を調べるためFalseです。二つ目は差の大きさが仕様の上限未満なのでTrueです。大きな数と小さな数では同じ絶対差の意味が変わることがあります。math.iscloseは比率として許す差（相対許容差）と、数値の単位で許す差（絶対許容差）を指定できる機能です。使い方は第18章のモジュールの学習後に参照できます。許容差の数値はデータの単位と用途から決めます。</p><h3>小数の正確さが必要な場合</h3><p>金額の最小単位が1円なら整数円で保持できます。0.1円のような単位を扱うなら、単位を0.1円に変更して整数で表す設計や、<span data-reviewed-term=\"c17_decimal\">Decimal</span>を使う設計もあります。次のfrom decimal import Decimalは、Pythonに備わるdecimalという機能からDecimalを利用できるようにする記述です。構文の詳細は第18章で学びます。</p><pre><code>from decimal import Decimal\nx = Decimal('0.1')\ny = Decimal('0.2')\nprint(x + y)\nprint(x + y == Decimal('0.3'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0.3\nTrue</pre></div><p>Decimal('0.1')は文字列の十進数を直接指定します。Decimal(0.1)は既に二進で近似されたfloatの値を渡すため、同じ意図には適しません。Decimalでも1/3のような結果や設定された精度を超える計算には丸めが必要です。金銭の処理では許容誤差で違う金額を同じ扱いにせず、単位・端数処理・比較規則を仕様から決めます。</p>\n<h3>許容差と丸めの使い分け</h3><p>測定値について期待値1.000000 mと実際の値1.0000004 mを比較する場合、許容差を0.000001 m未満と決めていれば、その差は許容範囲内です。これは値を同じ数に書き換える処理ではなく、目的上十分に近いと判定する処理です。一方、請求額に1円未満の端数があるときは、許容差で合格にするのではなく、何円に丸めるかという契約が必要です。近似比較、数値の丸め、表示の書式指定は目的が異なるため、同じ処理として扱わないようにします。</p>",
+      "reason": "具体的な比較・理由・概念間の関係を補強"
+    },
+    {
+      "issue": "X-23",
+      "chapter": 13,
+      "lesson": "core-gate",
+      "path": "extra_questions.0",
+      "before": {
+        "question": "次の関数は1回80円の料金を返す仕様です。4回について期待する戻り値と実際の戻り値の組はどれですか？",
+        "options": [
+          "84、320",
+          "320、84",
+          "320、320"
+        ],
+        "correct": 1,
+        "feedback": [
+          "期待と実際が逆です。",
+          "仕様は80×4、実装は80+4です。",
+          "実装は加算なので84です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：独立期待",
+        "question_code": [
+          {
+            "code": "def price(n):\n    return 80 + n\nprint(price(4))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def price(n):\n    return 80 + n\nprint(price(4))",
+            "stdout": "84\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c13-oracle",
+        "revision": "r7-c13-author3"
+      },
+      "after": {
+        "question": "1回80円の利用料について、利用回数nを受け取り合計料金を返す仕様です。4回の場合の期待する戻り値と、次の実装が実際に返す値の組はどれですか？",
+        "options": [
+          "84、320",
+          "320、84",
+          "320、320"
+        ],
+        "correct": 1,
+        "feedback": [
+          "期待と実際が逆です。",
+          "仕様は80×4、実装は80+4です。",
+          "実装は加算なので84です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：独立期待",
+        "question_code": [
+          {
+            "code": "def price(n):\n    return 80 + n\nprint(price(4))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def price(n):\n    return 80 + n\nprint(price(4))",
+            "stdout": "84\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c13-oracle",
+        "revision": "r7-whole-correction-5"
+      },
+      "reason": "1回料金と合計料金の仕様を明示"
+    },
+    {
+      "issue": "X-24",
+      "chapter": 15,
+      "lesson": "search",
+      "path": "extra_questions.1",
+      "before": {
+        "question": "次の範囲更新のあと、探索を続けますか？",
+        "options": [
+          "続け、添字3を調べる",
+          "終了して見つからないと判断",
+          "先頭に戻って同じ処理"
+        ],
+        "correct": 1,
+        "feedback": [
+          "候補範囲は空です。",
+          "loがhiより大きく候補がありません。",
+          "範囲を戻す必要はありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：終了条件",
+        "question_code": [
+          {
+            "code": "lo = 3\nhi = 2\nprint(lo <= hi)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "lo = 3\nhi = 2\nprint(lo <= hi)",
+            "stdout": "False\n"
+          }
+        ]
+      },
+      "after": {
+        "question": "次の二分探索のコードでloとhiを更新した後、まだ調べるべき添字が残っていますか？",
+        "options": [
+          "続け、添字3を調べる",
+          "終了して見つからないと判断",
+          "先頭に戻って同じ処理"
+        ],
+        "correct": 1,
+        "feedback": [
+          "候補範囲は空です。",
+          "loがhiより大きく候補がありません。",
+          "範囲を戻す必要はありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：終了条件",
+        "question_code": [
+          {
+            "code": "lo = 3\nhi = 2\nprint(lo <= hi)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "lo = 3\nhi = 2\nprint(lo <= hi)",
+            "stdout": "False\n"
+          }
+        ],
+        "revision": "r7-whole-correction-5"
+      },
+      "reason": "探索継続の判断基準を明示"
+    },
+    {
+      "issue": "X-25",
+      "chapter": 17,
+      "lesson": "rounding",
+      "path": "extra_questions.0",
+      "before": {
+        "question": "期待値10.0、許容差0.01未満という仕様です。実際の値10.02は合格ですか？",
+        "options": [
+          "不合格。差が許容範囲外",
+          "合格。差が正ならよい",
+          "合格。小数なら同じと考える"
+        ],
+        "correct": 0,
+        "feedback": [
+          "差は約0.02です。",
+          "符号でなく絶対値で比較します。",
+          "近似比較も仕様が必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：許容差"
+      },
+      "after": {
+        "question": "測定値の期待値が10.0 mで、差の絶対値が0.01 m未満なら合格とする仕様です。実際の値10.02 mをどう判定しますか？",
+        "options": [
+          "不合格。差が許容範囲外",
+          "合格。差が正ならよい",
+          "合格。小数なら同じと考える"
+        ],
+        "correct": 0,
+        "feedback": [
+          "差は約0.02です。",
+          "符号でなく絶対値で比較します。",
+          "近似比較も仕様が必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：許容差",
+        "revision": "r7-whole-correction-5"
+      },
+      "reason": "差の定義と単位を明示"
     }
   ],
   "base_blobs": [
@@ -1251,7 +1477,13 @@
     "service-data",
     "state-session",
     "app-layers",
-    "routing"
+    "routing",
+    "test-level",
+    "complexity",
+    "number-model",
+    "rounding",
+    "core-gate",
+    "search"
   ],
   "one_hop_candidates": [
     "expect",
@@ -1276,6 +1508,7 @@
     "test-oracle",
     "partition",
     "assertion",
+    "test-level",
     "test-quality",
     "ai-test",
     "core-gate",
@@ -1287,6 +1520,8 @@
     "env-check",
     "algorithm",
     "correctness",
+    "search",
+    "complexity",
     "measure",
     "algo-check",
     "assign-advanced",
@@ -1298,6 +1533,8 @@
     "syntax2-check",
     "number-model",
     "rounding",
+    "convert",
+    "encoding",
     "representation-check",
     "module",
     "packages",
@@ -1433,6 +1670,12 @@
     "state-session",
     "app-layers",
     "routing",
+    "test-level",
+    "complexity",
+    "number-model",
+    "rounding",
+    "core-gate",
+    "search",
     "entry-check",
     "function-contract",
     "function-check",
@@ -1465,22 +1708,16 @@
     "design-check",
     "partition",
     "assertion",
-    "test-level",
-    "core-gate",
     "paths",
     "terminal",
     "git-branch",
     "env-check",
     "algorithm",
-    "search",
     "sort",
-    "complexity",
     "measure",
     "algo-check",
     "comprehension",
     "syntax2-check",
-    "number-model",
-    "rounding",
     "convert",
     "encoding",
     "format",
