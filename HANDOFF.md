@@ -1,4 +1,4 @@
 # Pythonを読む — R7 実行チャット4
 全28章202節の原稿8062eb2a9eed8063c016ed5bef1d0f5c0a813e42に対する内部承認は063877df8dcc0fa4e9c5edf8c5adaba2fad483c9で確定済み。CI 49792505266成功、承認記録再検査49800892261 completed/success、job結果 [{"id":153432461435,"name":"verify","conclusion":"success","steps":31,"step_states":["success"]},{"id":153443519937,"name":"Save mechanical evidence (no educational approval)","conclusion":"success","steps":9,"step_states":["success"]}]。原稿・承認指紋は保全。
-横断改訂の実物は隔離ブランチ rebuild/r7-whole-correction-8062eb2 の 9cb452ba2ab3732bc5c91dff2c337d92bd543929（最新HEADを必ず再確認）。X-01〜13、直接24節・33差分、辞典1項目。147定義変種比較済み、第25〜27章21節81問の著者再読、12節説明補強・5問改訂、旧4節の主要意味単位比較と第15/17章任意詳細2節への復元。詳細と次作業は隔離ブランチのHANDOFF.md及びdelta.json。新版のCI・指紋・独立審査は未実施。
-次：「R7を再開」で隔離ブランチの最新状態から第13〜24章等の説明・演習横断点検、旧96節意味単位比較、候補語除外台帳を継続。修正集約後に候補化・機械検査・限定独立再審査。利用者にCI確認のみの操作を要求しない。正式公開・mainマージ・Codex・定期通知禁止。人間試読・実機・実Pyodide未完。
+横断改訂の実物は隔離ブランチ rebuild/r7-whole-correction-8062eb2 の 7e5f5367b0e3fd61f5e55985d1bbee744fae9af7（最新HEADを必ず再確認）。X-01〜25、直接64節・84差分、辞典1項目。147定義変種比較済、第13〜27章110節437問の横断著者再読。今回第13〜24章89節356問を再読、36節本文補強・13問改訂、旧教材主要単位の追加比較・復元。詳細と次作業は隔離ブランチのHANDOFF.md及びdelta.json、reviews/whole-audit-*。新版CI・指紋・独立審査は未実施。
+次：「R7を再開」で隔離ブランチ最新状態から第1〜12章・第28章の横断点検、旧96節意味単位比較の残り、候補語除外台帳を継続。修正集約後に候補化・機械検査・限定独立再審査。利用者にCI確認のみの操作を要求しない。正式公開・mainマージ・Codex・定期通知禁止。人間試読・実機・実Pyodide未完。
