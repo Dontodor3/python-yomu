@@ -1,0 +1,2422 @@
+[
+  {
+    "id": "R3-6.1",
+    "stable_id": "sequence",
+    "chapter": "第6章",
+    "title": "複数の値を一つのまとまりとして扱う",
+    "goal": "順序を持つ複数の対象を一つのリストで扱い、要素・長さ・型・データ構造を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：順序を持つ複数の対象を一つのリストで扱い、要素・長さ・型・データ構造を区別する。",
+    "source": "Python 3.14 言語リファレンス https://docs.python.org/3.14/reference/expressions.html 、標準型 https://docs.python.org/3.14/library/stdtypes.html 。",
+    "prerequisites": [
+      "object-min",
+      "call",
+      "type"
+    ],
+    "introduces": [
+      "sequence"
+    ],
+    "body": "<p>三回の気温測定で21℃、23℃、22℃が得られました。合計や平均を求める場合、一件ずつ別の<span data-reviewed-term=\"name\">名前</span>を設定すると測定回数が変わるたびに名前や計算式も増やす必要があります。そこで測定値を順に保持する一つの<span data-reviewed-term=\"object\">オブジェクト</span>を作ります。</p>\n<p><span data-reviewed-term=\"python\">Python</span>の<span data-reviewed-term=\"list_type\">リスト</span>は角括弧[ ]の内側に値を得る記述をコンマで区切って並べると作れます。この記法を<span data-reviewed-term=\"list_display\">リスト表示</span>と呼びます。下の1行目は三つの<span data-reviewed-term=\"integer_r3\">整数</span>を順に保持する一つのリストを作り名前readingsに結び付けます。lenは長さ（保持する件数）を返す機能です。sumは数値のリストを渡すとその数の合計を求めます。</p>\n<pre><code>readings = [21, 23, 22]\nprint(len(readings))\nprint(sum(readings) / len(readings))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n22.0</pre></div>\n<p>リストの中の個々の対象を<span data-reviewed-term=\"collection_element\">要素</span>と呼びます。三つの要素を持つことと名前が三つあることは別です。readingsという名前からはリスト全体を得ます。リストは各要素への<span data-reviewed-term=\"reference\">参照</span>を順に保持します。</p>\n<p>図の左の枠は名前readings、中央の大枠は一つのリストです。内部の三つの小枠は順序を持つ三つの位置、右の数は各位置から利用できる整数です。矢印はどの対象を利用できるかという関係です。上から下に測定順を読みます。メモリの実際の配置ではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 155\" role=\"img\" aria-label=\"名前readingsが一つのリストを参照し、各位置が整数を参照する\" style=\"max-width:460px;width:100%\"><rect x=\"5\" y=\"60\" width=\"90\" height=\"32\" rx=\"5\" class=\"edu-box\"/><text x=\"50\" y=\"80\" class=\"edu-mono\" text-anchor=\"middle\">readings</text><path d=\"M95 76H120m-7 -5 7 5-7 5\" class=\"edu-arrow\"/><rect x=\"122\" y=\"8\" width=\"95\" height=\"139\" rx=\"5\" class=\"edu-box\"/><text x=\"169\" y=\"22\" text-anchor=\"middle\" font-size=\"11\">リスト</text><rect x=\"135\" y=\"28\" width=\"65\" height=\"28\" rx=\"3\" class=\"edu-accent\"/><text x=\"167\" y=\"46\" text-anchor=\"middle\" font-size=\"11\">1番目</text><path d=\"M200 42H247m-7 -5 7 5-7 5\" class=\"edu-arrow\"/><rect x=\"250\" y=\"28\" width=\"72\" height=\"28\" rx=\"3\" class=\"edu-box\"/><text x=\"286\" y=\"46\" text-anchor=\"middle\">整数21</text><rect x=\"135\" y=\"66\" width=\"65\" height=\"28\" rx=\"3\" class=\"edu-accent\"/><text x=\"167\" y=\"84\" text-anchor=\"middle\" font-size=\"11\">2番目</text><path d=\"M200 80H247m-7 -5 7 5-7 5\" class=\"edu-arrow\"/><rect x=\"250\" y=\"66\" width=\"72\" height=\"28\" rx=\"3\" class=\"edu-box\"/><text x=\"286\" y=\"84\" text-anchor=\"middle\">整数23</text><rect x=\"135\" y=\"104\" width=\"65\" height=\"28\" rx=\"3\" class=\"edu-accent\"/><text x=\"167\" y=\"122\" text-anchor=\"middle\" font-size=\"11\">3番目</text><path d=\"M200 118H247m-7 -5 7 5-7 5\" class=\"edu-arrow\"/><rect x=\"250\" y=\"104\" width=\"72\" height=\"28\" rx=\"3\" class=\"edu-box\"/><text x=\"286\" y=\"122\" text-anchor=\"middle\">整数22</text></svg></div><figcaption>一つのリストが三つの対象を順序付きで保持する。</figcaption></figure>\n<p>2行目のlenは長さ3を返し、3行目は合計66を件数3で割ります。測定値26を加えて4件にしても同じ計算の式を使えます。ただし空の記録では平均を求められません。</p>\n<pre><code>readings = [21, 23, 22, 26]\nprint(len(readings))\nprint(sum(readings) / len(readings))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4\n23.0</pre></div>\n<pre><code>readings = []\nprint(len(readings))\nprint(sum(readings))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0\n0</pre></div>\n<p>[]は要素が一つもないリストを作ります。長さ0で、<span data-reviewed-term=\"none\">None</span>という値や名前が未設定という<span data-reviewed-term=\"state\">状態</span>とは別です。平均は0で割れないため測定件数が正の場合だけ求める必要があります。</p>\n<h3>リストはデータを組織化する一つの方法</h3>\n<p>データの組織化の仕組みを<span data-reviewed-term=\"data_structure\">データ構造</span>と呼びます。複数の対象をひとまとまりとして扱う構造を広く<span data-reviewed-term=\"collection_concept\">コレクション</span>、要素を保持して利用できるものを<span data-reviewed-term=\"container_concept\">コンテナ</span>と呼ぶこともあります。これはPythonの<span data-reviewed-term=\"type\">型</span>の分類と完全に同じではありません。Pythonで位置によって要素を取り出せる順序付きの系列型を<span data-reviewed-term=\"sequence_concept\">シーケンス</span>と呼びます。</p>\n<p>同じ測定値が二回得られても別々の位置を保持します。またPythonのリストには異なる型の対象を混ぜることもできます。次の例は番号、氏名、登録済みという<span data-reviewed-term=\"boolean\">真偽値</span>をまとめます。</p>\n<pre><code>record = [104, \"山田\", True]\nprint(record)\nprint(len(record))\nprint(type(record))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[104, '山田', True]\n3\n&lt;class 'list'&gt;</pre></div>\n<p>リストを表示すると角括弧とコンマを含む形になります。<span data-reviewed-term=\"string\">文字列</span>の引用符が元の記述と違う場合もありますが内容は同じです。個々の要素の取得は次節で学びます。順番が意味を持つ記録にはリストが適しますが、社員番号から部署を探す対応関係や重複を除く集合には別の型が便利です。後続章で扱います。</p>\n",
+    "detail": "<p>位置の対応を変更できない組を表すタプル、キーから値を調べる辞書、重複を除く集合型は後続章で扱います。リストはPythonの型で、データ構造は他言語や実装方式を含む広い概念です。Cの固定長・同一要素型の配列とPythonのリストは同じではありません。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/8.1\">旧8.1</a>、<a href=\"#lesson/8.2\">旧8.2</a>、<a href=\"#lesson/4.3.1\">旧4.3.1</a>。</p>",
+    "examples": [
+      {
+        "title": "測定記録をまとめて使う",
+        "code": "readings = [21, 23, 22]\nprint(len(readings))\nprint(sum(readings) / len(readings))",
+        "stdout": "3\n22.0\n",
+        "task": "件数と平均を同じまとまりから求める。"
+      },
+      {
+        "title": "測定件数を変える",
+        "code": "readings = [21, 23, 22, 26]\nprint(len(readings))\nprint(sum(readings) / len(readings))",
+        "stdout": "4\n23.0\n",
+        "task": "件数が変わっても計算式を利用する。"
+      },
+      {
+        "title": "空の記録",
+        "code": "readings = []\nprint(len(readings))\nprint(sum(readings))",
+        "stdout": "0\n0\n",
+        "task": "空リストも一つの対象。"
+      },
+      {
+        "title": "異なる種類の要素",
+        "code": "record = [104, \"山田\", True]\nprint(record)\nprint(len(record))\nprint(type(record))",
+        "stdout": "[104, '山田', True]\n3\n<class 'list'>\n",
+        "task": "全体の型と要素の型を区別する。"
+      }
+    ],
+    "terms": [
+      "name",
+      "object",
+      "python",
+      "list_type",
+      "list_display",
+      "integer_r3",
+      "collection_element",
+      "reference",
+      "none",
+      "state",
+      "data_structure",
+      "collection_concept",
+      "container_concept",
+      "type",
+      "sequence_concept",
+      "boolean",
+      "string"
+    ],
+    "term_context": {
+      "object": {
+        "definition": "Pythonがデータなどを扱う個々の対象。",
+        "explanation": "測定値をまとめて利用できるPythonの対象です。",
+        "example": "測定値のリスト"
+      },
+      "list_type": {
+        "definition": "順序を持ち、作成後に内容を変更できるPythonの型list。",
+        "explanation": "順序を持つ複数の対象を保持できる型です。",
+        "example": "list型の測定記録"
+      },
+      "list_display": {
+        "definition": "角括弧の中に要素を指定する式を並べてリストを作る記法。",
+        "explanation": "新しいリストを作る式です。",
+        "example": "[21, 23, 22]"
+      },
+      "collection_element": {
+        "definition": "複数の対象を保持するまとまりの中の個々の対象。",
+        "explanation": "リストの各位置で保持する対象です。",
+        "example": "整数21、23、22"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "一つのリストを取得するために使います。",
+        "example": "readings"
+      },
+      "reference": {
+        "definition": "対象を指して利用する関係。",
+        "explanation": "どの対象を利用できるかを表す関係です。",
+        "example": "リストの各位置から整数を利用"
+      },
+      "data_structure": {
+        "definition": "データを組織化し、利用するための構造や仕組み。",
+        "explanation": "測定値を順番にまとめるなどデータを利用するための構造です。",
+        "example": "順序付き測定記録"
+      },
+      "collection_concept": {
+        "definition": "複数の対象をひとまとまりとして扱う構造を広く指す語。",
+        "explanation": "要素をまとめて扱う構造を指す広い用語です。",
+        "example": "リスト"
+      },
+      "container_concept": {
+        "definition": "他の対象を保持し、取り出しや包含の確認などを行える対象を指す語。",
+        "explanation": "他の対象を保持するものを指しコレクションと用法が重なります。",
+        "example": "リスト"
+      },
+      "sequence_concept": {
+        "definition": "Pythonで順序を持ち、整数の位置番号などで要素を取得できる系列型の概念。",
+        "explanation": "リストや文字列など順序を持ち整数の位置で取得できる型の概念です。",
+        "example": "list、str"
+      },
+      "type": {
+        "definition": "対象が取り得る値や対応する操作を定める種類。",
+        "explanation": "要素の種類とリスト全体の種類を別に考えます。",
+        "example": "整数、文字列、bool、list"
+      },
+      "python": {
+        "definition": "プログラミング言語の一つ。",
+        "explanation": "角括弧内に要素を並べることでリストを作れます。",
+        "example": "[21, 23, 22]"
+      },
+      "integer_r3": {
+        "definition": "0、正の整数、負の整数からなる数。",
+        "explanation": "測定記録の各位置に保持する数です。",
+        "example": "21、23、22"
+      },
+      "state": {
+        "definition": "ある時点におけるデータや名前の対応などの状況。",
+        "explanation": "空リストと、名前が未設定の状況を区別します。",
+        "example": "readings = []"
+      },
+      "none": {
+        "definition": "結果がないなどを表すために使われる特別な値。",
+        "explanation": "空リストとは異なる値です。",
+        "example": "None と []"
+      },
+      "boolean": {
+        "definition": "判断の真または偽を表す値。",
+        "explanation": "測定記録以外の例では登録の有無も要素にできます。",
+        "example": "True"
+      },
+      "string": {
+        "definition": "文字を順に並べたデータ。",
+        "explanation": "氏名のような文字の並びもリストの要素にできます。",
+        "example": "\"山田\""
+      }
+    },
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、lenはどの数を返し、画面には何が表示されますか？",
+        "options": [
+          "3",
+          "2",
+          "18"
+        ],
+        "correct": 0,
+        "feedback": [
+          "三つの位置があります。",
+          "値が等しくても位置は別です。",
+          "合計ではありません。"
+        ],
+        "practice_cases": [
+          {
+            "code": "values = [7, 7, 4]\nprint(len(values))",
+            "stdout": "3\n"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "values = [7, 7, 4]\nprint(len(values))"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：lenが得る要素数と画面表示の区別。"
+      },
+      {
+        "question": "次の式を評価すると、どのような対象が得られますか？",
+        "options": [
+          "未設定の名前",
+          "要素数0のリスト",
+          "None"
+        ],
+        "correct": 1,
+        "feedback": [
+          "名前の有無とは別です。",
+          "空でもリストです。",
+          "Noneとは型が異なります。"
+        ],
+        "question_code": [
+          {
+            "code": "[]"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：空リストの識別。"
+      }
+    ],
+    "question": "次の代入文を実行した直後、名前readingsを評価して得られる対象は何ですか？",
+    "options": [
+      "一つの整数21",
+      "三つの名前",
+      "三要素を持つ一つのリスト"
+    ],
+    "correct": 2,
+    "feedback": [
+      "全体がリストです。",
+      "名前はreadingsの一つです。",
+      "順序付きのまとまりを得ます。"
+    ],
+    "question_code": [
+      {
+        "code": "readings = [21, 23, 22]"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：複数要素を持つ一つのリスト。"
+  },
+  {
+    "id": "R3-6.2",
+    "stable_id": "index",
+    "chapter": "第6章",
+    "title": "位置を指定して値を取り出す",
+    "goal": "位置番号と要素を区別し、0始まり・負の番号・範囲外を予測する。",
+    "track": "python",
+    "example": "この節の到達目標：位置番号と要素を区別し、0始まり・負の番号・範囲外を予測する。",
+    "source": "Python 3.14 言語リファレンス https://docs.python.org/3.14/reference/expressions.html 、標準型 https://docs.python.org/3.14/library/stdtypes.html 。",
+    "prerequisites": [
+      "sequence",
+      "expr"
+    ],
+    "introduces": [
+      "index"
+    ],
+    "body": "<p>配送順に荷物の個数4、7、2、6を記録した<span data-reviewed-term=\"list_type\">リスト</span>から二番目の荷物数だけを取り出したいとします。<span data-reviewed-term=\"python\">Python</span>では順序付きのまとまりの最初の位置を0、次を1、その次を2と数えます。この位置番号を<span data-reviewed-term=\"index_concept\">インデックス</span>（添字）と呼びます。</p>\n<p>countsという<span data-reviewed-term=\"name\">名前</span>を<span data-reviewed-term=\"evaluation\">評価</span>してリストを得て、その直後の角括弧で位置1を指定するcounts[1]は、その位置の<span data-reviewed-term=\"collection_element\">要素</span>を取得する<span data-reviewed-term=\"expression\">式</span>です。この操作を<span data-reviewed-term=\"indexing\">添字アクセス</span>と呼びます。</p>\n<pre><code>counts = [4, 7, 2, 6]\nprint(counts[0])\nprint(counts[1])\nprint(counts[3])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4\n7\n6</pre></div>\n<p>図の四つの枠の中は保持する<span data-reviewed-term=\"value\">値</span>、枠の上はインデックスです。下の負の番号は末尾から指定する場合です。位置1を選んだ枠を青で示します。青い枠の中の7が取得<span data-reviewed-term=\"result\">結果</span>であり、1は結果ではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 320 106\" role=\"img\" aria-label=\"正負のインデックスと四つの値\" style=\"max-width:440px;width:100%\"><text x=\"45\" y=\"18\" text-anchor=\"middle\" class=\"edu-mono\">0</text><rect x=\"10\" y=\"26\" width=\"70\" height=\"46\" rx=\"4\" class=\"edu-box\"/><text x=\"45\" y=\"54\" text-anchor=\"middle\">4</text><text x=\"45\" y=\"90\" text-anchor=\"middle\" class=\"edu-mono\">-4</text><text x=\"120\" y=\"18\" text-anchor=\"middle\" class=\"edu-mono\">1</text><rect x=\"85\" y=\"26\" width=\"70\" height=\"46\" rx=\"4\" class=\"edu-accent\"/><text x=\"120\" y=\"54\" text-anchor=\"middle\">7</text><text x=\"120\" y=\"90\" text-anchor=\"middle\" class=\"edu-mono\">-3</text><text x=\"195\" y=\"18\" text-anchor=\"middle\" class=\"edu-mono\">2</text><rect x=\"160\" y=\"26\" width=\"70\" height=\"46\" rx=\"4\" class=\"edu-box\"/><text x=\"195\" y=\"54\" text-anchor=\"middle\">2</text><text x=\"195\" y=\"90\" text-anchor=\"middle\" class=\"edu-mono\">-2</text><text x=\"270\" y=\"18\" text-anchor=\"middle\" class=\"edu-mono\">3</text><rect x=\"235\" y=\"26\" width=\"70\" height=\"46\" rx=\"4\" class=\"edu-box\"/><text x=\"270\" y=\"54\" text-anchor=\"middle\">6</text><text x=\"270\" y=\"90\" text-anchor=\"middle\" class=\"edu-mono\">-1</text></svg></div><figcaption>位置1は二番目。位置-1は最後。</figcaption></figure>\n<p>負のインデックスは-1が末尾、-2がその一つ前です。長さ4のリストでは正の0〜3、負の-4〜-1が有効です。4を指定しても要素はありません。</p>\n<pre><code>counts = [4, 7, 2, 6]\nprint(counts[-1])\nprint(counts[-2])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n2</pre></div>\n<pre><code>counts = [4, 7, 2, 6]\nprint(counts[4])</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：IndexError</p>\n<p>存在しない位置を単独で指定すると<span data-reviewed-term=\"index_error\">IndexError</span>になります。<span data-reviewed-term=\"none\">None</span>を返したという意味ではありません。空リストは位置0も存在しません。操作欄は各枠に正負の番号と値、選んだ枠に「取得」を表示します。範囲外ではどの枠も選ばれずエラー名が出ます。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>文字列にも順序がある</h3>\n<p><span data-reviewed-term=\"string\">文字列</span>も<span data-reviewed-term=\"sequence_concept\">シーケンス</span>の一種です。text[1]は二番目の一文字の文字列を得ます。取得結果は<span data-reviewed-term=\"integer_r3\">整数</span>の文字コードではありません。</p>\n<pre><code>text = \"XYZ\"\nprint(text[1])\nprint(text[-1])\nprint(type(text[1]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>Y\nZ\n&lt;class 'str'&gt;</pre></div>\n<pre><code>counts = [4, 7, 4]\nprint(counts[0] == counts[2])\nprint(len(counts))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\n3</pre></div>\n",
+    "detail": "<p>文字列の位置やlenはPythonのUnicodeコードポイントの並びに基づきます。見た目の一文字が複数のコードポイントの場合もあります。リストなどでは負のインデックスが長さを足した位置に対応します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/6.5\">旧6.5</a>、<a href=\"#lesson/8.2\">旧8.2</a>。</p>",
+    "examples": [
+      {
+        "title": "先頭・二番目・末尾を取得",
+        "code": "counts = [4, 7, 2, 6]\nprint(counts[0])\nprint(counts[1])\nprint(counts[3])",
+        "stdout": "4\n7\n6\n",
+        "task": "0始まりの番号を使う。"
+      },
+      {
+        "title": "末尾から取得",
+        "code": "counts = [4, 7, 2, 6]\nprint(counts[-1])\nprint(counts[-2])",
+        "stdout": "6\n2\n",
+        "task": "負の番号を読む。"
+      },
+      {
+        "title": "範囲外の位置",
+        "code": "counts = [4, 7, 2, 6]\nprint(counts[4])",
+        "stdout": "",
+        "task": "範囲外は値を得られない。",
+        "error": "IndexError"
+      },
+      {
+        "title": "文字列の位置",
+        "code": "text = \"XYZ\"\nprint(text[1])\nprint(text[-1])\nprint(type(text[1]))",
+        "stdout": "Y\nZ\n<class 'str'>\n",
+        "task": "一文字の文字列を得る。"
+      },
+      {
+        "title": "同じ値でも別の位置",
+        "code": "counts = [4, 7, 4]\nprint(counts[0] == counts[2])\nprint(len(counts))",
+        "stdout": "True\n3\n",
+        "task": "位置と等しさを区別する。"
+      }
+    ],
+    "terms": [
+      "list_type",
+      "python",
+      "index_concept",
+      "name",
+      "evaluation",
+      "collection_element",
+      "expression",
+      "indexing",
+      "value",
+      "result",
+      "index_error",
+      "none",
+      "string",
+      "sequence_concept",
+      "integer_r3"
+    ],
+    "term_context": {
+      "list_type": {
+        "definition": "順序を持ち、作成後に内容を変更できるPythonの型list。",
+        "explanation": "四つの値を順に保持する対象です。",
+        "example": "[4, 7, 2, 6]"
+      },
+      "index_concept": {
+        "definition": "シーケンスの要素の位置を指定する番号。",
+        "explanation": "要素を指定する番号で、値そのものや要素数ではありません。",
+        "example": "二番目は1"
+      },
+      "collection_element": {
+        "definition": "複数の対象を保持するまとまりの中の個々の対象。",
+        "explanation": "二番目の位置にある整数7です。",
+        "example": "7"
+      },
+      "expression": {
+        "definition": "評価によって値を得る種類の記述。",
+        "explanation": "リスト全体でなく一つの要素を得ます。",
+        "example": "counts[1]"
+      },
+      "indexing": {
+        "definition": "シーケンスなどの位置を指定して要素を取得する操作。",
+        "explanation": "位置番号を使ってその位置の対象を取り出します。",
+        "example": "counts[1] → 7"
+      },
+      "index_error": {
+        "definition": "シーケンスに存在しない位置を指定した場合などに発生する例外。",
+        "explanation": "長さ4のリストの位置4には要素がありません。",
+        "example": "counts[4]"
+      },
+      "string": {
+        "definition": "文字を順に並べたデータ。",
+        "explanation": "文字の並びを表し位置で文字を取得できます。",
+        "example": "\"XYZ\""
+      },
+      "python": {
+        "definition": "プログラミング言語の一つ。",
+        "explanation": "順序付きの対象の位置は0から数えます。",
+        "example": "counts[0]"
+      },
+      "evaluation": {
+        "definition": "式の意味に従って値を得る処理。",
+        "explanation": "名前からリストを得て、指定位置の対象を取得します。",
+        "example": "counts[1]"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "荷物数を保持するリストと結び付きます。",
+        "example": "counts"
+      },
+      "result": {
+        "definition": "処理によって得られる内容。",
+        "explanation": "インデックスではなく、その位置から取得した対象です。",
+        "example": "counts[1] → 7"
+      },
+      "value": {
+        "definition": "対象が表す内容。",
+        "explanation": "各位置に保持される数を示します。",
+        "example": "4、7、2、6"
+      },
+      "none": {
+        "definition": "結果がないなどを表すために使われる特別な値。",
+        "explanation": "範囲外の取得はNoneを返すのではなく失敗します。",
+        "example": "counts[4] → IndexError"
+      },
+      "sequence_concept": {
+        "definition": "順序を持ち、整数の位置番号で要素を取得できる系列型の概念。",
+        "explanation": "リストと文字列は位置指定で要素を取得できます。",
+        "example": "text[1]"
+      },
+      "integer_r3": {
+        "definition": "0、正の整数、負の整数からなる数。",
+        "explanation": "文字列から取り出した一文字と数は別の型です。",
+        "example": "\"Y\" と整数"
+      }
+    },
+    "extra_questions": [
+      {
+        "question": "次のリストについて、存在しない位置を指定している正のインデックスはどれですか？",
+        "options": [
+          "1",
+          "3",
+          "4"
+        ],
+        "correct": 2,
+        "feedback": [
+          "二番目です。",
+          "末尾です。",
+          "位置4は範囲外です。"
+        ],
+        "question_code": [
+          {
+            "code": "counts = [4, 7, 2, 6]"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：範囲外の正の位置番号を識別する。"
+      },
+      {
+        "question": "次の二行目の式を評価すると、どの値が得られますか？",
+        "options": [
+          "文字列X",
+          "文字列Z",
+          "整数-1"
+        ],
+        "correct": 1,
+        "feedback": [
+          "先頭は0または-3です。",
+          "末尾の一文字を得ます。",
+          "番号は取得結果ではありません。"
+        ],
+        "practice_cases": [
+          {
+            "code": "text = \"XYZ\"\nprint(text[-1])",
+            "stdout": "Z\n"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "text = \"XYZ\"\ntext[-1]"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：負の位置番号による末尾の要素の取得。"
+      }
+    ],
+    "r7_model": {
+      "label": "位置番号",
+      "rows": [
+        {
+          "choice": "0",
+          "code": "counts = [4, 7, 2, 6]\nprint(counts[0])",
+          "state": "選択した位置：0、値：4",
+          "stdout": "4\n",
+          "cells": [
+            {
+              "label": "0 / -4",
+              "value": "4",
+              "selected": true
+            },
+            {
+              "label": "1 / -3",
+              "value": "7",
+              "selected": false
+            },
+            {
+              "label": "2 / -2",
+              "value": "2",
+              "selected": false
+            },
+            {
+              "label": "3 / -1",
+              "value": "6",
+              "selected": false
+            }
+          ]
+        },
+        {
+          "choice": "1",
+          "code": "counts = [4, 7, 2, 6]\nprint(counts[1])",
+          "state": "選択した位置：1、値：7",
+          "stdout": "7\n",
+          "cells": [
+            {
+              "label": "0 / -4",
+              "value": "4",
+              "selected": false
+            },
+            {
+              "label": "1 / -3",
+              "value": "7",
+              "selected": true
+            },
+            {
+              "label": "2 / -2",
+              "value": "2",
+              "selected": false
+            },
+            {
+              "label": "3 / -1",
+              "value": "6",
+              "selected": false
+            }
+          ]
+        },
+        {
+          "choice": "3",
+          "code": "counts = [4, 7, 2, 6]\nprint(counts[3])",
+          "state": "選択した位置：3、値：6",
+          "stdout": "6\n",
+          "cells": [
+            {
+              "label": "0 / -4",
+              "value": "4",
+              "selected": false
+            },
+            {
+              "label": "1 / -3",
+              "value": "7",
+              "selected": false
+            },
+            {
+              "label": "2 / -2",
+              "value": "2",
+              "selected": false
+            },
+            {
+              "label": "3 / -1",
+              "value": "6",
+              "selected": true
+            }
+          ]
+        },
+        {
+          "choice": "-1",
+          "code": "counts = [4, 7, 2, 6]\nprint(counts[-1])",
+          "state": "選択した位置：3、値：6",
+          "stdout": "6\n",
+          "cells": [
+            {
+              "label": "0 / -4",
+              "value": "4",
+              "selected": false
+            },
+            {
+              "label": "1 / -3",
+              "value": "7",
+              "selected": false
+            },
+            {
+              "label": "2 / -2",
+              "value": "2",
+              "selected": false
+            },
+            {
+              "label": "3 / -1",
+              "value": "6",
+              "selected": true
+            }
+          ]
+        },
+        {
+          "choice": "-4",
+          "code": "counts = [4, 7, 2, 6]\nprint(counts[-4])",
+          "state": "選択した位置：0、値：4",
+          "stdout": "4\n",
+          "cells": [
+            {
+              "label": "0 / -4",
+              "value": "4",
+              "selected": true
+            },
+            {
+              "label": "1 / -3",
+              "value": "7",
+              "selected": false
+            },
+            {
+              "label": "2 / -2",
+              "value": "2",
+              "selected": false
+            },
+            {
+              "label": "3 / -1",
+              "value": "6",
+              "selected": false
+            }
+          ]
+        },
+        {
+          "choice": "4",
+          "code": "counts = [4, 7, 2, 6]\nprint(counts[4])",
+          "state": "存在する位置なし",
+          "stdout": "",
+          "error": "IndexError",
+          "cells": [
+            {
+              "label": "0 / -4",
+              "value": "4",
+              "selected": false
+            },
+            {
+              "label": "1 / -3",
+              "value": "7",
+              "selected": false
+            },
+            {
+              "label": "2 / -2",
+              "value": "2",
+              "selected": false
+            },
+            {
+              "label": "3 / -1",
+              "value": "6",
+              "selected": false
+            }
+          ]
+        },
+        {
+          "choice": "-5",
+          "code": "counts = [4, 7, 2, 6]\nprint(counts[-5])",
+          "state": "存在する位置なし",
+          "stdout": "",
+          "error": "IndexError",
+          "cells": [
+            {
+              "label": "0 / -4",
+              "value": "4",
+              "selected": false
+            },
+            {
+              "label": "1 / -3",
+              "value": "7",
+              "selected": false
+            },
+            {
+              "label": "2 / -2",
+              "value": "2",
+              "selected": false
+            },
+            {
+              "label": "3 / -1",
+              "value": "6",
+              "selected": false
+            }
+          ]
+        }
+      ]
+    },
+    "question": "次のコードを実行します。位置番号2にある要素の値は何ですか？",
+    "options": [
+      "2",
+      "7",
+      "6"
+    ],
+    "correct": 0,
+    "feedback": [
+      "0から数えた位置2です。",
+      "位置1の値です。",
+      "位置3の値です。"
+    ],
+    "question_code": [
+      {
+        "code": "counts = [4, 7, 2, 6]\nprint(counts[2])"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：0始まりの位置から取得。"
+  },
+  {
+    "id": "R3-6.3",
+    "stable_id": "slice",
+    "chapter": "第6章",
+    "title": "範囲を指定して取り出す",
+    "goal": "開始を含み終了を含まない範囲指定を読み、単一要素の取得と区別する。",
+    "track": "python",
+    "example": "この節の到達目標：開始を含み終了を含まない範囲指定を読み、単一要素の取得と区別する。",
+    "source": "Python 3.14 言語リファレンス https://docs.python.org/3.14/reference/expressions.html 、標準型 https://docs.python.org/3.14/library/stdtypes.html 。",
+    "prerequisites": [
+      "index"
+    ],
+    "introduces": [
+      "slice"
+    ],
+    "body": "<p>測定記録から二日目と三日目だけを別のまとまりとして取り出したいとします。一つの位置から一つの<span data-reviewed-term=\"value\">値</span>を得るのでなく、指定範囲の値を順に含む<span data-reviewed-term=\"result\">結果</span>が必要です。<span data-reviewed-term=\"slice_concept\">スライス</span>は角括弧の内側に開始と終了の位置をコロンで区切って書きます。開始位置は含み終了位置は含みません。</p>\n<p>valuesという<span data-reviewed-term=\"name\">名前</span>に[10, 20, 30, 40]を設定します。最初の位置は0なので二番目と三番目の<span data-reviewed-term=\"collection_element\">要素</span>を含む範囲は1:3です。</p>\n<pre><code>values = [10, 20, 30, 40]\nprint(values[1])\nprint(values[1:3])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>20\n[20, 30]</pre></div>\n<p>2行目の括弧内の<code>values[1]</code>は<span data-reviewed-term=\"integer_r3\">整数</span>20を取得する<span data-reviewed-term=\"expression\">式</span>です。3行目の括弧内の<code>values[1:3]</code>は位置1から位置3の直前まで、つまり位置1と2を含む新しい<span data-reviewed-term=\"list_type\">リスト</span>を得ます。外側の<code>print</code>はそれぞれを表示します。<code>print(values[1])</code>と<code>print(values[1:3])</code>という呼び出し式全体の戻り値は、いずれも<code>None</code>です。元のリストを短くする操作ではありません。図の上段は<span data-reviewed-term=\"index_concept\">インデックス</span>、青い二枠は取り出す要素です。左端の縦線は開始、右端は含めない終了境界です。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 115\" role=\"img\" aria-label=\"スライス1:3は位置1と2を含む\" style=\"max-width:440px;width:100%\"><text x=\"52\" y=\"21\" text-anchor=\"middle\">0</text><rect x=\"17\" y=\"30\" width=\"70\" height=\"43\" rx=\"4\" class=\"edu-box\"/><text x=\"52\" y=\"57\" text-anchor=\"middle\">10</text><text x=\"127\" y=\"21\" text-anchor=\"middle\">1</text><rect x=\"92\" y=\"30\" width=\"70\" height=\"43\" rx=\"4\" class=\"edu-accent\"/><text x=\"127\" y=\"57\" text-anchor=\"middle\">20</text><text x=\"202\" y=\"21\" text-anchor=\"middle\">2</text><rect x=\"167\" y=\"30\" width=\"70\" height=\"43\" rx=\"4\" class=\"edu-accent\"/><text x=\"202\" y=\"57\" text-anchor=\"middle\">30</text><text x=\"277\" y=\"21\" text-anchor=\"middle\">3</text><rect x=\"242\" y=\"30\" width=\"70\" height=\"43\" rx=\"4\" class=\"edu-box\"/><text x=\"277\" y=\"57\" text-anchor=\"middle\">40</text><path d=\"M90 25V82M240 25V82M90 83H240\" class=\"edu-arrow\"/><text x=\"90\" y=\"100\" text-anchor=\"middle\" font-size=\"11\">開始1</text><text x=\"240\" y=\"100\" text-anchor=\"middle\" font-size=\"11\">終了3（含めない）</text></svg></div><figcaption>開始1を含み終了3の直前まで。</figcaption></figure>\n<h3>終了位置を含めない利点</h3>\n<p>開始と終了が0以上でリストの長さ以下、開始が終了以下、先頭から末尾へ1個ずつ進む場合には、取り出す個数は「終了 − 開始」です。例えば<code>values[1:3]</code>なら3 − 1 = 2個です。また<code>values[0:2]</code>は位置0と1、<code>values[2:4]</code>は位置2と3を選びます。終了と次の開始を同じ2にすると、重複も抜けもなく隣り合う二つの範囲に分けられます。この個数の計算は、負の位置や範囲外、1以外の間隔にはそのまま適用できません。</p>\n<h3>省略と範囲外</h3>\n<p>開始を省略した[:2]は先頭から位置2の直前まで、終了を省略した[2:]は位置2から最後までです。終了が長さを超える通常のスライスは範囲内へ調整されます。開始と終了が同じなら取り出す位置がなく空リストです。</p>\n<pre><code>values = [10, 20, 30, 40]\nprint(values[:2])\nprint(values[2:])\nprint(values[2:10])\nprint(values[2:2])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[10, 20]\n[30, 40]\n[30, 40]\n[]</pre></div>\n<p><span data-reviewed-term=\"string\">文字列</span>をスライスすると文字列を得ます。一文字だけを取得する場合も文字列では結果は文字列です。</p>\n<pre><code>text = \"ABCDE\"\nprint(text[:2])\nprint(text[1:3])\nprint(text[-2:])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>AB\nBC\nDE</pre></div>\n<h3>間隔を指定する</h3>\n<p>一件おきに測定値を取り出すなら、values[0:4:2]の最後の2で間隔を指定できます。この<span data-reviewed-term=\"slice_step\">ステップ</span>の既定値は1です。負の間隔は逆向きに位置を選びます。</p>\n<pre><code>values = [10, 20, 30, 40]\nprint(values[0:4:2])\nprint(values[::-1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[10, 30]\n[40, 30, 20, 10]</pre></div>\n<p>操作欄で範囲指定を切り替えます。枠の上は位置、枠内は値、「取得」は選択した枠です。逆順では枠の配置は変えず中央に取得する順序を明示します。結果は下の表示で確認します。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n",
+    "detail": "<p>負の開始・終了、負のステップ、境界の調整は標準型のシーケンス規則を参照します。ステップ0はValueErrorになります。リストのスライスは外側の新しいリストを作りますが内側の対象まで複製しません。共有と複製は次節と第9章で扱います。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/6.6\">旧6.6</a>、<a href=\"#lesson/8.2\">旧8.2</a>。</p>",
+    "examples": [
+      {
+        "title": "一つの値と範囲",
+        "code": "values = [10, 20, 30, 40]\nprint(values[1])\nprint(values[1:3])",
+        "stdout": "20\n[20, 30]\n",
+        "task": "単一の取得と範囲取得を区別する。"
+      },
+      {
+        "title": "省略と空の範囲",
+        "code": "values = [10, 20, 30, 40]\nprint(values[:2])\nprint(values[2:])\nprint(values[2:10])\nprint(values[2:2])",
+        "stdout": "[10, 20]\n[30, 40]\n[30, 40]\n[]\n",
+        "task": "端の規則を確認する。"
+      },
+      {
+        "title": "文字列の一部",
+        "code": "text = \"ABCDE\"\nprint(text[:2])\nprint(text[1:3])\nprint(text[-2:])",
+        "stdout": "AB\nBC\nDE\n",
+        "task": "文字列の範囲と負の開始位置。"
+      },
+      {
+        "title": "間隔と方向",
+        "code": "values = [10, 20, 30, 40]\nprint(values[0:4:2])\nprint(values[::-1])",
+        "stdout": "[10, 30]\n[40, 30, 20, 10]\n",
+        "task": "間隔2と逆向き。"
+      }
+    ],
+    "terms": [
+      "value",
+      "result",
+      "slice_concept",
+      "name",
+      "collection_element",
+      "integer_r3",
+      "expression",
+      "list_type",
+      "index_concept",
+      "string",
+      "slice_step"
+    ],
+    "term_context": {
+      "slice_concept": {
+        "definition": "シーケンスの範囲を指定して部分を取得する操作。",
+        "explanation": "シーケンスの一部分を範囲で取得する記法です。",
+        "example": "values[1:3]"
+      },
+      "collection_element": {
+        "definition": "複数の対象を保持するまとまりの中の個々の対象。",
+        "explanation": "位置1の20と位置2の30です。",
+        "example": "20、30"
+      },
+      "list_type": {
+        "definition": "順序を持ち、作成後に内容を変更できるPythonの型list。",
+        "explanation": "二つの要素を順番に保持する新しいリストです。",
+        "example": "[20, 30]"
+      },
+      "index_concept": {
+        "definition": "シーケンスの要素の位置を指定する番号。",
+        "explanation": "各要素の位置です。",
+        "example": "1、2"
+      },
+      "slice_step": {
+        "definition": "スライスで次に選択する位置までの間隔と方向。",
+        "explanation": "次に選ぶ位置までの間隔です。",
+        "example": "0:4:2 は位置0と2"
+      },
+      "result": {
+        "definition": "処理によって得られる内容。",
+        "explanation": "範囲を指定して取得したまとまりです。",
+        "example": "[20, 30]"
+      },
+      "value": {
+        "definition": "対象が表す内容。",
+        "explanation": "元のリストの各位置が保持する内容です。",
+        "example": "10、20、30、40"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "元のリストと結び付けて範囲を取得します。",
+        "example": "values"
+      },
+      "expression": {
+        "definition": "評価によって値を得る種類の記述。",
+        "explanation": "一要素を取得する式と部分のリストを得る式を区別します。",
+        "example": "values[1] と values[1:3]"
+      },
+      "integer_r3": {
+        "definition": "0、正の整数、負の整数からなる数。",
+        "explanation": "一つの位置を指定した結果はこの例では整数です。",
+        "example": "20"
+      },
+      "string": {
+        "definition": "文字を順に並べたデータ。",
+        "explanation": "文字列のスライスは文字列を返します。",
+        "example": "\"ABCDE\"[1:3] → \"BC\""
+      }
+    },
+    "extra_questions": [
+      {
+        "question": "次のコードで終了位置10を指定したスライスを評価します。どのような結果が得られますか？",
+        "options": [
+          "必ずIndexErrorになる",
+          "空リストを得る",
+          "位置2から末尾までのリストを得る"
+        ],
+        "correct": 2,
+        "feedback": [
+          "通常のスライスは範囲内に調整されます。",
+          "位置2と3が存在します。",
+          "位置2と3を取得します。"
+        ],
+        "question_code": [
+          {
+            "code": "values = [10, 20, 30, 40]\nvalues[2:10]"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：終了位置が長さを超えた場合に存在する範囲だけを取得する。"
+      },
+      {
+        "question": "次のコードを実行すると、画面に何が表示されますか？",
+        "options": [
+          "AB",
+          "BC",
+          "ABC"
+        ],
+        "correct": 0,
+        "feedback": [
+          "位置0と1を取得します。",
+          "開始省略は先頭からです。",
+          "位置2は含めません。"
+        ],
+        "practice_cases": [
+          {
+            "code": "text = \"ABCDE\"\nprint(text[:2])",
+            "stdout": "AB\n"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "text = \"ABCDE\"\nprint(text[:2])"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "文字列の範囲指定の追加確認"
+      }
+    ],
+    "r7_model": {
+      "label": "範囲指定",
+      "rows": [
+        {
+          "choice": "1:3",
+          "code": "values = [10, 20, 30, 40]\nprint(values[1:3])",
+          "state": "取得する順序：1 → 2",
+          "stdout": "[20, 30]\n",
+          "cells": [
+            {
+              "label": "0",
+              "value": "10",
+              "selected": false
+            },
+            {
+              "label": "1",
+              "value": "20",
+              "selected": true
+            },
+            {
+              "label": "2",
+              "value": "30",
+              "selected": true
+            },
+            {
+              "label": "3",
+              "value": "40",
+              "selected": false
+            }
+          ]
+        },
+        {
+          "choice": ":2",
+          "code": "values = [10, 20, 30, 40]\nprint(values[:2])",
+          "state": "取得する順序：0 → 1",
+          "stdout": "[10, 20]\n",
+          "cells": [
+            {
+              "label": "0",
+              "value": "10",
+              "selected": true
+            },
+            {
+              "label": "1",
+              "value": "20",
+              "selected": true
+            },
+            {
+              "label": "2",
+              "value": "30",
+              "selected": false
+            },
+            {
+              "label": "3",
+              "value": "40",
+              "selected": false
+            }
+          ]
+        },
+        {
+          "choice": "2:10",
+          "code": "values = [10, 20, 30, 40]\nprint(values[2:10])",
+          "state": "取得する順序：2 → 3",
+          "stdout": "[30, 40]\n",
+          "cells": [
+            {
+              "label": "0",
+              "value": "10",
+              "selected": false
+            },
+            {
+              "label": "1",
+              "value": "20",
+              "selected": false
+            },
+            {
+              "label": "2",
+              "value": "30",
+              "selected": true
+            },
+            {
+              "label": "3",
+              "value": "40",
+              "selected": true
+            }
+          ]
+        },
+        {
+          "choice": "2:2",
+          "code": "values = [10, 20, 30, 40]\nprint(values[2:2])",
+          "state": "取得する順序：なし",
+          "stdout": "[]\n",
+          "cells": [
+            {
+              "label": "0",
+              "value": "10",
+              "selected": false
+            },
+            {
+              "label": "1",
+              "value": "20",
+              "selected": false
+            },
+            {
+              "label": "2",
+              "value": "30",
+              "selected": false
+            },
+            {
+              "label": "3",
+              "value": "40",
+              "selected": false
+            }
+          ]
+        },
+        {
+          "choice": "0:4:2",
+          "code": "values = [10, 20, 30, 40]\nprint(values[0:4:2])",
+          "state": "取得する順序：0 → 2",
+          "stdout": "[10, 30]\n",
+          "cells": [
+            {
+              "label": "0",
+              "value": "10",
+              "selected": true
+            },
+            {
+              "label": "1",
+              "value": "20",
+              "selected": false
+            },
+            {
+              "label": "2",
+              "value": "30",
+              "selected": true
+            },
+            {
+              "label": "3",
+              "value": "40",
+              "selected": false
+            }
+          ]
+        },
+        {
+          "choice": "::-1",
+          "code": "values = [10, 20, 30, 40]\nprint(values[::-1])",
+          "state": "取得する順序：3 → 2 → 1 → 0",
+          "stdout": "[40, 30, 20, 10]\n",
+          "cells": [
+            {
+              "label": "0",
+              "value": "10",
+              "selected": true
+            },
+            {
+              "label": "1",
+              "value": "20",
+              "selected": true
+            },
+            {
+              "label": "2",
+              "value": "30",
+              "selected": true
+            },
+            {
+              "label": "3",
+              "value": "40",
+              "selected": true
+            }
+          ]
+        }
+      ]
+    },
+    "question": "次の二行目の式を評価すると、どの値が得られますか？",
+    "options": [
+      "[20, 30, 40]",
+      "[20, 30]",
+      "20"
+    ],
+    "correct": 1,
+    "feedback": [
+      "終了位置3は含みません。",
+      "位置1と2を含みます。",
+      "範囲取得はリストです。"
+    ],
+    "question_code": [
+      {
+        "code": "values = [10, 20, 30, 40]\nvalues[1:3]"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：開始を含み終了を含まない範囲。"
+  },
+  {
+    "id": "R3-6.4",
+    "stable_id": "mutate",
+    "chapter": "第6章",
+    "title": "リストを変更すると何が変わるか",
+    "goal": "同じリストの要素変更・名前の再束縛・別リストの作成を参照共有と同一性から区別する。",
+    "track": "python",
+    "example": "この節の到達目標：同じリストの要素変更・名前の再束縛・別リストの作成を参照共有と同一性から区別する。",
+    "source": "Python 3.14 言語リファレンス https://docs.python.org/3.14/reference/expressions.html 、標準型 https://docs.python.org/3.14/library/stdtypes.html 。",
+    "prerequisites": [
+      "sequence",
+      "index",
+      "object-min",
+      "rebind"
+    ],
+    "introduces": [
+      "mutate"
+    ],
+    "body": "<p>店舗でりんご10個、みかん20個の在庫を一つの<span data-reviewed-term=\"list_type\">リスト</span>にまとめます。一つの記録を表示用と集計用の二つの<span data-reviewed-term=\"name\">名前</span>から利用したいとします。名前aを<span data-reviewed-term=\"evaluation\">評価</span>して得たリストをbにも結び付けるb = aは、二つの名前で同じ対象を利用する指示です。</p>\n<pre><code>a = [10, 20]\nb = a\nprint(a)\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[10, 20]\n[10, 20]</pre></div>\n<p>一つ目の代入では新しいリストを作り、二つ目の<span data-reviewed-term=\"assignment\">代入</span>では新しいリストを作りません。二つの名前などから同じ一つの対象を利用することを<span data-reviewed-term=\"aliasing\">参照共有</span>と呼びます。</p>\n<p>図は2行目の<span data-reviewed-term=\"execution\">実行</span>直後です。左のaとbの枠は名前、右の枠Aは一つのリストです。Aは図だけで使う対象の識別印で<span data-reviewed-term=\"python\">Python</span>の名前ではありません。矢印は各名前の参照先を示します。枠内の数はリスト内容を簡略化したもので<span data-reviewed-term=\"integer_r3\">整数</span>のメモリ配置ではありません。二本の矢印が一つの枠につながっています。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 120\" role=\"img\" aria-label=\"aとbが同じリストAを参照する\" style=\"max-width:420px;width:100%\"><rect x=\"10\" y=\"12\" width=\"65\" height=\"38\" rx=\"5\" class=\"edu-box\"/><rect x=\"10\" y=\"70\" width=\"65\" height=\"38\" rx=\"5\" class=\"edu-box\"/><text x=\"42\" y=\"36\" text-anchor=\"middle\" class=\"edu-mono\">a</text><text x=\"42\" y=\"94\" text-anchor=\"middle\" class=\"edu-mono\">b</text><path d=\"M75 31L170 60m-8 -8 8 8-11 1M75 89L170 60m-11 -1 11 1-8 8\" class=\"edu-arrow\"/><rect x=\"174\" y=\"28\" width=\"145\" height=\"64\" rx=\"5\" class=\"edu-accent\"/><text x=\"246\" y=\"47\" text-anchor=\"middle\">リストA</text><text x=\"246\" y=\"72\" text-anchor=\"middle\" class=\"edu-mono\">[10, 20]</text></svg></div><figcaption>名前が二つでもリストは一つ。</figcaption></figure>\n<h3>内容が等しいことと同じ対象であること</h3>\n<p>二つのリストを比べる==は、長さが等しく対応する位置の<span data-reviewed-term=\"collection_element\">要素</span>が等しいかを調べます。<span data-reviewed-term=\"equality\">等価性</span>と、同じ一つの対象かどうかを区別します。一つの対象を他の対象から区別する性質を<span data-reviewed-term=\"identity\">同一性</span>と呼びます。<span data-reviewed-term=\"is_operator\">is</span>で同一性を確認します。</p>\n<pre><code>a = [10, 20]\nb = a\nprint(a == b)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue</pre></div>\n<pre><code>a = [10, 20]\nb = [10, 20]\nprint(a == b)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div>\n<p>二つ目は角括弧の<span data-reviewed-term=\"expression\">式</span>を二回評価するので別のリストを二つ作ります。<span data-reviewed-term=\"value\">値</span>が同じでもisはFalseです。整数や<span data-reviewed-term=\"string\">文字列</span>について同じ値を二回書くと必ず別の対象になるとは限らないので、リストのように明示的に新しい対象を作る例で確認します。</p>\n<h3>同じ対象を変更するか、名前を変更するか</h3>\n<p>a[0]は値を得る位置では最初の要素を取得します。一方=の左にa[0]を書くとリストのその位置が<span data-reviewed-term=\"assignment_target\">代入先</span>になります。これを<span data-reviewed-term=\"item_assignment\">要素への代入</span>と呼びます。</p>\n<pre><code>a = [10, 20]\nb = a\na[0] = 99\nprint(a)\nprint(b)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[99, 20]\n[99, 20]\nTrue</pre></div>\n<p>3行目は整数10そのものを99へ変形するのではなく、リストの位置0が保持する参照を整数99へ置き換えます。同じ対象のまま内容を変更できる性質を<span data-reviewed-term=\"mutable\">可変</span>と呼びます。bへの新たな代入がなくても変更が見えるのはbも同じリストを利用するためです。</p>\n<pre><code>a = [10, 20]\nb = a\na = [99, 20]\nprint(a)\nprint(b)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[99, 20]\n[10, 20]\nFalse</pre></div>\n<p>この3行目は新しいリストを作って名前aに結び付け直します。この操作を<span data-reviewed-term=\"rebinding\">再束縛</span>と呼びます。bは元のリストのままです。aだけの表示は二例で同じでも、bやisの<span data-reviewed-term=\"result\">結果</span>は違います。操作欄は毎回独立した例です。中央は名前の矢印とリストA・Bの内容、下はa・bの表示とisの答えです。A・Bの印が別なら別の対象です。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>変更できない対象と別の対象を作る操作</h3>\n<p>文字列は位置を指定して一文字を取得できますが、同じ対象の内容を変更できない<span data-reviewed-term=\"immutable\">不変</span>な<span data-reviewed-term=\"type\">型</span>です。</p>\n<pre><code>text = \"ABC\"\ntext[0] = \"X\"</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：TypeError</p>\n<p>この例は<span data-reviewed-term=\"type_error\">TypeError</span>になります。別の文字列に名前を結び付け直すことは可能です。</p>\n<pre><code>text = \"ABC\"\ntext = \"XBC\"\nprint(text)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>XBC</pre></div>\n<p>変更前の記録を別に保持したいならb = aだけでは不十分です。a[:]のように外側の新しいリストを作る方法があります。ここでは要素が不変な整数だけなので片方の位置の参照を置き換えても別のリストの位置は変わりません。</p>\n<pre><code>a = [10, 20]\nb = a[:]\na[0] = 99\nprint(b)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[10, 20]\nFalse</pre></div>\n",
+    "detail": "<p>外側だけ新しく作り要素への参照を引き継ぐ方法を浅いコピーと呼びます。要素がリストなど可変な対象の場合は内側が共有されることがあります。深いコピー、delで名前の対応を除く操作、同一性を表すid、関数への可変対象の受渡しは後続章で体系化します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/4.3.1\">旧4.3.1</a>、<a href=\"#lesson/4.3.2\">旧4.3.2</a>、<a href=\"#lesson/8.3\">旧8.3</a>。</p>",
+    "examples": [
+      {
+        "title": "二つの名前から同じ記録を利用",
+        "code": "a = [10, 20]\nb = a\nprint(a)\nprint(b)",
+        "stdout": "[10, 20]\n[10, 20]\n",
+        "task": "名前の数とリストの数を区別する。"
+      },
+      {
+        "title": "共有している場合",
+        "code": "a = [10, 20]\nb = a\nprint(a == b)\nprint(a is b)",
+        "stdout": "True\nTrue\n",
+        "task": "等価比較と同一性比較が真。"
+      },
+      {
+        "title": "同じ内容の別リスト",
+        "code": "a = [10, 20]\nb = [10, 20]\nprint(a == b)\nprint(a is b)",
+        "stdout": "True\nFalse\n",
+        "task": "内容が等しくても対象は別。"
+      },
+      {
+        "title": "共有したリストを変更",
+        "code": "a = [10, 20]\nb = a\na[0] = 99\nprint(a)\nprint(b)\nprint(a is b)",
+        "stdout": "[99, 20]\n[99, 20]\nTrue\n",
+        "task": "変更後も同じリストを参照する。"
+      },
+      {
+        "title": "名前だけ別リストに結び直す",
+        "code": "a = [10, 20]\nb = a\na = [99, 20]\nprint(a)\nprint(b)\nprint(a is b)",
+        "stdout": "[99, 20]\n[10, 20]\nFalse\n",
+        "task": "元のリストを変えずaの対応だけを変える。"
+      },
+      {
+        "title": "文字列の要素代入は失敗",
+        "code": "text = \"ABC\"\ntext[0] = \"X\"",
+        "stdout": "",
+        "task": "文字列は直接変更できない。",
+        "error": "TypeError"
+      },
+      {
+        "title": "別の文字列を設定",
+        "code": "text = \"ABC\"\ntext = \"XBC\"\nprint(text)",
+        "stdout": "XBC\n",
+        "task": "不変性と名前の再束縛を区別する。"
+      },
+      {
+        "title": "外側のリストを別にする",
+        "code": "a = [10, 20]\nb = a[:]\na[0] = 99\nprint(b)\nprint(a is b)",
+        "stdout": "[10, 20]\nFalse\n",
+        "task": "新しい外側のリストを作る。"
+      }
+    ],
+    "terms": [
+      "list_type",
+      "name",
+      "evaluation",
+      "assignment",
+      "aliasing",
+      "execution",
+      "python",
+      "integer_r3",
+      "collection_element",
+      "equality",
+      "identity",
+      "is_operator",
+      "expression",
+      "value",
+      "string",
+      "assignment_target",
+      "item_assignment",
+      "mutable",
+      "rebinding",
+      "result",
+      "immutable",
+      "type",
+      "type_error"
+    ],
+    "term_context": {
+      "list_type": {
+        "definition": "順序を持ち、作成後に内容を変更できるPythonの型list。",
+        "explanation": "二種類の在庫を順番に保持する対象です。",
+        "example": "[10, 20]"
+      },
+      "assignment": {
+        "definition": "名前への値の割当てなどを行う操作。",
+        "explanation": "右辺のaを評価して得る既存の対象をbに結び付けます。",
+        "example": "b = a"
+      },
+      "aliasing": {
+        "definition": "複数の名前などから同じ対象を参照すること。",
+        "explanation": "同じリストを複数の名前から利用できる関係です。",
+        "example": "aとbが同じリストを指す"
+      },
+      "equality": {
+        "definition": "比較の規則に従って等しいと判定される関係。",
+        "explanation": "この例は二つのリストの内容が等しいことです。",
+        "example": "[10, 20] == [10, 20] → True"
+      },
+      "identity": {
+        "definition": "対象を個体として区別する性質。",
+        "explanation": "二つの名前で同じ一つのリストを利用しているかを考えます。",
+        "example": "aとbが同じリストA"
+      },
+      "is_operator": {
+        "definition": "二つの式から得る対象が同じ一つのオブジェクトかを調べる演算子。",
+        "explanation": "左右から得た対象が同じ一つのオブジェクトかを調べます。",
+        "example": "a is b"
+      },
+      "collection_element": {
+        "definition": "複数の対象を保持するまとまりの中の個々の対象。",
+        "explanation": "位置0から整数10を利用できます。",
+        "example": "10"
+      },
+      "assignment_target": {
+        "definition": "代入によって値を割り当てる対象を指定する記述。",
+        "explanation": "名前a自体ではなくリストの最初の位置です。",
+        "example": "a[0]"
+      },
+      "item_assignment": {
+        "definition": "対象の特定の位置などを代入先にして、保持する要素を変更する操作。",
+        "explanation": "既存のリストが保持する対象を指定位置で置き換えます。",
+        "example": "a[0] = 99"
+      },
+      "mutable": {
+        "definition": "対象自体の同一性を保ったまま内容を変更できる性質。",
+        "explanation": "リスト自体の同一性を保ちながら要素を変更できます。",
+        "example": "a[0] = 99"
+      },
+      "rebinding": {
+        "definition": "すでに束縛された名前を別の対象に結び付け直すこと。",
+        "explanation": "名前aの参照先だけを別リストへ変更します。",
+        "example": "a = [99, 20]"
+      },
+      "immutable": {
+        "definition": "作成後に対象の内容を変更できない性質。",
+        "explanation": "文字列や整数は内容を直接変更できません。",
+        "example": "文字列ABC"
+      },
+      "type_error": {
+        "definition": "対象の型がその操作に適さない場合などに発生するPythonのエラー。",
+        "explanation": "文字列は要素への代入を受け付けません。",
+        "example": "text[0] = \"X\""
+      },
+      "evaluation": {
+        "definition": "式の意味に従って値を得る処理。",
+        "explanation": "名前を評価して既存のリストを取得します。",
+        "example": "b = a"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "一つの対象に二つの名前を結び付けられます。",
+        "example": "a、b"
+      },
+      "python": {
+        "definition": "プログラミング言語の一つ。",
+        "explanation": "図のAは対象を区別する印であり、Pythonの名前ではありません。",
+        "example": "a → リストA"
+      },
+      "execution": {
+        "definition": "プログラムに従い実際に処理を行うこと。",
+        "explanation": "図は二つ目の代入を終えた時点を表します。",
+        "example": "b = a"
+      },
+      "integer_r3": {
+        "definition": "0、正の整数、負の整数からなる数。",
+        "explanation": "整数自身を変更するのではなく、リストが保持する対象を置き換えます。",
+        "example": "a[0] = 99"
+      },
+      "expression": {
+        "definition": "評価によって値を得る種類の記述。",
+        "explanation": "リスト表示を二回評価すると別々のリストが作られます。",
+        "example": "a = [10, 20]、b = [10, 20]"
+      },
+      "value": {
+        "definition": "対象が表す内容。",
+        "explanation": "内容が等しくても同じ一つの対象とは限りません。",
+        "example": "a == b と a is b"
+      },
+      "string": {
+        "definition": "文字を順に並べたデータ。",
+        "explanation": "文字列はリストと違い要素を直接変更できません。",
+        "example": "\"ABC\""
+      },
+      "result": {
+        "definition": "処理によって得られる内容。",
+        "explanation": "isで同じ対象かどうかを確認できます。",
+        "example": "a is b → False"
+      },
+      "type": {
+        "definition": "対象が取り得る値や対応する操作を定める種類。",
+        "explanation": "対象の型によって内容を直接変更できるかが異なります。",
+        "example": "listとstr"
+      }
+    },
+    "extra_questions": [
+      {
+        "question": "次の三行を順に実行した直後、名前bが指すリストの内容はどうなっていますか？",
+        "options": [
+          "[1, 2]",
+          "[9]",
+          "[9, 2]"
+        ],
+        "correct": 0,
+        "feedback": [
+          "aの対応だけが変わります。",
+          "元のリストを削除していません。",
+          "bは結び直されません。"
+        ],
+        "practice_cases": [
+          {
+            "code": "a = [1, 2]\nb = a\na = [9, 2]\nprint(b)",
+            "stdout": "[1, 2]\n"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "a = [1, 2]\nb = a\na = [9, 2]"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：再束縛と元のリスト。"
+      },
+      {
+        "question": "次のコードを実行します。内容の等しさを調べる比較と、同じ一つのリストかを調べる比較は、それぞれどの真偽値を表示しますか？",
+        "options": [
+          "False、False",
+          "True、True",
+          "True、False"
+        ],
+        "correct": 2,
+        "feedback": [
+          "内容は等しいです。",
+          "リストを二つ作ります。",
+          "内容は等しく対象は別です。"
+        ],
+        "question_code": [
+          {
+            "code": "a = [1, 2]\nb = [1, 2]\nprint(a == b)\nprint(a is b)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：リストの同一性。"
+      },
+      {
+        "question": "次のコードを実行して、文字列の最初の文字をXに変更できますか？",
+        "options": [
+          "Noneに変わる",
+          "できる。XBCになる",
+          "できない。TypeError"
+        ],
+        "correct": 2,
+        "feedback": [
+          "正常な代入になりません。",
+          "要素代入を受け付けません。",
+          "文字列は不変です。"
+        ],
+        "question_code": [
+          {
+            "code": "text = \"ABC\"\ntext[0] = \"X\""
+          }
+        ],
+        "required": false,
+        "requirement_reason": "文字列の不変性の追加確認"
+      }
+    ],
+    "r7_model": {
+      "label": "変更の方法",
+      "rows": [
+        {
+          "choice": "共有のまま",
+          "code": "a = [10, 20]\nb = a\nprint(a)\nprint(b)\nprint(a is b)",
+          "state": "a → A [10, 20]\nb → 同じA",
+          "stdout": "[10, 20]\n[10, 20]\nTrue\n"
+        },
+        {
+          "choice": "要素への代入",
+          "code": "a = [10, 20]\nb = a\na[0] = 99\nprint(a)\nprint(b)\nprint(a is b)",
+          "state": "a → A [99, 20]\nb → 同じA",
+          "stdout": "[99, 20]\n[99, 20]\nTrue\n"
+        },
+        {
+          "choice": "名前への再代入",
+          "code": "a = [10, 20]\nb = a\na = [99, 20]\nprint(a)\nprint(b)\nprint(a is b)",
+          "state": "a → B [99, 20]\nb → A [10, 20]",
+          "stdout": "[99, 20]\n[10, 20]\nFalse\n"
+        },
+        {
+          "choice": "別リストを作る",
+          "code": "a = [10, 20]\nb = [10, 20]\nprint(a)\nprint(b)\nprint(a is b)",
+          "state": "a → A [10, 20]\nb → B [10, 20]",
+          "stdout": "[10, 20]\n[10, 20]\nFalse\n"
+        }
+      ]
+    },
+    "question": "次のコードの3行目までを実行した直後、名前bが指すリストの内容はどうなっていますか？",
+    "options": [
+      "[1, 2]",
+      "[9, 2]",
+      "None"
+    ],
+    "correct": 1,
+    "feedback": [
+      "共有した対象が変更されます。",
+      "bも同じリストを指します。",
+      "bの対応は残ります。"
+    ],
+    "practice_cases": [
+      {
+        "code": "a = [1, 2]\nb = a\na[0] = 9\nprint(b)",
+        "stdout": "[9, 2]\n"
+      }
+    ],
+    "question_code": [
+      {
+        "code": "a = [1, 2]\nb = a\na[0] = 9"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：参照共有と要素変更。"
+  },
+  {
+    "id": "R3-6.5",
+    "stable_id": "method",
+    "chapter": "第6章",
+    "title": "対象が提供する操作を使う",
+    "goal": "ドット記法で対象の操作を呼び出し、リストの変更・戻り値・名前への代入を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：ドット記法で対象の操作を呼び出し、リストの変更・戻り値・名前への代入を区別する。",
+    "source": "Python 3.14 言語リファレンス https://docs.python.org/3.14/reference/expressions.html 、標準型 https://docs.python.org/3.14/library/stdtypes.html 。",
+    "prerequisites": [
+      "mutate",
+      "call",
+      "return-value"
+    ],
+    "introduces": [
+      "method"
+    ],
+    "body": "<p>作業順を「検査」「包装」と記録した<span data-reviewed-term=\"list_type\">リスト</span>の末尾に「発送」を追加します。リスト自身に対して操作を行う機能が用意されています。tasksという<span data-reviewed-term=\"name\">名前</span>からリストを得て直後にドット（.）と<span data-reviewed-term=\"append_r7\">append</span>を書きます。対象に関連付けられて利用できるものを<span data-reviewed-term=\"attribute_concept\">属性</span>、対象に結び付いた呼び出し可能な操作を<span data-reviewed-term=\"method_concept\">メソッド</span>と呼びます。ドット記法は対象と属性の名前を区別する書き方です。</p>\n<p>リスト末尾に一つの<span data-reviewed-term=\"collection_element\">要素</span>を追加するappendを呼び出します。丸括弧の内側には渡す<span data-reviewed-term=\"value\">値</span>の記述を書きます。</p>\n<pre><code>tasks = [\"検査\", \"包装\"]\nresult = tasks.append(\"発送\")\nprint(tasks)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['検査', '包装', '発送']\nNone</pre></div>\n<p>tasksの<span data-reviewed-term=\"reference\">参照</span>先は同じリストですが内容は三つになりました。appendの<span data-reviewed-term=\"return_value\">戻り値</span>は<span data-reviewed-term=\"none\">None</span>です。resultから得られるのは変更後のリストではありません。既存の対象自身を変更する操作を<span data-reviewed-term=\"in_place\">インプレース</span>操作と呼びます。</p>\n<h3>取り除いた要素を受け取る</h3>\n<p>先頭の作業を完了したら、取り除いた作業名も記録したいとします。<span data-reviewed-term=\"pop_r7\">pop</span>では位置を指定できます。0は先頭です。</p>\n<pre><code>tasks = [\"検査\", \"包装\", \"発送\"]\nfinished = tasks.pop(0)\nprint(finished)\nprint(tasks)\nprint(tasks[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>検査\n['包装', '発送']\n包装</pre></div>\n<p>popの戻り値は取り除いた<span data-reviewed-term=\"string\">文字列</span>「検査」です。変更後の位置0は「包装」になります。位置番号は永久に同じ要素に割り当てた識別番号ではありません。表の各列で削除前後の位置と内容を比較します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">時点</th><th scope=\"col\">位置0</th><th scope=\"col\">位置1</th><th scope=\"col\">位置2</th></tr></thead><tbody><tr><td>削除前</td><td>検査</td><td>包装</td><td>発送</td></tr><tr><td>削除後</td><td>包装</td><td>発送</td><td>なし</td></tr></tbody></table></div>\n<p>操作欄では毎回同じ初期リスト[10, 20, 10]から開始しappend(30)、pop(0)、pop()、pop(3)を選びます。中央は変更後の内容と戻り値（失敗の場合は未取得）、下は画面<span data-reviewed-term=\"output\">出力</span>です。pop()は位置を省略した場合で末尾を取り除きます。位置3は存在しないので<span data-reviewed-term=\"index_error\">IndexError</span>です。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>戻り値を代入すると何が起こるか</h3>\n<p><span data-reviewed-term=\"ai\">AI</span>が「記録に3を追加し、同じ名前で使えるようにする」という<span data-reviewed-term=\"specification\">仕様</span>で次の<span data-reviewed-term=\"source\">コード</span>を作りました。appendが何を返すかに注目します。</p>\n<pre><code>a = [1, 2]\na = a.append(3)\nprint(a)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None</pre></div>\n<p>2行目は右側でリストを変更した後にその戻り値Noneをaへ<span data-reviewed-term=\"assignment\">代入</span>しています。aから変更後のリストを得たいならa.append(3)だけを書きます。別の名前bも同じリストを参照していたなら、bからは追加後の内容を得られます。</p>\n<pre><code>a = [1, 2]\nb = a\na = a.append(3)\nprint(a)\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None\n[1, 2, 3]</pre></div>\n<pre><code>a = [1, 2]\na.append(3)\nprint(a)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3]</pre></div>\n<h3>操作の選び方</h3>\n<p>次の表は必要時に参照する一覧です。各行は独立した操作と考え、指定するもの、既存のリストの変化、戻り値を比較します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">操作</th><th scope=\"col\">指定するもの</th><th scope=\"col\">リストへの働き</th><th scope=\"col\">戻り値</th></tr></thead><tbody><tr><td>append(x)</td><td>要素x</td><td>末尾に一つ追加</td><td>None</td></tr><tr><td>insert(i, x)</td><td>位置i、要素x</td><td>位置iの前に追加</td><td>None</td></tr><tr><td>remove(x)</td><td>値x</td><td>最初の等しい要素を削除</td><td>None</td></tr><tr><td>pop(i)</td><td>位置i</td><td>その位置を削除</td><td>取り除いた要素</td></tr><tr><td>extend(others)</td><td>要素を取り出せるまとまり</td><td>各要素を末尾に追加</td><td>None</td></tr><tr><td>clear()</td><td>なし</td><td>全要素を削除</td><td>None</td></tr></tbody></table></div>\n<p>appendにリストを渡すとリスト全体が一つの要素となります。extendに同じリストを渡すとその要素を個別に追加します。</p>\n<pre><code>a = [1, 2]\na.append([3, 4])\nprint(a)\nb = [1, 2]\nb.extend([3, 4])\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, [3, 4]]\n[1, 2, 3, 4]</pre></div>\n<p>appendに別のリストを渡しても、そのリストのコピーは作られません。例えばinner = [3]、outer = []としてouter.append(inner)を行った後、inner.append(4)を実行するとouterの内容は[[3, 4]]になります。outerの一つの要素が、innerからも参照できるリストだからです。extend(inner)ならinnerの各要素への参照を追加するので、この二つの操作は追加する単位が違います。</p>\n<p>検索のためのinは指定した値がリストに含まれるかを調べる<span data-reviewed-term=\"membership_test\">包含判定</span>です。countは等しい要素の数、indexというメソッドは最初に等しい要素の位置を返します。</p>\n<pre><code>ratings = [4, 5, 4, 3]\nprint(4 in ratings)\nprint(ratings.count(4))\nprint(ratings.index(4))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\n2\n0</pre></div>\n<p><span data-reviewed-term=\"sorting_concept\">並べ替え</span>もsortedは並べ替えた新しいリストを返し、sortは既存のリストを変更してNoneを返します。</p>\n<pre><code>values = [3, 1, 2]\nordered = sorted(values)\nprint(values)\nprint(ordered)\nr = values.sort()\nprint(values)\nprint(r)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[3, 1, 2]\n[1, 2, 3]\n[1, 2, 3]\nNone</pre></div>\n",
+    "detail": "<p>removeは等しい要素がないとValueError、indexも見つからなければValueErrorです。countは0、inはFalseです。sortのreverseやkey、スライス代入やdelによる削除は後続章や公式資料を参照します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/8.3\">旧8.3</a>、<a href=\"#lesson/8.4\">旧8.4</a>、<a href=\"#lesson/6.7\">旧6.7</a>。</p><h3>位置・値・範囲による削除（任意・必要時に参照）</h3><p>a = [10, 20, 10]を毎回新しく用意した場合、a.remove(10)は先頭の10だけを削除し、[20, 10]になります。a.pop(1)は20を返し、[10, 10]になります。del a[1]は位置1を削除する文で、popのような戻り値を持ちません。通常のスライス代入a[1:3] = [9]は位置1と2の範囲を一要素9で置き換え、[10, 9]になります。del a[1:3]なら範囲を削除して[10]になります。いずれも同じリストを変更します。ステップを指定したスライス代入の制約は公式資料を参照します。</p>",
+    "examples": [
+      {
+        "title": "追加と戻り値",
+        "code": "tasks = [\"検査\", \"包装\"]\nresult = tasks.append(\"発送\")\nprint(tasks)\nprint(result)",
+        "stdout": "['検査', '包装', '発送']\nNone\n",
+        "task": "元リストの変更と戻り値を区別する。"
+      },
+      {
+        "title": "先頭の作業を取り除く",
+        "code": "tasks = [\"検査\", \"包装\", \"発送\"]\nfinished = tasks.pop(0)\nprint(finished)\nprint(tasks)\nprint(tasks[0])",
+        "stdout": "検査\n['包装', '発送']\n包装\n",
+        "task": "戻り値・リスト・位置の変化を確認する。"
+      },
+      {
+        "title": "戻り値を上書きする誤例",
+        "code": "a = [1, 2]\na = a.append(3)\nprint(a)",
+        "stdout": "None\n",
+        "task": "変更リストではなくNoneを代入する。"
+      },
+      {
+        "title": "共有する別の名前から確認",
+        "code": "a = [1, 2]\nb = a\na = a.append(3)\nprint(a)\nprint(b)",
+        "stdout": "None\n[1, 2, 3]\n",
+        "task": "リストの変更とaの再束縛が起きる。"
+      },
+      {
+        "title": "代入しない修正",
+        "code": "a = [1, 2]\na.append(3)\nprint(a)",
+        "stdout": "[1, 2, 3]\n",
+        "task": "元の名前から変更後のリストを利用する。"
+      },
+      {
+        "title": "一組または個別に追加",
+        "code": "a = [1, 2]\na.append([3, 4])\nprint(a)\nb = [1, 2]\nb.extend([3, 4])\nprint(b)",
+        "stdout": "[1, 2, [3, 4]]\n[1, 2, 3, 4]\n",
+        "task": "appendとextendを区別する。"
+      },
+      {
+        "title": "存在・個数・位置",
+        "code": "ratings = [4, 5, 4, 3]\nprint(4 in ratings)\nprint(ratings.count(4))\nprint(ratings.index(4))",
+        "stdout": "True\n2\n0\n",
+        "task": "三つの問いを区別する。"
+      },
+      {
+        "title": "並べ替えの二方式",
+        "code": "values = [3, 1, 2]\nordered = sorted(values)\nprint(values)\nprint(ordered)\nr = values.sort()\nprint(values)\nprint(r)",
+        "stdout": "[3, 1, 2]\n[1, 2, 3]\n[1, 2, 3]\nNone\n",
+        "task": "新しい結果と直接変更を区別する。"
+      }
+    ],
+    "terms": [
+      "list_type",
+      "name",
+      "append_r7",
+      "attribute_concept",
+      "method_concept",
+      "collection_element",
+      "value",
+      "reference",
+      "return_value",
+      "none",
+      "in_place",
+      "pop_r7",
+      "string",
+      "output",
+      "index_error",
+      "ai",
+      "specification",
+      "source",
+      "assignment",
+      "membership_test",
+      "sorting_concept"
+    ],
+    "term_context": {
+      "list_type": {
+        "definition": "順序を持ち、作成後に内容を変更できるPythonの型list。",
+        "explanation": "作業を順序付きで保持する対象です。",
+        "example": "list型の作業記録"
+      },
+      "attribute_concept": {
+        "definition": "対象に関連付けられ、ドット記法などで取得できるもの。",
+        "explanation": "ドットの右の名前で取得できるものです。",
+        "example": "tasks.append"
+      },
+      "method_concept": {
+        "definition": "対象に関連付けられた呼び出し可能な操作。",
+        "explanation": "対象を指定して利用する操作です。",
+        "example": "tasks.append(\"発送\")"
+      },
+      "append_r7": {
+        "definition": "リストの末尾に指定した対象を一つの要素として追加するメソッド。",
+        "explanation": "指定した対象を一つの要素として末尾に加えNoneを返します。",
+        "example": "tasks.append(\"発送\")"
+      },
+      "return_value": {
+        "definition": "正常終了した関数から呼び出し側へ返される値。",
+        "explanation": "呼び出し側が受け取る値です。変更とは別です。",
+        "example": "None"
+      },
+      "none": {
+        "definition": "結果がないなどを表すために使われる特別な値。",
+        "explanation": "意味のある戻り値がないことなどを表す値です。",
+        "example": "appendの戻り値"
+      },
+      "in_place": {
+        "definition": "新しい対象に置き換えるのではなく、既存の対象自身の内容を変更する操作。",
+        "explanation": "新しいリストを返すのでなく元のリストを変更します。",
+        "example": "tasks.append(\"発送\")"
+      },
+      "pop_r7": {
+        "definition": "リストから指定した位置の要素（省略時は末尾）を取り除き、その対象を返すメソッド。",
+        "explanation": "指定した位置から要素を取り除きその対象を戻り値として返します。",
+        "example": "tasks.pop(0)"
+      },
+      "assignment": {
+        "definition": "名前への値の割当てなどを行う操作。",
+        "explanation": "右側から得たNoneに名前aを結び直します。",
+        "example": "a = a.append(3)"
+      },
+      "membership_test": {
+        "definition": "対象に特定の要素などが含まれるかを調べる操作。",
+        "explanation": "存在の有無を真偽値として得る操作です。",
+        "example": "4 in ratings"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "作業のリストを利用するための名前です。",
+        "example": "tasks"
+      },
+      "value": {
+        "definition": "対象が表す内容。",
+        "explanation": "メソッドに追加する対象を渡します。",
+        "example": "\"発送\""
+      },
+      "collection_element": {
+        "definition": "複数の対象を保持するまとまりの中の個々の対象。",
+        "explanation": "リストに保持される一つの対象です。",
+        "example": "tasks.append(\"発送\")"
+      },
+      "reference": {
+        "definition": "対象を指して利用する関係。",
+        "explanation": "内容を変更しても名前が指すリストは同じです。",
+        "example": "tasks"
+      },
+      "string": {
+        "definition": "文字を順に並べたデータ。",
+        "explanation": "popの結果として取得した作業名は文字列です。",
+        "example": "\"検査\""
+      },
+      "output": {
+        "definition": "装置やプログラムから外へデータを渡すこと。",
+        "explanation": "操作後の内容と戻り値を画面に表示します。",
+        "example": "print(tasks)"
+      },
+      "index_error": {
+        "definition": "シーケンスに存在しない位置を指定した場合などに発生する例外。",
+        "explanation": "存在しない位置を指定すると失敗します。",
+        "example": "pop(3)（長さ3）"
+      },
+      "source": {
+        "definition": "プログラムを書くためにプログラミング言語で記述した文字のまとまり。誤りのある記述も含む。",
+        "explanation": "仕様を実現する記述を読み、戻り値を確認します。",
+        "example": "a = a.append(3)"
+      },
+      "ai": {
+        "definition": "人の知的な仕事の一部を行うコンピュータ技術。",
+        "explanation": "追加する仕様に対して提案されたコードを検査します。",
+        "example": "a = a.append(3)"
+      },
+      "specification": {
+        "definition": "プログラムが満たすべき動作・条件。",
+        "explanation": "元のリストを使い続けて末尾に追加するという要求です。",
+        "example": "a.append(3)"
+      },
+      "sorting_concept": {
+        "definition": "要素を定められた順序に並べ直す操作。",
+        "explanation": "新しいリストを返すsortedと元を変更するsortがあります。",
+        "example": "sorted(values)"
+      }
+    },
+    "extra_questions": [
+      {
+        "question": "次の二行を実行した直後、名前aが指すリストの内容と、名前rが指す値はそれぞれ何ですか？",
+        "options": [
+          "aは[6, 7]、rは5",
+          "aは[5, 6]、rは7",
+          "aは[5, 6, 7]、rはNone"
+        ],
+        "correct": 0,
+        "feedback": [
+          "先頭を取り除いて返します。",
+          "末尾ではなく位置0です。",
+          "popは削除した要素を返します。"
+        ],
+        "practice_cases": [
+          {
+            "code": "a = [5, 6, 7]\nr = a.pop(0)\nprint(a)\nprint(r)",
+            "stdout": "[6, 7]\n5\n"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "a = [5, 6, 7]\nr = a.pop(0)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：popの変更と戻り値。"
+      },
+      {
+        "question": "名前aが指すリストの末尾に整数3を追加したいとします。追加後も名前aからそのリストを利用できるようにするには、どのコードが適切ですか？",
+        "options": [
+          "a = a.append(3)",
+          "a = None",
+          "a.append(3)"
+        ],
+        "correct": 2,
+        "feedback": [
+          "appendはNoneを返すため、aにNoneを代入してしまいます。",
+          "aの参照先がNoneになり、リストを利用できなくなります。",
+          "既存のリストを変更し、名前aの対応は変えません。"
+        ],
+        "question_code": [
+          {
+            "code": "a = [1, 2]"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：元リストを使い続ける追加。"
+      },
+      {
+        "question": "次のコードを実行すると、最後のprintはどの整数を表示しますか？ その整数はリストaの要素数を表します。",
+        "options": [
+          "3",
+          "4",
+          "2"
+        ],
+        "correct": 0,
+        "feedback": [
+          "一要素追加で長さ3です。",
+          "渡したリスト全体が一要素です。",
+          "長さは増えます。"
+        ],
+        "question_code": [
+          {
+            "code": "a = [1, 2]\na.append([3, 4])\nprint(len(a))"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "入れ子のリストの追加確認"
+      }
+    ],
+    "r7_model": {
+      "label": "リストの操作",
+      "rows": [
+        {
+          "choice": "append(30)",
+          "code": "a = [10, 20, 10]\nr = a.append(30)\nprint(a)\nprint(r)",
+          "state": "変更後：[10, 20, 10, 30]\n戻り値：None",
+          "stdout": "[10, 20, 10, 30]\nNone\n"
+        },
+        {
+          "choice": "pop(0)",
+          "code": "a = [10, 20, 10]\nr = a.pop(0)\nprint(a)\nprint(r)",
+          "state": "変更後：[20, 10]\n戻り値：10",
+          "stdout": "[20, 10]\n10\n"
+        },
+        {
+          "choice": "pop()",
+          "code": "a = [10, 20, 10]\nr = a.pop()\nprint(a)\nprint(r)",
+          "state": "変更後：[10, 20]\n戻り値：10",
+          "stdout": "[10, 20]\n10\n"
+        },
+        {
+          "choice": "pop(3)",
+          "code": "a = [10, 20, 10]\nr = a.pop(3)\nprint(a)\nprint(r)",
+          "state": "変更後：[10, 20, 10]（変更なし）\n戻り値：未取得",
+          "stdout": "",
+          "error": "IndexError"
+        }
+      ]
+    },
+    "question": "次の二行を実行した直後、名前aが指すリストの内容と、名前rが指す値はそれぞれ何ですか？",
+    "options": [
+      "aは[1, 2]、rは3",
+      "aは[1, 2, 3]、rはNone",
+      "aはNone、rは[1, 2, 3]"
+    ],
+    "correct": 1,
+    "feedback": [
+      "リストは変更されます。",
+      "変更と戻り値は別です。",
+      "aは元のリストを指します。"
+    ],
+    "question_code": [
+      {
+        "code": "a = [1, 2]\nr = a.append(3)"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：appendの対象変更とNone。"
+  },
+  {
+    "id": "R3-6.6",
+    "stable_id": "text-ops",
+    "chapter": "第6章",
+    "title": "文字列を部分・新しい文字列として扱う",
+    "goal": "文字列の連結・strip・split・join・replaceを、各段階の型と元の文字列の不変性から読む。",
+    "track": "python",
+    "example": "この節の到達目標：文字列の連結・strip・split・join・replaceを、各段階の型と元の文字列の不変性から読む。",
+    "source": "Python 3.14 言語リファレンス https://docs.python.org/3.14/reference/expressions.html 、標準型 https://docs.python.org/3.14/library/stdtypes.html 。",
+    "prerequisites": [
+      "slice",
+      "method",
+      "return-value"
+    ],
+    "introduces": [
+      "text-ops"
+    ],
+    "body": "<p>利用者が「 a,b 」という文字を<span data-reviewed-term=\"input\">入力</span>しました。前後の余分な空白を除きコンマで分けた二項目を利用したいとします。引用符は<span data-reviewed-term=\"source\">コード</span>上の区切りで、空白は引用符の内側の文字です。<span data-reviewed-term=\"string\">文字列</span>は<span data-reviewed-term=\"immutable\">不変</span>な<span data-reviewed-term=\"type\">型</span>なので加工<span data-reviewed-term=\"result\">結果</span>と元を区別します。</p>\n<p>対象に結び付けられた呼び出し可能な操作が<span data-reviewed-term=\"method_concept\">メソッド</span>です。前後の空白類を取り除く<span data-reviewed-term=\"strip_r7\">strip</span>を呼び出し、その結果をcleanedに設定します。空白が見えるよう表示時に縦棒を前後へ連結します。+で文字列をつなぐ操作は文字列の連結です。</p>\n<pre><code>text = \" a,b \"\ncleaned = text.strip()\nprint(\"|\" + text + \"|\")\nprint(\"|\" + cleaned + \"|\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>| a,b |\n|a,b|</pre></div>\n<p>stripは前後を調べます。途中の空白やコンマをすべて取り除く操作ではありません。<span data-reviewed-term=\"return_value\">戻り値</span>を元の<span data-reviewed-term=\"name\">名前</span>へ代入していない場合、加工後の内容を後でその名前から得られるわけではありません。</p>\n<h3>文字列を分けてリストを得る</h3>\n<p>次にコンマを区切りとして項目を分けます。<span data-reviewed-term=\"split_r7\">split</span>を使います。ここで戻り値の種類が変わります。</p>\n<pre><code>text = \" a,b \"\ncleaned = text.strip()\nparts = cleaned.split(\",\")\nprint(cleaned)\nprint(parts)\nprint(type(cleaned))\nprint(type(parts))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>a,b\n['a', 'b']\n&lt;class 'str'&gt;\n&lt;class 'list'&gt;</pre></div>\n<p>cleanedは文字列\"a,b\"、partsは二つの文字列を<span data-reviewed-term=\"collection_element\">要素</span>として持つ<span data-reviewed-term=\"list_type\">リスト</span>です。text.strip().split(\",\")と一行にも書けます。まずstripの戻り値を得て、その文字列のsplitを呼び出します。一段ずつ別の名前で考えるとどの型に対する操作か判断しやすくなります。</p>\n<pre><code>text = \" a,b \"\nprint(text.strip().split(\",\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['a', 'b']</pre></div>\n<h3>複数の文字列をつなぐ</h3>\n<p>分けた項目をハイフンでつなぎたいとします。<span data-reviewed-term=\"join_r7\">join</span>は区切りとなる文字列側のメソッドです。</p>\n<pre><code>parts = [\"a\", \"b\", \"c\"]\njoined = \"-\".join(parts)\nprint(joined)\nprint(parts)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>a-b-c\n['a', 'b', 'c']</pre></div>\n<p>区切りは各要素の間だけに入り末尾に付けません。元のリストの内容も変わりません。要素が文字列であることが必要です。</p>\n<h3>一部分を置換する</h3>\n<p>商品コードの区切りをハイフンからアンダースコアへ変更したいとします。<span data-reviewed-term=\"replace_r7\">replace</span>を使います。</p>\n<pre><code>text = \"A-01-B\"\nchanged = text.replace(\"-\", \"_\")\nprint(changed)\nprint(text)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A_01_B\nA-01-B</pre></div>\n<p>操作欄で最初の文字列を変え、strip、コンマでのsplit、ハイフンでのjoinを順に<span data-reviewed-term=\"execution\">実行</span>する模型です。中央は各段階の値と型、下は最後の文字列の表示です。空白だけの文字列をstripしてからコンマでsplitすると空文字列を一つ持つリストになることにも注意します。空リストとは異なります。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<p>最後のケースの文字列は空ですが<span data-reviewed-term=\"print\">print</span>は通常末尾に<span data-reviewed-term=\"newline\">改行</span>を出します。区切り指定のsplitと引数を省略したsplitの<span data-reviewed-term=\"rule\">規則</span>は異なります。必要な形式の記録になるかどうかも<span data-reviewed-term=\"specification\">仕様</span>と照合します。</p>\n",
+    "detail": "<p>文字列にはfind（見つからない場合は-1）などの検索メソッドもあります。splitの区切り省略、stripの引数、replaceの回数は公式資料で参照できます。Unicode・文字コード・バイト列、引用符やエスケープ、f文字列と書式指定は第17章で体系化します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/6.7\">旧6.7</a>、<a href=\"#lesson/6.8\">旧6.8</a>、<a href=\"#lesson/6.9\">旧6.9</a>。</p>",
+    "examples": [
+      {
+        "title": "前後の空白を除く",
+        "code": "text = \" a,b \"\ncleaned = text.strip()\nprint(\"|\" + text + \"|\")\nprint(\"|\" + cleaned + \"|\")",
+        "stdout": "| a,b |\n|a,b|\n",
+        "task": "元の文字列と加工結果を比較する。"
+      },
+      {
+        "title": "各段階の値と型",
+        "code": "text = \" a,b \"\ncleaned = text.strip()\nparts = cleaned.split(\",\")\nprint(cleaned)\nprint(parts)\nprint(type(cleaned))\nprint(type(parts))",
+        "stdout": "a,b\n['a', 'b']\n<class 'str'>\n<class 'list'>\n",
+        "task": "stripは文字列、splitはリストを返す。"
+      },
+      {
+        "title": "連鎖した呼び出し",
+        "code": "text = \" a,b \"\nprint(text.strip().split(\",\"))",
+        "stdout": "['a', 'b']\n",
+        "task": "加工結果を次の操作に使う。"
+      },
+      {
+        "title": "区切りを選んでつなぐ",
+        "code": "parts = [\"a\", \"b\", \"c\"]\njoined = \"-\".join(parts)\nprint(joined)\nprint(parts)",
+        "stdout": "a-b-c\n['a', 'b', 'c']\n",
+        "task": "区切り文字列のメソッドが文字列を返す。"
+      },
+      {
+        "title": "文字列の置換",
+        "code": "text = \"A-01-B\"\nchanged = text.replace(\"-\", \"_\")\nprint(changed)\nprint(text)",
+        "stdout": "A_01_B\nA-01-B\n",
+        "task": "置換結果を受け取り元は変えない。"
+      }
+    ],
+    "terms": [
+      "input",
+      "source",
+      "string",
+      "immutable",
+      "type",
+      "result",
+      "method_concept",
+      "strip_r7",
+      "return_value",
+      "name",
+      "split_r7",
+      "collection_element",
+      "list_type",
+      "join_r7",
+      "replace_r7",
+      "execution",
+      "print",
+      "newline",
+      "rule",
+      "specification"
+    ],
+    "term_context": {
+      "string": {
+        "definition": "文字を順に並べたデータ。",
+        "explanation": "文字の並びを保持する対象です。",
+        "example": "\" a,b \""
+      },
+      "immutable": {
+        "definition": "作成後に対象の内容を変更できない性質。",
+        "explanation": "対象自身の内容を直接変更できません。",
+        "example": "元のtextはそのまま"
+      },
+      "method_concept": {
+        "definition": "対象に関連付けられた呼び出し可能な操作。",
+        "explanation": "文字列の対象にも操作が用意されています。",
+        "example": "text.strip()"
+      },
+      "strip_r7": {
+        "definition": "文字列の前後から指定した文字を除いた文字列を返すメソッド。引数なしでは空白類を除く。",
+        "explanation": "前後の空白を除いた内容の文字列を返し元を変えません。",
+        "example": "text.strip()"
+      },
+      "split_r7": {
+        "definition": "文字列を区切りに従って分け、部分文字列のリストを返すメソッド。",
+        "explanation": "指定した区切りで文字列を分け部分文字列のリストを返します。",
+        "example": "cleaned.split(\",\")"
+      },
+      "return_value": {
+        "definition": "正常終了した関数から呼び出し側へ返される値。",
+        "explanation": "操作が正常終了したときに受け取る値です。",
+        "example": "部分文字列のリスト"
+      },
+      "list_type": {
+        "definition": "順序を持ち、作成後に内容を変更できるPythonの型list。",
+        "explanation": "分割結果の文字列を順に保持します。",
+        "example": "list型の分割結果"
+      },
+      "type": {
+        "definition": "対象が取り得る値や対応する操作を定める種類。",
+        "explanation": "各段階の結果の種類を表します。",
+        "example": "strからlistへ"
+      },
+      "join_r7": {
+        "definition": "区切りとなる文字列を各文字列の間に挟んで一つの文字列を返すメソッド。",
+        "explanation": "区切りとなる文字列を各要素の間に挟んで文字列を返します。",
+        "example": "\"-\".join(parts)"
+      },
+      "replace_r7": {
+        "definition": "文字列内の指定した部分を別の文字列に置換した結果を返すメソッド。",
+        "explanation": "指定部分を置き換えた結果を返します。",
+        "example": "text.replace(\"-\", \"_\")"
+      },
+      "input": {
+        "definition": "処理のため外部などから受け取るデータ。",
+        "explanation": "加工する前の文字の並びです。",
+        "example": "\" a,b \""
+      },
+      "source": {
+        "definition": "プログラムを書くためにプログラミング言語で記述した文字のまとまり。誤りのある記述も含む。",
+        "explanation": "引用符は文字列を表現する記述の一部です。",
+        "example": "text = \" a,b \""
+      },
+      "result": {
+        "definition": "処理によって得られる内容。",
+        "explanation": "元の文字列を変えずに得られる加工後の内容です。",
+        "example": "cleaned = text.strip()"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "加工した結果に別の名前を付けます。",
+        "example": "cleaned"
+      },
+      "collection_element": {
+        "definition": "複数の対象を保持するまとまりの中の個々の対象。",
+        "explanation": "splitで得られるリストの各部分文字列です。",
+        "example": "\"a\"、\"b\""
+      },
+      "execution": {
+        "definition": "プログラムに従い実際に処理を行うこと。",
+        "explanation": "strip、split、joinを順に行い、各段階を確認します。",
+        "example": "text.strip()"
+      },
+      "print": {
+        "definition": "指定した内容を文字として画面などへ出力するPythonの機能。",
+        "explanation": "空文字列を表示する場合にも通常は改行します。",
+        "example": "print(\"\")"
+      },
+      "rule": {
+        "definition": "記述や動作について定められた決まり。",
+        "explanation": "区切り指定の有無でsplitの動作が変わります。",
+        "example": "\"\".split(\",\")"
+      },
+      "newline": {
+        "definition": "文字の表示位置を次の行へ移すための改行。",
+        "explanation": "printの末尾に既定で出力される改行です。",
+        "example": "print(\"\")"
+      },
+      "specification": {
+        "definition": "プログラムが満たすべき動作・条件。",
+        "explanation": "加工した記録が必要な形式になっているか確認します。",
+        "example": "コンマ区切りの項目を取得"
+      }
+    },
+    "extra_questions": [
+      {
+        "question": "次の代入文を実行すると、名前partsはどの型の対象を指すようになりますか？",
+        "options": [
+          "str",
+          "list",
+          "int"
+        ],
+        "correct": 1,
+        "feedback": [
+          "分割結果をリストに保持します。",
+          "二つの文字列を保持するリストです。",
+          "整数ではありません。"
+        ],
+        "question_code": [
+          {
+            "code": "parts = \"a,b\".split(\",\")"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：splitの戻り値の型。"
+      },
+      {
+        "question": "次の式を評価すると、どのような値が得られますか？",
+        "options": [
+          "文字列x-y-",
+          "リスト[x, y]",
+          "文字列x-y"
+        ],
+        "correct": 2,
+        "feedback": [
+          "末尾には付けません。",
+          "joinは文字列を返します。",
+          "区切りは要素の間です。"
+        ],
+        "practice_cases": [
+          {
+            "code": "print(\"-\".join([\"x\", \"y\"]))",
+            "stdout": "x-y\n"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "\"-\".join([\"x\", \"y\"])"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：joinの戻り値となる文字列。"
+      },
+      {
+        "question": "次のコードを順に実行すると、最後のprintは何を表示しますか？",
+        "options": [
+          "A-A",
+          "B-B",
+          "None"
+        ],
+        "correct": 0,
+        "feedback": [
+          "元の文字列は不変です。",
+          "結果を元の名前に代入していません。",
+          "名前の対応は変わりません。"
+        ],
+        "question_code": [
+          {
+            "code": "text = \"A-A\"\ntext.replace(\"A\", \"B\")\nprint(text)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：replaceの戻り値を使わない場合に元の文字列が変わらないこと。"
+      }
+    ],
+    "r7_model": {
+      "label": "入力文字列",
+      "rows": [
+        {
+          "choice": "前後に空白",
+          "code": "text = \" a,b \"\ncleaned = text.strip()\nparts = cleaned.split(\",\")\nprint(\"-\".join(parts))",
+          "state": "strip：'a,b'（str）\nsplit：['a', 'b']（list）\njoin：'a-b'（str）",
+          "stdout": "a-b\n"
+        },
+        {
+          "choice": "途中に空白",
+          "code": "text = \" x, y \"\ncleaned = text.strip()\nparts = cleaned.split(\",\")\nprint(\"-\".join(parts))",
+          "state": "strip：'x, y'（str）\nsplit：['x', ' y']（list）\njoin：'x- y'（str）",
+          "stdout": "x- y\n"
+        },
+        {
+          "choice": "空白だけ",
+          "code": "text = \"  \"\ncleaned = text.strip()\nparts = cleaned.split(\",\")\nprint(\"-\".join(parts))",
+          "state": "strip：''（str）\nsplit：['']（list、長さ1）\njoin：''（str）",
+          "stdout": "\n"
+        }
+      ]
+    },
+    "question": "次の二行を実行した直後、名前textはどの文字列を指していますか？",
+    "options": [
+      "文字列\"abc\"",
+      "文字列\" abc \"",
+      "None"
+    ],
+    "correct": 1,
+    "feedback": [
+      "戻り値をtextへ代入していません。",
+      "文字列自身は変わりません。",
+      "元の対応は残ります。"
+    ],
+    "question_code": [
+      {
+        "code": "text = \" abc \"\ntext.strip()"
+      }
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：文字列操作と元の不変性。"
+  },
+  {
+    "id": "R3-6.7",
+    "stable_id": "sequence-check",
+    "chapter": "第6章",
+    "title": "リストと文字列の読解",
+    "goal": "リストと文字列の位置・範囲・共有・メソッドの戻り値を未知の例で追い誤りを説明する。",
+    "track": "python",
+    "example": "この節の到達目標：リストと文字列の位置・範囲・共有・メソッドの戻り値を未知の例で追い誤りを説明する。",
+    "source": "Python 3.14 言語リファレンス https://docs.python.org/3.14/reference/expressions.html 、標準型 https://docs.python.org/3.14/library/stdtypes.html 。",
+    "prerequisites": [
+      "index",
+      "slice",
+      "mutate",
+      "method",
+      "text-ops"
+    ],
+    "introduces": [
+      "sequence-check"
+    ],
+    "body": "<p>複数の<span data-reviewed-term=\"value\">値</span>をまとめた記録を読む際に、<span data-reviewed-term=\"name\">名前</span>の<span data-reviewed-term=\"reference\">参照</span>先、<span data-reviewed-term=\"index_concept\">インデックス</span>、取得する範囲、対象自身の変更と<span data-reviewed-term=\"return_value\">戻り値</span>を区別します。実行結果を開く前に予測してください。</p>\n<h3>問題1：取り出す範囲と型（任意・飛ばしてよい）</h3>\n<p>四日分の配送数から二日目と三日目を取り出します。単一の位置を取得した結果と、範囲を取得した結果を比較します。</p>\n<pre class=\"prediction\"><code>counts = [8, 12, 6, 10]\nprint(counts[1])\nprint(counts[1:3])\nprint(counts[3:9])</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>counts = [8, 12, 6, 10]\nprint(counts[1])\nprint(counts[1:3])\nprint(counts[3:9])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n[12, 6]\n[10]</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>位置1の<span data-reviewed-term=\"integer_r3\">整数</span>12を得る<span data-reviewed-term=\"expression\">式</span>と、位置1と2を含む新しいリストを得る式は異なります。3:9の<span data-reviewed-term=\"slice_concept\">スライス</span>は存在する位置3だけを取り出します。</p>\n</details>\n<h3>問題2：共有した記録の変更（任意・飛ばしてよい）</h3>\n<p>二つの名前で同じ在庫記録を利用します。一方から最初の<span data-reviewed-term=\"collection_element\">要素</span>を更新し、その後もう一方の名前に別のリストを代入します。各表示時点でリストがいくつあり、どの名前がどれを指すか説明します。</p>\n<pre class=\"prediction\"><code>stock = [2, 5]\nbackup = stock\nstock[0] = 9\nprint(backup)\nbackup = [2, 5]\nprint(stock)\nprint(stock is backup)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>stock = [2, 5]\nbackup = stock\nstock[0] = 9\nprint(backup)\nbackup = [2, 5]\nprint(stock)\nprint(stock is backup)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[9, 5]\n[9, 5]\nFalse</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p>2行目で同じリストを共有し3行目でその内容を変えます。<span data-reviewed-term=\"aliasing\">参照共有</span>なので4行目の表示時点ではstockとbackupが指すリストは1個で、両方とも[9, 5]を指します。5行目はbackupだけ別のリストへ結び直します。6行目と7行目の表示時点ではリストは2個あり、stockは[9, 5]、backupは[2, 5]を指します。二つは別の対象なので<span data-reviewed-term=\"identity\">同一性</span>はFalseです。</p>\n</details>\n<h3>問題3：AIが作った追加処理（任意・飛ばしてよい）</h3>\n<p>元のリストを使い続けながら末尾に値を追加したいという<span data-reviewed-term=\"specification\">仕様</span>に対し次の案が出ました。何が変更され、何が代入されるか考えます。</p>\n<pre class=\"prediction\"><code>items = [2, 4]\nitems = items.append(6)\nprint(items)</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>items = [2, 4]\nitems = items.append(6)\nprint(items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None</pre></div></details>\n<details class=\"chapter3-layer\" data-r7-answer=\"append-repair\"><summary>考え方と理由</summary><p><span data-reviewed-term=\"append_r7\">append</span>は既存のリストを変更し戻り値として<span data-reviewed-term=\"none\">None</span>を返します。itemsがNoneを指すため変更後のリストをitemsから利用できません。items.append(6)だけを書けばよいです。</p>\n\n<pre><code>items = [2, 4]\nitems.append(6)\nprint(items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[2, 4, 6]</pre></div>\n</details>\n<h3>問題4：文字列から項目へ（任意・飛ばしてよい）</h3>\n<p>前後の空白を除いた後コンマで分割し最初の項目を表示する仕様です。text、cleaned、partsの種類と内容を予測します。</p>\n<pre class=\"prediction\"><code>text = \" red,blue \"\ncleaned = text.strip()\nparts = cleaned.split(\",\")\nprint(parts[0])\nprint(\"|\" + text + \"|\")</code></pre><details class=\"chapter3-layer\"><summary>実行結果を確認</summary><pre><code>text = \" red,blue \"\ncleaned = text.strip()\nparts = cleaned.split(\",\")\nprint(parts[0])\nprint(\"|\" + text + \"|\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>red\n| red,blue |</pre></div></details>\n<details class=\"chapter3-layer\"><summary>考え方と理由</summary><p><span data-reviewed-term=\"strip_r7\">strip</span>の結果cleanedは前後の空白が除かれた<span data-reviewed-term=\"string\">文字列</span>、<span data-reviewed-term=\"split_r7\">split</span>の結果partsはリストです。名前ごとの内容と<span data-reviewed-term=\"type\">型</span>は、textが<code>\" red,blue \"</code>（str）、cleanedが<code>\"red,blue\"</code>（str）、partsが<code>[\"red\", \"blue\"]</code>（list）です。parts[0]は文字列redなので最初にredが表示され、元のtextは前後に空白を残すため次は<code>| red,blue |</code>が表示されます。</p>\n</details>\n<p>復習の後、別の<span data-reviewed-term=\"source\">コード</span>を使う章末評価8問に進みます。回答する前に答えと理由を考えます。初回と最新の正誤を別々に記録し、理由の自己説明は採点しません。</p>\n",
+    "detail": "<p>対象の型・位置・内容・同一性・戻り値を別々に記録します。複数の処理を連鎖させたコードでは一段ずつの値を予測します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/4.3.2\">旧4.3.2</a>、<a href=\"#lesson/8.2\">旧8.2</a>、<a href=\"#lesson/8.3\">旧8.3</a>、<a href=\"#lesson/8.4\">旧8.4</a>、<a href=\"#lesson/6.7\">旧6.7</a>。</p>",
+    "examples": [
+      {
+        "title": "一要素と範囲",
+        "code": "counts = [8, 12, 6, 10]\nprint(counts[1])\nprint(counts[1:3])\nprint(counts[3:9])",
+        "stdout": "12\n[12, 6]\n[10]\n",
+        "task": "終了位置を含まないことと範囲調整。"
+      },
+      {
+        "title": "変更と再束縛",
+        "code": "stock = [2, 5]\nbackup = stock\nstock[0] = 9\nprint(backup)\nbackup = [2, 5]\nprint(stock)\nprint(stock is backup)",
+        "stdout": "[9, 5]\n[9, 5]\nFalse\n",
+        "task": "共有した内容変更と別対象への再束縛。"
+      },
+      {
+        "title": "戻り値を誤って代入",
+        "code": "items = [2, 4]\nitems = items.append(6)\nprint(items)",
+        "stdout": "None\n",
+        "task": "リスト変更と名前の参照先変更。"
+      },
+      {
+        "title": "修正した追加",
+        "code": "items = [2, 4]\nitems.append(6)\nprint(items)",
+        "stdout": "[2, 4, 6]\n",
+        "task": "戻り値を代入しない。"
+      },
+      {
+        "title": "文字列の変換結果",
+        "code": "text = \" red,blue \"\ncleaned = text.strip()\nparts = cleaned.split(\",\")\nprint(parts[0])\nprint(\"|\" + text + \"|\")",
+        "stdout": "red\n| red,blue |\n",
+        "task": "元と加工結果、リスト要素を区別する。"
+      }
+    ],
+    "terms": [
+      "value",
+      "name",
+      "reference",
+      "index_concept",
+      "return_value",
+      "integer_r3",
+      "expression",
+      "slice_concept",
+      "collection_element",
+      "aliasing",
+      "identity",
+      "specification",
+      "append_r7",
+      "none",
+      "strip_r7",
+      "string",
+      "split_r7",
+      "type",
+      "source"
+    ],
+    "term_context": {
+      "index_concept": {
+        "definition": "シーケンスの要素の位置を指定する番号。",
+        "explanation": "シーケンスの位置番号です。",
+        "example": "位置0"
+      },
+      "slice_concept": {
+        "definition": "シーケンスの範囲を指定して部分を取得する操作。",
+        "explanation": "範囲を指定して部分を取得する操作です。",
+        "example": "counts[3:9] → [10]"
+      },
+      "aliasing": {
+        "definition": "複数の名前などから同じ対象を参照すること。",
+        "explanation": "複数の名前から同じ対象を利用する関係です。",
+        "example": "stockとbackupが同じリスト"
+      },
+      "specification": {
+        "definition": "プログラムが満たすべき動作・条件。",
+        "explanation": "必要な働きと結果の条件です。",
+        "example": "元の名前から追加後のリストを得る"
+      },
+      "return_value": {
+        "definition": "正常終了した関数から呼び出し側へ返される値。",
+        "explanation": "呼び出し側が受け取る値です。",
+        "example": "appendの戻り値None"
+      },
+      "type": {
+        "definition": "対象が取り得る値や対応する操作を定める種類。",
+        "explanation": "元の対象と各呼び出し結果の種類を区別します。",
+        "example": "str、list、str"
+      },
+      "value": {
+        "definition": "対象が表す内容。",
+        "explanation": "リストに保持される記録の内容です。",
+        "example": "8、12、6、10"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "リストや文字列を参照するための名前です。",
+        "example": "counts、stock"
+      },
+      "reference": {
+        "definition": "対象を指して利用する関係。",
+        "explanation": "二つの名前が同じリストを指すことがあります。",
+        "example": "backup = stock"
+      },
+      "expression": {
+        "definition": "評価によって値を得る種類の記述。",
+        "explanation": "整数を得る式とリストを得る式の違いを確認します。",
+        "example": "counts[1] と counts[1:3]"
+      },
+      "integer_r3": {
+        "definition": "0、正の整数、負の整数からなる数。",
+        "explanation": "単一の位置から得られる数です。",
+        "example": "12"
+      },
+      "collection_element": {
+        "definition": "複数の対象を保持するまとまりの中の個々の対象。",
+        "explanation": "共有したリストの一つの位置を更新します。",
+        "example": "stock[0] = 9"
+      },
+      "identity": {
+        "definition": "対象を個体として区別する性質。",
+        "explanation": "内容が等しいかとは別に同じ対象かを判断します。",
+        "example": "stock is backup"
+      },
+      "none": {
+        "definition": "結果がないなどを表すために使われる特別な値。",
+        "explanation": "appendが返す値であり追加後のリストではありません。",
+        "example": "items = items.append(6)"
+      },
+      "append_r7": {
+        "definition": "リストの末尾に指定した対象を一つの要素として追加するメソッド。",
+        "explanation": "既存のリストの末尾に追加します。戻り値はNoneです。",
+        "example": "items.append(6)"
+      },
+      "string": {
+        "definition": "文字を順に並べたデータ。",
+        "explanation": "加工前と加工後の文字の並びを区別します。",
+        "example": "\" red,blue \" と \"red,blue\""
+      },
+      "strip_r7": {
+        "definition": "文字列の前後の空白類などを取り除いた結果を返すメソッド。",
+        "explanation": "前後の空白類を除いた文字列を返します。",
+        "example": "text.strip()"
+      },
+      "split_r7": {
+        "definition": "区切りに従って文字列を分け、部分文字列のリストを返すメソッド。",
+        "explanation": "区切りで分けた文字列のリストを返します。",
+        "example": "cleaned.split(\",\")"
+      },
+      "source": {
+        "definition": "プログラムを書くためにプログラミング言語で記述した文字のまとまり。誤りのある記述も含む。",
+        "explanation": "章末では別のコードを予測します。",
+        "example": "print(parts[0])"
+      }
+    },
+    "extra_questions": [
+      {
+        "question": "次の三行を実行した直後、名前stockとbackupが指しているリストは合わせていくつありますか？",
+        "options": [
+          "1",
+          "3",
+          "2"
+        ],
+        "correct": 0,
+        "feedback": [
+          "二つの名前が一つを指します。",
+          "新しいリストは作りません。",
+          "要素への参照を変えただけです。"
+        ],
+        "question_code": [
+          {
+            "code": "stock = [2, 5]\nbackup = stock\nstock[0] = 9"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "本文例題の復習"
+      },
+      {
+        "question": "リストの末尾に6を追加し、追加後も名前itemsでそのリストを利用したいとします。次のコードの2行目をどのように修正すればよいですか？",
+        "options": [
+          "items = items.append(6)",
+          "items = None",
+          "items.append(6)"
+        ],
+        "correct": 2,
+        "feedback": [
+          "Noneを代入します。",
+          "リストを利用できなくなります。",
+          "元のリストの名前を保ちます。"
+        ],
+        "question_code": [
+          {
+            "code": "items = [2, 4]\nitems = items.append(6)\nprint(items)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "本文例題の復習"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "3",
+          "4",
+          "20"
+        ],
+        "correct": 1,
+        "feedback": [
+          "同じ値も別々の位置です。",
+          "四つの位置を保持します。",
+          "合計ではありません。"
+        ],
+        "assessment": "length",
+        "revision": "r7-c6-v1",
+        "assessment_cases": [
+          {
+            "code": "records = [5, 5, 8, 2]\nprint(len(records))",
+            "mode": "exec",
+            "stdout": "4\n"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "records = [5, 5, 8, 2]\nprint(len(records))"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：重複する値を含むリストの要素数。"
+      },
+      {
+        "question": "次のコードを実行すると、何が表示されるか、またはどのような失敗が起こりますか？",
+        "options": [
+          "None",
+          "整数12",
+          "IndexError"
+        ],
+        "correct": 2,
+        "feedback": [
+          "範囲外では例外になります。",
+          "末尾は位置2です。",
+          "有効な正の位置は0、1、2です。"
+        ],
+        "assessment": "index-failure",
+        "revision": "r7-c6-v1",
+        "assessment_cases": [
+          {
+            "code": "rows = [6, 9, 12]\nprint(rows[3])",
+            "mode": "exec",
+            "stdout": "",
+            "error": "IndexError"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "rows = [6, 9, 12]\nprint(rows[3])"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：範囲外の単一取得の失敗。"
+      },
+      {
+        "question": "次のコードを実行すると、画面に何が表示されますか？",
+        "options": [
+          "[6]",
+          "[6, 9]",
+          "6"
+        ],
+        "correct": 0,
+        "feedback": [
+          "一要素のリストです。",
+          "終了位置2を含みません。",
+          "単一の取得ではありません。"
+        ],
+        "assessment": "slice-type",
+        "revision": "r7-c6-v1",
+        "assessment_cases": [
+          {
+            "code": "nums = [3, 6, 9, 12]\nprint(nums[1:2])",
+            "mode": "exec",
+            "stdout": "[6]\n"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "nums = [3, 6, 9, 12]\nprint(nums[1:2])"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：終了位置を含まない一要素のスライスと単一要素取得の区別。"
+      },
+      {
+        "question": "次のコードを順に実行すると、最後のprintでリストはどのように表示されますか？",
+        "options": [
+          "[11, 8]",
+          "[7, 8]",
+          "[7, 11]"
+        ],
+        "correct": 2,
+        "feedback": [
+          "位置1は二番目です。",
+          "同じ対象の変更が見えます。",
+          "pとqは同じリストです。"
+        ],
+        "assessment": "mutation",
+        "revision": "r7-c6-v1",
+        "assessment_cases": [
+          {
+            "code": "p = [7, 8]\nq = p\nq[1] = 11\nprint(p)",
+            "mode": "exec",
+            "stdout": "[7, 11]\n"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "p = [7, 8]\nq = p\nq[1] = 11\nprint(p)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：共有リストの要素変更。"
+      },
+      {
+        "question": "次のコードを先頭から実行すると、最後の二つのprintは何をどの順番で表示しますか？",
+        "options": [
+          "False、[7, 8]",
+          "True、[7, 11]",
+          "False、[7, 11]"
+        ],
+        "correct": 0,
+        "feedback": [
+          "元のリストはそのままです。",
+          "qだけを新しいリストへ結び直します。",
+          "pの内容は変えていません。"
+        ],
+        "assessment": "rebind",
+        "revision": "r7-c6-v1",
+        "assessment_cases": [
+          {
+            "code": "p = [7, 8]\nq = p\nq = [7, 11]\nprint(p is q)\nprint(p)",
+            "mode": "exec",
+            "stdout": "False\n[7, 8]\n"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "p = [7, 8]\nq = p\nq = [7, 11]\nprint(p is q)\nprint(p)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：別リストと同一性。"
+      },
+      {
+        "question": "次のコードでリストの一つの要素を取り除きます。取り除いた値と変更後のリストが、画面にどの順番で表示されますか？",
+        "options": [
+          "10、[30, 50]",
+          "30、[10, 50]",
+          "None、[10, 50]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "位置1は二番目です。",
+          "30を返して位置1を削除します。",
+          "popは取り除いた値を返します。"
+        ],
+        "assessment": "pop-result",
+        "revision": "r7-c6-v1",
+        "assessment_cases": [
+          {
+            "code": "queue = [10, 30, 50]\ndone = queue.pop(1)\nprint(done)\nprint(queue)",
+            "mode": "exec",
+            "stdout": "30\n[10, 50]\n"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "queue = [10, 30, 50]\ndone = queue.pop(1)\nprint(done)\nprint(queue)"
+          }
+        ],
+        "required": false,
+        "requirement_reason": "popの戻り値と変更の追加確認"
+      },
+      {
+        "question": "次のコードでは二つの名前で同じリストを利用します。追加の操作を行った後、最後の二つのprintは何を表示しますか？",
+        "options": [
+          "[2, 3]、8",
+          "None、[2, 3, 8]",
+          "[2, 3, 8]、None"
+        ],
+        "correct": 2,
+        "feedback": [
+          "bも変更対象を指します。",
+          "bは再束縛されません。",
+          "変更と戻り値を区別します。"
+        ],
+        "assessment": "append-none",
+        "revision": "r7-c6-v1",
+        "assessment_cases": [
+          {
+            "code": "a = [2, 3]\nb = a\nr = a.append(8)\nprint(b)\nprint(r)",
+            "mode": "exec",
+            "stdout": "[2, 3, 8]\nNone\n"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "a = [2, 3]\nb = a\nr = a.append(8)\nprint(b)\nprint(r)"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：対象変更と戻り値。"
+      },
+      {
+        "question": "次のコードでは文字列を加工して分割します。最後のprintは何を表示しますか？",
+        "options": [
+          "p:q",
+          "q",
+          "p"
+        ],
+        "correct": 1,
+        "feedback": [
+          "cleaned全体の内容です。",
+          "分割した二番目の文字列です。",
+          "先頭は位置0です。"
+        ],
+        "assessment": "text-chain",
+        "revision": "r7-c6-v1",
+        "assessment_cases": [
+          {
+            "code": "text = \" p:q \"\ncleaned = text.strip()\nparts = cleaned.split(\":\")\nprint(parts[1])",
+            "mode": "exec",
+            "stdout": "q\n"
+          }
+        ],
+        "question_code": [
+          {
+            "code": "text = \" p:q \"\ncleaned = text.strip()\nparts = cleaned.split(\":\")\nprint(parts[1])"
+          }
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：文字列処理の段階的追跡。"
+      }
+    ],
+    "question": "次の二行目にあるスライスを評価すると、どの型の対象が得られますか？",
+    "options": [
+      "整数型",
+      "リスト型",
+      "文字列型"
+    ],
+    "correct": 1,
+    "feedback": [
+      "一つの位置取得とは違います。",
+      "二要素の新しいリストです。",
+      "文字列ではありません。"
+    ],
+    "practice_count": 3,
+    "question_code": [
+      {
+        "code": "counts = [8, 12, 6, 10]\ncounts[1:3]"
+      }
+    ],
+    "required": false,
+    "requirement_reason": "本文例題の復習"
+  }
+]

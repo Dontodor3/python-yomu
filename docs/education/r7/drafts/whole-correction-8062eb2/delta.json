@@ -27,7 +27,12 @@
     "X-22",
     "X-23",
     "X-24",
-    "X-25"
+    "X-25",
+    "X-26",
+    "X-27",
+    "X-28",
+    "X-29",
+    "X-30"
   ],
   "changes": [
     {
@@ -1331,6 +1336,127 @@
         "revision": "r7-whole-correction-5"
       },
       "reason": "差の定義と単位を明示"
+    },
+    {
+      "issue": "X-26",
+      "chapter": 6,
+      "lesson": "method",
+      "path": "body",
+      "before": "<p>作業順を「検査」「包装」と記録した<span data-reviewed-term=\"list_type\">リスト</span>の末尾に「発送」を追加します。リスト自身に対して操作を行う機能が用意されています。tasksという<span data-reviewed-term=\"name\">名前</span>からリストを得て直後にドット（.）と<span data-reviewed-term=\"append_r7\">append</span>を書きます。対象に関連付けられて利用できるものを<span data-reviewed-term=\"attribute_concept\">属性</span>、対象に結び付いた呼び出し可能な操作を<span data-reviewed-term=\"method_concept\">メソッド</span>と呼びます。ドット記法は対象と属性の名前を区別する書き方です。</p>\n<p>リスト末尾に一つの<span data-reviewed-term=\"collection_element\">要素</span>を追加するappendを呼び出します。丸括弧の内側には渡す<span data-reviewed-term=\"value\">値</span>の記述を書きます。</p>\n<pre><code>tasks = [\"検査\", \"包装\"]\nresult = tasks.append(\"発送\")\nprint(tasks)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['検査', '包装', '発送']\nNone</pre></div>\n<p>tasksの<span data-reviewed-term=\"reference\">参照</span>先は同じリストですが内容は三つになりました。appendの<span data-reviewed-term=\"return_value\">戻り値</span>は<span data-reviewed-term=\"none\">None</span>です。resultから得られるのは変更後のリストではありません。既存の対象自身を変更する操作を<span data-reviewed-term=\"in_place\">インプレース</span>操作と呼びます。</p>\n<h3>取り除いた要素を受け取る</h3>\n<p>先頭の作業を完了したら、取り除いた作業名も記録したいとします。<span data-reviewed-term=\"pop_r7\">pop</span>では位置を指定できます。0は先頭です。</p>\n<pre><code>tasks = [\"検査\", \"包装\", \"発送\"]\nfinished = tasks.pop(0)\nprint(finished)\nprint(tasks)\nprint(tasks[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>検査\n['包装', '発送']\n包装</pre></div>\n<p>popの戻り値は取り除いた<span data-reviewed-term=\"string\">文字列</span>「検査」です。変更後の位置0は「包装」になります。位置番号は永久に同じ要素に割り当てた識別番号ではありません。表の各列で削除前後の位置と内容を比較します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">時点</th><th scope=\"col\">位置0</th><th scope=\"col\">位置1</th><th scope=\"col\">位置2</th></tr></thead><tbody><tr><td>削除前</td><td>検査</td><td>包装</td><td>発送</td></tr><tr><td>削除後</td><td>包装</td><td>発送</td><td>なし</td></tr></tbody></table></div>\n<p>操作欄では毎回同じ初期リスト[10, 20, 10]から開始しappend(30)、pop(0)、pop()、pop(3)を選びます。中央は変更後の内容と戻り値（失敗の場合は未取得）、下は画面<span data-reviewed-term=\"output\">出力</span>です。pop()は位置を省略した場合で末尾を取り除きます。位置3は存在しないので<span data-reviewed-term=\"index_error\">IndexError</span>です。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>戻り値を代入すると何が起こるか</h3>\n<p><span data-reviewed-term=\"ai\">AI</span>が「記録に3を追加し、同じ名前で使えるようにする」という<span data-reviewed-term=\"specification\">仕様</span>で次の<span data-reviewed-term=\"source\">コード</span>を作りました。appendが何を返すかに注目します。</p>\n<pre><code>a = [1, 2]\na = a.append(3)\nprint(a)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None</pre></div>\n<p>2行目は右側でリストを変更した後にその戻り値Noneをaへ<span data-reviewed-term=\"assignment\">代入</span>しています。aから変更後のリストを得たいならa.append(3)だけを書きます。別の名前bも同じリストを参照していたなら、bからは追加後の内容を得られます。</p>\n<pre><code>a = [1, 2]\nb = a\na = a.append(3)\nprint(a)\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None\n[1, 2, 3]</pre></div>\n<pre><code>a = [1, 2]\na.append(3)\nprint(a)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3]</pre></div>\n<h3>操作の選び方</h3>\n<p>次の表は必要時に参照する一覧です。各行は独立した操作と考え、指定するもの、既存のリストの変化、戻り値を比較します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">操作</th><th scope=\"col\">指定するもの</th><th scope=\"col\">リストへの働き</th><th scope=\"col\">戻り値</th></tr></thead><tbody><tr><td>append(x)</td><td>要素x</td><td>末尾に一つ追加</td><td>None</td></tr><tr><td>insert(i, x)</td><td>位置i、要素x</td><td>位置iの前に追加</td><td>None</td></tr><tr><td>remove(x)</td><td>値x</td><td>最初の等しい要素を削除</td><td>None</td></tr><tr><td>pop(i)</td><td>位置i</td><td>その位置を削除</td><td>取り除いた要素</td></tr><tr><td>extend(others)</td><td>要素を取り出せるまとまり</td><td>各要素を末尾に追加</td><td>None</td></tr><tr><td>clear()</td><td>なし</td><td>全要素を削除</td><td>None</td></tr></tbody></table></div>\n<p>appendにリストを渡すとリスト全体が一つの要素となります。extendに同じリストを渡すとその要素を個別に追加します。</p>\n<pre><code>a = [1, 2]\na.append([3, 4])\nprint(a)\nb = [1, 2]\nb.extend([3, 4])\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, [3, 4]]\n[1, 2, 3, 4]</pre></div>\n<p>検索のためのinは指定した値がリストに含まれるかを調べる<span data-reviewed-term=\"membership_test\">包含判定</span>です。countは等しい要素の数、indexというメソッドは最初に等しい要素の位置を返します。</p>\n<pre><code>ratings = [4, 5, 4, 3]\nprint(4 in ratings)\nprint(ratings.count(4))\nprint(ratings.index(4))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\n2\n0</pre></div>\n<p><span data-reviewed-term=\"sorting_concept\">並べ替え</span>もsortedは並べ替えた新しいリストを返し、sortは既存のリストを変更してNoneを返します。</p>\n<pre><code>values = [3, 1, 2]\nordered = sorted(values)\nprint(values)\nprint(ordered)\nr = values.sort()\nprint(values)\nprint(r)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[3, 1, 2]\n[1, 2, 3]\n[1, 2, 3]\nNone</pre></div>\n",
+      "after": "<p>作業順を「検査」「包装」と記録した<span data-reviewed-term=\"list_type\">リスト</span>の末尾に「発送」を追加します。リスト自身に対して操作を行う機能が用意されています。tasksという<span data-reviewed-term=\"name\">名前</span>からリストを得て直後にドット（.）と<span data-reviewed-term=\"append_r7\">append</span>を書きます。対象に関連付けられて利用できるものを<span data-reviewed-term=\"attribute_concept\">属性</span>、対象に結び付いた呼び出し可能な操作を<span data-reviewed-term=\"method_concept\">メソッド</span>と呼びます。ドット記法は対象と属性の名前を区別する書き方です。</p>\n<p>リスト末尾に一つの<span data-reviewed-term=\"collection_element\">要素</span>を追加するappendを呼び出します。丸括弧の内側には渡す<span data-reviewed-term=\"value\">値</span>の記述を書きます。</p>\n<pre><code>tasks = [\"検査\", \"包装\"]\nresult = tasks.append(\"発送\")\nprint(tasks)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['検査', '包装', '発送']\nNone</pre></div>\n<p>tasksの<span data-reviewed-term=\"reference\">参照</span>先は同じリストですが内容は三つになりました。appendの<span data-reviewed-term=\"return_value\">戻り値</span>は<span data-reviewed-term=\"none\">None</span>です。resultから得られるのは変更後のリストではありません。既存の対象自身を変更する操作を<span data-reviewed-term=\"in_place\">インプレース</span>操作と呼びます。</p>\n<h3>取り除いた要素を受け取る</h3>\n<p>先頭の作業を完了したら、取り除いた作業名も記録したいとします。<span data-reviewed-term=\"pop_r7\">pop</span>では位置を指定できます。0は先頭です。</p>\n<pre><code>tasks = [\"検査\", \"包装\", \"発送\"]\nfinished = tasks.pop(0)\nprint(finished)\nprint(tasks)\nprint(tasks[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>検査\n['包装', '発送']\n包装</pre></div>\n<p>popの戻り値は取り除いた<span data-reviewed-term=\"string\">文字列</span>「検査」です。変更後の位置0は「包装」になります。位置番号は永久に同じ要素に割り当てた識別番号ではありません。表の各列で削除前後の位置と内容を比較します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">時点</th><th scope=\"col\">位置0</th><th scope=\"col\">位置1</th><th scope=\"col\">位置2</th></tr></thead><tbody><tr><td>削除前</td><td>検査</td><td>包装</td><td>発送</td></tr><tr><td>削除後</td><td>包装</td><td>発送</td><td>なし</td></tr></tbody></table></div>\n<p>操作欄では毎回同じ初期リスト[10, 20, 10]から開始しappend(30)、pop(0)、pop()、pop(3)を選びます。中央は変更後の内容と戻り値（失敗の場合は未取得）、下は画面<span data-reviewed-term=\"output\">出力</span>です。pop()は位置を省略した場合で末尾を取り除きます。位置3は存在しないので<span data-reviewed-term=\"index_error\">IndexError</span>です。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>戻り値を代入すると何が起こるか</h3>\n<p><span data-reviewed-term=\"ai\">AI</span>が「記録に3を追加し、同じ名前で使えるようにする」という<span data-reviewed-term=\"specification\">仕様</span>で次の<span data-reviewed-term=\"source\">コード</span>を作りました。appendが何を返すかに注目します。</p>\n<pre><code>a = [1, 2]\na = a.append(3)\nprint(a)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None</pre></div>\n<p>2行目は右側でリストを変更した後にその戻り値Noneをaへ<span data-reviewed-term=\"assignment\">代入</span>しています。aから変更後のリストを得たいならa.append(3)だけを書きます。別の名前bも同じリストを参照していたなら、bからは追加後の内容を得られます。</p>\n<pre><code>a = [1, 2]\nb = a\na = a.append(3)\nprint(a)\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None\n[1, 2, 3]</pre></div>\n<pre><code>a = [1, 2]\na.append(3)\nprint(a)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3]</pre></div>\n<h3>操作の選び方</h3>\n<p>次の表は必要時に参照する一覧です。各行は独立した操作と考え、指定するもの、既存のリストの変化、戻り値を比較します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">操作</th><th scope=\"col\">指定するもの</th><th scope=\"col\">リストへの働き</th><th scope=\"col\">戻り値</th></tr></thead><tbody><tr><td>append(x)</td><td>要素x</td><td>末尾に一つ追加</td><td>None</td></tr><tr><td>insert(i, x)</td><td>位置i、要素x</td><td>位置iの前に追加</td><td>None</td></tr><tr><td>remove(x)</td><td>値x</td><td>最初の等しい要素を削除</td><td>None</td></tr><tr><td>pop(i)</td><td>位置i</td><td>その位置を削除</td><td>取り除いた要素</td></tr><tr><td>extend(others)</td><td>要素を取り出せるまとまり</td><td>各要素を末尾に追加</td><td>None</td></tr><tr><td>clear()</td><td>なし</td><td>全要素を削除</td><td>None</td></tr></tbody></table></div>\n<p>appendにリストを渡すとリスト全体が一つの要素となります。extendに同じリストを渡すとその要素を個別に追加します。</p>\n<pre><code>a = [1, 2]\na.append([3, 4])\nprint(a)\nb = [1, 2]\nb.extend([3, 4])\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, [3, 4]]\n[1, 2, 3, 4]</pre></div>\n<p>appendに別のリストを渡しても、そのリストのコピーは作られません。例えばinner = [3]、outer = []としてouter.append(inner)を行った後、inner.append(4)を実行するとouterの内容は[[3, 4]]になります。outerの一つの要素が、innerからも参照できるリストだからです。extend(inner)ならinnerの各要素への参照を追加するので、この二つの操作は追加する単位が違います。</p>\n<p>検索のためのinは指定した値がリストに含まれるかを調べる<span data-reviewed-term=\"membership_test\">包含判定</span>です。countは等しい要素の数、indexというメソッドは最初に等しい要素の位置を返します。</p>\n<pre><code>ratings = [4, 5, 4, 3]\nprint(4 in ratings)\nprint(ratings.count(4))\nprint(ratings.index(4))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\n2\n0</pre></div>\n<p><span data-reviewed-term=\"sorting_concept\">並べ替え</span>もsortedは並べ替えた新しいリストを返し、sortは既存のリストを変更してNoneを返します。</p>\n<pre><code>values = [3, 1, 2]\nordered = sorted(values)\nprint(values)\nprint(ordered)\nr = values.sort()\nprint(values)\nprint(r)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[3, 1, 2]\n[1, 2, 3]\n[1, 2, 3]\nNone</pre></div>\n",
+      "reason": "旧8.3の追加対象の共有を復元、append/extendの取得単位を明示"
+    },
+    {
+      "issue": "X-26",
+      "chapter": 6,
+      "lesson": "method",
+      "path": "detail",
+      "before": "<p>removeは等しい要素がないとValueError、indexも見つからなければValueErrorです。countは0、inはFalseです。sortのreverseやkey、スライス代入やdelによる削除は後続章や公式資料を参照します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/8.3\">旧8.3</a>、<a href=\"#lesson/8.4\">旧8.4</a>、<a href=\"#lesson/6.7\">旧6.7</a>。</p>",
+      "after": "<p>removeは等しい要素がないとValueError、indexも見つからなければValueErrorです。countは0、inはFalseです。sortのreverseやkey、スライス代入やdelによる削除は後続章や公式資料を参照します。</p><p>関連する旧教材（参照用）：<a href=\"#lesson/8.3\">旧8.3</a>、<a href=\"#lesson/8.4\">旧8.4</a>、<a href=\"#lesson/6.7\">旧6.7</a>。</p><h3>位置・値・範囲による削除（任意・必要時に参照）</h3><p>a = [10, 20, 10]を毎回新しく用意した場合、a.remove(10)は先頭の10だけを削除し、[20, 10]になります。a.pop(1)は20を返し、[10, 10]になります。del a[1]は位置1を削除する文で、popのような戻り値を持ちません。通常のスライス代入a[1:3] = [9]は位置1と2の範囲を一要素9で置き換え、[10, 9]になります。del a[1:3]なら範囲を削除して[10]になります。いずれも同じリストを変更します。ステップを指定したスライス代入の制約は公式資料を参照します。</p>",
+      "reason": "旧8.3の削除/範囲変更の具体例を必要時参照層に回収"
+    },
+    {
+      "issue": "X-27",
+      "chapter": 8,
+      "lesson": "dict-walk",
+      "path": "body",
+      "before": "<p>商品Aは登録済みで在庫0個、商品Bは登録済みですが在庫数をまだ確認しておらずNone、商品Cは未登録とします。0個・未確認・未登録を別々に扱います。<span data-reviewed-term=\"dict_type\">辞書</span>の<span data-reviewed-term=\"dict_key\">キー</span>の存在と対応する<span data-reviewed-term=\"dict_value\">値</span>を区別する方法を学びます。</p>\n<p>inは辞書のキーを調べる<span data-reviewed-term=\"membership_test\">包含判定</span>です。not inはその否定で、キーが存在しない場合にTrue、存在する場合にFalseになります。<span data-reviewed-term=\"get_r7\">get</span><span data-reviewed-term=\"method_concept\">メソッド</span>はキーがあればその値、なければ第2引数で指定した値を返します。第2引数を省略した場合、キーがなければ<span data-reviewed-term=\"none\">None</span>を返します。</p>\n<pre><code>stock = {\"A\": 0, \"B\": None}\nprint(\"A\" in stock)\nprint(\"C\" in stock)\nprint(stock.get(\"A\", 99))\nprint(stock.get(\"B\", 99))\nprint(stock.get(\"C\", 99))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\n0\nNone\n99</pre></div>\n<p>getは辞書へ値を追加しません。0やNoneが返ったことだけではキーが登録されているかを必ず判定できません。値が0かNoneの場合にも対応が必要ならinを使って存在を確認します。</p>\n<p>既定値を省略したgetでは、登録済みNoneと未登録のどちらもNoneです。下のコードはBとCの登録有無をnot inで区別します。</p>\n<pre><code>stock = {\"A\": 0, \"B\": None}\nprint(stock.get(\"B\"))\nprint(stock.get(\"C\"))\nprint(\"B\" not in stock)\nprint(\"C\" not in stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None\nNone\nFalse\nTrue</pre></div>\n<h3>キーと値の組を順に取得する</h3>\n<p><span data-reviewed-term=\"for_r7\">for文</span>で辞書をそのまま指定するとキーを順に取り出します。現在のPythonの辞書は挿入順序を保つため、登録順で取得できます。値を取り出すにはキーで取得するか、<span data-reviewed-term=\"items_r7\">items</span>メソッドを使います。itemsはキーと値を組にした二要素の<span data-reviewed-term=\"tuple\">タプル</span>を順に利用できる<span data-reviewed-term=\"dict_view\">辞書ビュー</span>を返します。</p>\n<pre><code>prices = {\"A\": 120, \"B\": 250}\nfor key in prices:\n    print(key)\nfor key, price in prices.items():\n    print(key, price)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nA 120\nB 250</pre></div>\n<p>for key, price in prices.items()の左側では各回の二要素を二つの名前へ<span data-reviewed-term=\"unpacking\">アンパッキング</span>します。keys()、values()、items()はそれぞれキー、値、組を利用できるビューを返します。</p>\n<h3>各種類の件数を数える</h3>\n<p>注文記録[\"A\", \"B\", \"A\"]について各商品が何件登場したかを知りたいとします。種類ごとに出現回数を数えることを<span data-reviewed-term=\"frequency_r7\">頻度集計</span>と呼びます。辞書のキーを商品名、値を件数にします。</p>\n<pre><code>orders = [\"A\", \"B\", \"A\"]\ncounts = {}\nfor item in orders:\n    counts[item] = counts.get(item, 0) + 1\nprint(counts)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'A': 2, 'B': 1}</pre></div>\n<p>表は各回のキー、getで得る値、代入後の辞書です。最初のAでは未登録なので0を取得し1を代入します。二回目のAでは既存の1を得て2を代入します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">item</th><th scope=\"col\">getの結果</th><th scope=\"col\">代入後counts</th></tr></thead><tbody><tr><td>A</td><td>0</td><td>{'A': 1}</td></tr><tr><td>B</td><td>0</td><td>{'A': 1, 'B': 1}</td></tr><tr><td>A</td><td>1</td><td>{'A': 2, 'B': 1}</td></tr></tbody></table></div>\n<p>辞書を反復している最中にキーを追加・削除するとエラーや意図しない動作につながるため、この例では注文リストを反復し、別の辞書を更新します。</p>\n<p>下の操作欄ではキーを選びます。コード欄に存在判定とgetを示し、説明欄に取得の理由、出力欄に真偽値と値が表示されます。登録済み0、登録済みNone、未登録を順に比べてください。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>",
+      "after": "<p>商品Aは登録済みで在庫0個、商品Bは登録済みですが在庫数をまだ確認しておらずNone、商品Cは未登録とします。0個・未確認・未登録を別々に扱います。<span data-reviewed-term=\"dict_type\">辞書</span>の<span data-reviewed-term=\"dict_key\">キー</span>の存在と対応する<span data-reviewed-term=\"dict_value\">値</span>を区別する方法を学びます。</p>\n<p>inは辞書のキーを調べる<span data-reviewed-term=\"membership_test\">包含判定</span>です。not inはその否定で、キーが存在しない場合にTrue、存在する場合にFalseになります。<span data-reviewed-term=\"get_r7\">get</span><span data-reviewed-term=\"method_concept\">メソッド</span>はキーがあればその値、なければ第2引数で指定した値を返します。第2引数を省略した場合、キーがなければ<span data-reviewed-term=\"none\">None</span>を返します。</p>\n<pre><code>stock = {\"A\": 0, \"B\": None}\nprint(\"A\" in stock)\nprint(\"C\" in stock)\nprint(stock.get(\"A\", 99))\nprint(stock.get(\"B\", 99))\nprint(stock.get(\"C\", 99))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\n0\nNone\n99</pre></div>\n<p>getは辞書へ値を追加しません。0やNoneが返ったことだけではキーが登録されているかを必ず判定できません。値が0かNoneの場合にも対応が必要ならinを使って存在を確認します。</p>\n<p>既定値を省略したgetでは、登録済みNoneと未登録のどちらもNoneです。下のコードはBとCの登録有無をnot inで区別します。</p>\n<pre><code>stock = {\"A\": 0, \"B\": None}\nprint(stock.get(\"B\"))\nprint(stock.get(\"C\"))\nprint(\"B\" not in stock)\nprint(\"C\" not in stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None\nNone\nFalse\nTrue</pre></div>\n<h3>キーと値の組を順に取得する</h3>\n<p><span data-reviewed-term=\"for_r7\">for文</span>で辞書をそのまま指定するとキーを順に取り出します。現在のPythonの辞書は挿入順序を保つため、登録順で取得できます。値を取り出すにはキーで取得するか、<span data-reviewed-term=\"items_r7\">items</span>メソッドを使います。itemsはキーと値を組にした二要素の<span data-reviewed-term=\"tuple\">タプル</span>を順に利用できる<span data-reviewed-term=\"dict_view\">辞書ビュー</span>を返します。</p>\n<pre><code>prices = {\"A\": 120, \"B\": 250}\nfor key in prices:\n    print(key)\nfor key, price in prices.items():\n    print(key, price)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nA 120\nB 250</pre></div>\n<p>for key, price in prices.items()の左側では各回の二要素を二つの名前へ<span data-reviewed-term=\"unpacking\">アンパッキング</span>します。keys()、values()、items()はそれぞれキー、値、組を利用できるビューを返します。</p>\n<p>ビューは辞書から独立した一覧を保存するのではなく、辞書の現在の内容を利用する対象です。例えばprices = {\"A\": 120}の後にview = prices.keys()、saved = list(view)を実行してからprices[\"B\"] = 250を実行すると、list(view)は[\"A\", \"B\"]、savedは[\"A\"]になります。先に作ったリストにはBが自動追加されません。ただし値のビューからリストを作ると、可変な値への参照は共有される場合があります。</p>\n<h3>各種類の件数を数える</h3>\n<p>注文記録[\"A\", \"B\", \"A\"]について各商品が何件登場したかを知りたいとします。種類ごとに出現回数を数えることを<span data-reviewed-term=\"frequency_r7\">頻度集計</span>と呼びます。辞書のキーを商品名、値を件数にします。</p>\n<pre><code>orders = [\"A\", \"B\", \"A\"]\ncounts = {}\nfor item in orders:\n    counts[item] = counts.get(item, 0) + 1\nprint(counts)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'A': 2, 'B': 1}</pre></div>\n<p>表は各回のキー、getで得る値、代入後の辞書です。最初のAでは未登録なので0を取得し1を代入します。二回目のAでは既存の1を得て2を代入します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">item</th><th scope=\"col\">getの結果</th><th scope=\"col\">代入後counts</th></tr></thead><tbody><tr><td>A</td><td>0</td><td>{'A': 1}</td></tr><tr><td>B</td><td>0</td><td>{'A': 1, 'B': 1}</td></tr><tr><td>A</td><td>1</td><td>{'A': 2, 'B': 1}</td></tr></tbody></table></div>\n<p>辞書を反復している最中にキーを追加・削除するとエラーや意図しない動作につながるため、この例では注文リストを反復し、別の辞書を更新します。</p>\n<p>下の操作欄ではキーを選びます。コード欄に存在判定とgetを示し、説明欄に取得の理由、出力欄に真偽値と値が表示されます。登録済み0、登録済みNone、未登録を順に比べてください。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>",
+      "reason": "旧8.8のビュー動作を、当該節の評価より前の必須本文へ移す"
+    },
+    {
+      "issue": "X-27",
+      "chapter": 8,
+      "lesson": "dict-walk",
+      "path": "detail",
+      "before": "<p>keys()で得たビューからlist()でリストを作れば、その時点のキーの並びを得られます。ビューそのものは辞書の変更を反映します。値が可変の場合、リストを作っても内部の対象が共有されることがあります。関連旧教材：<a href=\"#lesson/8.8\">旧8.8</a>。</p>\n",
+      "after": "<p>関連旧教材：<a href=\"#lesson/8.8\">旧8.8</a>。辞書の追加・上書き・削除をまとめて確認できます。</p>",
+      "reason": "必須本文へ移動した説明の重複を削減"
+    },
+    {
+      "issue": "X-28",
+      "chapter": 9,
+      "lesson": "args-object",
+      "path": "body",
+      "before": "<p>在庫リストに商品を追加する関数を作ります。呼出しで渡す<span data-reviewed-term=\"argument\">引数</span>の対象を、関数定義の<span data-reviewed-term=\"parameter_r3\">仮引数</span>から利用します。</p>\n<pre><code>def add(xs):\n    xs.append(3)\nstock = [1, 2]\nadd(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3]</pre></div>\n<p>xsは関数の呼出し中に利用する<span data-reviewed-term=\"local_variable_r3\">ローカル変数</span>です。呼出し元の名前stock自体を関数側へ渡すのではありません。ここでappendは共有されたリストを変更するので、呼出し後のstockからも変更が見えます。</p>\n<pre><code>def replace(xs):\n    xs = [9]\nstock = [1, 2]\nreplace(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]</pre></div>\n<p>こうした受け渡しを<span data-reviewed-term=\"call_by_sharing_r7\">共有による受け渡し</span>と説明することがあります。下の表は呼出し直後の状態と、二種類の関数の本体の文を実行した直後（関数から戻る前）を比較します。AとBはリストの区別を表すラベルです。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">処理</th><th scope=\"col\">stockの参照先</th><th scope=\"col\">xsの参照先</th></tr></thead><tbody><tr><td>呼出し直後</td><td>A [1, 2]</td><td>A [1, 2]</td></tr><tr><td>xs.append(3)</td><td>A [1, 2, 3]</td><td>A [1, 2, 3]</td></tr><tr><td>別の例：xs = [9]</td><td>A [1, 2]</td><td>B [9]</td></tr></tbody></table></div>\n<h3>変更せずに新しい結果を返す</h3>\n<p>元の記録を残す仕様なら、新しいリストを作って<span data-reviewed-term=\"return_value\">戻り値</span>として返す設計があります。</p>\n<pre><code>def with_extra(xs):\n    result = xs.copy()\n    result.append(3)\n    return result\nstock = [1, 2]\nnew_stock = with_extra(stock)\nprint(stock)\nprint(new_stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]\n[1, 2, 3]</pre></div>\n<p>この例で独立なのは外側です。内側の可変対象を変更するならコピーの深さも検討します。Pythonの引数の渡し方を「値渡しだから絶対変更されない」または「参照渡しだから呼出し元の名前を書き換えられる」という二択で説明すると、実際の動作を誤解します。</p>\n",
+      "after": "<p>在庫リストに商品を追加する関数を作ります。呼出しで渡す<span data-reviewed-term=\"argument\">引数</span>の対象を、関数定義の<span data-reviewed-term=\"parameter_r3\">仮引数</span>から利用します。</p>\n<pre><code>def add(xs):\n    xs.append(3)\nstock = [1, 2]\nadd(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3]</pre></div>\n<p>xsは関数の呼出し中に利用する<span data-reviewed-term=\"local_variable_r3\">ローカル変数</span>です。呼出し元の名前stock自体を関数側へ渡すのではありません。ここでappendは共有されたリストを変更するので、呼出し後のstockからも変更が見えます。</p>\n<pre><code>def replace(xs):\n    xs = [9]\nstock = [1, 2]\nreplace(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]</pre></div>\n<p>こうした受け渡しを<span data-reviewed-term=\"call_by_sharing_r7\">共有による受け渡し</span>と説明することがあります。下の表は呼出し直後の状態と、二種類の関数の本体の文を実行した直後（関数から戻る前）を比較します。AとBはリストの区別を表すラベルです。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">処理</th><th scope=\"col\">stockの参照先</th><th scope=\"col\">xsの参照先</th></tr></thead><tbody><tr><td>呼出し直後</td><td>A [1, 2]</td><td>A [1, 2]</td></tr><tr><td>xs.append(3)</td><td>A [1, 2, 3]</td><td>A [1, 2, 3]</td></tr><tr><td>別の例：xs = [9]</td><td>A [1, 2]</td><td>B [9]</td></tr></tbody></table></div>\n<p>例えばadd(stock)の括弧の中のstockは値を指定する式です。その式を評価して得たリストを引数として渡します。仮引数xsは呼出し中にその対象を利用する別の名前です。したがってxsへの代入と、xsを通じた対象の変更を区別すれば、関数の外側への影響を判断できます。呼出しが終わってxsを利用できなくなっても、stockから同じリストを利用できる限り、そのリストの変更は残ります。</p>\n<h3>変更せずに新しい結果を返す</h3>\n<p>元の記録を残す仕様なら、新しいリストを作って<span data-reviewed-term=\"return_value\">戻り値</span>として返す設計があります。</p>\n<pre><code>def with_extra(xs):\n    result = xs.copy()\n    result.append(3)\n    return result\nstock = [1, 2]\nnew_stock = with_extra(stock)\nprint(stock)\nprint(new_stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]\n[1, 2, 3]</pre></div>\n<p>この例で独立なのは外側です。内側の可変対象を変更するならコピーの深さも検討します。Pythonの引数の渡し方を「値渡しだから絶対変更されない」または「参照渡しだから呼出し元の名前を書き換えられる」という二択で説明すると、実際の動作を誤解します。</p>\n",
+      "reason": "呼出し時の束縛と呼出し終了後の状態をつなぐ"
+    },
+    {
+      "issue": "X-28",
+      "chapter": 9,
+      "lesson": "object-check",
+      "path": "body",
+      "before": "<p>元の測定記録は変更せず、仮の変更結果を返すという<span data-reviewed-term=\"specification\">仕様</span>を考えます。例題は任意です。コードを読んで結果を予測してから解答を開いてください。</p>\n<h3>例題1（任意・飛ばしてよい）：外側だけコピーした場合</h3>\n<p>一日分の測定記録を受け取り、午前だけ9にした仮の記録を返します。元の記録も変わるでしょうか。</p>\n<pre class=\"prediction\"><code>def simulate(rows):\n    result = rows.copy()\n    result[0][0] = 9\n    return result\noriginal = [[1, 2]]\nnew = simulate(original)\nprint(original)\nprint(new)</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>[[9, 2]]\n[[9, 2]]</pre></div><p>外側だけコピーし同じ内側を変更した。</p>\n</details>\n<h3>例題2（任意・飛ばしてよい）：内側も別にする</h3>\n<p>一行だけの入力を受け取る仕様です。次の関数で元の記録と新しい記録の両方がどうなるか予測します。</p>\n<pre class=\"prediction\"><code>def simulate(rows):\n    result = [rows[0].copy()]\n    result[0][0] = 9\n    return result\noriginal = [[1, 2]]\nnew = simulate(original)\nprint(original)\nprint(new)</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 2]]\n[[9, 2]]</pre></div><p>変更対象を独立させた。</p>\n</details>\n<p>検査の<span data-reviewed-term=\"testcase\">テストケース</span>には、戻り値と元のデータの両方を含めます。一行以外も受け取る仕様なら、複数行や空の入力も検査し、全行を保持する設計に変更する必要があります。次の章末評価は初見のコードを使います。</p>\n",
+      "after": "<p>元の測定記録は変更せず、仮の変更結果を返すという<span data-reviewed-term=\"specification\">仕様</span>を考えます。例題は任意です。コードを読んで結果を予測してから解答を開いてください。</p>\n<h3>例題1（任意・飛ばしてよい）：外側だけコピーした場合</h3>\n<p>一日分の測定記録を受け取り、午前だけ9にした仮の記録を返します。元の記録も変わるでしょうか。</p>\n<pre class=\"prediction\"><code>def simulate(rows):\n    result = rows.copy()\n    result[0][0] = 9\n    return result\noriginal = [[1, 2]]\nnew = simulate(original)\nprint(original)\nprint(new)</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>[[9, 2]]\n[[9, 2]]</pre></div><p>外側は別々ですが、どちらの位置0も同じ内側リストを参照しています。result[0][0] = 9はこの共有された内側の位置0を変更するため、originalからも9が見えます。</p>\n</details>\n<h3>例題2（任意・飛ばしてよい）：内側も別にする</h3>\n<p>一行だけの入力を受け取る仕様です。次の関数で元の記録と新しい記録の両方がどうなるか予測します。</p>\n<pre class=\"prediction\"><code>def simulate(rows):\n    result = [rows[0].copy()]\n    result[0][0] = 9\n    return result\noriginal = [[1, 2]]\nnew = simulate(original)\nprint(original)\nprint(new)</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 2]]\n[[9, 2]]</pre></div><p>resultを作る際に内側のリストもコピーしています。result[0][0] = 9は新しい内側だけを変更するため、originalは[[1, 2]]のままです。</p>\n</details>\n<p>検査の<span data-reviewed-term=\"testcase\">テストケース</span>には、戻り値と元のデータの両方を含めます。一行以外も受け取る仕様なら、複数行や空の入力も検査し、全行を保持する設計に変更する必要があります。次の章末評価は初見のコードを使います。</p>\n",
+      "reason": "章末解説を参照経路と変更対象から説明"
+    },
+    {
+      "issue": "X-29",
+      "chapter": 11,
+      "lesson": "handle",
+      "path": "body",
+      "before": "<p>数字が書かれた文字列を整数へ変換する処理を考えます。文字列が\"12\"ならintで12を得られますが、\"abc\"は整数の表記として変換できません。</p>\n<pre><code>text = \"12\"\nnumber = int(text)\nprint(number)\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n終了</pre></div>\n<pre><code>text = \"abc\"\nnumber = int(text)\nprint(number)\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ValueError</p>\n<p>この場合に発生する<span data-reviewed-term=\"value_error\">ValueError</span>に対して、失敗を知らせる表示をして処理を続けたいとします。そのためには<span data-reviewed-term=\"exception\">例外</span>に対応する処理を用意します。</p>\n<p>Pythonでは<span data-reviewed-term=\"c11_try\">try</span>の本体で処理を試み、対応する<span data-reviewed-term=\"c11_except\">except</span>の本体で失敗時の処理を記述できます。このような仕組みを<span data-reviewed-term=\"c11_handling\">例外処理</span>と呼びます。例外がexceptに対応して処理されることを<span data-reviewed-term=\"c11_catch\">捕捉</span>といいます。</p>\n<pre><code>text = \"abc\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"整数に変換できません\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>整数に変換できません\n終了</pre></div>\n<p>tryの本体では、intの呼出しで例外が起きた時点で残りの文を飛ばします。numberへの代入は完了せず、続くprint(number)も実行しません。ValueErrorに対応するexceptの本体を実行し、その後、try文の外のprintへ進みます。</p>\n<pre><code>text = \"8\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"整数に変換できません\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8\n終了</pre></div>\n<p>正常経路と例外経路を比べます。表の左列は処理、右二列は各経路でその処理を実行するかどうかです。exceptはifの条件を調べる箇所ではなく、例外の発生と種類に応じて選ばれます。</p>\n<div class=\"edu-table\"><table><thead><tr><th>処理</th><th>\"8\"</th><th>\"abc\"</th></tr></thead><tbody><tr><td>intの呼出し</td><td>成功</td><td>例外</td></tr><tr><td>print(number)</td><td>実行</td><td>飛ばす</td></tr><tr><td>exceptの本体</td><td>飛ばす</td><td>実行</td></tr><tr><td>最後のprint</td><td>実行</td><td>実行</td></tr></tbody></table></div>\n<h3>対応できる失敗だけを捕捉する</h3>\n<pre><code>try:\n    print(10 / 0)\nexcept ValueError:\n    print(\"変換失敗\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>except ValueErrorはValueErrorそのものと、そのサブクラス（派生型）に対応します。第9章で学んだboolとintのように、ある型が別の型の一種であるという関係です。ZeroDivisionErrorはValueErrorの派生型ではないので、この例では処理されません。処理する対象を必要な操作に絞ると、予期しない故障を別の失敗と取り違えにくくなります。型を指定しないexceptで例外を受け取ることもできますが、失敗を区別せず無視すると、原因を隠しやすくなります。対処できる例外だけを捕捉し、それ以外は呼出し側へ伝えるのが基本です。</p>\n<p>ZeroDivisionErrorはArithmeticError（算術に関する例外）の派生型です。次のコードでは、指定した型と発生した型が同じ名前でなくても捕捉できます。</p><pre><code>try:\n    print(8 / 0)\nexcept ArithmeticError:\n    print(\"計算失敗\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>計算失敗</pre></div><p>複数のexceptがあるときは、上から順に調べ、最初に対応するものだけを実行します。ZeroDivisionError専用の処理とArithmeticError全般の処理を分けたい場合は、より具体的なZeroDivisionErrorを先に書きます。</p><h3>操作して実行経路を比較</h3>\n<p>ボタンで独立した三つのプログラムを選びます。上のコードと下の矢印でつないだ実行順を照合してください。出力欄は画面出力と例外型を区別します。</p><div id=\"r7-choice-model\" class=\"demo\"></div>",
+      "after": "<p>数字が書かれた文字列を整数へ変換する処理を考えます。文字列が\"12\"ならintで12を得られますが、\"abc\"は整数の表記として変換できません。</p>\n<pre><code>text = \"12\"\nnumber = int(text)\nprint(number)\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n終了</pre></div>\n<pre><code>text = \"abc\"\nnumber = int(text)\nprint(number)\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ValueError</p>\n<p>この場合に発生する<span data-reviewed-term=\"value_error\">ValueError</span>に対して、失敗を知らせる表示をして処理を続けたいとします。そのためには<span data-reviewed-term=\"exception\">例外</span>に対応する処理を用意します。</p>\n<p>Pythonでは<span data-reviewed-term=\"c11_try\">try</span>の本体で処理を試み、対応する<span data-reviewed-term=\"c11_except\">except</span>の本体で失敗時の処理を記述できます。このような仕組みを<span data-reviewed-term=\"c11_handling\">例外処理</span>と呼びます。例外がexceptに対応して処理されることを<span data-reviewed-term=\"c11_catch\">捕捉</span>といいます。</p>\n<pre><code>text = \"abc\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"整数に変換できません\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>整数に変換できません\n終了</pre></div>\n<p>tryの本体では、intの呼出しで例外が起きた時点で残りの文を飛ばします。numberへの代入は完了せず、続くprint(number)も実行しません。ValueErrorに対応するexceptの本体を実行し、その後、try文の外のprintへ進みます。</p>\n<pre><code>text = \"8\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"整数に変換できません\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8\n終了</pre></div>\n<p>正常経路と例外経路を比べます。表の左列は処理、右二列は各経路でその処理を実行するかどうかです。exceptはifの条件を調べる箇所ではなく、例外の発生と種類に応じて選ばれます。</p>\n<div class=\"edu-table\"><table><thead><tr><th>処理</th><th>\"8\"</th><th>\"abc\"</th></tr></thead><tbody><tr><td>intの呼出し</td><td>成功</td><td>例外</td></tr><tr><td>print(number)</td><td>実行</td><td>飛ばす</td></tr><tr><td>exceptの本体</td><td>飛ばす</td><td>実行</td></tr><tr><td>最後のprint</td><td>実行</td><td>実行</td></tr></tbody></table></div>\n<h3>対応できる失敗だけを捕捉する</h3>\n<pre><code>try:\n    print(10 / 0)\nexcept ValueError:\n    print(\"変換失敗\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>except ValueErrorはValueErrorそのものと、そのサブクラス（派生型）に対応します。第9章で学んだboolとintのように、ある型が別の型の一種であるという関係です。ZeroDivisionErrorはValueErrorの派生型ではないので、この例では処理されません。処理する対象を必要な操作に絞ると、予期しない故障を別の失敗と取り違えにくくなります。型を指定しないexceptで例外を受け取ることもできますが、失敗を区別せず無視すると、原因を隠しやすくなります。対処できる例外だけを捕捉し、それ以外は呼出し側へ伝えるのが基本です。</p>\n<p>ZeroDivisionErrorはArithmeticError（算術に関する例外）の派生型です。次のコードでは、指定した型と発生した型が同じ名前でなくても捕捉できます。</p><pre><code>try:\n    print(8 / 0)\nexcept ArithmeticError:\n    print(\"計算失敗\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>計算失敗</pre></div><p>複数のexceptがあるときは、上から順に調べ、最初に対応するものだけを実行します。ZeroDivisionError専用の処理とArithmeticError全般の処理を分けたい場合は、より具体的なZeroDivisionErrorを先に書きます。</p><h3>例外を捕捉しても、済んだ処理は取り消されない</h3><p>例えば空のリストrecordsに対して、tryの本体でrecords.append(3)を実行し、その次にint(\"abc\")を実行するとします。ValueErrorを捕捉して処理を続けても、先に追加した3はrecordsに残ります。例外処理は実行経路を変更する仕組みで、変更済みの対象を自動的に以前の状態へ戻すものではありません。変更してはいけない状態があるなら、入力を先に検証する、別の結果を作って確認後に反映するなどの設計が必要です。</p><h3>操作して実行経路を比較</h3>\n<p>ボタンで独立した三つのプログラムを選びます。上のコードと下の矢印でつないだ実行順を照合してください。出力欄は画面出力と例外型を区別します。</p><div id=\"r7-choice-model\" class=\"demo\"></div>",
+      "reason": "例外処理と状態の取り消しを区別（19・23章への前提）"
+    },
+    {
+      "issue": "X-29",
+      "chapter": 11,
+      "lesson": "validate",
+      "path": "extra_questions.1",
+      "before": {
+        "question": "成功時には1〜6の整数、失敗時にはValueErrorという契約の関数について、境界の確認に適した入力の組はどれですか？",
+        "options": [
+          "\"1\"、\"6\"だけ",
+          "\"0\"、\"1\"、\"6\"、\"7\"、\"abc\"",
+          "\"2\"、\"3\"、\"4\"だけ"
+        ],
+        "feedback": [
+          "境界の外や変換不能を検証できません。",
+          "上下限の内外と変換の失敗を確認できます。",
+          "範囲外が検証されません。"
+        ],
+        "correct": 1,
+        "required": true,
+        "requirement_reason": "必須：境界条件の選定"
+      },
+      "after": {
+        "question": "成功時には1〜6の整数を返し、変換不能または範囲外の入力ではValueErrorを発生させる関数です。上下の境界と、整数に変換できない場合の両方を検査できる入力の組はどれですか？",
+        "options": [
+          "\"1\"、\"6\"だけ",
+          "\"0\"、\"1\"、\"6\"、\"7\"、\"abc\"",
+          "\"2\"、\"3\"、\"4\"だけ"
+        ],
+        "feedback": [
+          "境界の外や変換不能を検証できません。",
+          "上下限の内外と変換の失敗を確認できます。",
+          "範囲外が検証されません。"
+        ],
+        "correct": 1,
+        "required": true,
+        "requirement_reason": "必須：境界条件の選定",
+        "revision": "r7-whole-correction6"
+      },
+      "reason": "境界だけではなく変換不能も問う選択肢との整合"
+    },
+    {
+      "issue": "X-30",
+      "chapter": 12,
+      "lesson": "decompose",
+      "path": "body",
+      "before": "<p>ある店では、購入した商品の金額を合計して画面に表示します。入力は整数のリストとし、各金額は0以上でなければならず、負数が含まれていれば正常な合計を表示せず、案内を表示するという<span data-reviewed-term=\"specification\">仕様</span>です。まず、検証、集計、表示をひと続きに書いた場合を考えます。</p>\n<pre><code>def report(prices):\n    total = 0\n    for price in prices:\n        if price &lt; 0:\n            print(\"金額が不正です\")\n            return\n        total += price\n    print(\"合計\", total)\n\nreport([120, 80])\nreport([120, -80])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>合計 200\n金額が不正です</pre></div>\n<p>この<span data-reviewed-term=\"function\">関数</span>は二つの入力に対して表示の仕様を満たします。ただし[120, -80]では120をtotalに加えた後で負数を見つけます。途中の計算まで禁止する仕様ではない点に注意します。しかし、合計金額を別の処理へ渡して使いたい場合はどうでしょうか。reportは合計を画面に表示するだけなので、呼出しの<span data-reviewed-term=\"return_value\">戻り値</span>から合計金額を直接取得することはできません。</p>\n<p>一つの大きな目的を、実行・検証しやすい複数の小さな仕事に分ける考え方を<span data-reviewed-term=\"c12_decompose\">問題分解</span>と呼びます。それぞれの仕事が担当する範囲を<span data-reviewed-term=\"c12_responsibility\">処理の責務</span>と呼びます。</p>\n<h3>仕事の境界を関数として表す</h3>\n<pre><code>def validate(prices):\n    for price in prices:\n        if price &lt; 0:\n            raise ValueError(\"金額が不正です\")\n\ndef calculate(prices):\n    validate(prices)\n    total = 0\n    for price in prices:\n        total += price\n    return total\n\ndef report(prices):\n    try:\n        total = calculate(prices)\n    except ValueError:\n        print(\"金額が不正です\")\n    else:\n        print(\"合計\", total)\n\nreport([120, 80])\nreport([120, -80])\nprint(calculate([50, 70]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>合計 200\n金額が不正です\n120</pre></div>\n<p>validateは不正な金額があるかを検証し、見つけた場合だけ<span data-reviewed-term=\"exception\">例外</span>を発生させます。calculateはその検証を利用して、全件に負数がないことを確認してから合計します。一体型は検証と集計を同じ反復内で進め、分割型は検証を先に終えます。表示の契約は同じでも、内部の処理順は異なります。reportはcalculateの結果を表示し、<span data-reviewed-term=\"value_error\">ValueError</span>が起きた場合は案内を出します。</p>\n<p>下の表では上の関数を、入力、成功時の結果、失敗時の振る舞いで区別します。左から右へ読み、どの関数が数値を計算し、どの関数が画面を変更するかを確認してください。</p>\n<div class=\"edu-table\"><table><thead><tr><th>関数</th><th>入力</th><th>成功時</th><th>負数があるとき</th></tr></thead><tbody><tr><td>validate</td><td>金額のリスト</td><td>正常に終了（None）</td><td>ValueError</td></tr><tr><td>calculate</td><td>金額のリスト</td><td>合計の整数を返す</td><td>ValueErrorが伝わる</td></tr><tr><td>report</td><td>金額のリスト</td><td>合計を表示</td><td>案内を表示</td></tr></tbody></table></div>\n<p>calculateを利用する側は、金額を渡せば合計が返るという契約を理解すればよく、反復の細かな実装を毎回考え直す必要はありません。必要な特徴を取り出し、内部の詳しい仕組みと利用するための情報を分けることを<span data-reviewed-term=\"abstraction\">抽象化</span>と呼びます。同じ処理を複数の場所で利用することを<span data-reviewed-term=\"c12_reuse\">再利用</span>といいます。</p>\n<h3>短くするだけが目的ではない</h3>\n<p>分割するだけではコード全体が短くなるとは限りません。今回の例では関数定義や呼出しが増えています。重要なのは、変更・検証・利用の範囲が明確になることです。検証規則だけを変える、合計を独立して確認する、画面表示を変更しても合計の意味を変えない、という利点があります。一方で、まとまりのない1行ごとの関数を多数作ると、読み手は仕事の関係を追いにくくなります。何が一つの仕事なのかを先に決めます。</p>",
+      "after": "<p>ある店では、購入した商品の金額を合計して画面に表示します。入力は整数のリストとし、各金額は0以上でなければならず、負数が含まれていれば正常な合計を表示せず、案内を表示するという<span data-reviewed-term=\"specification\">仕様</span>です。まず、検証、集計、表示をひと続きに書いた場合を考えます。</p>\n<pre><code>def report(prices):\n    total = 0\n    for price in prices:\n        if price &lt; 0:\n            print(\"金額が不正です\")\n            return\n        total += price\n    print(\"合計\", total)\n\nreport([120, 80])\nreport([120, -80])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>合計 200\n金額が不正です</pre></div>\n<p>この<span data-reviewed-term=\"function\">関数</span>は二つの入力に対して表示の仕様を満たします。ただし[120, -80]では120をtotalに加えた後で負数を見つけます。途中の計算まで禁止する仕様ではない点に注意します。しかし、合計金額を別の処理へ渡して使いたい場合はどうでしょうか。reportは合計を画面に表示するだけなので、呼出しの<span data-reviewed-term=\"return_value\">戻り値</span>から合計金額を直接取得することはできません。</p>\n<p>一つの大きな目的を、実行・検証しやすい複数の小さな仕事に分ける考え方を<span data-reviewed-term=\"c12_decompose\">問題分解</span>と呼びます。それぞれの仕事が担当する範囲を<span data-reviewed-term=\"c12_responsibility\">処理の責務</span>と呼びます。</p>\n<h3>仕事の境界を関数として表す</h3>\n<pre><code>def validate(prices):\n    for price in prices:\n        if price &lt; 0:\n            raise ValueError(\"金額が不正です\")\n\ndef calculate(prices):\n    validate(prices)\n    total = 0\n    for price in prices:\n        total += price\n    return total\n\ndef report(prices):\n    try:\n        total = calculate(prices)\n    except ValueError:\n        print(\"金額が不正です\")\n    else:\n        print(\"合計\", total)\n\nreport([120, 80])\nreport([120, -80])\nprint(calculate([50, 70]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>合計 200\n金額が不正です\n120</pre></div>\n<p>validateは不正な金額があるかを検証し、見つけた場合だけ<span data-reviewed-term=\"exception\">例外</span>を発生させます。calculateはその検証を利用して、全件に負数がないことを確認してから合計します。一体型は検証と集計を同じ反復内で進め、分割型は検証を先に終えます。表示の契約は同じでも、内部の処理順は異なります。reportはcalculateの結果を表示し、<span data-reviewed-term=\"value_error\">ValueError</span>が起きた場合は案内を出します。</p>\n<p>下の表では上の関数を、入力、成功時の結果、失敗時の振る舞いで区別します。左から右へ読み、どの関数が数値を計算し、どの関数が画面を変更するかを確認してください。</p>\n<div class=\"edu-table\"><table><thead><tr><th>関数</th><th>入力</th><th>成功時</th><th>負数があるとき</th></tr></thead><tbody><tr><td>validate</td><td>金額のリスト</td><td>正常に終了（None）</td><td>ValueError</td></tr><tr><td>calculate</td><td>金額のリスト</td><td>合計の整数を返す</td><td>ValueErrorが伝わる</td></tr><tr><td>report</td><td>金額のリスト</td><td>合計を表示</td><td>案内を表示</td></tr></tbody></table></div>\n<p>calculateを利用する側は、金額を渡せば合計が返るという契約を理解すればよく、反復の細かな実装を毎回考え直す必要はありません。必要な特徴を取り出し、内部の詳しい仕組みと利用するための情報を分けることを<span data-reviewed-term=\"abstraction\">抽象化</span>と呼びます。同じ処理を複数の場所で利用することを<span data-reviewed-term=\"c12_reuse\">再利用</span>といいます。</p>\n<p>ここでcalculateはvalidateと集計で同じ入力を二度反復します。金額のリストを受け取るという前提なら問題ありません。一度だけ順に値を取り出せる対象にも対応させる場合は、先の検証で値を取り出し終えると次の反復で値が得られないことがあります。その場合は、検証と集計を一度の反復で行うなど、入力契約に合う設計を選び直します。反復できる対象の詳しい仕組みは第16章で学びます。</p><h3>短くするだけが目的ではない</h3>\n<p>分割するだけではコード全体が短くなるとは限りません。今回の例では関数定義や呼出しが増えています。重要なのは、変更・検証・利用の範囲が明確になることです。検証規則だけを変える、合計を独立して確認する、画面表示を変更しても合計の意味を変えない、という利点があります。一方で、まとまりのない1行ごとの関数を多数作ると、読み手は仕事の関係を追いにくくなります。何が一つの仕事なのかを先に決めます。</p>",
+      "reason": "分割の入力前提と後続章の一回限りの反復への接続"
+    },
+    {
+      "issue": "X-30",
+      "chapter": 12,
+      "lesson": "recursion",
+      "path": "body",
+      "before": "<p>0以上の整数nを受け取り、1からnまでの合計を求めます。例えばn=3なら1+2+3で6です。3までの合計は、2までの合計に3を加えたものと考えることもできます。2までの合計は、1までの合計に2を加えたものです。最後に0までの合計を0と決めれば、小さい問題を順に使って結果を求められます。</p>\n<p>関数の処理が自分自身の呼出しを利用することを<span data-reviewed-term=\"c12_recursion\">再帰</span>と呼びます。自分自身を呼び出す箇所が<span data-reviewed-term=\"c12_recursive_call\">再帰呼出し</span>です。</p>\n<pre><code>def sum_to(n):\n    if n == 0:\n        return 0\n    return n + sum_to(n - 1)\n\nprint(sum_to(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6</pre></div>\n<p>この関数の入力は0以上の整数とします。nが0ならすぐに0を返します。このように再帰呼出しを行わずに結果を返せる条件を<span data-reviewed-term=\"c12_base\">基底条件</span>と呼びます。nが正ならn - 1で同じ関数を呼び出すので、繰り返すうちに0へ達します。</p>\n<h3>呼出しが重なる段階と、戻り値が返る段階</h3>\n<p>下の表はsum_to(3)を実行している途中の呼出しを整理したものです。上から下へ読んでください。各行は別の呼出しであり、局所名nも呼出しごとに別です。『待つ式』は内側の<span data-reviewed-term=\"return_value\">戻り値</span>がまだ得られていない式を表しています。</p>\n<div class=\"edu-table\"><table><thead><tr><th>呼出し</th><th>局所のn</th><th>待つ式または結果</th></tr></thead><tbody><tr><td>sum_to(3)</td><td>3</td><td>3 + sum_to(2)</td></tr><tr><td>sum_to(2)</td><td>2</td><td>2 + sum_to(1)</td></tr><tr><td>sum_to(1)</td><td>1</td><td>1 + sum_to(0)</td></tr><tr><td>sum_to(0)</td><td>0</td><td>0を返す</td></tr></tbody></table></div>\n<p>最後の呼出しが0を返した後は、下から上へ戻ります。sum_to(1)で1+0=1、sum_to(2)で2+1=3、sum_to(3)で3+3=6が得られます。外側のprintが表示するのは最後に得られた6です。途中の関数はそれぞれ自分の呼出し元に値を返すのであって、全てがprintへ直接値を返すわけではありません。</p>\n<pre><code>def sum_to(n):\n    print(\"呼出し\", n)\n    if n == 0:\n        print(\"戻り\", 0)\n        return 0\n    result = n + sum_to(n - 1)\n    print(\"戻り\", result)\n    return result\n\nprint(\"合計\", sum_to(2))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>呼出し 2\n呼出し 1\n呼出し 0\n戻り 0\n戻り 1\n戻り 3\n合計 3</pre></div>\n<h3>停止する条件が必要</h3>\n<p>基底条件を書いても、入力や再帰の引数の変化によってそこへ到達しない場合があります。例えば負の整数を受け取り、nを1ずつ減らせば0に近づきません。上の関数は0以上という前提が必要です。Pythonには再帰呼出しの深さに制限があり、深くなりすぎると通常<span data-reviewed-term=\"c12_recursion_error\">RecursionError</span>が起こります。長い反復の代わりに再帰を使うことが常に有利ではありません。単純な合計ならforによる累積でも実装できます。今は、少数の呼出しを追い、どの条件で停止し、どこへ値を返すか読めれば十分です。</p>",
+      "after": "<p>0以上の整数nを受け取り、1からnまでの合計を求めます。例えばn=3なら1+2+3で6です。3までの合計は、2までの合計に3を加えたものと考えることもできます。2までの合計は、1までの合計に2を加えたものです。最後に0までの合計を0と決めれば、小さい問題を順に使って結果を求められます。</p>\n<p>関数の処理が自分自身の呼出しを利用することを<span data-reviewed-term=\"c12_recursion\">再帰</span>と呼びます。自分自身を呼び出す箇所が<span data-reviewed-term=\"c12_recursive_call\">再帰呼出し</span>です。</p>\n<pre><code>def sum_to(n):\n    if n == 0:\n        return 0\n    return n + sum_to(n - 1)\n\nprint(sum_to(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6</pre></div>\n<p>この関数の入力は0以上の整数とします。nが0ならすぐに0を返します。このように再帰呼出しを行わずに結果を返せる条件を<span data-reviewed-term=\"c12_base\">基底条件</span>と呼びます。nが正ならn - 1で同じ関数を呼び出すので、再帰の深さが許される範囲なら、繰り返すうちに0へ達します。</p>\n<h3>呼出しが重なる段階と、戻り値が返る段階</h3>\n<p>下の表はsum_to(3)を実行している途中の呼出しを整理したものです。上から下へ読んでください。各行は別の呼出しであり、局所名nも呼出しごとに別です。『待つ式』は内側の<span data-reviewed-term=\"return_value\">戻り値</span>がまだ得られていない式を表しています。</p>\n<div class=\"edu-table\"><table><thead><tr><th>呼出し</th><th>局所のn</th><th>待つ式または結果</th></tr></thead><tbody><tr><td>sum_to(3)</td><td>3</td><td>3 + sum_to(2)</td></tr><tr><td>sum_to(2)</td><td>2</td><td>2 + sum_to(1)</td></tr><tr><td>sum_to(1)</td><td>1</td><td>1 + sum_to(0)</td></tr><tr><td>sum_to(0)</td><td>0</td><td>0を返す</td></tr></tbody></table></div>\n<p>最後の呼出しが0を返した後は、下から上へ戻ります。sum_to(1)で1+0=1、sum_to(2)で2+1=3、sum_to(3)で3+3=6が得られます。外側のprintが表示するのは最後に得られた6です。途中の関数はそれぞれ自分の呼出し元に値を返すのであって、全てがprintへ直接値を返すわけではありません。</p>\n<pre><code>def sum_to(n):\n    print(\"呼出し\", n)\n    if n == 0:\n        print(\"戻り\", 0)\n        return 0\n    result = n + sum_to(n - 1)\n    print(\"戻り\", result)\n    return result\n\nprint(\"合計\", sum_to(2))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>呼出し 2\n呼出し 1\n呼出し 0\n戻り 0\n戻り 1\n戻り 3\n合計 3</pre></div>\n<h3>停止する条件が必要</h3>\n<p>基底条件を書いても、入力や再帰の引数の変化によってそこへ到達しない場合があります。例えば負の整数を受け取り、nを1ずつ減らせば0に近づきません。上の関数は0以上という前提が必要です。Pythonには再帰呼出しの深さに制限があり、深くなりすぎると通常<span data-reviewed-term=\"c12_recursion_error\">RecursionError</span>が起こります。長い反復の代わりに再帰を使うことが常に有利ではありません。単純な合計ならforによる累積でも実装できます。今は、少数の呼出しを追い、どの条件で停止し、どこへ値を返すか読めれば十分です。</p>",
+      "reason": "実際の再帰上限と数学的停止条件の区別"
     }
   ],
   "base_blobs": [
@@ -1417,6 +1543,22 @@
     {
       "path": "src/redesign-r3/chapter24.json",
       "blob": "dd1b51d4df6678f15647794ff6fdc8a2448ad37d"
+    },
+    {
+      "path": "src/redesign-r3/chapter6.json",
+      "blob": "acd05c1cbcdb18262755ffb8915a5be6fcdd7396"
+    },
+    {
+      "path": "src/redesign-r3/chapter8.json",
+      "blob": "647a850a2bee41271021e74c2a0c4894c3d61f92"
+    },
+    {
+      "path": "src/redesign-r3/chapter11.json",
+      "blob": "5451b188ae5f5f7305629d1b3edaf53900e56b31"
+    },
+    {
+      "path": "src/redesign-r3/chapter12.json",
+      "blob": "eeb091237b3843a29889328c92d05635cab090a2"
     }
   ],
   "direct": [
@@ -1483,7 +1625,14 @@
     "number-model",
     "rounding",
     "core-gate",
-    "search"
+    "search",
+    "method",
+    "dict-walk",
+    "object-check",
+    "handle",
+    "validate",
+    "decompose",
+    "recursion"
   ],
   "one_hop_candidates": [
     "expect",
@@ -1491,20 +1640,34 @@
     "function-contract",
     "boundary",
     "control-check",
+    "method",
+    "text-ops",
+    "sequence-check",
     "for-items",
     "range",
     "accumulate",
+    "count-filter",
     "while-loop",
     "loop-control",
     "dict-walk",
+    "sets",
+    "choose-structure",
+    "sharing",
     "args-object",
     "object-check",
     "assignment-symbol",
     "syntax-check",
     "debug",
+    "handle",
+    "raise-cleanup",
+    "validate",
+    "debug-check",
+    "decompose",
     "arguments",
     "defaults",
     "effects",
+    "recursion",
+    "design-check",
     "test-oracle",
     "partition",
     "assertion",
@@ -1549,12 +1712,14 @@
     "with-file",
     "csv",
     "json",
+    "file-errors",
     "file-check",
     "automation-mini",
     "class-purpose",
     "instance",
     "class-method",
     "class-attributes",
+    "composition",
     "dataclass",
     "class-check",
     "development-base-gate",
@@ -1676,10 +1841,19 @@
     "rounding",
     "core-gate",
     "search",
+    "method",
+    "dict-walk",
+    "object-check",
+    "handle",
+    "validate",
+    "decompose",
+    "recursion",
     "entry-check",
     "function-contract",
     "function-check",
     "boundary",
+    "text-ops",
+    "sequence-check",
     "range",
     "accumulate",
     "count-filter",
@@ -1687,21 +1861,18 @@
     "loop-control",
     "nested-loop",
     "loop-check",
-    "dict-walk",
     "sets",
     "choose-structure",
     "structure-check",
+    "sharing",
+    "copy",
     "hashable",
-    "object-check",
     "syntax-check",
     "failure-kinds",
     "traceback",
     "debug",
-    "handle",
     "raise-cleanup",
-    "validate",
     "debug-check",
-    "decompose",
     "arguments",
     "defaults",
     "effects",
@@ -1771,6 +1942,7 @@
     "第27章全7節本文と27問の質問文・選択肢・解説・必須区分を著者再読。6節本文補強、2問改訂。問題コード・実機・独立再審査未確認。第27章の差分再適用と保護フィールド検査成功。",
     "第25・26章全14節本文・54問の問題文/選択肢/解説/必須区分を著者再読。6節の判断手順を補強、3問改訂。旧1.9/5.9/6.11/4.5の主要意味単位比較、旧5.9/6.11の統合資産を第15/17章任意詳細へ補足。旧全96節網羅・全旧設問/図の比較は未完。変更4章の厳密再適用・保護フィールド一致。",
     "第14/16/18章を本文・設問/選択肢/解説まで横断再読。12節本文補強、3問改訂。旧1.8/7.8/8.5/2.4.2の主要説明の実物照合のうち1.8・7.8を本文に復元、8.5のコピー資産を第9/18章に確認、2.4.2は第16章との部分比較（第3章未再照合）。第13/15/17章も部分取得・比較。変更3章差分再適用と保護フィールド一致。",
-    "第19〜21章本文・選択肢/解説/必須区分を著者再読、8節本文および3問改訂。第13章test-qualityに旧7.10多分岐境界例を補強。旧8.12配送例を第21章に復元、旧3.2.1/3.5.1のクラスと同一性を第20章関連節と部分対照。変更4章差分再適用・保護フィールド一致。"
+    "第19〜21章本文・選択肢/解説/必須区分を著者再読、8節本文および3問改訂。第13章test-qualityに旧7.10多分岐境界例を補強。旧8.12配送例を第21章に復元、旧3.2.1/3.5.1のクラスと同一性を第20章関連節と部分対照。変更4章差分再適用・保護フィールド一致。",
+    "第6/8/9/11/12章の実本文・問題・選択肢・解説を再取得。旧8.3の範囲変更・append共有、旧8.8のビューとリストを実物対照して復元。旧2.4.2/5.7は取得済みで第3/4章照合へ。X-26〜30を保存。"
   ]
 }
