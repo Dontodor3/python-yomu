@@ -1,0 +1,60 @@
+{
+  "role": "author",
+  "candidate": "8062eb2a9eed8063c016ed5bef1d0f5c0a813e42",
+  "status": "preflight_partial",
+  "local_execution": {
+    "python": "3.13.5",
+    "method": "同一コードを隔離CPythonサブプロセスに転記し、終了コードとstdoutを照合",
+    "cases": [
+      {
+        "name": "authorization",
+        "expected": "True\nFalse\nFalse\nFalse\nFalse\nFalse\n",
+        "passed": true
+      },
+      {
+        "name": "short_circuit",
+        "expected": "[0]\n",
+        "passed": true
+      },
+      {
+        "name": "discount",
+        "expected": "-50\n100\n50\n",
+        "passed": true
+      },
+      {
+        "name": "maintenance",
+        "expected": "None 0\n1 1\n",
+        "passed": true
+      }
+    ]
+  },
+  "inventory": {
+    "python_sections": 202,
+    "questions": 966,
+    "initial_assessment_questions": 297,
+    "display_ids_expected_sequence": true,
+    "answer_keys_unique": true,
+    "chapter_assessment_ids_unique": true,
+    "raw_assessment_id_collision": [
+      {
+        "id": "nested",
+        "sections": [
+          "R3-7.8",
+          "R3-8.7"
+        ]
+      }
+    ],
+    "interpretation": "ビルドの回答保存キーは l.id+'/'+i であり、章内評価IDと全章回答キーを区別する。旧章のnestedというラベルの再利用のみで回答衝突とは判定しない。全202節の表示IDは章番号・節番号の期待連番に一致し、全966回答キーは一意。旧IDを改名しない。全機械検査・履歴移行検証は別。"
+  },
+  "ci": {
+    "run_id": 49792505266,
+    "jobs": [
+      {
+        "name": "verify",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "limits": "全原典・旧意味単位比較・横断教育監査・実機・人間試読は未実施。CI自動保存を競合させないため別refに記録。次回実質作業時に対象SHAを照合して正本へ記録のみ移植する。"
+}
