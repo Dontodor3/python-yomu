@@ -1,0 +1,358 @@
+{
+  "chapter": 22,
+  "role": "independent_ai",
+  "session_ref": "審査チャット2 2026-12-16 第21〜24章独立教育審査",
+  "round": 1,
+  "reviewed_commit": "a9776545e087631993c3d3c76c1e8c926be72958",
+  "manuscript_commit": "0aa0ef32a780bf42d2146306ea6992ed20186265",
+  "manuscript_blob": "dd6b79b536f3e9fd5bdd5daed95656d2cfb0ab1e",
+  "mechanical_commit": "0aa0ef32a780bf42d2146306ea6992ed20186265",
+  "mechanical_run": 49749795123,
+  "scope": "全節・全設問、局所辞典、資産索引、関連旧実本文抜粋・依存、F25〜F27",
+  "prior_approval": {
+    "count": 148,
+    "unchanged": true
+  },
+  "mechanical": {
+    "run": 49749795123,
+    "job": 153258259210,
+    "verify_conclusion": "success",
+    "verify_steps": 31,
+    "finalize_job": 153267501866,
+    "finalize_conclusion": "success",
+    "finalize_steps": 9,
+    "old_fingerprints_match": 148,
+    "new_fingerprints_match": 27,
+    "browser_checks": 700,
+    "artifact": 16977361341,
+    "independent_execution": "focused 6 checks CPython3.13.5; one contract scope counterexample"
+  },
+  "assessment_audit": {
+    "questions": 28,
+    "required": 25,
+    "optional": 3,
+    "fresh": 9,
+    "fresh_required": 7,
+    "F25": "pass",
+    "F26": "pass_existing_ui_and_ci_evidence",
+    "F27": "pass",
+    "all_questions_read": true,
+    "independent_browser_run": false
+  },
+  "lessons": {
+    "network": {
+      "fingerprint": "327e713005ad7cd1448a8dec2c3f6f819115abdb098c105d630bf1b59373a5d7",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "ローカル処理と通信、要求する側と提供する側、宛先と規則を区別する。",
+          "evidence": "PC内処理から通信、要求側/提供側、名前・アドレス・番号へ。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "ローカル処理と通信、要求する側と提供する側、宛先と規則を区別する。",
+          "evidence": "サーバーは役割、DNSは名前関連情報、TCPポートとプロトコルの区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "ローカル処理と通信、要求する側と提供する側、宛先と規則を区別する。",
+          "evidence": "第14章の装置とプロセスをネットワークへ接続。旧直接対応節未特定。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "ローカル処理と通信、要求する側と提供する側、宛先と規則を区別する。",
+          "evidence": "3必須：クライアント、同一PC、DNS。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "ローカル処理と通信、要求する側と提供する側、宛先と規則を区別する。",
+          "evidence": "矢印の向きと枠、8カードの意味を説明。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "http": {
+      "fingerprint": "bb31581ad2be8e17d1e212a5c4687501820a5107460beb25ea344ee112cb73b1",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "URL、メソッド、状態コード、ヘッダー、本文を区別する。",
+          "evidence": "URLの構成→HTTPS→HTTP/1.1模式記録→メソッド/状態/本文。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "URL、メソッド、状態コード、ヘッダー、本文を区別する。",
+          "evidence": "HTTP上成功と業務契約、TLS検証、HTTP/2以降の形式差を区別。RFC9114のQUIC/TLSも矛盾なし。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "URL、メソッド、状態コード、ヘッダー、本文を区別する。",
+          "evidence": "第18章APIと第19章JSONの語義を保持。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "URL、メソッド、状態コード、ヘッダー、本文を区別する。",
+          "evidence": "3必須：404、Content-Type、200と契約。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "URL、メソッド、状態コード、ヘッダー、本文を区別する。",
+          "evidence": "模擬記録と実ログの区別、10カード。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "api-contract": {
+      "fingerprint": "f92f8bec4f666083186bd52357eb28e3814fd0b968fdd682b41ccdf16a6daa90",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "HTTP APIの入力、出力、状態コードとデータの契約を読む。",
+          "evidence": "既習API→HTTP API→エンドポイント→契約表→受信仮定文字列の検査。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "HTTP APIの入力、出力、状態コードとデータの契約を読む。",
+          "evidence": "JSON構文と型/範囲、boolを除外、未登録と0を区別。REST/OpenAPIは同義でない。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "HTTP APIの入力、出力、状態コードとデータの契約を読む。",
+          "evidence": "第18/19章のAPI契約とJSON検証を保持。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "HTTP APIの入力、出力、状態コードとデータの契約を読む。",
+          "evidence": "3必須：文字列count拒否、404、API包含。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "HTTP APIの入力、出力、状態コードとデータの契約を読む。",
+          "evidence": "6カード。API既習参照とRESTの直接原典を補う。 指摘：C22-01"
+        }
+      },
+      "defects": [
+        {
+          "id": "C22-01",
+          "sections": [
+            "api-contract",
+            "auth-secret",
+            "remote-failure"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "指数バックオフ",
+          "finding": "指数バックオフの定義が『段階的に増やす方式』だけでは一定秒数ずつ増す方式も含んでしまう。本文の1,2,4と定義を対応させる必要がある。RESTとOAuthの辞典出典がともにRFC9110で、その概念自体の原典を直接指していない。API一般の意味ある初出も既習語参照不足。",
+          "fix": "指数バックオフは基本間隔に一定倍率を繰り返し掛ける例と上限/ばらつきの実運用を区別。RESTはFieldingの原論文、OAuthはRFC6749等、直接資料に変更し参照レベルのまま。APIの既習カードを必要箇所で追加。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "http-code": {
+      "fingerprint": "ef3568728bf7f9f01844a6aed27c17dff533d289e8d3c3420d69fba702a08358",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "要求条件、応答の処理、通信例外を区別する。",
+          "evidence": "クエリ符号化→模擬通信3経路→実通信コードの読解専用。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "要求条件、応答の処理、通信例外を区別する。",
+          "evidence": "urlencode実測、HTTPErrorがURLErrorの派生型、timeoutは全体時間保証でない、型検査省略明記。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "要求条件、応答の処理、通信例外を区別する。",
+          "evidence": "第11章例外・16章評価・17章符号化を接続。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "要求条件、応答の処理、通信例外を区別する。",
+          "evidence": "3必須：符号化、応答なし、模擬検査の範囲。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "要求条件、応答の処理、通信例外を区別する。",
+          "evidence": "実通信コードは架空宛先・実行不要、4カード。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    },
+    "auth-secret": {
+      "fingerprint": "2f360a094c8460496679bf5bbd6e3de6f9253db7b89f41fc6d25b6b832a5642f",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "認証・認可・秘密情報の扱いを区別し、漏えいを防ぐ。",
+          "evidence": "認証/認可の表→資格情報→偽キー模擬→管理。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "認証・認可・秘密情報の扱いを区別し、漏えいを防ぐ。",
+          "evidence": "401/403の規定と契約、キー役割差、実キー露出回避、失効と更新。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "認証・認可・秘密情報の扱いを区別し、漏えいを防ぐ。",
+          "evidence": "第14章環境と第11章検証をアクセス制御へ。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "認証・認可・秘密情報の扱いを区別し、漏えいを防ぐ。",
+          "evidence": "3必須：削除権限、秘密露出禁止、設定有無。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "認証・認可・秘密情報の扱いを区別し、漏えいを防ぐ。",
+          "evidence": "6カード。OAuth出典を直接原典に修正。 指摘：C22-01"
+        }
+      },
+      "defects": [
+        {
+          "id": "C22-01",
+          "sections": [
+            "api-contract",
+            "auth-secret",
+            "remote-failure"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "指数バックオフ",
+          "finding": "指数バックオフの定義が『段階的に増やす方式』だけでは一定秒数ずつ増す方式も含んでしまう。本文の1,2,4と定義を対応させる必要がある。RESTとOAuthの辞典出典がともにRFC9110で、その概念自体の原典を直接指していない。API一般の意味ある初出も既習語参照不足。",
+          "fix": "指数バックオフは基本間隔に一定倍率を繰り返し掛ける例と上限/ばらつきの実運用を区別。RESTはFieldingの原論文、OAuthはRFC6749等、直接資料に変更し参照レベルのまま。APIの既習カードを必要箇所で追加。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "remote-failure": {
+      "fingerprint": "e699f1fb43ad4828c6bf6e05e98e1d308873d7cb398af8b37e6ae567ca029b3e",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "再試行の可否、回数、二重処理の危険を判断する。",
+          "evidence": "一時失敗→制限→再試行→二重処理→最大試行数。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "再試行の可否、回数、二重処理の危険を判断する。",
+          "evidence": "10から設定5/加算20、効果の冪等性と結果不明、GET/PUT/DELETEの意図・POST注意。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "再試行の可否、回数、二重処理の危険を判断する。",
+          "evidence": "第11章例外・13章条件別検査を通信へ。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "再試行の可否、回数、二重処理の危険を判断する。",
+          "evidence": "3必須：結果不明、429、繰返し効果。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "再試行の可否、回数、二重処理の危険を判断する。",
+          "evidence": "指数バックオフの定義を倍率と対応させる。 指摘：C22-01"
+        }
+      },
+      "defects": [
+        {
+          "id": "C22-01",
+          "sections": [
+            "api-contract",
+            "auth-secret",
+            "remote-failure"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "指数バックオフ",
+          "finding": "指数バックオフの定義が『段階的に増やす方式』だけでは一定秒数ずつ増す方式も含んでしまう。本文の1,2,4と定義を対応させる必要がある。RESTとOAuthの辞典出典がともにRFC9110で、その概念自体の原典を直接指していない。API一般の意味ある初出も既習語参照不足。",
+          "fix": "指数バックオフは基本間隔に一定倍率を繰り返し掛ける例と上限/ばらつきの実運用を区別。RESTはFieldingの原論文、OAuthはRFC6749等、直接資料に変更し参照レベルのまま。APIの既習カードを必要箇所で追加。",
+          "severity": "minor",
+          "affects_prerequisite": false,
+          "global_impact": false,
+          "status": "open",
+          "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "api-check": {
+      "fingerprint": "33a7249c80515b3e813778041504a1192bff33487c3b1eb3895942bce9afd419",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "応答の経路、データ契約、権限、秘密、再試行を独立した例で判断する。",
+          "evidence": "例題200かつ数量負数→失敗と、9初見の独立状況。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "応答の経路、データ契約、権限、秘密、再試行を独立した例で判断する。",
+          "evidence": "通信/状態/データ/認可/再試行を区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "応答の経路、データ契約、権限、秘密、再試行を独立した例で判断する。",
+          "evidence": "既習例外・契約・型・秘密を統合。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "応答の経路、データ契約、権限、秘密、再試行を独立した例で判断する。",
+          "evidence": "9初見7必須、制限とクエリ任意。全選択肢と解説を確認。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "応答の経路、データ契約、権限、秘密、再試行を独立した例で判断する。",
+          "evidence": "fold、一覧、任意表示のCI成功。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false
+    }
+  },
+  "defects": [
+    {
+      "id": "C22-01",
+      "sections": [
+        "api-contract",
+        "auth-secret",
+        "remote-failure"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "指数バックオフ",
+      "finding": "指数バックオフの定義が『段階的に増やす方式』だけでは一定秒数ずつ増す方式も含んでしまう。本文の1,2,4と定義を対応させる必要がある。RESTとOAuthの辞典出典がともにRFC9110で、その概念自体の原典を直接指していない。API一般の意味ある初出も既習語参照不足。",
+      "fix": "指数バックオフは基本間隔に一定倍率を繰り返し掛ける例と上限/ばらつきの実運用を区別。RESTはFieldingの原論文、OAuthはRFC6749等、直接資料に変更し参照レベルのまま。APIの既習カードを必要箇所で追加。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "open",
+      "impact": "局所原稿・設問・参照の修正が必要。既習の概念定義の全面変更は不要。変更節と依存影響のみ再審査し、正式ゲートまで後続章はdraft。"
+    }
+  ],
+  "verdict": "fail",
+  "chapter_verdict": "fail",
+  "summary": {
+    "sections": 7,
+    "passed": 4,
+    "failed": 3,
+    "defect_groups": 1
+  },
+  "limits": "第21〜24章の全27節本文、108問の問い・全選択肢・解説・必須任意・コード欄、局所カードと129章限定語、資産索引、各節goal/guardを取得して読解。旧8.12/7.10実本文抜粋と既承認章との接続を確認。CI実ログの旧148/新27指紋、2版ビルド、175節×4幅700画面、108問27例6質問/模型ケースを保存証拠とPROGRESSへ照合。候補から現HEADまでsrc/scripts/tests変更なし。CPython3.13.5で重点6検査（totalリスト/iterator対照、urlencode、外部キー99/NULL、LEFT JOIN、SQL ROLLBACK、パラメータ値）を転記実行し、集計の契約不明を発見。独立ブラウザ再実行、全例/全問の独立実行、実機、人間試読、旧全意味単位比較、全候補語除外台帳、全公式原典再取得、指紋/packet生ハッシュ独自生成は未実施。HTTP/3 RFC9114、Python3.14 sqlite3、SQLite foreignkeysの公開公式記述は再確認。利用量未計測。",
+  "publication": "prohibited"
+}
