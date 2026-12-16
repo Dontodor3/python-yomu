@@ -16,7 +16,7 @@
     "introduces": [
       "review-diff"
     ],
-    "body": "<p>既存アプリで割引の対象を1000円以上に変更するとします。AIがコードを生成した場合も、どこが変わり、何が変わっていないかを確認します。変更前後の差を差分と呼び、<span data-reviewed-term=\"c26_1_1\">コードレビュー</span>では要求と照合します。Gitの差分では通常、削除された行に-、追加された行に+が付きます。これらの記号はPythonの実行コードではありません。</p><p>例えば条件を price &gt; 1000 から price &gt;= 1000 に変えるのは境界値の変更です。同時に保存先の名前まで変わっていれば、その変更が必要か調べます。呼び出す側、データ形式、既存テストなどの<span data-reviewed-term=\"c26_1_2\">変更影響範囲</span>も確認します。差分が小さいだけでは安全とは言えません。</p><p>問題を発見したときは、場所・要求・現状・期待動作・検証条件を具体的な<span data-reviewed-term=\"c26_1_3\">レビュー指摘</span>として残します。<span data-reviewed-term=\"c26_1_4\">プルリクエスト</span>は変更を提案し、統合前に検討する仕組みの一例です。差分は周囲のコードとセットで読み、要求のない変更を勝手に承認しないようにします。</p><h3>境界値の差を比較</h3><p>1000円以上が対象という新仕様に対して、変更の効果を確認します。</p><pre><code>def before(price):\n    return price &gt; 1000\n\ndef after(price):\n    return price &gt;= 1000\nfor price in [999, 1000, 1001]:\n    print(price, before(price), after(price))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>999 False False\n1000 False True\n1001 True True</pre></div><p>1000だけがこの入力範囲で変わります。実際には他の入力条件や呼出し元も確認します。</p>",
+    "body": "<p>既存アプリで割引の対象を1000円以上に変更するとします。AIがコードを生成した場合も、どこが変わり、何が変わっていないかを確認します。変更前後の差を差分と呼び、<span data-reviewed-term=\"c26_1_1\">コードレビュー</span>では要求と照合します。Gitの差分では通常、削除された行に-、追加された行に+が付きます。これらの記号はPythonの実行コードではありません。</p><p>例えば条件を price &gt; 1000 から price &gt;= 1000 に変えるのは境界値の変更です。同時に保存先の名前まで変わっていれば、その変更が必要か調べます。呼び出す側、データ形式、既存テストなどの<span data-reviewed-term=\"c26_1_2\">変更影響範囲</span>も確認します。差分が小さいだけでは安全とは言えません。</p><p>問題を発見したときは、場所・要求・現状・期待動作・検証条件を具体的な<span data-reviewed-term=\"c26_1_3\">レビュー指摘</span>として残します。<span data-reviewed-term=\"c26_1_4\">プルリクエスト</span>は変更を提案し、統合前に検討する仕組みの一例です。差分は周囲のコードとセットで読み、要求のない変更を勝手に承認しないようにします。</p><p>次は割引を変更する差分の簡略記録です。左端の-は削除、+は追加、記号のない行は周囲のコードです。二つの変更を別々に読みます。</p><pre class=\"prediction\">  def eligible(price):\n-     return price &gt; 1000\n+     return price &gt;= 1000\n- STORAGE = 'records.csv'\n+ STORAGE = 'new_records.csv'</pre><p>先頭の変更は1000円ちょうどを対象にします。後半は保存先の変更です。後半は割引条件を満たすために必要とは限りません。例えば既存記録を読まなくなる可能性を調べます。差分の-と+をそのままPythonとして実行しないでください。</p><h3>境界値の差を比較</h3><p>1000円以上が対象という新仕様に対して、変更の効果を確認します。</p><pre><code>def before(price):\n    return price &gt; 1000\n\ndef after(price):\n    return price &gt;= 1000\nfor price in [999, 1000, 1001]:\n    print(price, before(price), after(price))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>999 False False\n1000 False True\n1001 True True</pre></div><p>1000だけがこの入力範囲で変わります。実際には他の入力条件や呼出し元も確認します。</p>",
     "detail": "",
     "examples": [
       {
@@ -218,7 +218,7 @@
     "introduces": [
       "ci"
     ],
-    "body": "<p>変更するたびに手で全テストを実行すると、実行忘れや環境の違いが生じます。<span data-reviewed-term=\"c26_3_1\">CI</span>では小さな変更を統合できる状態に保ち、自動で検査する仕組みを活用します。例えばGitへの変更保存をきっかけに、決めた環境で構文・単体・統合の検査を行うことができます。</p><p><span data-reviewed-term=\"c26_3_2\">自動ビルド</span>は利用する形を作る作業であり、Pythonを必ず機械語へコンパイルするという意味ではありません。教材HTMLを生成する場合もあります。複数の検査を組み合わせた<span data-reviewed-term=\"c26_3_3\">テストパイプライン</span>で、前段に失敗したら後段を停止するなどの規則を設定します。報告や生成ファイルなどの<span data-reviewed-term=\"c26_3_4\">成果物</span>は、どのソース版のものか確認します。</p><p>CIが成功しても、設定した検査の範囲で成功したことしか分かりません。人間の利用評価や実運用での障害、未登録の条件などは別に確認します。<span data-reviewed-term=\"c26_3_5\">CD</span>は継続的に配布可能な状態を維持する実践、または自動配備まで行う実践を指します。自動検査を設定したからといって自動公開も許可したことにはなりません。</p><h3>検査工程の模擬判定</h3><p>三工程の模擬結果を表示します。</p><pre><code>checks = [('構文', True), ('単体', True), ('統合', False)]\nfor name, passed in checks:\n    print(name, '合格' if passed else '失敗')\n    if not passed:\n        break\nprint('公開は別途判断')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>構文 合格\n単体 合格\n統合 失敗\n公開は別途判断</pre></div><p>本物の検査は実行していません。実際のCIでは各工程の実行結果と終了状態を確認します。</p>",
+    "body": "<p>変更するたびに手で全テストを実行すると、実行忘れや環境の違いが生じます。<span data-reviewed-term=\"c26_3_1\">CI</span>では小さな変更を統合できる状態に保ち、自動で検査する仕組みを活用します。例えばGitへの変更保存をきっかけに、決めた環境で構文・単体・統合の検査を行うことができます。</p><p><span data-reviewed-term=\"c26_3_2\">自動ビルド</span>は利用する形を作る作業であり、Pythonを必ず機械語へコンパイルするという意味ではありません。教材HTMLを生成する場合もあります。複数の検査を組み合わせた<span data-reviewed-term=\"c26_3_3\">テストパイプライン</span>で、前段に失敗したら後段を停止するなどの規則を設定します。報告や生成ファイルなどの<span data-reviewed-term=\"c26_3_4\">成果物</span>は、どのソース版のものか確認します。</p><p>CIが成功しても、設定した検査の範囲で成功したことしか分かりません。人間の利用評価や実運用での障害、未登録の条件などは別に確認します。<span data-reviewed-term=\"c26_3_5\">CD</span>は継続的に配布可能な状態を維持する実践、または自動配備まで行う実践を指します。自動検査を設定したからといって自動公開も許可したことにはなりません。</p><div class=\"edu-table\"><table><thead><tr><th>工程</th><th>対象</th><th>判定</th></tr></thead><tbody><tr><td>単体テスト</td><td>計算関数の境界値</td><td>成功</td></tr><tr><td>統合テスト</td><td>読込→計算→表示</td><td>失敗</td></tr><tr><td>配布用ビルド</td><td>利用可能なファイル生成</td><td>未実施</td></tr></tbody></table></div><p>この表では上から順に工程を読み、二行目の失敗と三行目の未実施を区別します。実行されていないビルドを成功に数えません。実際のCIの画面では対象のcommitや実行したコマンド、終了状態、ログも確認します。</p><h3>検査工程の模擬判定</h3><p>三工程の模擬結果を表示します。</p><pre><code>checks = [('構文', True), ('単体', True), ('統合', False)]\nfor name, passed in checks:\n    print(name, '合格' if passed else '失敗')\n    if not passed:\n        break\nprint('公開は別途判断')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>構文 合格\n単体 合格\n統合 失敗\n公開は別途判断</pre></div><p>本物の検査は実行していません。実際のCIでは各工程の実行結果と終了状態を確認します。</p>",
     "detail": "",
     "examples": [
       {
@@ -444,7 +444,7 @@
     "introduces": [
       "observe"
     ],
-    "body": "<p>配備後に利用者が一覧を表示できないと報告したとします。原因を調べるには実際に何が起きたかを観察します。処理の事象を残す<span data-reviewed-term=\"c26_5_1\">ログ</span>、応答時間や件数などの数値である<span data-reviewed-term=\"c26_5_2\">メトリクス</span>を使う<span data-reviewed-term=\"c26_5_3\">監視</span>によって、正常時からの変化を調べます。</p><p>例えば版2.0を配備した直後に失敗率が上がったとします。配備と時期が一致することは原因の候補ですが、同時にDBの接続が失敗していたかもしれません。要求ごとの識別値を使って処理経路を結び付ける<span data-reviewed-term=\"c26_5_6\">トレース</span>などで追加確認します。特定条件で通知する<span data-reviewed-term=\"c26_5_5\">アラート</span>は対応のきっかけです。</p><p><span data-reviewed-term=\"c26_5_4\">障害対応</span>では、影響範囲、発生時刻、保存結果、利用者への通知、復旧の可否を確認します。秘密や不要な個人情報はログに含めません。次の教材例は失敗率を計算するだけで、失敗原因を特定するものではありません。</p><h3>模擬結果から失敗件数を求める</h3><p>この観測では5xxをサーバー側エラーとして集計します。</p><pre><code>statuses = [200, 503, 200, 500, 200]\nfailures = sum(1 for s in statuses if 500 &lt;= s &lt; 600)\nprint(failures, len(statuses))\nprint(failures / len(statuses))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2 5\n0.4</pre></div><p>5件中2件、40%です。観測対象の期間と件数が必要であり、原因はこの値だけで分かりません。</p>",
+    "body": "<p>配備後に利用者が一覧を表示できないと報告したとします。原因を調べるには実際に何が起きたかを観察します。処理の事象を残す<span data-reviewed-term=\"c26_5_1\">ログ</span>、応答時間や件数などの数値である<span data-reviewed-term=\"c26_5_2\">メトリクス</span>を使う<span data-reviewed-term=\"c26_5_3\">監視</span>によって、正常時からの変化を調べます。</p><p>例えば版2.0を配備した直後に失敗率が上がったとします。配備と時期が一致することは原因の候補ですが、同時にDBの接続が失敗していたかもしれません。要求ごとの識別値を使って処理経路を結び付ける<span data-reviewed-term=\"c26_5_6\">トレース</span>などで追加確認します。特定条件で通知する<span data-reviewed-term=\"c26_5_5\">アラート</span>は対応のきっかけです。</p><p><span data-reviewed-term=\"c26_5_4\">障害対応</span>では、影響範囲、発生時刻、保存結果、利用者への通知、復旧の可否を確認します。秘密や不要な個人情報はログに含めません。次の教材例は失敗率を計算するだけで、失敗原因を特定するものではありません。</p><p>架空の同一要求に関する観測記録です。各行は時刻、要求識別値、処理段階、観測結果の順です。</p><pre class=\"prediction\">10:00:01 demo-7 request accepted\n10:00:02 demo-7 database timeout\n10:00:02 demo-7 response 503\n10:00:03 demo-8 response 200</pre><p>demo-7の三行は同じ要求です。DB接続や取得の待機が失敗した可能性を調べますが、なぜタイムアウトしたかはこの記録だけでは決まりません。demo-8の成功は別要求の記録なので、demo-7の成功を意味しません。</p><h3>模擬結果から失敗件数を求める</h3><p>この観測では5xxをサーバー側エラーとして集計します。</p><pre><code>statuses = [200, 503, 200, 500, 200]\nfailures = sum(1 for s in statuses if 500 &lt;= s &lt; 600)\nprint(failures, len(statuses))\nprint(failures / len(statuses))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2 5\n0.4</pre></div><p>5件中2件、40%です。観測対象の期間と件数が必要であり、原因はこの値だけで分かりません。</p>",
     "detail": "",
     "examples": [
       {
@@ -693,7 +693,7 @@
     "requirement_reason": "任意：復習",
     "extra_questions": [
       {
-        "question": "次の差分案について最初に指摘することはどれですか？",
+        "question": "次の送料の変更案で、要求を満たす変更と別に確認が必要な変更を区別してください。どれを指摘しますか？",
         "options": [
           "差分が小さいので保存先の変更も承認する",
           "保存先変更の理由と影響",
@@ -709,38 +709,43 @@
         "requirement_reason": "必須：差分",
         "question_code": [
           {
-            "label": "教材用記録",
-            "code": "要求：送料の境界を3000円へ変更。\n差分案：境界変更と保存先ファイル名変更。",
-            "kind": "record"
+            "label": "要求と差分（実行不要）",
+            "kind": "record",
+            "code": "要求：送料が無料になる条件を3000円以上に変更。\n- return amount >= 5000\n+ return amount >= 3000\n- PATH = 'orders.csv'\n+ PATH = 'orders_new.csv'"
           }
         ],
         "assessment": "c26-maintenance-check-1",
-        "revision": "r7-c26-v2"
+        "revision": "r7-c26-v3"
       },
       {
-        "question": "次の記録でリファクタリングの完了を判定する前に確認するものはどれですか？",
+        "question": "次の二つの関数を比較します。外部動作を維持するリファクタリングとして、表示からどの問題が分かりますか？",
         "options": [
-          "新しい関数の長さと整理後のファイル数",
-          "正常入力の結果が一件だけ一致すること",
-          "旧仕様の出力と保存状態"
+          "0の入力だけで旧版と新版の結果が異なる",
+          "両方の入力で戻り値が完全に一致する",
+          "負数を拒否する旧動作が変わった"
         ],
         "correct": 2,
         "feedback": [
-          "動作の維持を示しません。",
-          "異常入力や副作用も確認が必要です。",
-          "維持すべき条件を検査します。"
+          "0ではどちらも1を返します。",
+          "-1ではNoneと0に分かれます。",
+          "旧版はNone、新版は0を返すため契約が変わっています。"
         ],
         "required": true,
         "requirement_reason": "必須：内部整理",
         "question_code": [
           {
-            "label": "教材用記録",
-            "code": "重複していた二関数を共通化。\n旧版は異常入力を拒否し保存しない。",
-            "kind": "record"
+            "code": "def old(n):\n    if n < 0:\n        return None\n    return n + 1\n\ndef new(n):\n    return n + 1\n\nfor n in [-1, 0]:\n    print(old(n), new(n))"
           }
         ],
         "assessment": "c26-maintenance-check-2",
-        "revision": "r7-c26-v2"
+        "revision": "r7-c26-v3",
+        "assessment_cases": [
+          {
+            "code": "def old(n):\n    if n < 0:\n        return None\n    return n + 1\n\ndef new(n):\n    return n + 1\n\nfor n in [-1, 0]:\n    print(old(n), new(n))",
+            "stdout": "None 0\n1 1\n",
+            "mode": "exec"
+          }
+        ]
       },
       {
         "question": "次の検査記録を版Cの承認に利用できますか？",

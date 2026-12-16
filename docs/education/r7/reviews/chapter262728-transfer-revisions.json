@@ -1,0 +1,525 @@
+{
+  "role": "author",
+  "status": "draft_revision",
+  "baseline": "3c195ac129a56ea1dfd5cba817f175e8787fad46",
+  "changes": [
+    {
+      "id": "review-diff",
+      "kind": "body",
+      "added": "<p>次は割引を変更する差分の簡略記録です。左端の-は削除、+は追加、記号のない行は周囲のコードです。二つの変更を別々に読みます。</p><pre class=\"prediction\">  def eligible(price):\n-     return price &gt; 1000\n+     return price &gt;= 1000\n- STORAGE = 'records.csv'\n+ STORAGE = 'new_records.csv'</pre><p>先頭の変更は1000円ちょうどを対象にします。後半は保存先の変更です。後半は割引条件を満たすために必要とは限りません。例えば既存記録を読まなくなる可能性を調べます。差分の-と+をそのままPythonとして実行しないでください。</p>",
+      "reason": "実際の差分記号と周囲の文脈を読む練習"
+    },
+    {
+      "id": "ci",
+      "kind": "body",
+      "added": "<div class=\"edu-table\"><table><thead><tr><th>工程</th><th>対象</th><th>判定</th></tr></thead><tbody><tr><td>単体テスト</td><td>計算関数の境界値</td><td>成功</td></tr><tr><td>統合テスト</td><td>読込→計算→表示</td><td>失敗</td></tr><tr><td>配布用ビルド</td><td>利用可能なファイル生成</td><td>未実施</td></tr></tbody></table></div><p>この表では上から順に工程を読み、二行目の失敗と三行目の未実施を区別します。実行されていないビルドを成功に数えません。実際のCIの画面では対象のcommitや実行したコマンド、終了状態、ログも確認します。</p>",
+      "reason": "成功・失敗・未実施を比較する観察記録"
+    },
+    {
+      "id": "observe",
+      "kind": "body",
+      "added": "<p>架空の同一要求に関する観測記録です。各行は時刻、要求識別値、処理段階、観測結果の順です。</p><pre class=\"prediction\">10:00:01 demo-7 request accepted\n10:00:02 demo-7 database timeout\n10:00:02 demo-7 response 503\n10:00:03 demo-8 response 200</pre><p>demo-7の三行は同じ要求です。DB接続や取得の待機が失敗した可能性を調べますが、なぜタイムアウトしたかはこの記録だけでは決まりません。demo-8の成功は別要求の記録なので、demo-7の成功を意味しません。</p>",
+      "reason": "実際に要求IDを使って経路を追う"
+    },
+    {
+      "id": "maintenance-check",
+      "index": 1,
+      "kind": "question",
+      "before": {
+        "question": "次の差分案について最初に指摘することはどれですか？",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "要求：送料の境界を3000円へ変更。\n差分案：境界変更と保存先ファイル名変更。",
+            "kind": "record"
+          }
+        ]
+      },
+      "after": {
+        "question": "次の送料の変更案で、要求を満たす変更と別に確認が必要な変更を区別してください。どれを指摘しますか？",
+        "question_code": [
+          {
+            "label": "要求と差分（実行不要）",
+            "kind": "record",
+            "code": "要求：送料が無料になる条件を3000円以上に変更。\n- return amount >= 5000\n+ return amount >= 3000\n- PATH = 'orders.csv'\n+ PATH = 'orders_new.csv'"
+          }
+        ]
+      },
+      "reason": "具体的な差分の読解へ変更"
+    },
+    {
+      "id": "maintenance-check",
+      "index": 2,
+      "kind": "question",
+      "before": {
+        "question": "次の記録でリファクタリングの完了を判定する前に確認するものはどれですか？",
+        "options": [
+          "新しい関数の長さと整理後のファイル数",
+          "正常入力の結果が一件だけ一致すること",
+          "旧仕様の出力と保存状態"
+        ],
+        "feedback": [
+          "動作の維持を示しません。",
+          "異常入力や副作用も確認が必要です。",
+          "維持すべき条件を検査します。"
+        ],
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "重複していた二関数を共通化。\n旧版は異常入力を拒否し保存しない。",
+            "kind": "record"
+          }
+        ],
+        "assessment_cases": null
+      },
+      "after": {
+        "question": "次の二つの関数を比較します。外部動作を維持するリファクタリングとして、表示からどの問題が分かりますか？",
+        "options": [
+          "0の入力だけで旧版と新版の結果が異なる",
+          "両方の入力で戻り値が完全に一致する",
+          "負数を拒否する旧動作が変わった"
+        ],
+        "feedback": [
+          "0ではどちらも1を返します。",
+          "-1ではNoneと0に分かれます。",
+          "旧版はNone、新版は0を返すため契約が変わっています。"
+        ],
+        "question_code": [
+          {
+            "code": "def old(n):\n    if n < 0:\n        return None\n    return n + 1\n\ndef new(n):\n    return n + 1\n\nfor n in [-1, 0]:\n    print(old(n), new(n))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def old(n):\n    if n < 0:\n        return None\n    return n + 1\n\ndef new(n):\n    return n + 1\n\nfor n in [-1, 0]:\n    print(old(n), new(n))",
+            "stdout": "None 0\n1 1\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      "reason": "リファクタリングの可否を実コードから判断"
+    },
+    {
+      "id": "ai-context",
+      "kind": "body",
+      "added": "<p>以下は架空データだけを使った依頼文の例です。実際の修正対象のコードは別途添付することを想定しています。</p><pre class=\"prediction\">目的：指定された分類の集計結果を正しくする。\n対象：集計関数と対応するテスト。\n入力：分類Aの値10、分類Bの値20。\n期待：分類Aを指定すると10。\n実際：30が返る。\n制約：入力データと保存形式を変更しない。\n検査：A、B、該当なしを比較する。\n不明な仕様は推測せず、前提として報告する。</pre><p>「30が返る」という観測と「分類条件が働いていないかもしれない」という仮説は別です。修正前に対象版とコードを確認し、仮説を検証します。</p>",
+      "reason": "実用的なAI指示の構造"
+    },
+    {
+      "id": "ai-gate",
+      "index": 4,
+      "kind": "question",
+      "before": {
+        "question": "次の二案が入力0で同じ結果を返します。追加の確認はどれですか？",
+        "options": [
+          "どちらも全入力で同じとみなす",
+          "仕様に従い1や2も比較する",
+          "テストを削除する"
+        ],
+        "feedback": [
+          "他の条件は未確認です。",
+          "1では案Bが誤ってTrueとなり、2では両案がTrueになります。",
+          "検証不能になります。"
+        ],
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "仕様：整数nが2以上ならTrue。\n案A：n >= 2\n案B：n > 0\n入力0では両方False。",
+            "kind": "record"
+          }
+        ],
+        "assessment_cases": null
+      },
+      "after": {
+        "question": "整数nが2以上ならTrueとする仕様です。次のコードで案Aと案Bの結果が異なる入力はどれですか？",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "feedback": [
+          "0は両方Falseです。",
+          "1では案AがFalse、案BがTrueとなり、案Bは仕様違反です。",
+          "2は両方Trueです。"
+        ],
+        "question_code": [
+          {
+            "code": "def a(n):\n    return n >= 2\n\ndef b(n):\n    return n > 0\n\nfor n in [0, 1, 2]:\n    print(n, a(n), b(n))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def a(n):\n    return n >= 2\n\ndef b(n):\n    return n > 0\n\nfor n in [0, 1, 2]:\n    print(n, a(n), b(n))",
+            "stdout": "0 False False\n1 False True\n2 True True\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      "reason": "仕様と複数案を実コードで照合"
+    },
+    {
+      "id": "cap-select",
+      "kind": "body",
+      "added": "<div class=\"edu-table\"><table><thead><tr><th>題材</th><th>教材用の入力例</th><th>最初の確認</th></tr></thead><tbody><tr><td>A：CLI集計</td><td>2026-01-01,読書,20 / 2026-01-02,運動,15</td><td>読書の合計20、件数1</td></tr><tr><td>B：データ検査</td><td>ID 4・数量2 / ID 4・数量-1</td><td>重複IDと負数を報告する条件</td></tr><tr><td>C：記録アプリ</td><td>ID 8・読書・未完了</td><td>指定IDだけを完了に変更</td></tr></tbody></table></div><p>この表は各題材を開始するための小さな入力例です。Aのスラッシュは二件の記録の区切りで、実際のCSVでは別々の行にします。BとCも表示用に簡略化しているため、実際に使うJSONやデータ構造は自分の仕様で決めます。検査用にはこの例とは異なる正常・異常データも作ってください。</p>",
+      "reason": "題材を選ぶための具体的な入力と期待動作"
+    },
+    {
+      "id": "cap-spec",
+      "kind": "body",
+      "added": "<div class=\"edu-table\"><table><thead><tr><th>受入基準の項目</th><th>記載例</th></tr></thead><tbody><tr><td>対象</td><td>指定分類だけの集計</td></tr><tr><td>入力</td><td>読書10、運動5、読書8</td></tr><tr><td>期待結果</td><td>読書なら合計18、件数2</td></tr><tr><td>保全</td><td>入力の内容に変化なし</td></tr><tr><td>異常条件</td><td>負数を拒否する仕様なら負数でエラー</td></tr></tbody></table></div><p>これはAの仕様書に記載できる例です。BやCなら入力・出力・保全条件を選んだ題材に合わせて置き換えます。表に書いた期待結果は実装を実行する前に算出します。</p>",
+      "reason": "自分の成果物に転用できる受入基準の書式"
+    },
+    {
+      "id": "cap-verify",
+      "kind": "body",
+      "added": "<div class=\"edu-table\"><table><thead><tr><th>ID</th><th>入力・条件</th><th>期待</th><th>観測</th><th>状態</th></tr></thead><tbody><tr><td>T1</td><td>有効2件</td><td>合計12</td><td>12</td><td>合格</td></tr><tr><td>T2</td><td>不正型</td><td>拒否</td><td>受理</td><td>不合格</td></tr><tr><td>T3</td><td>保存失敗</td><td>未保存・失敗表示</td><td>未実施</td><td>未確認</td></tr></tbody></table></div><p>上の表は架空の検査記録です。T1だけの成功を全体成功としません。T2は仕様違反なので再現条件を保存し、T3はまだ結果が分かりません。実際の記録には対象版、元データの状態、ログへの参照も加えます。</p>",
+      "reason": "合格・不合格・未確認の実用的な記録例"
+    },
+    {
+      "id": "cap-build",
+      "index": 6,
+      "kind": "question",
+      "before": {
+        "question": "次のテスト結果が得られました。次に何を調べますか？",
+        "options": [
+          "不正入力や境界値への動作",
+          "正常入力三件が合格したので全仕様が満たされたと判断する",
+          "異常入力の検査を省いて実データへ適用する"
+        ],
+        "feedback": [
+          "未確認の条件を検証します。",
+          "検査範囲が限定されています。",
+          "保全や失敗が未確認です。"
+        ],
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "正常入力3件で結果が期待値と一致。\n異常入力は未検査。",
+            "kind": "record"
+          }
+        ],
+        "assessment_cases": null
+      },
+      "after": {
+        "question": "数量は1以上の組み込み整数だけを受理する仕様です。次のAI生成コードの実行結果から、どの入力で仕様違反を発見できますか？",
+        "options": [
+          "0",
+          "1",
+          "文字列の'1'"
+        ],
+        "feedback": [
+          "0はTrueになりますが、仕様では拒否する必要があります。",
+          "1はTrueであり仕様どおりです。",
+          "文字列はFalseなので仕様どおりです。"
+        ],
+        "question_code": [
+          {
+            "code": "def accept(n):\n    return type(n) is int and n >= 0\nfor n in [0, 1, '1']:\n    print(accept(n))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def accept(n):\n    return type(n) is int and n >= 0\nfor n in [0, 1, '1']:\n    print(accept(n))",
+            "stdout": "True\nTrue\nFalse\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      "reason": "実装を読んで境界欠陥を特定する"
+    },
+    {
+      "id": "cap-verify",
+      "index": 3,
+      "kind": "question",
+      "before": {
+        "question": "次のテストで確認できたことはどれですか？",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "代替保存関数がOSErrorを発生。\n登録関数が失敗として表示した。",
+            "kind": "record"
+          }
+        ],
+        "assessment_cases": null
+      },
+      "after": {
+        "question": "次のコードでは実際の保存の代わりに例外を発生させています。この実行で確認できることはどれですか？",
+        "question_code": [
+          {
+            "code": "def store(value):\n    raise OSError('demo failure')\n\ndef register(value):\n    try:\n        store(value)\n    except OSError:\n        return '失敗'\n    return '保存済み'\nprint(register('A'))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def store(value):\n    raise OSError('demo failure')\n\ndef register(value):\n    try:\n        store(value)\n    except OSError:\n        return '失敗'\n    return '保存済み'\nprint(register('A'))",
+            "stdout": "失敗\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      "reason": "失敗の模擬検査を実コードで読む"
+    },
+    {
+      "id": "cap-change",
+      "index": 6,
+      "kind": "question",
+      "before": {
+        "question": "次の検査結果から何を判断しますか？",
+        "options": [
+          "新機能合格、旧仕様の回帰は要修正",
+          "新機能の検査が成功したので旧仕様の失敗を無視する",
+          "旧入力に対する期待値を無断で変更し、合格と記録する"
+        ],
+        "feedback": [
+          "維持条件に違反しています。",
+          "旧仕様が失敗しています。",
+          "問題を隠します。"
+        ],
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "新機能の検査成功。\n旧入力に対する出力の検査失敗。",
+            "kind": "record"
+          }
+        ],
+        "assessment_cases": null
+      },
+      "after": {
+        "question": "旧仕様では負数も合計し、新仕様ではminimumを指定した場合だけ値を絞ります。次のコードの実行結果をどう判定しますか？",
+        "options": [
+          "指定時は合格、未指定時の旧仕様は不合格",
+          "三つの出力がいずれも仕様に適合する",
+          "未指定時は合格、指定時の新仕様だけが不合格"
+        ],
+        "feedback": [
+          "旧版2に対して未指定の新版4なので回帰があります。指定3では4が正しいです。",
+          "未指定の場合に負数を除外してしまいます。",
+          "未指定時の結果が変わっており、指定時は正しいです。"
+        ],
+        "question_code": [
+          {
+            "code": "def old(values):\n    return sum(values)\n\ndef new(values, minimum=None):\n    if minimum is None:\n        minimum = 0\n    return sum(v for v in values if v >= minimum)\n\nvalues = [4, -2]\nprint(old(values))\nprint(new(values))\nprint(new(values, 3))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def old(values):\n    return sum(values)\n\ndef new(values, minimum=None):\n    if minimum is None:\n        minimum = 0\n    return sum(v for v in values if v >= minimum)\n\nvalues = [4, -2]\nprint(old(values))\nprint(new(values))\nprint(new(values, 3))",
+            "stdout": "2\n4\n4\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      "reason": "新機能と旧仕様の回帰をコードから判定"
+    }
+  ],
+  "reports": [
+    {
+      "chapter": 26,
+      "all": {
+        "n": 27,
+        "pos": [
+          9,
+          9,
+          9
+        ],
+        "s": [
+          12,
+          11,
+          12,
+          11
+        ]
+      },
+      "fresh": {
+        "n": 8,
+        "pos": [
+          2,
+          3,
+          3
+        ],
+        "s": [
+          3,
+          3,
+          4,
+          4
+        ]
+      },
+      "blocks": [
+        {
+          "id": "maintenance-check",
+          "n": 8,
+          "pos": [
+            2,
+            3,
+            3
+          ],
+          "s": [
+            3,
+            3,
+            4,
+            4
+          ]
+        }
+      ],
+      "cases": 1
+    },
+    {
+      "chapter": 27,
+      "all": {
+        "n": 27,
+        "pos": [
+          9,
+          9,
+          9
+        ],
+        "s": [
+          15,
+          11,
+          6,
+          7
+        ]
+      },
+      "fresh": {
+        "n": 8,
+        "pos": [
+          2,
+          3,
+          3
+        ],
+        "s": [
+          4,
+          4,
+          0,
+          0
+        ]
+      },
+      "blocks": [
+        {
+          "id": "ai-gate",
+          "n": 8,
+          "pos": [
+            2,
+            3,
+            3
+          ],
+          "s": [
+            4,
+            4,
+            0,
+            0
+          ]
+        }
+      ],
+      "cases": 2
+    },
+    {
+      "chapter": 28,
+      "all": {
+        "n": 48,
+        "pos": [
+          16,
+          16,
+          16
+        ],
+        "s": [
+          23,
+          25,
+          19,
+          20
+        ]
+      },
+      "fresh": {
+        "n": 40,
+        "pos": [
+          10,
+          15,
+          15
+        ],
+        "s": [
+          15,
+          17,
+          19,
+          20
+        ]
+      },
+      "blocks": [
+        {
+          "id": "cap-spec",
+          "n": 8,
+          "pos": [
+            2,
+            3,
+            3
+          ],
+          "s": [
+            3,
+            4,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "cap-build",
+          "n": 8,
+          "pos": [
+            2,
+            3,
+            3
+          ],
+          "s": [
+            3,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "cap-verify",
+          "n": 8,
+          "pos": [
+            2,
+            3,
+            3
+          ],
+          "s": [
+            3,
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "id": "cap-change",
+          "n": 8,
+          "pos": [
+            2,
+            3,
+            3
+          ],
+          "s": [
+            3,
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "id": "cap-deliver",
+          "n": 8,
+          "pos": [
+            2,
+            3,
+            3
+          ],
+          "s": [
+            3,
+            3,
+            4,
+            4
+          ]
+        }
+      ],
+      "cases": 5
+    }
+  ],
+  "limits": "実コード・差分・検査記録への転移評価を強化。全著者再読、実行・UI・独立審査は未完。"
+}

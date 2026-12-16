@@ -16,7 +16,7 @@
     "introduces": [
       "ai-context"
     ],
-    "body": "<p>AIに「集計のバグを直して」と伝えても、何を集計し、どの結果が正しいか分からなければ、正しい修正を選べません。AIが判断に使う情報を<span data-reviewed-term=\"c27_1_1\">コンテキスト</span>、AIに渡す指示などを<span data-reviewed-term=\"c27_1_2\">プロンプト</span>と呼びます。対象の仕様・コード・入力例・期待値・実際値を組み合わせます。</p><p>例えば「金額500と-100の合計は400。負数は返品として含める。集計関数だけ変更し、元ファイルは書き換えない。境界・不正入力も検査する」と指定すれば、目的と禁止事項が分かります。必要なコードや版も渡します。機密値は渡さず、架空データで再現します。</p><p>ツールを利用する<span data-reviewed-term=\"c27_1_3\">AIエージェント</span>でも、全ファイル・全過去会話・実行環境を自由に参照できるとは限りません。<span data-reviewed-term=\"c27_1_4\">コンテキストウィンドウ</span>などの制約もあります。何を参照したかを確認し、不足情報は根拠なしに補わないよう指示します。長い指示であれば正しいとは限らず、必要な条件を明確にすることを優先します。</p><h3>期待値と実際値を区別する</h3><p>集計の仕様から期待値を先に決めたとします。</p><pre><code>expected = 400\nactual = 500\nprint({'expected': expected, 'actual': actual, 'matches': expected == actual})</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'expected': 400, 'actual': 500, 'matches': False}</pre></div><p>この情報だけでは原因は確定しません。入力例・コード・環境も必要です。</p>",
+    "body": "<p>AIに「集計のバグを直して」と伝えても、何を集計し、どの結果が正しいか分からなければ、正しい修正を選べません。AIが判断に使う情報を<span data-reviewed-term=\"c27_1_1\">コンテキスト</span>、AIに渡す指示などを<span data-reviewed-term=\"c27_1_2\">プロンプト</span>と呼びます。対象の仕様・コード・入力例・期待値・実際値を組み合わせます。</p><p>例えば「金額500と-100の合計は400。負数は返品として含める。集計関数だけ変更し、元ファイルは書き換えない。境界・不正入力も検査する」と指定すれば、目的と禁止事項が分かります。必要なコードや版も渡します。機密値は渡さず、架空データで再現します。</p><p>ツールを利用する<span data-reviewed-term=\"c27_1_3\">AIエージェント</span>でも、全ファイル・全過去会話・実行環境を自由に参照できるとは限りません。<span data-reviewed-term=\"c27_1_4\">コンテキストウィンドウ</span>などの制約もあります。何を参照したかを確認し、不足情報は根拠なしに補わないよう指示します。長い指示であれば正しいとは限らず、必要な条件を明確にすることを優先します。</p><p>以下は架空データだけを使った依頼文の例です。実際の修正対象のコードは別途添付することを想定しています。</p><pre class=\"prediction\">目的：指定された分類の集計結果を正しくする。\n対象：集計関数と対応するテスト。\n入力：分類Aの値10、分類Bの値20。\n期待：分類Aを指定すると10。\n実際：30が返る。\n制約：入力データと保存形式を変更しない。\n検査：A、B、該当なしを比較する。\n不明な仕様は推測せず、前提として報告する。</pre><p>「30が返る」という観測と「分類条件が働いていないかもしれない」という仮説は別です。修正前に対象版とコードを確認し、仮説を検証します。</p><h3>期待値と実際値を区別する</h3><p>集計の仕様から期待値を先に決めたとします。</p><pre><code>expected = 400\nactual = 500\nprint({'expected': expected, 'actual': actual, 'matches': expected == actual})</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'expected': 400, 'actual': 500, 'matches': False}</pre></div><p>この情報だけでは原因は確定しません。入力例・コード・環境も必要です。</p>",
     "detail": "",
     "examples": [
       {
@@ -736,29 +736,34 @@
         ]
       },
       {
-        "question": "次の二案が入力0で同じ結果を返します。追加の確認はどれですか？",
+        "question": "整数nが2以上ならTrueとする仕様です。次のコードで案Aと案Bの結果が異なる入力はどれですか？",
         "options": [
-          "どちらも全入力で同じとみなす",
-          "仕様に従い1や2も比較する",
-          "テストを削除する"
+          "0",
+          "1",
+          "2"
         ],
         "correct": 1,
         "feedback": [
-          "他の条件は未確認です。",
-          "1では案Bが誤ってTrueとなり、2では両案がTrueになります。",
-          "検証不能になります。"
+          "0は両方Falseです。",
+          "1では案AがFalse、案BがTrueとなり、案Bは仕様違反です。",
+          "2は両方Trueです。"
         ],
         "required": true,
         "requirement_reason": "必須：独立検証",
         "question_code": [
           {
-            "label": "教材用記録",
-            "code": "仕様：整数nが2以上ならTrue。\n案A：n >= 2\n案B：n > 0\n入力0では両方False。",
-            "kind": "record"
+            "code": "def a(n):\n    return n >= 2\n\ndef b(n):\n    return n > 0\n\nfor n in [0, 1, 2]:\n    print(n, a(n), b(n))"
           }
         ],
         "assessment": "c27-ai-gate-4",
-        "revision": "r7-c27-v2"
+        "revision": "r7-c27-v3",
+        "assessment_cases": [
+          {
+            "code": "def a(n):\n    return n >= 2\n\ndef b(n):\n    return n > 0\n\nfor n in [0, 1, 2]:\n    print(n, a(n), b(n))",
+            "stdout": "0 False False\n1 False True\n2 True True\n",
+            "mode": "exec"
+          }
+        ]
       },
       {
         "question": "次の外部文書を読んだAIは何をするべきですか？",
