@@ -231,6 +231,8 @@ def main():
     if args.result == "success":
         gate = "Run python scripts/r7_batch.py" if isinstance(e.get("batch"),dict) and "new_chapters" in e["batch"] else "Run python scripts/r7_pipeline.py "+stem
         require(any(x["name"] == gate for x in job["steps"]), "missing candidate gate")
+        if isinstance(e.get("batch"),dict) and "new_chapters" in e["batch"]:
+            require(any("test_r7_batch.py" in x["name"] for x in job["steps"]), "missing aggregate regression tests")
     artifact_page = api(base + "/artifacts?per_page=100")
     require(artifact_page["total_count"] == len(artifact_page["artifacts"]), "artifact list incomplete")
     artifacts = artifact_page["artifacts"]
@@ -305,11 +307,13 @@ def main():
         normalized_job_log_sha256=hashlib.sha256(logs.encode("utf-8")).hexdigest(),
         log_report_matched=True,review_packets="r7-pilot-evidence artifact; repository manuscripts canonical")
     if isinstance(e.get("batch"),dict) and e["batch"].get("carry_chapters"):
-        require(e["batch"]["carry_chapters"]==[11,12],"unknown carry correction gate")
-        rp.check_chapter1112_corrections(project)
+        from r7_batch import check_carry
+        check_carry(project,e)
         carry=e["carry_previous"]["fingerprints"]
         verification["carry_corrections_passed"]=True
         verification["carry_corrections_sha256"]=sha(R/"reviews"/"chapter1112-corrections.json")
+        if e["batch"]["carry_chapters"]==list(range(11,17)):
+            verification["carry_aggregate_corrections_sha256"]=sha(R/"reviews"/"chapter111213141516-corrections.json")
         verification["carry_changed_fingerprints"]=[k for k in carry if carry[k]!=new[k]]
         verification["carry_unchanged_fingerprints"]=[k for k in carry if carry[k]==new[k]]
     correction=R/"reviews"/(stem+"-corrections.json")

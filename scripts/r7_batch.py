@@ -16,12 +16,13 @@ def require(ok, reason):
 def scope(chapters, batch):
     new = batch["new_chapters"]
     carry = batch.get("carry_chapters", [])
-    require(1 <= len(new) <= 4 and len(carry) <= 2, "batch size")
+    require(1 <= len(new) <= 4 and len(carry) <= 6, "batch size")
     require(new == list(range(new[0], new[-1]+1)), "nonconsecutive new chapters")
     require(chapters == carry + new and chapters == list(range(chapters[0],chapters[-1]+1)),
             "batch scope")
     require(all(isinstance(n,int) and 1<=n<=28 for n in chapters), "chapter range")
-    require(not carry or carry == [11,12] and new == [13,14,15,16], "unsupported carry-over")
+    require(not carry or (carry == [11,12] and new == [13,14,15,16]) or
+            (carry == list(range(11,17)) and new == list(range(17,21))), "unsupported carry-over")
     return chapters
 
 def downstream(plan, roots):
@@ -107,6 +108,33 @@ def check_plan(p):
             require(rp.load(rp.ROOT/rec["terms_path"])==p.chapter_terms[int(chapter)],"reviewed dictionary differs")
     return plan
 
+def check_carry(p,e):
+    carry=e["batch"].get("carry_chapters",[])
+    if not carry:
+        return
+    expected={i for ch in carry for i in rp.chapter_ids(p,str(ch))}
+    prior=e["carry_previous"]
+    require(set(prior["fingerprints"])==expected,"carry fingerprint scope")
+    if carry==[11,12]:
+        rp.check_chapter1112_corrections(p)
+    elif carry==list(range(11,17)):
+        old_path=rp.R/"reviews"/"chapter111213141516-evidence.json"
+        old=rp.load(old_path)
+        require(old["status"]=="carried_to_aggregate" and
+                old.get("superseded_by")=="docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+                "carry predecessor not explicitly superseded")
+        previous=old["previous_round"]
+        require(prior["candidate_commit"]==previous["candidate_commit"] and
+                prior["fingerprints"]==previous["fingerprints"] and prior["ci"]==previous["ci"],
+                "carry evidence differs from independently reviewed version")
+        require(previous["independent_review"]["status"]=="failed" and
+                previous["independent_review"]["section_passed"]==22 and
+                previous["independent_review"]["section_failed"]==22,"carry review scope")
+        rp.check_chapter1112_corrections(p)
+        rp.check_chapter111213141516_corrections(p)
+    else:
+        raise ValueError("unknown carry ledger")
+
 def check_candidate(p, evidence_path):
     e=rp.load(evidence_path)
     chapters=scope(e["scope"]["chapters"],e["batch"])
@@ -125,11 +153,7 @@ def check_candidate(p, evidence_path):
     require(set(prior).isdisjoint(ids),"prior/candidate overlap")
     if e.get("status") != "approved":
         require(set(p.current)==set(prior)|set(ids),"unaccounted canonical lessons")
-    if e["batch"].get("carry_chapters"):
-        require(e["batch"]["carry_chapters"]==[11,12],"unknown carry ledger")
-        rp.check_chapter1112_corrections(p)
-        carry=e["carry_previous"]
-        require(set(carry["fingerprints"])==set(i for ch in (11,12) for i in rp.chapter_ids(p,str(ch))),"carry fingerprint scope")
+    check_carry(p,e)
     if chapters==list(range(11,17)) and (rp.R/"reviews"/"chapter111213141516-corrections.json").exists():
         rp.check_chapter111213141516_corrections(p)
     reports=rp.check_new_pair(p,tuple(map(str,chapters)))
@@ -146,6 +170,13 @@ def check_all():
     for path in sorted((rp.R/"reviews").glob("chapter*-evidence.json")):
         e=rp.load(path)
         if isinstance(e.get("batch"),dict) and "new_chapters" in e["batch"]:
+            if e.get("status")=="carried_to_aggregate":
+                target=rp.ROOT/e["superseded_by"]
+                successor=rp.load(target)
+                require(not e.get("automation",{}).get("ready"),"superseded candidate still ready")
+                require(successor.get("batch",{}).get("carry_chapters")==e["scope"]["chapters"],"superseded scope not covered")
+                require(target.name=="chapter11121314151617181920-evidence.json","unknown superseding batch")
+                continue
             check_candidate(p,path)
     print("R7 batch schedule and dependency checks passed; no independent approval inferred.")
 

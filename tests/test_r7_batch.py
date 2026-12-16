@@ -38,6 +38,8 @@ class BatchTests(unittest.TestCase):
     def test_batch_scope(self):
         self.assertEqual(b.scope([11,12,13,14,15,16],{"carry_chapters":[11,12],"new_chapters":[13,14,15,16]}),list(range(11,17)))
         self.assertEqual(b.scope([17,18,19,20],{"new_chapters":[17,18,19,20]}),list(range(17,21)))
+        self.assertEqual(b.scope(list(range(11,21)),{"carry_chapters":list(range(11,17)),"new_chapters":list(range(17,21))}),list(range(11,21)))
+        with self.assertRaises(ValueError):b.scope(list(range(12,21)),{"carry_chapters":list(range(12,17)),"new_chapters":list(range(17,21))})
         for chapters,plan in (([13,14,15,16,17],{"new_chapters":[13,14,15,16,17]}),([13,15],{"new_chapters":[13,15]}),([12,13],{"carry_chapters":[12],"new_chapters":[13]})):
             with self.assertRaises(ValueError):b.scope(chapters,plan)
 

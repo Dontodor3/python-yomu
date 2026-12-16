@@ -161,6 +161,7 @@ def check_integrated_approval(p,rec=None):
 
 def check_chapter111213141516_corrections(p):
     """Check exact manuscript deltas against the reviewed candidate."""
+    import subprocess
     ledger=load(R/'reviews'/'chapter111213141516-corrections.json')
     base=ledger['baseline']
     assert base=='93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3'
@@ -187,6 +188,9 @@ def check_chapter111213141516_corrections(p):
             assert len(aq)==len(bq)
             qdelta=[{'index':i,'before':pick(x),'after':pick(y)} for i,(x,y) in enumerate(zip(aq,bq)) if pick(x)!=pick(y)]
             assert qdelta==rows[ident]['questions'],ident
+            for delta in qdelta:
+                assert delta['before'].get('assessment')==delta['after'].get('assessment'),ident
+                assert delta['after'].get('revision') and delta['before'].get('revision')!=delta['after']['revision'],ident
         rel=f'src/redesign-r3/terms-chapter{ch}.json'
         a=old(rel); b=load(ROOT/rel)
         keys={k for k in set(a)|set(b) if a.get(k)!=b.get(k)}
