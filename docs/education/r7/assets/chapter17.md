@@ -1,0 +1,3 @@
+# 第17章 資産索引（初稿）
+旧6.2実本文の二進小数0.101、有限桁近似、20桁表示、許容誤差、整数円/Decimal、6.3の負数・偶数丸め・format、6.4の引用符・改行・raw文字列、M3/M3A/M4の位取りと二進法を確認。旧図の説明内容を表に再構成。現段階は初稿、全意味単位比較・著者点検・独立審査は未完。Python3.14公式資料を確認：https://docs.python.org/3.14/tutorial/floatingpoint.html、https://docs.python.org/3.14/library/decimal.html、https://docs.python.org/3.14/howto/unicode.html、https://docs.python.org/3.14/library/stdtypes.html、https://docs.python.org/3.14/library/string.html#format-specification-mini-language。
+6節、24問、15例。

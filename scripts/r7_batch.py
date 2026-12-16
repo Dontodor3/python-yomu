@@ -130,6 +130,8 @@ def check_candidate(p, evidence_path):
         rp.check_chapter1112_corrections(p)
         carry=e["carry_previous"]
         require(set(carry["fingerprints"])==set(i for ch in (11,12) for i in rp.chapter_ids(p,str(ch))),"carry fingerprint scope")
+    if chapters==list(range(11,17)) and (rp.R/"reviews"/"chapter111213141516-corrections.json").exists():
+        rp.check_chapter111213141516_corrections(p)
     reports=rp.check_new_pair(p,tuple(map(str,chapters)))
     data={"approved_fingerprints":prior,"reports":reports,"approved_count":len(prior),"new_count":len(ids)}
     stem="chapter"+"".join(map(str,chapters))
