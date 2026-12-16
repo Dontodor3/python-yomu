@@ -25,6 +25,13 @@ class Mutation(unittest.TestCase):
   status=p.status(self.project,write=False)
   if p.load(p.R/'reviews'/'chapter78-evidence.json')['status']=='correction_ci_pending':
    self.assertTrue(all(status['chapter_gates'][str(ch)]['status']=='pending' for ch in (7,8)))
+ def test_prior_eight_chapters_preserved(self):
+  if not (p.r6.SRC/'redesign-r3'/'chapter10.json').exists():self.skipTest('chapter 10 not written')
+  ev=p.check_pair_approval(self.project,('7','8'),'chapter78-evidence.json')
+  self.assertEqual(len(ev['fingerprints']),15)
+  status=p.status(self.project,write=False)
+  self.assertTrue(all(status['chapter_gates'][str(ch)]['status']=='approved' for ch in range(1,9)))
+  self.assertTrue(all(next(x for x in status['rows'] if x['id']==id)['independent_ai']=='passed' for id in ev['fingerprints']))
  def test_removed_marker(self):
   x=self.project.packet('run');x['lesson']['body']=x['lesson']['body'].replace('<span data-reviewed-term="cpu">CPU</span>','CPU',1);x=self.packet(x);self.assertTrue(p.check_cards(x,self.decisions['run']))
  def test_wrong_marker_location(self):
