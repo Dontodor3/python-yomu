@@ -1,0 +1,546 @@
+{
+  "role": "independent_ai",
+  "session_ref": "2026-12-16 審査チャット1 第7・8章一括独立教育審査",
+  "reviewed_commit": "7b83025e56a5ff83c1c56a7a61352841d0c6006b",
+  "manuscript_commit": "4711035afc493c760150a0a40f2affb67b90bab7",
+  "mechanical_commit": "4711035afc493c760150a0a40f2affb67b90bab7",
+  "mechanical_run": 49665786067,
+  "scope": "全15節本文・詳細・全77問・49例・局所辞典100カード・新辞典26語・資産索引・関連旧原稿・prepare候補一覧・CI/原稿同一性・共通UI。既承認42節は同一fingerprintと承認記録を照合して再利用。",
+  "prior_approval": {
+    "path": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+    "blob": "b52e867b578adbbcc2ed656ccf790404835a7336",
+    "unchanged_count": 42
+  },
+  "mechanical": {
+    "run": 49665786067,
+    "job": 152976338967,
+    "steps_success": 25,
+    "all_fingerprints_match": 57,
+    "artifact": 16940995006,
+    "packet_source_git_blob_match": true,
+    "independent_cpython_cases": 119,
+    "independent_cpython_errors": 0,
+    "exact_normalized_fresh_code_reuse": 0
+  },
+  "limits": "CIのブラウザ・実Pyodide証拠を再利用。独立ブラウザ再実行、fingerprint独自再生成、Python recordコマンド、人間試読、物理端末、旧教材全意味単位の完全比較、公式原典全再取得は未実施。既調査公式仕様は再利用し、独立CPythonで有限例・演習実行ケース・モデル計119を実行。利用量未計測。",
+  "publication": "prohibited",
+  "chapter": 8,
+  "manuscript_blob": "03890084c991738849d99c59d7a70e84e5c6b1e1",
+  "lessons": {
+    "tuple": {
+      "fingerprint": "cfb3cf1f24942d1762b4d51fb2da76efd6d3246f9360792261d72c64caa308a1",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "一要素のタプル",
+          "evidence": "座標、コンマと一要素、分解、一つの戻り値を順に説明。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "一要素のタプル",
+          "evidence": "再束縛と内側listの変更は正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "一要素のタプル",
+          "evidence": "旧8.6の主資産を保持。"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "一要素のタプル",
+          "evidence": "4問、必須3。不変性と固定組選択を必須評価へ。 修正要求：C8-03"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "一要素のタプル",
+          "evidence": "局所辞典で参照先の不変性を説明。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C8-03",
+          "severity": "medium",
+          "sections": [
+            "tuple",
+            "sets",
+            "choose-structure"
+          ],
+          "category": "assessment",
+          "anchor": "一要素のタプル",
+          "finding": "F27：タプルの必須3問は記法・分解・一つの戻り値のみで、タプル自身の位置の不変性と再束縛の区別を問わない。構造選択の必須問はlist/dict/setだけで、固定組のtuple選択とADTの基本分類を測らない（ADTは設計L1、スタック/キューはL2）。集合演算の必須問は共通部分・差集合だけ。和集合、対称差、部分集合と単一要素の所属の違いの直接確認がない。",
+          "fix": "既存問の置換・統合を優先し、必須でタプルの要素置換と再束縛/固定組の選択、和集合・対称差・部分集合の意味を確認。ADTは実装から分離された操作の性質である基本分類を確認し、スタック/キュー実装や細部は任意のまま。集合の演算子暗記のみを要求しない。"
+        }
+      ]
+    },
+    "dictionary": {
+      "fingerprint": "e5aec533e9269017f98f1a33cff227cfd4c2419bbc7cdca0f7b08e24f627b66a",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "同じキーを重ねて指定すれば後の値が残ります",
+          "evidence": "商品コードと価格を位置取得と対比。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "同じキーを重ねて指定すれば後の値が残ります",
+          "evidence": "更新・追加・削除・欠損・挿入順は正確。"
+        },
+        "legacy": {
+          "status": "fail",
+          "anchor": "同じキーを重ねて指定すれば後の値が残ります",
+          "evidence": "旧8.7の異型等価キー・逆引き資産に不足。 修正要求：C8-01"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "同じキーを重ねて指定すれば後の値が残ります",
+          "evidence": "4問、必須3。キー/位置、組数、欠損。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "同じキーを重ねて指定すれば後の値が残ります",
+          "evidence": "キー/値対応表は実値と一致。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C8-01",
+          "severity": "medium",
+          "sections": [
+            "dictionary",
+            "sets"
+          ],
+          "category": "legacy",
+          "anchor": "同じキーを重ねて指定すれば後の値が残ります",
+          "finding": "旧8.7は同じキーとは同じ表記に限らない（1と1.0）、値から一意に逆引きできない旨を説明。旧8.10はlen({1, 1.0, True})==1という等価性の反例、位置取得のTypeError、set自体を要素にできない例を持つ。新稿はキーの一意性・setの等しい要素という定義はあるが重要反例を落とし、既習5章の型の違いと等価の区別へ接続できない。旧8.11は集合演算自体の結果がsetで元を変えないと明示、新稿は本文の表示が全てsortedによるlistで、本文に型・元対象非変更を明示していない（実行例task・詳細だけ）。",
+          "fix": "1と1.0の同一キー／異型で等価な集合要素の短い反例とキー/値の非対称性を復元。集合演算結果は集合型、sortedは別の表示用リスト、通常演算は元を変更しないと本文で説明。位置アクセス不可・setを直接要素にできないなどの詳しい仕様は必要な場合に参照/第9章hashableへ明示移管し、旧8.7/8.10/8.11の資産索引に行き先を記録。"
+        }
+      ]
+    },
+    "dict-walk": {
+      "fingerprint": "2c6965ee34976b6753959cfe3f0facfd205b802cee963b4f5b569e6b51731a42",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "商品Aの在庫が0個、商品Bが未登録",
+          "evidence": "在庫0と未登録の導入は矛盾あり。"
+        },
+        "accuracy": {
+          "status": "fail",
+          "anchor": "商品Aの在庫が0個、商品Bが未登録",
+          "evidence": "getと頻度集計のコード・3モデルは正確。 修正要求：C8-02"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "商品Aの在庫が0個、商品Bが未登録",
+          "evidence": "旧8.8のNone/欠損比較の説明を改善。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "商品Aの在庫が0個、商品Bが未登録",
+          "evidence": "4問、必須3。登録値0、キー反復、頻度。itemsは章末必須。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "商品Aの在庫が0個、商品Bが未登録",
+          "evidence": "表とモデルは正確。初出専門語のリンクを補う。 修正要求：C78-01"
+        }
+      },
+      "defects": [
+        {
+          "id": "C8-02",
+          "severity": "major",
+          "sections": [
+            "dict-walk",
+            "structure-check"
+          ],
+          "category": "accuracy",
+          "anchor": "商品Aの在庫が0個、商品Bが未登録",
+          "finding": "8.3導入はBが未登録だが直後の辞書はB: Noneで登録済み、未登録はC。登録有無とNoneを区別する中心概念を冒頭で矛盾させている。さらに8.7の例題2でif key not in pricesが未導入のまま登場（第1〜7章本文および8.3のin説明にはnot inの導入なし）。",
+          "fix": "8.3の状況をA=0、B=登録済みだが値None（例：在庫数未確認）、C=未登録とコードと一致させる。inはキーの存在、not inはその否定であることを8.3で明確に導入して8.7では短く再掲。登録値Noneと欠損をgetだけで区別できない実例または判断を復元し、前提と実際のケースを照合する。"
+        },
+        {
+          "id": "C78-01",
+          "severity": "minor",
+          "sections": [
+            "for-items",
+            "range",
+            "accumulate",
+            "dict-walk",
+            "sets",
+            "nested-data"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "商品Aの在庫が0個、商品Bが未登録",
+          "finding": "章別prepare候補一覧では学習上重要な既習用語への初出解説リンクが不足する例がある：7.1 NameError/文字列、7.2 シーケンス/ValueError、7.3 参照/NameError、8.3 メソッド/タプル、8.4 ハッシュ値/KeyError、8.5 キー（最初の用例の意味を修正してリンク）/IndexError/KeyError。新辞典のrangeと複合代入が一律compound_stmtsを出典とするため参照先が直接の仕様ではない。",
+          "fix": "単なる一般語や部分一致はリンクしない。上記の節内初出の意味ある専門語を文脈判定して局所説明・リンクを追加。既存辞典の旧章定義は変更しない。rangeは標準型range、複合代入はsimple_stmtsの該当仕様を新章辞典に参照。章内初出の要件を満たし、旧42節のfingerprint保全。"
+        }
+      ]
+    },
+    "sets": {
+      "fingerprint": "d2e88ba67aab924d5285b8d4ea9865a3c21f9b1765b81d4c949599ba8ca69c84",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "部分集合",
+          "evidence": "登録件数と種類数、演算と部分集合を導入。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "部分集合",
+          "evidence": "集合出力用sorted、空set、差集合等のコードは正確。"
+        },
+        "legacy": {
+          "status": "fail",
+          "anchor": "部分集合",
+          "evidence": "旧8.10/8.11の等価反例・演算結果型と元集合非変更の説明不足。 修正要求：C8-01"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "部分集合",
+          "evidence": "5問、必須4。和集合/対称差/部分集合の必須評価がない。 修正要求：C8-03"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "部分集合",
+          "evidence": "共通部分のSVGは1、2、3配置が説明と一致。 修正要求：C78-01"
+        }
+      },
+      "defects": [
+        {
+          "id": "C8-01",
+          "severity": "medium",
+          "sections": [
+            "dictionary",
+            "sets"
+          ],
+          "category": "legacy",
+          "anchor": "部分集合",
+          "finding": "旧8.7は同じキーとは同じ表記に限らない（1と1.0）、値から一意に逆引きできない旨を説明。旧8.10はlen({1, 1.0, True})==1という等価性の反例、位置取得のTypeError、set自体を要素にできない例を持つ。新稿はキーの一意性・setの等しい要素という定義はあるが重要反例を落とし、既習5章の型の違いと等価の区別へ接続できない。旧8.11は集合演算自体の結果がsetで元を変えないと明示、新稿は本文の表示が全てsortedによるlistで、本文に型・元対象非変更を明示していない（実行例task・詳細だけ）。",
+          "fix": "1と1.0の同一キー／異型で等価な集合要素の短い反例とキー/値の非対称性を復元。集合演算結果は集合型、sortedは別の表示用リスト、通常演算は元を変更しないと本文で説明。位置アクセス不可・setを直接要素にできないなどの詳しい仕様は必要な場合に参照/第9章hashableへ明示移管し、旧8.7/8.10/8.11の資産索引に行き先を記録。"
+        },
+        {
+          "id": "C8-03",
+          "severity": "medium",
+          "sections": [
+            "tuple",
+            "sets",
+            "choose-structure"
+          ],
+          "category": "assessment",
+          "anchor": "部分集合",
+          "finding": "F27：タプルの必須3問は記法・分解・一つの戻り値のみで、タプル自身の位置の不変性と再束縛の区別を問わない。構造選択の必須問はlist/dict/setだけで、固定組のtuple選択とADTの基本分類を測らない（ADTは設計L1、スタック/キューはL2）。集合演算の必須問は共通部分・差集合だけ。和集合、対称差、部分集合と単一要素の所属の違いの直接確認がない。",
+          "fix": "既存問の置換・統合を優先し、必須でタプルの要素置換と再束縛/固定組の選択、和集合・対称差・部分集合の意味を確認。ADTは実装から分離された操作の性質である基本分類を確認し、スタック/キュー実装や細部は任意のまま。集合の演算子暗記のみを要求しない。"
+        },
+        {
+          "id": "C78-01",
+          "severity": "minor",
+          "sections": [
+            "for-items",
+            "range",
+            "accumulate",
+            "dict-walk",
+            "sets",
+            "nested-data"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "部分集合",
+          "finding": "章別prepare候補一覧では学習上重要な既習用語への初出解説リンクが不足する例がある：7.1 NameError/文字列、7.2 シーケンス/ValueError、7.3 参照/NameError、8.3 メソッド/タプル、8.4 ハッシュ値/KeyError、8.5 キー（最初の用例の意味を修正してリンク）/IndexError/KeyError。新辞典のrangeと複合代入が一律compound_stmtsを出典とするため参照先が直接の仕様ではない。",
+          "fix": "単なる一般語や部分一致はリンクしない。上記の節内初出の意味ある専門語を文脈判定して局所説明・リンクを追加。既存辞典の旧章定義は変更しない。rangeは標準型range、複合代入はsimple_stmtsの該当仕様を新章辞典に参照。章内初出の要件を満たし、旧42節のfingerprint保全。"
+        }
+      ]
+    },
+    "nested-data": {
+      "fingerprint": "b24a50c719655f1dcdaa90a45a650a799e94d323e0573decb909268c04f2770a",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "名前と点数をキーにした",
+          "evidence": "一件のレコードを辞書にし、リストに並べる。キーの表現を修正。"
+        },
+        "accuracy": {
+          "status": "fail",
+          "anchor": "名前と点数をキーにした",
+          "evidence": "アクセス・エラー・浅いコピーのコードは正確。 修正要求：C8-04"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "名前と点数をキーにした",
+          "evidence": "旧8.5の共有図・操作・反復共有罠を第9章へ明確移管。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "名前と点数をキーにした",
+          "evidence": "4問、必須3。二段取得・累積・欠損キー。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "名前と点数をキーにした",
+          "evidence": "リスト位置0/1と辞書のA/B、72/86のSVGは一致。 修正要求：C78-01"
+        }
+      },
+      "defects": [
+        {
+          "id": "C8-04",
+          "severity": "medium",
+          "sections": [
+            "nested-data"
+          ],
+          "category": "accuracy",
+          "anchor": "名前と点数をキーにした",
+          "finding": "辞書のキーは文字列nameとscoreであり、各人の名前A/Bや点数72/86をキーとするわけではない。導入の日本語はキーと対応値を混同する。末尾の「最後の式」もprint呼出し全体ではなく括弧内の取得式を指す。旧8.5の外側コピーと内側同一性を対照する図・操作、[[0,0]]*2の共有罠、内側も別に作る実例は新稿で省略され、資産索引の第9章移管は2次元リスト/深いコピーだけでこの反例の回収先が曖昧。",
+          "fix": "nameは名前を格納する項目のキー、scoreは点数を格納する項目のキーと明記。取得式とprintの表示を区別。浅いコピーはa is bがFalseとa[0] is b[0]がTrueの対照を示すか、第9章copyへ明示移管。旧8.5の内側リストを繰り返し共有する例と別々の作成/コピーの回収先を資産索引に明記し、第9章制作で回収を確認。"
+        },
+        {
+          "id": "C78-01",
+          "severity": "minor",
+          "sections": [
+            "for-items",
+            "range",
+            "accumulate",
+            "dict-walk",
+            "sets",
+            "nested-data"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "名前と点数をキーにした",
+          "finding": "章別prepare候補一覧では学習上重要な既習用語への初出解説リンクが不足する例がある：7.1 NameError/文字列、7.2 シーケンス/ValueError、7.3 参照/NameError、8.3 メソッド/タプル、8.4 ハッシュ値/KeyError、8.5 キー（最初の用例の意味を修正してリンク）/IndexError/KeyError。新辞典のrangeと複合代入が一律compound_stmtsを出典とするため参照先が直接の仕様ではない。",
+          "fix": "単なる一般語や部分一致はリンクしない。上記の節内初出の意味ある専門語を文脈判定して局所説明・リンクを追加。既存辞典の旧章定義は変更しない。rangeは標準型range、複合代入はsimple_stmtsの該当仕様を新章辞典に参照。章内初出の要件を満たし、旧42節のfingerprint保全。"
+        }
+      ]
+    },
+    "choose-structure": {
+      "fingerprint": "8896137cfa3d8a5c2e87eac914576eadbf9348eb971ae9f61063374286571956",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "データ構造",
+          "evidence": "配送履歴、料金対応、種類数から型を選ぶ。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "データ構造",
+          "evidence": "集計3/400/2と情報損失を正しく説明。"
+        },
+        "legacy": {
+          "status": "fail",
+          "anchor": "データ構造",
+          "evidence": "旧8.1概念体系と比較表に欠落。 修正要求：C8-05"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "データ構造",
+          "evidence": "4問、必須3。固定組とADTの基本分類が未評価。 修正要求：C8-03"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "データ構造",
+          "evidence": "表の所属判定は取得と区別すべき。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C8-03",
+          "severity": "medium",
+          "sections": [
+            "tuple",
+            "sets",
+            "choose-structure"
+          ],
+          "category": "assessment",
+          "anchor": "データ構造",
+          "finding": "F27：タプルの必須3問は記法・分解・一つの戻り値のみで、タプル自身の位置の不変性と再束縛の区別を問わない。構造選択の必須問はlist/dict/setだけで、固定組のtuple選択とADTの基本分類を測らない（ADTは設計L1、スタック/キューはL2）。集合演算の必須問は共通部分・差集合だけ。和集合、対称差、部分集合と単一要素の所属の違いの直接確認がない。",
+          "fix": "既存問の置換・統合を優先し、必須でタプルの要素置換と再束縛/固定組の選択、和集合・対称差・部分集合の意味を確認。ADTは実装から分離された操作の性質である基本分類を確認し、スタック/キュー実装や細部は任意のまま。集合の演算子暗記のみを要求しない。"
+        },
+        {
+          "id": "C8-05",
+          "severity": "medium",
+          "sections": [
+            "choose-structure"
+          ],
+          "category": "legacy",
+          "anchor": "データ構造",
+          "finding": "旧8.1の概念体系「コレクション／コンテナ／データ構造」の関係と、list/tupleはシーケンス、dictはマッピングという分類を新8.6の比較表で統合していない。第6章からの用語検索でも体系的な同義/包含関係の整理が弱い。表のset「主な取得方法=所属の判定」は取得と判定を混同する。",
+          "fix": "旧8.1の短い概念関係を復元（コレクションとコンテナは重なり、データ構造は広い概念、4型は代表例にすぎない）。表に分類と用途を自然にまとめる。列名を「主な操作・アクセス方法」などに変更し、setの所属判定と取得/反復を区別。"
+        }
+      ]
+    },
+    "structure-check": {
+      "fingerprint": "ada12ec34a8c249a7a84a9c07818c6fd1f898965c42a713eb9305101b095b24b",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "次の章末評価は独立したコードを扱います",
+          "evidence": "仕様から重複損失、未登録を無料としない例題。not inは前節で導入必要。"
+        },
+        "accuracy": {
+          "status": "fail",
+          "anchor": "次の章末評価は独立したコードを扱います",
+          "evidence": "誤例200と未登録None/空0の結果は正確。 修正要求：C8-02"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "次の章末評価は独立したコードを扱います",
+          "evidence": "旧8.12の検査ケース表・正誤対照を復元。"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "次の章末評価は独立したコードを扱います",
+          "evidence": "12問、必須9、初見10。欠損を含む仕様検査の必須転移不足。 修正要求：C8-06"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "次の章末評価は独立したコードを扱います",
+          "evidence": "2例題の問題・コードは可視、解説は折りたたみ。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C8-02",
+          "severity": "major",
+          "sections": [
+            "dict-walk",
+            "structure-check"
+          ],
+          "category": "accuracy",
+          "anchor": "次の章末評価は独立したコードを扱います",
+          "finding": "8.3導入はBが未登録だが直後の辞書はB: Noneで登録済み、未登録はC。登録有無とNoneを区別する中心概念を冒頭で矛盾させている。さらに8.7の例題2でif key not in pricesが未導入のまま登場（第1〜7章本文および8.3のin説明にはnot inの導入なし）。",
+          "fix": "8.3の状況をA=0、B=登録済みだが値None（例：在庫数未確認）、C=未登録とコードと一致させる。inはキーの存在、not inはその否定であることを8.3で明確に導入して8.7では短く再掲。登録値Noneと欠損をgetだけで区別できない実例または判断を復元し、前提と実際のケースを照合する。"
+        },
+        {
+          "id": "C8-06",
+          "severity": "medium",
+          "sections": [
+            "structure-check"
+          ],
+          "category": "assessment",
+          "anchor": "次の章末評価は独立したコードを扱います",
+          "finding": "章末必須9問は型・取得・頻度・重複・itemsを測るが、章の設計目標「出力・欠損キー・重複処理と代替案を判断」の欠損キーを含む関数の仕様適合・検査入力選択は本文の任意復習index1だけ。旧8.12の空/一件/重複/未登録の期待結果表と操作欄は、反復で可変件数へ一般化した新稿に対応する検査表として回収されていない。例題1の正解は原因だけ、修正案の実コードがない。",
+          "fix": "旧8.12の期待値表を新しい反復関数に対応させ、空・一件・重複・未登録・登録値0を仕様と実測で比較。誤ったset反復と正しいlist反復を独立実行例で対照し、解答は折りたたみ内。章末必須には新しいコードで欠損キーへの応答と仕様から検査入力/期待結果を選ぶ問題を少なくとも1問組み込む。"
+        }
+      ]
+    }
+  },
+  "defects": [
+    {
+      "id": "C8-01",
+      "severity": "medium",
+      "sections": [
+        "dictionary",
+        "sets"
+      ],
+      "category": "legacy",
+      "anchor": "同じキーを重ねて指定すれば後の値が残ります",
+      "finding": "旧8.7は同じキーとは同じ表記に限らない（1と1.0）、値から一意に逆引きできない旨を説明。旧8.10はlen({1, 1.0, True})==1という等価性の反例、位置取得のTypeError、set自体を要素にできない例を持つ。新稿はキーの一意性・setの等しい要素という定義はあるが重要反例を落とし、既習5章の型の違いと等価の区別へ接続できない。旧8.11は集合演算自体の結果がsetで元を変えないと明示、新稿は本文の表示が全てsortedによるlistで、本文に型・元対象非変更を明示していない（実行例task・詳細だけ）。",
+      "fix": "1と1.0の同一キー／異型で等価な集合要素の短い反例とキー/値の非対称性を復元。集合演算結果は集合型、sortedは別の表示用リスト、通常演算は元を変更しないと本文で説明。位置アクセス不可・setを直接要素にできないなどの詳しい仕様は必要な場合に参照/第9章hashableへ明示移管し、旧8.7/8.10/8.11の資産索引に行き先を記録。"
+    },
+    {
+      "id": "C8-02",
+      "severity": "major",
+      "sections": [
+        "dict-walk",
+        "structure-check"
+      ],
+      "category": "accuracy",
+      "anchor": "商品Aの在庫が0個、商品Bが未登録",
+      "finding": "8.3導入はBが未登録だが直後の辞書はB: Noneで登録済み、未登録はC。登録有無とNoneを区別する中心概念を冒頭で矛盾させている。さらに8.7の例題2でif key not in pricesが未導入のまま登場（第1〜7章本文および8.3のin説明にはnot inの導入なし）。",
+      "fix": "8.3の状況をA=0、B=登録済みだが値None（例：在庫数未確認）、C=未登録とコードと一致させる。inはキーの存在、not inはその否定であることを8.3で明確に導入して8.7では短く再掲。登録値Noneと欠損をgetだけで区別できない実例または判断を復元し、前提と実際のケースを照合する。"
+    },
+    {
+      "id": "C8-03",
+      "severity": "medium",
+      "sections": [
+        "tuple",
+        "sets",
+        "choose-structure"
+      ],
+      "category": "assessment",
+      "anchor": "必須の到達目標：一要素タプルの記法。",
+      "finding": "F27：タプルの必須3問は記法・分解・一つの戻り値のみで、タプル自身の位置の不変性と再束縛の区別を問わない。構造選択の必須問はlist/dict/setだけで、固定組のtuple選択とADTの基本分類を測らない（ADTは設計L1、スタック/キューはL2）。集合演算の必須問は共通部分・差集合だけ。和集合、対称差、部分集合と単一要素の所属の違いの直接確認がない。",
+      "fix": "既存問の置換・統合を優先し、必須でタプルの要素置換と再束縛/固定組の選択、和集合・対称差・部分集合の意味を確認。ADTは実装から分離された操作の性質である基本分類を確認し、スタック/キュー実装や細部は任意のまま。集合の演算子暗記のみを要求しない。"
+    },
+    {
+      "id": "C8-04",
+      "severity": "medium",
+      "sections": [
+        "nested-data"
+      ],
+      "category": "accuracy",
+      "anchor": "名前と点数をキーにした",
+      "finding": "辞書のキーは文字列nameとscoreであり、各人の名前A/Bや点数72/86をキーとするわけではない。導入の日本語はキーと対応値を混同する。末尾の「最後の式」もprint呼出し全体ではなく括弧内の取得式を指す。旧8.5の外側コピーと内側同一性を対照する図・操作、[[0,0]]*2の共有罠、内側も別に作る実例は新稿で省略され、資産索引の第9章移管は2次元リスト/深いコピーだけでこの反例の回収先が曖昧。",
+      "fix": "nameは名前を格納する項目のキー、scoreは点数を格納する項目のキーと明記。取得式とprintの表示を区別。浅いコピーはa is bがFalseとa[0] is b[0]がTrueの対照を示すか、第9章copyへ明示移管。旧8.5の内側リストを繰り返し共有する例と別々の作成/コピーの回収先を資産索引に明記し、第9章制作で回収を確認。"
+    },
+    {
+      "id": "C8-05",
+      "severity": "medium",
+      "sections": [
+        "choose-structure"
+      ],
+      "category": "legacy",
+      "anchor": "データ構造",
+      "finding": "旧8.1の概念体系「コレクション／コンテナ／データ構造」の関係と、list/tupleはシーケンス、dictはマッピングという分類を新8.6の比較表で統合していない。第6章からの用語検索でも体系的な同義/包含関係の整理が弱い。表のset「主な取得方法=所属の判定」は取得と判定を混同する。",
+      "fix": "旧8.1の短い概念関係を復元（コレクションとコンテナは重なり、データ構造は広い概念、4型は代表例にすぎない）。表に分類と用途を自然にまとめる。列名を「主な操作・アクセス方法」などに変更し、setの所属判定と取得/反復を区別。"
+    },
+    {
+      "id": "C8-06",
+      "severity": "medium",
+      "sections": [
+        "structure-check"
+      ],
+      "category": "assessment",
+      "anchor": "次の章末評価は独立したコードを扱います",
+      "finding": "章末必須9問は型・取得・頻度・重複・itemsを測るが、章の設計目標「出力・欠損キー・重複処理と代替案を判断」の欠損キーを含む関数の仕様適合・検査入力選択は本文の任意復習index1だけ。旧8.12の空/一件/重複/未登録の期待結果表と操作欄は、反復で可変件数へ一般化した新稿に対応する検査表として回収されていない。例題1の正解は原因だけ、修正案の実コードがない。",
+      "fix": "旧8.12の期待値表を新しい反復関数に対応させ、空・一件・重複・未登録・登録値0を仕様と実測で比較。誤ったset反復と正しいlist反復を独立実行例で対照し、解答は折りたたみ内。章末必須には新しいコードで欠損キーへの応答と仕様から検査入力/期待結果を選ぶ問題を少なくとも1問組み込む。"
+    },
+    {
+      "id": "C78-01",
+      "severity": "minor",
+      "sections": [
+        "for-items",
+        "range",
+        "accumulate",
+        "dict-walk",
+        "sets",
+        "nested-data"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "イテラブル",
+      "finding": "章別prepare候補一覧では学習上重要な既習用語への初出解説リンクが不足する例がある：7.1 NameError/文字列、7.2 シーケンス/ValueError、7.3 参照/NameError、8.3 メソッド/タプル、8.4 ハッシュ値/KeyError、8.5 キー（最初の用例の意味を修正してリンク）/IndexError/KeyError。新辞典のrangeと複合代入が一律compound_stmtsを出典とするため参照先が直接の仕様ではない。",
+      "fix": "単なる一般語や部分一致はリンクしない。上記の節内初出の意味ある専門語を文脈判定して局所説明・リンクを追加。既存辞典の旧章定義は変更しない。rangeは標準型range、複合代入はsimple_stmtsの該当仕様を新章辞典に参照。章内初出の要件を満たし、旧42節のfingerprint保全。"
+    }
+  ],
+  "assessment_audit": {
+    "questions": 37,
+    "required": 28,
+    "optional": 9,
+    "fresh": 10,
+    "fresh_required": 9,
+    "required_fresh_correct_positions": [
+      5,
+      3,
+      1
+    ],
+    "required_fresh_length_cues": [
+      2,
+      1,
+      6,
+      4
+    ],
+    "cue_order": "longest-first,longest-last,shortest-first,shortest-last",
+    "exact_code_reuse": 0,
+    "interpretation": "章末必須の正答位置5/3/1、最短同長先頭規則6/9。小標本のため単独の不合格根拠ではないが、今回の必須目標追加・統合時にバランスを改善。"
+  },
+  "chapter_verdict": "fail",
+  "summary": {
+    "sections": 7,
+    "passed": 0,
+    "failed": 7,
+    "defect_groups": 7
+  }
+}
