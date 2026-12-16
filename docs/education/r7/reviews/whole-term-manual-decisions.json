@@ -1,0 +1,64 @@
+{
+  "role": "author",
+  "candidate": "5d3b288bbe56b5071b28b4a343fe7dad52f7463d",
+  "decisions": {
+    "computer-system": {
+      "statement": {
+        "status": "excluded",
+        "allowed": [
+          "文章",
+          "文書"
+        ],
+        "reason": "文章作成や保存する文書を指し、Pythonの文という構文分類ではない。"
+      },
+      "dict_key": {
+        "status": "excluded",
+        "allowed": [
+          "キーボード"
+        ],
+        "reason": "物理入力装置の名称の一部で、辞書のキーではない。"
+      }
+    },
+    "paths": {
+      "name": {
+        "status": "excluded",
+        "allowed": [
+          "という名前の",
+          "名前だけ"
+        ],
+        "reason": "ファイルの名称を指し、Pythonの名前と対象の束縛とは別。"
+      },
+      "statement": {
+        "status": "excluded",
+        "allowed": [
+          "文字列"
+        ],
+        "reason": "文字列という語の一部。文の構文分類ではない。"
+      }
+    },
+    "terminal": {
+      "statement": {
+        "status": "excluded",
+        "allowed": [
+          "文字"
+        ],
+        "reason": "文字の入出力を説明する箇所の部分一致。Pythonの文の分類ではない。"
+      }
+    },
+    "cap-select": {
+      "clause": {
+        "status": "excluded",
+        "allowed": [
+          "第28.3節",
+          "各節"
+        ],
+        "reason": "教材の節を指し、Python複合文の節ではない。"
+      }
+    }
+  },
+  "limits": [
+    "実本文を読んだ6候補群。正規の候補検出器による全出現照合が必要。許容文脈外の出現が一つでもあれば未決へ戻す。",
+    "既存リンクのない技術的用例（例：computer-systemの名前と値）は除外にしない。",
+    "全候補群の人手意味判定ではない。"
+  ]
+}
