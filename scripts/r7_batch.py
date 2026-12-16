@@ -44,6 +44,7 @@ def blocked(plan, defects):
         # Serious defects stay blocked until independent clearance; a minor
         # defect still blocks if it changes a prerequisite or common UI.
         require(isinstance(d["affects_prerequisite"],bool),"risk assessment missing")
+        downstream(plan,d["sections"])
         if d["severity"] != "minor" or d["affects_prerequisite"]:
             roots.update(d["sections"])
         if d.get("global_impact"):
@@ -56,6 +57,18 @@ def check_plan(p):
     require(all_ids == p.order[86:],"batch schedule differs from curriculum")
     for b in plan["batches"]:
         scope(b.get("carry_chapters",[])+b["new_chapters"],b)
+    # A known unresolved independent defect may not silently vanish from the schedule.
+    listed={d["id"]:d for d in plan["known_defects"]}
+    for path in (rp.R/"reviews").glob("chapter*-independent.json"):
+        review=rp.load(path)
+        if review.get("verdict")=="pass":
+            continue
+        for defect in review.get("defects",[]):
+            if not isinstance(defect,dict):
+                continue
+            d=listed.get(defect["id"])
+            require(d is not None and d["status"]!="independently_resolved" and d["severity"]==defect["severity"]
+                    and set(d["sections"])==set(defect["sections"]),"untracked independent defect "+defect["id"])
     stop = blocked(p.plan,plan["known_defects"])
     drafts = plan["drafts"]
     available=set(p.current)

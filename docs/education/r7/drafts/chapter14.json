@@ -1,0 +1,924 @@
+[
+  {
+    "id": "R3-14.1",
+    "stable_id": "computer-system",
+    "chapter": "第14章",
+    "title": "プログラムを動かすコンピュータ",
+    "goal": "保存されたコード、実行中の状態、ハードウェアとOSの関係を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：保存されたコード、実行中の状態、ハードウェアとOSの関係を区別する。",
+    "source": "https://docs.python.org/3.14/library/os.html",
+    "prerequisites": [
+      "run-modes",
+      "data-flow"
+    ],
+    "introduces": [
+      "computer-system"
+    ],
+    "body": "<p>文章を編集しながら音楽を聴くとき、別々のアプリが同じコンピュータの装置を利用しています。キーボードや電子部品など、物理的な装置を<span data-reviewed-term=\"hardware\">ハードウェア</span>、装置で処理を行うプログラムや付随する設定・データなどを<span data-reviewed-term=\"software\">ソフトウェア</span>と呼びます。</p><p>命令を実行する<span data-reviewed-term=\"cpu\">CPU</span>（中央処理装置）、実行中のデータを保持する<span data-reviewed-term=\"memory\">メモリ</span>（ここではRAM）、保存したデータを保持する<span data-reviewed-term=\"storage\">ストレージ</span>があります。例えば文章の編集中はRAMなどに作業状態が保持され、保存すればストレージにファイルが残ります。RAMは通常電源を切ると内容を失います。なおPythonのオブジェクトを表した図は論理的な関係であって、物理メモリの位置を示す図ではありません。</p><h3>複数の実行を管理する仕組み</h3><p>CPUの利用時間やメモリ、ファイル操作などを管理するソフトウェアを<span data-reviewed-term=\"os\">OS</span>と呼びます。WindowsやmacOS、Linuxなどがその例です。アプリは必要に応じOSの機能を利用します。OSもプログラムであり、物理部品そのものではありません。</p><p>保存されたPythonファイルを処理系で起動すると、OSが管理する実行中の単位である<span data-reviewed-term=\"process\">プロセス</span>として動きます。例えば同じプログラムを二回起動すると、それぞれが独自の実行状態を持つことがあります。</p><pre><code>count = 4\ncount += 1\nprint(count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>countの再代入によって、その実行中に名前が指す値は5になります。しかしこのコードをファイルに保存して実行しても、ファイル内のcount = 4が自動でcount = 5に書き換わるわけではありません。通常、同じファイルを最初から別の実行として起動すれば、再び4から処理します。</p><div class=\"edu-table\"><table><thead><tr><th>区別するもの</th><th>この例での役割</th></tr></thead><tbody><tr><td>保存したファイル</td><td>実行前のコードを保持</td></tr><tr><td>Python処理系</td><td>コードを解釈・実行するソフトウェア</td></tr><tr><td>プロセス</td><td>実行中の状態を持つ単位</td></tr><tr><td>OS・装置</td><td>実行のための資源や機能を提供</td></tr></tbody></table></div><p>表は各対象の役割を比較するもので、実行する順番を表していません。Pythonという言語とPython処理系、保存したプログラム、実行中の状態を別々に考えます。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "実行状態を変える",
+        "code": "count = 4\ncount += 1\nprint(count)",
+        "stdout": "5\n",
+        "task": "代入はこの実行中の状態を変える。"
+      }
+    ],
+    "terms": [
+      "hardware",
+      "software",
+      "cpu",
+      "memory",
+      "storage",
+      "os",
+      "process"
+    ],
+    "term_context": {
+      "hardware": {
+        "definition": "コンピュータを構成する物理的な装置や部品。",
+        "explanation": "CPU、RAM、ストレージは物理的な部品です。",
+        "example": "ノートPCのメモリ"
+      },
+      "software": {
+        "definition": "コンピュータで処理を行うプログラムや付随データ・設定など。",
+        "explanation": "Pythonの処理系や文章作成アプリなどです。",
+        "example": "CPython"
+      },
+      "cpu": {
+        "definition": "プログラムの命令を実行する主要な処理装置。",
+        "explanation": "Python処理系の実行も最終的にはCPUなどが担います。",
+        "example": "命令の実行"
+      },
+      "memory": {
+        "definition": "実行中の処理やデータを保持する記憶装置。本節では主にRAM。",
+        "explanation": "一時的な実行状態を保持します。",
+        "example": "実行中のリストの内容"
+      },
+      "storage": {
+        "definition": "ファイルなどのデータを長期間保持する装置。",
+        "explanation": "電源を切っても通常は保存したファイルが残ります。",
+        "example": "SSD"
+      },
+      "os": {
+        "definition": "装置の利用を管理し、プログラムに共通機能を提供するソフトウェア。",
+        "explanation": "ファイルの読書き、メモリ、プロセス等を管理します。",
+        "example": "Windows、Linux、macOS"
+      },
+      "process": {
+        "definition": "実行中のプログラムをOSが管理する単位。",
+        "explanation": "同じファイルから別々の実行状態を持つプロセスを起動できます。",
+        "example": "二つのPython実行"
+      }
+    },
+    "question": "保存したPythonファイルを実行すると、変数countに新しい値が代入されました。保存したソースについて適切な説明はどれですか？",
+    "options": [
+      "ソースは通常変更されない",
+      "代入によって自動保存される",
+      "CPUがソースを削除する"
+    ],
+    "correct": 0,
+    "feedback": [
+      "実行中の状態とソースの保存は別です。",
+      "代入はファイル書込みではありません。",
+      "代入でファイルは削除されません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：保存と実行状態",
+    "extra_questions": [
+      {
+        "question": "OSの役割として適切な説明はどれですか？",
+        "options": [
+          "Pythonの文法そのもの",
+          "装置や実行の資源を管理する",
+          "SSDという物理的装置"
+        ],
+        "correct": 1,
+        "feedback": [
+          "OSと言語は別です。",
+          "実行資源や共通機能を管理します。",
+          "SSDはハードウェアです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：OSと装置"
+      },
+      {
+        "question": "同じPythonファイルを二つの独立したプロセスとして起動しました。実行中の状態はどう扱いますか？",
+        "options": [
+          "必ず同じ一つの状態",
+          "ファイルの内容に上書きされる",
+          "それぞれの状態として区別する"
+        ],
+        "correct": 2,
+        "feedback": [
+          "別の実行状態を持ち得ます。",
+          "実行中の代入はファイル編集とは別です。",
+          "二つのプロセスを分けて考えます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：プロセス"
+      }
+    ]
+  },
+  {
+    "id": "R3-14.2",
+    "stable_id": "paths",
+    "chapter": "第14章",
+    "title": "ファイルがどこにあるか",
+    "goal": "ディレクトリ階層と絶対・相対パス、実行位置を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：ディレクトリ階層と絶対・相対パス、実行位置を区別する。",
+    "source": "https://docs.python.org/3.14/library/os.path.html",
+    "prerequisites": [
+      "computer-system",
+      "run-modes"
+    ],
+    "introduces": [
+      "paths"
+    ],
+    "body": "<p>同じsales.csvという名前のファイルが複数ある場合、名前だけではどのファイルを読み込むか指定できません。ファイルや別のフォルダを階層的に整理する対象を<span data-reviewed-term=\"c14_directory\">ディレクトリ</span>と呼びます。多くの画面ではフォルダとして表示されます。</p><p>下は教材用の仮想的なファイル配置です。実際の端末を操作する指示ではありません。インデントが深い項目は、その一段上のディレクトリに含まれることを示します。</p><pre class=\"prediction\">/\n└ work/\n  ├ shop/\n  │ ├ main.py\n  │ └ data/\n  │   └ sales.csv\n  └ trial/\n    └ data/\n      └ sales.csv</pre><p>ファイルの位置を指定する表現を<span data-reviewed-term=\"c14_path\">パス</span>と呼びます。この図ではshopとtrialの両方にdataというディレクトリがあります。位置を区別するにはどの親に属するかを指定します。</p><p>この例はLinux等で使うUnix形式です。根の/から順に指定する<span data-reviewed-term=\"c14_absolute\">絶対パス</span>なら、shop側のファイルは/work/shop/data/sales.csvです。一方、基準位置に対して指定する<span data-reviewed-term=\"c14_relative\">相対パス</span>ならdata/sales.csvとも書けます。ただし基準が分からないとどちらのsales.csvかは確定しません。</p><p>実行中のプロセスには、通常の相対パスの基準となる<span data-reviewed-term=\"c14_cwd\">作業ディレクトリ</span>があります。/work/shopからdata/sales.csvを指定すればshop側、/work/trialから同じ文字列を指定すればtrial側です。main.pyが保存されている場所と作業ディレクトリが常に一致するとは限りません。</p><p>特殊な表記.は現在のディレクトリ、..はその親を表します。例えば/work/shopから../trial/data/sales.csvは一段上の/workへ移ってtrialのファイルを指定します。WindowsではC:\\\\work\\\\shopのような形式もあり、OSごとの規則が異なります。文字列を手でつなぐ方法だけに依存せず、後の章でパスを扱う標準機能を学びます。</p>",
+    "detail": "",
+    "examples": [],
+    "terms": [
+      "c14_directory",
+      "c14_path",
+      "c14_absolute",
+      "c14_relative",
+      "c14_cwd"
+    ],
+    "term_context": {
+      "c14_directory": {
+        "definition": "ファイルや他のディレクトリを階層的に整理する対象。",
+        "explanation": "dataの中にsales.csvが入ります。",
+        "example": "/work/shop/data"
+      },
+      "c14_path": {
+        "definition": "ファイルなどの位置を指定する文字列や表現。",
+        "explanation": "名前と階層を使って場所を指定します。",
+        "example": "data/sales.csv"
+      },
+      "c14_absolute": {
+        "definition": "ファイルシステムの基準となる根などから位置を指定するパス。",
+        "explanation": "Unix形式では先頭の/から指定します。",
+        "example": "/work/shop/data/sales.csv"
+      },
+      "c14_relative": {
+        "definition": "ある基準位置に対して対象までの位置を示すパス。",
+        "explanation": "作業ディレクトリを基準にdata/sales.csvを解釈します。",
+        "example": "data/sales.csv"
+      },
+      "c14_cwd": {
+        "definition": "プロセスが相対パスを解釈するときの通常の基準位置。",
+        "explanation": "/work/shopからdata/sales.csvを指定します。",
+        "example": "/work/shop"
+      }
+    },
+    "question": "作業ディレクトリが/work/shopのとき、data/sales.csvが指定する位置はどれですか？",
+    "options": [
+      "/work/trial/data/sales.csv",
+      "/work/shop/data/sales.csv",
+      "/data/sales.csv"
+    ],
+    "correct": 1,
+    "feedback": [
+      "trialを指定していません。",
+      "作業ディレクトリに相対的に指定します。",
+      "根を指定する/から始まっていません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：相対パス",
+    "extra_questions": [
+      {
+        "question": "作業ディレクトリが/work/trialへ変わりました。/work/shop/data/sales.csvという絶対パスが指す位置はどう変わりますか？",
+        "options": [
+          "trial側に変わる",
+          "ファイル名だけになる",
+          "shop側のまま"
+        ],
+        "correct": 2,
+        "feedback": [
+          "絶対パスはこの作業場所に依存しません。",
+          "ディレクトリの指定も残ります。",
+          "根から同じ位置を指定しています。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：絶対パス"
+      },
+      {
+        "question": "作業ディレクトリが/work/shopのとき、../trial/data/sales.csvが指定するファイルはどれですか？",
+        "options": [
+          "/work/trial/data/sales.csv",
+          "/work/shop/trial/data/sales.csv",
+          "/trial/data/sales.csv"
+        ],
+        "correct": 0,
+        "feedback": [
+          "..で/workへ移ります。",
+          "..を無視した指定です。",
+          "/workまで移るだけで根には移りません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：親ディレクトリ"
+      }
+    ]
+  },
+  {
+    "id": "R3-14.3",
+    "stable_id": "terminal",
+    "chapter": "第14章",
+    "title": "実行の指示を環境に渡す",
+    "goal": "端末、シェル、Python処理系、起動時の引数と終了結果を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：端末、シェル、Python処理系、起動時の引数と終了結果を区別する。",
+    "source": "https://docs.python.org/3.14/using/cmdline.html",
+    "prerequisites": [
+      "paths",
+      "language"
+    ],
+    "introduces": [
+      "terminal"
+    ],
+    "body": "<p>コンピュータ上でファイルに保存したPythonを実行する方法には、アプリのボタンから起動する方法と、文字の指示を入力する方法があります。文字を入出力する画面などを<span data-reviewed-term=\"c14_terminal\">ターミナル</span>、指示を解釈してプログラムを起動するソフトウェアを<span data-reviewed-term=\"c14_shell\">シェル</span>と呼びます。WindowsのPowerShellやLinuxのBashなどがシェルです。端末は文字をやり取りする場所、シェルはそこで指示を受け取るプログラムです。</p><p>文字による操作方法を<span data-reviewed-term=\"c14_cli\">CLI</span>、入力する指示を<span data-reviewed-term=\"c14_command\">コマンド</span>と呼びます。下はUnix系シェルを想定した模擬記録です。$は入力を促す記号であり入力する文字ではありません。実際の端末では表示形式やコマンド名が異なる場合があります。</p><pre class=\"prediction\">$ python --version\nPython 3.14.10\n$ python main.py\n360</pre><p>最初の指示はpythonというプログラムに版を表示するよう求め、次の指示はmain.pyを実行するよう求めています。main.pyの内容を次のPythonコードと仮定します。このコードだけは教材のPython実行欄でも確認できます。</p><pre><code>price = 120\nprint(price * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div><p>python main.pyはシェルに渡す指示で、price = 120はPythonに渡すコードです。同じ文字入力でも誰に処理させるかが違います。例えばPythonの対話画面でpython --versionと書いても、通常はシェルコマンドとして実行されません。</p><p>起動時に渡す情報を<span data-reviewed-term=\"c14_cliarg\">コマンドライン引数</span>と呼びます。python report.py 3なら処理系に実行対象report.pyを指定し、そのプログラムに3という引数を渡す形です。Python側で引数を読み取る仕組みは後で学びます。画面への入力を実行中に求めるinputとは区別します。</p><p>実行終了時には呼出し側に<span data-reviewed-term=\"c14_exitcode\">終了コード</span>が返されます。多くの場合0は成功、0以外は失敗などを表しますが、意味はそのプログラムの取り決めに従います。画面に何も表示されない成功もあります。画面出力と終了コードは別の情報です。本教材の実行欄はPythonコード用であり、実際の端末や任意のコマンドの実行欄ではありません。知らない命令をそのまま実行せず、対象と変更内容を確認します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "ファイルに保存するPythonコード",
+        "code": "price = 120\nprint(price * 3)",
+        "stdout": "360\n",
+        "task": "シェルの指示ではなくPythonコード。"
+      }
+    ],
+    "terms": [
+      "c14_terminal",
+      "c14_shell",
+      "c14_cli",
+      "c14_command",
+      "c14_cliarg",
+      "c14_exitcode"
+    ],
+    "term_context": {
+      "c14_terminal": {
+        "definition": "文字による入力・出力で実行環境とやり取りする画面や仕組み。",
+        "explanation": "端末からシェルへ指示を入力できます。",
+        "example": "端末ウィンドウ"
+      },
+      "c14_shell": {
+        "definition": "利用者のコマンドを解釈し、プログラム起動などを行うソフトウェア。",
+        "explanation": "python main.pyという指示を解釈します。",
+        "example": "Bash、PowerShell"
+      },
+      "c14_cli": {
+        "definition": "文字列のコマンドを入力して操作するインターフェース。",
+        "explanation": "メニューではなくコマンドで起動します。",
+        "example": "python --version"
+      },
+      "c14_command": {
+        "definition": "シェルなどに処理を指示する文字列。",
+        "explanation": "python main.pyはPythonプログラムを起動する指示です。",
+        "example": "python main.py"
+      },
+      "c14_cliarg": {
+        "definition": "プログラム起動時にコマンドの一部として渡す値。",
+        "explanation": "main.pyや商品の個数などの情報を起動時に渡します。",
+        "example": "python report.py 3"
+      },
+      "c14_exitcode": {
+        "definition": "プロセスの終了結果を呼出し側に伝える数値。",
+        "explanation": "多くのCLIでは0を正常終了、0以外を失敗等として使います。",
+        "example": "終了コード0"
+      }
+    },
+    "question": "次の記録のpython main.pyは誰への指示ですか？",
+    "options": [
+      "Pythonの代入文",
+      "物理メモリへの書込み命令",
+      "シェルから処理系を起動する指示"
+    ],
+    "correct": 2,
+    "feedback": [
+      "Pythonの代入文ではありません。",
+      "メモリの直接操作ではありません。",
+      "シェルがプログラムの起動を行います。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：実行環境の分類",
+    "question_code": [
+      {
+        "code": "$ python main.py\n360",
+        "label": "模擬記録（Python実行欄の対象外）"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "通常のPython対話画面で実行するコードはどれですか？",
+        "options": [
+          "print(6 * 9)",
+          "python --version",
+          "git status"
+        ],
+        "correct": 0,
+        "feedback": [
+          "Pythonの関数呼出しです。",
+          "通常はシェルへの指示です。",
+          "Gitを起動するシェルの指示です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：PythonコードとCLI"
+      },
+      {
+        "question": "プログラムが何も画面に表示せず終了コード0で終わりました。何を確認できますか？",
+        "options": [
+          "表示がないため必ず失敗",
+          "通常は正常終了の報告",
+          "出力値が必ず整数0"
+        ],
+        "correct": 1,
+        "feedback": [
+          "表示の有無だけで判定できません。",
+          "0を成功とする取り決めなら正常終了です。",
+          "終了コードと出力は別です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：終了結果"
+      }
+    ]
+  },
+  {
+    "id": "R3-14.4",
+    "stable_id": "env",
+    "chapter": "第14章",
+    "title": "環境の違いを管理する",
+    "goal": "版、実行ファイル、仮想環境、IDEの設定を区別して診断する。",
+    "track": "python",
+    "example": "この節の到達目標：版、実行ファイル、仮想環境、IDEの設定を区別して診断する。",
+    "source": "https://docs.python.org/3.14/library/venv.html、https://docs.python.org/3.14/using/cmdline.html",
+    "prerequisites": [
+      "terminal",
+      "computer-system"
+    ],
+    "introduces": [
+      "env"
+    ],
+    "body": "<p>同じファイルを二つのコンピュータで実行して、一方は動くのにもう一方で失敗することがあります。コードの他に、どの処理系で動かしているか、追加機能が入っているか、どの場所から起動しているかなどが影響します。</p><p>処理系の版を識別する番号を<span data-reviewed-term=\"c14_version\">Pythonのバージョン</span>と呼びます。例えば3.12と3.14には利用できる仕様や機能の違いがあり得ます。OSが起動できるファイルを<span data-reviewed-term=\"c14_executable\">実行可能ファイル</span>と呼びます。pythonというコマンド名が同じでも実行されるファイルは環境によって異なります。</p><p>下は別々の端末の模擬記録です。起動したPythonの版を確認するコマンドは同じですが、選ばれた処理系は異なっています。</p><pre class=\"prediction\">端末A\n$ python --version\nPython 3.12.16\n\n端末B\n$ python --version\nPython 3.14.10</pre><p>あるアプリが必要とする追加機能の版と別のアプリが必要とする版が異なる場合、一つの環境を共有すると変更の影響が及ぶことがあります。プロジェクトごとにPythonの追加パッケージなどを分離して管理する仕組みを<span data-reviewed-term=\"c14_venv\">仮想環境</span>と呼びます。venvという標準機能で作成できます。仮想環境はOS全体を別のコンピュータにするものではなく、他のファイルへのアクセスを自動で隔離する安全装置でもありません。</p><p>プロセスが起動時に受け取る名前と文字列の設定を<span data-reviewed-term=\"c14_envvar\">環境変数</span>と呼びます。例えばPATHはシェルなどがコマンド名から実行ファイルを探す場所に関係します。仮想環境を有効にする操作は、通常はそのシェルで選ばれるPythonなどを切り替えるための設定を行います。有効化しなくても仮想環境内のPythonを直接指定できる場合があります。</p><p>編集、実行、デバッグを統合したアプリを<span data-reviewed-term=\"c14_ide\">IDE</span>と呼びます。IDEが選ぶPythonと端末のpythonが一致しない場合もあります。問題を調べる際は、(1)実際の版と実行ファイル、(2)作業ディレクトリ、(3)追加パッケージや設定を確認します。システム全体の環境をむやみに上書きせず、対象プロジェクトの環境を確認してください。</p>",
+    "detail": "",
+    "examples": [],
+    "terms": [
+      "c14_version",
+      "c14_executable",
+      "c14_venv",
+      "c14_envvar",
+      "c14_ide"
+    ],
+    "term_context": {
+      "c14_version": {
+        "definition": "利用するPython処理系や言語仕様の版を識別する番号。",
+        "explanation": "3.12と3.14では機能や仕様に差があり得ます。",
+        "example": "3.14.10"
+      },
+      "c14_executable": {
+        "definition": "OSがプログラムとして起動できるファイル。",
+        "explanation": "pythonという名前が異なる処理系を起動することがあります。",
+        "example": "/opt/python/bin/python"
+      },
+      "c14_venv": {
+        "definition": "プロジェクトごとのPython実行環境や追加パッケージを分離する仕組み。",
+        "explanation": "プロジェクトAとBで追加パッケージを独立に管理できます。",
+        "example": "A/.venv、B/.venv"
+      },
+      "c14_envvar": {
+        "definition": "OSや起動元からプロセスに渡される名前と文字列の設定。",
+        "explanation": "PATHの設定が実行ファイル探索などに関係します。",
+        "example": "PATH"
+      },
+      "c14_ide": {
+        "definition": "コード編集、実行、デバッグなどを統合した開発用アプリ。",
+        "explanation": "プロジェクトで利用するPythonを選ぶ設定を持つことがあります。",
+        "example": "IDEの処理系設定"
+      }
+    },
+    "question": "同じpython --versionの結果が端末ごとに異なりました。最初に考えるべきことは何ですか？",
+    "options": [
+      "異なるPythonが選ばれている",
+      "同じ処理系の版が同時に二つある",
+      "ソースが必ず破損している"
+    ],
+    "correct": 0,
+    "feedback": [
+      "選択された実行環境を調べます。",
+      "別の処理系として考えます。",
+      "この記録だけではソースの破損は示せません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：版の診断",
+    "extra_questions": [
+      {
+        "question": "二つのプロジェクトで異なる追加パッケージの版が必要です。適切な対策はどれですか？",
+        "options": [
+          "システム全体を毎回上書き",
+          "仮想環境を分ける",
+          "片方のファイルを削除"
+        ],
+        "correct": 1,
+        "feedback": [
+          "他のプロジェクトへ影響します。",
+          "追加パッケージを分離できます。",
+          "削除は必要ありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：環境分離"
+      },
+      {
+        "question": "IDEで実行すると動くが端末では失敗します。優先して比べる情報はどれですか？",
+        "options": [
+          "画面の色",
+          "ファイル名の長さ",
+          "選択されているPythonと環境"
+        ],
+        "correct": 2,
+        "feedback": [
+          "色では実行環境を判定できません。",
+          "名前の長さは直接の根拠ではありません。",
+          "処理系と作業場所・依存関係を比較します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：環境診断"
+      }
+    ]
+  },
+  {
+    "id": "R3-14.5",
+    "stable_id": "git-basics",
+    "chapter": "第14章",
+    "title": "変更前後を保存し比較する",
+    "goal": "Gitによる変更履歴、作業ツリー、差分、コミットの役割を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：Gitによる変更履歴、作業ツリー、差分、コミットの役割を区別する。",
+    "source": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+    "prerequisites": [
+      "paths",
+      "ai-test"
+    ],
+    "introduces": [
+      "git-basics"
+    ],
+    "body": "<p>AIにコードの修正を依頼すると、意図していない箇所も書き換えられる場合があります。変更前と変更後を比べ、必要なら以前の状態を参照できるようにする仕組みを<span data-reviewed-term=\"c14_version_control\">バージョン管理</span>と呼びます。代表的な道具に<span data-reviewed-term=\"c14_git\">Git</span>があります。履歴などを保持する場所を<span data-reviewed-term=\"c14_repository\">リポジトリ</span>と呼びます。</p><p>Gitで現在編集・参照しているファイルの状態は<span data-reviewed-term=\"c14_worktree\">作業ツリー</span>です。例えばmain.pyの単価100円を120円に変更すると、作業中のファイルは変化しますが、その変更を履歴に記録したとは限りません。</p><p>二つの状態の違いを<span data-reviewed-term=\"c14_diff\">差分</span>と呼びます。下は単価変更の模擬差分です。-の行は旧状態から取り除かれた行、+の行は新状態に加わった行です。これはPythonのソースコードではなく変更箇所を示す表示です。</p><pre class=\"prediction\">diff --git a/main.py b/main.py\n--- a/main.py\n+++ b/main.py\n@@ ... @@\n-    return n * 100\n+    return n * 120</pre><p>変更の一部を選び、プロジェクトの状態を履歴として記録したものを<span data-reviewed-term=\"c14_commit\">コミット</span>と呼びます。Gitのコミットには識別情報や親のコミット、変更理由などの情報が伴います。ファイルを編集して保存する操作と、Gitでコミットを作る操作は別です。</p><p>次の表は代表的な指示の用途です。実際に操作するときは教材用リポジトリに限定し、秘密情報を含むファイルを追加しないことを確認します。ここでは構文の暗記や実際の操作は必須ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>指示</th><th>目的</th></tr></thead><tbody><tr><td>git status</td><td>変更や記録対象の状態を見る</td></tr><tr><td>git diff</td><td>通常は記録対象に選ぶ前の変更差分を見る</td></tr><tr><td>git diff --staged</td><td>次のコミットに選んだ差分を見る</td></tr><tr><td>git add main.py</td><td>次の記録対象に選ぶ</td></tr><tr><td>git commit</td><td>選んだ状態を履歴へ記録する</td></tr></tbody></table></div><p>Gitで記録対象を選ぶ段階をステージングと呼びます。addを使った後でさらに編集すると、選んだ状態と作業ツリーの状態が異なることがあります。変更を記録する前には両方の差分を確認します。コミットは検査の証拠を結び付けるのに有用ですが、コミットしただけで検査が済んだわけではありません。</p>",
+    "detail": "",
+    "examples": [],
+    "terms": [
+      "c14_version_control",
+      "c14_git",
+      "c14_repository",
+      "c14_worktree",
+      "c14_diff",
+      "c14_commit"
+    ],
+    "term_context": {
+      "c14_version_control": {
+        "definition": "ファイルの変更履歴を記録し、過去との差を比較・復元できるようにする仕組み。",
+        "explanation": "変更した内容とその前後を記録します。",
+        "example": "料金の計算を修正した履歴"
+      },
+      "c14_git": {
+        "definition": "ファイルの変更履歴を管理する分散型バージョン管理システム。",
+        "explanation": "ローカルでも履歴を作成できます。",
+        "example": "git status"
+      },
+      "c14_repository": {
+        "definition": "プロジェクトの変更履歴などを保持する場所。",
+        "explanation": "Gitがコードの状態を記録します。",
+        "example": "教材用のshopリポジトリ"
+      },
+      "c14_worktree": {
+        "definition": "現在編集・参照しているファイルの状態。",
+        "explanation": "変更後のmain.pyが置かれています。",
+        "example": "編集中のmain.py"
+      },
+      "c14_diff": {
+        "definition": "二つの状態の間の追加・削除・変更を示す情報。",
+        "explanation": "旧版と変更後の計算式を比較します。",
+        "example": "- return n*100 / + return n*120"
+      },
+      "c14_commit": {
+        "definition": "Gitで選択したファイルの状態と履歴情報を記録したもの。",
+        "explanation": "テストした版を識別して記録できます。",
+        "example": "料金規則を変更した記録"
+      }
+    },
+    "question": "main.pyを編集して保存しましたがGitでコミットしていません。何が変わりましたか？",
+    "options": [
+      "作業ツリーのファイル",
+      "必ずリモートの公開版",
+      "以前のコミットの記録"
+    ],
+    "correct": 0,
+    "feedback": [
+      "編集中のファイルが変化しました。",
+      "公開操作とは別です。",
+      "過去のコミットは変更されません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：保存と履歴",
+    "extra_questions": [
+      {
+        "question": "下の差分で、変更後の計算はどれですか？",
+        "options": [
+          "n + 150",
+          "n * 150",
+          "n * 100"
+        ],
+        "correct": 1,
+        "feedback": [
+          "加算ではありません。",
+          "+の行が新しい内容です。",
+          "-の行は以前の内容です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：差分読解",
+        "question_code": [
+          {
+            "code": "-    return n * 100\n+    return n * 150",
+            "label": "模擬記録（Python実行欄の対象外）"
+          }
+        ]
+      },
+      {
+        "question": "AIの変更を記録する前に確認するべきものはどれですか？",
+        "options": [
+          "コミットメッセージの文字数だけ",
+          "ファイルの更新日時だけ",
+          "実際の差分と検査結果"
+        ],
+        "correct": 2,
+        "feedback": [
+          "文字数は変更内容を示しません。",
+          "日時だけでは仕様適合を判定できません。",
+          "意図した変更と非退行を確認します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：安全な変更管理"
+      }
+    ]
+  },
+  {
+    "id": "R3-14.6",
+    "stable_id": "git-branch",
+    "chapter": "第14章",
+    "title": "変更を分け、戻せるようにする",
+    "goal": "ブランチ、統合、衝突、ローカルと共有先を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：ブランチ、統合、衝突、ローカルと共有先を区別する。",
+    "source": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging.html",
+    "prerequisites": [
+      "git-basics"
+    ],
+    "introduces": [
+      "git-branch"
+    ],
+    "body": "<p>現時点で動作するコードを保持したまま別の変更を試す場合、Gitの<span data-reviewed-term=\"c14_branch\">ブランチ</span>を使うことがあります。ブランチは単なるファイルの複製ではなく、履歴の先端を指す名前です。下の模擬図ではAとBが既存のコミット、Cが試作で追加したコミットです。線は履歴上の親子関係を表し、右側の括弧内はその時点で先端を指すブランチ名です。</p><pre class=\"prediction\">A ─ B  (main)\n     └ C  (trial)</pre><p>mainがBを指したまま、trialがCを指しています。試作のコミットCを作ってもmainの指すコミットを自動で変更するわけではありません。ただし未記録の作業ツリーの変更が別のブランチへ持ち越されることもあるので、切替前には状態を確認します。</p><p>別の履歴の変更を統合する操作を<span data-reviewed-term=\"c14_merge\">マージ</span>と呼びます。例えばBの先にCだけが存在するなら、mainをCへ進めることで統合できる場合があります。しかし二つの履歴で同じ行を違う内容に変更した場合、自動で統合できず<span data-reviewed-term=\"c14_conflict\">衝突</span>が発生することがあります。そのときはどちらの仕様が正しいか確認し、必要な変更を組み合わせてから検査します。</p><p>手元のGitリポジトリと、他のリポジトリを区別します。接続先として登録する<span data-reviewed-term=\"c14_remote\">リモート</span>にはoriginなどの名前を付けることがあります。<span data-reviewed-term=\"c14_github\">GitHub</span>はGitリポジトリを共有し、変更確認などを支援するサービスです。Git自体はオフラインでも履歴を作れます。ローカルでコミットしただけでは共有先へ送信したことになりません。また、送信しただけで公開サイトに反映されるかは配備設定によります。</p><h3>誤った変更を見つけた場合</h3><p>まず差分と履歴、未記録変更の有無を確認します。既存のコミットの変更を取り消す新しいコミットを作る方法としてrevertがあります。作業中の未記録変更を失う操作もあるため、破壊的な命令をそのまま使ってはいけません。詳細なコマンド操作は参照で十分です。ここでは何を保全し、何を変更するか判断できることを重視します。</p>",
+    "detail": "",
+    "examples": [],
+    "terms": [
+      "c14_branch",
+      "c14_merge",
+      "c14_conflict",
+      "c14_remote",
+      "c14_github"
+    ],
+    "term_context": {
+      "c14_branch": {
+        "definition": "Gitで一連のコミットの先端を指す名前。",
+        "explanation": "試作の履歴をmainと分けて扱います。",
+        "example": "mainとtrial"
+      },
+      "c14_merge": {
+        "definition": "別の履歴で行われた変更を統合する操作。",
+        "explanation": "試作で検査した変更を統合する場合に使います。",
+        "example": "trialをmainに統合"
+      },
+      "c14_conflict": {
+        "definition": "Gitが変更を自動的に統合できず、人の判断が必要な状態。",
+        "explanation": "同じ計算行への異なる変更が競合します。",
+        "example": "単価110と単価120"
+      },
+      "c14_remote": {
+        "definition": "Gitで他のリポジトリを参照するために登録した接続先など。",
+        "explanation": "手元の履歴と共有先の履歴を区別できます。",
+        "example": "origin"
+      },
+      "c14_github": {
+        "definition": "Gitリポジトリの共有・レビュー等を提供するオンラインサービス。",
+        "explanation": "ローカルのGit記録と別に共有先を管理できます。",
+        "example": "GitHub上のリポジトリ"
+      }
+    },
+    "question": "次の図のtrialで新しいコミットを作りました。mainが指す状態はどれですか？",
+    "options": [
+      "B",
+      "C",
+      "必ず消える"
+    ],
+    "correct": 0,
+    "feedback": [
+      "mainはBのままです。",
+      "Cはtrialの先端です。",
+      "試作だけでmainは消えません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：分岐の読解",
+    "question_code": [
+      {
+        "code": "A ─ B (main)\n     └ C (trial)",
+        "label": "模擬記録（Python実行欄の対象外）"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "二つの履歴で同じ行を異なる内容に変更し、Gitが自動統合できませんでした。適切な対応はどれですか？",
+        "options": [
+          "新しい方を常に選ぶ",
+          "仕様を確認し変更を解決して検査する",
+          "履歴をすべて削除する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "時刻だけでは正しさを判定できません。",
+          "必要な結果を判断して統合します。",
+          "履歴を消す必要はありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：衝突への対応"
+      },
+      {
+        "question": "ローカルでコミットを作りました。GitHubのリモート履歴について適切な説明はどれですか？",
+        "options": [
+          "必ず同時に更新される",
+          "公開サイトへ必ず反映される",
+          "別に送信しなければ通常変わらない"
+        ],
+        "correct": 2,
+        "feedback": [
+          "ローカルと共有先は別です。",
+          "配備の仕組みに依存します。",
+          "履歴を送信する操作が必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：共有と配備"
+      }
+    ]
+  },
+  {
+    "id": "R3-14.7",
+    "stable_id": "env-check",
+    "chapter": "第14章",
+    "title": "環境・変更を診断する",
+    "goal": "実行場所・版・変更履歴を根拠に安全な次の確認を選択する。",
+    "track": "python",
+    "example": "この節の到達目標：実行場所・版・変更履歴を根拠に安全な次の確認を選択する。",
+    "source": "https://docs.python.org/3.14/using/cmdline.html、https://docs.python.org/3.14/library/os.path.html、https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+    "prerequisites": [
+      "env",
+      "git-branch"
+    ],
+    "introduces": [
+      "env-check"
+    ],
+    "body": "<p>実行環境の章の総合評価です。コードが失敗した場合、コードの誤りだけでなく、処理系の版、ファイルの位置、起動方法、変更履歴を調べます。この節の記録はすべて教材用の模擬例です。実際の端末やGitHubを操作する必要はありません。</p><h3>確認用の事例</h3><p>教材用のsales.pyは/work/demoにあり、data/sales.csvを読むとします。端末の作業場所が/workのままで実行したところファイルが見つからないと表示されました。次の記録を読み、なぜ失敗する可能性があるか考えてください。</p><pre class=\"prediction\">作業場所: /work\n実行対象: /work/demo/sales.py\n読み込む指定: data/sales.csv\n実際の配置: /work/demo/data/sales.csv</pre><details data-r7-answer><summary>結果と理由を確認する</summary><p>通常、相対パスの基準は作業場所なので、/work/data/sales.csvを探します。プログラムの保存位置とは違います。作業場所を正しく設定するか、プログラムが意図した位置を基準にパスを構成するよう検討します。エラー表示だけを見てファイルを削除したり、Pythonを再インストールしたりする必要はありません。</p></details><h3>章末評価</h3><p>必須問題では、環境とコードの区別、相対パス、処理系、変更の確認を扱います。任意問題は飛ばして構いません。模擬記録を読む問題は実機操作の習得を証明するものではありません。実際の開発環境を使う際は対象プロジェクトの設定と未記録の変更を確認し、安全な操作を選びます。</p>",
+    "detail": "",
+    "examples": [],
+    "terms": [],
+    "term_context": {},
+    "question": "実行環境を診断するとき、コード以外に優先して確認する情報はどれですか？",
+    "options": [
+      "画面の壁紙",
+      "Pythonの版と作業場所",
+      "キーボードの色"
+    ],
+    "correct": 1,
+    "feedback": [
+      "壁紙は通常無関係です。",
+      "処理系と相対パスの基準を確認します。",
+      "外観は診断根拠になりません。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：復習",
+    "extra_questions": [
+      {
+        "question": "同じファイルを別々の実行として起動しました。次の記録で、最初の実行中の代入が二度目のソースを自動で変更したと判断できますか？",
+        "options": [
+          "判断できない。状態とソースは別",
+          "必ずソースも変化している",
+          "保存ファイルが消えた"
+        ],
+        "correct": 0,
+        "feedback": [
+          "実行状態はファイルの変更とは別です。",
+          "代入だけでソースは更新されません。",
+          "削除されたという証拠はありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：保存と状態",
+        "question_code": [
+          {
+            "code": "保存されたコード：n = 5\n実行1：nに7を代入\n実行2：同じファイルを起動",
+            "label": "模擬実行記録"
+          }
+        ],
+        "assessment": "c14-process",
+        "revision": "r7-c14-v1"
+      },
+      {
+        "question": "作業ディレクトリが/home/lab/appです。../data/items.csvが指定するファイルはどれですか？",
+        "options": [
+          "/home/lab/app/data/items.csv",
+          "/home/lab/data/items.csv",
+          "/data/items.csv"
+        ],
+        "correct": 1,
+        "feedback": [
+          "..による親移動がありません。",
+          "一段上のlabからdataへ進みます。",
+          "根から指定していません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：パス追跡",
+        "question_code": [
+          {
+            "code": "/home/lab/\n  app/\n  data/\n    items.csv",
+            "label": "模擬配置"
+          }
+        ],
+        "assessment": "c14-path",
+        "revision": "r7-c14-v1"
+      },
+      {
+        "question": "次の記録で、端末に入力したコマンドとPythonコードの区別はどれですか？",
+        "options": [
+          "両方ともPythonコード",
+          "両方ともシェルコマンド",
+          "上はシェル、下はPython"
+        ],
+        "correct": 2,
+        "feedback": [
+          "python --versionは通常シェルへの指示です。",
+          "printはPythonの関数呼出しです。",
+          "指示する相手が異なります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：コードとCLI",
+        "question_code": [
+          {
+            "code": "端末：python --version\nファイル：print(22 + 9)",
+            "label": "模擬記録"
+          }
+        ],
+        "assessment": "c14-cli",
+        "revision": "r7-c14-v1"
+      },
+      {
+        "question": "IDEではPython 3.14、端末では3.12が使われています。どの対応を優先しますか？",
+        "options": [
+          "処理系の選択設定と場所を確認",
+          "すべての環境を削除",
+          "コードを無条件に書き直す"
+        ],
+        "correct": 0,
+        "feedback": [
+          "実際の実行ファイルと版を調べます。",
+          "破壊的な操作は不要です。",
+          "環境差の原因を先に調べます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：環境診断",
+        "question_code": [
+          {
+            "code": "IDE: Python 3.14.10\n端末: Python 3.12.16",
+            "label": "模擬記録"
+          }
+        ],
+        "assessment": "c14-env",
+        "revision": "r7-c14-v1"
+      },
+      {
+        "question": "依頼は単価を200円から220円に変更することだけです。次の差分について適切な判定はどれですか？",
+        "options": [
+          "単価変更だけなので合格",
+          "数量を固定する意図外変更がある",
+          "旧コードは必ず例外を出す"
+        ],
+        "correct": 1,
+        "feedback": [
+          "数量の利用方法も変えています。",
+          "nが2に変わり契約が変わります。",
+          "旧コードが例外になる証拠はありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：差分レビュー",
+        "question_code": [
+          {
+            "code": "-    return n * 200\n+    return 2 * 220",
+            "label": "模擬差分"
+          }
+        ],
+        "assessment": "c14-diff",
+        "revision": "r7-c14-v1"
+      },
+      {
+        "question": "次の履歴で試作の変更は共有先のmainに送信されていません。共有先で試作の内容が利用可能か判断するには何を確認しますか？",
+        "options": [
+          "コミットIDの文字数",
+          "端末の画面サイズ",
+          "共有先のブランチと反映設定"
+        ],
+        "correct": 2,
+        "feedback": [
+          "長さは共有状態を示しません。",
+          "画面サイズとは無関係です。",
+          "ローカル履歴と共有先の状態を照合します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：共有先の識別",
+        "question_code": [
+          {
+            "code": "local: main B, trial D\nremote: main B",
+            "label": "模擬履歴"
+          }
+        ],
+        "assessment": "c14-remote",
+        "revision": "r7-c14-v1"
+      },
+      {
+        "question": "次の実行記録ではファイルが見つからないと表示されました。ファイル自体は/home/demo/dataにあります。作業場所が/home/demo/appなら、最初に疑うべきことは何ですか？",
+        "options": [
+          "相対パスの基準位置",
+          "CPUの動作周波数",
+          "Gitのコミット名"
+        ],
+        "correct": 0,
+        "feedback": [
+          "相対パスはappを基準に解釈されます。",
+          "周波数では配置を解決できません。",
+          "コミット名だけでは位置を特定できません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：実行位置の診断",
+        "question_code": [
+          {
+            "code": "cwd: /home/demo/app\n要求ファイル: data/orders.csv\n実際の配置: /home/demo/data/orders.csv",
+            "label": "模擬記録"
+          }
+        ],
+        "assessment": "c14-cwd",
+        "revision": "r7-c14-v1"
+      },
+      {
+        "question": "次のGitの状態で、履歴に記録される内容を確かめるために優先する情報はどれですか？",
+        "options": [
+          "git statusの文字数",
+          "選択済みの差分",
+          "ストレージの容量"
+        ],
+        "correct": 1,
+        "feedback": [
+          "状態の詳細を確認する必要があります。",
+          "コミット対象の差分を確認します。",
+          "容量では変更内容を判定できません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：ステージング",
+        "question_code": [
+          {
+            "code": "作業中のmain.py: 修正B\n次の記録に選択済み: 修正A",
+            "label": "模擬状態"
+          }
+        ],
+        "assessment": "c14-stage",
+        "revision": "r7-c14-v1"
+      },
+      {
+        "question": "次の記録では処理が失敗したと報告されました。出力と終了結果をどう解釈しますか？",
+        "options": [
+          "doneがあるので必ず成功",
+          "7が画面に表示された",
+          "出力と終了コードは別に判断"
+        ],
+        "correct": 2,
+        "feedback": [
+          "表示だけで終了の意味は決まりません。",
+          "7は終了コードで画面出力ではありません。",
+          "プログラムの終了規約と出力を分けます。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：終了コード",
+        "question_code": [
+          {
+            "code": "画面出力: done\n終了コード: 7\nこの道具の規約: 0成功、7入力不備",
+            "label": "模擬記録"
+          }
+        ],
+        "assessment": "c14-exit",
+        "revision": "r7-c14-v1"
+      }
+    ],
+    "practice_count": 1
+  }
+]
