@@ -1,0 +1,2 @@
+# 第20章 資産索引（初稿）
+既習のオブジェクト、同一性、参照共有、辞書、関数、メソッド、型注釈を接続。旧3.2.1、3.5.1、8.5の実本文の参照関係・型・共有説明を制作中に確認。旧全意味単位の追加比較は未完。公式資料：https://docs.python.org/3.14/tutorial/classes.html、https://docs.python.org/3.14/reference/datamodel.html、https://docs.python.org/3.14/library/dataclasses.html。クラスあり/なしを比較し、状態と処理、個別属性とクラス属性、構成、継承、dataclassを扱う。20.8はクラスの独立評価、20.9は開発基盤の独立した短問による総合評価。9節、41問、18実行例。著者点検・複数評価節ゲート対応・全CI・独立審査・人間試読未完。
