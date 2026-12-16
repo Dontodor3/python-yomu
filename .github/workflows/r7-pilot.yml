@@ -12,16 +12,21 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    outputs:
+      evidence_artifact_id: ${{ steps.evidence.outputs.artifact-id }}
+      preview_artifact_id: ${{ steps.preview.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
       - run: python scripts/check_curriculum_r3.py
       - run: python tests/test_r6_pipeline.py
       - run: python tests/test_r7_pipeline.py
+      - run: python tests/test_r7_ci_finalize.py
       # The pre-refresh candidate passed the old complete suite (CI 49511857900).
       # Old exact-question gates are historical; run the current delta and all-item
       # tests rather than treating an obsolete approval as a current gate.
@@ -29,7 +34,8 @@ jobs:
       - run: python scripts/r7_pipeline.py chapter78
       - run: python scripts/r7_pipeline.py chapter910
       - run: python scripts/r7_pipeline.py chapter1112
-      - run: |
+      - name: Prepare all chapter packets
+        run: |
           for chapter in 1 2 3 4 5 6 7 8 9 10 11 12; do
             python scripts/r7_pipeline.py prepare --chapter "$chapter"
           done
@@ -38,9 +44,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/build_redesign_r3.py
-      - uses: actions/upload-artifact@v4
+      - id: preview
+        uses: actions/upload-artifact@v4
         with:
-          name: r7-preview-html
+          name: r7-preview-html-${{ github.run_attempt }}
           path: r3-build/index.html
           retention-days: 14
       - run: pip install -r requirements-test.txt
@@ -51,12 +58,69 @@ jobs:
       - run: python tests/r6_runtime.py
       - name: Verify original assets and old version regression
         run: python tests/regression.py
-      - if: always()
+      - name: Upload mechanical evidence
+        id: evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: r7-pilot-evidence
+          name: r7-pilot-evidence-${{ github.run_attempt }}
           path: |
             r7-work/
             r3-build/
             test-results/
           retention-days: 14
+
+  finalize:
+    name: Save mechanical evidence (no educational approval)
+    needs: verify
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/rebuild/r7' && (needs.verify.result == 'success' || needs.verify.result == 'failure') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - if: needs.verify.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: r7-pilot-evidence-${{ github.run_attempt }}
+          path: .r7-ci-input
+      - name: Validate exact candidate and prepare metadata only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFY_RESULT: ${{ needs.verify.result }}
+          EVIDENCE_ARTIFACT_ID: ${{ needs.verify.outputs.evidence_artifact_id }}
+          PREVIEW_ARTIFACT_ID: ${{ needs.verify.outputs.preview_artifact_id }}
+        run: python scripts/r7_ci_finalize.py --artifact .r7-ci-input --result "$VERIFY_RESULT"
+      - name: Commit only permitted metadata and fast-forward tested branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "No pending candidate metadata to save." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          while IFS= read -r path; do
+            case "$path" in
+              HANDOFF.md|docs/education/r7/PROGRESS.json|docs/education/r7/reviews/pilot-status.json|docs/education/r7/reviews/chapter*-evidence.json) ;;
+              *) echo "Unexpected changed path: $path"; exit 1;;
+            esac
+          done < <(git diff --name-only)
+          git diff --check
+          git add -u
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "R7: save mechanical CI evidence for ${GITHUB_SHA:0:12} (run $GITHUB_RUN_ID)"
+          if [ "$(git ls-remote origin refs/heads/rebuild/r7 | cut -f1)" != "$GITHUB_SHA" ]; then
+            echo "Superseded: not pushing metadata." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git push origin HEAD:refs/heads/rebuild/r7
+          test "$(git ls-remote origin refs/heads/rebuild/r7 | cut -f1)" = "$(git rev-parse HEAD)"
+          echo "Mechanical evidence saved. See [HANDOFF.md](https://github.com/$GITHUB_REPOSITORY/blob/rebuild/r7/HANDOFF.md) for next action. Independent approval remains separate." >> "$GITHUB_STEP_SUMMARY"
