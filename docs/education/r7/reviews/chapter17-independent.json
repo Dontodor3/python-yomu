@@ -1,0 +1,290 @@
+{
+  "chapter": 17,
+  "role": "independent_ai",
+  "session_ref": "審査チャット2 2026-12-16 第17〜20章正式独立教育審査",
+  "round": 1,
+  "reviewed_commit": "aa0823a361967d085279811143dab278dd2c33b0",
+  "manuscript_commit": "222e54a42a57d46b6a8a34ca722847b7fa20cafd",
+  "manuscript_blob": "36ed725f06e13ca9282b4436bb78972edfc5ecb7",
+  "mechanical_commit": "222e54a42a57d46b6a8a34ca722847b7fa20cafd",
+  "mechanical_run": 49742623553,
+  "preliminary_record": "docs/education/r7/reviews/chapter11121314151617181920-preliminary-independent.json",
+  "scope": "全節本文・全設問の問い・選択肢・解説、局所カード・章辞典・旧資産抜粋・依存、F25〜F27。暫定審査と現行修正照合。",
+  "prior_approval": {
+    "count": 72,
+    "unchanged": true
+  },
+  "mechanical": {
+    "run": 49742623553,
+    "job": 153234656610,
+    "verify_conclusion": "success",
+    "verify_steps": 31,
+    "finalize_job": 153241310175,
+    "finalize_conclusion": "success",
+    "finalize_steps": 9,
+    "old_fingerprints_match": 72,
+    "new_fingerprints_match": 76,
+    "browser_checks": 592,
+    "artifact": 16973961330,
+    "independent_selected_cases_total": 10,
+    "independent_cpython_version": "3.13.5"
+  },
+  "assessment_audit": {
+    "questions": 24,
+    "required": 21,
+    "optional": 3,
+    "fresh": 8,
+    "fresh_required": 6,
+    "F25": "pass",
+    "F26": "pass_existing_ui_and_ci_evidence",
+    "F27": "pass",
+    "all_questions_read": true,
+    "independent_browser_run": false
+  },
+  "lessons": {
+    "number-model": {
+      "fingerprint": "ade61a4a5f77e33dfa11721c216f28be7d3d9c9b685e9de23fc7c94187f6e4cd",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "値と0/1の記録、整数と近似数の表現を区別する。",
+          "evidence": "記号・値・ビットから二進小数の重み・有限桁近似へ連続。 修正照合：1ビットは0または1、4ビット列と区別。精度は本文の3ビット架空方式、会員番号0008→8のカードに修正。binary64は解説に補足として残るが必須知識ではない。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "値と0/1の記録、整数と近似数の表現を区別する。",
+          "evidence": "0.101=0.625、0.1の有限表現不能、整数とfloat、20桁表示で内部精度は増さない。 修正照合：1ビットは0または1、4ビット列と区別。精度は本文の3ビット架空方式、会員番号0008→8のカードに修正。binary64は解説に補足として残るが必須知識ではない。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "値と0/1の記録、整数と近似数の表現を区別する。",
+          "evidence": "旧6.2の二進小数、架空3ビット方式、0.3と0.25/0.375の距離、20桁表示を回収。 修正照合：1ビットは0または1、4ビット列と区別。精度は本文の3ビット架空方式、会員番号0008→8のカードに修正。binary64は解説に補足として残るが必須知識ではない。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "値と0/1の記録、整数と近似数の表現を区別する。",
+          "evidence": "3必須。位取り、加算の近似、int可変幅。 修正照合：1ビットは0または1、4ビット列と区別。精度は本文の3ビット架空方式、会員番号0008→8のカードに修正。binary64は解説に補足として残るが必須知識ではない。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "値と0/1の記録、整数と近似数の表現を区別する。",
+          "evidence": "一桁と4ビット列を区別、重み表の各段と加算方法を説明。 修正照合：1ビットは0または1、4ビット列と区別。精度は本文の3ビット架空方式、会員番号0008→8のカードに修正。binary64は解説に補足として残るが必須知識ではない。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": [
+        {
+          "id": "C17-02",
+          "verdict": "pass",
+          "evidence": "1ビットは0または1、4ビット列と区別。精度は本文の3ビット架空方式、会員番号0008→8のカードに修正。binary64は解説に補足として残るが必須知識ではない。"
+        }
+      ]
+    },
+    "rounding": {
+      "fingerprint": "c08be0889114bc3ad57b10ed55638555d758347fd46e21bdcbb2e12e1ad95ae8",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "近似比較・丸め規則・正確な金額表現を用途で選ぶ。",
+          "evidence": "測定と料金の目的を分け、負数の丸めから許容差、金額設計へ。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "近似比較・丸め規則・正確な金額表現を用途で選ぶ。",
+          "evidence": "偶数丸め、intの0方向、2.675近似、絶対/相対許容差、Decimal文字列とfloat入力を区別。独立round検査。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "近似比較・丸め規則・正確な金額表現を用途で選ぶ。",
+          "evidence": "旧6.2/6.3の許容差・金額・偶数丸め・負数を保持。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "近似比較・丸め規則・正確な金額表現を用途で選ぶ。",
+          "evidence": "3必須。4.5、差0.02、整数円。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "近似比較・丸め規則・正確な金額表現を用途で選ぶ。",
+          "evidence": "5カード、Decimalのimportは次章と最小導入あり。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "convert": {
+      "fingerprint": "efd9d56df5fd7258cc43a88053229a1cf1306ec7f4ed795e0aaead209d3538cc",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "数値変換・文字列表現・情報損失・変換失敗を区別する。",
+          "evidence": "識別番号と数量から表記と数値の目的を示す。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "数値変換・文字列表現・情報損失・変換失敗を区別する。",
+          "evidence": "負数intと//、int('3.9')の失敗、先頭ゼロの情報損失、基数指定を分離。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "数値変換・文字列表現・情報損失・変換失敗を区別する。",
+          "evidence": "旧6.3/6.4の変換と表記差を保持。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "数値変換・文字列表現・情報損失・変換失敗を区別する。",
+          "evidence": "3必須。007→7、識別番号str、int('2.8')のValueError。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "数値変換・文字列表現・情報損失・変換失敗を区別する。",
+          "evidence": "3カードが例と対応。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "encoding": {
+      "fingerprint": "280a43f0ca89e9548a0dda6610c34bfe0a26906347bd8594dc777415d6380ecd",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "Unicodeの番号、符号化方式、バイト列と文字列の関係を説明する。",
+          "evidence": "コードポイント→バイト列→符号化→復号→結合文字と失敗。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "Unicodeの番号、符号化方式、バイト列と文字列の関係を説明する。",
+          "evidence": "strのlenはコードポイント数。独立で日本6バイト、結合文字1対2確認。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "Unicodeの番号、符号化方式、バイト列と文字列の関係を説明する。",
+          "evidence": "旧文字列内容と記法をUnicodeへ拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "Unicodeの番号、符号化方式、バイト列と文字列の関係を説明する。",
+          "evidence": "3必須。あの3バイト、対応方式、同じ見た目でもlenは異なる。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "Unicodeの番号、符号化方式、バイト列と文字列の関係を説明する。",
+          "evidence": "A/あの対応表、各行一コードポイント、7カード。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "format": {
+      "fingerprint": "ec6639256ac749b2fb6dc629a616614d1a60c5fae7274ff4fb52a94e962b00de",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "値の表示書式と計算用の値、コード記法と文字列内容を区別する。",
+          "evidence": "f文字列の式・書式・文字列、数値丸めと表示、rawと通常記法。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "値の表示書式と計算用の値、コード記法と文字列内容を区別する。",
+          "evidence": "formatはstr、roundと区別、引用符は内容でない、\\nとrawの長さ。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "値の表示書式と計算用の値、コード記法と文字列内容を区別する。",
+          "evidence": "旧6.3/6.4の表示桁・改行・rawの主要説明を回収。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "値の表示書式と計算用の値、コード記法と文字列内容を区別する。",
+          "evidence": "3必須。8.00、str、改行を含む長さ3。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "値の表示書式と計算用の値、コード記法と文字列内容を区別する。",
+          "evidence": "3カードと具体例。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "representation-check": {
+      "fingerprint": "5c5c8d39706ed93613befeeef53089a028b390e9825e3e331c4614bb09e497b9",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "データの意味と仕様に従って型・変換・比較・表示を選ぶ。",
+          "evidence": "元表記と計算用値の例題と初見問題を分離。 修正照合：c17-approxの正答を有限桁二進近似の差へ変更。独立Fraction検査でF(0.3)-F(0.1)=F(0.3-0.1)=7205759403792793/36028797018963968、F(0.2)=3602879701896397/18014398509481984。減算に新たな丸めはない。；1ビットは0または1、4ビット列と区別。精度は本文の3ビット架空方式、会員番号0008→8のカードに修正。binary64は解説に補足として残るが必須知識ではない。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "データの意味と仕様に従って型・変換・比較・表示を選ぶ。",
+          "evidence": "Fractionで減算自体の新丸めなしと確認。 修正照合：c17-approxの正答を有限桁二進近似の差へ変更。独立Fraction検査でF(0.3)-F(0.1)=F(0.3-0.1)=7205759403792793/36028797018963968、F(0.2)=3602879701896397/18014398509481984。減算に新たな丸めはない。；1ビットは0または1、4ビット列と区別。精度は本文の3ビット架空方式、会員番号0008→8のカードに修正。binary64は解説に補足として残るが必須知識ではない。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "データの意味と仕様に従って型・変換・比較・表示を選ぶ。",
+          "evidence": "旧近似・文字列変換を用途選択へ統合。 修正照合：c17-approxの正答を有限桁二進近似の差へ変更。独立Fraction検査でF(0.3)-F(0.1)=F(0.3-0.1)=7205759403792793/36028797018963968、F(0.2)=3602879701896397/18014398509481984。減算に新たな丸めはない。；1ビットは0または1、4ビット列と区別。精度は本文の3ビット架空方式、会員番号0008→8のカードに修正。binary64は解説に補足として残るが必須知識ではない。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "データの意味と仕様に従って型・変換・比較・表示を選ぶ。",
+          "evidence": "8初見6必須。近似、許容差、0008、例外、UTF-8、元float。床除算/往復は任意。 修正照合：c17-approxの正答を有限桁二進近似の差へ変更。独立Fraction検査でF(0.3)-F(0.1)=F(0.3-0.1)=7205759403792793/36028797018963968、F(0.2)=3602879701896397/18014398509481984。減算に新たな丸めはない。；1ビットは0または1、4ビット列と区別。精度は本文の3ビット架空方式、会員番号0008→8のカードに修正。binary64は解説に補足として残るが必須知識ではない。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "データの意味と仕様に従って型・変換・比較・表示を選ぶ。",
+          "evidence": "会員番号のカード、予測欄と解答foldのCI成功。 修正照合：c17-approxの正答を有限桁二進近似の差へ変更。独立Fraction検査でF(0.3)-F(0.1)=F(0.3-0.1)=7205759403792793/36028797018963968、F(0.2)=3602879701896397/18014398509481984。減算に新たな丸めはない。；1ビットは0または1、4ビット列と区別。精度は本文の3ビット架空方式、会員番号0008→8のカードに修正。binary64は解説に補足として残るが必須知識ではない。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": [
+        {
+          "id": "C17-01",
+          "verdict": "pass",
+          "evidence": "c17-approxの正答を有限桁二進近似の差へ変更。独立Fraction検査でF(0.3)-F(0.1)=F(0.3-0.1)=7205759403792793/36028797018963968、F(0.2)=3602879701896397/18014398509481984。減算に新たな丸めはない。"
+        },
+        {
+          "id": "C17-02",
+          "verdict": "pass",
+          "evidence": "1ビットは0または1、4ビット列と区別。精度は本文の3ビット架空方式、会員番号0008→8のカードに修正。binary64は解説に補足として残るが必須知識ではない。"
+        }
+      ]
+    }
+  },
+  "defects": [],
+  "prior_defect_resolution": [
+    {
+      "id": "C17-01",
+      "verdict": "pass",
+      "evidence": "c17-approxの正答を有限桁二進近似の差へ変更。独立Fraction検査でF(0.3)-F(0.1)=F(0.3-0.1)=7205759403792793/36028797018963968、F(0.2)=3602879701896397/18014398509481984。減算に新たな丸めはない。"
+    },
+    {
+      "id": "C17-02",
+      "verdict": "pass",
+      "evidence": "1ビットは0または1、4ビット列と区別。精度は本文の3ビット架空方式、会員番号0008→8のカードに修正。binary64は解説に補足として残るが必須知識ではない。"
+    }
+  ],
+  "verdict": "pass",
+  "chapter_verdict": "pass",
+  "summary": {
+    "sections": 6,
+    "passed": 6,
+    "failed": 0,
+    "defect_groups": 0
+  },
+  "limits": "独立CPython重点10ケース（4章合計）実行、全例/全問独立再実行は未実施。旧全意味単位比較・全候補語個別除外台帳・独立ブラウザ・人間試読・実機・公式全原典再取得・独立指紋生成/生packetハッシュ再計算未実施。現行変更は実原稿とCI厳密値検査で確認。独立全フィールド再計算は呼出し上限で未完。",
+  "publication": "prohibited"
+}

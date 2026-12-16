@@ -56,12 +56,14 @@
       "sections": [
         "validate"
       ],
-      "reason": "11.6の局所仕様カード例のみ修正。仕様本文・関数・全設問の受理条件1〜6は不変。独立再審査は未完。 集約独立再審査で解消確認。"
+      "reason": "11.6の局所仕様カード例のみ修正。仕様本文・関数・全設問の受理条件1〜6は不変。独立再審査は未完。 集約独立再審査で解消確認。",
+      "resolution": "11.6仕様カードは1〜6受理、0/7拒否。旧指紋不変。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C13-01",
       "severity": "minor",
-      "status": "corrected_pending_review",
+      "status": "independently_resolved",
       "affects_prerequisite": false,
       "global_impact": false,
       "sections": [
@@ -72,12 +74,14 @@
       "finding": "PRE13-01確定。正答『元の内容と戻り値を比較』だけでは別オブジェクトという契約を検査しない。入力が空の場合の扱いも未指定。提示コードでは旧内容変更を検出できるが、例えば先頭0の入力で同一リストを返す誤実装を内容比較のみでは見逃す。",
       "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
       "fix": "入力は空でない整数リストと明示（または空の契約を決定）。呼出し前の内容保存、元の内容不変、結果の期待内容、new is not oldを検査する選択肢・解説へ改訂。既習の同一性と結ぶ。revision更新、先頭0もケース候補。",
-      "reason": "PRE13-01確定。正答『元の内容と戻り値を比較』だけでは別オブジェクトという契約を検査しない。入力が空の場合の扱いも未指定。提示コードでは旧内容変更を検出できるが、例えば先頭0の入力で同一リストを返す誤実装を内容比較のみでは見逃す。"
+      "reason": "PRE13-01確定。正答『元の内容と戻り値を比較』だけでは別オブジェクトという契約を検査しない。入力が空の場合の扱いも未指定。提示コードでは旧内容変更を検出できるが、例えば先頭0の入力で同一リストを返す誤実装を内容比較のみでは見逃す。",
+      "resolution": "空でないリスト、元内容/結果内容/別オブジェクトの三検査。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C13-02",
       "severity": "minor",
-      "status": "corrected_pending_review",
+      "status": "independently_resolved",
       "affects_prerequisite": false,
       "global_impact": false,
       "sections": [
@@ -93,12 +97,14 @@
       "finding": "用語カードの文脈審査。13.1で期待結果・戻り値の意味ある初出が未リンクで後続表記のみリンク。実装カード/辞典の説明が『税額を計算して返す』だが関数は税込価格を返す。13.2の戻り値・仕様と例外、13.3の例外/ValueError、13.5 AssertionError、13.6の仕様・戻り値、13.7の仕様と検証証拠は文脈上重要なのに参照が不足。",
       "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
       "fix": "既存語の意味を維持し、意味ある節内初出に局所カードを設置。13.1の実装カード/章辞典は税込価格と税額を区別。章末では中心概念だけ選び一般語への機械リンクを避ける。旧辞典・既承認指紋を保全。",
-      "reason": "用語カードの文脈審査。13.1で期待結果・戻り値の意味ある初出が未リンクで後続表記のみリンク。実装カード/辞典の説明が『税額を計算して返す』だが関数は税込価格を返す。13.2の戻り値・仕様と例外、13.3の例外/ValueError、13.5 AssertionError、13.6の仕様・戻り値、13.7の仕様と検証証拠は文脈上重要なのに参照が不足。"
+      "reason": "用語カードの文脈審査。13.1で期待結果・戻り値の意味ある初出が未リンクで後続表記のみリンク。実装カード/辞典の説明が『税額を計算して返す』だが関数は税込価格を返す。13.2の戻り値・仕様と例外、13.3の例外/ValueError、13.5 AssertionError、13.6の仕様・戻り値、13.7の仕様と検証証拠は文脈上重要なのに参照が不足。",
+      "resolution": "税込価格カードと重要用語の局所リンクを照合。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C14-01",
       "severity": "minor",
-      "status": "corrected_pending_review",
+      "status": "independently_resolved",
       "affects_prerequisite": false,
       "global_impact": false,
       "sections": [
@@ -109,12 +115,14 @@
       "finding": "PRE14-01確定。リモートmain=Bだけではtrialのリモート存在は不明。『利用可能』が共有リポジトリで取得可能か、公開・配備先で利用可能か曖昧。正答の反映設定は後者には必要だが前者には必須でない。",
       "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
       "fix": "リポジトリへの送信と配備を明示的に分け、例えば公開サイトの反映確認を問うなら配備対象ブランチ・版と実際の配備結果を確認する選択肢にする。模擬記録の前提、revision、解説を更新。",
-      "reason": "PRE14-01確定。リモートmain=Bだけではtrialのリモート存在は不明。『利用可能』が共有リポジトリで取得可能か、公開・配備先で利用可能か曖昧。正答の反映設定は後者には必要だが前者には必須でない。"
+      "reason": "PRE14-01確定。リモートmain=Bだけではtrialのリモート存在は不明。『利用可能』が共有リポジトリで取得可能か、公開・配備先で利用可能か曖昧。正答の反映設定は後者には必要だが前者には必須でない。",
+      "resolution": "配備対象版と反映結果を問う模擬記録。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C14-02",
       "severity": "minor",
-      "status": "corrected_pending_review",
+      "status": "independently_resolved",
       "affects_prerequisite": false,
       "global_impact": false,
       "sections": [
@@ -128,12 +136,14 @@
       "finding": "14.4で診断の中核である作業ディレクトリの参照カードなし。14.5でGitのステージングを定義しているが辞典・リンクなし、14.6のpush/fetchは手元と共有先の区別に直結する初出、revertも安全な変更回収の参照語。14.7には章の診断に必要な用語の参照カードがない。",
       "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
       "fix": "14.4/14.7は作業ディレクトリ・相対パス等の中心語を文脈に応じてリンク。ステージング、push、fetch、revertは章限定辞典・カードまたは明確な参照欄に収録し、概念理解必須とコマンド暗記任意を区別。",
-      "reason": "14.4で診断の中核である作業ディレクトリの参照カードなし。14.5でGitのステージングを定義しているが辞典・リンクなし、14.6のpush/fetchは手元と共有先の区別に直結する初出、revertも安全な変更回収の参照語。14.7には章の診断に必要な用語の参照カードがない。"
+      "reason": "14.4で診断の中核である作業ディレクトリの参照カードなし。14.5でGitのステージングを定義しているが辞典・リンクなし、14.6のpush/fetchは手元と共有先の区別に直結する初出、revertも安全な変更回収の参照語。14.7には章の診断に必要な用語の参照カードがない。",
+      "resolution": "cwd、相対パス、ステージング、push/fetch/revertを整備。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C14-03",
       "severity": "minor",
-      "status": "corrected_pending_review",
+      "status": "independently_resolved",
       "affects_prerequisite": false,
       "global_impact": false,
       "sections": [
@@ -144,12 +154,14 @@
       "finding": "旧1.8実本文はアプリをソフトウェアの一種と明示し、CPUコアの利用時間と複数コア、別アプリのメモリを勝手に書き換えさせない管理を具体的に説明。現行は装置とOSの役割・プロセス追加は良いが、旧説明の因果的な具体性とアプリの包含関係が薄くなった。",
       "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
       "fix": "短い具体例でアプリ⊂ソフトウェア、CPUの利用調整とメモリの分離・保護（通常のプロセスの場合）を補う。OS・実行状態と物理メモリの区別は維持。必要なら既存図を選択的に回収するが形式的な図追加は不要。",
-      "reason": "旧1.8実本文はアプリをソフトウェアの一種と明示し、CPUコアの利用時間と複数コア、別アプリのメモリを勝手に書き換えさせない管理を具体的に説明。現行は装置とOSの役割・プロセス追加は良いが、旧説明の因果的な具体性とアプリの包含関係が薄くなった。"
+      "reason": "旧1.8実本文はアプリをソフトウェアの一種と明示し、CPUコアの利用時間と複数コア、別アプリのメモリを勝手に書き換えさせない管理を具体的に説明。現行は装置とOSの役割・プロセス追加は良いが、旧説明の因果的な具体性とアプリの包含関係が薄くなった。",
+      "resolution": "アプリの包含関係・CPUコア・メモリ分離回収。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C15-01",
       "severity": "minor",
-      "status": "corrected_pending_review",
+      "status": "independently_resolved",
       "affects_prerequisite": false,
       "global_impact": false,
       "sections": [
@@ -160,12 +172,14 @@
       "finding": "PRE15-01確定。本文はO(n)⊂O(n²)の上限関係を正しく説明するのに、正答『大規模入力での増加傾向の違い』は上限だけから実際の増加が異なると読める。",
       "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
       "fix": "実際にn回とn²回（またはΘの増加）と明示した2方式を比較させるか、上限記法そのものの包含を測る問いに変更。実測の速さとは区別。revision更新。",
-      "reason": "PRE15-01確定。本文はO(n)⊂O(n²)の上限関係を正しく説明するのに、正答『大規模入力での増加傾向の違い』は上限だけから実際の増加が異なると読める。"
+      "reason": "PRE15-01確定。本文はO(n)⊂O(n²)の上限関係を正しく説明するのに、正答『大規模入力での増加傾向の違い』は上限だけから実際の増加が異なると読める。",
+      "resolution": "実比較回数n/n²を問う。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C15-02",
       "severity": "minor",
-      "status": "corrected_pending_review",
+      "status": "independently_resolved",
       "affects_prerequisite": false,
       "global_impact": false,
       "sections": [
@@ -176,12 +190,14 @@
       "finding": "PRE15-02確定。各反復の終了時かループ全体の終了時か曖昧。別の必須問『要素を一つずつ減らす』は実際は整数nを減らす。また章目標は複数方式を正しさと効率から比較だが、章末必須は個別の前提・回数・追加領域の読解に留まり、正しい複数方式の比較判断が必須初見として不足。",
       "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
       "fix": "各反復終了時と明記し、整数nを1ずつ減らすと修正。整列済み/未整列、準備費用と検索回数、順序維持などから正常な2方式を比較する必須初見問を既存問に統合または追加。revisionと実行ケース更新。",
-      "reason": "PRE15-02確定。各反復の終了時かループ全体の終了時か曖昧。別の必須問『要素を一つずつ減らす』は実際は整数nを減らす。また章目標は複数方式を正しさと効率から比較だが、章末必須は個別の前提・回数・追加領域の読解に留まり、正しい複数方式の比較判断が必須初見として不足。"
+      "reason": "PRE15-02確定。各反復の終了時かループ全体の終了時か曖昧。別の必須問『要素を一つずつ減らす』は実際は整数nを減らす。また章目標は複数方式を正しさと効率から比較だが、章末必須は個別の前提・回数・追加領域の読解に留まり、正しい複数方式の比較判断が必須初見として不足。",
+      "resolution": "各反復直後・整数n・正常探索方式の比較。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C15-03",
       "severity": "minor",
-      "status": "corrected_pending_review",
+      "status": "independently_resolved",
       "affects_prerequisite": false,
       "global_impact": false,
       "sections": [
@@ -193,12 +209,14 @@
       "finding": "不変条件カードの例『3、8、6』は変化する値そのものを例示し、不変な性質と取り違える恐れ。15.4で選択ソートを新規に定義するが局所カード/辞典参照なし。",
       "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
       "fix": "カード例を『各反復後、sは処理済み要素の合計』にし、3/8/6は観察値と明示。選択ソートの章限定カードを付け、手順理解と実装暗記不要を区別。",
-      "reason": "不変条件カードの例『3、8、6』は変化する値そのものを例示し、不変な性質と取り違える恐れ。15.4で選択ソートを新規に定義するが局所カード/辞典参照なし。"
+      "reason": "不変条件カードの例『3、8、6』は変化する値そのものを例示し、不変な性質と取り違える恐れ。15.4で選択ソートを新規に定義するが局所カード/辞典参照なし。",
+      "resolution": "不変性と観察値・選択ソートカードを整備。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C16-01",
       "severity": "minor",
-      "status": "corrected_pending_review",
+      "status": "independently_resolved",
       "affects_prerequisite": false,
       "global_impact": false,
       "sections": [
@@ -209,12 +227,14 @@
       "finding": "PRE16-01確定。print(0 or '未設定')の実際の画面出力に引用符はないが正答選択肢には引用符がある。文字列リテラルと表示を区別する旧学習と不整合。",
       "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
       "fix": "表示を問うなら正答を未設定（引用符なし）とする。解説で文字列値と画面表示を区別しrevision更新。",
-      "reason": "PRE16-01確定。print(0 or '未設定')の実際の画面出力に引用符はないが正答選択肢には引用符がある。文字列リテラルと表示を区別する旧学習と不整合。"
+      "reason": "PRE16-01確定。print(0 or '未設定')の実際の画面出力に引用符はないが正答選択肢には引用符がある。文字列リテラルと表示を区別する旧学習と不整合。",
+      "resolution": "引用符なしの画面出力と解説。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C16-02",
       "severity": "minor",
-      "status": "corrected_pending_review",
+      "status": "independently_resolved",
       "affects_prerequisite": false,
       "global_impact": false,
       "sections": [
@@ -225,12 +245,14 @@
       "finding": "PRE16-02確定。章末c16-evalは16.1の必須問def f(label,n)と加算・乗算の構造が同じで、数字/ラベル置換に近い。章目標の通常記法への展開も、c16-condでは性質の選択、c16-compでは出力予測のみ。実際に提示した複数の展開コードから評価順・副作用・名前の範囲を保持する案を比較する必須評価がない。",
       "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
       "fix": "既存必須問を、括弧や短絡/連鎖比較の評価回数を含む新しい読解、または通常記法への複数展開案の比較へ改訂。コード欄を分離し同値条件と非同値の理由を説明、評価ID保全・revision更新。",
-      "reason": "PRE16-02確定。章末c16-evalは16.1の必須問def f(label,n)と加算・乗算の構造が同じで、数字/ラベル置換に近い。章目標の通常記法への展開も、c16-condでは性質の選択、c16-compでは出力予測のみ。実際に提示した複数の展開コードから評価順・副作用・名前の範囲を保持する案を比較する必須評価がない。"
+      "reason": "PRE16-02確定。章末c16-evalは16.1の必須問def f(label,n)と加算・乗算の構造が同じで、数字/ラベル置換に近い。章目標の通常記法への展開も、c16-condでは性質の選択、c16-compでは出力予測のみ。実際に提示した複数の展開コードから評価順・副作用・名前の範囲を保持する案を比較する必須評価がない。",
+      "resolution": "連鎖比較・条件式の通常展開案を必須評価。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C16-03",
       "severity": "minor",
-      "status": "corrected_pending_review",
+      "status": "independently_resolved",
       "affects_prerequisite": false,
       "global_impact": false,
       "sections": [
@@ -246,7 +268,9 @@
       "finding": "16.1/16.4/16.5の副作用、16.3 ValueError、16.6/16.7のStopIterationが読解上意味を持つが初出リンク不足。特にStopIterationは反復終了の重要な例外なのに章辞典にない。16.7のジェネレータ例の『next(numbers())』は毎回新しいジェネレータを作る形なので進行状態の継続を表す例として弱い。",
       "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
       "fix": "旧用語の局所カード、StopIterationの章限定定義と反復終了との関係を整備。ジェネレータカードはit=numbers(); next(it)と同じ対象での再開を例示。章内の既存定義と一致させ、一般語を機械的にリンクしない。",
-      "reason": "16.1/16.4/16.5の副作用、16.3 ValueError、16.6/16.7のStopIterationが読解上意味を持つが初出リンク不足。特にStopIterationは反復終了の重要な例外なのに章辞典にない。16.7のジェネレータ例の『next(numbers())』は毎回新しいジェネレータを作る形なので進行状態の継続を表す例として弱い。"
+      "reason": "16.1/16.4/16.5の副作用、16.3 ValueError、16.6/16.7のStopIterationが読解上意味を持つが初出リンク不足。特にStopIterationは反復終了の重要な例外なのに章辞典にない。16.7のジェネレータ例の『next(numbers())』は毎回新しいジェネレータを作る形なので進行状態の継続を表す例として弱い。",
+      "resolution": "副作用、StopIteration、同一ジェネレータ、ValueErrorカードを確認。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C16-03-residual",
@@ -260,8 +284,10 @@
       "severity": "minor",
       "affects_prerequisite": false,
       "global_impact": false,
-      "status": "corrected_pending_review",
-      "reason": "多重代入で要素数不一致の場合のValueErrorへの局所リンクは追加されたが、カードの説明・例が『負の個数を拒否する契約で使用できます。』『raise ValueError』のまま。16.3の実際の例と対応しない。"
+      "status": "independently_resolved",
+      "reason": "多重代入で要素数不一致の場合のValueErrorへの局所リンクは追加されたが、カードの説明・例が『負の個数を拒否する契約で使用できます。』『raise ValueError』のまま。16.3の実際の例と対応しない。",
+      "resolution": "多重代入要素数不一致の例に修正。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C17-01",
@@ -275,8 +301,10 @@
       "severity": "minor",
       "affects_prerequisite": false,
       "global_impact": false,
-      "status": "corrected_pending_review",
-      "reason": "必須初見c17-float（実際のassessment IDは原稿を参照）で0.3 - 0.1 == 0.2がFalseの原因を『二進近似と減算の丸め』としている。一般的なbinary64ではこの差は正確に表現でき減算の丸めによる追加誤差はない。独立PythonのFractionで F(0.3)-F(0.1)==F(0.3-0.1) がTrue、F(0.2)との差を確認。本文の一般論は維持可能。"
+      "status": "independently_resolved",
+      "reason": "必須初見c17-float（実際のassessment IDは原稿を参照）で0.3 - 0.1 == 0.2がFalseの原因を『二進近似と減算の丸め』としている。一般的なbinary64ではこの差は正確に表現でき減算の丸めによる追加誤差はない。独立PythonのFractionで F(0.3)-F(0.1)==F(0.3-0.1) がTrue、F(0.2)との差を確認。本文の一般論は維持可能。",
+      "resolution": "近似値の差。独立Fractionで減算追加丸めなしを確認。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C17-02",
@@ -291,8 +319,10 @@
       "severity": "minor",
       "affects_prerequisite": false,
       "global_impact": false,
-      "status": "corrected_pending_review",
-      "reason": "ビットのカード例0101は1ビットではなく4ビット。精度のカード例binary64/53ビットは本文未導入で、何の53か説明なし。17.6の『変換時の損失』カードも003/007の章末の目的に合わせられる。"
+      "status": "independently_resolved",
+      "reason": "ビットのカード例0101は1ビットではなく4ビット。精度のカード例binary64/53ビットは本文未導入で、何の53か説明なし。17.6の『変換時の損失』カードも003/007の章末の目的に合わせられる。",
+      "resolution": "1ビットと4ビット、3ビット精度例、0008のカード。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C18-01",
@@ -306,8 +336,10 @@
       "severity": "minor",
       "affects_prerequisite": false,
       "global_impact": false,
-      "status": "corrected_pending_review",
-      "reason": "ファイルの外側は初学者には別ファイルを指すように読める。意図はモジュールのトップレベル、すなわちこの例の関数定義や条件分岐の外にあるprint。読み込み時の実行という新しい概念なので曖昧さを残さない。"
+      "status": "independently_resolved",
+      "reason": "ファイルの外側は初学者には別ファイルを指すように読める。意図はモジュールのトップレベル、すなわちこの例の関数定義や条件分岐の外にあるprint。読み込み時の実行という新しい概念なので曖昧さを残さない。",
+      "resolution": "トップレベルのprintと直接起動の条件を明記。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C18-02",
@@ -321,8 +353,10 @@
       "severity": "minor",
       "affects_prerequisite": false,
       "global_impact": false,
-      "status": "corrected_pending_review",
-      "reason": "randomを列挙した直後に秘密情報の生成を例示しているため、randomをパスワード等へ用いてよいと読める。公式仕様ではrandomは暗号用途に不適切。"
+      "status": "independently_resolved",
+      "reason": "randomを列挙した直後に秘密情報の生成を例示しているため、randomをパスワード等へ用いてよいと読める。公式仕様ではrandomは暗号用途に不適切。",
+      "resolution": "randomとsecretsの用途区別。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C18-03",
@@ -336,8 +370,10 @@
       "severity": "minor",
       "affects_prerequisite": false,
       "global_impact": false,
-      "status": "corrected_pending_review",
-      "reason": "初見必須のprices/mainの読解で、ファイルが同じディレクトリにある前提が問題文にない。正答の説明だけで後から同一ディレクトリを仮定。さらにpytest模擬評価は合否数のみで実ログの期待・実結果の読解を測らない。"
+      "status": "independently_resolved",
+      "reason": "初見必須のprices/mainの読解で、ファイルが同じディレクトリにある前提が問題文にない。正答の説明だけで後から同一ディレクトリを仮定。さらにpytest模擬評価は合否数のみで実ログの期待・実結果の読解を測らない。",
+      "resolution": "同一教材ディレクトリ、pytest期待300/実値240/失敗の読解。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C19-01",
@@ -351,8 +387,10 @@
       "severity": "minor",
       "affects_prerequisite": false,
       "global_impact": false,
-      "status": "corrected_pending_review",
-      "reason": "説明には負数へ変えた具体的入力がなく、3の導出を学習者が再現しにくい。external_only例の実際の値は-4と7。空の表もヘッダーのみと完全に空のファイルが区別されていない。"
+      "status": "independently_resolved",
+      "reason": "説明には負数へ変えた具体的入力がなく、3の導出を学習者が再現しにくい。external_only例の実際の値は-4と7。空の表もヘッダーのみと完全に空のファイルが区別されていない。",
+      "resolution": "amountヘッダーのみ空表、-4と7の失敗例と保存結果3。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C20-01",
@@ -368,8 +406,10 @@
       "severity": "minor",
       "affects_prerequisite": false,
       "global_impact": false,
-      "status": "corrected_pending_review",
-      "reason": "20.1の振る舞いカードはincrement()だが本文の名前はincrease。20.2はMeter/Box例なのにinstance/attributeカード例Counter(2)/c.value。20.3はx.incrementとs.addなのにmethod/bound_methodカードはc.increase。個々の対象と操作を追う章で別の名前に置き換わるため読解の妨げ。"
+      "status": "independently_resolved",
+      "reason": "20.1の振る舞いカードはincrement()だが本文の名前はincrease。20.2はMeter/Box例なのにinstance/attributeカード例Counter(2)/c.value。20.3はx.incrementとs.addなのにmethod/bound_methodカードはc.increase。個々の対象と操作を追う章で別の名前に置き換わるため読解の妨げ。",
+      "resolution": "各節のコード名と局所カードを一致。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     },
     {
       "id": "C20-02",
@@ -383,8 +423,10 @@
       "severity": "minor",
       "affects_prerequisite": false,
       "global_impact": false,
-      "status": "corrected_pending_review",
-      "reason": "式Discount().cost()の値を得ることと画面表示を混同する表現。本文はfor内のprintを実行している。"
+      "status": "independently_resolved",
+      "reason": "式Discount().cost()の値を得ることと画面表示を混同する表現。本文はfor内のprintを実行している。",
+      "resolution": "Discount().cost()の戻り値400を問う。",
+      "resolution_candidate": "222e54a42a57d46b6a8a34ca722847b7fa20cafd"
     }
   ],
   "drafts": {

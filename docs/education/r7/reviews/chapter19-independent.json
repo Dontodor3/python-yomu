@@ -1,0 +1,308 @@
+{
+  "chapter": 19,
+  "role": "independent_ai",
+  "session_ref": "審査チャット2 2026-12-16 第17〜20章正式独立教育審査",
+  "round": 1,
+  "reviewed_commit": "aa0823a361967d085279811143dab278dd2c33b0",
+  "manuscript_commit": "222e54a42a57d46b6a8a34ca722847b7fa20cafd",
+  "manuscript_blob": "a153cf707f11bd055a767df94200b63f61c427fe",
+  "mechanical_commit": "222e54a42a57d46b6a8a34ca722847b7fa20cafd",
+  "mechanical_run": 49742623553,
+  "preliminary_record": "docs/education/r7/reviews/chapter11121314151617181920-preliminary-independent.json",
+  "scope": "全節本文・全設問の問い・選択肢・解説、局所カード・章辞典・旧資産抜粋・依存、F25〜F27。暫定審査と現行修正照合。",
+  "prior_approval": {
+    "count": 72,
+    "unchanged": true
+  },
+  "mechanical": {
+    "run": 49742623553,
+    "job": 153234656610,
+    "verify_conclusion": "success",
+    "verify_steps": 31,
+    "finalize_job": 153241310175,
+    "finalize_conclusion": "success",
+    "finalize_steps": 9,
+    "old_fingerprints_match": 72,
+    "new_fingerprints_match": 76,
+    "browser_checks": 592,
+    "artifact": 16973961330,
+    "independent_selected_cases_total": 10,
+    "independent_cpython_version": "3.13.5"
+  },
+  "assessment_audit": {
+    "questions": 27,
+    "required": 21,
+    "optional": 6,
+    "fresh": 8,
+    "fresh_required": 6,
+    "F25": "pass",
+    "F26": "pass_existing_ui_and_ci_evidence",
+    "F27": "pass",
+    "all_questions_read": true,
+    "independent_browser_run": false
+  },
+  "lessons": {
+    "file-io": {
+      "fingerprint": "201a156f002f2063fa86f563fe0c3584a6778ccf1a63e74e7def577951580a3c",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "保存ファイル、実行中の値、開いたファイル、読書きのモードを区別する。",
+          "evidence": "保存→open/read/close→wの危険→新規出力x。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "保存ファイル、実行中の値、開いたファイル、読書きのモードを区別する。",
+          "evidence": "r/w/x/a、読み取りstr、encoding、計算と保存の違い。隔離実例。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "保存ファイル、実行中の値、開いたファイル、読書きのモードを区別する。",
+          "evidence": "既習パス・文字列・例外・モジュールを接続。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "保存ファイル、実行中の値、開いたファイル、読書きのモードを区別する。",
+          "evidence": "3必須。r、x、read文字列。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "保存ファイル、実行中の値、開いたファイル、読書きのモードを区別する。",
+          "evidence": "4カード、モード表、準備の範囲を明示。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "with-file": {
+      "fingerprint": "f017f68698e580936ffba8a7abdb5445d3a2e91a3b9e2760c6d560c7c5abdeab",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "withの開始・終了、例外時の解放、書込み成功との区別を理解する。",
+          "evidence": "close未到達→with→closed→例外終了と保存失敗。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "withの開始・終了、例外時の解放、書込み成功との区別を理解する。",
+          "evidence": "withはロールバック/成功を保証しない。独立でclosedと部分出力確認。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "withの開始・終了、例外時の解放、書込み成功との区別を理解する。",
+          "evidence": "既習終了処理をリソース解放へ。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "withの開始・終了、例外時の解放、書込み成功との区別を理解する。",
+          "evidence": "3必須。正常/例外時の閉鎖、保存確認。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "withの開始・終了、例外時の解放、書込み成功との区別を理解する。",
+          "evidence": "3カード、準備と中心処理を分離。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "csv": {
+      "fingerprint": "39d6301d49a53c0cdac7ea0071e5bffdfe76dc04e30826c3b7d793b01f2da66b",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "CSVの行・列・引用符と、数値変換を区別する。",
+          "evidence": "表→CSV→引用符内コンマ→StringIO→実ファイル。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "CSVの行・列・引用符と、数値変換を区別する。",
+          "evidence": "DictReaderの列名・文字列数量、newline、列検査。独立パースで赤, 青を一項目と確認。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "CSVの行・列・引用符と、数値変換を区別する。",
+          "evidence": "既習文字列/辞書/変換を接続。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "CSVの行・列・引用符と、数値変換を区別する。",
+          "evidence": "3必須。引用符対応、数量変換、ヘッダー。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "CSVの行・列・引用符と、数値変換を区別する。",
+          "evidence": "3カード、CSV内容とPythonコードは別欄。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "json": {
+      "fingerprint": "aac76c1e404d052c15908687b1d29c61dbc5cc7b3b11ff669e9131e8ba218247",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "JSON形式、直列化・逆直列化、構造と契約の違いを説明する。",
+          "evidence": "Python対象と保存表現→dumps/loads→型対応→値検証。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "JSON形式、直列化・逆直列化、構造と契約の違いを説明する。",
+          "evidence": "true/null、配列/list、dictとJSON、復元型の差、dump/load。独立でcount文字列確認。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "JSON形式、直列化・逆直列化、構造と契約の違いを説明する。",
+          "evidence": "既習辞書/型/変換を拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "JSON形式、直列化・逆直列化、構造と契約の違いを説明する。",
+          "evidence": "3必須。dumpsのstr、null→None、キー/型/範囲。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "JSON形式、直列化・逆直列化、構造と契約の違いを説明する。",
+          "evidence": "3カードと型対応表。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "file-errors": {
+      "fingerprint": "170edb7818c503d258d67821182cfbb291c6391f38e46489bfefab588cfecbed",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "パス、権限、形式、途中失敗を区別し、元データを保全する。",
+          "evidence": "存在・権限・形式の失敗→途中書込み→保全と置換条件。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "パス、権限、形式、途中失敗を区別し、元データを保全する。",
+          "evidence": "wの切詰め、withで戻らない、os.replaceの条件。隔離と承認範囲。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "パス、権限、形式、途中失敗を区別し、元データを保全する。",
+          "evidence": "既習例外・入力検証・パスを保全設計へ。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "パス、権限、形式、途中失敗を区別し、元データを保全する。",
+          "evidence": "3必須。パス、部分出力、元保持。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "パス、権限、形式、途中失敗を区別し、元データを保全する。",
+          "evidence": "4カード、一時ファイル限定。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "file-check": {
+      "fingerprint": "6ab2e1ea6196739c920cf8838d880297daf244a51ef96ab29bed0695d8aeabd0",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "CSVとJSONの変換、入力契約、失敗・保存先の安全を検証する。",
+          "evidence": "CSVからJSONへの変換と条件外保存禁止、例題と独立問題。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "CSVとJSONの変換、入力契約、失敗・保存先の安全を検証する。",
+          "evidence": "数値化、型、引用符、入力範囲、x、withの結果。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "CSVとJSONの変換、入力契約、失敗・保存先の安全を検証する。",
+          "evidence": "既習検証とデータ変換を保存仕様へ統合。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "CSVとJSONの変換、入力契約、失敗・保存先の安全を検証する。",
+          "evidence": "8初見6必須、JSON往復/不正JSON任意。全選択肢・解説確認。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "CSVとJSONの変換、入力契約、失敗・保存先の安全を検証する。",
+          "evidence": "模擬記録・CSV内容・コードを区別、fold/一覧CI成功。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "automation-mini": {
+      "fingerprint": "024b778eadae7d563ac3a4b84096dec4b93226404000bab2ef5a56151e6568fe",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "目的、仕様、生成コードの読解、独立テスト、元データ保全を体験する。",
+          "evidence": "任意実習、正常条件→誤実装→失敗入力と期待/実結果。 修正照合：amountヘッダーのみの空表とヘッダー欠落を区別。-4と7のCSV、実保存JSON3、期待は拒否を具体的に提示。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "目的、仕様、生成コードの読解、独立テスト、元データ保全を体験する。",
+          "evidence": "ヘッダーのみ0、欠落拒否、-4+7=3の保存違反、既存出力保護。 修正照合：amountヘッダーのみの空表とヘッダー欠落を区別。-4と7のCSV、実保存JSON3、期待は拒否を具体的に提示。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "目的、仕様、生成コードの読解、独立テスト、元データ保全を体験する。",
+          "evidence": "既習AI修正・テスト・入出力の応用。 修正照合：amountヘッダーのみの空表とヘッダー欠落を区別。-4と7のCSV、実保存JSON3、期待は拒否を具体的に提示。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "目的、仕様、生成コードの読解、独立テスト、元データ保全を体験する。",
+          "evidence": "全3問任意。負数/不正入力、x、回帰。 修正照合：amountヘッダーのみの空表とヘッダー欠落を区別。-4と7のCSV、実保存JSON3、期待は拒否を具体的に提示。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "目的、仕様、生成コードの読解、独立テスト、元データ保全を体験する。",
+          "evidence": "負数CSVと保存結果を別欄、実環境変更禁止。 修正照合：amountヘッダーのみの空表とヘッダー欠落を区別。-4と7のCSV、実保存JSON3、期待は拒否を具体的に提示。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": [
+        {
+          "id": "C19-01",
+          "verdict": "pass",
+          "evidence": "amountヘッダーのみの空表とヘッダー欠落を区別。-4と7のCSV、実保存JSON3、期待は拒否を具体的に提示。"
+        }
+      ]
+    }
+  },
+  "defects": [],
+  "prior_defect_resolution": [
+    {
+      "id": "C19-01",
+      "verdict": "pass",
+      "evidence": "amountヘッダーのみの空表とヘッダー欠落を区別。-4と7のCSV、実保存JSON3、期待は拒否を具体的に提示。"
+    }
+  ],
+  "verdict": "pass",
+  "chapter_verdict": "pass",
+  "summary": {
+    "sections": 7,
+    "passed": 7,
+    "failed": 0,
+    "defect_groups": 0
+  },
+  "limits": "独立CPython重点10ケース（4章合計）実行、全例/全問独立再実行は未実施。旧全意味単位比較・全候補語個別除外台帳・独立ブラウザ・人間試読・実機・公式全原典再取得・独立指紋生成/生packetハッシュ再計算未実施。現行変更は実原稿とCI厳密値検査で確認。独立全フィールド再計算は呼出し上限で未完。",
+  "publication": "prohibited"
+}

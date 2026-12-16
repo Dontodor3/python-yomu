@@ -1,0 +1,432 @@
+{
+  "chapter": 18,
+  "role": "independent_ai",
+  "session_ref": "審査チャット2 2026-12-16 第17〜20章正式独立教育審査",
+  "round": 1,
+  "reviewed_commit": "aa0823a361967d085279811143dab278dd2c33b0",
+  "manuscript_commit": "222e54a42a57d46b6a8a34ca722847b7fa20cafd",
+  "manuscript_blob": "45084e563c1e50dacfc81da6b65c8a9439808734",
+  "mechanical_commit": "222e54a42a57d46b6a8a34ca722847b7fa20cafd",
+  "mechanical_run": 49742623553,
+  "preliminary_record": "docs/education/r7/reviews/chapter11121314151617181920-preliminary-independent.json",
+  "scope": "全節本文・全設問の問い・選択肢・解説、局所カード・章辞典・旧資産抜粋・依存、F25〜F27。暫定審査と現行修正照合。",
+  "prior_approval": {
+    "count": 72,
+    "unchanged": true
+  },
+  "mechanical": {
+    "run": 49742623553,
+    "job": 153234656610,
+    "verify_conclusion": "success",
+    "verify_steps": 31,
+    "finalize_job": 153241310175,
+    "finalize_conclusion": "success",
+    "finalize_steps": 9,
+    "old_fingerprints_match": 72,
+    "new_fingerprints_match": 76,
+    "browser_checks": 592,
+    "artifact": 16973961330,
+    "independent_selected_cases_total": 10,
+    "independent_cpython_version": "3.13.5"
+  },
+  "assessment_audit": {
+    "questions": 37,
+    "required": 31,
+    "optional": 6,
+    "fresh": 9,
+    "fresh_required": 7,
+    "F25": "pass",
+    "F26": "pass_existing_ui_and_ci_evidence",
+    "F27": "pass",
+    "all_questions_read": true,
+    "independent_browser_run": false
+  },
+  "lessons": {
+    "module": {
+      "fingerprint": "7c2cf5141f3a067b86d5732277710d203f6a8bce68da77d44d0cd90f898d0c2b",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "モジュール、import、モジュール内の名前を区別する。",
+          "evidence": "同じ処理の再利用→math→二ファイル→名前範囲。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "モジュール、import、モジュール内の名前を区別する。",
+          "evidence": "ファイルとモジュール、importと名前束縛、from/as。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "モジュール、import、モジュール内の名前を区別する。",
+          "evidence": "既習関数・環境・名前範囲を拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "モジュール、import、モジュール内の名前を区別する。",
+          "evidence": "3必須。sqrt取得、calc.total、標準機能。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "モジュール、import、モジュール内の名前を区別する。",
+          "evidence": "ファイル欄は連結しないと説明。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "import-execution": {
+      "fingerprint": "c2626bd77194802078c7eb98f8a68fb6a9d7169e15320fa121c58f83b9d4c9b9",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "import時のトップレベル実行と直接起動の処理を区別する。",
+          "evidence": "関数定義の外のprintと初期化を具体化。 修正照合：calc.pyの関数定義や条件分岐の外（トップレベル）のprintを明記。__main__の説明を例の直接起動と通常importに限定。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "import時のトップレベル実行と直接起動の処理を区別する。",
+          "evidence": "同一プロセス通常再import、直接起動と__name__、if外定義。 修正照合：calc.pyの関数定義や条件分岐の外（トップレベル）のprintを明記。__main__の説明を例の直接起動と通常importに限定。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "import時のトップレベル実行と直接起動の処理を区別する。",
+          "evidence": "既習実行順・スコープを複数ファイルへ。 修正照合：calc.pyの関数定義や条件分岐の外（トップレベル）のprintを明記。__main__の説明を例の直接起動と通常importに限定。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "import時のトップレベル実行と直接起動の処理を区別する。",
+          "evidence": "3必須。if条件、再import、直接実行時限定。 修正照合：calc.pyの関数定義や条件分岐の外（トップレベル）のprintを明記。__main__の説明を例の直接起動と通常importに限定。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "import時のトップレベル実行と直接起動の処理を区別する。",
+          "evidence": "比較表は処理ごとに起動方法を明示。 修正照合：calc.pyの関数定義や条件分岐の外（トップレベル）のprintを明記。__main__の説明を例の直接起動と通常importに限定。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": [
+        {
+          "id": "C18-01",
+          "verdict": "pass",
+          "evidence": "calc.pyの関数定義や条件分岐の外（トップレベル）のprintを明記。__main__の説明を例の直接起動と通常importに限定。"
+        }
+      ]
+    },
+    "packages": {
+      "fingerprint": "f77526a4330154c68ed9900d1a254793682e4af90424f752e0b6b391cdf710cb",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "モジュール、パッケージ、ライブラリ、配布単位と依存を区別する。",
+          "evidence": "ディレクトリ配置から機能取得・配布と導入。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "モジュール、パッケージ、ライブラリ、配布単位と依存を区別する。",
+          "evidence": "通常の__init__.py、名前空間パッケージ、配布名Pillow/import名PIL、ライブラリとフレームワーク非排他。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "モジュール、パッケージ、ライブラリ、配布単位と依存を区別する。",
+          "evidence": "既習パス・モジュール・環境を拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "モジュール、パッケージ、ライブラリ、配布単位と依存を区別する。",
+          "evidence": "3必須。階層名、配布名、出所と版。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "モジュール、パッケージ、ライブラリ、配布単位と依存を区別する。",
+          "evidence": "字下げの意味と別ファイル表示。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "install": {
+      "fingerprint": "d7a4a7e33cfbeefbca6a65a42760deb29102bbeaad258b3f804ac58351749c3e",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "環境、配布物、版、依存関係の指定と再現性を区別する。",
+          "evidence": "環境分離→pip→模擬指示→制約→間接依存→ロック。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "環境、配布物、版、依存関係の指定と再現性を区別する。",
+          "evidence": "指定版と推奨版、直接依存固定と全依存固定、保証範囲を区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "環境、配布物、版、依存関係の指定と再現性を区別する。",
+          "evidence": "第14章仮想環境と出所確認を補強。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "環境、配布物、版、依存関係の指定と再現性を区別する。",
+          "evidence": "3必須。requirements、固定版、環境分離。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "環境、配布物、版、依存関係の指定と再現性を区別する。",
+          "evidence": "模擬コマンド、実導入不要、5カード。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "docs-api": {
+      "fingerprint": "1cb91cae52904ec1958d1d4ea7b957380406fa2d86fd9d72a186163be59a8686",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "未知の機能について出所・引数・結果・制約を確認する。",
+          "evidence": "架空math.square_rootから公式資料、シグネチャ、契約表へ。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "未知の機能について出所・引数・結果・制約を確認する。",
+          "evidence": "math.sqrtの入力・結果・負数例外、APIはHTTP限定でない。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "未知の機能について出所・引数・結果・制約を確認する。",
+          "evidence": "既習仕様・引数・戻り値を資料読解へ。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "未知の機能について出所・引数・結果・制約を確認する。",
+          "evidence": "3必須。API、契約、負数の設計判断。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "未知の機能について出所・引数・結果・制約を確認する。",
+          "evidence": "公式math参照、表の各項目を説明。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "standard-tools": {
+      "fingerprint": "d52155fa60f19d77d8d465f85efd96c55ce51222edd772e381e4bca624a5131b",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "深いコピーを実行し、浅いコピーや意図的共有との違いを確認する。",
+          "evidence": "浅い/深いコピーから内部共有保持へ。 修正照合：randomは一般用途、パスワード等はsecretsと明示し公式参照追加。deepcopy例不変。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "深いコピーを実行し、浅いコピーや意図的共有との違いを確認する。",
+          "evidence": "独立実行で元不変とコピー内部共有を確認。random/secretsを区別。 修正照合：randomは一般用途、パスワード等はsecretsと明示し公式参照追加。deepcopy例不変。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "深いコピーを実行し、浅いコピーや意図的共有との違いを確認する。",
+          "evidence": "旧8.5のdeepcopy実行2件回収。 修正照合：randomは一般用途、パスワード等はsecretsと明示し公式参照追加。deepcopy例不変。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "深いコピーを実行し、浅いコピーや意図的共有との違いを確認する。",
+          "evidence": "3必須。元リスト、内部共有、公式資料選択。 修正照合：randomは一般用途、パスワード等はsecretsと明示し公式参照追加。deepcopy例不変。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "深いコピーを実行し、浅いコピーや意図的共有との違いを確認する。",
+          "evidence": "比較表と3カード、公式copy/secrets。 修正照合：randomは一般用途、パスワード等はsecretsと明示し公式参照追加。deepcopy例不変。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": [
+        {
+          "id": "C18-02",
+          "verdict": "pass",
+          "evidence": "randomは一般用途、パスワード等はsecretsと明示し公式参照追加。deepcopy例不変。"
+        }
+      ]
+    },
+    "regex": {
+      "fingerprint": "9cfb258dcb3c270efb1bfb39d1aa4da6970dd5628f7a847781611050953fe2b4",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "正規表現の目的と短いパターンの判定を理解する。",
+          "evidence": "任意明記、ASCII会員番号→パターン→fullmatch。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "正規表現の目的と短いパターンの判定を理解する。",
+          "evidence": "正規表現記号とPython構文、None、全角数字、部分一致を区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "正規表現の目的と短いパターンの判定を理解する。",
+          "evidence": "既習文字列と条件判定の任意発展。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "正規表現の目的と短いパターンの判定を理解する。",
+          "evidence": "全3問任意。fullmatch、42、A12のFalse。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "正規表現の目的と短いパターンの判定を理解する。",
+          "evidence": "3カード、公式re参照。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "pytest-use": {
+      "fingerprint": "77d2195a1032466a91866f1c6eb6475ac8812636671be3275e2af93b7904ba22",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "テスト関数の定義・収集・実行・結果報告を区別する。",
+          "evidence": "定義・収集・実行・報告を二ファイルと実ログで説明。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "テスト関数の定義・収集・実行・結果報告を区別する。",
+          "evidence": "収集0と成功、手動対照と実ログを区別。CI3.14.10/pytest9.0.2正常/失敗照合。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "テスト関数の定義・収集・実行・結果報告を区別する。",
+          "evidence": "第13章assertとテスト関数をランナーへ。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "テスト関数の定義・収集・実行・結果報告を区別する。",
+          "evidence": "3必須。定義のみ未実行、収集対象、期待/実値/版。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "テスト関数の定義・収集・実行・結果報告を区別する。",
+          "evidence": "実ログの環境、3カード、公式pytest。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "annotations": {
+      "fingerprint": "a68a3b1544a05ed8a72307e53994f90a71a1dc25fdb9e4bdef9f60a348d8d3f4",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "型ヒント、実行時の検証、静的検査を区別する。",
+          "evidence": "期待型→注釈のみ→明示的実行検査→静的検査。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "型ヒント、実行時の検証、静的検査を区別する。",
+          "evidence": "strを渡せる例、type is intとサブクラス許容、注釈の限界。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "型ヒント、実行時の検証、静的検査を区別する。",
+          "evidence": "第9章の型/動的型付け/静的検査を具体化。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "型ヒント、実行時の検証、静的検査を区別する。",
+          "evidence": "3必須。n:int、twice('A')=AA、実行時検証。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "型ヒント、実行時の検証、静的検査を区別する。",
+          "evidence": "3カード、typing公式、詳細は参照。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "multi-file-check": {
+      "fingerprint": "61bb6002bf6e1f98adf1feddfe79bf72cb26042c7def04ded04d76a5123f83fa",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "入口・名前の取得・依存・機能の契約・型注釈・テストを区別して診断する。",
+          "evidence": "例題と9初見を分離、実端末不要。 修正照合：prices/mainを同一教材ディレクトリに置く条件、pytest模擬報告の期待300/実際240/失敗の読解へ改訂。両問の全選択肢・説明とrevision確認。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "入口・名前の取得・依存・機能の契約・型注釈・テストを区別して診断する。",
+          "evidence": "配置条件と期待300/実値240/失敗の記録。独立一時ファイル実行210。 修正照合：prices/mainを同一教材ディレクトリに置く条件、pytest模擬報告の期待300/実際240/失敗の読解へ改訂。両問の全選択肢・説明とrevision確認。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "入口・名前の取得・依存・機能の契約・型注釈・テストを区別して診断する。",
+          "evidence": "import/環境/コピー/契約/テストの累積評価。 修正照合：prices/mainを同一教材ディレクトリに置く条件、pytest模擬報告の期待300/実際240/失敗の読解へ改訂。両問の全選択肢・説明とrevision確認。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "入口・名前の取得・依存・機能の契約・型注釈・テストを区別して診断する。",
+          "evidence": "7必須、環境診断/regex任意。改訂2問の全選択肢と解説を確認。 修正照合：prices/mainを同一教材ディレクトリに置く条件、pytest模擬報告の期待300/実際240/失敗の読解へ改訂。両問の全選択肢・説明とrevision確認。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "入口・名前の取得・依存・機能の契約・型注釈・テストを区別して診断する。",
+          "evidence": "模擬記録とコードを分離、fold/一覧CI成功。 修正照合：prices/mainを同一教材ディレクトリに置く条件、pytest模擬報告の期待300/実際240/失敗の読解へ改訂。両問の全選択肢・説明とrevision確認。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": [
+        {
+          "id": "C18-03",
+          "verdict": "pass",
+          "evidence": "prices/mainを同一教材ディレクトリに置く条件、pytest模擬報告の期待300/実際240/失敗の読解へ改訂。両問の全選択肢・説明とrevision確認。"
+        }
+      ]
+    }
+  },
+  "defects": [],
+  "prior_defect_resolution": [
+    {
+      "id": "C18-01",
+      "verdict": "pass",
+      "evidence": "calc.pyの関数定義や条件分岐の外（トップレベル）のprintを明記。__main__の説明を例の直接起動と通常importに限定。"
+    },
+    {
+      "id": "C18-02",
+      "verdict": "pass",
+      "evidence": "randomは一般用途、パスワード等はsecretsと明示し公式参照追加。deepcopy例不変。"
+    },
+    {
+      "id": "C18-03",
+      "verdict": "pass",
+      "evidence": "prices/mainを同一教材ディレクトリに置く条件、pytest模擬報告の期待300/実際240/失敗の読解へ改訂。両問の全選択肢・説明とrevision確認。"
+    }
+  ],
+  "verdict": "pass",
+  "chapter_verdict": "pass",
+  "summary": {
+    "sections": 10,
+    "passed": 10,
+    "failed": 0,
+    "defect_groups": 0
+  },
+  "limits": "独立CPython重点10ケース（4章合計）実行、全例/全問独立再実行は未実施。旧全意味単位比較・全候補語個別除外台帳・独立ブラウザ・人間試読・実機・公式全原典再取得・独立指紋生成/生packetハッシュ再計算未実施。現行変更は実原稿とCI厳密値検査で確認。独立全フィールド再計算は呼出し上限で未完。",
+  "publication": "prohibited"
+}

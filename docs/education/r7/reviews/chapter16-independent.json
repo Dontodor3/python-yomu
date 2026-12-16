@@ -1,34 +1,36 @@
 {
   "chapter": 16,
   "role": "independent_ai",
-  "session_ref": "審査チャット2 2026-12-16 第11〜16章集約独立教育審査",
-  "round": 1,
-  "reviewed_commit": "a036806b498625069213942d11e4aa49c22ec77c",
-  "manuscript_commit": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
-  "manuscript_blob": "e2eda620f0348c8f65d4897764c8eb50d6358798",
-  "mechanical_commit": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
-  "mechanical_run": 49725769656,
-  "previous_review": null,
-  "preliminary_record": "docs/education/r7/reviews/chapter111213141516-preliminary-independent.json",
-  "scope": "全節本文・設問・選択肢・解説、局所カード、章限定辞典、資産索引・旧実本文抜粋、個別目標・guardを評価。F25〜F27。",
+  "session_ref": "審査チャット2 2026-12-16 第11〜20章集約再審査",
+  "round": 2,
+  "reviewed_commit": "aa0823a361967d085279811143dab278dd2c33b0",
+  "manuscript_commit": "222e54a42a57d46b6a8a34ca722847b7fa20cafd",
+  "manuscript_blob": "fdbcd0ce1220b4c9e8145c861bb9d64c761e905e",
+  "mechanical_commit": "222e54a42a57d46b6a8a34ca722847b7fa20cafd",
+  "mechanical_run": 49742623553,
+  "previous_review": {
+    "path": "docs/education/r7/reviews/chapter16-independent-before-aggregate2-fb71288.json",
+    "blob": "f96a9b3060dd9e2397db62232d3f9e428c9c9a33",
+    "reviewed_commit": "a036806b498625069213942d11e4aa49c22ec77c"
+  },
+  "preliminary_record": "docs/education/r7/reviews/chapter11121314151617181920-preliminary-independent.json",
+  "scope": "旧44節変更・依存影響限定再審査。旧22直接変更節/9問の独立差分照合、今回11直接変更節/4問の台帳と現行実差分、機械厳密値検査を使用。非影響の旧独立根拠を再利用。",
   "prior_approval": {
     "count": 72,
     "unchanged": true
   },
   "mechanical": {
-    "run": 49725769656,
-    "job": 153179913583,
+    "run": 49742623553,
+    "job": 153234656610,
     "verify_conclusion": "success",
-    "finalize_job": 153185552833,
+    "verify_steps": 31,
+    "finalize_job": 153241310175,
     "finalize_conclusion": "success",
-    "verify_steps": 30,
     "finalize_steps": 9,
-    "all_steps_passed": true,
     "old_fingerprints_match": 72,
-    "new_fingerprints_match": 44,
-    "browser_checks": 464,
-    "artifact": 16965778282,
-    "independent_execution": "not_run"
+    "new_fingerprints_match": 76,
+    "browser_checks": 592,
+    "artifact": 16973961330
   },
   "assessment_audit": {
     "questions": 35,
@@ -36,66 +38,50 @@
     "optional": 3,
     "fresh": 10,
     "fresh_required": 8,
-    "F25": "fail",
+    "F25": "pass",
     "F26": "pass_existing_ui_and_ci_evidence",
-    "F27": "fail_essential_coverage",
-    "all_questions_read": true,
-    "independent_browser_run": false
+    "F27": "pass"
   },
   "lessons": {
     "eval-order": {
-      "fingerprint": "e2a751f3504350ab6ae22f0f1bb6fcad2ae13f9ee72f7718cdfbd6e55663f333",
-      "verdict": "fail",
+      "fingerprint": "a59376d215ac178578aba73a7a9dbbec3121ca6b06ab39c170cbf2b4c67e860f",
+      "verdict": "pass",
       "checks": {
         "readability": {
           "status": "pass",
-          "anchor": "2 + 3 * 4は14",
-          "evidence": "式のまとまりと関数評価の順を表で分離。"
+          "anchor": "演算子の優先順位と式の評価順序、連鎖比較を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。式のまとまりと関数評価の順を表で分離。"
         },
         "accuracy": {
           "status": "pass",
-          "anchor": "2 + 3 * 4は14",
-          "evidence": "左からの評価、連鎖比較の中央1回と短絡を説明。"
+          "anchor": "演算子の優先順位と式の評価順序、連鎖比較を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。左からの評価、連鎖比較の中央1回と短絡を説明。"
         },
         "legacy": {
           "status": "pass",
-          "anchor": "2 + 3 * 4は14",
-          "evidence": "旧5.3/2.3.4の部分式と呼出しを副作用込みで拡張。"
+          "anchor": "演算子の優先順位と式の評価順序、連鎖比較を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。旧5.3/2.3.4の部分式と呼出しを副作用込みで拡張。"
         },
         "assessment": {
           "status": "pass",
-          "anchor": "2 + 3 * 4は14",
-          "evidence": "呼出し順、中央の呼出し回数、優先順位を判定。"
+          "anchor": "演算子の優先順位と式の評価順序、連鎖比較を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。呼出し順、中央の呼出し回数、優先順位を判定。"
         },
         "terms_and_figures": {
-          "status": "fail",
-          "anchor": "2 + 3 * 4は14",
-          "evidence": "5カードと表は整合。副作用の局所リンク不足。 欠陥: C16-03"
+          "status": "pass",
+          "anchor": "演算子の優先順位と式の評価順序、連鎖比較を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。5カードと表は整合。副作用の局所リンク不足。 欠陥: C16-03 解消：C16-03 副作用、StopIteration、同一ジェネレータの再開、ValueErrorの文脈修正を確認。"
         }
       },
-      "defects": [
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": [
         {
           "id": "C16-03",
-          "severity": "minor",
-          "status": "open",
-          "affects_prerequisite": false,
-          "global_impact": false,
-          "sections": [
-            "eval-order",
-            "assign-advanced",
-            "conditional-expression",
-            "comprehension",
-            "iteration",
-            "lazy"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "StopIteration",
-          "finding": "16.1/16.4/16.5の副作用、16.3 ValueError、16.6/16.7のStopIterationが読解上意味を持つが初出リンク不足。特にStopIterationは反復終了の重要な例外なのに章辞典にない。16.7のジェネレータ例の『next(numbers())』は毎回新しいジェネレータを作る形なので進行状態の継続を表す例として弱い。",
-          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
-          "fix": "旧用語の局所カード、StopIterationの章限定定義と反復終了との関係を整備。ジェネレータカードはit=numbers(); next(it)と同じ対象での再開を例示。章内の既存定義と一致させ、一般語を機械的にリンクしない。"
+          "verdict": "pass",
+          "evidence": "副作用、StopIteration、同一ジェネレータの再開、ValueErrorの文脈修正を確認。"
         }
-      ],
-      "source_unchanged": false
+      ]
     },
     "truthiness": {
       "fingerprint": "555a6fe1dd50f9d94157c930fb3467f63a7b381f8eb80dbb96a66e5476729fa7",
@@ -103,462 +89,350 @@
       "checks": {
         "readability": {
           "status": "pass",
-          "anchor": "ifの条件に比較式を書けば",
-          "evidence": "空リストと[0]、bool、and/orの返す値を例示。"
+          "anchor": "条件の判定とand/orが返す対象を区別する。",
+          "evidence": "旧指紋不変、非影響根拠再利用。空リストと[0]、bool、and/orの返す値を例示。"
         },
         "accuracy": {
           "status": "pass",
-          "anchor": "ifの条件に比較式を書けば",
-          "evidence": "空判定と要素の値、短絡、Noneだけの未指定を区別。"
+          "anchor": "条件の判定とand/orが返す対象を区別する。",
+          "evidence": "旧指紋不変、非影響根拠再利用。空判定と要素の値、短絡、Noneだけの未指定を区別。"
         },
         "legacy": {
           "status": "pass",
-          "anchor": "ifの条件に比較式を書けば",
-          "evidence": "旧条件分岐を非boolの判定と値の返却へ拡張。"
+          "anchor": "条件の判定とand/orが返す対象を区別する。",
+          "evidence": "旧指紋不変、非影響根拠再利用。旧条件分岐を非boolの判定と値の返却へ拡張。"
         },
         "assessment": {
           "status": "pass",
-          "anchor": "ifの条件に比較式を書けば",
-          "evidence": "空文字列、[0]、is Noneを判定。"
+          "anchor": "条件の判定とand/orが返す対象を区別する。",
+          "evidence": "旧指紋不変、非影響根拠再利用。空文字列、[0]、is Noneを判定。"
         },
         "terms_and_figures": {
           "status": "pass",
-          "anchor": "ifの条件に比較式を書けば",
-          "evidence": "3カードと左の判定/戻り値表の対応。"
+          "anchor": "条件の判定とand/orが返す対象を区別する。",
+          "evidence": "旧指紋不変、非影響根拠再利用。3カードと左の判定/戻り値表の対応。"
         }
       },
       "defects": [],
-      "source_unchanged": false
+      "source_unchanged": true,
+      "prior_defect_resolution": []
     },
     "assign-advanced": {
-      "fingerprint": "2abce571bb2e4e6578a641df93f01f0bdeeb60b5a07e0f82a1ec56818fc880b4",
-      "verdict": "fail",
-      "checks": {
-        "readability": {
-          "status": "pass",
-          "anchor": "二つの名前a、b",
-          "evidence": "値交換、複合代入の共有差、代入式を順に説明。"
-        },
-        "accuracy": {
-          "status": "pass",
-          "anchor": "二つの名前a、b",
-          "evidence": "右辺先、リスト+=と+の差、:=の名前束縛・値を区別。"
-        },
-        "legacy": {
-          "status": "pass",
-          "anchor": "二つの名前a、b",
-          "evidence": "旧2.4.2/4.5/8.5の束縛・共有を短縮記法へ拡張。"
-        },
-        "assessment": {
-          "status": "pass",
-          "anchor": "二つの名前a、b",
-          "evidence": "交換、リストの共有変更、:=の値を判定。"
-        },
-        "terms_and_figures": {
-          "status": "fail",
-          "anchor": "二つの名前a、b",
-          "evidence": "3カード、ValueErrorの局所参照不足。 欠陥: C16-03"
-        }
-      },
-      "defects": [
-        {
-          "id": "C16-03",
-          "severity": "minor",
-          "status": "open",
-          "affects_prerequisite": false,
-          "global_impact": false,
-          "sections": [
-            "eval-order",
-            "assign-advanced",
-            "conditional-expression",
-            "comprehension",
-            "iteration",
-            "lazy"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "StopIteration",
-          "finding": "16.1/16.4/16.5の副作用、16.3 ValueError、16.6/16.7のStopIterationが読解上意味を持つが初出リンク不足。特にStopIterationは反復終了の重要な例外なのに章辞典にない。16.7のジェネレータ例の『next(numbers())』は毎回新しいジェネレータを作る形なので進行状態の継続を表す例として弱い。",
-          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
-          "fix": "旧用語の局所カード、StopIterationの章限定定義と反復終了との関係を整備。ジェネレータカードはit=numbers(); next(it)と同じ対象での再開を例示。章内の既存定義と一致させ、一般語を機械的にリンクしない。"
-        }
-      ],
-      "source_unchanged": false
-    },
-    "conditional-expression": {
-      "fingerprint": "3bcfc5742f5a1377e399c5fad47110ddaeb198ea9f3097d9e88503eaa459384f",
-      "verdict": "fail",
-      "checks": {
-        "readability": {
-          "status": "pass",
-          "anchor": "在庫数が正なら販売中",
-          "evidence": "if文と条件式の対照、評価されないwarnの例。"
-        },
-        "accuracy": {
-          "status": "pass",
-          "anchor": "在庫数が正なら販売中",
-          "evidence": "条件先、一方だけ評価、文と式を区別。"
-        },
-        "legacy": {
-          "status": "pass",
-          "anchor": "在庫数が正なら販売中",
-          "evidence": "旧7.8の条件式を評価順・副作用へ発展。"
-        },
-        "assessment": {
-          "status": "pass",
-          "anchor": "在庫数が正なら販売中",
-          "evidence": "結果、表示、式と文の役割を判定。"
-        },
-        "terms_and_figures": {
-          "status": "fail",
-          "anchor": "在庫数が正なら販売中",
-          "evidence": "条件式カードは適切。副作用の参照不足。 欠陥: C16-03"
-        }
-      },
-      "defects": [
-        {
-          "id": "C16-03",
-          "severity": "minor",
-          "status": "open",
-          "affects_prerequisite": false,
-          "global_impact": false,
-          "sections": [
-            "eval-order",
-            "assign-advanced",
-            "conditional-expression",
-            "comprehension",
-            "iteration",
-            "lazy"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "StopIteration",
-          "finding": "16.1/16.4/16.5の副作用、16.3 ValueError、16.6/16.7のStopIterationが読解上意味を持つが初出リンク不足。特にStopIterationは反復終了の重要な例外なのに章辞典にない。16.7のジェネレータ例の『next(numbers())』は毎回新しいジェネレータを作る形なので進行状態の継続を表す例として弱い。",
-          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
-          "fix": "旧用語の局所カード、StopIterationの章限定定義と反復終了との関係を整備。ジェネレータカードはit=numbers(); next(it)と同じ対象での再開を例示。章内の既存定義と一致させ、一般語を機械的にリンクしない。"
-        }
-      ],
-      "source_unchanged": false
-    },
-    "comprehension": {
-      "fingerprint": "ff26b6015480218d5c49f2a6ee462fc633ce4f7abeb140066fa3fa33b803e531",
-      "verdict": "fail",
-      "checks": {
-        "readability": {
-          "status": "pass",
-          "anchor": "整数リストから正の数だけ",
-          "evidence": "通常forと内包表記、実行順・条件・外側n・辞書/集合。"
-        },
-        "accuracy": {
-          "status": "pass",
-          "anchor": "整数リストから正の数だけ",
-          "evidence": "偽の場合は要素式未評価、外側の名前と反復用名前の差。"
-        },
-        "legacy": {
-          "status": "pass",
-          "anchor": "整数リストから正の数だけ",
-          "evidence": "旧反復/条件分岐/データ構造を短縮記法へ発展。"
-        },
-        "assessment": {
-          "status": "pass",
-          "anchor": "整数リストから正の数だけ",
-          "evidence": "リスト、辞書、表示目的のforを判定。"
-        },
-        "terms_and_figures": {
-          "status": "fail",
-          "anchor": "整数リストから正の数だけ",
-          "evidence": "3カードと反復表、集合の表示順を明示。副作用リンク不足。 欠陥: C16-03"
-        }
-      },
-      "defects": [
-        {
-          "id": "C16-03",
-          "severity": "minor",
-          "status": "open",
-          "affects_prerequisite": false,
-          "global_impact": false,
-          "sections": [
-            "eval-order",
-            "assign-advanced",
-            "conditional-expression",
-            "comprehension",
-            "iteration",
-            "lazy"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "StopIteration",
-          "finding": "16.1/16.4/16.5の副作用、16.3 ValueError、16.6/16.7のStopIterationが読解上意味を持つが初出リンク不足。特にStopIterationは反復終了の重要な例外なのに章辞典にない。16.7のジェネレータ例の『next(numbers())』は毎回新しいジェネレータを作る形なので進行状態の継続を表す例として弱い。",
-          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
-          "fix": "旧用語の局所カード、StopIterationの章限定定義と反復終了との関係を整備。ジェネレータカードはit=numbers(); next(it)と同じ対象での再開を例示。章内の既存定義と一致させ、一般語を機械的にリンクしない。"
-        }
-      ],
-      "source_unchanged": false
-    },
-    "iteration": {
-      "fingerprint": "97185100d5eb43ec29dff655a9bb3456a7441ee645df652e7c94d0e23eb08027",
-      "verdict": "fail",
-      "checks": {
-        "readability": {
-          "status": "pass",
-          "anchor": "for文ではリストや文字列",
-          "evidence": "iter/next、進行表、独立イテレータ、終了時の既定値。"
-        },
-        "accuracy": {
-          "status": "pass",
-          "anchor": "for文ではリストや文字列",
-          "evidence": "イテレータ自体もイテラブル、iter(it)は同一、元データと状態を分離。"
-        },
-        "legacy": {
-          "status": "pass",
-          "anchor": "for文ではリストや文字列",
-          "evidence": "旧反復・リストの状態をプロトコルへ拡張。"
-        },
-        "assessment": {
-          "status": "pass",
-          "anchor": "for文ではリストや文字列",
-          "evidence": "次の値、独立状態、終了時既定値を判定。"
-        },
-        "terms_and_figures": {
-          "status": "fail",
-          "anchor": "for文ではリストや文字列",
-          "evidence": "2カードは妥当。StopIterationの章限定辞典/リンク不足。 欠陥: C16-03"
-        }
-      },
-      "defects": [
-        {
-          "id": "C16-03",
-          "severity": "minor",
-          "status": "open",
-          "affects_prerequisite": false,
-          "global_impact": false,
-          "sections": [
-            "eval-order",
-            "assign-advanced",
-            "conditional-expression",
-            "comprehension",
-            "iteration",
-            "lazy"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "StopIteration",
-          "finding": "16.1/16.4/16.5の副作用、16.3 ValueError、16.6/16.7のStopIterationが読解上意味を持つが初出リンク不足。特にStopIterationは反復終了の重要な例外なのに章辞典にない。16.7のジェネレータ例の『next(numbers())』は毎回新しいジェネレータを作る形なので進行状態の継続を表す例として弱い。",
-          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
-          "fix": "旧用語の局所カード、StopIterationの章限定定義と反復終了との関係を整備。ジェネレータカードはit=numbers(); next(it)と同じ対象での再開を例示。章内の既存定義と一致させ、一般語を機械的にリンクしない。"
-        }
-      ],
-      "source_unchanged": false
-    },
-    "lazy": {
-      "fingerprint": "c3f3eb923cce07d075fe61dff854cb4099986ee76de26d3680ba2879b2c1958b",
-      "verdict": "fail",
-      "checks": {
-        "readability": {
-          "status": "pass",
-          "anchor": "反復で使う値をすべて先に",
-          "evidence": "作成と開始、yield中断・再開、listとジェネレータ式を比較。"
-        },
-        "accuracy": {
-          "status": "pass",
-          "anchor": "反復で使う値をすべて先に",
-          "evidence": "最初の反復対象は作成時、値は反復時、使い切りと例外時点。"
-        },
-        "legacy": {
-          "status": "pass",
-          "anchor": "反復で使う値をすべて先に",
-          "evidence": "旧呼出しと反復を遅延処理へ拡張。"
-        },
-        "assessment": {
-          "status": "pass",
-          "anchor": "反復で使う値をすべて先に",
-          "evidence": "最初の表示、残りの値、必要時に進むことを判定。"
-        },
-        "terms_and_figures": {
-          "status": "fail",
-          "anchor": "反復で使う値をすべて先に",
-          "evidence": "3カード。StopIterationと同じジェネレータの再開例を改善。 欠陥: C16-03"
-        }
-      },
-      "defects": [
-        {
-          "id": "C16-03",
-          "severity": "minor",
-          "status": "open",
-          "affects_prerequisite": false,
-          "global_impact": false,
-          "sections": [
-            "eval-order",
-            "assign-advanced",
-            "conditional-expression",
-            "comprehension",
-            "iteration",
-            "lazy"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "StopIteration",
-          "finding": "16.1/16.4/16.5の副作用、16.3 ValueError、16.6/16.7のStopIterationが読解上意味を持つが初出リンク不足。特にStopIterationは反復終了の重要な例外なのに章辞典にない。16.7のジェネレータ例の『next(numbers())』は毎回新しいジェネレータを作る形なので進行状態の継続を表す例として弱い。",
-          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
-          "fix": "旧用語の局所カード、StopIterationの章限定定義と反復終了との関係を整備。ジェネレータカードはit=numbers(); next(it)と同じ対象での再開を例示。章内の既存定義と一致させ、一般語を機械的にリンクしない。"
-        }
-      ],
-      "source_unchanged": false
-    },
-    "function-values": {
-      "fingerprint": "aa31bca8e18dcf09db694af22f00ddbf3cbb59a402f33738b9ee44577bcd87a4",
+      "fingerprint": "d4f06449fb4f93ebb4049dd597c7490fb962e4d1d7046b8de7cea9e16d0a2885",
       "verdict": "pass",
       "checks": {
         "readability": {
           "status": "pass",
-          "anchor": "文字列を文字数の短い順",
-          "evidence": "def関数を値として渡す→len→lambdaの比較。"
+          "anchor": "右辺の評価、名前への束縛、共有対象の変更を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。値交換、複合代入の共有差、代入式を順に説明。"
         },
         "accuracy": {
           "status": "pass",
-          "anchor": "文字列を文字数の短い順",
-          "evidence": "関数そのものと呼出し、keyの契約と安定性。"
+          "anchor": "右辺の評価、名前への束縛、共有対象の変更を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。右辺先、リスト+=と+の差、:=の名前束縛・値を区別。"
         },
         "legacy": {
           "status": "pass",
-          "anchor": "文字列を文字数の短い順",
-          "evidence": "旧2.3.4/5.7の関数名と呼出し結果を拡張。"
+          "anchor": "右辺の評価、名前への束縛、共有対象の変更を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。旧2.4.2/4.5/8.5の束縛・共有を短縮記法へ拡張。"
         },
         "assessment": {
           "status": "pass",
-          "anchor": "文字列を文字数の短い順",
-          "evidence": "key=len、lambda結果、defを選ぶ条件を判定。"
+          "anchor": "右辺の評価、名前への束縛、共有対象の変更を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。交換、リストの共有変更、:=の値を判定。"
         },
         "terms_and_figures": {
           "status": "pass",
-          "anchor": "文字列を文字数の短い順",
-          "evidence": "4カードと実例が対応。"
+          "anchor": "右辺の評価、名前への束縛、共有対象の変更を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。3カード、ValueErrorの局所参照不足。 欠陥: C16-03 解消：C16-03 副作用、StopIteration、同一ジェネレータの再開、ValueErrorの文脈修正を確認。；C16-03-residual a,b=[1,2,3]の要素数不一致という局所例と説明に修正。"
         }
       },
       "defects": [],
-      "source_unchanged": false
+      "source_unchanged": false,
+      "prior_defect_resolution": [
+        {
+          "id": "C16-03",
+          "verdict": "pass",
+          "evidence": "副作用、StopIteration、同一ジェネレータの再開、ValueErrorの文脈修正を確認。"
+        },
+        {
+          "id": "C16-03-residual",
+          "verdict": "pass",
+          "evidence": "a,b=[1,2,3]の要素数不一致という局所例と説明に修正。"
+        }
+      ]
     },
-    "syntax2-check": {
-      "fingerprint": "6151a8da4ac1bdd58488f31c7329ada5be41674ca49fe1fa173a0955099ba4a7",
-      "verdict": "fail",
+    "conditional-expression": {
+      "fingerprint": "426fcf6bb022912431b1ae786118365c80e3f8a6aebb666138f62eec7f43d7c7",
+      "verdict": "pass",
       "checks": {
         "readability": {
           "status": "pass",
-          "anchor": "この章で学んだ短い記述",
-          "evidence": "通常記法と短縮記法の結果・評価回数・変更を区別。"
+          "anchor": "条件式とif文の構造、評価される側を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。if文と条件式の対照、評価されないwarnの例。"
         },
         "accuracy": {
           "status": "pass",
-          "anchor": "この章で学んだ短い記述",
-          "evidence": "例題の外側反復名に関する注意は正確。"
+          "anchor": "条件式とif文の構造、評価される側を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。条件先、一方だけ評価、文と式を区別。"
         },
         "legacy": {
           "status": "pass",
-          "anchor": "この章で学んだ短い記述",
-          "evidence": "旧条件式/代入/関数呼出しを総合化。"
+          "anchor": "条件式とif文の構造、評価される側を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。旧7.8の条件式を評価順・副作用へ発展。"
         },
         "assessment": {
-          "status": "fail",
-          "anchor": "この章で学んだ短い記述",
-          "evidence": "10初見8必須。表示の引用符、既出問の構造再利用、展開の必須評価不足。 欠陥: C16-01、C16-02"
+          "status": "pass",
+          "anchor": "条件式とif文の構造、評価される側を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。結果、表示、式と文の役割を判定。"
         },
         "terms_and_figures": {
           "status": "pass",
-          "anchor": "この章で学んだ短い記述",
-          "evidence": "章末一覧と任意の明示。例題の解答と初見問を区別。"
+          "anchor": "条件式とif文の構造、評価される側を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。条件式カードは適切。副作用の参照不足。 欠陥: C16-03 解消：C16-03 副作用、StopIteration、同一ジェネレータの再開、ValueErrorの文脈修正を確認。"
         }
       },
-      "defects": [
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": [
+        {
+          "id": "C16-03",
+          "verdict": "pass",
+          "evidence": "副作用、StopIteration、同一ジェネレータの再開、ValueErrorの文脈修正を確認。"
+        }
+      ]
+    },
+    "comprehension": {
+      "fingerprint": "7a88d9a07db304c0d2937870eaabfa16581975e849be77ea2fc0727fcd028b9e",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "内包表記をfor・条件・追加処理に対応させて読む。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。通常forと内包表記、実行順・条件・外側n・辞書/集合。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "内包表記をfor・条件・追加処理に対応させて読む。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。偽の場合は要素式未評価、外側の名前と反復用名前の差。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "内包表記をfor・条件・追加処理に対応させて読む。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。旧反復/条件分岐/データ構造を短縮記法へ発展。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "内包表記をfor・条件・追加処理に対応させて読む。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。リスト、辞書、表示目的のforを判定。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "内包表記をfor・条件・追加処理に対応させて読む。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。3カードと反復表、集合の表示順を明示。副作用リンク不足。 欠陥: C16-03 解消：C16-03 副作用、StopIteration、同一ジェネレータの再開、ValueErrorの文脈修正を確認。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": [
+        {
+          "id": "C16-03",
+          "verdict": "pass",
+          "evidence": "副作用、StopIteration、同一ジェネレータの再開、ValueErrorの文脈修正を確認。"
+        }
+      ]
+    },
+    "iteration": {
+      "fingerprint": "3bb0b825274c54bf9acba8809be6d4df99b345aabd652f03c472bc70ae646206",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "イテラブルとイテレータ、元データと進行状態を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。iter/next、進行表、独立イテレータ、終了時の既定値。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "イテラブルとイテレータ、元データと進行状態を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。イテレータ自体もイテラブル、iter(it)は同一、元データと状態を分離。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "イテラブルとイテレータ、元データと進行状態を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。旧反復・リストの状態をプロトコルへ拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "イテラブルとイテレータ、元データと進行状態を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。次の値、独立状態、終了時既定値を判定。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "イテラブルとイテレータ、元データと進行状態を区別する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。2カードは妥当。StopIterationの章限定辞典/リンク不足。 欠陥: C16-03 解消：C16-03 副作用、StopIteration、同一ジェネレータの再開、ValueErrorの文脈修正を確認。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": [
+        {
+          "id": "C16-03",
+          "verdict": "pass",
+          "evidence": "副作用、StopIteration、同一ジェネレータの再開、ValueErrorの文脈修正を確認。"
+        }
+      ]
+    },
+    "lazy": {
+      "fingerprint": "2200fee52d7d62f8cd4b3394ec39735f8729efd15d4fbc7013c7df9bb9099302",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "ジェネレータの作成・中断・再開、リストとの違いを説明する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。作成と開始、yield中断・再開、listとジェネレータ式を比較。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "ジェネレータの作成・中断・再開、リストとの違いを説明する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。最初の反復対象は作成時、値は反復時、使い切りと例外時点。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "ジェネレータの作成・中断・再開、リストとの違いを説明する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。旧呼出しと反復を遅延処理へ拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "ジェネレータの作成・中断・再開、リストとの違いを説明する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。最初の表示、残りの値、必要時に進むことを判定。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "ジェネレータの作成・中断・再開、リストとの違いを説明する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。3カード。StopIterationと同じジェネレータの再開例を改善。 欠陥: C16-03 解消：C16-03 副作用、StopIteration、同一ジェネレータの再開、ValueErrorの文脈修正を確認。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": [
+        {
+          "id": "C16-03",
+          "verdict": "pass",
+          "evidence": "副作用、StopIteration、同一ジェネレータの再開、ValueErrorの文脈修正を確認。"
+        }
+      ]
+    },
+    "function-values": {
+      "fingerprint": "9c88d910ba626b7b65efc12c537b246bf5737c4f7cdcc9cb37b5c3cfcaf0f56c",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "関数そのものと呼出し結果を区別し、keyとlambdaを読む。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。def関数を値として渡す→len→lambdaの比較。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "関数そのものと呼出し結果を区別し、keyとlambdaを読む。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。関数そのものと呼出し、keyの契約と安定性。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "関数そのものと呼出し結果を区別し、keyとlambdaを読む。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。旧2.3.4/5.7の関数名と呼出し結果を拡張。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "関数そのものと呼出し結果を区別し、keyとlambdaを読む。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。key=len、lambda結果、defを選ぶ条件を判定。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "関数そのものと呼出し結果を区別し、keyとlambdaを読む。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。4カードと実例が対応。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": []
+    },
+    "syntax2-check": {
+      "fingerprint": "2d0fe7840d350ebb00d7749514a5d3cfe1dbb315341bc12d5c2ae4c867364434",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "短縮記法を既習の処理に展開し、値・評価順・副作用を確認する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。通常記法と短縮記法の結果・評価回数・変更を区別。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "短縮記法を既習の処理に展開し、値・評価順・副作用を確認する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。例題の外側反復名に関する注意は正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "短縮記法を既習の処理に展開し、値・評価順・副作用を確認する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。旧条件式/代入/関数呼出しを総合化。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "短縮記法を既習の処理に展開し、値・評価順・副作用を確認する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。10初見8必須。表示の引用符、既出問の構造再利用、展開の必須評価不足。 欠陥: C16-01、C16-02 解消：C16-01 未設定の出力に引用符なし、解説も値と出力を区別。；C16-02 連鎖比較短絡の新規問と条件式の3展開案の比較必須問。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "短縮記法を既習の処理に展開し、値・評価順・副作用を確認する。",
+          "evidence": "現行変更と依存指紋を照合し非影響根拠を再利用。章末一覧と任意の明示。例題の解答と初見問を区別。"
+        }
+      },
+      "defects": [],
+      "source_unchanged": false,
+      "prior_defect_resolution": [
         {
           "id": "C16-01",
-          "severity": "minor",
-          "status": "open",
-          "affects_prerequisite": false,
-          "global_impact": false,
-          "sections": [
-            "syntax2-check"
-          ],
-          "category": "assessment",
-          "anchor": "次の式の表示はどれですか？",
-          "finding": "PRE16-01確定。print(0 or '未設定')の実際の画面出力に引用符はないが正答選択肢には引用符がある。文字列リテラルと表示を区別する旧学習と不整合。",
-          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
-          "fix": "表示を問うなら正答を未設定（引用符なし）とする。解説で文字列値と画面表示を区別しrevision更新。"
+          "verdict": "pass",
+          "evidence": "未設定の出力に引用符なし、解説も値と出力を区別。"
         },
         {
           "id": "C16-02",
-          "severity": "minor",
-          "status": "open",
-          "affects_prerequisite": false,
-          "global_impact": false,
-          "sections": [
-            "syntax2-check"
-          ],
-          "category": "assessment",
-          "anchor": "次の式の表示順と値はどれですか？",
-          "finding": "PRE16-02確定。章末c16-evalは16.1の必須問def f(label,n)と加算・乗算の構造が同じで、数字/ラベル置換に近い。章目標の通常記法への展開も、c16-condでは性質の選択、c16-compでは出力予測のみ。実際に提示した複数の展開コードから評価順・副作用・名前の範囲を保持する案を比較する必須評価がない。",
-          "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
-          "fix": "既存必須問を、括弧や短絡/連鎖比較の評価回数を含む新しい読解、または通常記法への複数展開案の比較へ改訂。コード欄を分離し同値条件と非同値の理由を説明、評価ID保全・revision更新。"
+          "verdict": "pass",
+          "evidence": "連鎖比較短絡の新規問と条件式の3展開案の比較必須問。"
         }
-      ],
-      "source_unchanged": false
+      ]
     }
   },
-  "defects": [
+  "defects": [],
+  "prior_defect_resolution": [
     {
       "id": "C16-01",
-      "severity": "minor",
-      "status": "open",
-      "affects_prerequisite": false,
-      "global_impact": false,
-      "sections": [
-        "syntax2-check"
-      ],
-      "category": "assessment",
-      "anchor": "次の式の表示はどれですか？",
-      "finding": "PRE16-01確定。print(0 or '未設定')の実際の画面出力に引用符はないが正答選択肢には引用符がある。文字列リテラルと表示を区別する旧学習と不整合。",
-      "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
-      "fix": "表示を問うなら正答を未設定（引用符なし）とする。解説で文字列値と画面表示を区別しrevision更新。"
+      "verdict": "pass",
+      "evidence": "未設定の出力に引用符なし、解説も値と出力を区別。"
     },
     {
       "id": "C16-02",
-      "severity": "minor",
-      "status": "open",
-      "affects_prerequisite": false,
-      "global_impact": false,
-      "sections": [
-        "syntax2-check"
-      ],
-      "category": "assessment",
-      "anchor": "次の式の表示順と値はどれですか？",
-      "finding": "PRE16-02確定。章末c16-evalは16.1の必須問def f(label,n)と加算・乗算の構造が同じで、数字/ラベル置換に近い。章目標の通常記法への展開も、c16-condでは性質の選択、c16-compでは出力予測のみ。実際に提示した複数の展開コードから評価順・副作用・名前の範囲を保持する案を比較する必須評価がない。",
-      "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
-      "fix": "既存必須問を、括弧や短絡/連鎖比較の評価回数を含む新しい読解、または通常記法への複数展開案の比較へ改訂。コード欄を分離し同値条件と非同値の理由を説明、評価ID保全・revision更新。"
+      "verdict": "pass",
+      "evidence": "連鎖比較短絡の新規問と条件式の3展開案の比較必須問。"
     },
     {
       "id": "C16-03",
-      "severity": "minor",
-      "status": "open",
-      "affects_prerequisite": false,
-      "global_impact": false,
-      "sections": [
-        "eval-order",
-        "assign-advanced",
-        "conditional-expression",
-        "comprehension",
-        "iteration",
-        "lazy"
-      ],
-      "category": "terms_and_figures",
-      "anchor": "StopIteration",
-      "finding": "16.1/16.4/16.5の副作用、16.3 ValueError、16.6/16.7のStopIterationが読解上意味を持つが初出リンク不足。特にStopIterationは反復終了の重要な例外なのに章辞典にない。16.7のジェネレータ例の『next(numbers())』は毎回新しいジェネレータを作る形なので進行状態の継続を表す例として弱い。",
-      "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
-      "fix": "旧用語の局所カード、StopIterationの章限定定義と反復終了との関係を整備。ジェネレータカードはit=numbers(); next(it)と同じ対象での再開を例示。章内の既存定義と一致させ、一般語を機械的にリンクしない。"
+      "verdict": "pass",
+      "evidence": "副作用、StopIteration、同一ジェネレータの再開、ValueErrorの文脈修正を確認。"
+    },
+    {
+      "id": "C16-03-residual",
+      "verdict": "pass",
+      "evidence": "a,b=[1,2,3]の要素数不一致という局所例と説明に修正。"
     }
   ],
-  "prior_defect_resolution": [],
-  "verdict": "fail",
-  "chapter_verdict": "fail",
+  "verdict": "pass",
+  "chapter_verdict": "pass",
   "summary": {
     "sections": 9,
-    "passed": 2,
-    "failed": 7,
-    "defect_groups": 3
+    "passed": 9,
+    "failed": 0,
+    "defect_groups": 0
   },
-  "limits": "現行版CIのverify30工程とfinalize9工程全成功を実APIで確認。実ログの旧72・新44指紋、2版ビルド、464画面チェック、章別193問・98例・125ケースを保存記録と照合。暫定審査の全本文/119問読解を再利用し、現行原稿・局所カード/章辞典・重点設問・旧資産索引・関連旧実本文抜粋と各節目標を確認。旧資産の全意味単位の網羅照合、全辞典候補の個別除外理由台帳、独立CPython実行、独立ブラウザ再実行、実機、人間試読、指紋/成果物ハッシュ独自再生成、公式原典全再取得は未実施。CIの実行結果は機械証拠であり独立実行とは区別。14章記録は模擬であり実機証拠ではない。利用量未計測。",
+  "limits": "旧審査根拠を再利用。現行CI実ログと保存指紋一致。今回の独立全フィールド差分再計算はツール上限で未完、CIの厳密値検査と実変更確認を使用。独立ブラウザ・全例再実行・人間試読・実機・全意味単位比較・候補語個別台帳・独立指紋生成未実施。前回失敗候補の完全確定指紋なし。",
   "publication": "prohibited"
 }
