@@ -40,7 +40,10 @@
     "X-35",
     "X-36",
     "X-37",
-    "X-38"
+    "X-38",
+    "X-39",
+    "X-40",
+    "X-41"
   ],
   "changes": [
     {
@@ -1645,6 +1648,33 @@
       "before": "<p>関連旧教材：<a href=\"#lesson/2.2.1\">旧2.2.1</a>・<a href=\"#lesson/2.2.2\">旧2.2.2</a>・<a href=\"#lesson/2.6.3\">旧2.6.3</a>。トークン化の詳細、Unicode、f文字列等は公式字句仕様。</p>\n",
       "after": "<p>関連旧教材：<a href=\"#lesson/2.2.1\">旧2.2.1</a>・<a href=\"#lesson/2.2.2\">旧2.2.2</a>・<a href=\"#lesson/2.6.3\">旧2.6.3</a>。トークン化の詳細、Unicode、f文字列等は公式字句仕様。</p>\n<p>任意：コメントの記法も言語で異なります。例えばC言語（C99以降）では<code>//</code>から行末まで、または<code>/*</code>と<code>*/</code>の間をコメントとして書けます。Pythonの<code>//</code>は床除算を指定する演算子であり、同じ記号をコメントとして使うわけではありません。ここで学ぶ<code>#</code>の規則はPythonのものです。</p>",
       "reason": "旧2.6.3のコメント記法とPythonとの比較"
+    },
+    {
+      "issue": "X-39",
+      "chapter": 4,
+      "lesson": "return-value",
+      "path": "detail",
+      "before": "<p>Noneの型はNoneTypeであり、その型の対象はNone一つです。Noneかどうかを調べる同一性の比較は第9章で扱います。「戻り値がない関数」と表現する資料もありますが、Pythonでは正常終了する通常の関数の戻り値としてNoneを得ます。結果を返す関数も副作用を持つことがあります。</p><p>関連する旧教材（未習の記法は後で参照）：<a href=\"#lesson/2.3.4\">旧2.3.4</a>、<a href=\"#lesson/3.3.4\">旧3.3.4</a>、<a href=\"#lesson/3.1.2\">旧3.1.2</a>、<a href=\"#lesson/4.2.3\">旧4.2.3</a>。</p>",
+      "after": "<p>Noneの型はNoneTypeであり、その型の対象はNone一つです。Noneかどうかを調べる同一性の比較は第9章で扱います。「戻り値がない関数」と表現する資料もありますが、Pythonでは正常終了する通常の関数の戻り値としてNoneを得ます。結果を返す関数も副作用を持つことがあります。</p><p>関連する旧教材（未習の記法は後で参照）：<a href=\"#lesson/2.3.4\">旧2.3.4</a>、<a href=\"#lesson/3.3.4\">旧3.3.4</a>、<a href=\"#lesson/3.1.2\">旧3.1.2</a>、<a href=\"#lesson/4.2.3\">旧4.2.3</a>。</p><h3>任意：値の表記を調べるrepr</h3><p>整数3と文字列「3」はprintで同じ3と表示されます。型そのものを調べるにはtypeを使います。文字列としての表記を調べたいときはreprも利用できます。例えばprint(repr(3))は3、print(repr(\"3\"))は引用符付きの'3'を表示します。reprの戻り値はいずれも文字列であり、元の対象の型を変える処理ではありません。reprは調査用の表記を得るための機能で、どんな対象についても元の対象を完全に復元できる表記を返すとは限りません。必要ならtypeの結果と合わせて確認します。</p>",
+      "reason": "旧3.1.2の表示・文字列表現・型の三者の区別を任意詳細に回収"
+    },
+    {
+      "issue": "X-40",
+      "chapter": 16,
+      "lesson": "truthiness",
+      "path": "body",
+      "before": "<p>ifの条件に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理（真偽判定）を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を真偽値として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、None、数値の0、空の文字列やコレクションなどは偽と判定されます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+      "after": "<p>ifの条件に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理（真偽判定）を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を真偽値として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、None、数値の0、空の文字列やコレクションなどは偽と判定されます。</p><h3>空かどうかと文字列の意味は別</h3><p>例えば設定に文字列の\"yes\"または\"no\"が入り、\"yes\"のときだけ処理を許可する仕様を考えます。bool(\"no\")もbool(\"False\")もTrueです。どちらも空でない文字列だからであり、英語の意味から真偽を決めているわけではありません。この仕様で許可するかを判定するなら設定値と\"yes\"を比較します。\"yes\"と\"no\"以外を受け取る可能性があるなら、許される表記かどうかも別に検査します。数の0やNoneを偽と判定する場合も、0という測定結果と未測定を同じ意味とみなしてよいかは仕様から決めます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+      "reason": "旧3.3.3/3.3.4の非空文字列と意味判定の違いを必須本文へ復元"
+    },
+    {
+      "issue": "X-41",
+      "chapter": 4,
+      "lesson": "input-convert",
+      "path": "detail",
+      "before": "<p>inputは標準入力から一行を読み、末尾の改行を除いた文字列を返すのが通常の動作です。標準入力や標準出力の詳細は第14章。intやstrは型であり、floatなども呼び出しによる変換に利用できます。実際の入力を模した固定文字列の練習は入力機能そのものの検査ではありません。</p><p>関連する旧教材（未習の記法は後で参照）：<a href=\"#lesson/6.10\">旧6.10</a>、<a href=\"#lesson/3.4.2\">旧3.4.2</a>、<a href=\"#lesson/3.4.3\">旧3.4.3</a>、<a href=\"#lesson/3.6\">旧3.6</a>。</p>",
+      "after": "<p>inputは標準入力から一行を読み、末尾の改行を除いた文字列を返すのが通常の動作です。標準入力や標準出力の詳細は第14章。intやstrは型であり、floatなども呼び出しによる変換に利用できます。実際の入力を模した固定文字列の練習は入力機能そのものの検査ではありません。</p><p>関連する旧教材（未習の記法は後で参照）：<a href=\"#lesson/6.10\">旧6.10</a>、<a href=\"#lesson/3.4.2\">旧3.4.2</a>、<a href=\"#lesson/3.4.3\">旧3.4.3</a>、<a href=\"#lesson/3.6\">旧3.6</a>。</p><h3>任意：二つの料金の型と入力前提を調べる</h3><p>参加費feeと追加料金extraを文字列\"1500\"、\"500\"として受け取ったとします。料金を整数円として合計する仕様なら期待結果は2000です。fee + extraは文字列\"1500500\"になるため、正常終了しても仕様違反です。int(fee) + int(extra)なら整数2000になります。両方の料金が0以上の整数円を表す文字列であるという条件も定めた場合は、例えば\"0\"と\"0\"、\"abc\"と\"500\"、\"-1\"と\"500\"を区別して調べます。文字列\"abc\"は整数に変換できませんが、\"-1\"は変換できても範囲の条件に反します。変換後に範囲を調べる処理と、失敗をどのように知らせるかの設計は第5・11章で扱います。</p>",
+      "reason": "旧3.6の複数フィールドの連結誤りから非負入力の検証への統合例を回収"
     }
   ],
   "base_blobs": [
@@ -1842,7 +1872,10 @@
     "cap-change",
     "cap-deliver",
     "lines",
-    "token"
+    "token",
+    "return-value",
+    "truthiness",
+    "input-convert"
   ],
   "one_hop_candidates": [
     "expect",
@@ -1854,6 +1887,7 @@
     "define",
     "function-contract",
     "input-convert",
+    "function-check",
     "boundary",
     "control-check",
     "sequence",
@@ -1866,6 +1900,7 @@
     "count-filter",
     "while-loop",
     "loop-control",
+    "tuple",
     "dict-walk",
     "sets",
     "choose-structure",
@@ -1910,6 +1945,8 @@
     "complexity",
     "measure",
     "algo-check",
+    "eval-order",
+    "truthiness",
     "assign-advanced",
     "conditional-expression",
     "comprehension",
@@ -1921,6 +1958,7 @@
     "rounding",
     "convert",
     "encoding",
+    "format",
     "representation-check",
     "module",
     "packages",
@@ -2081,13 +2119,14 @@
     "cap-deliver",
     "lines",
     "token",
+    "return-value",
+    "truthiness",
+    "input-convert",
     "entry-check",
     "state-check",
-    "return-value",
     "define",
     "call-frame",
     "function-contract",
-    "input-convert",
     "function-check",
     "if-basic",
     "if-else",
@@ -2144,7 +2183,6 @@
     "measure",
     "algo-check",
     "eval-order",
-    "truthiness",
     "comprehension",
     "syntax2-check",
     "convert",
@@ -2201,6 +2239,7 @@
     "最終整合：X-31〜35の識別子を統一、28章の設問改訂版を明記。10章全本文と全問・選択肢・解説、4章残り本文と正答・正答解説まで確認。1・2章は長い出力が一部切断されたため完全再読としない。",
     "X-36: 旧6.2の指数・53ビット・表現間隔の任意説明回収。旧2.3.2/2.3.5/5.3/6.2の本文意味単位を実物比較。",
     "X-37: 旧1.7の写真加工/RAM/SSD、旧2.4.4/2.5.2の言語差を任意詳細に復元。すでに直接変更対象の2節のためdirect/依存候補は不変。",
-    "X-38: 旧2.6.1/2.6.3の言語横断比較を第10章任意詳細に復元。"
+    "X-38: 旧2.6.1/2.6.3の言語横断比較を第10章任意詳細に復元。",
+    "旧第3章15節主要単位を実成果物の本文で比較。X-39 repr、X-40 文字列の真理値テスト、X-41 複数料金の検査例。2章差分再適用・全設問等保全。第28章の12候補除外追加。"
   ]
 }

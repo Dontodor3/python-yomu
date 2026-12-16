@@ -1,6 +1,6 @@
 {
   "role": "author",
-  "candidate": "6a2d88998a18004fad47e214a1e6c44f7be2b2eb",
+  "candidate": "4b7c5b7086295f844ff46bdcbc22f8daac8f904a",
   "decisions": {
     "computer-system": {
       "statement": {
@@ -53,6 +53,22 @@
           "各節"
         ],
         "reason": "教材の節を指し、Python複合文の節ではない。"
+      },
+      "statement": {
+        "status": "excluded",
+        "allowed": [
+          "構文",
+          "説明文",
+          "文書"
+        ],
+        "reason": "構文の語の一部・自然言語の説明文・文書。Pythonの文を分類する用例ではない。"
+      },
+      "reference": {
+        "status": "excluded",
+        "allowed": [
+          "第13・18章を参照"
+        ],
+        "reason": "教材参照の指示でありオブジェクトへの参照ではない。"
       }
     },
     "syntax": {
@@ -105,12 +121,100 @@
         ],
         "reason": "キーワード、ソフトキーワードの部分一致。辞書のキーではない。"
       }
+    },
+    "cap-spec": {
+      "expression": {
+        "status": "excluded",
+        "allowed": [
+          "入力形式",
+          "選択式"
+        ],
+        "reason": "データの形式と問題形式を指し、評価により値を得る式ではない。"
+      },
+      "statement": {
+        "status": "excluded",
+        "allowed": [
+          "一文",
+          "文字列"
+        ],
+        "reason": "自然言語の一文と文字列の部分一致。Pythonの文ではない。"
+      }
+    },
+    "cap-build": {
+      "expression": {
+        "status": "excluded",
+        "allowed": [
+          "同じ形式",
+          "選択式"
+        ],
+        "reason": "データ形式と評価の問題形式。"
+      },
+      "clause": {
+        "status": "excluded",
+        "allowed": [
+          "第28.1節"
+        ],
+        "reason": "教材の節番号。複合文の節ではない。"
+      }
+    },
+    "cap-verify": {
+      "expression": {
+        "status": "excluded",
+        "allowed": [
+          "選択式"
+        ],
+        "reason": "問題形式を指す。"
+      },
+      "reference": {
+        "status": "excluded",
+        "allowed": [
+          "仕様の参照",
+          "ログへの参照"
+        ],
+        "reason": "文書上の根拠・記録への参照で、Pythonの対象への参照ではない。"
+      }
+    },
+    "cap-change": {
+      "expression": {
+        "status": "excluded",
+        "allowed": [
+          "報告形式",
+          "保存形式",
+          "選択式"
+        ],
+        "reason": "データや報告・評価の形式。Pythonの式とは別。"
+      }
+    },
+    "cap-deliver": {
+      "expression": {
+        "status": "excluded",
+        "allowed": [
+          "選択式"
+        ],
+        "reason": "問題形式。"
+      },
+      "type": {
+        "status": "excluded",
+        "allowed": [
+          "ひな型"
+        ],
+        "reason": "評価記録のテンプレート。オブジェクトの型ではない。"
+      },
+      "statement": {
+        "status": "excluded",
+        "allowed": [
+          "文章",
+          "文字列"
+        ],
+        "reason": "自然言語の文章と文字列の部分一致。Pythonの文ではない。"
+      }
     }
   },
   "limits": [
     "実本文を読んだ6候補群。正規の候補検出器による全出現照合が必要。許容文脈外の出現が一つでもあれば未決へ戻す。",
     "既存リンクのない技術的用例（例：computer-systemの名前と値）は除外にしない。",
     "全候補群の人手意味判定ではない。",
-    "第10章の5群を追加。実際の検出器で全出現を照合するまで暫定。前回の6群も成果物取得後に検証する。"
+    "第10章の5群を追加。実際の検出器で全出現を照合するまで暫定。前回の6群も成果物取得後に検証する。",
+    "第28章12候補群を旧プレビューの全検出出現位置・前後文脈・未リンク状態から個別判定。最新版の全出現照合は次回プレビューで実施。先行6群の検証成功は旧版のterm-summary.jsonで確認。"
   ]
 }

@@ -1,0 +1,182 @@
+{
+  "role": "author",
+  "old_source": "artifact 17042681789 / r7-work/whole-preview/legacy-unit-index.json",
+  "new_source": "artifact 17042681789 / r3-build/index.html data; current draft chapter4 and chapter16 source replay",
+  "artifact_sha256": "5c9a2fece8550ad9fc9aa8a7dabd39e22744e8a8ec0764c48afd29e5044b0c59",
+  "compared_candidate": "ed51fd81b0356bca7e78bce37123d73988e0ef64",
+  "draft": "4b7c5b7086295f844ff46bdcbc22f8daac8f904a",
+  "units": [
+    {
+      "old": "3.1.1",
+      "targets": [
+        "value",
+        "type",
+        "expr",
+        "object-min",
+        "sequence"
+      ],
+      "detail": "整数と文字列の表示・加算・識別番号先頭0、引用符・リテラル対式、名前の評価と現実の記録の差を確認。リスト表示の文法分類は第6章へ移管。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.1.2",
+      "targets": [
+        "value",
+        "type",
+        "call",
+        "return-value",
+        "object-model"
+      ],
+      "detail": "同じ画面表示と型の差、typeは型オブジェクト、strは別の値を得ること、printのNoneと画面出力、対話でのNone非表示を確認。reprの比較・限界をX-39で復元。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.2.1",
+      "targets": [
+        "object-min",
+        "object-model",
+        "identity",
+        "sharing",
+        "instance"
+      ],
+      "detail": "値・型・同一性、名前と参照、整数再束縛、別リストと共有、型も対象、intとtypeの所属と継承の区別、isinstance、idの生存期間・CPythonの例外性を確認。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.2.2",
+      "targets": [
+        "type",
+        "object-model",
+        "typing"
+      ],
+      "detail": "type(amount)とstr/intの実行時判定、型そのものと文字表記、type(True) is int と isinstance(True,int) の相違、型と入力契約の区別を確認。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.3.1",
+      "targets": [
+        "type",
+        "arith",
+        "compare",
+        "number-model",
+        "rounding"
+      ],
+      "detail": "整数とfloat、等価性と型、混合演算、整数同士の/、負の床除算、数直線、0.1の近似と金額の表現を確認。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.3.2",
+      "targets": [
+        "value",
+        "index",
+        "mutate",
+        "input-convert",
+        "text-ops"
+      ],
+      "detail": "007の情報保持、引用符は値外、len/位置0、連結と反復、不変と再束縛、空文字と空白、Unicodeコードポイントの説明を確認。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.3.3",
+      "targets": [
+        "compare",
+        "truthiness",
+        "boolean-logic",
+        "validate"
+      ],
+      "detail": "True/Falseと文字列、boolとintの型・等価性、比較とFalseの正常性、空/0/非空の真理値テストを確認。no/False文字列とyes比較の具体例をX-40で復元。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.3.4",
+      "targets": [
+        "return-value",
+        "truthiness",
+        "identity",
+        "unbound"
+      ],
+      "detail": "未測定と0、NoneTypeの唯一のインスタンス、未束縛と区別、printの戻り値、is Noneとboolで0/Noneを区別できないことを確認。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.4.1",
+      "targets": [
+        "type",
+        "operator",
+        "expr",
+        "input-convert",
+        "failure-kinds"
+      ],
+      "detail": "演算と演算子/被演算子、同型でも未対応・異型でも対応する場合、文字列と整数の加算失敗、先行出力と後続未実行、構文と実行失敗を確認。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.4.2",
+      "targets": [
+        "input-convert",
+        "convert"
+      ],
+      "detail": "int/str/floatの変換、元の名前の参照先は不変、007→7→文字列7、負の数の0方向丸め、表記のValueError、変換してよいかは仕様で判断を確認。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.4.3",
+      "targets": [
+        "input-convert",
+        "expr",
+        "validate"
+      ],
+      "detail": "int('abc')/int(None)、3.5数と文字列の違い、構文失敗、失敗を無条件0に置換しないための範囲・変換・失敗時契約の分離を確認。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.5.1",
+      "targets": [
+        "object-min",
+        "identity",
+        "sharing",
+        "mutate"
+      ],
+      "detail": "別々の同内容リスト、共有、==とis、id比較と生存期間、再利用、整数/文字列のis非保証、状態変更への帰結を確認。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.5.2",
+      "targets": [
+        "sharing",
+        "mutate",
+        "method",
+        "accumulate",
+        "assign-advanced"
+      ],
+      "detail": "整数再束縛・リスト内容変更、append対a=a+[要素]、appendのNoneを再代入する失敗、共有先への影響を確認。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.5.3",
+      "targets": [
+        "object-min",
+        "typing",
+        "annotations"
+      ],
+      "detail": "動的型付け・型のある対象・再束縛、静的検査と実行、型注釈の非強制、型不適合と暗黙変換の違いを確認。",
+      "status": "main_units_compared"
+    },
+    {
+      "old": "3.6",
+      "targets": [
+        "input-convert",
+        "function-contract",
+        "function-check",
+        "validate"
+      ],
+      "detail": "独立期待・文字列の連結誤り・型変換・負の入力と変換不能の区別・AIへの修正指示は複数節へ継承。複数料金の一体化した例をX-41で回収。",
+      "status": "main_units_compared"
+    }
+  ],
+  "limits": [
+    "主要な説明の比較。旧演習・図・操作の全件実行と視覚照合は未実施。",
+    "第10・14章に追加されたX-37/38はこの比較の対象内容に影響しない。",
+    "著者点検のみ。"
+  ]
+}
