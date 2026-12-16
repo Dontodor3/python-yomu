@@ -53,6 +53,33 @@ def blocked(plan, defects):
             return {x["id"] for x in plan["lessons"]}
     return downstream(plan,roots)
 
+def check_historical_resolution(p, defect, entry):
+    """Keep historical findings, accepting closure only on current certified review evidence."""
+    require(entry is not None and entry["severity"] == defect["severity"]
+            and set(entry["sections"]) == set(defect["sections"]), "untracked independent defect "+defect["id"])
+    if entry["status"] != "independently_resolved":
+        return
+    for path in sorted((rp.R/"reviews").glob("chapter*-evidence.json")):
+        e=rp.load(path)
+        if e.get("status")!="approved" or e.get("candidate_commit")!=entry.get("resolution_candidate"):
+            continue
+        if defect["id"] not in e.get("independent_review",{}).get("resolved_defect_groups",[]):
+            continue
+        if not set(defect["sections"]) <= set(e["scope"]["sections"]):
+            continue
+        chapters=tuple(map(str,e["scope"]["chapters"]))
+        rp.check_pair_approval(p,chapters,path.name)
+        for ch in chapters:
+            affected=set(defect["sections"]) & set(rp.chapter_ids(p,ch))
+            if not affected:
+                continue
+            rec=rp.load(rp.R/"reviews"/f"chapter{ch}-independent.json")
+            require(any(x["id"]==defect["id"] and x["verdict"]=="pass" and x["evidence"].strip()
+                        for x in rec.get("prior_defect_resolution",[])), "missing independent closure "+defect["id"])
+            require(all(rec["lessons"][i]["verdict"]=="pass" for i in affected), "affected lesson not approved")
+        return
+    raise ValueError("unverified historical defect closure "+defect["id"])
+
 def check_plan(p):
     plan = rp.load(PLAN)
     all_ids = [i for b in plan["batches"] for n in b["new_chapters"] for i in rp.chapter_ids(p,str(n))]
@@ -69,8 +96,7 @@ def check_plan(p):
             if not isinstance(defect,dict):
                 continue
             d=listed.get(defect["id"])
-            require(d is not None and d["status"]!="independently_resolved" and d["severity"]==defect["severity"]
-                    and set(d["sections"])==set(defect["sections"]),"untracked independent defect "+defect["id"])
+            check_historical_resolution(p,defect,d)
     stop = blocked(p.plan,plan["known_defects"])
     drafts = plan["drafts"]
     available=set(p.current)

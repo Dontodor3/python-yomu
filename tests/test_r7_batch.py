@@ -74,6 +74,24 @@ class BatchTests(unittest.TestCase):
         self.assertNotIn('R3-19.7',scope['answer_counts'])
         self.assertEqual(scope['answer_counts']['R3-2.7'],2)
 
+    def test_historical_defect_requires_certified_resolution(self):
+        import r7_pipeline as rp
+        from unittest.mock import patch
+        p=rp.r6.Project()
+        plan=rp.load(b.PLAN)
+        entry=next(d for d in plan["known_defects"] if d["id"]=="C16-03-residual")
+        if entry["status"]=="independently_resolved":
+            b.check_historical_resolution(p,entry,entry)
+            with self.assertRaises(ValueError):
+                b.check_historical_resolution(p,entry,dict(entry,resolution_candidate="invalid"))
+            with patch.object(rp,"check_pair_approval",side_effect=AssertionError("stale")):
+                with self.assertRaises(AssertionError):
+                    b.check_historical_resolution(p,entry,entry)
+        with self.assertRaises(ValueError):
+            b.check_historical_resolution(p,entry,None)
+        with self.assertRaises(ValueError):
+            b.check_historical_resolution(p,entry,dict(entry,sections=["unrelated"]))
+
     def test_batch_scope(self):
         self.assertEqual(b.scope([11,12,13,14,15,16],{"carry_chapters":[11,12],"new_chapters":[13,14,15,16]}),list(range(11,17)))
         self.assertEqual(b.scope([17,18,19,20],{"new_chapters":[17,18,19,20]}),list(range(17,21)))
