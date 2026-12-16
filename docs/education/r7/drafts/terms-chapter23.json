@@ -459,13 +459,13 @@
     "en": "cursor",
     "section": "R3-23.6",
     "definition": "SQLの実行や結果の取得などに使うオブジェクト。",
-    "explain": "executeの結果からfetchallで行を取得します。",
-    "example": "db.execute(...).fetchall()",
+    "explain": "executeが返すカーソルをcursorに受け取り、cursor.fetchall()で結果の行をリストとして取得します。",
+    "example": "cursor = db.execute('SELECT id FROM authors')",
     "category": "データベース・SQL",
     "related": [],
     "source": "https://docs.python.org/3.14/library/sqlite3.html",
     "level": "概要",
-    "explain_html": "<p>executeの結果からfetchallで行を取得します。</p>"
+    "explain_html": "<p>executeが返すカーソルをcursorに受け取り、cursor.fetchall()で結果の行をリストとして取得します。</p>"
   },
   "c23_orm": {
     "name": "ORM",
@@ -479,5 +479,31 @@
     "source": "https://docs.python.org/3.14/library/sqlite3.html",
     "level": "概要",
     "explain_html": "<p>SQLを直接書く以外の操作方法を提供する場合があります。</p>"
+  },
+  "c23_integrity_error": {
+    "name": "IntegrityError",
+    "en": "IntegrityError",
+    "section": "R3-23.2",
+    "definition": "Pythonのsqlite3がデータベースの整合性制約違反などを通知する例外。",
+    "explain": "存在しない著者を参照する追加を拒否するときに発生します。",
+    "example": "sqlite3.IntegrityError",
+    "category": "データ・処理の契約",
+    "related": [],
+    "source": "https://docs.python.org/3.14/library/sqlite3.html",
+    "level": "必須",
+    "explain_html": "<p>存在しない著者を参照する追加を拒否するときに発生します。</p>"
+  },
+  "c23_check": {
+    "name": "CHECK制約",
+    "en": "CHECK constraint",
+    "section": "R3-23.5",
+    "definition": "SQLで行の値が指定した条件に違反する変更を拒否する制約。",
+    "explain": "CHECK(count >= 0)では負数が拒否されます。NULLの扱いには別途NOT NULLなどを確認します。",
+    "example": "CHECK(count >= 0)",
+    "category": "データ・処理の契約",
+    "related": [],
+    "source": "https://www.sqlite.org/lang_createtable.html",
+    "level": "必須",
+    "explain_html": "<p>CHECK(count &gt;= 0)では負数が拒否されます。NULLの扱いには別途NOT NULLなどを確認します。</p>"
   }
 }

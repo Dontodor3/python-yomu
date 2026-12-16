@@ -1,0 +1,2939 @@
+{
+  "baseline": "0aa0ef32a780bf42d2146306ea6992ed20186265",
+  "review_commit": "c3306f56f4345271269ae97daff3104ca8a6e784",
+  "defects": [
+    {
+      "id": "C21-01",
+      "sections": [
+        "plan"
+      ],
+      "fix": "この例の入力契約を非負の組み込み整数のリスト（または再反復可能な具体的な型）に明示限定し、範囲外型の扱いを記す。または入力を一度だけ反復する実装に変更し、リスト/イテレータ/空/負数を実行確認。Bの完了条件と表のAを一致させる。"
+    },
+    {
+      "id": "C21-02",
+      "sections": [
+        "design-review"
+      ],
+      "fix": "別の状況と境界を使い、正答となる入力がコード欄に既に書かれていない問題にする。例：上限を含む予約可能件数に対し、上限直前/上限/上限超えのどのケースで仕様と実装が食い違うか、期待結果と比較。安定ID保全、revision更新。"
+    },
+    {
+      "id": "C21-03",
+      "sections": [
+        "requirements",
+        "acceptance",
+        "design-model"
+      ],
+      "fix": "局所カードを外部送信禁止、500と-100で400、作業名へ合わせる。仕様/期待結果/契約など意味上必要な既習語の局所カードとリンクを文脈で設置し、一般語の機械的リンクは避ける。"
+    },
+    {
+      "id": "C22-01",
+      "sections": [
+        "api-contract",
+        "auth-secret",
+        "remote-failure"
+      ],
+      "fix": "指数バックオフは基本間隔に一定倍率を繰り返し掛ける例と上限/ばらつきの実運用を区別。RESTはFieldingの原論文、OAuthはRFC6749等、直接資料に変更し参照レベルのまま。APIの既習カードを必要箇所で追加。"
+    },
+    {
+      "id": "C23-01",
+      "sections": [
+        "db",
+        "schema"
+      ],
+      "fix": "初回のsqlite3例の直前にPython3.12以降の記法/実行環境を示し、autocommit=Trueの意味は23.5へ誘導。23.2は外部キーだけを観察するためtitleを省いた独立した簡略例と明記するか、titleを実表と一致させる。"
+    },
+    {
+      "id": "C23-02",
+      "sections": [
+        "db",
+        "schema",
+        "write-db",
+        "python-db"
+      ],
+      "fix": "章限定SQL定義を23.1にも文脈リンク、IntegrityError/CHECKの章限定カードまたは参照欄を整備。カーソル例をcursor=db.execute(...)としcursor.fetchall()が結果取得であることを区別。既承認辞典を変更しない。"
+    },
+    {
+      "id": "C23-03",
+      "sections": [
+        "db-check"
+      ],
+      "fix": "外部キーの必須初見評価を追加または任意診断を必須化して改善（存在しない非NULL参照の拒否、NULLを許す条件、設定が有効という前提）。章末必須/任意案内も更新。任意集約は維持。"
+    },
+    {
+      "id": "C24-01",
+      "sections": [
+        "app-check"
+      ],
+      "fix": "要求全体を満たす変更範囲を問う。入力/送信、処理契約、保存、一覧の取得と表示、正常・無効入力および再読込の検査を含む正答にする。誤答解説で保存のみでは一覧が満たせないことを明示、revision更新。"
+    },
+    {
+      "id": "C24-02",
+      "sections": [
+        "state-session"
+      ],
+      "fix": "署名は改変検知に使うが内容を隠すとは限らない、クライアント側に秘密データを置かないという一文と具体例を追加。実認証・実キー不要、フレームワークを使うという方針は維持。"
+    }
+  ],
+  "changes": [
+    {
+      "id": "requirements",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>「売上を便利に集計するアプリを作って」とAIに依頼したとします。AIは画面付きのアプリを生成できるかもしれません。しかし、誰がどの記録から何を求めたいのかが分からなければ、便利かどうかを判断できません。まず、実際に使う<span data-reviewed-term=\"c21_user\">利用者</span>とその仕事を確認します。</p><p>例えば店舗の担当者が、1日分のCSVから売上合計を知りたいとします。記録を別のサービスに送信せず、元のCSVも変更しないことが必要です。こうした満たすべき条件が<span data-reviewed-term=\"c21_requirement\">要件</span>です。要件は何を満たす必要があるかを述べます。その条件を実装・検証できるように具体化した取り決めを仕様と呼びます。両者の用語の使い分けは分野によって異なりますが、この教材では目的・必要条件と、具体的な振る舞い・判定条件を区別します。利用者の目的と実現方法は別です。ボタンの色、Webアプリか端末のプログラムか、といった手段は、この段階では決めなくてもよい場合があります。</p><p>担当者がCSVを指定し、合計か失敗理由を受け取る、という一連のやり取りを一つの<span data-reviewed-term=\"c21_usecase\">ユースケース</span>として整理できます。次の表は一つの目的を異なる観点から具体化した例です。</p><div class=\"edu-table\"><table><thead><tr><th>観点</th><th>決めた内容</th></tr></thead><tbody><tr><td>入力</td><td>1日分のCSV、金額は整数円</td></tr><tr><td>処理</td><td>対象行の金額を加算。不正行の扱いは未確定</td></tr><tr><td>出力</td><td>合計円または入力の問題を示す表示</td></tr><tr><td>保全</td><td>元CSVを変更しない</td></tr><tr><td>対象外</td><td>売上の予測、在庫管理</td></tr><tr><td>未確定</td><td>返品を負数として許すか、不正行を拒否するか</td></tr></tbody></table></div><p>合計や失敗理由を出すことは、システムの振る舞いを定める<span data-reviewed-term=\"c21_functional\">機能要件</span>です。例えば、1万行を指定したPCで2秒以内に処理するという性能条件は<span data-reviewed-term=\"c21_nonfunctional\">非機能要件</span>の例です。外部送信を禁止するような<span data-reviewed-term=\"c21_constraint\">要件上の制約</span>もあります。分類は整理のためであり、元CSVを変えないといった条件は安全性・振る舞い・制約の複数の観点から扱えます。名前を分類すること自体より、満たしたか判定できる条件にすることが重要です。</p><pre><code>amounts = [120, 80, 200]\nprint(sum(amounts))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>400</pre></div><p>このコードは三つの数の合計400を表示します。合計計算という一機能を確かめられますが、CSV読取り、誤った入力への対応、元ファイルの保全や性能は確認していません。コードが動いたことを要件全体の達成と混同しないようにします。</p><p>利用者のほか、データを管理する人や運用担当者など、影響を受ける関係者を<span data-reviewed-term=\"c21_stakeholder\">ステークホルダー</span>と呼びます。返品の扱いなど未確定の条件は、関係者に確認するか、試作で使う仮定だと明示します。AIが勝手に返品を除外するなどの仕様変更をしないようにするためです。</p>",
+          "after": "<p>「売上を便利に集計するアプリを作って」とAIに依頼したとします。AIは画面付きのアプリを生成できるかもしれません。しかし、誰がどの記録から何を求めたいのかが分からなければ、便利かどうかを判断できません。まず、実際に使う<span data-reviewed-term=\"c21_user\">利用者</span>とその仕事を確認します。</p><p>例えば店舗の担当者が、1日分のCSVから売上合計を知りたいとします。記録を別のサービスに送信せず、元のCSVも変更しないことが必要です。こうした満たすべき条件が<span data-reviewed-term=\"c21_requirement\">要件</span>です。要件は何を満たす必要があるかを述べます。その条件を実装・検証できるように具体化した取り決めを<span data-reviewed-term=\"specification\">仕様</span>と呼びます。両者の用語の使い分けは分野によって異なりますが、この教材では目的・必要条件と、具体的な振る舞い・判定条件を区別します。利用者の目的と実現方法は別です。ボタンの色、Webアプリか端末のプログラムか、といった手段は、この段階では決めなくてもよい場合があります。</p><p>担当者がCSVを指定し、合計か失敗理由を受け取る、という一連のやり取りを一つの<span data-reviewed-term=\"c21_usecase\">ユースケース</span>として整理できます。次の表は一つの目的を異なる観点から具体化した例です。</p><div class=\"edu-table\"><table><thead><tr><th>観点</th><th>決めた内容</th></tr></thead><tbody><tr><td>入力</td><td>1日分のCSV、金額は整数円</td></tr><tr><td>処理</td><td>対象行の金額を加算。不正行の扱いは未確定</td></tr><tr><td>出力</td><td>合計円または入力の問題を示す表示</td></tr><tr><td>保全</td><td>元CSVを変更しない</td></tr><tr><td>対象外</td><td>売上の予測、在庫管理</td></tr><tr><td>未確定</td><td>返品を負数として許すか、不正行を拒否するか</td></tr></tbody></table></div><p>合計や失敗理由を出すことは、システムの振る舞いを定める<span data-reviewed-term=\"c21_functional\">機能要件</span>です。例えば、1万行を指定したPCで2秒以内に処理するという性能条件は<span data-reviewed-term=\"c21_nonfunctional\">非機能要件</span>の例です。外部送信を禁止するような<span data-reviewed-term=\"c21_constraint\">要件上の制約</span>もあります。分類は整理のためであり、元CSVを変えないといった条件は安全性・振る舞い・制約の複数の観点から扱えます。名前を分類すること自体より、満たしたか判定できる条件にすることが重要です。</p><pre><code>amounts = [120, 80, 200]\nprint(sum(amounts))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>400</pre></div><p>このコードは三つの数の合計400を表示します。合計計算という一機能を確かめられますが、CSV読取り、誤った入力への対応、元ファイルの保全や性能は確認していません。コードが動いたことを要件全体の達成と混同しないようにします。</p><p>利用者のほか、データを管理する人や運用担当者など、影響を受ける関係者を<span data-reviewed-term=\"c21_stakeholder\">ステークホルダー</span>と呼びます。返品の扱いなど未確定の条件は、関係者に確認するか、試作で使う仮定だと明示します。AIが勝手に返品を除外するなどの仕様変更をしないようにするためです。</p>"
+        },
+        "terms": {
+          "before": [
+            "c21_user",
+            "c21_requirement",
+            "c21_usecase",
+            "c21_functional",
+            "c21_nonfunctional",
+            "c21_constraint",
+            "c21_stakeholder"
+          ],
+          "after": [
+            "c21_user",
+            "c21_requirement",
+            "specification",
+            "c21_usecase",
+            "c21_functional",
+            "c21_nonfunctional",
+            "c21_constraint",
+            "c21_stakeholder"
+          ]
+        },
+        "term_context": {
+          "before": {
+            "c21_user": {
+              "definition": "作った仕組みを使って目的を達成しようとする人や組織。",
+              "explanation": "担当者が毎日の合計を知るために使います。",
+              "example": "売上を集計する担当者"
+            },
+            "c21_requirement": {
+              "definition": "目的を達成するためにシステムが満たすべき条件。",
+              "explanation": "合計を求めること、元の記録を保全することなど。",
+              "example": "元CSVを変更しない"
+            },
+            "c21_usecase": {
+              "definition": "ある目的を達成するための利用者とシステムのやり取りのまとまり。",
+              "explanation": "担当者がCSVを選び、合計または失敗理由を受け取ります。",
+              "example": "日次合計の確認"
+            },
+            "c21_functional": {
+              "definition": "システムが提供すべき振る舞いについての要件。",
+              "explanation": "選んだCSVから金額合計を求める。",
+              "example": "合計を表示する"
+            },
+            "c21_nonfunctional": {
+              "definition": "性能、信頼性、使いやすさなど、機能をどの程度・どの条件で提供するかに関する要件。",
+              "explanation": "指定環境で一定時間内に処理を完了するなど。",
+              "example": "1万行を指定PCで2秒以内"
+            },
+            "c21_constraint": {
+              "definition": "実現方法や利用条件に課される制限。",
+              "explanation": "外部にデータを送信しない条件は設計案を制限します。",
+              "example": "インターネット接続不要"
+            },
+            "c21_stakeholder": {
+              "definition": "システムの利用・開発・運用などによって影響を受ける関係者。",
+              "explanation": "担当者に加え、記録を保管する管理者も関係します。",
+              "example": "担当者と管理者"
+            }
+          },
+          "after": {
+            "c21_user": {
+              "definition": "作った仕組みを使って目的を達成しようとする人や組織。",
+              "explanation": "担当者が毎日の合計を知るために使います。",
+              "example": "売上を集計する担当者"
+            },
+            "c21_requirement": {
+              "definition": "目的を達成するためにシステムが満たすべき条件。",
+              "explanation": "合計を求めること、元の記録を保全することなど。",
+              "example": "元CSVを変更しない"
+            },
+            "c21_usecase": {
+              "definition": "ある目的を達成するための利用者とシステムのやり取りのまとまり。",
+              "explanation": "担当者がCSVを選び、合計または失敗理由を受け取ります。",
+              "example": "日次合計の確認"
+            },
+            "c21_functional": {
+              "definition": "システムが提供すべき振る舞いについての要件。",
+              "explanation": "選んだCSVから金額合計を求める。",
+              "example": "合計を表示する"
+            },
+            "c21_nonfunctional": {
+              "definition": "性能、信頼性、使いやすさなど、機能をどの程度・どの条件で提供するかに関する要件。",
+              "explanation": "指定環境で一定時間内に処理を完了するなど。",
+              "example": "1万行を指定PCで2秒以内"
+            },
+            "c21_constraint": {
+              "definition": "実現方法や利用条件に課される制限。",
+              "explanation": "外部にデータを送信しない条件は設計案を制限します。",
+              "example": "外部サービスへのデータ送信禁止"
+            },
+            "c21_stakeholder": {
+              "definition": "システムの利用・開発・運用などによって影響を受ける関係者。",
+              "explanation": "担当者に加え、記録を保管する管理者も関係します。",
+              "example": "担当者と管理者"
+            },
+            "specification": {
+              "definition": "ソフトウェアの入力、出力、動作、制約などを定めた取り決め。",
+              "explanation": "返品を合計に含めるか、元CSVを変更しないかなどを具体化します。",
+              "example": "金額の合計を整数円で表示し、不正行は拒否する。"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "acceptance",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>「売上の合計を求める」という要件だけでは、返品や空の記録の扱いを判断できません。ここでは新しい例として、整数円の入出金を集計し、入金は正、返金は負の値として合計に含めると決めます。データ行がないときは0を返し、数字でない金額があれば集計結果を出さず、エラーを示すことも必要です。</p><p>要件を満たしたと判断するための具体的な条件を<span data-reviewed-term=\"c21_acceptance\">受入基準</span>と呼びます。次の表の右端は、コードを実行する前に仕様から決めた期待結果です。R1などは要件を見分けるための番号、T1などは検査条件の番号です。</p><div class=\"edu-table\"><table><thead><tr><th>要件</th><th>検査条件</th><th>期待結果</th></tr></thead><tbody><tr><td>R1 合計</td><td>T1: 500、200</td><td>700円</td></tr><tr><td>R1 合計</td><td>T2: 500、-100</td><td>400円</td></tr><tr><td>R1 合計</td><td>T3: データ行なし</td><td>0円</td></tr><tr><td>R2 入力拒否</td><td>T4: 500、abc</td><td>集計結果を出さずエラー</td></tr><tr><td>R3 元データ保全</td><td>T5: 正常・異常の各入力（処理前後の内容比較）</td><td>元ファイルの内容不変</td></tr></tbody></table></div><p>一つの要件に複数の検査条件が対応しています。このように、要件と設計や検査を対応付けてたどれる性質を<span data-reviewed-term=\"c21_traceability\">要求の追跡可能性</span>と呼びます。T4だけ合格してもR1の正しさは分かりません。また元ファイルを保全するR3は、表示された金額だけを調べても確認できません。</p><pre><code>def total(values):\n    return sum(n for n in values if n &gt; 0)\n\nprint(total([500, -100]))\nprint(total([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>500\n0</pre></div><p>実装は正の値だけを合計しているのでT2は500となり、期待400と異なります。T3は0で合格です。期待値を500へ変えてテストを通すと、返金を含めるという要件を破ります。仕様そのものを変える場合は理由と影響を別に記録します。</p><p>受入基準の表現には<span data-reviewed-term=\"c21_gwt\">Given-When-Then</span>という書き方もあります。例えば「返金を含む500円と-100円の記録がある（前提）／合計を求める（行為）／400円を返す（結果）」です。書式の暗記は不要です。正常な例だけでなく、境界、異常、変更してはいけない対象を含めて、何を確認すればよいかが伝わる記述を作ります。</p>",
+          "after": "<p>「売上の合計を求める」という要件だけでは、返品や空の記録の扱いを判断できません。ここでは新しい例として、整数円の入出金を集計し、入金は正、返金は負の値として合計に含めると決めます。データ行がないときは0を返し、数字でない金額があれば集計結果を出さず、エラーを示すことも必要です。</p><p>要件を満たしたと判断するための具体的な条件を<span data-reviewed-term=\"c21_acceptance\">受入基準</span>と呼びます。次の表の右端は、コードを実行する前に仕様から決めた<span data-reviewed-term=\"expected\">期待結果</span>です。R1などは要件を見分けるための番号、T1などは検査条件の番号です。</p><div class=\"edu-table\"><table><thead><tr><th>要件</th><th>検査条件</th><th>期待結果</th></tr></thead><tbody><tr><td>R1 合計</td><td>T1: 500、200</td><td>700円</td></tr><tr><td>R1 合計</td><td>T2: 500、-100</td><td>400円</td></tr><tr><td>R1 合計</td><td>T3: データ行なし</td><td>0円</td></tr><tr><td>R2 入力拒否</td><td>T4: 500、abc</td><td>集計結果を出さずエラー</td></tr><tr><td>R3 元データ保全</td><td>T5: 正常・異常の各入力（処理前後の内容比較）</td><td>元ファイルの内容不変</td></tr></tbody></table></div><p>一つの要件に複数の検査条件が対応しています。このように、要件と設計や検査を対応付けてたどれる性質を<span data-reviewed-term=\"c21_traceability\">要求の追跡可能性</span>と呼びます。T4だけ合格してもR1の正しさは分かりません。また元ファイルを保全するR3は、表示された金額だけを調べても確認できません。</p><pre><code>def total(values):\n    return sum(n for n in values if n &gt; 0)\n\nprint(total([500, -100]))\nprint(total([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>500\n0</pre></div><p>実装は正の値だけを合計しているのでT2は500となり、期待400と異なります。T3は0で合格です。期待値を500へ変えてテストを通すと、返金を含めるという要件を破ります。仕様そのものを変える場合は理由と影響を別に記録します。</p><p>受入基準の表現には<span data-reviewed-term=\"c21_gwt\">Given-When-Then</span>という書き方もあります。例えば「返金を含む500円と-100円の記録がある（前提）／合計を求める（行為）／400円を返す（結果）」です。書式の暗記は不要です。正常な例だけでなく、境界、異常、変更してはいけない対象を含めて、何を確認すればよいかが伝わる記述を作ります。</p>"
+        },
+        "terms": {
+          "before": [
+            "c21_acceptance",
+            "c21_traceability",
+            "c21_gwt"
+          ],
+          "after": [
+            "c21_acceptance",
+            "expected",
+            "c21_traceability",
+            "c21_gwt"
+          ]
+        },
+        "term_context": {
+          "before": {
+            "c21_acceptance": {
+              "definition": "要求が満たされたと判断するための確認可能な条件。",
+              "explanation": "入力が正常、境界、失敗の場合に期待する動作を定めます。",
+              "example": "金額120と80なら200を返す"
+            },
+            "c21_traceability": {
+              "definition": "要件と、それを実現・検証する設計やテストを対応付けてたどれる性質。",
+              "explanation": "R1にT1〜T3を対応させることで未検査条件が見つかります。",
+              "example": "R1 → T1"
+            },
+            "c21_gwt": {
+              "definition": "前提・実行する行為・期待する結果を分けて条件を記述する形式。",
+              "explanation": "前提が空の表、集計を実行、0を返すと整理します。",
+              "example": "Given: ヘッダーのみ / When: 集計 / Then: 0"
+            }
+          },
+          "after": {
+            "c21_acceptance": {
+              "definition": "要求が満たされたと判断するための確認可能な条件。",
+              "explanation": "入力が正常、境界、失敗の場合に期待する動作を定めます。",
+              "example": "500円と返金-100円なら400円を返す"
+            },
+            "c21_traceability": {
+              "definition": "要件と、それを実現・検証する設計やテストを対応付けてたどれる性質。",
+              "explanation": "R1にT1〜T3を対応させることで未検査条件が見つかります。",
+              "example": "R1 → T1"
+            },
+            "c21_gwt": {
+              "definition": "前提・実行する行為・期待する結果を分けて条件を記述する形式。",
+              "explanation": "前提が空の表、集計を実行、0を返すと整理します。",
+              "example": "Given: ヘッダーのみ / When: 集計 / Then: 0"
+            },
+            "expected": {
+              "definition": "ある条件で正しく処理した場合に得られるべき結果。",
+              "explanation": "実装の出力を観測する前に、仕様から決めます。",
+              "example": "500円と-100円なら400円。"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "design-model",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>点検作業を記録する道具を作るとします。同じ「点検」という名前の作業が二件あっても、個別に完了を記録したい場合があります。そこで必要なデータと制約を先に整理します。この設計上の記述を<span data-reviewed-term=\"c21_data_model\">データモデル</span>と呼びます。</p><div class=\"edu-table\"><table><thead><tr><th>項目</th><th>内容</th><th>制約</th></tr></thead><tbody><tr><td>id</td><td>記録を区別する値</td><td>重複しない文字列</td></tr><tr><td>name</td><td>作業名</td><td>空でない文字列</td></tr><tr><td>done</td><td>完了したか</td><td>TrueまたはFalse</td></tr></tbody></table></div><p>idにはR-01やR-02を入れます。この値は<span data-reviewed-term=\"c21_record_id\">データ識別用ID</span>です。Pythonで変数の名前を表す識別子とは別であり、文字列として保存できます。nameは同じでもidは違うため、どちらの記録か区別できます。</p><pre><code>records = [\n    {'id': 'R-01', 'name': '点検', 'done': False},\n    {'id': 'R-02', 'name': '点検', 'done': False}\n]\nfor item in records:\n    if item['id'] == 'R-02':\n        item['done'] = True\nprint([item['done'] for item in records])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[False, True]</pre></div><p>recordsは辞書のリストです。ループで各記録のidを調べ、R-02だけdoneをTrueにします。結果はFalse、Trueで、一件目を誤って変更していません。ただしこの例ではIDが重複していないことを前提にしており、重複入力の検証を別途実装する必要があります。</p><p>次に操作を設計します。例えばcomplete(records, target_id)は記録と対象IDを受け取り、該当する記録だけ完了へ変更する、対象がなければ拒否するという契約を決めます。ここで示したfor文は対象が存在する場合の状態変更だけを実装しているので、この契約をすべて満たす実装ではありません。該当なしの場合の失敗と、IDの一意性も別途検査します。このような境界での取り決めが<span data-reviewed-term=\"c21_interface_design\">インターフェース設計</span>です。IDを重複させないといった<span data-reviewed-term=\"c21_design_constraint\">設計制約</span>を同時に定めます。</p><p>操作による状態の変化は<span data-reviewed-term=\"c21_state_transition\">状態遷移図</span>で表せます。下の表は状態遷移図の内容を表形式にしたものです。左列と右列は一つの記録の操作前・操作後の状態、中央列の矢印はその操作による変化を示します。上の行は未完了の場合、下の行は既に完了の場合です。時間がたっただけで状態が変わるという意味ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>操作前の状態</th><th>操作（矢印の意味）</th><th>操作後の状態</th></tr></thead><tbody><tr><td>未完了（False）</td><td>完了にする →</td><td>完了（True）</td></tr><tr><td>完了（True）</td><td>もう一度完了にする →</td><td>完了（True）</td></tr></tbody></table></div><p>二行目ではすでに完了している場合に状態を変えないと決めています。失敗条件も別に記述します。例えば存在しないIDなら全記録をそのまま保ちます。担当者と記録を別の種類のデータにする場合は、関係を示す<span data-reviewed-term=\"c21_er_diagram\">ER図</span>も役立ちます。後のデータベースの章で詳しく扱います。今は表・矢印と実際の値がどう対応するかを理解すれば十分です。</p>",
+          "after": "<p>点検作業を記録する道具を作るとします。同じ「点検」という名前の作業が二件あっても、個別に完了を記録したい場合があります。そこで必要なデータと制約を先に整理します。この設計上の記述を<span data-reviewed-term=\"c21_data_model\">データモデル</span>と呼びます。</p><div class=\"edu-table\"><table><thead><tr><th>項目</th><th>内容</th><th>制約</th></tr></thead><tbody><tr><td>id</td><td>記録を区別する値</td><td>重複しない文字列</td></tr><tr><td>name</td><td>作業名</td><td>空でない文字列</td></tr><tr><td>done</td><td>完了したか</td><td>TrueまたはFalse</td></tr></tbody></table></div><p>idにはR-01やR-02を入れます。この値は<span data-reviewed-term=\"c21_record_id\">データ識別用ID</span>です。Pythonで変数の名前を表す識別子とは別であり、文字列として保存できます。nameは同じでもidは違うため、どちらの記録か区別できます。</p><pre><code>records = [\n    {'id': 'R-01', 'name': '点検', 'done': False},\n    {'id': 'R-02', 'name': '点検', 'done': False}\n]\nfor item in records:\n    if item['id'] == 'R-02':\n        item['done'] = True\nprint([item['done'] for item in records])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[False, True]</pre></div><p>recordsは辞書のリストです。ループで各記録のidを調べ、R-02だけdoneをTrueにします。結果はFalse、Trueで、一件目を誤って変更していません。ただしこの例ではIDが重複していないことを前提にしており、重複入力の検証を別途実装する必要があります。</p><p>次に操作を設計します。例えばcomplete(records, target_id)は記録と対象IDを受け取り、該当する記録だけ完了へ変更する、対象がなければ拒否するという<span data-reviewed-term=\"c21_operation_contract\">契約</span>を決めます。ここで示したfor文は対象が存在する場合の状態変更だけを実装しているので、この契約をすべて満たす実装ではありません。該当なしの場合の失敗と、IDの一意性も別途検査します。このような境界での取り決めが<span data-reviewed-term=\"c21_interface_design\">インターフェース設計</span>です。IDを重複させないといった<span data-reviewed-term=\"c21_design_constraint\">設計制約</span>を同時に定めます。</p><p>操作による状態の変化は<span data-reviewed-term=\"c21_state_transition\">状態遷移図</span>で表せます。下の表は状態遷移図の内容を表形式にしたものです。左列と右列は一つの記録の操作前・操作後の状態、中央列の矢印はその操作による変化を示します。上の行は未完了の場合、下の行は既に完了の場合です。時間がたっただけで状態が変わるという意味ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>操作前の状態</th><th>操作（矢印の意味）</th><th>操作後の状態</th></tr></thead><tbody><tr><td>未完了（False）</td><td>完了にする →</td><td>完了（True）</td></tr><tr><td>完了（True）</td><td>もう一度完了にする →</td><td>完了（True）</td></tr></tbody></table></div><p>二行目ではすでに完了している場合に状態を変えないと決めています。失敗条件も別に記述します。例えば存在しないIDなら全記録をそのまま保ちます。担当者と記録を別の種類のデータにする場合は、関係を示す<span data-reviewed-term=\"c21_er_diagram\">ER図</span>も役立ちます。後のデータベースの章で詳しく扱います。今は表・矢印と実際の値がどう対応するかを理解すれば十分です。</p>"
+        },
+        "terms": {
+          "before": [
+            "c21_data_model",
+            "c21_record_id",
+            "c21_interface_design",
+            "c21_design_constraint",
+            "c21_state_transition",
+            "c21_er_diagram"
+          ],
+          "after": [
+            "c21_data_model",
+            "c21_record_id",
+            "c21_operation_contract",
+            "c21_interface_design",
+            "c21_design_constraint",
+            "c21_state_transition",
+            "c21_er_diagram"
+          ]
+        },
+        "term_context": {
+          "before": {
+            "c21_data_model": {
+              "definition": "必要なデータの項目、関係、制約などを表す設計上の記述。",
+              "explanation": "記録ID、品名、状態とその制約を定めます。",
+              "example": "記録: id・name・done"
+            },
+            "c21_record_id": {
+              "definition": "特定のデータを他と区別するために使う値。",
+              "explanation": "品名が同じでもIDが異なれば別記録にできます。",
+              "example": "'R-02'"
+            },
+            "c21_interface_design": {
+              "definition": "処理の境界で何を受け取り、何を返し、どんな失敗を扱うかを決めること。",
+              "explanation": "完了処理は記録と対象IDを受け取ります。",
+              "example": "complete(records, target_id)"
+            },
+            "c21_design_constraint": {
+              "definition": "設計が守るべき条件や制限。",
+              "explanation": "IDを重複させない、元の記録を変更しない等。",
+              "example": "IDの一意性"
+            },
+            "c21_state_transition": {
+              "definition": "対象が持ち得る状態と、状態が変わる条件を表す図。",
+              "explanation": "未完了から完了へ、完了操作によって移ることを表します。",
+              "example": "未完了 → 完了"
+            },
+            "c21_er_diagram": {
+              "definition": "データとして扱う対象の種類と、それらの関係を表す図。",
+              "explanation": "担当者と担当する記録の関係などを整理します。",
+              "example": "担当者 — 記録"
+            }
+          },
+          "after": {
+            "c21_data_model": {
+              "definition": "必要なデータの項目、関係、制約などを表す設計上の記述。",
+              "explanation": "記録ID、作業名、状態とその制約を定めます。",
+              "example": "記録: id・name・done"
+            },
+            "c21_record_id": {
+              "definition": "特定のデータを他と区別するために使う値。",
+              "explanation": "作業名が同じでもIDが異なれば別記録にできます。",
+              "example": "'R-02'"
+            },
+            "c21_interface_design": {
+              "definition": "処理の境界で何を受け取り、何を返し、どんな失敗を扱うかを決めること。",
+              "explanation": "完了処理は記録と対象IDを受け取ります。",
+              "example": "complete(records, target_id)"
+            },
+            "c21_design_constraint": {
+              "definition": "設計が守るべき条件や制限。",
+              "explanation": "IDを重複させない、元の記録を変更しない等。",
+              "example": "IDの一意性"
+            },
+            "c21_state_transition": {
+              "definition": "対象が持ち得る状態と、状態が変わる条件を表す図。",
+              "explanation": "未完了から完了へ、完了操作によって移ることを表します。",
+              "example": "未完了 → 完了"
+            },
+            "c21_er_diagram": {
+              "definition": "データとして扱う対象の種類と、それらの関係を表す図。",
+              "explanation": "担当者と担当する記録の関係などを整理します。",
+              "example": "担当者 — 記録"
+            },
+            "c21_operation_contract": {
+              "definition": "処理の入力条件、結果、失敗時の扱いなどについて利用側と実装側が共有する取り決め。",
+              "explanation": "完了操作は対象IDが存在するときだけ記録を変更し、存在しなければ拒否します。",
+              "example": "complete(records, target_id)"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "plan",
+      "fields": [
+        "body",
+        "examples"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>数量を読み込んで合計し、別ファイルへ保存する道具をAIに作ってもらうとします。一度に全体を生成すると、失敗が読み込み・検証・集計・保存のどこで起きたか分かりにくくなります。そこで、全体を確認可能な小さな仕事へ分ける<span data-reviewed-term=\"c21_task_split\">作業分解</span>を行います。</p><div class=\"edu-table\"><table><thead><tr><th>仕事</th><th>前提</th><th>完了条件</th></tr></thead><tbody><tr><td>A 入力の契約</td><td>要件が明確</td><td>列名、型、範囲、失敗条件を記録</td></tr><tr><td>B 集計と検証</td><td>A</td><td>正常・空・負数の検査が合格</td></tr><tr><td>C CSV読取り</td><td>A</td><td>教材CSVから値を得て不正形式を検出</td></tr><tr><td>D 結合と保存</td><td>BとC</td><td>別出力に結果を保存、入力を保全</td></tr><tr><td>E 全体検査</td><td>D</td><td>正常と失敗の受入基準を照合</td></tr></tbody></table></div><p>表の前提列は、先に必要な仕事を表します。BとCはAの契約を共有しますが、片方が未完成でも他方の作業を進められます。Dは両方の結果を必要とします。このように先行の成果が必要な仕事を<span data-reviewed-term=\"c21_task_dependency\">依存関係のあるタスク</span>として扱います。例えばBとCがそれぞれ合格した時点を<span data-reviewed-term=\"c21_milestone\">マイルストーン</span>にできます。単に日付が来たから完了とするのではなく、必要な証拠を確認します。</p><pre><code>def total(values):\n    if any(type(n) is not int or n &lt; 0 for n in values):\n        raise ValueError('数量が不正')\n    return sum(values)\n\nprint(total([3, 4]))\ntry:\n    total([3, -1])\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7\n拒否</pre></div><p>この小さな関数は、0以上の組み込み整数だけを受け取る契約です。3と4なら7、-1があれば拒否します。実際に保存を行う前に集計と値の検証を試せます。ただしCSV読取りや保存の要件はまだ満たしていません。</p><p>AIへは「Bだけを実装し、既存のAの契約を変えず、正常・空・不正入力を検査して差分を示す」のように指示できます。Gitで変更前後を保存し、検査結果も記録します。小さな制作と検証を繰り返す<span data-reviewed-term=\"c21_iteration\">反復開発</span>では、計画は絶対に固定されたものではありません。要件が変わったら、どの後続仕事や検査へ影響するかを確認して計画を修正します。</p>",
+          "after": "<p>数量を読み込んで合計し、別ファイルへ保存する道具をAIに作ってもらうとします。一度に全体を生成すると、失敗が読み込み・検証・集計・保存のどこで起きたか分かりにくくなります。そこで、全体を確認可能な小さな仕事へ分ける<span data-reviewed-term=\"c21_task_split\">作業分解</span>を行います。</p><div class=\"edu-table\"><table><thead><tr><th>仕事</th><th>前提</th><th>完了条件</th></tr></thead><tbody><tr><td>A 入力の契約</td><td>要件が明確</td><td>列名、型、範囲、反復可能な入力、失敗条件を記録</td></tr><tr><td>B 集計と検証</td><td>A</td><td>リスト・イテレータ・空・負数の検査が合格</td></tr><tr><td>C CSV読取り</td><td>A</td><td>教材CSVから値を得て不正形式を検出</td></tr><tr><td>D 結合と保存</td><td>BとC</td><td>別出力に結果を保存、入力を保全</td></tr><tr><td>E 全体検査</td><td>D</td><td>正常と失敗の受入基準を照合</td></tr></tbody></table></div><p>表の前提列は、先に必要な仕事を表します。BとCはAの契約を共有しますが、片方が未完成でも他方の作業を進められます。Dは両方の結果を必要とします。このように先行の成果が必要な仕事を<span data-reviewed-term=\"c21_task_dependency\">依存関係のあるタスク</span>として扱います。例えばBとCがそれぞれ合格した時点を<span data-reviewed-term=\"c21_milestone\">マイルストーン</span>にできます。単に日付が来たから完了とするのではなく、必要な証拠を確認します。</p><pre><code>def total(values):\n    result = 0\n    for n in values:\n        if type(n) is not int or n &lt; 0:\n            raise ValueError('数量が不正')\n        result += n\n    return result\n\nprint(total([3, 4]))\nprint(total(iter([3, 4])))\nprint(total([]))\ntry:\n    total([3, -1])\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7\n7\n0\n拒否</pre></div><p>この小さな関数の入力は、リストやイテレータなど、0以上の組み込み整数を順に取り出せる対象です。各要素を一度だけ取り出して検査し、そのまま合計に加えます。リストでも一度しか反復できないイテレータでも3と4なら7、空なら0、-1があればValueErrorで拒否します。入力が反復できない対象ならTypeErrorが発生します。途中で失敗しても合計を返さず、保存も行いません。実際に保存を行う前に集計と値の検証を試せます。ただしCSV読取りや保存の要件はまだ満たしていません。</p><p>AIへは「Bだけを実装し、既存のAの契約を変えず、正常・空・不正入力を検査して差分を示す」のように指示できます。Gitで変更前後を保存し、検査結果も記録します。小さな制作と検証を繰り返す<span data-reviewed-term=\"c21_iteration\">反復開発</span>では、計画は絶対に固定されたものではありません。要件が変わったら、どの後続仕事や検査へ影響するかを確認して計画を修正します。</p>"
+        },
+        "examples": {
+          "before": [
+            {
+              "title": "保存より先に入力契約を確認",
+              "code": "def total(values):\n    if any(type(n) is not int or n < 0 for n in values):\n        raise ValueError('数量が不正')\n    return sum(values)\n\nprint(total([3, 4]))\ntry:\n    total([3, -1])\nexcept ValueError:\n    print('拒否')",
+              "stdout": "7\n拒否\n",
+              "task": "計算と入力条件を小さく確認する。"
+            }
+          ],
+          "after": [
+            {
+              "title": "保存より先に入力契約を確認",
+              "code": "def total(values):\n    result = 0\n    for n in values:\n        if type(n) is not int or n < 0:\n            raise ValueError('数量が不正')\n        result += n\n    return result\n\nprint(total([3, 4]))\nprint(total(iter([3, 4])))\nprint(total([]))\ntry:\n    total([3, -1])\nexcept ValueError:\n    print('拒否')",
+              "stdout": "7\n7\n0\n拒否\n",
+              "task": "計算と入力条件を小さく確認する。"
+            }
+          ]
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "design-review",
+      "fields": [
+        "extra_questions"
+      ],
+      "field_values": {
+        "extra_questions": {
+          "before": [
+            {
+              "question": "次の要求で最も先に確認する必要があることはどれですか？",
+              "options": [
+                "ボタンの角の丸さ",
+                "「有効な予約」の条件と集計対象期間",
+                "クラスの数"
+              ],
+              "correct": 1,
+              "feedback": [
+                "目的を明確にしません。",
+                "集計対象を決める要件が不明です。",
+                "実装手段は未確定です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：未確定の要求",
+              "question_code": [
+                {
+                  "label": "依頼",
+                  "code": "有効な予約を集計して一覧にしてほしい。",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-need",
+              "revision": "r7-c21-v1"
+            },
+            {
+              "question": "次の仕様のとき、テストで確認する期待結果はどれですか？",
+              "options": [
+                "70",
+                "100",
+                "130"
+              ],
+              "correct": 0,
+              "feedback": [
+                "100-30=70です。",
+                "取消分を除いていません。",
+                "取消分の符号が逆です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：受入条件",
+              "question_code": [
+                {
+                  "label": "仕様",
+                  "code": "申込み100点、取消30点を差し引いた残りを表示する。",
+                  "kind": "record"
+                },
+                {
+                  "label": "入力",
+                  "code": "申込み100 / 取消30",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-accept",
+              "revision": "r7-c21-v1"
+            },
+            {
+              "question": "二つの記録の名前が同じでも、一方だけ変更したい仕様です。データモデルで必要な条件はどれですか？",
+              "options": [
+                "名前をすべて同じにする",
+                "状態を常に同じ値にする",
+                "記録を区別するIDを一意にする"
+              ],
+              "correct": 2,
+              "feedback": [
+                "記録の区別ができません。",
+                "個別変更の目的と矛盾します。",
+                "対象を一意に選べます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：識別",
+              "question_code": [
+                {
+                  "label": "データ案",
+                  "code": "name=確認, id=T01\nname=確認, id=T02",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-id",
+              "revision": "r7-c21-v1"
+            },
+            {
+              "question": "次の二案はどちらも集計の要求を満たせるとします。半年後に入力形式を変更する予定があります。設計案を選ぶ際に比較すべきことはどれですか？",
+              "options": [
+                "計算処理の変更範囲と分割の負担",
+                "関数名の文字数と命名規則だけ",
+                "実行結果を測らずAを高速と判断する"
+              ],
+              "correct": 0,
+              "feedback": [
+                "Bは計算を保ったまま読取りを変更できる可能性がありますが、分割負担もあります。",
+                "名前の長さは変更範囲を表しません。",
+                "速度は別途検査が必要です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：設計比較",
+              "question_code": [
+                {
+                  "label": "案A",
+                  "code": "読取り・集計・保存を一つの処理に書く。",
+                  "kind": "record"
+                },
+                {
+                  "label": "案B",
+                  "code": "読取りと集計を別の関数にし、契約で接続する。",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-trade",
+              "revision": "r7-c21-v2"
+            },
+            {
+              "question": "次の計画ではAだけが完了し、Bは作業中、C・D・Eは未着手です。この時点で新たに開始できる仕事はどれですか？",
+              "options": [
+                "D",
+                "C",
+                "E"
+              ],
+              "correct": 1,
+              "feedback": [
+                "DにはBとCが必要です。",
+                "CはAだけを前提としています。",
+                "EにはDが必要です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：作業依存",
+              "question_code": [
+                {
+                  "label": "依存記録",
+                  "code": "A: 入力契約\nB: 読取り（Aの後）\nC: 計算（Aの後）\nD: 結合（B,Cの後）\nE: 全体検査（Dの後）",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-plan",
+              "revision": "r7-c21-v2"
+            },
+            {
+              "question": "数量は1以上の整数とする仕様です。次の実装が仕様に違反することを示す入力はどれですか？",
+              "options": [
+                "1",
+                "2",
+                "0"
+              ],
+              "correct": 2,
+              "feedback": [
+                "正しく受理される入力です。",
+                "許容範囲内です。",
+                "0もTrueになるため境界の誤りが分かります。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：実装前の検査",
+              "question_code": [
+                {
+                  "code": "def accepted(n):\n    return n >= 0\nprint(accepted(0))"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "def accepted(n):\n    return n >= 0\nprint(accepted(0))",
+                  "stdout": "True\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c21-boundary",
+              "revision": "r7-c21-v1"
+            },
+            {
+              "question": "次の検査記録では集計結果は正しいですが、入力ファイルの内容が変わっています。どう判定しますか？",
+              "options": [
+                "合計だけ正しければ全体合格",
+                "元データ保全の要件に違反",
+                "検査前の内容を実際値へ置き換える"
+              ],
+              "correct": 1,
+              "feedback": [
+                "保全条件が未達です。",
+                "結果と保全は別々の受入基準です。",
+                "変更の証拠を失います。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：複数の受入基準",
+              "question_code": [
+                {
+                  "label": "仕様",
+                  "code": "合計を求め、元入力は変更しない。",
+                  "kind": "record"
+                },
+                {
+                  "label": "実測",
+                  "code": "期待合計 15 / 実際合計 15\n入力前: 7,8 / 入力後: 15",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-preserve",
+              "revision": "r7-c21-v1"
+            },
+            {
+              "question": "次の要求の追加に対し、最初にどの設計記録を見直しますか？",
+              "options": [
+                "無関係な画面配色",
+                "すべての関数名",
+                "ID・状態のモデルと操作の受入基準"
+              ],
+              "correct": 2,
+              "feedback": [
+                "要求の影響先ではありません。",
+                "名前だけを変更しても実現できません。",
+                "記録の状態と変更ルールに関わる要求です。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：変更の追跡",
+              "question_code": [
+                {
+                  "label": "追加要求",
+                  "code": "完了済みの記録を未完了に戻せるようにする。",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-impact",
+              "revision": "r7-c21-v1"
+            },
+            {
+              "question": "次の性能要件を検査するとき、追加で必要な情報はどれですか？",
+              "options": [
+                "環境・規模・許容時間",
+                "AIの回答の文字数と生成時刻",
+                "ソースの拡張子だけ"
+              ],
+              "correct": 0,
+              "feedback": [
+                "測定条件と判定基準を定めます。",
+                "実行性能とは無関係です。",
+                "性能は判定できません。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：性能条件",
+              "question_code": [
+                {
+                  "label": "要求",
+                  "code": "集計を速くすること。",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-perf",
+              "revision": "r7-c21-v1"
+            }
+          ],
+          "after": [
+            {
+              "question": "次の要求で最も先に確認する必要があることはどれですか？",
+              "options": [
+                "ボタンの角の丸さ",
+                "「有効な予約」の条件と集計対象期間",
+                "クラスの数"
+              ],
+              "correct": 1,
+              "feedback": [
+                "目的を明確にしません。",
+                "集計対象を決める要件が不明です。",
+                "実装手段は未確定です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：未確定の要求",
+              "question_code": [
+                {
+                  "label": "依頼",
+                  "code": "有効な予約を集計して一覧にしてほしい。",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-need",
+              "revision": "r7-c21-v1"
+            },
+            {
+              "question": "次の仕様のとき、テストで確認する期待結果はどれですか？",
+              "options": [
+                "70",
+                "100",
+                "130"
+              ],
+              "correct": 0,
+              "feedback": [
+                "100-30=70です。",
+                "取消分を除いていません。",
+                "取消分の符号が逆です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：受入条件",
+              "question_code": [
+                {
+                  "label": "仕様",
+                  "code": "申込み100点、取消30点を差し引いた残りを表示する。",
+                  "kind": "record"
+                },
+                {
+                  "label": "入力",
+                  "code": "申込み100 / 取消30",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-accept",
+              "revision": "r7-c21-v1"
+            },
+            {
+              "question": "二つの記録の名前が同じでも、一方だけ変更したい仕様です。データモデルで必要な条件はどれですか？",
+              "options": [
+                "名前をすべて同じにする",
+                "状態を常に同じ値にする",
+                "記録を区別するIDを一意にする"
+              ],
+              "correct": 2,
+              "feedback": [
+                "記録の区別ができません。",
+                "個別変更の目的と矛盾します。",
+                "対象を一意に選べます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：識別",
+              "question_code": [
+                {
+                  "label": "データ案",
+                  "code": "name=確認, id=T01\nname=確認, id=T02",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-id",
+              "revision": "r7-c21-v1"
+            },
+            {
+              "question": "次の二案はどちらも集計の要求を満たせるとします。半年後に入力形式を変更する予定があります。設計案を選ぶ際に比較すべきことはどれですか？",
+              "options": [
+                "計算処理の変更範囲と分割の負担",
+                "関数名の文字数と命名規則だけ",
+                "実行結果を測らずAを高速と判断する"
+              ],
+              "correct": 0,
+              "feedback": [
+                "Bは計算を保ったまま読取りを変更できる可能性がありますが、分割負担もあります。",
+                "名前の長さは変更範囲を表しません。",
+                "速度は別途検査が必要です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：設計比較",
+              "question_code": [
+                {
+                  "label": "案A",
+                  "code": "読取り・集計・保存を一つの処理に書く。",
+                  "kind": "record"
+                },
+                {
+                  "label": "案B",
+                  "code": "読取りと集計を別の関数にし、契約で接続する。",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-trade",
+              "revision": "r7-c21-v2"
+            },
+            {
+              "question": "次の計画ではAだけが完了し、Bは作業中、C・D・Eは未着手です。この時点で新たに開始できる仕事はどれですか？",
+              "options": [
+                "D",
+                "C",
+                "E"
+              ],
+              "correct": 1,
+              "feedback": [
+                "DにはBとCが必要です。",
+                "CはAだけを前提としています。",
+                "EにはDが必要です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：作業依存",
+              "question_code": [
+                {
+                  "label": "依存記録",
+                  "code": "A: 入力契約\nB: 読取り（Aの後）\nC: 計算（Aの後）\nD: 結合（B,Cの後）\nE: 全体検査（Dの後）",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-plan",
+              "revision": "r7-c21-v2"
+            },
+            {
+              "question": "予約可能な人数は1人以上12人以下です。次の関数が仕様に違反することを示す入力はどれですか？",
+              "options": [
+                "11",
+                "13",
+                "12"
+              ],
+              "correct": 2,
+              "feedback": [
+                "11は仕様でも実装でも許可されます。",
+                "13は仕様でも実装でも拒否されます。",
+                "12は仕様上許可されますが、実装の条件 count < 12 はFalseです。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：実装前の検査",
+              "question_code": [
+                {
+                  "code": "def can_reserve(count):\n    return 1 <= count < 12"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "def can_reserve(count):\n    return 1 <= count < 12\nfor count in [11, 12, 13]:\n    print(can_reserve(count))",
+                  "stdout": "True\nFalse\nFalse\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c21-boundary",
+              "revision": "r7-c21-correction1"
+            },
+            {
+              "question": "次の検査記録では集計結果は正しいですが、入力ファイルの内容が変わっています。どう判定しますか？",
+              "options": [
+                "合計だけ正しければ全体合格",
+                "元データ保全の要件に違反",
+                "検査前の内容を実際値へ置き換える"
+              ],
+              "correct": 1,
+              "feedback": [
+                "保全条件が未達です。",
+                "結果と保全は別々の受入基準です。",
+                "変更の証拠を失います。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：複数の受入基準",
+              "question_code": [
+                {
+                  "label": "仕様",
+                  "code": "合計を求め、元入力は変更しない。",
+                  "kind": "record"
+                },
+                {
+                  "label": "実測",
+                  "code": "期待合計 15 / 実際合計 15\n入力前: 7,8 / 入力後: 15",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-preserve",
+              "revision": "r7-c21-v1"
+            },
+            {
+              "question": "次の要求の追加に対し、最初にどの設計記録を見直しますか？",
+              "options": [
+                "無関係な画面配色",
+                "すべての関数名",
+                "ID・状態のモデルと操作の受入基準"
+              ],
+              "correct": 2,
+              "feedback": [
+                "要求の影響先ではありません。",
+                "名前だけを変更しても実現できません。",
+                "記録の状態と変更ルールに関わる要求です。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：変更の追跡",
+              "question_code": [
+                {
+                  "label": "追加要求",
+                  "code": "完了済みの記録を未完了に戻せるようにする。",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-impact",
+              "revision": "r7-c21-v1"
+            },
+            {
+              "question": "次の性能要件を検査するとき、追加で必要な情報はどれですか？",
+              "options": [
+                "環境・規模・許容時間",
+                "AIの回答の文字数と生成時刻",
+                "ソースの拡張子だけ"
+              ],
+              "correct": 0,
+              "feedback": [
+                "測定条件と判定基準を定めます。",
+                "実行性能とは無関係です。",
+                "性能は判定できません。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：性能条件",
+              "question_code": [
+                {
+                  "label": "要求",
+                  "code": "集計を速くすること。",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c21-perf",
+              "revision": "r7-c21-v1"
+            }
+          ]
+        }
+      },
+      "questions": [
+        {
+          "index": 6,
+          "before": {
+            "question": "数量は1以上の整数とする仕様です。次の実装が仕様に違反することを示す入力はどれですか？",
+            "options": [
+              "1",
+              "2",
+              "0"
+            ],
+            "correct": 2,
+            "feedback": [
+              "正しく受理される入力です。",
+              "許容範囲内です。",
+              "0もTrueになるため境界の誤りが分かります。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：実装前の検査",
+            "question_code": [
+              {
+                "code": "def accepted(n):\n    return n >= 0\nprint(accepted(0))"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "def accepted(n):\n    return n >= 0\nprint(accepted(0))",
+                "stdout": "True\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c21-boundary",
+            "revision": "r7-c21-v1"
+          },
+          "after": {
+            "question": "予約可能な人数は1人以上12人以下です。次の関数が仕様に違反することを示す入力はどれですか？",
+            "options": [
+              "11",
+              "13",
+              "12"
+            ],
+            "correct": 2,
+            "feedback": [
+              "11は仕様でも実装でも許可されます。",
+              "13は仕様でも実装でも拒否されます。",
+              "12は仕様上許可されますが、実装の条件 count < 12 はFalseです。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：実装前の検査",
+            "question_code": [
+              {
+                "code": "def can_reserve(count):\n    return 1 <= count < 12"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "def can_reserve(count):\n    return 1 <= count < 12\nfor count in [11, 12, 13]:\n    print(can_reserve(count))",
+                "stdout": "True\nFalse\nFalse\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c21-boundary",
+            "revision": "r7-c21-correction1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "api-contract",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>APIとは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。HTTPで利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。JSONとして正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>",
+          "after": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。HTTPで利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。JSONとして正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>"
+        },
+        "terms": {
+          "before": [
+            "c22_http_api",
+            "c22_endpoint",
+            "c22_req_format",
+            "c22_res_format",
+            "c22_rest",
+            "c22_openapi"
+          ],
+          "after": [
+            "c18_api",
+            "c22_http_api",
+            "c22_endpoint",
+            "c22_req_format",
+            "c22_res_format",
+            "c22_rest",
+            "c22_openapi"
+          ]
+        },
+        "term_context": {
+          "before": {
+            "c22_http_api": {
+              "definition": "HTTPで利用するために要求・応答などの取り決めを定めたインターフェース。",
+              "explanation": "既習のAPIの一種です。",
+              "example": "記録取得API"
+            },
+            "c22_endpoint": {
+              "definition": "APIで特定の機能やリソースを利用するための接点。",
+              "explanation": "メソッドと対象パスの組合せで区別する場合があります。",
+              "example": "GET /stock/A"
+            },
+            "c22_req_format": {
+              "definition": "要求のメソッド、対象、追加情報、内容などに関する取り決め。",
+              "explanation": "指定されたIDをパスに含めます。",
+              "example": "GET /stock/A"
+            },
+            "c22_res_format": {
+              "definition": "応答の状態コード、ヘッダー、内容の構造や意味などの取り決め。",
+              "explanation": "成功ならcountという非負整数を含むJSONです。",
+              "example": "{\"count\": 5}"
+            },
+            "c22_rest": {
+              "definition": "ネットワーク上のシステムの構成に関するアーキテクチャスタイル。",
+              "explanation": "HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。",
+              "example": "リソースに着目した設計"
+            },
+            "c22_openapi": {
+              "definition": "HTTP APIのインターフェースを機械可読な形式で記述するための仕様。",
+              "explanation": "要求や応答の形式を共有するのに使えます。",
+              "example": "APIの記述文書"
+            }
+          },
+          "after": {
+            "c22_http_api": {
+              "definition": "HTTPで利用するために要求・応答などの取り決めを定めたインターフェース。",
+              "explanation": "既習のAPIの一種です。",
+              "example": "記録取得API"
+            },
+            "c22_endpoint": {
+              "definition": "APIで特定の機能やリソースを利用するための接点。",
+              "explanation": "メソッドと対象パスの組合せで区別する場合があります。",
+              "example": "GET /stock/A"
+            },
+            "c22_req_format": {
+              "definition": "要求のメソッド、対象、追加情報、内容などに関する取り決め。",
+              "explanation": "指定されたIDをパスに含めます。",
+              "example": "GET /stock/A"
+            },
+            "c22_res_format": {
+              "definition": "応答の状態コード、ヘッダー、内容の構造や意味などの取り決め。",
+              "explanation": "成功ならcountという非負整数を含むJSONです。",
+              "example": "{\"count\": 5}"
+            },
+            "c22_rest": {
+              "definition": "ネットワーク上のシステムの構成に関するアーキテクチャスタイル。",
+              "explanation": "HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。",
+              "example": "リソースに着目した設計"
+            },
+            "c22_openapi": {
+              "definition": "HTTP APIのインターフェースを機械可読な形式で記述するための仕様。",
+              "explanation": "要求や応答の形式を共有するのに使えます。",
+              "example": "APIの記述文書"
+            },
+            "c18_api": {
+              "definition": "プログラムから機能を利用するための取り決めや接点。",
+              "explanation": "関数を呼び出すAPIも、HTTPを使うAPIもあります。",
+              "example": "math.sqrt(x) または HTTP API"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "remote-failure",
+      "fields": [
+        "body",
+        "term_context"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>外部サービスが一時的に混雑している場合、少し後で同じ要求を送ると成功することがあります。失敗した処理をもう一度試すことを<span data-reviewed-term=\"c22_retry\">再試行</span>と呼びます。ただし、どの失敗にも再試行が適切とは限りません。入力条件が不正な400なら、同じ要求を繰り返しても問題は直らない場合があります。</p><p>サービスは単位時間などで要求の量を制限する<span data-reviewed-term=\"c22_rate_limit\">レート制限</span>を設けることがあります。429は要求が多すぎる状態を表し、Retry-Afterというヘッダーで再試行までの時間を示す場合があります。503などの一時的な障害も、契約・応答・回数上限を見て判断します。<span data-reviewed-term=\"c22_backoff\">指数バックオフ</span>では待機時間を例えば1、2、4秒と増やします。実際には多数のクライアントが同時に再試行しないよう時間にばらつきを加える方式もあります。</p><p>再試行で特に重要なのは、応答を受け取れなかったからといってサーバーでの処理も失敗したとは限らないことです。登録や決済などが完了した後に通信が切れた場合、同じ要求を送ると二重登録になる恐れがあります。同じ操作を繰り返しても意図された効果が一回と同じである性質が<span data-reviewed-term=\"c22_idempotency\">冪等性</span>です。</p><pre><code>stock = 10\nfor _ in range(2):\n    stock = 5\nprint(stock)\n\nstock = 10\nfor _ in range(2):\n    stock += 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n20</pre></div><p>上半分では同じ値5へ設定する操作を二回行っても結果は5です。下半分では5を加える処理を二回行うため20になります。一度なら15なので効果が異なります。実際のHTTPメソッドではGETなどの意図や、PUT/DELETEの冪等性の規定がありますが、サーバー側の実装が契約を守っているか、再試行の対象の意味が同じかを確認します。POSTの再試行は安全だと無条件に判断しません。サービスが提供する重複防止用のキーや処理状態確認などの契約を使います。</p><pre><code>responses = [503, 503, 200]\nmax_attempts = 3\nfor attempt, status in enumerate(responses[:max_attempts], start=1):\n    print(attempt, status)\n    if status == 200:\n        break\n    if status not in (429, 503):\n        break</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 503\n2 503\n3 200</pre></div><p>この例は応答コードを並べた教材内の模擬処理です。実通信も待機も行いません。responsesの先頭から最大三件だけを調べます。200なら終了し、429・503以外の失敗でも終了します。ここでは再試行できる取得操作を想定し、実サービスの契約による可否判断や待機は省いています。例えば400が最初なら再試行しません。実際の再試行では対象の操作が繰返し可能か、失敗が一時的か、待機・回数・全体時間の上限があるかを先に決めます。成功が不明なら不明と伝え、状態を確認する経路を設けます。</p>",
+          "after": "<p>外部サービスが一時的に混雑している場合、少し後で同じ要求を送ると成功することがあります。失敗した処理をもう一度試すことを<span data-reviewed-term=\"c22_retry\">再試行</span>と呼びます。ただし、どの失敗にも再試行が適切とは限りません。入力条件が不正な400なら、同じ要求を繰り返しても問題は直らない場合があります。</p><p>サービスは単位時間などで要求の量を制限する<span data-reviewed-term=\"c22_rate_limit\">レート制限</span>を設けることがあります。429は要求が多すぎる状態を表し、Retry-Afterというヘッダーで再試行までの時間を示す場合があります。503などの一時的な障害も、契約・応答・回数上限を見て判断します。<span data-reviewed-term=\"c22_backoff\">指数バックオフ</span>では基本待機時間に一定倍率を繰り返し掛けます。例えば1秒から2倍ずつ増やすと1、2、4秒になります。実運用では待機間隔の上限を設けることもあります。実際には多数のクライアントが同時に再試行しないよう時間にばらつきを加える方式もあります。</p><p>再試行で特に重要なのは、応答を受け取れなかったからといってサーバーでの処理も失敗したとは限らないことです。登録や決済などが完了した後に通信が切れた場合、同じ要求を送ると二重登録になる恐れがあります。同じ操作を繰り返しても意図された効果が一回と同じである性質が<span data-reviewed-term=\"c22_idempotency\">冪等性</span>です。</p><pre><code>stock = 10\nfor _ in range(2):\n    stock = 5\nprint(stock)\n\nstock = 10\nfor _ in range(2):\n    stock += 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n20</pre></div><p>上半分では同じ値5へ設定する操作を二回行っても結果は5です。下半分では5を加える処理を二回行うため20になります。一度なら15なので効果が異なります。実際のHTTPメソッドではGETなどの意図や、PUT/DELETEの冪等性の規定がありますが、サーバー側の実装が契約を守っているか、再試行の対象の意味が同じかを確認します。POSTの再試行は安全だと無条件に判断しません。サービスが提供する重複防止用のキーや処理状態確認などの契約を使います。</p><pre><code>responses = [503, 503, 200]\nmax_attempts = 3\nfor attempt, status in enumerate(responses[:max_attempts], start=1):\n    print(attempt, status)\n    if status == 200:\n        break\n    if status not in (429, 503):\n        break</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 503\n2 503\n3 200</pre></div><p>この例は応答コードを並べた教材内の模擬処理です。実通信も待機も行いません。responsesの先頭から最大三件だけを調べます。200なら終了し、429・503以外の失敗でも終了します。ここでは再試行できる取得操作を想定し、実サービスの契約による可否判断や待機は省いています。例えば400が最初なら再試行しません。実際の再試行では対象の操作が繰返し可能か、失敗が一時的か、待機・回数・全体時間の上限があるかを先に決めます。成功が不明なら不明と伝え、状態を確認する経路を設けます。</p>"
+        },
+        "term_context": {
+          "before": {
+            "c22_retry": {
+              "definition": "失敗した処理を条件に従ってもう一度試すこと。",
+              "explanation": "回数と待ち時間を制限します。",
+              "example": "最大2回追加試行"
+            },
+            "c22_rate_limit": {
+              "definition": "一定の期間などで許される要求の量を制限する仕組み。",
+              "explanation": "429は要求が多すぎる場合を表します。",
+              "example": "429 Too Many Requests"
+            },
+            "c22_backoff": {
+              "definition": "再試行の間隔を段階的に増やす方式の一つ。",
+              "explanation": "例えば1、2、4秒のように間隔を延ばします。",
+              "example": "1秒→2秒→4秒"
+            },
+            "c22_idempotency": {
+              "definition": "同じ操作を複数回行っても、意図された効果が一度の実行と同じである性質。",
+              "explanation": "同じ設定値への置換はこの性質を持てる一方、残数への加算は通常持ちません。",
+              "example": "値を5に設定する"
+            }
+          },
+          "after": {
+            "c22_retry": {
+              "definition": "失敗した処理を条件に従ってもう一度試すこと。",
+              "explanation": "回数と待ち時間を制限します。",
+              "example": "最大2回追加試行"
+            },
+            "c22_rate_limit": {
+              "definition": "一定の期間などで許される要求の量を制限する仕組み。",
+              "explanation": "429は要求が多すぎる場合を表します。",
+              "example": "429 Too Many Requests"
+            },
+            "c22_backoff": {
+              "definition": "再試行の基本待機間隔を一定倍率で繰り返し増やす方式。",
+              "explanation": "例えば基本間隔1秒に2を繰り返し掛けて1、2、4秒とします。実運用では上限やばらつきも設定します。",
+              "example": "1秒→2秒→4秒"
+            },
+            "c22_idempotency": {
+              "definition": "同じ操作を複数回行っても、意図された効果が一度の実行と同じである性質。",
+              "explanation": "同じ設定値への置換はこの性質を持てる一方、残数への加算は通常持ちません。",
+              "example": "値を5に設定する"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "db",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>書籍の名前や冊数をCSVに保存するだけでも記録を管理できます。しかし、必要な書籍だけを検索し、重複を防いで更新し、途中の変更を取り消したい場合には、それらを管理する仕組みが役立ちます。一定の構造でデータを蓄え利用できるようにしたものを<span data-reviewed-term=\"c23_db\">データベース</span>、データの検索・更新などを管理するソフトウェアを<span data-reviewed-term=\"c23_dbms\">DBMS</span>と呼びます。</p><p>データベースは保存された情報、DBMSはそれを操作する仕組みです。プログラム終了後も記録を利用できるように保存することを<span data-reviewed-term=\"c23_persistence\">永続化</span>と呼びます。CSVに書く方法でも永続化できます。データベースも常にファイルへ保存するとは限りません。</p><p>代表的なデータベースの種類に<span data-reviewed-term=\"c23_relational\">リレーショナルデータベース</span>があります。ここではデータを行と列からなる<span data-reviewed-term=\"c23_table\">テーブル</span>で扱います。次の表は二冊の書籍を記録する例です。</p><div class=\"edu-table\"><table><thead><tr><th>id</th><th>title</th></tr></thead><tbody><tr><td>1</td><td>海</td></tr><tr><td>2</td><td>空</td></tr></tbody></table></div><p>横の一まとまりを<span data-reviewed-term=\"c23_row\">行</span>、同じ項目を縦に並べたものを<span data-reviewed-term=\"c23_column\">列</span>と呼びます。CSVにも似た表現がありますが、DBMSは検索や制約、変更の管理などを提供します。<span data-reviewed-term=\"c23_sqlite\">SQLite</span>は専用のサーバープロセスがなくても利用できるDBMSの一例です。</p><p>以下ではPythonの標準モジュールsqlite3を使います。':memory:'は教材専用のメモリ内データベースを作る指定です。接続を閉じるとこのDBは失われ、利用者のファイルは変更しません。SQLはデータベースに表の作成、問い合わせ、変更などを伝えるための言語です。詳しい書き方は後の節で学びます。autocommit=TrueはここではSQLで変更を明示的に管理するための設定です。第23.5節で詳しく扱います。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE books (id INTEGER, title TEXT)\")\ndb.execute(\"INSERT INTO books VALUES (1, '海')\")\ndb.execute(\"INSERT INTO books VALUES (2, '空')\")\nprint(db.execute('SELECT id, title FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[(1, '海'), (2, '空')]</pre></div><p>connectでデータベースへの接続を得ます。CREATE TABLEで表、INSERTでデータ行を作り、SELECTで必要な行と列を取得します。fetchallは取得した行をリストで返します。各行はここではタプルです。最後に接続を閉じます。SQLはPythonのコードそのものではなく、文字列としてDBMSへ渡す別の言語です。</p>",
+          "after": "<p>書籍の名前や冊数をCSVに保存するだけでも記録を管理できます。しかし、必要な書籍だけを検索し、重複を防いで更新し、途中の変更を取り消したい場合には、それらを管理する仕組みが役立ちます。一定の構造でデータを蓄え利用できるようにしたものを<span data-reviewed-term=\"c23_db\">データベース</span>、データの検索・更新などを管理するソフトウェアを<span data-reviewed-term=\"c23_dbms\">DBMS</span>と呼びます。</p><p>データベースは保存された情報、DBMSはそれを操作する仕組みです。プログラム終了後も記録を利用できるように保存することを<span data-reviewed-term=\"c23_persistence\">永続化</span>と呼びます。CSVに書く方法でも永続化できます。データベースも常にファイルへ保存するとは限りません。</p><p>代表的なデータベースの種類に<span data-reviewed-term=\"c23_relational\">リレーショナルデータベース</span>があります。ここではデータを行と列からなる<span data-reviewed-term=\"c23_table\">テーブル</span>で扱います。次の表は二冊の書籍を記録する例です。</p><div class=\"edu-table\"><table><thead><tr><th>id</th><th>title</th></tr></thead><tbody><tr><td>1</td><td>海</td></tr><tr><td>2</td><td>空</td></tr></tbody></table></div><p>横の一まとまりを<span data-reviewed-term=\"c23_row\">行</span>、同じ項目を縦に並べたものを<span data-reviewed-term=\"c23_column\">列</span>と呼びます。CSVにも似た表現がありますが、DBMSは検索や制約、変更の管理などを提供します。<span data-reviewed-term=\"c23_sqlite\">SQLite</span>は専用のサーバープロセスがなくても利用できるDBMSの一例です。</p><p>以下ではCPython 3.12以降の標準モジュールsqlite3を使います。接続のautocommit引数はPython 3.12で追加されたものです。':memory:'は教材専用のメモリ内データベースを作る指定です。接続を閉じるとこのDBは失われ、利用者のファイルは変更しません。<span data-reviewed-term=\"c23_sql\">SQL</span>はデータベースに表の作成、問い合わせ、変更などを伝えるための言語です。詳しい書き方は後の節で学びます。autocommit=TrueはここではSQLで変更を明示的に管理するための設定です。第23.5節で詳しく扱います。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE books (id INTEGER, title TEXT)\")\ndb.execute(\"INSERT INTO books VALUES (1, '海')\")\ndb.execute(\"INSERT INTO books VALUES (2, '空')\")\nprint(db.execute('SELECT id, title FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[(1, '海'), (2, '空')]</pre></div><p>connectでデータベースへの接続を得ます。CREATE TABLEで表、INSERTでデータ行を作り、SELECTで必要な行と列を取得します。fetchallは取得した行をリストで返します。各行はここではタプルです。最後に接続を閉じます。SQLはPythonのコードそのものではなく、文字列としてDBMSへ渡す別の言語です。</p>"
+        },
+        "terms": {
+          "before": [
+            "c23_db",
+            "c23_dbms",
+            "c23_persistence",
+            "c23_relational",
+            "c23_table",
+            "c23_row",
+            "c23_column",
+            "c23_sqlite"
+          ],
+          "after": [
+            "c23_db",
+            "c23_dbms",
+            "c23_persistence",
+            "c23_relational",
+            "c23_table",
+            "c23_row",
+            "c23_column",
+            "c23_sqlite",
+            "c23_sql"
+          ]
+        },
+        "term_context": {
+          "before": {
+            "c23_db": {
+              "definition": "データを一定の構造や管理のもとに蓄え、利用できるようにしたもの。",
+              "explanation": "書籍の情報を保存して検索できます。",
+              "example": "書籍のデータ"
+            },
+            "c23_dbms": {
+              "definition": "データベースの保存・検索・更新などを管理するソフトウェア。",
+              "explanation": "SQLiteはデータを管理する仕組みです。",
+              "example": "SQLite"
+            },
+            "c23_persistence": {
+              "definition": "プログラムの終了後もデータを利用できる形で保存すること。",
+              "explanation": "ファイルにDBを保存する場合があります。",
+              "example": "ディスク上のDB"
+            },
+            "c23_relational": {
+              "definition": "データを関係（表に相当する構造）で表し、関係を利用して操作するデータベース。",
+              "explanation": "著者と書籍の表などを使います。",
+              "example": "書籍表"
+            },
+            "c23_table": {
+              "definition": "関係データベースでデータを行と列で表す構造。",
+              "explanation": "書籍を一行ずつ記録します。",
+              "example": "books"
+            },
+            "c23_row": {
+              "definition": "テーブル内の個別のデータのまとまり。",
+              "explanation": "一冊の書籍の情報です。",
+              "example": "1, 海"
+            },
+            "c23_column": {
+              "definition": "テーブル内の共通の項目。",
+              "explanation": "すべての書籍についてtitleを持つ例です。",
+              "example": "title"
+            },
+            "c23_sqlite": {
+              "definition": "アプリのプロセス内で利用できる関係データベース管理エンジン。",
+              "explanation": "別のDBサーバープロセスを用意しなくても使えます。",
+              "example": ":memory:"
+            }
+          },
+          "after": {
+            "c23_db": {
+              "definition": "データを一定の構造や管理のもとに蓄え、利用できるようにしたもの。",
+              "explanation": "書籍の情報を保存して検索できます。",
+              "example": "書籍のデータ"
+            },
+            "c23_dbms": {
+              "definition": "データベースの保存・検索・更新などを管理するソフトウェア。",
+              "explanation": "SQLiteはデータを管理する仕組みです。",
+              "example": "SQLite"
+            },
+            "c23_persistence": {
+              "definition": "プログラムの終了後もデータを利用できる形で保存すること。",
+              "explanation": "ファイルにDBを保存する場合があります。",
+              "example": "ディスク上のDB"
+            },
+            "c23_relational": {
+              "definition": "データを関係（表に相当する構造）で表し、関係を利用して操作するデータベース。",
+              "explanation": "著者と書籍の表などを使います。",
+              "example": "書籍表"
+            },
+            "c23_table": {
+              "definition": "関係データベースでデータを行と列で表す構造。",
+              "explanation": "書籍を一行ずつ記録します。",
+              "example": "books"
+            },
+            "c23_row": {
+              "definition": "テーブル内の個別のデータのまとまり。",
+              "explanation": "一冊の書籍の情報です。",
+              "example": "1, 海"
+            },
+            "c23_column": {
+              "definition": "テーブル内の共通の項目。",
+              "explanation": "すべての書籍についてtitleを持つ例です。",
+              "example": "title"
+            },
+            "c23_sqlite": {
+              "definition": "アプリのプロセス内で利用できる関係データベース管理エンジン。",
+              "explanation": "別のDBサーバープロセスを用意しなくても使えます。",
+              "example": ":memory:"
+            },
+            "c23_sql": {
+              "definition": "関係データベースなどで構造の定義・問い合わせ・変更を記述する言語。",
+              "explanation": "Pythonの文字列としてDBMSへ命令を渡します。",
+              "example": "SELECT id, title FROM books"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "schema",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の行を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の列や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次はSQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLはNULLを許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないのでIntegrityErrorが発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>SQLの<span data-reviewed-term=\"c23_null\">NULL</span>は値がない、または不明であることなどを表す特別な標識です。著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>",
+          "after": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の行を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の列や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次は外部キーの働きだけを観察する独立した簡略例です。先の表にあった書籍のtitle列は省きます。SQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLはNULLを許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないので<span data-reviewed-term=\"c23_integrity_error\">IntegrityError</span>が発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>SQLの<span data-reviewed-term=\"c23_null\">NULL</span>は値がない、または不明であることなどを表す特別な標識です。著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>"
+        },
+        "terms": {
+          "before": [
+            "c23_schema",
+            "c23_primary_key",
+            "c23_foreign_key",
+            "c23_constraint",
+            "c23_null",
+            "c23_normalization"
+          ],
+          "after": [
+            "c23_schema",
+            "c23_primary_key",
+            "c23_foreign_key",
+            "c23_constraint",
+            "c23_integrity_error",
+            "c23_null",
+            "c23_normalization"
+          ]
+        },
+        "term_context": {
+          "before": {
+            "c23_schema": {
+              "definition": "データベースの表・列・型・制約などの構造の定義。",
+              "explanation": "書籍表のidとtitleなどを決めます。",
+              "example": "CREATE TABLE books ..."
+            },
+            "c23_primary_key": {
+              "definition": "表の各行を一意に識別するために指定されたキー。",
+              "explanation": "idで特定の書籍を選びます。",
+              "example": "id INTEGER PRIMARY KEY"
+            },
+            "c23_foreign_key": {
+              "definition": "他の表などの候補キーを参照する列の組に設定する制約。",
+              "explanation": "書籍のauthor_idが著者のidを参照します。",
+              "example": "REFERENCES authors(id)"
+            },
+            "c23_constraint": {
+              "definition": "データベースで許されるデータの条件を定める規則。",
+              "explanation": "重複や不正な参照を防ぎます。",
+              "example": "NOT NULL, PRIMARY KEY"
+            },
+            "c23_null": {
+              "definition": "SQLで値がない、または不明であることなどを表す特別な標識。",
+              "explanation": "空文字列や0とは区別します。",
+              "example": "author_id IS NULL"
+            },
+            "c23_normalization": {
+              "definition": "関係データの構造を整理し、重複や更新の矛盾などを減らす設計の考え方。",
+              "explanation": "著者名を各書籍に繰り返し保存せず、著者IDで参照します。",
+              "example": "著者表と書籍表"
+            }
+          },
+          "after": {
+            "c23_schema": {
+              "definition": "データベースの表・列・型・制約などの構造の定義。",
+              "explanation": "書籍表のidとtitleなどを決めます。",
+              "example": "CREATE TABLE books ..."
+            },
+            "c23_primary_key": {
+              "definition": "表の各行を一意に識別するために指定されたキー。",
+              "explanation": "idで特定の書籍を選びます。",
+              "example": "id INTEGER PRIMARY KEY"
+            },
+            "c23_foreign_key": {
+              "definition": "他の表などの候補キーを参照する列の組に設定する制約。",
+              "explanation": "書籍のauthor_idが著者のidを参照します。",
+              "example": "REFERENCES authors(id)"
+            },
+            "c23_constraint": {
+              "definition": "データベースで許されるデータの条件を定める規則。",
+              "explanation": "重複や不正な参照を防ぎます。",
+              "example": "NOT NULL, PRIMARY KEY"
+            },
+            "c23_null": {
+              "definition": "SQLで値がない、または不明であることなどを表す特別な標識。",
+              "explanation": "空文字列や0とは区別します。",
+              "example": "author_id IS NULL"
+            },
+            "c23_normalization": {
+              "definition": "関係データの構造を整理し、重複や更新の矛盾などを減らす設計の考え方。",
+              "explanation": "著者名を各書籍に繰り返し保存せず、著者IDで参照します。",
+              "example": "著者表と書籍表"
+            },
+            "c23_integrity_error": {
+              "definition": "Pythonのsqlite3がデータベースの整合性制約違反などを通知する例外。",
+              "explanation": "存在しない著者を参照する追加を拒否するときに発生します。",
+              "example": "sqlite3.IntegrityError"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "write-db",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>問い合わせで情報を得るだけでなく、在庫や記録を変更する場合があります。新しい行を追加する<span data-reviewed-term=\"c23_insert\">INSERT</span>、既存行の値を変える<span data-reviewed-term=\"c23_update\">UPDATE</span>、行を取り除く<span data-reviewed-term=\"c23_delete\">DELETE</span>は、それぞれ別の操作です。</p><div class=\"edu-table\"><table><thead><tr><th>文の例</th><th>影響</th></tr></thead><tbody><tr><td>INSERT INTO stock VALUES (3, 7)</td><td>新しい行を追加</td></tr><tr><td>UPDATE stock SET count=4 WHERE id=1</td><td>id=1の個数を4へ変更</td></tr><tr><td>DELETE FROM stock WHERE id=2</td><td>id=2の行を削除</td></tr></tbody></table></div><p>UPDATEやDELETEでWHEREを省くと、対象表の全行が変更対象になります。実データでは、事前に同じ条件のSELECTで対象を確認し、変更の許可・バックアップ・復元方法を確かめます。教材では実ファイルを使いません。</p><p>複数の変更を一つの単位として扱う<span data-reviewed-term=\"c23_transaction\">トランザクション</span>を利用すると、途中で一部だけ成功した状態を避けられる場合があります。例えば一つ目の更新と二つ目の更新をまとめて実行し、両方成功なら<span data-reviewed-term=\"c23_commit\">COMMIT</span>で確定、途中で失敗なら<span data-reviewed-term=\"c23_rollback\">ROLLBACK</span>で未確定の変更を取り消す設計です。BEGINはここから一つの変更単位を開始するSQL文です。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('CREATE TABLE stock (id INTEGER PRIMARY KEY, count INTEGER NOT NULL CHECK(count &gt;= 0))')\ndb.execute('INSERT INTO stock VALUES (1, 5), (2, 3)')\ndb.execute('BEGIN')\ntry:\n    db.execute('UPDATE stock SET count = count - 2 WHERE id = 1')\n    db.execute('UPDATE stock SET count = -1 WHERE id = 2')\n    db.execute('COMMIT')\nexcept sqlite3.IntegrityError:\n    db.execute('ROLLBACK')\n    print('変更を取消')\nprint(db.execute('SELECT id, count FROM stock ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>変更を取消\n[(1, 5), (2, 3)]</pre></div><p>この例はCPython 3.12以降を対象に、autocommit=TrueでPython側の暗黙のトランザクション管理を行わず、BEGIN、COMMIT、ROLLBACKをSQL文として明示しています。ここで使うのはdb.execute('COMMIT')などのSQL文であり、接続のcommit()やrollback()メソッドとは区別します。最初の更新でid=1の個数は5から3になります。二つ目の更新では負数がCHECK制約に違反するため例外が発生し、ROLLBACKが実行されます。最後の行は元の5と3です。一つ目も未確定だったため取り消されています。</p><p>既に確定した変更がROLLBACKでいつでも元へ戻るわけではありません。また、エラーが起きるだけであらゆるDBMSがトランザクション全体を自動で取り消すとは限りません。契約に合わせ例外処理と終了処理を設計します。トランザクションの性質を整理する<span data-reviewed-term=\"c23_acid\">ACID</span>もありますが、まず対象変更の範囲、確定されたか、失敗時に何が残るかを説明できるようにします。</p>",
+          "after": "<p>問い合わせで情報を得るだけでなく、在庫や記録を変更する場合があります。新しい行を追加する<span data-reviewed-term=\"c23_insert\">INSERT</span>、既存行の値を変える<span data-reviewed-term=\"c23_update\">UPDATE</span>、行を取り除く<span data-reviewed-term=\"c23_delete\">DELETE</span>は、それぞれ別の操作です。</p><div class=\"edu-table\"><table><thead><tr><th>文の例</th><th>影響</th></tr></thead><tbody><tr><td>INSERT INTO stock VALUES (3, 7)</td><td>新しい行を追加</td></tr><tr><td>UPDATE stock SET count=4 WHERE id=1</td><td>id=1の個数を4へ変更</td></tr><tr><td>DELETE FROM stock WHERE id=2</td><td>id=2の行を削除</td></tr></tbody></table></div><p>UPDATEやDELETEでWHEREを省くと、対象表の全行が変更対象になります。実データでは、事前に同じ条件のSELECTで対象を確認し、変更の許可・バックアップ・復元方法を確かめます。教材では実ファイルを使いません。</p><p>複数の変更を一つの単位として扱う<span data-reviewed-term=\"c23_transaction\">トランザクション</span>を利用すると、途中で一部だけ成功した状態を避けられる場合があります。例えば一つ目の更新と二つ目の更新をまとめて実行し、両方成功なら<span data-reviewed-term=\"c23_commit\">COMMIT</span>で確定、途中で失敗なら<span data-reviewed-term=\"c23_rollback\">ROLLBACK</span>で未確定の変更を取り消す設計です。BEGINはここから一つの変更単位を開始するSQL文です。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('CREATE TABLE stock (id INTEGER PRIMARY KEY, count INTEGER NOT NULL CHECK(count &gt;= 0))')\ndb.execute('INSERT INTO stock VALUES (1, 5), (2, 3)')\ndb.execute('BEGIN')\ntry:\n    db.execute('UPDATE stock SET count = count - 2 WHERE id = 1')\n    db.execute('UPDATE stock SET count = -1 WHERE id = 2')\n    db.execute('COMMIT')\nexcept sqlite3.IntegrityError:\n    db.execute('ROLLBACK')\n    print('変更を取消')\nprint(db.execute('SELECT id, count FROM stock ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>変更を取消\n[(1, 5), (2, 3)]</pre></div><p>この例はCPython 3.12以降を対象に、autocommit=TrueでPython側の暗黙のトランザクション管理を行わず、BEGIN、COMMIT、ROLLBACKをSQL文として明示しています。ここで使うのはdb.execute('COMMIT')などのSQL文であり、接続のcommit()やrollback()メソッドとは区別します。最初の更新でid=1の個数は5から3になります。二つ目の更新では負数が<span data-reviewed-term=\"c23_check\">CHECK制約</span>に違反するため例外が発生し、ROLLBACKが実行されます。最後の行は元の5と3です。一つ目も未確定だったため取り消されています。</p><p>既に確定した変更がROLLBACKでいつでも元へ戻るわけではありません。また、エラーが起きるだけであらゆるDBMSがトランザクション全体を自動で取り消すとは限りません。契約に合わせ例外処理と終了処理を設計します。トランザクションの性質を整理する<span data-reviewed-term=\"c23_acid\">ACID</span>もありますが、まず対象変更の範囲、確定されたか、失敗時に何が残るかを説明できるようにします。</p>"
+        },
+        "terms": {
+          "before": [
+            "c23_insert",
+            "c23_update",
+            "c23_delete",
+            "c23_transaction",
+            "c23_commit",
+            "c23_rollback",
+            "c23_acid"
+          ],
+          "after": [
+            "c23_insert",
+            "c23_update",
+            "c23_delete",
+            "c23_transaction",
+            "c23_commit",
+            "c23_rollback",
+            "c23_check",
+            "c23_acid"
+          ]
+        },
+        "term_context": {
+          "before": {
+            "c23_insert": {
+              "definition": "表へ行を追加するSQL文。",
+              "explanation": "新規商品を追加します。",
+              "example": "INSERT INTO items ..."
+            },
+            "c23_update": {
+              "definition": "表の既存行の値を変更するSQL文。",
+              "explanation": "WHEREで対象行を指定します。",
+              "example": "UPDATE items SET count=3 WHERE id=1"
+            },
+            "c23_delete": {
+              "definition": "表から行を削除するSQL文。",
+              "explanation": "WHEREを省くと全行が対象になり得ます。",
+              "example": "DELETE FROM items WHERE id=1"
+            },
+            "c23_transaction": {
+              "definition": "複数の操作などを一つの論理的な変更単位として扱う仕組み。",
+              "explanation": "二つの更新をまとめて確定または取り消します。",
+              "example": "BEGIN ... COMMIT"
+            },
+            "c23_commit": {
+              "definition": "トランザクションの変更を確定する操作。",
+              "explanation": "成功した更新を確定します。",
+              "example": "COMMIT"
+            },
+            "c23_rollback": {
+              "definition": "未確定のトランザクションの変更を取り消す操作。",
+              "explanation": "途中で失敗した更新を元に戻します。",
+              "example": "ROLLBACK"
+            },
+            "c23_acid": {
+              "definition": "トランザクションの原子性・一貫性・独立性・永続性という性質を表す略語。",
+              "explanation": "全体を一単位に扱うなどの性質を整理します。",
+              "example": "Atomicity, Consistency, Isolation, Durability"
+            }
+          },
+          "after": {
+            "c23_insert": {
+              "definition": "表へ行を追加するSQL文。",
+              "explanation": "新規商品を追加します。",
+              "example": "INSERT INTO items ..."
+            },
+            "c23_update": {
+              "definition": "表の既存行の値を変更するSQL文。",
+              "explanation": "WHEREで対象行を指定します。",
+              "example": "UPDATE items SET count=3 WHERE id=1"
+            },
+            "c23_delete": {
+              "definition": "表から行を削除するSQL文。",
+              "explanation": "WHEREを省くと全行が対象になり得ます。",
+              "example": "DELETE FROM items WHERE id=1"
+            },
+            "c23_transaction": {
+              "definition": "複数の操作などを一つの論理的な変更単位として扱う仕組み。",
+              "explanation": "二つの更新をまとめて確定または取り消します。",
+              "example": "BEGIN ... COMMIT"
+            },
+            "c23_commit": {
+              "definition": "トランザクションの変更を確定する操作。",
+              "explanation": "成功した更新を確定します。",
+              "example": "COMMIT"
+            },
+            "c23_rollback": {
+              "definition": "未確定のトランザクションの変更を取り消す操作。",
+              "explanation": "途中で失敗した更新を元に戻します。",
+              "example": "ROLLBACK"
+            },
+            "c23_acid": {
+              "definition": "トランザクションの原子性・一貫性・独立性・永続性という性質を表す略語。",
+              "explanation": "全体を一単位に扱うなどの性質を整理します。",
+              "example": "Atomicity, Consistency, Isolation, Durability"
+            },
+            "c23_check": {
+              "definition": "SQLで行の値が指定した条件に違反する変更を拒否する制約。",
+              "explanation": "CHECK(count >= 0)では負数が拒否されます。NULLの扱いには別途NOT NULLなどを確認します。",
+              "example": "CHECK(count >= 0)"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "python-db",
+      "fields": [
+        "term_context"
+      ],
+      "field_values": {
+        "term_context": {
+          "before": {
+            "c23_connection": {
+              "definition": "プログラムからDBMSへ操作を要求するための接点やその接続状態。",
+              "explanation": "sqlite3.connectで接続を得ます。",
+              "example": "db = sqlite3.connect(':memory:')"
+            },
+            "c23_injection": {
+              "definition": "外部からの値がSQL文の構造として解釈され、意図しない命令が実行され得る問題。",
+              "explanation": "利用者入力をSQL文へ直接連結する設計を避けます。",
+              "example": "SQL文と値を分離する"
+            },
+            "c23_parameter": {
+              "definition": "SQL文の構造と、文に渡す値を分けて指定する方法。",
+              "explanation": "値を?の位置へ別の引数で渡します。",
+              "example": "execute('... WHERE name = ?', (name,))"
+            },
+            "c23_cursor": {
+              "definition": "SQLの実行や結果の取得などに使うオブジェクト。",
+              "explanation": "executeの結果からfetchallで行を取得します。",
+              "example": "db.execute(...).fetchall()"
+            },
+            "c23_orm": {
+              "definition": "プログラムのオブジェクトなどと関係DBのデータを対応させる仕組み。",
+              "explanation": "SQLを直接書く以外の操作方法を提供する場合があります。",
+              "example": "クラスと表の対応"
+            }
+          },
+          "after": {
+            "c23_connection": {
+              "definition": "プログラムからDBMSへ操作を要求するための接点やその接続状態。",
+              "explanation": "sqlite3.connectで接続を得ます。",
+              "example": "db = sqlite3.connect(':memory:')"
+            },
+            "c23_injection": {
+              "definition": "外部からの値がSQL文の構造として解釈され、意図しない命令が実行され得る問題。",
+              "explanation": "利用者入力をSQL文へ直接連結する設計を避けます。",
+              "example": "SQL文と値を分離する"
+            },
+            "c23_parameter": {
+              "definition": "SQL文の構造と、文に渡す値を分けて指定する方法。",
+              "explanation": "値を?の位置へ別の引数で渡します。",
+              "example": "execute('... WHERE name = ?', (name,))"
+            },
+            "c23_cursor": {
+              "definition": "SQLの実行や結果の取得などに使うオブジェクト。",
+              "explanation": "executeが返すカーソルをcursorに受け取り、cursor.fetchall()で結果の行をリストとして取得します。",
+              "example": "cursor = db.execute('SELECT id FROM authors')"
+            },
+            "c23_orm": {
+              "definition": "プログラムのオブジェクトなどと関係DBのデータを対応させる仕組み。",
+              "explanation": "SQLを直接書く以外の操作方法を提供する場合があります。",
+              "example": "クラスと表の対応"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "db-check",
+      "fields": [
+        "body",
+        "extra_questions"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>データベースを利用するコードを検証する場合、得られた値が正しいだけでは不十分です。データの関係が保たれ、必要な行だけが変更され、失敗時に契約を満たす状態が残ることを確認します。</p><h3>確認用例題</h3><p>同じIDを二回登録してはいけない仕様です。次のコードはメモリDBに一行登録し、同じIDの別の記録を追加しようとします。表示を予測してください。</p><pre class=\"prediction\">import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE records (id INTEGER PRIMARY KEY, name TEXT)\")\ndb.execute(\"INSERT INTO records VALUES (7, 'A')\")\ntry:\n    db.execute(\"INSERT INTO records VALUES (7, 'B')\")\nexcept sqlite3.IntegrityError:\n    print('重複を拒否')\nprint(db.execute('SELECT id, name FROM records ORDER BY id').fetchall())\ndb.close()</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE records (id INTEGER PRIMARY KEY, name TEXT)\")\ndb.execute(\"INSERT INTO records VALUES (7, 'A')\")\ntry:\n    db.execute(\"INSERT INTO records VALUES (7, 'B')\")\nexcept sqlite3.IntegrityError:\n    print('重複を拒否')\nprint(db.execute('SELECT id, name FROM records ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>重複を拒否\n[(7, 'A')]</pre></div><p>主キー7が重複するため追加が拒否され、元のAだけが残ります。DBの制約とアプリの失敗時の扱いを区別して検査します。ここではSQLiteの一文の失敗を観察しており、任意の複数変更がすべて取り消されることまでは保証しません。</p></details><h3>章末評価</h3><p>必須問題はID、問い合わせ、結合、変更対象、取消、パラメータ化です。集約の追加確認と外部キーの設定診断は任意・飛ばしてよい問題です。実データへの接続や変更は行いません。</p>",
+          "after": "<p>データベースを利用するコードを検証する場合、得られた値が正しいだけでは不十分です。データの関係が保たれ、必要な行だけが変更され、失敗時に契約を満たす状態が残ることを確認します。</p><h3>確認用例題</h3><p>同じIDを二回登録してはいけない仕様です。次のコードはメモリDBに一行登録し、同じIDの別の記録を追加しようとします。表示を予測してください。</p><pre class=\"prediction\">import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE records (id INTEGER PRIMARY KEY, name TEXT)\")\ndb.execute(\"INSERT INTO records VALUES (7, 'A')\")\ntry:\n    db.execute(\"INSERT INTO records VALUES (7, 'B')\")\nexcept sqlite3.IntegrityError:\n    print('重複を拒否')\nprint(db.execute('SELECT id, name FROM records ORDER BY id').fetchall())\ndb.close()</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE records (id INTEGER PRIMARY KEY, name TEXT)\")\ndb.execute(\"INSERT INTO records VALUES (7, 'A')\")\ntry:\n    db.execute(\"INSERT INTO records VALUES (7, 'B')\")\nexcept sqlite3.IntegrityError:\n    print('重複を拒否')\nprint(db.execute('SELECT id, name FROM records ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>重複を拒否\n[(7, 'A')]</pre></div><p>主キー7が重複するため追加が拒否され、元のAだけが残ります。DBの制約とアプリの失敗時の扱いを区別して検査します。ここではSQLiteの一文の失敗を観察しており、任意の複数変更がすべて取り消されることまでは保証しません。</p></details><h3>章末評価</h3><p>必須問題はID、問い合わせ、結合、変更対象、取消、パラメータ化、外部キーの参照整合性です。集約の追加確認は任意・飛ばしてよい問題です。実データへの接続や変更は行いません。</p>"
+        },
+        "extra_questions": {
+          "before": [
+            {
+              "question": "二つの書籍が同じ著者IDを持つことを許しつつ、それぞれを区別したい場合、書籍のどの条件が必要ですか？",
+              "options": [
+                "著者IDを必ず異ならせる",
+                "書籍IDを一意にする",
+                "書籍の題名をすべて同じにする"
+              ],
+              "correct": 1,
+              "feedback": [
+                "同じ著者の複数書籍を許せません。",
+                "書籍の個別識別を行います。",
+                "区別の条件にはなりません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：データ識別",
+              "question_code": [
+                {
+                  "label": "表の記録",
+                  "code": "book_id=10, author_id=1\nbook_id=11, author_id=1",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c23-key",
+              "revision": "r7-c23-v1"
+            },
+            {
+              "question": "次のコードで表示されるリストはどれですか？",
+              "options": [
+                "[(2,), (3,)]",
+                "[(1,), (2,), (3,)]",
+                "[(3,), (2,)]"
+              ],
+              "correct": 2,
+              "feedback": [
+                "金額の昇順なので6のid3が先です。",
+                "4の行は条件外です。",
+                "amountが5より大きい二行を昇順で返します。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：問い合わせ結果",
+              "question_code": [
+                {
+                  "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE costs (id INTEGER PRIMARY KEY, amount INTEGER)\")\ndb.execute(\"INSERT INTO costs VALUES (1, 4), (2, 9), (3, 6)\")\nprint(db.execute('SELECT id FROM costs WHERE amount > 5 ORDER BY amount').fetchall())\ndb.close()"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE costs (id INTEGER PRIMARY KEY, amount INTEGER)\")\ndb.execute(\"INSERT INTO costs VALUES (1, 4), (2, 9), (3, 6)\")\nprint(db.execute('SELECT id FROM costs WHERE amount > 5 ORDER BY amount').fetchall())\ndb.close()",
+                  "stdout": "[(3,), (2,)]\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c23-select",
+              "revision": "r7-c23-v2"
+            },
+            {
+              "question": "次の表の問い合わせで、担当者が不明な作業も全件表示したいとき、何を選びますか？",
+              "options": [
+                "作業を左側とするLEFT JOIN",
+                "担当者とのINNER JOIN",
+                "担当者不明の作業のDELETE"
+              ],
+              "correct": 0,
+              "feedback": [
+                "対応のない作業も残します。",
+                "対応する行がない場合は除かれます。",
+                "保存されたデータを変更します。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：結合設計",
+              "question_code": [
+                {
+                  "label": "関係",
+                  "code": "tasks.assignee_id → people.id\n一部tasks.assignee_idはNULL",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c23-join",
+              "revision": "r7-c23-v1"
+            },
+            {
+              "question": "次のSQL案では一件だけ変更するつもりでした。どの問題がありますか？",
+              "options": [
+                "表名が短い",
+                "WHEREがなく全行が対象",
+                "SELECTなので変更できない"
+              ],
+              "correct": 1,
+              "feedback": [
+                "名前の長さは原因ではありません。",
+                "対象を特定する条件が必要です。",
+                "UPDATEは変更文です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：変更対象",
+              "question_code": [
+                {
+                  "label": "SQL案",
+                  "code": "UPDATE products SET price = 500;",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c23-update",
+              "revision": "r7-c23-v1"
+            },
+            {
+              "question": "一つ目の更新は成功、二つ目は失敗しました。どちらも未確定の一つのトランザクションです。全体を取り消す操作はどれですか？",
+              "options": [
+                "SELECT",
+                "COMMIT",
+                "ROLLBACK"
+              ],
+              "correct": 2,
+              "feedback": [
+                "問い合わせです。",
+                "確定の操作です。",
+                "未確定の変更全体を取り消します。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：失敗時の復元",
+              "question_code": [
+                {
+                  "label": "模擬記録",
+                  "code": "BEGIN\n更新A: 成功\n更新B: 制約違反\nまだCOMMITしていない",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c23-rollback",
+              "revision": "r7-c23-v1"
+            },
+            {
+              "question": "次の二案のうち、利用者から受け取るlabelを安全に値として渡す方法はどれですか？",
+              "options": [
+                "案B",
+                "案A",
+                "どちらも無条件で同じ"
+              ],
+              "correct": 0,
+              "feedback": [
+                "SQLの構造と値を分離します。",
+                "値をSQL文字列へ直接連結しています。",
+                "意図しないSQLになる危険が異なります。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：パラメータ化",
+              "question_code": [
+                {
+                  "label": "案A（実行不要）",
+                  "code": "db.execute(\"SELECT id FROM colors WHERE label = '\" + label + \"'\")",
+                  "kind": "record"
+                },
+                {
+                  "label": "案B",
+                  "code": "db.execute('SELECT id FROM colors WHERE label = ?', (label,))",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c23-param",
+              "revision": "r7-c23-v1"
+            },
+            {
+              "question": "次のコードの表示はどれですか？",
+              "options": [
+                "(2,)",
+                "(1,)",
+                "(0,)"
+              ],
+              "correct": 1,
+              "feedback": [
+                "表には二行ありますが条件はredです。",
+                "一致する行は一行です。",
+                "redは登録済みです。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：集約の追加確認",
+              "question_code": [
+                {
+                  "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE colors (id INTEGER, label TEXT)\")\ndb.execute(\"INSERT INTO colors VALUES (1,'red'),(2,'blue')\")\nprint(db.execute('SELECT COUNT(*) FROM colors WHERE label = ?', ('red',)).fetchone())\ndb.close()"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE colors (id INTEGER, label TEXT)\")\ndb.execute(\"INSERT INTO colors VALUES (1,'red'),(2,'blue')\")\nprint(db.execute('SELECT COUNT(*) FROM colors WHERE label = ?', ('red',)).fetchone())\ndb.close()",
+                  "stdout": "(1,)\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c23-count",
+              "revision": "r7-c23-v2"
+            },
+            {
+              "question": "次のDB記録で、存在しない著者への参照を拒否する仕様なのに追加が成功しました。最初に確認すべき条件はどれですか？",
+              "options": [
+                "SQLの文字数",
+                "画面の配色",
+                "外部キー制約の定義・有効化"
+              ],
+              "correct": 2,
+              "feedback": [
+                "整合性に関係しません。",
+                "表示とは別です。",
+                "参照先と制約設定を確認します。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：制約診断",
+              "question_code": [
+                {
+                  "label": "模擬DB記録",
+                  "code": "著者表: id=1のみ\n書籍表: author_id=99が追加成功",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c23-fk",
+              "revision": "r7-c23-v2"
+            }
+          ],
+          "after": [
+            {
+              "question": "二つの書籍が同じ著者IDを持つことを許しつつ、それぞれを区別したい場合、書籍のどの条件が必要ですか？",
+              "options": [
+                "著者IDを必ず異ならせる",
+                "書籍IDを一意にする",
+                "書籍の題名をすべて同じにする"
+              ],
+              "correct": 1,
+              "feedback": [
+                "同じ著者の複数書籍を許せません。",
+                "書籍の個別識別を行います。",
+                "区別の条件にはなりません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：データ識別",
+              "question_code": [
+                {
+                  "label": "表の記録",
+                  "code": "book_id=10, author_id=1\nbook_id=11, author_id=1",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c23-key",
+              "revision": "r7-c23-v1"
+            },
+            {
+              "question": "次のコードで表示されるリストはどれですか？",
+              "options": [
+                "[(2,), (3,)]",
+                "[(1,), (2,), (3,)]",
+                "[(3,), (2,)]"
+              ],
+              "correct": 2,
+              "feedback": [
+                "金額の昇順なので6のid3が先です。",
+                "4の行は条件外です。",
+                "amountが5より大きい二行を昇順で返します。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：問い合わせ結果",
+              "question_code": [
+                {
+                  "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE costs (id INTEGER PRIMARY KEY, amount INTEGER)\")\ndb.execute(\"INSERT INTO costs VALUES (1, 4), (2, 9), (3, 6)\")\nprint(db.execute('SELECT id FROM costs WHERE amount > 5 ORDER BY amount').fetchall())\ndb.close()"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE costs (id INTEGER PRIMARY KEY, amount INTEGER)\")\ndb.execute(\"INSERT INTO costs VALUES (1, 4), (2, 9), (3, 6)\")\nprint(db.execute('SELECT id FROM costs WHERE amount > 5 ORDER BY amount').fetchall())\ndb.close()",
+                  "stdout": "[(3,), (2,)]\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c23-select",
+              "revision": "r7-c23-v2"
+            },
+            {
+              "question": "次の表の問い合わせで、担当者が不明な作業も全件表示したいとき、何を選びますか？",
+              "options": [
+                "作業を左側とするLEFT JOIN",
+                "担当者とのINNER JOIN",
+                "担当者不明の作業のDELETE"
+              ],
+              "correct": 0,
+              "feedback": [
+                "対応のない作業も残します。",
+                "対応する行がない場合は除かれます。",
+                "保存されたデータを変更します。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：結合設計",
+              "question_code": [
+                {
+                  "label": "関係",
+                  "code": "tasks.assignee_id → people.id\n一部tasks.assignee_idはNULL",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c23-join",
+              "revision": "r7-c23-v1"
+            },
+            {
+              "question": "次のSQL案では一件だけ変更するつもりでした。どの問題がありますか？",
+              "options": [
+                "表名が短い",
+                "WHEREがなく全行が対象",
+                "SELECTなので変更できない"
+              ],
+              "correct": 1,
+              "feedback": [
+                "名前の長さは原因ではありません。",
+                "対象を特定する条件が必要です。",
+                "UPDATEは変更文です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：変更対象",
+              "question_code": [
+                {
+                  "label": "SQL案",
+                  "code": "UPDATE products SET price = 500;",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c23-update",
+              "revision": "r7-c23-v1"
+            },
+            {
+              "question": "一つ目の更新は成功、二つ目は失敗しました。どちらも未確定の一つのトランザクションです。全体を取り消す操作はどれですか？",
+              "options": [
+                "SELECT",
+                "COMMIT",
+                "ROLLBACK"
+              ],
+              "correct": 2,
+              "feedback": [
+                "問い合わせです。",
+                "確定の操作です。",
+                "未確定の変更全体を取り消します。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：失敗時の復元",
+              "question_code": [
+                {
+                  "label": "模擬記録",
+                  "code": "BEGIN\n更新A: 成功\n更新B: 制約違反\nまだCOMMITしていない",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c23-rollback",
+              "revision": "r7-c23-v1"
+            },
+            {
+              "question": "次の二案のうち、利用者から受け取るlabelを安全に値として渡す方法はどれですか？",
+              "options": [
+                "案B",
+                "案A",
+                "どちらも無条件で同じ"
+              ],
+              "correct": 0,
+              "feedback": [
+                "SQLの構造と値を分離します。",
+                "値をSQL文字列へ直接連結しています。",
+                "意図しないSQLになる危険が異なります。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：パラメータ化",
+              "question_code": [
+                {
+                  "label": "案A（実行不要）",
+                  "code": "db.execute(\"SELECT id FROM colors WHERE label = '\" + label + \"'\")",
+                  "kind": "record"
+                },
+                {
+                  "label": "案B",
+                  "code": "db.execute('SELECT id FROM colors WHERE label = ?', (label,))",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c23-param",
+              "revision": "r7-c23-v1"
+            },
+            {
+              "question": "次のコードの表示はどれですか？",
+              "options": [
+                "(2,)",
+                "(1,)",
+                "(0,)"
+              ],
+              "correct": 1,
+              "feedback": [
+                "表には二行ありますが条件はredです。",
+                "一致する行は一行です。",
+                "redは登録済みです。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：集約の追加確認",
+              "question_code": [
+                {
+                  "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE colors (id INTEGER, label TEXT)\")\ndb.execute(\"INSERT INTO colors VALUES (1,'red'),(2,'blue')\")\nprint(db.execute('SELECT COUNT(*) FROM colors WHERE label = ?', ('red',)).fetchone())\ndb.close()"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE colors (id INTEGER, label TEXT)\")\ndb.execute(\"INSERT INTO colors VALUES (1,'red'),(2,'blue')\")\nprint(db.execute('SELECT COUNT(*) FROM colors WHERE label = ?', ('red',)).fetchone())\ndb.close()",
+                  "stdout": "(1,)\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c23-count",
+              "revision": "r7-c23-v2"
+            },
+            {
+              "question": "次のSQLiteの表に書籍を一件ずつ追加します。外部キー制約は有効で、author_idにNULLも許されます。追加を拒否されるauthor_idはどれですか？",
+              "options": [
+                "1",
+                "NULL",
+                "99"
+              ],
+              "correct": 2,
+              "feedback": [
+                "著者表に1があるため参照制約を満たします。",
+                "この表ではNULLが許され、参照先を要求しません。",
+                "99に対応する著者が存在しないため拒否されます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：参照整合性と欠損の区別",
+              "question_code": [
+                {
+                  "label": "表の条件",
+                  "kind": "record",
+                  "code": "authors: id=1のみ\nbooks: author_id REFERENCES authors(id)\n外部キー有効、author_idにNOT NULLなし"
+                }
+              ],
+              "assessment": "c23-fk",
+              "revision": "r7-c23-correction1"
+            }
+          ]
+        }
+      },
+      "questions": [
+        {
+          "index": 8,
+          "before": {
+            "question": "次のDB記録で、存在しない著者への参照を拒否する仕様なのに追加が成功しました。最初に確認すべき条件はどれですか？",
+            "options": [
+              "SQLの文字数",
+              "画面の配色",
+              "外部キー制約の定義・有効化"
+            ],
+            "correct": 2,
+            "feedback": [
+              "整合性に関係しません。",
+              "表示とは別です。",
+              "参照先と制約設定を確認します。"
+            ],
+            "required": false,
+            "requirement_reason": "任意：制約診断",
+            "question_code": [
+              {
+                "label": "模擬DB記録",
+                "code": "著者表: id=1のみ\n書籍表: author_id=99が追加成功",
+                "kind": "record"
+              }
+            ],
+            "assessment": "c23-fk",
+            "revision": "r7-c23-v2"
+          },
+          "after": {
+            "question": "次のSQLiteの表に書籍を一件ずつ追加します。外部キー制約は有効で、author_idにNULLも許されます。追加を拒否されるauthor_idはどれですか？",
+            "options": [
+              "1",
+              "NULL",
+              "99"
+            ],
+            "correct": 2,
+            "feedback": [
+              "著者表に1があるため参照制約を満たします。",
+              "この表ではNULLが許され、参照先を要求しません。",
+              "99に対応する著者が存在しないため拒否されます。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：参照整合性と欠損の区別",
+            "question_code": [
+              {
+                "label": "表の条件",
+                "kind": "record",
+                "code": "authors: id=1のみ\nbooks: author_id REFERENCES authors(id)\n外部キー有効、author_idにNOT NULLなし"
+              }
+            ],
+            "assessment": "c23-fk",
+            "revision": "r7-c23-correction1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "state-session",
+      "fields": [
+        "body"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>Webアプリで一度ログインしてから記録一覧を表示し、さらに別の記録を追加する場合を考えます。HTTPは<span data-reviewed-term=\"c24_stateless\">状態を持たない通信</span>として設計されています。これはサーバーがデータを一切保存できないという意味ではありません。各要求の意味はそれ以前の接続の状態に依存せず理解できるように設計されています。HTTPそのものがログイン済みの利用者を自動的に記憶するわけではないということです。</p><p>複数の要求にまたがって利用状態を関連付ける仕組みを<span data-reviewed-term=\"c24_session\">セッション</span>と呼びます。サーバー側で状態を保存する構成では、ブラウザから送られた識別値に対応する状態を調べます。その識別値を送るために<span data-reviewed-term=\"c24_cookie\">Cookie</span>を利用することがあります。</p><p>下の表は二回の要求と応答の模擬記録です。値DEMOは説明用の偽の識別値で、実際の資格情報ではありません。各行の左から右へ、送信者・情報・受信者・結果を読んでください。</p><div class=\"edu-table\"><table><thead><tr><th>送信者</th><th>情報</th><th>受信者</th><th>結果</th></tr></thead><tbody><tr><td>ブラウザ</td><td>ログイン要求（詳細省略）</td><td>サーバー</td><td>認証・セッション作成</td></tr><tr><td>サーバー</td><td>Set-Cookie: sid=DEMO</td><td>ブラウザ</td><td>識別値を保存</td></tr><tr><td>ブラウザ</td><td>GET /tasks、Cookie: sid=DEMO</td><td>サーバー</td><td>対応する状態を確認</td></tr><tr><td>サーバー</td><td>許可された一覧</td><td>ブラウザ</td><td>結果を表示</td></tr></tbody></table></div><p>ブラウザは条件に合う要求でCookieを送信します。サーバーは識別値があるだけで許可するのではなく、有効期限や認証状態、操作権限などを検証します。セッションの状態をサーバーに持たず、署名付きの情報などで管理する方式もあります。</p><pre><code>sessions = {'demo-session': {'user': 'A'}}\n\ndef current_user(session_id):\n    info = sessions.get(session_id)\n    if info is None:\n        return '未認証'\n    return info['user']\n\nprint(current_user('demo-session'))\nprint(current_user('unknown'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\n未認証</pre></div><p>これは辞書の照合だけを示した模擬モデルです。実際の認証方式ではありません。容易に推測できるIDを実際の認証に使わず、フレームワークの安全な仕組みを利用します。Cookieの設定には、保護された通信で送信するSecure、JavaScriptからの読み取りを制限するHttpOnly、別サイトに起因する要求での送信を制限するSameSiteなどがあります。これらを適切に設定し、別の防御策も組み合わせます。秘密値を平文で利用者向け画面やログへ出さないようにします。</p><p>セッションの利用状態と、登録した作業の永続データは別のものです。ログアウトしてセッションが無効になっても、仕様で保存した記録は通常残ります。取得した一覧を一時保存する<span data-reviewed-term=\"c24_cache\">キャッシュ</span>も別です。キャッシュを使用した場合は最新の記録が表示されるか確認します。</p>",
+          "after": "<p>Webアプリで一度ログインしてから記録一覧を表示し、さらに別の記録を追加する場合を考えます。HTTPは<span data-reviewed-term=\"c24_stateless\">状態を持たない通信</span>として設計されています。これはサーバーがデータを一切保存できないという意味ではありません。各要求の意味はそれ以前の接続の状態に依存せず理解できるように設計されています。HTTPそのものがログイン済みの利用者を自動的に記憶するわけではないということです。</p><p>複数の要求にまたがって利用状態を関連付ける仕組みを<span data-reviewed-term=\"c24_session\">セッション</span>と呼びます。サーバー側で状態を保存する構成では、ブラウザから送られた識別値に対応する状態を調べます。その識別値を送るために<span data-reviewed-term=\"c24_cookie\">Cookie</span>を利用することがあります。</p><p>下の表は二回の要求と応答の模擬記録です。値DEMOは説明用の偽の識別値で、実際の資格情報ではありません。各行の左から右へ、送信者・情報・受信者・結果を読んでください。</p><div class=\"edu-table\"><table><thead><tr><th>送信者</th><th>情報</th><th>受信者</th><th>結果</th></tr></thead><tbody><tr><td>ブラウザ</td><td>ログイン要求（詳細省略）</td><td>サーバー</td><td>認証・セッション作成</td></tr><tr><td>サーバー</td><td>Set-Cookie: sid=DEMO</td><td>ブラウザ</td><td>識別値を保存</td></tr><tr><td>ブラウザ</td><td>GET /tasks、Cookie: sid=DEMO</td><td>サーバー</td><td>対応する状態を確認</td></tr><tr><td>サーバー</td><td>許可された一覧</td><td>ブラウザ</td><td>結果を表示</td></tr></tbody></table></div><p>ブラウザは条件に合う要求でCookieを送信します。サーバーは識別値があるだけで許可するのではなく、有効期限や認証状態、操作権限などを検証します。セッションの状態をサーバーに持たず、署名付きの情報などで管理する方式もあります。署名は内容が改変されていないかを確認するために使うもので、内容を隠す暗号化とは異なります。例えばFlaskの標準の署名付きCookieは利用者が内容を読めます。秘密のAPIキーやパスワードなどはクライアント側のCookieに保存しません。</p><pre><code>sessions = {'demo-session': {'user': 'A'}}\n\ndef current_user(session_id):\n    info = sessions.get(session_id)\n    if info is None:\n        return '未認証'\n    return info['user']\n\nprint(current_user('demo-session'))\nprint(current_user('unknown'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\n未認証</pre></div><p>これは辞書の照合だけを示した模擬モデルです。実際の認証方式ではありません。容易に推測できるIDを実際の認証に使わず、フレームワークの安全な仕組みを利用します。Cookieの設定には、保護された通信で送信するSecure、JavaScriptからの読み取りを制限するHttpOnly、別サイトに起因する要求での送信を制限するSameSiteなどがあります。これらを適切に設定し、別の防御策も組み合わせます。秘密値を平文で利用者向け画面やログへ出さないようにします。</p><p>セッションの利用状態と、登録した作業の永続データは別のものです。ログアウトしてセッションが無効になっても、仕様で保存した記録は通常残ります。取得した一覧を一時保存する<span data-reviewed-term=\"c24_cache\">キャッシュ</span>も別です。キャッシュを使用した場合は最新の記録が表示されるか確認します。</p>"
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "app-check",
+      "fields": [
+        "extra_questions"
+      ],
+      "field_values": {
+        "extra_questions": {
+          "before": [
+            {
+              "question": "次の変更要求で、追加項目を登録し保存するために検討する必要がある部分はどれですか？",
+              "options": [
+                "画面の配色だけを変更する",
+                "入力欄、処理の契約、保存構造と検査を見直す",
+                "DBだけを変更し、画面や処理には既存の項目を使い続ける"
+              ],
+              "correct": 1,
+              "feedback": [
+                "入力や保存の経路が不足します。",
+                "情報が通る各境界を確認します。",
+                "画面や契約との整合が必要です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：変更の影響範囲",
+              "question_code": [
+                {
+                  "label": "変更要求",
+                  "code": "作業名に加えて優先度を入力し、次回の一覧にも表示する。",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-impact",
+              "revision": "r7-c24-v1"
+            },
+            {
+              "question": "次のHTML案には入力欄の表示名がありません。読み上げでも何を入力するか理解できるようにするには、どの変更が必要ですか？",
+              "options": [
+                "入力欄を削除して固定値を自動的に送信する",
+                "背景色だけを変え、項目の意味は表示しない",
+                "意味を示すラベルを対応付ける"
+              ],
+              "correct": 2,
+              "feedback": [
+                "入力できなくなります。",
+                "意味を示すものではありません。",
+                "何を入力するか伝わります。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：画面の意味",
+              "question_code": [
+                {
+                  "label": "HTML案（実行不要）",
+                  "code": "<input id=\"priority\" name=\"priority\">",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-label",
+              "revision": "r7-c24-v2"
+            },
+            {
+              "question": "次のルートの記録で、POST /notesの担当はどれですか？",
+              "options": [
+                "create_note",
+                "list_notes",
+                "両方を常に実行"
+              ],
+              "correct": 0,
+              "feedback": [
+                "メソッドとパスに対応します。",
+                "GETの担当です。",
+                "一つの要求の担当を選びます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：要求の経路",
+              "question_code": [
+                {
+                  "label": "ルート表",
+                  "code": "GET /notes → list_notes\nPOST /notes → create_note",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-route",
+              "revision": "r7-c24-v1"
+            },
+            {
+              "question": "次の処理で保存の完了を確認できない場合、利用者への表示はどうするべきですか？",
+              "options": [
+                "保存前に成功表示",
+                "保存の成否と結果不明を区別して伝える",
+                "保存の処理で例外が起きたらDBを削除して再実行する"
+              ],
+              "correct": 1,
+              "feedback": [
+                "保存を確認していません。",
+                "観測できた状態に合わせます。",
+                "破壊的な操作です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：保存の境界",
+              "question_code": [
+                {
+                  "label": "処理案",
+                  "code": "入力検証 → 保存を依頼 → 結果を表示",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-save",
+              "revision": "r7-c24-v2"
+            },
+            {
+              "question": "次のセッション記録で、記録を変更する前に追加で確認すべきものはどれですか？",
+              "options": [
+                "利用者の画面サイズ",
+                "Cookie文字列の長さだけ",
+                "有効な認証状態と変更権限"
+              ],
+              "correct": 2,
+              "feedback": [
+                "権限の根拠ではありません。",
+                "値の長さは有効性を示しません。",
+                "認証と認可の両方が必要です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：セッションと権限",
+              "question_code": [
+                {
+                  "label": "模擬要求",
+                  "code": "POST /notes/4\nCookie: sid=DEMO\n保存済みのセッション状態は未確認",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-session",
+              "revision": "r7-c24-v1"
+            },
+            {
+              "question": "次の処理で表示されるリストはどれですか？",
+              "options": [
+                "[]",
+                "[' ']",
+                "['A', ' ']"
+              ],
+              "correct": 0,
+              "feedback": [
+                "空白だけの値を拒否し、正常例はこのコードでは実行していません。",
+                "空白はstripすると空になります。",
+                "Aは渡されていません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：入力検証と保存",
+              "question_code": [
+                {
+                  "code": "def save_text(value, rows):\n    if not value.strip():\n        return False\n    rows.append(value)\n    return True\nitems = []\nsave_text(' ', items)\nprint(items)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "def save_text(value, rows):\n    if not value.strip():\n        return False\n    rows.append(value)\n    return True\nitems = []\nsave_text(' ', items)\nprint(items)",
+                  "stdout": "[]\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c24-validation",
+              "revision": "r7-c24-v1"
+            },
+            {
+              "question": "次の操作で利用者に最も必要な表示はどれですか？",
+              "options": [
+                "内部の例外名や生ログを全てそのまま表示する",
+                "対象項目と修正すべき条件",
+                "説明を出さず赤い空白だけを画面に表示する"
+              ],
+              "correct": 1,
+              "feedback": [
+                "秘密情報などを含む恐れもあります。",
+                "失敗から回復するための情報です。",
+                "内容が分かりません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：エラー表示",
+              "question_code": [
+                {
+                  "label": "入力条件",
+                  "code": "優先度は1〜3の整数",
+                  "kind": "record"
+                },
+                {
+                  "label": "実際の入力",
+                  "code": "9",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-error",
+              "revision": "r7-c24-v1"
+            },
+            {
+              "question": "保存先をファイルからDBへ変更する予定です。次の二案が同じ要求を満たすとき、どんな比較が適切ですか？",
+              "options": [
+                "分割した案Bはどの環境でも必ず高速になる",
+                "一つの関数で実装した案Aは常に安全性が高い",
+                "変更範囲と分割の負担"
+              ],
+              "correct": 2,
+              "feedback": [
+                "速度は測定します。",
+                "構成だけで安全性は決まりません。",
+                "契約と維持負担を比較できます。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：構成比較",
+              "question_code": [
+                {
+                  "label": "案A",
+                  "code": "一つの関数に入力検証とファイル保存を書く。",
+                  "kind": "record"
+                },
+                {
+                  "label": "案B",
+                  "code": "入力検証と保存関数を分ける。",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-trade",
+              "revision": "r7-c24-v1"
+            },
+            {
+              "question": "次の自動検査結果だけでは未確認のものはどれですか？",
+              "options": [
+                "実際の利用者が目的の操作を理解できるか",
+                "フォームにラベルがあるか",
+                "キーボードでボタンへ移動できるか"
+              ],
+              "correct": 0,
+              "feedback": [
+                "人間による利用評価が必要です。",
+                "この検査で確認済みです。",
+                "この検査で確認済みです。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：利用者評価",
+              "question_code": [
+                {
+                  "label": "機械検査",
+                  "code": "ラベルの対応: 合格\nキーボードでボタンへ移動: 合格",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-human",
+              "revision": "r7-c24-v1"
+            }
+          ],
+          "after": [
+            {
+              "question": "次の追加要求を満たすため、どの範囲の変更と検査を計画する必要がありますか？",
+              "options": [
+                "入力欄と登録の処理だけを変更し、保存済みデータを取得する一覧処理と表示は既存のままにする",
+                "入力・送信、処理契約、保存、一覧の取得・表示、正常・無効入力と再読込の検査",
+                "保存先の列と一覧表示だけを変更し、入力値の送信や登録処理の契約は既存のままにする"
+              ],
+              "correct": 1,
+              "feedback": [
+                "保存や再読込後の一覧で優先度が保持されることを確認できません。",
+                "入力から保存、次回の一覧まで情報が通るすべての境界と検査を確認します。",
+                "新しい入力値を送信・検証して保存する経路が不足しています。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：変更の影響範囲",
+              "question_code": [
+                {
+                  "label": "変更要求",
+                  "code": "作業名に加えて優先度を入力し、次回の一覧にも表示する。",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-impact",
+              "revision": "r7-c24-correction1"
+            },
+            {
+              "question": "次のHTML案には入力欄の表示名がありません。読み上げでも何を入力するか理解できるようにするには、どの変更が必要ですか？",
+              "options": [
+                "入力欄を削除して固定値を自動的に送信する",
+                "背景色だけを変え、項目の意味は表示しない",
+                "意味を示すラベルを対応付ける"
+              ],
+              "correct": 2,
+              "feedback": [
+                "入力できなくなります。",
+                "意味を示すものではありません。",
+                "何を入力するか伝わります。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：画面の意味",
+              "question_code": [
+                {
+                  "label": "HTML案（実行不要）",
+                  "code": "<input id=\"priority\" name=\"priority\">",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-label",
+              "revision": "r7-c24-v2"
+            },
+            {
+              "question": "次のルートの記録で、POST /notesの担当はどれですか？",
+              "options": [
+                "create_note",
+                "list_notes",
+                "両方を常に実行"
+              ],
+              "correct": 0,
+              "feedback": [
+                "メソッドとパスに対応します。",
+                "GETの担当です。",
+                "一つの要求の担当を選びます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：要求の経路",
+              "question_code": [
+                {
+                  "label": "ルート表",
+                  "code": "GET /notes → list_notes\nPOST /notes → create_note",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-route",
+              "revision": "r7-c24-v1"
+            },
+            {
+              "question": "次の処理で保存の完了を確認できない場合、利用者への表示はどうするべきですか？",
+              "options": [
+                "保存前に成功表示",
+                "保存の成否と結果不明を区別して伝える",
+                "保存の処理で例外が起きたらDBを削除して再実行する"
+              ],
+              "correct": 1,
+              "feedback": [
+                "保存を確認していません。",
+                "観測できた状態に合わせます。",
+                "破壊的な操作です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：保存の境界",
+              "question_code": [
+                {
+                  "label": "処理案",
+                  "code": "入力検証 → 保存を依頼 → 結果を表示",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-save",
+              "revision": "r7-c24-v2"
+            },
+            {
+              "question": "次のセッション記録で、記録を変更する前に追加で確認すべきものはどれですか？",
+              "options": [
+                "利用者の画面サイズ",
+                "Cookie文字列の長さだけ",
+                "有効な認証状態と変更権限"
+              ],
+              "correct": 2,
+              "feedback": [
+                "権限の根拠ではありません。",
+                "値の長さは有効性を示しません。",
+                "認証と認可の両方が必要です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：セッションと権限",
+              "question_code": [
+                {
+                  "label": "模擬要求",
+                  "code": "POST /notes/4\nCookie: sid=DEMO\n保存済みのセッション状態は未確認",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-session",
+              "revision": "r7-c24-v1"
+            },
+            {
+              "question": "次の処理で表示されるリストはどれですか？",
+              "options": [
+                "[]",
+                "[' ']",
+                "['A', ' ']"
+              ],
+              "correct": 0,
+              "feedback": [
+                "空白だけの値を拒否し、正常例はこのコードでは実行していません。",
+                "空白はstripすると空になります。",
+                "Aは渡されていません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：入力検証と保存",
+              "question_code": [
+                {
+                  "code": "def save_text(value, rows):\n    if not value.strip():\n        return False\n    rows.append(value)\n    return True\nitems = []\nsave_text(' ', items)\nprint(items)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "def save_text(value, rows):\n    if not value.strip():\n        return False\n    rows.append(value)\n    return True\nitems = []\nsave_text(' ', items)\nprint(items)",
+                  "stdout": "[]\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c24-validation",
+              "revision": "r7-c24-v1"
+            },
+            {
+              "question": "次の操作で利用者に最も必要な表示はどれですか？",
+              "options": [
+                "内部の例外名や生ログを全てそのまま表示する",
+                "対象項目と修正すべき条件",
+                "説明を出さず赤い空白だけを画面に表示する"
+              ],
+              "correct": 1,
+              "feedback": [
+                "秘密情報などを含む恐れもあります。",
+                "失敗から回復するための情報です。",
+                "内容が分かりません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：エラー表示",
+              "question_code": [
+                {
+                  "label": "入力条件",
+                  "code": "優先度は1〜3の整数",
+                  "kind": "record"
+                },
+                {
+                  "label": "実際の入力",
+                  "code": "9",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-error",
+              "revision": "r7-c24-v1"
+            },
+            {
+              "question": "保存先をファイルからDBへ変更する予定です。次の二案が同じ要求を満たすとき、どんな比較が適切ですか？",
+              "options": [
+                "分割した案Bはどの環境でも必ず高速になる",
+                "一つの関数で実装した案Aは常に安全性が高い",
+                "変更範囲と分割の負担"
+              ],
+              "correct": 2,
+              "feedback": [
+                "速度は測定します。",
+                "構成だけで安全性は決まりません。",
+                "契約と維持負担を比較できます。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：構成比較",
+              "question_code": [
+                {
+                  "label": "案A",
+                  "code": "一つの関数に入力検証とファイル保存を書く。",
+                  "kind": "record"
+                },
+                {
+                  "label": "案B",
+                  "code": "入力検証と保存関数を分ける。",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-trade",
+              "revision": "r7-c24-v1"
+            },
+            {
+              "question": "次の自動検査結果だけでは未確認のものはどれですか？",
+              "options": [
+                "実際の利用者が目的の操作を理解できるか",
+                "フォームにラベルがあるか",
+                "キーボードでボタンへ移動できるか"
+              ],
+              "correct": 0,
+              "feedback": [
+                "人間による利用評価が必要です。",
+                "この検査で確認済みです。",
+                "この検査で確認済みです。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：利用者評価",
+              "question_code": [
+                {
+                  "label": "機械検査",
+                  "code": "ラベルの対応: 合格\nキーボードでボタンへ移動: 合格",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c24-human",
+              "revision": "r7-c24-v1"
+            }
+          ]
+        }
+      },
+      "questions": [
+        {
+          "index": 1,
+          "before": {
+            "question": "次の変更要求で、追加項目を登録し保存するために検討する必要がある部分はどれですか？",
+            "options": [
+              "画面の配色だけを変更する",
+              "入力欄、処理の契約、保存構造と検査を見直す",
+              "DBだけを変更し、画面や処理には既存の項目を使い続ける"
+            ],
+            "correct": 1,
+            "feedback": [
+              "入力や保存の経路が不足します。",
+              "情報が通る各境界を確認します。",
+              "画面や契約との整合が必要です。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：変更の影響範囲",
+            "question_code": [
+              {
+                "label": "変更要求",
+                "code": "作業名に加えて優先度を入力し、次回の一覧にも表示する。",
+                "kind": "record"
+              }
+            ],
+            "assessment": "c24-impact",
+            "revision": "r7-c24-v1"
+          },
+          "after": {
+            "question": "次の追加要求を満たすため、どの範囲の変更と検査を計画する必要がありますか？",
+            "options": [
+              "入力欄と登録の処理だけを変更し、保存済みデータを取得する一覧処理と表示は既存のままにする",
+              "入力・送信、処理契約、保存、一覧の取得・表示、正常・無効入力と再読込の検査",
+              "保存先の列と一覧表示だけを変更し、入力値の送信や登録処理の契約は既存のままにする"
+            ],
+            "correct": 1,
+            "feedback": [
+              "保存や再読込後の一覧で優先度が保持されることを確認できません。",
+              "入力から保存、次回の一覧まで情報が通るすべての境界と検査を確認します。",
+              "新しい入力値を送信・検証して保存する経路が不足しています。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：変更の影響範囲",
+            "question_code": [
+              {
+                "label": "変更要求",
+                "code": "作業名に加えて優先度を入力し、次回の一覧にも表示する。",
+                "kind": "record"
+              }
+            ],
+            "assessment": "c24-impact",
+            "revision": "r7-c24-correction1"
+          }
+        }
+      ]
+    }
+  ],
+  "dictionary_changes": [
+    {
+      "chapter": 21,
+      "keys": [
+        "c21_constraint",
+        "c21_acceptance",
+        "c21_data_model",
+        "c21_record_id",
+        "c21_operation_contract"
+      ],
+      "values": {
+        "c21_constraint": {
+          "before": {
+            "name": "要件上の制約",
+            "en": "requirement constraint",
+            "section": "R3-21.1",
+            "definition": "実現方法や利用条件に課される制限。",
+            "explain": "外部にデータを送信しない条件は設計案を制限します。",
+            "example": "インターネット接続不要",
+            "category": "要件・設計",
+            "related": [],
+            "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+            "level": "必須",
+            "explain_html": "<p>外部にデータを送信しない条件は設計案を制限します。</p>"
+          },
+          "after": {
+            "name": "要件上の制約",
+            "en": "requirement constraint",
+            "section": "R3-21.1",
+            "definition": "実現方法や利用条件に課される制限。",
+            "explain": "外部にデータを送信しない条件は設計案を制限します。",
+            "example": "外部サービスへのデータ送信禁止",
+            "category": "要件・設計",
+            "related": [],
+            "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+            "level": "必須",
+            "explain_html": "<p>外部にデータを送信しない条件は設計案を制限します。</p>"
+          }
+        },
+        "c21_acceptance": {
+          "before": {
+            "name": "受入基準",
+            "en": "acceptance criteria",
+            "section": "R3-21.2",
+            "definition": "要求が満たされたと判断するための確認可能な条件。",
+            "explain": "入力が正常、境界、失敗の場合に期待する動作を定めます。",
+            "example": "金額120と80なら200を返す",
+            "category": "要件・設計",
+            "related": [],
+            "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+            "level": "必須",
+            "explain_html": "<p>入力が正常、境界、失敗の場合に期待する動作を定めます。</p>"
+          },
+          "after": {
+            "name": "受入基準",
+            "en": "acceptance criteria",
+            "section": "R3-21.2",
+            "definition": "要求が満たされたと判断するための確認可能な条件。",
+            "explain": "入力が正常、境界、失敗の場合に期待する動作を定めます。",
+            "example": "500円と返金-100円なら400円を返す",
+            "category": "要件・設計",
+            "related": [],
+            "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+            "level": "必須",
+            "explain_html": "<p>入力が正常、境界、失敗の場合に期待する動作を定めます。</p>"
+          }
+        },
+        "c21_data_model": {
+          "before": {
+            "name": "データモデル",
+            "en": "data model",
+            "section": "R3-21.3",
+            "definition": "必要なデータの項目、関係、制約などを表す設計上の記述。",
+            "explain": "記録ID、品名、状態とその制約を定めます。",
+            "example": "記録: id・name・done",
+            "category": "要件・設計",
+            "related": [],
+            "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+            "level": "必須",
+            "explain_html": "<p>記録ID、品名、状態とその制約を定めます。</p>"
+          },
+          "after": {
+            "name": "データモデル",
+            "en": "data model",
+            "section": "R3-21.3",
+            "definition": "必要なデータの項目、関係、制約などを表す設計上の記述。",
+            "explain": "記録ID、作業名、状態とその制約を定めます。",
+            "example": "記録: id・name・done",
+            "category": "要件・設計",
+            "related": [],
+            "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+            "level": "必須",
+            "explain_html": "<p>記録ID、作業名、状態とその制約を定めます。</p>"
+          }
+        },
+        "c21_record_id": {
+          "before": {
+            "name": "データ識別用ID",
+            "en": "record identifier",
+            "section": "R3-21.3",
+            "definition": "特定のデータを他と区別するために使う値。",
+            "explain": "品名が同じでもIDが異なれば別記録にできます。",
+            "example": "'R-02'",
+            "category": "要件・設計",
+            "related": [],
+            "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+            "level": "必須",
+            "explain_html": "<p>品名が同じでもIDが異なれば別記録にできます。</p>"
+          },
+          "after": {
+            "name": "データ識別用ID",
+            "en": "record identifier",
+            "section": "R3-21.3",
+            "definition": "特定のデータを他と区別するために使う値。",
+            "explain": "作業名が同じでもIDが異なれば別記録にできます。",
+            "example": "'R-02'",
+            "category": "要件・設計",
+            "related": [],
+            "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+            "level": "必須",
+            "explain_html": "<p>作業名が同じでもIDが異なれば別記録にできます。</p>"
+          }
+        },
+        "c21_operation_contract": {
+          "before": null,
+          "after": {
+            "name": "契約",
+            "en": "contract",
+            "section": "R3-21.3",
+            "definition": "処理の入力条件、結果、失敗時の扱いなどについて利用側と実装側が共有する取り決め。",
+            "explain": "完了操作は対象IDが存在するときだけ記録を変更し、存在しなければ拒否します。",
+            "example": "complete(records, target_id)",
+            "category": "データ・処理の契約",
+            "related": [],
+            "source": "https://docs.python.org/3.14/tutorial/controlflow.html",
+            "level": "必須",
+            "explain_html": "<p>完了操作は対象IDが存在するときだけ記録を変更し、存在しなければ拒否します。</p>"
+          }
+        }
+      }
+    },
+    {
+      "chapter": 22,
+      "keys": [
+        "c22_rest",
+        "c22_oauth",
+        "c22_backoff"
+      ],
+      "values": {
+        "c22_rest": {
+          "before": {
+            "name": "REST",
+            "en": "REST",
+            "section": "R3-22.3",
+            "definition": "ネットワーク上のシステムの構成に関するアーキテクチャスタイル。",
+            "explain": "HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。",
+            "example": "リソースに着目した設計",
+            "category": "ネットワーク・HTTP",
+            "related": [],
+            "source": "https://www.rfc-editor.org/rfc/rfc9110.html",
+            "level": "概要",
+            "explain_html": "<p>HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。</p>"
+          },
+          "after": {
+            "name": "REST",
+            "en": "REST",
+            "section": "R3-22.3",
+            "definition": "ネットワーク上のシステムの構成に関するアーキテクチャスタイル。",
+            "explain": "HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。",
+            "example": "リソースに着目した設計",
+            "category": "ネットワーク・HTTP",
+            "related": [],
+            "source": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm",
+            "level": "概要",
+            "explain_html": "<p>HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。</p>"
+          }
+        },
+        "c22_oauth": {
+          "before": {
+            "name": "OAuth",
+            "en": "OAuth",
+            "section": "R3-22.5",
+            "definition": "リソースへのアクセスを一定の範囲で委任するための認可の仕組み。",
+            "explain": "パスワードを渡さず許可範囲を委任する用途があります。",
+            "example": "限定的な読取り許可",
+            "category": "ネットワーク・HTTP",
+            "related": [],
+            "source": "https://www.rfc-editor.org/rfc/rfc9110.html",
+            "level": "概要",
+            "explain_html": "<p>パスワードを渡さず許可範囲を委任する用途があります。</p>"
+          },
+          "after": {
+            "name": "OAuth",
+            "en": "OAuth",
+            "section": "R3-22.5",
+            "definition": "リソースへのアクセスを一定の範囲で委任するための認可の仕組み。",
+            "explain": "パスワードを渡さず許可範囲を委任する用途があります。",
+            "example": "限定的な読取り許可",
+            "category": "ネットワーク・HTTP",
+            "related": [],
+            "source": "https://www.rfc-editor.org/rfc/rfc6749.html",
+            "level": "概要",
+            "explain_html": "<p>パスワードを渡さず許可範囲を委任する用途があります。</p>"
+          }
+        },
+        "c22_backoff": {
+          "before": {
+            "name": "指数バックオフ",
+            "en": "exponential backoff",
+            "section": "R3-22.6",
+            "definition": "再試行の間隔を段階的に増やす方式の一つ。",
+            "explain": "例えば1、2、4秒のように間隔を延ばします。",
+            "example": "1秒→2秒→4秒",
+            "category": "ネットワーク・HTTP",
+            "related": [],
+            "source": "https://www.rfc-editor.org/rfc/rfc6585.html",
+            "level": "概要",
+            "explain_html": "<p>例えば1、2、4秒のように間隔を延ばします。</p>"
+          },
+          "after": {
+            "name": "指数バックオフ",
+            "en": "exponential backoff",
+            "section": "R3-22.6",
+            "definition": "再試行の基本待機間隔を一定倍率で繰り返し増やす方式。",
+            "explain": "例えば基本間隔1秒に2を繰り返し掛けて1、2、4秒とします。実運用では上限やばらつきも設定します。",
+            "example": "1秒→2秒→4秒",
+            "category": "ネットワーク・HTTP",
+            "related": [],
+            "source": "https://docs.cloud.google.com/storage/docs/retry-strategy",
+            "level": "概要",
+            "explain_html": "<p>例えば基本間隔1秒に2を繰り返し掛けて1、2、4秒とします。実運用では上限やばらつきも設定します。</p>"
+          }
+        }
+      }
+    },
+    {
+      "chapter": 23,
+      "keys": [
+        "c23_cursor",
+        "c23_integrity_error",
+        "c23_check"
+      ],
+      "values": {
+        "c23_cursor": {
+          "before": {
+            "name": "カーソル",
+            "en": "cursor",
+            "section": "R3-23.6",
+            "definition": "SQLの実行や結果の取得などに使うオブジェクト。",
+            "explain": "executeの結果からfetchallで行を取得します。",
+            "example": "db.execute(...).fetchall()",
+            "category": "データベース・SQL",
+            "related": [],
+            "source": "https://docs.python.org/3.14/library/sqlite3.html",
+            "level": "概要",
+            "explain_html": "<p>executeの結果からfetchallで行を取得します。</p>"
+          },
+          "after": {
+            "name": "カーソル",
+            "en": "cursor",
+            "section": "R3-23.6",
+            "definition": "SQLの実行や結果の取得などに使うオブジェクト。",
+            "explain": "executeが返すカーソルをcursorに受け取り、cursor.fetchall()で結果の行をリストとして取得します。",
+            "example": "cursor = db.execute('SELECT id FROM authors')",
+            "category": "データベース・SQL",
+            "related": [],
+            "source": "https://docs.python.org/3.14/library/sqlite3.html",
+            "level": "概要",
+            "explain_html": "<p>executeが返すカーソルをcursorに受け取り、cursor.fetchall()で結果の行をリストとして取得します。</p>"
+          }
+        },
+        "c23_integrity_error": {
+          "before": null,
+          "after": {
+            "name": "IntegrityError",
+            "en": "IntegrityError",
+            "section": "R3-23.2",
+            "definition": "Pythonのsqlite3がデータベースの整合性制約違反などを通知する例外。",
+            "explain": "存在しない著者を参照する追加を拒否するときに発生します。",
+            "example": "sqlite3.IntegrityError",
+            "category": "データ・処理の契約",
+            "related": [],
+            "source": "https://docs.python.org/3.14/library/sqlite3.html",
+            "level": "必須",
+            "explain_html": "<p>存在しない著者を参照する追加を拒否するときに発生します。</p>"
+          }
+        },
+        "c23_check": {
+          "before": null,
+          "after": {
+            "name": "CHECK制約",
+            "en": "CHECK constraint",
+            "section": "R3-23.5",
+            "definition": "SQLで行の値が指定した条件に違反する変更を拒否する制約。",
+            "explain": "CHECK(count >= 0)では負数が拒否されます。NULLの扱いには別途NOT NULLなどを確認します。",
+            "example": "CHECK(count >= 0)",
+            "category": "データ・処理の契約",
+            "related": [],
+            "source": "https://www.sqlite.org/lang_createtable.html",
+            "level": "必須",
+            "explain_html": "<p>CHECK(count &gt;= 0)では負数が拒否されます。NULLの扱いには別途NOT NULLなどを確認します。</p>"
+          }
+        }
+      }
+    }
+  ],
+  "previous_local_pass": [
+    "tradeoffs",
+    "network",
+    "http",
+    "http-code",
+    "api-check",
+    "select",
+    "join-db",
+    "app-layers",
+    "web-ui",
+    "routing",
+    "service-data",
+    "ui-feedback"
+  ],
+  "limits": "旧局所合格原稿は不変。依存・辞典による指紋変化は新CIで照合。旧審査の合格を新候補へ自動移転しない。原典参照追加は本台帳（章資産ファイルは全節指紋に影響するため不変）。"
+}

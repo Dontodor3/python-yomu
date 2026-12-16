@@ -268,7 +268,7 @@
     "introduces": [
       "api-contract"
     ],
-    "body": "<p>APIとは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。HTTPで利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。JSONとして正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>",
+    "body": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。HTTPで利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。JSONとして正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>",
     "detail": "",
     "examples": [
       {
@@ -279,6 +279,7 @@
       }
     ],
     "terms": [
+      "c18_api",
       "c22_http_api",
       "c22_endpoint",
       "c22_req_format",
@@ -316,6 +317,11 @@
         "definition": "HTTP APIのインターフェースを機械可読な形式で記述するための仕様。",
         "explanation": "要求や応答の形式を共有するのに使えます。",
         "example": "APIの記述文書"
+      },
+      "c18_api": {
+        "definition": "プログラムから機能を利用するための取り決めや接点。",
+        "explanation": "関数を呼び出すAPIも、HTTPを使うAPIもあります。",
+        "example": "math.sqrt(x) または HTTP API"
       }
     },
     "question": "成功時のcountは非負整数という教材APIの契約です。次の200応答の本文について、どう判定しますか？",
@@ -618,7 +624,7 @@
     "introduces": [
       "remote-failure"
     ],
-    "body": "<p>外部サービスが一時的に混雑している場合、少し後で同じ要求を送ると成功することがあります。失敗した処理をもう一度試すことを<span data-reviewed-term=\"c22_retry\">再試行</span>と呼びます。ただし、どの失敗にも再試行が適切とは限りません。入力条件が不正な400なら、同じ要求を繰り返しても問題は直らない場合があります。</p><p>サービスは単位時間などで要求の量を制限する<span data-reviewed-term=\"c22_rate_limit\">レート制限</span>を設けることがあります。429は要求が多すぎる状態を表し、Retry-Afterというヘッダーで再試行までの時間を示す場合があります。503などの一時的な障害も、契約・応答・回数上限を見て判断します。<span data-reviewed-term=\"c22_backoff\">指数バックオフ</span>では待機時間を例えば1、2、4秒と増やします。実際には多数のクライアントが同時に再試行しないよう時間にばらつきを加える方式もあります。</p><p>再試行で特に重要なのは、応答を受け取れなかったからといってサーバーでの処理も失敗したとは限らないことです。登録や決済などが完了した後に通信が切れた場合、同じ要求を送ると二重登録になる恐れがあります。同じ操作を繰り返しても意図された効果が一回と同じである性質が<span data-reviewed-term=\"c22_idempotency\">冪等性</span>です。</p><pre><code>stock = 10\nfor _ in range(2):\n    stock = 5\nprint(stock)\n\nstock = 10\nfor _ in range(2):\n    stock += 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n20</pre></div><p>上半分では同じ値5へ設定する操作を二回行っても結果は5です。下半分では5を加える処理を二回行うため20になります。一度なら15なので効果が異なります。実際のHTTPメソッドではGETなどの意図や、PUT/DELETEの冪等性の規定がありますが、サーバー側の実装が契約を守っているか、再試行の対象の意味が同じかを確認します。POSTの再試行は安全だと無条件に判断しません。サービスが提供する重複防止用のキーや処理状態確認などの契約を使います。</p><pre><code>responses = [503, 503, 200]\nmax_attempts = 3\nfor attempt, status in enumerate(responses[:max_attempts], start=1):\n    print(attempt, status)\n    if status == 200:\n        break\n    if status not in (429, 503):\n        break</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 503\n2 503\n3 200</pre></div><p>この例は応答コードを並べた教材内の模擬処理です。実通信も待機も行いません。responsesの先頭から最大三件だけを調べます。200なら終了し、429・503以外の失敗でも終了します。ここでは再試行できる取得操作を想定し、実サービスの契約による可否判断や待機は省いています。例えば400が最初なら再試行しません。実際の再試行では対象の操作が繰返し可能か、失敗が一時的か、待機・回数・全体時間の上限があるかを先に決めます。成功が不明なら不明と伝え、状態を確認する経路を設けます。</p>",
+    "body": "<p>外部サービスが一時的に混雑している場合、少し後で同じ要求を送ると成功することがあります。失敗した処理をもう一度試すことを<span data-reviewed-term=\"c22_retry\">再試行</span>と呼びます。ただし、どの失敗にも再試行が適切とは限りません。入力条件が不正な400なら、同じ要求を繰り返しても問題は直らない場合があります。</p><p>サービスは単位時間などで要求の量を制限する<span data-reviewed-term=\"c22_rate_limit\">レート制限</span>を設けることがあります。429は要求が多すぎる状態を表し、Retry-Afterというヘッダーで再試行までの時間を示す場合があります。503などの一時的な障害も、契約・応答・回数上限を見て判断します。<span data-reviewed-term=\"c22_backoff\">指数バックオフ</span>では基本待機時間に一定倍率を繰り返し掛けます。例えば1秒から2倍ずつ増やすと1、2、4秒になります。実運用では待機間隔の上限を設けることもあります。実際には多数のクライアントが同時に再試行しないよう時間にばらつきを加える方式もあります。</p><p>再試行で特に重要なのは、応答を受け取れなかったからといってサーバーでの処理も失敗したとは限らないことです。登録や決済などが完了した後に通信が切れた場合、同じ要求を送ると二重登録になる恐れがあります。同じ操作を繰り返しても意図された効果が一回と同じである性質が<span data-reviewed-term=\"c22_idempotency\">冪等性</span>です。</p><pre><code>stock = 10\nfor _ in range(2):\n    stock = 5\nprint(stock)\n\nstock = 10\nfor _ in range(2):\n    stock += 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n20</pre></div><p>上半分では同じ値5へ設定する操作を二回行っても結果は5です。下半分では5を加える処理を二回行うため20になります。一度なら15なので効果が異なります。実際のHTTPメソッドではGETなどの意図や、PUT/DELETEの冪等性の規定がありますが、サーバー側の実装が契約を守っているか、再試行の対象の意味が同じかを確認します。POSTの再試行は安全だと無条件に判断しません。サービスが提供する重複防止用のキーや処理状態確認などの契約を使います。</p><pre><code>responses = [503, 503, 200]\nmax_attempts = 3\nfor attempt, status in enumerate(responses[:max_attempts], start=1):\n    print(attempt, status)\n    if status == 200:\n        break\n    if status not in (429, 503):\n        break</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 503\n2 503\n3 200</pre></div><p>この例は応答コードを並べた教材内の模擬処理です。実通信も待機も行いません。responsesの先頭から最大三件だけを調べます。200なら終了し、429・503以外の失敗でも終了します。ここでは再試行できる取得操作を想定し、実サービスの契約による可否判断や待機は省いています。例えば400が最初なら再試行しません。実際の再試行では対象の操作が繰返し可能か、失敗が一時的か、待機・回数・全体時間の上限があるかを先に決めます。成功が不明なら不明と伝え、状態を確認する経路を設けます。</p>",
     "detail": "",
     "examples": [
       {
@@ -652,8 +658,8 @@
         "example": "429 Too Many Requests"
       },
       "c22_backoff": {
-        "definition": "再試行の間隔を段階的に増やす方式の一つ。",
-        "explanation": "例えば1、2、4秒のように間隔を延ばします。",
+        "definition": "再試行の基本待機間隔を一定倍率で繰り返し増やす方式。",
+        "explanation": "例えば基本間隔1秒に2を繰り返し掛けて1、2、4秒とします。実運用では上限やばらつきも設定します。",
         "example": "1秒→2秒→4秒"
       },
       "c22_idempotency": {

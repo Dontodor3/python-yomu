@@ -126,7 +126,7 @@ def success_updates(e, progress, pilot, report, new, ci, verification, path):
     stage = "変更・依存影響範囲の限定独立再審査" if recheck else "一括独立教育審査"
     pair = "・".join(map(str, chapters))
     next_action = f"{reviewer}で「R7を再開してください」。第{pair}章の{stage}。F25〜F27を含む全基準を適用し、旧審査根拠は非影響範囲に限り再利用。"
-    if isinstance(e.get("batch"),dict) and "new_chapters" in e["batch"]:
+    if isinstance(e.get("batch"),dict) and "new_chapters" in e["batch"] and not recheck:
         b=e["batch"]
         new_label="・".join(map(str,b["new_chapters"]))
         carry_label="・".join(map(str,b.get("carry_chapters",[])))

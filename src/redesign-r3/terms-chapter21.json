@@ -70,7 +70,7 @@
     "section": "R3-21.1",
     "definition": "実現方法や利用条件に課される制限。",
     "explain": "外部にデータを送信しない条件は設計案を制限します。",
-    "example": "インターネット接続不要",
+    "example": "外部サービスへのデータ送信禁止",
     "category": "要件・設計",
     "related": [],
     "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
@@ -96,7 +96,7 @@
     "section": "R3-21.2",
     "definition": "要求が満たされたと判断するための確認可能な条件。",
     "explain": "入力が正常、境界、失敗の場合に期待する動作を定めます。",
-    "example": "金額120と80なら200を返す",
+    "example": "500円と返金-100円なら400円を返す",
     "category": "要件・設計",
     "related": [],
     "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
@@ -134,26 +134,26 @@
     "en": "data model",
     "section": "R3-21.3",
     "definition": "必要なデータの項目、関係、制約などを表す設計上の記述。",
-    "explain": "記録ID、品名、状態とその制約を定めます。",
+    "explain": "記録ID、作業名、状態とその制約を定めます。",
     "example": "記録: id・name・done",
     "category": "要件・設計",
     "related": [],
     "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
     "level": "必須",
-    "explain_html": "<p>記録ID、品名、状態とその制約を定めます。</p>"
+    "explain_html": "<p>記録ID、作業名、状態とその制約を定めます。</p>"
   },
   "c21_record_id": {
     "name": "データ識別用ID",
     "en": "record identifier",
     "section": "R3-21.3",
     "definition": "特定のデータを他と区別するために使う値。",
-    "explain": "品名が同じでもIDが異なれば別記録にできます。",
+    "explain": "作業名が同じでもIDが異なれば別記録にできます。",
     "example": "'R-02'",
     "category": "要件・設計",
     "related": [],
     "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
     "level": "必須",
-    "explain_html": "<p>品名が同じでもIDが異なれば別記録にできます。</p>"
+    "explain_html": "<p>作業名が同じでもIDが異なれば別記録にできます。</p>"
   },
   "c21_interface_design": {
     "name": "インターフェース設計",
@@ -323,5 +323,18 @@
     "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
     "level": "概要",
     "explain_html": "<p>一機能の実装を検査した結果に基づき次の変更を決めます。</p>"
+  },
+  "c21_operation_contract": {
+    "name": "契約",
+    "en": "contract",
+    "section": "R3-21.3",
+    "definition": "処理の入力条件、結果、失敗時の扱いなどについて利用側と実装側が共有する取り決め。",
+    "explain": "完了操作は対象IDが存在するときだけ記録を変更し、存在しなければ拒否します。",
+    "example": "complete(records, target_id)",
+    "category": "データ・処理の契約",
+    "related": [],
+    "source": "https://docs.python.org/3.14/tutorial/controlflow.html",
+    "level": "必須",
+    "explain_html": "<p>完了操作は対象IDが存在するときだけ記録を変更し、存在しなければ拒否します。</p>"
   }
 }

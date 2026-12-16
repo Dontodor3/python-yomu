@@ -15,7 +15,7 @@
     "introduces": [
       "db"
     ],
-    "body": "<p>書籍の名前や冊数をCSVに保存するだけでも記録を管理できます。しかし、必要な書籍だけを検索し、重複を防いで更新し、途中の変更を取り消したい場合には、それらを管理する仕組みが役立ちます。一定の構造でデータを蓄え利用できるようにしたものを<span data-reviewed-term=\"c23_db\">データベース</span>、データの検索・更新などを管理するソフトウェアを<span data-reviewed-term=\"c23_dbms\">DBMS</span>と呼びます。</p><p>データベースは保存された情報、DBMSはそれを操作する仕組みです。プログラム終了後も記録を利用できるように保存することを<span data-reviewed-term=\"c23_persistence\">永続化</span>と呼びます。CSVに書く方法でも永続化できます。データベースも常にファイルへ保存するとは限りません。</p><p>代表的なデータベースの種類に<span data-reviewed-term=\"c23_relational\">リレーショナルデータベース</span>があります。ここではデータを行と列からなる<span data-reviewed-term=\"c23_table\">テーブル</span>で扱います。次の表は二冊の書籍を記録する例です。</p><div class=\"edu-table\"><table><thead><tr><th>id</th><th>title</th></tr></thead><tbody><tr><td>1</td><td>海</td></tr><tr><td>2</td><td>空</td></tr></tbody></table></div><p>横の一まとまりを<span data-reviewed-term=\"c23_row\">行</span>、同じ項目を縦に並べたものを<span data-reviewed-term=\"c23_column\">列</span>と呼びます。CSVにも似た表現がありますが、DBMSは検索や制約、変更の管理などを提供します。<span data-reviewed-term=\"c23_sqlite\">SQLite</span>は専用のサーバープロセスがなくても利用できるDBMSの一例です。</p><p>以下ではPythonの標準モジュールsqlite3を使います。':memory:'は教材専用のメモリ内データベースを作る指定です。接続を閉じるとこのDBは失われ、利用者のファイルは変更しません。SQLはデータベースに表の作成、問い合わせ、変更などを伝えるための言語です。詳しい書き方は後の節で学びます。autocommit=TrueはここではSQLで変更を明示的に管理するための設定です。第23.5節で詳しく扱います。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE books (id INTEGER, title TEXT)\")\ndb.execute(\"INSERT INTO books VALUES (1, '海')\")\ndb.execute(\"INSERT INTO books VALUES (2, '空')\")\nprint(db.execute('SELECT id, title FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[(1, '海'), (2, '空')]</pre></div><p>connectでデータベースへの接続を得ます。CREATE TABLEで表、INSERTでデータ行を作り、SELECTで必要な行と列を取得します。fetchallは取得した行をリストで返します。各行はここではタプルです。最後に接続を閉じます。SQLはPythonのコードそのものではなく、文字列としてDBMSへ渡す別の言語です。</p>",
+    "body": "<p>書籍の名前や冊数をCSVに保存するだけでも記録を管理できます。しかし、必要な書籍だけを検索し、重複を防いで更新し、途中の変更を取り消したい場合には、それらを管理する仕組みが役立ちます。一定の構造でデータを蓄え利用できるようにしたものを<span data-reviewed-term=\"c23_db\">データベース</span>、データの検索・更新などを管理するソフトウェアを<span data-reviewed-term=\"c23_dbms\">DBMS</span>と呼びます。</p><p>データベースは保存された情報、DBMSはそれを操作する仕組みです。プログラム終了後も記録を利用できるように保存することを<span data-reviewed-term=\"c23_persistence\">永続化</span>と呼びます。CSVに書く方法でも永続化できます。データベースも常にファイルへ保存するとは限りません。</p><p>代表的なデータベースの種類に<span data-reviewed-term=\"c23_relational\">リレーショナルデータベース</span>があります。ここではデータを行と列からなる<span data-reviewed-term=\"c23_table\">テーブル</span>で扱います。次の表は二冊の書籍を記録する例です。</p><div class=\"edu-table\"><table><thead><tr><th>id</th><th>title</th></tr></thead><tbody><tr><td>1</td><td>海</td></tr><tr><td>2</td><td>空</td></tr></tbody></table></div><p>横の一まとまりを<span data-reviewed-term=\"c23_row\">行</span>、同じ項目を縦に並べたものを<span data-reviewed-term=\"c23_column\">列</span>と呼びます。CSVにも似た表現がありますが、DBMSは検索や制約、変更の管理などを提供します。<span data-reviewed-term=\"c23_sqlite\">SQLite</span>は専用のサーバープロセスがなくても利用できるDBMSの一例です。</p><p>以下ではCPython 3.12以降の標準モジュールsqlite3を使います。接続のautocommit引数はPython 3.12で追加されたものです。':memory:'は教材専用のメモリ内データベースを作る指定です。接続を閉じるとこのDBは失われ、利用者のファイルは変更しません。<span data-reviewed-term=\"c23_sql\">SQL</span>はデータベースに表の作成、問い合わせ、変更などを伝えるための言語です。詳しい書き方は後の節で学びます。autocommit=TrueはここではSQLで変更を明示的に管理するための設定です。第23.5節で詳しく扱います。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE books (id INTEGER, title TEXT)\")\ndb.execute(\"INSERT INTO books VALUES (1, '海')\")\ndb.execute(\"INSERT INTO books VALUES (2, '空')\")\nprint(db.execute('SELECT id, title FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[(1, '海'), (2, '空')]</pre></div><p>connectでデータベースへの接続を得ます。CREATE TABLEで表、INSERTでデータ行を作り、SELECTで必要な行と列を取得します。fetchallは取得した行をリストで返します。各行はここではタプルです。最後に接続を閉じます。SQLはPythonのコードそのものではなく、文字列としてDBMSへ渡す別の言語です。</p>",
     "detail": "",
     "examples": [
       {
@@ -34,7 +34,8 @@
       "c23_table",
       "c23_row",
       "c23_column",
-      "c23_sqlite"
+      "c23_sqlite",
+      "c23_sql"
     ],
     "term_context": {
       "c23_db": {
@@ -76,6 +77,11 @@
         "definition": "アプリのプロセス内で利用できる関係データベース管理エンジン。",
         "explanation": "別のDBサーバープロセスを用意しなくても使えます。",
         "example": ":memory:"
+      },
+      "c23_sql": {
+        "definition": "関係データベースなどで構造の定義・問い合わせ・変更を記述する言語。",
+        "explanation": "Pythonの文字列としてDBMSへ命令を渡します。",
+        "example": "SELECT id, title FROM books"
       }
     },
     "question": "DBMSに当たるものはどれですか？",
@@ -144,7 +150,7 @@
     "introduces": [
       "schema"
     ],
-    "body": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の行を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の列や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次はSQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLはNULLを許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないのでIntegrityErrorが発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>SQLの<span data-reviewed-term=\"c23_null\">NULL</span>は値がない、または不明であることなどを表す特別な標識です。著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>",
+    "body": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の行を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の列や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次は外部キーの働きだけを観察する独立した簡略例です。先の表にあった書籍のtitle列は省きます。SQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLはNULLを許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないので<span data-reviewed-term=\"c23_integrity_error\">IntegrityError</span>が発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>SQLの<span data-reviewed-term=\"c23_null\">NULL</span>は値がない、または不明であることなどを表す特別な標識です。著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>",
     "detail": "",
     "examples": [
       {
@@ -160,6 +166,7 @@
       "c23_primary_key",
       "c23_foreign_key",
       "c23_constraint",
+      "c23_integrity_error",
       "c23_null",
       "c23_normalization"
     ],
@@ -193,6 +200,11 @@
         "definition": "関係データの構造を整理し、重複や更新の矛盾などを減らす設計の考え方。",
         "explanation": "著者名を各書籍に繰り返し保存せず、著者IDで参照します。",
         "example": "著者表と書籍表"
+      },
+      "c23_integrity_error": {
+        "definition": "Pythonのsqlite3がデータベースの整合性制約違反などを通知する例外。",
+        "explanation": "存在しない著者を参照する追加を拒否するときに発生します。",
+        "example": "sqlite3.IntegrityError"
       }
     },
     "question": "書籍表に同じtitleの行が二つある場合、特定の一行を区別するのに適切なものはどれですか？",
@@ -487,7 +499,7 @@
     "introduces": [
       "write-db"
     ],
-    "body": "<p>問い合わせで情報を得るだけでなく、在庫や記録を変更する場合があります。新しい行を追加する<span data-reviewed-term=\"c23_insert\">INSERT</span>、既存行の値を変える<span data-reviewed-term=\"c23_update\">UPDATE</span>、行を取り除く<span data-reviewed-term=\"c23_delete\">DELETE</span>は、それぞれ別の操作です。</p><div class=\"edu-table\"><table><thead><tr><th>文の例</th><th>影響</th></tr></thead><tbody><tr><td>INSERT INTO stock VALUES (3, 7)</td><td>新しい行を追加</td></tr><tr><td>UPDATE stock SET count=4 WHERE id=1</td><td>id=1の個数を4へ変更</td></tr><tr><td>DELETE FROM stock WHERE id=2</td><td>id=2の行を削除</td></tr></tbody></table></div><p>UPDATEやDELETEでWHEREを省くと、対象表の全行が変更対象になります。実データでは、事前に同じ条件のSELECTで対象を確認し、変更の許可・バックアップ・復元方法を確かめます。教材では実ファイルを使いません。</p><p>複数の変更を一つの単位として扱う<span data-reviewed-term=\"c23_transaction\">トランザクション</span>を利用すると、途中で一部だけ成功した状態を避けられる場合があります。例えば一つ目の更新と二つ目の更新をまとめて実行し、両方成功なら<span data-reviewed-term=\"c23_commit\">COMMIT</span>で確定、途中で失敗なら<span data-reviewed-term=\"c23_rollback\">ROLLBACK</span>で未確定の変更を取り消す設計です。BEGINはここから一つの変更単位を開始するSQL文です。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('CREATE TABLE stock (id INTEGER PRIMARY KEY, count INTEGER NOT NULL CHECK(count &gt;= 0))')\ndb.execute('INSERT INTO stock VALUES (1, 5), (2, 3)')\ndb.execute('BEGIN')\ntry:\n    db.execute('UPDATE stock SET count = count - 2 WHERE id = 1')\n    db.execute('UPDATE stock SET count = -1 WHERE id = 2')\n    db.execute('COMMIT')\nexcept sqlite3.IntegrityError:\n    db.execute('ROLLBACK')\n    print('変更を取消')\nprint(db.execute('SELECT id, count FROM stock ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>変更を取消\n[(1, 5), (2, 3)]</pre></div><p>この例はCPython 3.12以降を対象に、autocommit=TrueでPython側の暗黙のトランザクション管理を行わず、BEGIN、COMMIT、ROLLBACKをSQL文として明示しています。ここで使うのはdb.execute('COMMIT')などのSQL文であり、接続のcommit()やrollback()メソッドとは区別します。最初の更新でid=1の個数は5から3になります。二つ目の更新では負数がCHECK制約に違反するため例外が発生し、ROLLBACKが実行されます。最後の行は元の5と3です。一つ目も未確定だったため取り消されています。</p><p>既に確定した変更がROLLBACKでいつでも元へ戻るわけではありません。また、エラーが起きるだけであらゆるDBMSがトランザクション全体を自動で取り消すとは限りません。契約に合わせ例外処理と終了処理を設計します。トランザクションの性質を整理する<span data-reviewed-term=\"c23_acid\">ACID</span>もありますが、まず対象変更の範囲、確定されたか、失敗時に何が残るかを説明できるようにします。</p>",
+    "body": "<p>問い合わせで情報を得るだけでなく、在庫や記録を変更する場合があります。新しい行を追加する<span data-reviewed-term=\"c23_insert\">INSERT</span>、既存行の値を変える<span data-reviewed-term=\"c23_update\">UPDATE</span>、行を取り除く<span data-reviewed-term=\"c23_delete\">DELETE</span>は、それぞれ別の操作です。</p><div class=\"edu-table\"><table><thead><tr><th>文の例</th><th>影響</th></tr></thead><tbody><tr><td>INSERT INTO stock VALUES (3, 7)</td><td>新しい行を追加</td></tr><tr><td>UPDATE stock SET count=4 WHERE id=1</td><td>id=1の個数を4へ変更</td></tr><tr><td>DELETE FROM stock WHERE id=2</td><td>id=2の行を削除</td></tr></tbody></table></div><p>UPDATEやDELETEでWHEREを省くと、対象表の全行が変更対象になります。実データでは、事前に同じ条件のSELECTで対象を確認し、変更の許可・バックアップ・復元方法を確かめます。教材では実ファイルを使いません。</p><p>複数の変更を一つの単位として扱う<span data-reviewed-term=\"c23_transaction\">トランザクション</span>を利用すると、途中で一部だけ成功した状態を避けられる場合があります。例えば一つ目の更新と二つ目の更新をまとめて実行し、両方成功なら<span data-reviewed-term=\"c23_commit\">COMMIT</span>で確定、途中で失敗なら<span data-reviewed-term=\"c23_rollback\">ROLLBACK</span>で未確定の変更を取り消す設計です。BEGINはここから一つの変更単位を開始するSQL文です。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('CREATE TABLE stock (id INTEGER PRIMARY KEY, count INTEGER NOT NULL CHECK(count &gt;= 0))')\ndb.execute('INSERT INTO stock VALUES (1, 5), (2, 3)')\ndb.execute('BEGIN')\ntry:\n    db.execute('UPDATE stock SET count = count - 2 WHERE id = 1')\n    db.execute('UPDATE stock SET count = -1 WHERE id = 2')\n    db.execute('COMMIT')\nexcept sqlite3.IntegrityError:\n    db.execute('ROLLBACK')\n    print('変更を取消')\nprint(db.execute('SELECT id, count FROM stock ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>変更を取消\n[(1, 5), (2, 3)]</pre></div><p>この例はCPython 3.12以降を対象に、autocommit=TrueでPython側の暗黙のトランザクション管理を行わず、BEGIN、COMMIT、ROLLBACKをSQL文として明示しています。ここで使うのはdb.execute('COMMIT')などのSQL文であり、接続のcommit()やrollback()メソッドとは区別します。最初の更新でid=1の個数は5から3になります。二つ目の更新では負数が<span data-reviewed-term=\"c23_check\">CHECK制約</span>に違反するため例外が発生し、ROLLBACKが実行されます。最後の行は元の5と3です。一つ目も未確定だったため取り消されています。</p><p>既に確定した変更がROLLBACKでいつでも元へ戻るわけではありません。また、エラーが起きるだけであらゆるDBMSがトランザクション全体を自動で取り消すとは限りません。契約に合わせ例外処理と終了処理を設計します。トランザクションの性質を整理する<span data-reviewed-term=\"c23_acid\">ACID</span>もありますが、まず対象変更の範囲、確定されたか、失敗時に何が残るかを説明できるようにします。</p>",
     "detail": "",
     "examples": [
       {
@@ -505,6 +517,7 @@
       "c23_transaction",
       "c23_commit",
       "c23_rollback",
+      "c23_check",
       "c23_acid"
     ],
     "term_context": {
@@ -542,6 +555,11 @@
         "definition": "トランザクションの原子性・一貫性・独立性・永続性という性質を表す略語。",
         "explanation": "全体を一単位に扱うなどの性質を整理します。",
         "example": "Atomicity, Consistency, Isolation, Durability"
+      },
+      "c23_check": {
+        "definition": "SQLで行の値が指定した条件に違反する変更を拒否する制約。",
+        "explanation": "CHECK(count >= 0)では負数が拒否されます。NULLの扱いには別途NOT NULLなどを確認します。",
+        "example": "CHECK(count >= 0)"
       }
     },
     "question": "WHEREを指定せずUPDATEを行った場合、どんな危険がありますか？",
@@ -646,8 +664,8 @@
       },
       "c23_cursor": {
         "definition": "SQLの実行や結果の取得などに使うオブジェクト。",
-        "explanation": "executeの結果からfetchallで行を取得します。",
-        "example": "db.execute(...).fetchall()"
+        "explanation": "executeが返すカーソルをcursorに受け取り、cursor.fetchall()で結果の行をリストとして取得します。",
+        "example": "cursor = db.execute('SELECT id FROM authors')"
       },
       "c23_orm": {
         "definition": "プログラムのオブジェクトなどと関係DBのデータを対応させる仕組み。",
@@ -728,7 +746,7 @@
     "introduces": [
       "db-check"
     ],
-    "body": "<p>データベースを利用するコードを検証する場合、得られた値が正しいだけでは不十分です。データの関係が保たれ、必要な行だけが変更され、失敗時に契約を満たす状態が残ることを確認します。</p><h3>確認用例題</h3><p>同じIDを二回登録してはいけない仕様です。次のコードはメモリDBに一行登録し、同じIDの別の記録を追加しようとします。表示を予測してください。</p><pre class=\"prediction\">import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE records (id INTEGER PRIMARY KEY, name TEXT)\")\ndb.execute(\"INSERT INTO records VALUES (7, 'A')\")\ntry:\n    db.execute(\"INSERT INTO records VALUES (7, 'B')\")\nexcept sqlite3.IntegrityError:\n    print('重複を拒否')\nprint(db.execute('SELECT id, name FROM records ORDER BY id').fetchall())\ndb.close()</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE records (id INTEGER PRIMARY KEY, name TEXT)\")\ndb.execute(\"INSERT INTO records VALUES (7, 'A')\")\ntry:\n    db.execute(\"INSERT INTO records VALUES (7, 'B')\")\nexcept sqlite3.IntegrityError:\n    print('重複を拒否')\nprint(db.execute('SELECT id, name FROM records ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>重複を拒否\n[(7, 'A')]</pre></div><p>主キー7が重複するため追加が拒否され、元のAだけが残ります。DBの制約とアプリの失敗時の扱いを区別して検査します。ここではSQLiteの一文の失敗を観察しており、任意の複数変更がすべて取り消されることまでは保証しません。</p></details><h3>章末評価</h3><p>必須問題はID、問い合わせ、結合、変更対象、取消、パラメータ化です。集約の追加確認と外部キーの設定診断は任意・飛ばしてよい問題です。実データへの接続や変更は行いません。</p>",
+    "body": "<p>データベースを利用するコードを検証する場合、得られた値が正しいだけでは不十分です。データの関係が保たれ、必要な行だけが変更され、失敗時に契約を満たす状態が残ることを確認します。</p><h3>確認用例題</h3><p>同じIDを二回登録してはいけない仕様です。次のコードはメモリDBに一行登録し、同じIDの別の記録を追加しようとします。表示を予測してください。</p><pre class=\"prediction\">import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE records (id INTEGER PRIMARY KEY, name TEXT)\")\ndb.execute(\"INSERT INTO records VALUES (7, 'A')\")\ntry:\n    db.execute(\"INSERT INTO records VALUES (7, 'B')\")\nexcept sqlite3.IntegrityError:\n    print('重複を拒否')\nprint(db.execute('SELECT id, name FROM records ORDER BY id').fetchall())\ndb.close()</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE records (id INTEGER PRIMARY KEY, name TEXT)\")\ndb.execute(\"INSERT INTO records VALUES (7, 'A')\")\ntry:\n    db.execute(\"INSERT INTO records VALUES (7, 'B')\")\nexcept sqlite3.IntegrityError:\n    print('重複を拒否')\nprint(db.execute('SELECT id, name FROM records ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>重複を拒否\n[(7, 'A')]</pre></div><p>主キー7が重複するため追加が拒否され、元のAだけが残ります。DBの制約とアプリの失敗時の扱いを区別して検査します。ここではSQLiteの一文の失敗を観察しており、任意の複数変更がすべて取り消されることまでは保証しません。</p></details><h3>章末評価</h3><p>必須問題はID、問い合わせ、結合、変更対象、取消、パラメータ化、外部キーの参照整合性です。集約の追加確認は任意・飛ばしてよい問題です。実データへの接続や変更は行いません。</p>",
     "detail": "",
     "examples": [
       {
@@ -947,29 +965,29 @@
         "revision": "r7-c23-v2"
       },
       {
-        "question": "次のDB記録で、存在しない著者への参照を拒否する仕様なのに追加が成功しました。最初に確認すべき条件はどれですか？",
+        "question": "次のSQLiteの表に書籍を一件ずつ追加します。外部キー制約は有効で、author_idにNULLも許されます。追加を拒否されるauthor_idはどれですか？",
         "options": [
-          "SQLの文字数",
-          "画面の配色",
-          "外部キー制約の定義・有効化"
+          "1",
+          "NULL",
+          "99"
         ],
         "correct": 2,
         "feedback": [
-          "整合性に関係しません。",
-          "表示とは別です。",
-          "参照先と制約設定を確認します。"
+          "著者表に1があるため参照制約を満たします。",
+          "この表ではNULLが許され、参照先を要求しません。",
+          "99に対応する著者が存在しないため拒否されます。"
         ],
-        "required": false,
-        "requirement_reason": "任意：制約診断",
+        "required": true,
+        "requirement_reason": "必須：参照整合性と欠損の区別",
         "question_code": [
           {
-            "label": "模擬DB記録",
-            "code": "著者表: id=1のみ\n書籍表: author_id=99が追加成功",
-            "kind": "record"
+            "label": "表の条件",
+            "kind": "record",
+            "code": "authors: id=1のみ\nbooks: author_id REFERENCES authors(id)\n外部キー有効、author_idにNOT NULLなし"
           }
         ],
         "assessment": "c23-fk",
-        "revision": "r7-c23-v2"
+        "revision": "r7-c23-correction1"
       }
     ],
     "practice_count": 1
