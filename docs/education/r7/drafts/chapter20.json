@@ -46,8 +46,8 @@
       },
       "c20_behavior": {
         "definition": "対象に対して行える処理やその処理の仕方。",
-        "explanation": "カウンタを増加させる処理。",
-        "example": "increment()"
+        "explanation": "個数を1増やす処理を関数increaseまたはメソッドincreaseで表します。",
+        "example": "increase(c) / c.increase()"
       },
       "class_concept": {
         "definition": "オブジェクトの種類と、その種類に関する処理や属性を定めるもの。",
@@ -152,8 +152,8 @@
     "term_context": {
       "instance_concept": {
         "definition": "あるクラスの個別のオブジェクト。",
-        "explanation": "同じクラスから状態の異なる対象を作れる。",
-        "example": "Counter(2)"
+        "explanation": "Meter(3)とMeter(8)は別々の個別の対象を作ります。",
+        "example": "a = Meter(3)"
       },
       "c20_init": {
         "definition": "通常のインスタンス生成過程で、新たな対象の初期状態を設定するメソッド。",
@@ -167,8 +167,8 @@
       },
       "attribute_concept": {
         "definition": "オブジェクトに関連付けられ、名前で取得できる対象。",
-        "explanation": "c.valueのvalueなど。",
-        "example": "c.value"
+        "explanation": "aが参照するMeterのvalueという属性から3を取得できます。",
+        "example": "a.value"
       },
       "c20_instance_attr": {
         "definition": "個別のインスタンスに設定された属性。",
@@ -265,13 +265,13 @@
     "term_context": {
       "method_concept": {
         "definition": "オブジェクトなどに関連付けて呼び出す処理。",
-        "explanation": "インスタンスメソッドの呼出しでは対象が第一引数に渡される。",
-        "example": "c.increase()"
+        "explanation": "x.increment()ではxが参照する対象がselfに渡されます。",
+        "example": "x.increment()"
       },
       "c20_bound_method": {
         "definition": "呼出し対象となるインスタンスと関連付けられたメソッド。",
-        "explanation": "c.increaseを取得すると対象cが対応付けられる。",
-        "example": "operation = c.increase"
+        "explanation": "s.addを取得すると対象sが対応付けられ、operation(4)からもsを操作できます。",
+        "example": "operation = s.add"
       }
     },
     "question": "x.increment()で増える値はどれですか？",
@@ -597,7 +597,7 @@
         "example": "item.cost()"
       }
     },
-    "question": "Discount()のcost()の表示は何ですか？",
+    "question": "Discount().cost()の戻り値は何ですか？",
     "options": [
       "500",
       "900",
@@ -644,7 +644,8 @@
         "required": true,
         "requirement_reason": "必須：契約の互換性"
       }
-    ]
+    ],
+    "revision": "r7-aggregate2-fix1"
   },
   {
     "id": "R3-20.7",

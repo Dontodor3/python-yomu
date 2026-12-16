@@ -59,6 +59,21 @@ class BatchTests(unittest.TestCase):
         duplicate=copy.deepcopy(b);duplicate["extra_questions"][0]["assessment"]="a0"
         with self.assertRaises(AssertionError):rp.check_assessment([a,duplicate,tail],["a","b"])
 
+    def test_new_assessment_fold_coverage(self):
+        import ast,json
+        import r7_pipeline as rp
+        script=ast.parse((rp.ROOT/'tests/redesign_r3_browser.py').read_text(encoding='utf-8'))
+        start=next(i for i,n in enumerate(script.body) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='answer_counts' for t in n.targets))
+        end=next(i for i,n in enumerate(script.body) if isinstance(n,ast.With))
+        lessons=[]
+        for file in sorted((rp.ROOT/'src/redesign-r3').glob('chapter*.json')):
+            lessons.extend(rp.load(file))
+        scope={'root':rp.ROOT,'json':json,'lessons':lessons}
+        exec(compile(ast.Module(body=script.body[start:end],type_ignores=[]),'<fold coverage>','exec'),scope)
+        self.assertTrue(all(scope['answer_counts'][k]==1 for k in ('R3-17.6','R3-18.10','R3-19.6','R3-20.8','R3-20.9')))
+        self.assertNotIn('R3-19.7',scope['answer_counts'])
+        self.assertEqual(scope['answer_counts']['R3-2.7'],2)
+
     def test_batch_scope(self):
         self.assertEqual(b.scope([11,12,13,14,15,16],{"carry_chapters":[11,12],"new_chapters":[13,14,15,16]}),list(range(11,17)))
         self.assertEqual(b.scope([17,18,19,20],{"new_chapters":[17,18,19,20]}),list(range(17,21)))

@@ -122,7 +122,7 @@
     "introduces": [
       "import-execution"
     ],
-    "body": "<p>関数を定義しただけでは、その関数本体は実行されません。しかしファイルの外側に書いたprintなどは、そのファイルからモジュールを最初に読み込むときにも実行されます。このようにモジュールを利用できるようにする処理が<span data-reviewed-term=\"c18_initialization\">モジュールの初期化</span>です。次の例を読みます。</p><p>calc.py</p><pre class=\"prediction\">print('読み込み')\ndef fee(n):\n    return n * 100\nif __name__ == '__main__':\n    print(fee(3))\n</pre><p>main.py</p><pre class=\"prediction\">import calc\nimport calc\nprint(calc.fee(2))\n</pre><p>calc.pyを端末で直接起動すると、読み込み、300の順に表示されます。main.pyを新しいプロセスで起動すると、読み込み、200の順です。以下の表はそれぞれの起動方法でどの処理が実行されるかを比較しています。</p><div class=\"edu-table\"><table><thead><tr><th>calc.py内の処理</th><th>直接起動</th><th>main.pyからimport</th></tr></thead><tbody><tr><td>最初のprint</td><td>実行</td><td>初回に実行</td></tr><tr><td>def fee</td><td>定義を実行</td><td>定義を実行</td></tr><tr><td>ifの中のprint</td><td>実行</td><td>実行しない</td></tr></tbody></table></div><p><span data-reviewed-term=\"c18_name\">__name__</span>は、通常のimportではモジュール名calc、直接起動のトップレベル環境では'__main__'になります。if __name__ == '__main__':は直接起動した場合だけ中の文を実行するための条件です。関数定義はifの外にあるためimport時にも利用できるようになります。</p><p>起動の入口を<span data-reviewed-term=\"c18_entry\">エントリーポイント</span>と呼びます。この例でmain.pyを起動するとmain.pyが入口です。同じプロセス内で通常同じ名前を再importすると、すでに読み込んだモジュールが再利用され、トップレベルが毎回実行されるわけではありません。別プロセスでは新たに初期化されます。読み込むだけでファイル削除やネットアクセスをする未知のコードには注意し、初期化の内容を確認します。</p>",
+    "body": "<p>関数を定義しただけでは、その関数本体は実行されません。しかし次のcalc.pyのように、関数定義や条件分岐の外（モジュールのトップレベル）に書いたprintは、そのモジュールを通常のimportで初めて読み込むときにも実行されます。このようにモジュールを利用できるようにする処理が<span data-reviewed-term=\"c18_initialization\">モジュールの初期化</span>です。次の例を読みます。</p><p>calc.py</p><pre class=\"prediction\">print('読み込み')\ndef fee(n):\n    return n * 100\nif __name__ == '__main__':\n    print(fee(3))\n</pre><p>main.py</p><pre class=\"prediction\">import calc\nimport calc\nprint(calc.fee(2))\n</pre><p>calc.pyを端末で直接起動すると、読み込み、300の順に表示されます。main.pyを新しいプロセスで起動すると、読み込み、200の順です。以下の表はそれぞれの起動方法でどの処理が実行されるかを比較しています。</p><div class=\"edu-table\"><table><thead><tr><th>calc.py内の処理</th><th>直接起動</th><th>main.pyからimport</th></tr></thead><tbody><tr><td>最初のprint</td><td>実行</td><td>初回に実行</td></tr><tr><td>def fee</td><td>定義を実行</td><td>定義を実行</td></tr><tr><td>ifの中のprint</td><td>実行</td><td>実行しない</td></tr></tbody></table></div><p><span data-reviewed-term=\"c18_name\">__name__</span>は、通常のimportではモジュール名calc、直接起動のトップレベル環境では'__main__'になります。この例のif __name__ == '__main__':は、calc.pyを直接起動した場合には真、main.pyからcalcを通常のimportで読み込んだ場合には偽になります。関数定義はifの外にあるためimport時にも利用できるようになります。</p><p>起動の入口を<span data-reviewed-term=\"c18_entry\">エントリーポイント</span>と呼びます。この例でmain.pyを起動するとmain.pyが入口です。同じプロセス内で通常同じ名前を再importすると、すでに読み込んだモジュールが再利用され、トップレベルが毎回実行されるわけではありません。別プロセスでは新たに初期化されます。読み込むだけでファイル削除やネットアクセスをする未知のコードには注意し、初期化の内容を確認します。</p>",
     "detail": "",
     "examples": [
       {
@@ -540,7 +540,7 @@
     "introduces": [
       "standard-tools"
     ],
-    "body": "<p>第9章で扱った入れ子のリストの参照共有を、標準ライブラリcopyを使って再確認します。例えば入れ子になった測定記録の外側だけをコピーしても、内側のリストは共有されたままです。このような<span data-reviewed-term=\"shallow_copy\">浅いコピー</span>と異なり、内部の参照をたどって複製する<span data-reviewed-term=\"deep_copy\">深いコピー</span>を行う機能としてcopy.deepcopyがあります。<a href=\"https://docs.python.org/3.14/library/copy.html\">公式copy資料</a>で二種類のコピーの説明を確認できます。</p><pre><code>import copy\noriginal = [[1, 2]]\nshallow = original.copy()\ndeep = copy.deepcopy(original)\nshallow[0][0] = 9\nprint(original, shallow, deep)\nprint(original is shallow, original[0] is shallow[0])\nprint(original[0] is deep[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[9, 2]] [[9, 2]] [[1, 2]]\nFalse True\nFalse</pre></div><p>originalとshallowの外側は別のリストですが、内側は同じリストです。shallowの内側を変更するとoriginalも9になります。一方deepでは、この例の内側も別なので元の1を保っています。isを用いた<span data-reviewed-term=\"identity\">同一性</span>の比較で、値の一致だけでは分からない参照関係を調べます。</p><div class=\"edu-table\"><table><thead><tr><th>コピー後の比較</th><th>浅いコピー</th><th>深いコピー</th></tr></thead><tbody><tr><td>元との外側の共有</td><td>なし</td><td>なし</td></tr><tr><td>元との内側の共有</td><td>あり</td><td>なし（この例）</td></tr></tbody></table></div><p>表は上の例で元とコピーのどのリストが同じかを比較します。深いコピーでもすべての対象を必ず別にするわけではありません。元の構造で意図的に同じ対象を二回参照していた場合、コピー先でもその共有関係が保たれることがあります。</p><pre><code>import copy\nrow = [0, 0]\noriginal = [row, row]\nnew = copy.deepcopy(original)\nnew[0][0] = 7\nprint(original)\nprint(new)\nprint(new[0] is new[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[0, 0], [0, 0]]\n[[7, 0], [7, 0]]\nTrue</pre></div><p>newの二行は同じコピーされた内側のリストを参照しています。そのため一行目の変更が二行目にも現れます。しかしoriginalの行は0のままです。すべての行を独立させる要求なら、最初から別々に行を作る設計も検討します。deepcopyは再帰的な構造の重複処理を避ける仕組みを持ちますが、細部は参照で十分です。</p><p>標準機能を探す際は目的から調べます。例えば数値の近似比較はmath.isclose、パス操作はpathlib、日時はdatetime、乱数はrandom、反復の補助はitertoolsです。乱数を秘密情報の生成へ使うなど、用途ごとに契約を確認します。一覧の暗記は必要ありません。</p>",
+    "body": "<p>第9章で扱った入れ子のリストの参照共有を、標準ライブラリcopyを使って再確認します。例えば入れ子になった測定記録の外側だけをコピーしても、内側のリストは共有されたままです。このような<span data-reviewed-term=\"shallow_copy\">浅いコピー</span>と異なり、内部の参照をたどって複製する<span data-reviewed-term=\"deep_copy\">深いコピー</span>を行う機能としてcopy.deepcopyがあります。<a href=\"https://docs.python.org/3.14/library/copy.html\">公式copy資料</a>で二種類のコピーの説明を確認できます。</p><pre><code>import copy\noriginal = [[1, 2]]\nshallow = original.copy()\ndeep = copy.deepcopy(original)\nshallow[0][0] = 9\nprint(original, shallow, deep)\nprint(original is shallow, original[0] is shallow[0])\nprint(original[0] is deep[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[9, 2]] [[9, 2]] [[1, 2]]\nFalse True\nFalse</pre></div><p>originalとshallowの外側は別のリストですが、内側は同じリストです。shallowの内側を変更するとoriginalも9になります。一方deepでは、この例の内側も別なので元の1を保っています。isを用いた<span data-reviewed-term=\"identity\">同一性</span>の比較で、値の一致だけでは分からない参照関係を調べます。</p><div class=\"edu-table\"><table><thead><tr><th>コピー後の比較</th><th>浅いコピー</th><th>深いコピー</th></tr></thead><tbody><tr><td>元との外側の共有</td><td>なし</td><td>なし</td></tr><tr><td>元との内側の共有</td><td>あり</td><td>なし（この例）</td></tr></tbody></table></div><p>表は上の例で元とコピーのどのリストが同じかを比較します。深いコピーでもすべての対象を必ず別にするわけではありません。元の構造で意図的に同じ対象を二回参照していた場合、コピー先でもその共有関係が保たれることがあります。</p><pre><code>import copy\nrow = [0, 0]\noriginal = [row, row]\nnew = copy.deepcopy(original)\nnew[0][0] = 7\nprint(original)\nprint(new)\nprint(new[0] is new[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[0, 0], [0, 0]]\n[[7, 0], [7, 0]]\nTrue</pre></div><p>newの二行は同じコピーされた内側のリストを参照しています。そのため一行目の変更が二行目にも現れます。しかしoriginalの行は0のままです。すべての行を独立させる要求なら、最初から別々に行を作る設計も検討します。deepcopyは再帰的な構造の重複処理を避ける仕組みを持ちますが、細部は参照で十分です。</p><p>標準機能を探す際は目的から調べます。例えば数値の近似比較はmath.isclose、パス操作はpathlib、日時はdatetime、乱数はrandom、反復の補助はitertoolsです。randomはシミュレーションなどの一般的な乱数に使いますが、パスワードや秘密トークンの生成には適しません。秘密情報の生成にはsecretsなどの適切な機能を選び、<a href=\"https://docs.python.org/3.14/library/secrets.html\">公式資料</a>で用途と契約を確認します。一覧の暗記は必要ありません。</p>",
     "detail": "",
     "examples": [
       {
@@ -1027,7 +1027,7 @@
     "requirement_reason": "任意：復習",
     "extra_questions": [
       {
-        "question": "次の二ファイルで端末からmain.pyを実行すると、画面出力は何ですか？",
+        "question": "次の二ファイルを同じ教材ディレクトリに置きます。そのディレクトリの端末で通常のPythonからmain.pyを直接実行すると、画面出力は何ですか？",
         "options": [
           "210",
           "70",
@@ -1061,7 +1061,7 @@
           }
         ],
         "assessment": "c18-files",
-        "revision": "r7-c18-v1"
+        "revision": "r7-aggregate2-fix1"
       },
       {
         "question": "次の二ファイルを同じディレクトリに置き、main.pyを直接実行すると画面出力はどれですか？",
@@ -1189,29 +1189,29 @@
         "revision": "r7-c18-v1"
       },
       {
-        "question": "次の模擬記録から何が分かりますか？",
+        "question": "次はpytestの失敗報告を簡略化した模擬記録です。test_amountで期待した値と実際に得た値、および検査結果の組み合わせとして正しいものはどれですか？",
         "options": [
-          "すべての仕様の正しさを証明",
-          "二つとも合格した",
-          "少なくとも一つのテストが失敗"
+          "期待値240、実際値300、合格",
+          "期待値240、実際値300、失敗",
+          "期待値300、実際値240、失敗"
         ],
         "correct": 2,
         "feedback": [
-          "有限の検査結果です。",
-          "1 failedとあります。",
-          "どのテストが何の条件で失敗したか調べます。"
+          "assertで期待しているのは300で、実際は240です。1 failedと報告されています。",
+          "比較の右側の300が期待値で、左側の実際値は240です。",
+          "assert amount(3) == 300の期待値は300です。実際の戻り値240と一致しないのでtest_amountは失敗です。"
         ],
         "required": true,
         "requirement_reason": "必須：テスト結果",
         "question_code": [
           {
-            "label": "模擬pytest結果",
-            "code": "collected 2 items\n1 failed, 1 passed",
-            "kind": "record"
+            "label": "模擬pytest結果（必要部分の抜粋）",
+            "kind": "record",
+            "code": "collected 2 items\nFAILED test_prices.py::test_amount\n    assert amount(3) == 300\nE   assert 240 == 300\n1 failed, 1 passed"
           }
         ],
         "assessment": "c18-runner",
-        "revision": "r7-c18-v1"
+        "revision": "r7-aggregate2-fix1"
       },
       {
         "question": "次のコードで文字列'2'を渡したとき、注釈だけで何が起きますか？",

@@ -342,7 +342,8 @@ def main():
         verification["changed_question_count"]=sum(q["before"] is not None for row in ledger["changes"] for q in row["questions"])
         verification["new_question_count"]=sum(q["before"] is None for row in ledger["changes"] for q in row["questions"])
         prior=e.get("previous_round",{}).get("fingerprints",{})
-        verification["changed_fingerprints"]=[k for k in ids if prior.get(k)!=new[k]]
+        verification["changed_fingerprints"]=[k for k in ids if prior.get(k)!=new[k]] if set(prior)==set(ids) else None
+        if set(prior)!=set(ids):verification["fingerprint_comparison_limit"]="previous candidate did not have a complete verified fingerprint set"
     e,progress,pilot,handoff=success_updates(e,progress,pilot,report,new,ci,verification,rel)
     # Only these four files may be written by the success path.
     dump(path,e);dump(R/"PROGRESS.json",progress);dump(R/"reviews/pilot-status.json",pilot)

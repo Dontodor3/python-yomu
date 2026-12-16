@@ -10,6 +10,13 @@ catalog=json.loads((root/'src/catalog.json').read_text())
 terms={key:json.loads((root/'src/terms'/f'{key}.json').read_text()) for key in catalog['terms']}
 terms.update(json.loads((root/'src/redesign-r3/terms.json').read_text()))
 for term_file in sorted((root/'src/redesign-r3').glob('terms-chapter*.json')):terms.update(json.loads(term_file.read_text()))
+# Legacy counts are fixed. From chapter 17 each assessment has one worked-answer fold.
+answer_counts={'R3-2.7':2,'R3-3.7':2,'R3-4.7':2,'R3-5.8':1,'R3-6.7':1,'R3-7.8':2,'R3-8.7':2,'R3-9.8':2,'R3-10.7':2,'R3-11.7':1,'R3-12.7':1,'R3-13.7':1,'R3-14.7':1,'R3-15.7':1,'R3-16.9':1}
+curriculum=json.loads((root/'docs/education/curriculum-r3.json').read_text())
+assessment_ids={l['id'] for l in curriculum['lessons'] if l.get('routeRole')=='assessment'}
+new_lessons=[l for l in lessons if int(l['id'].split('-')[1].split('.')[0])>=17]
+answer_counts.update({l['id']:1 for l in new_lessons if l['stable_id'] in assessment_ids})
+assert {l['id'] for l in new_lessons if l.get('practice_count')}=={l['id'] for l in new_lessons if l['stable_id'] in assessment_ids}
 with sync_playwright() as p:
     browser=p.chromium.launch(channel=os.getenv('R3_BROWSER_CHANNEL'))
     for width in (360,393,768,1280):
@@ -27,7 +34,7 @@ with sync_playwright() as p:
             assert page.locator('#lesson-prose').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,ident)
             # F26: the prompt must remain visible while answer-only content is closed.
-            answer_counts={'R3-2.7':2,'R3-3.7':2,'R3-4.7':2,'R3-5.8':1,'R3-6.7':1,'R3-7.8':2,'R3-8.7':2,'R3-9.8':2,'R3-10.7':2,'R3-11.7':1,'R3-12.7':1,'R3-13.7':1,'R3-14.7':1,'R3-15.7':1,'R3-16.9':1}
+
             folds=page.locator('#lesson-prose details[data-r7-answer]')
             assert folds.count()==answer_counts.get(ident,0),(ident,'answer fold count')
             if ident in answer_counts:

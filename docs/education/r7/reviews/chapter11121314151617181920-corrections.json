@@ -1,0 +1,1776 @@
+{
+  "baseline": "19bb0376751048b868219ee942965c4a45da6922",
+  "preliminary_review_commit": "d301b5f01131df81b96d13f909c73df22f64c982",
+  "defects": [
+    "C16-03-residual",
+    "C17-01",
+    "C17-02",
+    "C18-01",
+    "C18-02",
+    "C18-03",
+    "C19-01",
+    "C20-01",
+    "C20-02"
+  ],
+  "changes": [
+    {
+      "id": "assign-advanced",
+      "fields": [
+        "term_context"
+      ],
+      "field_values": {
+        "term_context": {
+          "before": {
+            "c16_multi_assign": {
+              "definition": "複数の代入先に値を関連付ける代入の記述。",
+              "explanation": "右辺から得た二値をa、bへ対応させます。",
+              "example": "a, b = b, a"
+            },
+            "augmented_assignment": {
+              "definition": "演算と代入を組み合わせる記述。",
+              "explanation": "リストの+=では元のリストを変更します。",
+              "example": "a += [3]"
+            },
+            "assignment_expression": {
+              "definition": "名前への束縛を行い、同時に右辺から得た値を返す式。",
+              "explanation": "nに長さ5を対応させ、5を比較に使います。",
+              "example": "(n := len('apple'))"
+            },
+            "value_error": {
+              "definition": "値が処理の許容条件を満たさない場合などの例外。",
+              "explanation": "負の個数を拒否する契約で使用できます。",
+              "example": "raise ValueError"
+            }
+          },
+          "after": {
+            "c16_multi_assign": {
+              "definition": "複数の代入先に値を関連付ける代入の記述。",
+              "explanation": "右辺から得た二値をa、bへ対応させます。",
+              "example": "a, b = b, a"
+            },
+            "augmented_assignment": {
+              "definition": "演算と代入を組み合わせる記述。",
+              "explanation": "リストの+=では元のリストを変更します。",
+              "example": "a += [3]"
+            },
+            "assignment_expression": {
+              "definition": "名前への束縛を行い、同時に右辺から得た値を返す式。",
+              "explanation": "nに長さ5を対応させ、5を比較に使います。",
+              "example": "(n := len('apple'))"
+            },
+            "value_error": {
+              "definition": "値が処理の許容条件を満たさない場合などの例外。",
+              "explanation": "多重代入で代入先が二つなのに右辺から三つの要素を得るとValueErrorになります。",
+              "example": "a, b = [1, 2, 3]"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "number-model",
+      "fields": [
+        "term_context"
+      ],
+      "field_values": {
+        "term_context": {
+          "before": {
+            "bit": {
+              "definition": "0か1の二つの状態を区別する一桁分。",
+              "explanation": "四つのビットなら16通りの並びを区別できます。",
+              "example": "0101"
+            },
+            "byte": {
+              "definition": "8ビットのまとまり。",
+              "explanation": "8ビットで256通りの並びを表せます。",
+              "example": "00000101"
+            },
+            "binary": {
+              "definition": "0と1で数を表し、左へ一桁移ると位の重みが2倍になる位取り記数法。",
+              "explanation": "101は4+1で5です。",
+              "example": "0.101は0.625"
+            },
+            "int_type": {
+              "definition": "Pythonで整数を扱う型。",
+              "explanation": "Pythonのintは通常固定ビット幅に制限されません。",
+              "example": "10**30"
+            },
+            "float_type": {
+              "definition": "限られた精度の浮動小数点形式で数を扱う型。",
+              "explanation": "一般的なCPythonでは二進の倍精度を使います。",
+              "example": "0.1"
+            },
+            "c17_precision": {
+              "definition": "数値の区別や表現に利用できる有効な桁数などの尺度。",
+              "explanation": "floatには限られた有効桁数があります。",
+              "example": "通常のbinary64は53ビット"
+            },
+            "rounding_error": {
+              "definition": "表現可能な近い値に置き換えることによって生じる差。",
+              "explanation": "0.1の正確な値とfloatの値は少し異なります。",
+              "example": "0.1の二進近似"
+            }
+          },
+          "after": {
+            "bit": {
+              "definition": "0か1の二つの状態を区別する一桁分。",
+              "explanation": "一つのビットは0か1です。0101は四つのビットの並びで、16通りの並びの一つです。",
+              "example": "0 または 1"
+            },
+            "byte": {
+              "definition": "8ビットのまとまり。",
+              "explanation": "8ビットで256通りの並びを表せます。",
+              "example": "00000101"
+            },
+            "binary": {
+              "definition": "0と1で数を表し、左へ一桁移ると位の重みが2倍になる位取り記数法。",
+              "explanation": "101は4+1で5です。",
+              "example": "0.101は0.625"
+            },
+            "int_type": {
+              "definition": "Pythonで整数を扱う型。",
+              "explanation": "Pythonのintは通常固定ビット幅に制限されません。",
+              "example": "10**30"
+            },
+            "float_type": {
+              "definition": "限られた精度の浮動小数点形式で数を扱う型。",
+              "explanation": "一般的なCPythonでは二進の倍精度を使います。",
+              "example": "0.1"
+            },
+            "c17_precision": {
+              "definition": "数値の区別や表現に利用できる有効な桁数などの尺度。",
+              "explanation": "本文の架空の方式では小数点右に3ビットだけを使い、0.125刻みの値を表せます。",
+              "example": "0.001、0.010、0.011（刻み幅0.125）"
+            },
+            "rounding_error": {
+              "definition": "表現可能な近い値に置き換えることによって生じる差。",
+              "explanation": "0.1の正確な値とfloatの値は少し異なります。",
+              "example": "0.1の二進近似"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "representation-check",
+      "fields": [
+        "term_context",
+        "extra_questions"
+      ],
+      "field_values": {
+        "term_context": {
+          "before": {
+            "c17_loss": {
+              "definition": "変換後の値から元の区別を復元できなくなること。",
+              "explanation": "文字列03と3は整数化すると同じ3になります。",
+              "example": "int('03')"
+            }
+          },
+          "after": {
+            "c17_loss": {
+              "definition": "変換後の値から元の区別を復元できなくなること。",
+              "explanation": "会員番号0008を整数8へ変換すると先頭のゼロを復元できません。",
+              "example": "str(int('0008')) → '8'"
+            }
+          }
+        },
+        "extra_questions": {
+          "before": [
+            {
+              "question": "通常のCPythonで次のコードがFalseを表示する理由はどれですか？",
+              "options": [
+                "減算の規則そのものの誤り",
+                "二進近似と減算の丸め",
+                "printによる数値の変更"
+              ],
+              "correct": 1,
+              "feedback": [
+                "演算の規則自体の誤りではありません。",
+                "0.3と0.1は一般的に二進で近似されます。",
+                "表示は元の値を変更しません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：近似の読解",
+              "question_code": [
+                {
+                  "code": "print(0.3 - 0.1 == 0.2)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "print(0.3 - 0.1 == 0.2)",
+                  "stdout": "False\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-approx",
+              "revision": "r7-author2-position"
+            },
+            {
+              "question": "許容差0.05未満という仕様で、期待値5.0に対し実際の値が5.04でした。次の判定の表示はどれですか？",
+              "options": [
+                "True",
+                "False",
+                "0.04"
+              ],
+              "correct": 0,
+              "feedback": [
+                "差の絶対値は約0.04で範囲内です。",
+                "差は上限より小さいです。",
+                "比較の結果はboolです。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：仕様と近似比較",
+              "question_code": [
+                {
+                  "code": "print(abs(5.04 - 5.0) < 0.05)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "print(abs(5.04 - 5.0) < 0.05)",
+                  "stdout": "True\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-tol",
+              "revision": "r7-author2-position"
+            },
+            {
+              "question": "会員番号0008を保存し、同じ表記で取り出す必要があります。次の処理の問題は何ですか？",
+              "options": [
+                "文字列が数値に変わらない",
+                "値が9に増える",
+                "先頭ゼロの情報が失われる"
+              ],
+              "correct": 2,
+              "feedback": [
+                "整数化はできます。",
+                "数値は8です。",
+                "元の表記を復元できません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：情報損失",
+              "question_code": [
+                {
+                  "code": "member = '0008'\nsaved = int(member)\nprint(str(saved))"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "member = '0008'\nsaved = int(member)\nprint(str(saved))",
+                  "stdout": "8\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-id",
+              "revision": "r7-c17-v1"
+            },
+            {
+              "question": "次のコードの表示はどれですか？",
+              "options": [
+                "入力が整数表記ではない",
+                "12",
+                "1.2"
+              ],
+              "correct": 0,
+              "feedback": [
+                "intは小数点を含む文字列を整数として解釈できません。",
+                "12という入力ではありません。",
+                "floatへの変換ではありません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：変換失敗",
+              "question_code": [
+                {
+                  "code": "try:\n    print(int('1.2'))\nexcept ValueError:\n    print('入力が整数表記ではない')"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "try:\n    print(int('1.2'))\nexcept ValueError:\n    print('入力が整数表記ではない')",
+                  "stdout": "入力が整数表記ではない\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-invalid",
+              "revision": "r7-c17-v1"
+            },
+            {
+              "question": "次のコードが表示する二つの数の組はどれですか？",
+              "options": [
+                "6、6",
+                "2、2",
+                "2、6"
+              ],
+              "correct": 2,
+              "feedback": [
+                "左は文字列のコードポイント数です。",
+                "UTF-8のバイト数とは違います。",
+                "二文字が各3バイトです。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：文字とバイト",
+              "question_code": [
+                {
+                  "code": "s = '日本'\nprint(len(s), len(s.encode('utf-8')))"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "s = '日本'\nprint(len(s), len(s.encode('utf-8')))",
+                  "stdout": "2 6\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-bytes",
+              "revision": "r7-author2-position"
+            },
+            {
+              "question": "次のコードで最後の表示はどれですか？",
+              "options": [
+                "4.20",
+                "4.2",
+                "4"
+              ],
+              "correct": 1,
+              "feedback": [
+                "表示用の文字列を作っただけです。",
+                "元のfloatは変わりません。",
+                "整数への変換はありません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：値と表記",
+              "question_code": [
+                {
+                  "code": "amount = 4.2\nlabel = f'{amount:.2f}'\nprint(label)\nprint(amount)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "amount = 4.2\nlabel = f'{amount:.2f}'\nprint(label)\nprint(amount)",
+                  "stdout": "4.20\n4.2\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-format",
+              "revision": "r7-author2-position"
+            },
+            {
+              "question": "次の整数変換と床除算の表示の組はどれですか？",
+              "options": [
+                "-2、-2",
+                "-3、-2",
+                "-2、-3"
+              ],
+              "correct": 2,
+              "feedback": [
+                "-5//2は-3です。",
+                "規則が逆です。",
+                "intは0へ、床除算は小さい方向へ進みます。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：負数の丸め",
+              "question_code": [
+                {
+                  "code": "print(int(-2.5), -5 // 2)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "print(int(-2.5), -5 // 2)",
+                  "stdout": "-2 -3\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-neg",
+              "revision": "r7-author2-position"
+            },
+            {
+              "question": "次のコードは何を表示しますか？",
+              "options": [
+                "True",
+                "False",
+                "例外"
+              ],
+              "correct": 0,
+              "feedback": [
+                "UTF-8で符号化し同じ方式で復号します。",
+                "元の文字列へ戻せます。",
+                "このバイト列は有効です。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：符号化と復号",
+              "question_code": [
+                {
+                  "code": "s = '星A'\nb = s.encode('utf-8')\nprint(b.decode('utf-8') == s)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "s = '星A'\nb = s.encode('utf-8')\nprint(b.decode('utf-8') == s)",
+                  "stdout": "True\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-decode",
+              "revision": "r7-c17-v1"
+            }
+          ],
+          "after": [
+            {
+              "question": "通常のCPythonで次のコードがFalseを表示する理由はどれですか？",
+              "options": [
+                "減算の規則そのものの誤り",
+                "有限桁の二進近似値の差",
+                "printによる数値の変更"
+              ],
+              "correct": 1,
+              "feedback": [
+                "演算の規則自体の誤りではありません。",
+                "0.3、0.1、0.2はそれぞれ有限桁の二進近似値です。通常のbinary64では0.3と0.1の近似値の差は正確に表現できますが、直接指定した0.2の近似値とは一致しません。減算で新たな丸め誤差が生じたわけではありません。",
+                "表示は元の値を変更しません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：近似の読解",
+              "question_code": [
+                {
+                  "code": "print(0.3 - 0.1 == 0.2)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "print(0.3 - 0.1 == 0.2)",
+                  "stdout": "False\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-approx",
+              "revision": "r7-aggregate2-fix1"
+            },
+            {
+              "question": "許容差0.05未満という仕様で、期待値5.0に対し実際の値が5.04でした。次の判定の表示はどれですか？",
+              "options": [
+                "True",
+                "False",
+                "0.04"
+              ],
+              "correct": 0,
+              "feedback": [
+                "差の絶対値は約0.04で範囲内です。",
+                "差は上限より小さいです。",
+                "比較の結果はboolです。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：仕様と近似比較",
+              "question_code": [
+                {
+                  "code": "print(abs(5.04 - 5.0) < 0.05)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "print(abs(5.04 - 5.0) < 0.05)",
+                  "stdout": "True\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-tol",
+              "revision": "r7-author2-position"
+            },
+            {
+              "question": "会員番号0008を保存し、同じ表記で取り出す必要があります。次の処理の問題は何ですか？",
+              "options": [
+                "文字列が数値に変わらない",
+                "値が9に増える",
+                "先頭ゼロの情報が失われる"
+              ],
+              "correct": 2,
+              "feedback": [
+                "整数化はできます。",
+                "数値は8です。",
+                "元の表記を復元できません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：情報損失",
+              "question_code": [
+                {
+                  "code": "member = '0008'\nsaved = int(member)\nprint(str(saved))"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "member = '0008'\nsaved = int(member)\nprint(str(saved))",
+                  "stdout": "8\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-id",
+              "revision": "r7-c17-v1"
+            },
+            {
+              "question": "次のコードの表示はどれですか？",
+              "options": [
+                "入力が整数表記ではない",
+                "12",
+                "1.2"
+              ],
+              "correct": 0,
+              "feedback": [
+                "intは小数点を含む文字列を整数として解釈できません。",
+                "12という入力ではありません。",
+                "floatへの変換ではありません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：変換失敗",
+              "question_code": [
+                {
+                  "code": "try:\n    print(int('1.2'))\nexcept ValueError:\n    print('入力が整数表記ではない')"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "try:\n    print(int('1.2'))\nexcept ValueError:\n    print('入力が整数表記ではない')",
+                  "stdout": "入力が整数表記ではない\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-invalid",
+              "revision": "r7-c17-v1"
+            },
+            {
+              "question": "次のコードが表示する二つの数の組はどれですか？",
+              "options": [
+                "6、6",
+                "2、2",
+                "2、6"
+              ],
+              "correct": 2,
+              "feedback": [
+                "左は文字列のコードポイント数です。",
+                "UTF-8のバイト数とは違います。",
+                "二文字が各3バイトです。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：文字とバイト",
+              "question_code": [
+                {
+                  "code": "s = '日本'\nprint(len(s), len(s.encode('utf-8')))"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "s = '日本'\nprint(len(s), len(s.encode('utf-8')))",
+                  "stdout": "2 6\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-bytes",
+              "revision": "r7-author2-position"
+            },
+            {
+              "question": "次のコードで最後の表示はどれですか？",
+              "options": [
+                "4.20",
+                "4.2",
+                "4"
+              ],
+              "correct": 1,
+              "feedback": [
+                "表示用の文字列を作っただけです。",
+                "元のfloatは変わりません。",
+                "整数への変換はありません。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：値と表記",
+              "question_code": [
+                {
+                  "code": "amount = 4.2\nlabel = f'{amount:.2f}'\nprint(label)\nprint(amount)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "amount = 4.2\nlabel = f'{amount:.2f}'\nprint(label)\nprint(amount)",
+                  "stdout": "4.20\n4.2\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-format",
+              "revision": "r7-author2-position"
+            },
+            {
+              "question": "次の整数変換と床除算の表示の組はどれですか？",
+              "options": [
+                "-2、-2",
+                "-3、-2",
+                "-2、-3"
+              ],
+              "correct": 2,
+              "feedback": [
+                "-5//2は-3です。",
+                "規則が逆です。",
+                "intは0へ、床除算は小さい方向へ進みます。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：負数の丸め",
+              "question_code": [
+                {
+                  "code": "print(int(-2.5), -5 // 2)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "print(int(-2.5), -5 // 2)",
+                  "stdout": "-2 -3\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-neg",
+              "revision": "r7-author2-position"
+            },
+            {
+              "question": "次のコードは何を表示しますか？",
+              "options": [
+                "True",
+                "False",
+                "例外"
+              ],
+              "correct": 0,
+              "feedback": [
+                "UTF-8で符号化し同じ方式で復号します。",
+                "元の文字列へ戻せます。",
+                "このバイト列は有効です。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：符号化と復号",
+              "question_code": [
+                {
+                  "code": "s = '星A'\nb = s.encode('utf-8')\nprint(b.decode('utf-8') == s)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "s = '星A'\nb = s.encode('utf-8')\nprint(b.decode('utf-8') == s)",
+                  "stdout": "True\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c17-decode",
+              "revision": "r7-c17-v1"
+            }
+          ]
+        }
+      },
+      "questions": [
+        {
+          "index": 1,
+          "before": {
+            "question": "通常のCPythonで次のコードがFalseを表示する理由はどれですか？",
+            "options": [
+              "減算の規則そのものの誤り",
+              "二進近似と減算の丸め",
+              "printによる数値の変更"
+            ],
+            "correct": 1,
+            "feedback": [
+              "演算の規則自体の誤りではありません。",
+              "0.3と0.1は一般的に二進で近似されます。",
+              "表示は元の値を変更しません。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：近似の読解",
+            "question_code": [
+              {
+                "code": "print(0.3 - 0.1 == 0.2)"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "print(0.3 - 0.1 == 0.2)",
+                "stdout": "False\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c17-approx",
+            "revision": "r7-author2-position"
+          },
+          "after": {
+            "question": "通常のCPythonで次のコードがFalseを表示する理由はどれですか？",
+            "options": [
+              "減算の規則そのものの誤り",
+              "有限桁の二進近似値の差",
+              "printによる数値の変更"
+            ],
+            "correct": 1,
+            "feedback": [
+              "演算の規則自体の誤りではありません。",
+              "0.3、0.1、0.2はそれぞれ有限桁の二進近似値です。通常のbinary64では0.3と0.1の近似値の差は正確に表現できますが、直接指定した0.2の近似値とは一致しません。減算で新たな丸め誤差が生じたわけではありません。",
+              "表示は元の値を変更しません。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：近似の読解",
+            "question_code": [
+              {
+                "code": "print(0.3 - 0.1 == 0.2)"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "print(0.3 - 0.1 == 0.2)",
+                "stdout": "False\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c17-approx",
+            "revision": "r7-aggregate2-fix1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "import-execution",
+      "fields": [
+        "body"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>関数を定義しただけでは、その関数本体は実行されません。しかしファイルの外側に書いたprintなどは、そのファイルからモジュールを最初に読み込むときにも実行されます。このようにモジュールを利用できるようにする処理が<span data-reviewed-term=\"c18_initialization\">モジュールの初期化</span>です。次の例を読みます。</p><p>calc.py</p><pre class=\"prediction\">print('読み込み')\ndef fee(n):\n    return n * 100\nif __name__ == '__main__':\n    print(fee(3))\n</pre><p>main.py</p><pre class=\"prediction\">import calc\nimport calc\nprint(calc.fee(2))\n</pre><p>calc.pyを端末で直接起動すると、読み込み、300の順に表示されます。main.pyを新しいプロセスで起動すると、読み込み、200の順です。以下の表はそれぞれの起動方法でどの処理が実行されるかを比較しています。</p><div class=\"edu-table\"><table><thead><tr><th>calc.py内の処理</th><th>直接起動</th><th>main.pyからimport</th></tr></thead><tbody><tr><td>最初のprint</td><td>実行</td><td>初回に実行</td></tr><tr><td>def fee</td><td>定義を実行</td><td>定義を実行</td></tr><tr><td>ifの中のprint</td><td>実行</td><td>実行しない</td></tr></tbody></table></div><p><span data-reviewed-term=\"c18_name\">__name__</span>は、通常のimportではモジュール名calc、直接起動のトップレベル環境では'__main__'になります。if __name__ == '__main__':は直接起動した場合だけ中の文を実行するための条件です。関数定義はifの外にあるためimport時にも利用できるようになります。</p><p>起動の入口を<span data-reviewed-term=\"c18_entry\">エントリーポイント</span>と呼びます。この例でmain.pyを起動するとmain.pyが入口です。同じプロセス内で通常同じ名前を再importすると、すでに読み込んだモジュールが再利用され、トップレベルが毎回実行されるわけではありません。別プロセスでは新たに初期化されます。読み込むだけでファイル削除やネットアクセスをする未知のコードには注意し、初期化の内容を確認します。</p>",
+          "after": "<p>関数を定義しただけでは、その関数本体は実行されません。しかし次のcalc.pyのように、関数定義や条件分岐の外（モジュールのトップレベル）に書いたprintは、そのモジュールを通常のimportで初めて読み込むときにも実行されます。このようにモジュールを利用できるようにする処理が<span data-reviewed-term=\"c18_initialization\">モジュールの初期化</span>です。次の例を読みます。</p><p>calc.py</p><pre class=\"prediction\">print('読み込み')\ndef fee(n):\n    return n * 100\nif __name__ == '__main__':\n    print(fee(3))\n</pre><p>main.py</p><pre class=\"prediction\">import calc\nimport calc\nprint(calc.fee(2))\n</pre><p>calc.pyを端末で直接起動すると、読み込み、300の順に表示されます。main.pyを新しいプロセスで起動すると、読み込み、200の順です。以下の表はそれぞれの起動方法でどの処理が実行されるかを比較しています。</p><div class=\"edu-table\"><table><thead><tr><th>calc.py内の処理</th><th>直接起動</th><th>main.pyからimport</th></tr></thead><tbody><tr><td>最初のprint</td><td>実行</td><td>初回に実行</td></tr><tr><td>def fee</td><td>定義を実行</td><td>定義を実行</td></tr><tr><td>ifの中のprint</td><td>実行</td><td>実行しない</td></tr></tbody></table></div><p><span data-reviewed-term=\"c18_name\">__name__</span>は、通常のimportではモジュール名calc、直接起動のトップレベル環境では'__main__'になります。この例のif __name__ == '__main__':は、calc.pyを直接起動した場合には真、main.pyからcalcを通常のimportで読み込んだ場合には偽になります。関数定義はifの外にあるためimport時にも利用できるようになります。</p><p>起動の入口を<span data-reviewed-term=\"c18_entry\">エントリーポイント</span>と呼びます。この例でmain.pyを起動するとmain.pyが入口です。同じプロセス内で通常同じ名前を再importすると、すでに読み込んだモジュールが再利用され、トップレベルが毎回実行されるわけではありません。別プロセスでは新たに初期化されます。読み込むだけでファイル削除やネットアクセスをする未知のコードには注意し、初期化の内容を確認します。</p>"
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "standard-tools",
+      "fields": [
+        "body"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>第9章で扱った入れ子のリストの参照共有を、標準ライブラリcopyを使って再確認します。例えば入れ子になった測定記録の外側だけをコピーしても、内側のリストは共有されたままです。このような<span data-reviewed-term=\"shallow_copy\">浅いコピー</span>と異なり、内部の参照をたどって複製する<span data-reviewed-term=\"deep_copy\">深いコピー</span>を行う機能としてcopy.deepcopyがあります。<a href=\"https://docs.python.org/3.14/library/copy.html\">公式copy資料</a>で二種類のコピーの説明を確認できます。</p><pre><code>import copy\noriginal = [[1, 2]]\nshallow = original.copy()\ndeep = copy.deepcopy(original)\nshallow[0][0] = 9\nprint(original, shallow, deep)\nprint(original is shallow, original[0] is shallow[0])\nprint(original[0] is deep[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[9, 2]] [[9, 2]] [[1, 2]]\nFalse True\nFalse</pre></div><p>originalとshallowの外側は別のリストですが、内側は同じリストです。shallowの内側を変更するとoriginalも9になります。一方deepでは、この例の内側も別なので元の1を保っています。isを用いた<span data-reviewed-term=\"identity\">同一性</span>の比較で、値の一致だけでは分からない参照関係を調べます。</p><div class=\"edu-table\"><table><thead><tr><th>コピー後の比較</th><th>浅いコピー</th><th>深いコピー</th></tr></thead><tbody><tr><td>元との外側の共有</td><td>なし</td><td>なし</td></tr><tr><td>元との内側の共有</td><td>あり</td><td>なし（この例）</td></tr></tbody></table></div><p>表は上の例で元とコピーのどのリストが同じかを比較します。深いコピーでもすべての対象を必ず別にするわけではありません。元の構造で意図的に同じ対象を二回参照していた場合、コピー先でもその共有関係が保たれることがあります。</p><pre><code>import copy\nrow = [0, 0]\noriginal = [row, row]\nnew = copy.deepcopy(original)\nnew[0][0] = 7\nprint(original)\nprint(new)\nprint(new[0] is new[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[0, 0], [0, 0]]\n[[7, 0], [7, 0]]\nTrue</pre></div><p>newの二行は同じコピーされた内側のリストを参照しています。そのため一行目の変更が二行目にも現れます。しかしoriginalの行は0のままです。すべての行を独立させる要求なら、最初から別々に行を作る設計も検討します。deepcopyは再帰的な構造の重複処理を避ける仕組みを持ちますが、細部は参照で十分です。</p><p>標準機能を探す際は目的から調べます。例えば数値の近似比較はmath.isclose、パス操作はpathlib、日時はdatetime、乱数はrandom、反復の補助はitertoolsです。乱数を秘密情報の生成へ使うなど、用途ごとに契約を確認します。一覧の暗記は必要ありません。</p>",
+          "after": "<p>第9章で扱った入れ子のリストの参照共有を、標準ライブラリcopyを使って再確認します。例えば入れ子になった測定記録の外側だけをコピーしても、内側のリストは共有されたままです。このような<span data-reviewed-term=\"shallow_copy\">浅いコピー</span>と異なり、内部の参照をたどって複製する<span data-reviewed-term=\"deep_copy\">深いコピー</span>を行う機能としてcopy.deepcopyがあります。<a href=\"https://docs.python.org/3.14/library/copy.html\">公式copy資料</a>で二種類のコピーの説明を確認できます。</p><pre><code>import copy\noriginal = [[1, 2]]\nshallow = original.copy()\ndeep = copy.deepcopy(original)\nshallow[0][0] = 9\nprint(original, shallow, deep)\nprint(original is shallow, original[0] is shallow[0])\nprint(original[0] is deep[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[9, 2]] [[9, 2]] [[1, 2]]\nFalse True\nFalse</pre></div><p>originalとshallowの外側は別のリストですが、内側は同じリストです。shallowの内側を変更するとoriginalも9になります。一方deepでは、この例の内側も別なので元の1を保っています。isを用いた<span data-reviewed-term=\"identity\">同一性</span>の比較で、値の一致だけでは分からない参照関係を調べます。</p><div class=\"edu-table\"><table><thead><tr><th>コピー後の比較</th><th>浅いコピー</th><th>深いコピー</th></tr></thead><tbody><tr><td>元との外側の共有</td><td>なし</td><td>なし</td></tr><tr><td>元との内側の共有</td><td>あり</td><td>なし（この例）</td></tr></tbody></table></div><p>表は上の例で元とコピーのどのリストが同じかを比較します。深いコピーでもすべての対象を必ず別にするわけではありません。元の構造で意図的に同じ対象を二回参照していた場合、コピー先でもその共有関係が保たれることがあります。</p><pre><code>import copy\nrow = [0, 0]\noriginal = [row, row]\nnew = copy.deepcopy(original)\nnew[0][0] = 7\nprint(original)\nprint(new)\nprint(new[0] is new[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[0, 0], [0, 0]]\n[[7, 0], [7, 0]]\nTrue</pre></div><p>newの二行は同じコピーされた内側のリストを参照しています。そのため一行目の変更が二行目にも現れます。しかしoriginalの行は0のままです。すべての行を独立させる要求なら、最初から別々に行を作る設計も検討します。deepcopyは再帰的な構造の重複処理を避ける仕組みを持ちますが、細部は参照で十分です。</p><p>標準機能を探す際は目的から調べます。例えば数値の近似比較はmath.isclose、パス操作はpathlib、日時はdatetime、乱数はrandom、反復の補助はitertoolsです。randomはシミュレーションなどの一般的な乱数に使いますが、パスワードや秘密トークンの生成には適しません。秘密情報の生成にはsecretsなどの適切な機能を選び、<a href=\"https://docs.python.org/3.14/library/secrets.html\">公式資料</a>で用途と契約を確認します。一覧の暗記は必要ありません。</p>"
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "multi-file-check",
+      "fields": [
+        "extra_questions"
+      ],
+      "field_values": {
+        "extra_questions": {
+          "before": [
+            {
+              "question": "次の二ファイルで端末からmain.pyを実行すると、画面出力は何ですか？",
+              "options": [
+                "210",
+                "70",
+                "エラーが必ず発生"
+              ],
+              "correct": 0,
+              "feedback": [
+                "prices.amount(3)が210を返します。",
+                "個数3を掛けています。",
+                "同じディレクトリのpricesを利用できます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：複数ファイル",
+              "question_code": [
+                {
+                  "label": "prices.py",
+                  "code": "def amount(n: int) -> int:\n    return n * 70\n",
+                  "kind": "record"
+                },
+                {
+                  "label": "main.py",
+                  "code": "import prices\nprint(prices.amount(3))\n",
+                  "kind": "record"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "import sys, subprocess, tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"prices.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"prices.py\").write_text(\"def amount(n: int) -> int:\\n    return n * 70\\n\", encoding='utf-8')\n    (root / \"main.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"main.py\").write_text(\"import prices\\nprint(prices.amount(3))\\n\", encoding='utf-8')\n    result = subprocess.run([sys.executable, \"main.py\"], cwd=root, capture_output=True, text=True, encoding='utf-8', check=True)\n    print(result.stdout, end='')",
+                  "stdout": "210\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c18-files",
+              "revision": "r7-c18-v1"
+            },
+            {
+              "question": "次の二ファイルを同じディレクトリに置き、main.pyを直接実行すると画面出力はどれですか？",
+              "options": [
+                "5と6の二行",
+                "何も表示されない",
+                "6の一行"
+              ],
+              "correct": 2,
+              "feedback": [
+                "helperのif内はimport時に実行されません。",
+                "mainのprintは実行されます。",
+                "helper.get() + 1が6になります。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：入口の読解",
+              "question_code": [
+                {
+                  "label": "helper.py",
+                  "code": "def get():\n    return 5\nif __name__ == '__main__':\n    print(get())",
+                  "kind": "record"
+                },
+                {
+                  "label": "main.py",
+                  "code": "import helper\nprint(helper.get() + 1)",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c18-entry",
+              "revision": "r7-author2-position",
+              "assessment_cases": [
+                {
+                  "code": "import sys, subprocess, tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / 'helper.py').write_text(\"def get():\\n    return 5\\nif __name__ == '__main__':\\n    print(get())\\n\", encoding='utf-8')\n    (root / 'main.py').write_text(\"import helper\\nprint(helper.get() + 1)\\n\", encoding='utf-8')\n    result = subprocess.run([sys.executable, 'main.py'], cwd=root, capture_output=True, text=True, check=True)\n    print(result.stdout, end='')",
+                  "stdout": "6\n",
+                  "mode": "exec"
+                }
+              ]
+            },
+            {
+              "question": "次のrequirements.txtはpytestの8.3.5以上9未満を許す指定です。導入時に何を確認しますか？",
+              "options": [
+                "選ばれた版が範囲内か確認する",
+                "全間接依存の版も固定される",
+                "常に8.3.5だけが入る"
+              ],
+              "correct": 0,
+              "feedback": [
+                "解決結果と実際の環境を確認します。",
+                "間接依存の解決結果は別です。",
+                "条件を満たす別の版も許されます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：版管理",
+              "question_code": [
+                {
+                  "kind": "record",
+                  "label": "requirements.txt（模擬）",
+                  "code": "pytest>=8.3.5,<9"
+                }
+              ],
+              "assessment": "c18-dep",
+              "revision": "r7-author2-position"
+            },
+            {
+              "question": "AIが次のコードを提案しました。mathの公式資料にsquare_rootが見つかりません。最初に行う確認はどれですか？",
+              "options": [
+                "存在しない名前のまま成功とする",
+                "同名のパッケージを無条件に入れる",
+                "公式の実在する関数とその契約を確認"
+              ],
+              "correct": 2,
+              "feedback": [
+                "実行と仕様の検証が必要です。",
+                "標準機能の名前の問題とは別です。",
+                "例えばsqrtの入力条件と結果を調べます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：未知API",
+              "question_code": [
+                {
+                  "label": "提案されたコード",
+                  "code": "import math\nprint(math.square_root(16))",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c18-api",
+              "revision": "r7-author2-position",
+              "assessment_cases": [
+                {
+                  "code": "import math\nprint(math.square_root(16))",
+                  "stdout": "",
+                  "mode": "exec",
+                  "error": "AttributeError"
+                }
+              ]
+            },
+            {
+              "question": "次のコードの表示はどれですか？",
+              "options": [
+                "[[9, 3]]",
+                "[[2, 3]]",
+                "[2, 3]"
+              ],
+              "correct": 1,
+              "feedback": [
+                "deepcopyでこの内側は別になります。",
+                "元の記録は変わりません。",
+                "外側の入れ子も保持します。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：深いコピー",
+              "question_code": [
+                {
+                  "code": "from copy import deepcopy\nfirst = [[2, 3]]\nsecond = deepcopy(first)\nsecond[0][0] = 9\nprint(first)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "from copy import deepcopy\nfirst = [[2, 3]]\nsecond = deepcopy(first)\nsecond[0][0] = 9\nprint(first)",
+                  "stdout": "[[2, 3]]\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c18-copy",
+              "revision": "r7-c18-v1"
+            },
+            {
+              "question": "次の模擬記録から何が分かりますか？",
+              "options": [
+                "すべての仕様の正しさを証明",
+                "二つとも合格した",
+                "少なくとも一つのテストが失敗"
+              ],
+              "correct": 2,
+              "feedback": [
+                "有限の検査結果です。",
+                "1 failedとあります。",
+                "どのテストが何の条件で失敗したか調べます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：テスト結果",
+              "question_code": [
+                {
+                  "label": "模擬pytest結果",
+                  "code": "collected 2 items\n1 failed, 1 passed",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c18-runner",
+              "revision": "r7-c18-v1"
+            },
+            {
+              "question": "次のコードで文字列'2'を渡したとき、注釈だけで何が起きますか？",
+              "options": [
+                "注釈だけでは拒否しない",
+                "必ず整数2へ変換する",
+                "必ずTypeErrorになる"
+              ],
+              "correct": 0,
+              "feedback": [
+                "実行時の検査が別に必要です。",
+                "変換処理はありません。",
+                "この本体は文字列を返せます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：型注釈",
+              "question_code": [
+                {
+                  "code": "def keep(x: int) -> int:\n    return x\nprint(type(keep('2')).__name__)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "def keep(x: int) -> int:\n    return x\nprint(type(keep('2')).__name__)",
+                  "stdout": "str\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c18-typing",
+              "revision": "r7-c18-v1"
+            },
+            {
+              "question": "ローカルのPythonにpytestが入っていないという報告がありました。適切な対応はどれですか？",
+              "options": [
+                "OS全体を再インストール",
+                "対象環境と公式の依存指定を確認する",
+                "未知の同名ファイルを実行"
+              ],
+              "correct": 1,
+              "feedback": [
+                "破壊的な対応は不要です。",
+                "使用する環境に必要な道具を確認します。",
+                "出所を確認します。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：環境診断",
+              "question_code": [
+                {
+                  "label": "模擬診断",
+                  "code": "対象: project/.venv\npython -m pytest → No module named pytest",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c18-env",
+              "revision": "r7-c18-v1"
+            },
+            {
+              "question": "次のコードの表示は何ですか？",
+              "options": [
+                "False",
+                "True",
+                "'12A'"
+              ],
+              "correct": 0,
+              "feedback": [
+                "fullmatchは文字列全体を確認します。",
+                "Aがパターンの外です。",
+                "真偽値を表示しています。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：正規表現の任意復習",
+              "question_code": [
+                {
+                  "code": "import re\nprint(re.fullmatch('[0-9]+', '12A') is not None)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "import re\nprint(re.fullmatch('[0-9]+', '12A') is not None)",
+                  "stdout": "False\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c18-regex",
+              "revision": "r7-author2-position"
+            }
+          ],
+          "after": [
+            {
+              "question": "次の二ファイルを同じ教材ディレクトリに置きます。そのディレクトリの端末で通常のPythonからmain.pyを直接実行すると、画面出力は何ですか？",
+              "options": [
+                "210",
+                "70",
+                "エラーが必ず発生"
+              ],
+              "correct": 0,
+              "feedback": [
+                "prices.amount(3)が210を返します。",
+                "個数3を掛けています。",
+                "同じディレクトリのpricesを利用できます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：複数ファイル",
+              "question_code": [
+                {
+                  "label": "prices.py",
+                  "code": "def amount(n: int) -> int:\n    return n * 70\n",
+                  "kind": "record"
+                },
+                {
+                  "label": "main.py",
+                  "code": "import prices\nprint(prices.amount(3))\n",
+                  "kind": "record"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "import sys, subprocess, tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"prices.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"prices.py\").write_text(\"def amount(n: int) -> int:\\n    return n * 70\\n\", encoding='utf-8')\n    (root / \"main.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"main.py\").write_text(\"import prices\\nprint(prices.amount(3))\\n\", encoding='utf-8')\n    result = subprocess.run([sys.executable, \"main.py\"], cwd=root, capture_output=True, text=True, encoding='utf-8', check=True)\n    print(result.stdout, end='')",
+                  "stdout": "210\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c18-files",
+              "revision": "r7-aggregate2-fix1"
+            },
+            {
+              "question": "次の二ファイルを同じディレクトリに置き、main.pyを直接実行すると画面出力はどれですか？",
+              "options": [
+                "5と6の二行",
+                "何も表示されない",
+                "6の一行"
+              ],
+              "correct": 2,
+              "feedback": [
+                "helperのif内はimport時に実行されません。",
+                "mainのprintは実行されます。",
+                "helper.get() + 1が6になります。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：入口の読解",
+              "question_code": [
+                {
+                  "label": "helper.py",
+                  "code": "def get():\n    return 5\nif __name__ == '__main__':\n    print(get())",
+                  "kind": "record"
+                },
+                {
+                  "label": "main.py",
+                  "code": "import helper\nprint(helper.get() + 1)",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c18-entry",
+              "revision": "r7-author2-position",
+              "assessment_cases": [
+                {
+                  "code": "import sys, subprocess, tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / 'helper.py').write_text(\"def get():\\n    return 5\\nif __name__ == '__main__':\\n    print(get())\\n\", encoding='utf-8')\n    (root / 'main.py').write_text(\"import helper\\nprint(helper.get() + 1)\\n\", encoding='utf-8')\n    result = subprocess.run([sys.executable, 'main.py'], cwd=root, capture_output=True, text=True, check=True)\n    print(result.stdout, end='')",
+                  "stdout": "6\n",
+                  "mode": "exec"
+                }
+              ]
+            },
+            {
+              "question": "次のrequirements.txtはpytestの8.3.5以上9未満を許す指定です。導入時に何を確認しますか？",
+              "options": [
+                "選ばれた版が範囲内か確認する",
+                "全間接依存の版も固定される",
+                "常に8.3.5だけが入る"
+              ],
+              "correct": 0,
+              "feedback": [
+                "解決結果と実際の環境を確認します。",
+                "間接依存の解決結果は別です。",
+                "条件を満たす別の版も許されます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：版管理",
+              "question_code": [
+                {
+                  "kind": "record",
+                  "label": "requirements.txt（模擬）",
+                  "code": "pytest>=8.3.5,<9"
+                }
+              ],
+              "assessment": "c18-dep",
+              "revision": "r7-author2-position"
+            },
+            {
+              "question": "AIが次のコードを提案しました。mathの公式資料にsquare_rootが見つかりません。最初に行う確認はどれですか？",
+              "options": [
+                "存在しない名前のまま成功とする",
+                "同名のパッケージを無条件に入れる",
+                "公式の実在する関数とその契約を確認"
+              ],
+              "correct": 2,
+              "feedback": [
+                "実行と仕様の検証が必要です。",
+                "標準機能の名前の問題とは別です。",
+                "例えばsqrtの入力条件と結果を調べます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：未知API",
+              "question_code": [
+                {
+                  "label": "提案されたコード",
+                  "code": "import math\nprint(math.square_root(16))",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c18-api",
+              "revision": "r7-author2-position",
+              "assessment_cases": [
+                {
+                  "code": "import math\nprint(math.square_root(16))",
+                  "stdout": "",
+                  "mode": "exec",
+                  "error": "AttributeError"
+                }
+              ]
+            },
+            {
+              "question": "次のコードの表示はどれですか？",
+              "options": [
+                "[[9, 3]]",
+                "[[2, 3]]",
+                "[2, 3]"
+              ],
+              "correct": 1,
+              "feedback": [
+                "deepcopyでこの内側は別になります。",
+                "元の記録は変わりません。",
+                "外側の入れ子も保持します。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：深いコピー",
+              "question_code": [
+                {
+                  "code": "from copy import deepcopy\nfirst = [[2, 3]]\nsecond = deepcopy(first)\nsecond[0][0] = 9\nprint(first)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "from copy import deepcopy\nfirst = [[2, 3]]\nsecond = deepcopy(first)\nsecond[0][0] = 9\nprint(first)",
+                  "stdout": "[[2, 3]]\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c18-copy",
+              "revision": "r7-c18-v1"
+            },
+            {
+              "question": "次はpytestの失敗報告を簡略化した模擬記録です。test_amountで期待した値と実際に得た値、および検査結果の組み合わせとして正しいものはどれですか？",
+              "options": [
+                "期待値240、実際値300、合格",
+                "期待値240、実際値300、失敗",
+                "期待値300、実際値240、失敗"
+              ],
+              "correct": 2,
+              "feedback": [
+                "assertで期待しているのは300で、実際は240です。1 failedと報告されています。",
+                "比較の右側の300が期待値で、左側の実際値は240です。",
+                "assert amount(3) == 300の期待値は300です。実際の戻り値240と一致しないのでtest_amountは失敗です。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：テスト結果",
+              "question_code": [
+                {
+                  "label": "模擬pytest結果（必要部分の抜粋）",
+                  "kind": "record",
+                  "code": "collected 2 items\nFAILED test_prices.py::test_amount\n    assert amount(3) == 300\nE   assert 240 == 300\n1 failed, 1 passed"
+                }
+              ],
+              "assessment": "c18-runner",
+              "revision": "r7-aggregate2-fix1"
+            },
+            {
+              "question": "次のコードで文字列'2'を渡したとき、注釈だけで何が起きますか？",
+              "options": [
+                "注釈だけでは拒否しない",
+                "必ず整数2へ変換する",
+                "必ずTypeErrorになる"
+              ],
+              "correct": 0,
+              "feedback": [
+                "実行時の検査が別に必要です。",
+                "変換処理はありません。",
+                "この本体は文字列を返せます。"
+              ],
+              "required": true,
+              "requirement_reason": "必須：型注釈",
+              "question_code": [
+                {
+                  "code": "def keep(x: int) -> int:\n    return x\nprint(type(keep('2')).__name__)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "def keep(x: int) -> int:\n    return x\nprint(type(keep('2')).__name__)",
+                  "stdout": "str\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c18-typing",
+              "revision": "r7-c18-v1"
+            },
+            {
+              "question": "ローカルのPythonにpytestが入っていないという報告がありました。適切な対応はどれですか？",
+              "options": [
+                "OS全体を再インストール",
+                "対象環境と公式の依存指定を確認する",
+                "未知の同名ファイルを実行"
+              ],
+              "correct": 1,
+              "feedback": [
+                "破壊的な対応は不要です。",
+                "使用する環境に必要な道具を確認します。",
+                "出所を確認します。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：環境診断",
+              "question_code": [
+                {
+                  "label": "模擬診断",
+                  "code": "対象: project/.venv\npython -m pytest → No module named pytest",
+                  "kind": "record"
+                }
+              ],
+              "assessment": "c18-env",
+              "revision": "r7-c18-v1"
+            },
+            {
+              "question": "次のコードの表示は何ですか？",
+              "options": [
+                "False",
+                "True",
+                "'12A'"
+              ],
+              "correct": 0,
+              "feedback": [
+                "fullmatchは文字列全体を確認します。",
+                "Aがパターンの外です。",
+                "真偽値を表示しています。"
+              ],
+              "required": false,
+              "requirement_reason": "任意：正規表現の任意復習",
+              "question_code": [
+                {
+                  "code": "import re\nprint(re.fullmatch('[0-9]+', '12A') is not None)"
+                }
+              ],
+              "assessment_cases": [
+                {
+                  "code": "import re\nprint(re.fullmatch('[0-9]+', '12A') is not None)",
+                  "stdout": "False\n",
+                  "mode": "exec"
+                }
+              ],
+              "assessment": "c18-regex",
+              "revision": "r7-author2-position"
+            }
+          ]
+        }
+      },
+      "questions": [
+        {
+          "index": 1,
+          "before": {
+            "question": "次の二ファイルで端末からmain.pyを実行すると、画面出力は何ですか？",
+            "options": [
+              "210",
+              "70",
+              "エラーが必ず発生"
+            ],
+            "correct": 0,
+            "feedback": [
+              "prices.amount(3)が210を返します。",
+              "個数3を掛けています。",
+              "同じディレクトリのpricesを利用できます。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：複数ファイル",
+            "question_code": [
+              {
+                "label": "prices.py",
+                "code": "def amount(n: int) -> int:\n    return n * 70\n",
+                "kind": "record"
+              },
+              {
+                "label": "main.py",
+                "code": "import prices\nprint(prices.amount(3))\n",
+                "kind": "record"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "import sys, subprocess, tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"prices.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"prices.py\").write_text(\"def amount(n: int) -> int:\\n    return n * 70\\n\", encoding='utf-8')\n    (root / \"main.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"main.py\").write_text(\"import prices\\nprint(prices.amount(3))\\n\", encoding='utf-8')\n    result = subprocess.run([sys.executable, \"main.py\"], cwd=root, capture_output=True, text=True, encoding='utf-8', check=True)\n    print(result.stdout, end='')",
+                "stdout": "210\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c18-files",
+            "revision": "r7-c18-v1"
+          },
+          "after": {
+            "question": "次の二ファイルを同じ教材ディレクトリに置きます。そのディレクトリの端末で通常のPythonからmain.pyを直接実行すると、画面出力は何ですか？",
+            "options": [
+              "210",
+              "70",
+              "エラーが必ず発生"
+            ],
+            "correct": 0,
+            "feedback": [
+              "prices.amount(3)が210を返します。",
+              "個数3を掛けています。",
+              "同じディレクトリのpricesを利用できます。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：複数ファイル",
+            "question_code": [
+              {
+                "label": "prices.py",
+                "code": "def amount(n: int) -> int:\n    return n * 70\n",
+                "kind": "record"
+              },
+              {
+                "label": "main.py",
+                "code": "import prices\nprint(prices.amount(3))\n",
+                "kind": "record"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "import sys, subprocess, tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"prices.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"prices.py\").write_text(\"def amount(n: int) -> int:\\n    return n * 70\\n\", encoding='utf-8')\n    (root / \"main.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"main.py\").write_text(\"import prices\\nprint(prices.amount(3))\\n\", encoding='utf-8')\n    result = subprocess.run([sys.executable, \"main.py\"], cwd=root, capture_output=True, text=True, encoding='utf-8', check=True)\n    print(result.stdout, end='')",
+                "stdout": "210\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c18-files",
+            "revision": "r7-aggregate2-fix1"
+          }
+        },
+        {
+          "index": 6,
+          "before": {
+            "question": "次の模擬記録から何が分かりますか？",
+            "options": [
+              "すべての仕様の正しさを証明",
+              "二つとも合格した",
+              "少なくとも一つのテストが失敗"
+            ],
+            "correct": 2,
+            "feedback": [
+              "有限の検査結果です。",
+              "1 failedとあります。",
+              "どのテストが何の条件で失敗したか調べます。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：テスト結果",
+            "question_code": [
+              {
+                "label": "模擬pytest結果",
+                "code": "collected 2 items\n1 failed, 1 passed",
+                "kind": "record"
+              }
+            ],
+            "assessment": "c18-runner",
+            "revision": "r7-c18-v1"
+          },
+          "after": {
+            "question": "次はpytestの失敗報告を簡略化した模擬記録です。test_amountで期待した値と実際に得た値、および検査結果の組み合わせとして正しいものはどれですか？",
+            "options": [
+              "期待値240、実際値300、合格",
+              "期待値240、実際値300、失敗",
+              "期待値300、実際値240、失敗"
+            ],
+            "correct": 2,
+            "feedback": [
+              "assertで期待しているのは300で、実際は240です。1 failedと報告されています。",
+              "比較の右側の300が期待値で、左側の実際値は240です。",
+              "assert amount(3) == 300の期待値は300です。実際の戻り値240と一致しないのでtest_amountは失敗です。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：テスト結果",
+            "question_code": [
+              {
+                "label": "模擬pytest結果（必要部分の抜粋）",
+                "kind": "record",
+                "code": "collected 2 items\nFAILED test_prices.py::test_amount\n    assert amount(3) == 300\nE   assert 240 == 300\n1 failed, 1 passed"
+              }
+            ],
+            "assessment": "c18-runner",
+            "revision": "r7-aggregate2-fix1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "automation-mini",
+      "fields": [
+        "body"
+      ],
+      "field_values": {
+        "body": {
+          "before": "<p>この節は選択実習（任意・飛ばしてよい）です。基本ルートの修了条件には影響しません。例えば教材用CSVのamount列に非負整数の数量があり、合計をJSONに保存したいとします。実際の業務ファイルを対象にしません。</p><p>まず仕様を決めます。入力が4と7なら期待値11です。空の表なら0、不正な文字列や負数は拒否、入力ファイルは変更しない、出力が既存なら上書きしない、とします。AIへ依頼する際にはこの条件を伝え、生成されたコードの読取りと検査を行います。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"sales.csv\").write_text(\"amount\\n4\\n7\\n\", encoding='utf-8')\n    import csv, json\n    with open(root / 'sales.csv', encoding='utf-8', newline='') as f:\n        total = sum(int(row['amount']) for row in csv.DictReader(f))\n    with open(root / 'summary.json', 'x', encoding='utf-8') as f:\n        json.dump({'total': total}, f)\n    print((root / 'summary.json').read_text(encoding='utf-8'))\n    print((root / 'sales.csv').read_text(encoding='utf-8').strip())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{\"total\": 11}\namount\n4\n7</pre></div><p>このコードは正常な教材データの合計と元のCSVを表示します。xを使うため既存出力は上書きしません。ただし負数を拒否する処理がありません。正常な一つの入力で成功しても仕様全体には合格していません。</p><p>次に入力を負数に変えた実行例では、合計3を保存してしまいます。期待する拒否が起きないため、仕様違反と判定できます。元の入力はそのまま残ります。修正を依頼する場合は、正常条件の合計11、空の表の0、出力が既存の場合の拒否などを維持することも伝えます。変更差分と実際の結果を保存します。自動化で変更する対象は隔離した教材フォルダに限ります。実環境のファイル削除・上書き・配備は行いません。</p>",
+          "after": "<p>この節は選択実習（任意・飛ばしてよい）です。基本ルートの修了条件には影響しません。例えば教材用CSVのamount列に非負整数の数量があり、合計をJSONに保存したいとします。実際の業務ファイルを対象にしません。</p><p>まず仕様を決めます。入力が4と7なら期待値11です。必要なamountヘッダーがありデータ行がない表なら0、ヘッダーの欠落・不正な文字列・負数は拒否、入力ファイルは変更しない、出力が既存なら上書きしない、とします。AIへ依頼する際にはこの条件を伝え、生成されたコードの読取りと検査を行います。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"sales.csv\").write_text(\"amount\\n4\\n7\\n\", encoding='utf-8')\n    import csv, json\n    with open(root / 'sales.csv', encoding='utf-8', newline='') as f:\n        total = sum(int(row['amount']) for row in csv.DictReader(f))\n    with open(root / 'summary.json', 'x', encoding='utf-8') as f:\n        json.dump({'total': total}, f)\n    print((root / 'summary.json').read_text(encoding='utf-8'))\n    print((root / 'sales.csv').read_text(encoding='utf-8').strip())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{\"total\": 11}\namount\n4\n7</pre></div><p>このコードは正常な教材データの合計と元のCSVを表示します。xを使うため既存出力は上書きしません。ただし負数を拒否する処理がありません。正常な一つの入力で成功しても仕様全体には合格していません。</p><p>次は負数を含む教材入力と、その入力で上の処理を実行したときの保存内容です。</p><p>sales.csv（検査入力）</p><pre class=\"prediction\">amount\n-4\n7</pre><p>summary.json（実際の保存内容）</p><pre class=\"prediction\">{\"total\": 3}</pre><p>負数-4と7を足して3を保存してしまいます。仕様上の期待は入力を拒否して出力ファイルを作らないことなので、不合格です。空の表はamountというヘッダーだけがあるファイルとし、ヘッダー自体がないファイルは別に拒否する検査を行います。元の入力はそのまま残ります。修正を依頼する場合は、正常条件の合計11、空の表の0、出力が既存の場合の拒否などを維持することも伝えます。変更差分と実際の結果を保存します。自動化で変更する対象は隔離した教材フォルダに限ります。実環境のファイル削除・上書き・配備は行いません。</p>"
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "class-purpose",
+      "fields": [
+        "term_context"
+      ],
+      "field_values": {
+        "term_context": {
+          "before": {
+            "c20_state": {
+              "definition": "ある時点で対象が保持している情報。",
+              "explanation": "カウンタなら現在の個数など。",
+              "example": "count = 3"
+            },
+            "c20_behavior": {
+              "definition": "対象に対して行える処理やその処理の仕方。",
+              "explanation": "カウンタを増加させる処理。",
+              "example": "increment()"
+            },
+            "class_concept": {
+              "definition": "オブジェクトの種類と、その種類に関する処理や属性を定めるもの。",
+              "explanation": "自作の種類をclass文で定義できる。",
+              "example": "Counter"
+            },
+            "c20_oop": {
+              "definition": "関連する状態と処理を持つ対象を中心にプログラムを構成する考え方。",
+              "explanation": "対象の責務と相互作用を考える。",
+              "example": "カウンタとその増加操作"
+            }
+          },
+          "after": {
+            "c20_state": {
+              "definition": "ある時点で対象が保持している情報。",
+              "explanation": "カウンタなら現在の個数など。",
+              "example": "count = 3"
+            },
+            "c20_behavior": {
+              "definition": "対象に対して行える処理やその処理の仕方。",
+              "explanation": "個数を1増やす処理を関数increaseまたはメソッドincreaseで表します。",
+              "example": "increase(c) / c.increase()"
+            },
+            "class_concept": {
+              "definition": "オブジェクトの種類と、その種類に関する処理や属性を定めるもの。",
+              "explanation": "自作の種類をclass文で定義できる。",
+              "example": "Counter"
+            },
+            "c20_oop": {
+              "definition": "関連する状態と処理を持つ対象を中心にプログラムを構成する考え方。",
+              "explanation": "対象の責務と相互作用を考える。",
+              "example": "カウンタとその増加操作"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "instance",
+      "fields": [
+        "term_context"
+      ],
+      "field_values": {
+        "term_context": {
+          "before": {
+            "instance_concept": {
+              "definition": "あるクラスの個別のオブジェクト。",
+              "explanation": "同じクラスから状態の異なる対象を作れる。",
+              "example": "Counter(2)"
+            },
+            "c20_init": {
+              "definition": "通常のインスタンス生成過程で、新たな対象の初期状態を設定するメソッド。",
+              "explanation": "生成された対象がselfに渡される。",
+              "example": "def __init__(self, value):"
+            },
+            "c20_self": {
+              "definition": "インスタンスメソッドの第一引数として慣習的に使う名前。",
+              "explanation": "呼び出しの対象となったインスタンスを参照する。",
+              "example": "self.value"
+            },
+            "attribute_concept": {
+              "definition": "オブジェクトに関連付けられ、名前で取得できる対象。",
+              "explanation": "c.valueのvalueなど。",
+              "example": "c.value"
+            },
+            "c20_instance_attr": {
+              "definition": "個別のインスタンスに設定された属性。",
+              "explanation": "Meterのvalueは個別の対象に設定されます。",
+              "example": "self.value = value"
+            }
+          },
+          "after": {
+            "instance_concept": {
+              "definition": "あるクラスの個別のオブジェクト。",
+              "explanation": "Meter(3)とMeter(8)は別々の個別の対象を作ります。",
+              "example": "a = Meter(3)"
+            },
+            "c20_init": {
+              "definition": "通常のインスタンス生成過程で、新たな対象の初期状態を設定するメソッド。",
+              "explanation": "生成された対象がselfに渡される。",
+              "example": "def __init__(self, value):"
+            },
+            "c20_self": {
+              "definition": "インスタンスメソッドの第一引数として慣習的に使う名前。",
+              "explanation": "呼び出しの対象となったインスタンスを参照する。",
+              "example": "self.value"
+            },
+            "attribute_concept": {
+              "definition": "オブジェクトに関連付けられ、名前で取得できる対象。",
+              "explanation": "aが参照するMeterのvalueという属性から3を取得できます。",
+              "example": "a.value"
+            },
+            "c20_instance_attr": {
+              "definition": "個別のインスタンスに設定された属性。",
+              "explanation": "Meterのvalueは個別の対象に設定されます。",
+              "example": "self.value = value"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "class-method",
+      "fields": [
+        "term_context"
+      ],
+      "field_values": {
+        "term_context": {
+          "before": {
+            "method_concept": {
+              "definition": "オブジェクトなどに関連付けて呼び出す処理。",
+              "explanation": "インスタンスメソッドの呼出しでは対象が第一引数に渡される。",
+              "example": "c.increase()"
+            },
+            "c20_bound_method": {
+              "definition": "呼出し対象となるインスタンスと関連付けられたメソッド。",
+              "explanation": "c.increaseを取得すると対象cが対応付けられる。",
+              "example": "operation = c.increase"
+            }
+          },
+          "after": {
+            "method_concept": {
+              "definition": "オブジェクトなどに関連付けて呼び出す処理。",
+              "explanation": "x.increment()ではxが参照する対象がselfに渡されます。",
+              "example": "x.increment()"
+            },
+            "c20_bound_method": {
+              "definition": "呼出し対象となるインスタンスと関連付けられたメソッド。",
+              "explanation": "s.addを取得すると対象sが対応付けられ、operation(4)からもsを操作できます。",
+              "example": "operation = s.add"
+            }
+          }
+        }
+      },
+      "questions": []
+    },
+    {
+      "id": "inheritance",
+      "fields": [
+        "question",
+        "revision"
+      ],
+      "field_values": {
+        "question": {
+          "before": "Discount()のcost()の表示は何ですか？",
+          "after": "Discount().cost()の戻り値は何ですか？"
+        },
+        "revision": {
+          "before": null,
+          "after": "r7-aggregate2-fix1"
+        }
+      },
+      "questions": [
+        {
+          "index": 0,
+          "before": {
+            "question": "Discount()のcost()の表示は何ですか？",
+            "options": [
+              "500",
+              "900",
+              "400"
+            ],
+            "correct": 2,
+            "feedback": [
+              "Priceのcostの結果です。",
+              "二つの値を合計していません。",
+              "Discountのcostが利用されます。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：呼出し先"
+          },
+          "after": {
+            "question": "Discount().cost()の戻り値は何ですか？",
+            "options": [
+              "500",
+              "900",
+              "400"
+            ],
+            "correct": 2,
+            "feedback": [
+              "Priceのcostの結果です。",
+              "二つの値を合計していません。",
+              "Discountのcostが利用されます。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：呼出し先",
+            "revision": "r7-aggregate2-fix1"
+          }
+        }
+      ]
+    }
+  ],
+  "dictionary_changes": [
+    {
+      "chapter": 17,
+      "keys": [
+        "c17_precision"
+      ],
+      "values": {
+        "c17_precision": {
+          "before": {
+            "name": "精度",
+            "en": "precision",
+            "section": "R3-17.1",
+            "definition": "数値の区別や表現に利用できる有効な桁数などの尺度。",
+            "explain": "floatには限られた有効桁数があります。",
+            "example": "通常のbinary64は53ビット",
+            "category": "データ表現",
+            "related": [],
+            "source": "https://docs.python.org/3.14/tutorial/floatingpoint.html",
+            "level": "必須",
+            "explain_html": "<p>floatには限られた有効桁数があります。</p>"
+          },
+          "after": {
+            "name": "精度",
+            "en": "precision",
+            "section": "R3-17.1",
+            "definition": "数値の区別や表現に利用できる有効な桁数などの尺度。",
+            "explain": "数値を区別できる有効桁数には限りがあります。本文の架空の方式では小数点右に3ビットを使います。",
+            "example": "0.001、0.010、0.011（刻み幅0.125）",
+            "category": "データ表現",
+            "related": [],
+            "source": "https://docs.python.org/3.14/tutorial/floatingpoint.html",
+            "level": "必須",
+            "explain_html": "<p>数値を区別できる有効桁数には限りがあります。本文の架空の方式では小数点右に3ビットを使います。</p>"
+          }
+        }
+      }
+    },
+    {
+      "chapter": 20,
+      "keys": [
+        "c20_behavior",
+        "c20_bound_method"
+      ],
+      "values": {
+        "c20_behavior": {
+          "before": {
+            "name": "振る舞い",
+            "en": "behavior",
+            "section": "R3-20.1",
+            "definition": "対象に対して行える処理やその処理の仕方。",
+            "explain": "カウンタを増加させる処理。",
+            "example": "increment()",
+            "category": "クラス・設計",
+            "related": [],
+            "source": "https://docs.python.org/3.14/tutorial/classes.html",
+            "level": "必須",
+            "explain_html": "<p>カウンタを増加させる処理。</p>"
+          },
+          "after": {
+            "name": "振る舞い",
+            "en": "behavior",
+            "section": "R3-20.1",
+            "definition": "対象に対して行える処理やその処理の仕方。",
+            "explain": "対象に対する処理の例として、カウンタの個数を1増やします。",
+            "example": "increase(c) / c.increase()",
+            "category": "クラス・設計",
+            "related": [],
+            "source": "https://docs.python.org/3.14/tutorial/classes.html",
+            "level": "必須",
+            "explain_html": "<p>対象に対する処理の例として、カウンタの個数を1増やします。</p>"
+          }
+        },
+        "c20_bound_method": {
+          "before": {
+            "name": "束縛メソッド",
+            "en": "bound method",
+            "section": "R3-20.3",
+            "definition": "呼出し対象となるインスタンスと関連付けられたメソッド。",
+            "explain": "c.increaseを取得すると対象cが対応付けられる。",
+            "example": "operation = c.increase",
+            "category": "クラス・設計",
+            "related": [],
+            "source": "https://docs.python.org/3.14/reference/datamodel.html",
+            "level": "必須",
+            "explain_html": "<p>c.increaseを取得すると対象cが対応付けられる。</p>"
+          },
+          "after": {
+            "name": "束縛メソッド",
+            "en": "bound method",
+            "section": "R3-20.3",
+            "definition": "呼出し対象となるインスタンスと関連付けられたメソッド。",
+            "explain": "s.addを取得すると対象sが対応付けられます。operation(4)で同じ対象を操作できます。",
+            "example": "operation = s.add",
+            "category": "クラス・設計",
+            "related": [],
+            "source": "https://docs.python.org/3.14/reference/datamodel.html",
+            "level": "必須",
+            "explain_html": "<p>s.addを取得すると対象sが対応付けられます。operation(4)で同じ対象を操作できます。</p>"
+          }
+        }
+      }
+    }
+  ],
+  "limits": "9暫定欠陥の著者修正。独立承認なし。旧指紋未確定。"
+}

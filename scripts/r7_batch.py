@@ -131,7 +131,11 @@ def check_carry(p,e):
                 previous["independent_review"]["section_passed"]==22 and
                 previous["independent_review"]["section_failed"]==22,"carry review scope")
         rp.check_chapter1112_corrections(p)
-        rp.check_chapter111213141516_corrections(p)
+        if (rp.R/'reviews'/'chapter11121314151617181920-corrections.json').exists():
+            rp.check_chapter111213141516_corrections(p,historical_ref='19bb0376751048b868219ee942965c4a45da6922')
+            rp.check_chapter11121314151617181920_corrections(p)
+        else:
+            rp.check_chapter111213141516_corrections(p)
     else:
         raise ValueError("unknown carry ledger")
 

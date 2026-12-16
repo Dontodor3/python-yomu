@@ -247,6 +247,144 @@
       "impact": "局所的な説明・評価・参照の品質欠陥。基礎定義の意味変更は不要。修正と依存影響確認まで当該節の独立合格は保留。",
       "fix": "旧用語の局所カード、StopIterationの章限定定義と反復終了との関係を整備。ジェネレータカードはit=numbers(); next(it)と同じ対象での再開を例示。章内の既存定義と一致させ、一般語を機械的にリンクしない。",
       "reason": "16.1/16.4/16.5の副作用、16.3 ValueError、16.6/16.7のStopIterationが読解上意味を持つが初出リンク不足。特にStopIterationは反復終了の重要な例外なのに章辞典にない。16.7のジェネレータ例の『next(numbers())』は毎回新しいジェネレータを作る形なので進行状態の継続を表す例として弱い。"
+    },
+    {
+      "id": "C16-03-residual",
+      "sections": [
+        "assign-advanced"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "ValueError",
+      "finding": "多重代入で要素数不一致の場合のValueErrorへの局所リンクは追加されたが、カードの説明・例が『負の個数を拒否する契約で使用できます。』『raise ValueError』のまま。16.3の実際の例と対応しない。",
+      "fix": "a,b=[1,2,3]など、代入先の数と要素数が一致しないときの例外に合わせる。章11/13の既存カードは変更しない。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "多重代入で要素数不一致の場合のValueErrorへの局所リンクは追加されたが、カードの説明・例が『負の個数を拒否する契約で使用できます。』『raise ValueError』のまま。16.3の実際の例と対応しない。"
+    },
+    {
+      "id": "C17-01",
+      "sections": [
+        "representation-check"
+      ],
+      "category": "assessment_accuracy",
+      "anchor": "二進近似と減算の丸め",
+      "finding": "必須初見c17-float（実際のassessment IDは原稿を参照）で0.3 - 0.1 == 0.2がFalseの原因を『二進近似と減算の丸め』としている。一般的なbinary64ではこの差は正確に表現でき減算の丸めによる追加誤差はない。独立PythonのFractionで F(0.3)-F(0.1)==F(0.3-0.1) がTrue、F(0.2)との差を確認。本文の一般論は維持可能。",
+      "fix": "正答を『0.3・0.1・0.2の有限桁の二進近似が異なるため』に改め、減算後の値と直接指定した0.2の近似値が違うと説明する。評価revisionを更新。あるいは丸めの生じる別の計算例に改訂し、実際の正確な分数で確認。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "必須初見c17-float（実際のassessment IDは原稿を参照）で0.3 - 0.1 == 0.2がFalseの原因を『二進近似と減算の丸め』としている。一般的なbinary64ではこの差は正確に表現でき減算の丸めによる追加誤差はない。独立PythonのFractionで F(0.3)-F(0.1)==F(0.3-0.1) がTrue、F(0.2)との差を確認。本文の一般論は維持可能。"
+    },
+    {
+      "id": "C17-02",
+      "sections": [
+        "number-model",
+        "representation-check"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "通常のbinary64は53ビット",
+      "finding": "ビットのカード例0101は1ビットではなく4ビット。精度のカード例binary64/53ビットは本文未導入で、何の53か説明なし。17.6の『変換時の損失』カードも003/007の章末の目的に合わせられる。",
+      "fix": "ビットは0または1の一桁を例にし0101は4ビットと補足。精度の例は本文の3ビット架空方式に合わせ、binary64を残すなら有効精度の53ビット（符号/指数とは異なる）を参照情報として説明。章末カード例を文脈に合わせる。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "ビットのカード例0101は1ビットではなく4ビット。精度のカード例binary64/53ビットは本文未導入で、何の53か説明なし。17.6の『変換時の損失』カードも003/007の章末の目的に合わせられる。"
+    },
+    {
+      "id": "C18-01",
+      "sections": [
+        "import-execution"
+      ],
+      "category": "readability",
+      "anchor": "ファイルの外側に書いたprint",
+      "finding": "ファイルの外側は初学者には別ファイルを指すように読める。意図はモジュールのトップレベル、すなわちこの例の関数定義や条件分岐の外にあるprint。読み込み時の実行という新しい概念なので曖昧さを残さない。",
+      "fix": "『関数の外にあり、条件によって実行を制限されていないモジュールのトップレベルのprint』などと具体化。ifガードの説明はこの実行例の文脈に限定する。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "ファイルの外側は初学者には別ファイルを指すように読める。意図はモジュールのトップレベル、すなわちこの例の関数定義や条件分岐の外にあるprint。読み込み時の実行という新しい概念なので曖昧さを残さない。"
+    },
+    {
+      "id": "C18-02",
+      "sections": [
+        "standard-tools"
+      ],
+      "category": "readability",
+      "anchor": "乱数を秘密情報の生成へ使うなど",
+      "finding": "randomを列挙した直後に秘密情報の生成を例示しているため、randomをパスワード等へ用いてよいと読める。公式仕様ではrandomは暗号用途に不適切。",
+      "fix": "通常の乱数と秘密情報生成の用途を区別し、秘密情報の生成はrandomではなくsecrets等の適切な機能を公式資料で確認すると明記。deepcopy実例は維持。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "randomを列挙した直後に秘密情報の生成を例示しているため、randomをパスワード等へ用いてよいと読める。公式仕様ではrandomは暗号用途に不適切。"
+    },
+    {
+      "id": "C18-03",
+      "sections": [
+        "multi-file-check"
+      ],
+      "category": "assessment",
+      "anchor": "次の二ファイルで端末からmain.pyを実行すると",
+      "finding": "初見必須のprices/mainの読解で、ファイルが同じディレクトリにある前提が問題文にない。正答の説明だけで後から同一ディレクトリを仮定。さらにpytest模擬評価は合否数のみで実ログの期待・実結果の読解を測らない。",
+      "fix": "同じ教材ディレクトリに二ファイルを置き通常のPythonで実行する前提を明記。pytest必須問を期待/実際の値、失敗したテスト名または収集数の読解へ強化する。設問ID保全・revision更新。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "初見必須のprices/mainの読解で、ファイルが同じディレクトリにある前提が問題文にない。正答の説明だけで後から同一ディレクトリを仮定。さらにpytest模擬評価は合否数のみで実ログの期待・実結果の読解を測らない。"
+    },
+    {
+      "id": "C19-01",
+      "sections": [
+        "automation-mini"
+      ],
+      "category": "readability",
+      "anchor": "次に入力を負数に変えた実行例では、合計3を保存",
+      "finding": "説明には負数へ変えた具体的入力がなく、3の導出を学習者が再現しにくい。external_only例の実際の値は-4と7。空の表もヘッダーのみと完全に空のファイルが区別されていない。",
+      "fix": "模擬CSV amount\\n-4\\n7 と結果 {\"total\":3} を本文の独立した記録に提示し、期待は保存拒否と明示。空の表は必要ヘッダーあり・データ行なしと定義し、ヘッダー不備は別に検査する。任意実習の位置づけは維持。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "説明には負数へ変えた具体的入力がなく、3の導出を学習者が再現しにくい。external_only例の実際の値は-4と7。空の表もヘッダーのみと完全に空のファイルが区別されていない。"
+    },
+    {
+      "id": "C20-01",
+      "sections": [
+        "class-purpose",
+        "instance",
+        "class-method"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "increment()",
+      "finding": "20.1の振る舞いカードはincrement()だが本文の名前はincrease。20.2はMeter/Box例なのにinstance/attributeカード例Counter(2)/c.value。20.3はx.incrementとs.addなのにmethod/bound_methodカードはc.increase。個々の対象と操作を追う章で別の名前に置き換わるため読解の妨げ。",
+      "fix": "各局所カードの例・説明を当該節のコードに一致させる（20.1 increase(c)/c.increase、20.2 Meter(3)/a.value、20.3 x.increment()/operation=s.add）。章限定の一般辞典と他章の局所カードを区別。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "20.1の振る舞いカードはincrement()だが本文の名前はincrease。20.2はMeter/Box例なのにinstance/attributeカード例Counter(2)/c.value。20.3はx.incrementとs.addなのにmethod/bound_methodカードはc.increase。個々の対象と操作を追う章で別の名前に置き換わるため読解の妨げ。"
+    },
+    {
+      "id": "C20-02",
+      "sections": [
+        "inheritance"
+      ],
+      "category": "assessment",
+      "anchor": "Discount()のcost()の表示は何ですか？",
+      "finding": "式Discount().cost()の値を得ることと画面表示を混同する表現。本文はfor内のprintを実行している。",
+      "fix": "『Discount().cost()の戻り値は何ですか？』にするか、print(Discount().cost())を独立したコード欄で示し表示を問う。revision更新。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "式Discount().cost()の値を得ることと画面表示を混同する表現。本文はfor内のprintを実行している。"
     }
   ],
   "drafts": {
