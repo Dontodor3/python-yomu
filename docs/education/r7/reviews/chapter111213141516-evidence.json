@@ -1,7 +1,7 @@
 {
-  "status": "independent_review_failed",
+  "status": "correction_ci_pending",
   "baseline": "efbb1b43e283d0017518c67ed13f481957cd8566",
-  "candidate_commit": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
+  "candidate_commit": null,
   "scope": {
     "chapters": [
       11,
@@ -294,753 +294,20 @@
   },
   "author_review": {
     "status": "reviewed_with_limits",
-    "scope": "第13〜16章全30節の本文・例・設問・局所辞典を著者点検・改訂し、節別記録を保存。第11・12章は11.6の局所例の修正と厳密差分を継承。",
-    "record": "docs/education/r7/reviews/chapter13141516-author.json",
-    "limits": "旧版全意味単位比較、候補語個別除外台帳、全CI、独立教育審査、人間試読、実機・独立ブラウザ再実行は未完。第14章の模擬記録は実機操作の証拠でない。",
-    "mechanical_verification": "CI/fingerprint確定。著者点検の既存限界は維持。"
+    "scope": "第13〜16章独立審査の11欠陥グループを局所修正。第11・12章の現行原稿は不変。",
+    "record": "docs/education/r7/reviews/chapter111213141516-corrections.json",
+    "limits": "修正後機械検査、独立再審査、旧全意味単位比較、全候補語除外理由台帳、人間試読・実機未完。"
   },
   "ci": {
-    "run_id": 49725769656,
-    "run_attempt": 1,
-    "job_id": 153179913583,
-    "status": "completed",
-    "conclusion": "success",
-    "scope": "verify_job",
-    "workflow_status_at_capture": "in_progress",
-    "steps": [
-      {
-        "name": "Set up job",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 1,
-        "started_at": "2026-12-16T05:21:53Z",
-        "completed_at": "2026-12-16T05:21:54Z"
-      },
-      {
-        "name": "Run actions/checkout@v4",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 2,
-        "started_at": "2026-12-16T05:21:54Z",
-        "completed_at": "2026-12-16T05:21:56Z"
-      },
-      {
-        "name": "Run actions/setup-python@v5",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 3,
-        "started_at": "2026-12-16T05:21:56Z",
-        "completed_at": "2026-12-16T05:21:56Z"
-      },
-      {
-        "name": "Run python scripts/check_curriculum_r3.py",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 4,
-        "started_at": "2026-12-16T05:21:56Z",
-        "completed_at": "2026-12-16T05:21:57Z"
-      },
-      {
-        "name": "Run python tests/test_r6_pipeline.py",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 5,
-        "started_at": "2026-12-16T05:21:57Z",
-        "completed_at": "2026-12-16T05:21:57Z"
-      },
-      {
-        "name": "Run python tests/test_r7_pipeline.py",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 6,
-        "started_at": "2026-12-16T05:21:57Z",
-        "completed_at": "2026-12-16T05:22:07Z"
-      },
-      {
-        "name": "Run python tests/test_r7_ci_finalize.py",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 7,
-        "started_at": "2026-12-16T05:22:07Z",
-        "completed_at": "2026-12-16T05:22:07Z"
-      },
-      {
-        "name": "Run python tests/test_r7_batch.py",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 8,
-        "started_at": "2026-12-16T05:22:07Z",
-        "completed_at": "2026-12-16T05:22:08Z"
-      },
-      {
-        "name": "Run python scripts/r7_pipeline.py assessment-refresh",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 9,
-        "started_at": "2026-12-16T05:22:08Z",
-        "completed_at": "2026-12-16T05:22:11Z"
-      },
-      {
-        "name": "Run python scripts/r7_pipeline.py chapter78",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 10,
-        "started_at": "2026-12-16T05:22:11Z",
-        "completed_at": "2026-12-16T05:22:12Z"
-      },
-      {
-        "name": "Run python scripts/r7_pipeline.py chapter910",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 11,
-        "started_at": "2026-12-16T05:22:12Z",
-        "completed_at": "2026-12-16T05:22:17Z"
-      },
-      {
-        "name": "Run python scripts/r7_pipeline.py chapter1112",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 12,
-        "started_at": "2026-12-16T05:22:17Z",
-        "completed_at": "2026-12-16T05:22:22Z"
-      },
-      {
-        "name": "Run python scripts/r7_batch.py",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 13,
-        "started_at": "2026-12-16T05:22:22Z",
-        "completed_at": "2026-12-16T05:22:27Z"
-      },
-      {
-        "name": "Prepare all chapter packets",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 14,
-        "started_at": "2026-12-16T05:22:27Z",
-        "completed_at": "2026-12-16T05:22:30Z"
-      },
-      {
-        "name": "Run python scripts/build_redesign_r3.py",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 15,
-        "started_at": "2026-12-16T05:22:30Z",
-        "completed_at": "2026-12-16T05:22:35Z"
-      },
-      {
-        "name": "Run actions/setup-python@v5",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 16,
-        "started_at": "2026-12-16T05:22:35Z",
-        "completed_at": "2026-12-16T05:22:35Z"
-      },
-      {
-        "name": "Run python scripts/build_redesign_r3.py",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 17,
-        "started_at": "2026-12-16T05:22:35Z",
-        "completed_at": "2026-12-16T05:22:39Z"
-      },
-      {
-        "name": "Run actions/upload-artifact@v4",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 18,
-        "started_at": "2026-12-16T05:22:39Z",
-        "completed_at": "2026-12-16T05:22:40Z"
-      },
-      {
-        "name": "Run pip install -r requirements-test.txt",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 19,
-        "started_at": "2026-12-16T05:22:40Z",
-        "completed_at": "2026-12-16T05:22:44Z"
-      },
-      {
-        "name": "Run python -m playwright install --with-deps chromium",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 20,
-        "started_at": "2026-12-16T05:22:44Z",
-        "completed_at": "2026-12-16T05:23:05Z"
-      },
-      {
-        "name": "Run python tests/redesign_r3_browser.py",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 21,
-        "started_at": "2026-12-16T05:23:05Z",
-        "completed_at": "2026-12-16T05:30:17Z"
-      },
-      {
-        "name": "Run python tests/r6_run_browser.py",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 22,
-        "started_at": "2026-12-16T05:30:17Z",
-        "completed_at": "2026-12-16T05:30:20Z"
-      },
-      {
-        "name": "Run python tests/r6_math_browser.py",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 23,
-        "started_at": "2026-12-16T05:30:20Z",
-        "completed_at": "2026-12-16T05:30:28Z"
-      },
-      {
-        "name": "Run python tests/r6_runtime.py",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 24,
-        "started_at": "2026-12-16T05:30:28Z",
-        "completed_at": "2026-12-16T05:30:59Z"
-      },
-      {
-        "name": "Verify original assets and old version regression",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 25,
-        "started_at": "2026-12-16T05:30:59Z",
-        "completed_at": "2026-12-16T05:34:20Z"
-      },
-      {
-        "name": "Upload mechanical evidence",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 26,
-        "started_at": "2026-12-16T05:34:20Z",
-        "completed_at": "2026-12-16T05:34:23Z"
-      },
-      {
-        "name": "Post Run actions/setup-python@v5",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 50,
-        "started_at": "2026-12-16T05:34:23Z",
-        "completed_at": "2026-12-16T05:34:23Z"
-      },
-      {
-        "name": "Post Run actions/setup-python@v5",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 51,
-        "started_at": "2026-12-16T05:34:23Z",
-        "completed_at": "2026-12-16T05:34:23Z"
-      },
-      {
-        "name": "Post Run actions/checkout@v4",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 52,
-        "started_at": "2026-12-16T05:34:23Z",
-        "completed_at": "2026-12-16T05:34:23Z"
-      },
-      {
-        "name": "Complete job",
-        "status": "completed",
-        "conclusion": "success",
-        "number": 53,
-        "started_at": "2026-12-16T05:34:23Z",
-        "completed_at": "2026-12-16T05:34:23Z"
-      }
-    ],
-    "artifacts": [
-      {
-        "id": 16965778282,
-        "name": "r7-pilot-evidence-1",
-        "expired": false,
-        "digest": "sha256:df38808413f9fb7abb0aa92ad20fdaabe2bfef7f32273c556bbced0e9bdae50b"
-      },
-      {
-        "id": 16965538024,
-        "name": "r7-preview-html-1",
-        "expired": false,
-        "digest": "sha256:80da3a9d8bb8fb1147b450bb20455d67be2abf76c26c4fbf6bf8f5093f2693ae"
-      }
-    ]
+    "status": "pending",
+    "conclusion": null
   },
-  "fingerprints": {
-    "failure-kinds": "53bb2b3d09e5725b9d07822c7352f22e4a372db6896117994ae0951d67780065",
-    "traceback": "ac8d760021429a540d6a8f0efa33287f39794886e41d46cab573b8b8d1946246",
-    "debug": "288bbedac0087f7d228cac9d0517ef65a97f5e98961b3cc7d8119975e134a2d5",
-    "handle": "8494736bf7150d2a9291051b229f2b91be7a4f08b54b2c71d32c6ec10567ea2e",
-    "raise-cleanup": "15dfacad884f68d00304838d9d7209bdd02d5b102b6292ad3740dcd8f68326f6",
-    "validate": "9acdfa799c34b1fd041847b824983f868acc0bc0f8be7435dae09362c97fb5a2",
-    "debug-check": "ada9f7ec529bd2427d46ec0ea2582afd2c7eb2293f185ef239f920b91b60943f",
-    "decompose": "56920f595310096346b09b13426fb5ce6ad314eb1fa1fa3219c253acbc658f0d",
-    "scope": "5e2f24f06e8d6675b7f1d2e7f069f3304329e94aa4bdbc0d888b50be81f675cd",
-    "arguments": "259659907f7ddc5fb13a9b9e76072279600b87e84952abf3a9936557acc1bb45",
-    "defaults": "3070f978b50fb71e698578392c4be2f8205645a517ab286286f383eba28c7d66",
-    "effects": "c5b5b94246f9d97b6e2f4c3c36e147c6977201c66b053890a076858f1b5323b8",
-    "recursion": "77b48a16711b76882d321e0442338b0b829fe2482827d548566a5b9659984403",
-    "design-check": "c52616d54bf7fa59eaa4b2f2f74dd845da64a4a4c9c9e0121716c6fdca0aa7eb",
-    "test-oracle": "e4c8a0228a5808668ed31a915db447e93b39ac442840281591ab5241a1bf23db",
-    "partition": "2e1a6b0a2673c55af5bec550bf13ac286820e2915b29f399fc9e0c28723d2109",
-    "assertion": "151aec4a289bacb4f60facdf537f06ceab8bdf596c9e6df63d4a9e90be860877",
-    "test-level": "19230b43cbaa7af3023155e70f4a27888f731e4a2b05cdfb20e9aab8086e2f09",
-    "test-quality": "587a3e295a357fd0352cd329ef642709a99e90d440f289aafad0cc36348efcdd",
-    "ai-test": "b4829845503897b718d5e1a0770d8ff3008d1646d4a6f89db260000dcdbcb632",
-    "core-gate": "1521c529ff68b9bf7175d92af94ec1f4c15b21334952c5acf588623d06643552",
-    "computer-system": "97fdbee0bcd214d3735e86551fb8478955e47522718251f195c54e009c5978f0",
-    "paths": "650f7366596338066a351ee398219b04f42e639bc040f882e6f39e3c0c5518e7",
-    "terminal": "9b6675340397827f3691d1c8ef63b786fa9f9eaee4a31f4f604410d364a1b4ed",
-    "env": "a72befc0fd8e2db1c177e79c14b09771051073dc406fdf3fe9d71ddd556c0c4c",
-    "git-basics": "01054782556f0308004eba133b94b8f68ee384fdf1b834ee386281496558a3f8",
-    "git-branch": "af7a8144276fd87b4873dfe90ad87edbf91a385237621147d222096421322bc2",
-    "env-check": "3a44925b4bac38f669ad171c78f8b0f8ef2cd595e2296f3e99284d6b73db5ed4",
-    "algorithm": "2736e187b63c6e4cd22faec51ae46d653d3baf61e73a75d39396ba7478dacc64",
-    "correctness": "24ac00fb4c8304126140c7be8f1302bdfad867a73f06266f61f7d504d4a9c5f6",
-    "search": "e5b86eb4c96e2c28b642ce54e51b90851dff859b192d648e1ab419534ec2ffde",
-    "sort": "62b03ceb37a3b533b57aa88eb689468f9b6ada111a4a71e260757c331d0a3268",
-    "complexity": "e2f695580e982ea0a067d2bd304c287fcbe240fde3bdfec0a764140252465be7",
-    "measure": "308d7eec3ef62a1716fa6ff70705602ab8fdda5b675e77be0cda06404ef01909",
-    "algo-check": "cde54b5289731e013c78bd1dda5ab225e67feacb4fda8a291a63e32d5ad0606a",
-    "eval-order": "e2a751f3504350ab6ae22f0f1bb6fcad2ae13f9ee72f7718cdfbd6e55663f333",
-    "truthiness": "555a6fe1dd50f9d94157c930fb3467f63a7b381f8eb80dbb96a66e5476729fa7",
-    "assign-advanced": "2abce571bb2e4e6578a641df93f01f0bdeeb60b5a07e0f82a1ec56818fc880b4",
-    "conditional-expression": "3bcfc5742f5a1377e399c5fad47110ddaeb198ea9f3097d9e88503eaa459384f",
-    "comprehension": "ff26b6015480218d5c49f2a6ee462fc633ce4f7abeb140066fa3fa33b803e531",
-    "iteration": "97185100d5eb43ec29dff655a9bb3456a7441ee645df652e7c94d0e23eb08027",
-    "lazy": "c3f3eb923cce07d075fe61dff854cb4099986ee76de26d3680ba2879b2c1958b",
-    "function-values": "aa31bca8e18dcf09db694af22f00ddbf3cbb59a402f33738b9ee44577bcd87a4",
-    "syntax2-check": "6151a8da4ac1bdd58488f31c7329ada5be41674ca49fe1fa173a0955099ba4a7"
-  },
-  "fingerprint_status": "verified_from_candidate_ci",
-  "verification": {
-    "candidate_commit": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
-    "verified_head": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
-    "baseline": "efbb1b43e283d0017518c67ed13f481957cd8566",
-    "approved_fingerprints": {
-      "run": "5bb507b1ce2dc66526ae3eed040bc4feaed927b64a878705cb0697f866cc835b",
-      "data-flow": "ecb2eb6bc877534e9cfa32fee801c04d9d4a97842becfff5e9849e0315772288",
-      "language": "6de0060b1260828da881706f9056db07f1ed8bd4f220dc7b77b6bb2ec336834d",
-      "run-modes": "a4e1f4856e78049cb60f48e8d11f1dd727a1b960cc6535a5af76711d8ac7ec4a",
-      "expect": "aaca4cb47e48abec5e04f065ce5439c27e150be1c38a7b1f8d86668da385380c",
-      "entry-check": "49ab57c61dd3c76b2330e8169f34d9798c466e2270ea2f6a584f685c5f181cf4",
-      "value": "ab11b6bf57ffdcc763d3b28c756a6358ebbecc08f45c899eefdaf2438f09a023",
-      "type": "95ca73315db2c192d0d864f5ffb1e366e853ebd0e15a20d48c7a47e304532a97",
-      "expr": "dce2960074c61651756f7387b9f7285beb5c364f3d6aec3bf7f782644ebf0e68",
-      "operator": "e96f5e90b85c00005c00820a2591b4efc910974204484d84681c7b883eb2fc7d",
-      "arith": "0989be23f1d926f9256bf609d6c972e063e82a6efcc2482b11535896f13a9197",
-      "precedence": "c2e2124f4068c4b018d62305aac1d6976ce24eca70ea9f03b8335426c628553a",
-      "value-check": "1a0357ea10af07e83c2052668aadf1c867019c5b5081ca4dc23dbc6e7f439481",
-      "name": "b0d38bdbd9e5eeb7786553cdb3f83c253f0223e681c72004fedbd1b4e026fcc7",
-      "name-rules": "dbb1dfeaf89563a8ed3769d1b925c13b8eed12a93481238023aa2a759f71782e",
-      "object-min": "3f89c4fd3a4ca2269461cf5028fa0fa23862e488695d89c5b67578208e96637a",
-      "rebind": "5b586805d8149a0a136b8440f6513e3294185c9db412d636ba784c31bfbe350e",
-      "statement": "84043fae5c6b07b9b4f82564de4a6e0f7c0927de8ed5ae9f6d3407790f661d9f",
-      "unbound": "0be5405ce559b9eed2434a307f1a2ea6f590a8d9ececf251870fd5250cb19e89",
-      "state-check": "27fcf8a15ba7161cc269818f6433e8736fa2066d7169a5fd95d02204896d53a9",
-      "call": "d81dc114ada2aacebd17a5a0c98b79692784aca2523d1531b77b0f7b7a424d2f",
-      "return-value": "dc9c576739e8621d5a76e99daaa0b4f08663ed538cd49a65ff9c4d013dde1904",
-      "define": "c105ef9e03ac28ef00d05b3a1076f9d0291ce955be44c316a2125608b852888c",
-      "call-frame": "35801bb0f9fe40f38242a2d50d4ab8f458b880f0e2f048f6dff9ec9a441bdab8",
-      "function-contract": "798853e271ffccc2d77888a3a1f5a4f74b1ffcd7d78c87a52f3512e6706ba11d",
-      "input-convert": "ed725ceb9737c1b79d52ddb376aa6f6b9716bc1652815ec4604c6a40980385d7",
-      "function-check": "b77ee4cf1e19b8441472f6a60c1c88ff8fb5255fe94b29da470da879082d703c",
-      "compare": "8e6b06e8e2a43a0f5a641e1f1e67b34a9eb897ccbaa1ba1eba8bbf42f67f07bf",
-      "if-basic": "5af8b4a90c7fa4233ead90c0946a0505434b3a0a8d2df1993d289c6a37874859",
-      "if-else": "0f5d26bac31df2ef91fbc8c8e6f9cbd5b5d0b4b50980b18d0494176817c842eb",
-      "boolean-logic": "fd11e7e56d3aa9061810fe95f280af54b724d8a5353f8f3da996c704dbbe08d3",
-      "short-circuit": "23f0800e7ef2503ccecaa6d2a34c464ffe99fda3cb373a30ff8f17e6228b1a9d",
-      "nested-if": "bea7879969c78a953afef3712d5e74b5a29b4665a07cfef9fc310af06dbc5a80",
-      "boundary": "02419d6991b4b661f3d5f56b886e5eb194cc7385048ecfafe3bb16b07926977e",
-      "control-check": "f7909a2701ced817461d02cf5c0a33b4b5d05f692d081d2f93443a5d7e150d1a",
-      "sequence": "81f5a2d19fead02388458d866d92c68cb3048c1fb217beeec3cd29a2046f3924",
-      "index": "8c6296a6fed6f3a7f5a06e077a7f910004e33916b68b56025a2d71bf49626fbb",
-      "slice": "b98778abd1c736d38d9a00323749c1e3f6fa4fdf34141a7f2a504b611f232806",
-      "mutate": "0edebc52dab8bb06ca6ad33cd3ec8012ef14651215f1fa288b7eb5b73b0cf034",
-      "method": "fad0d5a11a1c8859cc5f8b842d00742fd04d779dc6991ec180e38224c7df1d1b",
-      "text-ops": "ef673a7ab8d3243c4f7d2db2e8be6da696a1fe0bad964a67cf545af07caf6e7c",
-      "sequence-check": "337e97a5b87b346993705926039a344b0987d23e345080f7eefd925efce22b0d",
-      "for-items": "3289c076e2c9cb62dfce21de47801f36963ef120b1075868d7f545ea7cb296fb",
-      "range": "3d9a13967ff9ffd99f0c1e6502cb0d97cc871ce9d08375d90579d19083d0ec56",
-      "accumulate": "1ff696f578043c0c3e879068abc3d11d998ca1dee2bbe07fa7fbea295da584ac",
-      "count-filter": "5a97056ec3a2c9031fab4d46db4a8f8670c6c137564d6e3ad8e5e6a6e4ab25d5",
-      "while-loop": "d1d9a6e2073241386a7309ad49a8fd8ffa71e8dbcddb32d0661e07fb2ae54545",
-      "loop-control": "6d68bfceef2de95a0d436f25800972d0fc846e8503cb3a323f694164112e1acf",
-      "nested-loop": "6abd24da1bb9abb3ff2c2143d3135bcc05ab3a52257603c53657c39e2eefd854",
-      "loop-check": "b1ba7aeb670fd11729019b9c1bdc29f87ebb27711f65d83bf012a8c90626f213",
-      "tuple": "4ebc7d83da9c7e96bf56a40575fe58fc3b5eac8ad7fcf1bb72c6a22cbf7bfc70",
-      "dictionary": "4bc9c1f6682dd3999007fdc6e73d52829e7649ef4037fe17ca6ffdf9b93020db",
-      "dict-walk": "46ab7a79f5e20e7ea800457b2412b1a6d85ddf8ec184e5f92487ec6edf850a6d",
-      "sets": "78a75197d5eb8c204387d067af09f20ce4ec032a3f4b6325f2271aad5be6e89a",
-      "nested-data": "643f9f0c8d18a8929ff9d797fecd24e513728b80e0bf3e9e1a912c6b44fd5863",
-      "choose-structure": "7741aa1a3e75d1d98c9bfc9fd97efe57961c55821d3db4a392780ab155ff89f8",
-      "structure-check": "29abdba09efdabec7cd4f18dedacb2eb86702f5851ede9954888077beb4acbb8",
-      "object-model": "74f4f6893f3d84b1b139092fa30e1275b66f8cfed1b09b18fda1e0d4ff207f0b",
-      "identity": "9a94e3b7588b6ae15ff119457c2fbe7542a63b94cef385e162b8e9ff45babd29",
-      "sharing": "d408ef4c82bedda191172e6f5738e0844f2148a252ab09fa30776370b561d9d8",
-      "copy": "020c82df1bac4b3f76a7950a6874bdb58b7de69fa40058e9e0fc93f1bc1a3ec0",
-      "args-object": "ee14e30bbe25d88761a34dfa4f98883951dd57df0c25eb28c5349ced009bfcc1",
-      "typing": "b907bc6d4204247a809555e830f5e0f7c4ec7c4e2f5eb5d95f465d23703bd7a8",
-      "hashable": "2f0c14e2753b24668bb71c7611c5afd154a71625e3cbff7f2acf7a50a291c01c",
-      "object-check": "9fdf32567686fca2267e83a86ca32622623a946c3252c8e7374878342d68b42e",
-      "symbols": "ab93a832f98072c3236eb0f8788ca33bf70dc81db1525edf7e8c981cb9737563",
-      "token": "c8ef0c4316206858610077168e1b6702e2b7d9591ad24c8217831883a68c9e71",
-      "syntax": "4e24deaa470f76f4c1b46ad3fcc802917991bc8267b71111ea0f17f35ed69a05",
-      "lines": "2450ff3a18a513716a331b9011b4d4cfd42fd2a7c1eb25e321604ecfef62765e",
-      "expression-statement": "ae2e26b7519207070078604414217c2f2d2f05ec8b1b6908f1df3795079d3b88",
-      "assignment-symbol": "080fdd8a86dab4d3c367bb70e81097498fc48817b0f50c99421b106f5a2258d9",
-      "syntax-check": "373dd66189c4a146abd6539c7d3962c65e5e55628059f00dc002adb30ca9a13c"
-    },
-    "approved_fingerprint_count": 72,
-    "approved_mismatch": [],
-    "new_fingerprint_count": 44,
-    "counts": [
-      {
-        "chapter": 11,
-        "fingerprints": {
-          "failure-kinds": "53bb2b3d09e5725b9d07822c7352f22e4a372db6896117994ae0951d67780065",
-          "traceback": "ac8d760021429a540d6a8f0efa33287f39794886e41d46cab573b8b8d1946246",
-          "debug": "288bbedac0087f7d228cac9d0517ef65a97f5e98961b3cc7d8119975e134a2d5",
-          "handle": "8494736bf7150d2a9291051b229f2b91be7a4f08b54b2c71d32c6ec10567ea2e",
-          "raise-cleanup": "15dfacad884f68d00304838d9d7209bdd02d5b102b6292ad3740dcd8f68326f6",
-          "validate": "9acdfa799c34b1fd041847b824983f868acc0bc0f8be7435dae09362c97fb5a2",
-          "debug-check": "ada9f7ec529bd2427d46ec0ea2582afd2c7eb2293f185ef239f920b91b60943f"
-        },
-        "questions": 36,
-        "required": 29,
-        "fresh": 12,
-        "fresh_required": 11,
-        "choice_cues": {
-          "n": 36,
-          "positions": {
-            "0": 12,
-            "1": 12,
-            "2": 12
-          },
-          "longest_first": 16,
-          "longest_last": 18,
-          "shortest_first": 7,
-          "shortest_last": 7
-        },
-        "fresh_cues": {
-          "n": 12,
-          "positions": {
-            "0": 4,
-            "1": 4,
-            "2": 4
-          },
-          "longest_first": 4,
-          "longest_last": 4,
-          "shortest_first": 4,
-          "shortest_last": 3
-        },
-        "executed_question_model_cases": 32,
-        "examples": 25,
-        "terms": 46
-      },
-      {
-        "chapter": 12,
-        "fingerprints": {
-          "decompose": "56920f595310096346b09b13426fb5ce6ad314eb1fa1fa3219c253acbc658f0d",
-          "scope": "5e2f24f06e8d6675b7f1d2e7f069f3304329e94aa4bdbc0d888b50be81f675cd",
-          "arguments": "259659907f7ddc5fb13a9b9e76072279600b87e84952abf3a9936557acc1bb45",
-          "defaults": "3070f978b50fb71e698578392c4be2f8205645a517ab286286f383eba28c7d66",
-          "effects": "c5b5b94246f9d97b6e2f4c3c36e147c6977201c66b053890a076858f1b5323b8",
-          "recursion": "77b48a16711b76882d321e0442338b0b829fe2482827d548566a5b9659984403",
-          "design-check": "c52616d54bf7fa59eaa4b2f2f74dd845da64a4a4c9c9e0121716c6fdca0aa7eb"
-        },
-        "questions": 38,
-        "required": 34,
-        "fresh": 12,
-        "fresh_required": 11,
-        "choice_cues": {
-          "n": 38,
-          "positions": {
-            "0": 12,
-            "1": 13,
-            "2": 13
-          },
-          "longest_first": 16,
-          "longest_last": 16,
-          "shortest_first": 7,
-          "shortest_last": 8
-        },
-        "fresh_cues": {
-          "n": 12,
-          "positions": {
-            "0": 4,
-            "1": 4,
-            "2": 4
-          },
-          "longest_first": 7,
-          "longest_last": 6,
-          "shortest_first": 2,
-          "shortest_last": 1
-        },
-        "executed_question_model_cases": 37,
-        "examples": 25,
-        "terms": 42
-      },
-      {
-        "chapter": 13,
-        "fingerprints": {
-          "test-oracle": "e4c8a0228a5808668ed31a915db447e93b39ac442840281591ab5241a1bf23db",
-          "partition": "2e1a6b0a2673c55af5bec550bf13ac286820e2915b29f399fc9e0c28723d2109",
-          "assertion": "151aec4a289bacb4f60facdf537f06ceab8bdf596c9e6df63d4a9e90be860877",
-          "test-level": "19230b43cbaa7af3023155e70f4a27888f731e4a2b05cdfb20e9aab8086e2f09",
-          "test-quality": "587a3e295a357fd0352cd329ef642709a99e90d440f289aafad0cc36348efcdd",
-          "ai-test": "b4829845503897b718d5e1a0770d8ff3008d1646d4a6f89db260000dcdbcb632",
-          "core-gate": "1521c529ff68b9bf7175d92af94ec1f4c15b21334952c5acf588623d06643552"
-        },
-        "questions": 28,
-        "required": 25,
-        "fresh": 9,
-        "fresh_required": 7,
-        "choice_cues": {
-          "n": 28,
-          "positions": {
-            "0": 10,
-            "1": 12,
-            "2": 6
-          },
-          "longest_first": 16,
-          "longest_last": 11,
-          "shortest_first": 9,
-          "shortest_last": 5
-        },
-        "fresh_cues": {
-          "n": 9,
-          "positions": {
-            "0": 3,
-            "1": 3,
-            "2": 3
-          },
-          "longest_first": 4,
-          "longest_last": 1,
-          "shortest_first": 1,
-          "shortest_last": 2
-        },
-        "executed_question_model_cases": 15,
-        "examples": 13,
-        "terms": 26
-      },
-      {
-        "chapter": 14,
-        "fingerprints": {
-          "computer-system": "97fdbee0bcd214d3735e86551fb8478955e47522718251f195c54e009c5978f0",
-          "paths": "650f7366596338066a351ee398219b04f42e639bc040f882e6f39e3c0c5518e7",
-          "terminal": "9b6675340397827f3691d1c8ef63b786fa9f9eaee4a31f4f604410d364a1b4ed",
-          "env": "a72befc0fd8e2db1c177e79c14b09771051073dc406fdf3fe9d71ddd556c0c4c",
-          "git-basics": "01054782556f0308004eba133b94b8f68ee384fdf1b834ee386281496558a3f8",
-          "git-branch": "af7a8144276fd87b4873dfe90ad87edbf91a385237621147d222096421322bc2",
-          "env-check": "3a44925b4bac38f669ad171c78f8b0f8ef2cd595e2296f3e99284d6b73db5ed4"
-        },
-        "questions": 28,
-        "required": 25,
-        "fresh": 9,
-        "fresh_required": 7,
-        "choice_cues": {
-          "n": 28,
-          "positions": {
-            "0": 11,
-            "1": 7,
-            "2": 10
-          },
-          "longest_first": 12,
-          "longest_last": 10,
-          "shortest_first": 6,
-          "shortest_last": 5
-        },
-        "fresh_cues": {
-          "n": 9,
-          "positions": {
-            "0": 4,
-            "1": 2,
-            "2": 3
-          },
-          "longest_first": 4,
-          "longest_last": 3,
-          "shortest_first": 1,
-          "shortest_last": 1
-        },
-        "executed_question_model_cases": 2,
-        "examples": 2,
-        "terms": 36
-      },
-      {
-        "chapter": 15,
-        "fingerprints": {
-          "algorithm": "2736e187b63c6e4cd22faec51ae46d653d3baf61e73a75d39396ba7478dacc64",
-          "correctness": "24ac00fb4c8304126140c7be8f1302bdfad867a73f06266f61f7d504d4a9c5f6",
-          "search": "e5b86eb4c96e2c28b642ce54e51b90851dff859b192d648e1ab419534ec2ffde",
-          "sort": "62b03ceb37a3b533b57aa88eb689468f9b6ada111a4a71e260757c331d0a3268",
-          "complexity": "e2f695580e982ea0a067d2bd304c287fcbe240fde3bdfec0a764140252465be7",
-          "measure": "308d7eec3ef62a1716fa6ff70705602ab8fdda5b675e77be0cda06404ef01909",
-          "algo-check": "cde54b5289731e013c78bd1dda5ab225e67feacb4fda8a291a63e32d5ad0606a"
-        },
-        "questions": 28,
-        "required": 25,
-        "fresh": 9,
-        "fresh_required": 7,
-        "choice_cues": {
-          "n": 28,
-          "positions": {
-            "0": 8,
-            "1": 12,
-            "2": 8
-          },
-          "longest_first": 14,
-          "longest_last": 11,
-          "shortest_first": 9,
-          "shortest_last": 9
-        },
-        "fresh_cues": {
-          "n": 9,
-          "positions": {
-            "0": 1,
-            "1": 4,
-            "2": 4
-          },
-          "longest_first": 4,
-          "longest_last": 3,
-          "shortest_first": 2,
-          "shortest_last": 3
-        },
-        "executed_question_model_cases": 13,
-        "examples": 11,
-        "terms": 22
-      },
-      {
-        "chapter": 16,
-        "fingerprints": {
-          "eval-order": "e2a751f3504350ab6ae22f0f1bb6fcad2ae13f9ee72f7718cdfbd6e55663f333",
-          "truthiness": "555a6fe1dd50f9d94157c930fb3467f63a7b381f8eb80dbb96a66e5476729fa7",
-          "assign-advanced": "2abce571bb2e4e6578a641df93f01f0bdeeb60b5a07e0f82a1ec56818fc880b4",
-          "conditional-expression": "3bcfc5742f5a1377e399c5fad47110ddaeb198ea9f3097d9e88503eaa459384f",
-          "comprehension": "ff26b6015480218d5c49f2a6ee462fc633ce4f7abeb140066fa3fa33b803e531",
-          "iteration": "97185100d5eb43ec29dff655a9bb3456a7441ee645df652e7c94d0e23eb08027",
-          "lazy": "c3f3eb923cce07d075fe61dff854cb4099986ee76de26d3680ba2879b2c1958b",
-          "function-values": "aa31bca8e18dcf09db694af22f00ddbf3cbb59a402f33738b9ee44577bcd87a4",
-          "syntax2-check": "6151a8da4ac1bdd58488f31c7329ada5be41674ca49fe1fa173a0955099ba4a7"
-        },
-        "questions": 35,
-        "required": 32,
-        "fresh": 10,
-        "fresh_required": 8,
-        "choice_cues": {
-          "n": 35,
-          "positions": {
-            "0": 11,
-            "1": 13,
-            "2": 11
-          },
-          "longest_first": 11,
-          "longest_last": 12,
-          "shortest_first": 11,
-          "shortest_last": 12
-        },
-        "fresh_cues": {
-          "n": 10,
-          "positions": {
-            "0": 4,
-            "1": 3,
-            "2": 3
-          },
-          "longest_first": 5,
-          "longest_last": 4,
-          "shortest_first": 3,
-          "shortest_last": 3
-        },
-        "executed_question_model_cases": 26,
-        "examples": 22,
-        "terms": 24
-      }
-    ],
-    "all_steps_passed": true,
-    "question_model_cases": 125,
-    "all_candidate_runtime_examples": 405,
-    "embedded_runtime_examples": 404,
-    "external_only_examples": [
-      {
-        "lesson": "R3-4.6",
-        "title": "標準Pythonの入力付き例（本教材の実行欄では実行不可）"
-      }
-    ],
-    "browser_pages": 116,
-    "browser_widths": [
-      360,
-      393,
-      768,
-      1280
-    ],
-    "log_evidence": {
-      "browser_checks": 464,
-      "builds": [
-        {
-          "lessons": 116,
-          "embedded_examples": 404,
-          "archive": 96,
-          "math": 17,
-          "python": "3.14.10"
-        },
-        {
-          "lessons": 116,
-          "embedded_examples": 404,
-          "archive": 96,
-          "math": 17,
-          "python": "3.12.16"
-        }
-      ]
-    },
-    "report_sha256": "ccd83959945586154bb5340ead3d94fb1a1bace4fbdc0790ea6d913d1487fd83",
-    "packet_sha256": {
-      "11": "d7158e8576134ecc6f7956675688f3f44e416a83f5dea50bd363e74d11b08649",
-      "12": "e45a30a608580b94cada239d8ba805b26845a8503fb877b9225afe23a6fb2876",
-      "13": "91cc48e34975532c2492fe276e9b67a3f041d3f95c7bb8a2ebb38730b2ed2952",
-      "14": "3dd2d79c9f711dfb357186f6916bcec9592b0cc96a9d10166ba9f44efd7f31e1",
-      "15": "7d9e69f0a5f7499f51a22952ce12347434cfd2af460591deb17d2ec81e40289b",
-      "16": "1b63a972d940c29aa23c5653609c98bb3c48c781fe9f67e2c833bea3c229d067"
-    },
-    "job_log_sha256": "e92820b472c10cd7747dfc0c7bba552d6d3d0184bd009880a553deaf264e8b27",
-    "normalized_job_log_sha256": "d6134f9527e6bed7ce8245e86db1ac901f994924f7e8e38a2bcb8f5b8d088f05",
-    "log_report_matched": true,
-    "review_packets": "r7-pilot-evidence artifact; repository manuscripts canonical",
-    "carry_corrections_passed": true,
-    "carry_corrections_sha256": "edb7ed5b0103ac6ac1bea7c61b460ce6102e84de28fdf119a6239d903561785a",
-    "carry_changed_fingerprints": [
-      "validate",
-      "debug-check"
-    ],
-    "carry_unchanged_fingerprints": [
-      "failure-kinds",
-      "traceback",
-      "debug",
-      "handle",
-      "raise-cleanup",
-      "decompose",
-      "scope",
-      "arguments",
-      "defaults",
-      "effects",
-      "recursion",
-      "design-check"
-    ]
-  },
+  "fingerprints": {},
+  "fingerprint_status": "pending",
+  "verification": null,
   "independent_review": {
-    "status": "failed",
-    "records": [
-      "docs/education/r7/reviews/chapter11-independent.json",
-      "docs/education/r7/reviews/chapter12-independent.json",
-      "docs/education/r7/reviews/chapter13-independent.json",
-      "docs/education/r7/reviews/chapter14-independent.json",
-      "docs/education/r7/reviews/chapter15-independent.json",
-      "docs/education/r7/reviews/chapter16-independent.json"
-    ],
-    "round": "aggregate_first",
-    "preliminary_record": "docs/education/r7/reviews/chapter111213141516-preliminary-independent.json",
-    "sections": 44,
-    "section_passed": 22,
-    "section_failed": 22,
-    "defect_groups": 11,
-    "defects": [
+    "status": "pending",
+    "defects_to_recheck": [
       "C13-01",
       "C13-02",
       "C14-01",
@@ -1053,15 +320,15 @@
       "C16-02",
       "C16-03"
     ],
-    "carry_defect_resolved": [
-      "C1112-01"
+    "previous_records": [
+      "docs/education/r7/reviews/chapter11-independent.json",
+      "docs/education/r7/reviews/chapter12-independent.json",
+      "docs/education/r7/reviews/chapter13-independent.json",
+      "docs/education/r7/reviews/chapter14-independent.json",
+      "docs/education/r7/reviews/chapter15-independent.json",
+      "docs/education/r7/reviews/chapter16-independent.json"
     ],
-    "prior_local_reused": 13,
-    "questions": 193,
-    "new_questions": 119,
-    "blocking_dependency_sections": [],
-    "reviewed_commit": "a036806b498625069213942d11e4aa49c22ec77c",
-    "limits": "現行版CIのverify30工程とfinalize9工程全成功を実APIで確認。実ログの旧72・新44指紋、2版ビルド、464画面チェック、章別193問・98例・125ケースを保存記録と照合。暫定審査の全本文/119問読解を再利用し、現行原稿・局所カード/章辞典・重点設問・旧資産索引・関連旧実本文抜粋と各節目標を確認。旧資産の全意味単位の網羅照合、全辞典候補の個別除外理由台帳、独立CPython実行、独立ブラウザ再実行、実機、人間試読、指紋/成果物ハッシュ独自再生成、公式原典全再取得は未実施。CIの実行結果は機械証拠であり独立実行とは区別。14章記録は模擬であり実機証拠ではない。利用量未計測。"
+    "prior_local_passed": 22
   },
   "carry_previous": {
     "evidence_path": "docs/education/r7/reviews/chapter1112-evidence.json",
@@ -1283,17 +550,777 @@
   },
   "publication": "prohibited",
   "approval": "withheld_chapters_11_16",
-  "next": {
-    "role": "author",
-    "chat": "実行チャット3",
-    "instruction": "R7を再開してください。",
-    "scope": "実行チャット3：集約独立審査で確定した局所欠陥11グループを一括修正し、非影響原稿と局所合格根拠を保全。依存停止範囲は空なので第17〜20章の独立したdraft制作も進める。既存の集約ゲートは全合格まで保留。次期候補化の前に実装上の集約ゲート・carry ledger・CI対象版を整合させ、局所修正のみの往復やCI確認だけの操作を利用者に要求しない。",
-    "recommended_thinking": "高"
-  },
+  "next": "局所修正後の機械検査と第17〜20章のdraft制作を並行。審査への局所往復はしない。",
   "automation": {
     "ready": false,
     "reviewer": "審査チャット2",
     "carry_forward": "既存の13節局所合格は旧版根拠。11.6の変更・依存影響を検査し、13〜16章全節を独立審査。第18章deepcopy実行回収。局所差戻しのみでチャット往復を繰り返さない。正式公開禁止。",
-    "finalized_run": 49725769656
+    "defer_review_to_next_batch": true
+  },
+  "previous_round": {
+    "candidate_commit": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
+    "ci": {
+      "run_id": 49725769656,
+      "run_attempt": 1,
+      "job_id": 153179913583,
+      "status": "completed",
+      "conclusion": "success",
+      "scope": "verify_job",
+      "workflow_status_at_capture": "in_progress",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T05:21:53Z",
+          "completed_at": "2026-12-16T05:21:54Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T05:21:54Z",
+          "completed_at": "2026-12-16T05:21:56Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T05:21:56Z",
+          "completed_at": "2026-12-16T05:21:56Z"
+        },
+        {
+          "name": "Run python scripts/check_curriculum_r3.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T05:21:56Z",
+          "completed_at": "2026-12-16T05:21:57Z"
+        },
+        {
+          "name": "Run python tests/test_r6_pipeline.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T05:21:57Z",
+          "completed_at": "2026-12-16T05:21:57Z"
+        },
+        {
+          "name": "Run python tests/test_r7_pipeline.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T05:21:57Z",
+          "completed_at": "2026-12-16T05:22:07Z"
+        },
+        {
+          "name": "Run python tests/test_r7_ci_finalize.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T05:22:07Z",
+          "completed_at": "2026-12-16T05:22:07Z"
+        },
+        {
+          "name": "Run python tests/test_r7_batch.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T05:22:07Z",
+          "completed_at": "2026-12-16T05:22:08Z"
+        },
+        {
+          "name": "Run python scripts/r7_pipeline.py assessment-refresh",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-16T05:22:08Z",
+          "completed_at": "2026-12-16T05:22:11Z"
+        },
+        {
+          "name": "Run python scripts/r7_pipeline.py chapter78",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-16T05:22:11Z",
+          "completed_at": "2026-12-16T05:22:12Z"
+        },
+        {
+          "name": "Run python scripts/r7_pipeline.py chapter910",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-16T05:22:12Z",
+          "completed_at": "2026-12-16T05:22:17Z"
+        },
+        {
+          "name": "Run python scripts/r7_pipeline.py chapter1112",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-16T05:22:17Z",
+          "completed_at": "2026-12-16T05:22:22Z"
+        },
+        {
+          "name": "Run python scripts/r7_batch.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-16T05:22:22Z",
+          "completed_at": "2026-12-16T05:22:27Z"
+        },
+        {
+          "name": "Prepare all chapter packets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-16T05:22:27Z",
+          "completed_at": "2026-12-16T05:22:30Z"
+        },
+        {
+          "name": "Run python scripts/build_redesign_r3.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-16T05:22:30Z",
+          "completed_at": "2026-12-16T05:22:35Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-16T05:22:35Z",
+          "completed_at": "2026-12-16T05:22:35Z"
+        },
+        {
+          "name": "Run python scripts/build_redesign_r3.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-16T05:22:35Z",
+          "completed_at": "2026-12-16T05:22:39Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-16T05:22:39Z",
+          "completed_at": "2026-12-16T05:22:40Z"
+        },
+        {
+          "name": "Run pip install -r requirements-test.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-16T05:22:40Z",
+          "completed_at": "2026-12-16T05:22:44Z"
+        },
+        {
+          "name": "Run python -m playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-16T05:22:44Z",
+          "completed_at": "2026-12-16T05:23:05Z"
+        },
+        {
+          "name": "Run python tests/redesign_r3_browser.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-16T05:23:05Z",
+          "completed_at": "2026-12-16T05:30:17Z"
+        },
+        {
+          "name": "Run python tests/r6_run_browser.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-16T05:30:17Z",
+          "completed_at": "2026-12-16T05:30:20Z"
+        },
+        {
+          "name": "Run python tests/r6_math_browser.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-16T05:30:20Z",
+          "completed_at": "2026-12-16T05:30:28Z"
+        },
+        {
+          "name": "Run python tests/r6_runtime.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-16T05:30:28Z",
+          "completed_at": "2026-12-16T05:30:59Z"
+        },
+        {
+          "name": "Verify original assets and old version regression",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-16T05:30:59Z",
+          "completed_at": "2026-12-16T05:34:20Z"
+        },
+        {
+          "name": "Upload mechanical evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-16T05:34:20Z",
+          "completed_at": "2026-12-16T05:34:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 50,
+          "started_at": "2026-12-16T05:34:23Z",
+          "completed_at": "2026-12-16T05:34:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 51,
+          "started_at": "2026-12-16T05:34:23Z",
+          "completed_at": "2026-12-16T05:34:23Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52,
+          "started_at": "2026-12-16T05:34:23Z",
+          "completed_at": "2026-12-16T05:34:23Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 53,
+          "started_at": "2026-12-16T05:34:23Z",
+          "completed_at": "2026-12-16T05:34:23Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16965778282,
+          "name": "r7-pilot-evidence-1",
+          "expired": false,
+          "digest": "sha256:df38808413f9fb7abb0aa92ad20fdaabe2bfef7f32273c556bbced0e9bdae50b"
+        },
+        {
+          "id": 16965538024,
+          "name": "r7-preview-html-1",
+          "expired": false,
+          "digest": "sha256:80da3a9d8bb8fb1147b450bb20455d67be2abf76c26c4fbf6bf8f5093f2693ae"
+        }
+      ]
+    },
+    "fingerprints": {
+      "failure-kinds": "53bb2b3d09e5725b9d07822c7352f22e4a372db6896117994ae0951d67780065",
+      "traceback": "ac8d760021429a540d6a8f0efa33287f39794886e41d46cab573b8b8d1946246",
+      "debug": "288bbedac0087f7d228cac9d0517ef65a97f5e98961b3cc7d8119975e134a2d5",
+      "handle": "8494736bf7150d2a9291051b229f2b91be7a4f08b54b2c71d32c6ec10567ea2e",
+      "raise-cleanup": "15dfacad884f68d00304838d9d7209bdd02d5b102b6292ad3740dcd8f68326f6",
+      "validate": "9acdfa799c34b1fd041847b824983f868acc0bc0f8be7435dae09362c97fb5a2",
+      "debug-check": "ada9f7ec529bd2427d46ec0ea2582afd2c7eb2293f185ef239f920b91b60943f",
+      "decompose": "56920f595310096346b09b13426fb5ce6ad314eb1fa1fa3219c253acbc658f0d",
+      "scope": "5e2f24f06e8d6675b7f1d2e7f069f3304329e94aa4bdbc0d888b50be81f675cd",
+      "arguments": "259659907f7ddc5fb13a9b9e76072279600b87e84952abf3a9936557acc1bb45",
+      "defaults": "3070f978b50fb71e698578392c4be2f8205645a517ab286286f383eba28c7d66",
+      "effects": "c5b5b94246f9d97b6e2f4c3c36e147c6977201c66b053890a076858f1b5323b8",
+      "recursion": "77b48a16711b76882d321e0442338b0b829fe2482827d548566a5b9659984403",
+      "design-check": "c52616d54bf7fa59eaa4b2f2f74dd845da64a4a4c9c9e0121716c6fdca0aa7eb",
+      "test-oracle": "e4c8a0228a5808668ed31a915db447e93b39ac442840281591ab5241a1bf23db",
+      "partition": "2e1a6b0a2673c55af5bec550bf13ac286820e2915b29f399fc9e0c28723d2109",
+      "assertion": "151aec4a289bacb4f60facdf537f06ceab8bdf596c9e6df63d4a9e90be860877",
+      "test-level": "19230b43cbaa7af3023155e70f4a27888f731e4a2b05cdfb20e9aab8086e2f09",
+      "test-quality": "587a3e295a357fd0352cd329ef642709a99e90d440f289aafad0cc36348efcdd",
+      "ai-test": "b4829845503897b718d5e1a0770d8ff3008d1646d4a6f89db260000dcdbcb632",
+      "core-gate": "1521c529ff68b9bf7175d92af94ec1f4c15b21334952c5acf588623d06643552",
+      "computer-system": "97fdbee0bcd214d3735e86551fb8478955e47522718251f195c54e009c5978f0",
+      "paths": "650f7366596338066a351ee398219b04f42e639bc040f882e6f39e3c0c5518e7",
+      "terminal": "9b6675340397827f3691d1c8ef63b786fa9f9eaee4a31f4f604410d364a1b4ed",
+      "env": "a72befc0fd8e2db1c177e79c14b09771051073dc406fdf3fe9d71ddd556c0c4c",
+      "git-basics": "01054782556f0308004eba133b94b8f68ee384fdf1b834ee386281496558a3f8",
+      "git-branch": "af7a8144276fd87b4873dfe90ad87edbf91a385237621147d222096421322bc2",
+      "env-check": "3a44925b4bac38f669ad171c78f8b0f8ef2cd595e2296f3e99284d6b73db5ed4",
+      "algorithm": "2736e187b63c6e4cd22faec51ae46d653d3baf61e73a75d39396ba7478dacc64",
+      "correctness": "24ac00fb4c8304126140c7be8f1302bdfad867a73f06266f61f7d504d4a9c5f6",
+      "search": "e5b86eb4c96e2c28b642ce54e51b90851dff859b192d648e1ab419534ec2ffde",
+      "sort": "62b03ceb37a3b533b57aa88eb689468f9b6ada111a4a71e260757c331d0a3268",
+      "complexity": "e2f695580e982ea0a067d2bd304c287fcbe240fde3bdfec0a764140252465be7",
+      "measure": "308d7eec3ef62a1716fa6ff70705602ab8fdda5b675e77be0cda06404ef01909",
+      "algo-check": "cde54b5289731e013c78bd1dda5ab225e67feacb4fda8a291a63e32d5ad0606a",
+      "eval-order": "e2a751f3504350ab6ae22f0f1bb6fcad2ae13f9ee72f7718cdfbd6e55663f333",
+      "truthiness": "555a6fe1dd50f9d94157c930fb3467f63a7b381f8eb80dbb96a66e5476729fa7",
+      "assign-advanced": "2abce571bb2e4e6578a641df93f01f0bdeeb60b5a07e0f82a1ec56818fc880b4",
+      "conditional-expression": "3bcfc5742f5a1377e399c5fad47110ddaeb198ea9f3097d9e88503eaa459384f",
+      "comprehension": "ff26b6015480218d5c49f2a6ee462fc633ce4f7abeb140066fa3fa33b803e531",
+      "iteration": "97185100d5eb43ec29dff655a9bb3456a7441ee645df652e7c94d0e23eb08027",
+      "lazy": "c3f3eb923cce07d075fe61dff854cb4099986ee76de26d3680ba2879b2c1958b",
+      "function-values": "aa31bca8e18dcf09db694af22f00ddbf3cbb59a402f33738b9ee44577bcd87a4",
+      "syntax2-check": "6151a8da4ac1bdd58488f31c7329ada5be41674ca49fe1fa173a0955099ba4a7"
+    },
+    "verification": {
+      "candidate_commit": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
+      "verified_head": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
+      "baseline": "efbb1b43e283d0017518c67ed13f481957cd8566",
+      "approved_fingerprints": {
+        "run": "5bb507b1ce2dc66526ae3eed040bc4feaed927b64a878705cb0697f866cc835b",
+        "data-flow": "ecb2eb6bc877534e9cfa32fee801c04d9d4a97842becfff5e9849e0315772288",
+        "language": "6de0060b1260828da881706f9056db07f1ed8bd4f220dc7b77b6bb2ec336834d",
+        "run-modes": "a4e1f4856e78049cb60f48e8d11f1dd727a1b960cc6535a5af76711d8ac7ec4a",
+        "expect": "aaca4cb47e48abec5e04f065ce5439c27e150be1c38a7b1f8d86668da385380c",
+        "entry-check": "49ab57c61dd3c76b2330e8169f34d9798c466e2270ea2f6a584f685c5f181cf4",
+        "value": "ab11b6bf57ffdcc763d3b28c756a6358ebbecc08f45c899eefdaf2438f09a023",
+        "type": "95ca73315db2c192d0d864f5ffb1e366e853ebd0e15a20d48c7a47e304532a97",
+        "expr": "dce2960074c61651756f7387b9f7285beb5c364f3d6aec3bf7f782644ebf0e68",
+        "operator": "e96f5e90b85c00005c00820a2591b4efc910974204484d84681c7b883eb2fc7d",
+        "arith": "0989be23f1d926f9256bf609d6c972e063e82a6efcc2482b11535896f13a9197",
+        "precedence": "c2e2124f4068c4b018d62305aac1d6976ce24eca70ea9f03b8335426c628553a",
+        "value-check": "1a0357ea10af07e83c2052668aadf1c867019c5b5081ca4dc23dbc6e7f439481",
+        "name": "b0d38bdbd9e5eeb7786553cdb3f83c253f0223e681c72004fedbd1b4e026fcc7",
+        "name-rules": "dbb1dfeaf89563a8ed3769d1b925c13b8eed12a93481238023aa2a759f71782e",
+        "object-min": "3f89c4fd3a4ca2269461cf5028fa0fa23862e488695d89c5b67578208e96637a",
+        "rebind": "5b586805d8149a0a136b8440f6513e3294185c9db412d636ba784c31bfbe350e",
+        "statement": "84043fae5c6b07b9b4f82564de4a6e0f7c0927de8ed5ae9f6d3407790f661d9f",
+        "unbound": "0be5405ce559b9eed2434a307f1a2ea6f590a8d9ececf251870fd5250cb19e89",
+        "state-check": "27fcf8a15ba7161cc269818f6433e8736fa2066d7169a5fd95d02204896d53a9",
+        "call": "d81dc114ada2aacebd17a5a0c98b79692784aca2523d1531b77b0f7b7a424d2f",
+        "return-value": "dc9c576739e8621d5a76e99daaa0b4f08663ed538cd49a65ff9c4d013dde1904",
+        "define": "c105ef9e03ac28ef00d05b3a1076f9d0291ce955be44c316a2125608b852888c",
+        "call-frame": "35801bb0f9fe40f38242a2d50d4ab8f458b880f0e2f048f6dff9ec9a441bdab8",
+        "function-contract": "798853e271ffccc2d77888a3a1f5a4f74b1ffcd7d78c87a52f3512e6706ba11d",
+        "input-convert": "ed725ceb9737c1b79d52ddb376aa6f6b9716bc1652815ec4604c6a40980385d7",
+        "function-check": "b77ee4cf1e19b8441472f6a60c1c88ff8fb5255fe94b29da470da879082d703c",
+        "compare": "8e6b06e8e2a43a0f5a641e1f1e67b34a9eb897ccbaa1ba1eba8bbf42f67f07bf",
+        "if-basic": "5af8b4a90c7fa4233ead90c0946a0505434b3a0a8d2df1993d289c6a37874859",
+        "if-else": "0f5d26bac31df2ef91fbc8c8e6f9cbd5b5d0b4b50980b18d0494176817c842eb",
+        "boolean-logic": "fd11e7e56d3aa9061810fe95f280af54b724d8a5353f8f3da996c704dbbe08d3",
+        "short-circuit": "23f0800e7ef2503ccecaa6d2a34c464ffe99fda3cb373a30ff8f17e6228b1a9d",
+        "nested-if": "bea7879969c78a953afef3712d5e74b5a29b4665a07cfef9fc310af06dbc5a80",
+        "boundary": "02419d6991b4b661f3d5f56b886e5eb194cc7385048ecfafe3bb16b07926977e",
+        "control-check": "f7909a2701ced817461d02cf5c0a33b4b5d05f692d081d2f93443a5d7e150d1a",
+        "sequence": "81f5a2d19fead02388458d866d92c68cb3048c1fb217beeec3cd29a2046f3924",
+        "index": "8c6296a6fed6f3a7f5a06e077a7f910004e33916b68b56025a2d71bf49626fbb",
+        "slice": "b98778abd1c736d38d9a00323749c1e3f6fa4fdf34141a7f2a504b611f232806",
+        "mutate": "0edebc52dab8bb06ca6ad33cd3ec8012ef14651215f1fa288b7eb5b73b0cf034",
+        "method": "fad0d5a11a1c8859cc5f8b842d00742fd04d779dc6991ec180e38224c7df1d1b",
+        "text-ops": "ef673a7ab8d3243c4f7d2db2e8be6da696a1fe0bad964a67cf545af07caf6e7c",
+        "sequence-check": "337e97a5b87b346993705926039a344b0987d23e345080f7eefd925efce22b0d",
+        "for-items": "3289c076e2c9cb62dfce21de47801f36963ef120b1075868d7f545ea7cb296fb",
+        "range": "3d9a13967ff9ffd99f0c1e6502cb0d97cc871ce9d08375d90579d19083d0ec56",
+        "accumulate": "1ff696f578043c0c3e879068abc3d11d998ca1dee2bbe07fa7fbea295da584ac",
+        "count-filter": "5a97056ec3a2c9031fab4d46db4a8f8670c6c137564d6e3ad8e5e6a6e4ab25d5",
+        "while-loop": "d1d9a6e2073241386a7309ad49a8fd8ffa71e8dbcddb32d0661e07fb2ae54545",
+        "loop-control": "6d68bfceef2de95a0d436f25800972d0fc846e8503cb3a323f694164112e1acf",
+        "nested-loop": "6abd24da1bb9abb3ff2c2143d3135bcc05ab3a52257603c53657c39e2eefd854",
+        "loop-check": "b1ba7aeb670fd11729019b9c1bdc29f87ebb27711f65d83bf012a8c90626f213",
+        "tuple": "4ebc7d83da9c7e96bf56a40575fe58fc3b5eac8ad7fcf1bb72c6a22cbf7bfc70",
+        "dictionary": "4bc9c1f6682dd3999007fdc6e73d52829e7649ef4037fe17ca6ffdf9b93020db",
+        "dict-walk": "46ab7a79f5e20e7ea800457b2412b1a6d85ddf8ec184e5f92487ec6edf850a6d",
+        "sets": "78a75197d5eb8c204387d067af09f20ce4ec032a3f4b6325f2271aad5be6e89a",
+        "nested-data": "643f9f0c8d18a8929ff9d797fecd24e513728b80e0bf3e9e1a912c6b44fd5863",
+        "choose-structure": "7741aa1a3e75d1d98c9bfc9fd97efe57961c55821d3db4a392780ab155ff89f8",
+        "structure-check": "29abdba09efdabec7cd4f18dedacb2eb86702f5851ede9954888077beb4acbb8",
+        "object-model": "74f4f6893f3d84b1b139092fa30e1275b66f8cfed1b09b18fda1e0d4ff207f0b",
+        "identity": "9a94e3b7588b6ae15ff119457c2fbe7542a63b94cef385e162b8e9ff45babd29",
+        "sharing": "d408ef4c82bedda191172e6f5738e0844f2148a252ab09fa30776370b561d9d8",
+        "copy": "020c82df1bac4b3f76a7950a6874bdb58b7de69fa40058e9e0fc93f1bc1a3ec0",
+        "args-object": "ee14e30bbe25d88761a34dfa4f98883951dd57df0c25eb28c5349ced009bfcc1",
+        "typing": "b907bc6d4204247a809555e830f5e0f7c4ec7c4e2f5eb5d95f465d23703bd7a8",
+        "hashable": "2f0c14e2753b24668bb71c7611c5afd154a71625e3cbff7f2acf7a50a291c01c",
+        "object-check": "9fdf32567686fca2267e83a86ca32622623a946c3252c8e7374878342d68b42e",
+        "symbols": "ab93a832f98072c3236eb0f8788ca33bf70dc81db1525edf7e8c981cb9737563",
+        "token": "c8ef0c4316206858610077168e1b6702e2b7d9591ad24c8217831883a68c9e71",
+        "syntax": "4e24deaa470f76f4c1b46ad3fcc802917991bc8267b71111ea0f17f35ed69a05",
+        "lines": "2450ff3a18a513716a331b9011b4d4cfd42fd2a7c1eb25e321604ecfef62765e",
+        "expression-statement": "ae2e26b7519207070078604414217c2f2d2f05ec8b1b6908f1df3795079d3b88",
+        "assignment-symbol": "080fdd8a86dab4d3c367bb70e81097498fc48817b0f50c99421b106f5a2258d9",
+        "syntax-check": "373dd66189c4a146abd6539c7d3962c65e5e55628059f00dc002adb30ca9a13c"
+      },
+      "approved_fingerprint_count": 72,
+      "approved_mismatch": [],
+      "new_fingerprint_count": 44,
+      "counts": [
+        {
+          "chapter": 11,
+          "fingerprints": {
+            "failure-kinds": "53bb2b3d09e5725b9d07822c7352f22e4a372db6896117994ae0951d67780065",
+            "traceback": "ac8d760021429a540d6a8f0efa33287f39794886e41d46cab573b8b8d1946246",
+            "debug": "288bbedac0087f7d228cac9d0517ef65a97f5e98961b3cc7d8119975e134a2d5",
+            "handle": "8494736bf7150d2a9291051b229f2b91be7a4f08b54b2c71d32c6ec10567ea2e",
+            "raise-cleanup": "15dfacad884f68d00304838d9d7209bdd02d5b102b6292ad3740dcd8f68326f6",
+            "validate": "9acdfa799c34b1fd041847b824983f868acc0bc0f8be7435dae09362c97fb5a2",
+            "debug-check": "ada9f7ec529bd2427d46ec0ea2582afd2c7eb2293f185ef239f920b91b60943f"
+          },
+          "questions": 36,
+          "required": 29,
+          "fresh": 12,
+          "fresh_required": 11,
+          "choice_cues": {
+            "n": 36,
+            "positions": {
+              "0": 12,
+              "1": 12,
+              "2": 12
+            },
+            "longest_first": 16,
+            "longest_last": 18,
+            "shortest_first": 7,
+            "shortest_last": 7
+          },
+          "fresh_cues": {
+            "n": 12,
+            "positions": {
+              "0": 4,
+              "1": 4,
+              "2": 4
+            },
+            "longest_first": 4,
+            "longest_last": 4,
+            "shortest_first": 4,
+            "shortest_last": 3
+          },
+          "executed_question_model_cases": 32,
+          "examples": 25,
+          "terms": 46
+        },
+        {
+          "chapter": 12,
+          "fingerprints": {
+            "decompose": "56920f595310096346b09b13426fb5ce6ad314eb1fa1fa3219c253acbc658f0d",
+            "scope": "5e2f24f06e8d6675b7f1d2e7f069f3304329e94aa4bdbc0d888b50be81f675cd",
+            "arguments": "259659907f7ddc5fb13a9b9e76072279600b87e84952abf3a9936557acc1bb45",
+            "defaults": "3070f978b50fb71e698578392c4be2f8205645a517ab286286f383eba28c7d66",
+            "effects": "c5b5b94246f9d97b6e2f4c3c36e147c6977201c66b053890a076858f1b5323b8",
+            "recursion": "77b48a16711b76882d321e0442338b0b829fe2482827d548566a5b9659984403",
+            "design-check": "c52616d54bf7fa59eaa4b2f2f74dd845da64a4a4c9c9e0121716c6fdca0aa7eb"
+          },
+          "questions": 38,
+          "required": 34,
+          "fresh": 12,
+          "fresh_required": 11,
+          "choice_cues": {
+            "n": 38,
+            "positions": {
+              "0": 12,
+              "1": 13,
+              "2": 13
+            },
+            "longest_first": 16,
+            "longest_last": 16,
+            "shortest_first": 7,
+            "shortest_last": 8
+          },
+          "fresh_cues": {
+            "n": 12,
+            "positions": {
+              "0": 4,
+              "1": 4,
+              "2": 4
+            },
+            "longest_first": 7,
+            "longest_last": 6,
+            "shortest_first": 2,
+            "shortest_last": 1
+          },
+          "executed_question_model_cases": 37,
+          "examples": 25,
+          "terms": 42
+        },
+        {
+          "chapter": 13,
+          "fingerprints": {
+            "test-oracle": "e4c8a0228a5808668ed31a915db447e93b39ac442840281591ab5241a1bf23db",
+            "partition": "2e1a6b0a2673c55af5bec550bf13ac286820e2915b29f399fc9e0c28723d2109",
+            "assertion": "151aec4a289bacb4f60facdf537f06ceab8bdf596c9e6df63d4a9e90be860877",
+            "test-level": "19230b43cbaa7af3023155e70f4a27888f731e4a2b05cdfb20e9aab8086e2f09",
+            "test-quality": "587a3e295a357fd0352cd329ef642709a99e90d440f289aafad0cc36348efcdd",
+            "ai-test": "b4829845503897b718d5e1a0770d8ff3008d1646d4a6f89db260000dcdbcb632",
+            "core-gate": "1521c529ff68b9bf7175d92af94ec1f4c15b21334952c5acf588623d06643552"
+          },
+          "questions": 28,
+          "required": 25,
+          "fresh": 9,
+          "fresh_required": 7,
+          "choice_cues": {
+            "n": 28,
+            "positions": {
+              "0": 10,
+              "1": 12,
+              "2": 6
+            },
+            "longest_first": 16,
+            "longest_last": 11,
+            "shortest_first": 9,
+            "shortest_last": 5
+          },
+          "fresh_cues": {
+            "n": 9,
+            "positions": {
+              "0": 3,
+              "1": 3,
+              "2": 3
+            },
+            "longest_first": 4,
+            "longest_last": 1,
+            "shortest_first": 1,
+            "shortest_last": 2
+          },
+          "executed_question_model_cases": 15,
+          "examples": 13,
+          "terms": 26
+        },
+        {
+          "chapter": 14,
+          "fingerprints": {
+            "computer-system": "97fdbee0bcd214d3735e86551fb8478955e47522718251f195c54e009c5978f0",
+            "paths": "650f7366596338066a351ee398219b04f42e639bc040f882e6f39e3c0c5518e7",
+            "terminal": "9b6675340397827f3691d1c8ef63b786fa9f9eaee4a31f4f604410d364a1b4ed",
+            "env": "a72befc0fd8e2db1c177e79c14b09771051073dc406fdf3fe9d71ddd556c0c4c",
+            "git-basics": "01054782556f0308004eba133b94b8f68ee384fdf1b834ee386281496558a3f8",
+            "git-branch": "af7a8144276fd87b4873dfe90ad87edbf91a385237621147d222096421322bc2",
+            "env-check": "3a44925b4bac38f669ad171c78f8b0f8ef2cd595e2296f3e99284d6b73db5ed4"
+          },
+          "questions": 28,
+          "required": 25,
+          "fresh": 9,
+          "fresh_required": 7,
+          "choice_cues": {
+            "n": 28,
+            "positions": {
+              "0": 11,
+              "1": 7,
+              "2": 10
+            },
+            "longest_first": 12,
+            "longest_last": 10,
+            "shortest_first": 6,
+            "shortest_last": 5
+          },
+          "fresh_cues": {
+            "n": 9,
+            "positions": {
+              "0": 4,
+              "1": 2,
+              "2": 3
+            },
+            "longest_first": 4,
+            "longest_last": 3,
+            "shortest_first": 1,
+            "shortest_last": 1
+          },
+          "executed_question_model_cases": 2,
+          "examples": 2,
+          "terms": 36
+        },
+        {
+          "chapter": 15,
+          "fingerprints": {
+            "algorithm": "2736e187b63c6e4cd22faec51ae46d653d3baf61e73a75d39396ba7478dacc64",
+            "correctness": "24ac00fb4c8304126140c7be8f1302bdfad867a73f06266f61f7d504d4a9c5f6",
+            "search": "e5b86eb4c96e2c28b642ce54e51b90851dff859b192d648e1ab419534ec2ffde",
+            "sort": "62b03ceb37a3b533b57aa88eb689468f9b6ada111a4a71e260757c331d0a3268",
+            "complexity": "e2f695580e982ea0a067d2bd304c287fcbe240fde3bdfec0a764140252465be7",
+            "measure": "308d7eec3ef62a1716fa6ff70705602ab8fdda5b675e77be0cda06404ef01909",
+            "algo-check": "cde54b5289731e013c78bd1dda5ab225e67feacb4fda8a291a63e32d5ad0606a"
+          },
+          "questions": 28,
+          "required": 25,
+          "fresh": 9,
+          "fresh_required": 7,
+          "choice_cues": {
+            "n": 28,
+            "positions": {
+              "0": 8,
+              "1": 12,
+              "2": 8
+            },
+            "longest_first": 14,
+            "longest_last": 11,
+            "shortest_first": 9,
+            "shortest_last": 9
+          },
+          "fresh_cues": {
+            "n": 9,
+            "positions": {
+              "0": 1,
+              "1": 4,
+              "2": 4
+            },
+            "longest_first": 4,
+            "longest_last": 3,
+            "shortest_first": 2,
+            "shortest_last": 3
+          },
+          "executed_question_model_cases": 13,
+          "examples": 11,
+          "terms": 22
+        },
+        {
+          "chapter": 16,
+          "fingerprints": {
+            "eval-order": "e2a751f3504350ab6ae22f0f1bb6fcad2ae13f9ee72f7718cdfbd6e55663f333",
+            "truthiness": "555a6fe1dd50f9d94157c930fb3467f63a7b381f8eb80dbb96a66e5476729fa7",
+            "assign-advanced": "2abce571bb2e4e6578a641df93f01f0bdeeb60b5a07e0f82a1ec56818fc880b4",
+            "conditional-expression": "3bcfc5742f5a1377e399c5fad47110ddaeb198ea9f3097d9e88503eaa459384f",
+            "comprehension": "ff26b6015480218d5c49f2a6ee462fc633ce4f7abeb140066fa3fa33b803e531",
+            "iteration": "97185100d5eb43ec29dff655a9bb3456a7441ee645df652e7c94d0e23eb08027",
+            "lazy": "c3f3eb923cce07d075fe61dff854cb4099986ee76de26d3680ba2879b2c1958b",
+            "function-values": "aa31bca8e18dcf09db694af22f00ddbf3cbb59a402f33738b9ee44577bcd87a4",
+            "syntax2-check": "6151a8da4ac1bdd58488f31c7329ada5be41674ca49fe1fa173a0955099ba4a7"
+          },
+          "questions": 35,
+          "required": 32,
+          "fresh": 10,
+          "fresh_required": 8,
+          "choice_cues": {
+            "n": 35,
+            "positions": {
+              "0": 11,
+              "1": 13,
+              "2": 11
+            },
+            "longest_first": 11,
+            "longest_last": 12,
+            "shortest_first": 11,
+            "shortest_last": 12
+          },
+          "fresh_cues": {
+            "n": 10,
+            "positions": {
+              "0": 4,
+              "1": 3,
+              "2": 3
+            },
+            "longest_first": 5,
+            "longest_last": 4,
+            "shortest_first": 3,
+            "shortest_last": 3
+          },
+          "executed_question_model_cases": 26,
+          "examples": 22,
+          "terms": 24
+        }
+      ],
+      "all_steps_passed": true,
+      "question_model_cases": 125,
+      "all_candidate_runtime_examples": 405,
+      "embedded_runtime_examples": 404,
+      "external_only_examples": [
+        {
+          "lesson": "R3-4.6",
+          "title": "標準Pythonの入力付き例（本教材の実行欄では実行不可）"
+        }
+      ],
+      "browser_pages": 116,
+      "browser_widths": [
+        360,
+        393,
+        768,
+        1280
+      ],
+      "log_evidence": {
+        "browser_checks": 464,
+        "builds": [
+          {
+            "lessons": 116,
+            "embedded_examples": 404,
+            "archive": 96,
+            "math": 17,
+            "python": "3.14.10"
+          },
+          {
+            "lessons": 116,
+            "embedded_examples": 404,
+            "archive": 96,
+            "math": 17,
+            "python": "3.12.16"
+          }
+        ]
+      },
+      "report_sha256": "ccd83959945586154bb5340ead3d94fb1a1bace4fbdc0790ea6d913d1487fd83",
+      "packet_sha256": {
+        "11": "d7158e8576134ecc6f7956675688f3f44e416a83f5dea50bd363e74d11b08649",
+        "12": "e45a30a608580b94cada239d8ba805b26845a8503fb877b9225afe23a6fb2876",
+        "13": "91cc48e34975532c2492fe276e9b67a3f041d3f95c7bb8a2ebb38730b2ed2952",
+        "14": "3dd2d79c9f711dfb357186f6916bcec9592b0cc96a9d10166ba9f44efd7f31e1",
+        "15": "7d9e69f0a5f7499f51a22952ce12347434cfd2af460591deb17d2ec81e40289b",
+        "16": "1b63a972d940c29aa23c5653609c98bb3c48c781fe9f67e2c833bea3c229d067"
+      },
+      "job_log_sha256": "e92820b472c10cd7747dfc0c7bba552d6d3d0184bd009880a553deaf264e8b27",
+      "normalized_job_log_sha256": "d6134f9527e6bed7ce8245e86db1ac901f994924f7e8e38a2bcb8f5b8d088f05",
+      "log_report_matched": true,
+      "review_packets": "r7-pilot-evidence artifact; repository manuscripts canonical",
+      "carry_corrections_passed": true,
+      "carry_corrections_sha256": "edb7ed5b0103ac6ac1bea7c61b460ce6102e84de28fdf119a6239d903561785a",
+      "carry_changed_fingerprints": [
+        "validate",
+        "debug-check"
+      ],
+      "carry_unchanged_fingerprints": [
+        "failure-kinds",
+        "traceback",
+        "debug",
+        "handle",
+        "raise-cleanup",
+        "decompose",
+        "scope",
+        "arguments",
+        "defaults",
+        "effects",
+        "recursion",
+        "design-check"
+      ]
+    },
+    "independent_review": {
+      "status": "failed",
+      "records": [
+        "docs/education/r7/reviews/chapter11-independent.json",
+        "docs/education/r7/reviews/chapter12-independent.json",
+        "docs/education/r7/reviews/chapter13-independent.json",
+        "docs/education/r7/reviews/chapter14-independent.json",
+        "docs/education/r7/reviews/chapter15-independent.json",
+        "docs/education/r7/reviews/chapter16-independent.json"
+      ],
+      "round": "aggregate_first",
+      "preliminary_record": "docs/education/r7/reviews/chapter111213141516-preliminary-independent.json",
+      "sections": 44,
+      "section_passed": 22,
+      "section_failed": 22,
+      "defect_groups": 11,
+      "defects": [
+        "C13-01",
+        "C13-02",
+        "C14-01",
+        "C14-02",
+        "C14-03",
+        "C15-01",
+        "C15-02",
+        "C15-03",
+        "C16-01",
+        "C16-02",
+        "C16-03"
+      ],
+      "carry_defect_resolved": [
+        "C1112-01"
+      ],
+      "prior_local_reused": 13,
+      "questions": 193,
+      "new_questions": 119,
+      "blocking_dependency_sections": [],
+      "reviewed_commit": "a036806b498625069213942d11e4aa49c22ec77c",
+      "limits": "現行版CIのverify30工程とfinalize9工程全成功を実APIで確認。実ログの旧72・新44指紋、2版ビルド、464画面チェック、章別193問・98例・125ケースを保存記録と照合。暫定審査の全本文/119問読解を再利用し、現行原稿・局所カード/章辞典・重点設問・旧資産索引・関連旧実本文抜粋と各節目標を確認。旧資産の全意味単位の網羅照合、全辞典候補の個別除外理由台帳、独立CPython実行、独立ブラウザ再実行、実機、人間試読、指紋/成果物ハッシュ独自再生成、公式原典全再取得は未実施。CIの実行結果は機械証拠であり独立実行とは区別。14章記録は模擬であり実機証拠ではない。利用量未計測。"
+    }
   }
 }

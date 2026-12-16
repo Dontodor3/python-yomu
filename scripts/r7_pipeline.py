@@ -158,6 +158,46 @@ def check_integrated_approval(p,rec=None):
         assert all(x['verdict']=='pass' and not x['defects'] and x['fingerprint']==rec['fingerprints'][x['id']] for x in ch['lessons'])
     return rec
 
+
+def check_chapter111213141516_corrections(p):
+    """Check exact manuscript deltas against the reviewed candidate."""
+    ledger=load(R/'reviews'/'chapter111213141516-corrections.json')
+    base=ledger['baseline']
+    assert base=='93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3'
+    rows={x['id']:x for x in ledger['changes']}
+    assert len(rows)==len(ledger['changes'])
+    qkeys={'question','options','correct','feedback','revision','assessment','assessment_cases','question_code','required','requirement_reason','practice_cases'}
+    pick=lambda q:{k:v for k,v in q.items() if k in qkeys}
+    old=lambda path:json.loads(subprocess.check_output(['git','show',base+':'+path],cwd=ROOT,text=True))
+    changed=set()
+    for ch in range(13,17):
+        rel=f'src/redesign-r3/chapter{ch}.json'
+        orig=old(rel)
+        current=load(ROOT/rel)
+        assert [l['stable_id'] for l in orig]==[l['stable_id'] for l in current]
+        for a,b in zip(orig,current):
+            ident=a['stable_id']
+            fields={k for k in set(a)|set(b) if a.get(k)!=b.get(k)}
+            if not fields:
+                assert ident not in rows
+                continue
+            changed.add(ident)
+            assert ident in rows and fields==set(rows[ident]['fields']),(ident,fields)
+            aq=[a]+a['extra_questions']; bq=[b]+b['extra_questions']
+            assert len(aq)==len(bq)
+            qdelta=[{'index':i,'before':pick(x),'after':pick(y)} for i,(x,y) in enumerate(zip(aq,bq)) if pick(x)!=pick(y)]
+            assert qdelta==rows[ident]['questions'],ident
+        rel=f'src/redesign-r3/terms-chapter{ch}.json'
+        a=old(rel); b=load(ROOT/rel)
+        keys={k for k in set(a)|set(b) if a.get(k)!=b.get(k)}
+        assert keys==set(next(x['keys'] for x in ledger['dictionary_changes'] if x['chapter']==ch))
+    assert changed==set(rows)
+    for ch in (11,12):
+        for name in (f'chapter{ch}.json',f'terms-chapter{ch}.json'):
+            rel='src/redesign-r3/'+name
+            assert old(rel)==load(ROOT/rel),rel
+    print("R7 aggregate correction ledger checked:",len(changed),"directly changed sections")
+
 def check_pair_approval(p,chapters,evidence_name):
     """Validate the current pair against its actual CI and independent review evidence."""
     evidence=load(R/'reviews'/evidence_name)

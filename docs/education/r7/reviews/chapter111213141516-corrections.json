@@ -1,0 +1,825 @@
+{
+  "baseline": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
+  "review_commit": "fb712889e4b0c784f827f1f8acd1b4ebb22a062c",
+  "defects": [
+    "C13-01",
+    "C13-02",
+    "C14-01",
+    "C14-02",
+    "C14-03",
+    "C15-01",
+    "C15-02",
+    "C15-03",
+    "C16-01",
+    "C16-02",
+    "C16-03"
+  ],
+  "changes": [
+    {
+      "id": "test-oracle",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "partition",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "assertion",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "test-quality",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "ai-test",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "core-gate",
+      "fields": [
+        "body",
+        "terms",
+        "term_context",
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 7,
+          "before": {
+            "question": "元のリストを変更せず、先頭を0にした別のリストを返す仕様です。次の関数をどう検査しますか？",
+            "options": [
+              "例外の有無だけを確認",
+              "元の内容と戻り値を比較",
+              "戻り値の先頭だけを比較"
+            ],
+            "correct": 1,
+            "feedback": [
+              "例外がなくても契約違反は起きます。",
+              "元を変更しない条件も確認します。",
+              "元の変化を見逃します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：共有と契約",
+            "question_code": [
+              {
+                "code": "def reset_first(items):\n    result = items\n    result[0] = 0\n    return result\nold = [9, 8]\nnew = reset_first(old)\nprint(old,new)"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "def reset_first(items):\n    result = items\n    result[0] = 0\n    return result\nold = [9, 8]\nnew = reset_first(old)\nprint(old,new)",
+                "stdout": "[0, 8] [0, 8]\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c13-sharing",
+            "revision": "r7-c13-author3"
+          },
+          "after": {
+            "question": "空でない整数リストを受け取り、元の内容を変えず、先頭を0にした別のリストを返す仕様です。次の検査で確認すべき三つの条件はどれですか？",
+            "options": [
+              "例外がないこと、要素数、先頭の値",
+              "元の内容が不変、結果が期待どおり、別オブジェクト",
+              "元と結果が同じオブジェクト、要素数、先頭の値"
+            ],
+            "correct": 1,
+            "feedback": [
+              "元の内容や同一性を確認できません。",
+              "三つの比較がすべてTrueならこの入力で契約を満たします。提示コードではFalse、True、Falseです。",
+              "同一オブジェクトを返してはいけません。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：共有と契約",
+            "question_code": [
+              {
+                "code": "def reset_first(items):\n    result = items\n    result[0] = 0\n    return result\nold = [9, 8]\nsaved = old.copy()\nnew = reset_first(old)\nprint(old == saved, new == [0, 8], new is not old)"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "def reset_first(items):\n    result = items\n    result[0] = 0\n    return result\nold = [9, 8]\nsaved = old.copy()\nnew = reset_first(old)\nprint(old == saved, new == [0, 8], new is not old)",
+                "stdout": "False True False\n",
+                "mode": "exec"
+              },
+              {
+                "code": "def reset_first(items):\n    result = items\n    result[0] = 0\n    return result\nold = [0, 8]\nsaved = old.copy()\nnew = reset_first(old)\nprint(old == saved, new == [0, 8], new is not old)",
+                "stdout": "True True False\n",
+                "mode": "exec"
+              },
+              {
+                "code": "def reset_first(items):\n    result = items.copy()\n    result[0] = 0\n    return result\nold = [9, 8]\nsaved = old.copy()\nnew = reset_first(old)\nprint(old == saved, new == [0, 8], new is not old)",
+                "stdout": "True True True\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c13-sharing",
+            "revision": "r7-aggregate-fix1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "computer-system",
+      "fields": [
+        "body"
+      ],
+      "questions": []
+    },
+    {
+      "id": "env",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "git-basics",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "git-branch",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "env-check",
+      "fields": [
+        "body",
+        "terms",
+        "term_context",
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 6,
+          "before": {
+            "question": "次の履歴で試作の変更は共有先のmainに送信されていません。共有先で試作の内容が利用可能か判断するには何を確認しますか？",
+            "options": [
+              "ローカルのtrialの先端だけ",
+              "ローカルmainとtrialの履歴だけを比較",
+              "共有先の履歴と反映設定"
+            ],
+            "correct": 2,
+            "feedback": [
+              "手元だけでは共有先を判断できません。",
+              "手元の二つを比較しても共有先の状態は不明です。",
+              "共有先の版と配備設定を照合します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：共有先の識別",
+            "question_code": [
+              {
+                "code": "local: main B, trial D\nremote: main B",
+                "label": "模擬履歴",
+                "kind": "record"
+              }
+            ],
+            "assessment": "c14-remote",
+            "revision": "r7-c14-author2"
+          },
+          "after": {
+            "question": "次の記録では公開サイトはリモートmainのコミットBを使っています。試作Dの内容が公開サイトに反映されたか確かめるには何を調べますか？",
+            "options": [
+              "ローカルのtrialがDを指すことだけ",
+              "共有先にtrialがあることだけ",
+              "配備対象の版と実際の配備結果"
+            ],
+            "correct": 2,
+            "feedback": [
+              "ローカルの記録だけでは公開されません。",
+              "共有先に履歴があっても配備されるとは限りません。",
+              "配備対象がDか、実際の反映が成功したかを確認します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：共有先の識別",
+            "question_code": [
+              {
+                "kind": "record",
+                "label": "模擬記録",
+                "code": "手元: main B, trial D\n共有先: main B\n公開サイト: main B を配備済み"
+              }
+            ],
+            "assessment": "c14-remote",
+            "revision": "r7-aggregate-fix1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "correctness",
+      "fields": [
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "sort",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "complexity",
+      "fields": [
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 2,
+          "before": {
+            "question": "O(n)とO(n²)の比較で適切な説明はどれですか？",
+            "options": [
+              "小さな入力でも必ず前者が速い",
+              "大規模入力での増加傾向の違い",
+              "あらゆる入力で実測秒数が確定"
+            ],
+            "correct": 1,
+            "feedback": [
+              "定数や準備処理で逆転する場合があります。",
+              "定数や環境を除いた増加を比較します。",
+              "実測時間は環境にも依存します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：計算量の意味",
+            "revision": "r7-c15-author3"
+          },
+          "after": {
+            "question": "方式Aの比較回数がn回、方式Bがn²回です。入力規模nが2倍になると、それぞれの比較回数はどうなりますか？",
+            "options": [
+              "Aは4倍、Bは2倍",
+              "Aは2倍、Bは4倍",
+              "AもBも2倍"
+            ],
+            "correct": 1,
+            "feedback": [
+              "二乗の増加はBです。",
+              "n→2n、n²→4n²です。実測時間は別に確認します。",
+              "Bは二乗に比例します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：計算量の意味",
+            "revision": "r7-aggregate-fix1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "algo-check",
+      "fields": [
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 2,
+          "before": {
+            "question": "次のコードで反復終了時の不変条件として適切な説明はどれですか？",
+            "options": [
+              "countは処理済みの偶数の合計値を保持",
+              "countは処理済み要素の総数",
+              "countは処理済みの偶数の個数"
+            ],
+            "correct": 2,
+            "feedback": [
+              "要素そのものを加算しません。",
+              "奇数の場合は増えません。",
+              "偶数ごとに1を加えるので成立します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：不変条件",
+            "question_code": [
+              {
+                "code": "count = 0\nfor n in [2, 3, 4]:\n    if n % 2 == 0:\n        count += 1\nprint(count)"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "count = 0\nfor n in [2, 3, 4]:\n    if n % 2 == 0:\n        count += 1\nprint(count)",
+                "stdout": "2\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c15-invariant",
+            "revision": "r7-c15-author3"
+          },
+          "after": {
+            "question": "次のコードで各反復を終えた直後に成立する性質はどれですか？",
+            "options": [
+              "countは処理済みの偶数の合計値を保持",
+              "countは処理済み要素の総数",
+              "countは処理済みの偶数の個数"
+            ],
+            "correct": 2,
+            "feedback": [
+              "要素そのものを加算しません。",
+              "奇数の場合は増えません。",
+              "偶数ごとに1を加えるので成立します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：不変条件",
+            "question_code": [
+              {
+                "code": "count = 0\nfor n in [2, 3, 4]:\n    if n % 2 == 0:\n        count += 1\nprint(count)"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "count = 0\nfor n in [2, 3, 4]:\n    if n % 2 == 0:\n        count += 1\nprint(count)",
+                "stdout": "2\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c15-invariant",
+            "revision": "r7-aggregate-fix1"
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "question": "次のリストに対し、整列せず二分探索を使うことは適切ですか？",
+            "options": [
+              "中央より大きい値は常に右",
+              "整列の前提を満たさない",
+              "必ず正しく見つかる"
+            ],
+            "correct": 1,
+            "feedback": [
+              "左に大きい値があります。",
+              "二分探索で候補を捨てる根拠がありません。",
+              "順序が保証されません。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：前提",
+            "question_code": [
+              {
+                "code": "nums = [9, 1, 4]\nprint(nums[1])"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "nums = [9, 1, 4]\nprint(nums[1])",
+                "stdout": "1\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c15-search",
+            "revision": "r7-c15-author3"
+          },
+          "after": {
+            "question": "元の順序を保持した整数リストに対して指定値の有無を調べます。方式Aは毎回線形探索、方式Bは一度だけ別リストを整列し、その後二分探索します。どちらも正しいとき、使い分けの根拠はどれですか？",
+            "options": [
+              "整列の費用は無視して常にB",
+              "検索回数と整列の費用を比較する",
+              "元のリストを並べ替えないとBは使えない"
+            ],
+            "correct": 1,
+            "feedback": [
+              "最初の整列には費用がかかります。",
+              "一度の検索ならAが有利な場合があり、多数回ならBの準備費用を回収できる場合があります。",
+              "別リストを作るので元の順序を維持できます。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：前提",
+            "question_code": [
+              {
+                "code": "nums = [9, 1, 4]\nfound = False\nfor n in nums:\n    if n == 4:\n        found = True\n        break\nprint(found)\nprint(nums)",
+                "label": "方式A"
+              },
+              {
+                "code": "nums = [9, 1, 4]\nordered = sorted(nums)\nlo = 0\nhi = len(ordered) - 1\nfound = False\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if ordered[mid] == 4:\n        found = True\n        break\n    if ordered[mid] < 4:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(found)\nprint(nums)",
+                "label": "方式B"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "nums = [9, 1, 4]\nfound = False\nfor n in nums:\n    if n == 4:\n        found = True\n        break\nprint(found)\nprint(nums)",
+                "stdout": "True\n[9, 1, 4]\n",
+                "mode": "exec"
+              },
+              {
+                "code": "nums = [9, 1, 4]\nordered = sorted(nums)\nlo = 0\nhi = len(ordered) - 1\nfound = False\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if ordered[mid] == 4:\n        found = True\n        break\n    if ordered[mid] < 4:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(found)\nprint(nums)",
+                "stdout": "True\n[9, 1, 4]\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c15-search",
+            "revision": "r7-aggregate-fix1"
+          }
+        },
+        {
+          "index": 6,
+          "before": {
+            "question": "次の処理は要素を一つずつ減らしていきます。nが0以上の整数なら終了する理由はどれですか？",
+            "options": [
+              "nが変わらない",
+              "nが増え続ける",
+              "毎回減り0に達する"
+            ],
+            "correct": 2,
+            "feedback": [
+              "毎回1減ります。",
+              "減算しています。",
+              "非負整数なので有限回で0になります。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：終了性",
+            "question_code": [
+              {
+                "code": "n = 5\nwhile n > 0:\n    n -= 1\nprint(n)"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "n = 5\nwhile n > 0:\n    n -= 1\nprint(n)",
+                "stdout": "0\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c15-end",
+            "revision": "r7-c15-author3"
+          },
+          "after": {
+            "question": "次のコードは整数nを1ずつ減らします。初めのnが0以上の整数なら終了する理由はどれですか？",
+            "options": [
+              "nが変わらない",
+              "nが増え続ける",
+              "毎回減り0に達する"
+            ],
+            "correct": 2,
+            "feedback": [
+              "毎回1減ります。",
+              "減算しています。",
+              "非負整数なので有限回で0になります。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：終了性",
+            "question_code": [
+              {
+                "code": "n = 5\nwhile n > 0:\n    n -= 1\nprint(n)"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "n = 5\nwhile n > 0:\n    n -= 1\nprint(n)",
+                "stdout": "0\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c15-end",
+            "revision": "r7-aggregate-fix1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval-order",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "assign-advanced",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "conditional-expression",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "comprehension",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "iteration",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "lazy",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": []
+    },
+    {
+      "id": "syntax2-check",
+      "fields": [
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 1,
+          "before": {
+            "question": "次の式の表示順と値はどれですか？",
+            "options": [
+              "L、M、R、11",
+              "M、R、L、11",
+              "L、M、R、15"
+            ],
+            "correct": 0,
+            "feedback": [
+              "呼出しは左から、2×4を3に加えます。",
+              "優先順位は呼出し順ではありません。",
+              "積のまとまりが優先されます。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：評価順",
+            "question_code": [
+              {
+                "code": "def f(label, n):\n    print(label)\n    return n\nprint(f('L', 3) + f('M', 2) * f('R', 4))"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "def f(label, n):\n    print(label)\n    return n\nprint(f('L', 3) + f('M', 2) * f('R', 4))",
+                "stdout": "L\nM\nR\n11\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c16-eval",
+            "revision": "r7-c16-v1"
+          },
+          "after": {
+            "question": "次のコードの画面出力はどれですか？（選択肢の読点は改行を表します。）",
+            "options": [
+              "A、B、False",
+              "A、B、C、False",
+              "B、A、False"
+            ],
+            "correct": 0,
+            "feedback": [
+              "最初の比較が偽なのでCは評価されません。",
+              "連鎖比較の短絡を無視しています。",
+              "左から評価されます。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：評価順",
+            "question_code": [
+              {
+                "code": "def read(label, n):\n    print(label)\n    return n\nprint(read('A', 7) < read('B', 3) < read('C', 9))"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "def read(label, n):\n    print(label)\n    return n\nprint(read('A', 7) < read('B', 3) < read('C', 9))",
+                "stdout": "A\nB\nFalse\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c16-eval",
+            "revision": "r7-aggregate-fix1"
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "question": "次の式の表示はどれですか？",
+            "options": [
+              "True",
+              "0",
+              "'未設定'"
+            ],
+            "correct": 2,
+            "feedback": [
+              "orは必ずboolを返すわけではありません。",
+              "左は偽と判定されます。",
+              "0は偽なので右の文字列を返します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：真理値と値",
+            "question_code": [
+              {
+                "code": "print(0 or '未設定')"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "print(0 or '未設定')",
+                "stdout": "未設定\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c16-truth",
+            "revision": "r7-c16-author3"
+          },
+          "after": {
+            "question": "次の式の表示はどれですか？",
+            "options": [
+              "True",
+              "0",
+              "未設定"
+            ],
+            "correct": 2,
+            "feedback": [
+              "orは必ずboolを返すわけではありません。",
+              "左は偽と判定されます。",
+              "0は偽なので文字列を返します。printの画面出力には引用符が付きません。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：真理値と値",
+            "question_code": [
+              {
+                "code": "print(0 or '未設定')"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "print(0 or '未設定')",
+                "stdout": "未設定\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c16-truth",
+            "revision": "r7-aggregate-fix1"
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "question": "次の条件式をif文に展開する場合に保つべきことはどれですか？",
+            "options": [
+              "条件が真ならleftだけ呼ぶ",
+              "条件は後で判定する",
+              "先に両方の関数を呼ぶ"
+            ],
+            "correct": 0,
+            "feedback": [
+              "選択された式だけが評価されます。",
+              "まず条件を判定します。",
+              "副作用の回数が変わります。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：条件式の評価",
+            "question_code": [
+              {
+                "code": "def left():\n    return 8\n\ndef right():\n    print('R')\n    return 9\nn = left() if 3 > 1 else right()\nprint(n)"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "def left():\n    return 8\n\ndef right():\n    print('R')\n    return 9\nn = left() if 3 > 1 else right()\nprint(n)",
+                "stdout": "8\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c16-cond",
+            "revision": "r7-c16-author3"
+          },
+          "after": {
+            "question": "元のコードと同じ値を得て、関数の呼出しと画面出力も同じになるif文への展開はどれですか？",
+            "options": [
+              "展開案A",
+              "展開案B",
+              "展開案C"
+            ],
+            "correct": 0,
+            "feedback": [
+              "選択した側だけ呼び出します。",
+              "rightも先に呼ぶのでRが余分に表示されます。",
+              "真の場合に選ぶ関数が逆です。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：条件式の評価",
+            "question_code": [
+              {
+                "code": "def left():\n    return 8\n\ndef right():\n    print('R')\n    return 9\nn = left() if 3 > 1 else right()\nprint(n)",
+                "label": "元のコード"
+              },
+              {
+                "code": "def left():\n    return 8\n\ndef right():\n    print('R')\n    return 9\nif 3 > 1:\n    n = left()\nelse:\n    n = right()\nprint(n)",
+                "label": "展開案A"
+              },
+              {
+                "code": "def left():\n    return 8\n\ndef right():\n    print('R')\n    return 9\na = left()\nb = right()\nif 3 > 1:\n    n = a\nelse:\n    n = b\nprint(n)",
+                "label": "展開案B"
+              },
+              {
+                "code": "def left():\n    return 8\n\ndef right():\n    print('R')\n    return 9\nif 3 > 1:\n    n = right()\nelse:\n    n = left()\nprint(n)",
+                "label": "展開案C"
+              }
+            ],
+            "assessment_cases": [
+              {
+                "code": "def left():\n    return 8\n\ndef right():\n    print('R')\n    return 9\nn = left() if 3 > 1 else right()\nprint(n)",
+                "stdout": "8\n",
+                "mode": "exec"
+              },
+              {
+                "code": "def left():\n    return 8\n\ndef right():\n    print('R')\n    return 9\nif 3 > 1:\n    n = left()\nelse:\n    n = right()\nprint(n)",
+                "stdout": "8\n",
+                "mode": "exec"
+              },
+              {
+                "code": "def left():\n    return 8\n\ndef right():\n    print('R')\n    return 9\na = left()\nb = right()\nif 3 > 1:\n    n = a\nelse:\n    n = b\nprint(n)",
+                "stdout": "R\n8\n",
+                "mode": "exec"
+              },
+              {
+                "code": "def left():\n    return 8\n\ndef right():\n    print('R')\n    return 9\nif 3 > 1:\n    n = right()\nelse:\n    n = left()\nprint(n)",
+                "stdout": "R\n9\n",
+                "mode": "exec"
+              }
+            ],
+            "assessment": "c16-cond",
+            "revision": "r7-aggregate-fix1"
+          }
+        }
+      ]
+    }
+  ],
+  "dictionary_changes": [
+    {
+      "chapter": 13,
+      "keys": [
+        "c13_implementation"
+      ]
+    },
+    {
+      "chapter": 14,
+      "keys": [
+        "c14_staging",
+        "c14_push",
+        "c14_fetch",
+        "c14_revert"
+      ]
+    },
+    {
+      "chapter": 15,
+      "keys": [
+        "c15_invariant",
+        "c15_selection_sort"
+      ]
+    },
+    {
+      "chapter": 16,
+      "keys": [
+        "c16_generator",
+        "c16_stop_iteration"
+      ]
+    }
+  ],
+  "limits": "独立再審査・修正後CI未完。辞典・資産ハッシュの変化による非直接変更節は指紋と依存を再照合する。"
+}

@@ -15,7 +15,7 @@
     "introduces": [
       "computer-system"
     ],
-    "body": "<p>文章を編集しながら音楽を聴くとき、別々のアプリが同じコンピュータの装置を利用しています。キーボードや電子部品など、物理的な装置を<span data-reviewed-term=\"hardware\">ハードウェア</span>、装置で処理を行うプログラムや付随する設定・データなどを<span data-reviewed-term=\"software\">ソフトウェア</span>と呼びます。</p><p>命令を実行する<span data-reviewed-term=\"cpu\">CPU</span>（中央処理装置）、実行中のデータを保持する<span data-reviewed-term=\"memory\">メモリ</span>（ここではRAM）、保存したデータを保持する<span data-reviewed-term=\"storage\">ストレージ</span>があります。例えば文章の編集中はRAMなどに作業状態が保持され、保存すればストレージにファイルが残ります。RAMは通常電源を切ると内容を失います。なおPythonのオブジェクトを表した図は論理的な関係であって、物理メモリの位置を示す図ではありません。</p><h3>複数の実行を管理する仕組み</h3><p>CPUの利用時間やメモリ、ファイル操作などを管理するソフトウェアを<span data-reviewed-term=\"os\">OS</span>と呼びます。WindowsやmacOS、Linuxなどがその例です。アプリは必要に応じOSの機能を利用します。OSもプログラムであり、物理部品そのものではありません。</p><p>保存されたPythonファイルを処理系で起動すると、OSが管理する実行中の単位である<span data-reviewed-term=\"process\">プロセス</span>として動きます。例えば同じプログラムを二回起動すると、それぞれが独自の実行状態を持つことがあります。</p><pre><code>count = 4\ncount += 1\nprint(count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>countの再代入によって、その実行中に名前が指す値は5になります。しかしこのコードをファイルに保存して実行しても、ファイル内のcount = 4が自動でcount = 5に書き換わるわけではありません。通常、同じファイルを最初から別の実行として起動すれば、再び4から処理します。</p><div class=\"edu-table\"><table><thead><tr><th>区別するもの</th><th>この例での役割</th></tr></thead><tbody><tr><td>保存したファイル</td><td>実行前のコードを保持</td></tr><tr><td>Python処理系</td><td>コードを解釈・実行するソフトウェア</td></tr><tr><td>プロセス</td><td>実行中の状態を持つ単位</td></tr><tr><td>OS・装置</td><td>実行のための資源や機能を提供</td></tr></tbody></table></div><p>表は各対象の役割を比較するもので、実行する順番を表していません。例えば文章アプリとPythonの処理系はともにOSの機能を利用でき、OSがCPUや記憶装置の利用を調整します。OSのプログラムもCPUなどで実行されます。Pythonという言語とPython処理系、保存したプログラム、実行中の状態を別々に考えます。</p>",
+    "body": "<p>文章を編集しながら音楽を聴くとき、別々のアプリが同じコンピュータの装置を利用しています。キーボードや電子部品など、物理的な装置を<span data-reviewed-term=\"hardware\">ハードウェア</span>、装置で処理を行うプログラムや付随する設定・データなどを<span data-reviewed-term=\"software\">ソフトウェア</span>と呼びます。</p><p>命令を実行する<span data-reviewed-term=\"cpu\">CPU</span>（中央処理装置）、実行中のデータを保持する<span data-reviewed-term=\"memory\">メモリ</span>（ここではRAM）、保存したデータを保持する<span data-reviewed-term=\"storage\">ストレージ</span>があります。例えば文章の編集中はRAMなどに作業状態が保持され、保存すればストレージにファイルが残ります。RAMは通常電源を切ると内容を失います。なおPythonのオブジェクトを表した図は論理的な関係であって、物理メモリの位置を示す図ではありません。</p><h3>複数の実行を管理する仕組み</h3><p>CPUの利用時間やメモリ、ファイル操作などを管理するソフトウェアを<span data-reviewed-term=\"os\">OS</span>と呼びます。WindowsやmacOS、Linuxなどがその例です。アプリは必要に応じOSの機能を利用します。OSもプログラムであり、物理部品そのものではありません。</p><p>保存されたPythonファイルを処理系で起動すると、OSが管理する実行中の単位である<span data-reviewed-term=\"process\">プロセス</span>として動きます。例えば同じプログラムを二回起動すると、それぞれが独自の実行状態を持つことがあります。</p><pre><code>count = 4\ncount += 1\nprint(count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>countの再代入によって、その実行中に名前が指す値は5になります。しかしこのコードをファイルに保存して実行しても、ファイル内のcount = 4が自動でcount = 5に書き換わるわけではありません。通常、同じファイルを最初から別の実行として起動すれば、再び4から処理します。</p><div class=\"edu-table\"><table><thead><tr><th>区別するもの</th><th>この例での役割</th></tr></thead><tbody><tr><td>保存したファイル</td><td>実行前のコードを保持</td></tr><tr><td>Python処理系</td><td>コードを解釈・実行するソフトウェア</td></tr><tr><td>プロセス</td><td>実行中の状態を持つ単位</td></tr><tr><td>OS・装置</td><td>実行のための資源や機能を提供</td></tr></tbody></table></div><p>表は各対象の役割を比較するもので、実行する順番を表していません。例えば文章アプリとPythonの処理系はともにOSの機能を利用でき、OSがCPUや記憶装置の利用を調整します。OSのプログラムもCPUなどで実行されます。文章アプリや音楽アプリはソフトウェアの一種です。例えば一つのCPUコアで両アプリを動かす場合、OSが短い時間ごとに実行を切り替えます。複数コアなら同時に実行できる場合もあります。通常、OSはプロセスごとのメモリ領域を分離・保護し、一方のアプリが他方の領域を勝手に書き換えないように管理します。Pythonという言語とPython処理系、保存したプログラム、実行中の状態を別々に考えます。</p>",
     "detail": "",
     "examples": [
       {
@@ -377,7 +377,7 @@
     "introduces": [
       "env"
     ],
-    "body": "<p>同じファイルを二つのコンピュータで実行して、一方は動くのにもう一方で失敗することがあります。コードの他に、どの処理系で動かしているか、追加機能が入っているか、どの場所から起動しているかなどが影響します。</p><p>処理系の版を識別する番号を<span data-reviewed-term=\"c14_version\">Pythonのバージョン</span>と呼びます。例えば3.12と3.14には利用できる仕様や機能の違いがあり得ます。OSが起動できるファイルを<span data-reviewed-term=\"c14_executable\">実行可能ファイル</span>と呼びます。pythonというコマンド名が同じでも実行されるファイルは環境によって異なります。</p><p>下は別々の端末の模擬記録です。起動したPythonの版を確認するコマンドは同じですが、選ばれた処理系は異なっています。</p><pre class=\"prediction\">端末A\n$ python --version\nPython 3.12.16\n\n端末B\n$ python --version\nPython 3.14.10</pre><p>あるアプリが必要とする追加機能（パッケージとして配布される再利用可能なコードなど）の版と別のアプリが必要とする版が異なる場合、一つの環境を共有すると変更の影響が及ぶことがあります。プロジェクトごとにPythonの追加パッケージなどを分離して管理する仕組みを<span data-reviewed-term=\"c14_venv\">仮想環境</span>と呼びます。venvという標準機能で作成できます。仮想環境はOS全体を別のコンピュータにするものではなく、他のファイルへのアクセスを自動で隔離する安全装置でもありません。</p><p>プロセスが起動時に受け取る名前と文字列の設定を<span data-reviewed-term=\"c14_envvar\">環境変数</span>と呼びます。例えばPATHはシェルなどがコマンド名から実行ファイルを探す場所に関係します。仮想環境を有効にする操作は、通常はそのシェルで選ばれるPythonなどを切り替えるための設定を行います。有効化しなくても仮想環境内のPythonを直接指定できる場合があります。</p><p>編集、実行、デバッグを統合したアプリを<span data-reviewed-term=\"c14_ide\">IDE</span>と呼びます。IDEが選ぶPythonと端末のpythonが一致しない場合もあります。問題を調べる際は、(1)実際の版と実行ファイル、(2)作業ディレクトリ、(3)追加パッケージや設定を確認します。システム全体の環境をむやみに上書きせず、対象プロジェクトの環境を確認してください。</p>",
+    "body": "<p>同じファイルを二つのコンピュータで実行して、一方は動くのにもう一方で失敗することがあります。コードの他に、どの処理系で動かしているか、追加機能が入っているか、どの場所から起動しているかなどが影響します。</p><p>処理系の版を識別する番号を<span data-reviewed-term=\"c14_version\">Pythonのバージョン</span>と呼びます。例えば3.12と3.14には利用できる仕様や機能の違いがあり得ます。OSが起動できるファイルを<span data-reviewed-term=\"c14_executable\">実行可能ファイル</span>と呼びます。pythonというコマンド名が同じでも実行されるファイルは環境によって異なります。</p><p>下は別々の端末の模擬記録です。起動したPythonの版を確認するコマンドは同じですが、選ばれた処理系は異なっています。</p><pre class=\"prediction\">端末A\n$ python --version\nPython 3.12.16\n\n端末B\n$ python --version\nPython 3.14.10</pre><p>あるアプリが必要とする追加機能（パッケージとして配布される再利用可能なコードなど）の版と別のアプリが必要とする版が異なる場合、一つの環境を共有すると変更の影響が及ぶことがあります。プロジェクトごとにPythonの追加パッケージなどを分離して管理する仕組みを<span data-reviewed-term=\"c14_venv\">仮想環境</span>と呼びます。venvという標準機能で作成できます。仮想環境はOS全体を別のコンピュータにするものではなく、他のファイルへのアクセスを自動で隔離する安全装置でもありません。</p><p>プロセスが起動時に受け取る名前と文字列の設定を<span data-reviewed-term=\"c14_envvar\">環境変数</span>と呼びます。例えばPATHはシェルなどがコマンド名から実行ファイルを探す場所に関係します。仮想環境を有効にする操作は、通常はそのシェルで選ばれるPythonなどを切り替えるための設定を行います。有効化しなくても仮想環境内のPythonを直接指定できる場合があります。</p><p>編集、実行、デバッグを統合したアプリを<span data-reviewed-term=\"c14_ide\">IDE</span>と呼びます。IDEが選ぶPythonと端末のpythonが一致しない場合もあります。問題を調べる際は、(1)実際の版と実行ファイル、(2)<span data-reviewed-term=\"c14_cwd\">作業ディレクトリ</span>、(3)追加パッケージや設定を確認します。システム全体の環境をむやみに上書きせず、対象プロジェクトの環境を確認してください。</p>",
     "detail": "<h3>必要時に参照：起動したPythonを調べる</h3><p>以下は端末への指示であり、Pythonコード欄に貼り付けるものではありません。python --versionで版を確認できます。python -c \"import sys; print(sys.executable)\"は、実行中の処理系のファイルの場所を表示する短いPythonコードを端末から実行する例です。importは用意された機能を利用できるようにする記述で、詳しくは第18章で扱います。端末のコマンド名は環境によってpython3などの場合があります。仮想環境作成・有効化の手順はOS別の公式venv資料を参照します。</p><p><a href=\"https://docs.python.org/3.14/library/venv.html\">Python 3.14 venv</a></p>",
     "examples": [],
     "terms": [
@@ -385,7 +385,8 @@
       "c14_executable",
       "c14_venv",
       "c14_envvar",
-      "c14_ide"
+      "c14_ide",
+      "c14_cwd"
     ],
     "term_context": {
       "c14_version": {
@@ -412,6 +413,11 @@
         "definition": "コード編集、実行、デバッグなどを統合した開発用アプリ。",
         "explanation": "プロジェクトで利用するPythonを選ぶ設定を持つことがあります。",
         "example": "IDEの処理系設定"
+      },
+      "c14_cwd": {
+        "definition": "通常、相対パスを解釈する基準位置。",
+        "explanation": "実行ファイルの位置と一致するとは限りません。",
+        "example": "/work/demo"
       }
     },
     "question": "同じpython --versionの結果が端末ごとに異なりました。最初に考えるべきことは何ですか？",
@@ -481,7 +487,7 @@
     "introduces": [
       "git-basics"
     ],
-    "body": "<p>AIにコードの修正を依頼すると、意図していない箇所も書き換えられる場合があります。変更前と変更後を比べ、必要なら以前の状態を参照できるようにする仕組みを<span data-reviewed-term=\"c14_version_control\">バージョン管理</span>と呼びます。代表的な道具に<span data-reviewed-term=\"c14_git\">Git</span>があります。履歴などを保持する場所を<span data-reviewed-term=\"c14_repository\">リポジトリ</span>と呼びます。</p><p>Gitで現在編集・参照しているファイルの状態は<span data-reviewed-term=\"c14_worktree\">作業ツリー</span>です。例えばmain.pyの単価100円を120円に変更すると、作業中のファイルは変化しますが、その変更を履歴に記録したとは限りません。</p><p>二つの状態の違いを<span data-reviewed-term=\"c14_diff\">差分</span>と呼びます。下は単価変更の模擬差分です。-の行は旧状態から取り除かれた行、+の行は新状態に加わった行です。これはPythonのソースコードではなく変更箇所を示す表示です。</p><pre class=\"prediction\">diff --git a/main.py b/main.py\n--- a/main.py\n+++ b/main.py\n@@ ... @@\n-    return n * 100\n+    return n * 120</pre><p>変更の一部を選び、プロジェクトの状態を履歴として記録したものを<span data-reviewed-term=\"c14_commit\">コミット</span>と呼びます。Gitのコミットには識別情報や親のコミット、変更理由などの情報が伴います。ファイルを編集して保存する操作と、Gitでコミットを作る操作は別です。</p><p>次の表は代表的な指示の用途です。実際に操作するときは教材用リポジトリに限定し、秘密情報を含むファイルを追加しないことを確認します。ここでは構文の暗記や実際の操作は必須ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>指示</th><th>目的</th></tr></thead><tbody><tr><td>git status</td><td>変更や記録対象の状態を見る</td></tr><tr><td>git diff</td><td>通常は記録対象に選ぶ前の変更差分を見る</td></tr><tr><td>git diff --staged</td><td>次のコミットに選んだ差分を見る</td></tr><tr><td>git add main.py</td><td>次の記録対象に選ぶ</td></tr><tr><td>git commit</td><td>選んだ状態を履歴へ記録する</td></tr></tbody></table></div><p>Gitで次のコミットに含めるファイルの状態を選ぶ操作をステージングと呼びます。addを使った後でさらに編集すると、選んだ状態と作業ツリーの状態が異なることがあります。変更を記録する前には両方の差分を確認します。コミットは検査の証拠を結び付けるのに有用ですが、コミットしただけで検査が済んだわけではありません。</p>",
+    "body": "<p>AIにコードの修正を依頼すると、意図していない箇所も書き換えられる場合があります。変更前と変更後を比べ、必要なら以前の状態を参照できるようにする仕組みを<span data-reviewed-term=\"c14_version_control\">バージョン管理</span>と呼びます。代表的な道具に<span data-reviewed-term=\"c14_git\">Git</span>があります。履歴などを保持する場所を<span data-reviewed-term=\"c14_repository\">リポジトリ</span>と呼びます。</p><p>Gitで現在編集・参照しているファイルの状態は<span data-reviewed-term=\"c14_worktree\">作業ツリー</span>です。例えばmain.pyの単価100円を120円に変更すると、作業中のファイルは変化しますが、その変更を履歴に記録したとは限りません。</p><p>二つの状態の違いを<span data-reviewed-term=\"c14_diff\">差分</span>と呼びます。下は単価変更の模擬差分です。-の行は旧状態から取り除かれた行、+の行は新状態に加わった行です。これはPythonのソースコードではなく変更箇所を示す表示です。</p><pre class=\"prediction\">diff --git a/main.py b/main.py\n--- a/main.py\n+++ b/main.py\n@@ ... @@\n-    return n * 100\n+    return n * 120</pre><p>変更の一部を選び、プロジェクトの状態を履歴として記録したものを<span data-reviewed-term=\"c14_commit\">コミット</span>と呼びます。Gitのコミットには識別情報や親のコミット、変更理由などの情報が伴います。ファイルを編集して保存する操作と、Gitでコミットを作る操作は別です。</p><p>次の表は代表的な指示の用途です。実際に操作するときは教材用リポジトリに限定し、秘密情報を含むファイルを追加しないことを確認します。ここでは構文の暗記や実際の操作は必須ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>指示</th><th>目的</th></tr></thead><tbody><tr><td>git status</td><td>変更や記録対象の状態を見る</td></tr><tr><td>git diff</td><td>通常は記録対象に選ぶ前の変更差分を見る</td></tr><tr><td>git diff --staged</td><td>次のコミットに選んだ差分を見る</td></tr><tr><td>git add main.py</td><td>次の記録対象に選ぶ</td></tr><tr><td>git commit</td><td>選んだ状態を履歴へ記録する</td></tr></tbody></table></div><p>Gitで次のコミットに含めるファイルの状態を選ぶ操作を<span data-reviewed-term=\"c14_staging\">ステージング</span>と呼びます。addを使った後でさらに編集すると、選んだ状態と作業ツリーの状態が異なることがあります。変更を記録する前には両方の差分を確認します。コミットは検査の証拠を結び付けるのに有用ですが、コミットしただけで検査が済んだわけではありません。</p>",
     "detail": "",
     "examples": [],
     "terms": [
@@ -490,7 +496,8 @@
       "c14_repository",
       "c14_worktree",
       "c14_diff",
-      "c14_commit"
+      "c14_commit",
+      "c14_staging"
     ],
     "term_context": {
       "c14_version_control": {
@@ -522,6 +529,11 @@
         "definition": "Gitで選択したファイルの状態と履歴情報を記録したもの。",
         "explanation": "テストした版を識別して記録できます。",
         "example": "料金規則を変更した記録"
+      },
+      "c14_staging": {
+        "definition": "次のコミットに含めるファイルの状態を選ぶこと。",
+        "explanation": "編集後の状態を選び、差分を確認します。",
+        "example": "git add main.py"
       }
     },
     "question": "main.pyを編集して保存しましたがGitでコミットしていません。何が変わりましたか？",
@@ -598,7 +610,7 @@
     "introduces": [
       "git-branch"
     ],
-    "body": "<p>現時点で動作するコードを保持したまま別の変更を試す場合、Gitの<span data-reviewed-term=\"c14_branch\">ブランチ</span>を使うことがあります。ブランチは単なるファイルの複製ではなく、履歴の先端を指す名前です。下の模擬図ではAとBが既存のコミット、Cが試作で追加したコミットです。線は履歴上の親子関係を表し、右側の括弧内はその時点で先端を指すブランチ名です。</p><pre class=\"prediction\">A ─ B  (main)\n     └ C  (trial)</pre><p>mainがBを指したまま、trialがCを指しています。試作のコミットCを作ってもmainの指すコミットを自動で変更するわけではありません。ただし未記録の作業ツリーの変更が別のブランチへ持ち越されることもあるので、切替前には状態を確認します。</p><p>別の履歴の変更を統合する操作を<span data-reviewed-term=\"c14_merge\">マージ</span>と呼びます。例えばBの先にCだけが存在するなら、mainをCへ進めることで統合できる場合があります。しかし二つの履歴で同じ行を違う内容に変更した場合、自動で統合できず<span data-reviewed-term=\"c14_conflict\">衝突</span>が発生することがあります。そのときはどちらの仕様が正しいか確認し、必要な変更を組み合わせてから検査します。</p><p>手元のGitリポジトリと、他のリポジトリを区別します。接続先として登録する<span data-reviewed-term=\"c14_remote\">リモート</span>にはoriginなどの名前を付けることがあります。<span data-reviewed-term=\"c14_github\">GitHub</span>はGitリポジトリを共有し、変更確認などを支援するサービスです。Git自体はオフラインでも履歴を作れます。ローカルでコミットしただけでは共有先へ送信したことになりません。Gitでは共有先へ変更を送る操作をpush、共有先の履歴を取得する操作をfetchと呼びます。fetchだけでは通常、現在の作業ツリーは書き換わりません。また、送信しただけで公開サイトに反映されるかは配備設定によります。</p><h3>誤った変更を見つけた場合</h3><p>まず差分と履歴、未記録変更の有無を確認します。既存のコミットの変更を取り消す新しいコミットを作る方法としてrevertがあります。作業中の未記録変更を失う操作もあるため、破壊的な命令をそのまま使ってはいけません。詳細なコマンド操作は参照で十分です。ここでは何を保全し、何を変更するか判断できることを重視します。</p>",
+    "body": "<p>現時点で動作するコードを保持したまま別の変更を試す場合、Gitの<span data-reviewed-term=\"c14_branch\">ブランチ</span>を使うことがあります。ブランチは単なるファイルの複製ではなく、履歴の先端を指す名前です。下の模擬図ではAとBが既存のコミット、Cが試作で追加したコミットです。線は履歴上の親子関係を表し、右側の括弧内はその時点で先端を指すブランチ名です。</p><pre class=\"prediction\">A ─ B  (main)\n     └ C  (trial)</pre><p>mainがBを指したまま、trialがCを指しています。試作のコミットCを作ってもmainの指すコミットを自動で変更するわけではありません。ただし未記録の作業ツリーの変更が別のブランチへ持ち越されることもあるので、切替前には状態を確認します。</p><p>別の履歴の変更を統合する操作を<span data-reviewed-term=\"c14_merge\">マージ</span>と呼びます。例えばBの先にCだけが存在するなら、mainをCへ進めることで統合できる場合があります。しかし二つの履歴で同じ行を違う内容に変更した場合、自動で統合できず<span data-reviewed-term=\"c14_conflict\">衝突</span>が発生することがあります。そのときはどちらの仕様が正しいか確認し、必要な変更を組み合わせてから検査します。</p><p>手元のGitリポジトリと、他のリポジトリを区別します。接続先として登録する<span data-reviewed-term=\"c14_remote\">リモート</span>にはoriginなどの名前を付けることがあります。<span data-reviewed-term=\"c14_github\">GitHub</span>はGitリポジトリを共有し、変更確認などを支援するサービスです。Git自体はオフラインでも履歴を作れます。ローカルでコミットしただけでは共有先へ送信したことになりません。Gitでは共有先へ変更を送る操作を<span data-reviewed-term=\"c14_push\">push</span>、共有先の履歴を取得する操作を<span data-reviewed-term=\"c14_fetch\">fetch</span>と呼びます。fetchだけでは通常、現在の作業ツリーは書き換わりません。また、送信しただけで公開サイトに反映されるかは配備設定によります。</p><h3>誤った変更を見つけた場合</h3><p>まず差分と履歴、未記録変更の有無を確認します。既存のコミットの変更を取り消す新しいコミットを作る方法として<span data-reviewed-term=\"c14_revert\">revert</span>があります。作業中の未記録変更を失う操作もあるため、破壊的な命令をそのまま使ってはいけません。詳細なコマンド操作は参照で十分です。ここでは何を保全し、何を変更するか判断できることを重視します。</p>",
     "detail": "",
     "examples": [],
     "terms": [
@@ -606,7 +618,10 @@
       "c14_merge",
       "c14_conflict",
       "c14_remote",
-      "c14_github"
+      "c14_github",
+      "c14_push",
+      "c14_fetch",
+      "c14_revert"
     ],
     "term_context": {
       "c14_branch": {
@@ -633,6 +648,21 @@
         "definition": "Gitリポジトリの共有・レビュー等を提供するオンラインサービス。",
         "explanation": "ローカルのGit記録と別に共有先を管理できます。",
         "example": "GitHub上のリポジトリ"
+      },
+      "c14_push": {
+        "definition": "ローカルの履歴などをリモートへ送信する操作。",
+        "explanation": "共有先への送信と配備は別です。",
+        "example": "git push"
+      },
+      "c14_fetch": {
+        "definition": "リモートの履歴などを取得する操作。",
+        "explanation": "通常は現在の作業ツリーを変更しません。",
+        "example": "git fetch"
+      },
+      "c14_revert": {
+        "definition": "指定したコミットの変更を打ち消す新しいコミットを作る操作。",
+        "explanation": "元の履歴を残しながら取り消します。",
+        "example": "git revert"
       }
     },
     "question": "次の図のtrialで新しいコミットを作りました。mainが指す状態はどれですか？",
@@ -710,11 +740,25 @@
     "introduces": [
       "env-check"
     ],
-    "body": "<p>実行環境の章の総合評価です。コードが失敗した場合、コードの誤りだけでなく、処理系の版、ファイルの位置、起動方法、変更履歴を調べます。この節の記録はすべて教材用の模擬例です。実際の端末やGitHubを操作する必要はありません。</p><h3>確認用の事例</h3><p>教材用のsales.pyは/work/demoにあり、data/sales.csvを読むとします。端末の作業場所が/workのままで実行したところファイルが見つからないと表示されました。次の記録を読み、なぜ失敗する可能性があるか考えてください。</p><pre class=\"prediction\">作業場所: /work\n実行対象: /work/demo/sales.py\n読み込む指定: data/sales.csv\n実際の配置: /work/demo/data/sales.csv</pre><details data-r7-answer><summary>結果と理由を確認する</summary><p>通常、相対パスの基準は作業場所なので、/work/data/sales.csvを探します。プログラムの保存位置とは違います。作業場所を正しく設定するか、プログラムが意図した位置を基準にパスを構成するよう検討します。エラー表示だけを見てファイルを削除したり、Pythonを再インストールしたりする必要はありません。</p></details><h3>章末評価</h3><p>必須問題では、環境とコードの区別、相対パス、処理系、変更の確認を扱います。任意問題は飛ばして構いません。模擬記録を読む問題は実機操作の習得を証明するものではありません。実際の開発環境を使う際は対象プロジェクトの設定と未記録の変更を確認し、安全な操作を選びます。</p>",
+    "body": "<p>実行環境の章の総合評価です。コードが失敗した場合、コードの誤りだけでなく、処理系の版、ファイルの位置、起動方法、変更履歴を調べます。この節の記録はすべて教材用の模擬例です。実際の端末やGitHubを操作する必要はありません。</p><h3>確認用の事例</h3><p>教材用のsales.pyは/work/demoにあり、data/sales.csvを読むとします。端末の<span data-reviewed-term=\"c14_cwd\">作業ディレクトリ</span>が/workのままで実行したところファイルが見つからないと表示されました。次の記録を読み、なぜ失敗する可能性があるか考えてください。</p><pre class=\"prediction\">作業場所: /work\n実行対象: /work/demo/sales.py\n読み込む指定: data/sales.csv\n実際の配置: /work/demo/data/sales.csv</pre><details data-r7-answer><summary>結果と理由を確認する</summary><p>通常、<span data-reviewed-term=\"c14_relative\">相対パス</span>の基準は作業ディレクトリなので、/work/data/sales.csvを探します。プログラムの保存位置とは違います。作業場所を正しく設定するか、プログラムが意図した位置を基準にパスを構成するよう検討します。エラー表示だけを見てファイルを削除したり、Pythonを再インストールしたりする必要はありません。</p></details><h3>章末評価</h3><p>必須問題では、環境とコードの区別、相対パス、処理系、変更の確認を扱います。任意問題は飛ばして構いません。模擬記録を読む問題は実機操作の習得を証明するものではありません。実際の開発環境を使う際は対象プロジェクトの設定と未記録の変更を確認し、安全な操作を選びます。</p>",
     "detail": "",
     "examples": [],
-    "terms": [],
-    "term_context": {},
+    "terms": [
+      "c14_cwd",
+      "c14_relative"
+    ],
+    "term_context": {
+      "c14_cwd": {
+        "definition": "通常、相対パスを解釈する基準位置。",
+        "explanation": "実行ファイルの位置と一致するとは限りません。",
+        "example": "/work/demo"
+      },
+      "c14_relative": {
+        "definition": "基準となる位置から対象までを指定する表現。",
+        "explanation": "data/sales.csvは作業位置によって異なるファイルを指します。",
+        "example": "data/sales.csv"
+      }
+    },
     "question": "実行環境を診断するとき、コード以外に優先して確認する情報はどれですか？",
     "options": [
       "Pythonの版と作業場所",
@@ -863,29 +907,29 @@
         "revision": "r7-c14-author3"
       },
       {
-        "question": "次の履歴で試作の変更は共有先のmainに送信されていません。共有先で試作の内容が利用可能か判断するには何を確認しますか？",
+        "question": "次の記録では公開サイトはリモートmainのコミットBを使っています。試作Dの内容が公開サイトに反映されたか確かめるには何を調べますか？",
         "options": [
-          "ローカルのtrialの先端だけ",
-          "ローカルmainとtrialの履歴だけを比較",
-          "共有先の履歴と反映設定"
+          "ローカルのtrialがDを指すことだけ",
+          "共有先にtrialがあることだけ",
+          "配備対象の版と実際の配備結果"
         ],
         "correct": 2,
         "feedback": [
-          "手元だけでは共有先を判断できません。",
-          "手元の二つを比較しても共有先の状態は不明です。",
-          "共有先の版と配備設定を照合します。"
+          "ローカルの記録だけでは公開されません。",
+          "共有先に履歴があっても配備されるとは限りません。",
+          "配備対象がDか、実際の反映が成功したかを確認します。"
         ],
         "required": true,
         "requirement_reason": "必須：共有先の識別",
         "question_code": [
           {
-            "code": "local: main B, trial D\nremote: main B",
-            "label": "模擬履歴",
-            "kind": "record"
+            "kind": "record",
+            "label": "模擬記録",
+            "code": "手元: main B, trial D\n共有先: main B\n公開サイト: main B を配備済み"
           }
         ],
         "assessment": "c14-remote",
-        "revision": "r7-c14-author2"
+        "revision": "r7-aggregate-fix1"
       },
       {
         "question": "次の実行記録ではファイルが見つからないと表示されました。ファイル自体は/home/demo/dataにあります。作業場所が/home/demo/appなら、最初に疑うべきことは何ですか？",
