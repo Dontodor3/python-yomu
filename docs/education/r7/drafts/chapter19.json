@@ -17,7 +17,7 @@
     "introduces": [
       "file-io"
     ],
-    "body": "<p>商品の数量や測定記録を、プログラム終了後も利用するには保存が必要です。ファイルに記録されているデータを読み込むことと、実行中に得たデータをファイルへ書き込むことをまとめて<span data-reviewed-term=\"c19_file_io\">ファイル入出力</span>と呼びます。ファイルの場所をパスで指定し、文字の符号化方式も合わせます。</p><p>ファイルを操作するための<span data-reviewed-term=\"c19_file_object\">ファイルオブジェクト</span>を得る関数が<span data-reviewed-term=\"c19_open\">open</span>です。教材専用のsource.txtに120と改行が保存されている例を考えます。下のコードではrootは検査用の一時ディレクトリを指します。root / 'source.txt'はその中のパスを作るpathlibの記法です。検査ではこのファイルだけを使用します。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"source.txt\").write_text(\"120\\n\", encoding='utf-8')\n    f = open(root / 'source.txt', 'r', encoding='utf-8')\n    text = f.read()\n    f.close()\n    print(repr(text))\n    print(int(text) * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>'120\\n'\n240</pre></div><p>一時ディレクトリを作成する準備部分は教材専用です。中心となる処理はopenで開き、readで内容の文字列を取得し、closeで閉じる三段階です。repr(text)で改行を記号として確認すると120の後に改行があります。int(text)は整数120を得るので2倍すると240です。数を計算してもファイルは自動で書き換わりません。</p><h3>書込みの前にモードを確認する</h3><p>開く目的を指定する<span data-reviewed-term=\"c19_mode\">ファイルモード</span>には次の違いがあります。特にwは既存ファイルを開いた時点で内容を切り詰めるため、書く前でもデータを失う危険があります。元データと出力先を別にします。</p><div class=\"edu-table\"><table><thead><tr><th>モード</th><th>主な動作</th></tr></thead><tbody><tr><td>r</td><td>読取り。ファイルがなければ例外</td></tr><tr><td>x</td><td>新規作成。既存なら例外</td></tr><tr><td>w</td><td>新規作成または既存内容を消して書込み</td></tr><tr><td>a</td><td>末尾への追加書込み</td></tr></tbody></table></div><p>別のresult.txtを新規作成し、元のsource.txtが残ることを確認します。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"source.txt\").write_text(\"旧データ\", encoding='utf-8')\n    f = open(root / 'result.txt', 'x', encoding='utf-8')\n    f.write('結果: 240')\n    f.close()\n    print((root / 'result.txt').read_text(encoding='utf-8'))\n    print((root / 'source.txt').read_text(encoding='utf-8'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>結果: 240\n旧データ</pre></div><p>writeは文字列をファイルへ書きます。textモードのencoding='utf-8'はバイト列への変換規則です。閉じた後に再び読んで出力結果を確認します。実際のユーザーファイルを扱う場合はパス、モード、上書きの可否を先に確認してください。</p>",
+    "body": "<p>商品の数量や測定記録を、プログラム終了後も利用するには保存が必要です。ファイルに記録されているデータを読み込むことと、実行中に得たデータをファイルへ書き込むことをまとめて<span data-reviewed-term=\"c19_file_io\">ファイル入出力</span>と呼びます。ファイルの場所をパスで指定し、文字の符号化方式も合わせます。</p><p>ファイルを操作するための<span data-reviewed-term=\"c19_file_object\">ファイルオブジェクト</span>を得る関数が<span data-reviewed-term=\"c19_open\">open</span>です。教材専用のsource.txtに120と改行が保存されている例を考えます。下のコードではrootは検査用の一時ディレクトリを指します。TemporaryDirectoryは作業専用の一時フォルダを用意し、withの範囲を抜けると片付ける標準機能です。withの詳細は次節で学びます。root / 'source.txt'はその中のパスを作るpathlibの記法です。検査ではこのファイルだけを使用します。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"source.txt\").write_text(\"120\\n\", encoding='utf-8')\n    f = open(root / 'source.txt', 'r', encoding='utf-8')\n    text = f.read()\n    f.close()\n    print(repr(text))\n    print(int(text) * 2)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>'120\\n'\n240</pre></div><p>一時ディレクトリを作成する準備部分は教材専用です。中心となる処理はopenで開き、readで内容の文字列を取得し、closeで閉じる三段階です。repr(text)で改行を記号として確認すると120の後に改行があります。int(text)は整数120を得るので2倍すると240です。数を計算してもファイルは自動で書き換わりません。</p><h3>書込みの前にモードを確認する</h3><p>開く目的を指定する<span data-reviewed-term=\"c19_mode\">ファイルモード</span>には次の違いがあります。特にwは既存ファイルを開いた時点で内容を切り詰めるため、書く前でもデータを失う危険があります。元データと出力先を別にします。</p><div class=\"edu-table\"><table><thead><tr><th>モード</th><th>主な動作</th></tr></thead><tbody><tr><td>r</td><td>読取り。ファイルがなければ例外</td></tr><tr><td>x</td><td>新規作成。既存なら例外</td></tr><tr><td>w</td><td>新規作成または既存内容を消して書込み</td></tr><tr><td>a</td><td>末尾への追加書込み</td></tr></tbody></table></div><p>別のresult.txtを新規作成し、元のsource.txtが残ることを確認します。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"source.txt\").write_text(\"旧データ\", encoding='utf-8')\n    f = open(root / 'result.txt', 'x', encoding='utf-8')\n    f.write('結果: 240')\n    f.close()\n    print((root / 'result.txt').read_text(encoding='utf-8'))\n    print((root / 'source.txt').read_text(encoding='utf-8'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>結果: 240\n旧データ</pre></div><p>writeは文字列をファイルへ書きます。テキストモードのencoding='utf-8'はバイト列への変換規則です。閉じた後に再び読んで出力結果を確認します。実際のユーザーファイルを扱う場合はパス、モード、上書きの可否を先に確認してください。</p>",
     "detail": "",
     "examples": [
       {
@@ -65,15 +65,15 @@
     },
     "question": "ファイルを読むためにopenのモードとして何を指定しますか？",
     "options": [
-      "r",
+      "x",
       "w",
-      "x"
+      "r"
     ],
-    "correct": 0,
+    "correct": 2,
     "feedback": [
-      "読取り用です。",
+      "新規書込み専用です。",
       "既存内容を消す可能性があります。",
-      "新規書込み専用です。"
+      "読取り用です。"
     ],
     "required": true,
     "requirement_reason": "必須：読取りモード",
@@ -97,15 +97,15 @@
       {
         "question": "テキストモードのreadが取得した'120'は何ですか？",
         "options": [
-          "自動的に整数120",
+          "文字列120",
           "ファイルのパスそのもの",
-          "文字列120"
+          "自動的に整数120"
         ],
-        "correct": 2,
+        "correct": 0,
         "feedback": [
-          "数値化には別の処理が必要です。",
+          "テキストモードは文字列を返します。",
           "readは内容を取得します。",
-          "テキストモードは文字列を返します。"
+          "数値化には別の処理が必要です。"
         ],
         "required": true,
         "requirement_reason": "必須：保存と値"
@@ -128,7 +128,7 @@
     "introduces": [
       "with-file"
     ],
-    "body": "<p>ファイルを開いて処理を行う途中で例外が発生すると、通常の順番に書いたcloseへ到達しない場合があります。そこでファイルを使い終わったときの処理をまとめて指定する<span data-reviewed-term=\"c19_with\">with文</span>を使います。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"note.txt\").write_text(\"青空\", encoding='utf-8')\n    with open(root / 'note.txt', 'r', encoding='utf-8') as f:\n        print(f.read())\n        print(f.closed)\n    print(f.closed)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>青空\nFalse\nTrue</pre></div><p>with open(...) as f:ではファイルを開き、利用する対象をfに関連付けます。字下げした部分がファイルを利用する範囲です。f.closedはファイルが閉じているかを表す属性で、ブロック内ではFalse、抜けた後ではTrueです。このwithに対応する対象を<span data-reviewed-term=\"c19_context\">コンテキストマネージャ</span>と呼びます。ファイルのように利用に伴い管理が必要なものを<span data-reviewed-term=\"c19_resource\">リソース</span>と呼びます。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"data.txt\").write_text(\"値\", encoding='utf-8')\n    try:\n        with open(root / 'data.txt', 'r', encoding='utf-8') as f:\n            raise ValueError('検査')\n    except ValueError:\n        print(f.closed)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True</pre></div><p>この例ではValueErrorが発生してwithを抜けますが、ファイルは閉じられます。その後exceptで閉じたことを確認します。withが例外を必ず消すという意味ではありません。ファイルを利用する処理の失敗は例外などで別に扱います。</p><p>書込みでは途中のデータを一時的に保持してから装置へ送ることがあり、これをバッファリングと呼びます。withで閉じる処理を行っても、容量不足や装置障害などで保存に失敗する可能性は残ります。途中まで書いた内容が存在することもあります。成功表示を出す前に例外と実際の出力を確認し、元データを保全する設計を選びます。</p>",
+    "body": "<p>ファイルを開いて処理を行う途中で例外が発生すると、通常の順番に書いたcloseへ到達しない場合があります。そこでファイルを使い終わったときの処理をまとめて指定する<span data-reviewed-term=\"c19_with\">with文</span>を使います。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"note.txt\").write_text(\"青空\", encoding='utf-8')\n    with open(root / 'note.txt', 'r', encoding='utf-8') as f:\n        print(f.read())\n        print(f.closed)\n    print(f.closed)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>青空\nFalse\nTrue</pre></div><p>with open(...) as f:ではファイルを開き、利用する対象をfに関連付けます。字下げした部分がファイルを利用する範囲です。f.closedはファイルが閉じているかを表す情報（属性）で、ブロック内ではFalse、抜けた後ではTrueです。このwithに対応する対象を<span data-reviewed-term=\"c19_context\">コンテキストマネージャ</span>と呼びます。ファイルのように利用に伴い管理が必要なものを<span data-reviewed-term=\"c19_resource\">リソース</span>と呼びます。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"data.txt\").write_text(\"値\", encoding='utf-8')\n    try:\n        with open(root / 'data.txt', 'r', encoding='utf-8') as f:\n            raise ValueError('検査')\n    except ValueError:\n        print(f.closed)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True</pre></div><p>この例ではValueErrorが発生してwithを抜けますが、ファイルは閉じられます。その後exceptで閉じたことを確認します。withが例外を必ず消すという意味ではありません。ファイルを利用する処理の失敗は例外などで別に扱います。</p><p>書込みでは途中のデータを一時的に保持してから装置へ送ることがあり、これをバッファリングと呼びます。withで閉じる処理を行っても、容量不足や装置障害などで保存に失敗する可能性は残ります。途中まで書いた内容が存在することもあります。成功表示を出す前に例外と実際の出力を確認し、元データを保全する設計を選びます。</p>",
     "detail": "",
     "examples": [
       {
@@ -170,14 +170,14 @@
     },
     "question": "正常にwithのブロックを抜けた後、ファイルはどうなりますか？",
     "options": [
-      "必ず削除される",
       "閉じられる",
+      "必ず削除される",
       "常に開いたまま"
     ],
-    "correct": 1,
+    "correct": 0,
     "feedback": [
-      "閉じることと削除は別です。",
       "終了処理が行われます。",
+      "閉じることと削除は別です。",
       "ブロック終了時に閉じます。"
     ],
     "required": true,
@@ -202,14 +202,14 @@
       {
         "question": "withを使っただけで保存が必ず成功したと言えますか？",
         "options": [
-          "言えない。書込み・終了処理の結果も確認",
           "必ず成功したと言える",
+          "言えない。書込み・終了処理の結果も確認",
           "ファイルが存在するだけで完全"
         ],
-        "correct": 0,
+        "correct": 1,
         "feedback": [
-          "失敗や部分書込みの可能性があります。",
           "withは解放を扱う仕組みです。",
+          "失敗や部分書込みの可能性があります。",
           "内容や失敗の有無も確認します。"
         ],
         "required": true,
@@ -234,7 +234,7 @@
     "introduces": [
       "csv"
     ],
-    "body": "<p>品名と数量を表として保存する形式の一つが<span data-reviewed-term=\"c19_csv\">CSV</span>です。一般的なCSVではコンマを項目間の<span data-reviewed-term=\"c19_delimiter\">区切り文字</span>として使います。先頭の行が列名を表す場合、その行を<span data-reviewed-term=\"c19_csv_header\">CSVヘッダー</span>と呼びます。例えば以下のテキストは品名と数量の表を表します。</p><p>CSVの内容</p><pre class=\"prediction\">name,count\n\"A, B\",3\nC,2</pre><p>品名A, Bにはコンマが含まれますが、二重引用符で囲まれているため一つの項目です。行を単純にsplit(',')すると品名を二つに分けてしまいます。CSVの規則を理解する道具を使います。</p><p>まずファイルを作らなくても試せるStringIOを使います。StringIOは文字列をファイルのように読み取れる対象にする標準機能です。csv.DictReaderは先頭行を列名とし、通常、各行を辞書として返します。</p><pre><code>import csv\nfrom io import StringIO\ntext = 'name,count\\n\"A, B\",3\\nC,2\\n'\nfor row in csv.DictReader(StringIO(text)):\n    print(row['name'], int(row['count']))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A, B 3\nC 2</pre></div><p>row['name']は品名、row['count']は数量の表記です。一般的なDictReaderの値は文字列なので、計算するにはintで変換します。列名はCSVの内容によって決まるため、欠けていないか確認します。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"items.csv\").write_text(\"name,count\\nA,3\\nB,2\\n\", encoding='utf-8')\n    import csv\n    with open(root / 'items.csv', encoding='utf-8', newline='') as f:\n        total = 0\n        for row in csv.DictReader(f):\n            total += int(row['count'])\n    print(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>実ファイルを読み込むときも同じDictReaderを使います。newline=''はCSVの改行処理をcsvモジュールに任せるための指定です。表示された5は3と2の合計です。CSVには区切り文字や引用符の規則が異なる方式もあります。入力の仕様を確認し、空の項目や不足・余分な列、変換できない数量などを検証します。</p>",
+    "body": "<p>品名と数量を表として保存する形式の一つが<span data-reviewed-term=\"c19_csv\">CSV</span>です。一般的なCSVではコンマを項目間の<span data-reviewed-term=\"c19_delimiter\">区切り文字</span>として使います。先頭の行が列名を表す場合、その行を<span data-reviewed-term=\"c19_csv_header\">CSVヘッダー</span>と呼びます。例えば以下のテキストは品名と数量の表を表します。</p><p>CSVの内容</p><pre class=\"prediction\">name,count\n\"A, B\",3\nC,2</pre><p>品名A, Bにはコンマが含まれますが、二重引用符で囲まれているため一つの項目です。行を単純にsplit(',')すると品名を二つに分けてしまいます。CSVの規則を理解する道具を使います。</p><p>まずファイルを作らなくても試せるStringIOを使います。StringIOは文字列をファイルのように読み取れる対象にする標準機能です。csv.DictReaderは先頭行を列名とし、通常、各行を辞書として返します。</p><pre><code>import csv\nfrom io import StringIO\ntext = 'name,count\\n\"A, B\",3\\nC,2\\n'\nfor row in csv.DictReader(StringIO(text)):\n    print(row['name'], int(row['count']))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A, B 3\nC 2</pre></div><p>row['name']は品名、row['count']は数量の表記です。正常なデータ行の各項目は通常文字列として得られるので、計算するにはintで変換します。列名はCSVの内容によって決まるため、欠けていないか確認します。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"items.csv\").write_text(\"name,count\\nA,3\\nB,2\\n\", encoding='utf-8')\n    import csv\n    with open(root / 'items.csv', encoding='utf-8', newline='') as f:\n        total = 0\n        for row in csv.DictReader(f):\n            total += int(row['count'])\n    print(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>実ファイルを読み込むときも同じDictReaderを使います。newline=''はCSVの改行処理をcsvモジュールに任せるための指定です。表示された5は3と2の合計です。CSVには区切り文字や引用符の規則が異なる方式もあります。入力の仕様を確認し、空の項目や不足・余分な列、変換できない数量などを検証します。</p>",
     "detail": "",
     "examples": [
       {
@@ -276,14 +276,14 @@
     "question": "CSVに引用符で囲んだ品名A, Bが含まれます。一般的なCSV処理として適切なのはどれですか？",
     "options": [
       "すべてのコンマで単純に分割",
-      "コンマをすべて削除",
-      "CSVの引用符を扱える読取り機能"
+      "CSVの引用符を扱える読取り機能",
+      "コンマをすべて削除"
     ],
-    "correct": 2,
+    "correct": 1,
     "feedback": [
       "品名を分けてしまいます。",
-      "元の情報を失います。",
-      "csvモジュールなどが規則を扱います。"
+      "csvモジュールなどが規則を扱います。",
+      "元の情報を失います。"
     ],
     "required": true,
     "requirement_reason": "必須：CSVの構造",
@@ -291,15 +291,15 @@
       {
         "question": "一般的なcsv.DictReaderの数量'3'を足し算に使う前に何を行いますか？",
         "options": [
-          "整数などへ適切に変換する",
+          "列名を数値へ変換する",
           "文字列をそのまま連結する",
-          "列名を数値へ変換する"
+          "整数などへ適切に変換する"
         ],
-        "correct": 0,
+        "correct": 2,
         "feedback": [
-          "仕様に合う数値へ変換します。",
+          "計算するのは数量です。",
           "数値の加算とは異なります。",
-          "計算するのは数量です。"
+          "仕様に合う数値へ変換します。"
         ],
         "required": true,
         "requirement_reason": "必須：データの型"
@@ -307,14 +307,14 @@
       {
         "question": "CSVの先頭行name,countは何を表していますか？",
         "options": [
-          "最初の商品が必ずname",
           "列名のヘッダー",
+          "最初の商品が必ずname",
           "ファイル名の一覧"
         ],
-        "correct": 1,
+        "correct": 0,
         "feedback": [
-          "ヘッダーとして扱う例です。",
           "列を辞書のキーとして利用します。",
+          "ヘッダーとして扱う例です。",
           "この内容は列名です。"
         ],
         "required": true,
@@ -339,7 +339,7 @@
     "introduces": [
       "json"
     ],
-    "body": "<p>商品の記録に品名、在庫の有無、備考などがある場合、複数の項目をまとめた構造を保存したいことがあります。構造をテキストで表す形式の一つが<span data-reviewed-term=\"c19_json\">JSON</span>です。Pythonの辞書そのものではなく、別のプログラムでも読み取れる形式です。</p><p>実行中の対象を保存・伝達できる表現へ変換する<span data-reviewed-term=\"c19_serialization\">直列化</span>と、その逆の<span data-reviewed-term=\"c19_deserialization\">逆直列化</span>を、jsonモジュールで確認します。</p><pre><code>import json\ndata = {'name': 'A', 'ok': True, 'note': None}\ntext = json.dumps(data, ensure_ascii=False)\nprint(text)\nrestored = json.loads(text)\nprint(restored)\nprint(type(text).__name__, type(restored).__name__)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{\"name\": \"A\", \"ok\": true, \"note\": null}\n{'name': 'A', 'ok': True, 'note': None}\nstr dict</pre></div><p>json.dumpsはPythonの辞書などからJSON文字列を作ります。TrueはJSONのtrue、Noneはnullとして表されます。ensure_ascii=Falseは非ASCIIの文字を可能な場合そのまま表記する指定です。json.loadsはJSON文字列からPythonの対象を取得します。辞書の中身を返すことと、文字列を返すことの違いを型の表示で確認できます。</p><div class=\"edu-table\"><table><thead><tr><th>JSONでの表現</th><th>通常のPythonの復元先</th></tr></thead><tbody><tr><td>オブジェクト（名前と値）</td><td>dict</td></tr><tr><td>配列</td><td>list</td></tr><tr><td>true / false</td><td>True / False</td></tr><tr><td>null</td><td>None</td></tr></tbody></table></div><p>表は変換先の対応です。JSONは辞書だけでなく配列や単独の数も表せます。Pythonのあらゆる対象をそのまま保存できるわけではなく、タプルなどは元と異なる型へ復元される場合もあります。</p><pre><code>import json\nitem = json.loads('{\"count\": \"3\"}')\nprint(type(item['count']).__name__)\nprint(int(item['count']))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>str\n3</pre></div><p>JSONとして正しい文字列でも、countが整数であるべきというアプリの仕様を満たすとは限りません。この例では文字列3です。読み取った後に必要なキー、型、値の範囲を検査します。ファイルオブジェクトにはjson.dumpとjson.loadを使えます。dumps/loadsは文字列などを対象とする方法、dump/loadはファイルのような対象を使う方法として区別します。</p>",
+    "body": "<p>商品の記録に品名、在庫の有無、備考などがある場合、複数の項目をまとめた構造を保存したいことがあります。構造をテキストで表す形式の一つが<span data-reviewed-term=\"c19_json\">JSON</span>です。Pythonの辞書そのものではなく、別のプログラムでも読み取れる形式です。</p><p>実行中の対象を保存・伝達できる表現へ変換する<span data-reviewed-term=\"c19_serialization\">直列化</span>と、その逆の<span data-reviewed-term=\"c19_deserialization\">逆直列化</span>を、jsonモジュールで確認します。</p><pre><code>import json\ndata = {'name': 'A', 'ok': True, 'note': None}\ntext = json.dumps(data, ensure_ascii=False)\nprint(text)\nrestored = json.loads(text)\nprint(restored)\nprint(type(text).__name__, type(restored).__name__)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{\"name\": \"A\", \"ok\": true, \"note\": null}\n{'name': 'A', 'ok': True, 'note': None}\nstr dict</pre></div><p>json.dumpsはPythonの辞書などからJSON文字列を作ります。TrueはJSONのtrue、Noneはnullとして表されます。ensure_ascii=Falseは非ASCIIの文字を可能な場合そのまま表記する指定です。json.loadsはJSON文字列などからPythonの対象を取得します。辞書の中身を返すことと、文字列を返すことの違いを型の表示で確認できます。</p><div class=\"edu-table\"><table><thead><tr><th>JSONでの表現</th><th>通常のPythonの復元先</th></tr></thead><tbody><tr><td>オブジェクト（名前と値）</td><td>dict</td></tr><tr><td>配列</td><td>list</td></tr><tr><td>true / false</td><td>True / False</td></tr><tr><td>null</td><td>None</td></tr></tbody></table></div><p>表は変換先の対応です。JSONは辞書だけでなく配列や単独の数も表せます。Pythonのあらゆる対象をそのまま保存できるわけではなく、タプルなどは元と異なる型へ復元される場合もあります。</p><pre><code>import json\nitem = json.loads('{\"count\": \"3\"}')\nprint(type(item['count']).__name__)\nprint(int(item['count']))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>str\n3</pre></div><p>JSONとして正しい文字列でも、countが整数であるべきというアプリの仕様を満たすとは限りません。この例では文字列3です。読み取った後に必要なキー、型、値の範囲を検査します。ファイルオブジェクトにはjson.dumpとjson.loadを使えます。dumps/loadsは文字列などを対象とする方法、dump/loadはファイルのような対象を使う方法として区別します。</p>",
     "detail": "",
     "examples": [
       {
@@ -454,7 +454,7 @@
     "introduces": [
       "file-errors"
     ],
-    "body": "<p>ファイル処理でエラーが起きたとき、原因はPythonコードの計算だけとは限りません。存在しない入力を読もうとすると<span data-reviewed-term=\"c19_file_not_found\">FileNotFoundError</span>が発生する場合があります。必要な権限がない場合などは<span data-reviewed-term=\"c19_permission\">PermissionError</span>になります。どの操作で何が発生したかを確認します。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    try:\n        with open(root / 'missing.txt', encoding='utf-8') as f:\n            print(f.read())\n    except FileNotFoundError:\n        print('入力なし')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>入力なし</pre></div><p>入力が見つからない場合を明示しています。単に空のデータとみなして処理を続ければ、入力なしと空データを混同することがあります。JSONやCSVの内容が壊れている場合は形式・値の検証も必要です。例外をすべて無視して成功表示を出してはいけません。</p><h3>途中まで書いて止まった場合</h3><p>次は教材用の一時ファイルだけを対象に、意図的に途中で例外を発生させます。既存内容を新しく置き換える<span data-reviewed-term=\"c19_overwrite\">上書き</span>が起きる状況です。実際のユーザーファイルに対して試さないでください。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"out.txt\").write_text(\"以前の内容\", encoding='utf-8')\n    try:\n        with open(root / 'out.txt', 'w', encoding='utf-8') as f:\n            f.write('途中')\n            raise ValueError('停止')\n    except ValueError:\n        print((root / 'out.txt').read_text(encoding='utf-8'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>途中</pre></div><p>wで開いた時点で以前の内容は失われ、その後途中という文字列が書かれました。withで閉じても以前の内容には戻りません。重要なデータは変更前の<span data-reviewed-term=\"c19_backup\">バックアップ</span>を保全し、可能なら別の一時出力先へ書いて内容を検証してから最終ファイルを置き換える設計を選びます。</p><p>例えば同じファイルシステムでos.replaceを使う方法は、適切な条件下で置換を一つの操作として扱う助けになります。ただし権限や障害、永続性などの条件があり、どんな状況でも保存成功を保証するものではありません。実際の上書きや削除、公開は事前に利用者が許可した範囲に限定します。</p>",
+    "body": "<p>ファイル処理でエラーが起きたとき、原因はPythonコードの計算だけとは限りません。存在しない入力を読もうとすると<span data-reviewed-term=\"c19_file_not_found\">FileNotFoundError</span>が発生する場合があります。必要な権限がない場合などは<span data-reviewed-term=\"c19_permission\">PermissionError</span>になります。どの操作で何が発生したかを確認します。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    try:\n        with open(root / 'missing.txt', encoding='utf-8') as f:\n            print(f.read())\n    except FileNotFoundError:\n        print('入力なし')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>入力なし</pre></div><p>入力が見つからない場合を明示しています。単に空のデータとみなして処理を続ければ、入力なしと空データを混同することがあります。JSONやCSVの内容が壊れている場合は形式・値の検証も必要です。例外をすべて無視して成功表示を出してはいけません。</p><h3>途中まで書いて止まった場合</h3><p>次は教材用の一時ファイルだけを対象に、意図的に途中で例外を発生させます。既存内容を新しく置き換える<span data-reviewed-term=\"c19_overwrite\">上書き</span>が起きる状況です。実際のユーザーファイルに対して試さないでください。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"out.txt\").write_text(\"以前の内容\", encoding='utf-8')\n    try:\n        with open(root / 'out.txt', 'w', encoding='utf-8') as f:\n            f.write('途中')\n            raise ValueError('停止')\n    except ValueError:\n        print((root / 'out.txt').read_text(encoding='utf-8'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>途中</pre></div><p>この例ではwで開いた時点で以前の内容は失われ、その後途中という文字列が書かれました。withで閉じても以前の内容には戻りません。重要なデータは変更前の<span data-reviewed-term=\"c19_backup\">バックアップ</span>を保全し、可能なら別の一時出力先へ書いて内容を検証してから最終ファイルを置き換える設計を選びます。</p><p>例えば同じファイルシステムでos.replaceを使う方法は、適切な条件下で置換を一つの操作として扱う助けになります。ただし権限や障害、永続性などの条件があり、どんな状況でも保存成功を保証するものではありません。実際の上書きや削除、公開は事前に利用者が許可した範囲に限定します。</p>",
     "detail": "",
     "examples": [
       {
@@ -503,14 +503,14 @@
     "question": "FileNotFoundErrorを見つけたとき、最初に確認するものはどれですか？",
     "options": [
       "必ずPythonを削除",
-      "指定パスと作業位置",
-      "ファイルをすべて空にする"
+      "ファイルをすべて空にする",
+      "指定パスと作業位置"
     ],
-    "correct": 1,
+    "correct": 2,
     "feedback": [
       "原因を特定できません。",
-      "対象の実際の位置を確認します。",
-      "元データを壊す操作は不要です。"
+      "元データを壊す操作は不要です。",
+      "対象の実際の位置を確認します。"
     ],
     "required": true,
     "requirement_reason": "必須：原因の診断",
@@ -518,15 +518,15 @@
       {
         "question": "wで既存ファイルを開き、処理の途中で失敗しました。何が起きる可能性がありますか？",
         "options": [
-          "必ず以前の内容へ戻る",
+          "既存内容が失われ、部分出力が残る",
           "withが必ず失敗を無視する",
-          "既存内容が失われ、部分出力が残る"
+          "必ず以前の内容へ戻る"
         ],
-        "correct": 2,
+        "correct": 0,
         "feedback": [
-          "自動で取り消す仕組みではありません。",
+          "開いた時点の切詰めや途中書込みがあります。",
           "例外は別に扱います。",
-          "開いた時点の切詰めや途中書込みがあります。"
+          "自動で取り消す仕組みではありません。"
         ],
         "required": true,
         "requirement_reason": "必須：途中失敗"
@@ -534,14 +534,14 @@
       {
         "question": "重要な入力を加工して別形式へ保存するとき、適切な方針はどれですか？",
         "options": [
-          "元を保持し別の出力を検査する",
           "最初に元のファイルを消す",
+          "元を保持し別の出力を検査する",
           "例外が起きても成功とする"
         ],
-        "correct": 0,
+        "correct": 1,
         "feedback": [
-          "保全と結果確認を両立します。",
           "復元できなくなる可能性があります。",
+          "保全と結果確認を両立します。",
           "失敗を見逃します。"
         ],
         "required": true,
@@ -567,7 +567,7 @@
     "introduces": [
       "file-check"
     ],
-    "body": "<p>CSVの各行を読み、品名と数量をJSONの形式へ変換する小さな処理を考えます。数量は0以上の整数、元のCSVは変更しないという仕様を決めます。データが正しい形式か、仕様上有効か、保存先を変更してよいかは別の条件です。</p><h3>確認用例題</h3><p>次のコードは文字列として用意したCSVを変換します。結果のJSONを予測してください。</p><pre class=\"prediction\">import csv, json\nfrom io import StringIO\nsource = 'name,count\\nA,3\\nB,2\\n'\nrows = []\nfor row in csv.DictReader(StringIO(source)):\n    n = int(row['count'])\n    if n &lt; 0:\n        raise ValueError('負数')\n    rows.append({'name': row['name'], 'count': n})\nprint(json.dumps(rows))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>import csv, json\nfrom io import StringIO\nsource = 'name,count\\nA,3\\nB,2\\n'\nrows = []\nfor row in csv.DictReader(StringIO(source)):\n    n = int(row['count'])\n    if n &lt; 0:\n        raise ValueError('負数')\n    rows.append({'name': row['name'], 'count': n})\nprint(json.dumps(rows))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[{\"name\": \"A\", \"count\": 3}, {\"name\": \"B\", \"count\": 2}]</pre></div><p>AとBの数量を整数にし、負数でないと確認してから辞書を作ります。JSONはそのリストの表現です。空欄や負数の場合にどう処理するか、必要列があるかなど、追加の仕様と検査も考えます。ファイルへ保存する実装では、すべての行の検証を終えてから別の出力先を作る方針を選べます。</p></details><h3>章末評価</h3><p>必須問題はCSV、JSON、入力検証、書込みの失敗と保全を扱います。任意問題は飛ばして構いません。実際のユーザーファイルは使わず、模擬記録または教材データで判断してください。</p>",
+    "body": "<p>CSVの各行を読み、品名と数量を<span data-reviewed-term=\"c19_json\">JSON</span>の形式へ変換する小さな処理を考えます。数量は0以上の整数、元のCSVは変更しないという仕様を決めます。データが正しい形式か、仕様上有効か、保存先を変更してよいかは別の条件です。</p><h3>確認用例題</h3><p>次のコードは文字列として用意したCSVを変換します。結果のJSONを予測してください。</p><pre class=\"prediction\">import csv, json\nfrom io import StringIO\nsource = 'name,count\\nA,3\\nB,2\\n'\nrows = []\nfor row in csv.DictReader(StringIO(source)):\n    n = int(row['count'])\n    if n &lt; 0:\n        raise ValueError('負数')\n    rows.append({'name': row['name'], 'count': n})\nprint(json.dumps(rows))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>import csv, json\nfrom io import StringIO\nsource = 'name,count\\nA,3\\nB,2\\n'\nrows = []\nfor row in csv.DictReader(StringIO(source)):\n    n = int(row['count'])\n    if n &lt; 0:\n        raise ValueError('負数')\n    rows.append({'name': row['name'], 'count': n})\nprint(json.dumps(rows))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[{\"name\": \"A\", \"count\": 3}, {\"name\": \"B\", \"count\": 2}]</pre></div><p>AとBの数量を整数にし、負数でないと確認してから辞書を作ります。JSONはそのリストの表現です。空欄や負数の場合にどう処理するか、必要列があるかなど、追加の仕様と検査も考えます。ファイルへ保存する実装では、すべての行の検証を終えてから別の出力先を作る方針を選べます。</p></details><h3>章末評価</h3><p>必須問題はCSV、JSON、入力検証、書込みの失敗と保全を扱います。任意問題は飛ばして構いません。実際のユーザーファイルは使わず、模擬記録または教材データで判断してください。</p>",
     "detail": "",
     "examples": [
       {
@@ -577,8 +577,16 @@
         "task": "変換前に数量の制約を検査する。"
       }
     ],
-    "terms": [],
-    "term_context": {},
+    "terms": [
+      "c19_json"
+    ],
+    "term_context": {
+      "c19_json": {
+        "definition": "構造化したデータをテキストで表すための形式。",
+        "explanation": "複数の項目や配列、真偽値などを表現できます。",
+        "example": "{\"ok\":true}"
+      }
+    },
     "question": "CSVの数量を足すために必要なことはどれですか？",
     "options": [
       "文字列を連結",
@@ -597,15 +605,15 @@
       {
         "question": "次のコードで表示される値はどれですか？",
         "options": [
-          "7",
+          "4",
           "43",
-          "4"
+          "7"
         ],
-        "correct": 0,
+        "correct": 2,
         "feedback": [
-          "文字列の4と3を整数へ変換して足します。",
+          "両方を足します。",
           "連結していません。",
-          "両方を足します。"
+          "文字列の4と3を整数へ変換して足します。"
         ],
         "required": true,
         "requirement_reason": "必須：CSV変換",
@@ -622,19 +630,19 @@
           }
         ],
         "assessment": "c19-csv",
-        "revision": "r7-c19-v1"
+        "revision": "r7-author2-position"
       },
       {
         "question": "次のJSONを読み込んだとき、countの型はどれですか？",
         "options": [
-          "int",
           "str",
+          "int",
           "bool"
         ],
-        "correct": 1,
+        "correct": 0,
         "feedback": [
-          "引用符付きなので文字列です。",
           "JSONの文字列をstrへ変換します。",
+          "引用符付きなので文字列です。",
           "trueやfalseではありません。"
         ],
         "required": true,
@@ -652,7 +660,7 @@
           }
         ],
         "assessment": "c19-json",
-        "revision": "r7-c19-v1"
+        "revision": "r7-author2-position"
       },
       {
         "question": "次のCSVをコンマだけで分割すると、品名を正しく取得できますか？",
@@ -680,17 +688,17 @@
         "revision": "r7-c19-v1"
       },
       {
-        "question": "数量は0以上の整数という仕様です。次のCSVに対して必要な検査はどれですか？",
+        "question": "数量は0以上の整数で、条件外の行が一つでもあれば保存しない仕様です。次のCSVをどう扱いますか？",
         "options": [
-          "空欄や負数を仕様違反として扱う",
-          "全て文字列のまま合計する",
-          "負数は必ず0へ変更する"
+          "空欄を0、負数を絶対値へ変換",
+          "空欄と負数を拒否して保存しない",
+          "両方ともそのまま正常として保存"
         ],
-        "correct": 0,
+        "correct": 1,
         "feedback": [
-          "許容条件と変換可能性を確認します。",
-          "数値の合計になりません。",
-          "変換する契約はありません。"
+          "勝手な補完は仕様を変更します。",
+          "空欄は整数表記でなく負数は範囲外です。",
+          "入力条件を満たさない行があります。"
         ],
         "required": true,
         "requirement_reason": "必須：入力の意味",
@@ -702,20 +710,20 @@
           }
         ],
         "assessment": "c19-invalid",
-        "revision": "r7-c19-v1"
+        "revision": "r7-author2-position"
       },
       {
         "question": "次の記録で出力ファイルに以前の内容があります。上書きしないという仕様ならどのモードを選びますか？",
         "options": [
           "w",
-          "x",
-          "a"
+          "a",
+          "x"
         ],
-        "correct": 1,
+        "correct": 2,
         "feedback": [
           "既存内容を消します。",
-          "既存なら失敗します。",
-          "末尾への変更が発生します。"
+          "末尾への変更が発生します。",
+          "既存なら失敗します。"
         ],
         "required": true,
         "requirement_reason": "必須：保存先の保全",
@@ -727,20 +735,20 @@
           }
         ],
         "assessment": "c19-x",
-        "revision": "r7-c19-v1"
+        "revision": "r7-author2-position"
       },
       {
         "question": "次の処理でwithが終わりましたが、途中で書込みに失敗したという記録があります。何を確認しますか？",
         "options": [
-          "既存ファイルが必ず復元されたと判断",
+          "実際の保存内容と元データの保全",
           "成功表示だけを確認",
-          "実際の保存内容と元データの保全"
+          "既存ファイルが必ず復元されたと判断"
         ],
-        "correct": 2,
+        "correct": 0,
         "feedback": [
-          "withは取り消しを保証しません。",
+          "部分出力や元データへの影響を確認します。",
           "表示と実結果を照合します。",
-          "部分出力や元データへの影響を確認します。"
+          "withは取り消しを保証しません。"
         ],
         "required": true,
         "requirement_reason": "必須：途中失敗",
@@ -752,19 +760,19 @@
           }
         ],
         "assessment": "c19-partial",
-        "revision": "r7-c19-v1"
+        "revision": "r7-author2-position"
       },
       {
         "question": "次のコードの最後の表示は何ですか？",
         "options": [
-          "True",
           "False",
+          "True",
           "None"
         ],
-        "correct": 0,
+        "correct": 1,
         "feedback": [
-          "正しいJSON文字列を復元し、同じ値を得ます。",
           "この例では内容が等しいです。",
+          "正しいJSON文字列を復元し、同じ値を得ます。",
           "比較結果はboolです。"
         ],
         "required": false,
@@ -782,19 +790,19 @@
           }
         ],
         "assessment": "c19-roundtrip",
-        "revision": "r7-c19-v1"
+        "revision": "r7-author2-position"
       },
       {
         "question": "次のコードで出力される文字列はどれですか？",
         "options": [
-          "完了",
           "不正なJSON",
+          "完了",
           "None"
         ],
-        "correct": 1,
+        "correct": 0,
         "feedback": [
-          "JSONの構文が正しくありません。",
           "例外処理の表示に進みます。",
+          "JSONの構文が正しくありません。",
           "有効なnullではありません。"
         ],
         "required": false,
@@ -812,7 +820,7 @@
           }
         ],
         "assessment": "c19-broken",
-        "revision": "r7-c19-v1"
+        "revision": "r7-author2-position"
       }
     ],
     "practice_count": 1
@@ -835,7 +843,7 @@
     "introduces": [
       "automation-mini"
     ],
-    "body": "<p>この節は選択実習です。飛ばしても基本ルートの修了条件には影響しません。例えば教材用CSVのamount列に非負整数の数量があり、合計をJSONに保存したいとします。実際の業務ファイルを対象にしません。</p><p>まず仕様を決めます。入力が4と7なら期待値11です。空の表なら0、不正な文字列や負数は拒否、入力ファイルは変更しない、出力が既存なら上書きしない、とします。AIへ依頼する際にはこの条件を伝え、生成されたコードの読取りと検査を行います。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"sales.csv\").write_text(\"amount\\n4\\n7\\n\", encoding='utf-8')\n    import csv, json\n    with open(root / 'sales.csv', encoding='utf-8', newline='') as f:\n        total = sum(int(row['amount']) for row in csv.DictReader(f))\n    with open(root / 'summary.json', 'x', encoding='utf-8') as f:\n        json.dump({'total': total}, f)\n    print((root / 'summary.json').read_text(encoding='utf-8'))\n    print((root / 'sales.csv').read_text(encoding='utf-8').strip())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{\"total\": 11}\namount\n4\n7</pre></div><p>このコードは正常な教材データの合計と元のCSVを表示します。xを使うため既存出力は上書きしません。ただし負数を拒否する処理がありません。正常な一つの入力で成功しても仕様全体には合格していません。</p><p>次に入力を負数にした条件を検査し、期待する拒否が起こるか確認します。修正を依頼する場合は、正常条件の合計11、空の表の0、出力が既存の場合の拒否などを維持することも伝えます。変更差分と実際の結果を保存します。自動化で変更する対象は隔離した教材フォルダに限ります。実環境のファイル削除・上書き・配備は行いません。</p>",
+    "body": "<p>この節は選択実習（任意・飛ばしてよい）です。基本ルートの修了条件には影響しません。例えば教材用CSVのamount列に非負整数の数量があり、合計をJSONに保存したいとします。実際の業務ファイルを対象にしません。</p><p>まず仕様を決めます。入力が4と7なら期待値11です。空の表なら0、不正な文字列や負数は拒否、入力ファイルは変更しない、出力が既存なら上書きしない、とします。AIへ依頼する際にはこの条件を伝え、生成されたコードの読取りと検査を行います。</p><pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"sales.csv\").write_text(\"amount\\n4\\n7\\n\", encoding='utf-8')\n    import csv, json\n    with open(root / 'sales.csv', encoding='utf-8', newline='') as f:\n        total = sum(int(row['amount']) for row in csv.DictReader(f))\n    with open(root / 'summary.json', 'x', encoding='utf-8') as f:\n        json.dump({'total': total}, f)\n    print((root / 'summary.json').read_text(encoding='utf-8'))\n    print((root / 'sales.csv').read_text(encoding='utf-8').strip())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{\"total\": 11}\namount\n4\n7</pre></div><p>このコードは正常な教材データの合計と元のCSVを表示します。xを使うため既存出力は上書きしません。ただし負数を拒否する処理がありません。正常な一つの入力で成功しても仕様全体には合格していません。</p><p>次に入力を負数に変えた実行例では、合計3を保存してしまいます。期待する拒否が起きないため、仕様違反と判定できます。元の入力はそのまま残ります。修正を依頼する場合は、正常条件の合計11、空の表の0、出力が既存の場合の拒否などを維持することも伝えます。変更差分と実際の結果を保存します。自動化で変更する対象は隔離した教材フォルダに限ります。実環境のファイル削除・上書き・配備は行いません。</p>",
     "detail": "",
     "examples": [
       {
@@ -844,21 +852,28 @@
         "stdout": "{\"total\": 11}\namount\n4\n7\n",
         "task": "隔離した入力と新規出力を確認。",
         "external_only": true
+      },
+      {
+        "title": "負数を見逃す既存実装",
+        "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"sales.csv\").write_text(\"amount\\n-4\\n7\\n\", encoding='utf-8')\n    import csv, json\n    with open(root / 'sales.csv', encoding='utf-8', newline='') as f:\n        total = sum(int(row['amount']) for row in csv.DictReader(f))\n    with open(root / 'summary.json', 'x', encoding='utf-8') as f:\n        json.dump({'total': total}, f)\n    print((root / 'summary.json').read_text(encoding='utf-8'))\n    print((root / 'sales.csv').read_text(encoding='utf-8').strip())",
+        "stdout": "{\"total\": 3}\namount\n-4\n7\n",
+        "task": "仕様違反の入力で拒否されないことを確認",
+        "external_only": true
       }
     ],
     "terms": [],
     "term_context": {},
     "question": "正常データだけで合格したこのコードについて、何を追加で調べますか？",
     "options": [
-      "負数や不正入力での拒否",
+      "出力先の名前だけ",
       "AIの返答の長さ",
-      "出力先の名前だけ"
+      "負数や不正入力での拒否"
     ],
-    "correct": 0,
+    "correct": 2,
     "feedback": [
-      "仕様にある異常条件が未確認です。",
+      "内容と保全も検査します。",
       "文章の長さは実行証拠ではありません。",
-      "内容と保全も検査します。"
+      "仕様にある異常条件が未確認です。"
     ],
     "required": false,
     "requirement_reason": "任意：任意の検証",
@@ -882,15 +897,15 @@
       {
         "question": "AIに負数拒否の修正を依頼した後、何を行いますか？",
         "options": [
-          "合格という返答のみで承認",
+          "修正差分と正常・異常条件の再検査",
           "元データを削除",
-          "修正差分と正常・異常条件の再検査"
+          "合格という返答のみで承認"
         ],
-        "correct": 2,
+        "correct": 0,
         "feedback": [
-          "実結果を確認します。",
+          "修正と非退行を確認します。",
           "入力は保全します。",
-          "修正と非退行を確認します。"
+          "実結果を確認します。"
         ],
         "required": false,
         "requirement_reason": "任意：任意の回帰検査"

@@ -1,0 +1,468 @@
+{
+  "status": "reviewed_with_limits",
+  "baseline": "dc0971a6f4962b07e3746244593f38cab891ff5e",
+  "sections": [
+    "number-model",
+    "rounding",
+    "convert",
+    "encoding",
+    "format",
+    "representation-check",
+    "module",
+    "import-execution",
+    "packages",
+    "install",
+    "docs-api",
+    "standard-tools",
+    "regex",
+    "pytest-use",
+    "annotations",
+    "multi-file-check",
+    "file-io",
+    "with-file",
+    "csv",
+    "json",
+    "file-errors",
+    "file-check",
+    "automation-mini",
+    "class-purpose",
+    "instance",
+    "class-method",
+    "class-attributes",
+    "composition",
+    "inheritance",
+    "dataclass",
+    "class-check",
+    "development-base-gate"
+  ],
+  "section_notes": [
+    {
+      "id": "number-model",
+      "focus": "二進小数の位・近似の選択・表示と値を照合",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "rounding",
+      "focus": "負数・中間・金額契約と許容差を照合",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "convert",
+      "focus": "表記喪失と変換拒否を対照",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "encoding",
+      "focus": "Unicode/UTF-8/結合文字の違いを点検",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "format",
+      "focus": "型表示を既習記法に修正",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "representation-check",
+      "focus": "6必須・2任意の独立評価",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "module",
+      "focus": "別ファイルとモジュール名前空間",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "import-execution",
+      "focus": "初期化と直接起動・再import",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "packages",
+      "focus": "パッケージの階層と配布名",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "install",
+      "focus": "間接依存と版指定・模擬操作",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "docs-api",
+      "focus": "実在するAPIと契約",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "standard-tools",
+      "focus": "deepcopyとコピー先内部共有",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "regex",
+      "focus": "選択学習の条件",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "pytest-use",
+      "focus": "pytest実ログ成功/失敗・手動対照",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "annotations",
+      "focus": "注釈と実行時検査",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "multi-file-check",
+      "focus": "複数ファイルの実行と版範囲評価",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "file-io",
+      "focus": "読み込み・新規書込みと上書き防止",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "with-file",
+      "focus": "例外時の解放と保存の非保証",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "csv",
+      "focus": "引用符と改行・数量の型",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "json",
+      "focus": "JSONの形式と復元値",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "file-errors",
+      "focus": "部分書込みと元データ保全",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "file-check",
+      "focus": "ファイルの契約と初見評価",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "automation-mini",
+      "focus": "任意実習で負数の反例を追加",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "class-purpose",
+      "focus": "クラス版と関数版・新構文導入",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "instance",
+      "focus": "初期化と個別状態",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "class-method",
+      "focus": "束縛メソッドと戻り値",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "class-attributes",
+      "focus": "共有属性と参照",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "composition",
+      "focus": "分割の利点と負担",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "inheritance",
+      "focus": "継承と共通契約",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "dataclass",
+      "focus": "dataclassと個別既定値",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "class-check",
+      "focus": "同一性の転移・設計比較必須化",
+      "status": "author_reviewed"
+    },
+    {
+      "id": "development-base-gate",
+      "focus": "総合評価の必須範囲を明示",
+      "status": "author_reviewed"
+    }
+  ],
+  "changes": [
+    {
+      "id": "R3-17.1",
+      "why": "ビットを表す物理状態と記号を区別"
+    },
+    {
+      "id": "R3-17.1",
+      "why": "旧版の近似の因果説明回収"
+    },
+    {
+      "id": "R3-17.1",
+      "why": "CPython初出説明"
+    },
+    {
+      "id": "R3-17.2",
+      "why": "許容差の境界明確化"
+    },
+    {
+      "id": "R3-17.2",
+      "why": "未説明の用語を最小導入"
+    },
+    {
+      "id": "R3-17.3",
+      "why": "基数の局所説明"
+    },
+    {
+      "id": "R3-17.4",
+      "why": "前提の補足"
+    },
+    {
+      "id": "R3-17.4",
+      "why": "文字コードの関係"
+    },
+    {
+      "id": "R3-17.4",
+      "why": "重要用語の節内初出：UnicodeDecodeError"
+    },
+    {
+      "id": "R3-17.5",
+      "why": "実行例と本文出力を同時修正"
+    },
+    {
+      "id": "R3-17.5",
+      "why": "未習属性の不要な使用を除く"
+    },
+    {
+      "id": "R3-17.6",
+      "assessment": "c17-approx",
+      "why": "差の対象と表示を明示"
+    },
+    {
+      "id": "R3-17.6",
+      "why": "重要用語の節内初出：変換時の損失"
+    },
+    {
+      "id": "R3-18.1",
+      "why": "起動場所と読み込み条件を明示"
+    },
+    {
+      "id": "R3-18.2",
+      "why": "直接起動とモジュール入口の区別"
+    },
+    {
+      "id": "R3-18.3",
+      "why": "モジュールと標準ライブラリ集合を区別"
+    },
+    {
+      "id": "R3-18.4",
+      "why": "版指定は教材例として保持"
+    },
+    {
+      "id": "R3-18.5",
+      "why": "参照方法を学習者視点に変更"
+    },
+    {
+      "id": "R3-18.6",
+      "why": "既習関係の具体化"
+    },
+    {
+      "id": "R3-18.7",
+      "why": "任意表示"
+    },
+    {
+      "id": "R3-18.8",
+      "why": "実行確認済みの資料へ置換"
+    },
+    {
+      "id": "R3-18.8",
+      "why": "実際の合否・比較値の証拠"
+    },
+    {
+      "id": "R3-18.8",
+      "why": "実ログに対応する読み方"
+    },
+    {
+      "id": "R3-18.8",
+      "why": "証拠の層を区別"
+    },
+    {
+      "id": "R3-18.10",
+      "why": "実ログ追加に整合"
+    },
+    {
+      "id": "R3-18.10",
+      "assessment": "c18-dep",
+      "why": "既出の完全一致記述から未見の版範囲へ"
+    },
+    {
+      "id": "R3-18.10",
+      "assessment": "c18-entry",
+      "why": "起動条件を実行結果まで測る"
+    },
+    {
+      "id": "R3-18.10",
+      "assessment": "c18-api",
+      "why": "存在しないAPIの実行時例外を検証"
+    },
+    {
+      "id": "R3-18.10",
+      "why": "重要用語の節内初出：モジュール"
+    },
+    {
+      "id": "R3-18.10",
+      "why": "重要用語の節内初出：依存"
+    },
+    {
+      "id": "R3-19.1",
+      "why": "隔離ハーネスの前提補足"
+    },
+    {
+      "id": "R3-19.1",
+      "why": "日本語統一"
+    },
+    {
+      "id": "R3-19.2",
+      "why": "属性の局所導入"
+    },
+    {
+      "id": "R3-19.3",
+      "why": "欠損値Noneなどの例外を区別"
+    },
+    {
+      "id": "R3-19.4",
+      "why": "loadsの受理型の過度な限定を回避"
+    },
+    {
+      "id": "R3-19.5",
+      "why": "実例の範囲限定"
+    },
+    {
+      "id": "R3-19.6",
+      "assessment": "c19-invalid",
+      "why": "入力契約と保存条件を明確化"
+    },
+    {
+      "id": "R3-19.6",
+      "why": "重要用語の節内初出：JSON"
+    },
+    {
+      "id": "R3-19.7",
+      "why": "任意表示"
+    },
+    {
+      "id": "R3-19.7",
+      "why": "任意実習の反例を実行可能にする"
+    },
+    {
+      "id": "R3-20.1",
+      "why": "未知構文をコード前に最小説明"
+    },
+    {
+      "id": "R3-20.2",
+      "why": "定義保持"
+    },
+    {
+      "id": "R3-20.2",
+      "why": "重要用語の節内初出：インスタンス属性"
+    },
+    {
+      "id": "R3-20.3",
+      "why": "インスタンスメソッドを定義"
+    },
+    {
+      "id": "R3-20.4",
+      "why": "参照関係の補強"
+    },
+    {
+      "id": "R3-20.5",
+      "why": "分割のトレードオフ"
+    },
+    {
+      "id": "R3-20.6",
+      "why": "基底の導入"
+    },
+    {
+      "id": "R3-20.7",
+      "why": "未知の記法とフィールドを先に説明"
+    },
+    {
+      "id": "R3-20.8",
+      "assessment": "c20-method",
+      "why": "変数名の誤りq→r"
+    },
+    {
+      "id": "R3-20.8",
+      "assessment": "c20-instance",
+      "why": "単なる数字置換から同一性と個別状態の転移へ"
+    },
+    {
+      "id": "R3-20.8",
+      "assessment": "c20-design",
+      "why": "設計判断を必須化"
+    },
+    {
+      "id": "R3-20.8",
+      "assessment": "c20-return",
+      "why": "重複確認を任意化"
+    },
+    {
+      "id": "R3-20.9",
+      "assessment": "c20-base-class",
+      "why": "総合評価のクラスを必須化"
+    },
+    {
+      "id": "R3-20.9",
+      "assessment": "c20-base-env",
+      "why": "正答の長さによる手掛かりを減らす"
+    },
+    {
+      "id": "R3-20.9",
+      "assessment": "c20-base-algo",
+      "why": "選択肢の長さ偏りの改善"
+    },
+    {
+      "id": "R3-20.9",
+      "assessment": "c20-base-file",
+      "why": "実際にあり得る誤案と簡潔な正答"
+    },
+    {
+      "id": "R3-20.9",
+      "why": "必須範囲と任意明示"
+    },
+    {
+      "id": "R3-20.8",
+      "why": "復習例の正答を選択前に強制表示しない"
+    },
+    {
+      "id": "R3-20.9",
+      "why": "復習例の正答を選択前に強制表示しない"
+    }
+  ],
+  "pytest_local": {
+    "python": "3.13.5",
+    "pytest": "9.0.2",
+    "cases": [
+      {
+        "multiplier": 120,
+        "exit_code": 0,
+        "stdout_excerpt": "1 passed in 0.00s"
+      },
+      {
+        "multiplier": 100,
+        "exit_code": 1,
+        "stdout_excerpt": "E       assert 300 == 360\nE        +  where 300 = fee(3)\n1 failed in 0.03s"
+      }
+    ]
+  },
+  "limits": "全32節の原稿・129問を著者として読解・改訂。旧版全意味単位の網羅比較、全候補語除外理由台帳、独立審査・人間試読・実機は未完。候補化後のCI・ブラウザ検査は未確定。公式資料の今回確認はfloat/copy/dataclasses/csv/typing/pytest。"
+}
