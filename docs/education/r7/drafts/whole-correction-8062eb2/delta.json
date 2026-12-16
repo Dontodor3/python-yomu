@@ -6,7 +6,11 @@
     "X-01",
     "X-02",
     "X-03",
-    "X-04"
+    "X-04",
+    "X-05",
+    "X-06",
+    "X-07",
+    "X-08"
   ],
   "changes": [
     {
@@ -89,6 +93,51 @@
       "before": "https://www.cisa.gov/sbom",
       "after": "https://spdx.dev/unraveling-the-world-of-software-bill-of-materials-a-brief-guide/、https://www.cisa.gov/sbom",
       "reason": "直接資料の代替参照。定義・説明・例は不変。"
+    },
+    {
+      "issue": "X-05",
+      "chapter": 1,
+      "lesson": "expect",
+      "path": "term_context.ai.definition",
+      "before": "指示に応じて文章やコードなどを生成する人工知能。",
+      "after": "人間の知的な作業に関わる課題をコンピュータで扱う技術の総称。本節では文章やコードなどを生成する生成AIを扱う。",
+      "reason": "AI一般と生成AIの包含関係を保持。本文の生成AIという表示に対応。"
+    },
+    {
+      "issue": "X-06",
+      "chapter": 7,
+      "lesson": "for-items",
+      "path": "term_context.string.definition",
+      "before": "文字の並びを表す型str。",
+      "after": "文字の並びを表す値。Pythonではstr型のオブジェクトとして扱う。",
+      "reason": "文字列と文字列型を区別。"
+    },
+    {
+      "issue": "X-03",
+      "chapter": 9,
+      "lesson": "args-object",
+      "path": "term_context.argument.definition",
+      "before": "呼出し時に渡す対象などを指定するもの。",
+      "after": "呼出し時に関数へ渡す値（対象）。その値を指定する式も引数と呼ぶことがある。",
+      "reason": "第4章の値、第16章の式と値の区別に接続。"
+    },
+    {
+      "issue": "X-07",
+      "chapter": 10,
+      "lesson": "assignment-symbol",
+      "path": "term_context.comparison.explanation",
+      "before": "stock == 5で真偽値を得ます。",
+      "after": "比較は対象間の関係を調べる操作です。その操作を記述したstock == 5などは比較式で、ここでは評価すると真偽値が得られます。",
+      "reason": "第5章の比較式と第10章の比較操作の用語上の区別を明示。"
+    },
+    {
+      "issue": "X-08",
+      "chapter": 9,
+      "lesson": "args-object",
+      "path": "term_context.local_variable_r3.definition",
+      "before": "関数内の局所的な名前と対応する対象。",
+      "after": "関数などの局所的な範囲に属する変数（名前）。参照先のオブジェクトが局所的とは限らない。",
+      "reason": "共有された対象と局所名を同一視しない。本文stock/xsの共有に対応。"
     }
   ],
   "base_blobs": [
@@ -115,6 +164,18 @@
     {
       "path": "src/redesign-r3/terms-chapter25.json",
       "blob": "e4b026d60d213fde75f1d433d2757ab49b4ad4ef"
+    },
+    {
+      "path": "src/redesign-r3/chapter1.json",
+      "blob": "1e4d07514a161b14121b98cf61789a8594d2d3a4"
+    },
+    {
+      "path": "src/redesign-r3/chapter9.json",
+      "blob": "cf43767abde04f11cd7a07954cc298e8d3ff3b81"
+    },
+    {
+      "path": "src/redesign-r3/chapter10.json",
+      "blob": "a561b56640cb91517f6892e414231296eeac5a12"
     }
   ],
   "direct": [
@@ -123,9 +184,16 @@
     "ai-test",
     "for-items",
     "function-values",
-    "dependency-risk"
+    "dependency-risk",
+    "expect",
+    "args-object",
+    "assignment-symbol"
   ],
   "one_hop_candidates": [
+    "expect",
+    "entry-check",
+    "function-contract",
+    "boundary",
     "control-check",
     "for-items",
     "range",
@@ -133,6 +201,14 @@
     "while-loop",
     "loop-control",
     "dict-walk",
+    "args-object",
+    "object-check",
+    "assignment-symbol",
+    "syntax-check",
+    "debug",
+    "arguments",
+    "defaults",
+    "effects",
     "test-oracle",
     "partition",
     "assertion",
@@ -140,11 +216,14 @@
     "core-gate",
     "git-basics",
     "algorithm",
+    "assign-advanced",
     "iteration",
     "function-values",
     "syntax2-check",
     "rounding",
+    "instance",
     "dataclass",
+    "requirements",
     "acceptance",
     "dependency-risk",
     "privacy",
@@ -158,6 +237,13 @@
     "for-items",
     "function-values",
     "dependency-risk",
+    "expect",
+    "args-object",
+    "assignment-symbol",
+    "entry-check",
+    "function-contract",
+    "function-check",
+    "boundary",
     "range",
     "accumulate",
     "count-filter",
@@ -171,11 +257,17 @@
     "structure-check",
     "hashable",
     "object-check",
-    "assignment-symbol",
     "syntax-check",
+    "failure-kinds",
+    "traceback",
     "debug",
+    "handle",
+    "raise-cleanup",
+    "validate",
     "debug-check",
     "decompose",
+    "arguments",
+    "defaults",
     "effects",
     "design-check",
     "partition",
@@ -199,6 +291,9 @@
     "lazy",
     "syntax2-check",
     "rounding",
+    "convert",
+    "encoding",
+    "format",
     "representation-check",
     "module",
     "import-execution",
@@ -283,6 +378,7 @@
     "全て実原稿の文字列一致を確認して局所編集。設問・安定ID・コード・原稿の非変更フィールドを保全。src未変更。",
     "SPDX直接ページを2026-12-16に取得確認。CISA /sbomは取得不能、リンク切れとは断定しない。",
     "X-04の辞典依存の指紋影響は実pipelineで再計算。one-hopは予測であり確定ではない。",
-    "独立審査・機械検査未実施。正本の全202節承認をこのdraftに移行しない。"
+    "独立審査・機械検査未実施。正本の全202節承認をこのdraftに移行しない。",
+    "147定義変種群の定義文字列を全件意味比較。文脈中の全使用箇所・全辞典項目の独立再審査ではない。追加X-05〜08と既存X-03の補足を保存。"
   ]
 }

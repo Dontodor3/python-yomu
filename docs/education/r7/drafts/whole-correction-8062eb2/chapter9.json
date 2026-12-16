@@ -1,0 +1,1911 @@
+[
+  {
+    "id": "R3-9.1",
+    "stable_id": "object-model",
+    "chapter": "第9章",
+    "title": "オブジェクトとは何を指すか",
+    "goal": "名前・対象・値・型・同一性を区別し、クラスとインスタンスの関係を説明する。",
+    "track": "python",
+    "example": "この節の到達目標：名前・対象・値・型・同一性を区別し、クラスとインスタンスの関係を説明する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/datamodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/copy.html、https://docs.python.org/3.14/glossary.html、https://docs.python.org/3.14/library/functions.html",
+    "prerequisites": [
+      "object-min",
+      "mutate",
+      "tuple"
+    ],
+    "introduces": [
+      "object-model"
+    ],
+    "body": "<p>在庫を7個と記録し、その数に2を加えて表示します。Pythonが実行中に扱う個々の対象を<span data-reviewed-term=\"object\">オブジェクト</span>と呼び、対象を利用するための呼び名を<span data-reviewed-term=\"name\">名前</span>と呼びます。</p>\n<pre><code>count = 7\nprint(count + 2)\nprint(count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9\n7</pre></div>\n<p>対象の内容が<span data-reviewed-term=\"value\">値</span>、取り得る値や可能な操作を決めるものが<span data-reviewed-term=\"type\">型</span>です。<span data-reviewed-term=\"identity\">同一性</span>はその対象がどの個体かを区別します。三者は相互排他的なデータの分類ではなく、一つのオブジェクトを説明する三つの観点です。例えば同じ内容の<span data-reviewed-term=\"list_type\">リスト</span>を別々に作り、==（等しいか）と<span data-reviewed-term=\"is_operator\">is</span>（同一か）で比較します。</p>\n<pre><code>a = [10, 20]\nb = [10, 20]\nprint(a == b)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div>\n<p>二つのリストを別々に作ったため、内容は等しくても同一の対象ではありません。下の表は対象ごとに三つの観点を比較するものです。A・Bは図表で区別するためのラベルで、Pythonの実際の識別番号ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">観点</th><th scope=\"col\">aが指す対象</th><th scope=\"col\">bが指す対象</th></tr></thead><tbody><tr><td>値（内容）</td><td>[10, 20]</td><td>[10, 20]</td></tr><tr><td>型</td><td>list</td><td>list</td></tr><tr><td>同一性</td><td>A</td><td>B</td></tr></tbody></table></div>\n<h3>型もオブジェクトである</h3>\n<p><span data-reviewed-term=\"type_builtin\">type</span>を一つの引数で呼び出すと対象の型そのものを得ます。Pythonでは型を実現する対象を<span data-reviewed-term=\"class_concept\">クラス</span>、そのクラスに属する個々の対象を<span data-reviewed-term=\"instance_concept\">インスタンス</span>と呼びます。</p>\n<pre><code>print(type(7))\nprint(type(7) is int)\nprint(type(7) == \"int\")\nprint(type(int) is type)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>&lt;class 'int'&gt;\nTrue\nFalse\nTrue</pre></div>\n<p>上の例では7の型はint、int自身の型はtypeです。表の左列から右列へ「左の対象は右のクラスのインスタンス」という関係を読み取ります。これは型の所属関係であり、クラス同士の継承関係ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">対象</th><th scope=\"col\">その対象の型</th></tr></thead><tbody><tr><td>整数7</td><td>int</td></tr><tr><td>クラスint</td><td>type</td></tr></tbody></table></div>\n<p>intのような組み込みクラスも、自分で定義するクラスも型として使います。クラス定義の書き方は第20章に分けます。既存の型を継承したクラスを<span data-reviewed-term=\"subclass_concept\">サブクラス</span>と呼びます。<span data-reviewed-term=\"isinstance_builtin\">isinstance</span>は指定クラスのインスタンスか、その派生クラスのインスタンスかを判定します。TrueとFalseの型はboolで、boolはintのサブクラス（intを継承したクラス）です。次の例では、型がintそのものかという問いと、intの派生クラスを含む所属の問いを比べます。</p>\n<pre><code>print(type(True) is int)\nprint(isinstance(True, int))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div>\n<p>一つ目のFalseはTrueの型がintそのものではなくboolだからです。二つ目のTrueはboolがintのサブクラスだからです。型の判定に合格しても、値の範囲など利用目的の仕様を満たすとは限りません。実行中の型を確認することはAIが作ったコードの前提を検証する一つの手段です。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/3.2.1\">旧3.2.1</a>・<a href=\"#lesson/3.2.2\">旧3.2.2</a>。クラスの継承と型の特殊な変更規則は後続章。</p>\n",
+    "examples": [
+      {
+        "title": "在庫を利用",
+        "code": "count = 7\nprint(count + 2)\nprint(count)",
+        "stdout": "9\n7\n",
+        "task": "計算の結果9を表示してもcountの参照先は7のまま。"
+      },
+      {
+        "title": "内容は等しくても個体は別",
+        "code": "a = [10, 20]\nb = [10, 20]\nprint(a == b)\nprint(a is b)",
+        "stdout": "True\nFalse\n",
+        "task": "二つのリストは同じ内容だが別々に作られた対象。"
+      },
+      {
+        "title": "型の対象を比較",
+        "code": "print(type(7))\nprint(type(7) is int)\nprint(type(7) == \"int\")\nprint(type(int) is type)",
+        "stdout": "<class 'int'>\nTrue\nFalse\nTrue\n",
+        "task": "type(7)は文字列ではなくクラスint。int自身の型はtype。"
+      },
+      {
+        "title": "型の完全一致と所属",
+        "code": "print(type(True) is int)\nprint(isinstance(True, int))",
+        "stdout": "False\nTrue\n",
+        "task": "Trueの型はboolだがboolはintのサブクラス。"
+      }
+    ],
+    "terms": [
+      "object",
+      "name",
+      "value",
+      "type",
+      "identity",
+      "list_type",
+      "is_operator",
+      "type_builtin",
+      "class_concept",
+      "instance_concept",
+      "subclass_concept",
+      "isinstance_builtin"
+    ],
+    "term_context": {
+      "object": {
+        "definition": "Pythonが実行時に扱う個々の対象。",
+        "explanation": "整数7は実行中に利用する一つの対象です。",
+        "example": "7"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "countから整数7を取得します。",
+        "example": "count"
+      },
+      "value": {
+        "definition": "対象の持つ内容。",
+        "explanation": "整数7の数としての内容は7です。",
+        "example": "7"
+      },
+      "type": {
+        "definition": "取り得る値と操作の規則を定めるもの。",
+        "explanation": "整数と文字列では+の規則が違います。",
+        "example": "int、str"
+      },
+      "identity": {
+        "definition": "対象がどの個体であるかを区別する性質。",
+        "explanation": "同じ内容のリストを別々に作っても別個体です。",
+        "example": "a is b"
+      },
+      "type_builtin": {
+        "definition": "一引数の呼出しで対象の型を返す組み込み機能。",
+        "explanation": "type(a)はlistという型を返します。",
+        "example": "type(a)"
+      },
+      "class_concept": {
+        "definition": "Pythonの型を実現するオブジェクト。",
+        "explanation": "intやlistは組み込みのクラスです。",
+        "example": "int"
+      },
+      "instance_concept": {
+        "definition": "あるクラスに属する個々の対象。",
+        "explanation": "整数7はintのインスタンスです。",
+        "example": "7"
+      },
+      "subclass_concept": {
+        "definition": "別のクラスを継承したクラス。",
+        "explanation": "boolはintのサブクラスです。",
+        "example": "boolとint"
+      },
+      "isinstance_builtin": {
+        "definition": "対象が指定クラスまたはその派生クラスのインスタンスかを判定する組み込み関数。",
+        "explanation": "Trueがintの派生クラスに属するかも調べます。",
+        "example": "isinstance(True, int)"
+      },
+      "list_type": {
+        "definition": "順序付きで変更可能な組み込み型list。",
+        "explanation": "内容が同じ二つのリストでも、異なる対象として作れます。",
+        "example": "[10, 20]"
+      },
+      "is_operator": {
+        "definition": "二つの式が得た対象が同一かを判定する演算子。",
+        "explanation": "aとbは別のリストなのでa is bはFalseです。",
+        "example": "a is b"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "False False",
+      "True False",
+      "True True"
+    ],
+    "correct": 1,
+    "feedback": [
+      "内容は等しいです。",
+      "内容は等しいが二つのリストです。",
+      "同じ対象を代入していません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：値と同一性の区別。",
+    "question_code": [
+      {
+        "code": "a = [4]\nb = [4]\nprint(a == b, a is b)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "a = [4]\nb = [4]\nprint(a == b, a is b)",
+        "stdout": "True False\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "type(12)で得られる対象は何ですか？",
+        "options": [
+          "文字列\"int\"",
+          "整数12",
+          "クラスint"
+        ],
+        "correct": 2,
+        "feedback": [
+          "表示と型オブジェクトは異なります。",
+          "引数自体を返すわけではありません。",
+          "型そのものを返します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：型もオブジェクトであること。"
+      },
+      {
+        "question": "整数8とintの関係を表す説明はどれですか？",
+        "options": [
+          "8とintは同一の対象",
+          "intは整数8のインスタンス",
+          "8はintのインスタンス"
+        ],
+        "correct": 2,
+        "feedback": [
+          "型とそのインスタンスは異なる対象です。",
+          "関係が逆です。",
+          "intは型、8はその型に属する個々の対象です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：クラスとインスタンス。"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "False",
+          "TypeError",
+          "True"
+        ],
+        "correct": 2,
+        "feedback": [
+          "完全一致の判定とは異なります。",
+          "この呼出しは有効です。",
+          "boolはintのサブクラスです。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：派生クラスを含む型検査。",
+        "question_code": [
+          {
+            "code": "print(isinstance(False, int))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "print(isinstance(False, int))",
+            "stdout": "True\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-9.2",
+    "stable_id": "identity",
+    "chapter": "第9章",
+    "title": "同じ値と同じ対象は違う",
+    "goal": "==とisの判定対象の違い、idの有効範囲を理解する。",
+    "track": "python",
+    "example": "この節の到達目標：==とisの判定対象の違い、idの有効範囲を理解する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/datamodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/copy.html、https://docs.python.org/3.14/glossary.html、https://docs.python.org/3.14/library/functions.html",
+    "prerequisites": [
+      "object-model",
+      "compare"
+    ],
+    "introduces": [
+      "identity"
+    ],
+    "body": "<p>二つの店舗の在庫記録が偶然どちらも[10, 20]でした。内容が同じでも別々に変更できる記録であるべきです。内容が型の比較規則に照らして等しいという<span data-reviewed-term=\"equality\">等価性</span>と、同じ個体であるかという<span data-reviewed-term=\"identity\">同一性</span>を区別します。</p>\n<pre><code>a = [10, 20]\nb = [10, 20]\nc = a\nprint(a == b, a is b)\nprint(a == c, a is c)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True False\nTrue True</pre></div>\n<p><span data-reviewed-term=\"is_operator\">is</span>は、比較対象の型が定める内容の等しさではなく同じ個体かを判定します。図の矢印は名前から対象への<span data-reviewed-term=\"reference\">参照</span>です。aとcは同じ枠A、bは別の枠Bへ向かいます。枠の内容が等しくても枠自体は二つあります。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 320 140\" role=\"img\" aria-label=\"aとcはA、bはBを参照\"><text x=\"25\" y=\"30\">a</text><text x=\"25\" y=\"65\">c</text><text x=\"25\" y=\"110\">b</text><path d=\"M42 26 L135 35 m-7 -4 7 4-7 4 M42 61 L135 45 m-7 -4 7 4-7 4 M42 106 H135 m-7 -4 7 4-7 4\" class=\"edu-arrow\"/><rect x=\"138\" y=\"13\" width=\"170\" height=\"48\" rx=\"5\" class=\"edu-accent\"/><text x=\"223\" y=\"32\" text-anchor=\"middle\">A</text><text x=\"223\" y=\"50\" text-anchor=\"middle\">[10, 20]</text><rect x=\"138\" y=\"81\" width=\"170\" height=\"48\" rx=\"5\" class=\"edu-box\"/><text x=\"223\" y=\"100\" text-anchor=\"middle\">B</text><text x=\"223\" y=\"118\" text-anchor=\"middle\">[10, 20]</text></svg></div><figcaption>a is c はTrue、a is b はFalse。</figcaption></figure><p>値の比較は型ごとの規則に従います。リスト同士は要素の並びで比較されますが、数値型が違っても数として等しい場合があります。</p>\n<pre><code>print(1 == 1.0)\nprint(type(1) is type(1.0))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div>\n<h3>同一性を整数として確認する</h3>\n<p><span data-reviewed-term=\"id_builtin\">id</span>は対象の生存期間中、他の生存中の対象と区別できる整数を返します。値自体は実行ごとに異なり得るので、数字を暗記せず比較します。</p>\n<pre><code>a = [3]\nb = [3]\nc = a\nprint(id(a) == id(b))\nprint(id(a) == id(c))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div>\n<p>対象が存在しなくなった後に同じidが再利用されることがあります。<span data-reviewed-term=\"cpython\">CPython</span>（代表的なPythonの実装）ではidはメモリアドレスですが、Python一般の仕様ではアドレスである必要はありません。数や文字列では同じ値の対象を処理系が共有することもあります。値の比較には==を使い、整数や文字列のisの偶然の結果には依存しません。<span data-reviewed-term=\"none\">None</span>（値がないことなどを表す唯一のオブジェクト）のような対象の判定にはisが適しています。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/3.5.1\">旧3.5.1</a>。</p>\n",
+    "examples": [
+      {
+        "title": "別々の記録と同じ記録",
+        "code": "a = [10, 20]\nb = [10, 20]\nc = a\nprint(a == b, a is b)\nprint(a == c, a is c)",
+        "stdout": "True False\nTrue True\n",
+        "task": "aとbは別々に生成し、cはaの対象を参照する。"
+      },
+      {
+        "title": "型と等価性",
+        "code": "print(1 == 1.0)\nprint(type(1) is type(1.0))",
+        "stdout": "True\nFalse\n",
+        "task": "値が数として等しくても型が同じとは限らない。"
+      },
+      {
+        "title": "idの比較",
+        "code": "a = [3]\nb = [3]\nc = a\nprint(id(a) == id(b))\nprint(id(a) == id(c))",
+        "stdout": "False\nTrue\n",
+        "task": "同時に存在する対象についてidを比較する。"
+      }
+    ],
+    "terms": [
+      "equality",
+      "identity",
+      "is_operator",
+      "reference",
+      "id_builtin",
+      "cpython",
+      "none"
+    ],
+    "term_context": {
+      "equality": {
+        "definition": "対象同士が型の比較規則に従って等しいこと。",
+        "explanation": "二つのリストの要素が順に等しいか調べます。",
+        "example": "a == b"
+      },
+      "identity": {
+        "definition": "対象がどの個体であるかを区別する性質。",
+        "explanation": "別々の記録か同じ記録かを調べます。",
+        "example": "a is b"
+      },
+      "is_operator": {
+        "definition": "二つの式の評価で得た対象が同一かを判定する演算子。",
+        "explanation": "aとcが同一のリストを指すため真です。",
+        "example": "a is c"
+      },
+      "id_builtin": {
+        "definition": "対象の生存期間中に固有で一定の整数を返す組み込み関数。",
+        "explanation": "同時に存在するaとbのidは異なります。",
+        "example": "id(a)"
+      },
+      "reference": {
+        "definition": "対象を指して利用する関係。",
+        "explanation": "図のaとcは同じリストAを利用します。",
+        "example": "c = a"
+      },
+      "cpython": {
+        "definition": "Python言語を実行できる代表的な処理系。",
+        "explanation": "CPythonのidはメモリアドレスを利用しますが、他の実装にその方式を要求する仕様ではありません。",
+        "example": "id(a)"
+      },
+      "none": {
+        "definition": "値がないことなどを表す組み込み定数。",
+        "explanation": "Noneかどうかの判定にはis Noneを使います。",
+        "example": "result is None"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "False True",
+      "True False",
+      "True True"
+    ],
+    "correct": 1,
+    "feedback": [
+      "bはaの対象を指します。",
+      "bは共有、cは別です。",
+      "cは別々に作られています。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：共有と独立した生成の同一性。",
+    "question_code": [
+      {
+        "code": "a = [2, 5]\nb = a\nc = [2, 5]\nprint(b is a, c is a)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "a = [2, 5]\nb = a\nc = [2, 5]\nprint(b is a, c is a)",
+        "stdout": "True False\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "True True",
+          "False False",
+          "True False"
+        ],
+        "correct": 2,
+        "feedback": [
+          "異なる対象です。",
+          "内容は等しいです。",
+          "内容が等しく、同時に存在する別の対象です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：idと等価性の区別。",
+        "question_code": [
+          {
+            "code": "a = [1]\nb = [1]\nprint(a == b, id(a) == id(b))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "a = [1]\nb = [1]\nprint(a == b, id(a) == id(b))",
+            "stdout": "True False\n"
+          }
+        ]
+      },
+      {
+        "question": "数値が等しいかを調べるため、通常用いる演算子はどれですか？",
+        "options": [
+          "==",
+          "is",
+          "="
+        ],
+        "correct": 0,
+        "feedback": [
+          "数の等しさを調べます。",
+          "個体の一致を調べるため値比較には不適切です。",
+          "通常の代入に使います。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：値の比較に適した操作。"
+      },
+      {
+        "question": "以前存在した対象と、後から作った別の対象で同じidが得られる可能性はありますか？",
+        "options": [
+          "ある",
+          "整数の対象に限り必ず起こる",
+          "ない"
+        ],
+        "correct": 0,
+        "feedback": [
+          "生存期間が重ならない場合は再利用され得ます。",
+          "型に限定した必然ではありません。",
+          "永久に一意という保証はありません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：idの生存期間の追加確認。"
+      }
+    ]
+  },
+  {
+    "id": "R3-9.3",
+    "stable_id": "sharing",
+    "chapter": "第9章",
+    "title": "共有と変更を追跡する",
+    "goal": "対象の内容変更と名前の再束縛を分け、共有された変更の伝播を追う。",
+    "track": "python",
+    "example": "この節の到達目標：対象の内容変更と名前の再束縛を分け、共有された変更の伝播を追う。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/datamodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/copy.html、https://docs.python.org/3.14/glossary.html、https://docs.python.org/3.14/library/functions.html",
+    "prerequisites": [
+      "identity",
+      "mutate",
+      "method"
+    ],
+    "introduces": [
+      "sharing"
+    ],
+    "body": "<p>元の在庫記録をaで管理しています。b = aで別の名前を付けても、記録の複製にはなりません。名前や位置から対象を利用する関係が<span data-reviewed-term=\"reference\">参照</span>です。このように別の名前から同じ対象を利用する関係を<span data-reviewed-term=\"aliasing\">別名による参照</span>と呼びます。</p>\n<pre><code>a = [1]\nb = a\na.append(2)\nprint(b)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]\nTrue</pre></div>\n<p>同じ対象のまま内容を変えられる性質が<span data-reviewed-term=\"mutable\">可変</span>です。続けてaに別のリストを代入する場合は、対象の変更ではなく名前の<span data-reviewed-term=\"rebinding\">再束縛</span>です。</p>\n<pre><code>a = [1]\nb = a\na.append(2)\na = [9]\nprint(a)\nprint(b)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[9]\n[1, 2]\nFalse</pre></div>\n<p>表は各文の実行直後の参照先を示します。A・Bは二つのリストを区別するためのラベルです。a.append(2)では参照先のラベルが変わらず内容だけ変化し、a = [9]ではaのラベルだけ変わることを確認します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">実行直後</th><th scope=\"col\">aの参照先</th><th scope=\"col\">bの参照先</th></tr></thead><tbody><tr><td>b = a</td><td>A [1]</td><td>A [1]</td></tr><tr><td>a.append(2)</td><td>A [1, 2]</td><td>A [1, 2]</td></tr><tr><td>a = [9]</td><td>B [9]</td><td>A [1, 2]</td></tr></tbody></table></div>\n<h3>整数とリストの複合代入</h3>\n<p>整数は<span data-reviewed-term=\"immutable\">不変</span>です。整数の+=は計算結果を名前に対応付け、リストの+=は元のリストの内容を変更する場合があります。</p>\n<pre><code>n = 3\nold = n\nn += 1\nprint(old, n)\na = [3]\nb = a\na += [1]\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3 4\n[3, 1]</pre></div>\n<p>利用されなくなった対象は処理系によって回収され得ます。ただし回収時期はPython一般では保証されません。CPythonは対象への参照数を追跡する参照カウントを利用しますが循環参照の回収などもあり、参照数を単純に数えれば必ず直ちに消えるわけではありません。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/3.5.2\">旧3.5.2</a>・<a href=\"#lesson/8.5\">旧8.5</a>。</p>\n",
+    "examples": [
+      {
+        "title": "共有する対象を変更",
+        "code": "a = [1]\nb = a\na.append(2)\nprint(b)\nprint(a is b)",
+        "stdout": "[1, 2]\nTrue\n",
+        "task": "appendは同じリストを変更する。"
+      },
+      {
+        "title": "名前を結び直す",
+        "code": "a = [1]\nb = a\na.append(2)\na = [9]\nprint(a)\nprint(b)\nprint(a is b)",
+        "stdout": "[9]\n[1, 2]\nFalse\n",
+        "task": "bは旧リストを参照し続ける。"
+      },
+      {
+        "title": "同じ+=でも異なる",
+        "code": "n = 3\nold = n\nn += 1\nprint(old, n)\na = [3]\nb = a\na += [1]\nprint(b)",
+        "stdout": "3 4\n[3, 1]\n",
+        "task": "整数の再束縛とリストの内容変更を比較する。"
+      }
+    ],
+    "terms": [
+      "reference",
+      "aliasing",
+      "mutable",
+      "rebinding",
+      "immutable"
+    ],
+    "term_context": {
+      "reference": {
+        "definition": "対象を指して利用する関係。",
+        "explanation": "aとbの両方から一つのリストを利用します。",
+        "example": "b = a"
+      },
+      "aliasing": {
+        "definition": "複数の名前などから同じ対象を参照する関係。",
+        "explanation": "名前が二つでもリストは一つです。",
+        "example": "a、b"
+      },
+      "mutable": {
+        "definition": "同じ対象のまま内容を変更できる性質。",
+        "explanation": "appendでリストの内容を変えられます。",
+        "example": "[1]に2を追加"
+      },
+      "rebinding": {
+        "definition": "名前を別の対象に結び付け直すこと。",
+        "explanation": "aだけが別のリストを指し、bは以前の対象を参照します。",
+        "example": "a = [9]"
+      },
+      "immutable": {
+        "definition": "対象自体の内容を直接変更できない性質。",
+        "explanation": "整数3そのものを4へ変更するわけではありません。",
+        "example": "n = n + 1"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "[7]",
+      "7",
+      "[4]"
+    ],
+    "correct": 0,
+    "feedback": [
+      "同じリストの位置0を置き換えます。",
+      "aはリストを指します。",
+      "独立したリストではありません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：共有対象への要素代入。",
+    "question_code": [
+      {
+        "code": "a = [4]\nb = a\nb[0] = 7\nprint(a)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "a = [4]\nb = a\nb[0] = 7\nprint(a)",
+        "stdout": "[7]\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[8] [8]",
+          "[4] [8]",
+          "[4] [4]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "aは旧リストを指します。",
+          "bだけを再束縛します。",
+          "bは新しいリストを指します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：名前の再束縛と共有。",
+        "question_code": [
+          {
+            "code": "a = [4]\nb = a\nb = [8]\nprint(a, b)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "a = [4]\nb = a\nb = [8]\nprint(a, b)",
+            "stdout": "[4] [8]\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "7",
+          "2",
+          "5"
+        ],
+        "correct": 2,
+        "feedback": [
+          "yは以前の整数を指します。",
+          "yへの代入はありません。",
+          "整数の内容を変更せずxの参照先を変更します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：不変対象と複合代入。",
+        "question_code": [
+          {
+            "code": "x = 5\ny = x\nx += 2\nprint(y)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "x = 5\ny = x\nx += 2\nprint(y)",
+            "stdout": "5\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[2]",
+          "[5, 2]",
+          "[5]"
+        ],
+        "correct": 2,
+        "feedback": [
+          "bは元のリストを指します。",
+          "+=の場合とは異なります。",
+          "+で新しいリストを得てaを結び直します。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：リスト連結との追加比較。",
+        "question_code": [
+          {
+            "code": "a = [5]\nb = a\na = a + [2]\nprint(b)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "a = [5]\nb = a\na = a + [2]\nprint(b)",
+            "stdout": "[5]\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードで整数の+=、リストの+=、リストの+による代入を比較します。最後のprintは何を表示しますか？",
+        "options": [
+          "6 [6, 3] [6]",
+          "9 [6, 3] [6, 3]",
+          "6 [6] [6]"
+        ],
+        "feedback": [
+          "整数の再束縛とリスト+は以前の対象を変更せず、リスト+=は共有対象を変更します。",
+          "整数とリスト+では以前の参照先は変わりません。",
+          "リスト+=は共有リストの内容を変更します。"
+        ],
+        "correct": 0,
+        "required": true,
+        "requirement_reason": "必須の到達目標：整数とリストの複合代入および連結の差。",
+        "question_code": [
+          {
+            "code": "n = 6\nold_n = n\nn += 3\na = [6]\nold_a = a\na += [3]\nb = [6]\nold_b = b\nb = b + [3]\nprint(old_n, old_a, old_b)"
+          }
+        ],
+        "revision": "r7-c9-v2",
+        "practice_cases": [
+          {
+            "code": "n = 6\nold_n = n\nn += 3\na = [6]\nold_a = a\na += [3]\nb = [6]\nold_b = b\nb = b + [3]\nprint(old_n, old_a, old_b)",
+            "stdout": "6 [6, 3] [6]\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-9.4",
+    "stable_id": "copy",
+    "chapter": "第9章",
+    "title": "コピーの深さを区別する",
+    "goal": "外側と内側の同一性を別々に検査し、浅いコピー・深いコピー・独立生成を選択する。",
+    "track": "python",
+    "example": "この節の到達目標：外側と内側の同一性を別々に検査し、浅いコピー・深いコピー・独立生成を選択する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/datamodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/copy.html、https://docs.python.org/3.14/glossary.html、https://docs.python.org/3.14/library/functions.html",
+    "prerequisites": [
+      "sharing",
+      "nested-data",
+      "slice"
+    ],
+    "introduces": [
+      "copy"
+    ],
+    "body": "<p>午前と午後の測定値を日ごとに記録します。初日の午前10℃・午後12℃、二日目の午前11℃・午後13℃を一つの<span data-reviewed-term=\"list_type\">リスト</span>にまとめます。構造の内部に別の構造を含む形を<span data-reviewed-term=\"nesting\">入れ子</span>と呼びます。</p>\n<pre><code>readings = [[10, 12], [11, 13]]\nsecond_day = readings[1]\nprint(second_day)\nprint(second_day[0])\nprint(readings[1][0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[11, 13]\n11\n11</pre></div>\n<p>外側の位置1から二日目のリストを取得し、内側の位置0から午前の11を取得します。下の表はreadings[1][0]の参照経路を上から順に示します。各段階の右列の結果を次の段階の取得元にします。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">段階</th><th scope=\"col\">指定</th><th scope=\"col\">得られる対象</th></tr></thead><tbody><tr><td>出発点</td><td>readings</td><td>[[10, 12], [11, 13]]</td></tr><tr><td>日を選ぶ</td><td>[1]</td><td>[11, 13]</td></tr><tr><td>時刻を選ぶ</td><td>[0]</td><td>11</td></tr></tbody></table></div>\n<p>内側の要素数は同じでなくても構いません。元の記録を残しながら仮の測定値を試すには、変更する対象が共有されていないか調べる必要があります。</p>\n<pre><code>a = [10, 20]\nb = a.copy()\nb[0] = 99\nprint(a, b)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[10, 20] [99, 20]\nFalse</pre></div>\n<p>copy()で新しい外側を作り、要素への<span data-reviewed-term=\"reference\">参照</span>を引き継ぐ方法が<span data-reviewed-term=\"shallow_copy\">浅いコピー</span>です。平坦なリストの位置を置き換える場合は元の外側に影響しません。しかし内側のリストを変更する場合は異なります。</p>\n<pre><code>a = [[1, 2]]\nb = a.copy()\nb[0][0] = 9\nprint(a)\nprint(b)\nprint(a is b)\nprint(a[0] is b[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[9, 2]]\n[[9, 2]]\nFalse\nTrue</pre></div>\n<p>次の図はb = a.copy()直後の状態です。左の二つの名前はそれぞれ別の外側A・Bを指し、外側の位置0から右の内側Cへ矢印が伸びます。矢印は参照で、数値の移動ではありません。b[0][0] = 9は外側Bの位置0の参照先を置き換えるのではなく、共通の内側Cの位置0を変更します。したがって両方から9が見えます。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 144\" role=\"img\" aria-label=\"aとbは別の外側、両方は同じ内側Cを参照\"><text x=\"8\" y=\"36\">a</text><text x=\"8\" y=\"108\">b</text><path d=\"M24 32H48 m-6 -4 6 4-6 4 M24 104H48 m-6 -4 6 4-6 4 M145 32L213 66 m-8 -1 8 1-5 -6 M145 104L213 79 m-8 0 8 0-5 6\" class=\"edu-arrow\"/><rect x=\"49\" y=\"8\" width=\"96\" height=\"48\" rx=\"4\" class=\"edu-box\"/><rect x=\"49\" y=\"80\" width=\"96\" height=\"48\" rx=\"4\" class=\"edu-box\"/><text x=\"97\" y=\"27\" text-anchor=\"middle\">外側A</text><text x=\"97\" y=\"45\" text-anchor=\"middle\">位置0</text><text x=\"97\" y=\"99\" text-anchor=\"middle\">外側B</text><text x=\"97\" y=\"117\" text-anchor=\"middle\">位置0</text><rect x=\"216\" y=\"48\" width=\"114\" height=\"51\" rx=\"4\" class=\"edu-accent\"/><text x=\"273\" y=\"67\" text-anchor=\"middle\">内側C</text><text x=\"273\" y=\"86\" text-anchor=\"middle\">[1, 2]</text></svg></div><figcaption>外側は二つ、内側Cは一つ。</figcaption></figure><h3>変更する内側も独立させる</h3>\n<pre><code>a = [[1, 2]]\nb = [a[0].copy()]\nb[0][0] = 9\nprint(a)\nprint(b)\nprint(a is b, a[0] is b[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 2]]\n[[9, 2]]\nFalse False</pre></div>\n<p>a[0].copy()は内側を別に作ります。今回は内側が一つで、その要素は整数です。内側の個数が変わるなら各内側を順にコピーする処理が必要です。listの全範囲のスライスa[:]も外側の浅いコピーです。</p>\n<p>二日以上の記録も保持するには、空の外側を作り、元の全行を順にコピーして追加します。次の関数は内側が整数だけのリストである表を受け取ります。空の表なら反復は0回で、空のリストを返します。</p>\n<pre><code>def copy_rows(rows):\n    result = []\n    for row in rows:\n        result.append(row.copy())\n    return result\noriginal = [[14, 16], [18, 20], [22]]\ntrial = copy_rows(original)\ntrial[1][0] = 99\nprint(original)\nprint(trial)\nprint(copy_rows([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[14, 16], [18, 20], [22]]\n[[14, 16], [99, 20], [22]]\n[]</pre></div>\n<p>一行だけをコピーする記述と違い、行数が増減してもすべての行を処理します。さらに深い入れ子では、この方法だけで全内部を独立にできるとは限りません。</p>\n\n<h3>繰り返し演算は内側を複製しない</h3>\n<p>二日分の午前・午後の人数を0で初期化する表を作ります。リストの*は要素への参照を繰り返すので、内側を新しく生成する操作とは異なります。</p>\n<pre><code>rows = [[0, 0]] * 2\nrows[0][0] = 1\nprint(rows)\nprint(rows[0] is rows[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 0], [1, 0]]\nTrue</pre></div>\n<pre><code>rows = [[0, 0], [0, 0]]\nrows[0][0] = 1\nprint(rows)\nprint(rows[0] is rows[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 0], [0, 0]]\nFalse</pre></div>\n<p>日数が変わる場合、空の外側へforで毎回新しい[0, 0]を追加しても独立に生成できます。</p>\n<pre><code>rows = []\nfor day in range(3):\n    rows.append([0, 0])\nrows[0][0] = 1\nprint(rows)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 0], [0, 0], [0, 0]]</pre></div>\n<h3>深いコピーという選択肢</h3>\n<p>入れ子の深さが一定でない場合、内部の参照をたどって必要な対象もコピーする<span data-reviewed-term=\"deep_copy\">深いコピー</span>を利用できます。ただし元の構造内で共有された内側を、コピー先でも共有させる場合があります。すべての対象が別個体になるわけではありません。図では左の元構造と右のコピー先を比較します。各側の外側の二つの位置は同じ内側へ向かいますが、左右の内側は別です。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 146\" role=\"img\" aria-label=\"元構造の二位置はC、コピー先の二位置は別のDを共有\"><text x=\"81\" y=\"15\" text-anchor=\"middle\">元の構造</text><text x=\"259\" y=\"15\" text-anchor=\"middle\">深いコピー先</text><rect x=\"10\" y=\"25\" width=\"142\" height=\"45\" class=\"edu-box\"/><rect x=\"188\" y=\"25\" width=\"142\" height=\"45\" class=\"edu-box\"/><text x=\"44\" y=\"49\" text-anchor=\"middle\">位置0</text><text x=\"118\" y=\"49\" text-anchor=\"middle\">位置1</text><text x=\"222\" y=\"49\" text-anchor=\"middle\">位置0</text><text x=\"296\" y=\"49\" text-anchor=\"middle\">位置1</text><path d=\"M44 70L73 94 m-8 -2 8 2-4 -7 M118 70L89 94 m8 -2 -8 2 4 -7 M222 70L251 94 m-8 -2 8 2-4 -7 M296 70L267 94 m8 -2 -8 2 4 -7\" class=\"edu-arrow\"/><rect x=\"34\" y=\"94\" width=\"94\" height=\"38\" class=\"edu-accent\"/><rect x=\"212\" y=\"94\" width=\"94\" height=\"38\" class=\"edu-accent\"/><text x=\"81\" y=\"118\" text-anchor=\"middle\">C [0, 0]</text><text x=\"259\" y=\"118\" text-anchor=\"middle\">D [0, 0]</text></svg></div><figcaption>元との独立と、コピー先内部の共有の解消は別の目的。</figcaption></figure><p>独立した行が必要なら、最初から各行を別々に作る設計が確実です。意図して共有するデータまで複製する必要はありません。deepcopyの実行は標準ライブラリを学ぶ第18章で扱います。</p>\n<p>下の操作欄では、外側だけをコピーする場合と内側もコピーする場合を選びます。コードと状態説明を読み、元の記録の表示を比較します。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/8.5\">旧8.5</a>。copyモジュールのdeepcopyの具体的な呼出しは第18章。</p>\n",
+    "examples": [
+      {
+        "title": "二段階の位置指定",
+        "code": "readings = [[10, 12], [11, 13]]\nsecond_day = readings[1]\nprint(second_day)\nprint(second_day[0])\nprint(readings[1][0])",
+        "stdout": "[11, 13]\n11\n11\n",
+        "task": "外側の位置1で日を、内側の位置0で午前を選ぶ。"
+      },
+      {
+        "title": "平坦なリストのコピー",
+        "code": "a = [10, 20]\nb = a.copy()\nb[0] = 99\nprint(a, b)\nprint(a is b)",
+        "stdout": "[10, 20] [99, 20]\nFalse\n",
+        "task": "copy()は新しい外側を作る。"
+      },
+      {
+        "title": "入れ子の浅いコピー",
+        "code": "a = [[1, 2]]\nb = a.copy()\nb[0][0] = 9\nprint(a)\nprint(b)\nprint(a is b)\nprint(a[0] is b[0])",
+        "stdout": "[[9, 2]]\n[[9, 2]]\nFalse\nTrue\n",
+        "task": "二つの外側から同じ内側を参照する。"
+      },
+      {
+        "title": "内側をコピーしてから外側を作る",
+        "code": "a = [[1, 2]]\nb = [a[0].copy()]\nb[0][0] = 9\nprint(a)\nprint(b)\nprint(a is b, a[0] is b[0])",
+        "stdout": "[[1, 2]]\n[[9, 2]]\nFalse False\n",
+        "task": "一つの内側をコピーし、それを別の外側に入れる。"
+      },
+      {
+        "title": "一つの内側を二回参照",
+        "code": "rows = [[0, 0]] * 2\nrows[0][0] = 1\nprint(rows)\nprint(rows[0] is rows[1])",
+        "stdout": "[[1, 0], [1, 0]]\nTrue\n",
+        "task": "内側のリストは一つだけ作られた。"
+      },
+      {
+        "title": "各内側を別々に生成",
+        "code": "rows = [[0, 0], [0, 0]]\nrows[0][0] = 1\nprint(rows)\nprint(rows[0] is rows[1])",
+        "stdout": "[[1, 0], [0, 0]]\nFalse\n",
+        "task": "二つの内側を個別に作る。"
+      },
+      {
+        "title": "日数が変わっても独立生成",
+        "code": "rows = []\nfor day in range(3):\n    rows.append([0, 0])\nrows[0][0] = 1\nprint(rows)",
+        "stdout": "[[1, 0], [0, 0], [0, 0]]\n",
+        "task": "本体を実行するたびに内側を新規生成する。"
+      },
+      {
+        "title": "全行を保持して内側を独立させる",
+        "code": "def copy_rows(rows):\n    result = []\n    for row in rows:\n        result.append(row.copy())\n    return result\noriginal = [[14, 16], [18, 20], [22]]\ntrial = copy_rows(original)\ntrial[1][0] = 99\nprint(original)\nprint(trial)\nprint(copy_rows([]))",
+        "stdout": "[[14, 16], [18, 20], [22]]\n[[14, 16], [99, 20], [22]]\n[]\n",
+        "task": "三行すべてを保持し、変更先の内側を元と分ける。空入力は空の結果。"
+      }
+    ],
+    "terms": [
+      "list_type",
+      "nesting",
+      "reference",
+      "shallow_copy",
+      "deep_copy"
+    ],
+    "term_context": {
+      "list_type": {
+        "definition": "順序付きで内容を変更できる型list。",
+        "explanation": "各日のリストを外側のリストに並べます。",
+        "example": "[[10, 12], [11, 13]]"
+      },
+      "nesting": {
+        "definition": "構造の中に別の構造を含む形。",
+        "explanation": "外側の位置から一日分のリストを得ます。",
+        "example": "readings[1][0]"
+      },
+      "reference": {
+        "definition": "対象を指して利用する関係。",
+        "explanation": "外側の各位置が指す対象は引き継がれます。",
+        "example": "b = a.copy()"
+      },
+      "shallow_copy": {
+        "definition": "外側の新しいまとまりに元の要素への参照を引き継ぐコピー。",
+        "explanation": "外側は別でも内側のリストは共有され得ます。",
+        "example": "a.copy()"
+      },
+      "deep_copy": {
+        "definition": "内部の参照関係をたどり、必要な対象を再帰的に複製するコピー。",
+        "explanation": "外側だけでなく必要な内側も複製します。",
+        "example": "標準ライブラリcopyのdeepcopy"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "[[2]]",
+      "[[2, 3]]",
+      "[2, 3]"
+    ],
+    "correct": 1,
+    "feedback": [
+      "内側は複製されていません。",
+      "外側だけ新しく、内側は共有します。",
+      "外側もリストです。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：浅いコピーの内側共有。",
+    "question_code": [
+      {
+        "code": "a = [[2]]\nb = a[:]\nb[0].append(3)\nprint(a)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "a = [[2]]\nb = a[:]\nb[0].append(3)\nprint(a)",
+        "stdout": "[[2, 3]]\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[[2]]",
+          "[[7]]",
+          "[2]"
+        ],
+        "correct": 0,
+        "feedback": [
+          "変更先の内側は別です。",
+          "共有されていません。",
+          "外側も残ります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：内側を独立させるコピー。",
+        "question_code": [
+          {
+            "code": "a = [[2]]\nb = [a[0].copy()]\nb[0][0] = 7\nprint(a)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "a = [[2]]\nb = [a[0].copy()]\nb[0][0] = 7\nprint(a)",
+            "stdout": "[[2]]\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[[3], [8]]",
+          "[[8], [8]]",
+          "[[8], [3]]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "内側は二つ生成されていません。",
+          "同じ内側を二回参照します。",
+          "どちらの位置からも同じ内側を利用します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：繰り返し演算と共有。",
+        "question_code": [
+          {
+            "code": "rows = [[3]] * 2\nrows[1][0] = 8\nprint(rows)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "rows = [[3]] * 2\nrows[1][0] = 8\nprint(rows)",
+            "stdout": "[[8], [8]]\n"
+          }
+        ]
+      },
+      {
+        "question": "元の表で二行が同じ内側リストを共有しています。深いコピー後に二行が必ず独立すると判断してよいですか？",
+        "options": [
+          "はい。元の表の共有も自動で解除される",
+          "はい。必ずすべての参照が別になる",
+          "いいえ。コピー先でも内部の共有が保たれ得る"
+        ],
+        "correct": 2,
+        "feedback": [
+          "元の構造を自動修正しません。",
+          "共有関係を保持する場合があります。",
+          "元との独立とコピー内部の共有は別です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：深いコピーと内部共有の区別。"
+      }
+    ],
+    "r7_model": {
+      "label": "外側と内側のコピー",
+      "rows": [
+        {
+          "choice": "外側だけ",
+          "code": "a = [[1, 2]]\nb = a.copy()\nb[0][0] = 9\nprint(a, b)",
+          "state": "外側は別、内側は共有。元にも変更が見える。",
+          "stdout": "[[9, 2]] [[9, 2]]\n"
+        },
+        {
+          "choice": "内側もコピー",
+          "code": "a = [[1, 2]]\nb = [a[0].copy()]\nb[0][0] = 9\nprint(a, b)",
+          "state": "外側・内側とも別。元は変更されない。",
+          "stdout": "[[1, 2]] [[9, 2]]\n"
+        }
+      ]
+    }
+  },
+  {
+    "id": "R3-9.5",
+    "stable_id": "args-object",
+    "chapter": "第9章",
+    "title": "関数に対象を渡す",
+    "goal": "関数呼出しで仮引数が同じ対象を参照することと、局所名の再束縛を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：関数呼出しで仮引数が同じ対象を参照することと、局所名の再束縛を区別する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/datamodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/copy.html、https://docs.python.org/3.14/glossary.html、https://docs.python.org/3.14/library/functions.html",
+    "prerequisites": [
+      "sharing",
+      "call-frame",
+      "define"
+    ],
+    "introduces": [
+      "args-object"
+    ],
+    "body": "<p>在庫リストに商品を追加する関数を作ります。呼出しで渡す<span data-reviewed-term=\"argument\">引数</span>の対象を、関数定義の<span data-reviewed-term=\"parameter_r3\">仮引数</span>から利用します。</p>\n<pre><code>def add(xs):\n    xs.append(3)\nstock = [1, 2]\nadd(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3]</pre></div>\n<p>xsは関数の呼出し中に利用する<span data-reviewed-term=\"local_variable_r3\">ローカル変数</span>です。呼出し元の名前stock自体を関数側へ渡すのではありません。ここでappendは共有されたリストを変更するので、呼出し後のstockからも変更が見えます。</p>\n<pre><code>def replace(xs):\n    xs = [9]\nstock = [1, 2]\nreplace(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]</pre></div>\n<p>こうした受け渡しを<span data-reviewed-term=\"call_by_sharing_r7\">共有による受け渡し</span>と説明することがあります。下の表は呼出し直後の状態と、二種類の関数の本体の文を実行した直後（関数から戻る前）を比較します。AとBはリストの区別を表すラベルです。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">処理</th><th scope=\"col\">stockの参照先</th><th scope=\"col\">xsの参照先</th></tr></thead><tbody><tr><td>呼出し直後</td><td>A [1, 2]</td><td>A [1, 2]</td></tr><tr><td>xs.append(3)</td><td>A [1, 2, 3]</td><td>A [1, 2, 3]</td></tr><tr><td>別の例：xs = [9]</td><td>A [1, 2]</td><td>B [9]</td></tr></tbody></table></div>\n<h3>変更せずに新しい結果を返す</h3>\n<p>元の記録を残す仕様なら、新しいリストを作って<span data-reviewed-term=\"return_value\">戻り値</span>として返す設計があります。</p>\n<pre><code>def with_extra(xs):\n    result = xs.copy()\n    result.append(3)\n    return result\nstock = [1, 2]\nnew_stock = with_extra(stock)\nprint(stock)\nprint(new_stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]\n[1, 2, 3]</pre></div>\n<p>この例で独立なのは外側です。内側の可変対象を変更するならコピーの深さも検討します。Pythonの引数の渡し方を「値渡しだから絶対変更されない」または「参照渡しだから呼出し元の名前を書き換えられる」という二択で説明すると、実際の動作を誤解します。</p>\n",
+    "detail": "",
+    "examples": [
+      {
+        "title": "引数のリストを変更",
+        "code": "def add(xs):\n    xs.append(3)\nstock = [1, 2]\nadd(stock)\nprint(stock)",
+        "stdout": "[1, 2, 3]\n",
+        "task": "関数側と呼出し元が同じリストを参照している。"
+      },
+      {
+        "title": "関数内の名前だけを変更",
+        "code": "def replace(xs):\n    xs = [9]\nstock = [1, 2]\nreplace(stock)\nprint(stock)",
+        "stdout": "[1, 2]\n",
+        "task": "xsの参照先だけを変更しておりstockの参照先は変わらない。"
+      },
+      {
+        "title": "新しい結果を返す",
+        "code": "def with_extra(xs):\n    result = xs.copy()\n    result.append(3)\n    return result\nstock = [1, 2]\nnew_stock = with_extra(stock)\nprint(stock)\nprint(new_stock)",
+        "stdout": "[1, 2]\n[1, 2, 3]\n",
+        "task": "元の外側を変更せず、新しい結果を返す。"
+      }
+    ],
+    "terms": [
+      "argument",
+      "parameter_r3",
+      "local_variable_r3",
+      "call_by_sharing_r7",
+      "return_value"
+    ],
+    "term_context": {
+      "argument": {
+        "definition": "呼出し時に関数へ渡す値（対象）。その値を指定する式も引数と呼ぶことがある。",
+        "explanation": "add(stock)ではstockから得たリストを渡します。",
+        "example": "add(stock)"
+      },
+      "parameter_r3": {
+        "definition": "関数定義で受け取る対象を表す名前など。",
+        "explanation": "呼出し中の名前xsが同じリストを参照します。",
+        "example": "def add(xs):"
+      },
+      "local_variable_r3": {
+        "definition": "関数などの局所的な範囲に属する変数（名前）。参照先のオブジェクトが局所的とは限らない。",
+        "explanation": "xsという局所的な名前を通してstockと同じ対象を操作します。",
+        "example": "xs"
+      },
+      "call_by_sharing_r7": {
+        "definition": "関数側の仮引数が呼出し時に渡された同じ対象を参照する受け渡し。",
+        "explanation": "仮引数は同じ対象を参照し、局所名の再束縛は外の名前へ伝わりません。",
+        "example": "add(stock)"
+      },
+      "return_value": {
+        "definition": "正常終了した関数から呼出し側に返される対象。",
+        "explanation": "関数内のresultが参照する新しいリストをreturn resultで返し、呼出し元のnew_stockがその対象を参照します。",
+        "example": "return result"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "[2]",
+      "[8]",
+      "[2, 8]"
+    ],
+    "correct": 2,
+    "feedback": [
+      "同じリストを受け取ります。",
+      "appendは元の要素を残します。",
+      "共有されたリストを変更します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：引数を通した共有対象の変更。",
+    "question_code": [
+      {
+        "code": "def f(xs):\n    xs.append(8)\na = [2]\nf(a)\nprint(a)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "def f(xs):\n    xs.append(8)\na = [2]\nf(a)\nprint(a)",
+        "stdout": "[2, 8]\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[]",
+          "[2]",
+          "[8]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "削除する処理はありません。",
+          "局所名xsだけの再束縛です。",
+          "aの参照先は変更されません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：仮引数の再束縛。",
+        "question_code": [
+          {
+            "code": "def f(xs):\n    xs = [8]\na = [2]\nf(a)\nprint(a)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "def f(xs):\n    xs = [8]\na = [2]\nf(a)\nprint(a)",
+            "stdout": "[2]\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[3, 4] [3, 4]",
+          "[3] [4]",
+          "[3] [3, 4]"
+        ],
+        "correct": 2,
+        "feedback": [
+          "元の外側は変更されません。",
+          "copyは元の要素を残します。",
+          "外側を複製して変更し返します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：変更しない関数と戻り値。",
+        "question_code": [
+          {
+            "code": "def f(xs):\n    result = xs.copy()\n    result.append(4)\n    return result\na = [3]\nb = f(a)\nprint(a, b)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "def f(xs):\n    result = xs.copy()\n    result.append(4)\n    return result\na = [3]\nb = f(a)\nprint(a, b)",
+            "stdout": "[3] [3, 4]\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "6",
+          "8",
+          "2"
+        ],
+        "correct": 0,
+        "feedback": [
+          "整数の演算結果を局所名へ結び直します。",
+          "外側のxは変わりません。",
+          "xに代入する文はありません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：不変対象の引数の追加確認。",
+        "question_code": [
+          {
+            "code": "def f(n):\n    n += 2\nx = 6\nf(x)\nprint(x)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "def f(n):\n    n += 2\nx = 6\nf(x)\nprint(x)",
+            "stdout": "6\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-9.6",
+    "stable_id": "typing",
+    "chapter": "第9章",
+    "title": "型があるのは何か",
+    "goal": "実行中の対象の型、静的・動的型付け、操作の適合性を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：実行中の対象の型、静的・動的型付け、操作の適合性を区別する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/datamodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/copy.html、https://docs.python.org/3.14/glossary.html、https://docs.python.org/3.14/library/functions.html",
+    "prerequisites": [
+      "object-model",
+      "rebind",
+      "type"
+    ],
+    "introduces": [
+      "typing"
+    ],
+    "body": "<p>AIが作ったコードで、同じ名前xに整数と文字列を順に代入しています。名前の種類が変わったのか、別の対象を指すようになったのかを調べます。<span data-reviewed-term=\"type\">型</span>は対象の種類と操作の規則を定めます。</p>\n<pre><code>x = 10\nold = x\nprint(type(x))\nx = \"10\"\nprint(type(x))\nprint(type(old))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>&lt;class 'int'&gt;\n&lt;class 'str'&gt;\n&lt;class 'int'&gt;</pre></div>\n<p>Pythonの<span data-reviewed-term=\"dynamic_typing\">動的型付け</span>では、通常の名前を使うために型を固定する宣言は必要ありません。型がないという意味でも、自動でどんな組み合わせも計算できるという意味でもありません。</p>\n<pre><code>x = \"10\"\nprint(x + 2)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p><span data-reviewed-term=\"type_error\">TypeError</span>はこの例では実行時に起こります。式や変数などの型を実行前に規則によって決定し、操作の適合性を検査する仕組みを<span data-reviewed-term=\"static_typing_r7\">静的型付け</span>と呼びます。動的型付けは実行時の対象の型に基づいて操作を判断します。型付けは型を扱う規則の仕組みであり、型検査はその規則への適合を調べる作業です。型の不整合をどの段階で判断するかと、暗黙の型変換をどこまで許すかは別の問題です。「強い型付け」「弱い型付け」という呼称は定義が一定ではないため、静的・動的の分類と同義にしないでください。</p>\n<p>Pythonでは型注釈によって外部の静的型検査ツールに意図を伝え、実行前に型の不整合を調べることもできます。任意の静的型検査を利用しても、Pythonの通常実行が動的型付けであることとは両立します。注釈が自動的に実行時の型を強制するわけではありません。注釈の構文は後続章に分けます。</p>\n<h3>型名より必要な操作を考える</h3>\n<p><span data-reviewed-term=\"duck_typing_r7\">ダックタイピング</span>とは、特定の型名より必要な操作が使えることを重視する考え方です。例えば長さを調べる関数は、リストにも文字列にも使えます。</p>\n<pre><code>def size(xs):\n    return len(xs)\nprint(size([8, 9]))\nprint(size(\"abc\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n3</pre></div>\n<p>ただし整数はlenに対応しません。関数が受け取るデータの契約を明確にすること、必要なケースで検査することは動的型付けでも重要です。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/3.5.3\">旧3.5.3</a>。型注釈は後続章。</p>\n",
+    "examples": [
+      {
+        "title": "名前が参照する型を変更",
+        "code": "x = 10\nold = x\nprint(type(x))\nx = \"10\"\nprint(type(x))\nprint(type(old))",
+        "stdout": "<class 'int'>\n<class 'str'>\n<class 'int'>\n",
+        "task": "元の整数の型は変わらず、xが別の対象を指す。"
+      },
+      {
+        "title": "操作できない型の組",
+        "code": "x = \"10\"\nprint(x + 2)",
+        "stdout": "",
+        "task": "文字列と整数の加算規則がない。",
+        "error": "TypeError"
+      },
+      {
+        "title": "異なる型で同じ操作",
+        "code": "def size(xs):\n    return len(xs)\nprint(size([8, 9]))\nprint(size(\"abc\"))",
+        "stdout": "2\n3\n",
+        "task": "両方ともlenに対応する。"
+      }
+    ],
+    "terms": [
+      "type",
+      "dynamic_typing",
+      "type_error",
+      "static_typing_r7",
+      "duck_typing_r7"
+    ],
+    "term_context": {
+      "type": {
+        "definition": "取り得る値と操作の規則を定めるもの。",
+        "explanation": "intとstrは別の型です。",
+        "example": "type(x)"
+      },
+      "dynamic_typing": {
+        "definition": "実行時の対象の型に基づいて操作を判断する仕組み。",
+        "explanation": "名前に一つの型を固定せず、実行中の対象の型で操作を判断します。",
+        "example": "x = 10、x = \"10\""
+      },
+      "type_error": {
+        "definition": "操作に不適切な型の対象が与えられた場合などの例外。",
+        "explanation": "strとintの+には対応する規則がありません。",
+        "example": "\"10\" + 2"
+      },
+      "static_typing_r7": {
+        "definition": "式や変数などの型を実行前に規則によって決定し、操作の型の適合性を検査する型付け。",
+        "explanation": "実行前に型を決める規則と適合性の検査を区別します。Pythonでは任意の静的型検査を通常実行と併用できます。",
+        "example": "整数を要求する処理に文字列を渡す検査"
+      },
+      "duck_typing_r7": {
+        "definition": "特定の型名より必要な操作を備えるかを重視する考え方。",
+        "explanation": "長さを得る操作に対応した対象なら文字列やリストを同じ関数で扱えます。",
+        "example": "len(xs)"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "list、strの型表示",
+      "str、strの型表示",
+      "list、listの型表示"
+    ],
+    "correct": 0,
+    "feedback": [
+      "oldは元のリスト、xは文字列を指します。",
+      "元のリストは型変更されていません。",
+      "xは別型の対象です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：名前と対象の型。",
+    "question_code": [
+      {
+        "code": "x = [1]\nold = x\nx = \"A\"\nprint(type(old))\nprint(type(x))"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "x = [1]\nold = x\nx = \"A\"\nprint(type(old))\nprint(type(x))",
+        "stdout": "<class 'list'>\n<class 'str'>\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "動的型付けについて正しい説明はどれですか？",
+        "options": [
+          "対象には型が存在しない",
+          "型の異なる対象の演算は常に自動変換される",
+          "実行時に対象の型に基づいて操作を判断する"
+        ],
+        "correct": 2,
+        "feedback": [
+          "Pythonの対象には型があります。",
+          "型に適した演算規則が必要です。",
+          "型は存在し、適用できる操作を制約します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：動的型付けの定義。"
+      },
+      {
+        "question": "次のコードを実行すると何が起きますか？",
+        "options": [
+          "TypeError",
+          "82と表示",
+          "10と表示"
+        ],
+        "correct": 0,
+        "feedback": [
+          "文字列と整数の+は適合しません。",
+          "2は文字列ではありません。",
+          "整数へ自動変換しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：動的型付けと操作の適合性。",
+        "question_code": [
+          {
+            "code": "x = 8\nx = \"8\"\nprint(x + 2)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "x = 8\nx = \"8\"\nprint(x + 2)",
+            "stdout": "",
+            "error": "TypeError"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "(1, 2, 3)",
+          "3",
+          "TypeError"
+        ],
+        "correct": 1,
+        "feedback": [
+          "lenは要素数を返します。",
+          "タプルもlenに対応します。",
+          "必要な操作に対応します。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：必要な操作による設計の追加確認。",
+        "question_code": [
+          {
+            "code": "def length(v):\n    return len(v)\nprint(length((1, 2, 3)))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "def length(v):\n    return len(v)\nprint(length((1, 2, 3)))",
+            "stdout": "3\n"
+          }
+        ]
+      },
+      {
+        "question": "Pythonのコードに型注釈を書き、外部ツールで実行前に型を検査する場合、通常実行時の型付けとの関係はどれですか？",
+        "options": [
+          "通常実行も静的型付けに切り替わる",
+          "任意の静的型検査と動的型付けの通常実行は両立する",
+          "型注釈があると対象の型はなくなる"
+        ],
+        "correct": 1,
+        "feedback": [
+          "注釈や外部検査は通常実行の型付けを自動的に切り替えません。",
+          "実行前の検査と実行時の型に基づく操作は別の仕組みです。",
+          "対象は引き続き型を持ちます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：任意の静的型検査とPythonの動的型付けの区別。",
+        "revision": "r7-c9-v2"
+      }
+    ]
+  },
+  {
+    "id": "R3-9.7",
+    "stable_id": "hashable",
+    "chapter": "第9章",
+    "title": "キーとして使えるもの",
+    "goal": "ハッシュ値・等価性・安定性の関係と、辞書のキー・集合の要素に使える対象を判断する。",
+    "track": "python",
+    "example": "この節の到達目標：ハッシュ値・等価性・安定性の関係と、辞書のキー・集合の要素に使える対象を判断する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/datamodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/copy.html、https://docs.python.org/3.14/glossary.html、https://docs.python.org/3.14/library/functions.html",
+    "prerequisites": [
+      "dictionary",
+      "sets",
+      "object-model",
+      "tuple",
+      "identity"
+    ],
+    "introduces": [
+      "hashable"
+    ],
+    "body": "<p>社員番号から部署を得る<span data-reviewed-term=\"dict_type\">辞書</span>を考えます。社員番号を<span data-reviewed-term=\"dict_key\">キー</span>として指定すれば対応する部署を得られます。</p>\n<pre><code>departments = {101: \"総務\", 102: \"経理\", 103: \"営業\", 104: \"開発\"}\nprint(departments[104])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>開発</pre></div>\n<p>一万件の記録を毎回先頭から調べる代わりに、検索するキーから整数を得て候補を絞る方法があります。その整数を<span data-reviewed-term=\"hash_value\">ハッシュ値</span>、計算を<span data-reviewed-term=\"hash_concept\">ハッシュ</span>と呼びます。組み込み関数hash(対象)は、ハッシュ可能な対象のハッシュ値を整数として返します。</p>\n<p>考え方だけを示すため、社員番号101、102、103、104を3で割った余りで三つの場所に分類する仮想モデルを考えます。表では左の番号を3で割った余りで中央の場所を選び、右列の候補内で番号を比較します。104なら場所2で候補の101・104と検索キーを比較し、一致した104の対応値「開発」を得る、という流れです。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">検索番号</th><th scope=\"col\">場所（余り）</th><th scope=\"col\">候補</th></tr></thead><tbody><tr><td>102</td><td>0</td><td>102</td></tr><tr><td>103</td><td>1</td><td>103</td></tr><tr><td>104</td><td>2</td><td>101・104</td></tr></tbody></table></div>\n<p>このような候補絞り込みを利用する<span data-reviewed-term=\"data_structure\">データ構造</span>の一種を<span data-reviewed-term=\"hash_table_r7\">ハッシュ表</span>と呼びます。表の余りは保管場所の番号であり、Pythonの実際のハッシュ値や格納方式を表すものではありません。</p>\n<h3>同じハッシュ値でも別のキーになれる</h3>\n<p>等しくない対象のハッシュ値が一致する<span data-reviewed-term=\"hash_collision\">ハッシュ衝突</span>を考えます。CPythonでは次の整数のハッシュ値が一致します。</p>\n<pre><code>print(hash(-1) == hash(-2))\nprint(-1 == -2)\nd = {-1: \"A\", -2: \"B\"}\nprint(len(d))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\n2</pre></div>\n<p>ハッシュ値は対象ごとの固有番号ではありません。キーの比較と組み合わせて扱います。検索に用いるハッシュ値が登録後に変わると、同じキーを探しても別の候補場所を調べる恐れがあります。</p>\n<p><span data-reviewed-term=\"hashable\">ハッシュ可能</span>な対象は、hash()でハッシュ値を求められ、等しいかどうかを比較でき、その生存期間中にハッシュ値が変わりません。等しいと判定されるハッシュ可能な対象同士は同じハッシュ値を持ちます。別個体でも等しい対象ならハッシュ値が一致する必要があります。等しくない対象のハッシュ値の一致は衝突ですが、それも許されます。例えば別々に作った等しい整数のタプルも同じハッシュ値を持ちます。</p>\n<pre><code>d = {1: \"先\", True: \"後\"}\nprint(len(d))\nprint(d[1])\nprint(hash(1) == hash(True))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1\n後\nTrue</pre></div>\n<h3>不変とハッシュ可能は同じ分類ではない</h3>\n<p><span data-reviewed-term=\"tuple\">タプル</span>は位置の参照を変更できませんが、内側にリストを含む場合はハッシュ値を求められません。ハッシュ不可能な対象をキーに指定すると<span data-reviewed-term=\"type_error\">TypeError</span>が発生します。</p>\n<pre><code>locations = {(10, 20): \"入口\"}\nprint(locations[(10, 20)])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>入口</pre></div>\n<pre><code>d = {[10, 20]: \"入口\"}\nprint(d)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<pre><code>print(hash(([10, 20],)))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p>リストは内容が変化するためハッシュできない型として設計されています。可変であれば必ずハッシュできないという一般則ではありません。独自クラスの設計によっては同一性に基づくハッシュが使えます。文字列のハッシュ値は実行をまたいで一定とは限りません。</p>\n<h3>集合の要素として使えるもの</h3>\n<p><span data-reviewed-term=\"set_type\">集合型</span>では通常のset自体を要素にできません。通常のsetは変更可能であり、ハッシュ値を持たない型として設計されているためです。要素の追加・削除ができない<span data-reviewed-term=\"frozenset_type\">frozenset</span>なら使えます。</p>\n<pre><code>s = {frozenset([1, 2]), frozenset([2, 1])}\nprint(len(s))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1</pre></div>\n<pre><code>s = {{1, 2}}\nprint(s)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p>下の表は各対象を辞書キーや集合要素として直接使えるかを比較します。コンテナの外側の型だけでなく、タプル内部の要素も確認します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">対象</th><th scope=\"col\">利用可否</th><th scope=\"col\">理由</th></tr></thead><tbody><tr><td>10、\"A\"</td><td>可</td><td>整数・文字列</td></tr><tr><td>(10, 20)</td><td>可</td><td>全要素がハッシュ可能</td></tr><tr><td>[10, 20]</td><td>不可</td><td>list</td></tr><tr><td>([10, 20],)</td><td>不可</td><td>内部のlist</td></tr><tr><td>{1, 2}</td><td>不可</td><td>set</td></tr><tr><td>frozenset([1, 2])</td><td>可</td><td>不変集合型</td></tr></tbody></table></div>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/8.9\">旧8.9</a>・<a href=\"#lesson/8.10\">旧8.10</a>。__hash__と__eq__の定義はクラスの章で扱う。</p>\n",
+    "examples": [
+      {
+        "title": "CPythonの衝突例",
+        "code": "print(hash(-1) == hash(-2))\nprint(-1 == -2)\nd = {-1: \"A\", -2: \"B\"}\nprint(len(d))",
+        "stdout": "True\nFalse\n2\n",
+        "task": "ハッシュ値が一致しても数は等しくなく、二つのキーになる。"
+      },
+      {
+        "title": "等しい数値は同じキー",
+        "code": "d = {1: \"先\", True: \"後\"}\nprint(len(d))\nprint(d[1])\nprint(hash(1) == hash(True))",
+        "stdout": "1\n後\nTrue\n",
+        "task": "等価でハッシュ値も一致するため既存の値を更新する。"
+      },
+      {
+        "title": "座標をキーにする",
+        "code": "locations = {(10, 20): \"入口\"}\nprint(locations[(10, 20)])",
+        "stdout": "入口\n",
+        "task": "整数のタプルはハッシュ可能。"
+      },
+      {
+        "title": "リストをキーにできない",
+        "code": "d = {[10, 20]: \"入口\"}\nprint(d)",
+        "stdout": "",
+        "task": "リストのハッシュ値は求められない。",
+        "error": "TypeError"
+      },
+      {
+        "title": "内側がリストの場合",
+        "code": "print(hash(([10, 20],)))",
+        "stdout": "",
+        "task": "タプルの全要素がハッシュ可能である必要がある。",
+        "error": "TypeError"
+      },
+      {
+        "title": "集合の中に不変集合を含める",
+        "code": "s = {frozenset([1, 2]), frozenset([2, 1])}\nprint(len(s))",
+        "stdout": "1\n",
+        "task": "順序が違っても等しいfrozensetなので一要素。"
+      },
+      {
+        "title": "通常の集合を集合の要素にできない",
+        "code": "s = {{1, 2}}\nprint(s)",
+        "stdout": "",
+        "task": "内側の通常のsetはハッシュ可能でない。",
+        "error": "TypeError"
+      },
+      {
+        "title": "社員番号から部署を取得",
+        "code": "departments = {101: \"総務\", 102: \"経理\", 103: \"営業\", 104: \"開発\"}\nprint(departments[104])",
+        "stdout": "開発\n",
+        "task": "社員番号104をキーとして対応値を取得する。"
+      }
+    ],
+    "terms": [
+      "dict_type",
+      "dict_key",
+      "hash_value",
+      "hash_concept",
+      "data_structure",
+      "hash_table_r7",
+      "hash_collision",
+      "hashable",
+      "tuple",
+      "type_error",
+      "set_type",
+      "frozenset_type"
+    ],
+    "term_context": {
+      "dict_type": {
+        "definition": "キーと値の対応を保持する可変の型dict。",
+        "explanation": "社員番号104を指定して部署を取得します。",
+        "example": "{104: \"開発\"}"
+      },
+      "hash_value": {
+        "definition": "検索候補の絞り込みなどに利用する整数。",
+        "explanation": "検索先の候補を計算するための整数です。",
+        "example": "hash(104)"
+      },
+      "hash_concept": {
+        "definition": "対象から検索などに利用する整数を得る処理。",
+        "explanation": "hash()で調べられます。",
+        "example": "hash(104)"
+      },
+      "hash_table_r7": {
+        "definition": "ハッシュ値を利用して検索する候補を絞るデータ構造。",
+        "explanation": "Pythonの辞書の検索の概念モデルです。",
+        "example": "番号→候補場所"
+      },
+      "hash_collision": {
+        "definition": "等しくない対象のハッシュ値が一致すること。",
+        "explanation": "ハッシュ値の一致だけで同じキーにはなりません。",
+        "example": "CPythonの-1と-2"
+      },
+      "hashable": {
+        "definition": "生存期間中に一定のハッシュ値を持ち、等しい対象は同じハッシュ値を持つ性質。",
+        "explanation": "辞書キーや集合要素の要件です。",
+        "example": "整数、文字列"
+      },
+      "tuple": {
+        "definition": "順序を持ち、各位置の参照を置き換えられない型tuple。",
+        "explanation": "全要素がハッシュ可能ならタプルもキーに使えます。",
+        "example": "(10, 20)"
+      },
+      "set_type": {
+        "definition": "等しい要素を重複なく保持する型set。",
+        "explanation": "集合型の要素もハッシュ可能である必要があります。",
+        "example": "{1, 2}"
+      },
+      "frozenset_type": {
+        "definition": "要素の追加・削除ができないハッシュ可能な集合型。",
+        "explanation": "不変の集合型で、キーや集合の要素に利用できます。",
+        "example": "frozenset([1, 2])"
+      },
+      "dict_key": {
+        "definition": "辞書の対応値を指定する対象。",
+        "explanation": "社員番号104を使って部署の文字列を取得します。",
+        "example": "departments[104]"
+      },
+      "data_structure": {
+        "definition": "データを組織化し、取得や更新などの操作を可能にする仕組み。",
+        "explanation": "ハッシュ表は検索候補を絞るための仕組みです。",
+        "example": "ハッシュ表"
+      },
+      "type_error": {
+        "definition": "操作に不適切な型の対象が与えられた場合などに起こる例外。",
+        "explanation": "リストはハッシュ可能でないため、そのまま辞書キーにはできません。",
+        "example": "{[10, 20]: \"入口\"}"
+      }
+    },
+    "question": "次の三つのうち、そのまま辞書のキーとして使える対象はどれですか？",
+    "options": [
+      "(4, 5)",
+      "[4, 5]",
+      "([4], 5)"
+    ],
+    "correct": 0,
+    "feedback": [
+      "全要素がハッシュ可能なタプルです。",
+      "リストはハッシュできません。",
+      "内部のリストがハッシュできません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：タプルの要素とハッシュ可能性。",
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "2 B",
+          "1 B",
+          "2 A"
+        ],
+        "correct": 1,
+        "feedback": [
+          "組数は一つです。",
+          "等しい数値キーなので更新されます。",
+          "別のキーとして残りません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：等しい数値キーの更新。",
+        "question_code": [
+          {
+            "code": "d = {1: \"A\", 1.0: \"B\"}\nprint(len(d), d[1])"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "d = {1: \"A\", 1.0: \"B\"}\nprint(len(d), d[1])",
+            "stdout": "1 B\n"
+          }
+        ]
+      },
+      {
+        "question": "等しくない二つのキーのハッシュ値が一致した場合、辞書はどのように扱いますか？",
+        "options": [
+          "必ずTypeErrorになる",
+          "必ず同じキーに統合する",
+          "ハッシュ値だけでは同じキーにせず、キーの比較も行う"
+        ],
+        "correct": 2,
+        "feedback": [
+          "衝突だけでは例外になりません。",
+          "ハッシュ値の一致は等価性を保証しません。",
+          "衝突は許容されます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：ハッシュ衝突と等価性。"
+      },
+      {
+        "question": "辞書のキーとして使う対象について、生存期間中のハッシュ値にはどんな条件がありますか？",
+        "options": [
+          "他のすべての対象と異なること",
+          "常に正の値であること",
+          "変化しないこと"
+        ],
+        "correct": 2,
+        "feedback": [
+          "衝突は許容されます。",
+          "負のハッシュ値もあります。",
+          "検索時の安定性が必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：ハッシュ値の安定性。"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "TypeError",
+          "2",
+          "1"
+        ],
+        "correct": 2,
+        "feedback": [
+          "frozensetはハッシュ可能です。",
+          "重複は除かれます。",
+          "等しいfrozensetは一要素になります。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：frozensetの追加確認。",
+        "question_code": [
+          {
+            "code": "s = {frozenset([3]), frozenset([3])}\nprint(len(s))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "s = {frozenset([3]), frozenset([3])}\nprint(len(s))",
+            "stdout": "1\n"
+          }
+        ]
+      },
+      {
+        "question": "通常のsetとfrozensetのうち、別の集合の要素として使える型はどれですか？",
+        "options": [
+          "frozenset",
+          "どちらも不可",
+          "通常のset"
+        ],
+        "correct": 0,
+        "feedback": [
+          "frozensetはハッシュ可能です。",
+          "frozensetは使えます。",
+          "setはハッシュ不可能です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：集合型のハッシュ可能性。"
+      }
+    ]
+  },
+  {
+    "id": "R3-9.8",
+    "stable_id": "object-check",
+    "chapter": "第9章",
+    "title": "共有・コピー・関数の読解",
+    "goal": "共有とコピーに起因する仕様違反を検出し、関数・型・ハッシュ可能性の初見コードを判断する。",
+    "track": "python",
+    "example": "この節の到達目標：共有とコピーに起因する仕様違反を検出し、関数・型・ハッシュ可能性の初見コードを判断する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/datamodel.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/copy.html、https://docs.python.org/3.14/glossary.html、https://docs.python.org/3.14/library/functions.html",
+    "prerequisites": [
+      "copy",
+      "args-object",
+      "typing",
+      "hashable"
+    ],
+    "introduces": [
+      "object-check"
+    ],
+    "body": "<p>元の測定記録は変更せず、仮の変更結果を返すという<span data-reviewed-term=\"specification\">仕様</span>を考えます。例題は任意です。コードを読んで結果を予測してから解答を開いてください。</p>\n<h3>例題1（任意・飛ばしてよい）：外側だけコピーした場合</h3>\n<p>一日分の測定記録を受け取り、午前だけ9にした仮の記録を返します。元の記録も変わるでしょうか。</p>\n<pre class=\"prediction\"><code>def simulate(rows):\n    result = rows.copy()\n    result[0][0] = 9\n    return result\noriginal = [[1, 2]]\nnew = simulate(original)\nprint(original)\nprint(new)</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>[[9, 2]]\n[[9, 2]]</pre></div><p>外側だけコピーし同じ内側を変更した。</p>\n</details>\n<h3>例題2（任意・飛ばしてよい）：内側も別にする</h3>\n<p>一行だけの入力を受け取る仕様です。次の関数で元の記録と新しい記録の両方がどうなるか予測します。</p>\n<pre class=\"prediction\"><code>def simulate(rows):\n    result = [rows[0].copy()]\n    result[0][0] = 9\n    return result\noriginal = [[1, 2]]\nnew = simulate(original)\nprint(original)\nprint(new)</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 2]]\n[[9, 2]]</pre></div><p>変更対象を独立させた。</p>\n</details>\n<p>検査の<span data-reviewed-term=\"testcase\">テストケース</span>には、戻り値と元のデータの両方を含めます。一行以外も受け取る仕様なら、複数行や空の入力も検査し、全行を保持する設計に変更する必要があります。次の章末評価は初見のコードを使います。</p>\n",
+    "detail": "<p>元データ保全を仕様に含める場合は、出力だけでなく元データの状態も確認する。</p>\n",
+    "examples": [
+      {
+        "title": "元も変わる誤り",
+        "code": "def simulate(rows):\n    result = rows.copy()\n    result[0][0] = 9\n    return result\noriginal = [[1, 2]]\nnew = simulate(original)\nprint(original)\nprint(new)",
+        "stdout": "[[9, 2]]\n[[9, 2]]\n",
+        "task": "外側だけコピーし同じ内側を変更した。"
+      },
+      {
+        "title": "内側もコピーする",
+        "code": "def simulate(rows):\n    result = [rows[0].copy()]\n    result[0][0] = 9\n    return result\noriginal = [[1, 2]]\nnew = simulate(original)\nprint(original)\nprint(new)",
+        "stdout": "[[1, 2]]\n[[9, 2]]\n",
+        "task": "変更対象を独立させた。"
+      }
+    ],
+    "terms": [
+      "specification",
+      "testcase"
+    ],
+    "term_context": {
+      "specification": {
+        "definition": "プログラムが満たすべき働きや条件。",
+        "explanation": "元の記録を保全しつつ結果を返します。",
+        "example": "入力の内側を変更しない"
+      },
+      "testcase": {
+        "definition": "入力と期待結果などを組にした検査条件。",
+        "explanation": "期待値だけでなく元データの状態も確認します。",
+        "example": "元が[[1, 2]]のままか"
+      }
+    },
+    "question": "例題1で元の記録まで変更される理由はどれですか？",
+    "options": [
+      "returnが元の名前を変更する",
+      "内側のリストを共有している",
+      "copy()が元の外側を消す"
+    ],
+    "correct": 1,
+    "feedback": [
+      "returnは外側の名前を自動変更しません。",
+      "変更された内側が同じ対象です。",
+      "外側は別に作られます。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：本文例題の復習。",
+    "extra_questions": [
+      {
+        "question": "例題2の元の記録は何ですか？",
+        "options": [
+          "[9, 2]",
+          "[[1, 2]]",
+          "[[9, 2]]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "元は入れ子です。",
+          "変更した内側は別の対象です。",
+          "元は変更されません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：本文例題の復習。"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "True True False",
+          "False False True",
+          "False True True"
+        ],
+        "correct": 2,
+        "feedback": [
+          "uとvは別、wとuは同一です。",
+          "内容は等しいです。",
+          "別個体・等しい内容・同じ個体の順です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：同一性と等価性の三者比較。",
+        "question_code": [
+          {
+            "code": "u = [8, 6]\nv = [8, 6]\nw = u\nprint(u is v, w == v, w is u)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "u = [8, 6]\nv = [8, 6]\nw = u\nprint(u is v, w == v, w is u)",
+            "stdout": "False True True\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "identity",
+        "revision": "r7-c9-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[2] [2]",
+          "[2] [8, 4]",
+          "[8, 4] [8, 4]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "bは古い対象を参照します。",
+          "共有対象を変更後、aだけ再束縛します。",
+          "aは新しい対象を指します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：共有変更と再束縛。",
+        "question_code": [
+          {
+            "code": "a = [8]\nb = a\nb.append(4)\na = [2]\nprint(a, b)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "a = [8]\nb = a\nb.append(4)\na = [2]\nprint(a, b)",
+            "stdout": "[2] [8, 4]\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "sharing",
+        "revision": "r7-c9-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[[2, 3], [5, 7]]",
+          "[[2, 3, 7], [5]]",
+          "[[2, 3], [5]]"
+        ],
+        "correct": 0,
+        "feedback": [
+          "位置1の内側を共有しています。",
+          "変更先は位置1です。",
+          "浅いコピーです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：入れ子の浅いコピー。",
+        "question_code": [
+          {
+            "code": "a = [[2, 3], [5]]\nb = a.copy()\nb[1].append(7)\nprint(a)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "a = [[2, 3], [5]]\nb = a.copy()\nb[1].append(7)\nprint(a)",
+            "stdout": "[[2, 3], [5, 7]]\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "shallow",
+        "revision": "r7-c9-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[8, 0]",
+          "[6, 0]",
+          "[6, 8]"
+        ],
+        "correct": 2,
+        "feedback": [
+          "内側の位置1を変えています。",
+          "別の行ではありません。",
+          "三位置は同じ内側を指します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：反復による内側共有。",
+        "question_code": [
+          {
+            "code": "rows = [[6, 0]] * 3\nrows[2][1] = 8\nprint(rows[0])"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "rows = [[6, 0]] * 3\nrows[2][1] = 8\nprint(rows[0])",
+            "stdout": "[6, 8]\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "repeat",
+        "revision": "r7-c9-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[7, 4]",
+          "[7]",
+          "[9]"
+        ],
+        "correct": 0,
+        "feedback": [
+          "最初の変更は共有対象、再束縛は局所名のみです。",
+          "appendは元にも見えます。",
+          "外側の名前は変わりません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：仮引数の変更と再束縛。",
+        "question_code": [
+          {
+            "code": "def f(v):\n    v.append(4)\n    v = [9]\na = [7]\nf(a)\nprint(a)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def f(v):\n    v.append(4)\n    v = [9]\na = [7]\nf(a)\nprint(a)",
+            "stdout": "[7, 4]\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "argument",
+        "revision": "r7-c9-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "False False",
+          "True False",
+          "True True"
+        ],
+        "correct": 1,
+        "feedback": [
+          "整数の型は変化しません。",
+          "yは整数、xはリストです。",
+          "xは別型です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：実行時の型と名前。",
+        "question_code": [
+          {
+            "code": "x = 5\ny = x\nx = [5]\nprint(type(y) is int, type(x) is int)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "x = 5\ny = x\nx = [5]\nprint(type(y) is int, type(x) is int)",
+            "stdout": "True False\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "typing",
+        "revision": "r7-c9-v1"
+      },
+      {
+        "question": "次のコードを実行すると、どのような結果になりますか？",
+        "options": [
+          "辞書が表示される",
+          "TypeError",
+          "空の辞書が表示される"
+        ],
+        "correct": 1,
+        "feedback": [
+          "外側がタプルでも全要素が必要です。",
+          "タプルの内側がリストでハッシュ不可能です。",
+          "辞書作成は失敗します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：キーのハッシュ可能性。",
+        "question_code": [
+          {
+            "code": "d = {([3], 8): \"A\"}\nprint(d)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "d = {([3], 8): \"A\"}\nprint(d)",
+            "stdout": "",
+            "error": "TypeError",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "hashable",
+        "revision": "r7-c9-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "False False",
+          "True True",
+          "True False"
+        ],
+        "correct": 2,
+        "feedback": [
+          "引用符で指定した文字列です。",
+          "str自体の型がtypeです。",
+          "文字列の型はstrでありtypeではありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：型とインスタンスの区別。",
+        "question_code": [
+          {
+            "code": "print(type(\"42\") is str, type(\"42\") is type)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "print(type(\"42\") is str, type(\"42\") is type)",
+            "stdout": "True False\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "class",
+        "revision": "r7-c9-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[[4], [5]] [[4, 9], [5]]",
+          "[[4], [5]] [[9], [5]]",
+          "[[4, 9], [5]] [[4, 9], [5]]"
+        ],
+        "correct": 0,
+        "feedback": [
+          "各内側を別に作っています。",
+          "copyは元の要素を残します。",
+          "元の内側は共有しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：複数行の独立コピー。",
+        "question_code": [
+          {
+            "code": "a = [[4], [5]]\nb = []\nfor row in a:\n    b.append(row.copy())\nb[0].append(9)\nprint(a, b)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "a = [[4], [5]]\nb = []\nfor row in a:\n    b.append(row.copy())\nb[0].append(9)\nprint(a, b)",
+            "stdout": "[[4], [5]] [[4, 9], [5]]\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "independent-rows",
+        "revision": "r7-c9-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "1 Y",
+          "2 Y",
+          "2 X"
+        ],
+        "correct": 0,
+        "feedback": [
+          "0とFalseは等しく既存キーの値を更新します。",
+          "組数は一つです。",
+          "二つのキーではありません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：数値キーの追加転移。",
+        "question_code": [
+          {
+            "code": "d = {0: \"X\", False: \"Y\"}\nprint(len(d), d[0])"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "d = {0: \"X\", False: \"Y\"}\nprint(len(d), d[0])",
+            "stdout": "1 Y\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "equal-key",
+        "revision": "r7-c9-v1"
+      },
+      {
+        "question": "整数だけを含む二行以上の記録を受け取り、二行目の先頭だけ45に変更した結果を返す仕様です。元の記録は変更せず、他の行は保持します。次の関数のどの修正が仕様を満たしますか？",
+        "options": [
+          "変更前にresult[1] = records[1].copy()を挿入",
+          "records.copy()をrecordsに置き換える",
+          "result = [records[1].copy()]に置き換える"
+        ],
+        "feedback": [
+          "外側をコピー済みなので、変更する二行目も別にすれば元は変わらず他行も残ります。",
+          "外側も内側も共有するため元が変わります。",
+          "他の行を失い、result[1]も存在しなくなります。"
+        ],
+        "correct": 0,
+        "required": true,
+        "requirement_reason": "必須の到達目標：変更範囲に応じたコピー方法の選択。",
+        "question_code": [
+          {
+            "code": "def revised(records):\n    result = records.copy()\n    result[1][0] = 45\n    return result\nrecords = [[12, 15], [20, 24]]"
+          }
+        ],
+        "revision": "r7-c9-v2",
+        "assessment": "copy-choice",
+        "assessment_cases": [
+          {
+            "code": "def revised(records):\n    result = records.copy()\n    result[1][0] = 45\n    return result\nrecords = [[12, 15], [20, 24]]\nprint(revised(records))\nprint(records)",
+            "stdout": "[[12, 15], [45, 24]]\n[[12, 15], [45, 24]]\n",
+            "mode": "exec"
+          },
+          {
+            "code": "def revised(records):\n    result = records.copy()\n    result[1] = records[1].copy()\n    result[1][0] = 45\n    return result\nrecords = [[12, 15], [20, 24]]\nprint(revised(records))\nprint(records)",
+            "stdout": "[[12, 15], [45, 24]]\n[[12, 15], [20, 24]]\n",
+            "mode": "exec"
+          },
+          {
+            "code": "def revised(records):\n    result = records\n    result[1][0] = 45\n    return result\nrecords = [[12, 15], [20, 24]]\nprint(revised(records))\nprint(records)",
+            "stdout": "[[12, 15], [45, 24]]\n[[12, 15], [45, 24]]\n",
+            "mode": "exec"
+          },
+          {
+            "code": "def revised(records):\n    result = [records[1].copy()]\n    result[1][0] = 45\n    return result\nrecords = [[12, 15], [20, 24]]\nrevised(records)",
+            "stdout": "",
+            "error": "IndexError",
+            "mode": "exec"
+          }
+        ]
+      },
+      {
+        "question": "元の記録を保全しながら先頭行の末尾に8を加えた全行を返す仕様です。次のコードを実行した直後、仕様違反を見逃さないための確認はどれですか？",
+        "options": [
+          "outputが[[3, 8], [6]]、sourceが[[3], [6]]かの両方",
+          "outputが[[3, 8], [6]]かだけ",
+          "sourceとoutputの外側が別個体かだけ"
+        ],
+        "feedback": [
+          "戻り値と元の状態の両方が仕様です。このコードは元の先頭行も変更するため後者の確認に失敗します。",
+          "戻り値は期待どおりでも、元の変更を見逃します。",
+          "外側は別でも内側を共有し得るため、内容の変更を検出できません。"
+        ],
+        "correct": 0,
+        "required": true,
+        "requirement_reason": "必須の到達目標：戻り値と元データを含む検査条件の選択。",
+        "question_code": [
+          {
+            "code": "def adjust(data):\n    result = data.copy()\n    result[0].append(8)\n    return result\nsource = [[3], [6]]\noutput = adjust(source)"
+          }
+        ],
+        "revision": "r7-c9-v2",
+        "assessment": "preservation-test",
+        "assessment_cases": [
+          {
+            "code": "def adjust(data):\n    result = data.copy()\n    result[0].append(8)\n    return result\nsource = [[3], [6]]\noutput = adjust(source)\nprint(output)\nprint(source)\nprint(source is output)",
+            "stdout": "[[3, 8], [6]]\n[[3, 8], [6]]\nFalse\n",
+            "mode": "exec"
+          }
+        ]
+      }
+    ],
+    "practice_count": 2
+  }
+]
