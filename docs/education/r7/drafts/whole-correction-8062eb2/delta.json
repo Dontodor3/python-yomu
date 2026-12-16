@@ -15,7 +15,10 @@
     "X-10",
     "X-11",
     "X-12",
-    "X-13"
+    "X-13",
+    "X-14",
+    "X-15",
+    "X-16"
   ],
   "changes": [
     {
@@ -469,6 +472,191 @@
       "before": "",
       "after": "<h3>任意：複数項目を別の規則で扱う</h3><p>配送管理の入力が注文番号「007」、商品代金「1250」、送料「350」という三つの文字列だとします。注文番号は識別のために使うので元の表記を保ち、料金は整数へ変換して足すことが仕様です。番号をintで変換すると7になり、料金を文字列のまま+で結合すると1250350になります。両方とも正常に実行できても仕様違反です。</p><p>料金の計算をint(price) + int(shipping)（priceは商品代金、shippingは送料の文字列）とし、番号は変換せず表示すれば、この入力では番号007と合計1600円になります。別条件として番号AB12・代金800・送料0、番号000・代金0・送料350を試せば、英字や先頭ゼロの保持と0円の計算を確認できます。代金が「不明」なら整数変換は失敗します。利用者にどのように案内するか、負の金額を許すかは別の仕様です。<a href=\"#lesson/6.11\">旧教材の完全なコードと検査表</a>を参照できます。</p>",
       "reason": "旧6.11の複数フィールド別契約・異常入力の統合例を任意詳細に継承。"
+    },
+    {
+      "issue": "X-14",
+      "chapter": 14,
+      "lesson": "computer-system",
+      "path": "body",
+      "before": "<p>文章を編集しながら音楽を聴くとき、別々のアプリが同じコンピュータの装置を利用しています。キーボードや電子部品など、物理的な装置を<span data-reviewed-term=\"hardware\">ハードウェア</span>、装置で処理を行うプログラムや付随する設定・データなどを<span data-reviewed-term=\"software\">ソフトウェア</span>と呼びます。</p><p>命令を実行する<span data-reviewed-term=\"cpu\">CPU</span>（中央処理装置）、実行中のデータを保持する<span data-reviewed-term=\"memory\">メモリ</span>（ここではRAM）、保存したデータを保持する<span data-reviewed-term=\"storage\">ストレージ</span>があります。例えば文章の編集中はRAMなどに作業状態が保持され、保存すればストレージにファイルが残ります。RAMは通常電源を切ると内容を失います。なおPythonのオブジェクトを表した図は論理的な関係であって、物理メモリの位置を示す図ではありません。</p><h3>複数の実行を管理する仕組み</h3><p>CPUの利用時間やメモリ、ファイル操作などを管理するソフトウェアを<span data-reviewed-term=\"os\">OS</span>と呼びます。WindowsやmacOS、Linuxなどがその例です。アプリは必要に応じOSの機能を利用します。OSもプログラムであり、物理部品そのものではありません。</p><p>保存されたPythonファイルを処理系で起動すると、OSが管理する実行中の単位である<span data-reviewed-term=\"process\">プロセス</span>として動きます。例えば同じプログラムを二回起動すると、それぞれが独自の実行状態を持つことがあります。</p><pre><code>count = 4\ncount += 1\nprint(count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>countの再代入によって、その実行中に名前が指す値は5になります。しかしこのコードをファイルに保存して実行しても、ファイル内のcount = 4が自動でcount = 5に書き換わるわけではありません。通常、同じファイルを最初から別の実行として起動すれば、再び4から処理します。</p><div class=\"edu-table\"><table><thead><tr><th>区別するもの</th><th>この例での役割</th></tr></thead><tbody><tr><td>保存したファイル</td><td>実行前のコードを保持</td></tr><tr><td>Python処理系</td><td>コードを解釈・実行するソフトウェア</td></tr><tr><td>プロセス</td><td>実行中の状態を持つ単位</td></tr><tr><td>OS・装置</td><td>実行のための資源や機能を提供</td></tr></tbody></table></div><p>表は各対象の役割を比較するもので、実行する順番を表していません。例えば文章アプリとPythonの処理系はともにOSの機能を利用でき、OSがCPUや記憶装置の利用を調整します。OSのプログラムもCPUなどで実行されます。文章アプリや音楽アプリはソフトウェアの一種です。例えば一つのCPUコアで両アプリを動かす場合、OSが短い時間ごとに実行を切り替えます。複数コアなら同時に実行できる場合もあります。通常、OSはプロセスごとのメモリ領域を分離・保護し、一方のアプリが他方の領域を勝手に書き換えないように管理します。Pythonという言語とPython処理系、保存したプログラム、実行中の状態を別々に考えます。</p>",
+      "after": "<p>文章を編集しながら音楽を聴くとき、別々のアプリが同じコンピュータの装置を利用しています。キーボードや電子部品など、物理的な装置を<span data-reviewed-term=\"hardware\">ハードウェア</span>、装置で処理を行うプログラムや付随する設定・データなどを<span data-reviewed-term=\"software\">ソフトウェア</span>と呼びます。</p><p>命令を実行する<span data-reviewed-term=\"cpu\">CPU</span>（中央処理装置）、実行中のデータを保持する<span data-reviewed-term=\"memory\">メモリ</span>（ここではRAM）、保存したデータを保持する<span data-reviewed-term=\"storage\">ストレージ</span>があります。例えば文章の編集中はRAMなどに作業状態が保持され、保存すればストレージにファイルが残ります。RAMは通常電源を切ると内容を失います。なおPythonのオブジェクトを表した図は論理的な関係であって、物理メモリの位置を示す図ではありません。</p><h3>複数の実行を管理する仕組み</h3><p>CPUの利用時間やメモリ、ファイル操作などを管理するソフトウェアを<span data-reviewed-term=\"os\">OS</span>と呼びます。WindowsやmacOS、Linuxなどがその例です。アプリは必要に応じOSの機能を利用します。OSもプログラムであり、物理部品そのものではありません。</p><p>保存されたPythonファイルを処理系で起動すると、OSが管理する実行中の単位である<span data-reviewed-term=\"process\">プロセス</span>として動きます。例えば同じプログラムを二回起動すると、それぞれが独自の実行状態を持つことがあります。</p><pre><code>count = 4\ncount += 1\nprint(count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>countの再代入によって、その実行中に名前が指す値は5になります。しかしこのコードをファイルに保存して実行しても、ファイル内のcount = 4が自動でcount = 5に書き換わるわけではありません。通常、同じファイルを最初から別の実行として起動すれば、再び4から処理します。</p><div class=\"edu-table\"><table><thead><tr><th>区別するもの</th><th>この例での役割</th></tr></thead><tbody><tr><td>保存したファイル</td><td>実行前のコードを保持</td></tr><tr><td>Python処理系</td><td>コードを解釈・実行するソフトウェア</td></tr><tr><td>プロセス</td><td>実行中の状態を持つ単位</td></tr><tr><td>OS・装置</td><td>実行のための資源や機能を提供</td></tr></tbody></table></div><p>表は各対象の役割を比較するもので、実行する順番を表していません。例えば文章アプリとPythonの処理系はともにOSの機能を利用でき、OSがCPUや記憶装置の利用を調整します。OSのプログラムもCPUなどで実行されます。文章アプリや音楽アプリはソフトウェアの一種です。例えば一つのCPUコアで両アプリを動かす場合、OSが短い時間ごとに実行を切り替えます。複数コアなら同時に実行できる場合もあります。通常、OSはプロセスごとのメモリ領域を分離・保護し、一方のアプリが他方の領域を勝手に書き換えないように管理します。Pythonという言語とPython処理系、保存したプログラム、実行中の状態を別々に考えます。</p><h3>アプリとOSは何を分担するか</h3><p>例えば文章作成アプリで「保存」を選ぶと、どの文書をどの形式で記録するかはアプリの処理で決まります。ファイルとして記録する際には、アプリがOSの提供する書込み機能を利用します。OSは保存先の管理や装置の利用を調整しますが、文章の編集内容を代わりに決めるわけではありません。</p><p>CPUコアはCPUの中で命令を実行する部分です。文章編集と音楽再生を一つのCPUコアで実行するなら、OSは実行する処理を短い時間ごとに切り替えられます。アプリ、OS、処理系はいずれもソフトウェアで、その命令をCPUなどが実行します。Pythonはその命令を記述する言語であり、CPythonはその言語のコードを動かすソフトウェアです。<a href=\"#lesson/1.8\">旧教材のアプリ・OS・装置の関係図</a>でもこれらの分類を確認できます。</p>",
+      "reason": "概念・操作・観察結果の橋渡しを具体化。既存コード、実行例、図を保持。"
+    },
+    {
+      "issue": "X-15",
+      "chapter": 14,
+      "lesson": "env",
+      "path": "body",
+      "before": "<p>同じファイルを二つのコンピュータで実行して、一方は動くのにもう一方で失敗することがあります。コードの他に、どの処理系で動かしているか、追加機能が入っているか、どの場所から起動しているかなどが影響します。</p><p>処理系の版を識別する番号を<span data-reviewed-term=\"c14_version\">Pythonのバージョン</span>と呼びます。例えば3.12と3.14には利用できる仕様や機能の違いがあり得ます。OSが起動できるファイルを<span data-reviewed-term=\"c14_executable\">実行可能ファイル</span>と呼びます。pythonというコマンド名が同じでも実行されるファイルは環境によって異なります。</p><p>下は別々の端末の模擬記録です。起動したPythonの版を確認するコマンドは同じですが、選ばれた処理系は異なっています。</p><pre class=\"prediction\">端末A\n$ python --version\nPython 3.12.16\n\n端末B\n$ python --version\nPython 3.14.10</pre><p>あるアプリが必要とする追加機能（パッケージとして配布される再利用可能なコードなど）の版と別のアプリが必要とする版が異なる場合、一つの環境を共有すると変更の影響が及ぶことがあります。プロジェクトごとにPythonの追加パッケージなどを分離して管理する仕組みを<span data-reviewed-term=\"c14_venv\">仮想環境</span>と呼びます。venvという標準機能で作成できます。仮想環境はOS全体を別のコンピュータにするものではなく、他のファイルへのアクセスを自動で隔離する安全装置でもありません。</p><p>プロセスが起動時に受け取る名前と文字列の設定を<span data-reviewed-term=\"c14_envvar\">環境変数</span>と呼びます。例えばPATHはシェルなどがコマンド名から実行ファイルを探す場所に関係します。仮想環境を有効にする操作は、通常はそのシェルで選ばれるPythonなどを切り替えるための設定を行います。有効化しなくても仮想環境内のPythonを直接指定できる場合があります。</p><p>編集、実行、デバッグを統合したアプリを<span data-reviewed-term=\"c14_ide\">IDE</span>と呼びます。IDEが選ぶPythonと端末のpythonが一致しない場合もあります。問題を調べる際は、(1)実際の版と実行ファイル、(2)<span data-reviewed-term=\"c14_cwd\">作業ディレクトリ</span>、(3)追加パッケージや設定を確認します。システム全体の環境をむやみに上書きせず、対象プロジェクトの環境を確認してください。</p>",
+      "after": "<p>同じファイルを二つのコンピュータで実行して、一方は動くのにもう一方で失敗することがあります。コードの他に、どの処理系で動かしているか、追加機能が入っているか、どの場所から起動しているかなどが影響します。</p><p>処理系の版を識別する番号を<span data-reviewed-term=\"c14_version\">Pythonのバージョン</span>と呼びます。例えば3.12と3.14には利用できる仕様や機能の違いがあり得ます。OSが起動できるファイルを<span data-reviewed-term=\"c14_executable\">実行可能ファイル</span>と呼びます。pythonというコマンド名が同じでも実行されるファイルは環境によって異なります。</p><p>下は別々の端末の模擬記録です。起動したPythonの版を確認するコマンドは同じですが、選ばれた処理系は異なっています。</p><pre class=\"prediction\">端末A\n$ python --version\nPython 3.12.16\n\n端末B\n$ python --version\nPython 3.14.10</pre><p>あるアプリが必要とする追加機能（パッケージとして配布される再利用可能なコードなど）の版と別のアプリが必要とする版が異なる場合、一つの環境を共有すると変更の影響が及ぶことがあります。プロジェクトごとにPythonの追加パッケージなどを分離して管理する仕組みを<span data-reviewed-term=\"c14_venv\">仮想環境</span>と呼びます。venvという標準機能で作成できます。仮想環境はOS全体を別のコンピュータにするものではなく、他のファイルへのアクセスを自動で隔離する安全装置でもありません。</p><p>プロセスが起動時に受け取る名前と文字列の設定を<span data-reviewed-term=\"c14_envvar\">環境変数</span>と呼びます。例えばPATHはシェルなどがコマンド名から実行ファイルを探す場所に関係します。仮想環境を有効にする操作は、通常はそのシェルで選ばれるPythonなどを切り替えるための設定を行います。有効化しなくても仮想環境内のPythonを直接指定できる場合があります。</p><p>編集、実行、デバッグを統合したアプリを<span data-reviewed-term=\"c14_ide\">IDE</span>と呼びます。IDEが選ぶPythonと端末のpythonが一致しない場合もあります。問題を調べる際は、(1)実際の版と実行ファイル、(2)<span data-reviewed-term=\"c14_cwd\">作業ディレクトリ</span>、(3)追加パッケージや設定を確認します。システム全体の環境をむやみに上書きせず、対象プロジェクトの環境を確認してください。</p><h3>動作する環境と失敗する環境を比較する</h3><p>例えばIDEでは追加機能を読み込めるのに、端末では読み込めないとします。まず両方で実際に使っているPythonの版と実行ファイルを調べます。同じ版でも、追加機能が別の仮想環境に入っていれば、一方からは利用できない場合があります。次に起動場所、必要なパッケージの導入状況を比べます。</p><p>このように原因候補を一つずつ分ければ、コードを書き換えるべきか、正しい環境を選ぶべきか判断できます。仮想環境を作成したことと、その環境のPythonで実際に起動していることは別です。環境名だけでなく、実行されている処理系を確かめます。</p>",
+      "reason": "概念・操作・観察結果の橋渡しを具体化。既存コード、実行例、図を保持。"
+    },
+    {
+      "issue": "X-15",
+      "chapter": 14,
+      "lesson": "git-basics",
+      "path": "body",
+      "before": "<p>AIにコードの修正を依頼すると、意図していない箇所も書き換えられる場合があります。変更前と変更後を比べ、必要なら以前の状態を参照できるようにする仕組みを<span data-reviewed-term=\"c14_version_control\">バージョン管理</span>と呼びます。代表的な道具に<span data-reviewed-term=\"c14_git\">Git</span>があります。履歴などを保持する場所を<span data-reviewed-term=\"c14_repository\">リポジトリ</span>と呼びます。</p><p>Gitで現在編集・参照しているファイルの状態は<span data-reviewed-term=\"c14_worktree\">作業ツリー</span>です。例えばmain.pyの単価100円を120円に変更すると、作業中のファイルは変化しますが、その変更を履歴に記録したとは限りません。</p><p>二つの状態の違いを<span data-reviewed-term=\"c14_diff\">差分</span>と呼びます。下は単価変更の模擬差分です。-の行は旧状態から取り除かれた行、+の行は新状態に加わった行です。これはPythonのソースコードではなく変更箇所を示す表示です。</p><pre class=\"prediction\">diff --git a/main.py b/main.py\n--- a/main.py\n+++ b/main.py\n@@ ... @@\n-    return n * 100\n+    return n * 120</pre><p>変更の一部を選び、プロジェクトの状態を履歴として記録したものを<span data-reviewed-term=\"c14_commit\">コミット</span>と呼びます。Gitのコミットには識別情報や親のコミット、変更理由などの情報が伴います。ファイルを編集して保存する操作と、Gitでコミットを作る操作は別です。</p><p>次の表は代表的な指示の用途です。実際に操作するときは教材用リポジトリに限定し、秘密情報を含むファイルを追加しないことを確認します。ここでは構文の暗記や実際の操作は必須ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>指示</th><th>目的</th></tr></thead><tbody><tr><td>git status</td><td>変更や記録対象の状態を見る</td></tr><tr><td>git diff</td><td>通常は記録対象に選ぶ前の変更差分を見る</td></tr><tr><td>git diff --staged</td><td>次のコミットに選んだ差分を見る</td></tr><tr><td>git add main.py</td><td>次の記録対象に選ぶ</td></tr><tr><td>git commit</td><td>選んだ状態を履歴へ記録する</td></tr></tbody></table></div><p>Gitで次のコミットに含めるファイルの状態を選ぶ操作を<span data-reviewed-term=\"c14_staging\">ステージング</span>と呼びます。addを使った後でさらに編集すると、選んだ状態と作業ツリーの状態が異なることがあります。変更を記録する前には両方の差分を確認します。コミットは検査の証拠を結び付けるのに有用ですが、コミットしただけで検査が済んだわけではありません。</p>",
+      "after": "<p>AIにコードの修正を依頼すると、意図していない箇所も書き換えられる場合があります。変更前と変更後を比べ、必要なら以前の状態を参照できるようにする仕組みを<span data-reviewed-term=\"c14_version_control\">バージョン管理</span>と呼びます。代表的な道具に<span data-reviewed-term=\"c14_git\">Git</span>があります。履歴などを保持する場所を<span data-reviewed-term=\"c14_repository\">リポジトリ</span>と呼びます。</p><p>Gitで現在編集・参照しているファイルの状態は<span data-reviewed-term=\"c14_worktree\">作業ツリー</span>です。例えばmain.pyの単価100円を120円に変更すると、作業中のファイルは変化しますが、その変更を履歴に記録したとは限りません。</p><p>二つの状態の違いを<span data-reviewed-term=\"c14_diff\">差分</span>と呼びます。下は単価変更の模擬差分です。-の行は旧状態から取り除かれた行、+の行は新状態に加わった行です。これはPythonのソースコードではなく変更箇所を示す表示です。</p><pre class=\"prediction\">diff --git a/main.py b/main.py\n--- a/main.py\n+++ b/main.py\n@@ ... @@\n-    return n * 100\n+    return n * 120</pre><p>変更の一部を選び、プロジェクトの状態を履歴として記録したものを<span data-reviewed-term=\"c14_commit\">コミット</span>と呼びます。Gitのコミットには識別情報や親のコミット、変更理由などの情報が伴います。ファイルを編集して保存する操作と、Gitでコミットを作る操作は別です。</p><p>次の表は代表的な指示の用途です。実際に操作するときは教材用リポジトリに限定し、秘密情報を含むファイルを追加しないことを確認します。ここでは構文の暗記や実際の操作は必須ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>指示</th><th>目的</th></tr></thead><tbody><tr><td>git status</td><td>変更や記録対象の状態を見る</td></tr><tr><td>git diff</td><td>通常は記録対象に選ぶ前の変更差分を見る</td></tr><tr><td>git diff --staged</td><td>次のコミットに選んだ差分を見る</td></tr><tr><td>git add main.py</td><td>次の記録対象に選ぶ</td></tr><tr><td>git commit</td><td>選んだ状態を履歴へ記録する</td></tr></tbody></table></div><p>Gitで次のコミットに含めるファイルの状態を選ぶ操作を<span data-reviewed-term=\"c14_staging\">ステージング</span>と呼びます。addを使った後でさらに編集すると、選んだ状態と作業ツリーの状態が異なることがあります。変更を記録する前には両方の差分を確認します。コミットは検査の証拠を結び付けるのに有用ですが、コミットしただけで検査が済んだわけではありません。</p><h3>編集中の状態と次のコミットを分ける</h3><p>例えば単価100円のファイルを120円に変更し、その状態をgit addで選んだ後、再び150円に編集したとします。git diff --stagedで確認する差分は100円から120円への変更、git diffで確認する差分は選んだ120円から作業ツリーの150円への変更です。そのまま通常のgit commitで記録するのは120円の状態です。150円を記録したいなら、必要な変更であることを確認してから選び直します。作業ファイル、次の記録対象、履歴の三つを区別しておけば、意図しない変更を保存するのを防ぎやすくなります。</p>",
+      "reason": "概念・操作・観察結果の橋渡しを具体化。既存コード、実行例、図を保持。"
+    },
+    {
+      "issue": "X-14",
+      "chapter": 16,
+      "lesson": "conditional-expression",
+      "path": "body",
+      "before": "<p>在庫数が正なら販売中、そうでなければ品切れという文字列を得るとします。これまでのif文を用いると次のように書けます。</p><pre><code>stock = 3\nif stock &gt; 0:\n    label = '販売中'\nelse:\n    label = '品切れ'\nprint(label)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>販売中</pre></div><p>条件がTrueなので最初の代入文だけを実行します。どちらの条件でもlabelという名前を文字列に関連付け、分岐後に表示します。</p><p>一方、条件に応じて値を一つ得る<span data-reviewed-term=\"conditional_expression\">条件式</span>を使うこともできます。</p><pre><code>stock = 3\nlabel = '販売中' if stock &gt; 0 else '品切れ'\nprint(label)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>販売中</pre></div><p>右辺全体が式です。真の場合の式、if、条件、else、偽の場合の式という順に書きます。ただし評価はまず条件からです。stock &gt; 0がTrueなので'販売中'を評価して得た値をlabelへ代入します。偽の場合の式は評価しません。</p><pre><code>def warn():\n    print('警告処理')\n    return '警告'\n\nprint('正常' if True else warn())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>正常</pre></div><p>条件Trueが成立するので'正常'だけが評価され、warnは呼び出されません。このため警告処理という表示はありません。条件式をif文で展開する際にも、先に両方の値を求めてはいけません。選ばれた側だけを評価する仕組みを保つ必要があります。</p><p>if文は複数の文を条件に応じて実行できます。条件式は式として値を得るため、代入の右辺や関数へ渡す値にも使えます。複雑な処理や複数の<span data-reviewed-term=\"side_effect\">副作用</span>があるときはif文の方が読みやすいことがあります。短さだけで記法を選びません。</p>",
+      "after": "<p>在庫数が正なら販売中、そうでなければ品切れという文字列を得るとします。これまでのif文を用いると次のように書けます。</p><pre><code>stock = 3\nif stock &gt; 0:\n    label = '販売中'\nelse:\n    label = '品切れ'\nprint(label)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>販売中</pre></div><p>条件がTrueなので最初の代入文だけを実行します。どちらの条件でもlabelという名前を文字列に関連付け、分岐後に表示します。</p><p>一方、条件に応じて値を一つ得る<span data-reviewed-term=\"conditional_expression\">条件式</span>を使うこともできます。</p><pre><code>stock = 3\nlabel = '販売中' if stock &gt; 0 else '品切れ'\nprint(label)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>販売中</pre></div><p>右辺全体が式です。真の場合の式、if、条件、else、偽の場合の式という順に書きます。ただし評価はまず条件からです。stock &gt; 0がTrueなので'販売中'を評価して得た値をlabelへ代入します。偽の場合の式は評価しません。</p><pre><code>def warn():\n    print('警告処理')\n    return '警告'\n\nprint('正常' if True else warn())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>正常</pre></div><p>条件Trueが成立するので'正常'だけが評価され、warnは呼び出されません。このため警告処理という表示はありません。条件式をif文で展開する際にも、先に両方の値を求めてはいけません。選ばれた側だけを評価する仕組みを保つ必要があります。</p><p>if文は複数の文を条件に応じて実行できます。条件式は式として値を得るため、代入の右辺や関数へ渡す値にも使えます。複雑な処理や複数の<span data-reviewed-term=\"side_effect\">副作用</span>があるときはif文の方が読みやすいことがあります。短さだけで記法を選びません。</p><h3>条件と条件式を区別する</h3><p>条件という語は、実行を選ぶために真偽判定する記述を指すことがあります。Pythonの文法用語としての条件式は、A if 条件 else Bという形全体を指します。条件式にはif文のような末尾のコロンや本体の字下げはありません。条件を先に評価し、選ばれた側の値を得る式だからです。</p><p>例えば参加者の人数peopleが0の場合には、一人分の会場費を計算できません。1200 / people if people &gt; 0 else Noneという条件式なら、人数が0のときはNoneを得て除算を実行しません。Noneはこの例で計算不能を表すという取り決めです。両方の候補値を先に計算するように展開すると、0での除算に失敗して動作が変わります。<a href=\"#lesson/7.8\">旧教材の条件式の具体例</a>も参照できます。</p>",
+      "reason": "概念・操作・観察結果の橋渡しを具体化。既存コード、実行例、図を保持。"
+    },
+    {
+      "issue": "X-15",
+      "chapter": 16,
+      "lesson": "assign-advanced",
+      "path": "body",
+      "before": "<p>二つの名前a、bから得る値を交換したいとします。一時的な名前を使って三つの代入文を書くこともできますが、Pythonでは複数の代入先を一つの文に記述できます。このような記述を<span data-reviewed-term=\"c16_multi_assign\">多重代入</span>と呼びます。</p><pre><code>a = 4\nb = 9\na, b = b, a\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>右辺のb, aから9と4の組を先に得て、それを左辺のaとbへ順に対応させます。a = bの後でb = aと書く場合は両方9になってしまいます。右辺を先に得ることが重要です。左辺の数と得られた要素の数が一致しない場合は通常<span data-reviewed-term=\"value_error\">ValueError</span>になります。</p><h3>演算と代入をまとめる</h3><p>n += 1のような（累算代入文とも呼ばれる）<span data-reviewed-term=\"augmented_assignment\">複合代入</span>は、整数ではn = n + 1と同じ数を得ます。しかし、対象の型によっては元の対象の内容を変更することがあります。</p><pre><code>a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]</pre></div><p>最初はaとbが同じリストを指します。リストの+=はそのリストへ要素3を追加するため、bからも3が見えます。一方a + [4]は新しいリストを作り、aへ代入します。bは旧リストを指したままです。+=はどの型でも単純にa = a + ...へ置換できるとは限りません。実際に扱う型と共有関係を確認します。</p><h3>値を返す代入の記述</h3><p>通常の=による代入は文であり、そのまま比較式の中に書けません。Pythonには名前を束縛しつつその値を返す（代入先は名前）<span data-reviewed-term=\"assignment_expression\">代入式</span>もあり、:=で表します。</p><pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>len('apple')は5を返します。(n := ...)はその5をnに関連付け、式の値としても5を返します。5 &gt; 3が成立するのでprint(n)へ進みます。通常の代入文で先にn = len('apple')と書いてからif n &gt; 3:と書いても同じ結果になります。:=を無理に使う必要はなく、読みやすさを優先します。許される位置や括弧の細則は公式文法で確認します。</p>",
+      "after": "<p>二つの名前a、bから得る値を交換したいとします。一時的な名前を使って三つの代入文を書くこともできますが、Pythonでは複数の代入先を一つの文に記述できます。このような記述を<span data-reviewed-term=\"c16_multi_assign\">多重代入</span>と呼びます。</p><pre><code>a = 4\nb = 9\na, b = b, a\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>右辺のb, aから9と4の組を先に得て、それを左辺のaとbへ順に対応させます。a = bの後でb = aと書く場合は両方9になってしまいます。右辺を先に得ることが重要です。左辺の数と得られた要素の数が一致しない場合は通常<span data-reviewed-term=\"value_error\">ValueError</span>になります。</p><h3>演算と代入をまとめる</h3><p>n += 1のような（累算代入文とも呼ばれる）<span data-reviewed-term=\"augmented_assignment\">複合代入</span>は、整数ではn = n + 1と同じ数を得ます。しかし、対象の型によっては元の対象の内容を変更することがあります。</p><pre><code>a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]</pre></div><p>最初はaとbが同じリストを指します。リストの+=はそのリストへ要素3を追加するため、bからも3が見えます。一方a + [4]は新しいリストを作り、aへ代入します。bは旧リストを指したままです。+=はどの型でも単純にa = a + ...へ置換できるとは限りません。実際に扱う型と共有関係を確認します。</p><h3>値を返す代入の記述</h3><p>通常の=による代入は文であり、そのまま比較式の中に書けません。Pythonには名前を束縛しつつその値を返す（代入先は名前）<span data-reviewed-term=\"assignment_expression\">代入式</span>もあり、:=で表します。</p><pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>len('apple')は5を返します。(n := ...)はその5をnに関連付け、式の値としても5を返します。5 &gt; 3が成立するのでprint(n)へ進みます。通常の代入文で先にn = len('apple')と書いてからif n &gt; 3:と書いても同じ結果になります。:=を無理に使う必要はなく、読みやすさを優先します。許される位置や括弧の細則は公式文法で確認します。</p><h3>同じ結果に見える書換えを検証する</h3><p>例えば整数のaに4を対応させ、b = aの後にa += 1を実行すると、aから5、bから4が得られます。整数自身を変更するわけではないためです。一方、本文のリストの場合はa += [3]が共有されたリストの内容を変更します。AIが複合代入を通常の代入へ書き換えたときは、変更される対象の型、別の名前からの参照、代入先の評価回数を調べます。表示されたaの内容が同じでも、bから見える状態が変われば、プログラム全体の動作は同じとは言えません。</p>",
+      "reason": "概念・操作・観察結果の橋渡しを具体化。既存コード、実行例、図を保持。"
+    },
+    {
+      "issue": "X-15",
+      "chapter": 16,
+      "lesson": "iteration",
+      "path": "body",
+      "before": "<p>for文ではリストや文字列などから要素を順に得て処理します。リストの中に「今何番目を読んだか」が必ず記録されるわけではありません。反復に利用できる対象を<span data-reviewed-term=\"c16_iterable\">イテラブル</span>、そこから次の要素を提供する対象を<span data-reviewed-term=\"c16_iterator\">イテレータ</span>と呼びます。イテレータ自体もイテラブルです。</p><pre><code>nums = [4, 7, 9]\nit = iter(nums)\nprint(next(it))\nprint(next(it))\nprint(nums)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4\n7\n[4, 7, 9]</pre></div><p>iter(nums)はこのリストを反復するイテレータを返します。最初のnext(it)は4、次は7を返します。リストの内容はそのままです。イテレータが保持する進行状態と、元データの内容は別です。下表の各行は同じイテレータの状態であり、元リストは[4, 7, 9]のままです。</p><div class=\"edu-table\"><table><thead><tr><th>時点</th><th>今回得た値</th><th>次に得る値</th></tr></thead><tbody><tr><td>作成直後</td><td>なし</td><td>4</td></tr><tr><td>1回後</td><td>4</td><td>7</td></tr><tr><td>2回後</td><td>7</td><td>9</td></tr></tbody></table></div><pre><code>nums = [8, 2]\na = iter(nums)\nb = iter(nums)\nprint(next(a), next(a))\nprint(next(b))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8 2\n8</pre></div><p>同じリストから二つのイテレータを作ったので、aが二要素を得てもbはまだ最初の8を返せます。ただしどのイテラブルでもiterを呼ぶたびに別のイテレータが得られるとは限りません。イテレータ自身にiterを適用すると同じ対象を返すのが規則です。</p><h3>次の要素がなくなったら</h3><pre><code>it = iter([5])\nprint(next(it))\nprint(next(it, '終了'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n終了</pre></div><p>next(it)で5を得た後、次の要素はありません。nextの第二引数に既定値'終了'を指定したため、代わりにその文字列を返します。第二引数がない場合は<span data-reviewed-term=\"c16_stop_iteration\">StopIteration</span>という例外が発生します。for文は通常、この反復の終了を扱う仕組みを持つため、自分でnextや例外処理を書く必要はありません。</p><p>集合のように添字による位置指定を持たない対象も反復できます。また、イテレータのすべての値が最初からリストとして保存されているとは限りません。次節では値を必要に応じて作るイテレータを学びます。</p>",
+      "after": "<p>for文ではリストや文字列などから要素を順に得て処理します。リストの中に「今何番目を読んだか」が必ず記録されるわけではありません。反復に利用できる対象を<span data-reviewed-term=\"c16_iterable\">イテラブル</span>、そこから次の要素を提供する対象を<span data-reviewed-term=\"c16_iterator\">イテレータ</span>と呼びます。イテレータ自体もイテラブルです。</p><pre><code>nums = [4, 7, 9]\nit = iter(nums)\nprint(next(it))\nprint(next(it))\nprint(nums)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4\n7\n[4, 7, 9]</pre></div><p>iter(nums)はこのリストを反復するイテレータを返します。最初のnext(it)は4、次は7を返します。リストの内容はそのままです。イテレータが保持する進行状態と、元データの内容は別です。下表の各行は同じイテレータの状態であり、元リストは[4, 7, 9]のままです。</p><div class=\"edu-table\"><table><thead><tr><th>時点</th><th>今回得た値</th><th>次に得る値</th></tr></thead><tbody><tr><td>作成直後</td><td>なし</td><td>4</td></tr><tr><td>1回後</td><td>4</td><td>7</td></tr><tr><td>2回後</td><td>7</td><td>9</td></tr></tbody></table></div><pre><code>nums = [8, 2]\na = iter(nums)\nb = iter(nums)\nprint(next(a), next(a))\nprint(next(b))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8 2\n8</pre></div><p>同じリストから二つのイテレータを作ったので、aが二要素を得てもbはまだ最初の8を返せます。ただしどのイテラブルでもiterを呼ぶたびに別のイテレータが得られるとは限りません。イテレータ自身にiterを適用すると同じ対象を返すのが規則です。</p><h3>次の要素がなくなったら</h3><pre><code>it = iter([5])\nprint(next(it))\nprint(next(it, '終了'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n終了</pre></div><p>next(it)で5を得た後、次の要素はありません。nextの第二引数に既定値'終了'を指定したため、代わりにその文字列を返します。第二引数がない場合は<span data-reviewed-term=\"c16_stop_iteration\">StopIteration</span>という例外が発生します。for文は通常、この反復の終了を扱う仕組みを持つため、自分でnextや例外処理を書く必要はありません。</p><p>集合のように添字による位置指定を持たない対象も反復できます。また、イテレータのすべての値が最初からリストとして保存されているとは限りません。次節では値を必要に応じて作るイテレータを学びます。</p><h3>反復の進行状態を追う</h3><p>同じイテレータを二つの名前で利用することと、同じリストから別々のイテレータを作ることは違います。例えばit = iter([4, 7, 9])の後にother = itとすると、itとotherは一つのイテレータを指します。next(it)で4を得た後のnext(other)は7を返します。元のリストから要素を削除したわけではなく、共有しているイテレータの進行状態が変わったからです。</p><p>for文を読む際は、反復対象からiterによってイテレータを得て、nextに相当する処理で次の要素を取得し、その要素を反復変数に代入して本体を実行する、という流れを考えます。反復が終了した後に同じイテレータを再度使う場合、最初から取り直せるとは限りません。</p>",
+      "reason": "概念・操作・観察結果の橋渡しを具体化。既存コード、実行例、図を保持。"
+    },
+    {
+      "issue": "X-15",
+      "chapter": 16,
+      "lesson": "lazy",
+      "path": "body",
+      "before": "<p>反復で使う値をすべて先に作る必要がない場合があります。例えば数を一つずつ計算し、要求があるたびに次の値を返す仕組みです。Pythonにはそのための<span data-reviewed-term=\"c16_generator\">ジェネレータ</span>というイテレータがあります。</p><p>次の関数定義は<span data-reviewed-term=\"c16_yield\">yield</span>という記述を含みます。yieldは値を提供したところで関数本体の処理を一時中断できる記述です。</p><pre><code>def numbers():\n    print('開始')\n    yield 4\n    print('再開')\n    yield 7\n\nit = numbers()\nprint('作成済み')\nprint(next(it))\nprint(next(it))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>作成済み\n開始\n4\n再開\n7</pre></div><p>yieldを含むこの関数をジェネレータ関数と呼びます。numbers()の呼出しではジェネレータを作りますが、まだ本体のprint('開始')は実行されません。そのため最初の表示は作成済みです。最初のnextで本体が動き、開始と表示してyield 4で値4を提供します。次のnextでは中断位置の続きから再開し、再開と表示して7を提供します。さらにnextを呼ぶと二つ目のyieldの後から再開し、本体が終わると<span data-reviewed-term=\"c16_stop_iteration\">StopIteration</span>で反復の終了を伝えます。</p><p>このように必要なときまで値の計算を遅らせる考え方を<span data-reviewed-term=\"c16_lazy\">遅延評価</span>と呼びます。すべてを先に計算して保存するリストの作り方と比較します。</p><pre><code>nums = [2, 3, 4]\na = [n * 2 for n in nums]\nb = (n * 2 for n in nums)\nprint(a)\nprint(next(b))\nprint(list(b))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[4, 6, 8]\n4\n[6, 8]</pre></div><p>角括弧の内包表記aはその時点で値を作ったリストです。丸括弧のジェネレータ式bは反復の進行を担う対象です。最初のnextで4を得て、その後list(b)は残りの6、8を集めます。ジェネレータ式では最初のforの反復対象の式は作成時に評価されますが、要素を求める処理は反復時まで遅らされます。</p><p>一度使い切ったジェネレータは通常そのまま再利用できません。新しいジェネレータを作るか、値を保存したリストを使います。必要な値だけ計算したり大きなデータを順に処理したりできる一方、実行順や例外が発生する時点にも影響します。細かな構文よりもいつ処理が進むかを読めることが重要です。</p>",
+      "after": "<p>反復で使う値をすべて先に作る必要がない場合があります。例えば数を一つずつ計算し、要求があるたびに次の値を返す仕組みです。Pythonにはそのための<span data-reviewed-term=\"c16_generator\">ジェネレータ</span>というイテレータがあります。</p><p>次の関数定義は<span data-reviewed-term=\"c16_yield\">yield</span>という記述を含みます。yieldは値を提供したところで関数本体の処理を一時中断できる記述です。</p><pre><code>def numbers():\n    print('開始')\n    yield 4\n    print('再開')\n    yield 7\n\nit = numbers()\nprint('作成済み')\nprint(next(it))\nprint(next(it))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>作成済み\n開始\n4\n再開\n7</pre></div><p>yieldを含むこの関数をジェネレータ関数と呼びます。numbers()の呼出しではジェネレータを作りますが、まだ本体のprint('開始')は実行されません。そのため最初の表示は作成済みです。最初のnextで本体が動き、開始と表示してyield 4で値4を提供します。次のnextでは中断位置の続きから再開し、再開と表示して7を提供します。さらにnextを呼ぶと二つ目のyieldの後から再開し、本体が終わると<span data-reviewed-term=\"c16_stop_iteration\">StopIteration</span>で反復の終了を伝えます。</p><p>このように必要なときまで値の計算を遅らせる考え方を<span data-reviewed-term=\"c16_lazy\">遅延評価</span>と呼びます。すべてを先に計算して保存するリストの作り方と比較します。</p><pre><code>nums = [2, 3, 4]\na = [n * 2 for n in nums]\nb = (n * 2 for n in nums)\nprint(a)\nprint(next(b))\nprint(list(b))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[4, 6, 8]\n4\n[6, 8]</pre></div><p>角括弧の内包表記aはその時点で値を作ったリストです。丸括弧のジェネレータ式bは反復の進行を担う対象です。最初のnextで4を得て、その後list(b)は残りの6、8を集めます。ジェネレータ式では最初のforの反復対象の式は作成時に評価されますが、要素を求める処理は反復時まで遅らされます。</p><p>一度使い切ったジェネレータは通常そのまま再利用できません。新しいジェネレータを作るか、値を保存したリストを使います。必要な値だけ計算したり大きなデータを順に処理したりできる一方、実行順や例外が発生する時点にも影響します。細かな構文よりもいつ処理が進むかを読めることが重要です。</p><h3>どの時点で処理が行われるか</h3><p>本文のnumbersの例を、作成・一回目の取得・二回目の取得・終了の四段階に分けます。作成時にはまだ本体は動かず、一回目は最初のyieldまで、二回目はその続きから次のyieldまで実行します。三回目のnextで本体の末尾に達して終了が分かります。yieldで値を受け取ったことと、関数本体の処理が全て終わったことは別です。</p><p>例えばファイルから多数の記録を読み、一件ずつ条件を調べる処理なら、必要な分だけ値を取得できる方式は有用です。ただし、途中までしか反復しなければ残りの処理は実行されないことがあります。結果の個数、処理の実行時点、再度利用できるかを、目的に応じて確かめます。</p>",
+      "reason": "概念・操作・観察結果の橋渡しを具体化。既存コード、実行例、図を保持。"
+    },
+    {
+      "issue": "X-15",
+      "chapter": 16,
+      "lesson": "function-values",
+      "path": "body",
+      "before": "<p>文字列を文字数の短い順に並べたいとします。普通のsortedは文字列自身を比較しますが、keyという<span data-reviewed-term=\"argument\">引数</span>に各要素から比較用の値を求める関数を渡せます。Pythonの関数は呼び出せる対象であり、その対象自体を他の関数へ渡せます。この性質を<span data-reviewed-term=\"c16_first_class\">第一級関数</span>という言葉で説明することがあります。</p><pre><code>def length(s):\n    return len(s)\n\nnames = ['BB', 'A', 'CCC']\nprint(sorted(names, key=length))\nprint(sorted(names, key=len))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A', 'BB', 'CCC']\n['A', 'BB', 'CCC']</pre></div><p>lengthは一つの文字列を受け取り、文字数を返す<span data-reviewed-term=\"function\">関数</span>です。sortedのkey=lengthはその関数そのものを指定し、sortedが各要素について長さを求めて比較します。length()と書けばその場で呼び出す記述になり、必要な引数がないので失敗します。lenも関数なので直接渡せます。</p><h3>短い関数をその場で作る</h3><p>一つの式を計算して返すだけの関数を短く作る<span data-reviewed-term=\"c16_lambda\">lambda式</span>があります。lambdaの後に仮引数、コロンの後に返す値を求める式を書きます。</p><pre><code>names = ['BB', 'A', 'CCC']\nprint(sorted(names, key=lambda s: len(s)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A', 'BB', 'CCC']</pre></div><p>lambda s: len(s)は関数を作る式であり、len(s)をこの場で一度実行した結果を指定しているわけではありません。sortedが要素を渡してその関数を呼び出します。例えば長さが同じ文字列があれば、安定ソートなので元の相対順序を保ちます。</p><p>通常のdefによる関数定義の方が長い処理や説明を付けやすい場合があります。lambdaは一つの式に限定されるため、何でも短縮するための記法ではありません。関数を受け取る仕組みを利用する際は、どんな引数を渡されて何を返す関数なのかを契約として確認します。</p>",
+      "after": "<p>文字列を文字数の短い順に並べたいとします。普通のsortedは文字列自身を比較しますが、keyという<span data-reviewed-term=\"argument\">引数</span>に各要素から比較用の値を求める関数を渡せます。Pythonの関数は呼び出せる対象であり、その対象自体を他の関数へ渡せます。この性質を<span data-reviewed-term=\"c16_first_class\">第一級関数</span>という言葉で説明することがあります。</p><pre><code>def length(s):\n    return len(s)\n\nnames = ['BB', 'A', 'CCC']\nprint(sorted(names, key=length))\nprint(sorted(names, key=len))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A', 'BB', 'CCC']\n['A', 'BB', 'CCC']</pre></div><p>lengthは一つの文字列を受け取り、文字数を返す<span data-reviewed-term=\"function\">関数</span>です。sortedのkey=lengthはその関数そのものを指定し、sortedが各要素について長さを求めて比較します。length()と書けばその場で呼び出す記述になり、必要な引数がないので失敗します。lenも関数なので直接渡せます。</p><h3>短い関数をその場で作る</h3><p>一つの式を計算して返すだけの関数を短く作る<span data-reviewed-term=\"c16_lambda\">lambda式</span>があります。lambdaの後に仮引数、コロンの後に返す値を求める式を書きます。</p><pre><code>names = ['BB', 'A', 'CCC']\nprint(sorted(names, key=lambda s: len(s)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A', 'BB', 'CCC']</pre></div><p>lambda s: len(s)は関数を作る式であり、len(s)をこの場で一度実行した結果を指定しているわけではありません。sortedが要素を渡してその関数を呼び出します。例えば長さが同じ文字列があれば、安定ソートなので元の相対順序を保ちます。</p><p>通常のdefによる関数定義の方が長い処理や説明を付けやすい場合があります。lambdaは一つの式に限定されるため、何でも短縮するための記法ではありません。関数を受け取る仕組みを利用する際は、どんな引数を渡されて何を返す関数なのかを契約として確認します。</p><h3>関数を渡す側と呼び出す側</h3><p>本文のsorted(names, key=len)では、sortedへ渡すのはlenという関数そのものです。sortedは例えばBBをlenに渡して2、Aを渡して1、CCCを渡して3という比較用の値を得て、その大小で元の文字列を並べ替えます。最終的なリストに入るのは比較用の整数ではなく文字列です。keyに渡す関数がどんな値を受け取って何を返すのかを確かめれば、AIが書いたlambda式も同じ契約に照らして読めます。</p>",
+      "reason": "概念・操作・観察結果の橋渡しを具体化。既存コード、実行例、図を保持。"
+    },
+    {
+      "issue": "X-15",
+      "chapter": 18,
+      "lesson": "packages",
+      "path": "body",
+      "before": "<p>複数の機能を関連する名前の下で整理したい場合、Pythonの<span data-reviewed-term=\"c18_package\">パッケージ</span>を利用できます。次の配置ではshopがパッケージ、shop.calcがその中のモジュールです。字下げはディレクトリの包含関係を表します。</p><p>模擬配置</p><pre class=\"prediction\">project/\n  main.py\n  shop/\n    __init__.py\n    calc.py</pre><p>shop/calc.py</p><pre class=\"prediction\">def unit_cost(n):\n    return n * 80\n</pre><p>main.py</p><pre class=\"prediction\">from shop.calc import unit_cost\nprint(unit_cost(4))\n</pre><p>__init__.pyは通常のパッケージを作るためのファイルです。この例では空です（このファイルを用いない種類のパッケージもあります）。from shop.calc import unit_costはshop.calcから関数を取得してunit_costという名前を使えるようにし、320を表示します。</p><p>再利用可能な機能をまとめたものを<span data-reviewed-term=\"c18_library\">ライブラリ</span>と呼びます。Python付属のmathモジュール、自分で書いたshopパッケージ、別途導入するライブラリは入手先や管理方法が異なります。プログラムが動くために外部から必要とする機能などを<span data-reviewed-term=\"c18_external\">外部依存</span>と呼びます。再利用の方法によっては、アプリ全体の構造や実行の仕組みを提供する<span data-reviewed-term=\"c18_framework\">フレームワーク</span>もあります。ライブラリとフレームワークは厳密に排他的な分類ではありません。</p><p>インストールの単位となる<span data-reviewed-term=\"c18_distribution\">配布パッケージ</span>と、importで指定するモジュール・パッケージ名も別です。例えば画像処理のPillowという配布パッケージはPILという名前で利用します。AIが示したimport名だけから勝手に同じ名前の配布物をインストールせず、公式資料で出所・名前・対応する版を確認します。</p>",
+      "after": "<p>複数の機能を関連する名前の下で整理したい場合、Pythonの<span data-reviewed-term=\"c18_package\">パッケージ</span>を利用できます。次の配置ではshopがパッケージ、shop.calcがその中のモジュールです。字下げはディレクトリの包含関係を表します。</p><p>模擬配置</p><pre class=\"prediction\">project/\n  main.py\n  shop/\n    __init__.py\n    calc.py</pre><p>shop/calc.py</p><pre class=\"prediction\">def unit_cost(n):\n    return n * 80\n</pre><p>main.py</p><pre class=\"prediction\">from shop.calc import unit_cost\nprint(unit_cost(4))\n</pre><p>__init__.pyは通常のパッケージを作るためのファイルです。この例では空です（このファイルを用いない種類のパッケージもあります）。from shop.calc import unit_costはshop.calcから関数を取得してunit_costという名前を使えるようにし、320を表示します。</p><p>再利用可能な機能をまとめたものを<span data-reviewed-term=\"c18_library\">ライブラリ</span>と呼びます。Python付属のmathモジュール、自分で書いたshopパッケージ、別途導入するライブラリは入手先や管理方法が異なります。プログラムが動くために外部から必要とする機能などを<span data-reviewed-term=\"c18_external\">外部依存</span>と呼びます。再利用の方法によっては、アプリ全体の構造や実行の仕組みを提供する<span data-reviewed-term=\"c18_framework\">フレームワーク</span>もあります。ライブラリとフレームワークは厳密に排他的な分類ではありません。</p><p>インストールの単位となる<span data-reviewed-term=\"c18_distribution\">配布パッケージ</span>と、importで指定するモジュール・パッケージ名も別です。例えば画像処理のPillowという配布パッケージはPILという名前で利用します。AIが示したimport名だけから勝手に同じ名前の配布物をインストールせず、公式資料で出所・名前・対応する版を確認します。</p><h3>配布物とプログラム内の名前</h3><p>例えば他の開発者が書いた画像処理機能を利用する場合、環境に導入する単位と、コードのimportで指定する名前を分けます。配布物には複数のモジュールやパッケージが含まれることもあります。逆に自分で作ったshopパッケージは、外部から配布物を導入しなくても使える場合があります。必要な機能がどの配布物に含まれ、コードで何という名前を指定すべきかを公式資料で確認します。似た名前というだけで導入先を選びません。</p>",
+      "reason": "概念・操作・観察結果の橋渡しを具体化。既存コード、実行例、図を保持。"
+    },
+    {
+      "issue": "X-15",
+      "chapter": 18,
+      "lesson": "install",
+      "path": "body",
+      "before": "<p>他の人が作ったプログラムを動かすために追加の配布パッケージが必要な場合があります。導入先は第14章の仮想環境などで分けます。Pythonの配布パッケージ管理の道具に<span data-reviewed-term=\"c18_pip\">pip</span>があります。python -m pipは、指定したpythonでpipというモジュールをプログラムとして起動する端末の指示です。</p><p>次の記録は導入方法の読み方を示す模擬例です。実際にネットから取得した結果ではありません。既存の環境へ無条件に実行する必要はありません。</p><p>教材用の端末指示（模擬）</p><pre class=\"prediction\">python -m pip --version\npython -m pip install 'pytest==8.3.5'\npython -m pip install -r requirements.txt</pre><p>一行目で選ばれたpipを確認します。二行目はpytestという実在する配布パッケージの特定の版を指定する例です。8.3.5は説明用の固定値であり、現在の推奨版という意味ではありません。OSやシェルによって引用符の扱いは異なります。三行目はrequirements.txtを読み込んで指定されたものを導入する指示です。</p><p>他のソフトウェアを必要とする関係が<span data-reviewed-term=\"c18_dependency\">依存関係</span>です。例えばアプリがAを必要とし、AがBを必要とするならBは間接的な依存です。利用する版の範囲を定める<span data-reviewed-term=\"c18_constraint\">バージョン制約</span>には==や&gt;=などが使われます。</p><p>requirements.txtの例</p><pre class=\"prediction\">pytest==8.3.5</pre><p><span data-reviewed-term=\"c18_requirements\">requirementsファイル</span>は要求をまとめたファイルです。この一行だけではpytestがさらに必要とする全依存の版まで固定するとは限りません。<span data-reviewed-term=\"c18_lock\">ロックファイル</span>は依存解決の具体的な結果を記録します。使う道具によって形式や保証範囲は異なり、全環境で同じ動作を自動で保証するわけでもありません。pyproject.tomlはプロジェクトのメタデータや依存の指定などにも使われます。詳細な記法は参照で十分です。</p><p>導入する前に公式資料から配布物の名前、配布元、必要な版、ライセンス、対象環境を確認します。知らないパッケージを試しに入れる、システム全体のPythonを上書きする、機密情報を含む設定を共有する、といった操作は避けます。教材の基本評価は実際のネットアクセスやインストールを要求しません。</p>",
+      "after": "<p>他の人が作ったプログラムを動かすために追加の配布パッケージが必要な場合があります。導入先は第14章の仮想環境などで分けます。Pythonの配布パッケージ管理の道具に<span data-reviewed-term=\"c18_pip\">pip</span>があります。python -m pipは、指定したpythonでpipというモジュールをプログラムとして起動する端末の指示です。</p><p>次の記録は導入方法の読み方を示す模擬例です。実際にネットから取得した結果ではありません。既存の環境へ無条件に実行する必要はありません。</p><p>教材用の端末指示（模擬）</p><pre class=\"prediction\">python -m pip --version\npython -m pip install 'pytest==8.3.5'\npython -m pip install -r requirements.txt</pre><p>一行目で選ばれたpipを確認します。二行目はpytestという実在する配布パッケージの特定の版を指定する例です。8.3.5は説明用の固定値であり、現在の推奨版という意味ではありません。OSやシェルによって引用符の扱いは異なります。三行目はrequirements.txtを読み込んで指定されたものを導入する指示です。</p><p>他のソフトウェアを必要とする関係が<span data-reviewed-term=\"c18_dependency\">依存関係</span>です。例えばアプリがAを必要とし、AがBを必要とするならBは間接的な依存です。利用する版の範囲を定める<span data-reviewed-term=\"c18_constraint\">バージョン制約</span>には==や&gt;=などが使われます。</p><p>requirements.txtの例</p><pre class=\"prediction\">pytest==8.3.5</pre><p><span data-reviewed-term=\"c18_requirements\">requirementsファイル</span>は要求をまとめたファイルです。この一行だけではpytestがさらに必要とする全依存の版まで固定するとは限りません。<span data-reviewed-term=\"c18_lock\">ロックファイル</span>は依存解決の具体的な結果を記録します。使う道具によって形式や保証範囲は異なり、全環境で同じ動作を自動で保証するわけでもありません。pyproject.tomlはプロジェクトのメタデータや依存の指定などにも使われます。詳細な記法は参照で十分です。</p><p>導入する前に公式資料から配布物の名前、配布元、必要な版、ライセンス、対象環境を確認します。知らないパッケージを試しに入れる、システム全体のPythonを上書きする、機密情報を含む設定を共有する、といった操作は避けます。教材の基本評価は実際のネットアクセスやインストールを要求しません。</p><h3>依存の指定と実際の解決結果を比較する</h3><p>例えば架空の配布物Aが版1.0に固定されていても、Aが必要とするBに2以上3未満という範囲の指定があれば、導入する時点で選ばれるBの版が異なることがあります。Aの指定が同じだからといって、Bまで同じとは限りません。導入後に実際に使う版を確認して記録します。依存の条件が衝突して導入できない場合は、どの配布物がどの版を要求しているかを調べ、無条件に制約を削除せず、必要な機能と互換性を検討します。</p>",
+      "reason": "概念・操作・観察結果の橋渡しを具体化。既存コード、実行例、図を保持。"
+    },
+    {
+      "issue": "X-15",
+      "chapter": 18,
+      "lesson": "docs-api",
+      "path": "body",
+      "before": "<p>AIが「math.square_root」という名前を提案したとしても、実在するかは確認が必要です。コードから機能を利用する取り決めや接点を<span data-reviewed-term=\"c18_api\">API</span>と呼びます。APIはネット上のサービスを呼ぶ方法だけではなく、Pythonの関数などの利用方法も含みます。</p><p>機能の利用方法や契約を説明する<span data-reviewed-term=\"c18_documentation\">ドキュメント</span>を読みます。Python 3.14の公式math資料を開き、関数名sqrtを探す手順を考えます。例えば<a href=\"https://docs.python.org/3.14/library/math.html#math.sqrt\">math.sqrtの公式説明</a>ではsqrt(x)の形と平方根を返す機能を確認できます。引数をどのように受け取るかを表す情報を<span data-reviewed-term=\"c18_signature\">シグネチャ</span>と呼びます。引数の数だけでなく、許容される値、戻り値、例外も別に確認します。</p><div class=\"edu-table\"><table><thead><tr><th>確認する項目</th><th>math.sqrtの例</th></tr></thead><tbody><tr><td>対象の版・出所</td><td>Python 3.14公式math</td></tr><tr><td>呼出し形</td><td>math.sqrt(x)</td></tr><tr><td>結果</td><td>実数の平方根（float）</td></tr><tr><td>対象外</td><td>負の実数ではValueError</td></tr></tbody></table></div><p>この表は公式資料から調べる観点を整理したものです。次のコードでは許容される25と、対象外の-1を確認します。</p><pre><code>import math\nprint(math.sqrt(25))\ntry:\n    math.sqrt(-1)\nexcept ValueError:\n    print('負数は対象外')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5.0\n負数は対象外</pre></div><p>負の実数の複素数としての平方根が必要なら別の機能を選ぶ必要があります。存在しない名前をAIに直させるだけでなく、要求に適する機能か確認します。ライブラリの版によって変更・廃止された機能があるので、実際の環境の版に合う資料を読みます。配布や変更を行う場合は<span data-reviewed-term=\"c18_license\">ライセンス</span>も確認します。すべての関数を覚えるのではなく、必要な機能を探して小さく検証できるようにします。</p>",
+      "after": "<p>AIが「math.square_root」という名前を提案したとしても、実在するかは確認が必要です。コードから機能を利用する取り決めや接点を<span data-reviewed-term=\"c18_api\">API</span>と呼びます。APIはネット上のサービスを呼ぶ方法だけではなく、Pythonの関数などの利用方法も含みます。</p><p>機能の利用方法や契約を説明する<span data-reviewed-term=\"c18_documentation\">ドキュメント</span>を読みます。Python 3.14の公式math資料を開き、関数名sqrtを探す手順を考えます。例えば<a href=\"https://docs.python.org/3.14/library/math.html#math.sqrt\">math.sqrtの公式説明</a>ではsqrt(x)の形と平方根を返す機能を確認できます。引数をどのように受け取るかを表す情報を<span data-reviewed-term=\"c18_signature\">シグネチャ</span>と呼びます。引数の数だけでなく、許容される値、戻り値、例外も別に確認します。</p><div class=\"edu-table\"><table><thead><tr><th>確認する項目</th><th>math.sqrtの例</th></tr></thead><tbody><tr><td>対象の版・出所</td><td>Python 3.14公式math</td></tr><tr><td>呼出し形</td><td>math.sqrt(x)</td></tr><tr><td>結果</td><td>実数の平方根（float）</td></tr><tr><td>対象外</td><td>負の実数ではValueError</td></tr></tbody></table></div><p>この表は公式資料から調べる観点を整理したものです。次のコードでは許容される25と、対象外の-1を確認します。</p><pre><code>import math\nprint(math.sqrt(25))\ntry:\n    math.sqrt(-1)\nexcept ValueError:\n    print('負数は対象外')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5.0\n負数は対象外</pre></div><p>負の実数の複素数としての平方根が必要なら別の機能を選ぶ必要があります。存在しない名前をAIに直させるだけでなく、要求に適する機能か確認します。ライブラリの版によって変更・廃止された機能があるので、実際の環境の版に合う資料を読みます。配布や変更を行う場合は<span data-reviewed-term=\"c18_license\">ライセンス</span>も確認します。すべての関数を覚えるのではなく、必要な機能を探して小さく検証できるようにします。</p><h3>資料を使った検証を組み立てる</h3><p>例えば面積から長さを求める機能が必要で、負の面積を拒否する仕様だとします。公式資料でmath.sqrtの存在と負数の扱いを確認した後、25から5.0を得ること、0を許すなら0.0になること、負数では要求どおりの扱いになることを別々に確かめます。公式の関数が正常に動くことと、その関数を組み込んだアプリが利用者に適切なエラーを知らせることは別です。資料の確認と実際のテストの両方を、対象の版とともに記録します。</p>",
+      "reason": "概念・操作・観察結果の橋渡しを具体化。既存コード、実行例、図を保持。"
+    },
+    {
+      "issue": "X-15",
+      "chapter": 18,
+      "lesson": "annotations",
+      "path": "body",
+      "before": "<p>関数を呼ぶ側が、どの型の値を渡し、どの型を受け取ることが期待されるか分かると便利です。Pythonではその情報をコードに書けます。この記述を<span data-reviewed-term=\"c18_annotation\">型注釈</span>、型に関する手掛かりとして<span data-reviewed-term=\"c18_hint\">型ヒント</span>と呼びます。</p><pre><code>def label(n: int) -&gt; str:\n    return '番号:' + str(n)\nprint(label(4))\nprint(label('A'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>番号:4\n番号:A</pre></div><p>n: intはnに整数を渡す意図、-&gt; strは文字列を返す意図を示します。しかし通常のPythonはこの注釈だけで入力を拒否するわけではありません。label('A')でもstr(n)で文字列を作る処理が実行されます。型注釈を付けることと、入力型の検証を実装することは別です。</p><pre><code>def double(n: int) -&gt; int:\n    if type(n) is not int:\n        raise TypeError('整数が必要')\n    return n * 2\nprint(double(3))\ntry:\n    double('3')\nexcept TypeError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n拒否</pre></div><p>この例はtype(n) is not intという条件を実行して、組み込みint型そのもの以外を拒否します。文字列を渡すとTypeErrorになるのは注釈ではなくifとraiseの処理のためです。サブクラスも許す契約ならisinstanceなど別の判定を選びます。型注釈だけでは値の範囲や単位も表し切れないので、仕様・説明・テストを併用します。</p><p>通常のプログラムの実行とは別に、コードを解析して型の不整合などを報告する<span data-reviewed-term=\"c18_checker\">静的型チェッカー</span>があります。例えばintを要求する関数にstrを渡している箇所を指摘できます。使う道具や設定によって検出できる範囲は異なり、全ての不具合を見つけるものではありません。</p><p>list[int]は整数を要素とするリストという型ヒント、int | Noneは整数またはNoneという意図の表現です。これらは型の組み合わせを読むための記法であり、詳細は必要時に<a href=\"https://docs.python.org/3.14/library/typing.html\">typingの公式資料</a>で調べます。</p>",
+      "after": "<p>関数を呼ぶ側が、どの型の値を渡し、どの型を受け取ることが期待されるか分かると便利です。Pythonではその情報をコードに書けます。この記述を<span data-reviewed-term=\"c18_annotation\">型注釈</span>、型に関する手掛かりとして<span data-reviewed-term=\"c18_hint\">型ヒント</span>と呼びます。</p><pre><code>def label(n: int) -&gt; str:\n    return '番号:' + str(n)\nprint(label(4))\nprint(label('A'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>番号:4\n番号:A</pre></div><p>n: intはnに整数を渡す意図、-&gt; strは文字列を返す意図を示します。しかし通常のPythonはこの注釈だけで入力を拒否するわけではありません。label('A')でもstr(n)で文字列を作る処理が実行されます。型注釈を付けることと、入力型の検証を実装することは別です。</p><pre><code>def double(n: int) -&gt; int:\n    if type(n) is not int:\n        raise TypeError('整数が必要')\n    return n * 2\nprint(double(3))\ntry:\n    double('3')\nexcept TypeError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n拒否</pre></div><p>この例はtype(n) is not intという条件を実行して、組み込みint型そのもの以外を拒否します。文字列を渡すとTypeErrorになるのは注釈ではなくifとraiseの処理のためです。サブクラスも許す契約ならisinstanceなど別の判定を選びます。型注釈だけでは値の範囲や単位も表し切れないので、仕様・説明・テストを併用します。</p><p>通常のプログラムの実行とは別に、コードを解析して型の不整合などを報告する<span data-reviewed-term=\"c18_checker\">静的型チェッカー</span>があります。例えばintを要求する関数にstrを渡している箇所を指摘できます。使う道具や設定によって検出できる範囲は異なり、全ての不具合を見つけるものではありません。</p><p>list[int]は整数を要素とするリストという型ヒント、int | Noneは整数またはNoneという意図の表現です。これらは型の組み合わせを読むための記法であり、詳細は必要時に<a href=\"https://docs.python.org/3.14/library/typing.html\">typingの公式資料</a>で調べます。</p><h3>型だけでは表現できない条件</h3><p>例えば年齢を受け取る関数の引数にintと注釈しても、負の整数を拒否するか、上限を設けるかはその注釈から分かりません。静的型チェッカーが整数の引数を認めても、年齢の仕様を満たすことまでは保証しません。型注釈は読む人と解析する道具に型の意図を伝え、実行時の条件は必要に応じ別のコードで検査します。AIの生成コードでは、型の意図・値の制約・実際の拒否処理が一致しているかを調べます。</p>",
+      "reason": "概念・操作・観察結果の橋渡しを具体化。既存コード、実行例、図を保持。"
+    },
+    {
+      "issue": "X-16",
+      "chapter": 16,
+      "lesson": "conditional-expression",
+      "path": "question",
+      "before": "次の式の結果はどれですか？",
+      "after": "次のコードを実行したとき、画面に表示される文字列はどれですか？",
+      "reason": "print全体の式の値Noneと画面出力を混同しない。"
+    },
+    {
+      "issue": "X-16",
+      "chapter": 16,
+      "lesson": "conditional-expression",
+      "path": "revision",
+      "before": "r7-c16-author3",
+      "after": "r7-whole-correction3",
+      "reason": "評価問題の版を区別。"
+    },
+    {
+      "issue": "X-16",
+      "chapter": 18,
+      "lesson": "regex",
+      "path": "question",
+      "before": "このパターンに文字列全体が合うかを調べる関数はどれですか？",
+      "after": "正規表現のパターンに文字列全体が適合するかを調べるPythonの関数はどれですか？",
+      "reason": "指示語の参照先がない問題文を自立させる。"
+    },
+    {
+      "issue": "X-16",
+      "chapter": 18,
+      "lesson": "regex",
+      "path": "revision",
+      "before": null,
+      "after": "r7-whole-correction3",
+      "reason": "評価版追加。未定義をnullとして記録。",
+      "before_absent": true
+    },
+    {
+      "issue": "X-16",
+      "chapter": 18,
+      "lesson": "pytest-use",
+      "path": "extra_questions.0",
+      "before": {
+        "question": "pytestの結果にcollected 0 itemsとありました。何を確認しますか？",
+        "options": [
+          "全機能の正しさが証明されたと判断",
+          "収集対象のファイル名や実行位置",
+          "assertをすべて削除"
+        ],
+        "correct": 1,
+        "feedback": [
+          "テストが実行されていません。",
+          "対象の収集規則と場所を確認します。",
+          "検査を消してはいけません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：収集の確認"
+      },
+      "after": {
+        "question": "pytestを実行したところcollected 0 itemsと報告されました。意図したテストが実行されていない可能性があります。最初に何を調べますか？",
+        "options": [
+          "テストが0件なので実装の正しさが確認できたと判断する",
+          "実行位置・テストファイル名・収集規則を照合する",
+          "検査対象の関数を修正する前に、すべてのassertを削除する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "テストを実行していないので実装の正しさは確認できていません。",
+          "意図したテストを収集できる条件を調べ、実行対象と件数を確認します。",
+          "検査を削除しても収集の問題を解決できません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：収集の確認",
+        "revision": "r7-whole-correction3"
+      },
+      "reason": "F25：収集0件の診断を具体化。"
     }
   ],
   "base_blobs": [
@@ -523,6 +711,14 @@
     {
       "path": "src/redesign-r3/chapter17.json",
       "blob": "36ed725f06e13ca9282b4436bb78972edfc5ecb7"
+    },
+    {
+      "path": "src/redesign-r3/chapter14.json",
+      "blob": "3d56f3e8885caa501605c00f220467242b2ba419"
+    },
+    {
+      "path": "src/redesign-r3/chapter18.json",
+      "blob": "45084e563c1e50dacfc81da6b65c8a9439808734"
     }
   ],
   "direct": [
@@ -549,7 +745,20 @@
     "rollback",
     "observe",
     "correctness",
-    "representation-check"
+    "representation-check",
+    "computer-system",
+    "env",
+    "git-basics",
+    "conditional-expression",
+    "assign-advanced",
+    "iteration",
+    "lazy",
+    "packages",
+    "install",
+    "docs-api",
+    "annotations",
+    "regex",
+    "pytest-use"
   ],
   "one_hop_candidates": [
     "expect",
@@ -576,21 +785,43 @@
     "assertion",
     "ai-test",
     "core-gate",
+    "computer-system",
+    "paths",
+    "env",
     "git-basics",
+    "git-branch",
+    "env-check",
     "algorithm",
     "correctness",
     "algo-check",
     "assign-advanced",
+    "conditional-expression",
+    "comprehension",
     "iteration",
+    "lazy",
     "function-values",
     "syntax2-check",
+    "number-model",
     "rounding",
     "representation-check",
+    "module",
+    "packages",
+    "install",
+    "docs-api",
+    "standard-tools",
+    "regex",
+    "pytest-use",
+    "annotations",
+    "multi-file-check",
     "instance",
     "dataclass",
     "development-base-gate",
     "requirements",
     "acceptance",
+    "network",
+    "http",
+    "http-code",
+    "auth-secret",
     "trust",
     "access",
     "dependency-risk",
@@ -599,6 +830,7 @@
     "risk-check",
     "review-diff",
     "refactor",
+    "ci",
     "deploy",
     "observe",
     "rollback",
@@ -640,6 +872,19 @@
     "observe",
     "correctness",
     "representation-check",
+    "computer-system",
+    "env",
+    "git-basics",
+    "conditional-expression",
+    "assign-advanced",
+    "iteration",
+    "lazy",
+    "packages",
+    "install",
+    "docs-api",
+    "annotations",
+    "regex",
+    "pytest-use",
     "entry-check",
     "function-contract",
     "function-check",
@@ -675,7 +920,8 @@
     "test-level",
     "test-quality",
     "core-gate",
-    "git-basics",
+    "paths",
+    "terminal",
     "git-branch",
     "env-check",
     "algorithm",
@@ -684,24 +930,16 @@
     "complexity",
     "measure",
     "algo-check",
-    "assign-advanced",
     "comprehension",
-    "iteration",
-    "lazy",
     "syntax2-check",
+    "number-model",
     "rounding",
     "convert",
     "encoding",
     "format",
     "module",
     "import-execution",
-    "packages",
-    "install",
-    "docs-api",
     "standard-tools",
-    "regex",
-    "pytest-use",
-    "annotations",
     "multi-file-check",
     "file-io",
     "with-file",
@@ -725,6 +963,7 @@
     "tradeoffs",
     "plan",
     "design-review",
+    "network",
     "http",
     "api-contract",
     "http-code",
@@ -766,6 +1005,7 @@
     "独立審査・機械検査未実施。正本の全202節承認をこのdraftに移行しない。",
     "147定義変種群の定義文字列を全件意味比較。文脈中の全使用箇所・全辞典項目の独立再審査ではない。追加X-05〜08と既存X-03の補足を保存。",
     "第27章全7節本文と27問の質問文・選択肢・解説・必須区分を著者再読。6節本文補強、2問改訂。問題コード・実機・独立再審査未確認。第27章の差分再適用と保護フィールド検査成功。",
-    "第25・26章全14節本文・54問の問題文/選択肢/解説/必須区分を著者再読。6節の判断手順を補強、3問改訂。旧1.9/5.9/6.11/4.5の主要意味単位比較、旧5.9/6.11の統合資産を第15/17章任意詳細へ補足。旧全96節網羅・全旧設問/図の比較は未完。変更4章の厳密再適用・保護フィールド一致。"
+    "第25・26章全14節本文・54問の問題文/選択肢/解説/必須区分を著者再読。6節の判断手順を補強、3問改訂。旧1.9/5.9/6.11/4.5の主要意味単位比較、旧5.9/6.11の統合資産を第15/17章任意詳細へ補足。旧全96節網羅・全旧設問/図の比較は未完。変更4章の厳密再適用・保護フィールド一致。",
+    "第14/16/18章を本文・設問/選択肢/解説まで横断再読。12節本文補強、3問改訂。旧1.8/7.8/8.5/2.4.2の主要説明の実物照合のうち1.8・7.8を本文に復元、8.5のコピー資産を第9/18章に確認、2.4.2は第16章との部分比較（第3章未再照合）。第13/15/17章も部分取得・比較。変更3章差分再適用と保護フィールド一致。"
   ]
 }
