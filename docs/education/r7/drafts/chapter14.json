@@ -136,7 +136,7 @@
     "introduces": [
       "paths"
     ],
-    "body": "<p>同じsales.csvという名前のファイルが複数ある場合、名前だけではどのファイルを読み込むか指定できません。ファイルや別のフォルダを階層的に整理する対象を<span data-reviewed-term=\"c14_directory\">ディレクトリ</span>と呼びます。多くの画面ではフォルダとして表示されます。</p><p>下は教材用の仮想的なファイル配置です。実際の端末を操作する指示ではありません。インデントが深い項目は、その一段上のディレクトリに含まれることを示します。</p><pre class=\"prediction\">/\n└ work/\n  ├ shop/\n  │ ├ main.py\n  │ └ data/\n  │   └ sales.csv\n  └ trial/\n    └ data/\n      └ sales.csv</pre><p>ファイルの位置を指定する表現を<span data-reviewed-term=\"c14_path\">パス</span>と呼びます。この図ではshopとtrialの両方にdataというディレクトリがあります。位置を区別するにはどの親に属するかを指定します。</p><p>この例はLinux等で使うUnix形式です。根の/から順に指定する<span data-reviewed-term=\"c14_absolute\">絶対パス</span>なら、shop側のファイルは/work/shop/data/sales.csvです。一方、基準位置に対して指定する<span data-reviewed-term=\"c14_relative\">相対パス</span>ならdata/sales.csvとも書けます。ただし基準が分からないとどちらのsales.csvかは確定しません。</p><p>実行中のプロセスには、通常の相対パスの基準となる<span data-reviewed-term=\"c14_cwd\">作業ディレクトリ</span>があります。/work/shopからdata/sales.csvを指定すればshop側、/work/trialから同じ文字列を指定すればtrial側です。main.pyが保存されている場所と作業ディレクトリが常に一致するとは限りません。</p><p>特殊な表記.は現在のディレクトリ、..はその親を表します。例えば/work/shopから../trial/data/sales.csvは一段上の/workへ移ってtrialのファイルを指定します。WindowsではC:\\\\work\\\\shopのような形式もあり、OSごとの規則が異なります。文字列を手でつなぐ方法だけに依存せず、後の章でパスを扱う標準機能を学びます。</p>",
+    "body": "<p>同じsales.csvという名前のファイルが複数ある場合、名前だけではどのファイルを読み込むか指定できません。ファイルや別のフォルダを階層的に整理する対象を<span data-reviewed-term=\"c14_directory\">ディレクトリ</span>と呼びます。多くの画面ではフォルダとして表示されます。</p><p>下は教材用の仮想的なファイル配置です。実際の端末を操作する指示ではありません。インデントが深い項目は、その一段上のディレクトリに含まれることを示します。</p><pre class=\"prediction\">/\n└ work/\n  ├ shop/\n  │ ├ main.py\n  │ └ data/\n  │   └ sales.csv\n  └ trial/\n    └ data/\n      └ sales.csv</pre><p>ファイルの位置を指定する表現を<span data-reviewed-term=\"c14_path\">パス</span>と呼びます。この図ではshopとtrialの両方にdataというディレクトリがあります。位置を区別するにはどの親に属するかを指定します。</p><p>この例はLinux等で使うUnix形式です。根の/から順に指定する<span data-reviewed-term=\"c14_absolute\">絶対パス</span>なら、shop側のファイルは/work/shop/data/sales.csvです。一方、基準位置に対して指定する<span data-reviewed-term=\"c14_relative\">相対パス</span>ならdata/sales.csvとも書けます。ただし基準が分からないとどちらのsales.csvかは確定しません。</p><p>実行中のプロセスには、通常の相対パスの基準となる<span data-reviewed-term=\"c14_cwd\">作業ディレクトリ</span>があります。/work/shopからdata/sales.csvを指定すればshop側、/work/trialから同じ文字列を指定すればtrial側です。main.pyが保存されている場所と作業ディレクトリが常に一致するとは限りません。</p><p>特殊な表記.は現在のディレクトリ、..はその親を表します。例えば/work/shopから../trial/data/sales.csvは一段上の/workへ移ってtrialのファイルを指定します。WindowsではC:\\work\\shopのような形式もあり、OSごとの規則が異なります。文字列を手でつなぐ方法だけに依存せず、後の章でパスを扱う標準機能を学びます。</p>",
     "detail": "",
     "examples": [],
     "terms": [
@@ -238,7 +238,7 @@
     "introduces": [
       "terminal"
     ],
-    "body": "<p>コンピュータ上でファイルに保存したPythonを実行する方法には、アプリのボタンから起動する方法と、文字の指示を入力する方法があります。文字を入出力する画面などを<span data-reviewed-term=\"c14_terminal\">ターミナル</span>、指示を解釈してプログラムを起動するソフトウェアを<span data-reviewed-term=\"c14_shell\">シェル</span>と呼びます。WindowsのPowerShellやLinuxのBashなどがシェルです。端末は文字をやり取りする場所、シェルはそこで指示を受け取るプログラムです。</p><p>文字による操作方法を<span data-reviewed-term=\"c14_cli\">CLI</span>、入力する指示を<span data-reviewed-term=\"c14_command\">コマンド</span>と呼びます。下はUnix系シェルを想定した模擬記録です。$は入力を促す記号であり入力する文字ではありません。実際の端末では表示形式やコマンド名が異なる場合があります。</p><pre class=\"prediction\">$ python --version\nPython 3.14.10\n$ python main.py\n360</pre><p>最初の指示はpythonというプログラムに版を表示するよう求め、次の指示はmain.pyを実行するよう求めています。main.pyの内容を次のPythonコードと仮定します。このコードだけは教材のPython実行欄でも確認できます。</p><pre><code>price = 120\nprint(price * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div><p>python main.pyはシェルに渡す指示で、price = 120はPythonに渡すコードです。同じ文字入力でも誰に処理させるかが違います。例えばPythonの対話画面でpython --versionと書いても、通常はシェルコマンドとして実行されません。</p><p>起動時に渡す情報を<span data-reviewed-term=\"c14_cliarg\">コマンドライン引数</span>と呼びます。python report.py 3なら処理系に実行対象report.pyを指定し、そのプログラムに3という引数を渡す形です。Python側で引数を読み取る仕組みは後で学びます。画面への入力を実行中に求めるinputとは区別します。</p><p>実行終了時には呼出し側に<span data-reviewed-term=\"c14_exitcode\">終了コード</span>が返されます。多くの場合0は成功、0以外は失敗などを表しますが、意味はそのプログラムの取り決めに従います。画面に何も表示されない成功もあります。画面出力と終了コードは別の情報です。本教材の実行欄はPythonコード用であり、実際の端末や任意のコマンドの実行欄ではありません。知らない命令をそのまま実行せず、対象と変更内容を確認します。</p>",
+    "body": "<p>コンピュータ上でファイルに保存したPythonを実行する方法には、アプリのボタンから起動する方法と、文字の指示を入力する方法があります。文字を入出力する画面などを<span data-reviewed-term=\"c14_terminal\">ターミナル</span>、指示を解釈してプログラムを起動するソフトウェアを<span data-reviewed-term=\"c14_shell\">シェル</span>と呼びます。WindowsのPowerShellやLinuxのBashなどがシェルです。端末は文字をやり取りする場所、シェルはそこで指示を受け取るプログラムです。</p><p>文字による操作方法を<span data-reviewed-term=\"c14_cli\">CLI</span>、入力する指示を<span data-reviewed-term=\"c14_command\">コマンド</span>と呼びます。下はUnix系シェルを想定した模擬記録です。$は入力を促す記号であり入力する文字ではありません。実際の端末では表示形式やコマンド名が異なる場合があります。</p><pre class=\"prediction\">$ python --version\nPython 3.14.10\n$ python main.py\n360</pre><p>最初の指示はpythonというプログラムに版を表示するよう求め、次の指示はmain.pyを実行するよう求めています。main.pyの内容を次のPythonコードと仮定します。このコードだけは教材のPython実行欄でも確認できます。</p><pre><code>price = 120\nprint(price * 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div><p>python main.pyはシェルに渡す指示で、price = 120はPythonに渡すコードです。同じ文字入力でも誰に処理させるかが違います。例えばPythonの対話画面でpython --versionと書いても、通常はシェルコマンドとして実行されません。例えばPythonの対話画面の&gt;&gt;&gt;と端末の$は異なる入力先を示す目印です。</p><p>起動時に渡す情報を<span data-reviewed-term=\"c14_cliarg\">コマンドライン引数</span>と呼びます。python report.py 3なら処理系に実行対象report.pyを指定し、そのプログラムに3という引数を渡す形です。Python側で引数を読み取る仕組みは後で学びます。画面への入力を実行中に求めるinputとは区別します。</p><p>実行終了時には呼出し側に<span data-reviewed-term=\"c14_exitcode\">終了コード</span>が返されます。多くの場合0は成功、0以外は失敗などを表しますが、意味はそのプログラムの取り決めに従います。画面に何も表示されない成功もあります。画面出力と終了コードは別の情報です。本教材の実行欄はPythonコード用であり、実際の端末や任意のコマンドの実行欄ではありません。知らない命令をそのまま実行せず、対象と変更内容を確認します。</p>",
     "detail": "",
     "examples": [
       {
@@ -359,7 +359,7 @@
     "introduces": [
       "env"
     ],
-    "body": "<p>同じファイルを二つのコンピュータで実行して、一方は動くのにもう一方で失敗することがあります。コードの他に、どの処理系で動かしているか、追加機能が入っているか、どの場所から起動しているかなどが影響します。</p><p>処理系の版を識別する番号を<span data-reviewed-term=\"c14_version\">Pythonのバージョン</span>と呼びます。例えば3.12と3.14には利用できる仕様や機能の違いがあり得ます。OSが起動できるファイルを<span data-reviewed-term=\"c14_executable\">実行可能ファイル</span>と呼びます。pythonというコマンド名が同じでも実行されるファイルは環境によって異なります。</p><p>下は別々の端末の模擬記録です。起動したPythonの版を確認するコマンドは同じですが、選ばれた処理系は異なっています。</p><pre class=\"prediction\">端末A\n$ python --version\nPython 3.12.16\n\n端末B\n$ python --version\nPython 3.14.10</pre><p>あるアプリが必要とする追加機能の版と別のアプリが必要とする版が異なる場合、一つの環境を共有すると変更の影響が及ぶことがあります。プロジェクトごとにPythonの追加パッケージなどを分離して管理する仕組みを<span data-reviewed-term=\"c14_venv\">仮想環境</span>と呼びます。venvという標準機能で作成できます。仮想環境はOS全体を別のコンピュータにするものではなく、他のファイルへのアクセスを自動で隔離する安全装置でもありません。</p><p>プロセスが起動時に受け取る名前と文字列の設定を<span data-reviewed-term=\"c14_envvar\">環境変数</span>と呼びます。例えばPATHはシェルなどがコマンド名から実行ファイルを探す場所に関係します。仮想環境を有効にする操作は、通常はそのシェルで選ばれるPythonなどを切り替えるための設定を行います。有効化しなくても仮想環境内のPythonを直接指定できる場合があります。</p><p>編集、実行、デバッグを統合したアプリを<span data-reviewed-term=\"c14_ide\">IDE</span>と呼びます。IDEが選ぶPythonと端末のpythonが一致しない場合もあります。問題を調べる際は、(1)実際の版と実行ファイル、(2)作業ディレクトリ、(3)追加パッケージや設定を確認します。システム全体の環境をむやみに上書きせず、対象プロジェクトの環境を確認してください。</p>",
+    "body": "<p>同じファイルを二つのコンピュータで実行して、一方は動くのにもう一方で失敗することがあります。コードの他に、どの処理系で動かしているか、追加機能が入っているか、どの場所から起動しているかなどが影響します。</p><p>処理系の版を識別する番号を<span data-reviewed-term=\"c14_version\">Pythonのバージョン</span>と呼びます。例えば3.12と3.14には利用できる仕様や機能の違いがあり得ます。OSが起動できるファイルを<span data-reviewed-term=\"c14_executable\">実行可能ファイル</span>と呼びます。pythonというコマンド名が同じでも実行されるファイルは環境によって異なります。</p><p>下は別々の端末の模擬記録です。起動したPythonの版を確認するコマンドは同じですが、選ばれた処理系は異なっています。</p><pre class=\"prediction\">端末A\n$ python --version\nPython 3.12.16\n\n端末B\n$ python --version\nPython 3.14.10</pre><p>あるアプリが必要とする追加機能（パッケージとして配布される再利用可能なコードなど）の版と別のアプリが必要とする版が異なる場合、一つの環境を共有すると変更の影響が及ぶことがあります。プロジェクトごとにPythonの追加パッケージなどを分離して管理する仕組みを<span data-reviewed-term=\"c14_venv\">仮想環境</span>と呼びます。venvという標準機能で作成できます。仮想環境はOS全体を別のコンピュータにするものではなく、他のファイルへのアクセスを自動で隔離する安全装置でもありません。</p><p>プロセスが起動時に受け取る名前と文字列の設定を<span data-reviewed-term=\"c14_envvar\">環境変数</span>と呼びます。例えばPATHはシェルなどがコマンド名から実行ファイルを探す場所に関係します。仮想環境を有効にする操作は、通常はそのシェルで選ばれるPythonなどを切り替えるための設定を行います。有効化しなくても仮想環境内のPythonを直接指定できる場合があります。</p><p>編集、実行、デバッグを統合したアプリを<span data-reviewed-term=\"c14_ide\">IDE</span>と呼びます。IDEが選ぶPythonと端末のpythonが一致しない場合もあります。問題を調べる際は、(1)実際の版と実行ファイル、(2)作業ディレクトリ、(3)追加パッケージや設定を確認します。システム全体の環境をむやみに上書きせず、対象プロジェクトの環境を確認してください。</p>",
     "detail": "",
     "examples": [],
     "terms": [
@@ -461,7 +461,7 @@
     "introduces": [
       "git-basics"
     ],
-    "body": "<p>AIにコードの修正を依頼すると、意図していない箇所も書き換えられる場合があります。変更前と変更後を比べ、必要なら以前の状態を参照できるようにする仕組みを<span data-reviewed-term=\"c14_version_control\">バージョン管理</span>と呼びます。代表的な道具に<span data-reviewed-term=\"c14_git\">Git</span>があります。履歴などを保持する場所を<span data-reviewed-term=\"c14_repository\">リポジトリ</span>と呼びます。</p><p>Gitで現在編集・参照しているファイルの状態は<span data-reviewed-term=\"c14_worktree\">作業ツリー</span>です。例えばmain.pyの単価100円を120円に変更すると、作業中のファイルは変化しますが、その変更を履歴に記録したとは限りません。</p><p>二つの状態の違いを<span data-reviewed-term=\"c14_diff\">差分</span>と呼びます。下は単価変更の模擬差分です。-の行は旧状態から取り除かれた行、+の行は新状態に加わった行です。これはPythonのソースコードではなく変更箇所を示す表示です。</p><pre class=\"prediction\">diff --git a/main.py b/main.py\n--- a/main.py\n+++ b/main.py\n@@ ... @@\n-    return n * 100\n+    return n * 120</pre><p>変更の一部を選び、プロジェクトの状態を履歴として記録したものを<span data-reviewed-term=\"c14_commit\">コミット</span>と呼びます。Gitのコミットには識別情報や親のコミット、変更理由などの情報が伴います。ファイルを編集して保存する操作と、Gitでコミットを作る操作は別です。</p><p>次の表は代表的な指示の用途です。実際に操作するときは教材用リポジトリに限定し、秘密情報を含むファイルを追加しないことを確認します。ここでは構文の暗記や実際の操作は必須ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>指示</th><th>目的</th></tr></thead><tbody><tr><td>git status</td><td>変更や記録対象の状態を見る</td></tr><tr><td>git diff</td><td>通常は記録対象に選ぶ前の変更差分を見る</td></tr><tr><td>git diff --staged</td><td>次のコミットに選んだ差分を見る</td></tr><tr><td>git add main.py</td><td>次の記録対象に選ぶ</td></tr><tr><td>git commit</td><td>選んだ状態を履歴へ記録する</td></tr></tbody></table></div><p>Gitで記録対象を選ぶ段階をステージングと呼びます。addを使った後でさらに編集すると、選んだ状態と作業ツリーの状態が異なることがあります。変更を記録する前には両方の差分を確認します。コミットは検査の証拠を結び付けるのに有用ですが、コミットしただけで検査が済んだわけではありません。</p>",
+    "body": "<p>AIにコードの修正を依頼すると、意図していない箇所も書き換えられる場合があります。変更前と変更後を比べ、必要なら以前の状態を参照できるようにする仕組みを<span data-reviewed-term=\"c14_version_control\">バージョン管理</span>と呼びます。代表的な道具に<span data-reviewed-term=\"c14_git\">Git</span>があります。履歴などを保持する場所を<span data-reviewed-term=\"c14_repository\">リポジトリ</span>と呼びます。</p><p>Gitで現在編集・参照しているファイルの状態は<span data-reviewed-term=\"c14_worktree\">作業ツリー</span>です。例えばmain.pyの単価100円を120円に変更すると、作業中のファイルは変化しますが、その変更を履歴に記録したとは限りません。</p><p>二つの状態の違いを<span data-reviewed-term=\"c14_diff\">差分</span>と呼びます。下は単価変更の模擬差分です。-の行は旧状態から取り除かれた行、+の行は新状態に加わった行です。これはPythonのソースコードではなく変更箇所を示す表示です。</p><pre class=\"prediction\">diff --git a/main.py b/main.py\n--- a/main.py\n+++ b/main.py\n@@ ... @@\n-    return n * 100\n+    return n * 120</pre><p>変更の一部を選び、プロジェクトの状態を履歴として記録したものを<span data-reviewed-term=\"c14_commit\">コミット</span>と呼びます。Gitのコミットには識別情報や親のコミット、変更理由などの情報が伴います。ファイルを編集して保存する操作と、Gitでコミットを作る操作は別です。</p><p>次の表は代表的な指示の用途です。実際に操作するときは教材用リポジトリに限定し、秘密情報を含むファイルを追加しないことを確認します。ここでは構文の暗記や実際の操作は必須ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>指示</th><th>目的</th></tr></thead><tbody><tr><td>git status</td><td>変更や記録対象の状態を見る</td></tr><tr><td>git diff</td><td>通常は記録対象に選ぶ前の変更差分を見る</td></tr><tr><td>git diff --staged</td><td>次のコミットに選んだ差分を見る</td></tr><tr><td>git add main.py</td><td>次の記録対象に選ぶ</td></tr><tr><td>git commit</td><td>選んだ状態を履歴へ記録する</td></tr></tbody></table></div><p>Gitで次のコミットに含めるファイルの状態を選ぶ操作をステージングと呼びます。addを使った後でさらに編集すると、選んだ状態と作業ツリーの状態が異なることがあります。変更を記録する前には両方の差分を確認します。コミットは検査の証拠を結び付けるのに有用ですが、コミットしただけで検査が済んだわけではありません。</p>",
     "detail": "",
     "examples": [],
     "terms": [
@@ -703,17 +703,17 @@
     "requirement_reason": "任意：復習",
     "extra_questions": [
       {
-        "question": "同じファイルを別々の実行として起動しました。次の記録で、最初の実行中の代入が二度目のソースを自動で変更したと判断できますか？",
+        "question": "同じファイルを別々のプロセスとして実行しました。最初の実行中の名前への代入だけで、保存したソースも変更されると判断できますか？",
         "options": [
-          "判断できない。状態とソースは別",
-          "必ずソースも変化している",
-          "保存ファイルが消えた"
+          "いいえ。実行状態とソースは別",
+          "はい。代入はソースを自動保存する",
+          "はい。実行状態を共有する"
         ],
         "correct": 0,
         "feedback": [
-          "実行状態はファイルの変更とは別です。",
-          "代入だけでソースは更新されません。",
-          "削除されたという証拠はありません。"
+          "実行中の束縛はファイル編集ではありません。",
+          "代入文は通常ソースを書き換えません。",
+          "独立した実行状態を持ちます。"
         ],
         "required": true,
         "requirement_reason": "必須：保存と状態",
@@ -724,7 +724,7 @@
           }
         ],
         "assessment": "c14-process",
-        "revision": "r7-c14-v1"
+        "revision": "r7-c14-author2"
       },
       {
         "question": "作業ディレクトリが/home/lab/appです。../data/items.csvが指定するファイルはどれですか？",
@@ -778,14 +778,14 @@
         "question": "IDEではPython 3.14、端末では3.12が使われています。どの対応を優先しますか？",
         "options": [
           "処理系の選択設定と場所を確認",
-          "すべての環境を削除",
-          "コードを無条件に書き直す"
+          "同じ版と仮定してコードの内容だけを調べる",
+          "端末側のPythonを削除"
         ],
         "correct": 0,
         "feedback": [
-          "実際の実行ファイルと版を調べます。",
-          "破壊的な操作は不要です。",
-          "環境差の原因を先に調べます。"
+          "実際の版と場所を確かめます。",
+          "環境差の証拠を無視しています。",
+          "原因の確認なしに削除しません。"
         ],
         "required": true,
         "requirement_reason": "必須：環境診断",
@@ -796,20 +796,20 @@
           }
         ],
         "assessment": "c14-env",
-        "revision": "r7-c14-v1"
+        "revision": "r7-c14-author2"
       },
       {
         "question": "依頼は単価を200円から220円に変更することだけです。次の差分について適切な判定はどれですか？",
         "options": [
-          "単価変更だけなので合格",
-          "数量を固定する意図外変更がある",
-          "旧コードは必ず例外を出す"
+          "単価だけ変更したので要求を満たす",
+          "数量が2に固定される変更がある",
+          "単価が200円のまま"
         ],
         "correct": 1,
         "feedback": [
-          "数量の利用方法も変えています。",
-          "nが2に変わり契約が変わります。",
-          "旧コードが例外になる証拠はありません。"
+          "数量の式も変更されています。",
+          "nを固定値2へ置換したため意図外です。",
+          "単価は220へ変更されています。"
         ],
         "required": true,
         "requirement_reason": "必須：差分レビュー",
@@ -820,20 +820,20 @@
           }
         ],
         "assessment": "c14-diff",
-        "revision": "r7-c14-v1"
+        "revision": "r7-c14-author2"
       },
       {
         "question": "次の履歴で試作の変更は共有先のmainに送信されていません。共有先で試作の内容が利用可能か判断するには何を確認しますか？",
         "options": [
-          "コミットIDの文字数",
-          "端末の画面サイズ",
-          "共有先のブランチと反映設定"
+          "ローカルのtrialの先端だけ",
+          "ローカルmainとtrialの履歴だけを比較",
+          "共有先の履歴と反映設定"
         ],
         "correct": 2,
         "feedback": [
-          "長さは共有状態を示しません。",
-          "画面サイズとは無関係です。",
-          "ローカル履歴と共有先の状態を照合します。"
+          "手元だけでは共有先を判断できません。",
+          "手元の二つを比較しても共有先の状態は不明です。",
+          "共有先の版と配備設定を照合します。"
         ],
         "required": true,
         "requirement_reason": "必須：共有先の識別",
@@ -844,20 +844,20 @@
           }
         ],
         "assessment": "c14-remote",
-        "revision": "r7-c14-v1"
+        "revision": "r7-c14-author2"
       },
       {
         "question": "次の実行記録ではファイルが見つからないと表示されました。ファイル自体は/home/demo/dataにあります。作業場所が/home/demo/appなら、最初に疑うべきことは何ですか？",
         "options": [
-          "相対パスの基準位置",
-          "CPUの動作周波数",
-          "Gitのコミット名"
+          "相対パスを解釈する基準の位置",
+          "ファイルが壊れていると仮定",
+          "処理系の版を変えた結果だけ"
         ],
         "correct": 0,
         "feedback": [
-          "相対パスはappを基準に解釈されます。",
-          "周波数では配置を解決できません。",
-          "コミット名だけでは位置を特定できません。"
+          "appを基準に別の場所を探します。",
+          "存在するという記録があるため位置を確認します。",
+          "版より配置と指定を照合します。"
         ],
         "required": true,
         "requirement_reason": "必須：実行位置の診断",
@@ -868,20 +868,20 @@
           }
         ],
         "assessment": "c14-cwd",
-        "revision": "r7-c14-v1"
+        "revision": "r7-c14-author2"
       },
       {
         "question": "次のGitの状態で、履歴に記録される内容を確かめるために優先する情報はどれですか？",
         "options": [
-          "git statusの文字数",
-          "選択済みの差分",
-          "ストレージの容量"
+          "作業ツリーの差分だけ",
+          "次のコミットに選択した差分",
+          "送信済みのリモートの差分"
         ],
         "correct": 1,
         "feedback": [
-          "状態の詳細を確認する必要があります。",
-          "コミット対象の差分を確認します。",
-          "容量では変更内容を判定できません。"
+          "選択後の編集は未選択の場合があります。",
+          "記録対象を確認します。",
+          "リモートと次の記録対象は別です。"
         ],
         "required": false,
         "requirement_reason": "任意：ステージング",
@@ -892,7 +892,7 @@
           }
         ],
         "assessment": "c14-stage",
-        "revision": "r7-c14-v1"
+        "revision": "r7-c14-author2"
       },
       {
         "question": "次の記録では処理が失敗したと報告されました。出力と終了結果をどう解釈しますか？",

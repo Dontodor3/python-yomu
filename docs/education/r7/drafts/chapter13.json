@@ -16,7 +16,7 @@
     "introduces": [
       "test-oracle"
     ],
-    "body": "<p>税抜価格から税込価格を計算する関数をAIに作ってもらいます。入力は10円の倍数である0以上の整数円、税率は10%、戻り値は税込価格の整数円という<span data-reviewed-term=\"specification\">仕様</span>です。この例では税の端数が生じません。税抜1200円なら税額は120円なので、税込価格は1320円です。このように指定した条件で得られるべき値を<span data-reviewed-term=\"expected\">期待値</span>と呼びます。</p><p>正しいかどうかを判定する根拠や仕組みを<span data-reviewed-term=\"c13_oracle\">テストオラクル</span>と呼びます。仕様から手計算した結果、信頼できる別の実装、既知の正しいデータなどが判定の根拠になります。検査対象のコードが返した値をそのまま期待値にしてはいけません。</p><h3>実行できるコードも誤っていることがある</h3><pre><code>def total(price):\n    return price + price // 5\n\nprint(total(1200))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1440</pre></div><p>totalはpriceにprice // 5を加えています。1200 // 5は240なので実際の戻り値は1440です。例外は発生していませんが期待値1320と異なります。コードが20%の税額を加えているためです。ここで1440を期待値として採用すると、誤りを正しいと判定してしまいます。</p><p>一回の検査に用いる条件と期待する振る舞いを組にしたものを<span data-reviewed-term=\"testcase\">テストケース</span>と呼びます。下の表では左列の入力に対して中央列の税額を手計算し、右列に期待する戻り値を示します。</p><div class=\"edu-table\"><table><thead><tr><th>税抜価格</th><th>税額</th><th>期待値</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1200</td><td>120</td><td>1320</td></tr><tr><td>2500</td><td>250</td><td>2750</td></tr></tbody></table></div><p>仕様を具体的なコードで実現したものを<span data-reviewed-term=\"c13_implementation\">実装</span>と呼びます。実装を修正し、先に求めた期待値と比較します。</p><pre><code>def total(price):\n    return price + price // 10\n\nprint(total(1200) == 1320)\nprint(total(2500) == 2750)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue</pre></div><p>==の左辺は関数が実際に返した値、右辺は仕様から求めた値です。二つのTrueは試した二条件で一致したことを示します。まだ試していない全入力の正しさを保証するわけではありません。検査する条件の選び方を次節で学びます。</p>",
+    "body": "<p>税抜価格から税込価格を計算する関数をAIに作ってもらいます。入力は10円の倍数である0以上の整数円、税率は10%、戻り値は税込価格の整数円という<span data-reviewed-term=\"specification\">仕様</span>です。この例では税の端数が生じません。税抜1200円なら税額は120円なので、税込価格は1320円です。このように指定した条件で正しく得られるべき結果を期待結果と呼びます。結果が数などの値なら、その<span data-reviewed-term=\"expected\">期待値</span>と呼びます。</p><p>正しいかどうかを判定する根拠や仕組みを<span data-reviewed-term=\"c13_oracle\">テストオラクル</span>と呼びます。仕様から手計算した結果、信頼できる別の実装、既知の正しいデータなどが判定の根拠になります。検査対象のコードが返した値をそのまま期待値にしてはいけません。</p><h3>実行できるコードも誤っていることがある</h3><pre><code>def total(price):\n    return price + price // 5\n\nprint(total(1200))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1440</pre></div><p>totalはpriceにprice // 5を加えています。1200 // 5は240なので実際の戻り値は1440です。例外は発生していませんが期待値1320と異なります。コードが20%の税額を加えているためです。ここで1440を期待値として採用すると、誤りを正しいと判定してしまいます。</p><p>一回の検査に用いる条件と期待する振る舞いを組にしたものを<span data-reviewed-term=\"testcase\">テストケース</span>と呼びます。下の表では左列の入力に対して中央列の税額を手計算し、右列に期待する戻り値を示します。</p><div class=\"edu-table\"><table><thead><tr><th>税抜価格</th><th>税額</th><th>期待値</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1200</td><td>120</td><td>1320</td></tr><tr><td>2500</td><td>250</td><td>2750</td></tr></tbody></table></div><p>仕様を具体的なコードで実現したものを<span data-reviewed-term=\"c13_implementation\">実装</span>と呼びます。実装を修正し、先に求めた期待値と比較します。</p><pre><code>def total(price):\n    return price + price // 10\n\nprint(total(1200) == 1320)\nprint(total(2500) == 2750)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue</pre></div><p>==の左辺は関数が実際に返した値、右辺は仕様から求めた値です。二つのTrueは試した二条件で一致したことを示します。まだ試していない全入力の正しさを保証するわけではありません。検査する条件の選び方を次節で学びます。</p>",
     "detail": "",
     "examples": [
       {
@@ -437,15 +437,15 @@
     },
     "question": "個々の関数は検査に合格しましたが、組合せでは誤った値が出ます。何を優先して調べますか？",
     "options": [
-      "関数名の長さ",
-      "値の受け渡しと契約",
-      "ファイル行数"
+      "関数の内部だけを再検査する",
+      "関数間の受け渡しと契約",
+      "単体テストの合格を全体の合格とする"
     ],
     "correct": 1,
     "feedback": [
-      "名前の長さは直接の根拠ではありません。",
-      "関数間で正しい値が渡るかを調べます。",
-      "行数は受け渡しを保証しません。"
+      "個別動作だけでは受け渡しの問題が見つからない場合があります。",
+      "呼出し側が契約に合う値を渡しているか確認します。",
+      "全体の動作は別に検査します。"
     ],
     "required": true,
     "requirement_reason": "必須：結合の検査",
@@ -482,7 +482,8 @@
         "required": true,
         "requirement_reason": "必須：受入条件"
       }
-    ]
+    ],
+    "revision": "r7-c13-author2"
   },
   {
     "id": "R3-13.5",
@@ -738,7 +739,7 @@
     "introduces": [
       "core-gate"
     ],
-    "body": "<p>この節では第1〜13章で学んだコード読解と検証を組み合わせます。仕様から期待する結果を決め、コードの実行を追い、差があればどこを修正するか説明します。新しい文法を暗記することが目的ではありません。</p><h3>確認用の例題</h3><p>整数のリストから正の整数だけを数える関数です。空のリストでは0、0は数えず、元のリストは変更しない仕様です。下のコードが表示する二つの値を予測してください。</p><pre class=\"prediction\">def count_valid(values):\n    count = 0\n    for n in values:\n        if n &gt;= 0:\n            count += 1\n    return count\n\nprint(count_valid([3, 0, -2]))\nprint(count_valid([]))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>def count_valid(values):\n    count = 0\n    for n in values:\n        if n &gt;= 0:\n            count += 1\n    return count\n\nprint(count_valid([3, 0, -2]))\nprint(count_valid([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n0</pre></div><p>最初の呼出しでは3と0がn &gt;= 0を満たすので2を返します。期待値は1です。空のリストでは反復が一度も行われず0を返し、仕様に合います。比較をn &gt; 0へ直し、正・0・負の値と空のリストで検査します。元のリストを変更しない条件も検査対象です。</p></details><h3>章末評価の取り組み方</h3><p>以下は独立した問題です。初回はAIに答えを尋ねず、仕様とコードを読み、根拠を考えて選択してください。必須問題は前半の基礎読解に必要な範囲、任意問題は追加の確認なので飛ばして構いません。回答後の解説を読んで理由を確かめます。</p><p>AIを用いた制作では、仕様、失敗する入力と期待、変えてはいけない条件を伝えて修正を依頼し、結果を独立に検査します。AIなしの初回読解とAIありの制作結果は別に記録します。この章の評価は前半の理解を確認するものであり、後半の実務的な開発環境まで習得したことを意味しません。</p>",
+    "body": "<p>この節では第1〜13章で学んだコード読解と検証を組み合わせます。仕様から期待する結果を決め、コードの実行を追い、差があればどこを修正するか説明します。新しい文法を暗記することが目的ではありません。</p><h3>確認用の例題</h3><p>整数のリストから正の整数だけを数える関数です。空のリストでは0、0は数えず、元のリストは変更しない仕様です。下のコードが表示する二つの値を予測してください。</p><pre class=\"prediction\">def count_valid(values):\n    count = 0\n    for n in values:\n        if n &gt;= 0:\n            count += 1\n    return count\n\nprint(count_valid([3, 0, -2]))\nprint(count_valid([]))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>def count_valid(values):\n    count = 0\n    for n in values:\n        if n &gt;= 0:\n            count += 1\n    return count\n\nprint(count_valid([3, 0, -2]))\nprint(count_valid([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n0</pre></div><p>最初の呼出しでは3と0がn &gt;= 0を満たすので2を返します。期待値は1です。空のリストでは反復が一度も行われず0を返し、仕様に合います。比較をn &gt; 0へ直し、正・0・負の値と空のリストで検査します。元のリストを変更しない条件も検査対象です。例えば実行前の内容を別のリストに保存し、呼出し後の内容と比較できます。</p></details><h3>章末評価の取り組み方</h3><p>以下は独立した問題です。初回はAIに答えを尋ねず、仕様とコードを読み、根拠を考えて選択してください。必須問題は前半の基礎読解に必要な範囲、任意問題は追加の確認なので飛ばして構いません。回答後の解説を読んで理由を確かめます。</p><p>AIを用いた制作では、仕様、失敗する入力と期待、変えてはいけない条件を伝えて修正を依頼し、結果を独立に検査します。AIなしの初回読解とAIありの制作結果は別に記録します。この章の評価は前半の理解を確認するものであり、後半の実務的な開発環境まで習得したことを意味しません。</p>",
     "detail": "",
     "examples": [
       {

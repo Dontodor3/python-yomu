@@ -350,13 +350,13 @@
     "introduces": [
       "sort"
     ],
-    "body": "<p>測定値を小さい順に並べると、後の探索や比較がしやすくなります。定めた基準で要素を並べ替えることを<span data-reviewed-term=\"sorting_concept\">ソート</span>と呼びます。小さい側から大きい側へ並ぶ<span data-reviewed-term=\"c15_asc\">昇順</span>と、その逆の<span data-reviewed-term=\"c15_desc\">降順</span>があります。元の要素を失わず、要求する順序にすることが仕様です。</p><p>未整列部分の最小の要素を見つけ、その部分の先頭へ移す方法を選択ソートと呼びます。下の実装は外側のiで次に確定する位置を示し、内側のjで残りを調べます。bestは見つかった最小値そのものではなく、その添字です。</p><pre><code>nums = [7, 3, 5, 1]\nfor i in range(len(nums)):\n    best = i\n    for j in range(i + 1, len(nums)):\n        if nums[j] &lt; nums[best]:\n            best = j\n    old = nums[i]\n    nums[i] = nums[best]\n    nums[best] = old\n    print(nums)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 3, 5, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]</pre></div><p>最初の反復で1が位置3にあると分かり、先頭の7と交換します。oldへ先頭を保存しておくので、二つの代入で元の7を失いません。次の反復からは確定した先頭部分を除いて最小を探します。この例では最初の交換で偶然全体が整列しますが、手順は残りの反復も行います。</p><h3>既存機能を利用するときの契約</h3><pre><code>nums = [8, 2, 5]\nordered = sorted(nums)\nprint(nums, ordered)\nresult = nums.sort()\nprint(nums, result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[8, 2, 5] [2, 5, 8]\n[2, 5, 8] None</pre></div><p>sorted(nums)は要素を並べ替えた新しいリストを返し、元のnumsの並びを変更しません。nums.sort()は元のリストの並びを変更し、戻り値はNoneです。したがってnums = nums.sort()と書くと、名前numsはNoneに関連付けられます。降順にする場合はreverse=Trueを指定できます。</p><p>複数の人が同じ点数なら、点数だけで並べ替えたとき元の相対順序を保ちたい場合があります。この性質を<span data-reviewed-term=\"c15_stable\">安定性</span>と呼びます。Pythonのsortedとlist.sortは安定ですが、上の交換型選択ソートは一般には安定ではありません。例えば同じ比較値を持つAとBが並んだ後にもっと小さいCがあると、AとCの交換でBがAより先になることがあります。比較基準を指定するkeyは第16章で扱います。</p>",
+    "body": "<p>測定値を小さい順に並べると、後の探索や比較がしやすくなります。定めた基準で要素を並べ替えることを<span data-reviewed-term=\"sorting_concept\">ソート</span>と呼びます。小さい側から大きい側へ並ぶ<span data-reviewed-term=\"c15_asc\">昇順</span>と、その逆の<span data-reviewed-term=\"c15_desc\">降順</span>があります。元の要素を失わず、要求する順序にすることが仕様です。</p><p>未整列部分の最小の要素を見つけ、その部分の先頭へ移す方法を選択ソートと呼びます。下の実装は外側のiで次に確定する位置を示し、内側のjで残りを調べます。bestは見つかった最小値そのものではなく、その添字です。</p><pre><code>nums = [7, 5, 3, 1]\nfor i in range(len(nums)):\n    best = i\n    for j in range(i + 1, len(nums)):\n        if nums[j] &lt; nums[best]:\n            best = j\n    old = nums[i]\n    nums[i] = nums[best]\n    nums[best] = old\n    print(nums)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 5, 3, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]</pre></div><p>最初の反復で1が位置3にあると分かり、先頭の7と交換します。oldへ先頭を保存しておくので、二つの代入で元の7を失いません。次の反復からは確定した先頭部分を除いて最小を探します。最初は[1, 5, 3, 7]です。次は位置1以降の最小値3を位置1へ移すので[1, 3, 5, 7]になります。その後は同じ位置を交換し、並びが変わりません。</p><h3>既存機能を利用するときの契約</h3><pre><code>nums = [8, 2, 5]\nordered = sorted(nums)\nprint(nums, ordered)\nresult = nums.sort()\nprint(nums, result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[8, 2, 5] [2, 5, 8]\n[2, 5, 8] None</pre></div><p>sorted(nums)は要素を並べ替えた新しいリストを返し、元のnumsの並びを変更しません。nums.sort()は元のリストの並びを変更し、戻り値はNoneです。したがってnums = nums.sort()と書くと、名前numsはNoneに関連付けられます。降順にする場合はreverse=Trueを指定できます。</p><p>複数の人が同じ点数なら、点数だけで並べ替えたとき元の相対順序を保ちたい場合があります。この性質を<span data-reviewed-term=\"c15_stable\">安定性</span>と呼びます。Pythonのsortedとlist.sortは安定ですが、上の交換型選択ソートは一般には安定ではありません。例えば同じ比較値を持つAとBが並んだ後にもっと小さいCがあると、AとCの交換でBがAより先になることがあります。比較基準を指定するkeyは第16章で扱います。</p>",
     "detail": "",
     "examples": [
       {
         "title": "小さい順に並べ替える",
-        "code": "nums = [7, 3, 5, 1]\nfor i in range(len(nums)):\n    best = i\n    for j in range(i + 1, len(nums)):\n        if nums[j] < nums[best]:\n            best = j\n    old = nums[i]\n    nums[i] = nums[best]\n    nums[best] = old\n    print(nums)",
-        "stdout": "[1, 3, 5, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]\n",
+        "code": "nums = [7, 5, 3, 1]\nfor i in range(len(nums)):\n    best = i\n    for j in range(i + 1, len(nums)):\n        if nums[j] < nums[best]:\n            best = j\n    old = nums[i]\n    nums[i] = nums[best]\n    nums[best] = old\n    print(nums)",
+        "stdout": "[1, 5, 3, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]\n",
         "task": "未整列部分の最小値を先頭へ移す。"
       },
       {
@@ -471,7 +471,7 @@
     "introduces": [
       "complexity"
     ],
-    "body": "<p>100個のデータならすぐ終わる処理が、100万個では長くかかるかもしれません。リストの要素数など、入力の大きさを表す尺度を<span data-reviewed-term=\"c15_size\">入力規模</span>と呼び、ここではnで表します。線形探索は見つからない場合に全n要素を調べます。各要素を他の全要素と組み合わせる二重反復はn×n回になります。</p><pre><code>for n in [4, 8, 16]:\n    count = 0\n    for i in range(n):\n        for j in range(n):\n            count += 1\n    print(n, count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4 16\n8 64\n16 256</pre></div><p>左が要素数n、右が内側でcountを増やした回数です。nが2倍になると右は4倍です。基本操作の回数などが入力規模に従ってどう増えるかを調べる<span data-reviewed-term=\"c15_time\">時間計算量</span>では、この違いが重要です。</p><p>入力が十分大きいとき、増加を定数倍の上限で表す記法に<span data-reviewed-term=\"c15_big_o\">Big O</span>があります。ここではnに比例する回数をO(n)、n²に比例する回数をO(n²)と表します。Oは正確な秒数を表さず、厳密には上限なのでO(n²)はO(n)の処理にも成り立ちます。方式比較ではよりきつい上限を示すのが有用です。</p><pre><code>for n in [8, 16, 32]:\n    count = 0\n    while n &gt; 1:\n        n //= 2\n        count += 1\n    print(count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n4\n5</pre></div><p>この例は8、16、32を1になるまで半分にした回数を表示します。それぞれ3、4、5回です。2を何回掛ければnになるかを表す対数log₂ nと対応します。二分探索の比較回数の最悪の場合はO(log n)と表せます。</p><div class=\"edu-table\"><table><thead><tr><th>n</th><th>n回</th><th>n²回</th><th>半減回数</th></tr></thead><tbody><tr><td>8</td><td>8</td><td>64</td><td>3</td></tr><tr><td>16</td><td>16</td><td>256</td><td>4</td></tr><tr><td>32</td><td>32</td><td>1024</td><td>5</td></tr></tbody></table></div><p>表は実測秒数ではなく代表的な操作回数です。入力を2倍にしたとき各列がどう変わるか読みます。実際の時間は各操作の費用、環境、データの内容にも左右されます。</p><p>必要な記憶領域の増加を見る<span data-reviewed-term=\"c15_space\">空間計算量</span>もあります。元の入力以外に使う追加領域として考えるなら、固定個数の整数変数を使う探索は通常O(1)、n要素の新しいリストを作る処理はO(n)です（ここでは各要素や添字の記憶費用を一定とする簡略モデル）。時間と追加領域の両方から方式を比較します。</p>",
+    "body": "<p>100個のデータならすぐ終わる処理が、100万個では長くかかるかもしれません。リストの要素数など、入力の大きさを表す尺度を<span data-reviewed-term=\"c15_size\">入力規模</span>と呼び、ここではnで表します。線形探索は見つからない場合に全n要素を調べます。各要素を他の全要素と組み合わせる二重反復はn×n回になります。</p><pre><code>for n in [4, 8, 16]:\n    count = 0\n    for i in range(n):\n        for j in range(n):\n            count += 1\n    print(n, count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4 16\n8 64\n16 256</pre></div><p>左が要素数n、右が内側でcountを増やした回数です。nが2倍になると右は4倍です。基本操作の回数などが入力規模に従ってどう増えるかを調べる<span data-reviewed-term=\"c15_time\">時間計算量</span>では、この違いが重要です。</p><p>入力が十分大きいとき、増加を定数倍の上限で表す記法に<span data-reviewed-term=\"c15_big_o\">Big O</span>があります。ここではnに比例する回数をO(n)、n²に比例する回数をO(n²)と表します。Oは正確な秒数を表しません。厳密には上限なので、O(n)と表せる処理はより緩い上限O(n²)でも表せます。方式比較ではよりきつい上限を示すのが有用です。</p><pre><code>for n in [8, 16, 32]:\n    count = 0\n    while n &gt; 1:\n        n //= 2\n        count += 1\n    print(count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n4\n5</pre></div><p>この例は8、16、32を1になるまで半分にした回数を表示します。それぞれ3、4、5回です。2を何回掛ければnになるかを表す対数log₂ nと対応します。二分探索の比較回数の最悪の場合はO(log n)と表せます。</p><div class=\"edu-table\"><table><thead><tr><th>n</th><th>n回</th><th>n²回</th><th>半減回数</th></tr></thead><tbody><tr><td>8</td><td>8</td><td>64</td><td>3</td></tr><tr><td>16</td><td>16</td><td>256</td><td>4</td></tr><tr><td>32</td><td>32</td><td>1024</td><td>5</td></tr></tbody></table></div><p>表は実測秒数ではなく代表的な操作回数です。入力を2倍にしたとき各列がどう変わるか読みます。実際の時間は各操作の費用、環境、データの内容にも左右されます。</p><p>必要な記憶領域の増加を見る<span data-reviewed-term=\"c15_space\">空間計算量</span>もあります。元の入力以外に使う追加領域として考えるなら、固定個数の整数変数を使う探索は通常O(1)、n要素の新しいリストを作る処理はO(n)です（ここでは各要素や添字の記憶費用を一定とする簡略モデル）。時間と追加領域の両方から方式を比較します。</p>",
     "detail": "",
     "examples": [
       {
@@ -732,15 +732,15 @@
       {
         "question": "次のコードで反復終了時の不変条件として適切な説明はどれですか？",
         "options": [
-          "countが常に0",
-          "countが処理済みの偶数の個数",
-          "countが全要素の合計"
+          "countは処理済み要素の総数",
+          "countは処理済みの偶数の個数",
+          "countは処理済みの偶数の合計値を保持"
         ],
         "correct": 1,
         "feedback": [
-          "偶数のたびに変わります。",
-          "偶数の場合だけ増やします。",
-          "加算しているのは個数です。"
+          "奇数の場合は増えません。",
+          "偶数ごとに1を加えるので成立します。",
+          "要素そのものを加算しません。"
         ],
         "required": true,
         "requirement_reason": "必須：不変条件",
@@ -757,7 +757,7 @@
           }
         ],
         "assessment": "c15-invariant",
-        "revision": "r7-c15-v1"
+        "revision": "r7-c15-author2"
       },
       {
         "question": "次のリストに対し、整列せず二分探索を使うことは適切ですか？",
@@ -882,15 +882,15 @@
       {
         "question": "次の処理は元の入力以外にどんな追加領域を使いますか？",
         "options": [
-          "要素数に比例する新しいリスト",
-          "固定個数の数値だけ",
-          "追加領域は必ず0"
+          "要素数に比例するリスト",
+          "要素数と無関係の一つの整数",
+          "元リストの領域をそのまま再利用する"
         ],
         "correct": 0,
         "feedback": [
-          "各要素について一つ追加します。",
-          "新しいリストが増えます。",
-          "新しいリストの領域が必要です。"
+          "各要素に対応する値を新リストへ追加します。",
+          "resultは要素が増えるリストです。",
+          "新しいリストを作っています。"
         ],
         "required": true,
         "requirement_reason": "必須：空間計算量",
@@ -907,7 +907,7 @@
           }
         ],
         "assessment": "c15-space",
-        "revision": "r7-c15-v1"
+        "revision": "r7-c15-author2"
       },
       {
         "question": "次の関数の比較回数を一つの入力で測りました。何を結論できますか？",
