@@ -1,0 +1,865 @@
+[
+  {
+    "id": "R3-21.1",
+    "stable_id": "requirements",
+    "chapter": "第21章",
+    "title": "誰のどんな問題を解くか",
+    "goal": "利用者の目的、要件、実装手段、未確定条件を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：利用者の目的、要件、実装手段、未確定条件を区別する。",
+    "source": "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs、https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+    "prerequisites": [
+      "file-check",
+      "expect",
+      "core-gate"
+    ],
+    "introduces": [
+      "requirements"
+    ],
+    "body": "<p>「売上を便利に集計するアプリを作って」とAIに依頼したとします。AIは画面付きのアプリを生成できるかもしれません。しかし、誰がどの記録から何を求めたいのかが分からなければ、便利かどうかを判断できません。まず、実際に使う<span data-reviewed-term=\"c21_user\">利用者</span>とその仕事を確認します。</p><p>例えば店舗の担当者が、1日分のCSVから売上合計を知りたいとします。記録を別のサービスに送信せず、元のCSVも変更しないことが必要です。こうした満たすべき条件が<span data-reviewed-term=\"c21_requirement\">要件</span>です。要件は何を満たす必要があるかを述べます。その条件を実装・検証できるように具体化した取り決めを<span data-reviewed-term=\"specification\">仕様</span>と呼びます。両者の用語の使い分けは分野によって異なりますが、この教材では目的・必要条件と、具体的な振る舞い・判定条件を区別します。利用者の目的と実現方法は別です。ボタンの色、Webアプリか端末のプログラムか、といった手段は、この段階では決めなくてもよい場合があります。</p><p>担当者がCSVを指定し、合計か失敗理由を受け取る、という一連のやり取りを一つの<span data-reviewed-term=\"c21_usecase\">ユースケース</span>として整理できます。次の表は一つの目的を異なる観点から具体化した例です。</p><div class=\"edu-table\"><table><thead><tr><th>観点</th><th>決めた内容</th></tr></thead><tbody><tr><td>入力</td><td>1日分のCSV、金額は整数円</td></tr><tr><td>処理</td><td>対象行の金額を加算。不正行の扱いは未確定</td></tr><tr><td>出力</td><td>合計円または入力の問題を示す表示</td></tr><tr><td>保全</td><td>元CSVを変更しない</td></tr><tr><td>対象外</td><td>売上の予測、在庫管理</td></tr><tr><td>未確定</td><td>返品を負数として許すか、不正行を拒否するか</td></tr></tbody></table></div><p>合計や失敗理由を出すことは、システムの振る舞いを定める<span data-reviewed-term=\"c21_functional\">機能要件</span>です。例えば、1万行を指定したPCで2秒以内に処理するという性能条件は<span data-reviewed-term=\"c21_nonfunctional\">非機能要件</span>の例です。外部送信を禁止するような<span data-reviewed-term=\"c21_constraint\">要件上の制約</span>もあります。分類は整理のためであり、元CSVを変えないといった条件は安全性・振る舞い・制約の複数の観点から扱えます。名前を分類すること自体より、満たしたか判定できる条件にすることが重要です。</p><pre><code>amounts = [120, 80, 200]\nprint(sum(amounts))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>400</pre></div><p>このコードは三つの数の合計400を表示します。合計計算という一機能を確かめられますが、CSV読取り、誤った入力への対応、元ファイルの保全や性能は確認していません。コードが動いたことを要件全体の達成と混同しないようにします。</p><p>利用者のほか、データを管理する人や運用担当者など、影響を受ける関係者を<span data-reviewed-term=\"c21_stakeholder\">ステークホルダー</span>と呼びます。返品の扱いなど未確定の条件は、関係者に確認するか、試作で使う仮定だと明示します。AIが勝手に返品を除外するなどの仕様変更をしないようにするためです。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "一つの機能を試す",
+        "code": "amounts = [120, 80, 200]\nprint(sum(amounts))",
+        "stdout": "400\n",
+        "task": "合計の機能だけを試し、要件全体とは区別する。"
+      }
+    ],
+    "terms": [
+      "c21_user",
+      "c21_requirement",
+      "specification",
+      "c21_usecase",
+      "c21_functional",
+      "c21_nonfunctional",
+      "c21_constraint",
+      "c21_stakeholder"
+    ],
+    "term_context": {
+      "c21_user": {
+        "definition": "作った仕組みを使って目的を達成しようとする人や組織。",
+        "explanation": "担当者が毎日の合計を知るために使います。",
+        "example": "売上を集計する担当者"
+      },
+      "c21_requirement": {
+        "definition": "目的を達成するためにシステムが満たすべき条件。",
+        "explanation": "合計を求めること、元の記録を保全することなど。",
+        "example": "元CSVを変更しない"
+      },
+      "c21_usecase": {
+        "definition": "ある目的を達成するための利用者とシステムのやり取りのまとまり。",
+        "explanation": "担当者がCSVを選び、合計または失敗理由を受け取ります。",
+        "example": "日次合計の確認"
+      },
+      "c21_functional": {
+        "definition": "システムが提供すべき振る舞いについての要件。",
+        "explanation": "選んだCSVから金額合計を求める。",
+        "example": "合計を表示する"
+      },
+      "c21_nonfunctional": {
+        "definition": "性能、信頼性、使いやすさなど、機能をどの程度・どの条件で提供するかに関する要件。",
+        "explanation": "指定環境で一定時間内に処理を完了するなど。",
+        "example": "1万行を指定PCで2秒以内"
+      },
+      "c21_constraint": {
+        "definition": "実現方法や利用条件に課される制限。",
+        "explanation": "外部にデータを送信しない条件は設計案を制限します。",
+        "example": "外部サービスへのデータ送信禁止"
+      },
+      "c21_stakeholder": {
+        "definition": "システムの利用・開発・運用などによって影響を受ける関係者。",
+        "explanation": "担当者に加え、記録を保管する管理者も関係します。",
+        "example": "担当者と管理者"
+      },
+      "specification": {
+        "definition": "ソフトウェアの入力、出力、動作、制約などを定めた取り決め。",
+        "explanation": "返品を合計に含めるか、元CSVを変更しないかなどを具体化します。",
+        "example": "金額の合計を整数円で表示し、不正行は拒否する。"
+      }
+    },
+    "question": "担当者の目的は売上合計を知ることです。最初に確定させる必要がある条件はどれですか？",
+    "options": [
+      "どの記録を集計し、何を結果として返すか",
+      "画面の背景色を青にするか",
+      "必ず特定のWebフレームワークを使うか"
+    ],
+    "correct": 0,
+    "feedback": [
+      "目的を達成する条件です。",
+      "色はこの要求からは決まりません。",
+      "実現手段は後で選べます。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：目的と手段",
+    "extra_questions": [
+      {
+        "question": "売上CSVに返品の負数が含まれる可能性がありますが、扱いが未確定です。どうしますか？",
+        "options": [
+          "負数は無条件で削除する",
+          "未確定条件として記録し、合意した規則を使う",
+          "AIに任せ、動いた結果を仕様とする"
+        ],
+        "correct": 1,
+        "feedback": [
+          "集計結果を変える判断です。",
+          "仕様として確認すべき条件です。",
+          "実装結果から要件を逆に決めません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：未確定条件"
+      },
+      {
+        "question": "性能に関する検証可能な要件はどれですか？",
+        "options": [
+          "なるべく便利にする",
+          "見た目がよいこと",
+          "指定PCで1万行を2秒以内に処理する"
+        ],
+        "correct": 2,
+        "feedback": [
+          "測る条件が不明です。",
+          "判断基準が定まっていません。",
+          "環境・規模・時間を指定しています。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：非機能要件"
+      }
+    ]
+  },
+  {
+    "id": "R3-21.2",
+    "stable_id": "acceptance",
+    "chapter": "第21章",
+    "title": "完了の判定基準を決める",
+    "goal": "要件から検証条件を作り、実際の結果と独立に期待値を決める。",
+    "track": "python",
+    "example": "この節の到達目標：要件から検証条件を作り、実際の結果と独立に期待値を決める。",
+    "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+    "prerequisites": [
+      "requirements",
+      "test-oracle",
+      "partition"
+    ],
+    "introduces": [
+      "acceptance"
+    ],
+    "body": "<p>「売上の合計を求める」という要件だけでは、返品や空の記録の扱いを判断できません。ここでは新しい例として、整数円の入出金を集計し、入金は正、返金は負の値として合計に含めると決めます。データ行がないときは0を返し、数字でない金額があれば集計結果を出さず、エラーを示すことも必要です。</p><p>要件を満たしたと判断するための具体的な条件を<span data-reviewed-term=\"c21_acceptance\">受入基準</span>と呼びます。次の表の右端は、コードを実行する前に仕様から決めた<span data-reviewed-term=\"expected\">期待結果</span>です。R1などは要件を見分けるための番号、T1などは検査条件の番号です。</p><div class=\"edu-table\"><table><thead><tr><th>要件</th><th>検査条件</th><th>期待結果</th></tr></thead><tbody><tr><td>R1 合計</td><td>T1: 500、200</td><td>700円</td></tr><tr><td>R1 合計</td><td>T2: 500、-100</td><td>400円</td></tr><tr><td>R1 合計</td><td>T3: データ行なし</td><td>0円</td></tr><tr><td>R2 入力拒否</td><td>T4: 500、abc</td><td>集計結果を出さずエラー</td></tr><tr><td>R3 元データ保全</td><td>T5: 正常・異常の各入力（処理前後の内容比較）</td><td>元ファイルの内容不変</td></tr></tbody></table></div><p>一つの要件に複数の検査条件が対応しています。このように、要件と設計や検査を対応付けてたどれる性質を<span data-reviewed-term=\"c21_traceability\">要求の追跡可能性</span>と呼びます。T4だけ合格してもR1の正しさは分かりません。また元ファイルを保全するR3は、表示された金額だけを調べても確認できません。</p><pre><code>def total(values):\n    return sum(n for n in values if n &gt; 0)\n\nprint(total([500, -100]))\nprint(total([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>500\n0</pre></div><p>実装は正の値だけを合計しているのでT2は500となり、期待400と異なります。T3は0で合格です。期待値を500へ変えてテストを通すと、返金を含めるという要件を破ります。仕様そのものを変える場合は理由と影響を別に記録します。</p><p>受入基準の表現には<span data-reviewed-term=\"c21_gwt\">Given-When-Then</span>という書き方もあります。例えば「返金を含む500円と-100円の記録がある（前提）／合計を求める（行為）／400円を返す（結果）」です。書式の暗記は不要です。正常な例だけでなく、境界、異常、変更してはいけない対象を含めて、何を確認すればよいかが伝わる記述を作ります。</p><h3>一つの成功を全体の合格としない</h3><p>例えばT1とT3が合格しても、返金を扱うT2が失敗すればR1は未達です。またR1とR2が合格しても、元ファイルを守るR3が未検査なら全体を合格とは判定できません。各要件について、どの検査をどの版で行い、どの条件が成功・失敗・未実施なのか記録します。仕様が追加されたら、対応する検査があるかを調べて追加します。実装の完了と、その実装が要件を満たしたという証拠の確認を区別します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "仕様と一致しない実装",
+        "code": "def total(values):\n    return sum(n for n in values if n > 0)\n\nprint(total([500, -100]))\nprint(total([]))",
+        "stdout": "500\n0\n",
+        "task": "返品を含める仕様に対する欠陥と、空入力の成功を区別する。"
+      }
+    ],
+    "terms": [
+      "c21_acceptance",
+      "expected",
+      "c21_traceability",
+      "c21_gwt"
+    ],
+    "term_context": {
+      "c21_acceptance": {
+        "definition": "要求が満たされたと判断するための確認可能な条件。",
+        "explanation": "入力が正常、境界、失敗の場合に期待する動作を定めます。",
+        "example": "500円と返金-100円なら400円を返す"
+      },
+      "c21_traceability": {
+        "definition": "要件と、それを実現・検証する設計やテストを対応付けてたどれる性質。",
+        "explanation": "R1にT1〜T3を対応させることで未検査条件が見つかります。",
+        "example": "R1 → T1"
+      },
+      "c21_gwt": {
+        "definition": "前提・実行する行為・期待する結果を分けて条件を記述する形式。",
+        "explanation": "前提が空の表、集計を実行、0を返すと整理します。",
+        "example": "Given: ヘッダーのみ / When: 集計 / Then: 0"
+      },
+      "expected": {
+        "definition": "ある条件で正しく処理した場合に得られるべき結果。",
+        "explanation": "実装の出力を観測する前に、仕様から決めます。",
+        "example": "500円と-100円なら400円。"
+      }
+    },
+    "question": "500円と返金-100円を合計に含める要件です。期待結果はどれですか？",
+    "options": [
+      "500円",
+      "400円",
+      "600円"
+    ],
+    "correct": 1,
+    "feedback": [
+      "返金を引いていません。",
+      "500+(-100)です。",
+      "返金の符号が逆です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：仕様から期待値",
+    "extra_questions": [
+      {
+        "question": "元CSVを変更しない条件を検証するには、どの証拠が必要ですか？",
+        "options": [
+          "合計値が正しいことだけ",
+          "プログラムの行数",
+          "処理前後の元CSVの内容比較"
+        ],
+        "correct": 2,
+        "feedback": [
+          "元ファイルの状態は確認できません。",
+          "行数は保全の証拠ではありません。",
+          "元の内容が変化していないことを確かめます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：保全の受入基準"
+      },
+      {
+        "question": "合計を計算するコードの実際の戻り値が、仕様から先に決めた期待値と異なりました。仕様の変更は依頼されていません。最初にどう判断しますか？",
+        "options": [
+          "入力条件と仕様・実装を照合し、不一致の原因を確認する",
+          "実際値が新しい正解だと考えて期待値だけ書き換える",
+          "その入力の検査を除外し、残る条件だけで全体を合格にする"
+        ],
+        "correct": 0,
+        "feedback": [
+          "仕様と対象版、実際の動作を照合して原因を特定します。",
+          "実際の動作を正解にする根拠はありません。",
+          "未解決の不一致を隠してしまいます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：独立した期待結果",
+        "revision": "r7-whole-correction4"
+      }
+    ]
+  },
+  {
+    "id": "R3-21.3",
+    "stable_id": "design-model",
+    "chapter": "第21章",
+    "title": "データ・処理・境界の設計",
+    "goal": "記録の項目、ID、状態、操作とコードの対応を説明する。",
+    "track": "python",
+    "example": "この節の到達目標：記録の項目、ID、状態、操作とコードの対応を説明する。",
+    "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories、https://docs.python.org/3.14/library/json.html",
+    "prerequisites": [
+      "requirements",
+      "nested-data",
+      "decompose",
+      "file-check"
+    ],
+    "introduces": [
+      "design-model"
+    ],
+    "body": "<p>点検作業を記録する道具を作るとします。同じ「点検」という名前の作業が二件あっても、個別に完了を記録したい場合があります。そこで必要なデータと制約を先に整理します。この設計上の記述を<span data-reviewed-term=\"c21_data_model\">データモデル</span>と呼びます。</p><div class=\"edu-table\"><table><thead><tr><th>項目</th><th>内容</th><th>制約</th></tr></thead><tbody><tr><td>id</td><td>記録を区別する値</td><td>重複しない文字列</td></tr><tr><td>name</td><td>作業名</td><td>空でない文字列</td></tr><tr><td>done</td><td>完了したか</td><td>TrueまたはFalse</td></tr></tbody></table></div><p>idにはR-01やR-02を入れます。この値は<span data-reviewed-term=\"c21_record_id\">データ識別用ID</span>です。Pythonで変数の名前を表す識別子とは別であり、文字列として保存できます。nameは同じでもidは違うため、どちらの記録か区別できます。</p><pre><code>records = [\n    {'id': 'R-01', 'name': '点検', 'done': False},\n    {'id': 'R-02', 'name': '点検', 'done': False}\n]\nfor item in records:\n    if item['id'] == 'R-02':\n        item['done'] = True\nprint([item['done'] for item in records])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[False, True]</pre></div><p>recordsは辞書のリストです。ループで各記録のidを調べ、R-02だけdoneをTrueにします。結果はFalse、Trueで、一件目を誤って変更していません。ただしこの例ではIDが重複していないことを前提にしており、重複入力の検証を別途実装する必要があります。</p><p>次に操作を設計します。例えばcomplete(records, target_id)は記録と対象IDを受け取り、該当する記録だけ完了へ変更する、対象がなければ拒否するという<span data-reviewed-term=\"c21_operation_contract\">契約</span>を決めます。ここで示したfor文は対象が存在する場合の状態変更だけを実装しているので、この契約をすべて満たす実装ではありません。該当なしの場合の失敗と、IDの一意性も別途検査します。このような境界での取り決めが<span data-reviewed-term=\"c21_interface_design\">インターフェース設計</span>です。IDを重複させないといった<span data-reviewed-term=\"c21_design_constraint\">設計制約</span>を同時に定めます。</p><p>操作による状態の変化は<span data-reviewed-term=\"c21_state_transition\">状態遷移図</span>で表せます。下の表は状態遷移図の内容を表形式にしたものです。左列と右列は一つの記録の操作前・操作後の状態、中央列の矢印はその操作による変化を示します。上の行は未完了の場合、下の行は既に完了の場合です。時間がたっただけで状態が変わるという意味ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>操作前の状態</th><th>操作（矢印の意味）</th><th>操作後の状態</th></tr></thead><tbody><tr><td>未完了（False）</td><td>完了にする →</td><td>完了（True）</td></tr><tr><td>完了（True）</td><td>もう一度完了にする →</td><td>完了（True）</td></tr></tbody></table></div><p>二行目ではすでに完了している場合に状態を変えないと決めています。失敗条件も別に記述します。例えば存在しないIDなら全記録をそのまま保ちます。担当者と記録を別の種類のデータにする場合は、関係を示す<span data-reviewed-term=\"c21_er_diagram\">ER図</span>も役立ちます。後のデータベースの章で詳しく扱います。今は表・矢印と実際の値がどう対応するかを理解すれば十分です。</p><h3>データの意味と必要な操作から構造を選ぶ（任意の追加例）</h3><p>配送先をA、B、Aの順に三件記録し、Aへの送料は100円、Bへの送料は200円とします。配送件数と送料合計と異なる配送先の数が必要なら、期待結果は3件、400円、2か所です。配送順と重複を保つリスト、配送先から料金を取得する辞書、異なる配送先だけを数える集合を使い分けます。</p><p>先に配送順を集合へ置き換えてしまうと、Aへの二件目の記録がなくなり、件数2、料金300円という誤りが生じます。集合は種類数を得る目的だけに使い、配送の元記録は保ちます。空、一件、重複、未登録の配送先Cを別条件として考えます。Cの料金を0円とみなしてよいかは別の要件です。<a href=\"#lesson/8.12\">旧教材の配送例・検査表・操作図</a>も参照できます。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "IDを使って記録を選ぶ",
+        "code": "records = [\n    {'id': 'R-01', 'name': '点検', 'done': False},\n    {'id': 'R-02', 'name': '点検', 'done': False}\n]\nfor item in records:\n    if item['id'] == 'R-02':\n        item['done'] = True\nprint([item['done'] for item in records])",
+        "stdout": "[False, True]\n",
+        "task": "同名の記録をIDで区別して状態変更する。"
+      }
+    ],
+    "terms": [
+      "c21_data_model",
+      "c21_record_id",
+      "c21_operation_contract",
+      "c21_interface_design",
+      "c21_design_constraint",
+      "c21_state_transition",
+      "c21_er_diagram"
+    ],
+    "term_context": {
+      "c21_data_model": {
+        "definition": "必要なデータの項目、関係、制約などを表す設計上の記述。",
+        "explanation": "記録ID、作業名、状態とその制約を定めます。",
+        "example": "記録: id・name・done"
+      },
+      "c21_record_id": {
+        "definition": "特定のデータを他と区別するために使う値。",
+        "explanation": "作業名が同じでもIDが異なれば別記録にできます。",
+        "example": "'R-02'"
+      },
+      "c21_interface_design": {
+        "definition": "処理の境界で何を受け取り、何を返し、どんな失敗を扱うかを決めること。",
+        "explanation": "完了処理は記録と対象IDを受け取ります。",
+        "example": "complete(records, target_id)"
+      },
+      "c21_design_constraint": {
+        "definition": "設計が守るべき条件や制限。",
+        "explanation": "IDを重複させない、元の記録を変更しない等。",
+        "example": "IDの一意性"
+      },
+      "c21_state_transition": {
+        "definition": "対象が持ち得る状態と、状態が変わる条件を表す図。",
+        "explanation": "未完了から完了へ、完了操作によって移ることを表します。",
+        "example": "未完了 → 完了"
+      },
+      "c21_er_diagram": {
+        "definition": "データとして扱う対象の種類と、それらの関係を表す図。",
+        "explanation": "担当者と担当する記録の関係などを整理します。",
+        "example": "担当者 — 記録"
+      },
+      "c21_operation_contract": {
+        "definition": "処理の入力条件、結果、失敗時の扱いなどについて利用側と実装側が共有する取り決め。",
+        "explanation": "完了操作は対象IDが存在するときだけ記録を変更し、存在しなければ拒否します。",
+        "example": "complete(records, target_id)"
+      }
+    },
+    "question": "同じ作業名の記録を二件保存したいとき、個別の記録を確実に区別するために必要な項目はどれですか？",
+    "options": [
+      "必ず異なる作業名",
+      "完了状態だけ",
+      "一意な記録ID"
+    ],
+    "correct": 2,
+    "feedback": [
+      "作業名は同じでもよい仕様です。",
+      "完了状態は一致し得ます。",
+      "IDを重複させなければ別記録を特定できます。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：データの識別",
+    "extra_questions": [
+      {
+        "question": "存在しないIDを完了にする操作を拒否する仕様です。その操作の後、何を確認しますか？",
+        "options": [
+          "失敗を示し、既存記録を変更しない",
+          "すべての記録を完了にする",
+          "任意の一件を選んで変更する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "対象がない場合の契約です。",
+          "別記録を変更する理由がありません。",
+          "要求されていない変更です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：失敗契約"
+      },
+      {
+        "question": "状態を表す表の矢印はこの例で何を表していますか？",
+        "options": [
+          "辞書のメモリ位置",
+          "操作による状態の変化",
+          "記録のIDを新しく作ること"
+        ],
+        "correct": 1,
+        "feedback": [
+          "記憶位置の図ではありません。",
+          "完了操作に対応する変化です。",
+          "IDはこの操作では変更しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：図の読み方"
+      }
+    ]
+  },
+  {
+    "id": "R3-21.4",
+    "stable_id": "tradeoffs",
+    "chapter": "第21章",
+    "title": "複数の設計案を比較する",
+    "goal": "規模、データの形、変更の可能性から設計案を選ぶ。",
+    "track": "python",
+    "example": "この節の到達目標：規模、データの形、変更の可能性から設計案を選ぶ。",
+    "source": "https://docs.python.org/3.14/library/csv.html、https://docs.python.org/3.14/library/json.html",
+    "prerequisites": [
+      "design-model",
+      "measure",
+      "decompose",
+      "file-check"
+    ],
+    "introduces": [
+      "tradeoffs"
+    ],
+    "body": "<p>商品の品名と個数を一件ずつ記録する道具を作るとします。必要なデータは平らな表なので、CSVなら表計算ソフトで確認しやすくなります。JSONなら一件の中に複数の明細や設定を持たせるなど、入れ子の構造を自然に表現できます。どちらも目的を満たせる場合、利点と負担を比較します。</p><div class=\"edu-table\"><table><thead><tr><th>判断条件</th><th>CSV</th><th>JSON</th></tr></thead><tbody><tr><td>単純な行と列</td><td>表として扱いやすい</td><td>オブジェクトの配列で表現可能</td></tr><tr><td>入れ子の構造</td><td>別表や追加規則が必要になる</td><td>配列やオブジェクトを入れ子にできる</td></tr><tr><td>型</td><td>多くの読取りで文字列から変換</td><td>数値・真偽値などの表現がある</td></tr><tr><td>既存ツールとの互換性</td><td>表計算ソフトなど</td><td>利用先の仕様次第</td></tr></tbody></table></div><p>どの利点を優先するかで設計は変わります。こうした利点と負担の関係を<span data-reviewed-term=\"c21_tradeoff\">トレードオフ</span>と呼びます。例えば利用者が毎日表計算ソフトで編集する単純な表ならCSVが合理的ですが、複数の明細を含む記録の受渡しならJSONを検討する価値があります。</p><p>処理の分け方にも同じ判断が必要です。読み込みと計算と表示を一つの処理に書けば短く済む場合がありますが、計算規則を別の用途でも使う場合、計算を独立した関数にすると検査しやすくなります。</p><pre><code>import csv\nfrom io import StringIO\n\ndef sum_amounts(values):\n    return sum(values)\n\nrows = csv.DictReader(StringIO('amount\\n5\\n8\\n'))\nvalues = [int(row['amount']) for row in rows]\nprint(sum_amounts(values))\nprint(sum_amounts([2, 6]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>13\n8</pre></div><p>sum_amountsは数の並びを受け取り、合計を返すだけです。CSVという形式に依存せず、二回目は通常のリストを渡して確認できます。他の構成要素にどれだけ依存するかを<span data-reviewed-term=\"c21_coupling\">結合度</span>、一つの構成要素に共通の目的の仕事がどれだけまとまっているかを<span data-reviewed-term=\"c21_cohesion\">凝集度</span>と呼びます。ここでは計算とCSV読取りの直接の依存を減らし、計算の役割を明確にしています。</p><p>将来CSVからJSONへ変更するとき、数の並びを作る部分を変更しても計算関数は同じ契約で使える可能性があります。必要な変更を小さな負担で行える性質が<span data-reviewed-term=\"c21_modifiability\">変更容易性</span>です。ただし小さな一回限りの処理を多数のファイルに分けると、追跡する負担が増えることもあります。分割の数を品質の指標にしません。短期の事情で重複処理などを残して将来の維持負担が増える状態を<span data-reviewed-term=\"c21_debt\">技術的負債</span>と呼びます。暫定対応の理由と再検討条件を記録します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "計算とデータ取得の分離",
+        "code": "import csv\nfrom io import StringIO\n\ndef sum_amounts(values):\n    return sum(values)\n\nrows = csv.DictReader(StringIO('amount\\n5\\n8\\n'))\nvalues = [int(row['amount']) for row in rows]\nprint(sum_amounts(values))\nprint(sum_amounts([2, 6]))",
+        "stdout": "13\n8\n",
+        "task": "CSVを使わず同じ計算を検査できることを確認。"
+      }
+    ],
+    "terms": [
+      "c21_tradeoff",
+      "c21_coupling",
+      "c21_cohesion",
+      "c21_modifiability",
+      "c21_debt"
+    ],
+    "term_context": {
+      "c21_tradeoff": {
+        "definition": "複数の価値や制約の間にあり、一方を改善すると他方が不利になることがある関係。",
+        "explanation": "ファイルの単純さと複雑な構造の表現力を比較します。",
+        "example": "CSV対JSON"
+      },
+      "c21_coupling": {
+        "definition": "構成要素が他の構成要素の情報や実装に依存する程度。",
+        "explanation": "集計関数がファイルの場所や形式に直接依存する設計と比較します。",
+        "example": "totalがCSV読取りに依存"
+      },
+      "c21_cohesion": {
+        "definition": "一つの構成要素が担当する処理や情報が、共通の目的にまとまっている程度。",
+        "explanation": "合計計算だけを担当する関数は役割が明確です。",
+        "example": "sum_amounts"
+      },
+      "c21_modifiability": {
+        "definition": "必要な変更を小さな影響範囲と負担で行える性質。",
+        "explanation": "集計と読取りを分けると形式変更の影響を限定できる場合があります。",
+        "example": "CSV→JSONの読取り変更"
+      },
+      "c21_debt": {
+        "definition": "短期の都合で採用した設計などが、将来の変更や維持に追加負担を生む状態。",
+        "explanation": "毎回の手修正が増える暫定実装を記録しておきます。",
+        "example": "重複する読取り処理"
+      }
+    },
+    "question": "利用者が毎日表計算ソフトで編集する、単純な二列表を扱います。設計選択の根拠として適切なのはどれですか？",
+    "options": [
+      "CSVとの互換性を重視する",
+      "必ずJSONを選ぶ",
+      "常に両形式を同時に作る"
+    ],
+    "correct": 0,
+    "feedback": [
+      "利用者の仕事に合う形式を評価します。",
+      "入れ子などが必須とは限りません。",
+      "二重管理の負担も考慮します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：形式の比較",
+    "extra_questions": [
+      {
+        "question": "計算関数をファイル読取りから独立させると、どんな利点がありますか？",
+        "options": [
+          "すべてのバグがなくなる",
+          "別の入力形式でも同じ計算を使いやすい",
+          "必ず処理時間が半分になる"
+        ],
+        "correct": 1,
+        "feedback": [
+          "検査は引き続き必要です。",
+          "受け取るデータの契約を維持して再利用できます。",
+          "速度は測定しなければ分かりません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：変更容易性"
+      },
+      {
+        "question": "一回だけ使う短い処理について、設計の良し悪しを判断する際に適切なのはどれですか？",
+        "options": [
+          "ファイル数が多いほどよい",
+          "必ずクラスを使う",
+          "分割の利点と読解・維持の負担を比較する"
+        ],
+        "correct": 2,
+        "feedback": [
+          "数だけでは品質を測れません。",
+          "クラスが必要とは限りません。",
+          "目的と変更の可能性に合う構成を選びます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：過剰設計"
+      }
+    ]
+  },
+  {
+    "id": "R3-21.5",
+    "stable_id": "plan",
+    "chapter": "第21章",
+    "title": "実装を検証可能な単位に分ける",
+    "goal": "タスクの順序、依存、完了条件と変更履歴を計画する。",
+    "track": "python",
+    "example": "この節の到達目標：タスクの順序、依存、完了条件と変更履歴を計画する。",
+    "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+    "prerequisites": [
+      "acceptance",
+      "tradeoffs",
+      "git-branch",
+      "test-level"
+    ],
+    "introduces": [
+      "plan"
+    ],
+    "body": "<p>数量を読み込んで合計し、別ファイルへ保存する道具をAIに作ってもらうとします。一度に全体を生成すると、失敗が読み込み・検証・集計・保存のどこで起きたか分かりにくくなります。そこで、全体を確認可能な小さな仕事へ分ける<span data-reviewed-term=\"c21_task_split\">作業分解</span>を行います。</p><div class=\"edu-table\"><table><thead><tr><th>仕事</th><th>前提</th><th>完了条件</th></tr></thead><tbody><tr><td>A 入力の契約</td><td>要件が明確</td><td>列名、型、範囲、反復可能な入力、失敗条件を記録</td></tr><tr><td>B 集計と検証</td><td>A</td><td>リスト・イテレータ・空・負数の検査が合格</td></tr><tr><td>C CSV読取り</td><td>A</td><td>教材CSVから値を得て不正形式を検出</td></tr><tr><td>D 結合と保存</td><td>BとC</td><td>別出力に結果を保存、入力を保全</td></tr><tr><td>E 全体検査</td><td>D</td><td>正常と失敗の受入基準を照合</td></tr></tbody></table></div><p>表の前提列は、先に必要な仕事を表します。BとCはAの契約を共有しますが、片方が未完成でも他方の作業を進められます。Dは両方の結果を必要とします。このように先行の成果が必要な仕事を<span data-reviewed-term=\"c21_task_dependency\">依存関係のあるタスク</span>として扱います。例えばBとCがそれぞれ合格した時点を<span data-reviewed-term=\"c21_milestone\">マイルストーン</span>にできます。単に日付が来たから完了とするのではなく、必要な証拠を確認します。</p><pre><code>def total(values):\n    result = 0\n    for n in values:\n        if type(n) is not int or n &lt; 0:\n            raise ValueError('数量が不正')\n        result += n\n    return result\n\nprint(total([3, 4]))\nprint(total(iter([3, 4])))\nprint(total([]))\ntry:\n    total([3, -1])\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7\n7\n0\n拒否</pre></div><p>この小さな関数の入力は、リストやイテレータなど、0以上の組み込み整数を順に取り出せる対象です。各要素を一度だけ取り出して検査し、そのまま合計に加えます。リストでも一度しか反復できないイテレータでも3と4なら7、空なら0、-1があればValueErrorで拒否します。入力が反復できない対象ならTypeErrorが発生します。途中で失敗しても合計を返さず、保存も行いません。実際に保存を行う前に集計と値の検証を試せます。ただしCSV読取りや保存の要件はまだ満たしていません。</p><p>AIへは「Bだけを実装し、既存のAの契約を変えず、正常・空・不正入力を検査して差分を示す」のように指示できます。Gitで変更前後を保存し、検査結果も記録します。小さな制作と検証を繰り返す<span data-reviewed-term=\"c21_iteration\">反復開発</span>では、計画は絶対に固定されたものではありません。要件が変わったら、どの後続仕事や検査へ影響するかを確認して計画を修正します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "保存より先に入力契約を確認",
+        "code": "def total(values):\n    result = 0\n    for n in values:\n        if type(n) is not int or n < 0:\n            raise ValueError('数量が不正')\n        result += n\n    return result\n\nprint(total([3, 4]))\nprint(total(iter([3, 4])))\nprint(total([]))\ntry:\n    total([3, -1])\nexcept ValueError:\n    print('拒否')",
+        "stdout": "7\n7\n0\n拒否\n",
+        "task": "計算と入力条件を小さく確認する。"
+      }
+    ],
+    "terms": [
+      "c21_task_split",
+      "c21_task_dependency",
+      "c21_milestone",
+      "c21_iteration"
+    ],
+    "term_context": {
+      "c21_task_split": {
+        "definition": "大きな目的を、実行し結果を確認できる小さな仕事に分けること。",
+        "explanation": "読取り、入力検証、計算、保存を別の仕事にします。",
+        "example": "T1: 入力検証"
+      },
+      "c21_task_dependency": {
+        "definition": "完了や実施に別のタスクの成果が必要な仕事。",
+        "explanation": "計算には有効な入力の契約が必要です。",
+        "example": "読取り契約 → 集計"
+      },
+      "c21_milestone": {
+        "definition": "作業の進捗を確認するために定める重要な到達点。",
+        "explanation": "正常・異常入力の検査に合格した時点など。",
+        "example": "検証済み集計機能"
+      },
+      "c21_iteration": {
+        "definition": "小さな制作と検証を繰り返し、結果から計画や実装を改善する進め方。",
+        "explanation": "一機能の実装を検査した結果に基づき次の変更を決めます。",
+        "example": "実装→検査→修正"
+      }
+    },
+    "question": "仕事BとCは入力契約Aだけを必要とし、DはBとCの両方、EはDの完了を必要とします。Aだけが完了したとき、着手できる仕事はどれですか？",
+    "options": [
+      "Dだけ",
+      "BとC",
+      "Eだけ"
+    ],
+    "correct": 1,
+    "feedback": [
+      "DにはBとCの成果が必要です。",
+      "互いの完成を待つ必要はありません。",
+      "EにはDが必要です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：タスク依存",
+    "extra_questions": [
+      {
+        "question": "集計関数について正常・空・不正入力の検査がすべて合格しました。この証拠からどの範囲の完了を判定できますか？",
+        "options": [
+          "ファイル保存の完了",
+          "アプリ全体の正式公開",
+          "指定した集計関数の検査の完了"
+        ],
+        "correct": 2,
+        "feedback": [
+          "保存処理を検査していません。",
+          "全体の承認は別です。",
+          "証拠の範囲に限って判断します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：証拠の範囲"
+      },
+      {
+        "question": "入力の許容範囲が変更されたとき、適切な計画の更新方法はどれですか？",
+        "options": [
+          "依存する実装と検査を特定して更新する",
+          "すべての検査を削除する",
+          "変更理由を残さず元の計画を強制する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "変更の影響を追跡できます。",
+          "正しさを確かめられなくなります。",
+          "新しい要件と合わなくなります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：変更影響"
+      }
+    ]
+  },
+  {
+    "id": "R3-21.6",
+    "stable_id": "design-review",
+    "chapter": "第21章",
+    "title": "コード生成前の設計レビュー",
+    "goal": "不足要件、設計の選択、依存、受入基準を独立した課題で判定する。",
+    "track": "python",
+    "example": "この節の到達目標：不足要件、設計の選択、依存、受入基準を独立した課題で判定する。",
+    "source": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+    "prerequisites": [
+      "plan",
+      "design-model"
+    ],
+    "introduces": [
+      "design-review"
+    ],
+    "body": "<p>設計レビューでは、まだコードが完成していない段階で要件・データ・処理・検証の関係を確認します。AIが示す実装案についても、何を実現するのか、未確定条件は何か、検査できるかを先に判断します。</p><h3>確認用例題</h3><p>空文字列は記録対象に含めないという仕様です。次のコードが返して表示する個数を予測してください。</p><pre class=\"prediction\">def count_valid(items):\n    return len([x for x in items if x != ''])\n\nprint(count_valid(['A', '', 'B']))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>def count_valid(items):\n    return len([x for x in items if x != ''])\n\nprint(count_valid(['A', '', 'B']))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2</pre></div><p>空文字列を除くとAとBが残るので2です。ここで空文字列を除外するのは、先に定めた仕様だからです。空文字列も有効な記録である別の要求ならこのコードは欠陥になります。空のリスト、空白だけの文字列などの扱いは別の条件として明確にします。</p></details><h3>章末評価</h3><p>必須問題では未確定の要求、期待値、ID、設計比較、作業依存、境界、保全を判断します。追加の変更影響と性能条件の問題は任意・飛ばしてよい問題です。各問題は独立した状況なので、前の問題の条件を引き継がないでください。模擬記録を使い、実際のファイル変更は必要ありません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "仕様を先に決めて比較する",
+        "code": "def count_valid(items):\n    return len([x for x in items if x != ''])\n\nprint(count_valid(['A', '', 'B']))",
+        "stdout": "2\n",
+        "task": "空文字列を記録対象外とする明示済み契約の例。"
+      }
+    ],
+    "terms": [],
+    "term_context": {},
+    "question": "コード生成前に決めるべきものはどれですか？",
+    "options": [
+      "利用者の目的と検証できる条件",
+      "すべての変数名",
+      "必ず使うクラス数"
+    ],
+    "correct": 0,
+    "feedback": [
+      "設計と検査の基準になります。",
+      "内部名は後で決められます。",
+      "要件から構成を選びます。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：復習",
+    "extra_questions": [
+      {
+        "question": "次の要求で最も先に確認する必要があることはどれですか？",
+        "options": [
+          "ボタンの角の丸さ",
+          "「有効な予約」の条件と集計対象期間",
+          "クラスの数"
+        ],
+        "correct": 1,
+        "feedback": [
+          "目的を明確にしません。",
+          "集計対象を決める要件が不明です。",
+          "実装手段は未確定です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：未確定の要求",
+        "question_code": [
+          {
+            "label": "依頼",
+            "code": "有効な予約を集計して一覧にしてほしい。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c21-need",
+        "revision": "r7-c21-v1"
+      },
+      {
+        "question": "次の仕様のとき、テストで確認する期待結果はどれですか？",
+        "options": [
+          "70",
+          "100",
+          "130"
+        ],
+        "correct": 0,
+        "feedback": [
+          "100-30=70です。",
+          "取消分を除いていません。",
+          "取消分の符号が逆です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：受入条件",
+        "question_code": [
+          {
+            "label": "仕様",
+            "code": "申込み100点、取消30点を差し引いた残りを表示する。",
+            "kind": "record"
+          },
+          {
+            "label": "入力",
+            "code": "申込み100 / 取消30",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c21-accept",
+        "revision": "r7-c21-v1"
+      },
+      {
+        "question": "二つの記録の名前が同じでも、一方だけ変更したい仕様です。データモデルで必要な条件はどれですか？",
+        "options": [
+          "名前をすべて同じにする",
+          "状態を常に同じ値にする",
+          "記録を区別するIDを一意にする"
+        ],
+        "correct": 2,
+        "feedback": [
+          "記録の区別ができません。",
+          "個別変更の目的と矛盾します。",
+          "対象を一意に選べます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：識別",
+        "question_code": [
+          {
+            "label": "データ案",
+            "code": "name=確認, id=T01\nname=確認, id=T02",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c21-id",
+        "revision": "r7-c21-v1"
+      },
+      {
+        "question": "次の二案はどちらも集計の要求を満たせるとします。半年後に入力形式を変更する予定があります。設計案を選ぶ際に比較すべきことはどれですか？",
+        "options": [
+          "計算処理の変更範囲と分割の負担",
+          "関数名の文字数と命名規則だけ",
+          "実行結果を測らずAを高速と判断する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "Bは計算を保ったまま読取りを変更できる可能性がありますが、分割負担もあります。",
+          "名前の長さは変更範囲を表しません。",
+          "速度は別途検査が必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：設計比較",
+        "question_code": [
+          {
+            "label": "案A",
+            "code": "読取り・集計・保存を一つの処理に書く。",
+            "kind": "record"
+          },
+          {
+            "label": "案B",
+            "code": "読取りと集計を別の関数にし、契約で接続する。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c21-trade",
+        "revision": "r7-c21-v2"
+      },
+      {
+        "question": "次の計画ではAだけが完了し、Bは作業中、C・D・Eは未着手です。この時点で新たに開始できる仕事はどれですか？",
+        "options": [
+          "D",
+          "C",
+          "E"
+        ],
+        "correct": 1,
+        "feedback": [
+          "DにはBとCが必要です。",
+          "CはAだけを前提としています。",
+          "EにはDが必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：作業依存",
+        "question_code": [
+          {
+            "label": "依存記録",
+            "code": "A: 入力契約\nB: 読取り（Aの後）\nC: 計算（Aの後）\nD: 結合（B,Cの後）\nE: 全体検査（Dの後）",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c21-plan",
+        "revision": "r7-c21-v2"
+      },
+      {
+        "question": "予約可能な人数は1人以上12人以下です。次の関数が仕様に違反することを示す入力はどれですか？",
+        "options": [
+          "11",
+          "13",
+          "12"
+        ],
+        "correct": 2,
+        "feedback": [
+          "11は仕様でも実装でも許可されます。",
+          "13は仕様でも実装でも拒否されます。",
+          "12は仕様上許可されますが、実装の条件 count < 12 はFalseです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：実装前の検査",
+        "question_code": [
+          {
+            "code": "def can_reserve(count):\n    return 1 <= count < 12"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def can_reserve(count):\n    return 1 <= count < 12\nfor count in [11, 12, 13]:\n    print(can_reserve(count))",
+            "stdout": "True\nFalse\nFalse\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c21-boundary",
+        "revision": "r7-c21-correction1"
+      },
+      {
+        "question": "次の検査記録では集計結果は正しいですが、入力ファイルの内容が変わっています。どう判定しますか？",
+        "options": [
+          "合計だけ正しければ全体合格",
+          "元データ保全の要件に違反",
+          "検査前の内容を実際値へ置き換える"
+        ],
+        "correct": 1,
+        "feedback": [
+          "保全条件が未達です。",
+          "結果と保全は別々の受入基準です。",
+          "変更の証拠を失います。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：複数の受入基準",
+        "question_code": [
+          {
+            "label": "仕様",
+            "code": "合計を求め、元入力は変更しない。",
+            "kind": "record"
+          },
+          {
+            "label": "実測",
+            "code": "期待合計 15 / 実際合計 15\n入力前: 7,8 / 入力後: 15",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c21-preserve",
+        "revision": "r7-c21-v1"
+      },
+      {
+        "question": "次の要求の追加に対し、最初にどの設計記録を見直しますか？",
+        "options": [
+          "無関係な画面配色",
+          "すべての関数名",
+          "ID・状態のモデルと操作の受入基準"
+        ],
+        "correct": 2,
+        "feedback": [
+          "要求の影響先ではありません。",
+          "名前だけを変更しても実現できません。",
+          "記録の状態と変更ルールに関わる要求です。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：変更の追跡",
+        "question_code": [
+          {
+            "label": "追加要求",
+            "code": "完了済みの記録を未完了に戻せるようにする。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c21-impact",
+        "revision": "r7-c21-v1"
+      },
+      {
+        "question": "次の性能要件を検査するとき、追加で必要な情報はどれですか？",
+        "options": [
+          "環境・規模・許容時間",
+          "AIの回答の文字数と生成時刻",
+          "ソースの拡張子だけ"
+        ],
+        "correct": 0,
+        "feedback": [
+          "測定条件と判定基準を定めます。",
+          "実行性能とは無関係です。",
+          "性能は判定できません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：性能条件",
+        "question_code": [
+          {
+            "label": "要求",
+            "code": "集計を速くすること。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c21-perf",
+        "revision": "r7-c21-v1"
+      }
+    ],
+    "practice_count": 1
+  }
+]
