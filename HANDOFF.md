@@ -1,4 +1,4 @@
 # Pythonを読む — R7 最新引き継ぎ
 手動運用。第1〜8章57節内部承認保全。第9・10章15節の原稿・著者点検・限定辞典7語・資産索引・審査資料を保存。82問（必須65・任意17）、章末初見21問（必須19）、実行例57。第9章copy/hashableで旧8.5/8.9/8.10移管資産を回収、deepcopy実行は第18章。第10章は3.14字句規則・構文分類。旧57の原稿・承認正本は変更なし。旧ゲート/指紋/原稿不変の検査と章9/10 CIを追加。審査資料 docs/education/r7/reviews/chapter910-evidence.json。
-候補 24f38f0991cb41eaf3f4a3e95db42a97abd693d5、CI 49688469861、job 153055806848（completed、8工程成功時点）。全機械検査・新15fingerprintは未確定。
+旧CI 49688469861はtest_prior_eight_chapters_preserved失敗。共有Projectを既存欠陥注入テストが破壊していたため、テスト側のdeepcopyを追加して分離、検査強度と原稿は不変。新CI候補を記録予定。新15fingerprintは未確定。
 次：CI完了後、実行チャット2で「R7を再開してください」。全工程・CHAPTER910/CHAPTER78/ASSESSMENT_REFRESH実ログを確認し、旧57一致・新15fingerprint・82問/必須65/任意17/初見21/初見必須19/例57、候補からの文書差分を照合。失敗時は原因修正。合格時はPROGRESS/pilot-status/evidence/HANDOFFを一括保存してリモートHEAD再取得、審査チャット1へ第9/10章の一括独立審査を引き渡す。既承認57節の全文再審査不要。実機・人間試読・旧全意味単位比較は未実施。第11/12章制作は9/10承認後。Codex休止・正式公開・mainマージ禁止。

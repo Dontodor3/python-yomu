@@ -27,17 +27,18 @@ class Mutation(unittest.TestCase):
    self.assertTrue(all(status['chapter_gates'][str(ch)]['status']=='pending' for ch in (7,8)))
  def test_prior_eight_chapters_preserved(self):
   if not (p.r6.SRC/'redesign-r3'/'chapter10.json').exists():self.skipTest('chapter 10 not written')
+  p.check_integrated_approval(self.project)
   ev=p.check_pair_approval(self.project,('7','8'),'chapter78-evidence.json')
   self.assertEqual(len(ev['fingerprints']),15)
   status=p.status(self.project,write=False)
-  self.assertTrue(all(status['chapter_gates'][str(ch)]['status']=='approved' for ch in range(1,9)))
+  self.assertTrue(all(status['chapter_gates'][str(ch)]['status']=='approved' for ch in range(1,9)),status['chapter_gates'])
   self.assertTrue(all(next(x for x in status['rows'] if x['id']==id)['independent_ai']=='passed' for id in ev['fingerprints']))
  def test_removed_marker(self):
-  x=self.project.packet('run');x['lesson']['body']=x['lesson']['body'].replace('<span data-reviewed-term="cpu">CPU</span>','CPU',1);x=self.packet(x);self.assertTrue(p.check_cards(x,self.decisions['run']))
+  x=copy.deepcopy(self.project.packet('run'));x['lesson']['body']=x['lesson']['body'].replace('<span data-reviewed-term="cpu">CPU</span>','CPU',1);x=self.packet(x);self.assertTrue(p.check_cards(x,self.decisions['run']))
  def test_wrong_marker_location(self):
-  x=self.project.packet('run');d=copy.deepcopy(self.decisions['run']);d['cpu']['occurrence']='fake';self.assertTrue(p.check_cards(x,d))
+  x=copy.deepcopy(self.project.packet('run'));d=copy.deepcopy(self.decisions['run']);d['cpu']['occurrence']='fake';self.assertTrue(p.check_cards(x,d))
  def test_missing_card(self):
-  x=self.project.packet('run');del x['lesson']['term_context']['cpu'];x=self.packet(x);self.assertTrue(p.check_cards(x,self.decisions['run']))
+  x=copy.deepcopy(self.project.packet('run'));del x['lesson']['term_context']['cpu'];x=self.packet(x);self.assertTrue(p.check_cards(x,self.decisions['run']))
  def test_deleted_example(self):
   b=p.load(p.R/'baselines/chapter1-r63.json');n=copy.deepcopy(b);n[0]['examples'].pop();self.assertRaises(AssertionError,p.verify_legacy_examples,b,n)
  def test_wrong_output(self):

@@ -1,7 +1,7 @@
 {
-  "status": "ci_pending",
+  "status": "test_isolation_fix_ci_pending",
   "baseline": "81cf1dc08a1641cfb32a81e715c2637215e7cb68",
-  "candidate_commit": "24f38f0991cb41eaf3f4a3e95db42a97abd693d5",
+  "candidate_commit": null,
   "prior_approval": [
     "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
     "docs/education/r7/reviews/chapter7-independent.json",
@@ -61,11 +61,20 @@
     "scope": "15節の執筆後、本文・例・問題を読み直し、等価性の定義、コピー図の矢印、仮引数状態表、型付けの区別、set制約、字句図、引数指定、構文診断、章末解答の折りたたみ、必須評価範囲を修正。選択肢位置と長さの偏りを調整。",
     "limits": "独立審査・実機・人間試読・旧資産全意味単位比較は未実施。機械検査未確定。"
   },
-  "ci": {
+  "ci": null,
+  "fingerprints": null,
+  "independent_review": "pending",
+  "publication": "prohibited",
+  "next": {
+    "role": "author",
+    "chat": "実行チャット2",
+    "instruction": "R7を再開してください。",
+    "scope": "テスト分離修正のCI完了後、全検査・旧57指紋・新15指紋確定。"
+  },
+  "prior_failed_ci": {
+    "candidate": "24f38f0991cb41eaf3f4a3e95db42a97abd693d5",
     "run_id": 49688469861,
     "job_id": 153055806848,
-    "status": "completed",
-    "conclusion": "failure",
     "steps": [
       {
         "name": "Set up job",
@@ -192,15 +201,11 @@
         "status": "completed",
         "conclusion": "success"
       }
+    ],
+    "failure": "test_prior_eight_chapters_preserved: status chapter gates assertion false",
+    "root_cause": "test_missing_card mutates shared Project.packet('run')['lesson'] in place before test_prior_eight_chapters_preserved (unittest alphabetical execution). Project.packet returns lesson reference from current. Isolate packet mutation by deepcopy at all three test sites. Existing gates/validation not weakened; new test also directly rechecks integrated approval.",
+    "changes": [
+      "tests/test_r7_pipeline.py"
     ]
-  },
-  "fingerprints": null,
-  "independent_review": "pending",
-  "publication": "prohibited",
-  "next": {
-    "role": "author",
-    "chat": "実行チャット2",
-    "instruction": "R7を再開してください。",
-    "scope": "CI完了後の全工程・実ログ・旧57一致・新15fingerprintの確定、失敗時修正、独立審査引き渡し"
   }
 }
