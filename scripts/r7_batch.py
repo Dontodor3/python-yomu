@@ -99,7 +99,7 @@ def check_all():
     check_plan(p)
     for path in sorted((rp.R/"reviews").glob("chapter*-evidence.json")):
         e=rp.load(path)
-        if "batch" in e:
+        if isinstance(e.get("batch"),dict) and "new_chapters" in e["batch"]:
             check_candidate(p,path)
     print("R7 batch schedule and dependency checks passed; no independent approval inferred.")
 

@@ -236,7 +236,7 @@ def status(p,write=True):
         # and mechanical evidence. Local passes alone never promote a chapter.
         for path in sorted((R/'reviews').glob('chapter*-evidence.json')):
             e=load(path)
-            if 'batch' not in e:continue
+            if not isinstance(e.get('batch'),dict) or 'new_chapters' not in e['batch']:continue
             chapters=tuple(map(str,e['scope']['chapters']))
             try:
                 from r7_batch import scope

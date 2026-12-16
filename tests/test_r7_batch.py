@@ -20,6 +20,10 @@ class BatchTests(unittest.TestCase):
     def test_unknown_risk_rejected(self):
         for d in (dict(self.local,severity="unknown"),dict(self.local,sections=["unknown"],severity="major")):
             with self.assertRaises(ValueError):b.blocked(self.plan,[d])
+    def test_legacy_evidence_is_not_aggregate(self):
+        import r7_pipeline as rp
+        legacy=rp.load(rp.R/"reviews/chapter78-evidence.json")
+        self.assertFalse(isinstance(legacy.get("batch"),dict) and "new_chapters" in legacy["batch"])
     def test_batch_scope(self):
         self.assertEqual(b.scope([11,12,13,14,15,16],{"carry_chapters":[11,12],"new_chapters":[13,14,15,16]}),list(range(11,17)))
         self.assertEqual(b.scope([17,18,19,20],{"new_chapters":[17,18,19,20]}),list(range(17,21)))

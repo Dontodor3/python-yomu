@@ -68,7 +68,7 @@ def check_ready(e, chapters):
     require(e.get("author_review", {}).get("status") in {"reviewed", "reviewed_with_limits"}, "author review incomplete")
     require(e.get("publication") == "prohibited", "publication must remain blocked")
     require(e.get("candidate_commit") is None and not e.get("fingerprints"), "candidate already certified")
-    if "batch" in e:
+    if isinstance(e.get("batch"),dict) and "new_chapters" in e["batch"]:
         from r7_batch import scope
         scope(chapters,e["batch"])
     else:
@@ -126,7 +126,7 @@ def success_updates(e, progress, pilot, report, new, ci, verification, path):
     stage = "変更・依存影響範囲の限定独立再審査" if recheck else "一括独立教育審査"
     pair = "・".join(map(str, chapters))
     next_action = f"{reviewer}で「R7を再開してください」。第{pair}章の{stage}。F25〜F27を含む全基準を適用し、旧審査根拠は非影響範囲に限り再利用。"
-    if "batch" in e:
+    if isinstance(e.get("batch"),dict) and "new_chapters" in e["batch"]:
         b=e["batch"]
         new_label="・".join(map(str,b["new_chapters"]))
         carry_label="・".join(map(str,b.get("carry_chapters",[])))
@@ -229,7 +229,7 @@ def main():
     jobs = api(base + f"/attempts/{attempt}/jobs?per_page=100")["jobs"]
     job = verify_job(jobs, expected, args.result)
     if args.result == "success":
-        gate = "Run python scripts/r7_batch.py" if "batch" in e else "Run python scripts/r7_pipeline.py "+stem
+        gate = "Run python scripts/r7_batch.py" if isinstance(e.get("batch"),dict) and "new_chapters" in e["batch"] else "Run python scripts/r7_pipeline.py "+stem
         require(any(x["name"] == gate for x in job["steps"]), "missing candidate gate")
     artifact_page = api(base + "/artifacts?per_page=100")
     require(artifact_page["total_count"] == len(artifact_page["artifacts"]), "artifact list incomplete")
