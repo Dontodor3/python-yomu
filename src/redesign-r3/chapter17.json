@@ -1,0 +1,979 @@
+[
+  {
+    "id": "R3-17.1",
+    "stable_id": "number-model",
+    "chapter": "第17章",
+    "title": "整数と浮動小数点の表現",
+    "goal": "値と0/1の記録、整数と近似数の表現を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：値と0/1の記録、整数と近似数の表現を区別する。",
+    "source": "https://docs.python.org/3.14/tutorial/floatingpoint.html、https://docs.python.org/3.14/library/stdtypes.html",
+    "prerequisites": [
+      "type",
+      "arith",
+      "computer-system"
+    ],
+    "introduces": [
+      "number-model"
+    ],
+    "body": "<p>同じ数5を5という記号でも五という漢字でも表せます。記号そのものと表す値は別です。コンピュータでは物理的に区別できる二つの状態を0と1に対応させてデータを記録します。この二つの状態を区別する一桁分を<span data-reviewed-term=\"bit\">ビット</span>、8ビットのまとまりを<span data-reviewed-term=\"byte\">バイト</span>と呼びます。0と1の並びは、数として読む規則がなければただの記録です。</p><p>0と1だけで数を表す<span data-reviewed-term=\"binary\">二進法</span>では、整数の右端から1、2、4、8と位の重みが倍になります。101なら4+0+1で5です。小数点の右は逆に1/2、1/4、1/8と半分になります。</p><div class=\"edu-table\"><table><thead><tr><th>小数点右の位</th><th>1/2</th><th>1/4</th><th>1/8</th></tr></thead><tbody><tr><th>記録する数字</th><td>1</td><td>0</td><td>1</td></tr><tr><th>表す量</th><td>0.5</td><td>0</td><td>0.125</td></tr></tbody></table></div><p>表は二進小数0.101を一桁ずつ読む例です。下段の値を足すと0.625になります。十進法で1/3が有限桁にならないのと同様に、二進法では1/10（0.1）は有限桁になりません。分母10に因数5があり、2の累乗を分母にした分数で正確に表せないためです。</p><p>Pythonの<span data-reviewed-term=\"int_type\">整数型</span>は利用可能な記憶量などの範囲で大きな整数も正確に扱えます。一方<span data-reviewed-term=\"float_type\">浮動小数点数型</span>は一般的なCPython（代表的なPython処理系）で有限桁の二進浮動小数点形式を使います。</p><pre><code>print(1 + 2 == 3)\nprint(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\nprint(0.625 + 0.125)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\n0.30000000000000004\nFalse\n0.75</pre></div><p>整数の1+2は3と一致します。0.1と0.2は表現できる近いfloatへそれぞれ変換され、加算結果も丸められます。0.3を直接指定した値とは異なるので==はFalseです。0.625と0.125は二進で正確に表せ、この例の合計も正確です。</p><p>有限の有効桁数による数の区別の程度を<span data-reviewed-term=\"c17_precision\">精度</span>、近い値へ置き換えた際の差を<span data-reviewed-term=\"rounding_error\">丸め誤差</span>と呼びます。floatは通常、値の大きさに応じて小数点の位置に相当する指数を変える方式です。例えば整数部分を0に固定し、小数点以下を3ビットまで記録する架空の方式では、0、0.125、0.25、0.375、0.5、0.625、0.75、0.875の8値を選べます。正確な0.3と0.25との差は0.05、0.375との差は0.075です。最も近い値を選ぶ規則なら0.25になります。実際のfloatはもっと多くの桁を使い、刻み幅も値の大きさに応じて変わります。</p><pre><code>print(format(0.1, '.20f'))\nprint(format(0.1 + 0.2, '.20f'))\nprint(format(0.3, '.20f'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0.10000000000000000555\n0.30000000000000004441\n0.29999999999999998890</pre></div><p>formatの'.20f'は小数点以下20桁の文字列を作る指定です。表示桁を増やすと通常の短い表示で見えない差が分かりますが、元のfloatの精度が増すわけではありません。情報数学の二進法・位取りは必要に応じて参照してください。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "整数の計算とfloatの計算",
+        "code": "print(1 + 2 == 3)\nprint(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\nprint(0.625 + 0.125)",
+        "stdout": "True\n0.30000000000000004\nFalse\n0.75\n",
+        "task": "正確な整数、二進で表せる小数、近似を比べる。"
+      },
+      {
+        "title": "表示を変えて近似を見る",
+        "code": "print(format(0.1, '.20f'))\nprint(format(0.1 + 0.2, '.20f'))\nprint(format(0.3, '.20f'))",
+        "stdout": "0.10000000000000000555\n0.30000000000000004441\n0.29999999999999998890\n",
+        "task": "表示桁を増やし値の違いを確認する。"
+      }
+    ],
+    "terms": [
+      "bit",
+      "byte",
+      "binary",
+      "int_type",
+      "float_type",
+      "c17_precision",
+      "rounding_error"
+    ],
+    "term_context": {
+      "bit": {
+        "definition": "0か1の二つの状態を区別する一桁分。",
+        "explanation": "四つのビットなら16通りの並びを区別できます。",
+        "example": "0101"
+      },
+      "byte": {
+        "definition": "8ビットのまとまり。",
+        "explanation": "8ビットで256通りの並びを表せます。",
+        "example": "00000101"
+      },
+      "binary": {
+        "definition": "0と1で数を表し、左へ一桁移ると位の重みが2倍になる位取り記数法。",
+        "explanation": "101は4+1で5です。",
+        "example": "0.101は0.625"
+      },
+      "int_type": {
+        "definition": "Pythonで整数を扱う型。",
+        "explanation": "Pythonのintは通常固定ビット幅に制限されません。",
+        "example": "10**30"
+      },
+      "float_type": {
+        "definition": "限られた精度の浮動小数点形式で数を扱う型。",
+        "explanation": "一般的なCPythonでは二進の倍精度を使います。",
+        "example": "0.1"
+      },
+      "c17_precision": {
+        "definition": "数値の区別や表現に利用できる有効な桁数などの尺度。",
+        "explanation": "floatには限られた有効桁数があります。",
+        "example": "通常のbinary64は53ビット"
+      },
+      "rounding_error": {
+        "definition": "表現可能な近い値に置き換えることによって生じる差。",
+        "explanation": "0.1の正確な値とfloatの値は少し異なります。",
+        "example": "0.1の二進近似"
+      }
+    },
+    "question": "二進小数0.101が表す十進法の値はどれですか？",
+    "options": [
+      "0.75",
+      "0.101",
+      "0.625"
+    ],
+    "correct": 2,
+    "feedback": [
+      "1/4も使った値です。",
+      "同じ数字の並びでも位の重みが異なります。",
+      "1/2と1/8を足します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：位の重み",
+    "extra_questions": [
+      {
+        "question": "通常のCPythonで次の式がFalseになる主な理由は何ですか？",
+        "options": [
+          "有限桁の二進近似と加算の丸め",
+          "整数の加算が禁止されている",
+          "==は文字列にだけ使える"
+        ],
+        "correct": 0,
+        "feedback": [
+          "近似して加算した結果と0.3の近似値が異なります。",
+          "floatの計算です。",
+          "数値にも==を使えます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：近似の原因",
+        "question_code": [
+          {
+            "code": "print(0.1 + 0.2 == 0.3)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "print(0.1 + 0.2 == 0.3)",
+            "stdout": "False\n"
+          }
+        ]
+      },
+      {
+        "question": "Pythonのintについて適切な説明はどれですか？",
+        "options": [
+          "常に8ビットに収まる",
+          "固定ビット幅に限定されない",
+          "常にfloatと同じ精度"
+        ],
+        "correct": 1,
+        "feedback": [
+          "intの大きさは一般に固定されません。",
+          "利用可能な記憶量などの制約はあります。",
+          "floatとは表現の方式が異なります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：整数の表現"
+      }
+    ]
+  },
+  {
+    "id": "R3-17.2",
+    "stable_id": "rounding",
+    "chapter": "第17章",
+    "title": "計算の精度を要求から決める",
+    "goal": "近似比較・丸め規則・正確な金額表現を用途で選ぶ。",
+    "track": "python",
+    "example": "この節の到達目標：近似比較・丸め規則・正確な金額表現を用途で選ぶ。",
+    "source": "https://docs.python.org/3.14/tutorial/floatingpoint.html、https://docs.python.org/3.14/library/decimal.html、https://docs.python.org/3.14/library/functions.html",
+    "prerequisites": [
+      "number-model",
+      "compare",
+      "test-oracle"
+    ],
+    "introduces": [
+      "rounding"
+    ],
+    "body": "<p>測定値を案内板に最も近い整数で示す場合と、料金を規則に従って計算する場合では、必要な精度や数の選び方が違います。値を規則に従って選び直すことを<span data-reviewed-term=\"rounding\">丸め</span>と呼びます。</p><pre><code>print(round(2.5), round(3.5))\nprint(round(-3.8), int(-3.8))\nprint(round(2.675, 2))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2 4\n-4 -3\n2.67</pre></div><p>組み込み数値型のroundは最も近い値を選び、ちょうど中間なら偶数側を選びます。この<span data-reviewed-term=\"round_half_even\">偶数丸め</span>では2.5は2、3.5は4です。負の-3.8は近い整数-4になりますが、intは小数部分を除いて0に近い-3にします。floatの2.675は実際には正確な中間値よりわずかに小さいため、round(2.675, 2)は2.67です。学校の四捨五入と同じ規則だと思い込まないようにします。</p><h3>差が十分小さいか判定する</h3><p>測定の仕様として、期待値との差が0.000001 m未満なら合格と決めます。この許してよい差の上限を<span data-reviewed-term=\"c17_tolerance\">許容誤差</span>と呼びます。absは数の絶対値（0からの距離）を返します。差の大きさを基準にする<span data-reviewed-term=\"c17_close\">近似比較</span>を実装します。</p><pre><code>result = 0.1 + 0.2\nprint(result == 0.3)\nprint(abs(result - 0.3) &lt; 0.000001)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div><p>==は値の厳密な一致を調べるためFalseです。二つ目は差の大きさが仕様の上限未満なのでTrueです。大きな数と小さな数では同じ絶対差の意味が変わることがあります。math.iscloseは比率として許す差（相対許容差）と、数値の単位で許す差（絶対許容差）を指定できる機能です。使い方は第18章のモジュールの学習後に参照できます。許容差の数値はデータの単位と用途から決めます。</p><h3>小数の正確さが必要な場合</h3><p>金額の最小単位が1円なら整数円で保持できます。0.1円のような単位を扱うなら、単位を0.1円に変更して整数で表す設計や、<span data-reviewed-term=\"c17_decimal\">Decimal</span>を使う設計もあります。次のfrom decimal import Decimalは、Pythonに備わるdecimalという機能からDecimalを利用できるようにする記述です。構文の詳細は第18章で学びます。</p><pre><code>from decimal import Decimal\nx = Decimal('0.1')\ny = Decimal('0.2')\nprint(x + y)\nprint(x + y == Decimal('0.3'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0.3\nTrue</pre></div><p>Decimal('0.1')は文字列の十進数を直接指定します。Decimal(0.1)は既に二進で近似されたfloatの値を渡すため、同じ意図には適しません。Decimalでも1/3のような結果や設定された精度を超える計算には丸めが必要です。金銭の処理では許容誤差で違う金額を同じ扱いにせず、単位・端数処理・比較規則を仕様から決めます。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "中間の丸めと負数",
+        "code": "print(round(2.5), round(3.5))\nprint(round(-3.8), int(-3.8))\nprint(round(2.675, 2))",
+        "stdout": "2 4\n-4 -3\n2.67\n",
+        "task": "丸め規則と実際のfloat値を区別する。"
+      },
+      {
+        "title": "測定値の比較",
+        "code": "result = 0.1 + 0.2\nprint(result == 0.3)\nprint(abs(result - 0.3) < 0.000001)",
+        "stdout": "False\nTrue\n",
+        "task": "絶対的な許容差を使う。"
+      },
+      {
+        "title": "金額の十進計算",
+        "code": "from decimal import Decimal\nx = Decimal('0.1')\ny = Decimal('0.2')\nprint(x + y)\nprint(x + y == Decimal('0.3'))",
+        "stdout": "0.3\nTrue\n",
+        "task": "文字列で十進数を指定する。"
+      }
+    ],
+    "terms": [
+      "rounding",
+      "round_half_even",
+      "c17_tolerance",
+      "c17_close",
+      "c17_decimal"
+    ],
+    "term_context": {
+      "rounding": {
+        "definition": "指定した規則で表現可能な値を選び直すこと。",
+        "explanation": "小数点以下の桁を減らすなどに使います。",
+        "example": "round(2.5)→2"
+      },
+      "round_half_even": {
+        "definition": "ちょうど中間のとき偶数側を選ぶ丸めの規則。",
+        "explanation": "2.5なら2、3.5なら4です。",
+        "example": "round(3.5)→4"
+      },
+      "c17_tolerance": {
+        "definition": "仕様上、結果が期待値から離れてもよい差の大きさ。",
+        "explanation": "測定値の差を一定の範囲内とします。",
+        "example": "0.000001 m"
+      },
+      "c17_close": {
+        "definition": "二つの数の差が定めた許容範囲にあるかを判定する比較。",
+        "explanation": "絶対値を使って差の大きさを調べます。",
+        "example": "abs(a-b) < 0.000001"
+      },
+      "c17_decimal": {
+        "definition": "十進浮動小数点演算に用いる型。",
+        "explanation": "文字列から十進小数を指定し、精度や丸め規則を管理できます。",
+        "example": "Decimal('0.1')"
+      }
+    },
+    "question": "組み込みのround(4.5)の結果はどれですか？",
+    "options": [
+      "5",
+      "4",
+      "4.5"
+    ],
+    "correct": 1,
+    "feedback": [
+      "正確な中間では偶数側です。",
+      "4が偶数です。",
+      "桁指定を省略すると整数へ丸めます。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：中間の丸め",
+    "question_code": [
+      {
+        "code": "print(round(4.5))"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "print(round(4.5))",
+        "stdout": "4\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "期待値10.0、許容差0.01未満という仕様です。実際の値10.02は合格ですか？",
+        "options": [
+          "不合格。差が許容範囲外",
+          "合格。差が正ならよい",
+          "合格。小数なら同じと考える"
+        ],
+        "correct": 0,
+        "feedback": [
+          "差は約0.02です。",
+          "符号でなく絶対値で比較します。",
+          "近似比較も仕様が必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：許容差"
+      },
+      {
+        "question": "整数円だけの入出金を厳密に集計する用途ではどの表現を優先しますか？",
+        "options": [
+          "常に表示文字列を連結する",
+          "任意のfloat誤差を許す",
+          "整数円をintで保持する"
+        ],
+        "correct": 2,
+        "feedback": [
+          "文字列連結は数値加算ではありません。",
+          "金額が異なっても同じ扱いになり得ます。",
+          "整数の加減算を正確に行えます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：用途と表現"
+      }
+    ]
+  },
+  {
+    "id": "R3-17.3",
+    "stable_id": "convert",
+    "chapter": "第17章",
+    "title": "型を変えると何が保存されるか",
+    "goal": "数値変換・文字列表現・情報損失・変換失敗を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：数値変換・文字列表現・情報損失・変換失敗を区別する。",
+    "source": "https://docs.python.org/3.14/library/functions.html、https://docs.python.org/3.14/library/stdtypes.html",
+    "prerequisites": [
+      "input-convert",
+      "number-model",
+      "handle"
+    ],
+    "introduces": [
+      "convert"
+    ],
+    "body": "<p>商品の識別番号003を扱う場合と、数量3を計算する場合とでは同じ数字でも目的が違います。Pythonでは文字列、整数、浮動小数点数などの<span data-reviewed-term=\"type\">型</span>を区別します。変換では変換先の型の規則で新しい値を得ます。元の値を必ず保存できるとは限りません。</p><pre><code>print(int(3.9), int(-3.9))\nprint(-7 // 2)\nprint(float('3.9'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3 -3\n-4\n3.9</pre></div><p>intは有限のfloatから小数部分を除いた整数を得ます。-3.9なら-3です。床除算//は商以下の最も大きい整数を選ぶので-7//2は-4です。float('3.9')は文字列を浮動小数点数として解釈します。数として近い値を得る場合でも、変換先の精度に制約があります。</p><pre><code>text = '003'\nn = int(text)\nprint(n)\nprint(str(n))\nprint(text == str(n))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n3\nFalse</pre></div><p>int('003')は整数3です。strで文字列に戻しても003という元の表記ではなく3になります。異なる入力003と3を同じ値へ変換した後では元の違いを復元できません。このような区別が消えることを<span data-reviewed-term=\"c17_loss\">情報の損失</span>と呼びます。識別番号なら先頭ゼロが意味を持つ場合があるため文字列のまま保存します。数量の計算なら数値へ変換する必要があります。</p><p>intはすべての文字列を整数として解釈できるわけではありません。int('3.9')は文字列としての整数表記ではないため<span data-reviewed-term=\"value_error\">ValueError</span>になります。int(3.9)とは入力の型が異なります。</p><pre><code>try:\n    n = int('3.9')\nexcept ValueError:\n    print('整数として読めない')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>整数として読めない</pre></div><p>例外処理により不正な入力を識別できます。単にfloatへ変えてからintへ変換すればよいとは限りません。小数を許さない仕様ならその変換は入力の誤りを見逃します。int('101', 2)のように基数（何進法で読むかを定める数）を指定して二進法の文字列を読むこともできますが、基数指定は必要になったとき参照します。変換できるかどうかと、変換してよいかどうかを分けて判断してください。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "数値への変換",
+        "code": "print(int(3.9), int(-3.9))\nprint(-7 // 2)\nprint(float('3.9'))",
+        "stdout": "3 -3\n-4\n3.9\n",
+        "task": "0方向への変換と床除算を区別。"
+      },
+      {
+        "title": "表記を保存できない変換",
+        "code": "text = '003'\nn = int(text)\nprint(n)\nprint(str(n))\nprint(text == str(n))",
+        "stdout": "3\n3\nFalse\n",
+        "task": "先頭ゼロが失われる。"
+      },
+      {
+        "title": "不正な入力を扱う",
+        "code": "try:\n    n = int('3.9')\nexcept ValueError:\n    print('整数として読めない')",
+        "stdout": "整数として読めない\n",
+        "task": "文字列からの変換が失敗する場合。"
+      }
+    ],
+    "terms": [
+      "type",
+      "c17_loss",
+      "value_error"
+    ],
+    "term_context": {
+      "type": {
+        "definition": "対象の種類と利用できる処理などを定めるもの。",
+        "explanation": "int、float、strでは使える演算が異なります。",
+        "example": "type('03')"
+      },
+      "c17_loss": {
+        "definition": "変換後の値から元の区別を復元できなくなること。",
+        "explanation": "文字列03と3は整数化すると同じ3になります。",
+        "example": "int('03')"
+      },
+      "value_error": {
+        "definition": "値が処理の許容条件を満たさない場合などの例外。",
+        "explanation": "整数として解釈できない文字列は変換できません。",
+        "example": "int('3.9')"
+      }
+    },
+    "question": "次の変換後の文字列はどれですか？",
+    "options": [
+      "7.0",
+      "007",
+      "7"
+    ],
+    "correct": 2,
+    "feedback": [
+      "intを通したので小数点は付きません。",
+      "元の表記は保持されません。",
+      "整数7に変換したため先頭ゼロが失われます。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：情報損失",
+    "question_code": [
+      {
+        "code": "print(str(int('007')))"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "print(str(int('007')))",
+        "stdout": "7\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "識別番号012を元の表記のまま保持する必要があります。適切な型はどれですか？",
+        "options": [
+          "int",
+          "str",
+          "float"
+        ],
+        "correct": 1,
+        "feedback": [
+          "先頭ゼロを失います。",
+          "文字の並びを保存できます。",
+          "小数表記や精度の問題が生じ得ます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：意味と型"
+      },
+      {
+        "question": "通常のPythonでint('2.8')はどうなりますか？",
+        "options": [
+          "ValueError",
+          "整数3",
+          "整数2"
+        ],
+        "correct": 0,
+        "feedback": [
+          "整数表記として解釈できません。",
+          "丸める関数ではありません。",
+          "floatの2.8からの変換とは別です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：変換失敗",
+        "question_code": [
+          {
+            "code": "int('2.8')"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "int('2.8')",
+            "stdout": "",
+            "error": "ValueError"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-17.4",
+    "stable_id": "encoding",
+    "chapter": "第17章",
+    "title": "文字列とバイト列を区別する",
+    "goal": "Unicodeの番号、符号化方式、バイト列と文字列の関係を説明する。",
+    "track": "python",
+    "example": "この節の到達目標：Unicodeの番号、符号化方式、バイト列と文字列の関係を説明する。",
+    "source": "https://docs.python.org/3.14/howto/unicode.html、https://docs.python.org/3.14/library/stdtypes.html",
+    "prerequisites": [
+      "text-ops",
+      "number-model",
+      "convert"
+    ],
+    "introduces": [
+      "encoding"
+    ],
+    "body": "<p>文章をファイルに保存したりネットワークで送ったりする場合、文字の情報をバイトの並びにする必要があります。文字に共通の番号を割り当てる標準を<span data-reviewed-term=\"unicode_concept\">Unicode</span>と呼び、その番号で指定される位置を<span data-reviewed-term=\"c17_codepoint\">コードポイント</span>と呼びます。例えばAはU+0041、あはU+3042です。U+の後ろは十六進法（0〜9とA〜Fを使う位取り記数法）の番号です。ここで番号の変換を暗記する必要はありません。文字を表す番号体系と、それをバイトへ変換する文字コードの方式は区別します。Pythonのstrはコードポイントの並びとして扱われます。</p><p>一方、<span data-reviewed-term=\"bytes_type\">バイト列</span>（bytes）は各要素が0〜255の整数に対応する並びです。文字列を定めた規則でバイト列へ変えることを<span data-reviewed-term=\"encoding\">符号化</span>と呼びます。その方式の一つが<span data-reviewed-term=\"c17_utf8\">UTF-8</span>です。UTF-8では通常Aは1バイト、あは3バイトで表現します。</p><pre><code>s = 'Aあ'\ndata = s.encode('utf-8')\nprint(len(s))\nprint(len(data))\nprint(list(data))\nprint(data.decode('utf-8'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n4\n[65, 227, 129, 130]\nAあ</pre></div><p>encodeは文字列を指定方式でバイト列にします。len(s)はコードポイント数2、len(data)はバイト数4です。list(data)は各バイトの整数値を表示しています。</p><div class=\"edu-table\"><table><thead><tr><th>元の文字</th><th>Unicode番号</th><th>UTF-8バイト（十進表示）</th></tr></thead><tbody><tr><td>A</td><td>U+0041</td><td>65</td></tr><tr><td>あ</td><td>U+3042</td><td>227, 129, 130</td></tr></tbody></table></div><p>表の各行は一つのコードポイントと、それを表すバイトの対応です。右の三つの数は三文字ではなく「あ」一文字を符号化したバイトです。バイト列を指定方式で文字列へ戻す<span data-reviewed-term=\"c17_decode\">復号</span>にはdecodeを使います。正しい方式で復号するとAあを得ます。</p><p>見た目の一文字とコードポイントの一つは同じとは限りません。</p><pre><code>a = 'é'\nb = 'e\\u0301'\nprint(len(a), len(b))\nprint(a == b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 2\nFalse</pre></div><p>最初はアクセント付きのéを一つのコードポイントで表し、二つ目はeに結合アクセント（U+0301）を続けています。コードの\\u0301はその文字を指定する記法です。見た目が似ていてもlenや==の結果は違います。人が一文字と見なすまとまりを数える処理は別に設計します。</p><pre><code>try:\n    print(bytes([255]).decode('utf-8'))\nexcept UnicodeDecodeError:\n    print('復号できない')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>復号できない</pre></div><p>255というバイトはUTF-8で単独の文字を表せないため<span data-reviewed-term=\"c17_decode_error\">UnicodeDecodeError</span>になります。別の方式で読めてしまう場合でも意味のない文字列になることがあります。方式を確認せず例外を無視してはいけません。ファイルの読み書きでは、使用する符号化方式を明示できるようにします。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "文字列とバイト列の長さ",
+        "code": "s = 'Aあ'\ndata = s.encode('utf-8')\nprint(len(s))\nprint(len(data))\nprint(list(data))\nprint(data.decode('utf-8'))",
+        "stdout": "2\n4\n[65, 227, 129, 130]\nAあ\n",
+        "task": "コードポイント数とバイト数を区別する。"
+      },
+      {
+        "title": "見た目とコードポイント数",
+        "code": "a = 'é'\nb = 'e\\u0301'\nprint(len(a), len(b))\nprint(a == b)",
+        "stdout": "1 2\nFalse\n",
+        "task": "同じように見えても異なる並びの場合がある。"
+      },
+      {
+        "title": "復号に失敗する例",
+        "code": "try:\n    print(bytes([255]).decode('utf-8'))\nexcept UnicodeDecodeError:\n    print('復号できない')",
+        "stdout": "復号できない\n",
+        "task": "方式に従わないバイト列を拒否する。"
+      }
+    ],
+    "terms": [
+      "unicode_concept",
+      "c17_codepoint",
+      "bytes_type",
+      "encoding",
+      "c17_utf8",
+      "c17_decode",
+      "c17_decode_error"
+    ],
+    "term_context": {
+      "unicode_concept": {
+        "definition": "文字などに共通の番号を割り当てる国際的な標準。",
+        "explanation": "あはU+3042で識別されます。",
+        "example": "U+3042"
+      },
+      "c17_codepoint": {
+        "definition": "Unicodeの番号で識別する符号位置。",
+        "explanation": "Pythonのstrはコードポイントの並びとして扱われます。",
+        "example": "U+0041"
+      },
+      "bytes_type": {
+        "definition": "0〜255の整数に対応するバイトの不変な並びを扱う型。",
+        "explanation": "符号化した文字データを保持できます。",
+        "example": "b'A'"
+      },
+      "encoding": {
+        "definition": "文字などを定めた規則に従ってバイト列などに変換すること。",
+        "explanation": "UTF-8で文字列からバイト列を得ます。",
+        "example": "'あ'.encode('utf-8')"
+      },
+      "c17_utf8": {
+        "definition": "Unicodeのコードポイントを1〜4バイトで表す符号化方式。",
+        "explanation": "Aは1バイト、あは3バイトになります。",
+        "example": "あ→E3 81 82"
+      },
+      "c17_decode": {
+        "definition": "符号化されたバイト列を指定した規則に従って文字列へ変換すること。",
+        "explanation": "UTF-8のバイト列をUTF-8として読みます。",
+        "example": "data.decode('utf-8')"
+      },
+      "c17_decode_error": {
+        "definition": "指定の符号化方式でバイト列を文字列へ復号できない場合などの例外。",
+        "explanation": "UTF-8で無効なバイト255を復号すると発生します。",
+        "example": "bytes([255]).decode('utf-8')"
+      }
+    },
+    "question": "次のコードの表示はどれですか？",
+    "options": [
+      "3",
+      "1",
+      "2"
+    ],
+    "correct": 0,
+    "feedback": [
+      "あをUTF-8で符号化すると3バイトです。",
+      "文字列のlenなら1です。",
+      "UTF-8ではこの文字は3バイトです。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：バイト数",
+    "question_code": [
+      {
+        "code": "print(len('あ'.encode('utf-8')))"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "print(len('あ'.encode('utf-8')))",
+        "stdout": "3\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "バイト列から元の文字列を得るために必要なものはどれですか？",
+        "options": [
+          "常に整数へ変換する規則",
+          "バイト数と同じ文字数",
+          "対応する符号化方式"
+        ],
+        "correct": 2,
+        "feedback": [
+          "数値変換とは異なります。",
+          "一文字が複数バイトの場合があります。",
+          "符号化方式に対応する規則で復号します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：復号"
+      },
+      {
+        "question": "見た目が同じ文字列について、Pythonのlenは必ず等しいですか？",
+        "options": [
+          "必ず等しい",
+          "コードポイントの並び次第で異なる",
+          "UTF-8にすれば必ず等しい"
+        ],
+        "correct": 1,
+        "feedback": [
+          "結合文字の例があります。",
+          "見た目の一文字とコードポイントは一致しない場合があります。",
+          "バイト列への変換は別の操作です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：文字の単位"
+      }
+    ]
+  },
+  {
+    "id": "R3-17.5",
+    "stable_id": "format",
+    "chapter": "第17章",
+    "title": "人に見せる表記を作る",
+    "goal": "値の表示書式と計算用の値、コード記法と文字列内容を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：値の表示書式と計算用の値、コード記法と文字列内容を区別する。",
+    "source": "https://docs.python.org/3.14/library/string.html#format-specification-mini-language、https://docs.python.org/3.14/library/stdtypes.html",
+    "prerequisites": [
+      "text-ops",
+      "convert",
+      "return-value"
+    ],
+    "introduces": [
+      "format"
+    ],
+    "body": "<p>測定した温度23.5を一覧表で23.50℃と表示したいとします。値を別の数に変える必要はなく、表示に使う文字列を作ればよい場合です。引用符の前にfを付ける<span data-reviewed-term=\"f_string\">f文字列</span>では波括弧の中の式を評価して、その結果を埋め込めます。</p><pre><code>n = 23.5\ntext = f'{n:.2f}℃'\nprint(text)\nprint(type(text))\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>23.50℃\n&lt;class 'str'&gt;\n23.5</pre></div><p>{n:.2f}ではコロンの左に式n、右に<span data-reviewed-term=\"format_spec\">書式指定</span>を書きます。.2fは小数点以下2桁の固定小数点表記を指定し、℃はそのまま文字列の内容になります。type(text)は文字列型strを示します。textは文字列ですが、元のnはfloatの23.5のままです。</p><p>数を丸めたものを計算に使う場合と、文字を整える場合では、同じ3.14という表示でも扱いが異なります。</p><pre><code>n = 3.14159\nrounded = round(n, 2)\ntext = format(n, '.2f')\nprint(rounded * 2)\nprint(text * 2)\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6.28\n3.143.14\n3.14159</pre></div><p>round(n, 2)はこの例ではfloatの3.14を返します。format(n, '.2f')は文字列を返すので、*2は文字列を二度繰り返します。formatは書式を整える機能であって元の数の精度を増すものではありません。計算は必要な精度で行い、最後に表示用の文字列を作る方が意図に合うことがあります。</p><p>コード上の引用符や<span data-reviewed-term=\"escape_sequence\">エスケープシーケンス</span>と、得られる文字列の内容も区別します。</p><pre><code>label = 'A\\nB'\nprint(label)\nprint(len(label))\nprint(len(r'A\\nB'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\n3\n4</pre></div><p>通常の文字列リテラル中の\\nは一つの改行文字になります。raw文字列リテラルのr'A\\nB'ではこの例のバックスラッシュとnを別々の文字として保持するので長さ4です。引用符は範囲を指定する記号で、内容には含まれません。ファイル形式や通信形式には独自の規則があり、単に画面で整って見える表記をそのまま保存形式とすることが適切とは限りません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "元の値と表示用文字列",
+        "code": "n = 23.5\ntext = f'{n:.2f}℃'\nprint(text)\nprint(type(text))\nprint(n)",
+        "stdout": "23.50℃\n<class 'str'>\n23.5\n",
+        "task": "書式指定は元の値を変更しない。"
+      },
+      {
+        "title": "表示用の丸めと数値の丸め",
+        "code": "n = 3.14159\nrounded = round(n, 2)\ntext = format(n, '.2f')\nprint(rounded * 2)\nprint(text * 2)\nprint(n)",
+        "stdout": "6.28\n3.143.14\n3.14159\n",
+        "task": "数値と文字列に対する*の違い。"
+      },
+      {
+        "title": "引用符と改行の内容",
+        "code": "label = 'A\\nB'\nprint(label)\nprint(len(label))\nprint(len(r'A\\nB'))",
+        "stdout": "A\nB\n3\n4\n",
+        "task": "コード表記と内容を区別する。"
+      }
+    ],
+    "terms": [
+      "f_string",
+      "format_spec",
+      "escape_sequence"
+    ],
+    "term_context": {
+      "f_string": {
+        "definition": "文字列リテラル内に式を埋め込み、その値から文字列を作る記法。",
+        "explanation": "波括弧で囲んだ式を評価します。",
+        "example": "f'{n:.2f}'"
+      },
+      "format_spec": {
+        "definition": "値をどんな表記で文字列にするかを定める指定。",
+        "explanation": "小数点以下2桁や桁揃えを指定できます。",
+        "example": ".2f"
+      },
+      "escape_sequence": {
+        "definition": "バックスラッシュなどで通常の記述とは異なる文字を指定する記法。",
+        "explanation": "\\nは一つの改行文字を表します。",
+        "example": "'A\\nB'"
+      }
+    },
+    "question": "次のコードの表示は何ですか？",
+    "options": [
+      "8",
+      "8.00",
+      "8.0"
+    ],
+    "correct": 1,
+    "feedback": [
+      "書式指定を適用しています。",
+      "小数点以下2桁の文字列を作ります。",
+      "2桁なので0が二つです。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：表示桁",
+    "question_code": [
+      {
+        "code": "print(f'{8:.2f}')"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "print(f'{8:.2f}')",
+        "stdout": "8.00\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "format(x, '.2f')の戻り値の型はどれですか？",
+        "options": [
+          "float",
+          "int",
+          "str"
+        ],
+        "correct": 2,
+        "feedback": [
+          "数値ではなく文字列を返します。",
+          "整数変換ではありません。",
+          "表示用の文字列です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：数と文字列"
+      },
+      {
+        "question": "次のコードのlenの表示はどれですか？",
+        "options": [
+          "3",
+          "2",
+          "4"
+        ],
+        "correct": 0,
+        "feedback": [
+          "A、改行、Bの三要素です。",
+          "改行も数えます。",
+          "通常の文字列では\\nは一文字です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：コードと内容",
+        "question_code": [
+          {
+            "code": "print(len('A\\nB'))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "print(len('A\\nB'))",
+            "stdout": "3\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-17.6",
+    "stable_id": "representation-check",
+    "chapter": "第17章",
+    "title": "表現・変換・精度の読解",
+    "goal": "データの意味と仕様に従って型・変換・比較・表示を選ぶ。",
+    "track": "python",
+    "example": "この節の到達目標：データの意味と仕様に従って型・変換・比較・表示を選ぶ。",
+    "source": "https://docs.python.org/3.14/tutorial/floatingpoint.html、https://docs.python.org/3.14/howto/unicode.html、https://docs.python.org/3.14/library/string.html#format-specification-mini-language",
+    "prerequisites": [
+      "rounding",
+      "encoding",
+      "format"
+    ],
+    "introduces": [
+      "representation-check"
+    ],
+    "body": "<p>値をどう記録し、何として解釈し、どの形で表示するかを決めるには、データの意味を先に確認します。数値なら計算精度、識別番号なら元の表記、文字データなら符号化方式が重要になることがあります。</p><h3>確認用例題</h3><p>次のコードが表示する二行を予測してください。raw、n、textの型と内容をそれぞれ考えます。</p><pre class=\"prediction\">raw = '007.5'\nn = float(raw)\ntext = f'{n:.2f}'\nprint(text)\nprint(raw)</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>raw = '007.5'\nn = float(raw)\ntext = f'{n:.2f}'\nprint(text)\nprint(raw)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7.50\n007.5</pre></div><p>rawは007.5という文字列、nはfloatの7.5、textは7.50という文字列です。数値化した後の表記には先頭ゼロが残りませんが、元のrawを別の名前で保持しているため二行目では元の表記を表示できます。計算用の数値と元データを両方必要とするなら別に保持します。</p></details><h3>章末評価</h3><p>各問題は独立しています。必須問題は近似、許容差、<span data-reviewed-term=\"c17_loss\">変換時の損失</span>、不正入力、文字とバイト、表示形式です。任意問題は飛ばして構いません。書式や変換関数の暗記ではなく、何が保存され何が失われるかを説明できることを重視します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "変換してから表示する",
+        "code": "raw = '007.5'\nn = float(raw)\ntext = f'{n:.2f}'\nprint(text)\nprint(raw)",
+        "stdout": "7.50\n007.5\n",
+        "task": "元文字列と数値、表示用文字列を区別する。"
+      }
+    ],
+    "terms": [
+      "c17_loss"
+    ],
+    "term_context": {
+      "c17_loss": {
+        "definition": "変換後の値から元の区別を復元できなくなること。",
+        "explanation": "文字列03と3は整数化すると同じ3になります。",
+        "example": "int('03')"
+      }
+    },
+    "question": "計算用の値と画面表示の文字列を区別する理由はどれですか？",
+    "options": [
+      "同じ見た目なら同じ型",
+      "表示用の文字列は数値とは異なる操作を持つ",
+      "すべての文字列は数値"
+    ],
+    "correct": 1,
+    "feedback": [
+      "見た目だけでは型を判定できません。",
+      "計算を続ける値と表示用を分けます。",
+      "任意の文字列を数値にできません。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：復習",
+    "extra_questions": [
+      {
+        "question": "通常のCPythonで次のコードがFalseを表示する理由はどれですか？",
+        "options": [
+          "減算の規則そのものの誤り",
+          "二進近似と減算の丸め",
+          "printによる数値の変更"
+        ],
+        "correct": 1,
+        "feedback": [
+          "演算の規則自体の誤りではありません。",
+          "0.3と0.1は一般的に二進で近似されます。",
+          "表示は元の値を変更しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：近似の読解",
+        "question_code": [
+          {
+            "code": "print(0.3 - 0.1 == 0.2)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "print(0.3 - 0.1 == 0.2)",
+            "stdout": "False\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c17-approx",
+        "revision": "r7-author2-position"
+      },
+      {
+        "question": "許容差0.05未満という仕様で、期待値5.0に対し実際の値が5.04でした。次の判定の表示はどれですか？",
+        "options": [
+          "True",
+          "False",
+          "0.04"
+        ],
+        "correct": 0,
+        "feedback": [
+          "差の絶対値は約0.04で範囲内です。",
+          "差は上限より小さいです。",
+          "比較の結果はboolです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：仕様と近似比較",
+        "question_code": [
+          {
+            "code": "print(abs(5.04 - 5.0) < 0.05)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "print(abs(5.04 - 5.0) < 0.05)",
+            "stdout": "True\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c17-tol",
+        "revision": "r7-author2-position"
+      },
+      {
+        "question": "会員番号0008を保存し、同じ表記で取り出す必要があります。次の処理の問題は何ですか？",
+        "options": [
+          "文字列が数値に変わらない",
+          "値が9に増える",
+          "先頭ゼロの情報が失われる"
+        ],
+        "correct": 2,
+        "feedback": [
+          "整数化はできます。",
+          "数値は8です。",
+          "元の表記を復元できません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：情報損失",
+        "question_code": [
+          {
+            "code": "member = '0008'\nsaved = int(member)\nprint(str(saved))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "member = '0008'\nsaved = int(member)\nprint(str(saved))",
+            "stdout": "8\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c17-id",
+        "revision": "r7-c17-v1"
+      },
+      {
+        "question": "次のコードの表示はどれですか？",
+        "options": [
+          "入力が整数表記ではない",
+          "12",
+          "1.2"
+        ],
+        "correct": 0,
+        "feedback": [
+          "intは小数点を含む文字列を整数として解釈できません。",
+          "12という入力ではありません。",
+          "floatへの変換ではありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：変換失敗",
+        "question_code": [
+          {
+            "code": "try:\n    print(int('1.2'))\nexcept ValueError:\n    print('入力が整数表記ではない')"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "try:\n    print(int('1.2'))\nexcept ValueError:\n    print('入力が整数表記ではない')",
+            "stdout": "入力が整数表記ではない\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c17-invalid",
+        "revision": "r7-c17-v1"
+      },
+      {
+        "question": "次のコードが表示する二つの数の組はどれですか？",
+        "options": [
+          "6、6",
+          "2、2",
+          "2、6"
+        ],
+        "correct": 2,
+        "feedback": [
+          "左は文字列のコードポイント数です。",
+          "UTF-8のバイト数とは違います。",
+          "二文字が各3バイトです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：文字とバイト",
+        "question_code": [
+          {
+            "code": "s = '日本'\nprint(len(s), len(s.encode('utf-8')))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "s = '日本'\nprint(len(s), len(s.encode('utf-8')))",
+            "stdout": "2 6\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c17-bytes",
+        "revision": "r7-author2-position"
+      },
+      {
+        "question": "次のコードで最後の表示はどれですか？",
+        "options": [
+          "4.20",
+          "4.2",
+          "4"
+        ],
+        "correct": 1,
+        "feedback": [
+          "表示用の文字列を作っただけです。",
+          "元のfloatは変わりません。",
+          "整数への変換はありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：値と表記",
+        "question_code": [
+          {
+            "code": "amount = 4.2\nlabel = f'{amount:.2f}'\nprint(label)\nprint(amount)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "amount = 4.2\nlabel = f'{amount:.2f}'\nprint(label)\nprint(amount)",
+            "stdout": "4.20\n4.2\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c17-format",
+        "revision": "r7-author2-position"
+      },
+      {
+        "question": "次の整数変換と床除算の表示の組はどれですか？",
+        "options": [
+          "-2、-2",
+          "-3、-2",
+          "-2、-3"
+        ],
+        "correct": 2,
+        "feedback": [
+          "-5//2は-3です。",
+          "規則が逆です。",
+          "intは0へ、床除算は小さい方向へ進みます。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：負数の丸め",
+        "question_code": [
+          {
+            "code": "print(int(-2.5), -5 // 2)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "print(int(-2.5), -5 // 2)",
+            "stdout": "-2 -3\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c17-neg",
+        "revision": "r7-author2-position"
+      },
+      {
+        "question": "次のコードは何を表示しますか？",
+        "options": [
+          "True",
+          "False",
+          "例外"
+        ],
+        "correct": 0,
+        "feedback": [
+          "UTF-8で符号化し同じ方式で復号します。",
+          "元の文字列へ戻せます。",
+          "このバイト列は有効です。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：符号化と復号",
+        "question_code": [
+          {
+            "code": "s = '星A'\nb = s.encode('utf-8')\nprint(b.decode('utf-8') == s)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "s = '星A'\nb = s.encode('utf-8')\nprint(b.decode('utf-8') == s)",
+            "stdout": "True\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c17-decode",
+        "revision": "r7-c17-v1"
+      }
+    ],
+    "practice_count": 1
+  }
+]

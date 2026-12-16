@@ -1,0 +1,1304 @@
+[
+  {
+    "id": "R3-18.1",
+    "stable_id": "module",
+    "chapter": "第18章",
+    "title": "コードを別ファイルに分ける",
+    "goal": "モジュール、import、モジュール内の名前を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：モジュール、import、モジュール内の名前を区別する。",
+    "source": "https://docs.python.org/3.14/tutorial/modules.html、https://docs.python.org/3.14/library/math.html",
+    "prerequisites": [
+      "decompose",
+      "paths",
+      "env",
+      "scope"
+    ],
+    "introduces": [
+      "module"
+    ],
+    "body": "<p>同じ料金計算を複数のプログラムで利用するなら、毎回同じ関数定義を書く必要はありません。Pythonでは定義や処理をまとめて扱う単位を<span data-reviewed-term=\"c18_module\">モジュール</span>と呼びます。Pythonファイルをもとに作られるモジュールもあれば、処理系に備わるモジュールもあります。ファイルそのものと実行中のモジュールは区別します。</p><p><span data-reviewed-term=\"c18_import\">import</span>によって必要なモジュールを利用できます。Pythonに付属する機能の集まりを<span data-reviewed-term=\"c18_stdlib\">標準ライブラリ</span>と呼びます。例えばmathには数学の処理が用意されています。</p><pre><code>import math\nprint(math.sqrt(81))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9.0</pre></div><p>1行目ではmathモジュールを読み込み、mathという名前から利用できるようにします。2行目のmath.sqrtはmathモジュールにあるsqrtという関数を取得する記述です。その関数に81を渡すと平方根の9.0を得ます。sqrtの計算手順をこのファイルに書き直したわけではありません。</p><h3>自作の別ファイルを利用する</h3><p>同じディレクトリにcalc.pyとmain.pyを置く例です。以下の二つの欄は別々のファイルの内容で、一つのコード欄へ連結して実行するものではありません。</p><p>calc.py</p><pre class=\"prediction\">def total(price, count):\n    return price * count\n</pre><p>main.py</p><pre class=\"prediction\">import calc\nprint(calc.total(120, 3))\n</pre><p>この二ファイルを置いたディレクトリで、端末からpython main.pyを実行すると、main.pyからcalcを読み込みます。calc.total(120, 3)でcalc.pyに由来する関数を呼び、360を表示します。この教材では隔離された一時ディレクトリでのCPython実行を機械検査対象にします。</p><p>モジュールにはそれぞれの名前の範囲があります。import calcだけでtotalという名前が直接使えるとは限りません。from calc import totalならtotalを現在の範囲に関連付け、import calc as cならcを利用できます。これらの記法は必要時に参照します。次節では読み込み時に何が実行されるかを確認します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "既存機能を呼ぶ",
+        "code": "import math\nprint(math.sqrt(81))",
+        "stdout": "9.0\n",
+        "task": "モジュール名と関数名を区別する。"
+      },
+      {
+        "title": "隔離した2ファイルの実行",
+        "code": "import sys, subprocess, tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"calc.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"calc.py\").write_text(\"def total(price, count):\\n    return price * count\\n\", encoding='utf-8')\n    (root / \"main.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"main.py\").write_text(\"import calc\\nprint(calc.total(120, 3))\\n\", encoding='utf-8')\n    result = subprocess.run([sys.executable, \"main.py\"], cwd=root, capture_output=True, text=True, encoding='utf-8', check=True)\n    print(result.stdout, end='')",
+        "stdout": "360\n",
+        "task": "同じディレクトリのモジュールを読み込む。",
+        "external_only": true
+      }
+    ],
+    "terms": [
+      "c18_module",
+      "c18_import",
+      "c18_stdlib"
+    ],
+    "term_context": {
+      "c18_module": {
+        "definition": "Pythonでコードや定義をまとめて扱う単位となるオブジェクト。",
+        "explanation": "mathやcalc.pyから読み込んだcalcを利用できます。",
+        "example": "import math"
+      },
+      "c18_import": {
+        "definition": "モジュールを探して読み込み、名前を現在の名前空間に関連付ける仕組み。",
+        "explanation": "import mathはmathという名前を利用できるようにします。",
+        "example": "import math"
+      },
+      "c18_stdlib": {
+        "definition": "Pythonとともに提供される再利用可能な機能の集まり。",
+        "explanation": "数学のmathやファイル操作のpathlibなどがあります。",
+        "example": "math.sqrt"
+      }
+    },
+    "question": "import mathの後でmath.sqrt(49)が利用する関数はどれですか？",
+    "options": [
+      "mathという引数を渡したsqrt",
+      "mathモジュール内のsqrt",
+      "ファイル名sqrt.pyだけ"
+    ],
+    "correct": 1,
+    "feedback": [
+      "mathは引数ではありません。",
+      "モジュールの属性として関数を取得します。",
+      "そのファイル名を指定していません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：モジュールと属性",
+    "extra_questions": [
+      {
+        "question": "main.pyがimport calcを行いました。calcにあるtotalを呼ぶ基本形はどれですか？",
+        "options": [
+          "calc.total(2, 3)",
+          "total.calc(2, 3)",
+          "import total(2, 3)"
+        ],
+        "correct": 0,
+        "feedback": [
+          "calcからtotalを取得します。",
+          "モジュールと関数の位置が逆です。",
+          "importは関数呼出しの記法ではありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：名前の取得"
+      },
+      {
+        "question": "標準ライブラリについて適切な説明はどれですか？",
+        "options": [
+          "すべて自分で実装する必要がある",
+          "すべてpipで別途導入が必要",
+          "Pythonに付属する機能の集まり"
+        ],
+        "correct": 2,
+        "feedback": [
+          "用意された機能を利用できます。",
+          "通常は別途インストール不要です。",
+          "目的に合う機能を探して利用します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：標準と外部"
+      }
+    ]
+  },
+  {
+    "id": "R3-18.2",
+    "stable_id": "import-execution",
+    "chapter": "第18章",
+    "title": "読み込むだけで実行される部分",
+    "goal": "import時のトップレベル実行と直接起動の処理を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：import時のトップレベル実行と直接起動の処理を区別する。",
+    "source": "https://docs.python.org/3.14/tutorial/modules.html、https://docs.python.org/3.14/library/__main__.html",
+    "prerequisites": [
+      "module",
+      "run-modes",
+      "scope"
+    ],
+    "introduces": [
+      "import-execution"
+    ],
+    "body": "<p>関数を定義しただけでは、その関数本体は実行されません。しかしファイルの外側に書いたprintなどは、そのファイルからモジュールを最初に読み込むときにも実行されます。このようにモジュールを利用できるようにする処理が<span data-reviewed-term=\"c18_initialization\">モジュールの初期化</span>です。次の例を読みます。</p><p>calc.py</p><pre class=\"prediction\">print('読み込み')\ndef fee(n):\n    return n * 100\nif __name__ == '__main__':\n    print(fee(3))\n</pre><p>main.py</p><pre class=\"prediction\">import calc\nimport calc\nprint(calc.fee(2))\n</pre><p>calc.pyを端末で直接起動すると、読み込み、300の順に表示されます。main.pyを新しいプロセスで起動すると、読み込み、200の順です。以下の表はそれぞれの起動方法でどの処理が実行されるかを比較しています。</p><div class=\"edu-table\"><table><thead><tr><th>calc.py内の処理</th><th>直接起動</th><th>main.pyからimport</th></tr></thead><tbody><tr><td>最初のprint</td><td>実行</td><td>初回に実行</td></tr><tr><td>def fee</td><td>定義を実行</td><td>定義を実行</td></tr><tr><td>ifの中のprint</td><td>実行</td><td>実行しない</td></tr></tbody></table></div><p><span data-reviewed-term=\"c18_name\">__name__</span>は、通常のimportではモジュール名calc、直接起動のトップレベル環境では'__main__'になります。if __name__ == '__main__':は直接起動した場合だけ中の文を実行するための条件です。関数定義はifの外にあるためimport時にも利用できるようになります。</p><p>起動の入口を<span data-reviewed-term=\"c18_entry\">エントリーポイント</span>と呼びます。この例でmain.pyを起動するとmain.pyが入口です。同じプロセス内で通常同じ名前を再importすると、すでに読み込んだモジュールが再利用され、トップレベルが毎回実行されるわけではありません。別プロセスでは新たに初期化されます。読み込むだけでファイル削除やネットアクセスをする未知のコードには注意し、初期化の内容を確認します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "直接起動とimport",
+        "code": "import sys, subprocess, tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"calc.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"calc.py\").write_text(\"print('読み込み')\\ndef fee(n):\\n    return n * 100\\nif __name__ == '__main__':\\n    print(fee(3))\\n\", encoding='utf-8')\n    (root / \"main.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"main.py\").write_text(\"import calc\\nimport calc\\nprint(calc.fee(2))\\n\", encoding='utf-8')\n    result = subprocess.run([sys.executable, \"calc.py\"], cwd=root, capture_output=True, text=True, encoding='utf-8', check=True)\n    print(result.stdout, end='')\n    result = subprocess.run([sys.executable, \"main.py\"], cwd=root, capture_output=True, text=True, encoding='utf-8', check=True)\n    print(result.stdout, end='')",
+        "stdout": "読み込み\n300\n読み込み\n200\n",
+        "task": "別プロセスでの直接実行・importと再importを比較する。",
+        "external_only": true
+      }
+    ],
+    "terms": [
+      "c18_initialization",
+      "c18_name",
+      "c18_entry"
+    ],
+    "term_context": {
+      "c18_initialization": {
+        "definition": "モジュールを読み込む際に定義などを作る処理。",
+        "explanation": "初回の通常のimportではファイルのトップレベルが実行されます。",
+        "example": "import calc"
+      },
+      "c18_name": {
+        "definition": "モジュール名やトップレベル環境の識別に使う特別な名前。",
+        "explanation": "直接起動時は__main__、通常のimport時はモジュール名です。",
+        "example": "__name__ == '__main__'"
+      },
+      "c18_entry": {
+        "definition": "プログラムの実行を開始する入口。",
+        "explanation": "main.pyを起動する場合、そのトップレベルが入口になります。",
+        "example": "python main.py"
+      }
+    },
+    "question": "main.pyからcalc.pyをimportした場合、calc.pyのif __name__ == '__main__':の中は通常どうなりますか？",
+    "options": [
+      "関数定義も含めファイル全体を無効化",
+      "常に直接起動時と同じ",
+      "条件が偽なので中の文を実行しない"
+    ],
+    "correct": 2,
+    "feedback": [
+      "ifの外は通常実行されます。",
+      "直接起動とimportは区別されます。",
+      "importされたcalcの__name__はcalcです。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：起動の条件",
+    "extra_questions": [
+      {
+        "question": "通常の同じプロセスで同じモジュール名を二回importした場合、初期化について適切な説明はどれですか？",
+        "options": [
+          "毎回必ず再実行する",
+          "通常は読み込んだモジュールを再利用",
+          "二回目は必ず例外"
+        ],
+        "correct": 1,
+        "feedback": [
+          "通常はキャッシュを利用します。",
+          "毎回新規起動するわけではありません。",
+          "二回目もimportできます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：importの再利用"
+      },
+      {
+        "question": "直接実行時だけ行いたい表示をどこへ置きますか？",
+        "options": [
+          "__name__を比較するifの内側",
+          "モジュールの最初に無条件で置く",
+          "import文そのものに埋め込む"
+        ],
+        "correct": 0,
+        "feedback": [
+          "直接実行時だけ条件を成立させます。",
+          "import時にも表示されます。",
+          "importの構文ではありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：入口の分離"
+      }
+    ]
+  },
+  {
+    "id": "R3-18.3",
+    "stable_id": "packages",
+    "chapter": "第18章",
+    "title": "複数モジュールと外部ライブラリ",
+    "goal": "モジュール、パッケージ、ライブラリ、配布単位と依存を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：モジュール、パッケージ、ライブラリ、配布単位と依存を区別する。",
+    "source": "https://docs.python.org/3.14/tutorial/modules.html、https://pip.pypa.io/en/stable/user_guide/",
+    "prerequisites": [
+      "module",
+      "env",
+      "paths"
+    ],
+    "introduces": [
+      "packages"
+    ],
+    "body": "<p>複数の機能を関連する名前の下で整理したい場合、Pythonの<span data-reviewed-term=\"c18_package\">パッケージ</span>を利用できます。次の配置ではshopがパッケージ、shop.calcがその中のモジュールです。字下げはディレクトリの包含関係を表します。</p><p>模擬配置</p><pre class=\"prediction\">project/\n  main.py\n  shop/\n    __init__.py\n    calc.py</pre><p>shop/calc.py</p><pre class=\"prediction\">def unit_cost(n):\n    return n * 80\n</pre><p>main.py</p><pre class=\"prediction\">from shop.calc import unit_cost\nprint(unit_cost(4))\n</pre><p>__init__.pyは通常のパッケージを作るためのファイルです。この例では空です（このファイルを用いない種類のパッケージもあります）。from shop.calc import unit_costはshop.calcから関数を取得してunit_costという名前を使えるようにし、320を表示します。</p><p>再利用可能な機能をまとめたものを<span data-reviewed-term=\"c18_library\">ライブラリ</span>と呼びます。Python付属のmathモジュール、自分で書いたshopパッケージ、別途導入するライブラリは入手先や管理方法が異なります。プログラムが動くために外部から必要とする機能などを<span data-reviewed-term=\"c18_external\">外部依存</span>と呼びます。再利用の方法によっては、アプリ全体の構造や実行の仕組みを提供する<span data-reviewed-term=\"c18_framework\">フレームワーク</span>もあります。ライブラリとフレームワークは厳密に排他的な分類ではありません。</p><p>インストールの単位となる<span data-reviewed-term=\"c18_distribution\">配布パッケージ</span>と、importで指定するモジュール・パッケージ名も別です。例えば画像処理のPillowという配布パッケージはPILという名前で利用します。AIが示したimport名だけから勝手に同じ名前の配布物をインストールせず、公式資料で出所・名前・対応する版を確認します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "隔離したパッケージの読解",
+        "code": "import sys, subprocess, tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"shop/__init__.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"shop/__init__.py\").write_text(\"\", encoding='utf-8')\n    (root / \"shop/calc.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"shop/calc.py\").write_text(\"def unit_cost(n):\\n    return n * 80\\n\", encoding='utf-8')\n    (root / \"main.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"main.py\").write_text(\"from shop.calc import unit_cost\\nprint(unit_cost(4))\\n\", encoding='utf-8')\n    result = subprocess.run([sys.executable, \"main.py\"], cwd=root, capture_output=True, text=True, encoding='utf-8', check=True)\n    print(result.stdout, end='')",
+        "stdout": "320\n",
+        "task": "階層のモジュール名を確認する。",
+        "external_only": true
+      }
+    ],
+    "terms": [
+      "c18_package",
+      "c18_library",
+      "c18_external",
+      "c18_framework",
+      "c18_distribution"
+    ],
+    "term_context": {
+      "c18_package": {
+        "definition": "関連するモジュールを階層的な名前で整理するモジュールの一種。",
+        "explanation": "shop.calcのように階層名でアクセスできます。",
+        "example": "shop/calc.py"
+      },
+      "c18_library": {
+        "definition": "再利用できる機能をまとめたもの。",
+        "explanation": "複数モジュールを含むことがあります。",
+        "example": "Pythonの標準ライブラリ（mathなど）"
+      },
+      "c18_external": {
+        "definition": "動作のために必要とする外部のソフトウェアなど。",
+        "explanation": "pytestを使うテストにはpytestの導入が必要です。",
+        "example": "外部のテスト道具"
+      },
+      "c18_framework": {
+        "definition": "アプリの基本構造や実行の仕組みを提供する再利用可能な枠組み。",
+        "explanation": "枠組みが決めた場所に処理を書く場合があります。",
+        "example": "Webアプリの枠組み"
+      },
+      "c18_distribution": {
+        "definition": "インストール・配布の単位となるソフトウェア。",
+        "explanation": "importで使う名前と配布名は一致しない場合があります。",
+        "example": "配布名Pillow、import名PIL"
+      }
+    },
+    "question": "from shop.calc import unit_costのshop.calcは何を指定しますか？",
+    "options": [
+      "階層的なモジュール名",
+      "端末の作業ディレクトリそのもの",
+      "配布物の価格"
+    ],
+    "correct": 0,
+    "feedback": [
+      "パッケージshop内のcalcを指定します。",
+      "ファイル配置を利用しますが、パス文字列ではありません。",
+      "料金とは無関係です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：パッケージとモジュール",
+    "extra_questions": [
+      {
+        "question": "配布名とimport名について適切な説明はどれですか？",
+        "options": [
+          "import名は必ずファイル拡張子付き",
+          "常に同じでなければならない",
+          "一致しない場合がある"
+        ],
+        "correct": 2,
+        "feedback": [
+          "通常は.pyを付けません。",
+          "公式資料で対応を確認します。",
+          "配布と実行時の名前は別です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：配布と名前"
+      },
+      {
+        "question": "AIが未知のライブラリを使うよう提案しました。導入前に何を確認しますか？",
+        "options": [
+          "名前が短いか",
+          "公式資料の出所・実在性・対応版",
+          "importが一行か"
+        ],
+        "correct": 1,
+        "feedback": [
+          "長さは安全性を示しません。",
+          "実在する正しい配布物を選びます。",
+          "行数では判断できません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：導入の確認"
+      }
+    ]
+  },
+  {
+    "id": "R3-18.4",
+    "stable_id": "install",
+    "chapter": "第18章",
+    "title": "依存を安全に揃える",
+    "goal": "環境、配布物、版、依存関係の指定と再現性を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：環境、配布物、版、依存関係の指定と再現性を区別する。",
+    "source": "https://pip.pypa.io/en/stable/user_guide/",
+    "prerequisites": [
+      "packages",
+      "terminal",
+      "env"
+    ],
+    "introduces": [
+      "install"
+    ],
+    "body": "<p>他の人が作ったプログラムを動かすために追加の配布パッケージが必要な場合があります。導入先は第14章の仮想環境などで分けます。Pythonの配布パッケージ管理の道具に<span data-reviewed-term=\"c18_pip\">pip</span>があります。python -m pipは、指定したpythonでpipというモジュールをプログラムとして起動する端末の指示です。</p><p>次の記録は導入方法の読み方を示す模擬例です。実際にネットから取得した結果ではありません。既存の環境へ無条件に実行する必要はありません。</p><p>教材用の端末指示（模擬）</p><pre class=\"prediction\">python -m pip --version\npython -m pip install 'pytest==8.3.5'\npython -m pip install -r requirements.txt</pre><p>一行目で選ばれたpipを確認します。二行目はpytestという実在する配布パッケージの特定の版を指定する例です。8.3.5は説明用の固定値であり、現在の推奨版という意味ではありません。OSやシェルによって引用符の扱いは異なります。三行目はrequirements.txtを読み込んで指定されたものを導入する指示です。</p><p>他のソフトウェアを必要とする関係が<span data-reviewed-term=\"c18_dependency\">依存関係</span>です。例えばアプリがAを必要とし、AがBを必要とするならBは間接的な依存です。利用する版の範囲を定める<span data-reviewed-term=\"c18_constraint\">バージョン制約</span>には==や&gt;=などが使われます。</p><p>requirements.txtの例</p><pre class=\"prediction\">pytest==8.3.5</pre><p><span data-reviewed-term=\"c18_requirements\">requirementsファイル</span>は要求をまとめたファイルです。この一行だけではpytestがさらに必要とする全依存の版まで固定するとは限りません。<span data-reviewed-term=\"c18_lock\">ロックファイル</span>は依存解決の具体的な結果を記録します。使う道具によって形式や保証範囲は異なり、全環境で同じ動作を自動で保証するわけでもありません。pyproject.tomlはプロジェクトのメタデータや依存の指定などにも使われます。詳細な記法は参照で十分です。</p><p>導入する前に公式資料から配布物の名前、配布元、必要な版、ライセンス、対象環境を確認します。知らないパッケージを試しに入れる、システム全体のPythonを上書きする、機密情報を含む設定を共有する、といった操作は避けます。教材の基本評価は実際のネットアクセスやインストールを要求しません。</p>",
+    "detail": "",
+    "examples": [],
+    "terms": [
+      "c18_pip",
+      "c18_dependency",
+      "c18_constraint",
+      "c18_requirements",
+      "c18_lock"
+    ],
+    "term_context": {
+      "c18_pip": {
+        "definition": "Pythonの配布パッケージを導入・管理する道具。",
+        "explanation": "python -m pipで指定したPython環境のpipを起動します。",
+        "example": "python -m pip --version"
+      },
+      "c18_dependency": {
+        "definition": "あるソフトウェアの動作に別のソフトウェアなどが必要となる関係。",
+        "explanation": "テスト用のpytestにも他の依存があり得ます。",
+        "example": "アプリ→配布パッケージ"
+      },
+      "c18_constraint": {
+        "definition": "利用可能な版の条件を指定する表現。",
+        "explanation": "==8.3.5はその版を指定します。",
+        "example": "pytest==8.3.5"
+      },
+      "c18_requirements": {
+        "definition": "pipなどに導入する要求をまとめて渡すファイル。",
+        "explanation": "各行に配布名や制約を記述します。",
+        "example": "requirements.txt"
+      },
+      "c18_lock": {
+        "definition": "解決済みの依存の具体的な版などを記録して再現性を高めるファイル。",
+        "explanation": "直接依存だけでなく間接依存の版などを保存する形式があります。",
+        "example": "固定された依存の記録"
+      }
+    },
+    "question": "python -m pip install -r requirements.txtが指定する主なことはどれですか？",
+    "options": [
+      "すべてのPythonを削除する",
+      "指定ファイルの導入要求に従う",
+      "現在のPythonのソースを編集する"
+    ],
+    "correct": 1,
+    "feedback": [
+      "削除操作ではありません。",
+      "ファイルから要求を読みます。",
+      "パッケージ導入の指示です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：端末の指示",
+    "extra_questions": [
+      {
+        "question": "pytest==8.3.5だけを指定した場合、何が分かりますか？",
+        "options": [
+          "すべての間接依存も必ず固定",
+          "必ず最新のpytestを使う",
+          "pytestの版を固定する指定"
+        ],
+        "correct": 2,
+        "feedback": [
+          "別の依存の版は別の条件に従います。",
+          "最新かどうかを指定していません。",
+          "指定した版を要求します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：版と依存"
+      },
+      {
+        "question": "二つのアプリで異なる依存の版が必要です。どの対応を優先しますか？",
+        "options": [
+          "仮想環境を分けて要求を管理する",
+          "現在の環境を毎回壊して作り直す",
+          "両方を無確認で最新版にする"
+        ],
+        "correct": 0,
+        "feedback": [
+          "対象アプリごとに分離して確認します。",
+          "他の作業にも影響します。",
+          "互換性を壊す場合があります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：環境管理"
+      }
+    ]
+  },
+  {
+    "id": "R3-18.5",
+    "stable_id": "docs-api",
+    "chapter": "第18章",
+    "title": "ドキュメントから使い方を調べる",
+    "goal": "未知の機能について出所・引数・結果・制約を確認する。",
+    "track": "python",
+    "example": "この節の到達目標：未知の機能について出所・引数・結果・制約を確認する。",
+    "source": "https://docs.python.org/3.14/library/math.html",
+    "prerequisites": [
+      "module",
+      "arguments",
+      "install"
+    ],
+    "introduces": [
+      "docs-api"
+    ],
+    "body": "<p>AIが「math.square_root」という名前を提案したとしても、実在するかは確認が必要です。コードから機能を利用する取り決めや接点を<span data-reviewed-term=\"c18_api\">API</span>と呼びます。APIはネット上のサービスを呼ぶ方法だけではなく、Pythonの関数などの利用方法も含みます。</p><p>機能の利用方法や契約を説明する<span data-reviewed-term=\"c18_documentation\">ドキュメント</span>を読みます。Python 3.14の公式math資料を開き、関数名sqrtを探す手順を考えます。例えば<a href=\"https://docs.python.org/3.14/library/math.html#math.sqrt\">math.sqrtの公式説明</a>ではsqrt(x)の形と平方根を返す機能を確認できます。引数をどのように受け取るかを表す情報を<span data-reviewed-term=\"c18_signature\">シグネチャ</span>と呼びます。引数の数だけでなく、許容される値、戻り値、例外も別に確認します。</p><div class=\"edu-table\"><table><thead><tr><th>確認する項目</th><th>math.sqrtの例</th></tr></thead><tbody><tr><td>対象の版・出所</td><td>Python 3.14公式math</td></tr><tr><td>呼出し形</td><td>math.sqrt(x)</td></tr><tr><td>結果</td><td>実数の平方根（float）</td></tr><tr><td>対象外</td><td>負の実数ではValueError</td></tr></tbody></table></div><p>この表は公式資料から調べる観点を整理したものです。次のコードでは許容される25と、対象外の-1を確認します。</p><pre><code>import math\nprint(math.sqrt(25))\ntry:\n    math.sqrt(-1)\nexcept ValueError:\n    print('負数は対象外')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5.0\n負数は対象外</pre></div><p>負の実数の複素数としての平方根が必要なら別の機能を選ぶ必要があります。存在しない名前をAIに直させるだけでなく、要求に適する機能か確認します。ライブラリの版によって変更・廃止された機能があるので、実際の環境の版に合う資料を読みます。配布や変更を行う場合は<span data-reviewed-term=\"c18_license\">ライセンス</span>も確認します。すべての関数を覚えるのではなく、必要な機能を探して小さく検証できるようにします。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "公式の契約を確認する",
+        "code": "import math\nprint(math.sqrt(25))\ntry:\n    math.sqrt(-1)\nexcept ValueError:\n    print('負数は対象外')",
+        "stdout": "5.0\n負数は対象外\n",
+        "task": "実数の平方根と例外を確認する。"
+      }
+    ],
+    "terms": [
+      "c18_api",
+      "c18_documentation",
+      "c18_signature",
+      "c18_license"
+    ],
+    "term_context": {
+      "c18_api": {
+        "definition": "ソフトウェアの機能を他のコードから利用するための取り決めや接点。",
+        "explanation": "関数の名前・引数・戻り値・制約などを含みます。",
+        "example": "math.sqrt(x)"
+      },
+      "c18_documentation": {
+        "definition": "利用方法や仕様などを説明する資料。",
+        "explanation": "公式資料から実在する機能の契約を確認します。",
+        "example": "Python 3.14 math"
+      },
+      "c18_signature": {
+        "definition": "関数などの引数の受け取り方や注釈を表す情報。",
+        "explanation": "sqrt(x)はxを受け取ります。",
+        "example": "math.sqrt(x)"
+      },
+      "c18_license": {
+        "definition": "ソフトウェアの使用・配布・変更などについて定めた条件。",
+        "explanation": "配布物の公式情報で確認します。",
+        "example": "Python Software Foundation License"
+      }
+    },
+    "question": "APIについて適切な説明はどれですか？",
+    "options": [
+      "関数などを利用する取り決めも含む",
+      "HTTP通信だけを意味する",
+      "常に一つのファイル名を指す"
+    ],
+    "correct": 0,
+    "feedback": [
+      "呼出し形や契約もAPIの一部です。",
+      "一般にはより広い概念です。",
+      "ファイル名だけではありません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：APIの範囲",
+    "extra_questions": [
+      {
+        "question": "未知の関数を使うとき、名前と引数の数以外に何を調べますか？",
+        "options": [
+          "コードの文字数だけ",
+          "入力条件・戻り値・例外",
+          "公式ページの色"
+        ],
+        "correct": 1,
+        "feedback": [
+          "契約を確認できません。",
+          "実際の処理で必要な条件です。",
+          "画面の色は契約ではありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：契約の確認"
+      },
+      {
+        "question": "公式資料でmath.sqrtが負の実数を受け付けないと確認しました。負数も入力される仕様ならどうしますか？",
+        "options": [
+          "戻り値をすべて0にする",
+          "例外を常に無視する",
+          "拒否または適切な別機能を仕様から決める"
+        ],
+        "correct": 2,
+        "feedback": [
+          "0が正しいという根拠がありません。",
+          "不具合を隠す場合があります。",
+          "要求する振る舞いから決めます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：仕様とAPI"
+      }
+    ]
+  },
+  {
+    "id": "R3-18.6",
+    "stable_id": "standard-tools",
+    "chapter": "第18章",
+    "title": "標準ライブラリを目的から探して使う",
+    "goal": "深いコピーを実行し、浅いコピーや意図的共有との違いを確認する。",
+    "track": "python",
+    "example": "この節の到達目標：深いコピーを実行し、浅いコピーや意図的共有との違いを確認する。",
+    "source": "https://docs.python.org/3.14/library/copy.html、https://docs.python.org/3.14/tutorial/modules.html",
+    "prerequisites": [
+      "docs-api",
+      "copy",
+      "rounding",
+      "paths"
+    ],
+    "introduces": [
+      "standard-tools"
+    ],
+    "body": "<p>第9章で扱った入れ子のリストの参照共有を、標準ライブラリcopyを使って再確認します。例えば入れ子になった測定記録の外側だけをコピーしても、内側のリストは共有されたままです。このような<span data-reviewed-term=\"shallow_copy\">浅いコピー</span>と異なり、内部の参照をたどって複製する<span data-reviewed-term=\"deep_copy\">深いコピー</span>を行う機能としてcopy.deepcopyがあります。<a href=\"https://docs.python.org/3.14/library/copy.html\">公式copy資料</a>で二種類のコピーの説明を確認できます。</p><pre><code>import copy\noriginal = [[1, 2]]\nshallow = original.copy()\ndeep = copy.deepcopy(original)\nshallow[0][0] = 9\nprint(original, shallow, deep)\nprint(original is shallow, original[0] is shallow[0])\nprint(original[0] is deep[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[9, 2]] [[9, 2]] [[1, 2]]\nFalse True\nFalse</pre></div><p>originalとshallowの外側は別のリストですが、内側は同じリストです。shallowの内側を変更するとoriginalも9になります。一方deepでは、この例の内側も別なので元の1を保っています。isを用いた<span data-reviewed-term=\"identity\">同一性</span>の比較で、値の一致だけでは分からない参照関係を調べます。</p><div class=\"edu-table\"><table><thead><tr><th>コピー後の比較</th><th>浅いコピー</th><th>深いコピー</th></tr></thead><tbody><tr><td>元との外側の共有</td><td>なし</td><td>なし</td></tr><tr><td>元との内側の共有</td><td>あり</td><td>なし（この例）</td></tr></tbody></table></div><p>表は上の例で元とコピーのどのリストが同じかを比較します。深いコピーでもすべての対象を必ず別にするわけではありません。元の構造で意図的に同じ対象を二回参照していた場合、コピー先でもその共有関係が保たれることがあります。</p><pre><code>import copy\nrow = [0, 0]\noriginal = [row, row]\nnew = copy.deepcopy(original)\nnew[0][0] = 7\nprint(original)\nprint(new)\nprint(new[0] is new[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[0, 0], [0, 0]]\n[[7, 0], [7, 0]]\nTrue</pre></div><p>newの二行は同じコピーされた内側のリストを参照しています。そのため一行目の変更が二行目にも現れます。しかしoriginalの行は0のままです。すべての行を独立させる要求なら、最初から別々に行を作る設計も検討します。deepcopyは再帰的な構造の重複処理を避ける仕組みを持ちますが、細部は参照で十分です。</p><p>標準機能を探す際は目的から調べます。例えば数値の近似比較はmath.isclose、パス操作はpathlib、日時はdatetime、乱数はrandom、反復の補助はitertoolsです。乱数を秘密情報の生成へ使うなど、用途ごとに契約を確認します。一覧の暗記は必要ありません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "浅いコピーと深いコピー",
+        "code": "import copy\noriginal = [[1, 2]]\nshallow = original.copy()\ndeep = copy.deepcopy(original)\nshallow[0][0] = 9\nprint(original, shallow, deep)\nprint(original is shallow, original[0] is shallow[0])\nprint(original[0] is deep[0])",
+        "stdout": "[[9, 2]] [[9, 2]] [[1, 2]]\nFalse True\nFalse\n",
+        "task": "内側の共有と独立を確認する。"
+      },
+      {
+        "title": "コピー先にも残る共有関係",
+        "code": "import copy\nrow = [0, 0]\noriginal = [row, row]\nnew = copy.deepcopy(original)\nnew[0][0] = 7\nprint(original)\nprint(new)\nprint(new[0] is new[1])",
+        "stdout": "[[0, 0], [0, 0]]\n[[7, 0], [7, 0]]\nTrue\n",
+        "task": "元からの独立とコピー先内部の共有を区別。"
+      }
+    ],
+    "terms": [
+      "shallow_copy",
+      "deep_copy",
+      "identity"
+    ],
+    "term_context": {
+      "shallow_copy": {
+        "definition": "外側の新しい対象を作り、内側への参照を引き継ぐコピー。",
+        "explanation": "内側のリストは元と共有されます。",
+        "example": "a.copy()"
+      },
+      "deep_copy": {
+        "definition": "内部の参照関係をたどって必要な複製を作るコピー。",
+        "explanation": "deepcopyで入れ子のリストも独立させられる場合があります。",
+        "example": "copy.deepcopy(a)"
+      },
+      "identity": {
+        "definition": "個々のオブジェクトを他と区別する性質。",
+        "explanation": "isで同じ対象か確認します。",
+        "example": "a[0] is b[0]"
+      }
+    },
+    "question": "次のコードで元のリストの内容はどうなりますか？",
+    "options": [
+      "[[7]]",
+      "[7]",
+      "[[2]]"
+    ],
+    "correct": 2,
+    "feedback": [
+      "deepcopyでこの内側も別になります。",
+      "外側は入れ子です。",
+      "変更前の2が残ります。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：深いコピー",
+    "question_code": [
+      {
+        "code": "import copy\na = [[2]]\nb = copy.deepcopy(a)\nb[0][0] = 7\nprint(a)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "import copy\na = [[2]]\nb = copy.deepcopy(a)\nb[0][0] = 7\nprint(a)",
+        "stdout": "[[2]]\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "深いコピー先の二つの要素が同じ内側リストを指していました。片方の内側を変更するとどうなりますか？",
+        "options": [
+          "コピー先の他方にも変更が見える",
+          "元のリストも必ず変更される",
+          "二つの要素は必ず別になる"
+        ],
+        "correct": 0,
+        "feedback": [
+          "共有対象への変更なので両方から見えます。",
+          "元との共有は別の問題です。",
+          "深いコピーでも内部共有を保存する場合があります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：内部共有"
+      },
+      {
+        "question": "パスの組み立て方が必要です。まず何をしますか？",
+        "options": [
+          "全標準ライブラリを暗記する",
+          "pathlibなどの公式資料で契約を調べる",
+          "無名の外部パッケージを入れる"
+        ],
+        "correct": 1,
+        "feedback": [
+          "目的に必要なものを調べます。",
+          "適切な標準機能を確認します。",
+          "出所と必要性を確認する前に導入しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：目的別探索"
+      }
+    ]
+  },
+  {
+    "id": "R3-18.7",
+    "stable_id": "regex",
+    "chapter": "第18章",
+    "title": "文字列のパターンを読む（選択学習）",
+    "goal": "正規表現の目的と短いパターンの判定を理解する。",
+    "track": "python",
+    "example": "この節の到達目標：正規表現の目的と短いパターンの判定を理解する。",
+    "source": "https://docs.python.org/3.14/library/re.html",
+    "prerequisites": [
+      "text-ops",
+      "format",
+      "boolean-logic",
+      "docs-api",
+      "module"
+    ],
+    "introduces": [
+      "regex"
+    ],
+    "body": "<p>この節は選択学習（任意・飛ばしてよい）です。基本ルートの修了条件には影響しません。入力文字列が決められた形式かを確認したい場合、例えば会員番号はASCIIの数字0〜9だけを一文字以上含むという条件を考えます。</p><p>文字の並びの条件を記述する方法に<span data-reviewed-term=\"c18_regex\">正規表現</span>があります。その条件を<span data-reviewed-term=\"c18_pattern\">パターン</span>と呼び、対象が条件に適合することを<span data-reviewed-term=\"c18_match\">マッチ</span>と呼びます。Pythonの標準ライブラリreにこの機能があります。</p><pre><code>import re\nfor s in ['123', '12A', '', '１２']:\n    print(re.fullmatch('[0-9]+', s) is not None)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse\nFalse</pre></div><p>re.fullmatchは文字列全体がパターンに合えばマッチの情報を表すオブジェクトを返し、合わなければNoneを返します。そのためis not Noneで合ったかを真偽値にします。[0-9]はASCII数字のどれか一文字、+は直前のまとまりを一回以上繰り返すという指定です。角括弧はこの文字列の中ではリストを作るPython構文ではなく、正規表現の記号です。</p><p>123は三文字とも数字、12AはAを含み、空文字列は一回以上を満たしません。全角の１２もこのASCII数字の条件には合いません。\\dのような別の指定ではUnicodeの数字も対象になる場合があるので、仕様に合わせて選びます。文字列の一部に合うかを調べるsearchとは異なります。複雑なパターン、文字クラス、繰り返し、取り出した部分の利用方法は<a href=\"https://docs.python.org/3.14/library/re.html\">公式re資料</a>で必要時に確認してください。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "文字列全体が数字か確認",
+        "code": "import re\nfor s in ['123', '12A', '', '１２']:\n    print(re.fullmatch('[0-9]+', s) is not None)",
+        "stdout": "True\nFalse\nFalse\nFalse\n",
+        "task": "ASCII数字一文字以上という条件。"
+      }
+    ],
+    "terms": [
+      "c18_regex",
+      "c18_pattern",
+      "c18_match"
+    ],
+    "term_context": {
+      "c18_regex": {
+        "definition": "文字の並びに対するパターンを表す記法。",
+        "explanation": "数字だけの文字列かどうかを判定できます。",
+        "example": "[0-9]+"
+      },
+      "c18_pattern": {
+        "definition": "文字の並びが満たす条件の記述。",
+        "explanation": "[0-9]はASCII数字一文字を表します。",
+        "example": "[0-9]+"
+      },
+      "c18_match": {
+        "definition": "指定パターンが対象文字列に適合すること。",
+        "explanation": "fullmatchは文字列全体を対象にします。",
+        "example": "re.fullmatch('[0-9]+', '123')"
+      }
+    },
+    "question": "このパターンに文字列全体が合うかを調べる関数はどれですか？",
+    "options": [
+      "str",
+      "re.fullmatch",
+      "int"
+    ],
+    "correct": 1,
+    "feedback": [
+      "strは文字列を得る機能です。",
+      "文字列全体を照合します。",
+      "intは整数への変換です。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：全体の照合",
+    "extra_questions": [
+      {
+        "question": "[0-9]+に合う文字列はどれですか？",
+        "options": [
+          "42",
+          "A1",
+          "空文字列"
+        ],
+        "correct": 0,
+        "feedback": [
+          "ASCII数字が二文字あります。",
+          "Aは対象外です。",
+          "+は一回以上必要です。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：パターン"
+      },
+      {
+        "question": "次のコードの表示は何ですか？",
+        "options": [
+          "True",
+          "'A12'",
+          "False"
+        ],
+        "correct": 2,
+        "feedback": [
+          "文字列全体ではAが条件外です。",
+          "真偽値を表示します。",
+          "Noneが返るためis not NoneはFalseです。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：照合結果",
+        "question_code": [
+          {
+            "code": "import re\nprint(re.fullmatch('[0-9]+', 'A12') is not None)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "import re\nprint(re.fullmatch('[0-9]+', 'A12') is not None)",
+            "stdout": "False\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-18.8",
+    "stable_id": "pytest-use",
+    "chapter": "第18章",
+    "title": "テストを実行する道具とテストファイル",
+    "goal": "テスト関数の定義・収集・実行・結果報告を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：テスト関数の定義・収集・実行・結果報告を区別する。",
+    "source": "https://docs.pytest.org/en/stable/getting-started.html",
+    "prerequisites": [
+      "docs-api",
+      "install",
+      "test-level",
+      "assertion",
+      "paths"
+    ],
+    "introduces": [
+      "pytest-use"
+    ],
+    "body": "<p>第13章ではassertを用いるテスト関数を自分で呼び出しました。テストの数が増えたとき、対象を探して実行し、失敗した箇所をまとめて報告する<span data-reviewed-term=\"c18_runner\">テストランナー</span>が便利です。Pythonの外部のテストランナーの一つが<span data-reviewed-term=\"c18_pytest\">pytest</span>です。利用には対応する環境に導入されている必要があります。</p><p>calc.py</p><pre class=\"prediction\">def fee(n):\n    return n * 120\n</pre><p>test_calc.py</p><pre class=\"prediction\">from calc import fee\ndef test_fee():\n    assert fee(3) == 360\n</pre><p>calc.pyには機能本体、test_calc.pyには検査を置きます。test_feeを定義しただけではassertはまだ実行されません。通常のpytestの規則ではtest_で始まるファイルや関数などが対象になります。このような収集を<span data-reviewed-term=\"c18_discovery\">テストの自動発見</span>と呼びます。</p><p>端末から対象ディレクトリでpython -m pytestを実行する例を考えます。次は同じcalc.pyとtest_calc.pyを一時ディレクトリで実行して得た実ログの要点です。CPython 3.13.5・pytest 9.0.2で、実行時間等を省いた抜粋です。</p><p>正常例の実ログ抜粋（終了コード0）</p><pre class=\"prediction\">1 passed in 0.00s</pre><p>calc.pyの120を100に変更した失敗例の実ログ抜粋（終了コード1）</p><pre class=\"prediction\">E       assert 300 == 360\nE        +  where 300 = fee(3)\n1 failed in 0.03s</pre><p>正常例では1件のテストが成功し、失敗例では期待360と実際300の不一致が報告されました。収集されたテストの数と対象を確かめ、期待・実値を比較します。収集数が0の場合は、合格数だけを見て成功と判断しません。</p><p>この教材の隔離したCPython検査では、まず同じファイルからtest_feeを明示的に呼び出す対照例を実行対象とします。この対照例はpytestによる収集・報告の検査とは別です。上の実ログとは区別し、CIでも隔離したpytestの成功・失敗を検査する構成にします。テスト用のassertを利用者入力の拒否処理に使わない点は変わりません。fixtureや複数入力をまとめる記法は必要時に<a href=\"https://docs.pytest.org/en/stable/getting-started.html\">公式pytest資料</a>で参照します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "テスト関数を手動実行する対照例",
+        "code": "import sys, subprocess, tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"calc.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"calc.py\").write_text(\"def fee(n):\\n    return n * 120\\n\", encoding='utf-8')\n    (root / \"test_calc.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"test_calc.py\").write_text(\"from calc import fee\\ndef test_fee():\\n    assert fee(3) == 360\\n\", encoding='utf-8')\n    result = subprocess.run([sys.executable, \"-c\", \"from test_calc import test_fee; test_fee(); print('OK')\"], cwd=root, capture_output=True, text=True, encoding='utf-8', check=True)\n    print(result.stdout, end='')",
+        "stdout": "OK\n",
+        "task": "pytestなしでも関数のassertを確認する。",
+        "external_only": true
+      }
+    ],
+    "terms": [
+      "c18_runner",
+      "c18_pytest",
+      "c18_discovery"
+    ],
+    "term_context": {
+      "c18_runner": {
+        "definition": "テストを探して実行し、結果をまとめる道具。",
+        "explanation": "複数のテストを一つずつ手動呼出しせず確認できます。",
+        "example": "pytest"
+      },
+      "c18_pytest": {
+        "definition": "Pythonのテストを収集・実行する外部の道具。",
+        "explanation": "test_で始まるテストなどを収集できます。",
+        "example": "python -m pytest"
+      },
+      "c18_discovery": {
+        "definition": "定められた規則に従って実行対象のテストを見つける処理。",
+        "explanation": "test_calc.pyのtest_fee関数を見つける設定が一般的です。",
+        "example": "test_fee"
+      }
+    },
+    "question": "test_calc.pyにtest_feeを定義しただけで、その中のassertは実行されますか？",
+    "options": [
+      "必ず実行される",
+      "ファイルを保存すれば実行される",
+      "呼出しやランナーによる実行が必要"
+    ],
+    "correct": 2,
+    "feedback": [
+      "定義時に本体は実行されません。",
+      "保存と実行は別です。",
+      "関数を実際に呼び出して検査します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：定義と実行",
+    "extra_questions": [
+      {
+        "question": "pytestの結果にcollected 0 itemsとありました。何を確認しますか？",
+        "options": [
+          "全機能の正しさが証明されたと判断",
+          "収集対象のファイル名や実行位置",
+          "assertをすべて削除"
+        ],
+        "correct": 1,
+        "feedback": [
+          "テストが実行されていません。",
+          "対象の収集規則と場所を確認します。",
+          "検査を消してはいけません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：収集の確認"
+      },
+      {
+        "question": "失敗したテストを調べる際に何を確認しますか？",
+        "options": [
+          "対象版、入力、期待値と実際の結果",
+          "合格表示の色だけ",
+          "テストを通すため期待値を実際値に変える"
+        ],
+        "correct": 0,
+        "feedback": [
+          "原因と仕様を照合します。",
+          "色では判定できません。",
+          "期待値を仕様から決めます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：実行証拠"
+      }
+    ]
+  },
+  {
+    "id": "R3-18.9",
+    "stable_id": "annotations",
+    "chapter": "第18章",
+    "title": "型注釈を読んで契約を理解する",
+    "goal": "型ヒント、実行時の検証、静的検査を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：型ヒント、実行時の検証、静的検査を区別する。",
+    "source": "https://docs.python.org/3.14/library/typing.html",
+    "prerequisites": [
+      "typing",
+      "function-contract",
+      "docs-api"
+    ],
+    "introduces": [
+      "annotations"
+    ],
+    "body": "<p>関数を呼ぶ側が、どの型の値を渡し、どの型を受け取ることが期待されるか分かると便利です。Pythonではその情報をコードに書けます。この記述を<span data-reviewed-term=\"c18_annotation\">型注釈</span>、型に関する手掛かりとして<span data-reviewed-term=\"c18_hint\">型ヒント</span>と呼びます。</p><pre><code>def label(n: int) -&gt; str:\n    return '番号:' + str(n)\nprint(label(4))\nprint(label('A'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>番号:4\n番号:A</pre></div><p>n: intはnに整数を渡す意図、-&gt; strは文字列を返す意図を示します。しかし通常のPythonはこの注釈だけで入力を拒否するわけではありません。label('A')でもstr(n)で文字列を作る処理が実行されます。型注釈を付けることと、入力型の検証を実装することは別です。</p><pre><code>def double(n: int) -&gt; int:\n    if type(n) is not int:\n        raise TypeError('整数が必要')\n    return n * 2\nprint(double(3))\ntry:\n    double('3')\nexcept TypeError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n拒否</pre></div><p>この例はtype(n) is not intという条件を実行して、組み込みint型そのもの以外を拒否します。文字列を渡すとTypeErrorになるのは注釈ではなくifとraiseの処理のためです。サブクラスも許す契約ならisinstanceなど別の判定を選びます。型注釈だけでは値の範囲や単位も表し切れないので、仕様・説明・テストを併用します。</p><p>通常のプログラムの実行とは別に、コードを解析して型の不整合などを報告する<span data-reviewed-term=\"c18_checker\">静的型チェッカー</span>があります。例えばintを要求する関数にstrを渡している箇所を指摘できます。使う道具や設定によって検出できる範囲は異なり、全ての不具合を見つけるものではありません。</p><p>list[int]は整数を要素とするリストという型ヒント、int | Noneは整数またはNoneという意図の表現です。これらは型の組み合わせを読むための記法であり、詳細は必要時に<a href=\"https://docs.python.org/3.14/library/typing.html\">typingの公式資料</a>で調べます。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "型注釈だけでは強制しない",
+        "code": "def label(n: int) -> str:\n    return '番号:' + str(n)\nprint(label(4))\nprint(label('A'))",
+        "stdout": "番号:4\n番号:A\n",
+        "task": "注釈と実際の実行を区別する。"
+      },
+      {
+        "title": "実行時の入力検証",
+        "code": "def double(n: int) -> int:\n    if type(n) is not int:\n        raise TypeError('整数が必要')\n    return n * 2\nprint(double(3))\ntry:\n    double('3')\nexcept TypeError:\n    print('拒否')",
+        "stdout": "6\n拒否\n",
+        "task": "実行時の制約は別途実装する。"
+      }
+    ],
+    "terms": [
+      "c18_annotation",
+      "c18_hint",
+      "c18_checker"
+    ],
+    "term_context": {
+      "c18_annotation": {
+        "definition": "名前や関数の引数・戻り値などの型に関する情報を記述するもの。",
+        "explanation": "n: intや-> strで意図を示します。",
+        "example": "def label(n: int) -> str:"
+      },
+      "c18_hint": {
+        "definition": "型注釈などで型の情報を伝えるもの。",
+        "explanation": "利用者や静的な検査道具が契約を理解する助けになります。",
+        "example": "n: int"
+      },
+      "c18_checker": {
+        "definition": "コードを通常実行せずに型の整合性などを解析する道具。",
+        "explanation": "型ヒントと呼出しの整合を調べます。",
+        "example": "型の不一致の報告"
+      }
+    },
+    "question": "関数定義のn: intは何を表していますか？",
+    "options": [
+      "期待する型の情報",
+      "nの値をintの範囲に制限する処理",
+      "nを必ず自動でintへ変換する"
+    ],
+    "correct": 0,
+    "feedback": [
+      "型の意図を示します。",
+      "注釈だけで検証を実行しません。",
+      "変換には別の処理が必要です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：注釈の役割",
+    "extra_questions": [
+      {
+        "question": "次のコードの表示はどれですか？",
+        "options": [
+          "2",
+          "TypeErrorが必ず発生",
+          "AA"
+        ],
+        "correct": 2,
+        "feedback": [
+          "整数への変換は行いません。",
+          "実行時検査がありません。",
+          "注釈だけでは拒否せず文字列を二回繰り返します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：注釈と実行",
+        "question_code": [
+          {
+            "code": "def twice(x: int) -> int:\n    return x * 2\nprint(twice('A'))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "def twice(x: int) -> int:\n    return x * 2\nprint(twice('A'))",
+            "stdout": "AA\n"
+          }
+        ]
+      },
+      {
+        "question": "入力の型を実行時に必ず検査したいとき必要なものはどれですか？",
+        "options": [
+          "注釈だけ",
+          "仕様に合った実行時検査",
+          "静的な警告を無視する設定"
+        ],
+        "correct": 1,
+        "feedback": [
+          "注釈は通常それだけでは強制しません。",
+          "条件と例外などで実装します。",
+          "警告を消しても検証になりません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：契約の実装"
+      }
+    ]
+  },
+  {
+    "id": "R3-18.10",
+    "stable_id": "multi-file-check",
+    "chapter": "第18章",
+    "title": "複数ファイルと依存の読解",
+    "goal": "入口・名前の取得・依存・機能の契約・型注釈・テストを区別して診断する。",
+    "track": "python",
+    "example": "この節の到達目標：入口・名前の取得・依存・機能の契約・型注釈・テストを区別して診断する。",
+    "source": "https://docs.python.org/3.14/tutorial/modules.html、https://docs.python.org/3.14/library/copy.html、https://docs.pytest.org/en/stable/getting-started.html",
+    "prerequisites": [
+      "import-execution",
+      "install",
+      "docs-api",
+      "annotations",
+      "standard-tools",
+      "pytest-use"
+    ],
+    "introduces": [
+      "multi-file-check"
+    ],
+    "body": "<p>複数ファイルのコードを読むときは、どのファイルから実行が始まり、どの<span data-reviewed-term=\"c18_module\">モジュール</span>を利用し、どんな値を渡すのかを追います。外部の<span data-reviewed-term=\"c18_external\">依存</span>とPythonの標準機能も分けて確認します。</p><h3>確認用の例題</h3><p>次のコードの出力と、利用している機能の出所を予測してください。</p><pre class=\"prediction\">from math import sqrt\nprint(sqrt(36))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>from math import sqrt\nprint(sqrt(36))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6.0</pre></div><p>mathは標準ライブラリで、sqrtはその中の関数です。36の平方根をfloatの6.0として返します。使い方は公式資料で確認できます。from importは関数の定義をコピーして貼り付ける操作ではありません。</p></details><h3>章末評価</h3><p>必須問題では複数ファイル、起動条件、版管理、APIの実在性、深いコピー、テスト結果、型注釈を確認します。環境診断の追加問題と正規表現の問題は任意で、飛ばして構いません。端末の模擬診断・実ログ・コードの予測を混同せず、判断の根拠を説明してください。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "標準機能の小さな検査",
+        "code": "from math import sqrt\nprint(sqrt(36))",
+        "stdout": "6.0\n",
+        "task": "標準の関数の戻り値を確認する。"
+      }
+    ],
+    "terms": [
+      "c18_module",
+      "c18_external"
+    ],
+    "term_context": {
+      "c18_module": {
+        "definition": "Pythonでコードや定義をまとめて扱う単位となるオブジェクト。",
+        "explanation": "mathやcalc.pyから読み込んだcalcを利用できます。",
+        "example": "import math"
+      },
+      "c18_external": {
+        "definition": "動作のために必要とする外部のソフトウェアなど。",
+        "explanation": "外部パッケージが必要かを調べます。",
+        "example": "pytest"
+      }
+    },
+    "question": "別ファイルにある機能を利用する基本の仕組みはどれですか？",
+    "options": [
+      "すべてのコードを手動コピー",
+      "importで利用するモジュールを読み込む",
+      "必ず外部ライブラリに変換する"
+    ],
+    "correct": 1,
+    "feedback": [
+      "毎回コピーする必要はありません。",
+      "モジュールから機能を取得します。",
+      "自作モジュールも使えます。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：復習",
+    "extra_questions": [
+      {
+        "question": "次の二ファイルで端末からmain.pyを実行すると、画面出力は何ですか？",
+        "options": [
+          "210",
+          "70",
+          "エラーが必ず発生"
+        ],
+        "correct": 0,
+        "feedback": [
+          "prices.amount(3)が210を返します。",
+          "個数3を掛けています。",
+          "同じディレクトリのpricesを利用できます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：複数ファイル",
+        "question_code": [
+          {
+            "label": "prices.py",
+            "code": "def amount(n: int) -> int:\n    return n * 70\n",
+            "kind": "record"
+          },
+          {
+            "label": "main.py",
+            "code": "import prices\nprint(prices.amount(3))\n",
+            "kind": "record"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "import sys, subprocess, tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"prices.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"prices.py\").write_text(\"def amount(n: int) -> int:\\n    return n * 70\\n\", encoding='utf-8')\n    (root / \"main.py\").parent.mkdir(parents=True, exist_ok=True)\n    (root / \"main.py\").write_text(\"import prices\\nprint(prices.amount(3))\\n\", encoding='utf-8')\n    result = subprocess.run([sys.executable, \"main.py\"], cwd=root, capture_output=True, text=True, encoding='utf-8', check=True)\n    print(result.stdout, end='')",
+            "stdout": "210\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c18-files",
+        "revision": "r7-c18-v1"
+      },
+      {
+        "question": "次の二ファイルを同じディレクトリに置き、main.pyを直接実行すると画面出力はどれですか？",
+        "options": [
+          "5と6の二行",
+          "何も表示されない",
+          "6の一行"
+        ],
+        "correct": 2,
+        "feedback": [
+          "helperのif内はimport時に実行されません。",
+          "mainのprintは実行されます。",
+          "helper.get() + 1が6になります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：入口の読解",
+        "question_code": [
+          {
+            "label": "helper.py",
+            "code": "def get():\n    return 5\nif __name__ == '__main__':\n    print(get())",
+            "kind": "record"
+          },
+          {
+            "label": "main.py",
+            "code": "import helper\nprint(helper.get() + 1)",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c18-entry",
+        "revision": "r7-author2-position",
+        "assessment_cases": [
+          {
+            "code": "import sys, subprocess, tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / 'helper.py').write_text(\"def get():\\n    return 5\\nif __name__ == '__main__':\\n    print(get())\\n\", encoding='utf-8')\n    (root / 'main.py').write_text(\"import helper\\nprint(helper.get() + 1)\\n\", encoding='utf-8')\n    result = subprocess.run([sys.executable, 'main.py'], cwd=root, capture_output=True, text=True, check=True)\n    print(result.stdout, end='')",
+            "stdout": "6\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      {
+        "question": "次のrequirements.txtはpytestの8.3.5以上9未満を許す指定です。導入時に何を確認しますか？",
+        "options": [
+          "選ばれた版が範囲内か確認する",
+          "全間接依存の版も固定される",
+          "常に8.3.5だけが入る"
+        ],
+        "correct": 0,
+        "feedback": [
+          "解決結果と実際の環境を確認します。",
+          "間接依存の解決結果は別です。",
+          "条件を満たす別の版も許されます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：版管理",
+        "question_code": [
+          {
+            "kind": "record",
+            "label": "requirements.txt（模擬）",
+            "code": "pytest>=8.3.5,<9"
+          }
+        ],
+        "assessment": "c18-dep",
+        "revision": "r7-author2-position"
+      },
+      {
+        "question": "AIが次のコードを提案しました。mathの公式資料にsquare_rootが見つかりません。最初に行う確認はどれですか？",
+        "options": [
+          "存在しない名前のまま成功とする",
+          "同名のパッケージを無条件に入れる",
+          "公式の実在する関数とその契約を確認"
+        ],
+        "correct": 2,
+        "feedback": [
+          "実行と仕様の検証が必要です。",
+          "標準機能の名前の問題とは別です。",
+          "例えばsqrtの入力条件と結果を調べます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：未知API",
+        "question_code": [
+          {
+            "label": "提案されたコード",
+            "code": "import math\nprint(math.square_root(16))",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c18-api",
+        "revision": "r7-author2-position",
+        "assessment_cases": [
+          {
+            "code": "import math\nprint(math.square_root(16))",
+            "stdout": "",
+            "mode": "exec",
+            "error": "AttributeError"
+          }
+        ]
+      },
+      {
+        "question": "次のコードの表示はどれですか？",
+        "options": [
+          "[[9, 3]]",
+          "[[2, 3]]",
+          "[2, 3]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "deepcopyでこの内側は別になります。",
+          "元の記録は変わりません。",
+          "外側の入れ子も保持します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：深いコピー",
+        "question_code": [
+          {
+            "code": "from copy import deepcopy\nfirst = [[2, 3]]\nsecond = deepcopy(first)\nsecond[0][0] = 9\nprint(first)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "from copy import deepcopy\nfirst = [[2, 3]]\nsecond = deepcopy(first)\nsecond[0][0] = 9\nprint(first)",
+            "stdout": "[[2, 3]]\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c18-copy",
+        "revision": "r7-c18-v1"
+      },
+      {
+        "question": "次の模擬記録から何が分かりますか？",
+        "options": [
+          "すべての仕様の正しさを証明",
+          "二つとも合格した",
+          "少なくとも一つのテストが失敗"
+        ],
+        "correct": 2,
+        "feedback": [
+          "有限の検査結果です。",
+          "1 failedとあります。",
+          "どのテストが何の条件で失敗したか調べます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：テスト結果",
+        "question_code": [
+          {
+            "label": "模擬pytest結果",
+            "code": "collected 2 items\n1 failed, 1 passed",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c18-runner",
+        "revision": "r7-c18-v1"
+      },
+      {
+        "question": "次のコードで文字列'2'を渡したとき、注釈だけで何が起きますか？",
+        "options": [
+          "注釈だけでは拒否しない",
+          "必ず整数2へ変換する",
+          "必ずTypeErrorになる"
+        ],
+        "correct": 0,
+        "feedback": [
+          "実行時の検査が別に必要です。",
+          "変換処理はありません。",
+          "この本体は文字列を返せます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：型注釈",
+        "question_code": [
+          {
+            "code": "def keep(x: int) -> int:\n    return x\nprint(type(keep('2')).__name__)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def keep(x: int) -> int:\n    return x\nprint(type(keep('2')).__name__)",
+            "stdout": "str\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c18-typing",
+        "revision": "r7-c18-v1"
+      },
+      {
+        "question": "ローカルのPythonにpytestが入っていないという報告がありました。適切な対応はどれですか？",
+        "options": [
+          "OS全体を再インストール",
+          "対象環境と公式の依存指定を確認する",
+          "未知の同名ファイルを実行"
+        ],
+        "correct": 1,
+        "feedback": [
+          "破壊的な対応は不要です。",
+          "使用する環境に必要な道具を確認します。",
+          "出所を確認します。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：環境診断",
+        "question_code": [
+          {
+            "label": "模擬診断",
+            "code": "対象: project/.venv\npython -m pytest → No module named pytest",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c18-env",
+        "revision": "r7-c18-v1"
+      },
+      {
+        "question": "次のコードの表示は何ですか？",
+        "options": [
+          "False",
+          "True",
+          "'12A'"
+        ],
+        "correct": 0,
+        "feedback": [
+          "fullmatchは文字列全体を確認します。",
+          "Aがパターンの外です。",
+          "真偽値を表示しています。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：正規表現の任意復習",
+        "question_code": [
+          {
+            "code": "import re\nprint(re.fullmatch('[0-9]+', '12A') is not None)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "import re\nprint(re.fullmatch('[0-9]+', '12A') is not None)",
+            "stdout": "False\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c18-regex",
+        "revision": "r7-author2-position"
+      }
+    ],
+    "practice_count": 1
+  }
+]
