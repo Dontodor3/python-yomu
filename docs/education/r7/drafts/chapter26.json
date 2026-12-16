@@ -16,7 +16,7 @@
     "introduces": [
       "review-diff"
     ],
-    "body": "<p>既存アプリで割引の対象を1000円以上に変更するとします。AIがコードを生成した場合も、どこが変わり、何が変わっていないかを確認します。変更前後の差を差分と呼び、<span data-reviewed-term=\"c26_1_1\">コードレビュー</span>では要求と照合します。Gitの差分では通常、削除された行に-、追加された行に+が付きます。これらの記号はPythonの実行コードではありません。</p><p>例えば条件を price &gt; 1000 から price &gt;= 1000 に変えるのは境界値の変更です。同時に保存先の名前まで変わっていれば、その変更が必要か調べます。呼び出す側、データ形式、既存テストなどの<span data-reviewed-term=\"c26_1_2\">変更影響範囲</span>も確認します。差分が小さいだけでは安全とは言えません。</p><p>問題を発見したときは、場所・要求・現状・期待動作・検証条件を具体的な<span data-reviewed-term=\"c26_1_3\">レビュー指摘</span>として残します。<span data-reviewed-term=\"c26_1_4\">プルリクエスト</span>は変更を提案し、統合前に検討する仕組みの一例です。差分は周囲のコードとセットで読み、要求のない変更を勝手に承認しないようにします。</p><p>次は割引を変更する差分の簡略記録です。左端の-は削除、+は追加、記号のない行は周囲のコードです。二つの変更を別々に読みます。</p><pre class=\"prediction\">  def eligible(price):\n-     return price &gt; 1000\n+     return price &gt;= 1000\n- STORAGE = 'records.csv'\n+ STORAGE = 'new_records.csv'</pre><p>先頭の変更は1000円ちょうどを対象にします。後半は保存先の変更です。後半は割引条件を満たすために必要とは限りません。例えば既存記録を読まなくなる可能性を調べます。差分の-と+をそのままPythonとして実行しないでください。</p><h3>境界値の差を比較</h3><p>1000円以上が対象という新仕様に対して、変更の効果を確認します。</p><pre><code>def before(price):\n    return price &gt; 1000\n\ndef after(price):\n    return price &gt;= 1000\nfor price in [999, 1000, 1001]:\n    print(price, before(price), after(price))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>999 False False\n1000 False True\n1001 True True</pre></div><p>1000だけがこの入力範囲で変わります。実際には他の入力条件や呼出し元も確認します。</p>",
+    "body": "<p>既存アプリで割引の対象を1000円以上に変更するとします。AIがコードを生成した場合も、どこが変わり、何が変わっていないかを確認します。変更前後の差を差分と呼び、<span data-reviewed-term=\"c26_1_1\">コードレビュー</span>では要求と照合します。Gitの統一差分では、本文の削除行に-、追加行に+、周囲の行には空白が付きます。ファイル名などの見出しにも記号があるため、どの部分の記号か区別します。これらの記号はPythonの実行コードではありません。</p><p>例えば条件を price &gt; 1000 から price &gt;= 1000 に変えるのは境界値の変更です。同時に保存先の名前まで変わっていれば、その変更が必要か調べます。呼び出す側、データ形式、既存テストなどの<span data-reviewed-term=\"c26_1_2\">変更影響範囲</span>も確認します。差分が小さいだけでは安全とは言えません。</p><p>問題を発見したときは、場所・要求・現状・期待動作・検証条件を具体的な<span data-reviewed-term=\"c26_1_3\">レビュー指摘</span>として残します。<span data-reviewed-term=\"c26_1_4\">プルリクエスト</span>は変更を提案し、統合前に検討する仕組みの一例です。差分は周囲のコードとセットで読み、要求のない変更を勝手に承認しないようにします。</p><p>次は割引を変更する差分の簡略記録です。左端の-は削除、+は追加、記号のない行は周囲のコードです。二つの変更を別々に読みます。</p><pre class=\"prediction\">  def eligible(price):\n-     return price &gt; 1000\n+     return price &gt;= 1000\n- STORAGE = 'records.csv'\n+ STORAGE = 'new_records.csv'</pre><p>先頭の変更は1000円ちょうどを対象にします。後半は保存先の変更です。後半は割引条件を満たすために必要とは限りません。例えば既存記録を読まなくなる可能性を調べます。差分の-と+をそのままPythonとして実行しないでください。</p><h3>境界値の差を比較</h3><p>1000円以上が対象という新仕様に対して、変更の効果を確認します。</p><pre><code>def before(price):\n    return price &gt; 1000\n\ndef after(price):\n    return price &gt;= 1000\nfor price in [999, 1000, 1001]:\n    print(price, before(price), after(price))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>999 False False\n1000 False True\n1001 True True</pre></div><p>1000だけがこの入力範囲で変わります。実際には他の入力条件や呼出し元も確認します。</p>",
     "detail": "",
     "examples": [
       {
@@ -56,15 +56,15 @@
     },
     "question": "1000円以上を割引対象とする仕様で、境界値として確認すべき金額はどれですか？",
     "options": [
-      "999・1000・1001円",
+      "任意の文字列だけ",
       "5000円の一件だけ",
-      "任意の文字列だけ"
+      "999・1000・1001円"
     ],
-    "correct": 0,
+    "correct": 2,
     "feedback": [
-      "境界の直前・境界・直後です。",
+      "数値条件の境界ではありません。",
       "境界条件を検査できません。",
-      "数値条件の境界ではありません。"
+      "境界の直前・境界・直後です。"
     ],
     "required": true,
     "requirement_reason": "必須：変更の検証",
@@ -88,15 +88,15 @@
       {
         "question": "レビューで問題を発見したとき、具体的な指摘はどれですか？",
         "options": [
-          "何となく悪いという感想",
+          "該当箇所・期待動作・再現条件",
           "全部書き直せという指示",
-          "該当箇所・期待動作・再現条件"
+          "何となく悪いという感想"
         ],
-        "correct": 2,
+        "correct": 0,
         "feedback": [
-          "修正の判断ができません。",
+          "根拠と検証方法が分かります。",
           "必要な変更範囲が不明です。",
-          "根拠と検証方法が分かります。"
+          "修正の判断ができません。"
         ],
         "required": true,
         "requirement_reason": "必須：レビュー記録"
@@ -120,13 +120,13 @@
     "introduces": [
       "refactor"
     ],
-    "body": "<p>同じ計算が複数の関数に書かれていると、規則が変わったとき一方だけ修正し忘れることがあります。必要な動作を保ちながら内部を整理することを<span data-reviewed-term=\"c26_2_1\">リファクタリング</span>と呼びます。新しい割引を導入する機能変更とは異なり、既存の入力に対する出力、例外、副作用などを保つことが目的です。</p><p>整理の前に、何を変えてはいけないかを仕様と検査で決めます。重複などの<span data-reviewed-term=\"c26_2_3\">コードスメル</span>は検討のきっかけですが、無条件に関数を分割する理由ではありません。共通化すると異なる要件が一つの関数に依存してしまう場合もあります。</p><p>次の例では二種類の計算から同じ加算部分を取り出します。戻り値だけを比較する短い例です。実際の<span data-reviewed-term=\"c26_2_2\">回帰防止</span>では、失敗時の扱い、保存状態、他の関数との契約など、維持する必要のある動作もテストします。</p><h3>同じ動作を比較</h3><p>この三つの整数について戻り値を比較します。</p><pre><code>def old(n):\n    return n * 2 + 3\n\ndef doubled(n):\n    return n * 2\n\ndef new(n):\n    return doubled(n) + 3\nfor n in [-2, 0, 5]:\n    print(old(n) == new(n))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue\nTrue</pre></div><p>三ケースで一致しました。任意の入力や外部効果の同一性を証明したわけではありません。</p>",
+    "body": "<p>同じ計算が複数の関数に書かれていると、規則が変わったとき一方だけ修正し忘れることがあります。必要な動作を保ちながら内部を整理することを<span data-reviewed-term=\"c26_2_1\">リファクタリング</span>と呼びます。新しい割引を導入する機能変更とは異なり、既存の入力に対する出力、例外、副作用などを保つことが目的です。</p><p>整理の前に、何を変えてはいけないかを仕様と検査で決めます。重複などの<span data-reviewed-term=\"c26_2_3\">コードスメル</span>は検討のきっかけですが、無条件に関数を分割する理由ではありません。共通化すると異なる要件が一つの関数に依存してしまう場合もあります。</p><p>次の例は、送料100円を加える規則が二種類の関数に重複する状況です。old_feeとold_totalが変更前、new_feeとnew_totalが変更後です。add_feeへ共通部分を取り出します。金額と追加費用は整数である前提で、戻り値を比較します。実際の<span data-reviewed-term=\"c26_2_2\">回帰防止</span>では、失敗時の扱い、保存状態、他の関数との契約など、維持する必要のある動作もテストします。</p><h3>同じ動作を比較</h3><p>この三つの整数について戻り値を比較します。</p><pre><code>def old_fee(price):\n    return price + 100\n\ndef old_total(price, extra):\n    return price + 100 + extra\n\ndef add_fee(price):\n    return price + 100\n\ndef new_fee(price):\n    return add_fee(price)\n\ndef new_total(price, extra):\n    return add_fee(price) + extra\n\nfor price in [0, 200, 500]:\n    print(old_fee(price) == new_fee(price),\n          old_total(price, 20) == new_total(price, 20))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True True\nTrue True\nTrue True</pre></div><p>三種類のpriceについて二つの関数の対応する結果がそれぞれ一致しました。例えば送料を150円に変える将来の要求ならadd_feeを変更できます。ただし両者が同じ送料規則を今後も共有することが共通化の前提です。任意の入力や副作用の同一性を証明したわけではありません。</p>",
     "detail": "",
     "examples": [
       {
         "title": "同じ動作を比較",
-        "code": "def old(n):\n    return n * 2 + 3\n\ndef doubled(n):\n    return n * 2\n\ndef new(n):\n    return doubled(n) + 3\nfor n in [-2, 0, 5]:\n    print(old(n) == new(n))",
-        "stdout": "True\nTrue\nTrue\n",
+        "code": "def old_fee(price):\n    return price + 100\n\ndef old_total(price, extra):\n    return price + 100 + extra\n\ndef add_fee(price):\n    return price + 100\n\ndef new_fee(price):\n    return add_fee(price)\n\ndef new_total(price, extra):\n    return add_fee(price) + extra\n\nfor price in [0, 200, 500]:\n    print(old_fee(price) == new_fee(price),\n          old_total(price, 20) == new_total(price, 20))",
+        "stdout": "True True\nTrue True\nTrue True\n",
         "task": "この三つの整数について戻り値を比較します。"
       }
     ],
@@ -154,15 +154,15 @@
     },
     "question": "リファクタリングの目的として適切なのはどれですか？",
     "options": [
-      "利用者の仕様を無断で変える",
       "外部動作を保って内部を整理する",
-      "必ず処理速度を二倍にする"
+      "必ず処理速度を二倍にする",
+      "利用者の仕様を無断で変える"
     ],
-    "correct": 1,
+    "correct": 0,
     "feedback": [
-      "機能変更に当たります。",
       "既存の契約を保ちます。",
-      "速度は別途測定します。"
+      "速度は別途測定します。",
+      "機能変更に当たります。"
     ],
     "required": true,
     "requirement_reason": "必須：分類",
@@ -170,15 +170,15 @@
       {
         "question": "二つの処理に重複があります。共通化を決める前に何を調べますか？",
         "options": [
-          "重複している行数と新しい共通関数の行数だけ",
+          "両処理の契約と変更範囲",
           "現在のコードの文字数とファイル数だけ",
-          "両処理の契約と変更範囲"
+          "重複している行数と新しい共通関数の行数だけ"
         ],
-        "correct": 2,
+        "correct": 0,
         "feedback": [
-          "意味の同一性は分かりません。",
+          "同じ責務かどうかを確認します。",
           "設計上の影響を判定できません。",
-          "同じ責務かどうかを確認します。"
+          "意味の同一性は分かりません。"
         ],
         "required": true,
         "requirement_reason": "必須：設計判断"
@@ -187,14 +187,14 @@
         "question": "内部整理後に既存の異常入力テストが失敗しました。何を行いますか？",
         "options": [
           "仕様と差分を調べて原因を確認する",
-          "失敗テストを無条件で消す",
-          "正常例だけを残して公開する"
+          "正常例だけを残して公開する",
+          "失敗テストを無条件で消す"
         ],
         "correct": 0,
         "feedback": [
           "維持すべき動作を確認します。",
-          "回帰が隠れます。",
-          "失敗の根拠が残ります。"
+          "失敗の根拠が残ります。",
+          "回帰が隠れます。"
         ],
         "required": true,
         "requirement_reason": "必須：回帰防止"
@@ -218,7 +218,7 @@
     "introduces": [
       "ci"
     ],
-    "body": "<p>変更するたびに手で全テストを実行すると、実行忘れや環境の違いが生じます。<span data-reviewed-term=\"c26_3_1\">CI</span>では小さな変更を統合できる状態に保ち、自動で検査する仕組みを活用します。例えばGitへの変更保存をきっかけに、決めた環境で構文・単体・統合の検査を行うことができます。</p><p><span data-reviewed-term=\"c26_3_2\">自動ビルド</span>は利用する形を作る作業であり、Pythonを必ず機械語へコンパイルするという意味ではありません。教材HTMLを生成する場合もあります。複数の検査を組み合わせた<span data-reviewed-term=\"c26_3_3\">テストパイプライン</span>で、前段に失敗したら後段を停止するなどの規則を設定します。報告や生成ファイルなどの<span data-reviewed-term=\"c26_3_4\">成果物</span>は、どのソース版のものか確認します。</p><p>CIが成功しても、設定した検査の範囲で成功したことしか分かりません。人間の利用評価や実運用での障害、未登録の条件などは別に確認します。<span data-reviewed-term=\"c26_3_5\">CD</span>は継続的に配布可能な状態を維持する実践、または自動配備まで行う実践を指します。自動検査を設定したからといって自動公開も許可したことにはなりません。</p><div class=\"edu-table\"><table><thead><tr><th>工程</th><th>対象</th><th>判定</th></tr></thead><tbody><tr><td>単体テスト</td><td>計算関数の境界値</td><td>成功</td></tr><tr><td>統合テスト</td><td>読込→計算→表示</td><td>失敗</td></tr><tr><td>配布用ビルド</td><td>利用可能なファイル生成</td><td>未実施</td></tr></tbody></table></div><p>この表では上から順に工程を読み、二行目の失敗と三行目の未実施を区別します。実行されていないビルドを成功に数えません。実際のCIの画面では対象のcommitや実行したコマンド、終了状態、ログも確認します。</p><h3>検査工程の模擬判定</h3><p>三工程の模擬結果を表示します。</p><pre><code>checks = [('構文', True), ('単体', True), ('統合', False)]\nfor name, passed in checks:\n    print(name, '合格' if passed else '失敗')\n    if not passed:\n        break\nprint('公開は別途判断')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>構文 合格\n単体 合格\n統合 失敗\n公開は別途判断</pre></div><p>本物の検査は実行していません。実際のCIでは各工程の実行結果と終了状態を確認します。</p>",
+    "body": "<p>変更するたびに手で全テストを実行すると、実行忘れや環境の違いが生じます。<span data-reviewed-term=\"c26_3_1\">CI</span>では小さな変更を統合できる状態に保ち、自動で検査する仕組みを活用します。例えばGitへの変更保存をきっかけに、決めた環境で構文・単体・統合の検査を行うことができます。</p><p><span data-reviewed-term=\"c26_3_2\">自動ビルド</span>は利用する形を作る作業であり、Pythonを必ず機械語へコンパイルするという意味ではありません。教材HTMLを生成する場合もあります。複数の検査を組み合わせた<span data-reviewed-term=\"c26_3_3\">テストパイプライン</span>で、前段に失敗したら後段を停止するなどの規則を設定します。報告や生成ファイルなどの<span data-reviewed-term=\"c26_3_4\">成果物</span>は、どのソース版のものか確認します。</p><p>CIが成功しても、設定した検査の範囲で成功したことしか分かりません。人間の利用評価や実運用での障害、未登録の条件などは別に確認します。<span data-reviewed-term=\"c26_3_5\">CD</span>は継続的に配布可能な状態を維持する実践、または自動配備まで行う実践を指します。自動検査を設定したからといって自動公開も許可したことにはなりません。</p><div class=\"edu-table\"><table><thead><tr><th>工程</th><th>対象</th><th>判定</th></tr></thead><tbody><tr><td>単体テスト</td><td>計算関数の境界値</td><td>成功</td></tr><tr><td>統合テスト</td><td>読込→計算→表示</td><td>失敗</td></tr><tr><td>配布用ビルド</td><td>利用可能なファイル生成</td><td>未実施</td></tr></tbody></table></div><p>この表では上から順に工程を読み、二行目の失敗と三行目の未実施を区別します。実行されていないビルドを成功に数えません。実際のCIの画面では対象のcommitや実行したコマンド、終了状態、ログも確認します。</p><p>GitHub Actionsの設定例（読解用。実際の公開やアカウントは不要）</p><pre class=\"prediction\">name: Check\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: '3.12'\n      - run: python -m unittest discover</pre><p>これはYAMLという設定の記法で、Pythonコードではありません。onは実行のきっかけ、jobsは仕事、stepsは順序付きの工程です。最初の二工程で対象ソースとPython環境を用意し、最後のrunで検査コマンドを実行します。実際に導入する場合はリポジトリの構成や利用する版、権限を公式資料から確認します。ここには公開する工程を含めていません。</p><h3>検査工程の模擬判定</h3><p>三工程の模擬結果を表示します。</p><pre><code>checks = [('構文', True), ('単体', True), ('統合', False)]\nfor name, passed in checks:\n    print(name, '合格' if passed else '失敗')\n    if not passed:\n        break\nprint('公開は別途判断')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>構文 合格\n単体 合格\n統合 失敗\n公開は別途判断</pre></div><p>本物の検査は実行していません。実際のCIでは各工程の実行結果と終了状態を確認します。</p>",
     "detail": "",
     "examples": [
       {
@@ -264,14 +264,14 @@
     },
     "question": "CIが単体テストの成功を報告しました。何を判断できますか？",
     "options": [
-      "人間の利用評価も含めてすべての検査に合格した",
       "本番で発生し得る障害をすべて防げると確認した",
+      "人間の利用評価も含めてすべての検査に合格した",
       "設定した単体テストが成功した"
     ],
     "correct": 2,
     "feedback": [
-      "人間評価は別です。",
       "未検査の条件もあります。",
+      "人間評価は別です。",
       "成功範囲を限定します。"
     ],
     "required": true,
@@ -280,14 +280,14 @@
       {
         "question": "Python教材から閲覧用HTMLを自動生成する工程はビルドと呼べますか？",
         "options": [
-          "呼べる",
           "機械語にしないので呼べない",
+          "呼べる",
           "必ず本番公開を含む"
         ],
-        "correct": 0,
+        "correct": 1,
         "feedback": [
-          "利用可能な形を生成しています。",
           "ビルドはコンパイルだけではありません。",
+          "利用可能な形を生成しています。",
           "配備とは別工程です。"
         ],
         "required": true,
@@ -328,7 +328,7 @@
     "introduces": [
       "deploy"
     ],
-    "body": "<p>作ったWebアプリを試験用サーバーに置き、関係者だけが使えるようにすることがあります。所定の環境へ配置することを<span data-reviewed-term=\"c26_4_1\">配備</span>と呼びます。<span data-reviewed-term=\"c26_4_2\">開発環境と本番環境</span>では、接続先やデータ、権限、外部から利用できる範囲が異なります。開発中に本番DBを誤って変更しないようにします。</p><p>同じコードでも、接続先などの<span data-reviewed-term=\"c26_4_3\">設定</span>が違えば動作は変わります。設定の値が本番の資格情報である場合はコードに書かず、安全に管理します。配備した版を実際の利用者へ提供することを<span data-reviewed-term=\"c26_4_4\">リリース</span>と呼びます。試験環境に置いたことと正式公開したことは別です。</p><p>アプリを稼働させる場所を提供する<span data-reviewed-term=\"c26_4_5\">ホスティング</span>や、実行条件をまとめる<span data-reviewed-term=\"c26_4_6\">コンテナ</span>を利用することもあります。技術選択にかかわらず、対象版・環境・権限・費用・公開範囲・復旧手段を確認します。次の例は条件が全て明示的に成立した時だけ公開の候補とする模擬判定で、実際の配備を行いません。</p><h3>公開条件の模擬判定</h3><p>検査・明示承認・設定確認の三条件を要求する例です。</p><pre><code>def ready(tests, approval, config):\n    return tests is True and approval is True and config is True\nprint(ready(True, False, True))\nprint(ready(True, True, True))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div><p>検査だけでは許可されません。Trueでもこの関数は公開処理を実行していません。</p>",
+    "body": "<p>作ったWebアプリを試験用サーバーに置き、関係者だけが使えるようにすることがあります。所定の環境へ配置することを<span data-reviewed-term=\"c26_4_1\">配備</span>と呼びます。<span data-reviewed-term=\"c26_4_2\">開発環境と本番環境</span>では、接続先やデータ、権限、外部から利用できる範囲が異なります。開発中に本番DBを誤って変更しないようにします。</p><p>同じコードでも、接続先などの<span data-reviewed-term=\"c26_4_3\">設定</span>が違えば動作は変わります。設定の値が本番の資格情報である場合はコードに書かず、安全に管理します。配備した版を実際の利用者へ提供することを<span data-reviewed-term=\"c26_4_4\">リリース</span>と呼びます。試験環境に置いたことと正式公開したことは別です。</p><p>アプリを稼働させる場所を提供する<span data-reviewed-term=\"c26_4_5\">ホスティング</span>や、実行条件をまとめる<span data-reviewed-term=\"c26_4_6\">コンテナ</span>を利用することもあります。技術選択にかかわらず、対象版・環境・権限・費用・公開範囲・復旧手段を確認します。例えば同じファイル名の試験版と本番版がある場合、ファイル名だけでなくcommitなどで内容を特定します。配備後も利用者へ公開されていない状態や、公開済みでも一部機能だけ利用可能な状態があります。次の例は条件が全て明示的に成立した時だけ公開の候補とする模擬判定で、実際の配備を行いません。</p><h3>公開条件の模擬判定</h3><p>検査・明示承認・設定確認の三条件を要求する例です。</p><pre><code>def ready(tests, approval, config):\n    return tests is True and approval is True and config is True\nprint(ready(True, False, True))\nprint(ready(True, True, True))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div><p>検査だけでは許可されません。Trueでもこの関数は公開処理を実行していません。</p>",
     "detail": "",
     "examples": [
       {
@@ -380,15 +380,15 @@
     },
     "question": "試験用サーバーにアプリを配備しました。正式公開済みと言えますか？",
     "options": [
-      "必ず公開済みである",
+      "すべての利用者に公開しなければならない",
       "試験配備だけでは言えない",
-      "すべての利用者に公開しなければならない"
+      "必ず公開済みである"
     ],
     "correct": 1,
     "feedback": [
-      "公開範囲は別の条件です。",
+      "試験用は限定できます。",
       "利用範囲と承認を確認します。",
-      "試験用は限定できます。"
+      "公開範囲は別の条件です。"
     ],
     "required": true,
     "requirement_reason": "必須：環境と公開",
@@ -396,15 +396,15 @@
       {
         "question": "本番環境への配備で、検査合格に加えて何を確認しますか？",
         "options": [
-          "試験環境の実行結果だけを本番環境の証拠にする",
           "公開対象の設定を確認せず試験版をそのまま使う",
-          "対象版・設定・権限・承認"
+          "対象版・設定・権限・承認",
+          "試験環境の実行結果だけを本番環境の証拠にする"
         ],
-        "correct": 2,
+        "correct": 1,
         "feedback": [
-          "環境が異なるため不足します。",
           "本番の条件を確認していません。",
-          "配備の必要条件を確認します。"
+          "配備の必要条件を確認します。",
+          "環境が異なるため不足します。"
         ],
         "required": true,
         "requirement_reason": "必須：承認"
@@ -412,15 +412,15 @@
       {
         "question": "開発環境のデータと本番の利用者データはどう扱いますか？",
         "options": [
+          "検査のたびに本番を初期化する",
           "分離して必要な権限だけを使う",
-          "常に同じ本番DBを共有する",
-          "検査のたびに本番を初期化する"
+          "常に同じ本番DBを共有する"
         ],
-        "correct": 0,
+        "correct": 1,
         "feedback": [
+          "不要な破壊操作です。",
           "実データの誤変更を防ぎます。",
-          "誤操作の影響が大きくなります。",
-          "不要な破壊操作です。"
+          "誤操作の影響が大きくなります。"
         ],
         "required": true,
         "requirement_reason": "必須：データ保全"
@@ -444,7 +444,7 @@
     "introduces": [
       "observe"
     ],
-    "body": "<p>配備後に利用者が一覧を表示できないと報告したとします。原因を調べるには実際に何が起きたかを観察します。処理の事象を残す<span data-reviewed-term=\"c26_5_1\">ログ</span>、応答時間や件数などの数値である<span data-reviewed-term=\"c26_5_2\">メトリクス</span>を使う<span data-reviewed-term=\"c26_5_3\">監視</span>によって、正常時からの変化を調べます。</p><p>例えば版2.0を配備した直後に失敗率が上がったとします。配備と時期が一致することは原因の候補ですが、同時にDBの接続が失敗していたかもしれません。要求ごとの識別値を使って処理経路を結び付ける<span data-reviewed-term=\"c26_5_6\">トレース</span>などで追加確認します。特定条件で通知する<span data-reviewed-term=\"c26_5_5\">アラート</span>は対応のきっかけです。</p><p><span data-reviewed-term=\"c26_5_4\">障害対応</span>では、影響範囲、発生時刻、保存結果、利用者への通知、復旧の可否を確認します。秘密や不要な個人情報はログに含めません。次の教材例は失敗率を計算するだけで、失敗原因を特定するものではありません。</p><p>架空の同一要求に関する観測記録です。各行は時刻、要求識別値、処理段階、観測結果の順です。</p><pre class=\"prediction\">10:00:01 demo-7 request accepted\n10:00:02 demo-7 database timeout\n10:00:02 demo-7 response 503\n10:00:03 demo-8 response 200</pre><p>demo-7の三行は同じ要求です。DB接続や取得の待機が失敗した可能性を調べますが、なぜタイムアウトしたかはこの記録だけでは決まりません。demo-8の成功は別要求の記録なので、demo-7の成功を意味しません。</p><h3>模擬結果から失敗件数を求める</h3><p>この観測では5xxをサーバー側エラーとして集計します。</p><pre><code>statuses = [200, 503, 200, 500, 200]\nfailures = sum(1 for s in statuses if 500 &lt;= s &lt; 600)\nprint(failures, len(statuses))\nprint(failures / len(statuses))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2 5\n0.4</pre></div><p>5件中2件、40%です。観測対象の期間と件数が必要であり、原因はこの値だけで分かりません。</p>",
+    "body": "<p>配備後に利用者が一覧を表示できないと報告したとします。原因を調べるには実際に何が起きたかを観察します。処理の事象を残す<span data-reviewed-term=\"c26_5_1\">ログ</span>、応答時間や件数などの数値である<span data-reviewed-term=\"c26_5_2\">メトリクス</span>を使う<span data-reviewed-term=\"c26_5_3\">監視</span>によって、正常時からの変化を調べます。</p><p>例えば版2.0を配備した直後に失敗率が上がったとします。配備と時期が一致することは原因の候補ですが、同時にDBの接続が失敗していたかもしれません。要求ごとの識別値を使って処理経路を結び付ける<span data-reviewed-term=\"c26_5_6\">トレース</span>などで追加確認します。特定条件で通知する<span data-reviewed-term=\"c26_5_5\">アラート</span>は対応のきっかけです。</p><p><span data-reviewed-term=\"c26_5_4\">障害対応</span>では、影響範囲、発生時刻、保存結果、利用者への通知、復旧の可否を確認します。秘密や不要な個人情報はログに含めません。次の教材例は失敗率を計算するだけで、失敗原因を特定するものではありません。</p><p>二つの架空の要求に関する観測記録です。各行は時刻、要求識別値、処理段階、観測結果の順です。</p><pre class=\"prediction\">10:00:01 demo-7 request accepted\n10:00:02 demo-7 database timeout\n10:00:02 demo-7 response 503\n10:00:03 demo-8 response 200</pre><p>demo-7の三行は同じ要求です。DB接続や取得の待機が失敗した可能性を調べますが、なぜタイムアウトしたかはこの記録だけでは決まりません。demo-8の成功は別要求の記録なので、demo-7の成功を意味しません。</p><h3>模擬結果から失敗件数を求める</h3><p>この観測では5xxをサーバー側エラーとして集計します。</p><pre><code>statuses = [200, 503, 200, 500, 200]\nfailures = sum(1 for s in statuses if 500 &lt;= s &lt; 600)\nprint(failures, len(statuses))\nprint(failures / len(statuses))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2 5\n0.4</pre></div><p>5件中2件、40%です。ここでは状態コードを受け取った5件だけを分母としています。応答が得られなかった要求も含む全体の失敗率を求めるなら、それらを別に数える必要があります。0件の期間では割合を計算せず未観測とします。観測対象の期間と件数も必要で、原因はこの値だけでは分かりません。</p>",
     "detail": "",
     "examples": [
       {
@@ -496,14 +496,14 @@
     },
     "question": "配備直後に失敗率が上がりました。この時点で妥当な判断はどれですか？",
     "options": [
-      "配備との関係を仮説にして調べる",
       "配備と時刻が一致したことだけで原因を一つに確定する",
+      "配備との関係を仮説にして調べる",
       "障害を再現するために本番の入力本文をすべて記録する"
     ],
-    "correct": 0,
+    "correct": 1,
     "feedback": [
-      "時系列と追加証拠を確認します。",
       "他の原因もあり得ます。",
+      "時系列と追加証拠を確認します。",
       "不要な機密情報を記録し得ます。"
     ],
     "required": true,
@@ -512,15 +512,15 @@
       {
         "question": "応答時間の変化を継続観測する数値を何と呼びますか？",
         "options": [
-          "ソースコード",
           "メトリクス",
-          "データ移行"
+          "データ移行",
+          "ソースコード"
         ],
-        "correct": 1,
+        "correct": 0,
         "feedback": [
-          "処理の指示です。",
           "状態の測定値です。",
-          "データ構造などの変更です。"
+          "データ構造などの変更です。",
+          "処理の指示です。"
         ],
         "required": true,
         "requirement_reason": "必須：指標"
@@ -528,15 +528,15 @@
       {
         "question": "一つの要求の処理経路を調べたい場合、適切な情報はどれですか？",
         "options": [
-          "全員のパスワード",
           "画面の背景色",
-          "関連する要求IDと各段階の記録"
+          "関連する要求IDと各段階の記録",
+          "全員のパスワード"
         ],
-        "correct": 2,
+        "correct": 1,
         "feedback": [
-          "診断に不要な秘密です。",
           "処理経路を示しません。",
-          "同じ要求の経路を追えます。"
+          "同じ要求の経路を追えます。",
+          "診断に不要な秘密です。"
         ],
         "required": true,
         "requirement_reason": "必須：観測情報"
@@ -561,7 +561,7 @@
     "introduces": [
       "rollback"
     ],
-    "body": "<p>新しい版の配備で障害が発生し、以前の版へ戻したいとします。変更を取り消して以前の状態などへ戻すことを<span data-reviewed-term=\"c26_6_1\">ロールバック</span>と呼びます。Gitでソースを戻す操作と、DBのトランザクションを取り消す操作と、稼働中のアプリを旧版に戻す操作は対象が異なります。</p><p>例えば版1はname列を読み、版2はその列をtitleに置換する<span data-reviewed-term=\"c26_6_2\">データ移行</span>を行ったとします。版1のコードを再配備してもDBが自動でname列を持つ状態には戻りません。復元前に、旧版が現在のデータを読めるか、移行後の追加データを失わないか、復元に必要なバックアップがあるかを確認します。</p><p><span data-reviewed-term=\"c26_6_3\">復元手順</span>は対象と版、操作、検証条件、失敗時の判断を定めます。公開範囲を少しずつ広げる<span data-reviewed-term=\"c26_6_4\">段階的リリース</span>も影響を抑える方法ですが、データ保全の代替にはなりません。以下は構造の互換性を簡単な集合で検査する模擬例です。</p><h3>旧版が必要とする列を確認</h3><p>旧版がidとnameを必要とする契約です。</p><pre><code>required_v1 = {'id', 'name'}\ncurrent_columns = {'id', 'title'}\nprint(required_v1 &lt;= current_columns)\nprint(sorted(required_v1 - current_columns))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n['name']</pre></div><p>nameがないため旧版の必要条件を満たしません。列が揃っても型や値の意味などは別に検査します。</p>",
+    "body": "<p>新しい版の配備で障害が発生し、以前の版へ戻したいとします。変更を取り消して以前の状態などへ戻すことを<span data-reviewed-term=\"c26_6_1\">ロールバック</span>と呼びます。Gitでソースを戻す操作と、DBのトランザクションを取り消す操作と、稼働中のアプリを旧版に戻す操作は対象が異なります。</p><p>例えば版1はname列を読み、版2はその列をtitleに置換する<span data-reviewed-term=\"c26_6_2\">データ移行</span>を行ったとします。版1のコードを再配備してもDBが自動でname列を持つ状態には戻りません。復元前に、旧版が現在のデータを読めるか、移行後の追加データを失わないか、復元に必要なバックアップがあるかを確認します。</p><p><span data-reviewed-term=\"c26_6_3\">復元手順</span>は対象と版、操作、検証条件、失敗時の判断を定めます。新旧のアプリが同時に動く期間には、両方が共有データを扱えるかも確認します。例えばname列をすぐ削除せず、新旧両版が扱える移行期間を設ける案があります。ただし二つの列が矛盾しない設計・検査が必要です。公開範囲を少しずつ広げる<span data-reviewed-term=\"c26_6_4\">段階的リリース</span>も影響を抑える方法ですが、データ保全の代替にはなりません。以下は構造の互換性を簡単な集合で検査する模擬例です。</p><h3>旧版が必要とする列を確認</h3><p>旧版がidとnameを必要とする契約です。</p><pre><code>required_v1 = {'id', 'name'}\ncurrent_columns = {'id', 'title'}\nprint(required_v1 &lt;= current_columns)\nprint(sorted(required_v1 - current_columns))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n['name']</pre></div><p>nameがないため旧版の必要条件を満たしません。列が揃っても型や値の意味などは別に検査します。</p>",
     "detail": "",
     "examples": [
       {
@@ -602,14 +602,14 @@
     "question": "Gitで旧ソースに戻すと、移行済みDBも自動で戻りますか？",
     "options": [
       "常に戻る",
-      "自動では戻らない",
-      "必ずDBが削除される"
+      "必ずDBが削除される",
+      "自動では戻らない"
     ],
-    "correct": 1,
+    "correct": 2,
     "feedback": [
       "Gitの管理対象と別です。",
-      "DBの復元を別に計画します。",
-      "そのような保証はありません。"
+      "そのような保証はありません。",
+      "DBの復元を別に計画します。"
     ],
     "required": true,
     "requirement_reason": "必須：復元対象",
@@ -617,15 +617,15 @@
       {
         "question": "旧版への復帰前に確認することはどれですか？",
         "options": [
+          "現DBとの互換性とデータ保全",
           "旧版のソースが保存されているかだけを確認する",
-          "最新のアプリがビルド可能かだけを確認する",
-          "現DBとの互換性とデータ保全"
+          "最新のアプリがビルド可能かだけを確認する"
         ],
-        "correct": 2,
+        "correct": 0,
         "feedback": [
+          "復旧条件を確認します。",
           "ソース以外の状態が未確認です。",
-          "旧版と現DBの関係が未確認です。",
-          "復旧条件を確認します。"
+          "旧版と現DBの関係が未確認です。"
         ],
         "required": true,
         "requirement_reason": "必須：互換性"
@@ -633,15 +633,15 @@
       {
         "question": "段階的リリース中に障害が発生しました。適切な初期判断はどれですか？",
         "options": [
-          "拡大を止め、影響と復旧条件を調べる",
           "全利用者への公開を急ぐ",
-          "すべてのバックアップを削除する"
+          "すべてのバックアップを削除する",
+          "拡大を止め、影響と復旧条件を調べる"
         ],
-        "correct": 0,
+        "correct": 2,
         "feedback": [
-          "影響を抑えて調査します。",
           "影響を拡大する恐れがあります。",
-          "復旧を困難にします。"
+          "復旧を困難にします。",
+          "影響を抑えて調査します。"
         ],
         "required": true,
         "requirement_reason": "必須：障害対応"
@@ -665,7 +665,7 @@
     "introduces": [
       "maintenance-check"
     ],
-    "body": "<p>変更の正しさは、要求に対応する差分、実行した検査と対象版、運用環境の条件を順に確認します。コードの整理と仕様変更を分け、配備後に障害が起きた場合はデータと実行版の状態を別々に調べます。</p><p>以下の例題は検査結果がすべてそろっているかを確認します。検査が不足する場合に成功を表示しないことが目的です。実際の公開許可はこの判定だけでは出しません。</p><h3>確認用例題</h3><p>必要な検査は二種類ですが単体テストの成功しか記録されていません。 表示を予測してください。</p><pre class=\"prediction\">required = {'unit', 'integration'}\npassed = {'unit'}\nprint(sorted(required - passed))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>required = {'unit', 'integration'}\npassed = {'unit'}\nprint(sorted(required - passed))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['integration']</pre></div><p>統合検査が未確認です。未確認と失敗の区別は別の記録から判断します。</p></details><h3>章末評価</h3><p>各問題の条件は独立しています。必須問題でこの章の判断を確認し、任意・飛ばしてよいと表示された問題は必要に応じて取り組んでください。</p>",
+    "body": "<p>変更の正しさは、要求に対応する差分、実行した検査と対象版、運用環境の条件を順に確認します。コードの整理と仕様変更を分け、配備後に障害が起きた場合はデータと実行版の状態を別々に調べます。</p><p>以下の例題は検査結果がすべてそろっているかを確認します。検査が不足する場合に成功を表示しないことが目的です。実際の公開許可はこの判定だけでは出しません。</p><h3>確認用例題</h3><p>必要な検査は二種類ですが単体テストの成功しか記録されていません。 表示を予測してください。</p><pre class=\"prediction\">required = {'unit', 'integration'}\npassed = {'unit'}\nprint(sorted(required - passed))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>required = {'unit', 'integration'}\npassed = {'unit'}\nprint(sorted(required - passed))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['integration']</pre></div><p>統合検査が未確認です。未確認と失敗の区別は別の記録から判断します。</p></details><h3>章末評価</h3><p>各問題の条件は独立しています。必須問題は差分、内部整理、検査の対象版、本番配備、原因仮説、データ互換性です。監視条件と復元試験の追加確認は任意・飛ばしてよい問題です。</p>",
     "detail": "",
     "examples": [
       {
@@ -679,14 +679,14 @@
     "term_context": {},
     "question": "変更後に必ず確認するものはどれですか？",
     "options": [
-      "要求と検査結果の対応",
       "コード行数だけ",
+      "要求と検査結果の対応",
       "最新の日時だけ"
     ],
-    "correct": 0,
+    "correct": 1,
     "feedback": [
-      "変更の正しさの根拠です。",
       "意味を判定できません。",
+      "変更の正しさの根拠です。",
       "検査内容を示しません。"
     ],
     "required": false,
@@ -695,15 +695,15 @@
       {
         "question": "次の送料の変更案で、要求を満たす変更と別に確認が必要な変更を区別してください。どれを指摘しますか？",
         "options": [
-          "差分が小さいので保存先の変更も承認する",
           "保存先変更の理由と影響",
-          "境界値の修正を優先し、保存先の変更は後から考える"
+          "境界値の修正を優先し、保存先の変更は後から考える",
+          "差分が小さいので保存先の変更も承認する"
         ],
-        "correct": 1,
+        "correct": 0,
         "feedback": [
-          "変更量だけでは判断できません。",
           "既存データへの影響も調べます。",
-          "統合前に影響を確認します。"
+          "統合前に影響を確認します。",
+          "変更量だけでは判断できません。"
         ],
         "required": true,
         "requirement_reason": "必須：差分",
@@ -750,15 +750,15 @@
       {
         "question": "次の検査記録を版Cの承認に利用できますか？",
         "options": [
-          "版Cに対応する証拠が必要",
+          "版Cの変更が小さいという理由だけで再検査を省略する",
           "版Bが合格したので版Cにもその結果をそのまま適用する",
-          "版Cの変更が小さいという理由だけで再検査を省略する"
+          "版Cに対応する証拠が必要"
         ],
-        "correct": 0,
+        "correct": 2,
         "feedback": [
-          "別版の証拠では不足します。",
+          "変更量だけでは判断できません。",
           "変更の影響が未確認です。",
-          "変更量だけでは判断できません。"
+          "別版の証拠では不足します。"
         ],
         "required": true,
         "requirement_reason": "必須：版の照合",
@@ -775,15 +775,15 @@
       {
         "question": "次の状態で本番公開に進んでよいですか？",
         "options": [
-          "試験成功だけで公開する",
+          "本番DBで破壊試験を実行する",
           "本番設定と承認を確認するまで保留",
-          "本番DBで破壊試験を実行する"
+          "試験成功だけで公開する"
         ],
         "correct": 1,
         "feedback": [
-          "承認と環境条件が不足します。",
+          "不要な危険を生じます。",
           "公開条件を満たしていません。",
-          "不要な危険を生じます。"
+          "承認と環境条件が不足します。"
         ],
         "required": true,
         "requirement_reason": "必須：配備",
@@ -801,14 +801,14 @@
         "question": "次の観測から言えることはどれですか？",
         "options": [
           "DBが唯一の原因と確定",
-          "障害は存在しない",
-          "新配備との関係を調査する必要がある"
+          "新配備との関係を調査する必要がある",
+          "障害は存在しない"
         ],
-        "correct": 2,
+        "correct": 1,
         "feedback": [
           "追加証拠が必要です。",
-          "エラーが増加しています。",
-          "時系列は仮説の根拠になります。"
+          "時系列は仮説の根拠になります。",
+          "エラーが増加しています。"
         ],
         "required": true,
         "requirement_reason": "必須：観測",
@@ -825,15 +825,15 @@
       {
         "question": "次の復帰案を実行する前に何を確認しますか？",
         "options": [
+          "旧版のビルド成功と公開時刻だけ",
           "現データとの互換性と復元方法",
-          "旧版のGit履歴とソースが残っていることだけ",
-          "旧版のビルド成功と公開時刻だけ"
+          "旧版のGit履歴とソースが残っていることだけ"
         ],
-        "correct": 0,
+        "correct": 1,
         "feedback": [
+          "復元の必要条件を確認できません。",
           "旧版が現在のデータを扱えるか確認します。",
-          "データの互換性が未確認です。",
-          "復元の必要条件を確認できません。"
+          "データの互換性が未確認です。"
         ],
         "required": true,
         "requirement_reason": "必須：復旧",
@@ -850,15 +850,15 @@
       {
         "question": "次の観測で、監視条件を改善するなら何を追加しますか？",
         "options": [
+          "画面の背景色",
           "利用者の実パスワード",
-          "失敗率と対象期間",
-          "画面の背景色"
+          "失敗率と対象期間"
         ],
-        "correct": 1,
+        "correct": 2,
         "feedback": [
+          "障害の指標ではありません。",
           "秘密は不要です。",
-          "分母と期間で比較できます。",
-          "障害の指標ではありません。"
+          "分母と期間で比較できます。"
         ],
         "required": false,
         "requirement_reason": "任意：追加の監視",
@@ -875,15 +875,15 @@
       {
         "question": "次の運用で未確認の証拠はどれですか？",
         "options": [
+          "実際に復元できること",
           "バックアップの作成",
-          "作成日時",
-          "実際に復元できること"
+          "作成日時"
         ],
-        "correct": 2,
+        "correct": 0,
         "feedback": [
+          "復元試験が必要です。",
           "作成済みです。",
-          "記録済みです。",
-          "復元試験が必要です。"
+          "記録済みです。"
         ],
         "required": false,
         "requirement_reason": "任意：復元の追加確認",
