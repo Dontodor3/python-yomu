@@ -2,6 +2,7 @@
 import copy
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 import r7_ci_finalize as f
@@ -70,5 +71,37 @@ class FinalizerTests(unittest.TestCase):
     def test_success_job_missing_steps(self):
         j={"name":"verify","head_sha":"sha","status":"completed","conclusion":"success","steps":[{"name":"test","status":"completed","conclusion":"success"}]}
         with self.assertRaises(ValueError):f.verify_job([j],"sha","success")
+
+    def test_raw_log_api_uses_opt_in_only_for_logs(self):
+        path="repos/owner/repo/actions/jobs/123/logs"
+        raw=b"\x1b[36;1mCHAPTER1112 {}\x1b[0m\n"
+        with patch.object(f.subprocess,"check_output",return_value=raw) as call:
+            self.assertEqual(f.api(path,as_json=False),raw)
+            call.assert_called_once_with(["gh","api","--allow-escape-sequences",path],cwd=f.ROOT)
+        with patch.object(f.subprocess,"check_output",return_value=b'{"ok":true}') as call:
+            self.assertEqual(f.api("repos/owner/repo/actions/runs/1"),{"ok":True})
+            call.assert_called_once_with(["gh","api","repos/owner/repo/actions/runs/1"],cwd=f.ROOT)
+        with patch.object(f.subprocess,"check_output") as call:
+            with self.assertRaises(ValueError):f.api("repos/owner/repo",as_json=False)
+            call.assert_not_called()
+
+    def test_log_normalization_preserves_evidence_and_removes_controls(self):
+        import json,re,hashlib
+        raw=(b"2026-12-16T03:57:28Z \x1b[36;1mCHAPTER1112 "
+             b'{"approved_count":72,"new_count":14}\x1b[0m\r\n'
+             b"\x1b]8;;https://example.invalid\x1b\\Checking 393px R3-12.7\x1b]8;;\x1b\\\n"
+             b"\x1b[32mR3: 86 new lessons, 356 verified examples, 96 retained reference lessons, 17 unchanged math lessons; CPython 3.14.10.\x1b[0m\n")
+        before=hashlib.sha256(raw).hexdigest()
+        text=f.normalize_log(raw)
+        self.assertEqual(json.loads(re.search(r"CHAPTER1112 (\{[^\r\n]+\})",text)[1]),{"approved_count":72,"new_count":14})
+        self.assertEqual(re.findall(r"Checking (\d+)px (R3-\d+\.\d+)",text),[("393","R3-12.7")])
+        self.assertIn("CPython 3.14.10.",text)
+        self.assertNotIn("\x1b",text)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),before)
+        self.assertNotEqual(hashlib.sha256(text.encode()).hexdigest(),before)
+
+    def test_log_normalization_rejects_unknown_escape_and_invalid_utf8(self):
+        with self.assertRaises(ValueError):f.normalize_log(b"bad\x1b")
+        with self.assertRaises(UnicodeDecodeError):f.normalize_log(b"\xff")
 
 if __name__=="__main__":unittest.main()

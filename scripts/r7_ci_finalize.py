@@ -34,8 +34,31 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 def api(path, as_json=True):
-    result = subprocess.check_output(["gh", "api", path], cwd=ROOT)
-    return json.loads(result) if as_json else result.decode("utf-8", errors="replace")
+    # Job logs are untrusted bytes, not terminal output. gh rejects ANSI escapes
+    # unless explicitly opted in. Only the job-log endpoint needs that flag.
+    command = ["gh", "api"]
+    if not as_json:
+        require(re.fullmatch(r"repos/[^/]+/[^/]+/actions/jobs/\d+/logs", path),
+                "raw API restricted to job logs")
+        command.append("--allow-escape-sequences")
+    result = subprocess.check_output(command + [path], cwd=ROOT)
+    return json.loads(result) if as_json else result
+
+# Strip terminal control sequences before parsing, never print raw job logs.
+# Preserve newlines and tabs, and retain the original bytes for the evidence hash.
+_TERMINAL_ESCAPE = re.compile(
+    rb"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)"  # OSC (including hyperlinks)
+    rb"|\x1b\[[0-?]*[ -/]*[@-~]"          # CSI (including SGR colors)
+    rb"|\x1b[P^_X][^\x1b]*\x1b\\"         # DCS/SOS/PM/APC
+    rb"|\x1b[ -/]*[@-Z\\-_]"              # remaining ESC commands
+)
+
+def normalize_log(raw):
+    cleaned = _TERMINAL_ESCAPE.sub(b"", raw)
+    require(b"\x1b" not in cleaned, "unrecognized terminal escape in log")
+    # Do not silently join text across arbitrary control bytes.
+    cleaned = re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", b" ", cleaned)
+    return cleaned.decode("utf-8", errors="strict")
 
 def eligible(e):
     return e.get("status") in PENDING and e.get("automation", {}).get("ready") is True
@@ -217,7 +240,8 @@ def main():
         require(all(x["lesson"] == project.current[x["id"]][1] and not x["structural_errors"] for x in packet["lessons"]), "packet differs from canonical manuscript")
         packet_hashes[str(ch)] = sha(packet_path)
     # Match the actual completed verify job logs to the downloaded report and all browser pages.
-    logs = api(f"repos/{repo}/actions/jobs/{job['id']}/logs",as_json=False)
+    raw_logs = api(f"repos/{repo}/actions/jobs/{job['id']}/logs",as_json=False)
+    logs = normalize_log(raw_logs)
     matches = re.findall(r"\b"+stem.upper()+r" (\{[^\r\n]+\})",logs)
     require(len(matches)==1 and json.loads(matches[0])==report, "report/log mismatch")
     browser = {(int(w),id) for w,id in re.findall(r"Checking (\d+)px (R3-\d+\.\d+)",logs)}
@@ -239,7 +263,8 @@ def main():
         question_model_cases=sum(r["executed_question_model_cases"] for r in report["reports"]),
         all_candidate_runtime_examples=examples,browser_pages=len(actual),browser_widths=[360,393,768,1280],
         report_sha256=sha(report_path),packet_sha256=packet_hashes,
-        job_log_sha256=hashlib.sha256(logs.encode("utf-8")).hexdigest(),
+        job_log_sha256=hashlib.sha256(raw_logs).hexdigest(),
+        normalized_job_log_sha256=hashlib.sha256(logs.encode("utf-8")).hexdigest(),
         log_report_matched=True,review_packets="r7-pilot-evidence artifact; repository manuscripts canonical")
     correction=R/"reviews"/(stem+"-corrections.json")
     if correction.exists():
