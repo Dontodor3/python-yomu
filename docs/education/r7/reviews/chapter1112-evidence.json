@@ -1,5 +1,5 @@
 {
-  "status": "independent_review_pending",
+  "status": "independent_review_failed",
   "baseline": "27d5257b3ac3e8570c3fe2b69a4856312b5ebca8",
   "candidate_commit": "b5a023534fe4ca14ab886dd8e6d6cee14edeea92",
   "scope": {
@@ -304,27 +304,41 @@
     "design-check": "c52616d54bf7fa59eaa4b2f2f74dd845da64a4a4c9c9e0121716c6fdca0aa7eb"
   },
   "independent_review": {
-    "status": "pending",
-    "previous_records": [
-      "docs/education/r7/reviews/chapter11-independent.json",
-      "docs/education/r7/reviews/chapter12-independent.json"
-    ],
-    "defects_to_recheck": [
-      "C11-01",
-      "C11-02",
-      "C11-03",
-      "C11-04",
-      "C12-01",
-      "C12-02",
-      "C12-03",
-      "C12-04",
-      "C1112-01"
-    ],
-    "sections": 14,
+    "status": "failed",
+    "round": 2,
     "records": [
       "docs/education/r7/reviews/chapter11-independent.json",
       "docs/education/r7/reviews/chapter12-independent.json"
-    ]
+    ],
+    "previous_records": [
+      "docs/education/r7/reviews/chapter11-independent-round1-4d5d86f.json",
+      "docs/education/r7/reviews/chapter12-independent-round1-4d5d86f.json"
+    ],
+    "defects": [
+      "C1112-01"
+    ],
+    "defect_groups": 1,
+    "resolved_defect_groups": 8,
+    "sections": 14,
+    "section_passed": 13,
+    "question_count": 74,
+    "changed_question_count": 6,
+    "new_question_count": 1,
+    "changed_questions_passed": 7,
+    "independent_selected_cpython_cases": 10,
+    "reviewed_commit": "e5a69c4f7bca6684c319ee1d2ab2c94b51e7b890",
+    "remaining_defect": {
+      "id": "C1112-01",
+      "severity": "minor",
+      "sections": [
+        "validate"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "0以上の整数を受理",
+      "finding": "11.6の局所specificationカードの例が「0以上の整数を受理」のまま。本文の「受け付ける人数は1〜6人」、check_people/parse_people、0の範囲外判定および必須問題の契約と矛盾する。C1112-01の文脈に適合するカードという要求がこの箇所で未達。",
+      "impact": "クリック確認時に、本文の明示した0の拒否と矛盾する仕様を示し、変換可能性と受理条件の区別を曖昧にする。",
+      "fix": "validateのterm_context.specification.exampleを「人数は1〜6の整数を受理し、0と7は拒否」等に変更。定義・本文・全設問・章別辞典・非影響節は維持し、旧版との差分台帳を更新。依存fingerprintの変化を検査し、変更・影響範囲のみ再審査。"
+    }
   },
   "publication": "prohibited",
   "prior_failed_ci": {
@@ -580,8 +594,14 @@
       "fixture": "tests/fixtures/r7-49714941857-verify.json"
     }
   },
-  "next": "審査チャット2で「R7を再開してください」。第11・12章の9欠陥グループを変更・依存影響範囲に限定して独立再審査。F25〜F27適用。",
-  "approval": null,
+  "next": {
+    "role": "author",
+    "chat": "実行チャット3",
+    "instruction": "R7を再開してください",
+    "scope": "実行チャット3でR7を再開。11.6 validateの局所仕様カードの例を1〜6の受理条件と一致させるだけの局所修正、差分台帳更新、著者点検・必要CI/機械証拠保存・fingerprint確定後、審査チャット2で変更/依存影響限定再審査。既合格13節の不変根拠と既承認72節を保全。両章全合格まで第13・14章へ進まない。",
+    "recommended_thinking": "中"
+  },
+  "approval": "withheld_chapters_11_12",
   "previous_round": {
     "candidate_commit": "4d5d86f5a2a045ec376bf94ab197f6a7ac5053c7",
     "ci": {

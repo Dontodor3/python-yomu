@@ -1,614 +1,329 @@
 {
   "role": "independent_ai",
-  "session_ref": "2026-12-16 審査チャット1 第11・12章一括独立教育審査",
-  "round": 1,
-  "reviewed_commit": "500e8fb83d7497b272dc07dc921d5a3574a349f9",
-  "manuscript_commit": "4d5d86f5a2a045ec376bf94ab197f6a7ac5053c7",
-  "mechanical_commit": "4d5d86f5a2a045ec376bf94ab197f6a7ac5053c7",
-  "mechanical_run": 49705929778,
-  "scope": "全14節本文・詳細・73問・47実行例・5操作ケース・章別辞典と局所カード・資産索引・関連旧本文・prepare packet・共通UI/CIを照合。F25〜F27を含む教育基準。既承認72節はfingerprintと旧根拠を再利用。",
+  "session_ref": "2026-12-16 審査チャット2 第11・12章限定独立再審査",
+  "round": 2,
+  "reviewed_commit": "e5a69c4f7bca6684c319ee1d2ab2c94b51e7b890",
+  "manuscript_commit": "b5a023534fe4ca14ab886dd8e6d6cee14edeea92",
+  "mechanical_commit": "b5a023534fe4ca14ab886dd8e6d6cee14edeea92",
+  "mechanical_run": 49714941857,
+  "scope": "9欠陥グループ・変更6問/新規1問・追加3例・全14節の変更/依存影響限定再審査。現行原稿と旧4d5d86fの全フィールドおよび設問差分を台帳と独立照合、既存例保全を確認。章限定辞典、局所カード、旧資産索引、実CIログ、新14/旧72指紋、PROGRESS照合。非影響設問・本文・旧資産の旧審査根拠を再利用。F25〜F27を適用。",
   "prior_approval": {
     "count": 72,
     "unchanged": true
   },
   "mechanical": {
-    "run": 49705929778,
-    "job": 153114431805,
-    "steps_success": 27,
+    "run": 49714941857,
+    "job": 153144269470,
+    "verify_conclusion": "success",
+    "finalize_conclusion": "failure",
+    "manual_verified_recovery": true,
+    "all_steps_passed": true,
     "new_fingerprints_match": 14,
     "old_fingerprints_match": 72,
-    "artifact": 16958291258,
-    "packet_source_git_blob_match": true,
+    "browser_checks": 344,
+    "ci_question_model_cases": 69,
+    "ci_examples": 356,
     "independent_cpython_version": "3.13.5",
-    "independent_cpython_cases": 111,
+    "independent_selected_cases": 10,
     "independent_cpython_errors": 0,
-    "independent_case_breakdown": {
-      "examples": 47,
-      "practice": 35,
-      "assessment": 24,
-      "models": 5
-    },
-    "exact_normalized_fresh_code_reuse": 0,
-    "ci_browser_widths": [
-      360,
-      393,
-      768,
-      1280
-    ],
-    "ci_browser_pages": 86,
-    "ci_question_model_cases": 64,
-    "ci_runtime_examples": 353
+    "artifact": 16962536301
   },
   "specifications": [
     "https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement",
     "https://docs.python.org/3.14/reference/executionmodel.html#resolution-of-names",
     "https://docs.python.org/3.14/reference/expressions.html#calls"
   ],
-  "limits": "独立CPython3.13.5で111例/設問ケース/モデルを実行。CIのブラウザ・別Python版は実ログ確認。旧関連資産の重点比較、候補語一覧・実本文・局所カードを確認。旧全意味単位比較・候補全語の個別除外理由台帳・独立ブラウザ再実行・物理端末・人間試読・fingerprint独自再生成・Python record/status全体実行は未実施。利用量未計測。",
+  "limits": "CPython3.13.5で追加例3、スコープ新問、送料修正前後、正常設計A/B、人数検証、tracebackの計10ケースを独立実行（コードの意味を保持して転記した重点ケース）。CI実ログと保存fingerprint照合、原稿差分は独立比較。artifact内packetの生ハッシュ、fingerprint独自再生成、独立ブラウザ再実行、物理端末・人間試読、旧全意味単位比較、全候補語個別除外理由台帳、Python record/status全体実行は未実施。既存公式確認を再利用。自動finalizer通し成功は別課題。利用量未計測。",
   "publication": "prohibited",
   "chapter": 12,
-  "manuscript_blob": "23faa07c8364503317b03e0c3528e9330068ce3c",
+  "manuscript_blob": "eeb091237b3843a29889328c92d05635cab090a2",
   "lessons": {
     "decompose": {
-      "fingerprint": "5e1e9f232e6f4db85fe6ca6e5aef2c0489cc14cc8b79a6168b1ddedb652dccf5",
-      "verdict": "fail",
+      "fingerprint": "56920f595310096346b09b13426fb5ce6ad314eb1fa1fa3219c253acbc658f0d",
+      "verdict": "pass",
       "checks": {
         "readability": {
           "status": "pass",
-          "anchor": "負数が含まれていれば計算せず案内を表示",
-          "evidence": "一体型と分割型、抽象化・再利用を具体例から説明。"
+          "anchor": "表示の契約は同じでも",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。一体型と分割型、抽象化・再利用を具体例から説明。"
         },
         "accuracy": {
-          "status": "fail",
-          "anchor": "負数が含まれていれば計算せず案内を表示",
-          "evidence": "表示結果は一致するが負数入力時の内部計算の仕様が不整合。 修正要求：C12-01"
+          "status": "pass",
+          "anchor": "表示の契約は同じでも",
+          "evidence": "負数があれば正常な合計を表示しないという契約へ修正。一体型は120を加算してから負数を検出、分割型は先に全件検証。処理順と表示契約を区別。"
         },
         "legacy": {
           "status": "pass",
-          "anchor": "負数が含まれていれば計算せず案内を表示",
-          "evidence": "旧5.7/5.8の値と表示を設計に統合。"
+          "anchor": "表示の契約は同じでも",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。旧5.7/5.8の値と表示を設計に統合。"
         },
         "assessment": {
           "status": "pass",
-          "anchor": "負数が含まれていれば計算せず案内を表示",
-          "evidence": "4問必須3、役割と変更範囲を問う。全正答先頭の局所偏りに注意。"
+          "anchor": "表示の契約は同じでも",
+          "evidence": "index1/2の選択肢位置だけを変更し正解と解説を対応させ、局所偏りを解消。revision更新。"
         },
         "terms_and_figures": {
-          "status": "fail",
-          "anchor": "負数が含まれていれば計算せず案内を表示",
-          "evidence": "表の返値/例外は正確、例外等のリンクを補う。 修正要求：C1112-01"
+          "status": "pass",
+          "anchor": "表示の契約は同じでも",
+          "evidence": "例外・ValueErrorの局所カードが負数検証に対応。非変更カードの0以上は各金額条件に合う。"
         }
       },
-      "defects": [
-        {
-          "id": "C12-01",
-          "severity": "medium",
-          "sections": [
-            "decompose"
-          ],
-          "category": "accuracy",
-          "anchor": "負数が含まれていれば計算せず案内を表示",
-          "finding": "冒頭の仕様は負数が含まれていれば計算しないとするが、一体型report([120,-80])では最初の反復でtotal += 120を実行してから負数を検出する。直後に「二つの入力に対して仕様どおり表示します」と説明。分割型は先に全件を検証し、その後集計する。表示の仕様としては同じだが、計算順については違いがある。",
-          "impact": "正しい表示だけで内部の実行制約も満たすと誤認する。仕様・処理・結果を区別する既習の教育方針に反する。",
-          "fix": "冒頭の仕様を「負数があれば正常な合計を表示せず案内を表示」に直して両版の表示契約を一致させるか、一体型も先に全件検証する。部分集計の有無を意図した比較として明記してもよい。分割の利点をコード長でなく責務と検証順で説明。全4問の正答が第1選択肢であるため、改訂時に選択肢・解説を保って局所偏りも改善。"
-        },
-        {
-          "id": "C1112-01",
-          "severity": "minor",
-          "sections": [
-            "failure-kinds",
-            "traceback",
-            "debug",
-            "raise-cleanup",
-            "validate",
-            "debug-check",
-            "decompose",
-            "scope",
-            "arguments",
-            "defaults",
-            "effects",
-            "recursion",
-            "design-check"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "負数が含まれていれば計算せず案内を表示",
-          "finding": "章別prepareの用語候補から意味ある節内初出が未リンク：11.1の仕様/期待結果/実行環境、11.2 CPython、11.3 初期化/期待結果/戻り値、11.5 ValueError、11.6 文字列/except、11.7 論理誤り、12.1 例外/ValueError、12.2 NameError/再束縛、12.3 TypeError、12.4 既定値/None/可変と不変、12.5 None、12.6 RecursionError、12.7 再利用。specificationカードの例「0以上の整数を受理」は11.3の空リスト合計、11.7の温度境界、12.7の気温補正と元リスト保全に文脈不一致。また各節detailは同じ『公式資料を参照』の文だけで参照先へのリンクなし。",
-          "impact": "重要用語のページ内確認機能が不足し、既習概念や参照すべき詳細を探し直す負担が増える。",
-          "fix": "一般語・部分一致を除き、列挙した重要語の文脈上の初出マーカーと局所カードを整合。特にRecursionErrorは辞典にない場合は章限定定義を追加し、既習呼出しフレームと結ぶ。specification等の局所例を各ページの仕様に合わせる。detailには必要な節だけ直接の公式リンクを添え、不要な一律の定型詳細は削除可。旧辞典と既承認72節を変更しない。"
-        }
-      ]
+      "defects": [],
+      "source_unchanged": false
     },
     "scope": {
-      "fingerprint": "ad630121ace4704ef447b55af847c994a5e6d4371fe2a559e5f5208ec94df938",
-      "verdict": "fail",
+      "fingerprint": "5e2f24f06e8d6675b7f1d2e7f069f3304329e94aa4bdbc0d888b50be81f675cd",
+      "verdict": "pass",
       "checks": {
         "readability": {
-          "status": "fail",
-          "anchor": "通常の関数では局所、囲む関数、大域、組み込みの順で名前を探す",
-          "evidence": "局所/大域・名前空間→未束縛→外部共有を説明。囲む関数と呼出し元の区別を追加。 修正要求：C12-02"
+          "status": "pass",
+          "anchor": "コード上の定義位置",
+          "evidence": "outer/innerの囲む定義とread_rate/callerの動的呼出しを対照。LEGBの各名称と仮引数の局所性を説明。旧未束縛例と外部リスト変更へ連続。"
         },
         "accuracy": {
           "status": "pass",
-          "anchor": "通常の関数では局所、囲む関数、大域、組み込みの順で名前を探す",
-          "evidence": "提示された5例の結果と例外は正確。"
+          "anchor": "コード上の定義位置",
+          "evidence": "定義位置で探索、呼出し元の局所を探索しない。追加2例を独立実行して30/10を確認。"
         },
         "legacy": {
           "status": "pass",
-          "anchor": "通常の関数では局所、囲む関数、大域、組み込みの順で名前を探す",
-          "evidence": "第4章の局所名とフレーム、第9章の共有を統合。"
+          "anchor": "コード上の定義位置",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。第4章の局所名とフレーム、第9章の共有を統合。"
         },
         "assessment": {
           "status": "pass",
-          "anchor": "通常の関数では局所、囲む関数、大域、組み込みの順で名前を探す",
-          "evidence": "4問全必須。未束縛/外部参照/共有、LEGBの具体的転移を補完。"
+          "anchor": "コード上の定義位置",
+          "evidence": "新規index4必須。get_pointsとlocal_pointsの8/15を選び、独立実行で合計23を確認。全誤答の理由とrevisionを確認。"
         },
         "terms_and_figures": {
-          "status": "fail",
-          "anchor": "通常の関数では局所、囲む関数、大域、組み込みの順で名前を探す",
-          "evidence": "名前空間表と各参照先は一致。NameError等を補う。 修正要求：C1112-01"
+          "status": "pass",
+          "anchor": "コード上の定義位置",
+          "evidence": "NameError/UnboundLocalErrorと再束縛のリンク・カードは文脈に適合。公式名前探索参照。"
         }
       },
-      "defects": [
-        {
-          "id": "C12-02",
-          "severity": "medium",
-          "sections": [
-            "scope"
-          ],
-          "category": "readability",
-          "anchor": "通常の関数では局所、囲む関数、大域、組み込みの順で名前を探す",
-          "finding": "LEGBを一文で提示するが、囲む関数の具体例がない。第11章で呼出しスタックを学んだ直後なので、呼出し元の局所名も名前探索の対象と誤解しやすい。現原稿の局所/大域、未束縛、外部リスト変更、NameError例自体は正確。局所名の規則も代入例の説明に留まる。",
-          "impact": "書かれた定義位置と動的な呼出し経路の区別ができず、別関数の局所名を誤って参照すると予測し得る。",
-          "fix": "入れ子の関数で囲む関数の名前を読む例と、別に定義した関数が呼出し元の局所名を参照しない例を小さく対照。L/E/G/Bが何を指すか説明し、探索はコード上の定義位置に基づくと明示。局所への結び付けは代入以外に仮引数などでも生じ、global/nonlocalの詳細は後置でよい。必須問題に定義位置と呼出し元の区別を反映。"
-        },
-        {
-          "id": "C1112-01",
-          "severity": "minor",
-          "sections": [
-            "failure-kinds",
-            "traceback",
-            "debug",
-            "raise-cleanup",
-            "validate",
-            "debug-check",
-            "decompose",
-            "scope",
-            "arguments",
-            "defaults",
-            "effects",
-            "recursion",
-            "design-check"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "通常の関数では局所、囲む関数、大域、組み込みの順で名前を探す",
-          "finding": "章別prepareの用語候補から意味ある節内初出が未リンク：11.1の仕様/期待結果/実行環境、11.2 CPython、11.3 初期化/期待結果/戻り値、11.5 ValueError、11.6 文字列/except、11.7 論理誤り、12.1 例外/ValueError、12.2 NameError/再束縛、12.3 TypeError、12.4 既定値/None/可変と不変、12.5 None、12.6 RecursionError、12.7 再利用。specificationカードの例「0以上の整数を受理」は11.3の空リスト合計、11.7の温度境界、12.7の気温補正と元リスト保全に文脈不一致。また各節detailは同じ『公式資料を参照』の文だけで参照先へのリンクなし。",
-          "impact": "重要用語のページ内確認機能が不足し、既習概念や参照すべき詳細を探し直す負担が増える。",
-          "fix": "一般語・部分一致を除き、列挙した重要語の文脈上の初出マーカーと局所カードを整合。特にRecursionErrorは辞典にない場合は章限定定義を追加し、既習呼出しフレームと結ぶ。specification等の局所例を各ページの仕様に合わせる。detailには必要な節だけ直接の公式リンクを添え、不要な一律の定型詳細は削除可。旧辞典と既承認72節を変更しない。"
-        }
-      ]
+      "defects": [],
+      "source_unchanged": false
     },
     "arguments": {
-      "fingerprint": "8224f6b8b02a867ac1ef6cd2b9502f7e8670273fdb7c01ba5dbb62c60b2350ce",
-      "verdict": "fail",
+      "fingerprint": "259659907f7ddc5fb13a9b9e76072279600b87e84952abf3a9936557acc1bb45",
+      "verdict": "pass",
       "checks": {
         "readability": {
           "status": "pass",
-          "anchor": "引数を仮引数に結び付ける段階で失敗",
-          "evidence": "省略と位置/キーワード対応、誤った呼出しを順に説明。"
+          "anchor": "エラーの種類",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。省略と位置/キーワード対応、誤った呼出しを順に説明。"
         },
         "accuracy": {
           "status": "pass",
-          "anchor": "引数を仮引数に結び付ける段階で失敗",
-          "evidence": "既定値の使用、重複、必須値不足のTypeErrorが正確。"
+          "anchor": "エラーの種類",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。既定値の使用、重複、必須値不足のTypeErrorが正確。"
         },
         "legacy": {
           "status": "pass",
-          "anchor": "引数を仮引数に結び付ける段階で失敗",
-          "evidence": "旧5.7の引数評価と呼出しは4.1で回収済み。名前指定・既定値を発展。"
+          "anchor": "エラーの種類",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。旧5.7の引数評価と呼出しは4.1で回収済み。名前指定・既定値を発展。"
         },
         "assessment": {
           "status": "pass",
-          "anchor": "引数を仮引数に結び付ける段階で失敗",
-          "evidence": "4問全必須、具体コードで対応・重複・不足を判断。"
+          "anchor": "エラーの種類",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。4問全必須、具体コードで対応・重複・不足を判断。"
         },
         "terms_and_figures": {
-          "status": "fail",
-          "anchor": "引数を仮引数に結び付ける段階で失敗",
-          "evidence": "4行対応表は正確。TypeErrorカード補足。 修正要求：C1112-01"
+          "status": "pass",
+          "anchor": "エラーの種類",
+          "evidence": "TypeErrorのエラー種類表示で局所リンク、引数不足・重複をカードで確認。公式呼出し参照。"
         }
       },
-      "defects": [
-        {
-          "id": "C1112-01",
-          "severity": "minor",
-          "sections": [
-            "failure-kinds",
-            "traceback",
-            "debug",
-            "raise-cleanup",
-            "validate",
-            "debug-check",
-            "decompose",
-            "scope",
-            "arguments",
-            "defaults",
-            "effects",
-            "recursion",
-            "design-check"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "引数を仮引数に結び付ける段階で失敗",
-          "finding": "章別prepareの用語候補から意味ある節内初出が未リンク：11.1の仕様/期待結果/実行環境、11.2 CPython、11.3 初期化/期待結果/戻り値、11.5 ValueError、11.6 文字列/except、11.7 論理誤り、12.1 例外/ValueError、12.2 NameError/再束縛、12.3 TypeError、12.4 既定値/None/可変と不変、12.5 None、12.6 RecursionError、12.7 再利用。specificationカードの例「0以上の整数を受理」は11.3の空リスト合計、11.7の温度境界、12.7の気温補正と元リスト保全に文脈不一致。また各節detailは同じ『公式資料を参照』の文だけで参照先へのリンクなし。",
-          "impact": "重要用語のページ内確認機能が不足し、既習概念や参照すべき詳細を探し直す負担が増える。",
-          "fix": "一般語・部分一致を除き、列挙した重要語の文脈上の初出マーカーと局所カードを整合。特にRecursionErrorは辞典にない場合は章限定定義を追加し、既習呼出しフレームと結ぶ。specification等の局所例を各ページの仕様に合わせる。detailには必要な節だけ直接の公式リンクを添え、不要な一律の定型詳細は削除可。旧辞典と既承認72節を変更しない。"
-        }
-      ]
+      "defects": [],
+      "source_unchanged": false
     },
     "defaults": {
-      "fingerprint": "c074a189db1315a16569af130995f90879d53c85541022c2c5abfdd189e995f5",
-      "verdict": "fail",
+      "fingerprint": "3070f978b50fb71e698578392c4be2f8205645a517ab286286f383eba28c7d66",
+      "verdict": "pass",
       "checks": {
         "readability": {
           "status": "pass",
-          "anchor": "def文が実行されて関数が作られる時点で評価されます。",
-          "evidence": "同じリストを用いる結果から定義時評価→None契約へ導く。"
+          "anchor": "def文が実行されて関数が作られる時点",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。同じリストを用いる結果から定義時評価→None契約へ導く。"
         },
         "accuracy": {
           "status": "pass",
-          "anchor": "def文が実行されて関数が作られる時点で評価されます。",
-          "evidence": "定義時の評価、再束縛、明示リスト変更、数の既定値6/15が正確。"
+          "anchor": "def文が実行されて関数が作られる時点",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。定義時の評価、再束縛、明示リスト変更、数の既定値6/15が正確。"
         },
         "legacy": {
           "status": "pass",
-          "anchor": "def文が実行されて関数が作られる時点で評価されます。",
-          "evidence": "第9章の同一性・共有資産を実例と操作で継承。"
+          "anchor": "def文が実行されて関数が作られる時点",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。第9章の同一性・共有資産を実例と操作で継承。"
         },
         "assessment": {
           "status": "pass",
-          "anchor": "def文が実行されて関数が作られる時点で評価されます。",
-          "evidence": "4問全必須、共有・別個体・明示指定。章末にも定義時評価の任意転移。"
+          "anchor": "def文が実行されて関数が作られる時点",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。4問全必須、共有・別個体・明示指定。章末にも定義時評価の任意転移。"
         },
         "terms_and_figures": {
-          "status": "fail",
-          "anchor": "def文が実行されて関数が作られる時点で評価されます。",
-          "evidence": "表と2操作モデルが正確。None/可変・不変等の初出を補足。 修正要求：C1112-01"
+          "status": "pass",
+          "anchor": "def文が実行されて関数が作られる時点",
+          "evidence": "仮引数の既定値、内容を変更できる性質、None、参照、不変を初出で意味に沿ってリンク。Noneの契約と定義時評価を保持。"
         }
       },
-      "defects": [
-        {
-          "id": "C1112-01",
-          "severity": "minor",
-          "sections": [
-            "failure-kinds",
-            "traceback",
-            "debug",
-            "raise-cleanup",
-            "validate",
-            "debug-check",
-            "decompose",
-            "scope",
-            "arguments",
-            "defaults",
-            "effects",
-            "recursion",
-            "design-check"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "def文が実行されて関数が作られる時点で評価されます。",
-          "finding": "章別prepareの用語候補から意味ある節内初出が未リンク：11.1の仕様/期待結果/実行環境、11.2 CPython、11.3 初期化/期待結果/戻り値、11.5 ValueError、11.6 文字列/except、11.7 論理誤り、12.1 例外/ValueError、12.2 NameError/再束縛、12.3 TypeError、12.4 既定値/None/可変と不変、12.5 None、12.6 RecursionError、12.7 再利用。specificationカードの例「0以上の整数を受理」は11.3の空リスト合計、11.7の温度境界、12.7の気温補正と元リスト保全に文脈不一致。また各節detailは同じ『公式資料を参照』の文だけで参照先へのリンクなし。",
-          "impact": "重要用語のページ内確認機能が不足し、既習概念や参照すべき詳細を探し直す負担が増える。",
-          "fix": "一般語・部分一致を除き、列挙した重要語の文脈上の初出マーカーと局所カードを整合。特にRecursionErrorは辞典にない場合は章限定定義を追加し、既習呼出しフレームと結ぶ。specification等の局所例を各ページの仕様に合わせる。detailには必要な節だけ直接の公式リンクを添え、不要な一律の定型詳細は削除可。旧辞典と既承認72節を変更しない。"
-        }
-      ]
+      "defects": [],
+      "source_unchanged": false
     },
     "effects": {
-      "fingerprint": "0ef3aa1f8802475484057a597934675d6e9fd53b68924147eaca2066b85c6d45",
-      "verdict": "fail",
+      "fingerprint": "c5b5b94246f9d97b6e2f4c3c36e147c6977201c66b053890a076858f1b5323b8",
+      "verdict": "pass",
       "checks": {
         "readability": {
-          "status": "fail",
-          "anchor": "結果の外部状態への依存という三つの観点",
-          "evidence": "値と表示→外部参照→内容変更と新規生成の対照。 修正要求：C12-03"
+          "status": "pass",
+          "anchor": "戻り値が引数以外の状態に依存するか",
+          "evidence": "比較軸を戻り値・外への変更・戻り値の引数外依存と統一、with_bonus行を追加し、呼出し側printと関数自体を分離。"
         },
         "accuracy": {
           "status": "pass",
-          "anchor": "結果の外部状態への依存という三つの観点",
-          "evidence": "例は正確、純粋関数の定義は整数入力に限定。表の外部依存の軸を揃える。"
+          "anchor": "戻り値が引数以外の状態に依存するか",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。例は正確、純粋関数の定義は整数入力に限定。表の外部依存の軸を揃える。"
         },
         "legacy": {
           "status": "pass",
-          "anchor": "結果の外部状態への依存という三つの観点",
-          "evidence": "旧3.5.2/8.5の共有、旧5.8のprintのNoneを回収。"
+          "anchor": "戻り値が引数以外の状態に依存するか",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。旧3.5.2/8.5の共有、旧5.8のprintのNoneを回収。"
         },
         "assessment": {
           "status": "pass",
-          "anchor": "結果の外部状態への依存という三つの観点",
-          "evidence": "4問必須3、副作用/状態依存/純粋計算。"
+          "anchor": "戻り値が引数以外の状態に依存するか",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。4問必須3、副作用/状態依存/純粋計算。"
         },
         "terms_and_figures": {
-          "status": "fail",
-          "anchor": "結果の外部状態への依存という三つの観点",
-          "evidence": "with_bonusを比較表へ追加、None等を補う。 修正要求：C1112-01"
+          "status": "pass",
+          "anchor": "戻り値が引数以外の状態に依存するか",
+          "evidence": "5関数比較表が直前例と対応。Noneを無作用と混同しないカード、整数リストの入力前提を確認。"
         }
       },
-      "defects": [
-        {
-          "id": "C12-03",
-          "severity": "minor",
-          "sections": [
-            "effects"
-          ],
-          "category": "readability",
-          "anchor": "結果の外部状態への依存という三つの観点",
-          "finding": "表に直前のwith_bonusがなく、元を保持して値を返す対照の核心例が比較表から落ちている。また表のshow_doubleの「表示先（出力の行き先）」は振る舞い/副作用の外部依存なのに、説明は結果（戻り値）の依存とする。costは結果がrateに依存する。列の意味が揃わない。",
-          "impact": "外部状態への読み取り依存、出力先、副作用の有無を混同する。",
-          "fix": "with_bonus行を追加し、対象は整数リストという例の前提で元不変・新しいリストの返値を示す。最後の列を戻り値が引数以外の状態に依存するかに限定するか、振る舞い全体への依存と明示して各行を整合。関数定義と実際の呼出し側printも区別。"
-        },
-        {
-          "id": "C1112-01",
-          "severity": "minor",
-          "sections": [
-            "failure-kinds",
-            "traceback",
-            "debug",
-            "raise-cleanup",
-            "validate",
-            "debug-check",
-            "decompose",
-            "scope",
-            "arguments",
-            "defaults",
-            "effects",
-            "recursion",
-            "design-check"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "結果の外部状態への依存という三つの観点",
-          "finding": "章別prepareの用語候補から意味ある節内初出が未リンク：11.1の仕様/期待結果/実行環境、11.2 CPython、11.3 初期化/期待結果/戻り値、11.5 ValueError、11.6 文字列/except、11.7 論理誤り、12.1 例外/ValueError、12.2 NameError/再束縛、12.3 TypeError、12.4 既定値/None/可変と不変、12.5 None、12.6 RecursionError、12.7 再利用。specificationカードの例「0以上の整数を受理」は11.3の空リスト合計、11.7の温度境界、12.7の気温補正と元リスト保全に文脈不一致。また各節detailは同じ『公式資料を参照』の文だけで参照先へのリンクなし。",
-          "impact": "重要用語のページ内確認機能が不足し、既習概念や参照すべき詳細を探し直す負担が増える。",
-          "fix": "一般語・部分一致を除き、列挙した重要語の文脈上の初出マーカーと局所カードを整合。特にRecursionErrorは辞典にない場合は章限定定義を追加し、既習呼出しフレームと結ぶ。specification等の局所例を各ページの仕様に合わせる。detailには必要な節だけ直接の公式リンクを添え、不要な一律の定型詳細は削除可。旧辞典と既承認72節を変更しない。"
-        }
-      ]
+      "defects": [],
+      "source_unchanged": false
     },
     "recursion": {
-      "fingerprint": "f47b61aeb83ed1ab7db018450086502655eef789649d70d1b4053e461c3cc6fe",
-      "verdict": "fail",
+      "fingerprint": "77b48a16711b76882d321e0442338b0b829fe2482827d548566a5b9659984403",
+      "verdict": "pass",
       "checks": {
         "readability": {
           "status": "pass",
-          "anchor": "深くなりすぎると通常RecursionErrorが起こります。",
-          "evidence": "3までの合計から小問題、基底条件、戻りの順を段階化。"
+          "anchor": "RecursionError",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。3までの合計から小問題、基底条件、戻りの順を段階化。"
         },
         "accuracy": {
           "status": "pass",
-          "anchor": "深くなりすぎると通常RecursionErrorが起こります。",
-          "evidence": "入力前提・局所名・基底条件到達・再帰深さ制限の説明が正確。"
+          "anchor": "RecursionError",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。入力前提・局所名・基底条件到達・再帰深さ制限の説明が正確。"
         },
         "legacy": {
           "status": "pass",
-          "anchor": "深くなりすぎると通常RecursionErrorが起こります。",
-          "evidence": "既習呼出しフレームとfor累積を接続。"
+          "anchor": "RecursionError",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。既習呼出しフレームとfor累積を接続。"
         },
         "assessment": {
           "status": "pass",
-          "anchor": "深くなりすぎると通常RecursionErrorが起こります。",
-          "evidence": "4問全必須、基底条件/伝播/別呼出し/停止。"
+          "anchor": "RecursionError",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。4問全必須、基底条件/伝播/別呼出し/停止。"
         },
         "terms_and_figures": {
-          "status": "fail",
-          "anchor": "深くなりすぎると通常RecursionErrorが起こります。",
-          "evidence": "表の下降・上昇の読み方と出力が一致。RecursionErrorを確認可能に。 修正要求：C1112-01"
+          "status": "pass",
+          "anchor": "RecursionError",
+          "evidence": "RecursionErrorを局所カードと章限定辞典に追加し、呼出しフレーム・基底条件と接続、公式例外定義への直接リンク。"
         }
       },
-      "defects": [
-        {
-          "id": "C1112-01",
-          "severity": "minor",
-          "sections": [
-            "failure-kinds",
-            "traceback",
-            "debug",
-            "raise-cleanup",
-            "validate",
-            "debug-check",
-            "decompose",
-            "scope",
-            "arguments",
-            "defaults",
-            "effects",
-            "recursion",
-            "design-check"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "深くなりすぎると通常RecursionErrorが起こります。",
-          "finding": "章別prepareの用語候補から意味ある節内初出が未リンク：11.1の仕様/期待結果/実行環境、11.2 CPython、11.3 初期化/期待結果/戻り値、11.5 ValueError、11.6 文字列/except、11.7 論理誤り、12.1 例外/ValueError、12.2 NameError/再束縛、12.3 TypeError、12.4 既定値/None/可変と不変、12.5 None、12.6 RecursionError、12.7 再利用。specificationカードの例「0以上の整数を受理」は11.3の空リスト合計、11.7の温度境界、12.7の気温補正と元リスト保全に文脈不一致。また各節detailは同じ『公式資料を参照』の文だけで参照先へのリンクなし。",
-          "impact": "重要用語のページ内確認機能が不足し、既習概念や参照すべき詳細を探し直す負担が増える。",
-          "fix": "一般語・部分一致を除き、列挙した重要語の文脈上の初出マーカーと局所カードを整合。特にRecursionErrorは辞典にない場合は章限定定義を追加し、既習呼出しフレームと結ぶ。specification等の局所例を各ページの仕様に合わせる。detailには必要な節だけ直接の公式リンクを添え、不要な一律の定型詳細は削除可。旧辞典と既承認72節を変更しない。"
-        }
-      ]
+      "defects": [],
+      "source_unchanged": false
     },
     "design-check": {
-      "fingerprint": "01420d423b1ad2502eb75fd2d480d1e2a2c70f21c2dd1935f6eb607c5363dd5b",
-      "verdict": "fail",
+      "fingerprint": "c52616d54bf7fa59eaa4b2f2f74dd845da64a4a4c9c9e0121716c6fdca0aa7eb",
+      "verdict": "pass",
       "checks": {
         "readability": {
           "status": "pass",
-          "anchor": "補正結果を一覧として他の処理で再利用したければ",
-          "evidence": "任意例題と新規初見評価を分離。"
+          "anchor": "補正結果を一覧として他の処理で",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。任意例題と新規初見評価を分離。"
         },
         "accuracy": {
           "status": "pass",
-          "anchor": "補正結果を一覧として他の処理で再利用したければ",
-          "evidence": "各関数の出力・例外・戻り値・再帰の正答は正確。"
+          "anchor": "補正結果を一覧として他の処理で",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。各関数の出力・例外・戻り値・再帰の正答は正確。"
         },
         "legacy": {
           "status": "pass",
-          "anchor": "補正結果を一覧として他の処理で再利用したければ",
-          "evidence": "旧5.7/5.8と共有の設計への適用。"
+          "anchor": "補正結果を一覧として他の処理で",
+          "evidence": "旧審査の非影響根拠を再利用。差分と依存影響を照合。旧5.7/5.8と共有の設計への適用。"
         },
         "assessment": {
-          "status": "fail",
-          "anchor": "補正結果を一覧として他の処理で再利用したければ",
-          "evidence": "13問必須11/初見12。正常な構成案の比較が必須に不足。 修正要求：C12-04"
+          "status": "pass",
+          "anchor": "補正結果を一覧として他の処理で",
+          "evidence": "index1必須初見。正常なA/B両案の面積28表示を独立確認。Bはrectangle_areaの値を再利用でき、表示変更・計算検査の責務を区別、追加利用の13も確認。要件に対し正答が一意。revision更新。"
         },
         "terms_and_figures": {
-          "status": "fail",
-          "anchor": "補正結果を一覧として他の処理で再利用したければ",
-          "evidence": "例題の解答foldと共通UIはCI成功。仕様・再利用カード補足。 修正要求：C1112-01"
+          "status": "pass",
+          "anchor": "補正結果を一覧として他の処理で",
+          "evidence": "元リストを変更しない気温補正仕様と再利用の局所カードが対応。任意例題の解答foldと一覧表示の非変更根拠を再利用。"
         }
       },
-      "defects": [
-        {
-          "id": "C12-04",
-          "severity": "medium",
-          "sections": [
-            "design-check"
-          ],
-          "category": "assessment",
-          "anchor": "補正結果を一覧として他の処理で再利用したければ",
-          "finding": "章末の設計guardは誤りのない構成案の比較。現11必須初見問は個々の出力・呼出し・名前の参照・再帰・副作用の読解が中心。index1は表示だけを変える関数選択、index6は元と返値の出力。複数の正しい構成案から、計算結果の再利用、変更範囲、独立検査のしやすさを仕様に応じて判断する必須評価はない。任意例題は代替案を解説で述べるのみ。",
-          "impact": "関数の個別仕様は読めても構成を選べるという章のexitEvidenceを確認できない。",
-          "fix": "二つの正常に動く構成案を別コード欄に提示し、例として表示形式を変える/他の処理から集計結果を使う等の要求に対する変更影響・責務の境界を比較する必須初見問題を追加または統合。設計案が無条件に優劣ではなく要求から一意に判断できるようにする。旧評価ID/履歴・非影響問題を保全。"
-        },
-        {
-          "id": "C1112-01",
-          "severity": "minor",
-          "sections": [
-            "failure-kinds",
-            "traceback",
-            "debug",
-            "raise-cleanup",
-            "validate",
-            "debug-check",
-            "decompose",
-            "scope",
-            "arguments",
-            "defaults",
-            "effects",
-            "recursion",
-            "design-check"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "補正結果を一覧として他の処理で再利用したければ",
-          "finding": "章別prepareの用語候補から意味ある節内初出が未リンク：11.1の仕様/期待結果/実行環境、11.2 CPython、11.3 初期化/期待結果/戻り値、11.5 ValueError、11.6 文字列/except、11.7 論理誤り、12.1 例外/ValueError、12.2 NameError/再束縛、12.3 TypeError、12.4 既定値/None/可変と不変、12.5 None、12.6 RecursionError、12.7 再利用。specificationカードの例「0以上の整数を受理」は11.3の空リスト合計、11.7の温度境界、12.7の気温補正と元リスト保全に文脈不一致。また各節detailは同じ『公式資料を参照』の文だけで参照先へのリンクなし。",
-          "impact": "重要用語のページ内確認機能が不足し、既習概念や参照すべき詳細を探し直す負担が増える。",
-          "fix": "一般語・部分一致を除き、列挙した重要語の文脈上の初出マーカーと局所カードを整合。特にRecursionErrorは辞典にない場合は章限定定義を追加し、既習呼出しフレームと結ぶ。specification等の局所例を各ページの仕様に合わせる。detailには必要な節だけ直接の公式リンクを添え、不要な一律の定型詳細は削除可。旧辞典と既承認72節を変更しない。"
-        }
-      ]
+      "defects": [],
+      "source_unchanged": false
     }
   },
-  "defects": [
-    {
-      "id": "C12-01",
-      "severity": "medium",
-      "sections": [
-        "decompose"
-      ],
-      "category": "accuracy",
-      "anchor": "負数が含まれていれば計算せず案内を表示",
-      "finding": "冒頭の仕様は負数が含まれていれば計算しないとするが、一体型report([120,-80])では最初の反復でtotal += 120を実行してから負数を検出する。直後に「二つの入力に対して仕様どおり表示します」と説明。分割型は先に全件を検証し、その後集計する。表示の仕様としては同じだが、計算順については違いがある。",
-      "impact": "正しい表示だけで内部の実行制約も満たすと誤認する。仕様・処理・結果を区別する既習の教育方針に反する。",
-      "fix": "冒頭の仕様を「負数があれば正常な合計を表示せず案内を表示」に直して両版の表示契約を一致させるか、一体型も先に全件検証する。部分集計の有無を意図した比較として明記してもよい。分割の利点をコード長でなく責務と検証順で説明。全4問の正答が第1選択肢であるため、改訂時に選択肢・解説を保って局所偏りも改善。"
-    },
-    {
-      "id": "C12-02",
-      "severity": "medium",
-      "sections": [
-        "scope"
-      ],
-      "category": "readability",
-      "anchor": "通常の関数では局所、囲む関数、大域、組み込みの順で名前を探すと整理できます（LEGB）。",
-      "finding": "LEGBを一文で提示するが、囲む関数の具体例がない。第11章で呼出しスタックを学んだ直後なので、呼出し元の局所名も名前探索の対象と誤解しやすい。現原稿の局所/大域、未束縛、外部リスト変更、NameError例自体は正確。局所名の規則も代入例の説明に留まる。",
-      "impact": "書かれた定義位置と動的な呼出し経路の区別ができず、別関数の局所名を誤って参照すると予測し得る。",
-      "fix": "入れ子の関数で囲む関数の名前を読む例と、別に定義した関数が呼出し元の局所名を参照しない例を小さく対照。L/E/G/Bが何を指すか説明し、探索はコード上の定義位置に基づくと明示。局所への結び付けは代入以外に仮引数などでも生じ、global/nonlocalの詳細は後置でよい。必須問題に定義位置と呼出し元の区別を反映。"
-    },
-    {
-      "id": "C12-03",
-      "severity": "minor",
-      "sections": [
-        "effects"
-      ],
-      "category": "readability",
-      "anchor": "戻り値、状態の変更、結果の外部状態への依存という三つの観点",
-      "finding": "表に直前のwith_bonusがなく、元を保持して値を返す対照の核心例が比較表から落ちている。また表のshow_doubleの「表示先（出力の行き先）」は振る舞い/副作用の外部依存なのに、説明は結果（戻り値）の依存とする。costは結果がrateに依存する。列の意味が揃わない。",
-      "impact": "外部状態への読み取り依存、出力先、副作用の有無を混同する。",
-      "fix": "with_bonus行を追加し、対象は整数リストという例の前提で元不変・新しいリストの返値を示す。最後の列を戻り値が引数以外の状態に依存するかに限定するか、振る舞い全体への依存と明示して各行を整合。関数定義と実際の呼出し側printも区別。"
-    },
-    {
-      "id": "C12-04",
-      "severity": "medium",
-      "sections": [
-        "design-check"
-      ],
-      "category": "assessment",
-      "anchor": "誤りのないコードにも構成案の比較を行う",
-      "finding": "章末の設計guardは誤りのない構成案の比較。現11必須初見問は個々の出力・呼出し・名前の参照・再帰・副作用の読解が中心。index1は表示だけを変える関数選択、index6は元と返値の出力。複数の正しい構成案から、計算結果の再利用、変更範囲、独立検査のしやすさを仕様に応じて判断する必須評価はない。任意例題は代替案を解説で述べるのみ。",
-      "impact": "関数の個別仕様は読めても構成を選べるという章のexitEvidenceを確認できない。",
-      "fix": "二つの正常に動く構成案を別コード欄に提示し、例として表示形式を変える/他の処理から集計結果を使う等の要求に対する変更影響・責務の境界を比較する必須初見問題を追加または統合。設計案が無条件に優劣ではなく要求から一意に判断できるようにする。旧評価ID/履歴・非影響問題を保全。"
-    },
-    {
-      "id": "C1112-01",
-      "severity": "minor",
-      "sections": [
-        "failure-kinds",
-        "traceback",
-        "debug",
-        "raise-cleanup",
-        "validate",
-        "debug-check",
-        "decompose",
-        "scope",
-        "arguments",
-        "defaults",
-        "effects",
-        "recursion",
-        "design-check"
-      ],
-      "category": "terms_and_figures",
-      "anchor": "仕様",
-      "finding": "章別prepareの用語候補から意味ある節内初出が未リンク：11.1の仕様/期待結果/実行環境、11.2 CPython、11.3 初期化/期待結果/戻り値、11.5 ValueError、11.6 文字列/except、11.7 論理誤り、12.1 例外/ValueError、12.2 NameError/再束縛、12.3 TypeError、12.4 既定値/None/可変と不変、12.5 None、12.6 RecursionError、12.7 再利用。specificationカードの例「0以上の整数を受理」は11.3の空リスト合計、11.7の温度境界、12.7の気温補正と元リスト保全に文脈不一致。また各節detailは同じ『公式資料を参照』の文だけで参照先へのリンクなし。",
-      "impact": "重要用語のページ内確認機能が不足し、既習概念や参照すべき詳細を探し直す負担が増える。",
-      "fix": "一般語・部分一致を除き、列挙した重要語の文脈上の初出マーカーと局所カードを整合。特にRecursionErrorは辞典にない場合は章限定定義を追加し、既習呼出しフレームと結ぶ。specification等の局所例を各ページの仕様に合わせる。detailには必要な節だけ直接の公式リンクを添え、不要な一律の定型詳細は削除可。旧辞典と既承認72節を変更しない。"
-    }
-  ],
+  "defects": [],
   "assessment_audit": {
-    "questions": 37,
-    "required": 33,
+    "questions": 38,
+    "required": 34,
     "optional": 4,
     "fresh": 12,
     "fresh_required": 11,
-    "positions": [
-      13,
-      12,
-      12
-    ],
-    "length_cues": [
-      15,
-      15,
-      7,
-      8
-    ],
-    "required_fresh_correct_positions": [
-      3,
-      4,
-      4
-    ],
-    "required_fresh_length_cues": [
-      6,
-      5,
-      1,
-      1
-    ],
-    "cue_order": "longest-first,longest-last,shortest-first,shortest-last",
-    "exact_code_reuse": 0,
-    "interpretation": "F25の個々の正答/誤答解説は妥当。F26の章末任意例題は問題コード可視・解答fold、共通UI CI成功。F27の章目標と必須評価に不足。章全体の正答位置は概ね均衡するがdecompose局所4問すべて先頭。"
+    "changed_or_added": 4,
+    "all_changed_pass": true,
+    "previous_nonchanged_review_reused": true,
+    "chapter_ui_unchanged": true,
+    "F25": "pass",
+    "F26": "pass",
+    "F27": "pass"
   },
-  "verdict": "fail",
-  "chapter_verdict": "fail",
+  "verdict": "pass",
+  "chapter_verdict": "pass",
   "summary": {
     "sections": 7,
-    "passed": 0,
-    "failed": 7,
-    "defect_groups": 5
-  }
+    "passed": 7,
+    "failed": 0,
+    "defect_groups": 0
+  },
+  "previous_review": {
+    "path": "docs/education/r7/reviews/chapter12-independent-round1-4d5d86f.json",
+    "blob": "c4ee281509e7a5bfdd363643451e7c4d27673fb1",
+    "review_commit": "e8b4b57f885b1c9262d1dcd8048776c59d5309a6",
+    "reviewed_commit": "500e8fb83d7497b272dc07dc921d5a3574a349f9"
+  },
+  "prior_defect_resolution": [
+    {
+      "id": "C12-01",
+      "verdict": "pass",
+      "evidence": "一体型の部分集計を許容する表示契約と分割型の全件検証先行を明記。選択肢位置も改善。"
+    },
+    {
+      "id": "C12-02",
+      "verdict": "pass",
+      "evidence": "LEGB・定義位置と呼出し元の2例、新規必須評価で区別。独立実行確認。"
+    },
+    {
+      "id": "C12-03",
+      "verdict": "pass",
+      "evidence": "with_bonus行追加、戻り値の引数外状態への依存で列統一、表示副作用と外部状態読み取りを分離。"
+    },
+    {
+      "id": "C12-04",
+      "verdict": "pass",
+      "evidence": "章末index1で両正常案の数値再利用・独立検査・表示変更を比較。独立実行確認。"
+    },
+    {
+      "id": "C1112-01",
+      "verdict": "partial",
+      "evidence": "指定された用語マーカー、局所カード、章限定RecursionError、公式参照は改善。11.6仕様カードの0以上のみ残存。"
+    }
+  ]
 }
