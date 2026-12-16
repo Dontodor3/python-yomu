@@ -1,7 +1,7 @@
 {
   "status": "correction_ci_pending",
   "baseline": "81cf1dc08a1641cfb32a81e715c2637215e7cb68",
-  "candidate_commit": null,
+  "candidate_commit": "31cbeda1fe3bf22a985cf3dfb21cca23dc26b47e",
   "prior_approval": [
     "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
     "docs/education/r7/reviews/chapter7-independent.json",
@@ -123,7 +123,134 @@
       "scope": "変更段落・用語カード・新規例・変更/追加問題を再読し、旧問題順、正答と誤答説明、コピーの仕様、字句と意味、画面出力と評価を照合。機械検査未完。"
     }
   },
-  "ci": null,
+  "ci": {
+    "run_id": 49698030156,
+    "job_id": 153088081317,
+    "status": "in_progress",
+    "conclusion": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/check_curriculum_r3.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python tests/test_r6_pipeline.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python tests/test_r7_pipeline.py",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py assessment-refresh",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py chapter78",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Run python scripts/r7_pipeline.py chapter910",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run for chapter in 1 2 3 4 5 6 7 8 9 10; do",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python scripts/build_redesign_r3.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python scripts/build_redesign_r3.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run pip install -r requirements-test.txt",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python -m playwright install --with-deps chromium",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/redesign_r3_browser.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/r6_run_browser.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/r6_math_browser.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run python tests/r6_runtime.py",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Verify original assets and old version regression",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "pending",
+        "conclusion": null
+      }
+    ]
+  },
   "fingerprints": null,
   "independent_review": "pending_limited_re_review",
   "publication": "prohibited",
@@ -131,7 +258,7 @@
     "role": "author",
     "chat": "実行チャット2",
     "instruction": "R7を再開してください。",
-    "scope": "CI完了後、実ログ・差分台帳・旧57一致・新15fingerprint確定、限定独立再審査引き渡し。"
+    "scope": "CI 49698030156 完了後、全工程・CHAPTER910/CHAPTER78/ASSESSMENT_REFRESH実ログ・差分台帳・旧57一致・新15fingerprintを確認、限定独立再審査引き渡し。失敗時は原因修正。"
   },
   "prior_failed_ci": {
     "candidate": "24f38f0991cb41eaf3f4a3e95db42a97abd693d5",
