@@ -1,0 +1,1595 @@
+[
+  {
+    "id": "R3-10.1",
+    "stable_id": "symbols",
+    "chapter": "第10章",
+    "title": "文字・記号・記法の階層",
+    "goal": "文字・記号・記法の関係と、演算子・区切り記号の役割をコードの文脈から識別する。",
+    "track": "python",
+    "example": "この節の到達目標：文字・記号・記法の関係と、演算子・区切り記号の役割をコードの文脈から識別する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/lexical_analysis.html、https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/compound_stmts.html、https://docs.python.org/3.14/reference/grammar.html",
+    "prerequisites": [
+      "operator",
+      "name-rules",
+      "define",
+      "if-basic"
+    ],
+    "introduces": [
+      "symbols"
+    ],
+    "body": "<p>3と4を足す指示と、二つの数が等しいかを調べる指示は異なります。コードは文字の並びで、文字の一部は操作や構造を示す<span data-reviewed-term=\"symbol\">記号</span>として使われます。内容や構造を表すための書き方を<span data-reviewed-term=\"notation_r7\">記法</span>と呼びます。</p>\n<pre><code>print(3 + 4)\nprint(3 == 4)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7\nFalse</pre></div>\n<p>+や==は操作を指定する<span data-reviewed-term=\"operator\">演算子</span>です。その演算の対象、または対象を指定する部分を<span data-reviewed-term=\"operand\">被演算子</span>と呼びます。一方、括弧やコンマなどは記述の範囲や境界を示す<span data-reviewed-term=\"delimiter\">区切り記号</span>として働くことがあります。</p>\n<h3>同じ記号の役割は文脈で決まる</h3>\n<p>丸括弧には複数の働きがあります。式のまとまりを指定する<span data-reviewed-term=\"grouping\">グループ化</span>、<span data-reviewed-term=\"call\">関数呼び出し</span>、タプルの表記などを区別します。</p>\n<pre><code>print((2 + 3) * 4)\nprint((2, 3))\nprint(2, 3)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>20\n(2, 3)\n2 3</pre></div>\n<p>表では各行の記号に注目し、右列でその記述内の働きを確認します。括弧はいつも同じ働きではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記述</th><th scope=\"col\">着目する記号</th><th scope=\"col\">この記述での働き</th></tr></thead><tbody><tr><td>x = 3</td><td>=</td><td>代入文の構成</td></tr><tr><td>x == 3</td><td>==</td><td>等しいかの比較</td></tr><tr><td>(2 + 3) * 4</td><td>内側の丸括弧</td><td>式のまとまり</td></tr><tr><td>print(2, 3)</td><td>丸括弧とコンマ</td><td>呼出し・引数区切り</td></tr><tr><td>if x &gt; 0:</td><td>:</td><td>ヘッダの終端</td></tr><tr><td>\"3 + 4\"</td><td>引用符</td><td>文字列の範囲</td></tr></tbody></table></div>\n<p>文字列の中の+は加算を指示する記号ではなく文字データです。記号の外見と、その文脈における役割を別々に判断します。Python公式仕様での字句上の分類は次節以降で学びます。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/2.2.3\">旧2.2.3</a>・<a href=\"#lesson/2.6.2\">旧2.6.2</a>。</p>\n",
+    "examples": [
+      {
+        "title": "異なる役割の記号",
+        "code": "print(3 + 4)\nprint(3 == 4)",
+        "stdout": "7\nFalse\n",
+        "task": "+は加算、==は比較を指定する。"
+      },
+      {
+        "title": "括弧の役割",
+        "code": "print((2 + 3) * 4)\nprint((2, 3))\nprint(2, 3)",
+        "stdout": "20\n(2, 3)\n2 3\n",
+        "task": "式のまとまり、一つのタプル、二つの引数を区別する。"
+      }
+    ],
+    "terms": [
+      "symbol",
+      "notation_r7",
+      "operator",
+      "operand",
+      "delimiter",
+      "grouping",
+      "call"
+    ],
+    "term_context": {
+      "symbol": {
+        "definition": "意味や操作を示すために使う印。",
+        "explanation": "+や=は役割を持つ印です。",
+        "example": "+、="
+      },
+      "notation_r7": {
+        "definition": "内容や構造を表すための書き方の規則。",
+        "explanation": "整数の書き方、文字列を囲む引用符、関数呼出しの括弧などがあります。",
+        "example": "print(3)"
+      },
+      "operator": {
+        "definition": "対象に適用する演算を指定する記号や語。",
+        "explanation": "加算と比較では結果の型も違います。",
+        "example": "+、=="
+      },
+      "operand": {
+        "definition": "演算の対象となる値やそれを指定する式。",
+        "explanation": "3 + 4の3と4が左右の被演算子です。",
+        "example": "3、4"
+      },
+      "delimiter": {
+        "definition": "構造の区切りや範囲などを示す記号。",
+        "explanation": "コンマは引数の区切りにも使います。",
+        "example": "print(3, 4)"
+      },
+      "grouping": {
+        "definition": "括弧等で記述のまとまりを指定すること。",
+        "explanation": "(2 + 3)を一つのまとまりとして扱います。",
+        "example": "(2 + 3) * 4"
+      },
+      "call": {
+        "definition": "関数を指定して実際にその処理を利用すること。",
+        "explanation": "printの後ろの括弧は渡す引数を指定します。",
+        "example": "print(5)"
+      }
+    },
+    "question": "次のコードのprintの括弧の内側にある丸括弧(4 + 1)の働きは何ですか？",
+    "options": [
+      "タプルを作る",
+      "別の関数を呼び出す",
+      "足し算の式を一つのまとまりにする"
+    ],
+    "correct": 2,
+    "feedback": [
+      "コンマのないこの記述はタプルではありません。",
+      "直前に呼び出す対象はありません。",
+      "この括弧は加算式をまとめます。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：括弧の文脈による役割。",
+    "question_code": [
+      {
+        "code": "print((4 + 1) * 2)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "print((4 + 1) * 2)",
+        "stdout": "10\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードのコロンの役割は何ですか？",
+        "options": [
+          "ifのヘッダの終端を示す",
+          "文字列を開始する",
+          "二数の割り算を指定する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "条件を書いたヘッダと本体の境界です。",
+          "文字列の範囲には引用符を用います。",
+          "割り算は/です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：区切り記号の働き。",
+        "question_code": [
+          {
+            "code": "x = 3\nif x > 0:\n    print(x)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "x = 3\nif x > 0:\n    print(x)",
+            "stdout": "3\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "6",
+          "42",
+          "4 + 2"
+        ],
+        "correct": 2,
+        "feedback": [
+          "文字列内の+は演算指示ではありません。",
+          "文字列の連結処理もありません。",
+          "文字列の内容を表示します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：文字列中の記号と演算の区別。",
+        "question_code": [
+          {
+            "code": "print(\"4 + 2\")"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "print(\"4 + 2\")",
+            "stdout": "4 + 2\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードにある*の左右の被演算子はどれですか？",
+        "options": [
+          "8と3",
+          "printと3",
+          "*と3"
+        ],
+        "correct": 0,
+        "feedback": [
+          "8と3が掛け算の対象です。",
+          "printは外側の呼出しです。",
+          "*は演算子です。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：被演算子の追加確認。",
+        "question_code": [
+          {
+            "code": "print(8 * 3)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "print(8 * 3)",
+            "stdout": "24\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-10.2",
+    "stable_id": "token",
+    "chapter": "第10章",
+    "title": "コードを意味のある単位に分ける",
+    "goal": "文字からトークンを認識する段階と、識別子・キーワード・リテラル・OPの分類を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：文字からトークンを認識する段階と、識別子・キーワード・リテラル・OPの分類を区別する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/lexical_analysis.html、https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/compound_stmts.html、https://docs.python.org/3.14/reference/grammar.html",
+    "prerequisites": [
+      "symbols",
+      "name-rules",
+      "compare",
+      "define"
+    ],
+    "introduces": [
+      "token"
+    ],
+    "body": "<p>単価120円の商品を3個買った代金をtotalという名前で利用します。処理系はtotalを五つの名前として読むのではなく、一つの記述として認識します。</p>\n<pre><code>total = 120 * 3\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>360</pre></div>\n<p>文字の並びから言語の規則に従って単位を認識する作業を<span data-reviewed-term=\"lexing\">字句解析</span>、認識された単位を<span data-reviewed-term=\"token\">トークン</span>と呼びます。ここでは行末などの制御用トークンを別として、目に見える五つに注目します。図の上段はコードの文字の並び、下段の枠は認識した単位です。空白はこの例で境界を見やすくしますが、それぞれがトークンになるわけではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 112\" role=\"img\" aria-label=\"total = 120 * 3を5トークンに分ける\"><text x=\"170\" y=\"22\" text-anchor=\"middle\" font-family=\"monospace\">total = 120 * 3</text><path d=\"M170 30V45 m-4 -6 4 6 4 -6\" class=\"edu-arrow\"/><rect x=\"5\" y=\"50\" width=\"80\" height=\"32\" class=\"edu-box\"/><rect x=\"91\" y=\"50\" width=\"44\" height=\"32\" class=\"edu-accent\"/><rect x=\"141\" y=\"50\" width=\"75\" height=\"32\" class=\"edu-box\"/><rect x=\"222\" y=\"50\" width=\"44\" height=\"32\" class=\"edu-accent\"/><rect x=\"272\" y=\"50\" width=\"62\" height=\"32\" class=\"edu-box\"/><text x=\"45\" y=\"70\" text-anchor=\"middle\">total</text><text x=\"113\" y=\"70\" text-anchor=\"middle\">=</text><text x=\"178\" y=\"70\" text-anchor=\"middle\">120</text><text x=\"244\" y=\"70\" text-anchor=\"middle\">*</text><text x=\"303\" y=\"70\" text-anchor=\"middle\">3</text><text x=\"45\" y=\"100\" text-anchor=\"middle\" font-size=\"11\">NAME</text><text x=\"113\" y=\"100\" text-anchor=\"middle\" font-size=\"11\">OP</text><text x=\"178\" y=\"100\" text-anchor=\"middle\" font-size=\"11\">NUMBER</text><text x=\"244\" y=\"100\" text-anchor=\"middle\" font-size=\"11\">OP</text><text x=\"303\" y=\"100\" text-anchor=\"middle\" font-size=\"11\">NUMBER</text></svg></div><figcaption>文字数とトークン数は異なる。青い枠はこの例のOP。</figcaption></figure><h3>名前を指定する記述と予約された語</h3>\n<p>totalのように名前を指定するために使う記述を<span data-reviewed-term=\"identifier\">識別子</span>と呼びます。Pythonにはifやdef、returnのように文法で特定の働きを持つ<span data-reviewed-term=\"keyword\">キーワード</span>があります。普通の識別子として使えないよう予約された語を<span data-reviewed-term=\"reserved_word_r7\">予約語</span>と呼びます。</p>\n<p>ASCII文字だけで名前を作る場合、先頭は英字または_、それ以降は英数字または_を使えます。空白は名前の一部にできず、大文字小文字は区別されます。Pythonは規則を満たすUnicode文字の名前も認めます。3itemsは数字から始まるため一つの識別子として成立しません。</p>\n<pre><code>items3 = 5\n_items = 8\nprint(items3, _items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5 8</pre></div>\n<pre><code>if = 3\nprint(if)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<p><span data-reviewed-term=\"soft_keyword_r7\">ソフトキーワード</span>は特定の構文でだけ予約される語です。例えばmatchは後続章のmatch文では特別な働きをしますが、普通の名前にも使えます。字句解析ではNAMEとして扱い、文脈で役割が決まります。</p>\n<pre><code>match = 3\nprint(match)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3</pre></div>\n<h3>値を直接指定する記述とキーワード</h3>\n<p><span data-reviewed-term=\"literal\">リテラル</span>は値を直接指定する記述です。Python 3.14の字句規則では数値・通常の文字列などはNUMBER・STRING、識別子やキーワードはNAME、演算子や区切り記号はOPという分類で扱います。True、False、Noneは値を得る基本的な式ですが、字句上はキーワードです。リスト[1, 2]の全体は一つのリテラルトークンではなく、複数のトークンから構成するリストの表示式（list display）です。</p>\n<p>表では見える単位と、字句分類、文脈上の役割を分けて比較します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記述</th><th scope=\"col\">字句上の分類</th><th scope=\"col\">文脈上の役割</th></tr></thead><tbody><tr><td>count</td><td>NAME</td><td>識別子</td></tr><tr><td>if</td><td>NAME</td><td>キーワード</td></tr><tr><td>True</td><td>NAME</td><td>組込み定数を表すキーワード</td></tr><tr><td>\"if\"</td><td>STRING</td><td>文字列リテラル</td></tr><tr><td>120</td><td>NUMBER</td><td>数値リテラル</td></tr><tr><td>==</td><td>OP</td><td>比較演算子</td></tr><tr><td>=</td><td>OP</td><td>通常の代入文の区切り</td></tr></tbody></table></div>\n<p><span data-reviewed-term=\"comment\">コメント</span>は通常の構文を組み立てる指示から除かれます。文字列内の#はコメントの開始ではありません。</p>\n<pre><code>print(\"if #\")  # 文字列を表示</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>if #</pre></div>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/2.2.1\">旧2.2.1</a>・<a href=\"#lesson/2.2.2\">旧2.2.2</a>・<a href=\"#lesson/2.6.3\">旧2.6.3</a>。トークン化の詳細、Unicode、f文字列等は公式字句仕様。</p>\n",
+    "examples": [
+      {
+        "title": "文字から処理を読む",
+        "code": "total = 120 * 3\nprint(total)",
+        "stdout": "360\n",
+        "task": "単価と個数の積を代入して表示する。"
+      },
+      {
+        "title": "キーワードでない名前",
+        "code": "items3 = 5\n_items = 8\nprint(items3, _items)",
+        "stdout": "5 8\n",
+        "task": "規則に適合した名前を指定する。"
+      },
+      {
+        "title": "予約語への代入",
+        "code": "if = 3\nprint(if)",
+        "stdout": "",
+        "task": "ifは通常の識別子に使えない。",
+        "error": "SyntaxError"
+      },
+      {
+        "title": "普通の名前としてのmatch",
+        "code": "match = 3\nprint(match)",
+        "stdout": "3\n",
+        "task": "この文脈では通常の識別子。"
+      },
+      {
+        "title": "文字列とコメント",
+        "code": "print(\"if #\")  # 文字列を表示",
+        "stdout": "if #\n",
+        "task": "文字列内の文字とコメントを区別する。"
+      }
+    ],
+    "terms": [
+      "lexing",
+      "token",
+      "identifier",
+      "keyword",
+      "reserved_word_r7",
+      "soft_keyword_r7",
+      "literal",
+      "comment"
+    ],
+    "term_context": {
+      "lexing": {
+        "definition": "文字からトークン列を認識する処理。",
+        "explanation": "totalや120を途中で分けず認識します。",
+        "example": "total = 120 * 3"
+      },
+      "token": {
+        "definition": "処理系が字句規則に従って認識する単位。",
+        "explanation": "total、=、120、*、3が主要な五つの単位です。",
+        "example": "total"
+      },
+      "identifier": {
+        "definition": "コード中で名前を指定するための記述。",
+        "explanation": "priceやitem3は名前として使用できます。",
+        "example": "total"
+      },
+      "keyword": {
+        "definition": "言語の文法で特定の役割を持つ語。",
+        "explanation": "ifは条件分岐のヘッダを開始します。",
+        "example": "if"
+      },
+      "reserved_word_r7": {
+        "definition": "通常の識別子として使えないように言語が予約した語。",
+        "explanation": "ifという名前への通常の代入はできません。",
+        "example": "if = 3はSyntaxError"
+      },
+      "soft_keyword_r7": {
+        "definition": "特定の文法的文脈でのみキーワードとして働く名前。",
+        "explanation": "matchは特定の構文以外では名前として使用できます。",
+        "example": "match = 3"
+      },
+      "literal": {
+        "definition": "数値や文字列などを直接指定する記述。",
+        "explanation": "120は数値リテラル、\"if\"は文字列リテラルです。",
+        "example": "120、\"if\""
+      },
+      "comment": {
+        "definition": "処理の指示ではなくコードを読む人への説明などを書く部分。",
+        "explanation": "文字列の外の#から物理行末までの説明です。",
+        "example": "# 説明"
+      }
+    },
+    "question": "次のコードの1行目に現れる、行末の制御用トークンを除いた主要なトークンはどれですか？",
+    "options": [
+      "score、=、72 + 8",
+      "s、c、o、r、e、=、7、2、+、8",
+      "score、=、72、+、8"
+    ],
+    "correct": 2,
+    "feedback": [
+      "右辺全体は複数のトークンからなる式です。",
+      "文字ごとに分けるわけではありません。",
+      "名前や数値は一まとまりとして認識します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：字句の単位。",
+    "question_code": [
+      {
+        "code": "score = 72 + 8\nprint(score)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "score = 72 + 8\nprint(score)",
+        "stdout": "80\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "Pythonで通常の識別子として使用できるものはどれですか？",
+        "options": [
+          "3items",
+          "return",
+          "item3"
+        ],
+        "correct": 2,
+        "feedback": [
+          "先頭に数字を置けません。",
+          "予約語です。",
+          "英字から始まり数字を後に置けます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：識別子の字句規則と予約語。"
+      },
+      {
+        "question": "Python 3.14の字句上、Trueと\"True\"の分類の組はどれですか？",
+        "options": [
+          "NAMEのキーワード、STRINGのリテラル",
+          "どちらもSTRING",
+          "NUMBER、STRING"
+        ],
+        "correct": 0,
+        "feedback": [
+          "Trueはキーワード、引用符付きは文字列です。",
+          "引用符の有無が異なります。",
+          "Trueは数値リテラルではありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：組込み定数と文字列リテラル。"
+      },
+      {
+        "question": "次の1行目の==は主要なトークンとしてどのように認識されますか？",
+        "options": [
+          "NAME",
+          "二つの=というOP",
+          "一つのOP"
+        ],
+        "correct": 2,
+        "feedback": [
+          "名前の記述ではありません。",
+          "二つの通常代入記号には分けません。",
+          "==は合法な最長の記号単位です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：最長一致による字句認識。",
+        "question_code": [
+          {
+            "code": "print(4 == 4)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "print(4 == 4)",
+            "stdout": "True\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "SyntaxError",
+          "6",
+          "<class 'int'>"
+        ],
+        "correct": 1,
+        "feedback": [
+          "typeはソフトキーワードです。",
+          "この文脈のtypeは名前です。ただし組込み名を隠すので通常は避けます。",
+          "呼出しではありません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：ソフトキーワードの追加確認。",
+        "question_code": [
+          {
+            "code": "type = 6\nprint(type)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "type = 6\nprint(type)",
+            "stdout": "6\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-10.3",
+    "stable_id": "syntax",
+    "chapter": "第10章",
+    "title": "並び方の規則と実行時の意味",
+    "goal": "字句・構文・実行時の評価・仕様の異なる検査段階を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：字句・構文・実行時の評価・仕様の異なる検査段階を区別する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/lexical_analysis.html、https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/compound_stmts.html、https://docs.python.org/3.14/reference/grammar.html",
+    "prerequisites": [
+      "token",
+      "statement",
+      "if-basic"
+    ],
+    "introduces": [
+      "syntax"
+    ],
+    "body": "<p>文字から単位を認識しただけではコードの意味は決まりません。例えばx、=、2、+、3を認識した後、それらを代入文の左辺・右辺として組み立てる必要があります。組み立て方の規則が<span data-reviewed-term=\"grammar\">文法</span>、規則に従った構造が<span data-reviewed-term=\"syntax\">構文</span>です。</p>\n<pre><code>x = 2 + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p><span data-reviewed-term=\"parsing\">構文解析</span>は、認識した単位を文法に従って組み立てる処理です。図は1行目の構造を示す簡略図で、実際のPythonの構文木の全属性は示しません。上の枠が文全体、左下が代入先、右下が右辺の加算式です。右辺の二つの下位枠は加算式の構成要素で、矢印は実行順ではなく構成関係です。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 164\" role=\"img\" aria-label=\"代入文は代入先xと加算式2+3を含む\"><rect x=\"105\" y=\"8\" width=\"130\" height=\"34\" class=\"edu-box\"/><text x=\"170\" y=\"29\" text-anchor=\"middle\">代入文</text><path d=\"M170 42L75 62 M170 42L251 62 M251 96L199 122 M251 96L302 122\" class=\"edu-arrow\"/><rect x=\"15\" y=\"62\" width=\"120\" height=\"34\" class=\"edu-box\"/><text x=\"75\" y=\"83\" text-anchor=\"middle\">代入先 x</text><rect x=\"177\" y=\"62\" width=\"148\" height=\"34\" class=\"edu-accent\"/><text x=\"251\" y=\"83\" text-anchor=\"middle\">加算式 2 + 3</text><rect x=\"168\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"199\" y=\"142\" text-anchor=\"middle\">2</text><rect x=\"271\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"302\" y=\"142\" text-anchor=\"middle\">3</text></svg></div><figcaption>文の内部に式があり、式の内部にも式がある。</figcaption></figure><p><span data-reviewed-term=\"ast\">抽象構文木</span>は構造を木の形で表す仕組みです。Pythonの実際のASTには演算子や名前の使用文脈等の情報もあります。ここでは図を読むだけで十分です。</p>\n<h3>構文が正しくても実行が成功するとは限らない</h3>\n<p>次のコードはそれぞれ独立して実行します。最初は右辺が未完成で、次は構文は成立しているものの型の組合せに問題があります。</p>\n<pre><code>x = +\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<pre><code>x = \"2\" + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p><span data-reviewed-term=\"syntax_error\">SyntaxError</span>と<span data-reviewed-term=\"type_error\">TypeError</span>を区別します。字句・構文の問題の両方がSyntaxErrorとして報告される場合があるので、例外名だけで内部の検査段階を断定しないでください。記述が何を意味しどう実行されるかを定める規則が<span data-reviewed-term=\"semantics\">意味論</span>です。</p>\n<h3>実行が成功しても仕様を満たさない場合</h3>\n<p>価格120円を3個分合計するという<span data-reviewed-term=\"specification\">仕様</span>に対し、次のコードは何をしていますか。</p>\n<pre><code>total = 120 + 3\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123</pre></div>\n<p>表は検査の着眼点を比較します。上から、単位の認識、構文、実行時の意味、要求との一致を調べます。実際の処理系が常にこの順に独立したエラーを報告するという意味ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">観点</th><th scope=\"col\">調べること</th><th scope=\"col\">例</th></tr></thead><tbody><tr><td>字句</td><td>文字のまとまり</td><td>名前の規則</td></tr><tr><td>構文</td><td>単位の組合せ</td><td>x = +</td></tr><tr><td>実行時</td><td>操作と対象の適合</td><td>\"2\" + 3</td></tr><tr><td>仕様</td><td>求める動作との一致</td><td>120 + 3</td></tr></tbody></table></div>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/2.5.1\">旧2.5.1</a>。ASTを取得する構文やモジュールは後続章。</p>\n",
+    "examples": [
+      {
+        "title": "正しい構文と評価",
+        "code": "x = 2 + 3\nprint(x)",
+        "stdout": "5\n",
+        "task": "右辺の評価後に名前へ代入する。"
+      },
+      {
+        "title": "構文が成立しない",
+        "code": "x = +\nprint(x)",
+        "stdout": "",
+        "task": "単項+に続く式がなく構文が成立しない。",
+        "error": "SyntaxError"
+      },
+      {
+        "title": "構文は成立するが評価できない",
+        "code": "x = \"2\" + 3\nprint(x)",
+        "stdout": "",
+        "task": "文字列と整数の加算を実行できない。",
+        "error": "TypeError"
+      },
+      {
+        "title": "要求との不一致",
+        "code": "total = 120 + 3\nprint(total)",
+        "stdout": "123\n",
+        "task": "加算は実行できるが要求された合計360とは異なる。"
+      }
+    ],
+    "terms": [
+      "grammar",
+      "syntax",
+      "parsing",
+      "ast",
+      "syntax_error",
+      "type_error",
+      "semantics",
+      "specification"
+    ],
+    "term_context": {
+      "grammar": {
+        "definition": "言語で許される記述の組み立て方を定める規則。",
+        "explanation": "代入文には代入先と右辺が必要です。",
+        "example": "x = 2 + 3"
+      },
+      "syntax": {
+        "definition": "言語の規則に従う記述の組み立て方や構造。",
+        "explanation": "右側の加算式を含む代入文です。",
+        "example": "x = 2 + 3"
+      },
+      "parsing": {
+        "definition": "トークンの並びから文法上の構造を認識する処理。",
+        "explanation": "トークン列から代入文と加算式の構造を認識します。",
+        "example": "x = 2 + 3"
+      },
+      "ast": {
+        "definition": "コードの構文構造を必要な情報に絞って木として表したもの。",
+        "explanation": "コードの構造を簡略な木で表す方法です。",
+        "example": "代入文→代入先・右辺"
+      },
+      "syntax_error": {
+        "definition": "Pythonの構文などの不正を処理系が報告する例外。",
+        "explanation": "文法に適さない記述などを処理系が報告します。",
+        "example": "x = +"
+      },
+      "type_error": {
+        "definition": "型に適さない操作などで発生する例外。",
+        "explanation": "構文は有効でも実行時の型が適合しない場合です。",
+        "example": "\"2\" + 3"
+      },
+      "semantics": {
+        "definition": "記述が何を意味し、どのように評価・実行されるかを定める規則やその研究。",
+        "explanation": "右辺を評価し左の名前へ対応付ける動作の規則です。",
+        "example": "x = 2 + 3"
+      },
+      "specification": {
+        "definition": "プログラムに要求される動作や条件。",
+        "explanation": "この場合に必要な結果は360円です。",
+        "example": "120 * 3"
+      }
+    },
+    "question": "次のコードをファイルとして実行した場合、どのような結果になりますか？",
+    "options": [
+      "SyntaxErrorが発生する",
+      "3を表示する",
+      "TypeErrorが発生する"
+    ],
+    "correct": 0,
+    "feedback": [
+      "右辺の加算式が完成していません。",
+      "構文が成立しないので実行できません。",
+      "実行時の型の問題ではありません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：未完成の構文。",
+    "question_code": [
+      {
+        "code": "x = 3 +\nprint(x)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "x = 3 +\nprint(x)",
+        "stdout": "",
+        "error": "SyntaxError"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードの問題はどれですか？",
+        "options": [
+          "+をトークンとして認識できない",
+          "正常に7を表示する",
+          "構文は成立するが、実行時にTypeErrorになる"
+        ],
+        "correct": 2,
+        "feedback": [
+          "+は合法な記号です。",
+          "自動で整数に変換されません。",
+          "strとintの+は適合しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：構文と実行時の型。",
+        "question_code": [
+          {
+            "code": "x = \"5\" + 2\nprint(x)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "x = \"5\" + 2\nprint(x)",
+            "stdout": "",
+            "error": "TypeError"
+          }
+        ]
+      },
+      {
+        "question": "一個50円の商品を4個購入した合計を表示する仕様です。次のコードの問題は何ですか？",
+        "options": [
+          "構文が成立しない",
+          "整数同士の加算が不可能",
+          "実行は成功するが、結果が仕様に合わない"
+        ],
+        "correct": 2,
+        "feedback": [
+          "有効な呼出しです。",
+          "整数の加算は可能です。",
+          "54を表示しますが、期待は200です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：仕様違反と実行エラーの区別。",
+        "question_code": [
+          {
+            "code": "print(50 + 4)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "print(50 + 4)",
+            "stdout": "54\n"
+          }
+        ]
+      },
+      {
+        "question": "SyntaxErrorという例外名だけから、問題が字句解析の段階か構文解析の段階かを必ず特定できますか？",
+        "options": [
+          "必ず実行時の型の問題と特定できる",
+          "必ず字句解析と特定できる",
+          "できない"
+        ],
+        "correct": 2,
+        "feedback": [
+          "型不適合は別の例外になる場合があります。",
+          "文法上の不正もあります。",
+          "字句上の不正もSyntaxErrorになることがあります。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：処理系の診断と教育上の分類。"
+      }
+    ]
+  },
+  {
+    "id": "R3-10.4",
+    "stable_id": "lines",
+    "chapter": "第10章",
+    "title": "行と文、字下げの所属",
+    "goal": "物理行・論理行・単純文・複合文・節・スイートを区別し、文の所属を判断する。",
+    "track": "python",
+    "example": "この節の到達目標：物理行・論理行・単純文・複合文・節・スイートを区別し、文の所属を判断する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/lexical_analysis.html、https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/compound_stmts.html、https://docs.python.org/3.14/reference/grammar.html",
+    "prerequisites": [
+      "token",
+      "statement",
+      "define",
+      "nested-if"
+    ],
+    "introduces": [
+      "lines"
+    ],
+    "body": "<p>2と3の合計をxに代入します。同じ右辺を複数行に分けて書いても、括弧の中では改行をまたいで一つのまとまりとして読めます。</p>\n<pre><code>x = (\n    2\n    + 3\n)\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p>ファイルに記録された改行で区切る行を<span data-reviewed-term=\"physical_line\">物理行</span>、行継続の規則でまとまる行を<span data-reviewed-term=\"logical_line\">論理行</span>と呼びます。画面の幅が狭くなって表示だけ折り返しても、物理行の数は変わりません。空行やコメントだけの行は通常、独立した論理行の終端として扱いません。</p>\n<p>表では代入文部分の各物理行を上から示します。開き括弧と閉じ括弧の間の改行では論理行を終了せず、4行目で終了します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">物理行</th><th scope=\"col\">記述</th><th scope=\"col\">論理行の終端</th></tr></thead><tbody><tr><td>1</td><td>x = (</td><td>まだ</td></tr><tr><td>2</td><td>    2</td><td>まだ</td></tr><tr><td>3</td><td>    + 3</td><td>まだ</td></tr><tr><td>4</td><td>)</td><td>ここで終了</td></tr></tbody></table></div>\n<h3>一つの行に複数の文を書く場合</h3>\n<p><span data-reviewed-term=\"simple_statement\">単純文</span>は一つの論理行に収まる文です。セミコロンで区切ると一つの論理行に複数の単純文を書けます。</p>\n<pre><code>x = 2; print(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2</pre></div>\n<p>通常は一文ずつ改行した方が読みやすくなります。次に複数の文を内側に持つ場合を見ます。</p>\n<h3>複合文の所属</h3>\n<p><span data-reviewed-term=\"compound_statement\">複合文</span>は内側に文を含む文です。<span data-reviewed-term=\"clause\">節</span>はコロンで終わるヘッダと、その下で制御される文のまとまりである<span data-reviewed-term=\"suite\">スイート</span>からなります。行頭の<span data-reviewed-term=\"indentation\">インデント</span>によって所属を表します。</p>\n<pre><code>x = 2\nif x &gt; 0:\n    print(x)\n    print(\"正\")\nelse:\n    print(\"その他\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n正\n終了</pre></div>\n<p>図は2行目から6行目までを一つのif文として囲む簡略図です。左の外枠の内側にif節とelse節があり、各節にヘッダと本体があります。最後のprintは外枠の外です。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 175\" role=\"img\" aria-label=\"if文の内部に二節とそれぞれの本体がある\"><rect x=\"5\" y=\"5\" width=\"330\" height=\"140\" rx=\"5\" class=\"edu-box\"/><text x=\"15\" y=\"20\" font-size=\"11\">一つのif文</text><rect x=\"18\" y=\"25\" width=\"304\" height=\"63\" class=\"edu-accent\"/><text x=\"28\" y=\"40\" font-family=\"monospace\">if x &gt; 0:</text><text x=\"48\" y=\"59\" font-family=\"monospace\">print(x)</text><text x=\"48\" y=\"78\" font-family=\"monospace\">print(\"正\")</text><rect x=\"18\" y=\"92\" width=\"304\" height=\"46\" class=\"edu-box\"/><text x=\"28\" y=\"108\" font-family=\"monospace\">else:</text><text x=\"48\" y=\"127\" font-family=\"monospace\">print(\"その他\")</text><text x=\"18\" y=\"164\" font-family=\"monospace\">print(\"終了\")</text></svg></div><figcaption>if節とelse節は別々の独立した複合文ではない。</figcaption></figure><p>複合文は一つでも複数の論理行にわたることがあり、内部に別の文もあります。ヘッダと同じ行に単純文をセミコロンで並べる形式もありますが、入門では字下げする形式を使います。括弧内の行継続の字下げは、本体の所属を示す字下げと役割が異なります。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/2.4.4\">旧2.4.4</a>・<a href=\"#lesson/2.5.2\">旧2.5.2</a>。バックスラッシュでの明示的行継続もあるが括弧内の改行を優先。</p>\n",
+    "examples": [
+      {
+        "title": "括弧内の改行",
+        "code": "x = (\n    2\n    + 3\n)\nprint(x)",
+        "stdout": "5\n",
+        "task": "最初の4物理行は一つの代入文。"
+      },
+      {
+        "title": "一行に二つの単純文",
+        "code": "x = 2; print(x)",
+        "stdout": "2\n",
+        "task": "1物理行・1論理行・2単純文。"
+      },
+      {
+        "title": "ifとelseの所属",
+        "code": "x = 2\nif x > 0:\n    print(x)\n    print(\"正\")\nelse:\n    print(\"その他\")\nprint(\"終了\")",
+        "stdout": "2\n正\n終了\n",
+        "task": "ifの本体は二文、elseの本体は一文、最後は外。"
+      }
+    ],
+    "terms": [
+      "physical_line",
+      "logical_line",
+      "simple_statement",
+      "compound_statement",
+      "clause",
+      "suite",
+      "indentation"
+    ],
+    "term_context": {
+      "physical_line": {
+        "definition": "実際の改行文字列や入力末尾によって区切られる行。",
+        "explanation": "上の代入文は4物理行です。",
+        "example": "1行目x = (から4行目)まで"
+      },
+      "logical_line": {
+        "definition": "行継続規則によって組み立てられ、論理的な改行で終わる行。",
+        "explanation": "括弧内の改行は論理行を終えません。",
+        "example": "x = (2 + 3)"
+      },
+      "simple_statement": {
+        "definition": "一つの論理行内に収まる、代入文や式文などの文。",
+        "explanation": "代入文やprintだけの式文が該当します。",
+        "example": "x = 2"
+      },
+      "compound_statement": {
+        "definition": "内側に文のまとまりを含むif文、for文、関数定義などの文。",
+        "explanation": "if文やfor文は内側に文を含みます。",
+        "example": "if x > 0: ..."
+      },
+      "clause": {
+        "definition": "複合文の構成要素で、ヘッダとスイートからなる。",
+        "explanation": "ifとelseは同じif文を構成する節です。",
+        "example": "if ...:、else:"
+      },
+      "suite": {
+        "definition": "複合文の節によって制御される文のまとまり。",
+        "explanation": "ifの本体に含まれるprintなどです。",
+        "example": "字下げされたprint(x)"
+      },
+      "indentation": {
+        "definition": "行頭の字下げ。Pythonでは文の所属を表す役割を持つ。",
+        "explanation": "同じ深さの文が同じ本体に所属します。",
+        "example": "4空白の字下げ"
+      }
+    },
+    "question": "次のコードの代入文部分（1〜4行目）は何物理行・何論理行ですか？",
+    "options": [
+      "4物理行・4論理行",
+      "4物理行・1論理行",
+      "1物理行・4論理行"
+    ],
+    "correct": 1,
+    "feedback": [
+      "行継続規則が適用されます。",
+      "括弧内の改行は論理行を終えません。",
+      "実際の改行は四行分です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：物理行と論理行。",
+    "question_code": [
+      {
+        "code": "total = (\n    4\n    + 6\n)\nprint(total)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "total = (\n    4\n    + 6\n)\nprint(total)",
+        "stdout": "10\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードに含まれる最上位の単純文は何個ですか？",
+        "options": [
+          "3個",
+          "1個",
+          "2個"
+        ],
+        "correct": 2,
+        "feedback": [
+          "代入と呼出しの式文です。",
+          "論理行は一つでも文は二つです。",
+          "セミコロンが二文を区切ります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：論理行と単純文の数。",
+        "question_code": [
+          {
+            "code": "x = 7; print(x)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "x = 7; print(x)",
+            "stdout": "7\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "2（1行）",
+          "2、3（2行）",
+          "1、2、3（3行）"
+        ],
+        "correct": 1,
+        "feedback": [
+          "外側も実行します。",
+          "else本体と外側のprintを実行します。",
+          "if本体は実行しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：字下げによる所属。",
+        "question_code": [
+          {
+            "code": "x = 0\nif x > 0:\n    print(1)\nelse:\n    print(2)\nprint(3)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "x = 0\nif x > 0:\n    print(1)\nelse:\n    print(2)\nprint(3)",
+            "stdout": "2\n3\n"
+          }
+        ]
+      },
+      {
+        "question": "スマートフォンの画面で長い一行が二行に折り返されて見えます。ファイルに改行が追加されていない場合、物理行は増えますか？",
+        "options": [
+          "増えない",
+          "論理行だけ増える",
+          "必ず一行増える"
+        ],
+        "correct": 0,
+        "feedback": [
+          "表示上の折返しとソース上の改行は異なります。",
+          "表示だけでは論理行も変化しません。",
+          "ファイルの文字列は変化しません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：画面表示とソースの区別。"
+      }
+    ]
+  },
+  {
+    "id": "R3-10.5",
+    "stable_id": "expression-statement",
+    "chapter": "第10章",
+    "title": "式と文の完全な関係の入口",
+    "goal": "式・部分式・式文・代入文・複合文を構文上の階層から分類する。",
+    "track": "python",
+    "example": "この節の到達目標：式・部分式・式文・代入文・複合文を構文上の階層から分類する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/lexical_analysis.html、https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/compound_stmts.html、https://docs.python.org/3.14/reference/grammar.html",
+    "prerequisites": [
+      "syntax",
+      "lines",
+      "call",
+      "return-value"
+    ],
+    "introduces": [
+      "expression-statement"
+    ],
+    "body": "<p>3 + 4は計算で7を得る<span data-reviewed-term=\"expression\">式</span>です。式がどのような対象を得るかを調べる処理が<span data-reviewed-term=\"evaluation\">評価</span>です。その式を使って処理を指示する文法上の単位を<span data-reviewed-term=\"statement\">文</span>と呼びます。</p>\n<pre><code>x = 3 + 4\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7</pre></div>\n<p><span data-reviewed-term=\"assignment_stmt_r3\">代入文</span>全体は文です。左のxは<span data-reviewed-term=\"assignment_target\">代入のターゲット</span>、右の3 + 4は式です。その内部にある3と4は<span data-reviewed-term=\"subexpression\">部分式</span>です。</p>\n<p>下の図は1行目を文法上のまとまりとして分けます。左のxは代入先、右の青い枠は式全体で、その中に二つの数値の式があります。=は全体を組み立てる記号であり、それだけで式になるわけではありません。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 330 112\" role=\"img\" aria-label=\"代入文の左は代入先x、右は式3+4、内側に3と4\"><rect x=\"5\" y=\"8\" width=\"320\" height=\"95\" class=\"edu-box\"/><text x=\"15\" y=\"25\" font-size=\"12\">代入文全体</text><rect x=\"16\" y=\"39\" width=\"86\" height=\"45\" class=\"edu-box\"/><text x=\"59\" y=\"57\" text-anchor=\"middle\">x</text><text x=\"59\" y=\"74\" text-anchor=\"middle\" font-size=\"11\">代入先</text><text x=\"121\" y=\"66\" text-anchor=\"middle\">=</text><rect x=\"141\" y=\"32\" width=\"173\" height=\"60\" class=\"edu-accent\"/><text x=\"227\" y=\"47\" text-anchor=\"middle\" font-size=\"11\">右辺の式</text><rect x=\"151\" y=\"53\" width=\"55\" height=\"29\" class=\"edu-box\"/><text x=\"178\" y=\"73\" text-anchor=\"middle\">3</text><text x=\"227\" y=\"73\" text-anchor=\"middle\">+</text><rect x=\"249\" y=\"53\" width=\"55\" height=\"29\" class=\"edu-box\"/><text x=\"276\" y=\"73\" text-anchor=\"middle\">4</text></svg></div><figcaption>代入文の内部の式と部分式。</figcaption></figure><h3>式をそのまま文として書く場合</h3>\n<p><span data-reviewed-term=\"expression_statement\">式文</span>は式を評価することを指示する文です。print(x)は呼出し式であり、それを単独の文として置いた場合は式文でもあります。二つの分類が矛盾するわけではなく、構成要素とそれを使う文の役割が違います。</p>\n<pre><code>3 + 4\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>終了</pre></div>\n<p>関数呼出しは正常終了すると<span data-reviewed-term=\"return_value\">戻り値</span>を得る式です。式文として呼び出す場合は結果を後の計算に保存しません。対話モードではNone以外の式文の結果がreprによって自動表示されることがありますが、ファイル実行とは異なる動作です。</p>\n<pre><code>result = print(7)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7\nNone</pre></div>\n<h3>複合文にも式と文が含まれる</h3>\n<pre><code>x = 4\nif x &gt; 0:\n    print(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4</pre></div>\n<p>表では記述を構文上の役割ごとに分類します。たとえばprint(x)を別の代入文の右辺に置けば、その位置では呼出し式であり、独立した式文ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記述・位置</th><th scope=\"col\">分類</th></tr></thead><tbody><tr><td>3 + 4（右辺）</td><td>式</td></tr><tr><td>3（その内部）</td><td>部分式</td></tr><tr><td>x = 3 + 4</td><td>代入文</td></tr><tr><td>print(x)（単独の文）</td><td>式文。内部は呼出し式</td></tr><tr><td>if x &gt; 0: と本体</td><td>複合文</td></tr><tr><td>x &gt; 0（条件）</td><td>式</td></tr><tr><td>x（代入文の左辺）</td><td>代入先</td></tr></tbody></table></div>\n<p>式と文を常に二つの排他的な文字列の集合として扱うと、同じ記述が文脈によって異なる役割を持つことを見落とします。構文上の位置と包含関係を判断してください。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/2.3.1\">旧2.3.1</a>〜<a href=\"#lesson/2.4.4\">旧2.4.4</a>。式の全カテゴリ一覧は後続章。</p>\n",
+    "examples": [
+      {
+        "title": "式を含む文",
+        "code": "x = 3 + 4\nprint(x)",
+        "stdout": "7\n",
+        "task": "代入文の右辺の式を評価し、次の式文で表示する。"
+      },
+      {
+        "title": "ファイルで式だけを評価",
+        "code": "3 + 4\nprint(\"終了\")",
+        "stdout": "終了\n",
+        "task": "加算の結果は画面に自動表示されない。"
+      },
+      {
+        "title": "呼出しの値と出力",
+        "code": "result = print(7)\nprint(result)",
+        "stdout": "7\nNone\n",
+        "task": "最初のprintの出力は7、戻り値はNone。"
+      },
+      {
+        "title": "条件式と本体",
+        "code": "x = 4\nif x > 0:\n    print(x)",
+        "stdout": "4\n",
+        "task": "if全体は複合文、条件は式、本体は式文。"
+      }
+    ],
+    "terms": [
+      "expression",
+      "evaluation",
+      "statement",
+      "assignment_stmt_r3",
+      "assignment_target",
+      "subexpression",
+      "expression_statement",
+      "return_value"
+    ],
+    "term_context": {
+      "expression": {
+        "definition": "評価が正常に終われば対象が得られる文法上の記述。",
+        "explanation": "正常に評価すると整数7を得ます。",
+        "example": "3 + 4"
+      },
+      "evaluation": {
+        "definition": "式の意味に従って結果となる対象を得る処理。",
+        "explanation": "加算結果を得ます。",
+        "example": "3 + 4 → 7"
+      },
+      "statement": {
+        "definition": "処理を指定する文法上の単位。",
+        "explanation": "代入文や式文、if文などが該当します。",
+        "example": "x = 3 + 4"
+      },
+      "assignment_stmt_r3": {
+        "definition": "右辺を評価し、その結果を代入先に対応付ける文。",
+        "explanation": "右辺の整数7を名前xに対応付けます。",
+        "example": "x = 3 + 4"
+      },
+      "assignment_target": {
+        "definition": "代入結果を関連付ける名前、位置、属性などを指定する記述。",
+        "explanation": "この位置のxは値を取得する式ではなく代入先を指定します。",
+        "example": "x"
+      },
+      "subexpression": {
+        "definition": "式を構成する内部の式。",
+        "explanation": "大きな式の内部に含まれる式です。",
+        "example": "3、4"
+      },
+      "expression_statement": {
+        "definition": "式を評価することを指示する単純文。",
+        "explanation": "関数呼出しや計算式を単独の文として評価します。",
+        "example": "print(x)"
+      },
+      "return_value": {
+        "definition": "正常終了した関数から呼出し側に返される対象。",
+        "explanation": "printは表示と別にNoneを返します。",
+        "example": "result = print(7)"
+      }
+    },
+    "question": "次の1行目の構文上の説明として適切なのはどれですか？",
+    "options": [
+      "全体は代入文、右辺は式",
+      "全体は一つの数値リテラル",
+      "全体は比較式、右辺は文"
+    ],
+    "correct": 0,
+    "feedback": [
+      "評価結果を左の名前へ対応付けます。",
+      "右辺には複数の式があります。",
+      "=は比較ではありません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：代入文と右辺の式。",
+    "question_code": [
+      {
+        "code": "x = 8 + 2\nprint(x)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "x = 8 + 2\nprint(x)",
+        "stdout": "10\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次の1行目のlen(\"cat\")の構文上の役割はどれですか？",
+        "options": [
+          "代入文の右辺の呼出し式",
+          "複合文",
+          "独立した式文"
+        ],
+        "correct": 0,
+        "feedback": [
+          "呼出しの結果をnへ代入します。",
+          "内側に文の本体はありません。",
+          "ここでは文の内部の式です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：呼出し式と式文の区別。",
+        "question_code": [
+          {
+            "code": "n = len(\"cat\")\nprint(n)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "n = len(\"cat\")\nprint(n)",
+            "stdout": "3\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "4",
+          "10、4（2行）",
+          "10"
+        ],
+        "correct": 0,
+        "feedback": [
+          "ファイル実行では単独の計算結果を自動表示しません。",
+          "式文の値と出力は異なります。",
+          "print(4)は実行されます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：式文の評価と画面出力。",
+        "question_code": [
+          {
+            "code": "5 * 2\nprint(4)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "5 * 2\nprint(4)",
+            "stdout": "4\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードのif文全体と条件部分の分類はどれですか？",
+        "options": [
+          "複合文と比較式",
+          "式文と代入文",
+          "単純文と複合文"
+        ],
+        "correct": 0,
+        "feedback": [
+          "if文が条件式と本体の文を含みます。",
+          "条件は代入ではありません。",
+          "全体は複合文です。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：複合文内の式と文。",
+        "question_code": [
+          {
+            "code": "x = 8\nif x == 8:\n    print(x)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "x = 8\nif x == 8:\n    print(x)",
+            "stdout": "8\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-10.6",
+    "stable_id": "assignment-symbol",
+    "chapter": "第10章",
+    "title": "=は何の記号か",
+    "goal": "通常の=、==、+=、キーワード引数の=の働きと公式の字句分類を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：通常の=、==、+=、キーワード引数の=の働きと公式の字句分類を区別する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/lexical_analysis.html、https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/compound_stmts.html、https://docs.python.org/3.14/reference/grammar.html",
+    "prerequisites": [
+      "token",
+      "expression-statement",
+      "compare",
+      "accumulate"
+    ],
+    "introduces": [
+      "assignment-symbol"
+    ],
+    "body": "<p>在庫を5個に更新することと、在庫が5個かを調べることは異なります。名前と対象の対応を設定・変更する<span data-reviewed-term=\"assignment\">代入</span>と、等しさを判定する<span data-reviewed-term=\"comparison\">比較</span>を比較します。</p>\n<pre><code>stock = 2\nprint(stock == 5)\nprint(stock)\nstock = 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n2\n5</pre></div>\n<p>==は比較<span data-reviewed-term=\"operator\">演算子</span>です。通常の=を含むstock = 5全体は代入文であり、値を得る比較式ではありません。式の中に通常の代入文を置くことはできません。</p>\n<pre><code>print(stock = 5)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p>ただし上のコードは構文エラーではありません。括弧内のstock = 5は代入文ではなく、名前を指定して引数を渡す記述として解釈されます。printにはstockという引数がないためTypeErrorです。通常の代入文を式の位置に置けない例としては次を見ます。</p>\n<pre><code>print((stock = 5))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<h3>同じ=でも文脈が違う</h3>\n<p><span data-reviewed-term=\"keyword_argument\">キーワード引数</span>では、呼出し先の引数名を指定するためにも=を使います。これは呼出し元の名前への代入ではありません。</p>\n<pre><code>sep = \"!\"\nprint(2, 3, sep=\"-\")\nprint(sep)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2-3\n!</pre></div>\n<p><span data-reviewed-term=\"augmented_assignment\">複合代入</span>は演算と代入を組み合わせた文です。整数ではn += 2とn = n + 2は同じ数の結果になりますが、可変対象では元の対象を変更することがあります。</p>\n<pre><code>n = 4\nn += 2\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6</pre></div>\n<h3>公式仕様の分類と説明上の呼称</h3>\n<p>Python 3.14の字句文法では演算子と区切り記号のトークンをまとめてOPとしています。その下の規則では通常の=はother_delimiter、==はcomparison_operator、+=や:=はassignment_operatorに分類されます。一方、一般のプログラミング用語では=を代入演算子と呼ぶこともあり、公式資料でも代入に関する説明に演算子という語が登場します。文脈と版を区別してください。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記号</th><th scope=\"col\">3.14の字句文法上の分類</th><th scope=\"col\">ここでの構文・意味</th></tr></thead><tbody><tr><td>=</td><td>OP / other_delimiter</td><td>代入文・引数名指定等</td></tr><tr><td>==</td><td>OP / comparison_operator</td><td>比較式</td></tr><tr><td>+=</td><td>OP / assignment_operator</td><td>複合代入文</td></tr><tr><td>:=</td><td>OP / assignment_operator</td><td>代入式</td></tr></tbody></table></div>\n<p>:=は<span data-reviewed-term=\"assignment_expression\">代入式</span>に使う別の記号です。通常の=とは異なります。ここでは存在だけ知っていれば十分です。単に「=は演算子ではない」と一般化したり、通常の代入文を式とみなしたりせず、字句上の分類と構文・意味の分類を分けて理解します。</p>\n",
+    "detail": "<p>関連旧教材：<a href=\"#lesson/2.6.1\">旧2.6.1</a>。Python 3.14字句文法2.7と単純文7.2、式6章の代入式を参照。</p>\n",
+    "examples": [
+      {
+        "title": "代入と比較",
+        "code": "stock = 2\nprint(stock == 5)\nprint(stock)\nstock = 5\nprint(stock)",
+        "stdout": "False\n2\n5\n",
+        "task": "比較は名前の対応を変更せず、代入は変更する。"
+      },
+      {
+        "title": "通常の代入を式の位置に置く誤り",
+        "code": "print(stock = 5)",
+        "stdout": "",
+        "task": "printにはstockという名前のキーワード引数が定義されていない。",
+        "error": "TypeError"
+      },
+      {
+        "title": "括弧で囲んでも通常の代入文は式にならない",
+        "code": "print((stock = 5))",
+        "stdout": "",
+        "task": "通常の代入を式として書くことはできない。",
+        "error": "SyntaxError"
+      },
+      {
+        "title": "引数名を指定する",
+        "code": "sep = \"!\"\nprint(2, 3, sep=\"-\")\nprint(sep)",
+        "stdout": "2-3\n!\n",
+        "task": "printのsepを指定しても外側の名前sepは変わらない。"
+      },
+      {
+        "title": "整数の複合代入",
+        "code": "n = 4\nn += 2\nprint(n)",
+        "stdout": "6\n",
+        "task": "整数6をnに対応付ける。"
+      }
+    ],
+    "terms": [
+      "assignment",
+      "comparison",
+      "operator",
+      "keyword_argument",
+      "augmented_assignment",
+      "assignment_expression"
+    ],
+    "term_context": {
+      "assignment": {
+        "definition": "評価結果を名前や位置などの代入先へ対応付ける操作。",
+        "explanation": "stock = 5で名前を整数5に関連付けます。",
+        "example": "stock = 5"
+      },
+      "comparison": {
+        "definition": "対象間の関係を判定する操作。",
+        "explanation": "stock == 5で真偽値を得ます。",
+        "example": "stock == 5"
+      },
+      "operator": {
+        "definition": "対象に適用する演算を指定する記号や語。",
+        "explanation": "比較式の結果は真偽値になります。",
+        "example": "=="
+      },
+      "keyword_argument": {
+        "definition": "呼出しで仮引数の名前を指定して値を渡す引数。",
+        "explanation": "sepという仮引数を指定して文字列を渡します。",
+        "example": "print(2, 3, sep=\"-\")"
+      },
+      "augmented_assignment": {
+        "definition": "演算と代入を組み合わせる文。",
+        "explanation": "右辺との演算と代入を組み合わせます。",
+        "example": "n += 2"
+      },
+      "assignment_expression": {
+        "definition": "名前への代入と値の取得を組み合わせた式。",
+        "explanation": "名前への代入と値の取得を一つの式で行う記法です。",
+        "example": "記号:=（詳細は第16章）"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "True、3（2行）",
+      "False、3（2行）",
+      "False、8（2行）"
+    ],
+    "correct": 2,
+    "feedback": [
+      "比較結果は偽です。",
+      "代入は行われません。",
+      "比較はnを変更しません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：比較と代入の働き。",
+    "question_code": [
+      {
+        "code": "n = 8\nprint(n == 3)\nprint(n)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "n = 8\nprint(n == 3)\nprint(n)",
+        "stdout": "False\n8\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "7:8、:（2行）",
+          "7:8、!（2行）",
+          "7!8、!（2行）"
+        ],
+        "correct": 1,
+        "feedback": [
+          "通常の代入とは異なります。",
+          "引数指定は外側のsepを変更しません。",
+          "呼出し時は:を指定しています。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：引数名指定と代入の区別。",
+        "question_code": [
+          {
+            "code": "sep = \"!\"\nprint(7, 8, sep=\":\")\nprint(sep)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "sep = \"!\"\nprint(7, 8, sep=\":\")\nprint(sep)",
+            "stdout": "7:8\n!\n"
+          }
+        ]
+      },
+      {
+        "question": "Python 3.14の公式字句文法で通常の=と+=はどのように分類されますか？",
+        "options": [
+          "=だけOP、+=は二つのOP",
+          "=はother_delimiter、+=はassignment_operator。両方OP",
+          "どちらもNAME"
+        ],
+        "correct": 1,
+        "feedback": [
+          "+=は一つの記号単位です。",
+          "3.14のOP内の分類です。",
+          "名前ではありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：字句文法と演算子という呼称。"
+      },
+      {
+        "question": "次のコードを実行するとどうなりますか？",
+        "options": [
+          "SyntaxError",
+          "Noneを表示する",
+          "7を表示する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "通常の代入は式として括弧内に置けません。",
+          "構文が成立しません。",
+          "代入式とは別です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：通常代入文を式として使えないこと。",
+        "question_code": [
+          {
+            "code": "print((x = 7))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "print((x = 7))",
+            "stdout": "",
+            "error": "SyntaxError"
+          }
+        ]
+      },
+      {
+        "question": "通常の=と:=の区別として適切なのはどれですか？",
+        "options": [
+          "どちらも比較の記号",
+          "通常の=は常に式",
+          "通常の=を含む代入文は式ではない。:=は代入式に使う"
+        ],
+        "correct": 2,
+        "feedback": [
+          "比較は==などです。",
+          "通常の代入は文です。",
+          "別の文法上の役割があります。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：代入式の概要の追加確認。"
+      }
+    ]
+  },
+  {
+    "id": "R3-10.7",
+    "stable_id": "syntax-check",
+    "chapter": "第10章",
+    "title": "字句・構文・意味の診断",
+    "goal": "初見コードの字句・構文・文の所属・評価結果・仕様を分類し、誤りを根拠に診断する。",
+    "track": "python",
+    "example": "この節の到達目標：初見コードの字句・構文・文の所属・評価結果・仕様を分類し、誤りを根拠に診断する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/lexical_analysis.html、https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/reference/compound_stmts.html、https://docs.python.org/3.14/reference/grammar.html",
+    "prerequisites": [
+      "assignment-symbol",
+      "lines",
+      "syntax"
+    ],
+    "introduces": [
+      "syntax-check"
+    ],
+    "body": "<p>仕様を満たさないコードを修正するとき、何が誤っているかを<span data-reviewed-term=\"syntax\">構文</span>、実行時の動作、<span data-reviewed-term=\"specification\">仕様</span>の観点で確認します。以下の例題は任意です。コードを読み、理由を考えてから解答を開いてください。</p>\n<h3>例題1（任意・飛ばしてよい）：記述は成立しているか</h3>\n<p>二数の積を表示する仕様です。次のコードでは掛け算の右側がありません。ファイルを実行すると画面に何が現れるでしょうか。</p>\n<pre class=\"prediction\"><code>total = 8 *\nprint(total)</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n<p>構文が成立せず、実行前にSyntaxErrorが起こる。</p>\n</details>\n<h3>例題2（任意・飛ばしてよい）：構文と要求を分ける</h3>\n<p>二つの個数が等しければTrueを表示する仕様です。次のコードが表示する値と要求された値を比較してください。</p>\n<pre class=\"prediction\"><code>first = 3\nsecond = 5\nfirst = second\nprint(first)</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>代入は成功するが比較結果を表示していない。</p>\n</details>\n<p>修正するなら、元の二つの値を保ったままprint(first == second)を実行し、Falseを得る必要があります。文法上成立していることと要求に合うことは別です。以下の章末評価では別のコードで確認します。</p>\n",
+    "detail": "<p>検査はコードの構造・正常終了時の値・実行中の変化・期待結果を分けて行う。</p>\n",
+    "examples": [
+      {
+        "title": "未完成の式",
+        "code": "total = 8 *\nprint(total)",
+        "stdout": "",
+        "task": "構文が成立せず、実行前にSyntaxErrorが起こる。",
+        "error": "SyntaxError"
+      },
+      {
+        "title": "代入と比較の混同",
+        "code": "first = 3\nsecond = 5\nfirst = second\nprint(first)",
+        "stdout": "5\n",
+        "task": "代入は成功するが比較結果を表示していない。"
+      }
+    ],
+    "terms": [
+      "syntax",
+      "specification"
+    ],
+    "term_context": {
+      "syntax": {
+        "definition": "言語の規則に従う記述の組み立て方や構造。",
+        "explanation": "記述の組立てが成立するかを調べます。",
+        "example": "代入文の右辺の欠如"
+      },
+      "specification": {
+        "definition": "プログラムに要求される動作や条件。",
+        "explanation": "要求した出力と実際の出力を比較します。",
+        "example": "正しい合計の表示"
+      }
+    },
+    "question": "例題1でSyntaxErrorになる理由はどれですか？",
+    "options": [
+      "整数を表示できない",
+      "掛け算の右側の式が欠けている",
+      "totalという名前が禁止されている"
+    ],
+    "correct": 1,
+    "feedback": [
+      "整数は表示できます。",
+      "式の構成が未完成です。",
+      "totalは合法な名前です。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：本文例題の復習。",
+    "extra_questions": [
+      {
+        "question": "例題2で比較のために使うべき記号はどれですか？",
+        "options": [
+          "=",
+          "==",
+          "+="
+        ],
+        "correct": 1,
+        "feedback": [
+          "通常の代入です。",
+          "等しいかを判定します。",
+          "複合代入です。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：本文例題の復習。"
+      },
+      {
+        "question": "次のコードの1行目の主要なトークン（行末を除く）は何個ですか？",
+        "options": [
+          "7個",
+          "5個",
+          "4個"
+        ],
+        "correct": 1,
+        "feedback": [
+          "名前と数値を文字ごとに分けません。",
+          "amount、=、35、*、2の五つです。",
+          "右辺を一つの単位にはしません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：トークンの単位。",
+        "question_code": [
+          {
+            "code": "amount = 35 * 2\nprint(amount)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "amount = 35 * 2\nprint(amount)",
+            "stdout": "70\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "tokens",
+        "revision": "r7-c10-v1"
+      },
+      {
+        "question": "次の1行目のTrueの字句上の役割は何ですか？",
+        "options": [
+          "OPに含まれる比較演算子",
+          "NAMEに含まれるキーワード",
+          "STRINGに含まれる文字列リテラル"
+        ],
+        "correct": 1,
+        "feedback": [
+          "操作を指定する記号ではありません。",
+          "Trueは組込み定数を表すキーワードです。",
+          "引用符がありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：キーワードとリテラルの区別。",
+        "question_code": [
+          {
+            "code": "flag = True\nprint(flag)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "flag = True\nprint(flag)",
+            "stdout": "True\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "keyword",
+        "revision": "r7-c10-v1"
+      },
+      {
+        "question": "次のコードの2行目について適切な説明はどれですか？",
+        "options": [
+          "valueが8に更新され8が表示される",
+          "SyntaxErrorになりファイルの処理は開始されない",
+          "型の違いによるTypeErrorになる"
+        ],
+        "correct": 1,
+        "feedback": [
+          "構文が成立しません。",
+          "通常の代入文は式の位置に置けません。",
+          "実行時の型検査まで進みません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：構文上の制約。",
+        "question_code": [
+          {
+            "code": "value = 7\nprint((value = 8))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "value = 7\nprint((value = 8))",
+            "stdout": "",
+            "error": "SyntaxError",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "syntax",
+        "revision": "r7-c10-v1"
+      },
+      {
+        "question": "次のコードの問題はどれですか？",
+        "options": [
+          "11を表示する",
+          "数値リテラルを認識できずSyntaxError",
+          "構文は成立するが、実行時にTypeError"
+        ],
+        "correct": 2,
+        "feedback": [
+          "暗黙に整数へ変換しません。",
+          "文字列リテラルとして正しいです。",
+          "strとintの+は適合しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：実行時の型不適合。",
+        "question_code": [
+          {
+            "code": "text = \"7\"\nprint(text + 4)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "text = \"7\"\nprint(text + 4)",
+            "stdout": "",
+            "error": "TypeError",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "runtime",
+        "revision": "r7-c10-v1"
+      },
+      {
+        "question": "次のコードの1〜3行目について、物理行・論理行・代入文の個数の組はどれですか？",
+        "options": [
+          "3・1・1",
+          "3・3・1",
+          "1・1・3"
+        ],
+        "correct": 0,
+        "feedback": [
+          "括弧による行継続で一つの論理行・代入文です。",
+          "物理改行と論理改行は異なります。",
+          "物理行は三つです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：行と文の区別。",
+        "question_code": [
+          {
+            "code": "n = (6\n     * 4\n     + 1)\nprint(n)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "n = (6\n     * 4\n     + 1)\nprint(n)",
+            "stdout": "25\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "lines",
+        "revision": "r7-c10-v1"
+      },
+      {
+        "question": "次のコードの1行目の右辺と、2行目全体の構文上の分類はどれですか？",
+        "options": [
+          "代入文と複合文",
+          "式文と比較式",
+          "呼出し式と式文"
+        ],
+        "correct": 2,
+        "feedback": [
+          "右辺は文ではありません。",
+          "2行目は比較ではありません。",
+          "1行目の呼出しは右辺、2行目は単独の呼出しを評価する式文です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：式文と文内部の式。",
+        "question_code": [
+          {
+            "code": "size = len(\"blue\")\nprint(size)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "size = len(\"blue\")\nprint(size)",
+            "stdout": "4\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "expression",
+        "revision": "r7-c10-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "8、9、6（3行）",
+          "8、6（2行）",
+          "7、8、9、6（4行）"
+        ],
+        "correct": 0,
+        "feedback": [
+          "elseの二文と外側の一文が実行されます。",
+          "9もelse本体です。",
+          "if本体は実行されません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：節と字下げの所属。",
+        "question_code": [
+          {
+            "code": "v = 0\nif v > 0:\n    print(7)\nelse:\n    print(8)\n    print(9)\nprint(6)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "v = 0\nif v > 0:\n    print(7)\nelse:\n    print(8)\n    print(9)\nprint(6)",
+            "stdout": "8\n9\n6\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "suite",
+        "revision": "r7-c10-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "False、8（2行）",
+          "False、9（2行）",
+          "True、9（2行）"
+        ],
+        "correct": 1,
+        "feedback": [
+          "比較でnは変わりません。",
+          "比較は偽で、元の6に3を加えます。",
+          "比較では6と8は等しくありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：比較・複合代入の区別。",
+        "question_code": [
+          {
+            "code": "n = 6\nprint(n == 8)\nn += 3\nprint(n)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "n = 6\nprint(n == 8)\nn += 3\nprint(n)",
+            "stdout": "False\n9\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "assignment",
+        "revision": "r7-c10-v1"
+      },
+      {
+        "question": "1個80円の商品を5個購入した合計を表示する仕様です。次のコードの問題は何ですか？",
+        "options": [
+          "構文と実行は正常だが、結果が仕様違反",
+          "SyntaxErrorが発生する",
+          "TypeErrorが発生する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "85を表示しますが、期待は400です。",
+          "加算と呼出しは文法上成立します。",
+          "整数同士は加算できます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：実行成功と仕様適合の区別。",
+        "question_code": [
+          {
+            "code": "price = 80\ncount = 5\nprint(price + count)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "price = 80\ncount = 5\nprint(price + count)",
+            "stdout": "85\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "specification",
+        "revision": "r7-c10-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "5??（1行）",
+          "5?!（1行）",
+          "5!（1行）"
+        ],
+        "correct": 1,
+        "feedback": [
+          "引数指定は外の名前を変えません。",
+          "一回目は?を末尾に出力し、外側のendは!のままです。",
+          "?も出力されます。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：キーワード引数の追加転移。",
+        "question_code": [
+          {
+            "code": "end = \"!\"\nprint(5, end=\"?\")\nprint(end)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "end = \"!\"\nprint(5, end=\"?\")\nprint(end)",
+            "stdout": "5?!\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "keyword-argument",
+        "revision": "r7-c10-v1"
+      }
+    ],
+    "practice_count": 2
+  }
+]
