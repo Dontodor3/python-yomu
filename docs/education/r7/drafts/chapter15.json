@@ -16,7 +16,7 @@
     "introduces": [
       "algorithm"
     ],
-    "body": "<p>測定した温度のリストから最大の値を返す関数を作ります。入力は空でない整数のリストとし、元のリストを変更しないものとします。最大値を求めることが問題であり、入力と出力、変更の制約を定めたものが仕様です。</p><p>どうやって求めるかは別に決められます。まず先頭の値を最大の候補にします。各要素を順に調べ、候補より大きい値があれば候補を更新し、全要素を調べ終えたら返します。このような問題解決の手順を<span data-reviewed-term=\"algorithm\">アルゴリズム</span>と呼びます。特定のPythonの記号そのものを指すのではありません。</p><p>手順をプログラミング言語の厳密な文法に縛られずに表す記述を<span data-reviewed-term=\"c15_pseudocode\">疑似コード</span>と呼びます。例えば次の四行は実際のPythonコードではなく、考え方を表しています。</p><pre class=\"prediction\">候補を先頭の値にする\n各要素について\n    候補より大きければ候補を更新\n候補を返す</pre><pre><code>def largest(nums):\n    best = nums[0]\n    for n in nums:\n        if n &gt; best:\n            best = n\n    return best\n\nprint(largest([4, 9, 2, 7]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9</pre></div><p>Pythonによる実装ではbestが候補を保持します。リストの4、9、2、7を順に確認すると、最初は4、9を読んだとき9に更新し、後の2と7では更新しません。bestの変化は実行中の状態であり、アルゴリズムそのものではありません。</p><p>Pythonには最大値を求めるmaxもあります。</p><pre><code>print(max([4, 9, 2, 7]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9</pre></div><p>この二つは与えたリストに対して同じ結果を返します。自作手順が必要な場合と、信頼できる既存機能を使う場合を区別します。仕様が同じでも異なるアルゴリズムや実装があり得ます。空リストの場合は今回の入力条件に含まれません。空を扱いたいなら戻り値や例外の仕様を別に決めます。</p>",
+    "body": "<p>測定した温度のリストから最大の値を返す関数を作ります。入力は空でない整数のリストとし、元のリストを変更しないものとします。最大値を求めることが問題であり、入力と出力、変更の制約を定めたものが<span data-reviewed-term=\"specification\">仕様</span>です。</p><p>どうやって求めるかは別に決められます。まず先頭の値を最大の候補にします。各要素を順に調べ、候補より大きい値があれば候補を更新し、全要素を調べ終えたら返します。このような問題解決の手順を<span data-reviewed-term=\"algorithm\">アルゴリズム</span>と呼びます。特定のPythonの記号そのものを指すのではありません。</p><p>手順をプログラミング言語の厳密な文法に縛られずに表す記述を<span data-reviewed-term=\"c15_pseudocode\">疑似コード</span>と呼びます。例えば次の四行は実際のPythonコードではなく、考え方を表しています。</p><pre class=\"prediction\">候補を先頭の値にする\n各要素について\n    候補より大きければ候補を更新\n候補を返す</pre><pre><code>def largest(nums):\n    best = nums[0]\n    for n in nums:\n        if n &gt; best:\n            best = n\n    return best\n\nprint(largest([4, 9, 2, 7]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9</pre></div><p>Pythonによる実装ではbestが候補を保持します。リストの4、9、2、7を順に確認すると、最初は4、9を読んだとき9に更新し、後の2と7では更新しません。bestの変化は実行中の状態であり、アルゴリズムそのものではありません。</p><p>Pythonには最大値を求めるmaxもあります。</p><pre><code>print(max([4, 9, 2, 7]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9</pre></div><p>この二つは与えたリストに対して同じ結果を返します。自作手順が必要な場合と、信頼できる既存機能を使う場合を区別します。仕様が同じでも異なるアルゴリズムや実装があり得ます。空リストの場合は今回の入力条件に含まれません。空を扱いたいなら戻り値や例外の仕様を別に決めます。</p>",
     "detail": "",
     "examples": [
       {
@@ -33,6 +33,7 @@
       }
     ],
     "terms": [
+      "specification",
       "algorithm",
       "c15_pseudocode"
     ],
@@ -46,18 +47,23 @@
         "definition": "特定言語の厳密な構文に縛られず処理手順を記述したもの。",
         "explanation": "候補を更新する条件を言葉で表せます。",
         "example": "より大きければ候補を更新"
+      },
+      "specification": {
+        "definition": "処理が満たすべき入力・出力・制約。",
+        "explanation": "空でない整数リストの最大値を返し元を変更しない条件です。",
+        "example": "[4,9,2,7]→9"
       }
     },
     "question": "アルゴリズムとPythonコードの関係はどれですか？",
     "options": [
-      "手順を実現する記述がコード",
       "アルゴリズムはPython専用の構文",
+      "手順を実現する記述がコード",
       "実行結果とアルゴリズムは同一"
     ],
-    "correct": 0,
+    "correct": 1,
     "feedback": [
-      "同じ手順を異なる言語で実現できます。",
       "手順は特定言語に限定されません。",
+      "同じ手順を異なる言語で実現できます。",
       "結果は手順を実行して得られるものです。"
     ],
     "required": true,
@@ -66,15 +72,15 @@
       {
         "question": "次の関数の仕様として適切な説明はどれですか？",
         "options": [
-          "変数bestという名前を必ず使う",
+          "if文は必ず一行だけ",
           "空でない整数リストの最小値を返す",
-          "if文は必ず一行だけ"
+          "変数bestという名前を必ず使う"
         ],
         "correct": 1,
         "feedback": [
-          "名前は実装上の選択です。",
+          "行数は問題の仕様ではありません。",
           "入力と得るべき値を示しています。",
-          "行数は問題の仕様ではありません。"
+          "名前は実装上の選択です。"
         ],
         "required": true,
         "requirement_reason": "必須：仕様と実装",
@@ -88,25 +94,28 @@
             "code": "def smallest(nums):\n    best = nums[0]\n    for n in nums:\n        if n < best:\n            best = n\n    return best\nprint(smallest([8, 3, 5]))",
             "stdout": "3\n"
           }
-        ]
+        ],
+        "revision": "r7-c15-author3"
       },
       {
         "question": "空でないリストの最大値を求めるコードについて、空リストでも成功すると言えますか？",
         "options": [
-          "必ず0を返す",
           "必ずNoneを返す",
+          "必ず0を返す",
           "空の扱いは別に定める必要がある"
         ],
         "correct": 2,
         "feedback": [
-          "その仕様はありません。",
           "Noneを返すという保証はありません。",
+          "その仕様はありません。",
           "入力前提を超えています。"
         ],
         "required": true,
-        "requirement_reason": "必須：適用範囲"
+        "requirement_reason": "必須：適用範囲",
+        "revision": "r7-c15-author3"
       }
-    ]
+    ],
+    "revision": "r7-c15-author3"
   },
   {
     "id": "R3-15.2",
@@ -125,7 +134,7 @@
     "introduces": [
       "correctness"
     ],
-    "body": "<p>整数リストの合計を求める手順が、なぜどんな有限リストにも使えるのかを考えます。三つのテストが成功しても、それだけで全入力の正しさを示したことにはなりません。コードが保つ性質から理由を組み立てます。</p><pre><code>def total(nums):\n    s = 0\n    for n in nums:\n        s += n\n        print(s)\n    return s\n\nprint('結果', total([3, 5, -2]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n8\n6\n結果 6</pre></div><p>反復の前はsが0で、まだ処理した要素がありません。最初の3を加えると3、次の5を加えると8、最後の-2を加えると6です。下の表は処理済みの範囲とsの対応です。各行は反復を終えた時点の状態で、別々のリストを作る処理ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>時点</th><th>処理済み</th><th>s</th></tr></thead><tbody><tr><td>開始前</td><td>なし</td><td>0</td></tr><tr><td>1回後</td><td>3</td><td>3</td></tr><tr><td>2回後</td><td>3, 5</td><td>8</td></tr><tr><td>3回後</td><td>3, 5, -2</td><td>6</td></tr></tbody></table></div><p>開始前と各反復終了時に「sは処理済みの要素の合計である」という性質が成立します。このような性質を<span data-reviewed-term=\"c15_invariant\">ループ不変条件</span>と呼びます。不変とはsの値が変わらないという意味ではなく、sについて述べた性質が保たれるという意味です。</p><p>初めは空の部分の合計0なので成立します。各回で次の要素を一つだけ加えるので、その性質は次の回でも成立します。全要素を処理した時点では、処理済み部分がリスト全体であるためsが全体の合計です。これが求めた結果が正しい理由です。</p><p>さらに有限のリストを順に調べるので、反復が終わります。手順が有限の処理で終わる性質を<span data-reviewed-term=\"c15_termination\">終了性</span>と呼びます。終わることだけでは答えの<span data-reviewed-term=\"c15_correctness\">正しさ</span>は保証されず、正しい値を保持することだけでも終わるとは限りません。両方が必要です。</p><p>実際の検証ではこの理由が成り立つ前提を確かめ、空のリスト、負数、複数要素などのテストも行います。論理的な説明と具体的なテストは互いを補います。</p>",
+    "body": "<p>整数リストの合計を求める手順が、なぜどんな有限リストにも使えるのかを考えます。三つの<span data-reviewed-term=\"test\">テスト</span>が成功しても、それだけで全入力の正しさを示したことにはなりません。コードが保つ性質から理由を組み立てます。</p><pre><code>def total(nums):\n    s = 0\n    for n in nums:\n        s += n\n        print(s)\n    return s\n\nprint('結果', total([3, 5, -2]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n8\n6\n結果 6</pre></div><p>反復の前はsが0で、まだ処理した要素がありません。最初の3を加えると3、次の5を加えると8、最後の-2を加えると6です。下の表は処理済みの範囲とsの対応です。各行は反復を終えた時点の状態で、別々のリストを作る処理ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>時点</th><th>処理済み</th><th>s</th></tr></thead><tbody><tr><td>開始前</td><td>なし</td><td>0</td></tr><tr><td>1回後</td><td>3</td><td>3</td></tr><tr><td>2回後</td><td>3, 5</td><td>8</td></tr><tr><td>3回後</td><td>3, 5, -2</td><td>6</td></tr></tbody></table></div><p>開始前と各反復終了時に「sは処理済みの要素の合計である」という性質が成立します。このような性質を<span data-reviewed-term=\"c15_invariant\">ループ不変条件</span>と呼びます。不変とはsの値が変わらないという意味ではなく、sについて述べた性質が保たれるという意味です。</p><p>初めは空の部分の合計0なので成立します。各回で次の要素を一つだけ加えるので、その性質は次の回でも成立します。全要素を処理した時点では、処理済み部分がリスト全体であるためsが全体の合計です。これが求めた結果が正しい理由です。</p><p>さらに有限のリストを順に調べるので、反復が終わります。手順が有限の処理で終わる性質を<span data-reviewed-term=\"c15_termination\">終了性</span>と呼びます。終わることだけでは答えの<span data-reviewed-term=\"c15_correctness\">正しさ</span>は保証されず、正しい値を保持することだけでも終わるとは限りません。両方が必要です。</p><p>実際の検証ではこの理由が成り立つ前提を確かめ、空のリスト、負数、複数要素などのテストも行います。論理的な説明と具体的なテストは互いを補います。</p>",
     "detail": "",
     "examples": [
       {
@@ -136,6 +145,7 @@
       }
     ],
     "terms": [
+      "test",
       "c15_invariant",
       "c15_termination",
       "c15_correctness"
@@ -155,19 +165,24 @@
         "definition": "指定した入力条件で、手順が要求される結果を得ること。",
         "explanation": "合計が正しい理由と終了する理由を区別します。",
         "example": "有限リストの総和"
+      },
+      "test": {
+        "definition": "定めた条件に対し動作を確かめる活動。",
+        "explanation": "特定の入力で合計を検査します。",
+        "example": "[3,5,-2]→6"
       }
     },
     "question": "合計のループ不変条件として適切なものはどれですか？",
     "options": [
-      "sの値が毎回0",
+      "毎回全体を再計算する",
       "sが処理済み部分の合計",
-      "毎回全体を再計算する"
+      "sの値が毎回0"
     ],
     "correct": 1,
     "feedback": [
-      "sは要素を加えると変化します。",
+      "全体を再計算する必要はありません。",
       "値は変化しても性質が保たれます。",
-      "全体を再計算する必要はありません。"
+      "sは要素を加えると変化します。"
     ],
     "required": true,
     "requirement_reason": "必須：不変条件",
@@ -202,20 +217,22 @@
       {
         "question": "正しい途中状態を保持していても、whileの条件が永遠に真なら何が問題ですか？",
         "options": [
-          "終了性を満たさない",
           "必ず正しい戻り値を得る",
-          "テスト不要になる"
+          "テスト不要になる",
+          "終了性を満たさない"
         ],
-        "correct": 0,
+        "correct": 2,
         "feedback": [
-          "手順が終わらない可能性があります。",
           "終了しなければ結果を返せません。",
-          "別に検査が必要です。"
+          "別に検査が必要です。",
+          "手順が終わらない可能性があります。"
         ],
         "required": true,
-        "requirement_reason": "必須：終了性"
+        "requirement_reason": "必須：終了性",
+        "revision": "r7-c15-author3"
       }
-    ]
+    ],
+    "revision": "r7-c15-author3"
   },
   {
     "id": "R3-15.3",
@@ -235,7 +252,7 @@
     "introduces": [
       "search"
     ],
-    "body": "<p>整数のリストに指定値が含まれるかを調べます。あればTrue、なければFalseを返す仕様です。まずどの順序のリストにも使える<span data-reviewed-term=\"c15_linear\">線形探索</span>を考えます。</p><pre><code>def find(nums, target):\n    for n in nums:\n        if n == target:\n            return True\n    return False\n\nprint(find([9, 2, 7, 4], 7))\nprint(find([9, 2, 7, 4], 8))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div><p>一致が見つかればすぐTrueを返し、最後までなければFalseを返します。リストの並びは関係ありません。</p><h3>小さい順に並んでいると分かっている場合</h3><p>例えば2、4、7、9、12、15、18から15を探します。中央の9より15が大きいので、9以前に15がないことが分かります。残った右側の中央15で一致します。整列済みという前提でこのように候補を減らす方法が<span data-reviewed-term=\"c15_binary\">二分探索</span>です。答えになり得る候補の範囲を<span data-reviewed-term=\"c15_search_space\">探索空間</span>と呼びます。</p><p>下の表の左は候補の添字範囲、中央は調べる添字と値、右は次の状態です。添字は0から数え、両端を含む範囲とします。</p><div class=\"edu-table\"><table><thead><tr><th>候補の添字</th><th>中央</th><th>次の状態</th></tr></thead><tbody><tr><td>0〜6</td><td>3：9</td><td>4〜6に絞る</td></tr><tr><td>4〜6</td><td>5：15</td><td>見つかった</td></tr></tbody></table></div><pre><code>def find_sorted(nums, target):\n    lo = 0\n    hi = len(nums) - 1\n    while lo &lt;= hi:\n        mid = (lo + hi) // 2\n        print('調査', nums[mid])\n        if nums[mid] == target:\n            return True\n        if nums[mid] &lt; target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return False\n\nprint(find_sorted([2, 4, 7, 9, 12, 15, 18], 15))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>調査 9\n調査 15\nTrue</pre></div><p>loとhiはまだ候補として残す最小・最大の添字です。中央の値が目標より小さければloをmid + 1にし、大きければhiをmid - 1にします。一致しない中央は候補から外すので範囲が必ず縮まります。loがhiを超えたら候補が残っていないためFalseです。空リストでも初めからloが0、hiが-1となりFalseです。</p><p>整列していないリストでは中央の大小関係から他の要素を捨てられません。例えば[8, 2, 5]から8を探す場合、中央の2より8が大きいからと右側へ進むと先頭の8を見失います。二分探索を使うなら、整列済みの前提と、整列を行う費用も考慮します。</p>",
+    "body": "<p>整数のリストに指定値が含まれるかを調べます。あればTrue、なければFalseを返す仕様です。まずどの順序のリストにも使える<span data-reviewed-term=\"c15_linear\">線形探索</span>を考えます。</p><pre><code>def find(nums, target):\n    for n in nums:\n        if n == target:\n            return True\n    return False\n\nprint(find([9, 2, 7, 4], 7))\nprint(find([9, 2, 7, 4], 8))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse</pre></div><p>一致が見つかればすぐTrueを返し、最後までなければFalseを返します。リストの並びは関係ありません。</p><h3>小さい順に並んでいると分かっている場合</h3><p>例えば2、4、7、9、12、15、18から15を探します。中央の9より15が大きいので、9以前に15がないことが分かります。残った右側の中央15で一致します。整列済みという前提でこのように候補を減らす方法が<span data-reviewed-term=\"c15_binary\">二分探索</span>です。答えになり得る候補の範囲を<span data-reviewed-term=\"c15_search_space\">探索空間</span>と呼びます。</p><p>下の表の左は候補の<span data-reviewed-term=\"index_concept\">添字</span>範囲、中央は調べる添字と値、右は次の状態です。添字は0から数え、両端を含む範囲とします。</p><div class=\"edu-table\"><table><thead><tr><th>候補の添字</th><th>中央</th><th>次の状態</th></tr></thead><tbody><tr><td>0〜6</td><td>3：9</td><td>4〜6に絞る</td></tr><tr><td>4〜6</td><td>5：15</td><td>見つかった</td></tr></tbody></table></div><pre><code>def find_sorted(nums, target):\n    lo = 0\n    hi = len(nums) - 1\n    while lo &lt;= hi:\n        mid = (lo + hi) // 2\n        print('調査', nums[mid])\n        if nums[mid] == target:\n            return True\n        if nums[mid] &lt; target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return False\n\nprint(find_sorted([2, 4, 7, 9, 12, 15, 18], 15))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>調査 9\n調査 15\nTrue</pre></div><p>loとhiはまだ候補として残す最小・最大の添字です。中央の値が目標より小さければloをmid + 1にし、大きければhiをmid - 1にします。一致しない中央は候補から外すので範囲が必ず縮まります。loがhiを超えたら候補が残っていないためFalseです。空リストでも初めからloが0、hiが-1となりFalseです。</p><p>整列していないリストでは中央の大小関係から他の要素を捨てられません。例えば[8, 2, 5]から8を探す場合、中央の2より8が大きいからと右側へ進むと先頭の8を見失います。二分探索を使うなら、整列済みの前提と、整列を行う費用も考慮します。</p>",
     "detail": "",
     "examples": [
       {
@@ -254,7 +271,8 @@
     "terms": [
       "c15_linear",
       "c15_binary",
-      "c15_search_space"
+      "c15_search_space",
+      "index_concept"
     ],
     "term_context": {
       "c15_linear": {
@@ -271,19 +289,24 @@
         "definition": "問題の答えになり得る候補の集合や範囲。",
         "explanation": "loからhiまでの添字を候補範囲にします。",
         "example": "添字0〜6"
+      },
+      "index_concept": {
+        "definition": "シーケンスの要素位置を示す番号。",
+        "explanation": "loとhiは候補範囲の両端の位置です。",
+        "example": "添字0〜6"
       }
     },
     "question": "整列されていないリストから指定値があるか調べる場合、そのまま使える方法はどれですか？",
     "options": [
+      "線形探索",
       "二分探索のみ",
-      "中央一つだけ比較",
-      "線形探索"
+      "中央一つだけ比較"
     ],
-    "correct": 2,
+    "correct": 0,
     "feedback": [
+      "順序を問わず順に調べられます。",
       "整列の前提が必要です。",
-      "他の要素を調べられません。",
-      "順序を問わず順に調べられます。"
+      "他の要素を調べられません。"
     ],
     "required": true,
     "requirement_reason": "必須：探索の前提",
@@ -292,17 +315,18 @@
         "question": "整列済み[3, 6, 8, 11, 14]から14を二分探索します。中央8と比較した後に残す添字範囲はどれですか？",
         "options": [
           "3〜4",
-          "0〜1",
-          "2〜4"
+          "2〜4",
+          "0〜1"
         ],
         "correct": 0,
         "feedback": [
           "目標より小さい中央と左側を除きます。",
-          "14は中央より大きいです。",
-          "一致しない中央も除きます。"
+          "一致しない中央も除きます。",
+          "14は中央より大きいです。"
         ],
         "required": true,
-        "requirement_reason": "必須：範囲更新"
+        "requirement_reason": "必須：範囲更新",
+        "revision": "r7-c15-author3"
       },
       {
         "question": "次の範囲更新のあと、探索を続けますか？",
@@ -331,7 +355,8 @@
           }
         ]
       }
-    ]
+    ],
+    "revision": "r7-c15-author3"
   },
   {
     "id": "R3-15.4",
@@ -350,7 +375,7 @@
     "introduces": [
       "sort"
     ],
-    "body": "<p>測定値を小さい順に並べると、後の探索や比較がしやすくなります。定めた基準で要素を並べ替えることを<span data-reviewed-term=\"sorting_concept\">ソート</span>と呼びます。小さい側から大きい側へ並ぶ<span data-reviewed-term=\"c15_asc\">昇順</span>と、その逆の<span data-reviewed-term=\"c15_desc\">降順</span>があります。元の要素を失わず、要求する順序にすることが仕様です。</p><p>未整列部分の最小の要素を見つけ、その部分の先頭へ移す方法を選択ソートと呼びます。下の実装は外側のiで次に確定する位置を示し、内側のjで残りを調べます。bestは見つかった最小値そのものではなく、その添字です。</p><pre><code>nums = [7, 5, 3, 1]\nfor i in range(len(nums)):\n    best = i\n    for j in range(i + 1, len(nums)):\n        if nums[j] &lt; nums[best]:\n            best = j\n    old = nums[i]\n    nums[i] = nums[best]\n    nums[best] = old\n    print(nums)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 5, 3, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]</pre></div><p>最初の反復で1が位置3にあると分かり、先頭の7と交換します。oldへ先頭を保存しておくので、二つの代入で元の7を失いません。次の反復からは確定した先頭部分を除いて最小を探します。最初は[1, 5, 3, 7]です。次は位置1以降の最小値3を位置1へ移すので[1, 3, 5, 7]になります。その後は同じ位置を交換し、並びが変わりません。</p><h3>既存機能を利用するときの契約</h3><pre><code>nums = [8, 2, 5]\nordered = sorted(nums)\nprint(nums, ordered)\nresult = nums.sort()\nprint(nums, result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[8, 2, 5] [2, 5, 8]\n[2, 5, 8] None</pre></div><p>sorted(nums)は要素を並べ替えた新しいリストを返し、元のnumsの並びを変更しません。nums.sort()は元のリストの並びを変更し、戻り値はNoneです。したがってnums = nums.sort()と書くと、名前numsはNoneに関連付けられます。降順にする場合はreverse=Trueを指定できます。</p><p>複数の人が同じ点数なら、点数だけで並べ替えたとき元の相対順序を保ちたい場合があります。この性質を<span data-reviewed-term=\"c15_stable\">安定性</span>と呼びます。Pythonのsortedとlist.sortは安定ですが、上の交換型選択ソートは一般には安定ではありません。例えば同じ比較値を持つAとBが並んだ後にもっと小さいCがあると、AとCの交換でBがAより先になることがあります。比較基準を指定するkeyは第16章で扱います。</p>",
+    "body": "<p>測定値を小さい順に並べると、後の探索や比較がしやすくなります。定めた基準で要素を並べ替えることを<span data-reviewed-term=\"sorting_concept\">ソート</span>と呼びます。小さい側から大きい側へ並ぶ<span data-reviewed-term=\"c15_asc\">昇順</span>と、その逆の<span data-reviewed-term=\"c15_desc\">降順</span>があります。元の要素を失わず、要求する順序にすることが仕様です。</p><p>未整列部分の最小の要素を見つけ、その部分の先頭へ移す方法を選択ソートと呼びます。下の実装は外側のiで次に確定する位置を示し、内側のjで残りを調べます。bestは見つかった最小値そのものではなく、その添字です。</p><pre><code>nums = [7, 5, 3, 1]\nfor i in range(len(nums)):\n    best = i\n    for j in range(i + 1, len(nums)):\n        if nums[j] &lt; nums[best]:\n            best = j\n    old = nums[i]\n    nums[i] = nums[best]\n    nums[best] = old\n    print(nums)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 5, 3, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]</pre></div><p>最初の反復で1が位置3にあると分かり、先頭の7と交換します。oldへ先頭を保存しておくので、二つの代入で元の7を失いません。次の反復からは確定した先頭部分を除いて最小を探します。最初は[1, 5, 3, 7]です。次は位置1以降の最小値3を位置1へ移すので[1, 3, 5, 7]になります。その後は同じ位置を交換し、並びが変わりません。</p><h3>既存機能を利用するときの契約</h3><pre><code>nums = [8, 2, 5]\nordered = sorted(nums)\nprint(nums, ordered)\nresult = nums.sort()\nprint(nums, result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[8, 2, 5] [2, 5, 8]\n[2, 5, 8] None</pre></div><p>sorted(nums)は要素を並べ替えた新しいリストを返し、元のnumsの並びを変更しません。nums.sort()は元のリストの並びを変更し、<span data-reviewed-term=\"return_value\">戻り値</span>はNoneです。したがってnums = nums.sort()と書くと、名前numsはNoneに関連付けられます。降順にする場合はreverse=Trueを指定できます。</p><p>複数の人が同じ点数なら、点数だけで並べ替えたとき元の相対順序を保ちたい場合があります。この性質を<span data-reviewed-term=\"c15_stable\">安定性</span>と呼びます。Pythonのsortedとlist.sortは安定ですが、上の交換型選択ソートは一般には安定ではありません。例えば同じ比較値を持つAとBが並んだ後にもっと小さいCがあると、AとCの交換でBがAより先になることがあります。比較基準を指定するkeyは第16章で扱います。</p>",
     "detail": "",
     "examples": [
       {
@@ -370,6 +395,7 @@
       "sorting_concept",
       "c15_asc",
       "c15_desc",
+      "return_value",
       "c15_stable"
     ],
     "term_context": {
@@ -392,19 +418,24 @@
         "definition": "同じ比較キーを持つ要素の元の相対順序を保存する性質。",
         "explanation": "同点のA、Bが元の順序のまま残ります。",
         "example": "同じ点数のA→B"
+      },
+      "return_value": {
+        "definition": "呼出し側が正常終了時に受け取る値。",
+        "explanation": "sortはNoneを返します。",
+        "example": "result = nums.sort()"
       }
     },
     "question": "元のリストの並びを保ったまま、整列した新しいリストを得たい場合はどれですか？",
     "options": [
-      "sorted(nums)",
+      "nums = nums.sort()",
       "nums.sort()の戻り値",
-      "nums = nums.sort()"
+      "sorted(nums)"
     ],
-    "correct": 0,
+    "correct": 2,
     "feedback": [
-      "新しいリストが返ります。",
+      "名前numsはNoneに結び付きます。",
       "sortは元を変更しNoneを返します。",
-      "名前numsはNoneに結び付きます。"
+      "新しいリストが返ります。"
     ],
     "required": true,
     "requirement_reason": "必須：操作契約",
@@ -412,14 +443,14 @@
       {
         "question": "次のコードのresultに関連付けられる値はどれですか？",
         "options": [
-          "[1, 4, 8]",
           "None",
+          "[1, 4, 8]",
           "[8, 4, 1]"
         ],
-        "correct": 1,
+        "correct": 0,
         "feedback": [
-          "sortは整列したリストを返しません。",
           "sortの戻り値はNoneです。",
+          "sortは整列したリストを返しません。",
           "元の並びも戻り値ではありません。"
         ],
         "required": true,
@@ -434,25 +465,28 @@
             "code": "nums = [8, 4, 1]\nresult = nums.sort()\nprint(result)",
             "stdout": "None\n"
           }
-        ]
+        ],
+        "revision": "r7-c15-author3"
       },
       {
         "question": "同じ比較キーのAとBが元の順序のまま残る性質を何と呼びますか？",
         "options": [
-          "終了性",
           "探索範囲",
-          "安定性"
+          "安定性",
+          "終了性"
         ],
-        "correct": 2,
+        "correct": 1,
         "feedback": [
-          "終わる性質とは別です。",
           "探索の候補範囲ではありません。",
-          "同値の相対順序を保つ性質です。"
+          "同値の相対順序を保つ性質です。",
+          "終わる性質とは別です。"
         ],
         "required": true,
-        "requirement_reason": "必須：安定性"
+        "requirement_reason": "必須：安定性",
+        "revision": "r7-c15-author3"
       }
-    ]
+    ],
+    "revision": "r7-c15-author3"
   },
   {
     "id": "R3-15.5",
@@ -517,14 +551,14 @@
     },
     "question": "n回ずつの二重反復で内側の処理がn²回実行されます。nを2倍にすると回数は何倍ですか？",
     "options": [
-      "2倍",
       "4倍",
+      "2倍",
       "8倍"
     ],
-    "correct": 1,
+    "correct": 0,
     "feedback": [
-      "一方の反復だけの増加です。",
       "2n×2n=4n²です。",
+      "一方の反復だけの増加です。",
       "三重反復ではありません。"
     ],
     "required": true,
@@ -534,35 +568,38 @@
         "question": "整数32を半分にし続け、1になるまで何回必要ですか？",
         "options": [
           "4回",
-          "32回",
-          "5回"
+          "5回",
+          "32回"
         ],
-        "correct": 2,
+        "correct": 1,
         "feedback": [
           "32→16→8→4→2でまだ2です。",
-          "一つずつ減らすのではありません。",
-          "32→16→8→4→2→1です。"
+          "32→16→8→4→2→1です。",
+          "一つずつ減らすのではありません。"
         ],
         "required": true,
-        "requirement_reason": "必須：半減と対数"
+        "requirement_reason": "必須：半減と対数",
+        "revision": "r7-c15-author3"
       },
       {
         "question": "O(n)とO(n²)の比較で適切な説明はどれですか？",
         "options": [
+          "小さな入力でも必ず前者が速い",
           "大規模入力での増加傾向の違い",
-          "あらゆる入力で実測秒数が確定",
-          "小さな入力でも必ず前者が速い"
+          "あらゆる入力で実測秒数が確定"
         ],
-        "correct": 0,
+        "correct": 1,
         "feedback": [
+          "定数や準備処理で逆転する場合があります。",
           "定数や環境を除いた増加を比較します。",
-          "実測時間は環境にも依存します。",
-          "定数や準備処理で逆転する場合があります。"
+          "実測時間は環境にも依存します。"
         ],
         "required": true,
-        "requirement_reason": "必須：計算量の意味"
+        "requirement_reason": "必須：計算量の意味",
+        "revision": "r7-c15-author3"
       }
-    ]
+    ],
+    "revision": "r7-c15-author3"
   },
   {
     "id": "R3-15.6",
@@ -610,14 +647,14 @@
     "question": "二方式の実測時間を比較するとき、適切な方法はどれですか？",
     "options": [
       "同じデータと環境で複数回測る",
-      "別のPCで一回ずつ測る",
-      "実行せず名前の長さを比較"
+      "実行せず名前の長さを比較",
+      "別のPCで一回ずつ測る"
     ],
     "correct": 0,
     "feedback": [
       "比較条件と変動を確認できます。",
-      "環境差が混ざります。",
-      "名前は時間を示しません。"
+      "名前は時間を示しません。",
+      "環境差が混ざります。"
     ],
     "required": true,
     "requirement_reason": "必須：比較条件",
@@ -625,36 +662,39 @@
       {
         "question": "検索1ms、読込み1000msの処理で全体を改善したいとき、まず調べるべき部分はどれですか？",
         "options": [
-          "検索の名前",
           "データ読込み",
+          "検索の名前",
           "画面の色"
         ],
-        "correct": 1,
+        "correct": 0,
         "feedback": [
-          "名前は時間を支配しません。",
           "読込みが全体の大半です。",
+          "名前は時間を支配しません。",
           "画面色はこの計測と無関係です。"
         ],
         "required": true,
-        "requirement_reason": "必須：ボトルネック"
+        "requirement_reason": "必須：ボトルネック",
+        "revision": "r7-c15-author3"
       },
       {
         "question": "整列済みデータでの二分探索だけを測り、未整列データの線形探索と比べました。何を追加で確認しますか？",
         "options": [
-          "変数名の文字数",
           "CPUの製品名だけ",
-          "整列の費用と検索回数"
+          "整列の費用と検索回数",
+          "変数名の文字数"
         ],
-        "correct": 2,
+        "correct": 1,
         "feedback": [
-          "性能の根拠になりません。",
           "同一条件かを確認する必要があります。",
-          "準備費用を何回の検索で回収するかが重要です。"
+          "準備費用を何回の検索で回収するかが重要です。",
+          "性能の根拠になりません。"
         ],
         "required": true,
-        "requirement_reason": "必須：準備費用"
+        "requirement_reason": "必須：準備費用",
+        "revision": "r7-c15-author3"
       }
-    ]
+    ],
+    "revision": "r7-c15-author3"
   },
   {
     "id": "R3-15.7",
@@ -686,14 +726,14 @@
     "term_context": {},
     "question": "リストが空で指定値が含まれるか確認する仕様です。期待する真偽値はどれですか？",
     "options": [
-      "True",
       "False",
+      "True",
       "必ず例外"
     ],
-    "correct": 1,
+    "correct": 0,
     "feedback": [
-      "要素はありません。",
       "含まれないためFalseです。",
+      "要素はありません。",
       "例外とする仕様ではありません。"
     ],
     "required": false,
@@ -702,15 +742,15 @@
       {
         "question": "次の関数は空でない整数リストの最大値を返す仕様です。最初の候補の選び方に問題があることを検出できる入力はどれですか？",
         "options": [
-          "[-8, -2, -5]",
           "[0, 3, 5]",
-          "[7, 8, 9]"
+          "[7, 8, 9]",
+          "[-8, -2, -5]"
         ],
-        "correct": 0,
+        "correct": 2,
         "feedback": [
-          "負数だけなら誤って0を返します。",
           "5を返しこの条件では一致します。",
-          "9を返しこの条件では一致します。"
+          "9を返しこの条件では一致します。",
+          "負数だけなら誤って0を返します。"
         ],
         "required": true,
         "requirement_reason": "必須：仕様と前提",
@@ -727,20 +767,20 @@
           }
         ],
         "assessment": "c15-max",
-        "revision": "r7-c15-v1"
+        "revision": "r7-c15-author3"
       },
       {
         "question": "次のコードで反復終了時の不変条件として適切な説明はどれですか？",
         "options": [
+          "countは処理済みの偶数の合計値を保持",
           "countは処理済み要素の総数",
-          "countは処理済みの偶数の個数",
-          "countは処理済みの偶数の合計値を保持"
+          "countは処理済みの偶数の個数"
         ],
-        "correct": 1,
+        "correct": 2,
         "feedback": [
+          "要素そのものを加算しません。",
           "奇数の場合は増えません。",
-          "偶数ごとに1を加えるので成立します。",
-          "要素そのものを加算しません。"
+          "偶数ごとに1を加えるので成立します。"
         ],
         "required": true,
         "requirement_reason": "必須：不変条件",
@@ -757,20 +797,20 @@
           }
         ],
         "assessment": "c15-invariant",
-        "revision": "r7-c15-author2"
+        "revision": "r7-c15-author3"
       },
       {
         "question": "次のリストに対し、整列せず二分探索を使うことは適切ですか？",
         "options": [
-          "必ず正しく見つかる",
           "中央より大きい値は常に右",
-          "整列の前提を満たさない"
+          "整列の前提を満たさない",
+          "必ず正しく見つかる"
         ],
-        "correct": 2,
+        "correct": 1,
         "feedback": [
-          "順序が保証されません。",
           "左に大きい値があります。",
-          "二分探索で候補を捨てる根拠がありません。"
+          "二分探索で候補を捨てる根拠がありません。",
+          "順序が保証されません。"
         ],
         "required": true,
         "requirement_reason": "必須：前提",
@@ -787,20 +827,20 @@
           }
         ],
         "assessment": "c15-search",
-        "revision": "r7-c15-v1"
+        "revision": "r7-c15-author3"
       },
       {
         "question": "次のコードで元のリストの並びはどうなりますか？",
         "options": [
+          "元がNoneになる",
           "元は[6, 2, 4]のまま",
-          "元も[2, 4, 6]になる",
-          "元がNoneになる"
+          "元も[2, 4, 6]になる"
         ],
-        "correct": 0,
+        "correct": 1,
         "feedback": [
+          "元の名前への代入はありません。",
           "sortedは新しいリストを返します。",
-          "sortメソッドとは異なります。",
-          "元の名前への代入はありません。"
+          "sortメソッドとは異なります。"
         ],
         "required": true,
         "requirement_reason": "必須：ソート契約",
@@ -817,20 +857,20 @@
           }
         ],
         "assessment": "c15-sorted",
-        "revision": "r7-c15-v1"
+        "revision": "r7-c15-author3"
       },
       {
         "question": "次の二重反復でnが3のときcountは何になりますか？",
         "options": [
           "3",
-          "9",
-          "6"
+          "6",
+          "9"
         ],
-        "correct": 1,
+        "correct": 2,
         "feedback": [
           "外側だけの回数です。",
-          "3×3回加算します。",
-          "3+3回ではありません。"
+          "3+3回ではありません。",
+          "3×3回加算します。"
         ],
         "required": true,
         "requirement_reason": "必須：操作回数",
@@ -847,19 +887,19 @@
           }
         ],
         "assessment": "c15-count",
-        "revision": "r7-c15-v1"
+        "revision": "r7-c15-author3"
       },
       {
         "question": "次の処理は要素を一つずつ減らしていきます。nが0以上の整数なら終了する理由はどれですか？",
         "options": [
-          "nが増え続ける",
           "nが変わらない",
+          "nが増え続ける",
           "毎回減り0に達する"
         ],
         "correct": 2,
         "feedback": [
-          "減算しています。",
           "毎回1減ります。",
+          "減算しています。",
           "非負整数なので有限回で0になります。"
         ],
         "required": true,
@@ -877,20 +917,20 @@
           }
         ],
         "assessment": "c15-end",
-        "revision": "r7-c15-v1"
+        "revision": "r7-c15-author3"
       },
       {
         "question": "次の処理は元の入力以外にどんな追加領域を使いますか？",
         "options": [
           "要素数に比例するリスト",
-          "要素数と無関係の一つの整数",
-          "元リストの領域をそのまま再利用する"
+          "元リストの領域をそのまま再利用する",
+          "要素数と無関係の一つの整数"
         ],
         "correct": 0,
         "feedback": [
           "各要素に対応する値を新リストへ追加します。",
-          "resultは要素が増えるリストです。",
-          "新しいリストを作っています。"
+          "新しいリストを作っています。",
+          "resultは要素が増えるリストです。"
         ],
         "required": true,
         "requirement_reason": "必須：空間計算量",
@@ -907,7 +947,7 @@
           }
         ],
         "assessment": "c15-space",
-        "revision": "r7-c15-author2"
+        "revision": "r7-c15-author3"
       },
       {
         "question": "次の関数の比較回数を一つの入力で測りました。何を結論できますか？",
@@ -943,14 +983,14 @@
         "question": "次のコードの結果を調べ、空リストを含む合計の仕様を満たすか確認します。空の場合に得られる値はどれですか？",
         "options": [
           "None",
-          "例外",
-          "0"
+          "0",
+          "例外"
         ],
-        "correct": 2,
+        "correct": 1,
         "feedback": [
           "初期値は0です。",
-          "空なら反復が実行されません。",
-          "初期値のまま返します。"
+          "初期値のまま返します。",
+          "空なら反復が実行されません。"
         ],
         "required": false,
         "requirement_reason": "任意：空入力",
@@ -967,9 +1007,10 @@
           }
         ],
         "assessment": "c15-empty",
-        "revision": "r7-c15-v1"
+        "revision": "r7-c15-author3"
       }
     ],
-    "practice_count": 1
+    "practice_count": 1,
+    "revision": "r7-c15-author3"
   }
 ]
