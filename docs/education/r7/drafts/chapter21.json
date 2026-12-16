@@ -16,7 +16,7 @@
     "introduces": [
       "requirements"
     ],
-    "body": "<p>「売上を便利に集計するアプリを作って」とAIに依頼したとします。AIは画面付きのアプリを生成できるかもしれません。しかし、誰がどの記録から何を求めたいのかが分からなければ、便利かどうかを判断できません。まず、実際に使う<span data-reviewed-term=\"c21_user\">利用者</span>とその仕事を確認します。</p><p>例えば店舗の担当者が、1日分のCSVから売上合計を知りたいとします。記録を別のサービスに送信せず、元のCSVも変更しないことが必要です。こうした満たすべき条件が<span data-reviewed-term=\"c21_requirement\">要件</span>です。利用者の目的と実現方法は別です。ボタンの色、Webアプリか端末のプログラムか、といった手段は、この段階では決めなくてもよい場合があります。</p><p>担当者がCSVを指定し、合計か失敗理由を受け取る、という一連のやり取りを一つの<span data-reviewed-term=\"c21_usecase\">ユースケース</span>として整理できます。次の表は一つの目的を異なる観点から具体化した例です。</p><div class=\"edu-table\"><table><thead><tr><th>観点</th><th>決めた内容</th></tr></thead><tbody><tr><td>入力</td><td>1日分のCSV、金額は整数円</td></tr><tr><td>処理</td><td>全有効行の金額を加算</td></tr><tr><td>出力</td><td>合計円または入力の問題を示す表示</td></tr><tr><td>保全</td><td>元CSVを変更しない</td></tr><tr><td>対象外</td><td>売上の予測、在庫管理</td></tr><tr><td>未確定</td><td>返品を負数として許すか</td></tr></tbody></table></div><p>合計や失敗理由を出すことは、システムの振る舞いを定める<span data-reviewed-term=\"c21_functional\">機能要件</span>です。例えば、1万行を指定したPCで2秒以内に処理するという性能条件は<span data-reviewed-term=\"c21_nonfunctional\">非機能要件</span>の例です。外部送信を禁止するような<span data-reviewed-term=\"c21_constraint\">要件上の制約</span>もあります。分類は整理のためであり、元CSVを変えないといった条件は安全性・振る舞い・制約の複数の観点から扱えます。名前を分類すること自体より、満たしたか判定できる条件にすることが重要です。</p><pre><code>amounts = [120, 80, 200]\nprint(sum(amounts))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>400</pre></div><p>このコードは三つの数の合計400を表示します。合計計算という一機能を確かめられますが、CSV読取り、誤った入力への対応、元ファイルの保全や性能は確認していません。コードが動いたことを要件全体の達成と混同しないようにします。</p><p>利用者のほか、データを管理する人や運用担当者など、影響を受ける関係者を<span data-reviewed-term=\"c21_stakeholder\">ステークホルダー</span>と呼びます。返品の扱いなど未確定の条件は、関係者に確認するか、試作で使う仮定だと明示します。AIが勝手に返品を除外するなどの仕様変更をしないようにするためです。</p>",
+    "body": "<p>「売上を便利に集計するアプリを作って」とAIに依頼したとします。AIは画面付きのアプリを生成できるかもしれません。しかし、誰がどの記録から何を求めたいのかが分からなければ、便利かどうかを判断できません。まず、実際に使う<span data-reviewed-term=\"c21_user\">利用者</span>とその仕事を確認します。</p><p>例えば店舗の担当者が、1日分のCSVから売上合計を知りたいとします。記録を別のサービスに送信せず、元のCSVも変更しないことが必要です。こうした満たすべき条件が<span data-reviewed-term=\"c21_requirement\">要件</span>です。要件は何を満たす必要があるかを述べます。その条件を実装・検証できるように具体化した取り決めを仕様と呼びます。両者の用語の使い分けは分野によって異なりますが、この教材では目的・必要条件と、具体的な振る舞い・判定条件を区別します。利用者の目的と実現方法は別です。ボタンの色、Webアプリか端末のプログラムか、といった手段は、この段階では決めなくてもよい場合があります。</p><p>担当者がCSVを指定し、合計か失敗理由を受け取る、という一連のやり取りを一つの<span data-reviewed-term=\"c21_usecase\">ユースケース</span>として整理できます。次の表は一つの目的を異なる観点から具体化した例です。</p><div class=\"edu-table\"><table><thead><tr><th>観点</th><th>決めた内容</th></tr></thead><tbody><tr><td>入力</td><td>1日分のCSV、金額は整数円</td></tr><tr><td>処理</td><td>対象行の金額を加算。不正行の扱いは未確定</td></tr><tr><td>出力</td><td>合計円または入力の問題を示す表示</td></tr><tr><td>保全</td><td>元CSVを変更しない</td></tr><tr><td>対象外</td><td>売上の予測、在庫管理</td></tr><tr><td>未確定</td><td>返品を負数として許すか、不正行を拒否するか</td></tr></tbody></table></div><p>合計や失敗理由を出すことは、システムの振る舞いを定める<span data-reviewed-term=\"c21_functional\">機能要件</span>です。例えば、1万行を指定したPCで2秒以内に処理するという性能条件は<span data-reviewed-term=\"c21_nonfunctional\">非機能要件</span>の例です。外部送信を禁止するような<span data-reviewed-term=\"c21_constraint\">要件上の制約</span>もあります。分類は整理のためであり、元CSVを変えないといった条件は安全性・振る舞い・制約の複数の観点から扱えます。名前を分類すること自体より、満たしたか判定できる条件にすることが重要です。</p><pre><code>amounts = [120, 80, 200]\nprint(sum(amounts))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>400</pre></div><p>このコードは三つの数の合計400を表示します。合計計算という一機能を確かめられますが、CSV読取り、誤った入力への対応、元ファイルの保全や性能は確認していません。コードが動いたことを要件全体の達成と混同しないようにします。</p><p>利用者のほか、データを管理する人や運用担当者など、影響を受ける関係者を<span data-reviewed-term=\"c21_stakeholder\">ステークホルダー</span>と呼びます。返品の扱いなど未確定の条件は、関係者に確認するか、試作で使う仮定だと明示します。AIが勝手に返品を除外するなどの仕様変更をしないようにするためです。</p>",
     "detail": "",
     "examples": [
       {
@@ -138,7 +138,7 @@
     "introduces": [
       "acceptance"
     ],
-    "body": "<p>「売上の合計を求める」という要件だけでは、返品や空の記録の扱いを判断できません。ここでは新しい例として、整数円の入出金を集計し、入金は正、返金は負の値として合計に含めると決めます。データ行がないときは0を返し、数字でない金額があれば集計結果を出さず、エラーを示すことも必要です。</p><p>要件を満たしたと判断するための具体的な条件を<span data-reviewed-term=\"c21_acceptance\">受入基準</span>と呼びます。次の表の右端は、コードを実行する前に仕様から決めた期待結果です。R1などは要件を見分けるための番号、T1などは検査条件の番号です。</p><div class=\"edu-table\"><table><thead><tr><th>要件</th><th>検査条件</th><th>期待結果</th></tr></thead><tbody><tr><td>R1 合計</td><td>T1: 500、200</td><td>700円</td></tr><tr><td>R1 合計</td><td>T2: 500、-100</td><td>400円</td></tr><tr><td>R1 合計</td><td>T3: データ行なし</td><td>0円</td></tr><tr><td>R2 入力拒否</td><td>T4: 500、abc</td><td>集計結果を出さずエラー</td></tr><tr><td>R3 元データ保全</td><td>T5: 正常・異常の各入力</td><td>元ファイルの内容不変</td></tr></tbody></table></div><p>一つの要件に複数の検査条件が対応しています。このように、要件と設計や検査を対応付けてたどれるようにすることを<span data-reviewed-term=\"c21_traceability\">要求の追跡可能性</span>と呼びます。T4だけ合格してもR1の正しさは分かりません。また元ファイルを保全するR3は、表示された金額だけを調べても確認できません。</p><pre><code>def total(values):\n    return sum(n for n in values if n &gt; 0)\n\nprint(total([500, -100]))\nprint(total([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>500\n0</pre></div><p>実装は正の値だけを合計しているのでT2は500となり、期待400と異なります。T3は0で合格です。期待値を500へ変えてテストを通すと、返金を含めるという要件を破ります。仕様そのものを変える場合は理由と影響を別に記録します。</p><p>受入基準の表現には<span data-reviewed-term=\"c21_gwt\">Given-When-Then</span>という書き方もあります。例えば「返金を含む500円と-100円の記録がある（前提）／合計を求める（行為）／400円を返す（結果）」です。書式の暗記は不要です。正常な例だけでなく、境界、異常、変更してはいけない対象を含めて、何を確認すればよいかが伝わる記述を作ります。</p>",
+    "body": "<p>「売上の合計を求める」という要件だけでは、返品や空の記録の扱いを判断できません。ここでは新しい例として、整数円の入出金を集計し、入金は正、返金は負の値として合計に含めると決めます。データ行がないときは0を返し、数字でない金額があれば集計結果を出さず、エラーを示すことも必要です。</p><p>要件を満たしたと判断するための具体的な条件を<span data-reviewed-term=\"c21_acceptance\">受入基準</span>と呼びます。次の表の右端は、コードを実行する前に仕様から決めた期待結果です。R1などは要件を見分けるための番号、T1などは検査条件の番号です。</p><div class=\"edu-table\"><table><thead><tr><th>要件</th><th>検査条件</th><th>期待結果</th></tr></thead><tbody><tr><td>R1 合計</td><td>T1: 500、200</td><td>700円</td></tr><tr><td>R1 合計</td><td>T2: 500、-100</td><td>400円</td></tr><tr><td>R1 合計</td><td>T3: データ行なし</td><td>0円</td></tr><tr><td>R2 入力拒否</td><td>T4: 500、abc</td><td>集計結果を出さずエラー</td></tr><tr><td>R3 元データ保全</td><td>T5: 正常・異常の各入力（処理前後の内容比較）</td><td>元ファイルの内容不変</td></tr></tbody></table></div><p>一つの要件に複数の検査条件が対応しています。このように、要件と設計や検査を対応付けてたどれる性質を<span data-reviewed-term=\"c21_traceability\">要求の追跡可能性</span>と呼びます。T4だけ合格してもR1の正しさは分かりません。また元ファイルを保全するR3は、表示された金額だけを調べても確認できません。</p><pre><code>def total(values):\n    return sum(n for n in values if n &gt; 0)\n\nprint(total([500, -100]))\nprint(total([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>500\n0</pre></div><p>実装は正の値だけを合計しているのでT2は500となり、期待400と異なります。T3は0で合格です。期待値を500へ変えてテストを通すと、返金を含めるという要件を破ります。仕様そのものを変える場合は理由と影響を別に記録します。</p><p>受入基準の表現には<span data-reviewed-term=\"c21_gwt\">Given-When-Then</span>という書き方もあります。例えば「返金を含む500円と-100円の記録がある（前提）／合計を求める（行為）／400円を返す（結果）」です。書式の暗記は不要です。正常な例だけでなく、境界、異常、変更してはいけない対象を含めて、何を確認すればよいかが伝わる記述を作ります。</p>",
     "detail": "",
     "examples": [
       {
@@ -237,7 +237,7 @@
     "introduces": [
       "design-model"
     ],
-    "body": "<p>点検作業を記録する道具を作るとします。同じ「点検」という名前の作業が二件あっても、個別に完了を記録したい場合があります。そこで必要なデータと制約を先に整理します。この設計上の記述を<span data-reviewed-term=\"c21_data_model\">データモデル</span>と呼びます。</p><div class=\"edu-table\"><table><thead><tr><th>項目</th><th>内容</th><th>制約</th></tr></thead><tbody><tr><td>id</td><td>記録を区別する値</td><td>重複しない文字列</td></tr><tr><td>name</td><td>作業名</td><td>空でない文字列</td></tr><tr><td>done</td><td>完了したか</td><td>TrueまたはFalse</td></tr></tbody></table></div><p>idにはR-01やR-02を入れます。この値は<span data-reviewed-term=\"c21_record_id\">データ識別用ID</span>です。Pythonで変数の名前を表す識別子とは別であり、文字列として保存できます。nameは同じでもidは違うため、どちらの記録か区別できます。</p><pre><code>records = [\n    {'id': 'R-01', 'name': '点検', 'done': False},\n    {'id': 'R-02', 'name': '点検', 'done': False}\n]\nfor item in records:\n    if item['id'] == 'R-02':\n        item['done'] = True\nprint([item['done'] for item in records])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[False, True]</pre></div><p>recordsは辞書のリストです。ループで各記録のidを調べ、R-02だけdoneをTrueにします。結果はFalse、Trueで、一件目を誤って変更していません。ただしこの例ではIDが重複していないことを前提にしており、重複入力の検証を別途実装する必要があります。</p><p>次に操作を設計します。例えばcomplete(records, target_id)は記録と対象IDを受け取り、該当する記録だけ完了へ変更する、対象がなければ拒否するという契約を決めます。このような境界での取り決めが<span data-reviewed-term=\"c21_interface_design\">インターフェース設計</span>です。IDを重複させないといった<span data-reviewed-term=\"c21_design_constraint\">設計制約</span>を同時に定めます。</p><p>操作による状態の変化は<span data-reviewed-term=\"c21_state_transition\">状態遷移図</span>で表せます。下の二つの枠は一つの記録の二つの状態を示し、矢印は時間経過そのものではなく、完了操作によって状態が変わることを示します。</p><div class=\"edu-table\"><table><thead><tr><th>操作前の状態</th><th>操作（矢印の意味）</th><th>操作後の状態</th></tr></thead><tbody><tr><td>未完了（False）</td><td>完了にする →</td><td>完了（True）</td></tr><tr><td>完了（True）</td><td>もう一度完了にする →</td><td>完了（True）</td></tr></tbody></table></div><p>二行目ではすでに完了している場合に状態を変えないと決めています。失敗条件も別に記述します。例えば存在しないIDなら全記録をそのまま保ちます。担当者と記録を別の種類のデータにする場合は、関係を示す<span data-reviewed-term=\"c21_er_diagram\">ER図</span>も役立ちます。後のデータベースの章で詳しく扱います。今は表・矢印と実際の値がどう対応するかを理解すれば十分です。</p>",
+    "body": "<p>点検作業を記録する道具を作るとします。同じ「点検」という名前の作業が二件あっても、個別に完了を記録したい場合があります。そこで必要なデータと制約を先に整理します。この設計上の記述を<span data-reviewed-term=\"c21_data_model\">データモデル</span>と呼びます。</p><div class=\"edu-table\"><table><thead><tr><th>項目</th><th>内容</th><th>制約</th></tr></thead><tbody><tr><td>id</td><td>記録を区別する値</td><td>重複しない文字列</td></tr><tr><td>name</td><td>作業名</td><td>空でない文字列</td></tr><tr><td>done</td><td>完了したか</td><td>TrueまたはFalse</td></tr></tbody></table></div><p>idにはR-01やR-02を入れます。この値は<span data-reviewed-term=\"c21_record_id\">データ識別用ID</span>です。Pythonで変数の名前を表す識別子とは別であり、文字列として保存できます。nameは同じでもidは違うため、どちらの記録か区別できます。</p><pre><code>records = [\n    {'id': 'R-01', 'name': '点検', 'done': False},\n    {'id': 'R-02', 'name': '点検', 'done': False}\n]\nfor item in records:\n    if item['id'] == 'R-02':\n        item['done'] = True\nprint([item['done'] for item in records])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[False, True]</pre></div><p>recordsは辞書のリストです。ループで各記録のidを調べ、R-02だけdoneをTrueにします。結果はFalse、Trueで、一件目を誤って変更していません。ただしこの例ではIDが重複していないことを前提にしており、重複入力の検証を別途実装する必要があります。</p><p>次に操作を設計します。例えばcomplete(records, target_id)は記録と対象IDを受け取り、該当する記録だけ完了へ変更する、対象がなければ拒否するという契約を決めます。ここで示したfor文は対象が存在する場合の状態変更だけを実装しているので、この契約をすべて満たす実装ではありません。該当なしの場合の失敗と、IDの一意性も別途検査します。このような境界での取り決めが<span data-reviewed-term=\"c21_interface_design\">インターフェース設計</span>です。IDを重複させないといった<span data-reviewed-term=\"c21_design_constraint\">設計制約</span>を同時に定めます。</p><p>操作による状態の変化は<span data-reviewed-term=\"c21_state_transition\">状態遷移図</span>で表せます。下の表は状態遷移図の内容を表形式にしたものです。左列と右列は一つの記録の操作前・操作後の状態、中央列の矢印はその操作による変化を示します。上の行は未完了の場合、下の行は既に完了の場合です。時間がたっただけで状態が変わるという意味ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>操作前の状態</th><th>操作（矢印の意味）</th><th>操作後の状態</th></tr></thead><tbody><tr><td>未完了（False）</td><td>完了にする →</td><td>完了（True）</td></tr><tr><td>完了（True）</td><td>もう一度完了にする →</td><td>完了（True）</td></tr></tbody></table></div><p>二行目ではすでに完了している場合に状態を変えないと決めています。失敗条件も別に記述します。例えば存在しないIDなら全記録をそのまま保ちます。担当者と記録を別の種類のデータにする場合は、関係を示す<span data-reviewed-term=\"c21_er_diagram\">ER図</span>も役立ちます。後のデータベースの章で詳しく扱います。今は表・矢印と実際の値がどう対応するかを理解すれば十分です。</p>",
     "detail": "",
     "examples": [
       {
@@ -303,7 +303,7 @@
     "requirement_reason": "必須：データの識別",
     "extra_questions": [
       {
-        "question": "上の設計で存在しないIDを完了にする操作は拒否します。検査すべき結果はどれですか？",
+        "question": "存在しないIDを完了にする操作を拒否する仕様です。その操作の後、何を確認しますか？",
         "options": [
           "失敗を示し、既存記録を変更しない",
           "すべての記録を完了にする",
@@ -503,7 +503,7 @@
         "example": "実装→検査→修正"
       }
     },
-    "question": "仕事BとCは同じ入力契約Aだけに依存し、DはBとCの両方を必要とします。Aが完了したとき着手できるものはどれですか？",
+    "question": "仕事BとCは入力契約Aだけを必要とし、DはBとCの両方、EはDの完了を必要とします。Aだけが完了したとき、着手できる仕事はどれですか？",
     "options": [
       "Dだけ",
       "BとC",
@@ -519,11 +519,11 @@
     "requirement_reason": "必須：タスク依存",
     "extra_questions": [
       {
-        "question": "集計関数だけが正常・異常入力の検査に合格しました。何を完了と判定できますか？",
+        "question": "集計関数について正常・空・不正入力の検査がすべて合格しました。この証拠からどの範囲の完了を判定できますか？",
         "options": [
-          "すべてのファイル保存",
+          "ファイル保存の完了",
           "アプリ全体の正式公開",
-          "集計関数の対象検査"
+          "指定した集計関数の検査の完了"
         ],
         "correct": 2,
         "feedback": [
@@ -676,11 +676,11 @@
         "revision": "r7-c21-v1"
       },
       {
-        "question": "次の二案はどちらも単純な集計を正しく実装できるとします。半年後に入力形式を変更する予定があります。比較すべき点はどれですか？",
+        "question": "次の二案はどちらも集計の要求を満たせるとします。半年後に入力形式を変更する予定があります。設計案を選ぶ際に比較すべきことはどれですか？",
         "options": [
           "計算処理の変更範囲と分割の負担",
-          "関数の名前の長さ",
-          "必ずAの方が高速か"
+          "関数名の文字数と命名規則だけ",
+          "実行結果を測らずAを高速と判断する"
         ],
         "correct": 0,
         "feedback": [
@@ -703,10 +703,10 @@
           }
         ],
         "assessment": "c21-trade",
-        "revision": "r7-c21-v1"
+        "revision": "r7-c21-v2"
       },
       {
-        "question": "次の計画でAが完了し、Bが未完成です。開始できる仕事はどれですか？",
+        "question": "次の計画ではAだけが完了し、Bは作業中、C・D・Eは未着手です。この時点で新たに開始できる仕事はどれですか？",
         "options": [
           "D",
           "C",
@@ -728,7 +728,7 @@
           }
         ],
         "assessment": "c21-plan",
-        "revision": "r7-c21-v1"
+        "revision": "r7-c21-v2"
       },
       {
         "question": "数量は1以上の整数とする仕様です。次の実装が仕様に違反することを示す入力はどれですか？",

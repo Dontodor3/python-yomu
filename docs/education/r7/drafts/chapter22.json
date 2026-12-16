@@ -15,7 +15,7 @@
     "introduces": [
       "network"
     ],
-    "body": "<p>自分のPCで保存済みの表を集計する場合、必要なデータはPC内にあります。一方、別の場所で更新される記録を知りたい場合には、他のコンピュータから取得する必要があるかもしれません。機器同士がデータを交換できるよう接続された仕組みを<span data-reviewed-term=\"c22_network\">ネットワーク</span>と呼びます。インターネットはその大規模な一例です。</p><p>ブラウザが情報を要求し、別のプログラムが内容を返す状況では、要求する側を<span data-reviewed-term=\"c22_client\">クライアント</span>、提供する側を<span data-reviewed-term=\"c22_server\">サーバー</span>と呼びます。サーバーは必ずしも専用の機械ではありません。同じPCで両方のプログラムが動く場合もあります。どちらの役割かは、ここで何を要求し何を提供するかで判断します。</p><p>次の図は一回の情報取得を単純化したものです。左の枠は利用者側のプログラム、右の枠はサービス側のプログラムです。矢印はデータの送信方向で、上が要求、下が応答です。実際の通信は複数の機器や処理を経由する場合があります。</p><div class=\"edu-table\"><table><thead><tr><th>利用者側</th><th>データの移動</th><th>提供側</th></tr></thead><tbody><tr><td>ブラウザ</td><td>記録を要求 →</td><td>サービス</td></tr><tr><td>ブラウザ</td><td>← 記録を返す</td><td>サービス</td></tr></tbody></table></div><p>通信には相手を指定する情報も必要です。IP通信の<span data-reviewed-term=\"c22_ip\">IPアドレス</span>は通信先などの指定に使います。人が利用しやすい名前として<span data-reviewed-term=\"c22_domain\">ドメイン名</span>が使われ、<span data-reviewed-term=\"c22_dns\">DNS</span>でその名前に関連するアドレスなどを調べられます。一つのアドレスで複数のサービスを扱うとき、TCPなどの<span data-reviewed-term=\"c22_port\">ポート</span>という番号も利用します。名前、アドレス、サービスの番号は役割が違います。</p><p>宛先が分かっても、送ったデータの意味を双方が同じ規則で理解しなければ利用できません。こうした規則が<span data-reviewed-term=\"c22_protocol\">通信プロトコル</span>です。次節でWebの通信規則であるHTTPを学びます。教材のexample.invalidは説明用の名前であり、アクセスする必要はありません。</p>",
+    "body": "<p>自分のPCで保存済みの表を集計する場合、必要なデータはPC内にあります。一方、別の場所で更新される記録を知りたい場合には、他のコンピュータから取得する必要があるかもしれません。機器同士がデータを交換できるよう接続された仕組みを<span data-reviewed-term=\"c22_network\">ネットワーク</span>と呼びます。インターネットはその大規模な一例です。</p><p>ブラウザが情報を要求し、別のプログラムが内容を返す状況では、要求する側を<span data-reviewed-term=\"c22_client\">クライアント</span>、提供する側を<span data-reviewed-term=\"c22_server\">サーバー</span>と呼びます。サーバーは必ずしも専用の機械ではありません。同じPCで両方のプログラムが動く場合もあります。どちらの役割かは、ここで何を要求し何を提供するかで判断します。</p><p>次の図は一回の情報取得を単純化したものです。左の枠は利用者側のプログラム、右の枠はサービス側のプログラムです。矢印はデータの送信方向で、上が要求、下が応答です。実際の通信は複数の機器や処理を経由する場合があります。</p><div class=\"edu-table\"><table><thead><tr><th>利用者側</th><th>データの移動</th><th>提供側</th></tr></thead><tbody><tr><td>ブラウザ</td><td>記録を要求 →</td><td>サービス</td></tr><tr><td>ブラウザ</td><td>← 記録を返す</td><td>サービス</td></tr></tbody></table></div><p>通信には相手を指定する情報も必要です。IP（Internet Protocol）という通信規則で利用する<span data-reviewed-term=\"c22_ip\">IPアドレス</span>は通信先などの指定に使います。人が利用しやすい名前として<span data-reviewed-term=\"c22_domain\">ドメイン名</span>が使われ、<span data-reviewed-term=\"c22_dns\">DNS</span>でその名前に関連するアドレスなどを調べられます。一つのアドレスで複数のサービスを扱うとき、データの伝送に使うTCPなどの規則では<span data-reviewed-term=\"c22_port\">ポート</span>という番号も利用します。例えば同じコンピュータが複数の通信サービスを提供している場合、ポート番号が接続先のサービスを区別する情報の一つになります。名前、アドレス、サービスの番号は役割が違います。</p><p>宛先が分かっても、送ったデータの意味を双方が同じ規則で理解しなければ利用できません。こうした規則が<span data-reviewed-term=\"c22_protocol\">通信プロトコル</span>です。次節でWebの通信規則であるHTTPを学びます。教材のexample.invalidは説明用の名前であり、アクセスする必要はありません。</p>",
     "detail": "",
     "examples": [],
     "terms": [
@@ -135,7 +135,7 @@
     "introduces": [
       "http"
     ],
-    "body": "<p>Webで情報を取得する規則の一つが<span data-reviewed-term=\"c22_http\">HTTP</span>です。ここでは教材用の在庫情報を取得する場合を考えます。まず<span data-reviewed-term=\"c22_url\">URL</span>の例https://example.invalid/itemsを分けて見ます。httpsは通信の方式、example.invalidはホスト名、/itemsは要求対象を示すパスです。URLにはほかにポート番号や検索条件などを含められます。</p><p><span data-reviewed-term=\"c22_https\">HTTPS</span>は<span data-reviewed-term=\"c22_tls\">TLS</span>によって保護された接続上でHTTPを利用する方式です。適切な証明書の検証を前提に通信相手の確認や暗号化などを行います。ただしサービス側の処理が正しいことや、利用者にとって安全な内容であることを保証しません。</p><p>クライアントが送る<span data-reviewed-term=\"c22_request\">リクエスト</span>と、サーバーから返る<span data-reviewed-term=\"c22_response\">レスポンス</span>を、HTTP/1.1に似た教材用の簡略記録で比較します。これは実際に送った通信のログではありません。</p><p>要求の模式記録</p><pre class=\"prediction\">GET /items HTTP/1.1\nHost: example.invalid\nAccept: application/json</pre><p>応答の模式記録</p><pre class=\"prediction\">HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"count\": 3}</pre><p>要求の先頭のGETは<span data-reviewed-term=\"c22_method\">HTTPメソッド</span>です。GETは指定した対象の表現を取得する意図を示します。応答の200は<span data-reviewed-term=\"c22_status\">ステータスコード</span>で、HTTP上の成功を示します。HostやContent-Typeのような名前と値の行は<span data-reviewed-term=\"c22_header\">HTTPヘッダー</span>で、CSVの列名行とは違います。空行の後のJSONテキストがこの応答の<span data-reviewed-term=\"c22_body\">本文</span>です。実際のHTTP/1.1メッセージでは改行や本文長などの規則もあり、HTTP/2以降では伝送形式も異なります。</p><div class=\"edu-table\"><table><thead><tr><th>コード</th><th>大まかな意味</th><th>この教材での対応</th></tr></thead><tbody><tr><td>200</td><td>HTTP上の成功</td><td>本文の契約も確認</td></tr><tr><td>404</td><td>対象が見つからないなど</td><td>対象の指定を確認</td></tr><tr><td>500</td><td>サーバー側の予期しない失敗</td><td>成功として処理しない</td></tr></tbody></table></div><p>200が返っても、countがない、期待と違う型であるなど、業務上の契約に違反することがあります。状態コードと本文の検査を分けます。反対に、通信自体が失敗して応答を受け取れなければ、状態コードを確認できない場合もあります。</p>",
+    "body": "<p>Webで情報を取得する規則の一つが<span data-reviewed-term=\"c22_http\">HTTP</span>です。ここでは教材用の在庫情報を取得する場合を考えます。まず<span data-reviewed-term=\"c22_url\">URL</span>の例https://example.invalid/itemsを分けて見ます。httpsは利用する方式を示す部分（スキーム）、example.invalidは接続相手を表すホスト名、/itemsは要求対象を示すパスです。URLにはほかにポート番号や検索条件などを含められます。</p><p><span data-reviewed-term=\"c22_https\">HTTPS</span>は<span data-reviewed-term=\"c22_tls\">TLS</span>によって保護された接続上でHTTPを利用する方式です。適切な証明書の検証を前提に通信相手の確認や暗号化などを行います。ただしサービス側の処理が正しいことや、利用者にとって安全な内容であることを保証しません。</p><p>クライアントが送る<span data-reviewed-term=\"c22_request\">リクエスト</span>と、サーバーから返る<span data-reviewed-term=\"c22_response\">レスポンス</span>を、HTTP/1.1に似た教材用の簡略記録で比較します。これは実際に送った通信のログではありません。</p><p>要求の模式記録</p><pre class=\"prediction\">GET /items HTTP/1.1\nHost: example.invalid\nAccept: application/json</pre><p>応答の模式記録</p><pre class=\"prediction\">HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"count\": 3}</pre><p>要求の先頭のGETは<span data-reviewed-term=\"c22_method\">HTTPメソッド</span>です。GETは指定した対象の表現を取得する意図を示します。応答の200は<span data-reviewed-term=\"c22_status\">ステータスコード</span>で、HTTP上の成功を示します。HostやContent-Typeのような名前と値の行は<span data-reviewed-term=\"c22_header\">HTTPヘッダー</span>で、CSVの列名行とは違います。空行の後のJSONテキストがこの応答の<span data-reviewed-term=\"c22_body\">本文</span>です。実際のHTTP/1.1メッセージでは改行や本文長などの規則もあり、HTTP/2以降では伝送形式も異なります。</p><div class=\"edu-table\"><table><thead><tr><th>コード</th><th>大まかな意味</th><th>この教材での対応</th></tr></thead><tbody><tr><td>200</td><td>HTTP上の成功</td><td>本文の契約も確認</td></tr><tr><td>404</td><td>対象が見つからないなど</td><td>対象の指定を確認</td></tr><tr><td>500</td><td>サーバー側の予期しない失敗</td><td>成功として処理しない</td></tr></tbody></table></div><p>この教材では200を成功条件としていますが、HTTPの成功を表す状態コードには201や204などもあります。どれを期待するかは操作の契約から決めます。200が返っても、countがない、期待と違う型であるなど、業務上の契約に違反することがあります。状態コードと本文の検査を分けます。反対に、通信自体が失敗して応答を受け取れなければ、状態コードを確認できない場合もあります。</p>",
     "detail": "",
     "examples": [],
     "terms": [
@@ -268,7 +268,7 @@
     "introduces": [
       "api-contract"
     ],
-    "body": "<p>第18章のAPIは、コードから機能を利用する取り決めや接点でした。HTTPで利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。JSONとして正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>",
+    "body": "<p>APIとは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。HTTPで利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。JSONとして正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>",
     "detail": "",
     "examples": [
       {
@@ -318,7 +318,7 @@
         "example": "APIの記述文書"
       }
     },
-    "question": "成功時のcountは非負整数という契約です。200とともに{\"count\":\"5\"}が返りました。どう判定しますか？",
+    "question": "成功時のcountは非負整数という教材APIの契約です。次の200応答の本文について、どう判定しますか？",
     "options": [
       "必ず契約を満たす",
       "文字列も常に整数と同じ",
@@ -365,6 +365,13 @@
         "required": true,
         "requirement_reason": "必須：包含関係"
       }
+    ],
+    "question_code": [
+      {
+        "label": "模擬応答の本文",
+        "kind": "record",
+        "code": "{\"count\":\"5\"}"
+      }
     ]
   },
   {
@@ -375,7 +382,7 @@
     "goal": "要求条件、応答の処理、通信例外を区別する。",
     "track": "python",
     "example": "この節の到達目標：要求条件、応答の処理、通信例外を区別する。",
-    "source": "https://www.rfc-editor.org/rfc/rfc9110.html、https://docs.python.org/3.14/library/urllib.parse.html",
+    "source": "https://www.rfc-editor.org/rfc/rfc9110.html、https://docs.python.org/3.14/library/urllib.parse.html、https://docs.python.org/3.14/library/urllib.request.html、https://docs.python.org/3.14/library/urllib.error.html",
     "prerequisites": [
       "api-contract",
       "module",
@@ -385,7 +392,7 @@
     "introduces": [
       "http-code"
     ],
-    "body": "<p>PythonでHTTPを使うとき、要求を送って応答を受け取る<span data-reviewed-term=\"c22_http_client\">HTTPクライアント</span>の機能を利用します。例えば品名blue penを検索し、最大2件を求める条件をURLのクエリとして渡す場合があります。このような名前と値を<span data-reviewed-term=\"c22_query\">クエリパラメータ</span>と呼びます。空白や特殊な文字は規則に従って符号化する必要があります。</p><pre><code>from urllib.parse import urlencode\nparams = {'name': 'blue pen', 'limit': '2'}\nprint(urlencode(params))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>name=blue+pen&amp;limit=2</pre></div><p>urlencodeの戻り値はクエリ文字列です。例えば/items?name=blue+pen&amp;limit=2のように使えます。どんな名前を使うかはAPIの契約次第です。クエリを作っただけでは実通信は行われません。</p><p>外部のサービスはいつ応答するか分からないため、一定の時間で待機を打ち切る<span data-reviewed-term=\"c22_timeout\">タイムアウト</span>を設定する必要があります。具体的な時間や、接続と読み取りのどちらを制限するかは使用するライブラリの仕様から決めます。</p><p>次のコードは通信を模擬します。mock_getという通常のPython関数が、ケースに応じて状態コードとJSON文字列を返すか、例外を発生させます。実際のネットワークは使用しません。確認するのはその後の処理です。</p><pre><code>import json\n\ndef mock_get(case):\n    if case == 'timeout':\n        raise TimeoutError('応答なし')\n    if case == 'missing':\n        return 404, '{\"error\":\"not found\"}'\n    return 200, '{\"count\": 8}'\n\nfor case in ['ok', 'missing', 'timeout']:\n    try:\n        status, text = mock_get(case)\n        if status != 200:\n            print('HTTP失敗', status)\n        else:\n            print(json.loads(text)['count'])\n    except TimeoutError:\n        print('応答を取得できない')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8\nHTTP失敗 404\n応答を取得できない</pre></div><p>正常ケースでは8を表示します。missingでは応答を受信できていますがHTTP上の失敗です。timeoutでは状態コードも得られません。三つを同じ結果0に変換すると、在庫0と取得失敗を区別できなくなります。この短い例は応答経路を示すものなので、前節のJSON構造・型の完全な検査は省いています。実装には契約に沿った検査も加えます。</p><p>実通信を行う<span data-reviewed-term=\"c22_client_library\">HTTPクライアントライブラリ</span>には標準のurllib.requestや外部ライブラリのrequests、httpxなどがあります。外部ライブラリは必要な環境・依存・公式の契約を確認します。模擬関数による検査は応答処理の検証であって、実際の通信の成功を保証しません。</p>",
+    "body": "<p>PythonでHTTPを使うとき、要求を送って応答を受け取る<span data-reviewed-term=\"c22_http_client\">HTTPクライアント</span>の機能を利用します。例えば品名blue penを検索し、最大2件を求める条件をURLのクエリとして渡す場合があります。このような名前と値を<span data-reviewed-term=\"c22_query\">クエリパラメータ</span>と呼びます。空白や特殊な文字は規則に従って符号化する必要があります。</p><pre><code>from urllib.parse import urlencode\nparams = {'name': 'blue pen', 'limit': '2'}\nprint(urlencode(params))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>name=blue+pen&amp;limit=2</pre></div><p>urlencodeの戻り値はクエリ文字列です。例えば/items?name=blue+pen&amp;limit=2のように使えます。どんな名前を使うかはAPIの契約次第です。クエリを作っただけでは実通信は行われません。</p><p>外部のサービスはいつ応答するか分からないため、一定の時間で待機を打ち切る<span data-reviewed-term=\"c22_timeout\">タイムアウト</span>を設定する必要があります。具体的な時間や、接続と読み取りのどちらを制限するかは使用するライブラリの仕様から決めます。</p><p>次のコードは通信を模擬します。mock_getという通常のPython関数が、ケースに応じて状態コードとJSON文字列を返すか、例外を発生させます。実際のネットワークは使用しません。確認するのはその後の処理です。</p><pre><code>import json\n\ndef mock_get(case):\n    if case == 'timeout':\n        raise TimeoutError('応答なし')\n    if case == 'missing':\n        return 404, '{\"error\":\"not found\"}'\n    return 200, '{\"count\": 8}'\n\nfor case in ['ok', 'missing', 'timeout']:\n    try:\n        status, text = mock_get(case)\n        if status != 200:\n            print('HTTP失敗', status)\n        else:\n            print(json.loads(text)['count'])\n    except TimeoutError:\n        print('応答を取得できない')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8\nHTTP失敗 404\n応答を取得できない</pre></div><p>正常ケースでは8を表示します。missingでは応答を受信できていますがHTTP上の失敗です。timeoutでは状態コードも得られません。三つを同じ結果0に変換すると、在庫0と取得失敗を区別できなくなります。この短い例は応答経路を示すものなので、前節のJSON構造・型の完全な検査は省いています。実装には契約に沿った検査も加えます。</p><p>ここまでの例は通信を模擬しました。実際のコードでは、例えばPython標準ライブラリを利用して次のように要求を組み立てます。以下は読解専用で、接続先は架空のexample.invalidです。実行して外部サービスに接続する必要はありません。</p><pre class=\"prediction\">from urllib.request import Request, urlopen\nfrom urllib.error import HTTPError, URLError\n\nrequest = Request('https://example.invalid/stock/A',\n                  headers={'Accept': 'application/json'}, method='GET')\ntry:\n    with urlopen(request, timeout=5) as response:\n        status = response.status\n        text = response.read().decode('utf-8')\nexcept HTTPError as e:\n    status = e.code\nexcept (URLError, TimeoutError):\n    status = None</pre><p>Requestでメソッド・URL・ヘッダーをまとめます。urlopenは実際に通信し、timeoutはここではブロッキング操作の待機時間の制限に使う引数です。すべての処理が5秒以内に終わる保証ではありません。成功応答のreadはバイト列を返すため、この例のUTF-8という契約に従って文字列へ変換します。HTTPErrorはHTTP上のエラー応答、URLErrorなどは接続失敗などを扱う例外です。HTTPErrorはURLErrorのサブクラスなので、先に捕捉します。statusがNoneの場合は状態コードを得ていません。成功したときだけ、先の例と同じようにデータ契約を検査します。この断片はすべての失敗や認証・再試行を実装していません。</p><p>実通信を行う<span data-reviewed-term=\"c22_client_library\">HTTPクライアントライブラリ</span>には標準のurllib.requestや外部ライブラリのrequests、httpxなどがあります。外部ライブラリは必要な環境・依存・公式の契約を確認します。模擬関数による検査は応答処理の検証であって、実際の通信の成功を保証しません。</p>",
     "detail": "",
     "examples": [
       {
@@ -495,7 +502,7 @@
     "introduces": [
       "auth-secret"
     ],
-    "body": "<p>記録を閲覧できる人でも削除できるとは限りません。サービスが利用者の身元や資格情報を確かめることを<span data-reviewed-term=\"c22_authentication\">認証</span>、その主体にどの操作を許すか判断することを<span data-reviewed-term=\"c22_authorization\">認可</span>と呼びます。認証に成功しても、すべての操作が許可されるわけではありません。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>読取り</th><th>削除</th></tr></thead><tbody><tr><td>資格情報なし</td><td>拒否</td><td>拒否</td></tr><tr><td>閲覧権限のみ</td><td>許可</td><td>拒否</td></tr><tr><td>削除権限あり</td><td>契約による</td><td>許可</td></tr></tbody></table></div><p>これは教材サービスの例です。HTTPの401は有効な認証資格情報が不足している状態、403は要求を理解したが実行を拒む状態などを表します。実際のサービスでは404で存在を隠す場合などもあり、状態コードの運用は契約から確認します。</p><p>APIによっては<span data-reviewed-term=\"c22_api_key\">APIキー</span>を要求します。APIキーや<span data-reviewed-term=\"c22_token\">トークン（認証）</span>の中には、所持している人がサービスを利用できるものがあります。資格情報として保護が必要な値を<span data-reviewed-term=\"c22_secret\">秘密情報</span>として管理します。サービスによってキーの役割は異なり、すべてのキーが利用者本人を認証するとは限りません。</p><p>次は実際の環境変数の代わりに辞書を渡す模擬例です。値は明示的に偽物とし、実環境の秘密を参照しません。</p><pre><code>def configured(env):\n    key = env.get('DEMO_API_KEY')\n    if not key:\n        return '設定なし'\n    return '設定あり'\n\nprint(configured({}))\nprint(configured({'DEMO_API_KEY': 'not-a-real-key'}))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>設定なし\n設定あり</pre></div><p>この関数は設定の有無だけを調べます。値を表示しないため、例ではログへ秘密を出していません。実際のPythonではos.environ.get('DEMO_API_KEY')で環境変数から設定を得る方法もあります。ただし環境変数も万能の保管場所ではありません。実運用では秘密管理機能、最小限の権限、期限や更新、ログへの露出防止を確認します。Gitの履歴や利用者に配信するJavaScriptへ秘密を書かず、AIへの入力にも貼り付けません。漏えいが疑われる資格情報は発行元で失効・更新します。</p><p><span data-reviewed-term=\"c22_oauth\">OAuth</span>はアクセスを委任する認可の仕組みです。詳細な方式の実装は扱いません。認証と認可の違い、実鍵を使わない検査方法を理解してください。</p>",
+    "body": "<p>記録を閲覧できる人でも削除できるとは限りません。サービスが利用者の身元や資格情報を確かめることを<span data-reviewed-term=\"c22_authentication\">認証</span>、その主体にどの操作を許すか判断することを<span data-reviewed-term=\"c22_authorization\">認可</span>と呼びます。認証に成功しても、すべての操作が許可されるわけではありません。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>読取り</th><th>削除</th></tr></thead><tbody><tr><td>資格情報なし</td><td>拒否</td><td>拒否</td></tr><tr><td>閲覧権限のみ</td><td>許可</td><td>拒否</td></tr><tr><td>削除権限あり</td><td>契約による</td><td>許可</td></tr></tbody></table></div><p>これは教材サービスの例です。HTTPの401は対象に対する有効な認証資格情報がないため要求が適用されなかったこと、403はサーバーが要求を理解したものの実行を拒むことを表します。403は権限不足の場合に使われますが、拒否理由が認証や権限だけに限られるわけではありません。実際のサービスでは404で存在を隠す場合などもあり、状態コードの運用は契約から確認します。</p><p>APIによっては<span data-reviewed-term=\"c22_api_key\">APIキー</span>を要求します。APIキーや<span data-reviewed-term=\"c22_token\">トークン（認証）</span>の中には、所持している人がサービスを利用できるものがあります。資格情報として保護が必要な値を<span data-reviewed-term=\"c22_secret\">秘密情報</span>として管理します。サービスによってキーの役割は異なり、すべてのキーが利用者本人を認証するとは限りません。</p><p>次は実際の環境変数の代わりに辞書を渡す模擬例です。値は明示的に偽物とし、実環境の秘密を参照しません。</p><pre><code>def configured(env):\n    key = env.get('DEMO_API_KEY')\n    if not key:\n        return '設定なし'\n    return '設定あり'\n\nprint(configured({}))\nprint(configured({'DEMO_API_KEY': 'not-a-real-key'}))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>設定なし\n設定あり</pre></div><p>この関数は設定の有無だけを調べます。値を表示しないため、例ではログへ秘密を出していません。実際のPythonではimport osで標準モジュールを読み込み、os.environ.get('DEMO_API_KEY')で環境変数から設定を得る方法もあります。ただし環境変数も万能の保管場所ではありません。実運用では秘密管理機能、最小限の権限、期限や更新、ログへの露出防止を確認します。Gitの履歴や利用者に配信するJavaScriptへ秘密を書かず、AIへの入力にも貼り付けません。漏えいが疑われる資格情報は発行元で失効・更新します。</p><p><span data-reviewed-term=\"c22_oauth\">OAuth</span>はアクセスを委任する認可の仕組みです。詳細な方式の実装は扱いません。認証と認可の違い、実鍵を使わない検査方法を理解してください。</p>",
     "detail": "",
     "examples": [
       {
@@ -611,7 +618,7 @@
     "introduces": [
       "remote-failure"
     ],
-    "body": "<p>外部サービスが一時的に混雑している場合、少し後で同じ要求を送ると成功することがあります。失敗した処理をもう一度試すことを<span data-reviewed-term=\"c22_retry\">再試行</span>と呼びます。ただし、どの失敗にも再試行が適切とは限りません。入力条件が不正な400なら、同じ要求を繰り返しても問題は直らない場合があります。</p><p>サービスは単位時間などで要求の量を制限する<span data-reviewed-term=\"c22_rate_limit\">レート制限</span>を設けることがあります。429は要求が多すぎる状態を表し、Retry-Afterというヘッダーで再試行までの時間を示す場合があります。503などの一時的な障害も、契約・応答・回数上限を見て判断します。<span data-reviewed-term=\"c22_backoff\">指数バックオフ</span>では待機時間を例えば1、2、4秒と増やします。実際には多数のクライアントが同時に再試行しないよう時間にばらつきを加える方式もあります。</p><p>再試行で特に重要なのは、応答を受け取れなかったからといってサーバーでの処理も失敗したとは限らないことです。登録や決済などが完了した後に通信が切れた場合、同じ要求を送ると二重登録になる恐れがあります。同じ操作を繰り返しても意図された効果が一回と同じである性質が<span data-reviewed-term=\"c22_idempotency\">冪等性</span>です。</p><pre><code>stock = 10\nfor _ in range(2):\n    stock = 5\nprint(stock)\n\nstock = 10\nfor _ in range(2):\n    stock += 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n20</pre></div><p>上半分では同じ値5へ設定する操作を二回行っても結果は5です。下半分では5を加える処理を二回行うため20になります。一度なら15なので効果が異なります。実際のHTTPメソッドではGETなどの意図や、PUT/DELETEの冪等性の規定がありますが、サーバー側の実装が契約を守っているか、再試行の対象の意味が同じかを確認します。POSTの再試行は安全だと無条件に判断しません。サービスが提供する重複防止用のキーや処理状態確認などの契約を使います。</p><pre><code>responses = [503, 503, 200]\nfor attempt, status in enumerate(responses, start=1):\n    print(attempt, status)\n    if status == 200 or attempt == 3:\n        break</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 503\n2 503\n3 200</pre></div><p>この例は応答コードを並べた教材内の模擬処理です。実通信も待機も行いません。三回を上限とし成功したら終了します。実際の再試行では対象の操作が繰返し可能か、失敗が一時的か、待機・回数・全体時間の上限があるかを先に決めます。成功が不明なら不明と伝え、状態を確認する経路を設けます。</p>",
+    "body": "<p>外部サービスが一時的に混雑している場合、少し後で同じ要求を送ると成功することがあります。失敗した処理をもう一度試すことを<span data-reviewed-term=\"c22_retry\">再試行</span>と呼びます。ただし、どの失敗にも再試行が適切とは限りません。入力条件が不正な400なら、同じ要求を繰り返しても問題は直らない場合があります。</p><p>サービスは単位時間などで要求の量を制限する<span data-reviewed-term=\"c22_rate_limit\">レート制限</span>を設けることがあります。429は要求が多すぎる状態を表し、Retry-Afterというヘッダーで再試行までの時間を示す場合があります。503などの一時的な障害も、契約・応答・回数上限を見て判断します。<span data-reviewed-term=\"c22_backoff\">指数バックオフ</span>では待機時間を例えば1、2、4秒と増やします。実際には多数のクライアントが同時に再試行しないよう時間にばらつきを加える方式もあります。</p><p>再試行で特に重要なのは、応答を受け取れなかったからといってサーバーでの処理も失敗したとは限らないことです。登録や決済などが完了した後に通信が切れた場合、同じ要求を送ると二重登録になる恐れがあります。同じ操作を繰り返しても意図された効果が一回と同じである性質が<span data-reviewed-term=\"c22_idempotency\">冪等性</span>です。</p><pre><code>stock = 10\nfor _ in range(2):\n    stock = 5\nprint(stock)\n\nstock = 10\nfor _ in range(2):\n    stock += 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n20</pre></div><p>上半分では同じ値5へ設定する操作を二回行っても結果は5です。下半分では5を加える処理を二回行うため20になります。一度なら15なので効果が異なります。実際のHTTPメソッドではGETなどの意図や、PUT/DELETEの冪等性の規定がありますが、サーバー側の実装が契約を守っているか、再試行の対象の意味が同じかを確認します。POSTの再試行は安全だと無条件に判断しません。サービスが提供する重複防止用のキーや処理状態確認などの契約を使います。</p><pre><code>responses = [503, 503, 200]\nmax_attempts = 3\nfor attempt, status in enumerate(responses[:max_attempts], start=1):\n    print(attempt, status)\n    if status == 200:\n        break\n    if status not in (429, 503):\n        break</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 503\n2 503\n3 200</pre></div><p>この例は応答コードを並べた教材内の模擬処理です。実通信も待機も行いません。responsesの先頭から最大三件だけを調べます。200なら終了し、429・503以外の失敗でも終了します。ここでは再試行できる取得操作を想定し、実サービスの契約による可否判断や待機は省いています。例えば400が最初なら再試行しません。実際の再試行では対象の操作が繰返し可能か、失敗が一時的か、待機・回数・全体時間の上限があるかを先に決めます。成功が不明なら不明と伝え、状態を確認する経路を設けます。</p>",
     "detail": "",
     "examples": [
       {
@@ -622,7 +629,7 @@
       },
       {
         "title": "上限のある模擬再試行",
-        "code": "responses = [503, 503, 200]\nfor attempt, status in enumerate(responses, start=1):\n    print(attempt, status)\n    if status == 200 or attempt == 3:\n        break",
+        "code": "responses = [503, 503, 200]\nmax_attempts = 3\nfor attempt, status in enumerate(responses[:max_attempts], start=1):\n    print(attempt, status)\n    if status == 200:\n        break\n    if status not in (429, 503):\n        break",
         "stdout": "1 503\n2 503\n3 200\n",
         "task": "三回を上限とする模擬記録。"
       }
@@ -687,7 +694,7 @@
         "requirement_reason": "必須：レート制限"
       },
       {
-        "question": "値を5に設定する操作と5を加える操作を二回ずつ行います。違いはどれですか？",
+        "question": "初期値10に対して、値を5に設定する操作と5を加える操作をそれぞれ二回行います。一度だけ実行した場合と比べた効果の違いはどれですか？",
         "options": [
           "両方とも元の値に戻る",
           "加算は一回より多く増える",
@@ -734,7 +741,7 @@
     ],
     "terms": [],
     "term_context": {},
-    "question": "APIの成功を確認するとき、何を調べますか？",
+    "question": "HTTP APIの成功を確認するとき、何を調べますか？",
     "options": [
       "HTTP結果とデータの契約",
       "URLの文字数",
@@ -775,7 +782,7 @@
         "revision": "r7-c22-v1"
       },
       {
-        "question": "次の応答でJSONの形式を示す箇所はどれですか？",
+        "question": "次の模擬HTTP応答で、本文の形式がJSONであると示している箇所はどれですか？",
         "options": [
           "200",
           "Content-Type: application/json",
@@ -797,7 +804,7 @@
           }
         ],
         "assessment": "c22-header",
-        "revision": "r7-c22-v1"
+        "revision": "r7-c22-v2"
       },
       {
         "question": "次の応答はHTTP上では成功です。教材APIがpagesという整数を必須とするとき、何を判定しますか？",
@@ -930,7 +937,7 @@
         "revision": "r7-c22-v1"
       },
       {
-        "question": "次の応答で再試行する際に確認すべき条件はどれですか？",
+        "question": "次の応答を受けた場合、再試行可能な操作であることを確認した後、どの条件を確認して再試行を計画しますか？",
         "options": [
           "本文の色",
           "待機時間と再試行回数の上限",
@@ -952,7 +959,7 @@
           }
         ],
         "assessment": "c22-rate",
-        "revision": "r7-c22-v1"
+        "revision": "r7-c22-v2"
       },
       {
         "question": "次のコードの表示はどれですか？",

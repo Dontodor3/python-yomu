@@ -1,0 +1,867 @@
+{
+  "role": "author",
+  "status": "reviewed_with_limits",
+  "baseline": "765ff34cfd077127074e53d4f7e65c64c08c7e4e",
+  "sections": [
+    "requirements",
+    "acceptance",
+    "design-model",
+    "tradeoffs",
+    "plan",
+    "design-review",
+    "network",
+    "http",
+    "api-contract",
+    "http-code",
+    "auth-secret",
+    "remote-failure",
+    "api-check",
+    "db",
+    "schema",
+    "select",
+    "join-db",
+    "write-db",
+    "python-db",
+    "db-check",
+    "app-layers",
+    "web-ui",
+    "routing",
+    "service-data",
+    "state-session",
+    "ui-feedback",
+    "app-check"
+  ],
+  "changes": [
+    {
+      "id": "requirements",
+      "kind": "body",
+      "before": "全有効行の金額を加算",
+      "after": "対象行の金額を加算。不正行の扱いは未確定",
+      "reason": "有効行という表現が無断除外を示唆するのを防ぐ。"
+    },
+    {
+      "id": "requirements",
+      "kind": "body",
+      "before": "返品を負数として許すか",
+      "after": "返品を負数として許すか、不正行を拒否するか",
+      "reason": "入力失敗の仕様を明示する。"
+    },
+    {
+      "id": "requirements",
+      "kind": "body",
+      "before": "利用者の目的と実現方法は別です。",
+      "after": "要件は何を満たす必要があるかを述べます。その条件を実装・検証できるように具体化した取り決めを仕様と呼びます。両者の用語の使い分けは分野によって異なりますが、この教材では目的・必要条件と、具体的な振る舞い・判定条件を区別します。利用者の目的と実現方法は別です。",
+      "reason": "既習仕様と新規要件の関係を説明する。"
+    },
+    {
+      "id": "acceptance",
+      "kind": "body",
+      "before": "T5: 正常・異常の各入力",
+      "after": "T5: 正常・異常の各入力（処理前後の内容比較）",
+      "reason": "保全の観測方法を具体化。"
+    },
+    {
+      "id": "acceptance",
+      "kind": "body",
+      "before": "このように、要件と設計や検査を対応付けてたどれるようにすることを",
+      "after": "このように、要件と設計や検査を対応付けてたどれる性質を",
+      "reason": "定義と本文の語法を一致。"
+    },
+    {
+      "id": "design-model",
+      "kind": "body",
+      "before": "下の二つの枠は一つの記録の二つの状態を示し、矢印は時間経過そのものではなく、完了操作によって状態が変わることを示します。",
+      "after": "下の表は状態遷移図の内容を表形式にしたものです。左列と右列は一つの記録の操作前・操作後の状態、中央列の矢印はその操作による変化を示します。上の行は未完了の場合、下の行は既に完了の場合です。時間がたっただけで状態が変わるという意味ではありません。",
+      "reason": "図が実際には表であるため読み方を修正。"
+    },
+    {
+      "id": "design-model",
+      "kind": "body",
+      "before": "対象がなければ拒否するという契約を決めます。",
+      "after": "対象がなければ拒否するという契約を決めます。ここで示したfor文は対象が存在する場合の状態変更だけを実装しているので、この契約をすべて満たす実装ではありません。該当なしの場合の失敗と、IDの一意性も別途検査します。",
+      "reason": "例と設計契約を混同しない。"
+    },
+    {
+      "id": "design-model",
+      "kind": "question",
+      "index": 1,
+      "before": {
+        "question": "上の設計で存在しないIDを完了にする操作は拒否します。検査すべき結果はどれですか？"
+      },
+      "after": {
+        "question": "存在しないIDを完了にする操作を拒否する仕様です。その操作の後、何を確認しますか？"
+      },
+      "reason": "独立した条件にする。"
+    },
+    {
+      "id": "plan",
+      "kind": "question",
+      "index": 0,
+      "before": {
+        "question": "仕事BとCは同じ入力契約Aだけに依存し、DはBとCの両方を必要とします。Aが完了したとき着手できるものはどれですか？"
+      },
+      "after": {
+        "question": "仕事BとCは入力契約Aだけを必要とし、DはBとCの両方、EはDの完了を必要とします。Aだけが完了したとき、着手できる仕事はどれですか？"
+      },
+      "reason": "Eの依存条件も問題文に明示。"
+    },
+    {
+      "id": "plan",
+      "kind": "question",
+      "index": 1,
+      "before": {
+        "question": "集計関数だけが正常・異常入力の検査に合格しました。何を完了と判定できますか？",
+        "options": [
+          "すべてのファイル保存",
+          "アプリ全体の正式公開",
+          "集計関数の対象検査"
+        ]
+      },
+      "after": {
+        "question": "集計関数について正常・空・不正入力の検査がすべて合格しました。この証拠からどの範囲の完了を判定できますか？",
+        "options": [
+          "ファイル保存の完了",
+          "アプリ全体の正式公開",
+          "指定した集計関数の検査の完了"
+        ]
+      },
+      "reason": "完了の対象を具体化。"
+    },
+    {
+      "id": "design-review",
+      "kind": "question",
+      "index": 4,
+      "before": {
+        "question": "次の二案はどちらも単純な集計を正しく実装できるとします。半年後に入力形式を変更する予定があります。比較すべき点はどれですか？",
+        "options": [
+          "計算処理の変更範囲と分割の負担",
+          "関数の名前の長さ",
+          "必ずAの方が高速か"
+        ]
+      },
+      "after": {
+        "question": "次の二案はどちらも集計の要求を満たせるとします。半年後に入力形式を変更する予定があります。設計案を選ぶ際に比較すべきことはどれですか？",
+        "options": [
+          "計算処理の変更範囲と分割の負担",
+          "関数名の文字数と命名規則だけ",
+          "実行結果を測らずAを高速と判断する"
+        ]
+      },
+      "reason": "疑問形の選択肢を比較可能な形に統一。"
+    },
+    {
+      "id": "design-review",
+      "kind": "question",
+      "index": 5,
+      "before": {
+        "question": "次の計画でAが完了し、Bが未完成です。開始できる仕事はどれですか？"
+      },
+      "after": {
+        "question": "次の計画ではAだけが完了し、Bは作業中、C・D・Eは未着手です。この時点で新たに開始できる仕事はどれですか？"
+      },
+      "reason": "Cが既に完了している可能性を排除。"
+    },
+    {
+      "id": "network",
+      "kind": "body",
+      "before": "IP通信の",
+      "after": "IP（Internet Protocol）という通信規則で利用する",
+      "reason": "未定義略語を導入。"
+    },
+    {
+      "id": "network",
+      "kind": "body",
+      "before": "TCPなどの",
+      "after": "データの伝送に使うTCPなどの規則では",
+      "reason": "TCPの役割を最小限補足。"
+    },
+    {
+      "id": "network",
+      "kind": "body",
+      "before": "という番号も利用します。",
+      "after": "という番号も利用します。例えば同じコンピュータが複数の通信サービスを提供している場合、ポート番号が接続先のサービスを区別する情報の一つになります。",
+      "reason": "宛先とポートの具体的な関係。"
+    },
+    {
+      "id": "http",
+      "kind": "body",
+      "before": "httpsは通信の方式、example.invalidはホスト名",
+      "after": "httpsは利用する方式を示す部分（スキーム）、example.invalidは接続相手を表すホスト名",
+      "reason": "URLの構成を正確にする。"
+    },
+    {
+      "id": "http",
+      "kind": "body",
+      "before": "200が返っても、countがない",
+      "after": "この教材では200を成功条件としていますが、HTTPの成功を表す状態コードには201や204などもあります。どれを期待するかは操作の契約から決めます。200が返っても、countがない",
+      "reason": "200だけが成功と誤解しない。"
+    },
+    {
+      "id": "api-contract",
+      "kind": "body",
+      "before": "第18章のAPIは、コードから機能を利用する取り決めや接点でした。",
+      "after": "APIとは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。",
+      "reason": "ページ単独で概念を理解可能に。"
+    },
+    {
+      "id": "api-contract",
+      "kind": "question",
+      "index": 0,
+      "before": {
+        "question": "成功時のcountは非負整数という契約です。200とともに{\"count\":\"5\"}が返りました。どう判定しますか？",
+        "question_code": null
+      },
+      "after": {
+        "question": "成功時のcountは非負整数という教材APIの契約です。次の200応答の本文について、どう判定しますか？",
+        "question_code": [
+          {
+            "label": "模擬応答の本文",
+            "kind": "record",
+            "code": "{\"count\":\"5\"}"
+          }
+        ]
+      },
+      "reason": "JSON記号の読みやすさを確保。"
+    },
+    {
+      "id": "http-code",
+      "kind": "body",
+      "before": "実通信を行う",
+      "after": "ここまでの例は通信を模擬しました。実際のコードでは、例えばPython標準ライブラリを利用して次のように要求を組み立てます。以下は読解専用で、接続先は架空のexample.invalidです。実行して外部サービスに接続する必要はありません。</p><pre class=\"prediction\">from urllib.request import Request, urlopen\nfrom urllib.error import HTTPError, URLError\n\nrequest = Request('https://example.invalid/stock/A',\n                  headers={'Accept': 'application/json'}, method='GET')\ntry:\n    with urlopen(request, timeout=5) as response:\n        status = response.status\n        text = response.read().decode('utf-8')\nexcept HTTPError as e:\n    status = e.code\nexcept (URLError, TimeoutError):\n    status = None</pre><p>Requestでメソッド・URL・ヘッダーをまとめます。urlopenは実際に通信し、timeoutはここではブロッキング操作の待機時間の制限に使う引数です。すべての処理が5秒以内に終わる保証ではありません。成功応答のreadはバイト列を返すため、この例のUTF-8という契約に従って文字列へ変換します。HTTPErrorはHTTP上のエラー応答、URLErrorなどは接続失敗などを扱う例外です。HTTPErrorはURLErrorのサブクラスなので、先に捕捉します。statusがNoneの場合は状態コードを得ていません。成功したときだけ、先の例と同じようにデータ契約を検査します。この断片はすべての失敗や認証・再試行を実装していません。</p><p>実通信を行う",
+      "reason": "模擬例と実際の標準ライブラリの読解をつなぐ。"
+    },
+    {
+      "id": "auth-secret",
+      "kind": "body",
+      "before": "HTTPの401は有効な認証資格情報が不足している状態、403は要求を理解したが実行を拒む状態などを表します。",
+      "after": "HTTPの401は対象に対する有効な認証資格情報がないため要求が適用されなかったこと、403はサーバーが要求を理解したものの実行を拒むことを表します。403は権限不足の場合に使われますが、拒否理由が認証や権限だけに限られるわけではありません。",
+      "reason": "RFC 9110に沿う。"
+    },
+    {
+      "id": "auth-secret",
+      "kind": "body",
+      "before": "実際のPythonではos.environ.get('DEMO_API_KEY')で環境変数から設定を得る方法もあります。",
+      "after": "実際のPythonではimport osで標準モジュールを読み込み、os.environ.get('DEMO_API_KEY')で環境変数から設定を得る方法もあります。",
+      "reason": "独立ページで必要なimportを示す。"
+    },
+    {
+      "id": "remote-failure",
+      "kind": "example",
+      "index": 1,
+      "before": {
+        "code": "responses = [503, 503, 200]\nfor attempt, status in enumerate(responses, start=1):\n    print(attempt, status)\n    if status == 200 or attempt == 3:\n        break",
+        "stdout": "1 503\n2 503\n3 200\n"
+      },
+      "after": {
+        "code": "responses = [503, 503, 200]\nmax_attempts = 3\nfor attempt, status in enumerate(responses[:max_attempts], start=1):\n    print(attempt, status)\n    if status == 200:\n        break\n    if status not in (429, 503):\n        break",
+        "stdout": "1 503\n2 503\n3 200\n"
+      },
+      "reason": "失敗の種類を判断し、実際に上限を適用する模擬例へ。"
+    },
+    {
+      "id": "remote-failure",
+      "kind": "body",
+      "before": "三回を上限とし成功したら終了します。",
+      "after": "responsesの先頭から最大三件だけを調べます。200なら終了し、429・503以外の失敗でも終了します。ここでは再試行できる取得操作を想定し、実サービスの契約による可否判断や待機は省いています。例えば400が最初なら再試行しません。",
+      "reason": "再試行判断の条件をコードと対応。"
+    },
+    {
+      "id": "remote-failure",
+      "kind": "question",
+      "index": 2,
+      "before": {
+        "question": "値を5に設定する操作と5を加える操作を二回ずつ行います。違いはどれですか？"
+      },
+      "after": {
+        "question": "初期値10に対して、値を5に設定する操作と5を加える操作をそれぞれ二回行います。一度だけ実行した場合と比べた効果の違いはどれですか？"
+      },
+      "reason": "初期値と比較対象を明記。"
+    },
+    {
+      "id": "api-check",
+      "kind": "question",
+      "index": 0,
+      "before": {
+        "question": "APIの成功を確認するとき、何を調べますか？"
+      },
+      "after": {
+        "question": "HTTP APIの成功を確認するとき、何を調べますか？"
+      },
+      "reason": "API一般とHTTPの混同防止。"
+    },
+    {
+      "id": "api-check",
+      "kind": "question",
+      "index": 2,
+      "before": {
+        "question": "次の応答でJSONの形式を示す箇所はどれですか？"
+      },
+      "after": {
+        "question": "次の模擬HTTP応答で、本文の形式がJSONであると示している箇所はどれですか？"
+      },
+      "reason": "問う対象を明確化。"
+    },
+    {
+      "id": "api-check",
+      "kind": "question",
+      "index": 8,
+      "before": {
+        "question": "次の応答で再試行する際に確認すべき条件はどれですか？"
+      },
+      "after": {
+        "question": "次の応答を受けた場合、再試行可能な操作であることを確認した後、どの条件を確認して再試行を計画しますか？"
+      },
+      "reason": "再試行可能性の確認を前提化。"
+    },
+    {
+      "id": "db",
+      "kind": "body",
+      "before": "SQLの詳しい書き方は後の節で学びます。",
+      "after": "SQLはデータベースに表の作成、問い合わせ、変更などを伝えるための言語です。詳しい書き方は後の節で学びます。isolation_level=NoneはここではSQLで変更を明示的に管理するための設定です。第23.5節で詳しく扱います。",
+      "reason": "未習SQLと接続引数を最小限導入。"
+    },
+    {
+      "id": "schema",
+      "kind": "body",
+      "before": "著者idと書籍idはそれぞれの表で行を区別する",
+      "after": "著者idと書籍idはそれぞれの表で行を一意に区別するための",
+      "reason": "主キーの機能を正確化。"
+    },
+    {
+      "id": "schema",
+      "kind": "body",
+      "before": "SQLiteの通常の型指定は厳格な型検査と同じではなく",
+      "after": "SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。",
+      "reason": "SQLite固有の例外を一般化しない。"
+    },
+    {
+      "id": "schema",
+      "kind": "body",
+      "before": "SQLでNULLを比較するときはIS NULLなどSQLの規則を使います。",
+      "after": "SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。",
+      "reason": "NULLの比較を具体化。"
+    },
+    {
+      "id": "join-db",
+      "kind": "body",
+      "before": "この問い合わせは元の二表を永久に一つにする操作ではありません。",
+      "after": "この問い合わせは元の二表を永久に一つにする操作ではありません。結果は書籍名と著者名の組合せを表す別のデータです。",
+      "reason": "問い合わせの結果と永続データを区別。"
+    },
+    {
+      "id": "write-db",
+      "kind": "body",
+      "before": "未確定の変更を取り消す設計です。",
+      "after": "未確定の変更を取り消す設計です。BEGINはここから一つの変更単位を開始するSQL文です。",
+      "reason": "初出BEGINを定義。"
+    },
+    {
+      "id": "write-db",
+      "kind": "body",
+      "before": "isolation_level=Noneはこの例で暗黙のトランザクション開始を避け、BEGIN、COMMIT、ROLLBACKをSQL文として明示するための指定です。",
+      "after": "この例はCPython 3.12以降を対象に、autocommit=TrueでPython側の暗黙のトランザクション管理を行わず、BEGIN、COMMIT、ROLLBACKをSQL文として明示しています。ここで使うのはdb.execute('COMMIT')などのSQL文であり、接続のcommit()やrollback()メソッドとは区別します。",
+      "reason": "将来の既定値変更に依存しない方式にする。"
+    },
+    {
+      "id": "db",
+      "kind": "example",
+      "index": 0,
+      "before": {
+        "code": "import sqlite3\ndb = sqlite3.connect(':memory:', isolation_level=None)\ndb.execute(\"CREATE TABLE books (id INTEGER, title TEXT)\")\ndb.execute(\"INSERT INTO books VALUES (1, '海')\")\ndb.execute(\"INSERT INTO books VALUES (2, '空')\")\nprint(db.execute('SELECT id, title FROM books ORDER BY id').fetchall())\ndb.close()",
+        "stdout": "[(1, '海'), (2, '空')]\n"
+      },
+      "after": {
+        "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE books (id INTEGER, title TEXT)\")\ndb.execute(\"INSERT INTO books VALUES (1, '海')\")\ndb.execute(\"INSERT INTO books VALUES (2, '空')\")\nprint(db.execute('SELECT id, title FROM books ORDER BY id').fetchall())\ndb.close()",
+        "stdout": "[(1, '海'), (2, '空')]\n"
+      },
+      "reason": "Python3.12以降で明示的トランザクション制御を統一。"
+    },
+    {
+      "id": "schema",
+      "kind": "example",
+      "index": 0,
+      "before": {
+        "code": "import sqlite3\ndb = sqlite3.connect(':memory:', isolation_level=None)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()",
+        "stdout": "存在しない参照を拒否\n[(10, 1)]\n"
+      },
+      "after": {
+        "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()",
+        "stdout": "存在しない参照を拒否\n[(10, 1)]\n"
+      },
+      "reason": "Python3.12以降で明示的トランザクション制御を統一。"
+    },
+    {
+      "id": "select",
+      "kind": "example",
+      "index": 0,
+      "before": {
+        "code": "import sqlite3\ndb = sqlite3.connect(':memory:', isolation_level=None)\ndb.execute(\"CREATE TABLE items (id INTEGER, name TEXT, price INTEGER)\")\ndb.execute(\"INSERT INTO items VALUES (1,'A',180)\")\ndb.execute(\"INSERT INTO items VALUES (2,'B',300)\")\ndb.execute(\"INSERT INTO items VALUES (3,'C',220)\")\nrows = db.execute('SELECT name, price FROM items WHERE price >= 200 ORDER BY price DESC, id').fetchall()\nprint(rows)\nprint(db.execute('SELECT COUNT(*) FROM items WHERE price >= 200').fetchone())\ndb.close()",
+        "stdout": "[('B', 300), ('C', 220)]\n(2,)\n"
+      },
+      "after": {
+        "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE items (id INTEGER, name TEXT, price INTEGER)\")\ndb.execute(\"INSERT INTO items VALUES (1,'A',180)\")\ndb.execute(\"INSERT INTO items VALUES (2,'B',300)\")\ndb.execute(\"INSERT INTO items VALUES (3,'C',220)\")\nrows = db.execute('SELECT name, price FROM items WHERE price >= 200 ORDER BY price DESC, id').fetchall()\nprint(rows)\nprint(db.execute('SELECT COUNT(*) FROM items WHERE price >= 200').fetchone())\ndb.close()",
+        "stdout": "[('B', 300), ('C', 220)]\n(2,)\n"
+      },
+      "reason": "Python3.12以降で明示的トランザクション制御を統一。"
+    },
+    {
+      "id": "write-db",
+      "kind": "example",
+      "index": 0,
+      "before": {
+        "code": "import sqlite3\ndb = sqlite3.connect(':memory:', isolation_level=None)\ndb.execute('CREATE TABLE stock (id INTEGER PRIMARY KEY, count INTEGER NOT NULL CHECK(count >= 0))')\ndb.execute('INSERT INTO stock VALUES (1, 5), (2, 3)')\ndb.execute('BEGIN')\ntry:\n    db.execute('UPDATE stock SET count = count - 2 WHERE id = 1')\n    db.execute('UPDATE stock SET count = -1 WHERE id = 2')\n    db.execute('COMMIT')\nexcept sqlite3.IntegrityError:\n    db.execute('ROLLBACK')\n    print('変更を取消')\nprint(db.execute('SELECT id, count FROM stock ORDER BY id').fetchall())\ndb.close()",
+        "stdout": "変更を取消\n[(1, 5), (2, 3)]\n"
+      },
+      "after": {
+        "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('CREATE TABLE stock (id INTEGER PRIMARY KEY, count INTEGER NOT NULL CHECK(count >= 0))')\ndb.execute('INSERT INTO stock VALUES (1, 5), (2, 3)')\ndb.execute('BEGIN')\ntry:\n    db.execute('UPDATE stock SET count = count - 2 WHERE id = 1')\n    db.execute('UPDATE stock SET count = -1 WHERE id = 2')\n    db.execute('COMMIT')\nexcept sqlite3.IntegrityError:\n    db.execute('ROLLBACK')\n    print('変更を取消')\nprint(db.execute('SELECT id, count FROM stock ORDER BY id').fetchall())\ndb.close()",
+        "stdout": "変更を取消\n[(1, 5), (2, 3)]\n"
+      },
+      "reason": "Python3.12以降で明示的トランザクション制御を統一。"
+    },
+    {
+      "id": "python-db",
+      "kind": "example",
+      "index": 0,
+      "before": {
+        "code": "import sqlite3\ndb = sqlite3.connect(':memory:', isolation_level=None)\ndb.execute(\"CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT)\")\ndb.execute(\"INSERT INTO authors VALUES (1, 'Aoki')\")\ndb.execute(\"INSERT INTO authors VALUES (2, 'O''Neil')\")\nname = \"O'Neil\"\nrows = db.execute('SELECT id FROM authors WHERE name = ?', (name,)).fetchall()\nprint(rows)\nprint(db.execute('SELECT COUNT(*) FROM authors').fetchone())\ndb.close()",
+        "stdout": "[(2,)]\n(2,)\n"
+      },
+      "after": {
+        "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT)\")\ndb.execute(\"INSERT INTO authors VALUES (1, 'Aoki')\")\ndb.execute(\"INSERT INTO authors VALUES (2, 'O''Neil')\")\nname = \"O'Neil\"\nrows = db.execute('SELECT id FROM authors WHERE name = ?', (name,)).fetchall()\nprint(rows)\nprint(db.execute('SELECT COUNT(*) FROM authors').fetchone())\ndb.close()",
+        "stdout": "[(2,)]\n(2,)\n"
+      },
+      "reason": "Python3.12以降で明示的トランザクション制御を統一。"
+    },
+    {
+      "id": "db-check",
+      "kind": "example",
+      "index": 0,
+      "before": {
+        "code": "import sqlite3\ndb = sqlite3.connect(':memory:', isolation_level=None)\ndb.execute(\"CREATE TABLE records (id INTEGER PRIMARY KEY, name TEXT)\")\ndb.execute(\"INSERT INTO records VALUES (7, 'A')\")\ntry:\n    db.execute(\"INSERT INTO records VALUES (7, 'B')\")\nexcept sqlite3.IntegrityError:\n    print('重複を拒否')\nprint(db.execute('SELECT id, name FROM records ORDER BY id').fetchall())\ndb.close()",
+        "stdout": "重複を拒否\n[(7, 'A')]\n"
+      },
+      "after": {
+        "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE records (id INTEGER PRIMARY KEY, name TEXT)\")\ndb.execute(\"INSERT INTO records VALUES (7, 'A')\")\ntry:\n    db.execute(\"INSERT INTO records VALUES (7, 'B')\")\nexcept sqlite3.IntegrityError:\n    print('重複を拒否')\nprint(db.execute('SELECT id, name FROM records ORDER BY id').fetchall())\ndb.close()",
+        "stdout": "重複を拒否\n[(7, 'A')]\n"
+      },
+      "reason": "明示的SQLトランザクション制御の統一。"
+    },
+    {
+      "id": "db-check",
+      "kind": "question",
+      "index": 2,
+      "before": {
+        "question_code": [
+          {
+            "code": "import sqlite3\ndb = sqlite3.connect(':memory:', isolation_level=None)\ndb.execute(\"CREATE TABLE costs (id INTEGER PRIMARY KEY, amount INTEGER)\")\ndb.execute(\"INSERT INTO costs VALUES (1, 4), (2, 9), (3, 6)\")\nprint(db.execute('SELECT id FROM costs WHERE amount > 5 ORDER BY amount').fetchall())\ndb.close()"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "import sqlite3\ndb = sqlite3.connect(':memory:', isolation_level=None)\ndb.execute(\"CREATE TABLE costs (id INTEGER PRIMARY KEY, amount INTEGER)\")\ndb.execute(\"INSERT INTO costs VALUES (1, 4), (2, 9), (3, 6)\")\nprint(db.execute('SELECT id FROM costs WHERE amount > 5 ORDER BY amount').fetchall())\ndb.close()",
+            "stdout": "[(3,), (2,)]\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      "after": {
+        "question_code": [
+          {
+            "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE costs (id INTEGER PRIMARY KEY, amount INTEGER)\")\ndb.execute(\"INSERT INTO costs VALUES (1, 4), (2, 9), (3, 6)\")\nprint(db.execute('SELECT id FROM costs WHERE amount > 5 ORDER BY amount').fetchall())\ndb.close()"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE costs (id INTEGER PRIMARY KEY, amount INTEGER)\")\ndb.execute(\"INSERT INTO costs VALUES (1, 4), (2, 9), (3, 6)\")\nprint(db.execute('SELECT id FROM costs WHERE amount > 5 ORDER BY amount').fetchall())\ndb.close()",
+            "stdout": "[(3,), (2,)]\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      "reason": "教材例と評価の接続設定を統一。"
+    },
+    {
+      "id": "db-check",
+      "kind": "question",
+      "index": 7,
+      "before": {
+        "question_code": [
+          {
+            "code": "import sqlite3\ndb = sqlite3.connect(':memory:', isolation_level=None)\ndb.execute(\"CREATE TABLE colors (id INTEGER, label TEXT)\")\ndb.execute(\"INSERT INTO colors VALUES (1,'red'),(2,'blue')\")\nprint(db.execute('SELECT COUNT(*) FROM colors WHERE label = ?', ('red',)).fetchone())\ndb.close()"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "import sqlite3\ndb = sqlite3.connect(':memory:', isolation_level=None)\ndb.execute(\"CREATE TABLE colors (id INTEGER, label TEXT)\")\ndb.execute(\"INSERT INTO colors VALUES (1,'red'),(2,'blue')\")\nprint(db.execute('SELECT COUNT(*) FROM colors WHERE label = ?', ('red',)).fetchone())\ndb.close()",
+            "stdout": "(1,)\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      "after": {
+        "question_code": [
+          {
+            "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE colors (id INTEGER, label TEXT)\")\ndb.execute(\"INSERT INTO colors VALUES (1,'red'),(2,'blue')\")\nprint(db.execute('SELECT COUNT(*) FROM colors WHERE label = ?', ('red',)).fetchone())\ndb.close()"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE colors (id INTEGER, label TEXT)\")\ndb.execute(\"INSERT INTO colors VALUES (1,'red'),(2,'blue')\")\nprint(db.execute('SELECT COUNT(*) FROM colors WHERE label = ?', ('red',)).fetchone())\ndb.close()",
+            "stdout": "(1,)\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      "reason": "教材例と評価の接続設定を統一。"
+    },
+    {
+      "id": "db",
+      "kind": "body",
+      "before": "isolation_level=NoneはここではSQLで変更を明示的に管理するための設定です。",
+      "after": "autocommit=TrueはここではSQLで変更を明示的に管理するための設定です。",
+      "reason": "コード変更と本文一致。"
+    },
+    {
+      "id": "write-db",
+      "kind": "question",
+      "index": 1,
+      "before": {
+        "question": "この例でBEGINの後に行った未確定の二つの更新を失敗時に取り消す文はどれですか？"
+      },
+      "after": {
+        "question": "一つのトランザクションでBEGINの後に一件目の更新が成功し、二件目の更新が失敗しました。未確定の変更全体を取り消すSQL文はどれですか？"
+      },
+      "reason": "二件目は失敗しており『二つの更新を取り消す』という曖昧さを修正。"
+    },
+    {
+      "id": "python-db",
+      "kind": "question",
+      "index": 1,
+      "before": {
+        "question": "execute('SELECT id FROM authors WHERE name = ?', (name,))の(name,)の役割はどれですか？",
+        "question_code": null
+      },
+      "after": {
+        "question": "次のPythonのコードで、第二引数(name,)は何をするために渡していますか？",
+        "question_code": [
+          {
+            "label": "検索処理の一部（dbとnameは設定済み）",
+            "kind": "record",
+            "code": "db.execute('SELECT id FROM authors WHERE name = ?', (name,))"
+          }
+        ]
+      },
+      "reason": "コード欄で読む。"
+    },
+    {
+      "id": "db-check",
+      "kind": "question",
+      "index": 8,
+      "before": {
+        "question": "次の記録で不正なIDへの参照が保存されました。最初に確認すべき条件はどれですか？"
+      },
+      "after": {
+        "question": "次のDB記録で、存在しない著者への参照を拒否する仕様なのに追加が成功しました。最初に確認すべき条件はどれですか？"
+      },
+      "reason": "不正と判断する仕様を明示。"
+    },
+    {
+      "id": "app-layers",
+      "kind": "body",
+      "before": "両者は役割であり、必ず別の機械で動くとは限りません。",
+      "after": "両者は役割であり、必ず別の機械で動くとは限りません。ブラウザは利用者の端末で、バックエンドはサーバーで動くのが典型ですが、開発中は同じ端末上で動かすこともあります。",
+      "reason": "典型と例外を区別。"
+    },
+    {
+      "id": "web-ui",
+      "kind": "body",
+      "before": "この例ではログに通知するだけで送信や保存はしていません。",
+      "after": "このJavaScriptは先のHTMLのtaskという要素が作られた後に実行することを前提とします。イベントが起きるたびに開発者向けのコンソールへ通知するだけで、送信や保存はしていません。",
+      "reason": "実行条件と出力先の明確化。"
+    },
+    {
+      "id": "routing",
+      "kind": "body",
+      "before": "ここで返す201は作成成功の模擬応答であって、実際に登録した証拠ではありません。",
+      "after": "ここで返す201は、作成が成功したことを表すHTTP状態コードをまねた数値です。実際には登録していないため、これは振分けを調べる例であり、登録成功の証拠ではありません。",
+      "reason": "模擬応答の意義と限界。"
+    },
+    {
+      "id": "service-data",
+      "kind": "body",
+      "before": "実際のDB保存へ変更する場合、同じ保存契約を満たす関数を渡せる可能性があります。",
+      "after": "実際のDB保存へ変更する場合、同じ保存契約を満たす関数を渡せる可能性があります。この例の契約では正常終了したsaveは保存成功、失敗時は例外で通知すると決めています。単にFalseを返す保存関数をそのまま渡すとregisterは成功と誤判定するため、戻り値・例外・永続化の契約も合わせます。",
+      "reason": "保存側の成功・失敗契約を明示。"
+    },
+    {
+      "id": "service-data",
+      "kind": "body",
+      "before": "storeは常に失敗する関数で、実際にはファイル操作をしません。",
+      "after": "storeは何も保存せずに例外を発生させる関数で、実際にはファイル操作をしません。この例では未保存と分かっています。",
+      "reason": "失敗と結果不明を区別する前提。"
+    },
+    {
+      "id": "state-session",
+      "kind": "body",
+      "before": "HTTPは基本的に",
+      "after": "HTTPは",
+      "reason": "RFCに沿い定義の曖昧さを減らす。"
+    },
+    {
+      "id": "state-session",
+      "kind": "body",
+      "before": "HTTPそのものがログイン済みの利用者を自動的に記憶するわけではないということです。",
+      "after": "各要求の意味はそれ以前の接続の状態に依存せず理解できるように設計されています。HTTPそのものがログイン済みの利用者を自動的に記憶するわけではないということです。",
+      "reason": "RFC9110のstatelessの意味を明示。"
+    },
+    {
+      "id": "state-session",
+      "kind": "body",
+      "before": "CookieにはSecureやHttpOnly、SameSiteなどの属性を必要に応じ設定し、通信や漏えい、意図しない要求への対策を組み合わせます。",
+      "after": "Cookieの設定には、保護された通信で送信するSecure、JavaScriptからの読み取りを制限するHttpOnly、別サイトに起因する要求での送信を制限するSameSiteなどがあります。これらを適切に設定し、別の防御策も組み合わせます。",
+      "reason": "未説明の属性を単なる羅列にしない。"
+    },
+    {
+      "id": "ui-feedback",
+      "kind": "example",
+      "index": 0,
+      "before": {
+        "code": "def message(result):\n    if result == 'invalid':\n        return '数量は0以上の整数で入力してください。'\n    if result == 'unknown':\n        return '保存結果を確認できません。一覧を確認してください。'\n    return '保存済み（模擬）'\n\nfor result in ['invalid', 'unknown', 'ok']:\n    print(message(result))",
+        "stdout": "数量は0以上の整数で入力してください。\n保存結果を確認できません。一覧を確認してください。\n保存済み（模擬）\n"
+      },
+      "after": {
+        "code": "def message(result):\n    if result == 'invalid':\n        return '数量は0以上の整数で入力してください。'\n    if result == 'ok':\n        return '保存済み（模擬）'\n    return '保存結果を確認できません。一覧を確認してください。'\n\nfor result in ['invalid', 'unknown', 'ok', 'unexpected']:\n    print(message(result))",
+        "stdout": "数量は0以上の整数で入力してください。\n保存結果を確認できません。一覧を確認してください。\n保存済み（模擬）\n保存結果を確認できません。一覧を確認してください。\n"
+      },
+      "reason": "未知の状態を成功扱いする初稿の潜在欠陥を除去。"
+    },
+    {
+      "id": "ui-feedback",
+      "kind": "body",
+      "before": "この例では処理の状況を模擬してメッセージを選びます。",
+      "after": "この例では処理の状況を模擬してメッセージを選びます。okの場合だけ保存済みを表示し、unknownだけでなく予期しないunexpectedも確認不能と扱います。成功状態を明示的に限定する設計です。",
+      "reason": "新例の理由を具体的に説明。"
+    },
+    {
+      "id": "ui-feedback",
+      "kind": "question",
+      "index": 0,
+      "before": {
+        "question": "数量にabcを入力した利用者に伝える内容として適切なのはどれですか？"
+      },
+      "after": {
+        "question": "数量は0以上の整数という入力条件です。数量にabcを入力した利用者に伝える内容として適切なのはどれですか？"
+      },
+      "reason": "仕様を問題文に含める。"
+    },
+    {
+      "id": "ui-feedback",
+      "kind": "question",
+      "index": 2,
+      "before": {
+        "question": "機械検査で入力欄のラベルが存在すると確認しました。何が未確認ですか？",
+        "options": [
+          "実際の利用者が迷わず操作できるか",
+          "ラベルが存在するか",
+          "HTMLがあるかだけ"
+        ]
+      },
+      "after": {
+        "question": "機械検査で入力欄とラベルの対応が正しいと確認しました。この結果だけでは未確認のことはどれですか？",
+        "options": [
+          "実際の利用者が迷わず操作できるか",
+          "ラベルが入力欄に対応しているか",
+          "検査でラベルの対応が合格したか"
+        ]
+      },
+      "reason": "元の第三選択肢が別の未確認事項にならないよう修正。"
+    },
+    {
+      "id": "app-check",
+      "kind": "question",
+      "index": 4,
+      "before": {
+        "question": "次の処理で保存が失敗した場合、表示の根拠として必要なことはどれですか？"
+      },
+      "after": {
+        "question": "次の処理で保存の完了を確認できない場合、利用者への表示はどうするべきですか？"
+      },
+      "reason": "状況と選択肢を一致。"
+    },
+    {
+      "id": "app-check",
+      "kind": "question",
+      "index": 2,
+      "before": {
+        "question": "次の記録で入力欄をキーボードや読み上げから理解しやすくするために必要な変更はどれですか？"
+      },
+      "after": {
+        "question": "次のHTML案には入力欄の表示名がありません。読み上げでも何を入力するか理解できるようにするには、どの変更が必要ですか？"
+      },
+      "reason": "キーボード操作とラベルの目的を混同しない。"
+    }
+  ],
+  "reports": [
+    {
+      "chapter": 21,
+      "sections": 6,
+      "questions": 25,
+      "required": 22,
+      "fresh": 9,
+      "fresh_required": 7,
+      "examples": 6,
+      "terms": 25,
+      "cases": 1,
+      "all": {
+        "n": 25,
+        "pos": [
+          9,
+          8,
+          8
+        ],
+        "s": [
+          14,
+          14,
+          2,
+          3
+        ]
+      },
+      "freshCues": {
+        "n": 9,
+        "pos": [
+          3,
+          3,
+          3
+        ],
+        "s": [
+          3,
+          4,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "chapter": 22,
+      "sections": 7,
+      "questions": 28,
+      "required": 25,
+      "fresh": 9,
+      "fresh_required": 7,
+      "examples": 7,
+      "terms": 38,
+      "cases": 2,
+      "all": {
+        "n": 28,
+        "pos": [
+          9,
+          10,
+          9
+        ],
+        "s": [
+          15,
+          15,
+          5,
+          4
+        ]
+      },
+      "freshCues": {
+        "n": 9,
+        "pos": [
+          2,
+          4,
+          3
+        ],
+        "s": [
+          4,
+          5,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "chapter": 23,
+      "sections": 7,
+      "questions": 27,
+      "required": 24,
+      "fresh": 8,
+      "fresh_required": 6,
+      "examples": 7,
+      "terms": 37,
+      "cases": 2,
+      "all": {
+        "n": 27,
+        "pos": [
+          9,
+          9,
+          9
+        ],
+        "s": [
+          14,
+          14,
+          7,
+          7
+        ]
+      },
+      "freshCues": {
+        "n": 8,
+        "pos": [
+          2,
+          3,
+          3
+        ],
+        "s": [
+          3,
+          3,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "chapter": 24,
+      "sections": 7,
+      "questions": 28,
+      "required": 25,
+      "fresh": 9,
+      "fresh_required": 7,
+      "examples": 7,
+      "terms": 29,
+      "cases": 1,
+      "all": {
+        "n": 28,
+        "pos": [
+          10,
+          9,
+          9
+        ],
+        "s": [
+          9,
+          9,
+          14,
+          12
+        ]
+      },
+      "freshCues": {
+        "n": 9,
+        "pos": [
+          3,
+          3,
+          3
+        ],
+        "s": [
+          2,
+          2,
+          4,
+          4
+        ]
+      }
+    }
+  ],
+  "limits": [
+    "旧全意味単位対照・候補語個別除外台帳は未完",
+    "新規章全例の実行結果、独立審査、ブラウザ実表示は未確定",
+    "前回初稿の章別資産と説明を保全し、今回の追加原典を記録"
+  ]
+}
