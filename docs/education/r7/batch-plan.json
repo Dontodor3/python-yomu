@@ -597,6 +597,182 @@
       "reason": "署名付き情報とCookieを紹介した直後に秘密値の平文露出禁止を述べるが、署名は内容を秘匿する暗号化と異なることを説明していない。署名付きCookieに秘密を入れてよいと誤認し得る。後続セキュリティ章の前提としてここでは最小限の区別が必要。",
       "resolution": "署名による改変検知と暗号化による秘匿を区別、Flaskの署名付きCookieの内容は読めるという具体例、APIキー/パスワードをクライアント側Cookieに保存しないことを明記。旧模擬モデルと認証/認可説明を保持。",
       "resolution_candidate": "89c1d080486ddb62e46b25eaee36fa4c7c97bbc3"
+    },
+    {
+      "id": "C25-01",
+      "sections": [
+        "risk-check"
+      ],
+      "category": "accuracy",
+      "anchor": "return authenticated and actor == item['owner']",
+      "finding": "25.2では本人確認がTrueで空でない文字列IDのみ許すという明示的な契約と実例を教えたが、25.7の必須認可問ではmay_deleteの引数条件がなく、この関数を使う削除処理の追加検査を問う。独立CPythonでactor=None, owner=None, authenticated=TrueがTrue、actor=owner='U7', authenticated='false'もTrue。章末で前節の欠落/真理値誤許可を再導入し、正答の検査条件が未認証と不正な認証値/IDを含まない。実データを使わないモデルでも入力契約が必要。",
+      "fix": "認証済み主体と保存済みowner、型・欠落・厳密Trueの条件を明記し、妥当な認可判定を示すか、この不備を発見する必須問へ改訂。拒否時の保存保全と正常経路の検査は維持。revision更新。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "25.2では本人確認がTrueで空でない文字列IDのみ許すという明示的な契約と実例を教えたが、25.7の必須認可問ではmay_deleteの引数条件がなく、この関数を使う削除処理の追加検査を問う。独立CPythonでactor=None, owner=None, authenticated=TrueがTrue、actor=owner='U7', authenticated='false'もTrue。章末で前節の欠落/真理値誤許可を再導入し、正答の検査条件が未認証と不正な認証値/IDを含まない。実データを使わないモデルでも入力契約が必要。",
+      "impact": "局所修正。新指紋と明示依存・章末評価・用語の意味上の影響を照合し限定独立再審査。",
+      "provisional_review_ref": "56899efbc8203d254c47cb4fe80e005fa7e741f6"
+    },
+    {
+      "id": "C25-02",
+      "sections": [
+        "trust",
+        "access",
+        "dependency-risk",
+        "performance"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "パスワードハッシュ",
+      "finding": "章辞典の参照先が内容を直接説明していない。脅威モデル・パスワードハッシュがAuthorization Cheat Sheet、SBOM/依存監査がPyPA総合トップ、並行/並列/非同期・キャッシュ無効化がPython timeの資料。学習者が詳細を調べるという辞典の目的に合わない。",
+      "fix": "少なくともOWASP Threat Modeling / Password Storage / Secrets Management、SBOMの公的定義またはSPDX、依存監査のPyPA pip-audit、並行/並列/非同期はPythonのconcurrency/asyncio公式案内、キャッシュは関連直接資料へ置換。レベルと教材用定義は維持。今回OWASP Threat Modeling/Password Storage公開内容を確認済み。他は著者が直接資料の対応を確認する。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "章辞典の参照先が内容を直接説明していない。脅威モデル・パスワードハッシュがAuthorization Cheat Sheet、SBOM/依存監査がPyPA総合トップ、並行/並列/非同期・キャッシュ無効化がPython timeの資料。学習者が詳細を調べるという辞典の目的に合わない。",
+      "impact": "局所修正。新指紋と明示依存・章末評価・用語の意味上の影響を照合し限定独立再審査。",
+      "provisional_review_ref": "56899efbc8203d254c47cb4fe80e005fa7e741f6"
+    },
+    {
+      "id": "C26-01",
+      "sections": [
+        "ci"
+      ],
+      "category": "readability",
+      "anchor": "CIでは小さな変更を統合できる状態に保ち",
+      "finding": "CIという略語が初出から本文・カードのいずれにもContinuous Integration（継続的インテグレーション/継続的統合）の展開なし。CDもContinuous DeliveryとContinuous Deploymentという異なる実践の名前が示されない。CIを単なるテスト起動と取り違えやすい。YAMLのunittest discoverは構成によって意図したテストを発見できない。",
+      "fix": "CI/CDを各正式名称と意味で導入し、共有コードへの頻繁な統合と自動検査の関係を具体化。CDの二義を別に説明。YAML例は実際に発見されるテスト配置・収集件数を確認する必要があると補足し、公開工程なしは維持。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "CIという略語が初出から本文・カードのいずれにもContinuous Integration（継続的インテグレーション/継続的統合）の展開なし。CDもContinuous DeliveryとContinuous Deploymentという異なる実践の名前が示されない。CIを単なるテスト起動と取り違えやすい。YAMLのunittest discoverは構成によって意図したテストを発見できない。",
+      "impact": "局所修正。新指紋と明示依存・章末評価・用語の意味上の影響を照合し限定独立再審査。",
+      "provisional_review_ref": "56899efbc8203d254c47cb4fe80e005fa7e741f6"
+    },
+    {
+      "id": "C26-02",
+      "sections": [
+        "review-diff",
+        "refactor"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "プルリクエスト",
+      "finding": "プルリクエスト辞典出典はGitのdiffマニュアルで、統合提案の仕組みの資料ではない。リファクタリング/コードスメルの出典もunittestで定義の直接資料になっていない。",
+      "fix": "GitHub Docs About pull requests（https://docs.github.com/en/pull-requests/get-started/about-pull-requests）と直接のレビュー資料、リファクタリングはFowler等の定義・カタログの直接参照にする。差分/テストに関する資料はその語に維持。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "プルリクエスト辞典出典はGitのdiffマニュアルで、統合提案の仕組みの資料ではない。リファクタリング/コードスメルの出典もunittestで定義の直接資料になっていない。",
+      "impact": "局所修正。新指紋と明示依存・章末評価・用語の意味上の影響を照合し限定独立再審査。",
+      "provisional_review_ref": "56899efbc8203d254c47cb4fe80e005fa7e741f6"
+    },
+    {
+      "id": "C26-03",
+      "sections": [
+        "maintenance-check"
+      ],
+      "category": "assessment",
+      "anchor": "負数を拒否する旧動作が変わった",
+      "finding": "旧関数が負数でNoneを返すことはコードから読めるが、Noneが拒否を表すという契約は問題文にない。負数の戻り値が変化すること自体は一意。F25として意味の推測を要求しないようにする。",
+      "fix": "『旧仕様では負数ならNoneを返す』と前置きするか『負数のときの戻り値が変わった』に変更し、正答・誤答解説を合わせる。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "旧関数が負数でNoneを返すことはコードから読めるが、Noneが拒否を表すという契約は問題文にない。負数の戻り値が変化すること自体は一意。F25として意味の推測を要求しないようにする。",
+      "impact": "局所修正。新指紋と明示依存・章末評価・用語の意味上の影響を照合し限定独立再審査。",
+      "provisional_review_ref": "56899efbc8203d254c47cb4fe80e005fa7e741f6"
+    },
+    {
+      "id": "C27-01",
+      "sections": [
+        "ai-context",
+        "ai-read"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "コンテキストウィンドウ",
+      "finding": "AIのコンテキスト、プロンプト、エージェント、コンテキストウィンドウ、ハルシネーション、生成の不確実性の参照先がPython3.14総合トップで、対象概念の資料ではない。sorted/list.sortは名称を説明するが公式の直接参照が本文で不足。AI協働の中心章で根拠のたどり方を教える内容と矛盾。",
+      "fix": "AI概念は公式モデル/エージェント/プロンプト文書・適切な一次資料、教材用の分類ならその旨を明記。sortedとlist.sortは対象版の直接公式リンクへ接続する。既承認章の用語定義は変えない。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "AIのコンテキスト、プロンプト、エージェント、コンテキストウィンドウ、ハルシネーション、生成の不確実性の参照先がPython3.14総合トップで、対象概念の資料ではない。sorted/list.sortは名称を説明するが公式の直接参照が本文で不足。AI協働の中心章で根拠のたどり方を教える内容と矛盾。",
+      "impact": "局所修正。新指紋と明示依存・章末評価・用語の意味上の影響を照合し限定独立再審査。",
+      "provisional_review_ref": "56899efbc8203d254c47cb4fe80e005fa7e741f6"
+    },
+    {
+      "id": "C27-02",
+      "sections": [
+        "ai-gate"
+      ],
+      "category": "assessment",
+      "anchor": "print(discount(50, True))",
+      "finding": "仕様違反を確認できる呼出しを選ぶ必須問のコード欄に、正答discount(50, True)が最初に書かれており、どのケースを新たに設計するかという評価は弱い。初見読解は直前の同一リスト例に対する浅いコピーの基本問題1問のみ。最終協働ゲートの目標は本人の読解と検証判断の区別で、単純選択だけでは説明能力を測れない。",
+      "fix": "仕様違反の問は関数定義のみと候補呼出しを提示し、どの入力が違反か実行前に判断させる。初見読解は既習の評価順/副作用/例外などを組み合わせた短い新規コードにし、選択後に理由の自己説明を促す。AIなし/AIありの実際の評価証拠は別に記録する。revision更新。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "仕様違反を確認できる呼出しを選ぶ必須問のコード欄に、正答discount(50, True)が最初に書かれており、どのケースを新たに設計するかという評価は弱い。初見読解は直前の同一リスト例に対する浅いコピーの基本問題1問のみ。最終協働ゲートの目標は本人の読解と検証判断の区別で、単純選択だけでは説明能力を測れない。",
+      "impact": "局所修正。新指紋と明示依存・章末評価・用語の意味上の影響を照合し限定独立再審査。",
+      "provisional_review_ref": "56899efbc8203d254c47cb4fe80e005fa7e741f6"
+    },
+    {
+      "id": "C28-01",
+      "sections": [
+        "cap-select",
+        "cap-build"
+      ],
+      "category": "readability",
+      "anchor": "教材専用フォルダの入力ファイルに保存します",
+      "finding": "3題材の入力例と段階別設計は良いが、実制作を開始する手順が『教材専用フォルダに保存』『AIへ依頼』に留まる。初心者がどの環境でどのファイルを用意し、AIのコードをどこに保存してどう実行・確認し、五つの提出物をどこへ保存するか、既習章から具体的な実行経路への橋渡しが不足。第14章の実行環境の知識を持つことと初めて一つの課題を実行できることは別。Aの表の2件例と開始用CSVの3件例も明示区別した方がよい。",
+      "fix": "最小のローカル制作経路を一つ提示（教材専用フォルダ、入力・main.py・テスト・記録の例、Python版/作業ディレクトリ確認、実行コマンド例、結果とファイル保全の確認、AIへ渡す最小指示例）。OS/環境別の詳細は第14/18/19章参照、Git・Web公開・実データは必須にしない。解答コードの丸写しにはしない。2件の概念例と3件のファイルを区別。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "3題材の入力例と段階別設計は良いが、実制作を開始する手順が『教材専用フォルダに保存』『AIへ依頼』に留まる。初心者がどの環境でどのファイルを用意し、AIのコードをどこに保存してどう実行・確認し、五つの提出物をどこへ保存するか、既習章から具体的な実行経路への橋渡しが不足。第14章の実行環境の知識を持つことと初めて一つの課題を実行できることは別。Aの表の2件例と開始用CSVの3件例も明示区別した方がよい。",
+      "impact": "局所修正。新指紋と明示依存・章末評価・用語の意味上の影響を照合し限定独立再審査。",
+      "provisional_review_ref": "56899efbc8203d254c47cb4fe80e005fa7e741f6"
+    },
+    {
+      "id": "C28-02",
+      "sections": [
+        "cap-verify"
+      ],
+      "category": "readability",
+      "anchor": "空ファイルを検査し",
+      "finding": "AのCSVの空入力が完全に空のファイルなのか、必要なヘッダーだけでデータ行がないのかが不明。19章で両者を区別し、cap-specで有効行・異常条件を定める方針なのに具体的検査の設計が曖昧。",
+      "fix": "ヘッダーだけのCSVとヘッダー欠落（完全空を含む）を別の条件として列挙し、期待値は選んだ仕様から決めるよう明記。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "AのCSVの空入力が完全に空のファイルなのか、必要なヘッダーだけでデータ行がないのかが不明。19章で両者を区別し、cap-specで有効行・異常条件を定める方針なのに具体的検査の設計が曖昧。",
+      "impact": "局所修正。新指紋と明示依存・章末評価・用語の意味上の影響を照合し限定独立再審査。",
+      "provisional_review_ref": "56899efbc8203d254c47cb4fe80e005fa7e741f6"
+    },
+    {
+      "id": "C28-03",
+      "sections": [
+        "cap-deliver"
+      ],
+      "category": "assessment",
+      "anchor": "未知の変更要求を一つ受け取り",
+      "finding": "本人の初見説明と未知の改修判断を評価する設計は適切だが、自習者が未見の変更要求をどこから取得するか、評価者がいない場合の進め方・記録、支援付き達成と独立達成を判別する具体的判定基準が未実装。提出物と選択問題だけでは最終目標の達成判定にならないと書きながら、実行可能な評価手順が不足。",
+      "fix": "題材別に未知の変更要求を提示する評価用指示（AIに問題だけ生成させ、本人回答前に答え・修正コードを出させない）、本人の説明→根拠照合→採点の順、未達/支援付き/独立達成/未確認の具体的判断条件と記録用テンプレートを整備。自習者の自己報告と第三者確認を区別し、独立教育審査や人間試読の代替としない。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "corrected_pending_review",
+      "reason": "本人の初見説明と未知の改修判断を評価する設計は適切だが、自習者が未見の変更要求をどこから取得するか、評価者がいない場合の進め方・記録、支援付き達成と独立達成を判別する具体的判定基準が未実装。提出物と選択問題だけでは最終目標の達成判定にならないと書きながら、実行可能な評価手順が不足。",
+      "impact": "局所修正。新指紋と明示依存・章末評価・用語の意味上の影響を照合し限定独立再審査。",
+      "provisional_review_ref": "56899efbc8203d254c47cb4fe80e005fa7e741f6"
     }
   ],
   "drafts": {
@@ -798,7 +974,7 @@
       ],
       "path": "docs/education/r7/drafts/chapter25.json",
       "terms_path": "docs/education/r7/drafts/terms-chapter25.json",
-      "note": "隔離著者改訂版から正本候補へ反映。全機械検査・独立審査未確定。"
+      "note": "暫定独立審査の指摘に対応済み。全機械検査・限定独立再審査未確定。"
     },
     "26": {
       "state": "author_reviewed",
@@ -813,7 +989,7 @@
       ],
       "path": "docs/education/r7/drafts/chapter26.json",
       "terms_path": "docs/education/r7/drafts/terms-chapter26.json",
-      "note": "隔離著者改訂版から正本候補へ反映。全機械検査・独立審査未確定。"
+      "note": "暫定独立審査の指摘に対応済み。全機械検査・限定独立再審査未確定。"
     },
     "27": {
       "state": "author_reviewed",
@@ -828,7 +1004,7 @@
       ],
       "path": "docs/education/r7/drafts/chapter27.json",
       "terms_path": "docs/education/r7/drafts/terms-chapter27.json",
-      "note": "隔離著者改訂版から正本候補へ反映。全機械検査・独立審査未確定。"
+      "note": "暫定独立審査の指摘に対応済み。全機械検査・限定独立再審査未確定。"
     },
     "28": {
       "state": "author_reviewed",
@@ -842,7 +1018,7 @@
       ],
       "path": "docs/education/r7/drafts/chapter28.json",
       "terms_path": "docs/education/r7/drafts/terms-chapter28.json",
-      "note": "隔離著者改訂版から正本候補へ反映。全機械検査・独立審査未確定。"
+      "note": "暫定独立審査の指摘に対応済み。全機械検査・限定独立再審査未確定。"
     }
   },
   "rules": "局所修正を次回審査に含める。重大欠陥または依存前提の欠陥は独立解決まで依存閉包を停止。初稿はsrc外に置く。完全な章と点検を集約後に候補化。"

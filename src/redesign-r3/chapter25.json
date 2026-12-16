@@ -7,7 +7,7 @@
     "goal": "入力の正しさと操作の許可を別々に判定する。",
     "track": "python",
     "example": "この節の到達目標：入力の正しさと操作の許可を別々に判定する。",
-    "source": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html、https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
     "prerequisites": [
       "auth-secret",
       "python-db",
@@ -118,7 +118,7 @@
     "goal": "利用者・対象・操作の組合せから権限を判断する。",
     "track": "python",
     "example": "この節の到達目標：利用者・対象・操作の組合せから権限を判断する。",
-    "source": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html、https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html、https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html、https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html、https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
     "prerequisites": [
       "trust",
       "auth-secret",
@@ -222,7 +222,7 @@
     "goal": "外部コードの採用前に出所と影響を調べる。",
     "track": "python",
     "example": "この節の到達目標：外部コードの採用前に出所と影響を調べる。",
-    "source": "https://packaging.python.org/en/latest/",
+    "source": "https://packaging.python.org/en/latest/、https://github.com/pypa/pip-audit、https://github.com/pypa/advisory-database、https://www.cisa.gov/sbom",
     "prerequisites": [
       "install",
       "trust",
@@ -442,7 +442,7 @@
     "goal": "計測条件と改善対象を区別し、古い結果の扱いを説明する。",
     "track": "python",
     "example": "この節の到達目標：計測条件と改善対象を区別し、古い結果の扱いを説明する。",
-    "source": "https://docs.python.org/3.14/library/time.html、https://sre.google/sre-book/monitoring-distributed-systems/",
+    "source": "https://docs.python.org/3.14/library/time.html、https://sre.google/sre-book/monitoring-distributed-systems/、https://sre.google/sre-book/monitoring-distributed-systems/、https://docs.python.org/3.14/library/concurrency.html、https://docs.python.org/3.14/library/asyncio.html、https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
     "prerequisites": [
       "measure",
       "service-data",
@@ -451,7 +451,7 @@
     "introduces": [
       "performance"
     ],
-    "body": "<p>一覧表示が遅い場合、最初からすべてを並列化するのではなく、入力の大きさと時間を測ります。要求を送るなどの開始時点から応答を得るまでの経過時間を<span data-reviewed-term=\"c25_5_1\">レイテンシ</span>、単位時間内に完了する仕事量を<span data-reviewed-term=\"c25_5_2\">スループット</span>と呼びます。1件の応答が短くても、同時利用者が増えると処理できる件数が不足する場合があります。例えば直列に1件0.2秒で処理できる単純なモデルなら毎秒5件ですが、並行処理する構成ではこの割り算だけで全体の処理能力は決まりません。</p><p>教材用の計測で、1件の応答が合計400ミリ秒、内訳が外部待ち300・計算80・表示20だったとします。計算を半分にしても合計は360です。外部待ちを減らせるか検討します。ただし同じデータを一時保存して再利用する場合、元の情報が更新された時に古い結果を外す<span data-reviewed-term=\"c25_5_3\">キャッシュの無効化</span>が必要です。許容される鮮度を仕様にします。</p><p>待ち時間に別の仕事を進める<span data-reviewed-term=\"c25_5_4\">並行処理</span>と、複数の仕事を実際に同時実行する<span data-reviewed-term=\"c25_5_5\">並列処理</span>は異なります。<span data-reviewed-term=\"c25_5_6\">非同期処理</span>は待ち続けず後で結果を扱う方式で、CPU計算が自動的に速くなるわけではありません。実測では同じデータ規模・環境で複数回測り、異常入力・同時利用・変更後の正しさも検査します。</p><p>実際の経過時間を測る記法（読解専用の例）</p><pre class=\"prediction\">from time import perf_counter\nstart = perf_counter()\nresult = sum(range(10000))\nelapsed = perf_counter() - start\nprint(elapsed)</pre><p>perf_counterは経過時間を測るための時計です。開始値と終了値の差が秒単位の経過時間になります。表示値は実行環境や負荷で変化するため、特定の数字を正解としません。計算結果の正しさも別に検査します。</p><h3>改善可能な時間を概算</h3><p>単位はミリ秒とし、三段階が重ならない単純なモデルです。</p><pre><code>wait, compute, display = 300, 80, 20\nprint(wait + compute + display)\nprint(wait + compute // 2 + display)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>400\n360</pre></div><p>計算を半減しても全体は40ミリ秒しか短縮されません。実際の計測値ではなく、改善効果の概算です。</p>",
+    "body": "<p>一覧表示が遅い場合、最初からすべてを並列化するのではなく、入力の大きさと時間を測ります。要求を送るなどの開始時点から応答を得るまでの経過時間を<span data-reviewed-term=\"c25_5_1\">レイテンシ</span>、単位時間内に完了する仕事量を<span data-reviewed-term=\"c25_5_2\">スループット</span>と呼びます。1件の応答が短くても、同時利用者が増えると処理できる件数が不足する場合があります。例えば直列に1件0.2秒で処理できる単純なモデルなら毎秒5件ですが、並行処理する構成ではこの割り算だけで全体の処理能力は決まりません。</p><p>教材用の計測で、1件の応答が合計400ミリ秒、内訳が外部待ち300・計算80・表示20だったとします。計算を半分にしても合計は360です。外部待ちを減らせるか検討します。ただし同じデータを一時保存して再利用する場合、元の情報が更新された時などに、利用期限や再取得の条件に従って古い結果を外す<span data-reviewed-term=\"c25_5_3\">キャッシュの無効化</span>が必要です。許容される鮮度を仕様にします。</p><p>待ち時間に別の仕事を進める<span data-reviewed-term=\"c25_5_4\">並行処理</span>と、複数の仕事を実際に同時実行する<span data-reviewed-term=\"c25_5_5\">並列処理</span>は異なります。<span data-reviewed-term=\"c25_5_6\">非同期処理</span>は待ち続けず後で結果を扱う方式で、CPU計算が自動的に速くなるわけではありません。実測では同じデータ規模・環境で複数回測り、異常入力・同時利用・変更後の正しさも検査します。</p><p>実際の経過時間を測る記法（読解専用の例）</p><pre class=\"prediction\">from time import perf_counter\nstart = perf_counter()\nresult = sum(range(10000))\nelapsed = perf_counter() - start\nprint(elapsed)</pre><p>perf_counterは経過時間を測るための時計です。開始値と終了値の差が秒単位の経過時間になります。表示値は実行環境や負荷で変化するため、特定の数字を正解としません。計算結果の正しさも別に検査します。</p><h3>改善可能な時間を概算</h3><p>単位はミリ秒とし、三段階が重ならない単純なモデルです。</p><pre><code>wait, compute, display = 300, 80, 20\nprint(wait + compute + display)\nprint(wait + compute // 2 + display)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>400\n360</pre></div><p>計算を半減しても全体は40ミリ秒しか短縮されません。実際の計測値ではなく、改善効果の概算です。</p>",
     "detail": "",
     "examples": [
       {
@@ -705,31 +705,31 @@
     "requirement_reason": "任意：復習",
     "extra_questions": [
       {
-        "question": "所有者本人だけ削除できる仕様です。次の認可判定を使う削除処理の検査で、まだ必要な確認はどれですか？",
+        "question": "本人確認の結果と本人確認済みID、保存済み所有者IDを受け取ります。厳密なTrueと空でない文字列IDが必要です。次の判定を使う削除処理全体では、どの追加検査が必要ですか？",
         "options": [
-          "他人の要求が拒否されれば保存された記録は調べなくてよい",
-          "拒否後も元の記録が残り、本人の許可された削除も働くこと",
-          "認証済みなら所有者の一致を調べずに削除できること"
+          "拒否の戻り値だけで保存済み記録の保全も証明されたと判断する",
+          "他人・未認証・不正なIDや認証値を拒否して記録を保ち、本人の削除は成功すること",
+          "認証が成功した利用者なら所有者IDに関係なく削除できること"
         ],
         "correct": 1,
         "feedback": [
-          "認可判定と実際の保存への影響は別です。",
-          "拒否時の保全と正常経路の両方を確認します。",
-          "他人の記録も削除可能になるため仕様に反します。"
+          "判定関数の戻り値だけでは削除処理の副作用は未確認です。",
+          "拒否時の保全と正常時の実際の削除をそれぞれ確認します。",
+          "本人確認と対象への権限は異なります。"
         ],
         "required": true,
         "requirement_reason": "必須：認可",
         "question_code": [
           {
-            "code": "def may_delete(actor, item, authenticated):\n    return authenticated and actor == item['owner']\nitem = {'owner': 'U7', 'text': 'note'}\nprint(may_delete('U8', item, True))\nprint(may_delete('U7', item, False))"
+            "code": "def may_delete(actor, owner, authenticated):\n    if authenticated is not True:\n        return False\n    if type(actor) is not str or not actor:\n        return False\n    if type(owner) is not str or not owner:\n        return False\n    return actor == owner"
           }
         ],
         "assessment": "c25-risk-check-1",
-        "revision": "r7-c25-author-v4",
+        "revision": "r7-final-correction1",
         "assessment_cases": [
           {
-            "code": "def may_delete(actor, item, authenticated):\n    return authenticated and actor == item['owner']\nitem = {'owner': 'U7', 'text': 'note'}\nprint(may_delete('U8', item, True))\nprint(may_delete('U7', item, False))",
-            "stdout": "False\nFalse\n",
+            "code": "def may_delete(actor, owner, authenticated):\n    if authenticated is not True:\n        return False\n    if type(actor) is not str or not actor:\n        return False\n    if type(owner) is not str or not owner:\n        return False\n    return actor == owner\nfor args in [('U7','U7',True),('U8','U7',True),('U7','U7',False),(None,None,True),('U7','U7','false'),('','',True)]:\n    print(may_delete(*args))",
+            "stdout": "True\nFalse\nFalse\nFalse\nFalse\nFalse\n",
             "mode": "exec"
           }
         ]

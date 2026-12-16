@@ -7,7 +7,7 @@
     "goal": "変更前後の差と、要求に必要な変更を照合する。",
     "track": "python",
     "example": "この節の到達目標：変更前後の差と、要求に必要な変更を照合する。",
-    "source": "https://git-scm.com/docs/git-diff",
+    "source": "https://git-scm.com/docs/git-diff、https://docs.github.com/en/pull-requests/get-started/about-pull-requests、https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request",
     "prerequisites": [
       "git-branch",
       "ai-test",
@@ -111,7 +111,7 @@
     "goal": "外部動作を変えない整理と機能変更を区別する。",
     "track": "python",
     "example": "この節の到達目標：外部動作を変えない整理と機能変更を区別する。",
-    "source": "https://docs.python.org/3.14/library/unittest.html",
+    "source": "https://docs.python.org/3.14/library/unittest.html、https://refactoring.com/、https://martinfowler.com/bliki/CodeSmell.html",
     "prerequisites": [
       "review-diff",
       "tradeoffs",
@@ -209,7 +209,7 @@
     "goal": "自動検査の結果と検査していない範囲を区別する。",
     "track": "python",
     "example": "この節の到達目標：自動検査の結果と検査していない範囲を区別する。",
-    "source": "https://docs.github.com/en/actions/get-started/understand-github-actions",
+    "source": "https://docs.github.com/en/actions/get-started/understand-github-actions、https://docs.github.com/en/actions/get-started/continuous-integration、https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-cicd-litmus/understanding-cicd.html、https://docs.python.org/3.14/library/unittest.html#test-discovery",
     "prerequisites": [
       "test-level",
       "git-basics",
@@ -218,7 +218,7 @@
     "introduces": [
       "ci"
     ],
-    "body": "<p>変更するたびに手で全テストを実行すると、実行忘れや環境の違いが生じます。<span data-reviewed-term=\"c26_3_1\">CI</span>では小さな変更を統合できる状態に保ち、自動で検査する仕組みを活用します。例えばGitへの変更保存をきっかけに、決めた環境で構文・単体・統合の検査を行うことができます。</p><p><span data-reviewed-term=\"c26_3_2\">自動ビルド</span>は利用する形を作る作業であり、Pythonを必ず機械語へコンパイルするという意味ではありません。教材HTMLを生成する場合もあります。複数の検査を組み合わせた<span data-reviewed-term=\"c26_3_3\">テストパイプライン</span>で、前段に失敗したら後段を停止するなどの規則を設定します。報告や生成ファイルなどの<span data-reviewed-term=\"c26_3_4\">成果物</span>は、どのソース版のものか確認します。</p><p>CIが成功しても、設定した検査の範囲で成功したことしか分かりません。人間の利用評価や実運用での障害、未登録の条件などは別に確認します。<span data-reviewed-term=\"c26_3_5\">CD</span>は継続的に配布可能な状態を維持する実践、または自動配備まで行う実践を指します。自動検査を設定したからといって自動公開も許可したことにはなりません。</p><div class=\"edu-table\"><table><thead><tr><th>工程</th><th>対象</th><th>判定</th></tr></thead><tbody><tr><td>単体テスト</td><td>計算関数の境界値</td><td>成功</td></tr><tr><td>統合テスト</td><td>読込→計算→表示</td><td>失敗</td></tr><tr><td>配布用ビルド</td><td>利用可能なファイル生成</td><td>未実施</td></tr></tbody></table></div><p>この表では上から順に工程を読み、二行目の失敗と三行目の未実施を区別します。実行されていないビルドを成功に数えません。実際のCIの画面では対象のcommitや実行したコマンド、終了状態、ログも確認します。</p><p>GitHub Actionsの設定例（読解用。実際の公開やアカウントは不要）</p><pre class=\"prediction\">name: Check\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: '3.12'\n      - run: python -m unittest discover</pre><p>これはYAMLという設定の記法で、Pythonコードではありません。onは実行のきっかけ、jobsは仕事、stepsは順序付きの工程です。最初の二工程で対象ソースとPython環境を用意し、最後のrunで検査コマンドを実行します。実際に導入する場合はリポジトリの構成や利用する版、権限を公式資料から確認します。ここには公開する工程を含めていません。</p><h3>検査工程の模擬判定</h3><p>三工程の模擬結果を表示します。</p><pre><code>checks = [('構文', True), ('単体', True), ('統合', False)]\nfor name, passed in checks:\n    print(name, '合格' if passed else '失敗')\n    if not passed:\n        break\nprint('公開は別途判断')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>構文 合格\n単体 合格\n統合 失敗\n公開は別途判断</pre></div><p>本物の検査は実行していません。実際のCIでは各工程の実行結果と終了状態を確認します。</p>",
+    "body": "<p>変更するたびに手で全テストを実行すると、実行忘れや環境の違いが生じます。<span data-reviewed-term=\"c26_3_1\">CI</span>（Continuous Integration、継続的インテグレーション・継続的統合）では、複数人の小さな変更を共有するコードへ頻繁に統合し、統合によって不具合が生じないか自動ビルドやテストで早期に調べます。単にテストを起動するだけでなく、頻繁な統合と組み合わせる実践です。例えばGitへの変更保存をきっかけに、決めた環境で構文・単体・統合の検査を行うことができます。</p><p><span data-reviewed-term=\"c26_3_2\">自動ビルド</span>は利用する形を作る作業であり、Pythonを必ず機械語へコンパイルするという意味ではありません。教材HTMLを生成する場合もあります。複数の検査を組み合わせた<span data-reviewed-term=\"c26_3_3\">テストパイプライン</span>で、前段に失敗したら後段を停止するなどの規則を設定します。報告や生成ファイルなどの<span data-reviewed-term=\"c26_3_4\">成果物</span>は、どのソース版のものか確認します。</p><p>CIが成功しても、設定した検査の範囲で成功したことしか分かりません。人間の利用評価や実運用での障害、未登録の条件などは別に確認します。<span data-reviewed-term=\"c26_3_5\">CD</span>には二つの意味があります。Continuous Delivery（継続的デリバリー）は変更を検査して配布可能な状態に保ち、本番への配備は人間の承認を経る構成を含みます。Continuous Deployment（継続的デプロイメント）は所定の検査を通った変更を本番環境へ自動配備する実践です。自動検査を設定したからといって自動公開も許可したことにはなりません。</p><div class=\"edu-table\"><table><thead><tr><th>工程</th><th>対象</th><th>判定</th></tr></thead><tbody><tr><td>単体テスト</td><td>計算関数の境界値</td><td>成功</td></tr><tr><td>統合テスト</td><td>読込→計算→表示</td><td>失敗</td></tr><tr><td>配布用ビルド</td><td>利用可能なファイル生成</td><td>未実施</td></tr></tbody></table></div><p>この表では上から順に工程を読み、二行目の失敗と三行目の未実施を区別します。実行されていないビルドを成功に数えません。実際のCIの画面では対象のcommitや実行したコマンド、終了状態、ログも確認します。</p><p>GitHub Actionsの設定例（読解用。実際の公開やアカウントは不要）</p><pre class=\"prediction\">name: Check\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: '3.12'\n      - run: python -m unittest discover</pre><p>これはYAMLという設定の記法で、Pythonコードではありません。onは実行のきっかけ、jobsは仕事、stepsは順序付きの工程です。最初の二工程で対象ソースとPython環境を用意し、最後のrunで検査コマンドを実行します。unittest discoverはテストを探して実行する命令です。例えばルートにtest_sample.pyを置き、その中にunittest.TestCaseのサブクラスとtest_で始まるメソッドを定義する構成なら発見できます。別ディレクトリに置く場合は探索の開始位置やパターン、インポート可能性を確認します。ログで意図したテスト名と件数を照合し、0件や不足は合格とみなしません。実際に導入する場合はリポジトリの構成や利用する版、権限を公式資料から確認します。ここには公開する工程を含めていません。</p><h3>検査工程の模擬判定</h3><p>三工程の模擬結果を表示します。</p><pre><code>checks = [('構文', True), ('単体', True), ('統合', False)]\nfor name, passed in checks:\n    print(name, '合格' if passed else '失敗')\n    if not passed:\n        break\nprint('公開は別途判断')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>構文 合格\n単体 合格\n統合 失敗\n公開は別途判断</pre></div><p>本物の検査は実行していません。実際のCIでは各工程の実行結果と終了状態を確認します。</p>",
     "detail": "",
     "examples": [
       {
@@ -237,8 +237,8 @@
     ],
     "term_context": {
       "c26_3_1": {
-        "definition": "変更を頻繁に統合可能な状態に保ち、自動検査などで問題を早く発見する実践。",
-        "explanation": "変更ごとにテストを実行する仕組みを用いる。",
+        "definition": "Continuous Integration（継続的統合）：共有コードへの頻繁な統合と自動検査で不具合を早く発見する実践。",
+        "explanation": "小さい変更を共有コードへ取り込み、ビルドやテストで統合の結果を確認します。",
         "example": "変更→テスト"
       },
       "c26_3_2": {
@@ -257,8 +257,8 @@
         "example": "検査レポート"
       },
       "c26_3_5": {
-        "definition": "変更を配布可能な状態に保つ実践、または自動配備まで行う実践。",
-        "explanation": "どちらの意味か文脈で確認する。",
+        "definition": "Continuous Delivery（継続的デリバリー）またはContinuous Deployment（継続的デプロイメント）の略称。",
+        "explanation": "前者は配布可能な状態を保ち、後者は検査合格後の本番配備まで自動化する実践です。",
         "example": "承認後の配備"
       }
     },
@@ -718,17 +718,17 @@
         "revision": "r7-c26-v3"
       },
       {
-        "question": "次の二つの関数を比較します。外部動作を維持するリファクタリングとして、表示からどの問題が分かりますか？",
+        "question": "旧仕様では負数を受け取ったときNoneを返し、それ以外ではn+1を返します。次の内部整理案は旧仕様を維持していますか？ 表示から判断してください。",
         "options": [
-          "0の入力だけで旧版と新版の結果が異なる",
-          "両方の入力で戻り値が完全に一致する",
-          "負数を拒否する旧動作が変わった"
+          "0を渡したときだけ旧版と新版の戻り値が異なる",
+          "二つの入力で旧版と新版の戻り値が一致する",
+          "負数の場合の戻り値が変わり、旧仕様を維持していない"
         ],
         "correct": 2,
         "feedback": [
-          "0ではどちらも1を返します。",
+          "0では両方とも1を返します。",
           "-1ではNoneと0に分かれます。",
-          "旧版はNone、新版は0を返すため契約が変わっています。"
+          "負数では旧版がNone、新版が0なので旧仕様に違反します。"
         ],
         "required": true,
         "requirement_reason": "必須：内部整理",
@@ -738,7 +738,7 @@
           }
         ],
         "assessment": "c26-maintenance-check-2",
-        "revision": "r7-c26-v3",
+        "revision": "r7-final-correction1",
         "assessment_cases": [
           {
             "code": "def old(n):\n    if n < 0:\n        return None\n    return n + 1\n\ndef new(n):\n    return n + 1\n\nfor n in [-1, 0]:\n    print(old(n), new(n))",

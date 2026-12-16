@@ -1,0 +1,108 @@
+{
+  "status": "prepared_not_executed",
+  "baseline_candidate": "01bfdc5ba9802b061f03a9018a0f6a3ab06591c5",
+  "baseline_ci": 49787977023,
+  "prior_internal_approval": 175,
+  "python_sections": 202,
+  "chapters": 28,
+  "math_sections": 17,
+  "scope": {
+    "direct_changed": [
+      "risk-check",
+      "trust",
+      "access",
+      "dependency-risk",
+      "performance",
+      "ci",
+      "review-diff",
+      "refactor",
+      "maintenance-check",
+      "ai-context",
+      "ai-read",
+      "ai-gate",
+      "cap-select",
+      "cap-build",
+      "cap-verify",
+      "cap-deliver"
+    ],
+    "conservative_dependency_closure": [
+      "risk-check",
+      "trust",
+      "access",
+      "dependency-risk",
+      "performance",
+      "ci",
+      "review-diff",
+      "refactor",
+      "maintenance-check",
+      "ai-context",
+      "ai-read",
+      "ai-gate",
+      "cap-select",
+      "cap-build",
+      "cap-verify",
+      "cap-deliver",
+      "privacy",
+      "deploy",
+      "observe",
+      "rollback",
+      "ai-plan",
+      "ai-debug",
+      "ai-security",
+      "ai-record",
+      "cap-spec",
+      "cap-change"
+    ],
+    "unchanged_manuscript": [
+      "reliability",
+      "privacy",
+      "deploy",
+      "observe",
+      "rollback",
+      "ai-plan",
+      "ai-debug",
+      "ai-security",
+      "ai-record",
+      "cap-spec",
+      "cap-change"
+    ]
+  },
+  "phases": [
+    {
+      "id": "G1",
+      "scope": "最終4章限定独立再審査",
+      "evidence": "10欠陥、厳密台帳、指紋差分、4章独立記録。機械検査と暫定審査は並行、正式ゲートは双方合格時のみ。",
+      "state": "pending"
+    },
+    {
+      "id": "G2",
+      "scope": "全28章機械統合",
+      "evidence": "全202節の順序・安定ID・前提閉包、先行175指紋、全28章packet、章末初見IDの全章一意性、全例/質問ケース、旧96節・情報数学17節・回答履歴・UI・実行・エクスポートの回帰、CPython3.12/3.14、360/393/768/1280画面。現行CIは多くを実施、全章横断IDは別確認。",
+      "state": "pending"
+    },
+    {
+      "id": "G3",
+      "scope": "全章横断教育監査",
+      "evidence": "概念体系・用語同義/包含・定義の整合・既習前提・説明密度・図読解・実例と仕様・評価の転移・F25～F27。章別合格根拠を再利用し、横断不整合だけ変更。候補語個別除外台帳、旧意味単位比較は実物から別途記録。",
+      "state": "pending"
+    },
+    {
+      "id": "G4",
+      "scope": "公開前閲覧と人間評価",
+      "evidence": "固定SHAのHTMLプレビューとソース、学習記録移行・実行環境実測、物理端末・実Pyodide・人間試読の別証拠。未実施は未実施のまま。",
+      "state": "pending"
+    },
+    {
+      "id": "G5",
+      "scope": "公開判定",
+      "evidence": "未解決欠陥・残存リスク・検査未実施範囲を列挙。利用者の別承認までは公開・mainマージ禁止。",
+      "state": "prohibited"
+    }
+  ],
+  "invariants": [
+    "旧承認175節の原稿・資産・辞典・独立証拠を保全。",
+    "全章独立承認と人間試読・実機・正式公開を混同しない。",
+    "原稿の修正が必要になった場合は厳密台帳と依存影響で再審査範囲を決める。",
+    "CI確認のみの操作・定期通知を利用者へ要求しない。"
+  ]
+}

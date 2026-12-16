@@ -283,6 +283,46 @@ def check_chapter21222324_corrections(p):
     assert changed==set(rows)
     print('R7 chapter21–24 correction ledger checked:',len(changed),'directly changed sections')
 
+def check_chapter25262728_corrections(p):
+    """Verify exact correction ledger, including unchanged locally passed manuscripts."""
+    import subprocess
+    ledger=load(R/'reviews'/'chapter25262728-corrections.json')
+    assert ledger['baseline']=='01bfdc5ba9802b061f03a9018a0f6a3ab06591c5'
+    rows={x['id']:x for x in ledger['changes']}
+    assert len(rows)==len(ledger['changes'])
+    assert set(rows).isdisjoint(ledger['previous_local_pass'])
+    qkeys={'question','options','correct','feedback','revision','assessment','assessment_cases','question_code','required','requirement_reason','practice_cases'}
+    pick=lambda q:{k:v for k,v in q.items() if k in qkeys}
+    old=lambda rel:json.loads(subprocess.check_output(['git','show',ledger['baseline']+':'+rel],cwd=ROOT,text=True))
+    changed=set()
+    for ch in range(25,29):
+        rel=f'src/redesign-r3/chapter{ch}.json'
+        a,b=old(rel),load(ROOT/rel)
+        assert [x['stable_id'] for x in a]==[x['stable_id'] for x in b]
+        for x,y in zip(a,b):
+            ident=x['stable_id']
+            delta={k:{'before':x.get(k),'after':y.get(k)} for k in set(x)|set(y) if x.get(k)!=y.get(k)}
+            if not delta:
+                assert ident not in rows
+                continue
+            changed.add(ident)
+            row=rows[ident]
+            assert set(delta)==set(row['fields']) and delta==row['field_values'],ident
+            aq=[x]+x['extra_questions']; bq=[y]+y['extra_questions']
+            assert len(aq)==len(bq)
+            qdelta=[{'index':i,'before':pick(u),'after':pick(v)} for i,(u,v) in enumerate(zip(aq,bq)) if pick(u)!=pick(v)]
+            assert qdelta==row['questions'],ident
+            for d in qdelta:
+                assert d['before'].get('assessment')==d['after'].get('assessment')
+                assert d['after'].get('revision') and d['after']['revision']!=d['before'].get('revision')
+        rel=f'src/redesign-r3/terms-chapter{ch}.json'
+        a,b=old(rel),load(ROOT/rel)
+        delta={k:{'before':a.get(k),'after':b.get(k)} for k in set(a)|set(b) if a.get(k)!=b.get(k)}
+        row=next((r for r in ledger['dictionary_changes'] if r['chapter']==ch),{'keys':[],'values':{}})
+        assert set(delta)==set(row['keys']) and delta==row['values'],ch
+    assert changed==set(rows)
+    print('R7 chapter25–28 correction ledger checked:',len(changed),'directly changed sections')
+
 def check_pair_approval(p,chapters,evidence_name):
     """Validate the current pair against its actual CI and independent review evidence."""
     evidence=load(R/'reviews'/evidence_name)
