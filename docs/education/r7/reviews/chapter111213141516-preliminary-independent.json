@@ -1,0 +1,89 @@
+{
+  "role": "independent_ai",
+  "status": "in_progress_not_final",
+  "session_ref": "審査チャット2 2026-12-16 並行審査開始",
+  "candidate_commit": "93137a7fa3f69febc6fbeb239cb6ce3dc9e238a3",
+  "mechanical_evidence_commit": "aa25c8c6ca16046343e75a6f524890bdcde18aac",
+  "mechanical_run": 49725769656,
+  "verify": "success",
+  "finalize": "success",
+  "scope": {
+    "carry_card": "11.6 validate",
+    "new_chapters": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "new_sections_read": 30,
+    "new_questions_read": 119
+  },
+  "carry_observation": {
+    "id": "C1112-01",
+    "content_verdict": "pass",
+    "proof": "旧b5a0235と現93137aのchapter11.jsonを全JSONフィールド比較。唯一の差は5.term_context.specification.example。1〜6の整数を受理し、0と7は拒否する。chapter12のGit blobは同一。自動機械証拠ではvalidateと依存debug-checkのみ指紋変化、残り12指紋同一。",
+    "limits": "正式ゲート・依存影響評価の保存は残る。"
+  },
+  "observations": [
+    {
+      "id": "PRE13-01",
+      "sections": [
+        "core-gate"
+      ],
+      "anchor": "元のリストを変更せず、先頭を0にした別のリストを返す仕様です。",
+      "finding": "必須初見設問の正答は元の内容と戻り値を比較するだけで、新しい別オブジェクトかという契約を直接検査しない。例の誤実装は内容変化で検出可能だが、一般の契約を確かめる説明にis notと空リストの前提も必要。",
+      "status": "candidate_defect"
+    },
+    {
+      "id": "PRE14-01",
+      "sections": [
+        "env-check"
+      ],
+      "anchor": "共有先で試作の内容が利用可能か判断するには何を確認しますか？",
+      "finding": "利用可能がリポジトリ上に存在する意味か配備済みサイトで使える意味か曖昧。remote main Bだけではremote trialの有無不明。目的を明示して選択肢・解説を一意化。",
+      "status": "candidate_defect"
+    },
+    {
+      "id": "PRE15-01",
+      "sections": [
+        "complexity"
+      ],
+      "anchor": "O(n)とO(n²)の比較で適切な説明はどれですか？",
+      "finding": "本文は上限の包含を正しく説明するが、この設問は上限記法だけで実際の増加傾向が異なると読める。実際の操作回数がnとn²の二方式などと指定し、上限と厳密な増加の区別を保持。",
+      "status": "candidate_defect"
+    },
+    {
+      "id": "PRE15-02",
+      "sections": [
+        "algo-check"
+      ],
+      "anchor": "次のコードで反復終了時の不変条件として適切な説明はどれですか？",
+      "finding": "各反復の終了時かループ全体の終了時かを明示する。",
+      "status": "candidate_defect"
+    },
+    {
+      "id": "PRE16-01",
+      "sections": [
+        "syntax2-check"
+      ],
+      "anchor": "print(0 or '未設定')",
+      "finding": "画面表示を問う選択肢の正答に引用符が含まれる。表示そのものと文字列リテラル表記を区別。",
+      "status": "candidate_defect"
+    },
+    {
+      "id": "PRE16-02",
+      "sections": [
+        "syntax2-check"
+      ],
+      "anchor": "次の式の表示順と値はどれですか？",
+      "finding": "必須初見問題が16.1のf(label,n)の加算・乗算コードの数字・ラベル差し替えに近い。初見転移の強さと、短縮記法を通常記法に展開する必須評価の充足を点検する。",
+      "status": "candidate_defect"
+    }
+  ],
+  "limits": [
+    "本文と全119問の問題・選択肢・解説を読み、著者の判定は採用していない。",
+    "用語カード・章限定辞典の全件、旧資産との意味単位比較、全30節の最終個別判定と依存閉包は未完。",
+    "独立CPython再実行・実機・人間試読・独立ブラウザ再実行は今回未実施。機械合格は実行担当のCI証拠。",
+    "現段階で内部承認・欠陥グループ確定・本文修正を行わない。"
+  ]
+}
