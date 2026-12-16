@@ -1,0 +1,636 @@
+{
+  "baseline": "4d5d86f5a2a045ec376bf94ab197f6a7ac5053c7",
+  "review_commit": "e8b4b57f885b1c9262d1dcd8048776c59d5309a6",
+  "defect_groups": [
+    "C11-01",
+    "C11-02",
+    "C11-03",
+    "C11-04",
+    "C12-01",
+    "C12-02",
+    "C12-03",
+    "C12-04",
+    "C1112-01"
+  ],
+  "changes": [
+    {
+      "lesson": "failure-kinds",
+      "fields": [
+        "body",
+        "detail",
+        "terms",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": []
+    },
+    {
+      "lesson": "traceback",
+      "fields": [
+        "body",
+        "detail",
+        "terms",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": []
+    },
+    {
+      "lesson": "debug",
+      "fields": [
+        "body",
+        "detail",
+        "terms",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": []
+    },
+    {
+      "lesson": "handle",
+      "fields": [
+        "body",
+        "detail",
+        "examples",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": [
+        "派生型を捕捉する"
+      ]
+    },
+    {
+      "lesson": "raise-cleanup",
+      "fields": [
+        "body",
+        "detail",
+        "terms",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": []
+    },
+    {
+      "lesson": "validate",
+      "fields": [
+        "body",
+        "detail",
+        "terms",
+        "term_context",
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 3,
+          "before": {
+            "question": "人数の変換関数を複数の画面から利用したい場合、再入力を促す表示をどこに置く設計が考えられますか？",
+            "options": [
+              "範囲外を全て1に変更する",
+              "intの戻り値に必ず文字列を混ぜる",
+              "変換関数の呼出し側に置く"
+            ],
+            "correct": 2,
+            "feedback": [
+              "利用者の入力を勝手に変更します。",
+              "契約を不明確にする可能性があります。",
+              "変換の仕事と画面の仕事を分けられます。"
+            ],
+            "required": false,
+            "requirement_reason": "任意：責務の追加確認"
+          },
+          "after": {
+            "question": "予約画面と管理画面が同じ人数変換関数を使います。正常時は1〜6の整数を返し、不正な文字列ではValueErrorを発生させる契約です。予約画面だけが再入力を求め、管理画面は呼出し元へ失敗を伝える場合、適切な構成はどれですか？",
+            "options": [
+              "変換関数が常に再入力を求める",
+              "変換関数が不正な入力を常に1に置き換える",
+              "変換関数は例外を伝え、予約画面で捕捉して再入力を求める"
+            ],
+            "correct": 2,
+            "feedback": [
+              "管理画面にも再入力を強制することになります。",
+              "誤った入力を正常値として扱い、契約を破ります。",
+              "共通関数の失敗契約を保ち、各画面が必要な対応を選べます。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：失敗の契約と呼出し側での対処を区別する。",
+            "revision": "r7-c11-reviewfix1"
+          }
+        }
+      ],
+      "examples_added": []
+    },
+    {
+      "lesson": "debug-check",
+      "fields": [
+        "body",
+        "detail",
+        "terms",
+        "term_context",
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 4,
+          "before": {
+            "question": "次のコードの目的は各個数の合計を得ることです。最小修正として適切なのはどれですか？",
+            "question_code": [
+              {
+                "code": "counts = [4, 6, 2]\nfor c in counts:\n    result = 0\n    result += c\nprint(result)"
+              }
+            ],
+            "options": [
+              "result += cをresult = cに変える",
+              "result = 0をfor文の直前に移す",
+              "printをfor文の内側へ移す"
+            ],
+            "correct": 1,
+            "feedback": [
+              "各回で値を置き換えてしまいます。",
+              "合計を反復間で保持できます。",
+              "表示回数が変わるだけです。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：原因に対応した修正",
+            "assessment": "debug-minimal",
+            "assessment_cases": [
+              {
+                "code": "counts = [4, 6, 2]\nfor c in counts:\n    result = 0\n    result += c\nprint(result)",
+                "stdout": "2\n",
+                "mode": "exec"
+              }
+            ],
+            "revision": "r7-c11-v1"
+          },
+          "after": {
+            "question": "荷物の重さは正の整数kgとし、5kg以下は300円、5kgを超えると500円の仕様です。次のコードでは5kgの料金が誤っています。原因に対応する修正と、その修正後の再検査の組として適切なのはどれですか？",
+            "question_code": [
+              {
+                "code": "def shipping(weight):\n    if weight >= 5:\n        return 500\n    return 300\nprint(shipping(5))"
+              }
+            ],
+            "options": [
+              "条件をweight > 5に変更し、5kgだけ300円と確認する",
+              "条件をweight > 5に変更し、4・5・6kgが順に300・300・500円か確認する",
+              "return 500をreturn 300に変更し、4・5・6kgが全て300円か確認する"
+            ],
+            "correct": 1,
+            "feedback": [
+              "元の失敗は確認できますが、元から成功していた4kgと6kgの結果を保てたか分かりません。",
+              "比較条件が原因です。失敗入力5と元から成功した4・6を使い、境界の両側も再検査します。",
+              "6kgは500円という仕様なので、この変更は別の誤りを生みます。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：再現入力・最小修正・既成功条件を含む再検査。",
+            "assessment": "debug-minimal",
+            "assessment_cases": [
+              {
+                "code": "def shipping(weight):\n    if weight >= 5:\n        return 500\n    return 300\nprint(shipping(5))",
+                "stdout": "500\n",
+                "mode": "exec"
+              },
+              {
+                "code": "def shipping(weight):\n    if weight > 5:\n        return 500\n    return 300\nprint(shipping(5))\nprint(shipping(4))\nprint(shipping(6))",
+                "stdout": "300\n300\n500\n",
+                "mode": "exec"
+              },
+              {
+                "code": "def shipping(weight):\n    if weight >= 5:\n        return 500\n    return 300\nprint(shipping(4))\nprint(shipping(6))",
+                "stdout": "300\n500\n",
+                "mode": "exec"
+              }
+            ],
+            "revision": "r7-c11-reviewfix1"
+          }
+        },
+        {
+          "index": 10,
+          "before": {
+            "question": "次のコードとエラー表示の抜粋を読みます。例外が発生した関数名はどれですか？",
+            "question_code": [
+              {
+                "label": "プログラム",
+                "code": "def ratio(a, b):\n    return a / b\n\ndef run_report():\n    return ratio(12, 0)\nprint(run_report())"
+              },
+              {
+                "label": "エラー表示（抜粋）",
+                "code": "Traceback (most recent call last):\n  File \"report.py\", line 6, in <module>\n    print(run_report())\n  File \"report.py\", line 5, in run_report\n    return ratio(12, 0)\n  File \"report.py\", line 2, in ratio\n    return a / b\nZeroDivisionError: division by zero"
+              }
+            ],
+            "options": [
+              "print",
+              "run_report",
+              "ratio"
+            ],
+            "correct": 2,
+            "feedback": [
+              "printに渡す値を得る前に失敗します。",
+              "run_reportはratioの呼出し元です。",
+              "最も内側の行はratioの除算です。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：エラー表示から発生箇所を特定",
+            "assessment": "traceback-display",
+            "assessment_cases": [
+              {
+                "code": "def ratio(a, b):\n    return a / b\n\ndef run_report():\n    return ratio(12, 0)\nprint(run_report())",
+                "stdout": "",
+                "mode": "exec",
+                "error": "ZeroDivisionError"
+              }
+            ],
+            "revision": "r7-c11-v1"
+          },
+          "after": {
+            "question": "次のプログラムとエラー表示の抜粋を読み、例外型・メッセージ・失敗した行・その直近の呼出し元の組として正しいものを選んでください。",
+            "question_code": [
+              {
+                "label": "プログラム",
+                "code": "def ratio(a, b):\n    return a / b\n\ndef run_report():\n    return ratio(12, 0)\nprint(run_report())"
+              },
+              {
+                "label": "エラー表示（抜粋）",
+                "code": "Traceback (most recent call last):\n  File \"report.py\", line 6, in <module>\n    print(run_report())\n  File \"report.py\", line 5, in run_report\n    return ratio(12, 0)\n  File \"report.py\", line 2, in ratio\n    return a / b\nZeroDivisionError: division by zero"
+              }
+            ],
+            "options": [
+              "ZeroDivisionError／division by zero／5行目の呼出し／ファイル最上位",
+              "ValueError／division by zero／2行目の除算／run_report",
+              "ZeroDivisionError／division by zero／2行目の除算／run_report"
+            ],
+            "correct": 2,
+            "feedback": [
+              "5行目は失敗した関数を呼び出した行であり、除算そのものは2行目です。",
+              "最終行のコロンより前はZeroDivisionErrorです。",
+              "末尾で型とメッセージを読み、直前の2行目、その上のrun_reportの5行目を調べます。分母が0になる理由は呼出し側の値と仕様を照合します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：エラー表示から発生箇所を特定",
+            "assessment": "traceback-display",
+            "assessment_cases": [
+              {
+                "code": "def ratio(a, b):\n    return a / b\n\ndef run_report():\n    return ratio(12, 0)\nprint(run_report())",
+                "stdout": "",
+                "mode": "exec",
+                "error": "ZeroDivisionError"
+              }
+            ],
+            "revision": "r7-c11-reviewfix1"
+          }
+        }
+      ],
+      "examples_added": []
+    },
+    {
+      "lesson": "decompose",
+      "fields": [
+        "body",
+        "detail",
+        "terms",
+        "term_context",
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 1,
+          "before": {
+            "question": "次のコードの画面表示の形式だけを変更したいとします。どの関数を変更するのが適切ですか？",
+            "question_code": [
+              {
+                "code": "def amount(n):\n    return n * 90\n\ndef show(n):\n    print(\"料金\", amount(n))\nshow(3)"
+              }
+            ],
+            "options": [
+              "show",
+              "二つとも必ず変更",
+              "amount"
+            ],
+            "correct": 0,
+            "feedback": [
+              "表示の形式はshowが担当します。",
+              "計算仕様は変わらないため両方の変更は不要です。",
+              "amountは料金の計算を担当します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：変更範囲",
+            "practice_cases": [
+              {
+                "code": "def amount(n):\n    return n * 90\n\ndef show(n):\n    print(\"料金\", amount(n))\nshow(3)",
+                "stdout": "料金 270\n"
+              }
+            ]
+          },
+          "after": {
+            "question": "次のコードの画面表示の形式だけを変更したいとします。どの関数を変更するのが適切ですか？",
+            "question_code": [
+              {
+                "code": "def amount(n):\n    return n * 90\n\ndef show(n):\n    print(\"料金\", amount(n))\nshow(3)"
+              }
+            ],
+            "options": [
+              "二つとも必ず変更",
+              "show",
+              "amount"
+            ],
+            "correct": 1,
+            "feedback": [
+              "計算仕様は変わらないため両方の変更は不要です。",
+              "表示の形式はshowが担当します。",
+              "amountは料金の計算を担当します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：変更範囲",
+            "practice_cases": [
+              {
+                "code": "def amount(n):\n    return n * 90\n\ndef show(n):\n    print(\"料金\", amount(n))\nshow(3)",
+                "stdout": "料金 270\n"
+              }
+            ],
+            "revision": "r7-c12-reviewfix1"
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "question": "複数の画面で同じ料金計算を使用する場合、料金計算の規則を一箇所にまとめる利点は何ですか？",
+            "options": [
+              "規則の変更と検査を一箇所で行いやすい",
+              "関数呼出しが必ず不要になる",
+              "すべての入力で正しいと自動的に証明される"
+            ],
+            "correct": 0,
+            "feedback": [
+              "同じ計算を複数箇所に書く必要が減ります。",
+              "再利用では関数呼出しを用います。",
+              "正しさの確認は別途必要です。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：再利用の理由"
+          },
+          "after": {
+            "question": "複数の画面で同じ料金計算を使用する場合、料金計算の規則を一箇所にまとめる利点は何ですか？",
+            "options": [
+              "関数呼出しが必ず不要になる",
+              "すべての入力で正しいと自動的に証明される",
+              "規則の変更と検査を一箇所で行いやすい"
+            ],
+            "correct": 2,
+            "feedback": [
+              "再利用では関数呼出しを用います。",
+              "正しさの確認は別途必要です。",
+              "同じ計算を複数箇所に書く必要が減ります。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：再利用の理由",
+            "revision": "r7-c12-reviewfix1"
+          }
+        }
+      ],
+      "examples_added": []
+    },
+    {
+      "lesson": "scope",
+      "fields": [
+        "body",
+        "detail",
+        "examples",
+        "terms",
+        "term_context",
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "question": "次のプログラムでget_pointsとlocal_pointsがそれぞれ返す値の組はどれですか？",
+            "question_code": [
+              {
+                "code": "points = 8\n\ndef get_points():\n    return points\n\ndef play():\n    points = 15\n    def local_points():\n        return points\n    return get_points() + local_points()\n\nprint(play())"
+              }
+            ],
+            "options": [
+              "8と15",
+              "15と15",
+              "8と8"
+            ],
+            "correct": 0,
+            "feedback": [
+              "get_pointsは最上位で定義され、local_pointsはplayの定義の中にあります。",
+              "get_pointsは呼出し元playの局所名を読みません。",
+              "local_pointsは定義を囲むplayの局所名を読みます。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：名前探索の定義位置と呼出し元を区別する。",
+            "practice_cases": [
+              {
+                "code": "points = 8\n\ndef get_points():\n    return points\n\ndef play():\n    points = 15\n    def local_points():\n        return points\n    return get_points() + local_points()\n\nprint(play())",
+                "stdout": "23\n"
+              }
+            ],
+            "revision": "r7-c12-reviewfix1"
+          }
+        }
+      ],
+      "examples_added": [
+        "囲む関数の名前を読む",
+        "呼出し元の局所名は探索しない"
+      ]
+    },
+    {
+      "lesson": "arguments",
+      "fields": [
+        "body",
+        "detail",
+        "terms",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": []
+    },
+    {
+      "lesson": "defaults",
+      "fields": [
+        "body",
+        "detail",
+        "terms",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": []
+    },
+    {
+      "lesson": "effects",
+      "fields": [
+        "body",
+        "detail",
+        "terms",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": []
+    },
+    {
+      "lesson": "recursion",
+      "fields": [
+        "body",
+        "detail",
+        "terms",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": []
+    },
+    {
+      "lesson": "design-check",
+      "fields": [
+        "body",
+        "detail",
+        "terms",
+        "term_context",
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 1,
+          "before": {
+            "question": "次のコードで、画面表示の書式を変更し、計算方法を保ちたい場合、どの関数を主に変更しますか？",
+            "question_code": [
+              {
+                "code": "def area(w, h):\n    return w * h\n\ndef report(w, h):\n    print(\"面積\", area(w, h))\nreport(3, 8)"
+              }
+            ],
+            "options": [
+              "二つとも必ず変更する",
+              "report",
+              "area"
+            ],
+            "correct": 1,
+            "feedback": [
+              "計算の契約は保つので両方を変える必要はありません。",
+              "表示の責務はreportにあります。",
+              "areaは面積計算を担当します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：責務の判断",
+            "assessment": "responsibility",
+            "assessment_cases": [
+              {
+                "code": "def area(w, h):\n    return w * h\n\ndef report(w, h):\n    print(\"面積\", area(w, h))\nreport(3, 8)",
+                "stdout": "面積 24\n",
+                "mode": "exec"
+              }
+            ],
+            "revision": "r7-c12-v1"
+          },
+          "after": {
+            "question": "二つの構成案はどちらも長方形の面積を正しく表示します。今後は表示形式を変更し、さらに別の処理からも面積の数値を取得して計算に使います。計算部分だけを独立して検査したい場合、どちらの構成が要求に適していますか？",
+            "question_code": [
+              {
+                "code": "def report(length, width):\n    area = length * width\n    print(\"面積\", area)\n\nreport(4, 7)",
+                "label": "構成案A"
+              },
+              {
+                "code": "def rectangle_area(length, width):\n    return length * width\n\ndef report(length, width):\n    print(\"面積\", rectangle_area(length, width))\n\nreport(4, 7)",
+                "label": "構成案B"
+              }
+            ],
+            "options": [
+              "A。reportの戻り値から面積の整数を直接取得できる",
+              "B。rectangle_areaから数値を取得・検査でき、表示の変更はreportに絞れる",
+              "AもBも面積を表示できるので、数値の再利用や検査のしやすさにも差はない"
+            ],
+            "correct": 1,
+            "feedback": [
+              "Aのreportは表示だけを行い、面積の整数は返しません。",
+              "Bは計算結果の取得・検査と表示の変更を分けられ、今回の追加要求に合います。",
+              "表示の結果は等しくても、戻り値と処理の責務は異なります。"
+            ],
+            "required": true,
+            "requirement_reason": "必須：正常な構成案を再利用・独立検査・変更範囲の要求から比較する。",
+            "assessment": "responsibility",
+            "assessment_cases": [
+              {
+                "code": "def report(length, width):\n    area = length * width\n    print(\"面積\", area)\n\nreport(4, 7)",
+                "stdout": "面積 28\n",
+                "mode": "exec"
+              },
+              {
+                "code": "def rectangle_area(length, width):\n    return length * width\n\ndef report(length, width):\n    print(\"面積\", rectangle_area(length, width))\n\nreport(4, 7)",
+                "stdout": "面積 28\n",
+                "mode": "exec"
+              },
+              {
+                "code": "def rectangle_area(length, width):\n    return length * width\n\ndef report(length, width):\n    print(\"面積\", rectangle_area(length, width))\n\nreport(4, 7)\nprint(rectangle_area(2, 5) + 3)",
+                "stdout": "面積 28\n13\n",
+                "mode": "exec"
+              }
+            ],
+            "revision": "r7-c12-reviewfix1"
+          }
+        }
+      ],
+      "examples_added": []
+    }
+  ],
+  "dependency_scope": "変更本文・辞典・設問全14節。章別辞典、資産索引、前提依存による新14指紋を再確定。非変更の例・設問と既承認72節の旧根拠を再利用。",
+  "counts": [
+    {
+      "questions": 36,
+      "required": 29,
+      "fresh": 12,
+      "fresh_required": 11,
+      "examples": 25,
+      "cases": 32,
+      "cue": {
+        "n": 36,
+        "pos": [
+          12,
+          12,
+          12
+        ],
+        "longest": 21,
+        "shortest": 9
+      },
+      "fresh_cue": {
+        "n": 12,
+        "pos": [
+          4,
+          4,
+          4
+        ],
+        "longest": 7,
+        "shortest": 5
+      }
+    },
+    {
+      "questions": 38,
+      "required": 34,
+      "fresh": 12,
+      "fresh_required": 11,
+      "examples": 25,
+      "cases": 37,
+      "cue": {
+        "n": 38,
+        "pos": [
+          12,
+          13,
+          13
+        ],
+        "longest": 19,
+        "shortest": 11
+      },
+      "fresh_cue": {
+        "n": 12,
+        "pos": [
+          4,
+          4,
+          4
+        ],
+        "longest": 8,
+        "shortest": 3
+      }
+    }
+  ],
+  "author_status": "corrections_written_pending_ci",
+  "limits": "機械検査・独立再審査未実施。旧全意味単位比較・全候補語個別除外理由台帳・人間試読・実機未完。"
+}

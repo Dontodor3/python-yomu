@@ -16,8 +16,8 @@
     "introduces": [
       "failure-kinds"
     ],
-    "body": "<p>一人当たりの費用を求めるプログラムを考えます。合計600円を3人で等分するなら、期待する結果は200円です。まず、失敗していないコードを実行して、<span data-reviewed-term=\"function\">関数</span>の計算と表示を確認します。</p>\n<pre><code>def per_person(total, people):\n    return total / people\n\nprint(per_person(600, 3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>200.0</pre></div>\n<p>コードが期待どおりに動かないとき、まずどの段階で何が起きたのかを区別します。以下は一つずつ独立したプログラムです。</p>\n<h3>1. Pythonが文の構造を読み取れない</h3>\n<pre><code>def per_person(total, people)\n    return total / people\n\nprint(per_person(600, 3))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n<p>関数定義の1行目にはコロンが必要です。このようにPythonが文の構造を正しく読み取れない失敗を<span data-reviewed-term=\"syntax_error\">構文エラー</span>と呼びます。エラー表示の指示位置は検出位置であり、そこより前に誤りがある場合もあります。</p>\n<h3>2. 文の構造は正しいが実行中に処理を続けられない</h3>\n<pre><code>def per_person(total, people):\n    return total / people\n\nprint(per_person(600, 0))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>このコードは構文規則に合っています。しかし0による除算では結果を返せません。Pythonがこのような事象を知らせ、通常の処理の流れを中断する仕組みが<span data-reviewed-term=\"exception\">例外</span>です。実行中に発生する例外をここでは<span data-reviewed-term=\"c11_runtime\">実行時例外</span>と呼びます。例外は後の節で処理する方法を学びます。なおSyntaxErrorもPythonの例外型の一つであり、構文の失敗と実行中の失敗という区分は、例外型の分類とは別です。</p>\n<h3>3. 最後まで実行できても、求めていた結果とは違う</h3>\n<pre><code>def per_person(total, people):\n    return total * people\n\nprint(per_person(600, 3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1800</pre></div>\n<p>結果が1800円になりました。Pythonは掛け算を正しく実行していますが、人が求める等分という目的に反しています。このように、実行可能な処理が仕様に合わない誤りを<span data-reviewed-term=\"c11_logic\">論理誤り</span>と呼びます。期待結果を先に決めなければ、誤りに気づかない場合があります。</p>\n<p>ここまでの三例を比較します。表の各行は異なる故障であり、列は『どこまで実行したか』『何を根拠に調べるか』を示します。</p>\n<div class=\"edu-table\"><table><thead><tr><th>失敗</th><th>実行の状況</th><th>まず調べること</th></tr></thead><tbody><tr><td>構文</td><td>対象ファイルの実行前に検出</td><td>記号・字下げ・構造</td></tr><tr><td>実行時</td><td>除算の段階で停止</td><td>値と操作の成立条件</td></tr><tr><td>論理</td><td>正常に終了</td><td>仕様と観測結果の差</td></tr></tbody></table></div>\n<p>必要なソフトウェアやファイルがないなど、実行環境に原因がある場合もあります。この種の問題は実行時例外として現れる場合もあれば、Pythonが起動できない場合もあります。まず観察された事実を分け、原因を決めつけず調べます。</p>",
-    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "body": "<p>一人当たりの費用を求めるプログラムを考えます。合計600円を3人で等分するなら、<span data-reviewed-term=\"expected\">期待結果</span>は200円です。まず、失敗していないコードを実行して、<span data-reviewed-term=\"function\">関数</span>の計算と表示を確認します。</p>\n<pre><code>def per_person(total, people):\n    return total / people\n\nprint(per_person(600, 3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>200.0</pre></div>\n<p>コードが期待どおりに動かないとき、まずどの段階で何が起きたのかを区別します。以下は一つずつ独立したプログラムです。</p>\n<h3>1. Pythonが文の構造を読み取れない</h3>\n<pre><code>def per_person(total, people)\n    return total / people\n\nprint(per_person(600, 3))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n<p>関数定義の1行目にはコロンが必要です。このようにPythonが文の構造を正しく読み取れない失敗を<span data-reviewed-term=\"syntax_error\">構文エラー</span>と呼びます。エラー表示の指示位置は検出位置であり、そこより前に誤りがある場合もあります。</p>\n<h3>2. 文の構造は正しいが実行中に処理を続けられない</h3>\n<pre><code>def per_person(total, people):\n    return total / people\n\nprint(per_person(600, 0))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>このコードは構文規則に合っています。しかし0による除算では結果を返せません。Pythonがこのような事象を知らせ、通常の処理の流れを中断する仕組みが<span data-reviewed-term=\"exception\">例外</span>です。実行中に発生する例外をここでは<span data-reviewed-term=\"c11_runtime\">実行時例外</span>と呼びます。例外は後の節で処理する方法を学びます。なおSyntaxErrorもPythonの例外型の一つであり、構文の失敗と実行中の失敗という区分は、例外型の分類とは別です。</p>\n<h3>3. 最後まで実行できても、求めていた結果とは違う</h3>\n<pre><code>def per_person(total, people):\n    return total * people\n\nprint(per_person(600, 3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1800</pre></div>\n<p>結果が1800円になりました。Pythonは掛け算を正しく実行していますが、人が求める等分という目的に反しています。このように、実行可能な処理が<span data-reviewed-term=\"specification\">仕様</span>に合わない誤りを<span data-reviewed-term=\"c11_logic\">論理誤り</span>と呼びます。期待結果を先に決めなければ、誤りに気づかない場合があります。</p>\n<p>ここまでの三例を比較します。表の各行は異なる故障であり、列は『どこまで実行したか』『何を根拠に調べるか』を示します。</p>\n<div class=\"edu-table\"><table><thead><tr><th>失敗</th><th>実行の状況</th><th>まず調べること</th></tr></thead><tbody><tr><td>構文</td><td>対象ファイルの実行前に検出</td><td>記号・字下げ・構造</td></tr><tr><td>実行時</td><td>除算の段階で停止</td><td>値と操作の成立条件</td></tr><tr><td>論理</td><td>正常に終了</td><td>仕様と観測結果の差</td></tr></tbody></table></div>\n<p>必要なソフトウェアやファイルがないなど、<span data-reviewed-term=\"environment\">実行環境</span>に原因がある場合もあります。この種の問題は実行時例外として現れる場合もあれば、Pythonが起動できない場合もあります。まず観察された事実を分け、原因を決めつけず調べます。</p>",
+    "detail": "<p>発展・参照：<a href=\"https://docs.python.org/3.14/tutorial/errors.html#syntax-errors\">構文エラーと例外（Python 3.14公式資料）</a>。</p>",
     "examples": [
       {
         "title": "正常な計算",
@@ -47,11 +47,14 @@
       }
     ],
     "terms": [
+      "expected",
       "function",
       "syntax_error",
       "exception",
       "c11_runtime",
-      "c11_logic"
+      "specification",
+      "c11_logic",
+      "environment"
     ],
     "term_context": {
       "syntax_error": {
@@ -78,6 +81,21 @@
         "definition": "呼び出すと定められた処理を行う対象。",
         "explanation": "関数に値を渡し、処理結果を利用できます。",
         "example": "def f(n): return n"
+      },
+      "expected": {
+        "definition": "仕様からあらかじめ求めた結果。",
+        "explanation": "実際の出力を照合する基準です。",
+        "example": "600円を3人で等分すると200円"
+      },
+      "specification": {
+        "definition": "処理が満たすべき要求や条件。",
+        "explanation": "等分するという要求が計算を決めます。",
+        "example": "600 / 3"
+      },
+      "environment": {
+        "definition": "プログラムが実行されるためのソフトウェアなどの条件。",
+        "explanation": "必要なファイルやPythonが利用できるかも調べます。",
+        "example": "Pythonと必要なファイル"
       }
     },
     "question": "次のコードを一つのファイルとして実行すると、どのような失敗になりますか？",
@@ -196,8 +214,8 @@
     "introduces": [
       "traceback"
     ],
-    "body": "<p>在庫の総数を箱の数で割り、一箱当たりの個数を求めます。計算する<span data-reviewed-term=\"function\">関数</span>を別の関数から呼び出す構成にすると、実行中に<span data-reviewed-term=\"exception\">例外</span>が起きたとき、どの関数から調べればよいでしょうか。</p>\n<pre><code>def divide(total, boxes):\n    return total / boxes\n\ndef report(boxes):\n    return divide(24, boxes)\n\nprint(report(4))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6.0</pre></div>\n<p>最後の行をprint(report(0))にした場合、divideで0除算が起きます。Pythonをファイルとして実行したときのエラー表示には、通常、失敗に至るまでの呼出しの情報が含まれます。</p>\n<pre><code>def divide(total, boxes):\n    return total / boxes\n\ndef report(boxes):\n    return divide(24, boxes)\n\nprint(report(0))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>下は上の失敗時にCPythonで得られるエラー表示の抜粋です。ファイル名や位置を示す印は実行環境により異なるので省略しています。行番号は上の失敗コードをファイルに保存した場合の番号です。</p>\n<pre class=\"traceback-display\" aria-label=\"エラー表示の抜粋\"><code>Traceback (most recent call last):\n  File \"stock.py\", line 7, in &lt;module&gt;\n    print(report(0))\n  File \"stock.py\", line 5, in report\n    return divide(24, boxes)\n  File \"stock.py\", line 2, in divide\n    return total / boxes\nZeroDivisionError: division by zero</code></pre>\n<p>この表示の最終行より前にある、呼出しの経路と実行位置を示す部分を<span data-reviewed-term=\"c11_traceback\">トレースバック</span>と呼びます。現在の呼出しの重なりを表す<span data-reviewed-term=\"c11_stack\">呼出しスタック</span>の情報を利用して、どの関数を経由したかがわかります。通常のトレースバックでは、外側の呼出しが上、例外が検出された内側の処理が下に表示されます。</p>\n<p>最終行のコロンより前にあるZeroDivisionErrorは<span data-reviewed-term=\"c11_etype\">例外型</span>、後ろのdivision by zeroは<span data-reviewed-term=\"c11_message\">例外メッセージ</span>です。まず末尾で何が起きたかを把握し、その直前の場所を確認します。Fileに続く文字列はファイル名、lineに続く数字は行番号、inに続く名前はその行を実行していた関数などを示します。&lt;module&gt;はここでは関数の外側で実行していたことを表します。その後、上方向へたどり、失敗した値がどこから渡されたかを調べます。</p>\n<h3>発生箇所と根本原因は同じとは限らない</h3>\n<p>2行目にある除算は失敗の発生箇所です。しかし、0という値が渡された理由は7行目の呼出し側にもあります。箱が0個のときの仕様が未定なら、その仕様を決める必要があります。単に2行目を掛け算へ変えても、求める値は得られません。修正箇所は失敗した操作、入力の契約、期待する処理を照合して決めます。</p>\n<p>AIへ調査を頼むときは、例外型だけでなく、呼出しコード、再現入力、末尾を含むエラー表示、期待する結果を示します。</p>",
-    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "body": "<p>在庫の総数を箱の数で割り、一箱当たりの個数を求めます。計算する<span data-reviewed-term=\"function\">関数</span>を別の関数から呼び出す構成にすると、実行中に<span data-reviewed-term=\"exception\">例外</span>が起きたとき、どの関数から調べればよいでしょうか。</p>\n<pre><code>def divide(total, boxes):\n    return total / boxes\n\ndef report(boxes):\n    return divide(24, boxes)\n\nprint(report(4))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6.0</pre></div>\n<p>最後の行をprint(report(0))にした場合、divideで0除算が起きます。Pythonをファイルとして実行したときのエラー表示には、通常、失敗に至るまでの呼出しの情報が含まれます。</p>\n<pre><code>def divide(total, boxes):\n    return total / boxes\n\ndef report(boxes):\n    return divide(24, boxes)\n\nprint(report(0))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>下は上の失敗時に<span data-reviewed-term=\"cpython\">CPython</span>で得られるエラー表示の抜粋です。ファイル名や位置を示す印は実行環境により異なるので省略しています。行番号は上の失敗コードをファイルに保存した場合の番号です。</p>\n<pre class=\"traceback-display\" aria-label=\"エラー表示の抜粋\"><code>Traceback (most recent call last):\n  File \"stock.py\", line 7, in &lt;module&gt;\n    print(report(0))\n  File \"stock.py\", line 5, in report\n    return divide(24, boxes)\n  File \"stock.py\", line 2, in divide\n    return total / boxes\nZeroDivisionError: division by zero</code></pre>\n<p>この表示の最終行より前にある、呼出しの経路と実行位置を示す部分を<span data-reviewed-term=\"c11_traceback\">トレースバック</span>と呼びます。現在の呼出しの重なりを表す<span data-reviewed-term=\"c11_stack\">呼出しスタック</span>の情報を利用して、どの関数を経由したかがわかります。通常のトレースバックでは、外側の呼出しが上、例外が検出された内側の処理が下に表示されます。</p>\n<p>最終行のコロンより前にあるZeroDivisionErrorは<span data-reviewed-term=\"c11_etype\">例外型</span>、後ろのdivision by zeroは<span data-reviewed-term=\"c11_message\">例外メッセージ</span>です。まず末尾で何が起きたかを把握し、その直前の場所を確認します。Fileに続く文字列はファイル名、lineに続く数字は行番号、inに続く名前はその行を実行していた関数などを示します。&lt;module&gt;はここでは関数の外側で実行していたことを表します。その後、上方向へたどり、失敗した値がどこから渡されたかを調べます。</p>\n<h3>発生箇所と根本原因は同じとは限らない</h3>\n<p>2行目にある除算は失敗の発生箇所です。しかし、0という値が渡された理由は7行目の呼出し側にもあります。箱が0個のときの仕様が未定なら、その仕様を決める必要があります。単に2行目を掛け算へ変えても、求める値は得られません。修正箇所は失敗した操作、入力の契約、期待する処理を照合して決めます。</p>\n<p>AIへ調査を頼むときは、例外型だけでなく、呼出しコード、再現入力、末尾を含むエラー表示、期待する結果を示します。</p>",
+    "detail": "<p>発展・参照：<a href=\"https://docs.python.org/3.14/tutorial/errors.html#exceptions\">例外の表示（Python 3.14公式資料）</a>。</p>",
     "examples": [
       {
         "title": "正常な呼出し",
@@ -216,6 +234,7 @@
     "terms": [
       "function",
       "exception",
+      "cpython",
       "c11_traceback",
       "c11_stack",
       "c11_etype",
@@ -251,6 +270,11 @@
         "definition": "通常の実行経路を中断し、対応する処理に制御を移す事象。",
         "explanation": "捕捉されない例外は呼出し元へ伝わります。",
         "example": "int(\"abc\")"
+      },
+      "cpython": {
+        "definition": "Python言語の代表的な実装。",
+        "explanation": "表示形式は実装や版によって異なります。",
+        "example": "CPythonのエラー表示"
       }
     },
     "question": "次のコードの例外が検出されるのは、どの処理ですか？",
@@ -349,8 +373,8 @@
     "introduces": [
       "debug"
     ],
-    "body": "<p>ある店の一日の売上を合計する関数を作ります。金額が100円、250円、50円なら合計は400円です。ところが次の関数を実行すると50になります。</p>\n<pre><code>def total_amount(amounts):\n    for amount in amounts:\n        total = 0\n        total += amount\n    return total\n\nprint(total_amount([100, 250, 50]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>50</pre></div>\n<p>プログラムの誤りを調べて修正する作業を<span data-reviewed-term=\"c11_debug\">デバッグ</span>と呼びます。最初に、どんなコードを、どんな入力で実行したら不具合が起きるかという<span data-reviewed-term=\"c11_repro\">再現条件</span>を記録します。入力が1個だけならこのコードでも正しいので、成功した一例だけでは不具合を発見できません。</p>\n<h3>値を観察して原因の仮説を立てる</h3>\n<p>全ての処理をやみくもに変更する代わりに、反復ごとにtotalがいくらになるかを調べます。途中の値を表示するためのprintを2箇所加えます。調べたい値の位置を<span data-reviewed-term=\"c11_probe\">計測点</span>と呼びます。</p>\n<pre><code>def total_amount(amounts):\n    for amount in amounts:\n        total = 0\n        print(\"前\", total)\n        total += amount\n        print(\"後\", total)\n    return total\n\nprint(total_amount([100, 250, 50]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>前 0\n後 100\n前 0\n後 250\n前 0\n後 50\n50</pre></div>\n<p>次の表では、反復番号を左列に、加算の前後のtotalを並べています。期待する合計なら前回の加算後の値が次回の加算前の値になるはずです。2回目の開始時に100ではなく0になっている点に注目します。</p>\n<div class=\"edu-table\"><table><thead><tr><th>反復</th><th>加算前</th><th>加算後</th><th>期待する加算後</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>250</td><td>350</td></tr><tr><td>3</td><td>0</td><td>50</td><td>400</td></tr></tbody></table></div>\n<p>観察から、total = 0が繰り返し実行されるため前回の合計を失う、と考えられます。このような検証可能な原因の説明を<span data-reviewed-term=\"c11_hypothesis\">仮説</span>と呼びます。</p>\n<h3>修正し、同じ条件と別の条件で確かめる</h3>\n<pre><code>def total_amount(amounts):\n    total = 0\n    for amount in amounts:\n        total += amount\n    return total\n\nprint(total_amount([100, 250, 50]))\nprint(total_amount([90]))\nprint(total_amount([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>400\n90\n0</pre></div>\n<p>元の入力で400になりました。さらに1件の入力、空リストの場合も、合計の<span data-reviewed-term=\"specification\">仕様</span>に照らして検証します。元のコードは空の場合にtotalへ値を代入しないため、戻り値を求める段階でも失敗します。入力と期待結果を組にした検査の一例を<span data-reviewed-term=\"testcase\">テストケース</span>と呼びます。反復前に初期化する修正は、この場合も0を返せることを確認しました。</p>\n<p>大きいプログラムでは問題の部分だけを取り出し、なお同じ問題が起きる短い例を作ることがあります。これが<span data-reviewed-term=\"c11_minimal\">最小再現例</span>です。短くした結果、問題が消えたなら再現条件を失っています。何を削ったときに変わったかも調査材料です。</p>\n<p>発展：専用のデバッガでは指定位置で実行を一時停止して状態を確認できます。この位置をブレークポイントと呼びます。まずはprintによる観察で、何をどこで確かめるかを身につけます。</p>",
-    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "body": "<p>ある店の一日の売上を合計する関数を作ります。金額が100円、250円、50円なら<span data-reviewed-term=\"expected\">期待結果</span>は400円です。ところが次の関数を実行すると50になります。</p>\n<pre><code>def total_amount(amounts):\n    for amount in amounts:\n        total = 0\n        total += amount\n    return total\n\nprint(total_amount([100, 250, 50]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>50</pre></div>\n<p>プログラムの誤りを調べて修正する作業を<span data-reviewed-term=\"c11_debug\">デバッグ</span>と呼びます。最初に、どんなコードを、どんな入力で実行したら不具合が起きるかという<span data-reviewed-term=\"c11_repro\">再現条件</span>を記録します。入力が1個だけならこのコードでも正しいので、成功した一例だけでは不具合を発見できません。</p>\n<h3>値を観察して原因の仮説を立てる</h3>\n<p>全ての処理をやみくもに変更する代わりに、反復ごとにtotalがいくらになるかを調べます。途中の値を表示するためのprintを2箇所加えます。調べたい値の位置を<span data-reviewed-term=\"c11_probe\">計測点</span>と呼びます。</p>\n<pre><code>def total_amount(amounts):\n    for amount in amounts:\n        total = 0\n        print(\"前\", total)\n        total += amount\n        print(\"後\", total)\n    return total\n\nprint(total_amount([100, 250, 50]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>前 0\n後 100\n前 0\n後 250\n前 0\n後 50\n50</pre></div>\n<p>次の表では、反復番号を左列に、加算の前後のtotalを並べています。期待する合計なら前回の加算後の値が次回の加算前の値になるはずです。2回目の開始時に100ではなく0になっている点に注目します。</p>\n<div class=\"edu-table\"><table><thead><tr><th>反復</th><th>加算前</th><th>加算後</th><th>期待する加算後</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>250</td><td>350</td></tr><tr><td>3</td><td>0</td><td>50</td><td>400</td></tr></tbody></table></div>\n<p>観察から、total = 0が繰り返し実行されるため前回の合計を失う、と考えられます。このような検証可能な原因の説明を<span data-reviewed-term=\"c11_hypothesis\">仮説</span>と呼びます。</p>\n<h3>修正し、同じ条件と別の条件で確かめる</h3>\n<pre><code>def total_amount(amounts):\n    total = 0\n    for amount in amounts:\n        total += amount\n    return total\n\nprint(total_amount([100, 250, 50]))\nprint(total_amount([90]))\nprint(total_amount([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>400\n90\n0</pre></div>\n<p>元の入力で400になりました。さらに1件の入力、空リストの場合も、合計の<span data-reviewed-term=\"specification\">仕様</span>に照らして検証します。元のコードは空の場合にtotalへ値を代入しないため、<span data-reviewed-term=\"return_value\">戻り値</span>を求める段階でも失敗します。入力と期待結果を組にした検査の一例を<span data-reviewed-term=\"testcase\">テストケース</span>と呼びます。反復前に<span data-reviewed-term=\"initialization\">初期化</span>する修正は、この場合も0を返せることを確認しました。</p>\n<p>大きいプログラムでは問題の部分だけを取り出し、なお同じ問題が起きる短い例を作ることがあります。これが<span data-reviewed-term=\"c11_minimal\">最小再現例</span>です。短くした結果、問題が消えたなら再現条件を失っています。何を削ったときに変わったかも調査材料です。</p>\n<p>発展：専用のデバッガでは指定位置で実行を一時停止して状態を確認できます。この位置をブレークポイントと呼びます。まずはprintによる観察で、何をどこで確かめるかを身につけます。</p>",
+    "detail": "<p>発展・参照：<a href=\"https://docs.python.org/3.14/library/pdb.html\">専用デバッガpdb（任意）（Python 3.14公式資料）</a>。</p>",
     "examples": [
       {
         "title": "合計が最後の金額になる",
@@ -372,12 +396,15 @@
       }
     ],
     "terms": [
+      "expected",
       "c11_debug",
       "c11_repro",
       "c11_probe",
       "c11_hypothesis",
       "specification",
+      "return_value",
       "testcase",
+      "initialization",
       "c11_minimal"
     ],
     "term_context": {
@@ -409,12 +436,27 @@
       "specification": {
         "definition": "処理が満たすべき要求や条件。",
         "explanation": "期待した結果と実際の結果を比較します。",
-        "example": "0以上の整数を受理"
+        "example": "空リストの合計は0"
       },
       "testcase": {
         "definition": "実行する条件と期待する結果を組み合わせた検査の一例。",
         "explanation": "空リストの合計が0になるかなど、条件ごとに結果を検証します。",
         "example": "入力[]、期待結果0"
+      },
+      "expected": {
+        "definition": "仕様からあらかじめ求めた結果。",
+        "explanation": "観測結果50と比較します。",
+        "example": "100+250+50=400"
+      },
+      "return_value": {
+        "definition": "処理を終えた関数が呼出し側に返す値。",
+        "explanation": "totalを返すには先にその値が必要です。",
+        "example": "return total"
+      },
+      "initialization": {
+        "definition": "処理で使う名前などに最初の状態を用意すること。",
+        "explanation": "累積値を反復の前に0にします。",
+        "example": "total = 0"
       }
     },
     "question": "次のコードでは、リスト内の数の合計を求めたいのに5が表示されます。どの値を調べると原因を切り分けやすくなりますか？",
@@ -522,8 +564,8 @@
     "introduces": [
       "handle"
     ],
-    "body": "<p>数字が書かれた文字列を整数へ変換する処理を考えます。文字列が\"12\"ならintで12を得られますが、\"abc\"は整数の表記として変換できません。</p>\n<pre><code>text = \"12\"\nnumber = int(text)\nprint(number)\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n終了</pre></div>\n<pre><code>text = \"abc\"\nnumber = int(text)\nprint(number)\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ValueError</p>\n<p>この場合に発生する<span data-reviewed-term=\"value_error\">ValueError</span>に対して、失敗を知らせる表示をして処理を続けたいとします。そのためには<span data-reviewed-term=\"exception\">例外</span>に対応する処理を用意します。</p>\n<p>Pythonでは<span data-reviewed-term=\"c11_try\">try</span>の本体で処理を試み、対応する<span data-reviewed-term=\"c11_except\">except</span>の本体で失敗時の処理を記述できます。このような仕組みを<span data-reviewed-term=\"c11_handling\">例外処理</span>と呼びます。例外がexceptに対応して処理されることを<span data-reviewed-term=\"c11_catch\">捕捉</span>といいます。</p>\n<pre><code>text = \"abc\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"整数に変換できません\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>整数に変換できません\n終了</pre></div>\n<p>tryの本体では、intの呼出しで例外が起きた時点で残りの文を飛ばします。numberへの代入は完了せず、続くprint(number)も実行しません。ValueErrorに対応するexceptの本体を実行し、その後、try文の外のprintへ進みます。</p>\n<pre><code>text = \"8\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"整数に変換できません\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8\n終了</pre></div>\n<p>正常経路と例外経路を比べます。表の左列は処理、右二列は各経路でその処理を実行するかどうかです。exceptはifの条件を調べる箇所ではなく、例外の発生と種類に応じて選ばれます。</p>\n<div class=\"edu-table\"><table><thead><tr><th>処理</th><th>\"8\"</th><th>\"abc\"</th></tr></thead><tbody><tr><td>intの呼出し</td><td>成功</td><td>例外</td></tr><tr><td>print(number)</td><td>実行</td><td>飛ばす</td></tr><tr><td>exceptの本体</td><td>飛ばす</td><td>実行</td></tr><tr><td>最後のprint</td><td>実行</td><td>実行</td></tr></tbody></table></div>\n<h3>対応できる失敗だけを捕捉する</h3>\n<pre><code>try:\n    print(10 / 0)\nexcept ValueError:\n    print(\"変換失敗\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>except ValueErrorはValueErrorと、その種類に含まれるより細かい例外の型に対応します（型の継承は後の章で学びます）。この例の0除算は別の型なので処理されません。処理する対象を必要な操作に絞ると、予期しない故障を別の失敗と取り違えにくくなります。型を指定しないexceptで例外を受け取ることもできますが、失敗を区別せず無視すると、原因を隠しやすくなります。対処できる例外だけを捕捉し、それ以外は呼出し側へ伝えるのが基本です。</p>\n<h3>操作して実行経路を比較</h3>\n<p>ボタンで独立した三つのプログラムを選びます。上のコードと下の矢印でつないだ実行順を照合してください。出力欄は画面出力と例外型を区別します。</p><div id=\"r7-choice-model\" class=\"demo\"></div>",
-    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "body": "<p>数字が書かれた文字列を整数へ変換する処理を考えます。文字列が\"12\"ならintで12を得られますが、\"abc\"は整数の表記として変換できません。</p>\n<pre><code>text = \"12\"\nnumber = int(text)\nprint(number)\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n終了</pre></div>\n<pre><code>text = \"abc\"\nnumber = int(text)\nprint(number)\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ValueError</p>\n<p>この場合に発生する<span data-reviewed-term=\"value_error\">ValueError</span>に対して、失敗を知らせる表示をして処理を続けたいとします。そのためには<span data-reviewed-term=\"exception\">例外</span>に対応する処理を用意します。</p>\n<p>Pythonでは<span data-reviewed-term=\"c11_try\">try</span>の本体で処理を試み、対応する<span data-reviewed-term=\"c11_except\">except</span>の本体で失敗時の処理を記述できます。このような仕組みを<span data-reviewed-term=\"c11_handling\">例外処理</span>と呼びます。例外がexceptに対応して処理されることを<span data-reviewed-term=\"c11_catch\">捕捉</span>といいます。</p>\n<pre><code>text = \"abc\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"整数に変換できません\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>整数に変換できません\n終了</pre></div>\n<p>tryの本体では、intの呼出しで例外が起きた時点で残りの文を飛ばします。numberへの代入は完了せず、続くprint(number)も実行しません。ValueErrorに対応するexceptの本体を実行し、その後、try文の外のprintへ進みます。</p>\n<pre><code>text = \"8\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"整数に変換できません\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8\n終了</pre></div>\n<p>正常経路と例外経路を比べます。表の左列は処理、右二列は各経路でその処理を実行するかどうかです。exceptはifの条件を調べる箇所ではなく、例外の発生と種類に応じて選ばれます。</p>\n<div class=\"edu-table\"><table><thead><tr><th>処理</th><th>\"8\"</th><th>\"abc\"</th></tr></thead><tbody><tr><td>intの呼出し</td><td>成功</td><td>例外</td></tr><tr><td>print(number)</td><td>実行</td><td>飛ばす</td></tr><tr><td>exceptの本体</td><td>飛ばす</td><td>実行</td></tr><tr><td>最後のprint</td><td>実行</td><td>実行</td></tr></tbody></table></div>\n<h3>対応できる失敗だけを捕捉する</h3>\n<pre><code>try:\n    print(10 / 0)\nexcept ValueError:\n    print(\"変換失敗\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>except ValueErrorはValueErrorそのものと、そのサブクラス（派生型）に対応します。第9章で学んだboolとintのように、ある型が別の型の一種であるという関係です。ZeroDivisionErrorはValueErrorの派生型ではないので、この例では処理されません。処理する対象を必要な操作に絞ると、予期しない故障を別の失敗と取り違えにくくなります。型を指定しないexceptで例外を受け取ることもできますが、失敗を区別せず無視すると、原因を隠しやすくなります。対処できる例外だけを捕捉し、それ以外は呼出し側へ伝えるのが基本です。</p>\n<p>ZeroDivisionErrorはArithmeticError（算術に関する例外）の派生型です。次のコードでは、指定した型と発生した型が同じ名前でなくても捕捉できます。</p><pre><code>try:\n    print(8 / 0)\nexcept ArithmeticError:\n    print(\"計算失敗\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>計算失敗</pre></div><p>複数のexceptがあるときは、上から順に調べ、最初に対応するものだけを実行します。ZeroDivisionError専用の処理とArithmeticError全般の処理を分けたい場合は、より具体的なZeroDivisionErrorを先に書きます。</p><h3>操作して実行経路を比較</h3>\n<p>ボタンで独立した三つのプログラムを選びます。上のコードと下の矢印でつないだ実行順を照合してください。出力欄は画面出力と例外型を区別します。</p><div id=\"r7-choice-model\" class=\"demo\"></div>",
+    "detail": "<p>発展・参照：<a href=\"https://docs.python.org/3.14/tutorial/errors.html#handling-exceptions\">例外の捕捉と派生型（Python 3.14公式資料）</a>。</p>",
     "examples": [
       {
         "title": "変換に成功する",
@@ -556,6 +598,12 @@
         "stdout": "",
         "task": "ZeroDivisionErrorはValueErrorに対応するexceptでは捕捉されない。",
         "error": "ZeroDivisionError"
+      },
+      {
+        "title": "派生型を捕捉する",
+        "code": "try:\n    print(8 / 0)\nexcept ArithmeticError:\n    print(\"計算失敗\")",
+        "stdout": "計算失敗\n",
+        "task": "ArithmeticErrorがZeroDivisionErrorにも対応することを確認します。"
       }
     ],
     "terms": [
@@ -579,7 +627,7 @@
       },
       "c11_except": {
         "definition": "発生した例外に対応する本体を導くキーワード。",
-        "explanation": "except ValueError:はValueErrorに対応します。",
+        "explanation": "指定した例外型そのものと、その派生型に対応します。",
         "example": "except ValueError:"
       },
       "c11_handling": {
@@ -589,7 +637,7 @@
       },
       "c11_catch": {
         "definition": "発生した例外を対応する例外処理で受け取ること。",
-        "explanation": "型が一致するexceptが実行されます。",
+        "explanation": "指定された型またはその派生型の例外に対応する最初のexceptを実行します。",
         "example": "except ValueError:"
       },
       "exception": {
@@ -737,8 +785,8 @@
     "introduces": [
       "raise-cleanup"
     ],
-    "body": "<p>品物の個数から料金を求める関数を考えます。ここでは呼出し側から整数が渡されることを前提とし、個数は0以上という仕様です。負数が渡されたとき、負の料金を返してしまうと、呼出し側が正常な結果だと誤解するかもしれません。</p>\n<p>条件に合わない値を受け取ったことを<span data-reviewed-term=\"exception\">例外</span>として知らせるには、<span data-reviewed-term=\"c11_raise\">raise</span>文を使えます。ValueErrorの後ろの括弧にメッセージを渡すと、その例外を表すオブジェクトが作られます。raiseはそれを発生させます。</p>\n<pre><code>def cost(count):\n    if count &lt; 0:\n        raise ValueError(\"個数は0以上\")\n    return count * 80\n\nprint(cost(3))\nprint(cost(-1))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>240</pre></div><p>エラーの種類：ValueError</p>\n<p>cost(3)は240を返します。cost(-1)ではifの本体で例外を発生させるため、正常な<span data-reviewed-term=\"return_value\">戻り値</span>は得られません。returnで文字列を返すこととraiseで例外を伝えることは別の仕組みです。呼出し側が対応を決められます。</p>\n<pre><code>def cost(count):\n    if count &lt; 0:\n        raise ValueError(\"個数は0以上\")\n    return count * 80\n\ntry:\n    print(cost(-2))\nexcept ValueError:\n    print(\"個数を確認\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>個数を確認</pre></div>\n<h3>正常時だけ行う処理と、終了時に行う処理</h3>\n<p>try文にはexceptの後にelseを付けられます。<span data-reviewed-term=\"c11_try_else\">tryのelse</span>はtryの本体を最後まで実行し、例外が起きず、returnなどで途中離脱もしなかったときの処理を明示するものです。elseで新たに例外が発生しても、同じtry文のexceptはそれを捕捉しません。</p>\n<p>成功・失敗にかかわらず試行を終える際に行う処理には<span data-reviewed-term=\"c11_finally\">finally</span>を使います。このような終了時の処理を<span data-reviewed-term=\"c11_cleanup\">後始末</span>と呼びます。</p>\n<pre><code>try:\n    n = int(\"15\")\nexcept ValueError:\n    print(\"変換失敗\")\nelse:\n    print(n)\nfinally:\n    print(\"試行終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>15\n試行終了</pre></div>\n<pre><code>try:\n    n = int(\"a\")\nexcept ValueError:\n    print(\"変換失敗\")\nelse:\n    print(n)\nfinally:\n    print(\"試行終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>変換失敗\n試行終了</pre></div>\n<p>finallyを付けても例外が自動で解消するわけではありません。次ではexceptを書かず、終了時の表示だけを行います。</p>\n<pre><code>try:\n    print(4 / 0)\nfinally:\n    print(\"試行終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>試行終了</pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>最後の例ではfinallyの表示はありますが、例外は残ります。finallyの本体で新たな例外やreturnを発生させると、元の例外や戻り値に影響する場合があります。後始末に必要な処理へ範囲を絞ります。</p>\n<h3>returnで関数を離れるときのfinally</h3>\n<pre><code>def calculate():\n    try:\n        return 8\n    finally:\n        print(\"終了処理\")\n\nprint(calculate())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>終了処理\n8</pre></div><p>戻す値が決まってからfinallyを実行し、その後で呼出し側に8を返します。finallyで新たなreturnは行っていません。</p>",
-    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "body": "<p>品物の個数から料金を求める関数を考えます。ここでは呼出し側から整数が渡されることを前提とし、個数は0以上という仕様です。負数が渡されたとき、負の料金を返してしまうと、呼出し側が正常な結果だと誤解するかもしれません。</p>\n<p>条件に合わない値を受け取ったことを<span data-reviewed-term=\"exception\">例外</span>として知らせるには、<span data-reviewed-term=\"c11_raise\">raise</span>文を使えます。<span data-reviewed-term=\"value_error\">ValueError</span>の後ろの括弧にメッセージを渡すと、その例外を表すオブジェクトが作られます。raiseはそれを発生させます。</p>\n<pre><code>def cost(count):\n    if count &lt; 0:\n        raise ValueError(\"個数は0以上\")\n    return count * 80\n\nprint(cost(3))\nprint(cost(-1))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>240</pre></div><p>エラーの種類：ValueError</p>\n<p>cost(3)は240を返します。cost(-1)ではifの本体で例外を発生させるため、正常な<span data-reviewed-term=\"return_value\">戻り値</span>は得られません。returnで文字列を返すこととraiseで例外を伝えることは別の仕組みです。呼出し側が対応を決められます。</p>\n<pre><code>def cost(count):\n    if count &lt; 0:\n        raise ValueError(\"個数は0以上\")\n    return count * 80\n\ntry:\n    print(cost(-2))\nexcept ValueError:\n    print(\"個数を確認\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>個数を確認</pre></div>\n<h3>正常時だけ行う処理と、終了時に行う処理</h3>\n<p>try文にはexceptの後にelseを付けられます。<span data-reviewed-term=\"c11_try_else\">tryのelse</span>はtryの本体を最後まで実行し、例外が起きず、returnなどで途中離脱もしなかったときの処理を明示するものです。elseで新たに例外が発生しても、同じtry文のexceptはそれを捕捉しません。</p>\n<p>成功・失敗にかかわらず試行を終える際に行う処理には<span data-reviewed-term=\"c11_finally\">finally</span>を使います。このような終了時の処理を<span data-reviewed-term=\"c11_cleanup\">後始末</span>と呼びます。</p>\n<pre><code>try:\n    n = int(\"15\")\nexcept ValueError:\n    print(\"変換失敗\")\nelse:\n    print(n)\nfinally:\n    print(\"試行終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>15\n試行終了</pre></div>\n<pre><code>try:\n    n = int(\"a\")\nexcept ValueError:\n    print(\"変換失敗\")\nelse:\n    print(n)\nfinally:\n    print(\"試行終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>変換失敗\n試行終了</pre></div>\n<p>finallyを付けても例外が自動で解消するわけではありません。次ではexceptを書かず、終了時の表示だけを行います。</p>\n<pre><code>try:\n    print(4 / 0)\nfinally:\n    print(\"試行終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>試行終了</pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>最後の例ではfinallyの表示はありますが、例外は残ります。finallyの本体で新たな例外やreturnを発生させると、元の例外や戻り値に影響する場合があります。後始末に必要な処理へ範囲を絞ります。</p>\n<h3>returnで関数を離れるときのfinally</h3>\n<pre><code>def calculate():\n    try:\n        return 8\n    finally:\n        print(\"終了処理\")\n\nprint(calculate())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>終了処理\n8</pre></div><p>戻す値が決まってからfinallyを実行し、その後で呼出し側に8を返します。finallyで新たなreturnは行っていません。</p>",
+    "detail": "<p>発展・参照：<a href=\"https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement\">try・except・else・finallyの詳細（Python 3.14公式資料）</a>。</p>",
     "examples": [
       {
         "title": "仕様に反する個数を拒否",
@@ -782,6 +830,7 @@
     "terms": [
       "exception",
       "c11_raise",
+      "value_error",
       "return_value",
       "c11_try_else",
       "c11_finally",
@@ -817,6 +866,11 @@
         "definition": "処理が呼出し側へ返す値。",
         "explanation": "戻り値を別の計算や代入に利用できます。",
         "example": "return n * 2"
+      },
+      "value_error": {
+        "definition": "操作に適さない値を知らせる例外型。",
+        "explanation": "負の個数を拒否するために発生させます。",
+        "example": "raise ValueError(\"個数は0以上\")"
       }
     },
     "question": "次の関数を呼び出した場合、どのような結果になりますか？",
@@ -936,8 +990,8 @@
     "introduces": [
       "validate"
     ],
-    "body": "<p>予約する人数を画面から受け取るプログラムを考えます。受け付ける人数は1〜6人と決めます。文字列の\"3\"、\"abc\"、\"0\"、\"7\"、空文字列はすべて利用者が入力し得ますが、そのまま人数として扱えるとは限りません。</p>\n<p>外から受け取ったデータが処理の前提や許容条件に合っているか確認することを<span data-reviewed-term=\"input_validation\">入力検証</span>と呼びます。まず文字列を整数に変換できるかを調べ、変換できた場合だけ整数として範囲を比較します。</p>\n<pre><code>def check_people(text):\n    try:\n        people = int(text)\n    except ValueError:\n        return \"整数を入力してください\"\n    if people &lt; 1 or people &gt; 6:\n        return \"1〜6人を指定してください\"\n    return \"受付可能\"\n\nprint(check_people(\"3\"))\nprint(check_people(\"abc\"))\nprint(check_people(\"0\"))\nprint(check_people(\"7\"))\nprint(check_people(\"\"))\nprint(check_people(\"1\"))\nprint(check_people(\"6\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>受付可能\n整数を入力してください\n1〜6人を指定してください\n1〜6人を指定してください\n整数を入力してください\n受付可能\n受付可能</pre></div>\n<p>check_peopleは画面用の案内文字列を返す関数です。intが失敗した場合はexceptからreturnするため、peopleの範囲比較まで進みません。変換が成功した場合は、ifで1未満または6より大きい値を拒否します。両条件に当てはまらない場合だけ受付可能です。</p>\n<p>表はそれぞれの入力に対して、変換と範囲確認がどこまで進んだかを示します。範囲欄の『未実施』は失敗した判定ではなく、先の段階で返ったため調べていないことを意味します。</p>\n<div class=\"edu-table\"><table><thead><tr><th>文字列</th><th>intの結果</th><th>範囲</th></tr></thead><tbody><tr><td>\"3\"</td><td>3</td><td>適合</td></tr><tr><td>\"abc\"</td><td>ValueError</td><td>未実施</td></tr><tr><td>\"0\"</td><td>0</td><td>範囲外</td></tr><tr><td>\"7\"</td><td>7</td><td>範囲外</td></tr><tr><td>\"\"</td><td>ValueError</td><td>未実施</td></tr></tbody></table></div>\n<h3>どの層で何をするか決める</h3>\n<p>別の関数からも使う人数変換処理なら、案内文字列と人数の整数を混ぜるより、成功時には人数を返し、失敗時には<span data-reviewed-term=\"exception\">例外</span>で知らせる設計が適切な場合があります。成功時の結果だけでなく、失敗時に何を返すか、何を発生させるかを決めた取り決めを<span data-reviewed-term=\"c11_failure_contract\">失敗時の契約</span>と呼びます。</p>\n<pre><code>def parse_people(text):\n    people = int(text)\n    if people &lt; 1 or people &gt; 6:\n        raise ValueError(\"人数は1〜6\")\n    return people\n\ntry:\n    print(parse_people(\"6\"))\n    print(parse_people(\"8\"))\nexcept ValueError:\n    print(\"人数を確認してください\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n人数を確認してください</pre></div>\n<p>最初の関数は案内文を返す仕事、次の関数は整数を得る仕事で、契約が異なります。どちらが常に正しいということではありません。再入力させたいなら利用者とのやり取りを担当する側で行う、処理を中断したいなら例外を伝えるなど、必要な振る舞いを先に決めます。</p>\n<p>境界の検証では0、1、6、7のように条件が切り替わる直前と直後を調べます。空文字や変換不能な文字列も別に検査します。intは符号や前後の空白なども受け付けます。受理する文字の表記まで限定する必要があれば、その<span data-reviewed-term=\"specification\">仕様</span>は別途決めます。</p>",
-    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "body": "<p>予約する人数を画面から受け取るプログラムを考えます。受け付ける人数は1〜6人と決めます。この関数への入力は<span data-reviewed-term=\"string\">文字列</span>とします。例えば\"3\"、\"abc\"、\"0\"、\"7\"、空文字列はすべて利用者が入力し得ますが、そのまま人数として扱えるとは限りません。</p>\n<p>外から受け取ったデータが処理の前提や許容条件に合っているか確認することを<span data-reviewed-term=\"input_validation\">入力検証</span>と呼びます。まず文字列を整数に変換できるかを調べ、変換できた場合だけ整数として範囲を比較します。</p>\n<pre><code>def check_people(text):\n    try:\n        people = int(text)\n    except ValueError:\n        return \"整数を入力してください\"\n    if people &lt; 1 or people &gt; 6:\n        return \"1〜6人を指定してください\"\n    return \"受付可能\"\n\nprint(check_people(\"3\"))\nprint(check_people(\"abc\"))\nprint(check_people(\"0\"))\nprint(check_people(\"7\"))\nprint(check_people(\"\"))\nprint(check_people(\"1\"))\nprint(check_people(\"6\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>受付可能\n整数を入力してください\n1〜6人を指定してください\n1〜6人を指定してください\n整数を入力してください\n受付可能\n受付可能</pre></div>\n<p>check_peopleは画面用の案内文字列を返す関数です。intが失敗した場合は<span data-reviewed-term=\"c11_except\">except</span>からreturnするため、peopleの範囲比較まで進みません。変換が成功した場合は、ifで1未満または6より大きい値を拒否します。両条件に当てはまらない場合だけ受付可能です。</p>\n<p>表はそれぞれの入力に対して、変換と範囲確認がどこまで進んだかを示します。範囲欄の『未実施』は失敗した判定ではなく、先の段階で返ったため調べていないことを意味します。</p>\n<div class=\"edu-table\"><table><thead><tr><th>文字列</th><th>intの結果</th><th>範囲</th></tr></thead><tbody><tr><td>\"3\"</td><td>3</td><td>適合</td></tr><tr><td>\"abc\"</td><td>ValueError</td><td>未実施</td></tr><tr><td>\"0\"</td><td>0</td><td>範囲外</td></tr><tr><td>\"7\"</td><td>7</td><td>範囲外</td></tr><tr><td>\"\"</td><td>ValueError</td><td>未実施</td></tr></tbody></table></div>\n<h3>どの層で何をするか決める</h3>\n<p>別の関数からも使う人数変換処理なら、案内文字列と人数の整数を混ぜるより、成功時には人数を返し、失敗時には<span data-reviewed-term=\"exception\">例外</span>で知らせる設計が適切な場合があります。成功時の結果だけでなく、失敗時に何を返すか、何を発生させるかを決めた取り決めを<span data-reviewed-term=\"c11_failure_contract\">失敗時の契約</span>と呼びます。</p>\n<pre><code>def parse_people(text):\n    people = int(text)\n    if people &lt; 1 or people &gt; 6:\n        raise ValueError(\"人数は1〜6\")\n    return people\n\ntry:\n    print(parse_people(\"6\"))\n    print(parse_people(\"8\"))\nexcept ValueError:\n    print(\"人数を確認してください\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n人数を確認してください</pre></div>\n<p>最初の関数は案内文を返す仕事、次の関数は整数を得る仕事で、契約が異なります。どちらが常に正しいということではありません。再入力させたいなら利用者とのやり取りを担当する側で行う、処理を中断したいなら例外を伝えるなど、必要な振る舞いを先に決めます。</p>\n<p>境界の検証では0、1、6、7のように条件が切り替わる直前と直後を調べます。空文字や変換不能な文字列も別に検査します。intは符号や前後の空白なども受け付けます。受理する文字の表記まで限定する必要があれば、その<span data-reviewed-term=\"specification\">仕様</span>は別途決めます。</p>",
+    "detail": "<p>発展・参照：<a href=\"https://docs.python.org/3.14/library/functions.html#int\">intが受理する入力の詳細（Python 3.14公式資料）</a>。</p>",
     "examples": [
       {
         "title": "変換と範囲の確認",
@@ -953,7 +1007,9 @@
       }
     ],
     "terms": [
+      "string",
       "input_validation",
+      "c11_except",
       "exception",
       "c11_failure_contract",
       "specification"
@@ -978,6 +1034,16 @@
         "definition": "処理が満たすべき要求や条件。",
         "explanation": "期待した結果と実際の結果を比較します。",
         "example": "0以上の整数を受理"
+      },
+      "string": {
+        "definition": "文字の並びを表す値。",
+        "explanation": "入力の表記をintで整数に変換します。",
+        "example": "\"3\""
+      },
+      "c11_except": {
+        "definition": "発生した例外に対応する本体を導くキーワード。",
+        "explanation": "変換のValueErrorを捕捉して案内を返します。",
+        "example": "except ValueError:"
       }
     },
     "question": "次のコードでは予約人数を1〜4人に制限します。画面には何が表示されますか？",
@@ -1051,20 +1117,21 @@
         "requirement_reason": "必須：境界条件の選定"
       },
       {
-        "question": "人数の変換関数を複数の画面から利用したい場合、再入力を促す表示をどこに置く設計が考えられますか？",
+        "question": "予約画面と管理画面が同じ人数変換関数を使います。正常時は1〜6の整数を返し、不正な文字列ではValueErrorを発生させる契約です。予約画面だけが再入力を求め、管理画面は呼出し元へ失敗を伝える場合、適切な構成はどれですか？",
         "options": [
-          "範囲外を全て1に変更する",
-          "intの戻り値に必ず文字列を混ぜる",
-          "変換関数の呼出し側に置く"
+          "変換関数が常に再入力を求める",
+          "変換関数が不正な入力を常に1に置き換える",
+          "変換関数は例外を伝え、予約画面で捕捉して再入力を求める"
         ],
         "feedback": [
-          "利用者の入力を勝手に変更します。",
-          "契約を不明確にする可能性があります。",
-          "変換の仕事と画面の仕事を分けられます。"
+          "管理画面にも再入力を強制することになります。",
+          "誤った入力を正常値として扱い、契約を破ります。",
+          "共通関数の失敗契約を保ち、各画面が必要な対応を選べます。"
         ],
         "correct": 2,
-        "required": false,
-        "requirement_reason": "任意：責務の追加確認"
+        "required": true,
+        "requirement_reason": "必須：失敗の契約と呼出し側での対処を区別する。",
+        "revision": "r7-c11-reviewfix1"
       }
     ]
   },
@@ -1084,8 +1151,8 @@
     "introduces": [
       "debug-check"
     ],
-    "body": "<p>下の解説付き例題と復習問題は任意なので飛ばしてよいです。コードを読んでから解答を開いてください。章末評価では必須の問題に取り組みます。</p>\n<h3>例題：境界の不一致を診断（任意・飛ばしてよい）</h3>\n<p>温度が30以上なら警告、30未満なら通常と表示する<span data-reviewed-term=\"specification\">仕様</span>です。次のコードの出力を予測し、仕様に反する入力と修正箇所を考えてください。</p>\n<pre class=\"prediction\"><code>def alert(temp):\n    if temp &gt; 30:\n        return \"警告\"\n    return \"通常\"\nprint(alert(29))\nprint(alert(30))\nprint(alert(31))</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>通常\n通常\n警告</pre></div><p>29は通常、30と31は警告が期待値です。30で通常と表示する論理誤りがあり、条件の&gt;を&gt;=に変えます。修正後は境界の前・境界・境界の後を再検査します。</p><pre><code>def alert(temp):\n    if temp &gt;= 30:\n        return \"警告\"\n    return \"通常\"\nprint(alert(29))\nprint(alert(30))\nprint(alert(31))</code></pre><div class=\"edu-terminal\"><span>修正後の画面出力</span><pre>通常\n警告\n警告</pre></div><p>AIへ依頼するときも仕様・再現入力・期待値・実際の値を示します。</p></details>\n<p>以下の章末評価では別のコードを使います。初回は自分で結果と理由を考えてください。</p>",
-    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "body": "<p>下の解説付き例題と復習問題は任意なので飛ばしてよいです。コードを読んでから解答を開いてください。章末評価では必須の問題に取り組みます。</p>\n<h3>例題：境界の不一致を診断（任意・飛ばしてよい）</h3>\n<p>温度が30以上なら警告、30未満なら通常と表示する<span data-reviewed-term=\"specification\">仕様</span>です。次のコードの出力を予測し、仕様に反する入力と修正箇所を考えてください。</p>\n<pre class=\"prediction\"><code>def alert(temp):\n    if temp &gt; 30:\n        return \"警告\"\n    return \"通常\"\nprint(alert(29))\nprint(alert(30))\nprint(alert(31))</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>通常\n通常\n警告</pre></div><p>29は通常、30と31は警告が期待値です。30で通常と表示する<span data-reviewed-term=\"c11_logic\">論理誤り</span>があり、条件の&gt;を&gt;=に変えます。修正後は境界の前・境界・境界の後を再検査します。</p><pre><code>def alert(temp):\n    if temp &gt;= 30:\n        return \"警告\"\n    return \"通常\"\nprint(alert(29))\nprint(alert(30))\nprint(alert(31))</code></pre><div class=\"edu-terminal\"><span>修正後の画面出力</span><pre>通常\n警告\n警告</pre></div><p>AIへ依頼するときも仕様・再現入力・期待値・実際の値を示します。</p></details>\n<p>以下の章末評価では別のコードを使います。初回は自分で結果と理由を考えてください。</p>",
+    "detail": "",
     "examples": [
       {
         "title": "境界条件に誤りがある",
@@ -1101,13 +1168,19 @@
       }
     ],
     "terms": [
-      "specification"
+      "specification",
+      "c11_logic"
     ],
     "term_context": {
       "specification": {
         "definition": "処理が満たすべき要求や条件。",
         "explanation": "期待した結果と実際の結果を比較します。",
-        "example": "0以上の整数を受理"
+        "example": "30以上なら警告、30未満なら通常"
+      },
+      "c11_logic": {
+        "definition": "実行できても処理が仕様に反する誤り。",
+        "explanation": "30度で通常と表示されることが問題です。",
+        "example": "temp > 30 と temp >= 30"
       }
     },
     "question": "境界条件を修正した後、修正箇所以外が壊れていないか確かめるにはどうしますか？",
@@ -1218,34 +1291,44 @@
         "revision": "r7-c11-v1"
       },
       {
-        "question": "次のコードの目的は各個数の合計を得ることです。最小修正として適切なのはどれですか？",
+        "question": "荷物の重さは正の整数kgとし、5kg以下は300円、5kgを超えると500円の仕様です。次のコードでは5kgの料金が誤っています。原因に対応する修正と、その修正後の再検査の組として適切なのはどれですか？",
         "options": [
-          "result += cをresult = cに変える",
-          "result = 0をfor文の直前に移す",
-          "printをfor文の内側へ移す"
+          "条件をweight > 5に変更し、5kgだけ300円と確認する",
+          "条件をweight > 5に変更し、4・5・6kgが順に300・300・500円か確認する",
+          "return 500をreturn 300に変更し、4・5・6kgが全て300円か確認する"
         ],
         "feedback": [
-          "各回で値を置き換えてしまいます。",
-          "合計を反復間で保持できます。",
-          "表示回数が変わるだけです。"
+          "元の失敗は確認できますが、元から成功していた4kgと6kgの結果を保てたか分かりません。",
+          "比較条件が原因です。失敗入力5と元から成功した4・6を使い、境界の両側も再検査します。",
+          "6kgは500円という仕様なので、この変更は別の誤りを生みます。"
         ],
         "correct": 1,
         "required": true,
-        "requirement_reason": "必須：原因に対応した修正",
+        "requirement_reason": "必須：再現入力・最小修正・既成功条件を含む再検査。",
         "question_code": [
           {
-            "code": "counts = [4, 6, 2]\nfor c in counts:\n    result = 0\n    result += c\nprint(result)"
+            "code": "def shipping(weight):\n    if weight >= 5:\n        return 500\n    return 300\nprint(shipping(5))"
           }
         ],
         "assessment_cases": [
           {
-            "code": "counts = [4, 6, 2]\nfor c in counts:\n    result = 0\n    result += c\nprint(result)",
-            "stdout": "2\n",
+            "code": "def shipping(weight):\n    if weight >= 5:\n        return 500\n    return 300\nprint(shipping(5))",
+            "stdout": "500\n",
+            "mode": "exec"
+          },
+          {
+            "code": "def shipping(weight):\n    if weight > 5:\n        return 500\n    return 300\nprint(shipping(5))\nprint(shipping(4))\nprint(shipping(6))",
+            "stdout": "300\n300\n500\n",
+            "mode": "exec"
+          },
+          {
+            "code": "def shipping(weight):\n    if weight >= 5:\n        return 500\n    return 300\nprint(shipping(4))\nprint(shipping(6))",
+            "stdout": "300\n500\n",
             "mode": "exec"
           }
         ],
         "assessment": "debug-minimal",
-        "revision": "r7-c11-v1"
+        "revision": "r7-c11-reviewfix1"
       },
       {
         "question": "次のコードで実行される表示を選んでください。",
@@ -1401,17 +1484,17 @@
         "revision": "r7-c11-v1"
       },
       {
-        "question": "次のコードとエラー表示の抜粋を読みます。例外が発生した関数名はどれですか？",
+        "question": "次のプログラムとエラー表示の抜粋を読み、例外型・メッセージ・失敗した行・その直近の呼出し元の組として正しいものを選んでください。",
         "options": [
-          "print",
-          "run_report",
-          "ratio"
+          "ZeroDivisionError／division by zero／5行目の呼出し／ファイル最上位",
+          "ValueError／division by zero／2行目の除算／run_report",
+          "ZeroDivisionError／division by zero／2行目の除算／run_report"
         ],
         "correct": 2,
         "feedback": [
-          "printに渡す値を得る前に失敗します。",
-          "run_reportはratioの呼出し元です。",
-          "最も内側の行はratioの除算です。"
+          "5行目は失敗した関数を呼び出した行であり、除算そのものは2行目です。",
+          "最終行のコロンより前はZeroDivisionErrorです。",
+          "末尾で型とメッセージを読み、直前の2行目、その上のrun_reportの5行目を調べます。分母が0になる理由は呼出し側の値と仕様を照合します。"
         ],
         "required": true,
         "requirement_reason": "必須：エラー表示から発生箇所を特定",
@@ -1434,7 +1517,7 @@
           }
         ],
         "assessment": "traceback-display",
-        "revision": "r7-c11-v1"
+        "revision": "r7-c11-reviewfix1"
       },
       {
         "question": "次のコードで、0除算に対応するexceptだけがある場合に何が起きますか？",
