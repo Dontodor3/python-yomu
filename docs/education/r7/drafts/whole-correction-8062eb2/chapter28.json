@@ -1,0 +1,1345 @@
+[
+  {
+    "id": "R3-28.1",
+    "stable_id": "cap-select",
+    "chapter": "第28章",
+    "title": "課題を選び範囲を定める",
+    "goal": "題材を選び、目的と範囲、提出する証拠を決める。",
+    "track": "python",
+    "example": "この節の到達目標：題材を選び、目的と範囲、提出する証拠を決める。",
+    "source": "https://docs.python.org/3.14/library/unittest.html",
+    "prerequisites": [
+      "ai-gate",
+      "requirements"
+    ],
+    "introduces": [
+      "cap-select"
+    ],
+    "body": "<p>ここまで学んだ内容を、初めて取り組む小さな課題に使います。課題は三種類から一つ選んでください。AIを使って構文を補って構いませんが、要求・設計・コード・実行結果の関係を自分で説明できることを重視します。まず架空の利用者とデータを用意し、外部サービス、実資格情報、本番データは使用しません。</p><p>A：端末用の記録集計ツール。教材用CSVに日付・分類・所要時間を記録し、指定した分類の合計と件数を表示する。元ファイルは変更せず、壊れた行をどう扱うかを決める。B：データ検査ツール。教材用JSONの予定一覧から重複ID・欠けた項目・不正な数量を検出し、問題のある項目を報告する。入力を無断で修復しない。C：記録アプリ。架空の作業記録を登録・一覧表示し、完了状態を変更する。まずローカルの関数と教材専用保存先で動作を検査し、必要なら画面を追加する。実際のWeb公開は必要ない。</p><p>どの題材でも、目的・入力・出力・失敗時の動作・対象外・データ保護を定めます。<span data-reviewed-term=\"c28_1_1\">成果物の評価基準</span>は、仕様の明確さ、設計の理由、コード読解、正常と異常の検査、変更と回帰、証拠の再現性です。単に完成品があることだけでは合格としません。実サービス連携や画面の作り込み、性能改善などは<span data-reviewed-term=\"c28_1_2\">任意発展課題</span>として、必要に応じて追加します。</p><div class=\"edu-table\"><table><thead><tr><th>題材</th><th>教材用の入力例</th><th>最初の確認</th></tr></thead><tbody><tr><td>A：CLI集計</td><td>2026-01-01,読書,20 / 2026-01-02,運動,15</td><td>読書の合計20、件数1</td></tr><tr><td>B：データ検査</td><td>ID 4・数量2 / ID 4・数量-1</td><td>重複IDと負数を報告する条件</td></tr><tr><td>C：記録アプリ</td><td>ID 8・読書・未完了</td><td>指定IDだけを完了に変更</td></tr></tbody></table></div><p>この表は題材ごとの処理を理解するための簡略例です。下の開始用ファイルとは件数が異なります。例えばAの表では読書1件ですが、開始用CSVでは0分の読書も含め2件です。Aのスラッシュは二件の記録の区切りで、実際のCSVでは別々の行にします。BとCも表示用に簡略化しているため、実際に使うJSONやデータ構造は自分の仕様で決めます。検査用にはこの例とは異なる正常・異常データも作ってください。</p><p>題材Aの開始用CSV（UTF-8。ファイル名の例：records.csv）</p><pre class=\"prediction\">date,category,minutes\n2026-01-01,読書,20\n2026-01-02,運動,15\n2026-01-03,読書,0</pre><p>題材Bの開始用JSON（ファイル名の例：items.json）</p><pre class=\"prediction\">[\n  {\"id\": 4, \"quantity\": 2},\n  {\"id\": 4, \"quantity\": -1},\n  {\"id\": 7}\n]</pre><p>題材Cの開始用JSON（ファイル名の例：tasks.json）</p><pre class=\"prediction\">[\n  {\"id\": 8, \"name\": \"読書\", \"done\": false},\n  {\"id\": 9, \"name\": \"読書\", \"done\": false}\n]</pre><p>一つを選び、教材専用フォルダの入力ファイルに保存します。Aは読書を指定すれば合計20分・2件、Bは重複IDと負数・項目欠落を確認するための例です。CはID8だけを完了にするとID9は未完了のままです。これらは最小の教材データで、評価用には別のデータを作ります。JSONではfalseを用い、Pythonへ読み込むとFalseになります。題材Cの画面・通信は必要に応じた発展です。</p><h3>手元の作業環境を準備する</h3><p>第14章で使ったPython環境を利用します。新しいフォルダpython-capstoneを作り、エディタで開きます。WindowsのPowerShellなどでそのフォルダを作業ディレクトリにし、python --version（環境に応じてpy --versionまたはpython3 --version）でPython 3.12以上を確認します。選んだ入力例だけをUTF-8で保存してください。元の入力の控えも別名で保存します。以下はフォルダ内の例であり、すべての題材の入力を用意する必要はありません。</p><p>ファイル構成の例（題材A）</p><pre class=\"prediction\">python-capstone/\n  records.csv       教材用入力\n  records-before.csv 入力の控え\n  main.py           実行するコード（第28.3節で作る）\n  test_main.py      検査コード\n  spec.md           提出物1\n  build-notes.md    提出物2\n  verification.md   提出物3\n  change-notes.md   提出物4\n  report.md         提出物5</pre><p>ファイル管理やエディタの操作は第14章、CSV・JSONの入出力は第19章、テストは第13・18章を参照します。Gitを使う場合も外部への公開は不要です。ブラウザの教材内実行機能だけではファイルを使う制作が難しい場合は、ローカル環境で進めます。</p><p>自分の課題の成果物は手元の教材専用フォルダに残します。仕様書、コード、テスト、検査記録、変更前後の差分、説明文を別のファイルにしても、一つの文書に整理しても構いません。ここからの各節では、まず独立した例で判断を練習し、その後、自分の題材に適用してください。</p>",
+    "detail": "",
+    "examples": [],
+    "terms": [
+      "c28_1_1",
+      "c28_1_2"
+    ],
+    "term_context": {
+      "c28_1_1": {
+        "definition": "成果物や判断の達成度を評価する観点と条件。",
+        "explanation": "実際の動作と本人の説明を分けて確認する。",
+        "example": "仕様・検査・改修の記録"
+      },
+      "c28_1_2": {
+        "definition": "基本課題の達成に必須ではない追加の学習課題。",
+        "explanation": "機能や規模の拡張を必要に応じて選ぶ。",
+        "example": "Web公開は任意で別承認"
+      }
+    },
+    "question": "基本課題で選ぶべき方針はどれですか？",
+    "options": [
+      "実利用者の個人情報を集める",
+      "三題材すべてを必ず本番公開する",
+      "目的と検証条件が明確な一つの題材を選ぶ"
+    ],
+    "correct": 2,
+    "feedback": [
+      "架空データで学べます。",
+      "基本課題では不要です。",
+      "理解と検証に集中できます。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：課題の選択",
+    "extra_questions": [
+      {
+        "question": "端末用の集計ツールを選びました。基本課題に必要なのはどれですか？",
+        "options": [
+          "管理者権限を取得する",
+          "入力・出力・元ファイル保全の仕様を決める",
+          "必ずWebサーバーを構築する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "通常不要です。",
+          "課題の目的と検証条件です。",
+          "端末で完結できます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：範囲"
+      },
+      {
+        "question": "完成したアプリが一度正常に動作しました。評価には何が追加で必要ですか？",
+        "options": [
+          "仕様・検査・変更判断の証拠",
+          "画面の色だけ",
+          "コードの文字数だけ"
+        ],
+        "correct": 0,
+        "feedback": [
+          "複数の達成条件を確認します。",
+          "本人の理解は確認できません。",
+          "品質や理解を判断できません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：評価基準"
+      }
+    ]
+  },
+  {
+    "id": "R3-28.2",
+    "stable_id": "cap-spec",
+    "chapter": "第28章",
+    "title": "要求を仕様と受入基準にする",
+    "goal": "仕様を実装より先に決め、受入基準を作成する。",
+    "track": "python",
+    "example": "この節の到達目標：仕様を実装より先に決め、受入基準を作成する。",
+    "source": "https://docs.python.org/3.14/library/unittest.html",
+    "prerequisites": [
+      "cap-select",
+      "acceptance",
+      "design-review"
+    ],
+    "introduces": [
+      "cap-spec"
+    ],
+    "body": "<p>自分の題材について、利用者が何をできるようになるかを一文で書きます。次に入力形式、必須項目、許容範囲、期待する結果、失敗条件、元データの扱いを表にします。例えばAの集計なら「指定分類だけの時間を分単位の非負整数として合計し、該当件数も表示する。不正行があれば合計・件数を出さずエラーとして報告する。入力ファイルは変更しない」と決められます。CSVの時間欄は読み込んだ時点では文字列なので、許容する表記と整数への変換方法も決めます。無効行を除外して集計する別仕様もあり得ますが、実装がたまたまそうなったことを理由に選びません。</p><p>Bなら重複IDを含む一覧全体を拒否するか、問題のある行を報告するかを決めます。Cなら同じ作業名を許すか、IDの一意性、完了操作が存在しないIDへ行われた場合の動作、保存失敗の扱いを決めます。まず手で計算できる小さな正常例・空入力・境界値・不正型・保存失敗などの条件を選びます。</p><h3>任意：題材ごとの判定条件の具体例</h3><p>Aで必須列がdate、category、minutesと決めた場合、ヘッダーだけで行がない入力と、必要な列が欠けた入力は別です。前者の合計・件数は0・0、後者はエラーとして扱う仕様にできます。Bで重複IDは一種類につき一度報告すると決めるなら、IDが4、4、4の三件でも重複IDの報告は4の一回です。一方、行ごとの数量違反はそれぞれの行について報告するよう決められます。Cで同じ作業名を持つID8と9があるなら、8の完了操作で9を変えないこと、存在しないIDを指定した場合には変更を拒否することを検査条件にできます。これらは仕様の例であり、自分が選んだ題材の条件を明示してください。</p><p>提出物1：仕様の初版と受入基準。各テストに入力・期待する表示または値・期待する保存状態を記載し、なぜ必要か説明します。曖昧な要求は未確定と記録します。選んだ題材で不要な条件を無理に追加しません。実装後に新しい条件が判明した場合は仕様の変更理由と版を残してください。</p><div class=\"edu-table\"><table><thead><tr><th>受入基準の項目</th><th>記載例</th></tr></thead><tbody><tr><td>対象</td><td>指定分類だけの集計</td></tr><tr><td>入力</td><td>読書10、運動5、読書8</td></tr><tr><td>期待結果</td><td>読書なら合計18、件数2</td></tr><tr><td>保全</td><td>入力の内容に変化なし</td></tr><tr><td>異常条件</td><td>負数の行を含めた場合はエラー、集計値を出さない</td></tr></tbody></table></div><p>これはAの仕様書に記載できる例です。BやCなら入力・出力・保全条件を選んだ題材に合わせて置き換えます。表に書いた期待結果は実装を実行する前に算出します。</p><h3>確認用例題</h3><p>三件すべてを含める仕様として期待する合計を確認します。 表示を予測してください。</p><pre class=\"prediction\">minutes = [15, 0, 20]\nprint(sum(minutes))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>minutes = [15, 0, 20]\nprint(sum(minutes))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>35</pre></div><p>15+0+20=35です。実際のCSV読込みや不正行の扱いを検査したわけではありません。</p></details><h3>この段階の確認問題</h3><p>必須問題は有効行・期待値・異常時保全・重複・性能条件・対象なしを確認します。仕様変更の記録、公開範囲の追加問題は任意・飛ばしてよい問題です。各問題の状況は独立しています。ここでの選択式評価だけでは自分の制作課題の完成や実運用適合は証明されません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "期待値を先に計算",
+        "code": "minutes = [15, 0, 20]\nprint(sum(minutes))",
+        "stdout": "35\n",
+        "task": "三件すべてを含める仕様として期待する合計を確認します。"
+      }
+    ],
+    "terms": [],
+    "term_context": {},
+    "question": "仕様を書く目的はどれですか？",
+    "options": [
+      "実際値に合わせて期待値を変える",
+      "何を満たすかと判定条件を明確にする",
+      "コードの行数を固定する"
+    ],
+    "correct": 1,
+    "feedback": [
+      "要件違反を見逃す恐れがあります。",
+      "実装と検証の基準です。",
+      "動作の基準とは限りません。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：復習",
+    "extra_questions": [
+      {
+        "question": "次の要求で最初に確定する条件はどれですか？",
+        "options": [
+          "有効行の定義と不正行の扱い",
+          "画面での表示方法と入力欄の色を先に決める",
+          "集計コードの実装結果を見て有効行を後から決める"
+        ],
+        "correct": 0,
+        "feedback": [
+          "集計結果が変わる条件です。",
+          "結果の条件が不足しています。",
+          "実装と独立した基準が必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：曖昧さ",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "要求：有効な記録の時間を合計する。\n有効行の定義は未決定。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-spec-1",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次の仕様で、合計の期待値はいくつですか？",
+        "options": [
+          "50",
+          "35",
+          "20"
+        ],
+        "correct": 1,
+        "feedback": [
+          "分類Yも含めています。",
+          "分類Xの15と20を加算します。",
+          "分類Xの一件だけです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：期待値",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "分類X:15、分類Y:15、分類X:20。\n指定分類Xのみを合計する。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-spec-2",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "次の条件を検証するために必要な確認はどれですか？",
+        "options": [
+          "エラー表示と元ファイルの不変",
+          "正常行の集計値が正しく表示されることだけ",
+          "処理後のファイルが存在することだけを確認する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "失敗と保全を確認します。",
+          "異常時の契約を検査していません。",
+          "内容が変わらないことは未確認です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：異常入力",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "仕様：不正行があればエラーを表示し、入力CSVを変更しない。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-spec-3",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次のIDの条件について検査すべき入力はどれですか？",
+        "options": [
+          "同じIDが二回出る一覧",
+          "画面に表示する文字色",
+          "すべて異なるIDだけ"
+        ],
+        "correct": 0,
+        "feedback": [
+          "重複の検査になります。",
+          "一意性と無関係です。",
+          "正常例だけです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：制約",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "仕様：IDは一覧内で重複してはならない。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-spec-4",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "次の性能要件を客観的に検査できるようにするには、何を決める必要がありますか？",
+        "options": [
+          "他のアプリケーションより速いと推測して合格とする",
+          "現在の実装を一回実行して速いと感じたら合格とする",
+          "環境・規模・許容時間を定める"
+        ],
+        "correct": 2,
+        "feedback": [
+          "比較条件が不明です。",
+          "客観的な基準がありません。",
+          "測定可能な要件にします。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：測定条件",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "要求：一覧を速く表示する。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-spec-5",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次の仕様に対し、存在しないIDを変更する検査の期待結果はどれですか？",
+        "options": [
+          "新規記録を自動作成して完了状態に変更する",
+          "存在しないIDの代わりに最も近いIDの記録を変更する",
+          "拒否し既存記録を維持する"
+        ],
+        "correct": 2,
+        "feedback": [
+          "要求は作成ではありません。",
+          "指定外の記録を変更します。",
+          "拒否と保全を確認します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：失敗契約",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "指定IDが存在しないとき、変更を拒否する。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-spec-6",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次の状態で仕様を更新するとき、何を記録しますか？",
+        "options": [
+          "変更理由を記録しない",
+          "実際値をすべて正解にする",
+          "新旧条件と変更理由、影響するテスト"
+        ],
+        "correct": 2,
+        "feedback": [
+          "後から判断を追えません。",
+          "仕様を実装に従属させています。",
+          "変更と回帰検査を管理できます。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：追加の変更管理",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "利用者が新たに空一覧の表示方法を指定した。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-spec-7",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "次の計画で、基本課題として省略できる可能性が高いものはどれですか？",
+        "options": [
+          "入力の契約",
+          "外部への正式公開",
+          "元データの保全"
+        ],
+        "correct": 1,
+        "feedback": [
+          "仕様の基礎です。",
+          "ローカル課題には不要です。",
+          "重要な制約です。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：追加の範囲判断",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "題材：自分だけが使うローカル集計ツール。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-spec-8",
+        "revision": "r7-c28-v1"
+      }
+    ],
+    "practice_count": 1
+  },
+  {
+    "id": "R3-28.3",
+    "stable_id": "cap-build",
+    "chapter": "第28章",
+    "title": "小さい単位でAIと実装する",
+    "goal": "小さい変更を作り、読解と実行検査を繰り返す。",
+    "track": "python",
+    "example": "この節の到達目標：小さい変更を作り、読解と実行検査を繰り返す。",
+    "source": "https://docs.python.org/3.14/library/unittest.html",
+    "prerequisites": [
+      "cap-spec",
+      "ai-plan",
+      "ci"
+    ],
+    "introduces": [
+      "cap-build"
+    ],
+    "body": "<p>自分の仕様に基づき、入力の読込み、値の検証、主処理、結果の表示、保存を必要な範囲で分けます。最初はファイルも画面も使わず、関数に架空のデータを渡して主処理の結果を確認する方法があります。その後で入出力を接続します。各段階で何を変更するか、何を変更しないかを決めてAIへ依頼します。</p><p>Aなら集計関数を作り、別の関数でCSVを読み込みます。Bなら一件の検査と一覧全体のID重複検査を分けます。Cなら登録・状態変更の関数を先に作り、メモリ上のデータで検査してから保存処理を接続します。必要なライブラリを追加する場合は出所と版を確認します。教材では標準ライブラリだけでも基本課題に取り組めます。</p><p>最初に作る主処理は、例えばAなら分類と分数の組を受け取って合計と件数を返す関数です。読書20分、運動15分、読書0分を与えれば、読書の期待結果は20分・2件です。ファイルを読まずにこの条件を確認してから、CSVから同じ形式のデータを作る処理を接続します。自動テストを実行する際は、失敗件数だけでなく実際に何件実行されたかも確認します。検査が一件も見つからなかった場合は、検査の合格とはみなしません。</p><p>提出物2：小さな変更の記録と実装。少なくとも二段階について、AIへの指示、変更した範囲、コードの入力から結果までの経路、実行結果、未確認点を保存します。コードは自分で読み、なぜ仕様を満たすと考えたか説明してください。AIが生成したテストの期待値も仕様と照合します。完成を急いで無関係な変更を混ぜないことを重視します。</p><div class=\"edu-table\"><table><thead><tr><th>題材</th><th>第1段階</th><th>第2段階</th><th>統合時の確認</th></tr></thead><tbody><tr><td>A</td><td>集計関数と件数</td><td>CSV読込みと変換</td><td>指定分類・不正行・保全</td></tr><tr><td>B</td><td>一件の入力検証</td><td>一覧全体の重複検査</td><td>欠落と重複の報告形式</td></tr><tr><td>C</td><td>登録・状態変更</td><td>教材専用ファイルへ保存</td><td>再読込後の状態と失敗時の保全</td></tr></tbody></table></div><p>左から右へ、独立した処理から入出力の接続へ進みます。この順番が唯一の方法ではありません。各段階の完了条件を決めてからAIへ依頼し、検査の証拠を残してください。</p><h3>一つの実装を実行する手順</h3><p>第28.1節のフォルダ内で、AIに仕様と一段階の要求を渡します。以下はAの第一段階の依頼例です。B/Cでは自分の仕様に置き換えます。完成コードを丸写しするのではなく、コードの入力・処理・戻り値を説明できるように読みます。</p><p>AIへの依頼例</p><pre class=\"prediction\">題材A、仕様はspec.mdの内容です（本文を添付）。\n最初は集計関数と小さなメモリ上の検査だけをmain.pyに作る。\nCSVの書込み・外部通信・追加ライブラリは禁止。\n期待値は仕様から先に計算する。関数と検査の役割を説明する。\n次の段階へ進む前に未確認の条件を報告する。</pre><p>生成されたコードをmain.pyに保存し、端末で作業フォルダ内にいることを確認してから次のコマンドを実行します。環境によりpythonをpyまたはpython3に置き換えます。</p><p>端末で入力するコマンド（Pythonの文ではない）</p><pre class=\"prediction\">python --version\npython main.py\npython -m unittest discover -v</pre><p>最後のコマンドはtest_main.pyを作った段階で実行し、意図したテスト件数と結果を確認します。実行時の出力をbuild-notes.mdへ記録します。入力ファイルを使う段階では処理前後の内容を控えと比較し、A/Bの入力不変、Cの指定した変更だけが起きることを確認します。失敗したときは第11・13章の再現・検査手順へ戻り、次の段階を急がないようにします。</p><h3>確認用例題</h3><p>完了状態が真の記録だけを数える契約です。 表示を予測してください。</p><pre class=\"prediction\">def count_done(tasks):\n    return sum(1 for task in tasks if task['done'] is True)\nprint(count_done([{'done': True}, {'done': False}]))\nprint(count_done([]))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>def count_done(tasks):\n    return sum(1 for task in tasks if task['done'] is True)\nprint(count_done([{'done': True}, {'done': False}]))\nprint(count_done([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1\n0</pre></div><p>正常二件と空一覧を確認します。項目欠落や不正型の検査は別途必要です。</p></details><h3>この段階の確認問題</h3><p>必須問題は段階的実装・コード読解・変更範囲・期待値・依存確認・重複報告を確認します。作業の依存、証拠記録の追加問題は任意・飛ばしてよい問題です。各問題の状況は独立しています。ここでの選択式評価だけでは自分の制作課題の完成や実運用適合は証明されません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "処理を独立して確かめる",
+        "code": "def count_done(tasks):\n    return sum(1 for task in tasks if task['done'] is True)\nprint(count_done([{'done': True}, {'done': False}]))\nprint(count_done([]))",
+        "stdout": "1\n0\n",
+        "task": "完了状態が真の記録だけを数える契約です。"
+      }
+    ],
+    "terms": [],
+    "term_context": {},
+    "question": "小さい単位で実装する理由はどれですか？",
+    "options": [
+      "必ず一行だけのファイルにする",
+      "変更と結果の関係を検証しやすくする",
+      "テストを不要にする"
+    ],
+    "correct": 1,
+    "feedback": [
+      "ファイルサイズが目的ではありません。",
+      "問題の切り分けができます。",
+      "検査が必要です。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：復習",
+    "extra_questions": [
+      {
+        "question": "次の計画で最初に作る処理として適切なのはどれですか？",
+        "options": [
+          "入力契約に従う集計関数",
+          "実装を検査せずWeb版として公開する",
+          "利用者の認証機能と本番DBの接続を作成する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "主処理を独立に確認できます。",
+          "必要な処理が未検証です。",
+          "ローカル課題では不要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：段階的実装",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "ローカル集計ツール。集計処理とCSV読込みを分ける。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-build-1",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次のコードの表示を予測してください。",
+        "options": [
+          "6",
+          "2",
+          "5"
+        ],
+        "correct": 2,
+        "feedback": [
+          "1+3+2=6はすべてを合計した場合です。",
+          "2は条件を満たす要素の個数です。",
+          "条件を満たす3と2の合計です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：コード読解",
+        "question_code": [
+          {
+            "code": "values = [1, 3, 2]\nprint(sum(x for x in values if x >= 2))"
+          }
+        ],
+        "assessment": "c28-cap-build-2",
+        "revision": "r7-c28-author-v4",
+        "assessment_cases": [
+          {
+            "code": "values = [1, 3, 2]\nprint(sum(x for x in values if x >= 2))",
+            "stdout": "5\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      {
+        "question": "次の変更案で確認すべき点はどれですか？",
+        "options": [
+          "AIが書いたコメントの長さだけ",
+          "画面の色だけ",
+          "新しい保存方式を必要とする理由"
+        ],
+        "correct": 2,
+        "feedback": [
+          "契約を判断できません。",
+          "変更の意味を判断できません。",
+          "要求外の変更か確認します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：範囲",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "要求：一覧を日付順にする。\nAI案：一覧の並べ替えと保存方式の変更。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-build-3",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "次の検査の期待値はどこから決めますか？",
+        "options": [
+          "コード行数から",
+          "AIが返した実際値から",
+          "あらかじめ定めた仕様から"
+        ],
+        "correct": 2,
+        "feedback": [
+          "動作条件を示しません。",
+          "誤った実装を正解にする恐れがあります。",
+          "実装と独立した基準です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：テスト設計",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "仕様：空の一覧は合計0。\n実装はまだ作成していない。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-build-4",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "次の外部ライブラリの提案を受けたとき、採用前に何を確認する必要がありますか？",
+        "options": [
+          "公式配布元・版・機能を確認する",
+          "名前が実在するように見えればインストールしてよい",
+          "AIが提示したコード例だけで機能が確認できたとする"
+        ],
+        "correct": 0,
+        "feedback": [
+          "依存の必要性も比較します。",
+          "出所が未確認です。",
+          "実際のAPI契約の証拠ではありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：依存確認",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "AIが新しい外部パッケージを提案。公式資料なし。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-build-5",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "重複したIDをそれぞれ一度だけ報告する仕様です。次のコードの表示と判定の組合せはどれですか？",
+        "options": [
+          "[] が表示され、重複を報告できない",
+          "[2, 2] が表示され、仕様違反",
+          "[2] が表示され、仕様どおり"
+        ],
+        "correct": 1,
+        "feedback": [
+          "二回目以降にduplicatesへ追加します。",
+          "2が二回目と三回目に出現したとき、それぞれ追加されます。",
+          "現在のコードには同じIDの二回目の報告を防ぐ処理がありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：検査範囲",
+        "question_code": [
+          {
+            "code": "def report(rows):\n    seen = set()\n    duplicates = []\n    for row in rows:\n        if row['id'] in seen:\n            duplicates.append(row['id'])\n        seen.add(row['id'])\n    return duplicates\n\nprint(report([{'id': 2}, {'id': 2}, {'id': 2}]))"
+          }
+        ],
+        "assessment": "c28-cap-build-6",
+        "revision": "r7-c28-author-v4",
+        "assessment_cases": [
+          {
+            "code": "def report(rows):\n    seen = set()\n    duplicates = []\n    for row in rows:\n        if row['id'] in seen:\n            duplicates.append(row['id'])\n        seen.add(row['id'])\n    return duplicates\n\nprint(report([{'id': 2}, {'id': 2}, {'id': 2}]))",
+            "stdout": "[2, 2]\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      {
+        "question": "次の作業分割で入力条件が確定した後にできることはどれですか？",
+        "options": [
+          "直ちに公開する",
+          "独立した主処理と入力検査を進める",
+          "保存が完成するまで全作業を止める"
+        ],
+        "correct": 1,
+        "feedback": [
+          "統合検査が必要です。",
+          "両方が入力契約だけに依存しています。",
+          "独立作業を止める必要はありません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：追加の計画判断",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "入力検査と主処理は同じ入力契約だけに依存。\n統合は両方の完了後。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-build-7",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "次の実装で必要な作業記録はどれですか？",
+        "options": [
+          "AIの感想",
+          "画面の色設定",
+          "対象版・変更差分・検査結果"
+        ],
+        "correct": 2,
+        "feedback": [
+          "再現証拠ではありません。",
+          "変更検査に関係しません。",
+          "後で実物と照合できます。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：追加の証拠管理",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "関数を二回に分けて改修した。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-build-8",
+        "revision": "r7-c28-v1"
+      }
+    ],
+    "practice_count": 1
+  },
+  {
+    "id": "R3-28.4",
+    "stable_id": "cap-verify",
+    "chapter": "第28章",
+    "title": "独立したテスト・レビュー",
+    "goal": "実装者の説明に依存せず、失敗条件と未確認を記録する。",
+    "track": "python",
+    "example": "この節の到達目標：実装者の説明に依存せず、失敗条件と未確認を記録する。",
+    "source": "https://docs.python.org/3.14/library/unittest.html、https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "prerequisites": [
+      "cap-build",
+      "ai-read",
+      "risk-check"
+    ],
+    "introduces": [
+      "cap-verify"
+    ],
+    "body": "<p>提出物2のコードが動いたら、仕様に戻って独立した検査を作ります。正常例だけでなく、空の一覧、境界、不正な型、重複、対象なし、保存失敗など、選んだ題材に関係するケースを用意します。保存に失敗した場合に未保存と判断できるのは、取り消しや保存状態の確認ができた場合です。結果不明を単に失敗と扱わないようにします。AIを利用してよいですが、期待値は自分で仕様から決めます。実際の例外、出力、データの変化も確認します。</p><p>Aでは分類が一致しない行や不正時間、ヘッダーだけでデータ行がないCSV、必要なヘッダーが欠落したCSV（完全に空のファイルも含む）を別々に検査し、元データを比較します。例えば必須ヘッダーがあって行がない場合は合計0・件数0、必須ヘッダーがなければエラーと定められます。実際の期待値は自分の仕様に従います。Bでは重複IDと項目欠落を含む新しいデータを使い、指摘漏れを調べます。Cでは存在しないIDと保存失敗、権限が仕様にあるなら別利用者の操作を模擬します。実サービスの失敗を起こす必要はありません。隔離したファイルやメモリ、例外を発生させる代替関数を使います。</p><p>例えばAの開始用データを読書で集計する場合、仕様で0分の行も一件と数えるなら、先に合計20分・2件を期待値として記録します。実行後に実際の二つの値と入力ファイルの内容を記録し、それぞれを比較します。代替関数で保存失敗を模擬した検査は、その例外への対応の証拠です。実際のファイル書込み中に障害が起きても元データが残ることまで証明したわけではありません。検査対象と観測できた範囲を分けて記録します。</p><p>提出物3：検査表と実行証拠。各項目に、仕様の参照、入力、期待値、実際値、合否、対象版を記録します。実行していない項目は未実施と書き、失敗した場合は欠陥と次の修正を記録します。単体検査と複数処理の接続、画面の使いやすさは別に判定します。合否だけをAIに聞くのではなく、実際のコード・結果・根拠を照合します。</p><div class=\"edu-table\"><table><thead><tr><th>ID</th><th>入力・条件</th><th>期待</th><th>観測</th><th>状態</th></tr></thead><tbody><tr><td>T1</td><td>有効2件</td><td>合計12</td><td>12</td><td>合格</td></tr><tr><td>T2</td><td>不正型</td><td>拒否</td><td>受理</td><td>不合格</td></tr><tr><td>T3</td><td>保存失敗</td><td>未保存を確認、失敗表示</td><td>未実施</td><td>未確認</td></tr></tbody></table></div><p>上の表は架空の検査記録です。T1だけの成功を全体成功としません。T2は仕様違反なので再現条件を保存し、T3はまだ結果が分かりません。実際の記録には対象版、元データの状態、ログへの参照も加えます。</p><h3>確認用例題</h3><p>正の数だけを抽出し、元リストを変えない仕様です。 表示を予測してください。</p><pre class=\"prediction\">def selected(rows):\n    return [x for x in rows if x &gt; 0]\nsource = [0, 4, -1]\nbefore = source.copy()\nprint(selected(source) == [4])\nprint(source == before)</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>def selected(rows):\n    return [x for x in rows if x &gt; 0]\nsource = [0, 4, -1]\nbefore = source.copy()\nprint(selected(source) == [4])\nprint(source == before)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue</pre></div><p>結果と元データの両条件を検査します。ファイルの場合は保存前後の内容も確認します。</p></details><h3>この段階の確認問題</h3><p>必須問題はデータ保全・型と境界・模擬障害・未実施・認可・実行証拠を確認します。人間評価、性能測定の追加問題は任意・飛ばしてよい問題です。各問題の状況は独立しています。ここでの選択式評価だけでは自分の制作課題の完成や実運用適合は証明されません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "元データを保つ条件も検査",
+        "code": "def selected(rows):\n    return [x for x in rows if x > 0]\nsource = [0, 4, -1]\nbefore = source.copy()\nprint(selected(source) == [4])\nprint(source == before)",
+        "stdout": "True\nTrue\n",
+        "task": "正の数だけを抽出し、元リストを変えない仕様です。"
+      }
+    ],
+    "terms": [],
+    "term_context": {},
+    "question": "独立した検査で重要なのはどれですか？",
+    "options": [
+      "AIの完了報告をそのまま合格にする",
+      "仕様から期待値を決めて実際値と比較する",
+      "成功した入力だけを保存する"
+    ],
+    "correct": 1,
+    "feedback": [
+      "実行証拠ではありません。",
+      "実装者の説明に依存しません。",
+      "失敗や未確認も必要です。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：復習",
+    "extra_questions": [
+      {
+        "question": "次の結果で検査すべき追加条件はどれですか？",
+        "options": [
+          "入力ファイルの内容が不変であること",
+          "出力された合計値と表示書式を再確認することだけ",
+          "実行後もファイルが存在することだけを確認する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "結果の正しさと別の条件です。",
+          "内容保全が確認できません。",
+          "内容が変化していないかは不明です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：保全",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "仕様：元CSVを変更せず合計を返す。\n合計値だけ一致した。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-verify-1",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次の仕様で、入力条件を区別する検査として必要なのはどれですか？",
+        "options": [
+          "文字列だけ",
+          "0・1・文字列・真偽値など",
+          "正の整数だけ"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正常条件も必要です。",
+          "型と範囲を独立に検査できます。",
+          "境界と型の違いが未確認です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：境界と型",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "仕様：1以上の組み込み整数のみ受理する。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-verify-2",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "次のコードでは実際の保存の代わりに例外を発生させています。この実行で確認できることはどれですか？",
+        "options": [
+          "実際の保存先のデータが不変であること",
+          "全種類の保存例外で復旧に成功すること",
+          "模擬したOSErrorに対する戻り値"
+        ],
+        "correct": 2,
+        "feedback": [
+          "本物の保存処理や保存先を使っていないため、実際のデータ保全は別途確認します。",
+          "他の失敗経路や復旧処理を検査していません。",
+          "この関数は代替関数のOSErrorを捕捉し、失敗を返します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：模擬検査",
+        "question_code": [
+          {
+            "code": "def store(value):\n    raise OSError('demo failure')\n\ndef register(value):\n    try:\n        store(value)\n    except OSError:\n        return '失敗'\n    return '保存済み'\nprint(register('A'))"
+          }
+        ],
+        "assessment": "c28-cap-verify-3",
+        "revision": "r7-c28-author-v4",
+        "assessment_cases": [
+          {
+            "code": "def store(value):\n    raise OSError('demo failure')\n\ndef register(value):\n    try:\n        store(value)\n    except OSError:\n        return '失敗'\n    return '保存済み'\nprint(register('A'))",
+            "stdout": "失敗\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      {
+        "question": "次の実行記録をどう判定しますか？",
+        "options": [
+          "統合検査は未実施とする",
+          "実機での成功も確認済みとする",
+          "すべて合格"
+        ],
+        "correct": 0,
+        "feedback": [
+          "未実施を成功と混同しません。",
+          "実機は確認していません。",
+          "実施した範囲が限定されています。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：証拠範囲",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "単体検査5件成功。\n統合検査はまだ実行していない。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-verify-4",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "次の権限仕様の検査として適切なのはどれですか？",
+        "options": [
+          "他人の変更を拒否し記録を保つ",
+          "認証に成功した利用者ならすべての変更を許可する",
+          "本人の正常操作だけを検査し、他人の操作は省略する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "認可とデータ保全を確認します。",
+          "認証と認可は別です。",
+          "認可の失敗経路が未確認です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：認可",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "所有者本人だけが記録を変更できる仕様。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-verify-5",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次のAIの回答を受けた後、必要な確認はどれですか？",
+        "options": [
+          "合格したという報告だけを正式な検査結果として保存する",
+          "対象版・実ログ・検査範囲",
+          "AIが具体的な件数を報告するまで質問を繰り返す"
+        ],
+        "correct": 1,
+        "feedback": [
+          "実ログと対象版が未確認です。",
+          "主張と観測を分けます。",
+          "実行証拠の確認が必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：実行証拠",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "AIの報告：全テストに合格した。\n対象版とログへの参照なし。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-verify-6",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次の検査結果から判定できないものはどれですか？",
+        "options": [
+          "検査対象の画面",
+          "ラベルの存在",
+          "利用者が迷わず操作できること"
+        ],
+        "correct": 2,
+        "feedback": [
+          "対象は記録されています。",
+          "確認済みです。",
+          "人間による評価が必要です。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：追加の人間評価",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "対象：試験版の登録画面。\n入力欄のラベル存在を自動検査で確認。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-verify-7",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "次の性能測定を比較する際に必要なのはどれですか？",
+        "options": [
+          "異なる環境の値を無条件で比べる",
+          "測定値の小さい方を常に採用する",
+          "同じ環境・入力規模・測定条件"
+        ],
+        "correct": 2,
+        "feedback": [
+          "条件が異なると比較できません。",
+          "正しさも必要です。",
+          "公平な比較ができます。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：追加の性能検査",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "旧版・新版で集計時間を比較する。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-verify-8",
+        "revision": "r7-c28-v1"
+      }
+    ],
+    "practice_count": 1
+  },
+  {
+    "id": "R3-28.5",
+    "stable_id": "cap-change",
+    "chapter": "第28章",
+    "title": "新しい要求で既存設計を改修する",
+    "goal": "追加要求を一つ選び、既存仕様を保って改修する。",
+    "track": "python",
+    "example": "この節の到達目標：追加要求を一つ選び、既存仕様を保って改修する。",
+    "source": "https://docs.github.com/en/actions/get-started/understand-github-actions、https://docs.python.org/3.14/library/unittest.html",
+    "prerequisites": [
+      "cap-verify",
+      "refactor",
+      "rollback"
+    ],
+    "introduces": [
+      "cap-change"
+    ],
+    "body": "<p>完成した基本課題に新しい要求を一つ加えます。Aなら集計対象の期間を指定できるようにする、Bなら不正項目に加えてJSON配列の何番目の項目かを報告する、Cなら完了状態で一覧を絞り込めるようにする、などです。必ず変更前のコード・仕様・検査結果を保存してから作業します。</p><p>どの入力や出力が変わるか、どの既存条件を保つかを明らかにします。例えばAで期間指定を追加した場合、期間を指定しない時の従来結果、開始日と終了日の境界、不正な期間、入力ファイルの保全を検査します。変更前の機能を残す必要があるかは仕様で決めます。Bでは報告形式の変更が後続処理へ与える影響も調べます。</p><p>例えばAに両端を含む期間指定を追加するなら、開始用CSVについて1月2日から3日までの読書は0分・1件となります。期間指定を省いた読書は従来の20分・2件です。開始日より前、開始日、終了日、終了日より後のデータを追加した別の検査も用意し、開始日が終了日より後の場合の扱いを仕様に定めます。新機能の成功だけでなく、変更していない従来条件の成功を確認します。</p><p>提出物4：新旧仕様、変更前後の差分、追加検査、旧仕様の回帰検査、復元方法。AIが既存のコードを全て作り直す案を提示した場合、変更の必要性と比較します。保存形式を変更するなら互換性とデータ復元を別に考えます。実データを変更することは基本課題に含めません。</p><h3>確認用例題</h3><p>分類を省略すると従来どおり全件、指定すると対象分類だけを集計する新仕様です。 表示を予測してください。</p><pre class=\"prediction\">def total(rows, category=None):\n    return sum(value for name, value in rows\n               if category is None or name == category)\nrows = [('A', 3), ('B', 5)]\nprint(total(rows))\nprint(total(rows, 'A'))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>def total(rows, category=None):\n    return sum(value for name, value in rows\n               if category is None or name == category)\nrows = [('A', 3), ('B', 5)]\nprint(total(rows))\nprint(total(rows, 'A'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8\n3</pre></div><p>省略時の旧動作と、指定時の新動作を別に確認しました。不正分類などの扱いは仕様で追加します。</p></details><h3>この段階の確認問題</h3><p>必須問題は旧仕様・境界・データ互換性・差分・復元・回帰を確認します。変更計画、変更理由の記録の追加問題は任意・飛ばしてよい問題です。各問題の状況は独立しています。ここでの選択式評価だけでは自分の制作課題の完成や実運用適合は証明されません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "旧条件と新条件を比較",
+        "code": "def total(rows, category=None):\n    return sum(value for name, value in rows\n               if category is None or name == category)\nrows = [('A', 3), ('B', 5)]\nprint(total(rows))\nprint(total(rows, 'A'))",
+        "stdout": "8\n3\n",
+        "task": "分類を省略すると従来どおり全件、指定すると対象分類だけを集計する新仕様です。"
+      }
+    ],
+    "terms": [],
+    "term_context": {},
+    "question": "追加要求の実装前に行うべきことはどれですか？",
+    "options": [
+      "旧仕様・旧版・検査結果を保全する",
+      "既存のテストをすべて削除する",
+      "実利用者のデータで試す"
+    ],
+    "correct": 0,
+    "feedback": [
+      "比較と復元の基準になります。",
+      "回帰を確認できなくなります。",
+      "教材データで検査できます。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：復習",
+    "extra_questions": [
+      {
+        "question": "次の変更で回帰検査が必要な条件はどれですか？",
+        "options": [
+          "期間未指定時の従来の合計",
+          "追加された入力欄の表示と文字の長さだけを調べる",
+          "期間を指定した場合の新しい結果だけを調べる"
+        ],
+        "correct": 0,
+        "feedback": [
+          "維持すべき契約です。",
+          "従来動作を確認できません。",
+          "旧動作の維持が未確認です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：旧仕様",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "新要求：期間指定で集計。\n期間未指定は旧動作を維持。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-change-1",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次の新仕様で境界値の検査に必要な日付はどれですか？",
+        "options": [
+          "開始日前だけ",
+          "開始日前・開始日・終了日・終了日後",
+          "期間中央の一日だけ"
+        ],
+        "correct": 1,
+        "feedback": [
+          "終了日の扱いが不明です。",
+          "両端の含め方を確認します。",
+          "境界を確認できません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：境界",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "開始日と終了日の両方を含める期間集計。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-change-2",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "次の変更案で最初に確認するべき点はどれですか？",
+        "options": [
+          "形式変更の必要性と互換性",
+          "行番号が追加されたことだけを見て旧項目の改名を承認する",
+          "AIが提案した形式で新しい例が動くことだけを確認する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "後続処理に影響します。",
+          "旧契約が壊れる可能性があります。",
+          "互換性は未確認です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：データ契約",
+        "question_code": [
+          {
+            "label": "変更要求",
+            "kind": "record",
+            "code": "新要求：不正なJSON配列要素の位置（先頭を1番とする）を報告へ追加。\nAI案：従来の報告項目も改名する。"
+          }
+        ],
+        "assessment": "c28-cap-change-3",
+        "revision": "r7-c28-author-v4"
+      },
+      {
+        "question": "次の差分案に対して適切な判断はどれですか？",
+        "options": [
+          "必要な差分と回帰を確認する",
+          "変更された登録処理を確認せず一覧のテストだけ実行する",
+          "一覧が絞り込めれば登録処理の変更もそのまま承認する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "追加要求と旧仕様を照合します。",
+          "登録への影響が未確認です。",
+          "無関係な影響が残ります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：差分",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "一覧の絞り込み追加に加えて登録処理も変更された。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-change-4",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次の復元案で不足する条件はどれですか？",
+        "options": [
+          "保存データを復元または互換利用できるか",
+          "旧版のファイル名",
+          "ソースの旧版"
+        ],
+        "correct": 0,
+        "feedback": [
+          "ソース復帰だけでデータは戻りません。",
+          "復旧の要点ではありません。",
+          "旧版は用意されています。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：復元",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "ソースの旧commitあり。\nDBの構造は新形式へ変更済み。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-change-5",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "旧仕様では負数も合計し、新仕様ではminimumを指定した場合だけ値を絞ります。次のコードの実行結果をどう判定しますか？",
+        "options": [
+          "未指定時は合格、指定時の新仕様だけが不合格",
+          "三つの出力がいずれも仕様に適合する",
+          "指定時は合格、未指定時の旧仕様は不合格"
+        ],
+        "correct": 2,
+        "feedback": [
+          "未指定時の結果が変わっており、指定時は正しいです。",
+          "未指定の場合に負数を除外してしまいます。",
+          "旧版2に対して未指定の新版4なので回帰があります。指定3では4が正しいです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：回帰",
+        "question_code": [
+          {
+            "code": "def old(values):\n    return sum(values)\n\ndef new(values, minimum=None):\n    if minimum is None:\n        minimum = 0\n    return sum(v for v in values if v >= minimum)\n\nvalues = [4, -2]\nprint(old(values))\nprint(new(values))\nprint(new(values, 3))"
+          }
+        ],
+        "assessment": "c28-cap-change-6",
+        "revision": "r7-c28-v3",
+        "assessment_cases": [
+          {
+            "code": "def old(values):\n    return sum(values)\n\ndef new(values, minimum=None):\n    if minimum is None:\n        minimum = 0\n    return sum(v for v in values if v >= minimum)\n\nvalues = [4, -2]\nprint(old(values))\nprint(new(values))\nprint(new(values, 3))",
+            "stdout": "2\n4\n4\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      {
+        "question": "次の状況で計画を小さく分けるなら、先に何をするのが適切ですか？",
+        "options": [
+          "新旧の入出力契約を確定する",
+          "先に本番へ配備する",
+          "全画面を作り直す"
+        ],
+        "correct": 0,
+        "feedback": [
+          "後続の判断の基準になります。",
+          "契約が未決定です。",
+          "要求に不要かもしれません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：追加の計画",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "追加項目の形式が未確定で、処理と保存が依存する。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-change-7",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "次の記録で、変更理由と影響範囲を後から確かめるには何を残しますか？",
+        "options": [
+          "変更したファイル名の一覧と実行時刻だけ",
+          "変更後の完成ファイルとAIの最終回答だけ",
+          "新旧仕様・差分・検査・理由"
+        ],
+        "correct": 2,
+        "feedback": [
+          "変更の意味を判断できません。",
+          "変更前との比較が不足します。",
+          "改修の根拠が追跡できます。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：追加の記録",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "仕様の一部を意図的に変更した。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-change-8",
+        "revision": "r7-c28-v2"
+      }
+    ],
+    "practice_count": 1
+  },
+  {
+    "id": "R3-28.6",
+    "stable_id": "cap-deliver",
+    "chapter": "第28章",
+    "title": "成果物と学んだ判断を説明する",
+    "goal": "成果物の説明と未知の変更判断で、学習成果を確認する。",
+    "track": "python",
+    "example": "この節の到達目標：成果物の説明と未知の変更判断で、学習成果を確認する。",
+    "source": "https://docs.python.org/3.14/library/unittest.html、https://docs.github.com/en/actions/get-started/understand-github-actions",
+    "prerequisites": [
+      "cap-change",
+      "ai-record"
+    ],
+    "introduces": [
+      "cap-deliver"
+    ],
+    "body": "<p>最後に、自分の題材で何を達成したかを説明します。提出物1〜4をまとめ、現在のソースと検査の対象版、利用方法、必要な実行環境、既知の制限を示します。仕様、実装、実際の観測が一致するか確認します。操作に失敗した場合の対応、実データを扱う前に必要な追加作業も記録します。</p><p>評価は六つの観点で行います。仕様：目的・正常と失敗条件を説明できる。設計：選んだ構成と代替案を説明できる。読解：初見の短いコードで入力・出力・副作用・例外を予測できる。検査：仕様から期待値を決め実行結果を示せる。改修：追加要求の影響と回帰を説明できる。記録：対象版・環境・未確認点・判断を再検証できる。各観点について、未達、支援付きで達成、独立して達成の三段階を記録し、未達の箇所を復習します。まだ評価していない場合は三段階のいずれかに推測で分類せず「未確認」とします。AIによる支援を使った実装も評価対象です。独立して達成したとするには、評価する判断や説明を本人が行えた証拠が必要です。</p><p>例えばAIが作ったコードで検査が成功し、自分が説明を読んでから同じコードの結果を説明できた場合、支援付きの読解として記録できます。答えを見る前の初見コードで理由も予測できた場合は、独立した読解の証拠になります。完成した実装の検査結果と、本人が説明できるかの判定は別々に残します。</p><p>最後の独立読解はAIに先に答えを聞かずに行います。その後、AIを使って自分の判断を検証して構いません。未知の変更要求を一つ受け取り、どこを変更し何を検査するかを口頭または文章で説明します。生成の速さや完成した画面だけで評価しません。教材課題の達成と、本番環境で安全に公開・運用できることは別の評価です。以下の確認問題の合格も、実際の成果物や独立した説明の代わりにはなりません。</p><p>提出物5：最終報告と振り返り。目的、現在版、使い方、設計理由、検査の証拠、改修前後、未確認、次に学ぶことを記載してください。人間による評価や実機試験がない場合はそのまま未実施とします。基本課題が完了した後で、外部APIやDB、画面、性能など自分の目的に合う発展を選びます。</p><div class=\"edu-table\"><table><thead><tr><th>評価観点</th><th>確認する証拠</th><th>独立達成の目安</th></tr></thead><tbody><tr><td>仕様</td><td>提出物1・新旧仕様</td><td>条件を自分で説明できる</td></tr><tr><td>設計</td><td>提出物2・構成の理由</td><td>代替案と選択理由を説明</td></tr><tr><td>読解</td><td>AIなしの初見コード</td><td>結果と副作用を根拠付きで予測</td></tr><tr><td>検査</td><td>提出物3・ログ</td><td>独立した期待値と実測を照合</td></tr><tr><td>改修</td><td>提出物4・差分</td><td>変更範囲と回帰を説明</td></tr><tr><td>記録</td><td>提出物5・対象版</td><td>別担当が同じ検査を再現可能</td></tr></tbody></table></div><p>評価者は左から観点、提出した証拠、達成の判断条件を読みます。各観点ごとに根拠がなければ未確認と記録します。全体を一つの点数で判定して欠けた能力を隠さないことを優先します。</p><h3>自習で未知の要求を使って評価する</h3><p>第三者がいる場合は、選んだ題材の仕様とコードを渡して新しい小さな要求を一つ出してもらいます。自習の場合はAIに問題だけを生成させ、回答や変更コードを先に出させません。次の指示に自分の題材と現仕様を添えます。既に実装した要求と重複した場合は別の問題を求めます。</p><p>評価問題を生成する指示</p><pre class=\"prediction\">題材A/B/Cのうち私が選んだ題材と現在の仕様を渡します。\n未実装の小さな変更要求を一つだけ出してください。\n必要な入力・期待動作・維持条件を明示してください。\n答え・実装コード・変更箇所・ヒントは出さないでください。\n私が変更計画と検査条件を回答するまで待ってください。</pre><p>まず本人が、変更対象、維持する契約、正常・異常・回帰の検査、期待値を記録します。その後でAIや第三者に、仕様・コード・記録を根拠に誤りを指摘させます。必要なら修正して再検査します。AIが提示した評価も実物と照合し、自習時は自己報告として記録します。</p><div class=\"edu-table\"><table><thead><tr><th>判定</th><th>判断条件</th></tr></thead><tbody><tr><td>独立して達成</td><td>回答前に本人が判断・理由を記録し、仕様・実行等の証拠と一致する</td></tr><tr><td>支援付きで達成</td><td>ヒントや訂正後に本人が理由を説明し、証拠と一致する</td></tr><tr><td>未達</td><td>実施したが重要な条件を説明できない、または証拠と一致しない</td></tr><tr><td>未確認</td><td>評価を未実施、または本人回答や根拠の記録がない</td></tr></tbody></table></div><p>各観点で上の判定を別々に行います。提出物5の記録には、題材・現版・観点・課題・回答前の本人の判断・支援の有無・照合した証拠・判定・再学習点・評価者（自己報告／AI支援／第三者）を残します。例えば読解では本人の予測と理由、改修では未知要求に対する計画と回帰検査を証拠にします。自己報告やAIによる評価は独立した第三者評価、人間試読、実運用の承認とは異なります。</p><p>提出物5の評価記録のひな型</p><pre class=\"prediction\">題材・対象版：\n評価観点・課題：\n回答前の自分の判断と理由：\n支援の有無・内容：\n照合した仕様・コード・ログ：\n判定（独立／支援付き／未達／未確認）：\n評価者（自己報告／AI支援／第三者）：\n次の復習・検査：</pre><h3>確認用例題</h3><p>元のリストを変更せず追加した結果を返す契約です。 表示を予測してください。</p><pre class=\"prediction\">def add_item(items):\n    result = items.copy()\n    result.append('B')\n    return result\nold = ['A']\nnew = add_item(old)\nprint(old, new)</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>def add_item(items):\n    result = items.copy()\n    result.append('B')\n    return result\nold = ['A']\nnew = add_item(old)\nprint(old, new)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A'] ['A', 'B']</pre></div><p>copyで別リストを作るため元は不変です。ここでは要素が文字列であり、入れ子の共有は別に検討します。</p></details><h3>この段階の確認問題</h3><p>必須問題は再現性・独立読解・未知要求・能力評価・公開判断・対象版を確認します。復習箇所と実運用の判断に関する追加問題は任意・飛ばしてよい問題です。各問題の状況は独立しています。ここでの選択式評価だけでは自分の制作課題の完成や実運用適合は証明されません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "初見コードの副作用を読む",
+        "code": "def add_item(items):\n    result = items.copy()\n    result.append('B')\n    return result\nold = ['A']\nnew = add_item(old)\nprint(old, new)",
+        "stdout": "['A'] ['A', 'B']\n",
+        "task": "元のリストを変更せず追加した結果を返す契約です。"
+      }
+    ],
+    "terms": [],
+    "term_context": {},
+    "question": "完成品だけでは確認できない学習成果はどれですか？",
+    "options": [
+      "本人がコードと判断を説明できること",
+      "画面が表示されること",
+      "ファイルが存在すること"
+    ],
+    "correct": 0,
+    "feedback": [
+      "独立した理解の証拠が必要です。",
+      "動作確認で観察できます。",
+      "完成品から確認できます。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：復習",
+    "extra_questions": [
+      {
+        "question": "次の記録で、検査の再現に追加すべき情報はどれですか？",
+        "options": [
+          "AIの完了報告と生成されたファイル数だけ",
+          "検査を行った担当者の名前と作業時間だけ",
+          "対象版・入力・検査手順"
+        ],
+        "correct": 2,
+        "feedback": [
+          "検査条件を再現できません。",
+          "再現条件ではありません。",
+          "同じ状態で確認できます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：再現性",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "テスト10件成功との報告のみ。\n対象版と入力なし。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-deliver-1",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次の初見コードを自分で読み、表示を予測してください。",
+        "options": [
+          "False False",
+          "False True",
+          "True True"
+        ],
+        "correct": 1,
+        "feedback": [
+          "コピーのdoneにはTrueを代入しています。",
+          "元の辞書を変えず、コピーのdoneだけ変更しています。",
+          "辞書のコピーに対する変更なので元のdoneはFalseです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：独立読解",
+        "question_code": [
+          {
+            "code": "def complete(task):\n    updated = task.copy()\n    updated['done'] = True\n    return updated\noriginal = {'done': False, 'name': 'A'}\nresult = complete(original)\nprint(original['done'], result['done'])"
+          }
+        ],
+        "assessment": "c28-cap-deliver-2",
+        "revision": "r7-c28-author-v4",
+        "assessment_cases": [
+          {
+            "code": "def complete(task):\n    updated = task.copy()\n    updated['done'] = True\n    return updated\noriginal = {'done': False, 'name': 'A'}\nresult = complete(original)\nprint(original['done'], result['done'])",
+            "stdout": "False True\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      {
+        "question": "次の仕様変更を受け、最初に明らかにする条件はどれですか？",
+        "options": [
+          "保存処理を先に変更してから新しい仕様を決める",
+          "画面の備考欄の見た目だけを変更する計画",
+          "空欄の条件と既存データへの影響"
+        ],
+        "correct": 2,
+        "feedback": [
+          "仕様が実装に従属します。",
+          "保存や入力条件が未確認です。",
+          "新旧の契約を決めます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：未知要求",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "従来必須だった備考欄を省略可能にする。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-deliver-3",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次の評価で適切な記録はどれですか？",
+        "options": [
+          "読解を説明できないため実装の検査結果も取り消す",
+          "完成品があるので本人の読解も独立達成と判定する",
+          "実装は支援付き、読解は未達"
+        ],
+        "correct": 2,
+        "feedback": [
+          "実行結果と理解の評価は別です。",
+          "本人の理解を確認できていません。",
+          "能力ごとの証拠を分けます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：学習評価",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "AIの支援で実装と検査は成功。\n本人は処理経路を説明できない。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-deliver-4",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次の検査結果を踏まえ、本番公開の可否を判断する前に何を確認する必要がありますか？",
+        "options": [
+          "架空データの検査成功だけで実運用の全条件を満たすとする",
+          "本番環境の設定を確認せず試験用の版をそのまま公開する",
+          "運用条件・権限・復旧・承認を確認する"
+        ],
+        "correct": 2,
+        "feedback": [
+          "教材内の成功に限定されます。",
+          "環境条件と承認が不足します。",
+          "学習評価と運用判断を区別します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：公開判断",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "教材の架空データで全基本検査成功。\n本番環境は未設定。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-deliver-5",
+        "revision": "r7-c28-v2"
+      },
+      {
+        "question": "次の不一致がある報告を提出する前に何を行いますか？",
+        "options": [
+          "旧ログを無条件で現版の証拠とする",
+          "現在のコードを削除する",
+          "検査対象版と現版を照合し必要な再検査を行う"
+        ],
+        "correct": 2,
+        "feedback": [
+          "対象が違います。",
+          "不一致の解決になりません。",
+          "証拠の適用範囲を確認します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：版管理",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "報告の検査ログは版1。\n成果物は変更後の版2。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-deliver-6",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "次の状況で次に復習する箇所はどれですか？",
+        "options": [
+          "画面の装飾だけ",
+          "外部サービスへの課金方法",
+          "関数の戻り値と副作用の区別"
+        ],
+        "correct": 2,
+        "feedback": [
+          "読解の不足に対応しません。",
+          "基本の理解に不要です。",
+          "本人の誤りに直接対応します。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：追加の振り返り",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "コードの結果は予測できるが元リストの変更を説明できない。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-deliver-7",
+        "revision": "r7-c28-v1"
+      },
+      {
+        "question": "次の成果物で実運用の前に残る課題はどれですか？",
+        "options": [
+          "実利用条件に応じた検証と運用判断",
+          "教材内の正常例の実行",
+          "選んだ仕様の記録"
+        ],
+        "correct": 0,
+        "feedback": [
+          "実利用の条件は別です。",
+          "既に実施しました。",
+          "既に記録済みです。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：追加の発展判断",
+        "question_code": [
+          {
+            "label": "教材用記録",
+            "code": "教材課題の正常・異常検査と仕様記録は完了。\n実運用は未実施。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c28-cap-deliver-8",
+        "revision": "r7-c28-v1"
+      }
+    ],
+    "practice_count": 1
+  }
+]
