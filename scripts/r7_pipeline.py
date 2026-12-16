@@ -637,8 +637,42 @@ def check_new_pair(p,chapters):
         reports.append({'chapter':int(chapter),'fingerprints':{id:fingerprint(p,id) for id in ids},'questions':len(allq),'required':sum(q['required'] for q in allq),'fresh':len(fresh),'fresh_required':sum(q['required'] for q in fresh),'choice_cues':choice_cue_audit(allq),'fresh_cues':choice_cue_audit(fresh),'executed_question_model_cases':cases,'examples':sum(len(l['examples']) for l in lessons),'terms':sum(len(l['terms']) for l in lessons)})
     return reports
 
+def check_chapter910_corrections(p):
+    """Check the author delta against actual manuscripts, not against verdict claims."""
+    import subprocess
+    ledger=load(R/'reviews'/'chapter910-corrections.json')
+    fields=('question','question_code','options','correct','feedback','required','requirement_reason','practice_cases','assessment','assessment_cases','revision')
+    question=lambda q:{k:q[k] for k in fields if k in q}
+    for chapter in (9,10):
+        path=f'src/redesign-r3/chapter{chapter}.json'
+        before=json.loads(subprocess.check_output(['git','show',ledger['baseline']+':'+path],cwd=ROOT,text=True))
+        after=load(ROOT/path)
+        assert len(before)==len(after)
+        for a,b in zip(before,after):
+            assert a['id']==b['id'] and a['stable_id']==b['stable_id']
+            row=next(x for x in ledger['changes'] if x['lesson']==b['stable_id'])
+            assert set(row['fields'])=={k for k in set(a)|set(b) if a.get(k)!=b.get(k)},b['id']
+            old=[a]+a['extra_questions']; new=[b]+b['extra_questions']
+            assert len(new)>=len(old)
+            actual=[]
+            for i,q in enumerate(new):
+                prior=question(old[i]) if i<len(old) else None
+                current=question(q)
+                if prior!=current:
+                    actual.append({'index':i,'before':prior,'after':current})
+                    if prior is not None:
+                        assert prior.get('assessment')==current.get('assessment'),(b['id'],i)
+                        signature=lambda z:{k:z.get(k) for k in ('question','question_code','options','correct','assessment_cases','practice_cases')}
+                        if signature(prior)!=signature(current):
+                            assert current.get('revision') and current.get('revision')!=prior.get('revision'),(b['id'],i,'stale revision')
+            assert actual==row['questions'],b['id']
+            assert a['examples']==b['examples'][:len(a['examples'])],b['id']
+            assert [x['title'] for x in b['examples'][len(a['examples']):]]==row['examples_added']
+    return ledger
+
 def chapter910(p):
     import subprocess
+    if (R/'reviews'/'chapter910-corrections.json').exists():check_chapter910_corrections(p)
     prior=check_integrated_approval(p)['fingerprints']
     prior={**prior,**check_pair_approval(p,('7','8'),'chapter78-evidence.json')['fingerprints']}
     assert len(prior)==57

@@ -1,0 +1,490 @@
+{
+  "baseline": "a42b601c0e3cd98f80b23885b7de7d2335677469",
+  "prior_candidate": "607f8555622407f02651ab56692f48c840fbf9db",
+  "review_records": [
+    "chapter9-independent.json",
+    "chapter10-independent.json"
+  ],
+  "defect_groups": [
+    "C9-01",
+    "C9-02",
+    "C9-03",
+    "C9-04",
+    "C9-05",
+    "C10-01",
+    "C10-02",
+    "C10-03",
+    "C10-04",
+    "C910-01"
+  ],
+  "changes": [
+    {
+      "lesson": "object-model",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": [],
+      "terms_added": [
+        "is_operator"
+      ]
+    },
+    {
+      "lesson": "identity",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": [],
+      "terms_added": [
+        "cpython",
+        "none"
+      ]
+    },
+    {
+      "lesson": "sharing",
+      "fields": [
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "question": "次のコードで整数の+=、リストの+=、リストの+による代入を比較します。最後のprintは何を表示しますか？",
+            "question_code": [
+              {
+                "code": "n = 6\nold_n = n\nn += 3\na = [6]\nold_a = a\na += [3]\nb = [6]\nold_b = b\nb = b + [3]\nprint(old_n, old_a, old_b)"
+              }
+            ],
+            "options": [
+              "6 [6, 3] [6]",
+              "9 [6, 3] [6, 3]",
+              "6 [6] [6]"
+            ],
+            "correct": 0,
+            "feedback": [
+              "整数の再束縛とリスト+は以前の対象を変更せず、リスト+=は共有対象を変更します。",
+              "整数とリスト+では以前の参照先は変わりません。",
+              "リスト+=は共有リストの内容を変更します。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：整数とリストの複合代入および連結の差。",
+            "practice_cases": [
+              {
+                "code": "n = 6\nold_n = n\nn += 3\na = [6]\nold_a = a\na += [3]\nb = [6]\nold_b = b\nb = b + [3]\nprint(old_n, old_a, old_b)",
+                "stdout": "6 [6, 3] [6]\n"
+              }
+            ],
+            "revision": "r7-c9-v2"
+          }
+        }
+      ],
+      "examples_added": [],
+      "terms_added": []
+    },
+    {
+      "lesson": "copy",
+      "fields": [
+        "body",
+        "examples"
+      ],
+      "questions": [],
+      "examples_added": [
+        "全行を保持して内側を独立させる"
+      ],
+      "terms_added": []
+    },
+    {
+      "lesson": "args-object",
+      "fields": [
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": [],
+      "terms_added": []
+    },
+    {
+      "lesson": "typing",
+      "fields": [
+        "body",
+        "term_context",
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 4,
+          "before": {
+            "question": "実行前に型の整合性を検査する仕組みと、実行時に対象の型で操作を判断する仕組みを区別する説明はどれですか？",
+            "options": [
+              "前者が動的型付け、後者が静的型付け",
+              "前者が静的型付け、後者が動的型付け",
+              "どちらも型を持たない仕組み"
+            ],
+            "correct": 1,
+            "feedback": [
+              "分類が逆です。",
+              "検査の段階の違いです。",
+              "いずれも型の考え方を用います。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：静的型付けと動的型付けの区別。"
+          },
+          "after": {
+            "question": "Pythonのコードに型注釈を書き、外部ツールで実行前に型を検査する場合、通常実行時の型付けとの関係はどれですか？",
+            "options": [
+              "通常実行も静的型付けに切り替わる",
+              "任意の静的型検査と動的型付けの通常実行は両立する",
+              "型注釈があると対象の型はなくなる"
+            ],
+            "correct": 1,
+            "feedback": [
+              "注釈や外部検査は通常実行の型付けを自動的に切り替えません。",
+              "実行前の検査と実行時の型に基づく操作は別の仕組みです。",
+              "対象は引き続き型を持ちます。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：任意の静的型検査とPythonの動的型付けの区別。",
+            "revision": "r7-c9-v2"
+          }
+        }
+      ],
+      "examples_added": [],
+      "terms_added": []
+    },
+    {
+      "lesson": "hashable",
+      "fields": [
+        "body",
+        "examples",
+        "terms",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": [
+        "社員番号から部署を取得"
+      ],
+      "terms_added": [
+        "dict_key",
+        "data_structure",
+        "type_error"
+      ]
+    },
+    {
+      "lesson": "object-check",
+      "fields": [
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 12,
+          "before": null,
+          "after": {
+            "question": "整数だけを含む二行以上の記録を受け取り、二行目の先頭だけ45に変更した結果を返す仕様です。元の記録は変更せず、他の行は保持します。次の関数のどの修正が仕様を満たしますか？",
+            "question_code": [
+              {
+                "code": "def revised(records):\n    result = records.copy()\n    result[1][0] = 45\n    return result\nrecords = [[12, 15], [20, 24]]"
+              }
+            ],
+            "options": [
+              "変更前にresult[1] = records[1].copy()を挿入",
+              "records.copy()をrecordsに置き換える",
+              "result = [records[1].copy()]に置き換える"
+            ],
+            "correct": 0,
+            "feedback": [
+              "外側をコピー済みなので、変更する二行目も別にすれば元は変わらず他行も残ります。",
+              "外側も内側も共有するため元が変わります。",
+              "他の行を失い、result[1]も存在しなくなります。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：変更範囲に応じたコピー方法の選択。",
+            "assessment": "copy-choice",
+            "assessment_cases": [
+              {
+                "code": "def revised(records):\n    result = records.copy()\n    result[1][0] = 45\n    return result\nrecords = [[12, 15], [20, 24]]\nprint(revised(records))\nprint(records)",
+                "stdout": "[[12, 15], [45, 24]]\n[[12, 15], [45, 24]]\n",
+                "mode": "exec"
+              },
+              {
+                "code": "def revised(records):\n    result = records.copy()\n    result[1] = records[1].copy()\n    result[1][0] = 45\n    return result\nrecords = [[12, 15], [20, 24]]\nprint(revised(records))\nprint(records)",
+                "stdout": "[[12, 15], [45, 24]]\n[[12, 15], [20, 24]]\n",
+                "mode": "exec"
+              },
+              {
+                "code": "def revised(records):\n    result = records\n    result[1][0] = 45\n    return result\nrecords = [[12, 15], [20, 24]]\nprint(revised(records))\nprint(records)",
+                "stdout": "[[12, 15], [45, 24]]\n[[12, 15], [45, 24]]\n",
+                "mode": "exec"
+              },
+              {
+                "code": "def revised(records):\n    result = [records[1].copy()]\n    result[1][0] = 45\n    return result\nrecords = [[12, 15], [20, 24]]\nrevised(records)",
+                "stdout": "",
+                "error": "IndexError",
+                "mode": "exec"
+              }
+            ],
+            "revision": "r7-c9-v2"
+          }
+        },
+        {
+          "index": 13,
+          "before": null,
+          "after": {
+            "question": "元の記録を保全しながら先頭行の末尾に8を加えた全行を返す仕様です。次のコードを実行した直後、仕様違反を見逃さないための確認はどれですか？",
+            "question_code": [
+              {
+                "code": "def adjust(data):\n    result = data.copy()\n    result[0].append(8)\n    return result\nsource = [[3], [6]]\noutput = adjust(source)"
+              }
+            ],
+            "options": [
+              "outputが[[3, 8], [6]]、sourceが[[3], [6]]かの両方",
+              "outputが[[3, 8], [6]]かだけ",
+              "sourceとoutputの外側が別個体かだけ"
+            ],
+            "correct": 0,
+            "feedback": [
+              "戻り値と元の状態の両方が仕様です。このコードは元の先頭行も変更するため後者の確認に失敗します。",
+              "戻り値は期待どおりでも、元の変更を見逃します。",
+              "外側は別でも内側を共有し得るため、内容の変更を検出できません。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：戻り値と元データを含む検査条件の選択。",
+            "assessment": "preservation-test",
+            "assessment_cases": [
+              {
+                "code": "def adjust(data):\n    result = data.copy()\n    result[0].append(8)\n    return result\nsource = [[3], [6]]\noutput = adjust(source)\nprint(output)\nprint(source)\nprint(source is output)",
+                "stdout": "[[3, 8], [6]]\n[[3, 8], [6]]\nFalse\n",
+                "mode": "exec"
+              }
+            ],
+            "revision": "r7-c9-v2"
+          }
+        }
+      ],
+      "examples_added": [],
+      "terms_added": []
+    },
+    {
+      "lesson": "symbols",
+      "fields": [
+        "body"
+      ],
+      "questions": [],
+      "examples_added": [],
+      "terms_added": []
+    },
+    {
+      "lesson": "token",
+      "fields": [
+        "body",
+        "examples",
+        "terms",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": [
+        "空白が名前を分ける",
+        "比較記号の途中の空白"
+      ],
+      "terms_added": [
+        "operator",
+        "list_display"
+      ]
+    },
+    {
+      "lesson": "syntax",
+      "fields": [],
+      "questions": [],
+      "examples_added": [],
+      "terms_added": []
+    },
+    {
+      "lesson": "lines",
+      "fields": [
+        "body",
+        "examples",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": [
+        "本体に含まれる表示",
+        "本体の外の表示"
+      ],
+      "terms_added": []
+    },
+    {
+      "lesson": "expression-statement",
+      "fields": [
+        "body",
+        "terms",
+        "term_context",
+        "extra_questions"
+      ],
+      "questions": [
+        {
+          "index": 2,
+          "before": {
+            "question": "次のコードを実行すると、画面には何が表示されますか？",
+            "question_code": [
+              {
+                "code": "5 * 2\nprint(4)"
+              }
+            ],
+            "options": [
+              "10",
+              "10、4（2行）",
+              "4"
+            ],
+            "correct": 2,
+            "feedback": [
+              "print(4)は実行されます。",
+              "式文の値と出力は異なります。",
+              "ファイル実行では単独の計算結果を自動表示しません。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：式文の評価と画面出力。",
+            "practice_cases": [
+              {
+                "code": "5 * 2\nprint(4)",
+                "stdout": "4\n"
+              }
+            ]
+          },
+          "after": {
+            "question": "次のコードを通常のPythonファイルとして実行すると、画面には何が表示されますか？",
+            "question_code": [
+              {
+                "code": "5 * 2\nprint(4)"
+              }
+            ],
+            "options": [
+              "10",
+              "10、4（2行）",
+              "4"
+            ],
+            "correct": 2,
+            "feedback": [
+              "print(4)は実行されます。",
+              "式文の値と出力は異なります。",
+              "ファイル実行では単独の計算結果を自動表示しません。"
+            ],
+            "required": true,
+            "requirement_reason": "必須の到達目標：式文の評価と画面出力。",
+            "practice_cases": [
+              {
+                "code": "5 * 2\nprint(4)",
+                "stdout": "4\n"
+              }
+            ],
+            "revision": "r7-c10-v2"
+          }
+        }
+      ],
+      "examples_added": [],
+      "terms_added": [
+        "interactive",
+        "repr_builtin"
+      ]
+    },
+    {
+      "lesson": "assignment-symbol",
+      "fields": [
+        "body",
+        "terms",
+        "term_context"
+      ],
+      "questions": [],
+      "examples_added": [],
+      "terms_added": [
+        "type_error",
+        "syntax_error",
+        "token"
+      ]
+    },
+    {
+      "lesson": "syntax-check",
+      "fields": [],
+      "questions": [],
+      "examples_added": [],
+      "terms_added": []
+    }
+  ],
+  "counts": [
+    {
+      "questions": 46,
+      "required": 37,
+      "fresh": 12,
+      "fresh_required": 11,
+      "examples": 34,
+      "choice_cues": {
+        "n": 46,
+        "positions": [
+          16,
+          14,
+          16
+        ],
+        "cues": [
+          18,
+          14,
+          8,
+          9
+        ]
+      },
+      "fresh_cues": {
+        "n": 12,
+        "positions": [
+          6,
+          3,
+          3
+        ],
+        "cues": [
+          5,
+          4,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "questions": 39,
+      "required": 31,
+      "fresh": 11,
+      "fresh_required": 10,
+      "examples": 29,
+      "choice_cues": {
+        "n": 39,
+        "positions": [
+          11,
+          11,
+          17
+        ],
+        "cues": [
+          17,
+          20,
+          8,
+          8
+        ]
+      },
+      "fresh_cues": {
+        "n": 11,
+        "positions": [
+          2,
+          4,
+          5
+        ],
+        "cues": [
+          5,
+          5,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "status": "author_corrected_ci_pending",
+  "scope": "第9/10章のみ。旧82問の順序・ID維持、変更2問にrevision更新、追加3問末尾。新規実行例6件。資産索引変更により15指紋全件変化を予測。局所合格2節の本文は不変。"
+}
