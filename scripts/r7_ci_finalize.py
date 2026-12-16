@@ -130,6 +130,7 @@ def success_updates(e, progress, pilot, report, new, ci, verification, path):
     e["independent_review"].update(status="pending", sections=len(new))
     e["independent_review"]["records"] = [f"docs/education/r7/reviews/chapter{ch}-independent.json" for ch in chapters]
     e["author_review"]["mechanical_verification"] = "CI/fingerprint確定。著者点検の既存限界は維持。"
+    e["author_review"]["limits"] = e["author_review"].get("limits","").replace("機械検査・独立再審査未実施。","独立再審査未実施。")
     for row in progress["rows"]:
         k = row["id"]
         if k in new:
@@ -162,6 +163,25 @@ def success_updates(e, progress, pilot, report, new, ci, verification, path):
     )
     return e, progress, pilot, handoff
 
+def example_inventory(lessons):
+    # The builder executes every example; only non-external examples are embedded.
+    xs = [(l["id"], x) for l in lessons for x in l["examples"]]
+    excluded = [{"lesson": ident, "title": x["title"]} for ident, x in xs if x.get("external_only")]
+    return {"total": len(xs), "embedded": len(xs)-len(excluded), "external_only": excluded}
+
+def check_log_evidence(logs, stem, report, lesson_ids, inventory):
+    matches = re.findall(r"\b"+stem.upper()+r" (\{[^\r\n]+\})",logs)
+    require(len(matches)==1 and json.loads(matches[0])==report, "report/log mismatch")
+    browser = [(int(w),id) for w,id in re.findall(r"Checking (\d+)px (R3-\d+\.\d+)",logs)]
+    expected_browser = {(w,id) for w in (360,393,768,1280) for id in lesson_ids}
+    require(set(browser)==expected_browser and len(browser)==len(expected_browser), "browser log coverage mismatch")
+    builds = re.findall(r"R3: (\d+) new lessons, (\d+) verified examples, (\d+) retained reference lessons, (\d+) unchanged math lessons; CPython (3\.\d+\.\d+)",logs)
+    require(len(builds)==2 and {x[4].rsplit(".",1)[0] for x in builds}=={"3.12","3.14"}, "missing two CPython build reports")
+    expected = (len(lesson_ids),inventory["embedded"],96,17)
+    require(all(tuple(map(int,x[:4]))==expected for x in builds),
+            f"build log count mismatch: expected {expected}, got {[x[:4] for x in builds]}; total executed={inventory['total']}, external-only={inventory['external_only']}")
+    return {"browser_checks":len(browser), "builds":[{"lessons":int(x[0]),"embedded_examples":int(x[1]),"archive":int(x[2]),"math":int(x[3]),"python":x[4]} for x in builds]}
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact", type=Path, required=True)
@@ -193,7 +213,11 @@ def main():
     require(run["head_sha"] == expected and run["head_branch"] == BRANCH and run["run_attempt"] == attempt, "run identity mismatch")
     jobs = api(base + f"/attempts/{attempt}/jobs?per_page=100")["jobs"]
     job = verify_job(jobs, expected, args.result)
-    artifacts = api(base + "/artifacts?per_page=100")["artifacts"]
+    if args.result == "success":
+        require(any(x["name"] == "Run python scripts/r7_pipeline.py "+stem for x in job["steps"]), "missing candidate pair gate")
+    artifact_page = api(base + "/artifacts?per_page=100")
+    require(artifact_page["total_count"] == len(artifact_page["artifacts"]), "artifact list incomplete")
+    artifacts = artifact_page["artifacts"]
     wanted = {os.environ.get("EVIDENCE_ARTIFACT_ID",""), os.environ.get("PREVIEW_ARTIFACT_ID","")} - {""}
     artifacts = [a for a in artifacts if str(a["id"]) in wanted and not a["expired"]]
     ci = dict(run_id=run_id, run_attempt=attempt, job_id=job["id"], status="completed",
@@ -219,6 +243,7 @@ def main():
         print(next_action)
         return
     require(len(wanted) == 2 and len(artifacts) == 2, "missing current attempt artifacts")
+    require(all(a.get("workflow_run",{}).get("id")==run_id and a["workflow_run"].get("head_sha")==expected for a in artifacts), "artifact run/SHA mismatch")
     require({a["name"] for a in artifacts} == {f"r7-pilot-evidence-{attempt}",f"r7-preview-html-{attempt}"}, "artifact attempt mismatch")
     import r7_pipeline as rp
     project = rp.r6.Project()
@@ -242,26 +267,23 @@ def main():
     # Match the actual completed verify job logs to the downloaded report and all browser pages.
     raw_logs = api(f"repos/{repo}/actions/jobs/{job['id']}/logs",as_json=False)
     logs = normalize_log(raw_logs)
-    matches = re.findall(r"\b"+stem.upper()+r" (\{[^\r\n]+\})",logs)
-    require(len(matches)==1 and json.loads(matches[0])==report, "report/log mismatch")
-    browser = {(int(w),id) for w,id in re.findall(r"Checking (\d+)px (R3-\d+\.\d+)",logs)}
-    expected_browser = {(w,v[1]["id"]) for w in (360,393,768,1280) for v in project.current.values()}
-    require(browser == expected_browser,"browser log coverage mismatch")
-    builds = re.findall(r"R3: (\d+) new lessons, (\d+) verified examples, (\d+) retained reference lessons, (\d+) unchanged math lessons; CPython (3\.\d+\.\d+)",logs)
-    examples = sum(len(v[1]["examples"]) for v in project.current.values())
-    require(len(builds)==2 and {x[4].rsplit(".",1)[0] for x in builds}=={"3.12","3.14"}, "missing two CPython build reports")
-    require(all(tuple(map(int,x[:4]))==(len(actual),examples,96,17) for x in builds), "build log count mismatch")
+    inventory = example_inventory([v[1] for v in project.current.values()])
+    log_evidence = check_log_evidence(logs,stem,report,[v[1]["id"] for v in project.current.values()],inventory)
     for r in report["reports"]:
         ls=[project.current[k][1] for k in r["fingerprints"]]
         qs=[q for lesson in ls for q in [lesson]+lesson["extra_questions"]]
         fresh=[q for q in qs if q.get("assessment")]
         require((r["questions"],r["required"],r["fresh"],r["fresh_required"],r["examples"])==
             (len(qs),sum(q["required"] for q in qs),len(fresh),sum(q["required"] for q in fresh),sum(len(l["examples"]) for l in ls)), "report counts mismatch")
+        require(r["terms"] == sum(len(l["terms"]) for l in ls), "report term count mismatch")
+        cases = sum(len(q.get("assessment_cases",[]))+len(q.get("practice_cases",[])) for q in qs)+sum(len(l.get("r7_model",{}).get("rows",[])) for l in ls)
+        require(r["executed_question_model_cases"]==cases, "report case count mismatch")
     verification = dict(candidate_commit=expected,verified_head=expected,baseline=e["baseline"],
         approved_fingerprints=approved,approved_fingerprint_count=len(approved),approved_mismatch=[],
         new_fingerprint_count=len(new),counts=report["reports"],all_steps_passed=True,
         question_model_cases=sum(r["executed_question_model_cases"] for r in report["reports"]),
-        all_candidate_runtime_examples=examples,browser_pages=len(actual),browser_widths=[360,393,768,1280],
+        all_candidate_runtime_examples=inventory['total'],embedded_runtime_examples=inventory['embedded'],external_only_examples=inventory['external_only'],
+        browser_pages=len(actual),browser_widths=[360,393,768,1280],log_evidence=log_evidence,
         report_sha256=sha(report_path),packet_sha256=packet_hashes,
         job_log_sha256=hashlib.sha256(raw_logs).hexdigest(),
         normalized_job_log_sha256=hashlib.sha256(logs.encode("utf-8")).hexdigest(),

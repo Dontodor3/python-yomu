@@ -104,4 +104,25 @@ class FinalizerTests(unittest.TestCase):
         with self.assertRaises(ValueError):f.normalize_log(b"bad\x1b")
         with self.assertRaises(UnicodeDecodeError):f.normalize_log(b"\xff")
 
+    def test_real_verify_log_and_external_examples(self):
+        fixture=f.load(f.ROOT/"tests/fixtures/r7-49714941857-verify.json")
+        text=f.normalize_log(("\n".join(fixture["lines"])+"\n").encode())
+        inv=fixture["example_inventory"]
+        self.assertEqual((inv["total"],inv["embedded"],len(inv["external_only"])),(357,356,1))
+        result=f.check_log_evidence(text,"chapter1112",fixture["report"],fixture["lesson_ids"],inv)
+        self.assertEqual(result["browser_checks"],344)
+        self.assertEqual([b["embedded_examples"] for b in result["builds"]],[356,356])
+        for bad in (text.replace("356 verified examples","357 verified examples",1),
+                    text.replace("CPython 3.12.16","CPython 3.14.10",1),
+                    text.replace("Checking 360px R3-1.1","Checking 360px R3-99.1",1),
+                    text.replace('"approved_count": 72','"approved_count": 71',1)):
+            self.assertNotEqual(bad,text)
+            with self.assertRaises(ValueError):f.check_log_evidence(bad,"chapter1112",fixture["report"],fixture["lesson_ids"],inv)
+        bad=copy.deepcopy(inv);bad["embedded"]=357
+        with self.assertRaises(ValueError):f.check_log_evidence(text,"chapter1112",fixture["report"],fixture["lesson_ids"],bad)
+        lessons=[{"id":"R3-4.6","examples":[{"title":"input","external_only":True},{"title":"print"}]},
+                 {"id":"R3-4.7","examples":[{"title":"other","external_only":False}]}]
+        self.assertEqual(f.example_inventory(lessons),{"total":3,"embedded":2,"external_only":[{"lesson":"R3-4.6","title":"input"}]})
+
 if __name__=="__main__":unittest.main()
+
