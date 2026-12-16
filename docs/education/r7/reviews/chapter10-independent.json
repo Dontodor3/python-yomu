@@ -1,493 +1,56 @@
 {
+  "chapter": 10,
   "role": "independent_ai",
-  "session_ref": "2026-12-16 審査チャット1 第9・10章一括独立教育審査",
-  "reviewed_commit": "ad78029c6d2f1c38d42267e43e9efe5722fa485f",
-  "manuscript_commit": "607f8555622407f02651ab56692f48c840fbf9db",
-  "mechanical_commit": "607f8555622407f02651ab56692f48c840fbf9db",
-  "mechanical_run": 49688816379,
-  "scope": "第9・10章全15節本文・詳細、全82問、57例、局所辞典93カードと限定辞典7語、SVG7点、コピー操作模型、章別資産索引と関連旧本文、章別prepare packet、共通UIとCIを照合。既承認57節の承認根拠とfingerprintを保全。",
-  "mechanical": {
-    "run": 49688816379,
-    "job": 153056956073,
-    "steps_success": 26,
-    "all_fingerprints_match": 72,
-    "artifact": 16949109495,
-    "packet_source_git_blob_match": true,
-    "independent_cpython_version": "3.13.5",
-    "independent_cpython_cases": 120,
-    "independent_cpython_errors": 0,
-    "ci_cpython_and_browser": "CI成功。3.14の分類は3.14公式文法を別途照合。",
-    "exact_normalized_fresh_code_reuse": 0
+  "session_ref": "2026-12-16 審査チャット1 第9・10章限定独立再審査",
+  "round": 2,
+  "reviewed_commit": "086746748b8016444dff210de3d0d7d7910f538a",
+  "manuscript_commit": "31cbeda1fe3bf22a985cf3dfb21cca23dc26b47e",
+  "manuscript_blob": "a561b56640cb91517f6892e414231296eeac5a12",
+  "mechanical_commit": "31cbeda1fe3bf22a985cf3dfb21cca23dc26b47e",
+  "mechanical_run": 49698030156,
+  "previous_review": {
+    "path": "docs/education/r7/reviews/chapter10-independent-round1-a42b601.json",
+    "blob": "bbce205be68a75747e154f6c466cde33505595c3",
+    "reviewed_commit": "ad78029c6d2f1c38d42267e43e9efe5722fa485f"
   },
+  "scope": "10欠陥修正、新規3問・変更2問、変更・依存影響の限定再審査。全15節のJSON差分と設問フィールドを台帳と厳密照合。非影響本文・旧82問の非変更部分・局所合格syntax/syntax-checkの旧根拠・既承認57節を再利用。章別資産索引・限定辞典・用語カードとCIを照合。",
   "prior_approval": {
     "count": 57,
+    "unchanged": true,
     "records": [
       "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
       "docs/education/r7/reviews/chapter7-independent.json",
       "docs/education/r7/reviews/chapter8-independent.json"
+    ]
+  },
+  "mechanical": {
+    "run": 49698030156,
+    "job": 153088081317,
+    "steps_success": 26,
+    "old_fingerprints_unchanged": 57,
+    "new_fingerprints_match": 15,
+    "delta_ledger_match": true,
+    "old_examples_preserved": true,
+    "artifact": 16954526212,
+    "packet_source_git_blob_match": true,
+    "local_pass_manuscripts_unchanged": [
+      "syntax",
+      "syntax-check"
     ],
-    "unchanged": true
+    "fingerprint_explanation": "r7 fingerprintには章資産索引のtext_hashが含まれる。両章の索引が変更されたため局所合格2節の原稿が同一でも15節すべての指紋変化を説明できる。上流原稿・限定辞典の変化も照合。",
+    "independent_cpython_version": "3.13.5",
+    "independent_cpython_cases": 13,
+    "independent_cpython_errors": 0,
+    "ci_question_model_cases": 69,
+    "ci_runtime_examples": 306,
+    "ci_browser_pages": 72,
+    "ci_browser_widths": [
+      360,
+      393,
+      768,
+      1280
+    ]
   },
-  "specifications": [
-    "https://docs.python.org/3.14/reference/lexical_analysis.html#other-tokens",
-    "https://docs.python.org/3.14/reference/lexical_analysis.html#operators-and-delimiters",
-    "https://docs.python.org/3.14/glossary.html#term-hashable",
-    "https://docs.python.org/3.14/library/copy.html",
-    "https://docs.python.org/3.14/reference/simple_stmts.html"
-  ],
-  "limits": "独立CPython3.13.5で57実行例と設問/模型63ケースの計120件を実行、出力と例外一致。3.14字句分類は公式文法と照合（ローカル3.13のtoken分類で代用しない）。旧関連本文の重点比較、局所カード・候補一覧、SVGのコードを確認。旧全意味単位比較、独立ブラウザ再実行、物理端末、人間試読、fingerprint独自再生成、Python record/status全体実行は未実施。利用量未計測。",
-  "publication": "prohibited",
-  "chapter": 10,
-  "round": 1,
-  "manuscript_blob": "13f603216b80c1b7c483250ea09229c2d34910ff",
-  "lessons": {
-    "symbols": {
-      "fingerprint": "0e7aa8c7574ffde16a58e5fdd112ec8c75f4b150003813982f2de207ade796bb",
-      "verdict": "fail",
-      "checks": {
-        "readability": {
-          "status": "pass",
-          "anchor": "ヘッダの終端",
-          "evidence": "加算と比較→記号/記法→括弧と文脈。"
-        },
-        "accuracy": {
-          "status": "fail",
-          "anchor": "ヘッダの終端",
-          "evidence": "記号演算子の説明をキーワード演算子と対照、ヘッダ導入。 修正要求：C10-01"
-        },
-        "legacy": {
-          "status": "pass",
-          "anchor": "ヘッダの終端",
-          "evidence": "旧2.2.3/2.6.2の括弧と文字列の区別を保持。"
-        },
-        "assessment": {
-          "status": "pass",
-          "anchor": "ヘッダの終端",
-          "evidence": "4問必須3、ヘッダの前提語の補足必要。"
-        },
-        "terms_and_figures": {
-          "status": "pass",
-          "anchor": "ヘッダの終端",
-          "evidence": "表は文脈例と対応。"
-        }
-      },
-      "defects": [
-        {
-          "id": "C10-01",
-          "severity": "medium",
-          "sections": [
-            "symbols",
-            "token",
-            "assignment-symbol"
-          ],
-          "category": "accuracy",
-          "anchor": "ヘッダの終端",
-          "finding": "10.1は記号を出発点とし、10.2/10.6は演算子と区切り記号をOPと総称するが、既習のand/or/not/is/in/not inはNAMEのキーワード（組合せ）を用いる演算子であることを本文で区別しない。公式3.14 §2.7は役割の境界が厳密に分けられないことを明記。10.6は一般的に=を代入演算子と呼ぶという留保はあるが、全体の分類の限定が不足。10.1のヘッダも10.4の導入より先に表・必須問で説明なく登場。",
-          "impact": "演算子はすべてOP、キーワードは演算子にならない、と誤って一般化し、字句分類と構文上の役割を混同する。",
-          "fix": "10.1で記号や語の働きを説明し、既習and/is等を短く対照。ヘッダは節の先頭部分と先に最小導入。10.2/10.6のOP説明を「記号のトークン」に限定し、NAMEのキーワードを使う演算子、*等は文脈で別の役割を持つこと、公式の区切り/演算子境界は厳密でないことを明示。3.14の= other_delimiter、== comparison_operator、+=/:= assignment_operatorという正しい表は維持。必要なら既存問に分類軸の対照を統合。"
-        }
-      ]
-    },
-    "token": {
-      "fingerprint": "57f8ccf590d5db1fa71ff6f648421b5cb11f771b9cd358e9589e446525c657c3",
-      "verdict": "fail",
-      "checks": {
-        "readability": {
-          "status": "pass",
-          "anchor": "空白はこの例で境界を見やすくします",
-          "evidence": "文字と主要トークンの図から識別子/予約語/リテラル。"
-        },
-        "accuracy": {
-          "status": "fail",
-          "anchor": "空白はこの例で境界を見やすくします",
-          "evidence": "3.14のNAME/NUMBER/STRING/OPとTrue/False/None、list display分類正確。OPの限定と最長一致を補う。 修正要求：C10-01"
-        },
-        "legacy": {
-          "status": "fail",
-          "anchor": "空白はこの例で境界を見やすくします",
-          "evidence": "旧2.2.1の空白境界と構文の対照が不足、旧2.2.2の例・コメントは回収。 修正要求：C10-02"
-        },
-        "assessment": {
-          "status": "pass",
-          "anchor": "空白はこの例で境界を見やすくします",
-          "evidence": "5問必須4、最長一致の先行説明とtypeのソフトキーワード補足。"
-        },
-        "terms_and_figures": {
-          "status": "fail",
-          "anchor": "空白はこの例で境界を見やすくします",
-          "evidence": "SVGの5枠と分類正確。list display等の局所カード追加。 修正要求：C910-01"
-        }
-      },
-      "defects": [
-        {
-          "id": "C10-01",
-          "severity": "medium",
-          "sections": [
-            "symbols",
-            "token",
-            "assignment-symbol"
-          ],
-          "category": "accuracy",
-          "anchor": "空白はこの例で境界を見やすくします",
-          "finding": "10.1は記号を出発点とし、10.2/10.6は演算子と区切り記号をOPと総称するが、既習のand/or/not/is/in/not inはNAMEのキーワード（組合せ）を用いる演算子であることを本文で区別しない。公式3.14 §2.7は役割の境界が厳密に分けられないことを明記。10.6は一般的に=を代入演算子と呼ぶという留保はあるが、全体の分類の限定が不足。10.1のヘッダも10.4の導入より先に表・必須問で説明なく登場。",
-          "impact": "演算子はすべてOP、キーワードは演算子にならない、と誤って一般化し、字句分類と構文上の役割を混同する。",
-          "fix": "10.1で記号や語の働きを説明し、既習and/is等を短く対照。ヘッダは節の先頭部分と先に最小導入。10.2/10.6のOP説明を「記号のトークン」に限定し、NAMEのキーワードを使う演算子、*等は文脈で別の役割を持つこと、公式の区切り/演算子境界は厳密でないことを明示。3.14の= other_delimiter、== comparison_operator、+=/:= assignment_operatorという正しい表は維持。必要なら既存問に分類軸の対照を統合。"
-        },
-        {
-          "id": "C10-02",
-          "severity": "medium",
-          "sections": [
-            "token"
-          ],
-          "category": "legacy",
-          "anchor": "空白はこの例で境界を見やすくします",
-          "finding": "旧2.2.1はtotal=360/total = 360/to tal = 360、==と= =を対比し、各トークンの成立と全体の構文成立を別判定する図/操作を備えていた。新稿は一つのtotalの図のみ。最長一致の規則を本文で教えず、必須index3の解説で初めて「合法な最長の記号単位」と述べる。任意index4でtypeというソフトキーワードの例が登場するが、本文ではmatchだけ。",
-          "impact": "空白を入れる場所で何が変わるか、文字が連なる場合の認識と構文の違いを規則から説明できない。",
-          "fix": "既習構文だけで空白の有無・名前途中の空白・==と= =を短い対照表または操作で回収。最長一致の原則を例の前に説明し、個々の合法トークンでも構文全体は不正になり得ると示す。typeはソフトキーワードだが通常名としても使えると補足し、組込み名の隠蔽と区別。旧2.6.3のコメントは処理の指示ではなく、AIのコメントが実コードと一致するか確認する観点も短く回収。"
-        },
-        {
-          "id": "C910-01",
-          "severity": "minor",
-          "sections": [
-            "object-model",
-            "identity",
-            "args-object",
-            "hashable",
-            "token",
-            "expression-statement",
-            "assignment-symbol"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "空白はこの例で境界を見やすくします",
-          "finding": "9.5 return_valueカードのresultは関数内で新しく作られたリストを参照し、それを返した後の呼出し元はnew_stockが参照する。カードは順序・名前を逆に説明。候補一覧で中心概念の初出リンクが欠落：9.1 is、9.2 CPython/None、9.7 データ構造・キー・TypeError、10.2 list display/演算子、10.5 対話モード/repr、10.6 TypeError/SyntaxError/トークン。一般語や単なる部分一致は除外可。",
-          "impact": "局所カードが現在のコードを誤って説明し、初学者の概念確認が妨げられる。",
-          "fix": "9.5カードをreturn resultで返した対象とnew_stockの束縛に修正。列挙した意味ある節内初出を文脈判定し、現節の具体例で局所カードを整合。旧辞典・旧57節は改変せず、必要な定義は章限定辞典で補う。"
-        }
-      ]
-    },
-    "syntax": {
-      "fingerprint": "9c6de8dd029c5921778ef557bd267bac73e5fa7d522b83046c01716a571bbc54",
-      "verdict": "pass",
-      "checks": {
-        "readability": {
-          "status": "pass",
-          "anchor": "例外名だけで内部の検査段階を断定しないでください。",
-          "evidence": "字句→構文→実行→仕様の段階を例から理解。"
-        },
-        "accuracy": {
-          "status": "pass",
-          "anchor": "例外名だけで内部の検査段階を断定しないでください。",
-          "evidence": "構文木は簡略、構成関係と時間順を区別、SyntaxError分類の限定正確。"
-        },
-        "legacy": {
-          "status": "pass",
-          "anchor": "例外名だけで内部の検査段階を断定しないでください。",
-          "evidence": "旧2.5.1の構造説明と診断対照を保持。"
-        },
-        "assessment": {
-          "status": "pass",
-          "anchor": "例外名だけで内部の検査段階を断定しないでください。",
-          "evidence": "4問必須3、構文/型/仕様を具体コードで測る。"
-        },
-        "terms_and_figures": {
-          "status": "pass",
-          "anchor": "例外名だけで内部の検査段階を断定しないでください。",
-          "evidence": "構文図の代入先と右辺・部分式が一致。"
-        }
-      },
-      "defects": []
-    },
-    "lines": {
-      "fingerprint": "9109528063c321cedd235b0be0888cc9ca6315db37c1b6c98854f22214cac699",
-      "verdict": "fail",
-      "checks": {
-        "readability": {
-          "status": "pass",
-          "anchor": "同じ深さの文が同じ本体に所属します。",
-          "evidence": "4物理行の代入→セミコロン→複合文の節。"
-        },
-        "accuracy": {
-          "status": "fail",
-          "anchor": "同じ深さの文が同じ本体に所属します。",
-          "evidence": "行/文/節の説明は概ね正確だが局所インデントの説明が矛盾。 修正要求：C10-03"
-        },
-        "legacy": {
-          "status": "pass",
-          "anchor": "同じ深さの文が同じ本体に所属します。",
-          "evidence": "旧2.4.4/2.5.2の階層別カウントと字下げ比較を補完。"
-        },
-        "assessment": {
-          "status": "pass",
-          "anchor": "同じ深さの文が同じ本体に所属します。",
-          "evidence": "4問必須3、最上位の前提語を説明。"
-        },
-        "terms_and_figures": {
-          "status": "pass",
-          "anchor": "同じ深さの文が同じ本体に所属します。",
-          "evidence": "if/else図の枠と最後のprintは正確。"
-        }
-      },
-      "defects": [
-        {
-          "id": "C10-03",
-          "severity": "medium",
-          "sections": [
-            "lines"
-          ],
-          "category": "accuracy",
-          "anchor": "同じ深さの文が同じ本体に所属します。",
-          "finding": "indentation局所カードの説明は一般則として誤り。同節のif/else例でも同じ4空白のprintが異なる節のsuiteに属する。本文の図は正しいがカードが矛盾。必須index1の「最上位の単純文」は本文で最上位の意味を定義していない。旧2.4.4/2.5.2は階層別の数え方と同じ深さにある文の範囲を明示。",
-          "impact": "字下げの深さだけで所属を判断し、ifとelse、連続する別の複合文の本体を混同する。",
-          "fix": "カードを「同じ節の連続する本体の文は同じ深さ。別節/別複合文では同じ深さでも所属は異なる」に変更。既存図で最上位の文（他の文の内部にない）と内部の文を数える例を追加。旧Bの字下げだけを変更する対照を短く復元、または既習章への具体的参照。4空白は推奨で文法上固定数ではない点も明記。"
-        }
-      ]
-    },
-    "expression-statement": {
-      "fingerprint": "8b5dda6addb65f800f25efee0729e172dff12723022a15591593873b2e469d2c",
-      "verdict": "fail",
-      "checks": {
-        "readability": {
-          "status": "pass",
-          "anchor": "式文として呼び出す場合は結果を後の計算に保存しません。",
-          "evidence": "式、評価、文→代入→式文→複合文。"
-        },
-        "accuracy": {
-          "status": "fail",
-          "anchor": "式文として呼び出す場合は結果を後の計算に保存しません。",
-          "evidence": "呼出しと式文の包含、値/画面出力は正確。対話モードの値保存・実行方式を限定。 修正要求：C10-04"
-        },
-        "legacy": {
-          "status": "pass",
-          "anchor": "式文として呼び出す場合は結果を後の計算に保存しません。",
-          "evidence": "旧2.3/2.4の分類を統合、既習のNoneとファイル動作を保持。"
-        },
-        "assessment": {
-          "status": "pass",
-          "anchor": "式文として呼び出す場合は結果を後の計算に保存しません。",
-          "evidence": "4問全必須、index2はファイル指定必要。"
-        },
-        "terms_and_figures": {
-          "status": "fail",
-          "anchor": "式文として呼び出す場合は結果を後の計算に保存しません。",
-          "evidence": "右辺枠、部分式、代入先の図は正確。 修正要求：C910-01"
-        }
-      },
-      "defects": [
-        {
-          "id": "C10-04",
-          "severity": "medium",
-          "sections": [
-            "expression-statement",
-            "assignment-symbol"
-          ],
-          "category": "accuracy",
-          "anchor": "式文として呼び出す場合は結果を後の計算に保存しません。",
-          "finding": "式文で呼出し結果を保存しないという無限定表現の直後に対話モードが登場。標準対話モードではNone以外の最後の評価結果を_から参照可能なので、普通のファイルで式文の結果を新しい名前に代入しないことに限定すべき。reprは第2章の既出の表記の説明で語が登場するが、この節では何をするか説明不足。index2は実行方式で出力が異なるコードなのに「実行すると」だけ。10.6の代入導入は名前のみの説明で、既習の要素代入等を含む辞典定義と範囲が異なる。printにはstockという「引数」がない、呼出し先の「引数名」という言い方は仮引数/引数の区別を弱める。",
-          "impact": "ファイルと対話の出力・後の値の利用の違い、代入先・引数指定の一般概念が不明確。",
-          "fix": "通常ファイルでの式文の値は自動表示/自動束縛されないと限定し、対話モードのreprと_は短い説明または任意詳細。index2を「通常のPythonファイルとして」と明記。10.6は「ここでは名前への代入」と限定し、位置などの代入先も既習と接続。キーワード引数は仮引数名等による指定で、printがstockという指定を受け付けないと表現。"
-        },
-        {
-          "id": "C910-01",
-          "severity": "minor",
-          "sections": [
-            "object-model",
-            "identity",
-            "args-object",
-            "hashable",
-            "token",
-            "expression-statement",
-            "assignment-symbol"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "式文として呼び出す場合は結果を後の計算に保存しません。",
-          "finding": "9.5 return_valueカードのresultは関数内で新しく作られたリストを参照し、それを返した後の呼出し元はnew_stockが参照する。カードは順序・名前を逆に説明。候補一覧で中心概念の初出リンクが欠落：9.1 is、9.2 CPython/None、9.7 データ構造・キー・TypeError、10.2 list display/演算子、10.5 対話モード/repr、10.6 TypeError/SyntaxError/トークン。一般語や単なる部分一致は除外可。",
-          "impact": "局所カードが現在のコードを誤って説明し、初学者の概念確認が妨げられる。",
-          "fix": "9.5カードをreturn resultで返した対象とnew_stockの束縛に修正。列挙した意味ある節内初出を文脈判定し、現節の具体例で局所カードを整合。旧辞典・旧57節は改変せず、必要な定義は章限定辞典で補う。"
-        }
-      ]
-    },
-    "assignment-symbol": {
-      "fingerprint": "b214f87ee5d6bd80fb11ff4743960dfcb787edd6d2e6d6c8d237bf8c88051c93",
-      "verdict": "fail",
-      "checks": {
-        "readability": {
-          "status": "pass",
-          "anchor": "通常の=はother_delimiter",
-          "evidence": "代入/比較→キーワード引数→複合代入→3.14の分類。"
-        },
-        "accuracy": {
-          "status": "fail",
-          "anchor": "通常の=はother_delimiter",
-          "evidence": "= other_delimiter、== comparison_operator、+=/:= assignment_operator正確。引数・代入先の表現補完。 修正要求：C10-01, C10-04"
-        },
-        "legacy": {
-          "status": "pass",
-          "anchor": "通常の=はother_delimiter",
-          "evidence": "旧2.6.1の意味と公式分類の区別を回収、:=詳細後置妥当。"
-        },
-        "assessment": {
-          "status": "pass",
-          "anchor": "通常の=はother_delimiter",
-          "evidence": "5問必須4、代入/比較・引数指定・分類・式不可を測る。英語規則名は参照可と案内。"
-        },
-        "terms_and_figures": {
-          "status": "fail",
-          "anchor": "通常の=はother_delimiter",
-          "evidence": "3.14の表が公式文法と一致、局所カードを補足。 修正要求：C910-01"
-        }
-      },
-      "defects": [
-        {
-          "id": "C10-01",
-          "severity": "medium",
-          "sections": [
-            "symbols",
-            "token",
-            "assignment-symbol"
-          ],
-          "category": "accuracy",
-          "anchor": "通常の=はother_delimiter",
-          "finding": "10.1は記号を出発点とし、10.2/10.6は演算子と区切り記号をOPと総称するが、既習のand/or/not/is/in/not inはNAMEのキーワード（組合せ）を用いる演算子であることを本文で区別しない。公式3.14 §2.7は役割の境界が厳密に分けられないことを明記。10.6は一般的に=を代入演算子と呼ぶという留保はあるが、全体の分類の限定が不足。10.1のヘッダも10.4の導入より先に表・必須問で説明なく登場。",
-          "impact": "演算子はすべてOP、キーワードは演算子にならない、と誤って一般化し、字句分類と構文上の役割を混同する。",
-          "fix": "10.1で記号や語の働きを説明し、既習and/is等を短く対照。ヘッダは節の先頭部分と先に最小導入。10.2/10.6のOP説明を「記号のトークン」に限定し、NAMEのキーワードを使う演算子、*等は文脈で別の役割を持つこと、公式の区切り/演算子境界は厳密でないことを明示。3.14の= other_delimiter、== comparison_operator、+=/:= assignment_operatorという正しい表は維持。必要なら既存問に分類軸の対照を統合。"
-        },
-        {
-          "id": "C10-04",
-          "severity": "medium",
-          "sections": [
-            "expression-statement",
-            "assignment-symbol"
-          ],
-          "category": "accuracy",
-          "anchor": "通常の=はother_delimiter",
-          "finding": "式文で呼出し結果を保存しないという無限定表現の直後に対話モードが登場。標準対話モードではNone以外の最後の評価結果を_から参照可能なので、普通のファイルで式文の結果を新しい名前に代入しないことに限定すべき。reprは第2章の既出の表記の説明で語が登場するが、この節では何をするか説明不足。index2は実行方式で出力が異なるコードなのに「実行すると」だけ。10.6の代入導入は名前のみの説明で、既習の要素代入等を含む辞典定義と範囲が異なる。printにはstockという「引数」がない、呼出し先の「引数名」という言い方は仮引数/引数の区別を弱める。",
-          "impact": "ファイルと対話の出力・後の値の利用の違い、代入先・引数指定の一般概念が不明確。",
-          "fix": "通常ファイルでの式文の値は自動表示/自動束縛されないと限定し、対話モードのreprと_は短い説明または任意詳細。index2を「通常のPythonファイルとして」と明記。10.6は「ここでは名前への代入」と限定し、位置などの代入先も既習と接続。キーワード引数は仮引数名等による指定で、printがstockという指定を受け付けないと表現。"
-        },
-        {
-          "id": "C910-01",
-          "severity": "minor",
-          "sections": [
-            "object-model",
-            "identity",
-            "args-object",
-            "hashable",
-            "token",
-            "expression-statement",
-            "assignment-symbol"
-          ],
-          "category": "terms_and_figures",
-          "anchor": "通常の=はother_delimiter",
-          "finding": "9.5 return_valueカードのresultは関数内で新しく作られたリストを参照し、それを返した後の呼出し元はnew_stockが参照する。カードは順序・名前を逆に説明。候補一覧で中心概念の初出リンクが欠落：9.1 is、9.2 CPython/None、9.7 データ構造・キー・TypeError、10.2 list display/演算子、10.5 対話モード/repr、10.6 TypeError/SyntaxError/トークン。一般語や単なる部分一致は除外可。",
-          "impact": "局所カードが現在のコードを誤って説明し、初学者の概念確認が妨げられる。",
-          "fix": "9.5カードをreturn resultで返した対象とnew_stockの束縛に修正。列挙した意味ある節内初出を文脈判定し、現節の具体例で局所カードを整合。旧辞典・旧57節は改変せず、必要な定義は章限定辞典で補う。"
-        }
-      ]
-    },
-    "syntax-check": {
-      "fingerprint": "ec7bccdb95f5497afe4e992212deba8365fb15309ea58ab700cb54d710d27c7e",
-      "verdict": "pass",
-      "checks": {
-        "readability": {
-          "status": "pass",
-          "anchor": "以下の章末評価では別のコードで確認します。",
-          "evidence": "任意予測例題から独立初見評価へ。"
-        },
-        "accuracy": {
-          "status": "pass",
-          "anchor": "以下の章末評価では別のコードで確認します。",
-          "evidence": "未完成の式・比較誤用・例外の正答、修正の根拠正確。"
-        },
-        "legacy": {
-          "status": "pass",
-          "anchor": "以下の章末評価では別のコードで確認します。",
-          "evidence": "既習の診断と分類をまとめ、別コードで評価。"
-        },
-        "assessment": {
-          "status": "pass",
-          "anchor": "以下の章末評価では別のコードで確認します。",
-          "evidence": "13問必須10/初見11、全正答解説確認。"
-        },
-        "terms_and_figures": {
-          "status": "pass",
-          "anchor": "以下の章末評価では別のコードで確認します。",
-          "evidence": "問題・コード可視、解答はfold内、共通UIのCI成功。"
-        }
-      },
-      "defects": []
-    }
-  },
-  "defects": [
-    {
-      "id": "C10-01",
-      "severity": "medium",
-      "sections": [
-        "symbols",
-        "token",
-        "assignment-symbol"
-      ],
-      "category": "accuracy",
-      "anchor": "+や==は操作を指定する",
-      "finding": "10.1は記号を出発点とし、10.2/10.6は演算子と区切り記号をOPと総称するが、既習のand/or/not/is/in/not inはNAMEのキーワード（組合せ）を用いる演算子であることを本文で区別しない。公式3.14 §2.7は役割の境界が厳密に分けられないことを明記。10.6は一般的に=を代入演算子と呼ぶという留保はあるが、全体の分類の限定が不足。10.1のヘッダも10.4の導入より先に表・必須問で説明なく登場。",
-      "impact": "演算子はすべてOP、キーワードは演算子にならない、と誤って一般化し、字句分類と構文上の役割を混同する。",
-      "fix": "10.1で記号や語の働きを説明し、既習and/is等を短く対照。ヘッダは節の先頭部分と先に最小導入。10.2/10.6のOP説明を「記号のトークン」に限定し、NAMEのキーワードを使う演算子、*等は文脈で別の役割を持つこと、公式の区切り/演算子境界は厳密でないことを明示。3.14の= other_delimiter、== comparison_operator、+=/:= assignment_operatorという正しい表は維持。必要なら既存問に分類軸の対照を統合。"
-    },
-    {
-      "id": "C10-02",
-      "severity": "medium",
-      "sections": [
-        "token"
-      ],
-      "category": "legacy",
-      "anchor": "空白はこの例で境界を見やすくします",
-      "finding": "旧2.2.1はtotal=360/total = 360/to tal = 360、==と= =を対比し、各トークンの成立と全体の構文成立を別判定する図/操作を備えていた。新稿は一つのtotalの図のみ。最長一致の規則を本文で教えず、必須index3の解説で初めて「合法な最長の記号単位」と述べる。任意index4でtypeというソフトキーワードの例が登場するが、本文ではmatchだけ。",
-      "impact": "空白を入れる場所で何が変わるか、文字が連なる場合の認識と構文の違いを規則から説明できない。",
-      "fix": "既習構文だけで空白の有無・名前途中の空白・==と= =を短い対照表または操作で回収。最長一致の原則を例の前に説明し、個々の合法トークンでも構文全体は不正になり得ると示す。typeはソフトキーワードだが通常名としても使えると補足し、組込み名の隠蔽と区別。旧2.6.3のコメントは処理の指示ではなく、AIのコメントが実コードと一致するか確認する観点も短く回収。"
-    },
-    {
-      "id": "C10-03",
-      "severity": "medium",
-      "sections": [
-        "lines"
-      ],
-      "category": "accuracy",
-      "anchor": "同じ深さの文が同じ本体に所属します。",
-      "finding": "indentation局所カードの説明は一般則として誤り。同節のif/else例でも同じ4空白のprintが異なる節のsuiteに属する。本文の図は正しいがカードが矛盾。必須index1の「最上位の単純文」は本文で最上位の意味を定義していない。旧2.4.4/2.5.2は階層別の数え方と同じ深さにある文の範囲を明示。",
-      "impact": "字下げの深さだけで所属を判断し、ifとelse、連続する別の複合文の本体を混同する。",
-      "fix": "カードを「同じ節の連続する本体の文は同じ深さ。別節/別複合文では同じ深さでも所属は異なる」に変更。既存図で最上位の文（他の文の内部にない）と内部の文を数える例を追加。旧Bの字下げだけを変更する対照を短く復元、または既習章への具体的参照。4空白は推奨で文法上固定数ではない点も明記。"
-    },
-    {
-      "id": "C10-04",
-      "severity": "medium",
-      "sections": [
-        "expression-statement",
-        "assignment-symbol"
-      ],
-      "category": "accuracy",
-      "anchor": "式文として呼び出す場合は結果を後の計算に保存しません。",
-      "finding": "式文で呼出し結果を保存しないという無限定表現の直後に対話モードが登場。標準対話モードではNone以外の最後の評価結果を_から参照可能なので、普通のファイルで式文の結果を新しい名前に代入しないことに限定すべき。reprは第2章の既出の表記の説明で語が登場するが、この節では何をするか説明不足。index2は実行方式で出力が異なるコードなのに「実行すると」だけ。10.6の代入導入は名前のみの説明で、既習の要素代入等を含む辞典定義と範囲が異なる。printにはstockという「引数」がない、呼出し先の「引数名」という言い方は仮引数/引数の区別を弱める。",
-      "impact": "ファイルと対話の出力・後の値の利用の違い、代入先・引数指定の一般概念が不明確。",
-      "fix": "通常ファイルでの式文の値は自動表示/自動束縛されないと限定し、対話モードのreprと_は短い説明または任意詳細。index2を「通常のPythonファイルとして」と明記。10.6は「ここでは名前への代入」と限定し、位置などの代入先も既習と接続。キーワード引数は仮引数名等による指定で、printがstockという指定を受け付けないと表現。"
-    },
-    {
-      "id": "C910-01",
-      "severity": "minor",
-      "sections": [
-        "object-model",
-        "identity",
-        "args-object",
-        "hashable",
-        "token",
-        "expression-statement",
-        "assignment-symbol"
-      ],
-      "category": "terms_and_figures",
-      "anchor": "関数から返された新しいリストをresultが参照します。",
-      "finding": "9.5 return_valueカードのresultは関数内で新しく作られたリストを参照し、それを返した後の呼出し元はnew_stockが参照する。カードは順序・名前を逆に説明。候補一覧で中心概念の初出リンクが欠落：9.1 is、9.2 CPython/None、9.7 データ構造・キー・TypeError、10.2 list display/演算子、10.5 対話モード/repr、10.6 TypeError/SyntaxError/トークン。一般語や単なる部分一致は除外可。",
-      "impact": "局所カードが現在のコードを誤って説明し、初学者の概念確認が妨げられる。",
-      "fix": "9.5カードをreturn resultで返した対象とnew_stockの束縛に修正。列挙した意味ある節内初出を文脈判定し、現節の具体例で局所カードを整合。旧辞典・旧57節は改変せず、必要な定義は章限定辞典で補う。"
-    }
-  ],
   "assessment_audit": {
     "questions": 39,
     "required": 31,
@@ -517,14 +80,339 @@
       1
     ],
     "cue_order": "longest-first,longest-last,shortest-first,shortest-last",
-    "exact_code_reuse": 0,
-    "interpretation": "章末の正答先出し・一覧・任意ラベルはCIと原稿で確認。初見必須の第9章位置3/3/3、第10章2/4/4、最長先頭2/9、5/10。第10章は正答の長さ・位置を改訂時に注意するが、小標本と内容の正確性から単独不合格根拠にしない。第9章必須評価不足と第10章前提/実行条件を修正要求。"
+    "interpretation": "変更・追加5問の一意性、条件、誤答解説、必須分類・目標を確認。旧非影響問題は前回根拠を再利用。章末問題一覧・任意表示・解答折りたたみ・版と履歴は共通UIのCIを再利用。初見必須の正答位置に小標本で偏りは残るが、単独不合格理由としない。"
   },
-  "chapter_verdict": "fail",
+  "lessons": {
+    "symbols": {
+      "fingerprint": "ab93a832f98072c3236eb0f8788ca33bf70dc81db1525edf7e8c981cb9737563",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "演算子は記号だけではありません。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。加算と比較→記号/記法→括弧と文脈。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "演算子は記号だけではありません。",
+          "evidence": "10.1の記号と語の演算子、包含判定、ヘッダの導入を確認。10.2/10.6で記号トークンOPとNAMEのキーワード演算子を区別、not inは二つのNAME。*の別文脈と分類境界の留保を補足。3.14の= other_delimiter、== comparison_operator、+=/:= assignment_operatorの旧確認済み表は不変。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "演算子は記号だけではありません。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。旧2.2.3/2.6.2の括弧と文字列の区別を保持。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "演算子は記号だけではありません。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。4問必須3、ヘッダの前提語の補足必要。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "演算子は記号だけではありません。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。表は文脈例と対応。"
+        }
+      },
+      "defects": [],
+      "prior_defect_resolution": [
+        {
+          "id": "C10-01",
+          "verdict": "pass",
+          "evidence": "10.1の記号と語の演算子、包含判定、ヘッダの導入を確認。10.2/10.6で記号トークンOPとNAMEのキーワード演算子を区別、not inは二つのNAME。*の別文脈と分類境界の留保を補足。3.14の= other_delimiter、== comparison_operator、+=/:= assignment_operatorの旧確認済み表は不変。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "token": {
+      "fingerprint": "c8ef0c4316206858610077168e1b6702e2b7d9591ad24c8217831883a68c9e71",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "合法なトークンとして認識できる最長の文字列を取ります。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。文字と主要トークンの図から識別子/予約語/リテラル。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "合法なトークンとして認識できる最長の文字列を取ります。",
+          "evidence": "10.1の記号と語の演算子、包含判定、ヘッダの導入を確認。10.2/10.6で記号トークンOPとNAMEのキーワード演算子を区別、not inは二つのNAME。*の別文脈と分類境界の留保を補足。3.14の= other_delimiter、== comparison_operator、+=/:= assignment_operatorの旧確認済み表は不変。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "合法なトークンとして認識できる最長の文字列を取ります。",
+          "evidence": "最長一致を明示し、空白位置の対照表とto tal/= =のSyntaxErrorを回収。個々の合法トークンと全体構文を分離。typeのソフトキーワードと組込み名隠蔽、コメントと実コードの照合を説明。追加2例の実行結果一致。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "合法なトークンとして認識できる最長の文字列を取ります。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。5問必須4、最長一致の先行説明とtypeのソフトキーワード補足。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "合法なトークンとして認識できる最長の文字列を取ります。",
+          "evidence": "return_valueカードは関数内resultの参照先を返しnew_stockが受け取ると修正。is、CPython、None、キー、データ構造、TypeError、list display、operator、対話モード、repr、SyntaxError、tokenの局所カードと初出位置を確認。旧辞典と旧57節の原稿・指紋は保全。"
+        }
+      },
+      "defects": [],
+      "prior_defect_resolution": [
+        {
+          "id": "C10-01",
+          "verdict": "pass",
+          "evidence": "10.1の記号と語の演算子、包含判定、ヘッダの導入を確認。10.2/10.6で記号トークンOPとNAMEのキーワード演算子を区別、not inは二つのNAME。*の別文脈と分類境界の留保を補足。3.14の= other_delimiter、== comparison_operator、+=/:= assignment_operatorの旧確認済み表は不変。"
+        },
+        {
+          "id": "C10-02",
+          "verdict": "pass",
+          "evidence": "最長一致を明示し、空白位置の対照表とto tal/= =のSyntaxErrorを回収。個々の合法トークンと全体構文を分離。typeのソフトキーワードと組込み名隠蔽、コメントと実コードの照合を説明。追加2例の実行結果一致。"
+        },
+        {
+          "id": "C910-01",
+          "verdict": "pass",
+          "evidence": "return_valueカードは関数内resultの参照先を返しnew_stockが受け取ると修正。is、CPython、None、キー、データ構造、TypeError、list display、operator、対話モード、repr、SyntaxError、tokenの局所カードと初出位置を確認。旧辞典と旧57節の原稿・指紋は保全。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "syntax": {
+      "fingerprint": "4e24deaa470f76f4c1b46ad3fcc802917991bc8267b71111ea0f17f35ed69a05",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "例外名だけで内部の検査段階を断定しないでください。",
+          "evidence": "原稿JSON完全同一。旧審査の合格根拠を再利用し、変更された前提・資産索引・共通UIとの意味整合を確認。字句→構文→実行→仕様の段階を例から理解。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "例外名だけで内部の検査段階を断定しないでください。",
+          "evidence": "原稿JSON完全同一。旧審査の合格根拠を再利用し、変更された前提・資産索引・共通UIとの意味整合を確認。構文木は簡略、構成関係と時間順を区別、SyntaxError分類の限定正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "例外名だけで内部の検査段階を断定しないでください。",
+          "evidence": "原稿JSON完全同一。旧審査の合格根拠を再利用し、変更された前提・資産索引・共通UIとの意味整合を確認。旧2.5.1の構造説明と診断対照を保持。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "例外名だけで内部の検査段階を断定しないでください。",
+          "evidence": "原稿JSON完全同一。旧審査の合格根拠を再利用し、変更された前提・資産索引・共通UIとの意味整合を確認。4問必須3、構文/型/仕様を具体コードで測る。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "例外名だけで内部の検査段階を断定しないでください。",
+          "evidence": "原稿JSON完全同一。旧審査の合格根拠を再利用し、変更された前提・資産索引・共通UIとの意味整合を確認。構文図の代入先と右辺・部分式が一致。"
+        }
+      },
+      "defects": [],
+      "prior_defect_resolution": [],
+      "source_unchanged": true
+    },
+    "lines": {
+      "fingerprint": "2450ff3a18a513716a331b9011b4d4cfd42fd2a7c1eb25e321604ecfef62765e",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "他の文の内部にない文を最上位の文と呼びます。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。4物理行の代入→セミコロン→複合文の節。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "他の文の内部にない文を最上位の文と呼びます。",
+          "evidence": "同じ節の連続する文の字下げと別節/別複合文の所属をカード・本文で区別。最上位の三文とif内三文を区別、4空白は推奨。字下げのみ異なる2例の出力を独立実行確認。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "他の文の内部にない文を最上位の文と呼びます。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。旧2.4.4/2.5.2の階層別カウントと字下げ比較を補完。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "他の文の内部にない文を最上位の文と呼びます。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。4問必須3、最上位の前提語を説明。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "他の文の内部にない文を最上位の文と呼びます。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。if/else図の枠と最後のprintは正確。"
+        }
+      },
+      "defects": [],
+      "prior_defect_resolution": [
+        {
+          "id": "C10-03",
+          "verdict": "pass",
+          "evidence": "同じ節の連続する文の字下げと別節/別複合文の所属をカード・本文で区別。最上位の三文とif内三文を区別、4空白は推奨。字下げのみ異なる2例の出力を独立実行確認。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "expression-statement": {
+      "fingerprint": "ae2e26b7519207070078604414217c2f2d2f05ec8b1b6908f1df3795079d3b88",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "通常のPythonファイルでは式文の評価結果を自動で新しい名前に代入したり画面に表示したりしません。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。式、評価、文→代入→式文→複合文。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "通常のPythonファイルでは式文の評価結果を自動で新しい名前に代入したり画面に表示したりしません。",
+          "evidence": "通常ファイルの式文の結果は自動束縛・表示なし、標準対話のreprと_を限定説明。expression-statement index2をファイル実行と明記し、表示4を確認。名前への代入に限定、リストの位置も代入先と説明。仮引数名等による指定とprintの未受理の説明を修正。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "通常のPythonファイルでは式文の評価結果を自動で新しい名前に代入したり画面に表示したりしません。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。旧2.3/2.4の分類を統合、既習のNoneとファイル動作を保持。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "通常のPythonファイルでは式文の評価結果を自動で新しい名前に代入したり画面に表示したりしません。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。4問全必須、index2はファイル指定必要。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "通常のPythonファイルでは式文の評価結果を自動で新しい名前に代入したり画面に表示したりしません。",
+          "evidence": "return_valueカードは関数内resultの参照先を返しnew_stockが受け取ると修正。is、CPython、None、キー、データ構造、TypeError、list display、operator、対話モード、repr、SyntaxError、tokenの局所カードと初出位置を確認。旧辞典と旧57節の原稿・指紋は保全。"
+        }
+      },
+      "defects": [],
+      "prior_defect_resolution": [
+        {
+          "id": "C10-04",
+          "verdict": "pass",
+          "evidence": "通常ファイルの式文の結果は自動束縛・表示なし、標準対話のreprと_を限定説明。expression-statement index2をファイル実行と明記し、表示4を確認。名前への代入に限定、リストの位置も代入先と説明。仮引数名等による指定とprintの未受理の説明を修正。"
+        },
+        {
+          "id": "C910-01",
+          "verdict": "pass",
+          "evidence": "return_valueカードは関数内resultの参照先を返しnew_stockが受け取ると修正。is、CPython、None、キー、データ構造、TypeError、list display、operator、対話モード、repr、SyntaxError、tokenの局所カードと初出位置を確認。旧辞典と旧57節の原稿・指紋は保全。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "assignment-symbol": {
+      "fingerprint": "080fdd8a86dab4d3c367bb70e81097498fc48817b0f50c99421b106f5a2258d9",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "and、is、inなどはNAMEのキーワードを用いる演算子です。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。代入/比較→キーワード引数→複合代入→3.14の分類。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "and、is、inなどはNAMEのキーワードを用いる演算子です。",
+          "evidence": "10.1の記号と語の演算子、包含判定、ヘッダの導入を確認。10.2/10.6で記号トークンOPとNAMEのキーワード演算子を区別、not inは二つのNAME。*の別文脈と分類境界の留保を補足。3.14の= other_delimiter、== comparison_operator、+=/:= assignment_operatorの旧確認済み表は不変。 通常ファイルの式文の結果は自動束縛・表示なし、標準対話のreprと_を限定説明。expression-statement index2をファイル実行と明記し、表示4を確認。名前への代入に限定、リストの位置も代入先と説明。仮引数名等による指定とprintの未受理の説明を修正。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "and、is、inなどはNAMEのキーワードを用いる演算子です。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。旧2.6.1の意味と公式分類の区別を回収、:=詳細後置妥当。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "and、is、inなどはNAMEのキーワードを用いる演算子です。",
+          "evidence": "旧審査の非影響根拠を再利用。関連変更の意味・差分を確認。5問必須4、代入/比較・引数指定・分類・式不可を測る。英語規則名は参照可と案内。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "and、is、inなどはNAMEのキーワードを用いる演算子です。",
+          "evidence": "return_valueカードは関数内resultの参照先を返しnew_stockが受け取ると修正。is、CPython、None、キー、データ構造、TypeError、list display、operator、対話モード、repr、SyntaxError、tokenの局所カードと初出位置を確認。旧辞典と旧57節の原稿・指紋は保全。"
+        }
+      },
+      "defects": [],
+      "prior_defect_resolution": [
+        {
+          "id": "C10-01",
+          "verdict": "pass",
+          "evidence": "10.1の記号と語の演算子、包含判定、ヘッダの導入を確認。10.2/10.6で記号トークンOPとNAMEのキーワード演算子を区別、not inは二つのNAME。*の別文脈と分類境界の留保を補足。3.14の= other_delimiter、== comparison_operator、+=/:= assignment_operatorの旧確認済み表は不変。"
+        },
+        {
+          "id": "C10-04",
+          "verdict": "pass",
+          "evidence": "通常ファイルの式文の結果は自動束縛・表示なし、標準対話のreprと_を限定説明。expression-statement index2をファイル実行と明記し、表示4を確認。名前への代入に限定、リストの位置も代入先と説明。仮引数名等による指定とprintの未受理の説明を修正。"
+        },
+        {
+          "id": "C910-01",
+          "verdict": "pass",
+          "evidence": "return_valueカードは関数内resultの参照先を返しnew_stockが受け取ると修正。is、CPython、None、キー、データ構造、TypeError、list display、operator、対話モード、repr、SyntaxError、tokenの局所カードと初出位置を確認。旧辞典と旧57節の原稿・指紋は保全。"
+        }
+      ],
+      "source_unchanged": false
+    },
+    "syntax-check": {
+      "fingerprint": "373dd66189c4a146abd6539c7d3962c65e5e55628059f00dc002adb30ca9a13c",
+      "verdict": "pass",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "以下の章末評価では別のコードで確認します。",
+          "evidence": "原稿JSON完全同一。旧審査の合格根拠を再利用し、変更された前提・資産索引・共通UIとの意味整合を確認。任意予測例題から独立初見評価へ。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "以下の章末評価では別のコードで確認します。",
+          "evidence": "原稿JSON完全同一。旧審査の合格根拠を再利用し、変更された前提・資産索引・共通UIとの意味整合を確認。未完成の式・比較誤用・例外の正答、修正の根拠正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "以下の章末評価では別のコードで確認します。",
+          "evidence": "原稿JSON完全同一。旧審査の合格根拠を再利用し、変更された前提・資産索引・共通UIとの意味整合を確認。既習の診断と分類をまとめ、別コードで評価。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "以下の章末評価では別のコードで確認します。",
+          "evidence": "原稿JSON完全同一。旧審査の合格根拠を再利用し、変更された前提・資産索引・共通UIとの意味整合を確認。13問必須10/初見11、全正答解説確認。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "以下の章末評価では別のコードで確認します。",
+          "evidence": "原稿JSON完全同一。旧審査の合格根拠を再利用し、変更された前提・資産索引・共通UIとの意味整合を確認。問題・コード可視、解答はfold内、共通UIのCI成功。"
+        }
+      },
+      "defects": [],
+      "prior_defect_resolution": [],
+      "source_unchanged": true
+    }
+  },
+  "defects": [],
+  "prior_defect_resolution": [
+    {
+      "id": "C10-01",
+      "verdict": "pass",
+      "evidence": "10.1の記号と語の演算子、包含判定、ヘッダの導入を確認。10.2/10.6で記号トークンOPとNAMEのキーワード演算子を区別、not inは二つのNAME。*の別文脈と分類境界の留保を補足。3.14の= other_delimiter、== comparison_operator、+=/:= assignment_operatorの旧確認済み表は不変。"
+    },
+    {
+      "id": "C10-02",
+      "verdict": "pass",
+      "evidence": "最長一致を明示し、空白位置の対照表とto tal/= =のSyntaxErrorを回収。個々の合法トークンと全体構文を分離。typeのソフトキーワードと組込み名隠蔽、コメントと実コードの照合を説明。追加2例の実行結果一致。"
+    },
+    {
+      "id": "C10-03",
+      "verdict": "pass",
+      "evidence": "同じ節の連続する文の字下げと別節/別複合文の所属をカード・本文で区別。最上位の三文とif内三文を区別、4空白は推奨。字下げのみ異なる2例の出力を独立実行確認。"
+    },
+    {
+      "id": "C10-04",
+      "verdict": "pass",
+      "evidence": "通常ファイルの式文の結果は自動束縛・表示なし、標準対話のreprと_を限定説明。expression-statement index2をファイル実行と明記し、表示4を確認。名前への代入に限定、リストの位置も代入先と説明。仮引数名等による指定とprintの未受理の説明を修正。"
+    },
+    {
+      "id": "C910-01",
+      "verdict": "pass",
+      "evidence": "return_valueカードは関数内resultの参照先を返しnew_stockが受け取ると修正。is、CPython、None、キー、データ構造、TypeError、list display、operator、対話モード、repr、SyntaxError、tokenの局所カードと初出位置を確認。旧辞典と旧57節の原稿・指紋は保全。"
+    }
+  ],
+  "verdict": "pass",
+  "chapter_verdict": "pass",
   "summary": {
     "sections": 7,
-    "passed": 2,
-    "failed": 5,
-    "defect_groups": 5
-  }
+    "passed": 7,
+    "failed": 0,
+    "defect_groups": 0
+  },
+  "limits": "CI全工程・実ログ、厳密差分・原稿Git blob・変更追加13実行ケースを独立照合。Python3.14の公式分類表は前回の原典確認を再利用。独立ブラウザ再実行・fingerprint独自再生成・Python record/statusのリポジトリ全体実行・人間試読・物理端末・旧全意味単位比較・公式原典全再取得は未実施。利用量未計測。",
+  "publication": "prohibited"
 }
