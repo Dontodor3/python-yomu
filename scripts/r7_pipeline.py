@@ -232,6 +232,23 @@ def status(p,write=True):
                         gate={'status':'approved','evidence':f'docs/education/r7/reviews/chapter{ch}-independent.json','candidate_commit':evidence['candidate_commit'],'ci_run':evidence['ci']['run_id']}
                     except (AssertionError,KeyError,ValueError,TypeError,FileNotFoundError):pass
                     data.setdefault('chapter_gates',{})[ch]=gate
+        # A batch gate is certified only by matching current independent records
+        # and mechanical evidence. Local passes alone never promote a chapter.
+        for path in sorted((R/'reviews').glob('chapter*-evidence.json')):
+            e=load(path)
+            if 'batch' not in e:continue
+            chapters=tuple(map(str,e['scope']['chapters']))
+            try:
+                from r7_batch import scope
+                scope(e['scope']['chapters'],e['batch'])
+                assert all(data['chapter_gates'].get(str(ch),{}).get('status')=='approved' for ch in range(1,int(chapters[0])))
+                assert e['status']=='approved'
+                cert=check_pair_approval(p,chapters,path.name)
+                for ch in chapters:
+                    data['chapter_gates'][ch]={'status':'approved','evidence':str(path.relative_to(ROOT)),'candidate_commit':cert['candidate_commit'],'ci_run':cert['ci']['run_id']}
+            except (AssertionError,KeyError,ValueError,TypeError,FileNotFoundError):
+                for ch in chapters:
+                    data['chapter_gates'].setdefault(ch,{'status':'pending','reason':'aggregate independent gate pending'})
         data['next']=previous.get('next',data['next']) if integrated else '統合承認の版不一致を解決する。'
     if write:dump(R/'PROGRESS.json',data);print({k:v for k,v in data.items() if k!='rows'})
     return data
@@ -720,6 +737,18 @@ def check_chapter1112_corrections(p):
             assert actual==row['questions'],b['id']
             assert a['examples']==b['examples'][:len(a['examples'])],b['id']
             assert [x['title'] for x in b['examples'][len(a['examples']):]]==row['examples_added']
+    # The second correction is an exact nested-field mutation, not a new review.
+    if 'round2' in ledger:
+        r=ledger['round2']
+        assert r['lesson']=='validate' and r['path']=='term_context.specification.example'
+        for chapter in (11,12):
+            path=f'src/redesign-r3/chapter{chapter}.json'
+            before=json.loads(subprocess.check_output(['git','show',r['baseline']+':'+path],cwd=ROOT,text=True))
+            if chapter==11:
+                target=next(x for x in before if x['stable_id']=='validate')
+                assert target['term_context']['specification']['example']==r['before']
+                target['term_context']['specification']['example']=r['after']
+            assert before==load(ROOT/path),('round2 unexpected delta',chapter)
     return ledger
 
 def chapter1112(p):

@@ -27,6 +27,7 @@ jobs:
       - run: python tests/test_r6_pipeline.py
       - run: python tests/test_r7_pipeline.py
       - run: python tests/test_r7_ci_finalize.py
+      - run: python tests/test_r7_batch.py
       # The pre-refresh candidate passed the old complete suite (CI 49511857900).
       # Old exact-question gates are historical; run the current delta and all-item
       # tests rather than treating an obsolete approval as a current gate.
@@ -34,9 +35,12 @@ jobs:
       - run: python scripts/r7_pipeline.py chapter78
       - run: python scripts/r7_pipeline.py chapter910
       - run: python scripts/r7_pipeline.py chapter1112
+      - run: python scripts/r7_batch.py
       - name: Prepare all chapter packets
         run: |
-          for chapter in 1 2 3 4 5 6 7 8 9 10 11 12; do
+          for path in src/redesign-r3/chapter*.json; do
+            chapter="${path##*/chapter}"
+            chapter="${chapter%.json}"
             python scripts/r7_pipeline.py prepare --chapter "$chapter"
           done
       - run: python scripts/build_redesign_r3.py

@@ -1,0 +1,29 @@
+import sys,unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+import r7_batch as b
+
+class BatchTests(unittest.TestCase):
+    def setUp(self):
+        self.plan={"lessons":[{"id":"a","requires":[]},{"id":"b","requires":["a"]},
+                              {"id":"c","requires":["b"]},{"id":"x","requires":[]}]}
+        self.local={"severity":"minor","status":"corrected_pending_review","affects_prerequisite":False,"sections":["a"]}
+    def test_local_does_not_block(self):
+        self.assertEqual(b.blocked(self.plan,[self.local]),set())
+    def test_transitive_block_and_unrelated_work(self):
+        d=dict(self.local,severity="major")
+        self.assertEqual(b.blocked(self.plan,[d]),{"a","b","c"})
+        self.assertEqual(b.blocked(self.plan,[dict(d,status="independently_resolved")]),set())
+    def test_minor_prerequisite_and_global(self):
+        self.assertEqual(b.blocked(self.plan,[dict(self.local,affects_prerequisite=True)]),{"a","b","c"})
+        self.assertEqual(b.blocked(self.plan,[dict(self.local,global_impact=True)]),{"a","b","c","x"})
+    def test_unknown_risk_rejected(self):
+        for d in (dict(self.local,severity="unknown"),dict(self.local,sections=["unknown"],severity="major")):
+            with self.assertRaises(ValueError):b.blocked(self.plan,[d])
+    def test_batch_scope(self):
+        self.assertEqual(b.scope([11,12,13,14,15,16],{"carry_chapters":[11,12],"new_chapters":[13,14,15,16]}),list(range(11,17)))
+        self.assertEqual(b.scope([17,18,19,20],{"new_chapters":[17,18,19,20]}),list(range(17,21)))
+        for chapters,plan in (([13,14,15,16,17],{"new_chapters":[13,14,15,16,17]}),([13,15],{"new_chapters":[13,15]}),([12,13],{"carry_chapters":[12],"new_chapters":[13]})):
+            with self.assertRaises(ValueError):b.scope(chapters,plan)
+
+if __name__=="__main__":unittest.main()

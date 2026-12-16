@@ -68,7 +68,11 @@ def check_ready(e, chapters):
     require(e.get("author_review", {}).get("status") in {"reviewed", "reviewed_with_limits"}, "author review incomplete")
     require(e.get("publication") == "prohibited", "publication must remain blocked")
     require(e.get("candidate_commit") is None and not e.get("fingerprints"), "candidate already certified")
-    require(chapters == list(range(chapters[0], chapters[-1]+1)) and 1 <= len(chapters) <= 2, "invalid batch")
+    if "batch" in e:
+        from r7_batch import scope
+        scope(chapters,e["batch"])
+    else:
+        require(chapters == list(range(chapters[0], chapters[-1]+1)) and 1 <= len(chapters) <= 2, "invalid batch")
     require(isinstance(e["automation"].get("reviewer"), str) and e["automation"]["reviewer"].strip(), "reviewer missing")
 
 def verify_job(jobs, expected_sha, expected_result):
@@ -95,8 +99,8 @@ def verify_job(jobs, expected_sha, expected_result):
     return j
 
 def check_report(report, chapters, ids, actual, progress, pilot, actual_gates):
-    approved = {r["id"]: r["fingerprint"] for r in progress["rows"] if r["independent_ai"] == "passed"}
-    require(len(approved) == progress["independent_approved"], "approved count mismatch")
+    approved = {r["id"]: r["fingerprint"] for r in progress["rows"] if r["independent_ai"] == "passed" and r["id"] not in ids}
+    require(sum(r["independent_ai"]=="passed" for r in progress["rows"]) == progress["independent_approved"], "local verdict count mismatch")
     require(set(approved).isdisjoint(ids), "candidate overlaps approved lessons")
     require(report["approved_fingerprints"] == approved and report["approved_count"] == len(approved), "approved fingerprint mismatch")
     for k, v in approved.items():
@@ -122,6 +126,16 @@ def success_updates(e, progress, pilot, report, new, ci, verification, path):
     stage = "変更・依存影響範囲の限定独立再審査" if recheck else "一括独立教育審査"
     pair = "・".join(map(str, chapters))
     next_action = f"{reviewer}で「R7を再開してください」。第{pair}章の{stage}。F25〜F27を含む全基準を適用し、旧審査根拠は非影響範囲に限り再利用。"
+    if "batch" in e:
+        b=e["batch"]
+        new_label="・".join(map(str,b["new_chapters"]))
+        carry_label="・".join(map(str,b.get("carry_chapters",[])))
+        next_action=f"{reviewer}で「R7を再開してください」。第{new_label}章を全節独立審査。"
+        if carry_label:
+            next_action+=f"第{carry_label}章は変更・依存影響限定再審査。"
+        next_action+="F25〜F27を含む全基準、個別の判定と依存範囲を記録。"
+    elif chapters==[11,12] and e.get("automation",{}).get("defer_review_to_batch"):
+        next_action="実行チャット3で第13〜16章の制作を継続。11.6の限定再審査は次回4章集約審査に含める。現在は独立審査未承認。"
     e.update(status="independent_review_pending", candidate_commit=verification["candidate_commit"],
              ci=ci, fingerprints=new, fingerprint_status="verified_from_candidate_ci",
              verification=verification, next=next_action)
@@ -144,7 +158,8 @@ def success_updates(e, progress, pilot, report, new, ci, verification, path):
     progress[key] = dict(progress.get(key, {}), status=e["status"], evidence=path,
                          candidate_commit=e["candidate_commit"], ci_run=ci["run_id"])
     progress["next"] = next_action
-    require(progress["independent_approved"] == len(verification["approved_fingerprints"]), "approval changed")
+    progress["independent_approved"] = sum(r["independent_ai"]=="passed" for r in progress["rows"])
+    require(progress["independent_approved"] == len(verification["approved_fingerprints"]), "prior approval changed")
     counts = verification["counts"]
     handoff = (
         "# Pythonを読む — R7 最新引き継ぎ\n"
@@ -214,7 +229,8 @@ def main():
     jobs = api(base + f"/attempts/{attempt}/jobs?per_page=100")["jobs"]
     job = verify_job(jobs, expected, args.result)
     if args.result == "success":
-        require(any(x["name"] == "Run python scripts/r7_pipeline.py "+stem for x in job["steps"]), "missing candidate pair gate")
+        gate = "Run python scripts/r7_batch.py" if "batch" in e else "Run python scripts/r7_pipeline.py "+stem
+        require(any(x["name"] == gate for x in job["steps"]), "missing candidate gate")
     artifact_page = api(base + "/artifacts?per_page=100")
     require(artifact_page["total_count"] == len(artifact_page["artifacts"]), "artifact list incomplete")
     artifacts = artifact_page["artifacts"]

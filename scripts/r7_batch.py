@@ -1,0 +1,107 @@
+"""R7 batched review: separate drafting, mechanical readiness and independent gates."""
+import copy
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+import r7_pipeline as rp
+
+PLAN = rp.R / "batch-plan.json"
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+def scope(chapters, batch):
+    new = batch["new_chapters"]
+    carry = batch.get("carry_chapters", [])
+    require(1 <= len(new) <= 4 and len(carry) <= 2, "batch size")
+    require(new == list(range(new[0], new[-1]+1)), "nonconsecutive new chapters")
+    require(chapters == carry + new and chapters == list(range(chapters[0],chapters[-1]+1)),
+            "batch scope")
+    require(all(isinstance(n,int) and 1<=n<=28 for n in chapters), "chapter range")
+    require(not carry or carry == [11,12] and new == [13,14,15,16], "unsupported carry-over")
+    return chapters
+
+def downstream(plan, roots):
+    """Conservative transitive closure of explicit lesson dependencies."""
+    known = {x["id"] for x in plan["lessons"]}
+    require(set(roots)<=known,"unknown defect root")
+    result = set(roots)
+    while True:
+        expanded = result | {x["id"] for x in plan["lessons"] if result.intersection(x["requires"])}
+        if expanded == result:
+            return result
+        result = expanded
+
+def blocked(plan, defects):
+    roots = set()
+    for d in defects:
+        require(d["severity"] in ("minor","major","critical"),"unclassified defect")
+        require(d["status"] in ("open","corrected_pending_review","independently_resolved"),"unknown defect status")
+        if d["status"] == "independently_resolved":
+            continue
+        # Serious defects stay blocked until independent clearance; a minor
+        # defect still blocks if it changes a prerequisite or common UI.
+        require(isinstance(d["affects_prerequisite"],bool),"risk assessment missing")
+        if d["severity"] != "minor" or d["affects_prerequisite"]:
+            roots.update(d["sections"])
+        if d.get("global_impact"):
+            return {x["id"] for x in plan["lessons"]}
+    return downstream(plan,roots)
+
+def check_plan(p):
+    plan = rp.load(PLAN)
+    all_ids = [i for b in plan["batches"] for n in b["new_chapters"] for i in rp.chapter_ids(p,str(n))]
+    require(all_ids == p.order[86:],"batch schedule differs from curriculum")
+    for b in plan["batches"]:
+        scope(b.get("carry_chapters",[])+b["new_chapters"],b)
+    stop = blocked(p.plan,plan["known_defects"])
+    drafts = plan["drafts"]
+    for chapter, rec in drafts.items():
+        ids = rp.chapter_ids(p,chapter)
+        require(rec["sections"] == ids[:len(rec["sections"])],"draft not a chapter prefix")
+        require(not set(rec["sections"]).intersection(stop),"draft depends on blocking defect")
+        require(rec["state"] in ("draft","author_reviewed"),"invalid draft state")
+        # Draft files live outside src; partial drafts must not enter the build.
+        if rec["state"] == "draft":
+            require(not set(rec["sections"]).intersection(p.current),"partial draft in canonical build")
+    return plan
+
+def check_candidate(p, evidence_path):
+    e=rp.load(evidence_path)
+    chapters=scope(e["scope"]["chapters"],e["batch"])
+    plan=check_plan(p)
+    require(any(b == e["batch"] for b in plan["batches"]),"batch not scheduled")
+    ids=[i for ch in chapters for i in rp.chapter_ids(p,str(ch))]
+    require(ids==e["scope"]["sections"],"candidate scope differs from curriculum")
+    require(set(ids)<=set(p.current),"incomplete candidate")
+    require(not set(ids).intersection(blocked(p.plan,plan["known_defects"])),"blocking dependency")
+    # Prior approval is a validated gate, not a local verdict count.
+    state=rp.status(p,write=False)
+    prior={}
+    for ch in range(1,chapters[0]):
+        require(state["chapter_gates"].get(str(ch),{}).get("status")=="approved","unapproved prior chapter "+str(ch))
+        prior.update({i:rp.fingerprint(p,i) for i in rp.chapter_ids(p,str(ch))})
+    require(set(prior).isdisjoint(ids),"prior/candidate overlap")
+    if e.get("status") != "approved":
+        require(set(p.current)==set(prior)|set(ids),"unaccounted canonical lessons")
+    reports=rp.check_new_pair(p,tuple(map(str,chapters)))
+    data={"approved_fingerprints":prior,"reports":reports,"approved_count":len(prior),"new_count":len(ids)}
+    stem="chapter"+"".join(map(str,chapters))
+    require(evidence_path.name==stem+"-evidence.json","batch filename")
+    rp.dump(rp.W/(stem+"-report.json"),data)
+    print(stem.upper(),json.dumps(data,ensure_ascii=False))
+    return data
+
+def check_all():
+    p=rp.r6.Project()
+    check_plan(p)
+    for path in sorted((rp.R/"reviews").glob("chapter*-evidence.json")):
+        e=rp.load(path)
+        if "batch" in e:
+            check_candidate(p,path)
+    print("R7 batch schedule and dependency checks passed; no independent approval inferred.")
+
+if __name__=="__main__":
+    check_all()
