@@ -4,6 +4,7 @@ No author self-approval, no semantic judgment inferred from string matching.
 import argparse, json, sys, re, hashlib, html
 from pathlib import Path
 import r6_pipeline as r6
+from r7_runtime_evidence import matches_exception
 ROOT=r6.ROOT; R=ROOT/'docs/education/r7'; W=ROOT/'r7-work'
 def load(p):return json.loads(p.read_text(encoding='utf-8'))
 def dump(p,x):r6.dump(p,x)
@@ -649,7 +650,7 @@ def check_new_pair(p,chapters):
                 mode=case.get('mode','exec')
                 result=subprocess.run([sys.executable,'-c',f'exec(compile({case["code"]!r}, "<chapter78>", {mode!r}))'],capture_output=True,text=True,timeout=10)
                 assert result.stdout==case['stdout'],(lesson['id'],case,result.stdout)
-                assert (result.returncode!=0 and case['error']+':' in result.stderr) if case.get('error') else result.returncode==0,(lesson['id'],case,result.stderr)
+                assert matches_exception(result,case['error']) if case.get('error') else result.returncode==0,(lesson['id'],case,result.stderr)
                 cases+=1
         reports.append({'chapter':int(chapter),'fingerprints':{id:fingerprint(p,id) for id in ids},'questions':len(allq),'required':sum(q['required'] for q in allq),'fresh':len(fresh),'fresh_required':sum(q['required'] for q in fresh),'choice_cues':choice_cue_audit(allq),'fresh_cues':choice_cue_audit(fresh),'executed_question_model_cases':cases,'examples':sum(len(l['examples']) for l in lessons),'terms':sum(len(l['terms']) for l in lessons)})
     return reports

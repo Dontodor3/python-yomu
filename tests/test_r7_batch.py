@@ -24,6 +24,17 @@ class BatchTests(unittest.TestCase):
         import r7_pipeline as rp
         legacy=rp.load(rp.R/"reviews/chapter78-evidence.json")
         self.assertFalse(isinstance(legacy.get("batch"),dict) and "new_chapters" in legacy["batch"])
+    def test_exact_exception_with_and_without_message(self):
+        import subprocess
+        from r7_runtime_evidence import matches_exception
+        for code in ("assert False", "assert False, 'expected mismatch'", "raise StopIteration"):
+            expected="StopIteration" if "StopIteration" in code else "AssertionError"
+            result=subprocess.run([sys.executable,"-c",code],capture_output=True,text=True)
+            self.assertTrue(matches_exception(result,expected))
+            self.assertFalse(matches_exception(result,"ValueError"))
+        for code in ("print('AssertionError: mentioned')", "raise ValueError('AssertionError: mentioned')", "import sys; sys.exit(1)"):
+            result=subprocess.run([sys.executable,"-c",code],capture_output=True,text=True)
+            self.assertFalse(matches_exception(result,"AssertionError"))
     def test_batch_scope(self):
         self.assertEqual(b.scope([11,12,13,14,15,16],{"carry_chapters":[11,12],"new_chapters":[13,14,15,16]}),list(range(11,17)))
         self.assertEqual(b.scope([17,18,19,20],{"new_chapters":[17,18,19,20]}),list(range(17,21)))

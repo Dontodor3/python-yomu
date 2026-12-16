@@ -1,5 +1,6 @@
 """Build an isolated R3 candidate with the existing renderer and retained source data."""
 import json, re, subprocess, sys, html
+from r7_runtime_evidence import matches_exception
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'src'
@@ -49,7 +50,7 @@ for l in pilot:
         r=subprocess.run([sys.executable,'-c',x['code']],capture_output=True,text=True,timeout=5,input=x.get('stdin',''))
         assert r.stdout==x['stdout'],(l['id'],x,r.stdout,r.stderr)
         if x.get('error'):
-            assert r.returncode and x['error']+':' in r.stderr,(l['id'],x,r.stderr)
+            assert matches_exception(r,x['error']),(l['id'],x,r.stderr)
         else:
             assert r.returncode==0,(l['id'],x,r.stderr)
     examples[l['id']]=[{k:x[k] for k in ('title','code','task')} for x in xs if not x.get('external_only')]

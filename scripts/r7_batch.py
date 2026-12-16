@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 import r7_pipeline as rp
+from r7_runtime_evidence import matches_exception
 
 PLAN = rp.R / "batch-plan.json"
 def require(ok, reason):
@@ -96,7 +97,7 @@ def check_plan(p):
                 for c in cases:
                     result=subprocess.run([sys.executable,"-c",c["code"]],input=c.get("stdin",""),capture_output=True,text=True,timeout=10)
                     require(result.stdout==c["stdout"],f"draft stdout mismatch {l['id']}")
-                    require((result.returncode!=0 and c["error"]+":" in result.stderr) if c.get("error") else result.returncode==0,f"draft execution mismatch {l['id']}")
+                    require(matches_exception(result,c["error"]) if c.get("error") else result.returncode==0,f"draft execution mismatch {l['id']}: expected {c.get('error') or 'success'}, actual exit {result.returncode}, final stderr {result.stderr.splitlines()[-1:]}")
     return plan
 
 def check_candidate(p, evidence_path):
