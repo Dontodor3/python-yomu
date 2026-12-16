@@ -1,0 +1,910 @@
+[
+  {
+    "id": "R3-25.1",
+    "stable_id": "trust",
+    "chapter": "第25章",
+    "title": "どこからの入力を信用できるか",
+    "goal": "入力の正しさと操作の許可を別々に判定する。",
+    "track": "python",
+    "example": "この節の到達目標：入力の正しさと操作の許可を別々に判定する。",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "prerequisites": [
+      "auth-secret",
+      "python-db",
+      "app-layers",
+      "validate"
+    ],
+    "introduces": [
+      "trust"
+    ],
+    "body": "<p>作業記録アプリでは、画面が数量を整数に制限していても、サーバーが受け取るデータが正しいとは限りません。別のプログラムから要求が来ることもあるからです。入力の出所や権限の条件が変わる場所を<span data-reviewed-term=\"c25_1_1\">信頼境界</span>と呼びます。境界を越えた値は、その値の型・範囲・操作権限を受け取る側の契約で確認します。</p><p>例えば、ブラウザから送られた記録IDが整数であることは、他人の記録を閲覧してよいことを意味しません。守りたい情報と、それを損なう可能性のある<span data-reviewed-term=\"c25_1_2\">脅威</span>、その原因になり得る実装上の<span data-reviewed-term=\"c25_1_3\">脆弱性</span>を区別します。外から操作できる接点の集合を<span data-reviewed-term=\"c25_1_4\">攻撃面</span>と呼びます。接点を減らすだけでなく、残る接点で必要な検査を行います。</p><p>次の例では、保存先にアクセスする前に数量の型と範囲を検査します。真偽値を整数として受け入れない仕様です。これは入力条件の検査だけで、利用者の権限確認は次節で扱います。保護対象・データ経路・想定する失敗と対策をまとめる<span data-reviewed-term=\"c25_1_5\">脅威モデル</span>は、こうした設計を検討するための資料です。</p><h3>入力の境界を検査する</h3><p>数量が1から100の整数という契約を確かめます。</p><pre><code>def accept(n):\n    return type(n) is int and 1 &lt;= n &lt;= 100\nfor n in [3, '3', True, 101]:\n    print(accept(n))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse\nFalse</pre></div><p>3だけが契約を満たします。文字列や真偽値を暗黙に変換していません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "入力の境界を検査する",
+        "code": "def accept(n):\n    return type(n) is int and 1 <= n <= 100\nfor n in [3, '3', True, 101]:\n    print(accept(n))",
+        "stdout": "True\nFalse\nFalse\nFalse\n",
+        "task": "数量が1から100の整数という契約を確かめます。"
+      }
+    ],
+    "terms": [
+      "c25_1_1",
+      "c25_1_2",
+      "c25_1_3",
+      "c25_1_4",
+      "c25_1_5"
+    ],
+    "term_context": {
+      "c25_1_1": {
+        "definition": "異なる信頼条件や権限の領域が接する境目。",
+        "explanation": "ブラウザの値をサーバーが受け取る場所などで入力や権限を検査する。",
+        "example": "外部要求→登録関数"
+      },
+      "c25_1_2": {
+        "definition": "情報や機能に望ましくない影響を及ぼし得る原因や事象。",
+        "explanation": "許可されない閲覧などを想定する。",
+        "example": "他人の記録の閲覧"
+      },
+      "c25_1_3": {
+        "definition": "脅威によって悪用され得る弱点。",
+        "explanation": "権限検査の欠落など。",
+        "example": "所有者の確認なし"
+      },
+      "c25_1_4": {
+        "definition": "外部などからシステムに働きかけられる接点の集合。",
+        "explanation": "フォーム、API、ファイル読込など。",
+        "example": "公開API"
+      },
+      "c25_1_5": {
+        "definition": "保護対象、脅威、境界、対策を整理したモデル。",
+        "explanation": "重要なデータがどこを通るか考える。",
+        "example": "入力→処理→保存"
+      }
+    },
+    "question": "画面側で数量を制限している場合、サーバー側で行うべきことはどれですか？",
+    "options": [
+      "受け取った値の契約を確認する",
+      "画面で確認したので常に保存する",
+      "すべての文字列を整数に変える"
+    ],
+    "correct": 0,
+    "feedback": [
+      "境界ごとに必要な検査を行います。",
+      "画面を経由しない入力もあります。",
+      "変換だけでは範囲も保証されません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：入力境界",
+    "extra_questions": [
+      {
+        "question": "整数の記録IDを受け取りました。何がまだ確認されていませんか？",
+        "options": [
+          "IDの型が整数であること",
+          "その記録の操作権限",
+          "整数を入力したこと"
+        ],
+        "correct": 1,
+        "feedback": [
+          "前提で確認済みです。",
+          "型と権限は別です。",
+          "前提に含まれています。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：認可との区別"
+      },
+      {
+        "question": "権限検査が欠けた実装上の弱点を表す語はどれですか？",
+        "options": [
+          "脅威",
+          "保存先",
+          "脆弱性"
+        ],
+        "correct": 2,
+        "feedback": [
+          "悪影響の原因や事象です。",
+          "データを置く場所です。",
+          "悪用され得る弱点です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：概念識別"
+      }
+    ]
+  },
+  {
+    "id": "R3-25.2",
+    "stable_id": "access",
+    "chapter": "第25章",
+    "title": "必要な人・処理だけに許可する",
+    "goal": "利用者・対象・操作の組合せから権限を判断する。",
+    "track": "python",
+    "example": "この節の到達目標：利用者・対象・操作の組合せから権限を判断する。",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html、https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+    "prerequisites": [
+      "trust",
+      "auth-secret",
+      "state-session"
+    ],
+    "introduces": [
+      "access"
+    ],
+    "body": "<p>共有アプリで、利用者Aは自分の作業記録だけ変更でき、管理担当者は別の契約で処理を行うとします。操作に必要な権限だけを与える<span data-reviewed-term=\"c25_2_1\">最小権限</span>は、人間だけでなくプログラムやAIの利用する資格情報にも適用します。</p><p>誰が・どの記録に・何をできるかを判定する<span data-reviewed-term=\"c25_2_2\">アクセス制御</span>は、ログイン成功とは別です。画面で他人の記録を隠すだけではなく、サーバー側でも要求ごとに判定します。次の例では本人確認済みの利用者IDと、保存済みの所有者IDを引数で渡す模擬判定です。利用者が自己申告した所有者を信用する実装ではありません。</p><p>資格情報を保護する<span data-reviewed-term=\"c25_2_3\">秘密管理</span>では、必要な機能だけにアクセスできる値を利用し、漏えい時は失効・更新します。パスワードの保存には専用の<span data-reviewed-term=\"c25_2_4\">パスワードハッシュ</span>方式を使います。普通の高速ハッシュや自作暗号を使うのではなく、認証基盤・公式ガイドに沿って選びます。許可判断ができない場合には原則拒否し、失敗をログに残す場合も秘密そのものは記録しません。</p><h3>操作ごとの許可を検査</h3><p>本人確認済みで、所有者が一致する場合だけ変更できる仕様です。</p><pre><code>def can_edit(user, owner, authenticated):\n    return authenticated is True and user == owner\nprint(can_edit('A', 'A', True))\nprint(can_edit('B', 'A', True))\nprint(can_edit('A', 'A', False))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse</pre></div><p>所有者不一致と未認証をそれぞれ拒否します。実際のID取得と認証はこの関数の外側の責務です。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "操作ごとの許可を検査",
+        "code": "def can_edit(user, owner, authenticated):\n    return authenticated is True and user == owner\nprint(can_edit('A', 'A', True))\nprint(can_edit('B', 'A', True))\nprint(can_edit('A', 'A', False))",
+        "stdout": "True\nFalse\nFalse\n",
+        "task": "本人確認済みで、所有者が一致する場合だけ変更できる仕様です。"
+      }
+    ],
+    "terms": [
+      "c25_2_1",
+      "c25_2_2",
+      "c25_2_3",
+      "c25_2_4"
+    ],
+    "term_context": {
+      "c25_2_1": {
+        "definition": "目的に必要な権限だけを付与する原則。",
+        "explanation": "閲覧機能に削除権限を与えない。",
+        "example": "読取専用"
+      },
+      "c25_2_2": {
+        "definition": "主体による資源の操作を規則に従って許可・拒否する仕組み。",
+        "explanation": "対象記録ごとに所有者も確認する。",
+        "example": "所有者だけ変更可"
+      },
+      "c25_2_3": {
+        "definition": "資格情報などの秘密を保存・利用・更新・失効させる管理。",
+        "explanation": "ログやコードから秘密を分離する。",
+        "example": "限定権限の資格情報"
+      },
+      "c25_2_4": {
+        "definition": "パスワード検証用の値を専用の一方向処理で作ること。",
+        "explanation": "専用の実績ある方式とライブラリを使い、平文を保存しない。",
+        "example": "Argon2id等"
+      }
+    },
+    "question": "本人確認が成功した利用者BがAの記録を変更しようとしました。所有者だけ変更できる仕様ならどうしますか？",
+    "options": [
+      "常に許可する",
+      "その要求を拒否する",
+      "所有者をBに変えてから許可する"
+    ],
+    "correct": 1,
+    "feedback": [
+      "本人確認だけでは足りません。",
+      "対象への権限がありません。",
+      "許可されない変更です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：対象ごとの認可",
+    "extra_questions": [
+      {
+        "question": "閲覧だけ必要な処理に渡す資格情報として適切なのはどれですか？",
+        "options": [
+          "全データ削除も可能なもの",
+          "管理者の共有パスワード",
+          "必要な読取権限に限定したもの"
+        ],
+        "correct": 2,
+        "feedback": [
+          "過剰な権限です。",
+          "管理者権限は不要です。",
+          "必要最小限の権限です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：最小権限"
+      },
+      {
+        "question": "パスワードを保存する設計で適切なのはどれですか？",
+        "options": [
+          "専用のパスワード検証方式を利用する",
+          "平文のままログに残す",
+          "独自の暗号を思いつきで作る"
+        ],
+        "correct": 0,
+        "feedback": [
+          "実績ある方式と設定を選びます。",
+          "秘密の漏えいにつながります。",
+          "安全性の検証が困難です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：秘密管理"
+      }
+    ]
+  },
+  {
+    "id": "R3-25.3",
+    "stable_id": "dependency-risk",
+    "chapter": "第25章",
+    "title": "依存と外部コードの危険を確認する",
+    "goal": "外部コードの採用前に出所と影響を調べる。",
+    "track": "python",
+    "example": "この節の到達目標：外部コードの採用前に出所と影響を調べる。",
+    "source": "https://packaging.python.org/en/latest/",
+    "prerequisites": [
+      "install",
+      "trust",
+      "docs-api"
+    ],
+    "introduces": [
+      "dependency-risk"
+    ],
+    "body": "<p>AIが便利なライブラリを提案しても、名前が実在するとは限りません。インストールすると外部のコードが環境に入ります。配布元・更新経路・間接的に追加される依存による危険を<span data-reviewed-term=\"c25_3_1\">サプライチェーンリスク</span>と呼びます。採用する前に、公式文書が案内する正確なパッケージ名、配布元、版、必要な機能、ライセンス、実行権限を照合します。</p><p>既知の問題を調べる資料が<span data-reviewed-term=\"c25_3_2\">脆弱性情報</span>です。問題の影響を受ける版と、利用中の版・利用方法を比較します。依存一覧と既知の問題などを調べる<span data-reviewed-term=\"c25_3_3\">依存監査</span>は有用ですが、未発見の欠陥や悪意あるコードまで完全に判定できるわけではありません。部品一覧を表す<span data-reviewed-term=\"c25_3_4\">SBOM</span>を記録しておけば、影響を受ける部品を探しやすくなります。</p><p>例えば架空の集計補助パッケージが提案されたとします。公式の配布先が確認できないならインストールを保留します。既習の標準ライブラリで目的を満たせる場合は外部依存を増やさない案も比較します。版を固定すると再現性が高まりますが、古い版を永遠に使うという意味ではありません。更新時に影響と回帰検査を確認します。</p><h3>教材用の依存一覧を確認</h3><p>架空の影響版一覧と使用版を照合します。</p><pre><code>dependencies = {'demo-report': '1.2', 'demo-table': '2.0'}\naffected = {'demo-report': {'1.1', '1.2'}}\nfor name, version in dependencies.items():\n    if version in affected.get(name, set()):\n        print(name, version)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>demo-report 1.2</pre></div><p>demo-reportだけがこの架空の一覧に該当します。実際の安全性や版の新旧を判定するツールではありません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "教材用の依存一覧を確認",
+        "code": "dependencies = {'demo-report': '1.2', 'demo-table': '2.0'}\naffected = {'demo-report': {'1.1', '1.2'}}\nfor name, version in dependencies.items():\n    if version in affected.get(name, set()):\n        print(name, version)",
+        "stdout": "demo-report 1.2\n",
+        "task": "架空の影響版一覧と使用版を照合します。"
+      }
+    ],
+    "terms": [
+      "c25_3_1",
+      "c25_3_2",
+      "c25_3_3",
+      "c25_3_4"
+    ],
+    "term_context": {
+      "c25_3_1": {
+        "definition": "利用する外部コードや配布・更新経路を通じたリスク。",
+        "explanation": "直接依存だけでなくその依存先も関係する。",
+        "example": "外部パッケージの更新"
+      },
+      "c25_3_2": {
+        "definition": "既知の弱点や影響する版、対策などの公開情報。",
+        "explanation": "実際に使う版と照合する。",
+        "example": "影響版と修正版"
+      },
+      "c25_3_3": {
+        "definition": "依存の種類、版、既知の脆弱性などを確認する作業。",
+        "explanation": "報告がなくても未知の欠陥は残る。",
+        "example": "依存一覧と通知の照合"
+      },
+      "c25_3_4": {
+        "definition": "ソフトウェアを構成する部品に関する一覧情報。",
+        "explanation": "依存の調査や更新時に利用する。",
+        "example": "部品名と版"
+      }
+    },
+    "question": "AIが提案したパッケージの配布元が確認できません。最初の対応はどれですか？",
+    "options": [
+      "名前が似た別パッケージを入れる",
+      "とりあえず管理者権限で試す",
+      "採用を保留し公式資料を確認する"
+    ],
+    "correct": 2,
+    "feedback": [
+      "同じ機能とは限りません。",
+      "過剰な権限を与えます。",
+      "出所を確認してから判断します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：出所確認",
+    "extra_questions": [
+      {
+        "question": "依存監査で既知の問題が報告されませんでした。何を意味しますか？",
+        "options": [
+          "その監査の範囲で問題が見つからなかった",
+          "すべてのコードが安全だと証明された",
+          "今後の更新も検査しなくてよい"
+        ],
+        "correct": 0,
+        "feedback": [
+          "監査の対象と時点に限定されます。",
+          "未知の問題などは残ります。",
+          "更新による変化を確認します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：証拠の範囲"
+      },
+      {
+        "question": "版を固定した外部ライブラリに修正版が出ました。適切な対応はどれですか？",
+        "options": [
+          "永久に古い版を使い続ける",
+          "影響を調べて更新と回帰検査を計画する",
+          "全依存を無条件で削除する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "既知の問題を残し得ます。",
+          "再現性と保守を両立します。",
+          "必要な機能も失われます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：更新管理"
+      }
+    ]
+  },
+  {
+    "id": "R3-25.4",
+    "stable_id": "reliability",
+    "chapter": "第25章",
+    "title": "障害が起きてもデータを守る",
+    "goal": "障害時に何が残り、どう回復するかを検証する。",
+    "track": "python",
+    "example": "この節の到達目標：障害時に何が残り、どう回復するかを検証する。",
+    "source": "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "prerequisites": [
+      "remote-failure",
+      "file-errors",
+      "write-db"
+    ],
+    "introduces": [
+      "reliability"
+    ],
+    "body": "<p>記録アプリが正常時に動くだけでは、利用中の失敗からデータが守られるとは限りません。仕様に沿って機能を提供し続ける性質を<span data-reviewed-term=\"c25_4_1\">信頼性</span>と呼び、必要な機能を提供できなくなる事象を<span data-reviewed-term=\"c25_4_2\">障害</span>として扱います。例えば通信失敗、ディスク容量不足、途中の書込み失敗は異なる対処が必要です。</p><p>最新の情報が取得できないとき、前回の取得値を代わりに表示する<span data-reviewed-term=\"c25_4_3\">フォールバック</span>を設計できます。ただし古い値を最新値と表示すれば誤った判断を誘います。古い値が許容されない操作では代替を使わず停止します。下の模擬例では最新取得が失敗した場合は古い状態を明示し、保存済みの値がないときは取得不能とします。</p><p><span data-reviewed-term=\"c25_4_4\">障害復旧</span>では、何が保存済みか、どこから復元できるか、復元後に仕様を満たすかを確かめます。バックアップが存在することと復元が成功することは別です。必要な時に利用できる<span data-reviewed-term=\"c25_4_5\">可用性</span>と、一部の故障があっても処理を続ける<span data-reviewed-term=\"c25_4_6\">耐障害性</span>も区別します。処理の再試行が可能か、二重登録を起こさないか、取り消せるかを先に決めます。</p><h3>代替データの状態を明示</h3><p>最新値が0の場合も取得成功と扱う仕様です。</p><pre><code>def view(current, cached):\n    if current is not None:\n        return current, '最新'\n    if cached is not None:\n        return cached, '過去の値'\n    return None, '取得不能'\nprint(view(0, 9))\nprint(view(None, 9))\nprint(view(None, None))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>(0, '最新')\n(9, '過去の値')\n(None, '取得不能')</pre></div><p>Noneと0を区別するので、正しい0を失敗として扱いません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "代替データの状態を明示",
+        "code": "def view(current, cached):\n    if current is not None:\n        return current, '最新'\n    if cached is not None:\n        return cached, '過去の値'\n    return None, '取得不能'\nprint(view(0, 9))\nprint(view(None, 9))\nprint(view(None, None))",
+        "stdout": "(0, '最新')\n(9, '過去の値')\n(None, '取得不能')\n",
+        "task": "最新値が0の場合も取得成功と扱う仕様です。"
+      }
+    ],
+    "terms": [
+      "c25_4_1",
+      "c25_4_2",
+      "c25_4_3",
+      "c25_4_4",
+      "c25_4_5",
+      "c25_4_6"
+    ],
+    "term_context": {
+      "c25_4_1": {
+        "definition": "定めた条件で必要な機能を正しく継続して提供する性質。",
+        "explanation": "正常だけでなく失敗時の挙動も考える。",
+        "example": "記録を壊さない"
+      },
+      "c25_4_2": {
+        "definition": "要求された機能を提供できない状態や事象。",
+        "explanation": "保存できない、応答できないなど。",
+        "example": "書込み失敗"
+      },
+      "c25_4_3": {
+        "definition": "本来の処理が利用できないときの代替動作。",
+        "explanation": "古い値を使うなら古いことを明示する。",
+        "example": "最終取得日時付きの表示"
+      },
+      "c25_4_4": {
+        "definition": "障害後に必要なサービスやデータを回復すること。",
+        "explanation": "復旧手順を検査する。",
+        "example": "バックアップからの復元"
+      },
+      "c25_4_5": {
+        "definition": "必要なときにサービスを利用できる性質。",
+        "explanation": "稼働時間や成功率などで観測する。",
+        "example": "利用可能な割合"
+      },
+      "c25_4_6": {
+        "definition": "一部の故障などが起きても必要な機能を続ける能力。",
+        "explanation": "代替経路や冗長構成を用いる場合がある。",
+        "example": "片方の障害時も処理"
+      }
+    },
+    "question": "最新取得に失敗し、昨日の値を代わりに表示します。必要な表示はどれですか？",
+    "options": [
+      "必ず最新値だと表示する",
+      "値を0に変更して保存する",
+      "過去の値であることと取得時点"
+    ],
+    "correct": 2,
+    "feedback": [
+      "利用者に誤解を与えます。",
+      "値の意味を変えます。",
+      "判断に必要な鮮度を知らせます。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：代替動作",
+    "extra_questions": [
+      {
+        "question": "バックアップが作成されたという記録があります。次に確認することはどれですか？",
+        "options": [
+          "実際に復元してデータと機能を検査する",
+          "復元は絶対に成功すると判断する",
+          "元データを直ちに削除する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "復元可能性を確かめます。",
+          "作成成功だけでは不足します。",
+          "不要な破壊操作です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：復旧検査"
+      },
+      {
+        "question": "注文要求を送信後に応答が消えました。再送の前に確認すべきことはどれですか？",
+        "options": [
+          "画面のフォント",
+          "処理済みかと重複防止条件",
+          "通信失敗なので未処理と断定"
+        ],
+        "correct": 1,
+        "feedback": [
+          "状態とは関係しません。",
+          "実行結果が不明なためです。",
+          "処理済みの可能性があります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：二重処理"
+      }
+    ]
+  },
+  {
+    "id": "R3-25.5",
+    "stable_id": "performance",
+    "chapter": "第25章",
+    "title": "測ってから改善する",
+    "goal": "計測条件と改善対象を区別し、古い結果の扱いを説明する。",
+    "track": "python",
+    "example": "この節の到達目標：計測条件と改善対象を区別し、古い結果の扱いを説明する。",
+    "source": "https://docs.python.org/3.14/library/time.html、https://sre.google/sre-book/monitoring-distributed-systems/",
+    "prerequisites": [
+      "measure",
+      "service-data",
+      "remote-failure"
+    ],
+    "introduces": [
+      "performance"
+    ],
+    "body": "<p>一覧表示が遅い場合、最初からすべてを並列化するのではなく、入力の大きさと時間を測ります。一回の操作で結果が返るまでの時間を<span data-reviewed-term=\"c25_5_1\">レイテンシ</span>、単位時間内に完了する仕事量を<span data-reviewed-term=\"c25_5_2\">スループット</span>と呼びます。1件の応答が短くても、同時利用者が増えると処理できる件数が不足する場合があります。</p><p>教材用の計測で、1件の応答が合計400ミリ秒、内訳が外部待ち300・計算80・表示20だったとします。計算を半分にしても合計は360です。外部待ちを減らせるか検討します。ただし同じデータを一時保存して再利用する場合、元の情報が更新された時に古い結果を外す<span data-reviewed-term=\"c25_5_3\">キャッシュの無効化</span>が必要です。許容される鮮度を仕様にします。</p><p>待ち時間に別の仕事を進める<span data-reviewed-term=\"c25_5_4\">並行処理</span>と、複数の仕事を実際に同時実行する<span data-reviewed-term=\"c25_5_5\">並列処理</span>は異なります。<span data-reviewed-term=\"c25_5_6\">非同期処理</span>は待ち続けず後で結果を扱う方式で、CPU計算が自動的に速くなるわけではありません。実測では同じデータ規模・環境で複数回測り、異常入力・同時利用・変更後の正しさも検査します。</p><h3>改善可能な時間を概算</h3><p>単位はミリ秒とし、三段階が重ならない単純なモデルです。</p><pre><code>wait, compute, display = 300, 80, 20\nprint(wait + compute + display)\nprint(wait + compute // 2 + display)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>400\n360</pre></div><p>計算を半減しても全体は40ミリ秒しか短縮されません。実際の計測値ではなく、改善効果の概算です。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "改善可能な時間を概算",
+        "code": "wait, compute, display = 300, 80, 20\nprint(wait + compute + display)\nprint(wait + compute // 2 + display)",
+        "stdout": "400\n360\n",
+        "task": "単位はミリ秒とし、三段階が重ならない単純なモデルです。"
+      }
+    ],
+    "terms": [
+      "c25_5_1",
+      "c25_5_2",
+      "c25_5_3",
+      "c25_5_4",
+      "c25_5_5",
+      "c25_5_6"
+    ],
+    "term_context": {
+      "c25_5_1": {
+        "definition": "処理の開始から結果が得られるまでの時間など。",
+        "explanation": "一件の応答時間を測る。",
+        "example": "200ミリ秒"
+      },
+      "c25_5_2": {
+        "definition": "単位時間当たりに処理できた仕事の量。",
+        "explanation": "同時要求のある系で測る。",
+        "example": "毎秒50件"
+      },
+      "c25_5_3": {
+        "definition": "古いキャッシュを利用対象から外すこと。",
+        "explanation": "元のデータが変わった時に古い結果を除く。",
+        "example": "更新後の一覧再取得"
+      },
+      "c25_5_4": {
+        "definition": "複数の仕事が進行中となり、進行を調整すること。",
+        "explanation": "待機中に別の仕事を進められる。",
+        "example": "二つの通信を待つ"
+      },
+      "c25_5_5": {
+        "definition": "複数の処理を物理的に同時実行すること。",
+        "explanation": "複数の実行資源を使う場合がある。",
+        "example": "複数CPUコア"
+      },
+      "c25_5_6": {
+        "definition": "処理の完了をその場で待ち続けず、後で結果を扱う方式。",
+        "explanation": "待ち時間中に別処理を進める設計ができる。",
+        "example": "通信待ち"
+      }
+    },
+    "question": "一件の要求を送ってから結果が得られるまでの時間を何と呼びますか？",
+    "options": [
+      "レイテンシ",
+      "スループット",
+      "データ件数"
+    ],
+    "correct": 0,
+    "feedback": [
+      "一件の応答時間です。",
+      "単位時間当たりの処理量です。",
+      "時間の指標ではありません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：指標",
+    "extra_questions": [
+      {
+        "question": "処理時間の大半が外部サービスの待ち時間だと測定できました。最初に検討する案はどれですか？",
+        "options": [
+          "変数名をすべて変更する",
+          "外部待ちを減らせるか調べる",
+          "CPU計算を必ず並列化する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "測定した原因と無関係です。",
+          "大きな要因に着目します。",
+          "待ち時間には効果が小さい場合があります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：測定と改善"
+      },
+      {
+        "question": "一覧のキャッシュを使用中に元データが更新されました。必要な判断はどれですか？",
+        "options": [
+          "常に古い結果を永久保存する",
+          "更新を無視して最新と表示する",
+          "古い結果をいつ無効にするか"
+        ],
+        "correct": 2,
+        "feedback": [
+          "鮮度条件を破る可能性があります。",
+          "表示が実態と違います。",
+          "契約に沿って更新・無効化します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：キャッシュ"
+      }
+    ]
+  },
+  {
+    "id": "R3-25.6",
+    "stable_id": "privacy",
+    "chapter": "第25章",
+    "title": "データ・ログ・AI送信の扱い",
+    "goal": "目的に必要なデータだけを取り扱い、記録の漏えいを防ぐ。",
+    "track": "python",
+    "example": "この節の到達目標：目的に必要なデータだけを取り扱い、記録の漏えいを防ぐ。",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html、https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+    "prerequisites": [
+      "access",
+      "dependency-risk",
+      "requirements"
+    ],
+    "introduces": [
+      "privacy"
+    ],
+    "body": "<p>障害の理由を調べるために要求の記録を残すことがあります。しかし利用者の氏名や連絡先などの<span data-reviewed-term=\"c25_6_1\">個人情報</span>、秘密キー、入力本文をすべて保存すると、診断に不要な情報まで漏れる危険が増えます。目的に必要な情報だけを扱う<span data-reviewed-term=\"c25_6_2\">データ最小化</span>を考えます。</p><p>許可のない人に情報が見えない性質を<span data-reviewed-term=\"c25_6_3\">機密性</span>と呼びます。ログ、バックアップ、AIへの送信もデータが移動する経路です。利用者の本物のデータを使わなくても再現できるなら、架空のデータに置き換えます。<span data-reviewed-term=\"c25_6_4\">ログのマスキング</span>は既に含まれる情報を隠す手段ですが、初めから不要な項目を記録しない設計が重要です。匿名のIDも他のデータと結び付くと個人識別につながる場合があります。</p><p>ログに何を残すか、誰が見られるか、いつ消すかという<span data-reviewed-term=\"c25_6_5\">保存期間</span>も決めます。法令や契約は適用地域・目的・データの種類によって確認します。教材例は架空の値を使い、診断に必要な項目だけを選ぶ原理を示します。</p><h3>記録に含める項目を選ぶ</h3><p>この障害診断では要求識別値と状態コードだけが必要という契約です。</p><pre><code>event = {'request': 'demo-4', 'status': 503,\n         'name': '架空の名前', 'token': 'fake-secret'}\nrecord = {k: event[k] for k in ('request', 'status')}\nprint(record)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'request': 'demo-4', 'status': 503}</pre></div><p>必要な項目を選んだので氏名・トークンは出力されません。実運用では識別値の機密性やログ権限も確認します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "記録に含める項目を選ぶ",
+        "code": "event = {'request': 'demo-4', 'status': 503,\n         'name': '架空の名前', 'token': 'fake-secret'}\nrecord = {k: event[k] for k in ('request', 'status')}\nprint(record)",
+        "stdout": "{'request': 'demo-4', 'status': 503}\n",
+        "task": "この障害診断では要求識別値と状態コードだけが必要という契約です。"
+      }
+    ],
+    "terms": [
+      "c25_6_1",
+      "c25_6_2",
+      "c25_6_3",
+      "c25_6_4",
+      "c25_6_5"
+    ],
+    "term_context": {
+      "c25_6_1": {
+        "definition": "個人を識別できる情報など。",
+        "explanation": "詳細な法的範囲は地域・状況によって確認する。",
+        "example": "氏名と連絡先"
+      },
+      "c25_6_2": {
+        "definition": "目的に必要な範囲にデータの取得・利用などを抑える考え方。",
+        "explanation": "障害調査に不要な氏名を記録しない。",
+        "example": "要求IDと状態"
+      },
+      "c25_6_3": {
+        "definition": "許可されない主体に情報が開示されない性質。",
+        "explanation": "利用者ごとに情報を保護する。",
+        "example": "限定アクセス"
+      },
+      "c25_6_4": {
+        "definition": "ログ内の情報の一部を隠す処理。",
+        "explanation": "完全な秘密値の記録を避ける。",
+        "example": "値を表示しない"
+      },
+      "c25_6_5": {
+        "definition": "記録を保持する期間。",
+        "explanation": "目的と必要性から削除時期を定める。",
+        "example": "30日などの設計値"
+      }
+    },
+    "question": "通信障害の件数を調べるだけなら、ログに優先して記録するものはどれですか？",
+    "options": [
+      "利用者のパスワード",
+      "状態コードと必要な時刻",
+      "全利用者の連絡先"
+    ],
+    "correct": 1,
+    "feedback": [
+      "診断目的に不要な秘密です。",
+      "件数や時刻の分析に利用できます。",
+      "この目的には不要です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：最小化",
+    "extra_questions": [
+      {
+        "question": "AIにバグを再現させるために利用者の本物の情報が不要な場合、どのデータを使いますか？",
+        "options": [
+          "元の個人情報をそのまま送る",
+          "秘密キーを含む全ログを送る",
+          "同じ条件を満たす架空データ"
+        ],
+        "correct": 2,
+        "feedback": [
+          "不要な外部送信です。",
+          "機密性を損ないます。",
+          "再現に必要な条件だけを保てます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：AI入力"
+      },
+      {
+        "question": "ログを一部マスキングすれば、保存期間やアクセス権は検討不要ですか？",
+        "options": [
+          "不要にはならない",
+          "常に検討不要になる",
+          "全員に公開する必要がある"
+        ],
+        "correct": 0,
+        "feedback": [
+          "他の保護も必要です。",
+          "残る情報が漏れる可能性があります。",
+          "公開する理由はありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：防御の範囲"
+      }
+    ]
+  },
+  {
+    "id": "R3-25.7",
+    "stable_id": "risk-check",
+    "chapter": "第25章",
+    "title": "安全性と失敗時の挙動をレビュー",
+    "goal": "リスクと対応する確認テストを選び、未確認を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：リスクと対応する確認テストを選び、未確認を区別する。",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html、https://sre.google/sre-book/monitoring-distributed-systems/、https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "prerequisites": [
+      "reliability",
+      "performance",
+      "privacy"
+    ],
+    "introduces": [
+      "risk-check"
+    ],
+    "body": "<p>安全性の確認では、どのデータや機能を保護したいか、どう失敗し得るか、どの対策で防ぐか、その対策をどの検査で確かめるかをつなげます。例えば他人の記録の変更を防ぐには、他の利用者の正常なIDを使った要求も拒否されるか、元の記録が変わらないかを確認します。入力形式が正しいだけでは足りません。</p><p>障害時には結果不明と確定失敗を区別し、復旧可能性を調べます。性能は条件を定めて測定し、改善後も正しい結果を確認します。以下の例では失敗時に保存済みと誤表示しない条件を読解します。</p><h3>確認用例題</h3><p>応答が失われ、保存結果は未確認という状況です。 表示を予測してください。</p><pre class=\"prediction\">def result(state):\n    if state == 'saved':\n        return '保存済み'\n    return '要確認'\nprint(result('lost-response'))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>def result(state):\n    if state == 'saved':\n        return '保存済み'\n    return '要確認'\nprint(result('lost-response'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>要確認</pre></div><p>savedだけを確認済み成功と扱います。失敗と結果不明の詳しい区分は実装の契約で追加します。</p></details><h3>章末評価</h3><p>必須問題は安全性・信頼性・性能の判断を確かめます。任意と表示された追加問題は飛ばしてよい問題です。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "不明な状態の表示",
+        "code": "def result(state):\n    if state == 'saved':\n        return '保存済み'\n    return '要確認'\nprint(result('lost-response'))",
+        "stdout": "要確認\n",
+        "task": "応答が失われ、保存結果は未確認という状況です。"
+      }
+    ],
+    "terms": [],
+    "term_context": {},
+    "question": "安全性の検査で重要なのは何ですか？",
+    "options": [
+      "リスクと対応する確認条件",
+      "ファイルの数だけ",
+      "画面の色だけ"
+    ],
+    "correct": 0,
+    "feedback": [
+      "対策の根拠を確認します。",
+      "リスクを判断できません。",
+      "保護の証拠ではありません。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：復習",
+    "extra_questions": [
+      {
+        "question": "次の仕様を確認するテストとして適切なのはどれですか？",
+        "options": [
+          "Bの変更要求を許可することだけを調べる",
+          "Bの変更を拒否しAの記録が変わらないことを調べる",
+          "Aの名前を表示できることだけを調べる"
+        ],
+        "correct": 1,
+        "feedback": [
+          "仕様と逆です。",
+          "認可とデータ保全を検証します。",
+          "変更拒否を検査していません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：認可",
+        "question_code": [
+          {
+            "label": "教材用の記録",
+            "code": "記録7の所有者はA。\nBは認証済みだが記録7の変更は不可。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c25-risk-check-1",
+        "revision": "r7-c25-v1"
+      },
+      {
+        "question": "次の調査結果に基づく採用方針はどれですか？",
+        "options": [
+          "名前が似たものをすぐ入れる",
+          "作者を推測して管理者権限で使う",
+          "公式配布元を確認するまで保留"
+        ],
+        "correct": 2,
+        "feedback": [
+          "同一の部品とは限りません。",
+          "過剰な権限です。",
+          "出所と契約を確認します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：依存",
+        "question_code": [
+          {
+            "label": "教材用の記録",
+            "code": "AI提案：demo-export-extra\n公式文書・配布元の確認なし",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c25-risk-check-2",
+        "revision": "r7-c25-v1"
+      },
+      {
+        "question": "次の状態で利用者に何を伝えますか？",
+        "options": [
+          "登録結果が不明なので状態を確認する",
+          "登録失敗と断定して再送する",
+          "必ず登録成功として表示する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "実行済みか確認します。",
+          "二重登録の可能性があります。",
+          "成功は未確認です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：障害",
+        "question_code": [
+          {
+            "label": "教材用の記録",
+            "code": "登録要求を送信後、応答が途切れた。\n保存状態はまだ調べていない。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c25-risk-check-3",
+        "revision": "r7-c25-v1"
+      },
+      {
+        "question": "次の測定から最初に調べる改善対象はどれですか？",
+        "options": [
+          "画面の配色",
+          "DB取得の時間",
+          "ファイル名の長さ"
+        ],
+        "correct": 1,
+        "feedback": [
+          "計測結果と関係がありません。",
+          "最大の時間要因です。",
+          "根拠がありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：性能",
+        "question_code": [
+          {
+            "label": "教材用の記録",
+            "code": "1件の応答 500ms\nDB取得 420ms、整形 60ms、表示 20ms",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c25-risk-check-4",
+        "revision": "r7-c25-v1"
+      },
+      {
+        "question": "次の条件でログに残す項目として適切なのはどれですか？",
+        "options": [
+          "全入力本文",
+          "利用者の秘密キー",
+          "時刻と結果コード"
+        ],
+        "correct": 2,
+        "feedback": [
+          "目的を超えています。",
+          "不要な秘密です。",
+          "件数を時間別に集計できます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：データ最小化",
+        "question_code": [
+          {
+            "label": "教材用の記録",
+            "code": "目的：時間帯別に失敗件数を集計する。\n個人の識別は不要。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c25-risk-check-5",
+        "revision": "r7-c25-v1"
+      },
+      {
+        "question": "次の結果を根拠に何を判断できますか？",
+        "options": [
+          "この検査条件で復元成功を確認した",
+          "今後のすべての障害に必ず対応できる",
+          "本番データを削除してよい"
+        ],
+        "correct": 0,
+        "feedback": [
+          "観測した条件に限った結果です。",
+          "別の失敗条件は未確認です。",
+          "破壊操作の承認ではありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：復旧証拠",
+        "question_code": [
+          {
+            "label": "教材用の記録",
+            "code": "架空のバックアップを隔離環境で復元。\n期待する3件の内容が一致。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c25-risk-check-6",
+        "revision": "r7-c25-v1"
+      },
+      {
+        "question": "キャッシュされた情報の利用を許す仕様です。次の記録で確認するべき追加条件はどれですか？",
+        "options": [
+          "表示の文字数",
+          "許容される情報の古さ",
+          "常に最新という表示"
+        ],
+        "correct": 1,
+        "feedback": [
+          "鮮度とは別です。",
+          "契約に従い利用可否を判断します。",
+          "実際の取得時点と矛盾します。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：性能と鮮度",
+        "question_code": [
+          {
+            "label": "教材用の記録",
+            "code": "現在の取得は失敗。\nキャッシュは20分前の値。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c25-risk-check-7",
+        "revision": "r7-c25-v1"
+      },
+      {
+        "question": "次の機能で権限を追加する前に何を検討しますか？",
+        "options": [
+          "どの機能でも管理者権限が必要",
+          "認証があるので全権限を追加する",
+          "読み取りだけの権限で足りるか"
+        ],
+        "correct": 2,
+        "feedback": [
+          "過剰です。",
+          "認証と権限は別です。",
+          "必要最小限の権限を判断します。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：権限の追加確認",
+        "question_code": [
+          {
+            "label": "教材用の記録",
+            "code": "予定機能：保存済みの公開商品一覧を取得する。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c25-risk-check-8",
+        "revision": "r7-c25-v1"
+      }
+    ],
+    "practice_count": 1
+  }
+]
