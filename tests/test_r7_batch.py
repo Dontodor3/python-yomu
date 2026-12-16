@@ -35,6 +35,30 @@ class BatchTests(unittest.TestCase):
         for code in ("print('AssertionError: mentioned')", "raise ValueError('AssertionError: mentioned')", "import sys; sys.exit(1)"):
             result=subprocess.run([sys.executable,"-c",code],capture_output=True,text=True)
             self.assertFalse(matches_exception(result,"AssertionError"))
+    def test_multiple_assessment_sections_and_optional_tail(self):
+        import r7_pipeline as rp
+        def q(i,assessment=None,required=True):
+            x={"question":"独立の問い "+str(i),"options":["甲","乙","丙"],"correct":i%3,
+               "feedback":["甲の説明","乙の説明","丙の説明"],"required":required,"requirement_reason":"評価"}
+            if assessment:x["assessment"]=assessment
+            return x
+        def block(name):
+            x=q(0,required=False)
+            return {**x,"id":name,"stable_id":name,"body":"説明","examples":[],"practice_count":1,
+                    "extra_questions":[q(i,name+str(i),i<6) for i in range(8)]}
+        a,b=block("a"),block("b")
+        tail={**q(2,required=False),"id":"optional","stable_id":"optional","body":"任意","examples":[],"extra_questions":[]}
+        self.assertEqual(rp.check_assessment([a,b,tail],["a","b"])[1],16)
+        for ids in (["a"],["b","a"],["a","b","optional"]):
+            with self.assertRaises(AssertionError):rp.check_assessment([a,b,tail],ids)
+        with self.assertRaises(AssertionError):rp.check_assessment([a,b,tail])
+        import copy
+        misplaced=copy.deepcopy(tail)
+        misplaced["extra_questions"]=[q(0,"outside")]
+        with self.assertRaises(AssertionError):rp.check_assessment([a,b,misplaced],["a","b"])
+        duplicate=copy.deepcopy(b);duplicate["extra_questions"][0]["assessment"]="a0"
+        with self.assertRaises(AssertionError):rp.check_assessment([a,duplicate,tail],["a","b"])
+
     def test_batch_scope(self):
         self.assertEqual(b.scope([11,12,13,14,15,16],{"carry_chapters":[11,12],"new_chapters":[13,14,15,16]}),list(range(11,17)))
         self.assertEqual(b.scope([17,18,19,20],{"new_chapters":[17,18,19,20]}),list(range(17,21)))

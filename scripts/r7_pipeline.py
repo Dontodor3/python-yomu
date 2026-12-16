@@ -298,7 +298,7 @@ def status(p,write=True):
     if write:dump(R/'PROGRESS.json',data);print({k:v for k,v in data.items() if k!='rows'})
     return data
 
-def check_assessment(lessons):
+def check_assessment(lessons, expected_assessment_ids=None):
     """Check placement, choice distribution, and exact-code non-reuse. Not a learning-effect test."""
     from collections import Counter
     questions=[q for l in lessons for q in [l]+l['extra_questions']]
@@ -306,12 +306,23 @@ def check_assessment(lessons):
     counts=Counter(q['correct'] for q in questions if len(q['options'])>=3)
     assert min(counts.get(i,0) for i in range(3))>=len(questions)//5,counts
     assert max(counts.values())<=len(questions)*0.45,counts
-    last=lessons[-1]; n=last['practice_count']; assert n>=1
-    practice=([last]+last['extra_questions'])[:n]
-    fresh=([last]+last['extra_questions'])[n:]
-    assert all(not q.get('assessment') for q in practice)
-    assert len(fresh)>=8 and len({q['assessment'] for q in fresh})==len(fresh)
-    assert len(set(q['correct'] for q in fresh))>=3
+    groups=[l for l in lessons if l.get('practice_count')]
+    if expected_assessment_ids is None:
+        assert groups==[lessons[-1]],'unexpected assessment placement'
+    else:
+        assert [l['stable_id'] for l in groups]==expected_assessment_ids,'assessment scope differs from curriculum'
+    fresh=[]
+    for section in groups:
+        n=section['practice_count']; assert n>=1
+        practice=([section]+section['extra_questions'])[:n]
+        block=([section]+section['extra_questions'])[n:]
+        assert all(not q.get('assessment') for q in practice)
+        assert len(block)>=8 and all(q.get('assessment') for q in block)
+        assert len(set(q['correct'] for q in block))>=3
+        check_choice_cues(block)
+        fresh.extend(block)
+    assert len({q['assessment'] for q in fresh})==len(fresh)
+    assert fresh==[q for q in questions if q.get('assessment')],'assessment outside declared section'
     normalize=lambda s:re.sub(r'\s+','',html.unescape(s))
     prior=normalize('\n'.join(l['body']+'\n'+'\n'.join(x['code'] for x in l['examples']) for l in lessons))
     prior+=normalize('\n'.join(q['question']+'\n'+'\n'.join(q['options'])+'\n'+'\n'.join(q['feedback']) for q in questions if not q.get('assessment')))
@@ -669,12 +680,21 @@ def check_new_pair(p,chapters):
     reports=[]
     for chapter in chapters:
         ids=chapter_ids(p,chapter); lessons=[p.current[id][1] for id in ids]
-        check_assessment(lessons)
+        expected=[x['id'] for x in p.plan['lessons'] if x['id'] in ids and x.get('routeRole')=='assessment']
+        # The historical chapters used a single terminal assessment. New chapters
+        # can declare several assessments or a final optional practice.
+        check_assessment(lessons, expected if int(chapter)>=17 else None)
         allq=[q for lesson in lessons for q in [lesson]+lesson['extra_questions']]
         fresh=[q for q in allq if q.get('assessment')]
         assert all(isinstance(q['required'],bool) and q['requirement_reason'].strip() and q['question'].strip() and all(x.strip() for x in q['options']+q['feedback']) for q in allq)
-        assert all(not q['required'] for q in ([lessons[-1]]+lessons[-1]['extra_questions'])[:lessons[-1]['practice_count']])
-        assert 6<=sum(q['required'] for q in fresh)<len(fresh)
+        for section in lessons:
+            if section.get('practice_count'):
+                rows=[section]+section['extra_questions']
+                assert all(not q['required'] for q in rows[:section['practice_count']])
+                block=rows[section['practice_count']:]
+                assert 6<=sum(q['required'] for q in block)<len(block),section['id']
+            if int(chapter)>=17 and any(x['id']==section['stable_id'] and x.get('routeRole')=='optional' for x in p.plan['lessons']):
+                assert all(not q['required'] for q in [section]+section['extra_questions']),section['id']
         visible=lambda s:re.sub(r'\s+','',html.unescape(s))
         prior=visible('\n'.join(lesson['body']+'\n'+'\n'.join(x['code'] for x in lesson['examples']) for lesson in lessons))
         prior+=visible('\n'.join(c['code'] for q in allq if not q.get('assessment') for c in q.get('question_code',[])))

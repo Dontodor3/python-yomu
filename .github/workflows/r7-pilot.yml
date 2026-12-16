@@ -36,6 +36,13 @@ jobs:
       - run: python scripts/r7_pipeline.py chapter910
       - run: python scripts/r7_pipeline.py chapter1112
       - run: python scripts/r7_batch.py
+      - name: Verify isolated chapter 18 pytest examples
+        run: |
+          if test -f docs/education/r7/drafts/chapter18.json || test -f src/redesign-r3/chapter18.json; then
+            python -m venv "$RUNNER_TEMP/r7-pytest"
+            "$RUNNER_TEMP/r7-pytest/bin/python" -m pip install pytest==9.0.2
+            "$RUNNER_TEMP/r7-pytest/bin/python" tests/r7_pytest_isolated.py
+          fi
       - name: Prepare all chapter packets
         run: |
           for path in src/redesign-r3/chapter*.json; do

@@ -306,6 +306,20 @@ def main():
         job_log_sha256=hashlib.sha256(raw_logs).hexdigest(),
         normalized_job_log_sha256=hashlib.sha256(logs.encode("utf-8")).hexdigest(),
         log_report_matched=True,review_packets="r7-pilot-evidence artifact; repository manuscripts canonical")
+    if 18 in chapters:
+        require(any(x["name"]=="Verify isolated chapter 18 pytest examples" for x in job["steps"]), "missing isolated pytest step")
+        pytest_path=args.artifact/"r7-work"/"chapter18-pytest.json"
+        pytest_report=load(pytest_path)
+        fixture_path=ROOT/"tests/fixtures/r7-chapter18-pytest.json"
+        fixture=load(fixture_path)
+        require(pytest_report["fixture_sha256"]==sha(fixture_path) and pytest_report["pytest"]==fixture["pytest"] and pytest_report["lesson_id"]=="R3-18.8","pytest fixture/version mismatch")
+        require(len(pytest_report["results"])==len(fixture["expected"]),"pytest result scope mismatch")
+        for result,case in zip(pytest_report["results"],fixture["expected"]):
+            require(all(result[k]==case[k] for k in ("multiplier","exit_code","summary")) and case["summary"] in result["stdout"],"pytest outcome mismatch")
+            if "assertion" in case:require(case["assertion"] in result["stdout"],"pytest assertion evidence missing")
+        match=re.findall(r"\bPYTEST_ISOLATED (\{[^\r\n]+\})",logs)
+        require(len(match)==1 and json.loads(match[0])==pytest_report,"pytest report/log mismatch")
+        verification["isolated_pytest"]={"report_sha256":sha(pytest_path),"report":pytest_report}
     if isinstance(e.get("batch"),dict) and e["batch"].get("carry_chapters"):
         from r7_batch import check_carry
         check_carry(project,e)
