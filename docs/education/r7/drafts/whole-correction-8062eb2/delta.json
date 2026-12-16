@@ -21,7 +21,10 @@
     "X-16",
     "X-17",
     "X-18",
-    "X-19"
+    "X-19",
+    "X-20",
+    "X-21",
+    "X-22"
   ],
   "changes": [
     {
@@ -861,6 +864,247 @@
         "revision": "r7-whole-correction4"
       },
       "reason": "F25: 条件と判断の対象を明確化。"
+    },
+    {
+      "issue": "X-20",
+      "chapter": 22,
+      "lesson": "network",
+      "path": "body",
+      "before": "<p>自分のPCで保存済みの表を集計する場合、必要なデータはPC内にあります。一方、別の場所で更新される記録を知りたい場合には、他のコンピュータから取得する必要があるかもしれません。機器同士がデータを交換できるよう接続された仕組みを<span data-reviewed-term=\"c22_network\">ネットワーク</span>と呼びます。インターネットはその大規模な一例です。</p><p>ブラウザが情報を要求し、別のプログラムが内容を返す状況では、要求する側を<span data-reviewed-term=\"c22_client\">クライアント</span>、提供する側を<span data-reviewed-term=\"c22_server\">サーバー</span>と呼びます。サーバーは必ずしも専用の機械ではありません。同じPCで両方のプログラムが動く場合もあります。どちらの役割かは、ここで何を要求し何を提供するかで判断します。</p><p>次の図は一回の情報取得を単純化したものです。左の枠は利用者側のプログラム、右の枠はサービス側のプログラムです。矢印はデータの送信方向で、上が要求、下が応答です。実際の通信は複数の機器や処理を経由する場合があります。</p><div class=\"edu-table\"><table><thead><tr><th>利用者側</th><th>データの移動</th><th>提供側</th></tr></thead><tbody><tr><td>ブラウザ</td><td>記録を要求 →</td><td>サービス</td></tr><tr><td>ブラウザ</td><td>← 記録を返す</td><td>サービス</td></tr></tbody></table></div><p>通信には相手を指定する情報も必要です。IP（Internet Protocol）という通信規則で利用する<span data-reviewed-term=\"c22_ip\">IPアドレス</span>は通信先などの指定に使います。人が利用しやすい名前として<span data-reviewed-term=\"c22_domain\">ドメイン名</span>が使われ、<span data-reviewed-term=\"c22_dns\">DNS</span>でその名前に関連するアドレスなどを調べられます。一つのアドレスで複数のサービスを扱うとき、データの伝送に使うTCPなどの規則では<span data-reviewed-term=\"c22_port\">ポート</span>という番号も利用します。例えば同じコンピュータが複数の通信サービスを提供している場合、ポート番号が接続先のサービスを区別する情報の一つになります。名前、アドレス、サービスの番号は役割が違います。</p><p>宛先が分かっても、送ったデータの意味を双方が同じ規則で理解しなければ利用できません。こうした規則が<span data-reviewed-term=\"c22_protocol\">通信プロトコル</span>です。次節でWebの通信規則であるHTTPを学びます。教材のexample.invalidは説明用の名前であり、アクセスする必要はありません。</p>",
+      "after": "<p>自分のPCで保存済みの表を集計する場合、必要なデータはPC内にあります。一方、別の場所で更新される記録を知りたい場合には、他のコンピュータから取得する必要があるかもしれません。機器同士がデータを交換できるよう接続された仕組みを<span data-reviewed-term=\"c22_network\">ネットワーク</span>と呼びます。インターネットはその大規模な一例です。</p><p>ブラウザが情報を要求し、別のプログラムが内容を返す状況では、要求する側を<span data-reviewed-term=\"c22_client\">クライアント</span>、提供する側を<span data-reviewed-term=\"c22_server\">サーバー</span>と呼びます。サーバーは必ずしも専用の機械ではありません。同じPCで両方のプログラムが動く場合もあります。どちらの役割かは、ここで何を要求し何を提供するかで判断します。</p><p>次の図は一回の情報取得を単純化したものです。左の枠は利用者側のプログラム、右の枠はサービス側のプログラムです。矢印はデータの送信方向で、上が要求、下が応答です。実際の通信は複数の機器や処理を経由する場合があります。</p><div class=\"edu-table\"><table><thead><tr><th>利用者側</th><th>データの移動</th><th>提供側</th></tr></thead><tbody><tr><td>ブラウザ</td><td>記録を要求 →</td><td>サービス</td></tr><tr><td>ブラウザ</td><td>← 記録を返す</td><td>サービス</td></tr></tbody></table></div><p>通信には相手を指定する情報も必要です。IP（Internet Protocol）という通信規則で利用する<span data-reviewed-term=\"c22_ip\">IPアドレス</span>は通信先などの指定に使います。人が利用しやすい名前として<span data-reviewed-term=\"c22_domain\">ドメイン名</span>が使われ、<span data-reviewed-term=\"c22_dns\">DNS</span>でその名前に関連するアドレスなどを調べられます。一つのアドレスで複数のサービスを扱うとき、データの伝送に使うTCPなどの規則では<span data-reviewed-term=\"c22_port\">ポート</span>という番号も利用します。例えば同じコンピュータが複数の通信サービスを提供している場合、ポート番号が接続先のサービスを区別する情報の一つになります。名前、アドレス、サービスの番号は役割が違います。</p><p>宛先が分かっても、送ったデータの意味を双方が同じ規則で理解しなければ利用できません。こうした規則が<span data-reviewed-term=\"c22_protocol\">通信プロトコル</span>です。次節でWebの通信規則であるHTTPを学びます。教材のexample.invalidは説明用の名前であり、アクセスする必要はありません。</p>\n<h3>名前・接続先・要求内容の役割</h3><p>例えばブラウザで在庫一覧を取得する場面を考えます。ドメイン名は接続先を名前で指定するために使い、DNSによって対応するIPアドレスなどを調べます。一つの名前に複数のアドレスが対応する場合もあります。IPアドレスとポート番号は、どこへ通信するかに関係します。一方、HTTPのメソッドやパスは、接続した相手に何を要求するかを表します。住所が分かることと、そこで何を頼むかが決まることは別です。同じコンピュータ上の二つのプログラムがこのような役割を分担することもあります。</p>",
+      "reason": "因果関係と具体的な検査手順を補足"
+    },
+    {
+      "issue": "X-20",
+      "chapter": 22,
+      "lesson": "api-contract",
+      "path": "body",
+      "before": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。HTTPで利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。JSONとして正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>",
+      "after": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。HTTPで利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。JSONとして正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>\n<h3>成功を段階ごとに判定する</h3><p>在庫数を取得する処理では、まず応答を受信できたか、次に期待する状態コードか、それから本文をJSONとして読み取れるかを確認します。さらに、読み取った値にcountが存在し、その型と範囲が仕様に合うことを確認します。例えばcountが欠けている場合、nullの場合、trueの場合、文字列の「5」の場合はいずれもこの契約に違反します。整数の0は正常な在庫数です。404や通信失敗を0へ置き換えると、実際に在庫がないのか取得できなかったのかを区別できません。失敗時にどの情報を利用者に返すかも契約として決めます。</p>",
+      "reason": "因果関係と具体的な検査手順を補足"
+    },
+    {
+      "issue": "X-20",
+      "chapter": 22,
+      "lesson": "remote-failure",
+      "path": "body",
+      "before": "<p>外部サービスが一時的に混雑している場合、少し後で同じ要求を送ると成功することがあります。失敗した処理をもう一度試すことを<span data-reviewed-term=\"c22_retry\">再試行</span>と呼びます。ただし、どの失敗にも再試行が適切とは限りません。入力条件が不正な400なら、同じ要求を繰り返しても問題は直らない場合があります。</p><p>サービスは単位時間などで要求の量を制限する<span data-reviewed-term=\"c22_rate_limit\">レート制限</span>を設けることがあります。429は要求が多すぎる状態を表し、Retry-Afterというヘッダーで再試行までの時間を示す場合があります。503などの一時的な障害も、契約・応答・回数上限を見て判断します。<span data-reviewed-term=\"c22_backoff\">指数バックオフ</span>では基本待機時間に一定倍率を繰り返し掛けます。例えば1秒から2倍ずつ増やすと1、2、4秒になります。実運用では待機間隔の上限を設けることもあります。実際には多数のクライアントが同時に再試行しないよう時間にばらつきを加える方式もあります。</p><p>再試行で特に重要なのは、応答を受け取れなかったからといってサーバーでの処理も失敗したとは限らないことです。登録や決済などが完了した後に通信が切れた場合、同じ要求を送ると二重登録になる恐れがあります。同じ操作を繰り返しても意図された効果が一回と同じである性質が<span data-reviewed-term=\"c22_idempotency\">冪等性</span>です。</p><pre><code>stock = 10\nfor _ in range(2):\n    stock = 5\nprint(stock)\n\nstock = 10\nfor _ in range(2):\n    stock += 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n20</pre></div><p>上半分では同じ値5へ設定する操作を二回行っても結果は5です。下半分では5を加える処理を二回行うため20になります。一度なら15なので効果が異なります。実際のHTTPメソッドではGETなどの意図や、PUT/DELETEの冪等性の規定がありますが、サーバー側の実装が契約を守っているか、再試行の対象の意味が同じかを確認します。POSTの再試行は安全だと無条件に判断しません。サービスが提供する重複防止用のキーや処理状態確認などの契約を使います。</p><pre><code>responses = [503, 503, 200]\nmax_attempts = 3\nfor attempt, status in enumerate(responses[:max_attempts], start=1):\n    print(attempt, status)\n    if status == 200:\n        break\n    if status not in (429, 503):\n        break</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 503\n2 503\n3 200</pre></div><p>この例は応答コードを並べた教材内の模擬処理です。実通信も待機も行いません。responsesの先頭から最大三件だけを調べます。200なら終了し、429・503以外の失敗でも終了します。ここでは再試行できる取得操作を想定し、実サービスの契約による可否判断や待機は省いています。例えば400が最初なら再試行しません。実際の再試行では対象の操作が繰返し可能か、失敗が一時的か、待機・回数・全体時間の上限があるかを先に決めます。成功が不明なら不明と伝え、状態を確認する経路を設けます。</p>",
+      "after": "<p>外部サービスが一時的に混雑している場合、少し後で同じ要求を送ると成功することがあります。失敗した処理をもう一度試すことを<span data-reviewed-term=\"c22_retry\">再試行</span>と呼びます。ただし、どの失敗にも再試行が適切とは限りません。入力条件が不正な400なら、同じ要求を繰り返しても問題は直らない場合があります。</p><p>サービスは単位時間などで要求の量を制限する<span data-reviewed-term=\"c22_rate_limit\">レート制限</span>を設けることがあります。429は要求が多すぎる状態を表し、Retry-Afterというヘッダーで再試行までの時間を示す場合があります。503などの一時的な障害も、契約・応答・回数上限を見て判断します。<span data-reviewed-term=\"c22_backoff\">指数バックオフ</span>では基本待機時間に一定倍率を繰り返し掛けます。例えば1秒から2倍ずつ増やすと1、2、4秒になります。実運用では待機間隔の上限を設けることもあります。実際には多数のクライアントが同時に再試行しないよう時間にばらつきを加える方式もあります。</p><p>再試行で特に重要なのは、応答を受け取れなかったからといってサーバーでの処理も失敗したとは限らないことです。登録や決済などが完了した後に通信が切れた場合、同じ要求を送ると二重登録になる恐れがあります。同じ操作を繰り返しても意図された効果が一回と同じである性質が<span data-reviewed-term=\"c22_idempotency\">冪等性</span>です。</p><pre><code>stock = 10\nfor _ in range(2):\n    stock = 5\nprint(stock)\n\nstock = 10\nfor _ in range(2):\n    stock += 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n20</pre></div><p>上半分では同じ値5へ設定する操作を二回行っても結果は5です。下半分では5を加える処理を二回行うため20になります。一度なら15なので効果が異なります。実際のHTTPメソッドではGETなどの意図や、PUT/DELETEの冪等性の規定がありますが、サーバー側の実装が契約を守っているか、再試行の対象の意味が同じかを確認します。POSTの再試行は安全だと無条件に判断しません。サービスが提供する重複防止用のキーや処理状態確認などの契約を使います。</p><pre><code>responses = [503, 503, 200]\nmax_attempts = 3\nfor attempt, status in enumerate(responses[:max_attempts], start=1):\n    print(attempt, status)\n    if status == 200:\n        break\n    if status not in (429, 503):\n        break</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 503\n2 503\n3 200</pre></div><p>この例は応答コードを並べた教材内の模擬処理です。実通信も待機も行いません。responsesの先頭から最大三件だけを調べます。200なら終了し、429・503以外の失敗でも終了します。ここでは再試行できる取得操作を想定し、実サービスの契約による可否判断や待機は省いています。例えば400が最初なら再試行しません。実際の再試行では対象の操作が繰返し可能か、失敗が一時的か、待機・回数・全体時間の上限があるかを先に決めます。成功が不明なら不明と伝え、状態を確認する経路を設けます。</p>\n<h3>再試行する前に判断すること</h3><p>503が返った場合でも、まず同じ要求を繰り返してよいか確認します。取得なら再試行できることがありますが、注文の追加などでは最初の要求が既に処理された可能性を調べなければなりません。次に一時的な失敗か、入力や権限の修正が必要な失敗かを区別します。429ならサービスが示した待機条件を尊重します。再試行できる場合でも、待機時間・試行回数・全体の時間の上限を決めます。例えば最初の試行を含めて最大三回なら、追加の再試行は最大二回です。上限までに成功を確認できなければ、成功として扱わず失敗または結果不明を伝えます。</p>",
+      "reason": "因果関係と具体的な検査手順を補足"
+    },
+    {
+      "issue": "X-21",
+      "chapter": 23,
+      "lesson": "schema",
+      "path": "body",
+      "before": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の行を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の列や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次は外部キーの働きだけを観察する独立した簡略例です。先の表にあった書籍のtitle列は省きます。SQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLはNULLを許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないので<span data-reviewed-term=\"c23_integrity_error\">IntegrityError</span>が発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>SQLの<span data-reviewed-term=\"c23_null\">NULL</span>は値がない、または不明であることなどを表す特別な標識です。著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>",
+      "after": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の行を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の列や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次は外部キーの働きだけを観察する独立した簡略例です。先の表にあった書籍のtitle列は省きます。SQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLはNULLを許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないので<span data-reviewed-term=\"c23_integrity_error\">IntegrityError</span>が発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>SQLの<span data-reviewed-term=\"c23_null\">NULL</span>は値がない、または不明であることなどを表す特別な標識です。著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>\n<h3>制約は何を保証するか</h3><p>書籍のauthor_idに99が入り、著者表に99が存在しない場合を考えます。有効な外部キー制約はこの不整合を拒否します。一方、この列がNULLを許すなら、著者が未確定であることをNULLで記録できます。著者の指定を必須にするなら別途NOT NULLなどの条件が必要です。同じ主キーが二つの行に存在しないこと、参照先が存在すること、入力が業務上有効であることは別々の条件です。SQLiteの通常の表で宣言した型だけでは、すべての入力が期待した型になるとは限りません。アプリでの入力検査とDBの制約を組み合わせ、どの違反をどちらで防ぐかを確認します。</p>",
+      "reason": "因果関係と具体的な検査手順を補足"
+    },
+    {
+      "issue": "X-21",
+      "chapter": 23,
+      "lesson": "join-db",
+      "path": "body",
+      "before": "<p>著者と書籍を別の表に保存しているとき、書籍名と著者名を一緒に表示したい場合があります。関連する表の行を組み合わせて結果を作るSQLの操作を<span data-reviewed-term=\"c23_join\">JOIN</span>と呼びます。</p><div class=\"edu-table\"><table><thead><tr><th>authors.id</th><th>authors.name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>books.id</th><th>books.title</th><th>books.author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>空</td><td>NULL</td></tr></tbody></table></div><p>一行ずつ対応する著者を探します。books.author_id = authors.idという<span data-reviewed-term=\"c23_join_condition\">結合条件</span>では、海の1は著者表の1に対応します。空はauthor_idがNULLで対応する行がありません。<span data-reviewed-term=\"c23_inner_join\">INNER JOIN</span>は条件に合う組合せだけを、<span data-reviewed-term=\"c23_left_join\">LEFT JOIN</span>は左側のbooksの各行を残して結果を作ります。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT, author_id INTEGER)')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute(\"INSERT INTO books VALUES (10, '海', 1), (11, '空', NULL)\")\nfor join in ['INNER JOIN', 'LEFT JOIN']:\n    # 教材内の固定された二つのSQL句だけを選ぶ\n    sql = 'SELECT books.title, authors.name FROM books ' + join + ' authors ON books.author_id = authors.id ORDER BY books.id'\n    print(db.execute(sql).fetchall())\nprint(db.execute('SELECT COUNT(*) FROM books').fetchone())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[('海', '青木')]\n[('海', '青木'), ('空', None)]\n(2,)</pre></div><p>一つ目の結果は海と青木だけです。二つ目は空も残り、対応する著者名のSQL上のNULLはsqlite3によってPythonのNoneへ変換されます。最後のCOUNT(*)は元のbooksが二行のままだと示しています。この問い合わせは元の二表を永久に一つにする操作ではありません。結果は書籍名と著者名の組合せを表す別のデータです。</p><p>コード中のjoinは教材が固定した二つのSQL句から選びます。利用者が入力した任意の文字列をSQLへ連結する設計とは異なります。安全な値の渡し方は後の節で扱います。結合条件によっては一行が複数の行と対応し、結果の行数が増えることもあります。例えば一人の著者に二冊が対応する場合、著者を起点に二冊の組合せが得られます。</p><p>一冊に複数の著者がいて、一人の著者も複数の書籍に関わる<span data-reviewed-term=\"c23_many_many\">多対多</span>では、書籍IDと著者IDを組にした対応表を用いる設計ができます。必要な出力に合わせ、どの表のどの行を残すかを決めてください。</p>",
+      "after": "<p>著者と書籍を別の表に保存しているとき、書籍名と著者名を一緒に表示したい場合があります。関連する表の行を組み合わせて結果を作るSQLの操作を<span data-reviewed-term=\"c23_join\">JOIN</span>と呼びます。</p><div class=\"edu-table\"><table><thead><tr><th>authors.id</th><th>authors.name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>books.id</th><th>books.title</th><th>books.author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>空</td><td>NULL</td></tr></tbody></table></div><p>一行ずつ対応する著者を探します。books.author_id = authors.idという<span data-reviewed-term=\"c23_join_condition\">結合条件</span>では、海の1は著者表の1に対応します。空はauthor_idがNULLで対応する行がありません。<span data-reviewed-term=\"c23_inner_join\">INNER JOIN</span>は条件に合う組合せだけを、<span data-reviewed-term=\"c23_left_join\">LEFT JOIN</span>は左側のbooksの各行を残して結果を作ります。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT, author_id INTEGER)')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute(\"INSERT INTO books VALUES (10, '海', 1), (11, '空', NULL)\")\nfor join in ['INNER JOIN', 'LEFT JOIN']:\n    # 教材内の固定された二つのSQL句だけを選ぶ\n    sql = 'SELECT books.title, authors.name FROM books ' + join + ' authors ON books.author_id = authors.id ORDER BY books.id'\n    print(db.execute(sql).fetchall())\nprint(db.execute('SELECT COUNT(*) FROM books').fetchone())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[('海', '青木')]\n[('海', '青木'), ('空', None)]\n(2,)</pre></div><p>一つ目の結果は海と青木だけです。二つ目は空も残り、対応する著者名のSQL上のNULLはsqlite3によってPythonのNoneへ変換されます。最後のCOUNT(*)は元のbooksが二行のままだと示しています。この問い合わせは元の二表を永久に一つにする操作ではありません。結果は書籍名と著者名の組合せを表す別のデータです。</p><p>コード中のjoinは教材が固定した二つのSQL句から選びます。利用者が入力した任意の文字列をSQLへ連結する設計とは異なります。安全な値の渡し方は後の節で扱います。結合条件によっては一行が複数の行と対応し、結果の行数が増えることもあります。例えば一人の著者に二冊が対応する場合、著者を起点に二冊の組合せが得られます。</p><p>一冊に複数の著者がいて、一人の著者も複数の書籍に関わる<span data-reviewed-term=\"c23_many_many\">多対多</span>では、書籍IDと著者IDを組にした対応表を用いる設計ができます。必要な出力に合わせ、どの表のどの行を残すかを決めてください。</p>\n<h3>結果の行数と元の表の行数</h3><p>著者表に青木が一人、書籍表にその著者の本が二冊ある場合、著者を左側とする結合では、青木と一冊目、青木と二冊目という二つの組合せが得られます。一人の著者から二行の結果が作られても、著者表に青木が二人登録されたわけではありません。また、LEFT JOINで対応のない行を残した後、右側の列に対するWHERE条件でNULLの行を除外すると、対応のない行が結果から消える場合があります。何を残す必要があるかという仕様から結合条件と絞り込み条件を考え、行数と内容を検証します。</p>",
+      "reason": "因果関係と具体的な検査手順を補足"
+    },
+    {
+      "issue": "X-21",
+      "chapter": 23,
+      "lesson": "write-db",
+      "path": "body",
+      "before": "<p>問い合わせで情報を得るだけでなく、在庫や記録を変更する場合があります。新しい行を追加する<span data-reviewed-term=\"c23_insert\">INSERT</span>、既存行の値を変える<span data-reviewed-term=\"c23_update\">UPDATE</span>、行を取り除く<span data-reviewed-term=\"c23_delete\">DELETE</span>は、それぞれ別の操作です。</p><div class=\"edu-table\"><table><thead><tr><th>文の例</th><th>影響</th></tr></thead><tbody><tr><td>INSERT INTO stock VALUES (3, 7)</td><td>新しい行を追加</td></tr><tr><td>UPDATE stock SET count=4 WHERE id=1</td><td>id=1の個数を4へ変更</td></tr><tr><td>DELETE FROM stock WHERE id=2</td><td>id=2の行を削除</td></tr></tbody></table></div><p>UPDATEやDELETEでWHEREを省くと、対象表の全行が変更対象になります。実データでは、事前に同じ条件のSELECTで対象を確認し、変更の許可・バックアップ・復元方法を確かめます。教材では実ファイルを使いません。</p><p>複数の変更を一つの単位として扱う<span data-reviewed-term=\"c23_transaction\">トランザクション</span>を利用すると、途中で一部だけ成功した状態を避けられる場合があります。例えば一つ目の更新と二つ目の更新をまとめて実行し、両方成功なら<span data-reviewed-term=\"c23_commit\">COMMIT</span>で確定、途中で失敗なら<span data-reviewed-term=\"c23_rollback\">ROLLBACK</span>で未確定の変更を取り消す設計です。BEGINはここから一つの変更単位を開始するSQL文です。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('CREATE TABLE stock (id INTEGER PRIMARY KEY, count INTEGER NOT NULL CHECK(count &gt;= 0))')\ndb.execute('INSERT INTO stock VALUES (1, 5), (2, 3)')\ndb.execute('BEGIN')\ntry:\n    db.execute('UPDATE stock SET count = count - 2 WHERE id = 1')\n    db.execute('UPDATE stock SET count = -1 WHERE id = 2')\n    db.execute('COMMIT')\nexcept sqlite3.IntegrityError:\n    db.execute('ROLLBACK')\n    print('変更を取消')\nprint(db.execute('SELECT id, count FROM stock ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>変更を取消\n[(1, 5), (2, 3)]</pre></div><p>この例はCPython 3.12以降を対象に、autocommit=TrueでPython側の暗黙のトランザクション管理を行わず、BEGIN、COMMIT、ROLLBACKをSQL文として明示しています。ここで使うのはdb.execute('COMMIT')などのSQL文であり、接続のcommit()やrollback()メソッドとは区別します。最初の更新でid=1の個数は5から3になります。二つ目の更新では負数が<span data-reviewed-term=\"c23_check\">CHECK制約</span>に違反するため例外が発生し、ROLLBACKが実行されます。最後の行は元の5と3です。一つ目も未確定だったため取り消されています。</p><p>既に確定した変更がROLLBACKでいつでも元へ戻るわけではありません。また、エラーが起きるだけであらゆるDBMSがトランザクション全体を自動で取り消すとは限りません。契約に合わせ例外処理と終了処理を設計します。トランザクションの性質を整理する<span data-reviewed-term=\"c23_acid\">ACID</span>もありますが、まず対象変更の範囲、確定されたか、失敗時に何が残るかを説明できるようにします。</p>",
+      "after": "<p>問い合わせで情報を得るだけでなく、在庫や記録を変更する場合があります。新しい行を追加する<span data-reviewed-term=\"c23_insert\">INSERT</span>、既存行の値を変える<span data-reviewed-term=\"c23_update\">UPDATE</span>、行を取り除く<span data-reviewed-term=\"c23_delete\">DELETE</span>は、それぞれ別の操作です。</p><div class=\"edu-table\"><table><thead><tr><th>文の例</th><th>影響</th></tr></thead><tbody><tr><td>INSERT INTO stock VALUES (3, 7)</td><td>新しい行を追加</td></tr><tr><td>UPDATE stock SET count=4 WHERE id=1</td><td>id=1の個数を4へ変更</td></tr><tr><td>DELETE FROM stock WHERE id=2</td><td>id=2の行を削除</td></tr></tbody></table></div><p>UPDATEやDELETEでWHEREを省くと、対象表の全行が変更対象になります。実データでは、事前に同じ条件のSELECTで対象を確認し、変更の許可・バックアップ・復元方法を確かめます。教材では実ファイルを使いません。</p><p>複数の変更を一つの単位として扱う<span data-reviewed-term=\"c23_transaction\">トランザクション</span>を利用すると、途中で一部だけ成功した状態を避けられる場合があります。例えば一つ目の更新と二つ目の更新をまとめて実行し、両方成功なら<span data-reviewed-term=\"c23_commit\">COMMIT</span>で確定、途中で失敗なら<span data-reviewed-term=\"c23_rollback\">ROLLBACK</span>で未確定の変更を取り消す設計です。BEGINはここから一つの変更単位を開始するSQL文です。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('CREATE TABLE stock (id INTEGER PRIMARY KEY, count INTEGER NOT NULL CHECK(count &gt;= 0))')\ndb.execute('INSERT INTO stock VALUES (1, 5), (2, 3)')\ndb.execute('BEGIN')\ntry:\n    db.execute('UPDATE stock SET count = count - 2 WHERE id = 1')\n    db.execute('UPDATE stock SET count = -1 WHERE id = 2')\n    db.execute('COMMIT')\nexcept sqlite3.IntegrityError:\n    db.execute('ROLLBACK')\n    print('変更を取消')\nprint(db.execute('SELECT id, count FROM stock ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>変更を取消\n[(1, 5), (2, 3)]</pre></div><p>この例はCPython 3.12以降を対象に、autocommit=TrueでPython側の暗黙のトランザクション管理を行わず、BEGIN、COMMIT、ROLLBACKをSQL文として明示しています。ここで使うのはdb.execute('COMMIT')などのSQL文であり、接続のcommit()やrollback()メソッドとは区別します。最初の更新でid=1の個数は5から3になります。二つ目の更新では負数が<span data-reviewed-term=\"c23_check\">CHECK制約</span>に違反するため例外が発生し、ROLLBACKが実行されます。最後の行は元の5と3です。一つ目も未確定だったため取り消されています。</p><p>既に確定した変更がROLLBACKでいつでも元へ戻るわけではありません。また、エラーが起きるだけであらゆるDBMSがトランザクション全体を自動で取り消すとは限りません。契約に合わせ例外処理と終了処理を設計します。トランザクションの性質を整理する<span data-reviewed-term=\"c23_acid\">ACID</span>もありますが、まず対象変更の範囲、確定されたか、失敗時に何が残るかを説明できるようにします。</p>\n<h3>途中の状態と確定した状態を区別する</h3><p>上の在庫例では開始前の個数が5と3です。一件目を更新した時点では、そのトランザクション内で3と3になります。しかし二件目の更新で制約違反が起こり、ROLLBACKを実行すると5と3へ戻ります。二件とも成功してCOMMITした場合とは異なる結果です。このため、途中のUPDATEが成功したという事実だけで処理全体の成功を判断できません。トランザクション内の各処理、確定または取消の結果、最後のデータの状態を確認します。失敗時にどの接続のどの変更を取り消すのかも明確にしておく必要があります。</p>",
+      "reason": "因果関係と具体的な検査手順を補足"
+    },
+    {
+      "issue": "X-22",
+      "chapter": 24,
+      "lesson": "web-ui",
+      "path": "body",
+      "before": "<p>ブラウザで入力欄を表示し、利用者が入力した作業名を送る画面を考えます。Pythonはサーバー側の処理などに使えますが、ブラウザが受け取る画面の文書には<span data-reviewed-term=\"c24_html\">HTML</span>などが使われます。HTMLは文書の内容や構造を表す言語で、通常は計算の手順を書くためのPythonとは役割が異なります。</p><p>以下は説明用HTMLの一部です。教材内のコード欄で読むための記録であり、実際に送信するフォームではありません。</p><p>HTMLの例</p><pre class=\"prediction\">&lt;form action=\"/tasks\" method=\"post\"&gt;\n  &lt;label for=\"task\"&gt;作業名&lt;/label&gt;\n  &lt;input id=\"task\" name=\"name\" required&gt;\n  &lt;button type=\"submit\"&gt;登録&lt;/button&gt;\n&lt;/form&gt;</pre><p>formで囲む範囲は<span data-reviewed-term=\"c24_form\">フォーム</span>です。actionは送信先、methodはHTTPのメソッドを表します。labelのforとinputのidがtaskで一致しているため、入力欄と表示名を対応付けています。name=\"name\"は送信データの項目名です。idは文書中の要素を識別する値で、データベースの行のIDとは別の用途です。requiredはブラウザで必須入力の検査に使われますが、サーバー側の検証は引き続き必要です。</p><p>文書の配置や色などを指定する<span data-reviewed-term=\"c24_css\">CSS</span>、プログラムとして操作に応じた処理を記述する<span data-reviewed-term=\"c24_js\">JavaScript</span>も利用できます。HTMLからブラウザが構成した文書をプログラムで操作する仕組みが<span data-reviewed-term=\"c24_dom\">DOM</span>です。</p><p>CSSの例</p><pre class=\"prediction\">input { width: 12rem; }\nbutton { font-weight: bold; }</pre><p>JavaScriptの例（独立した操作例）</p><pre class=\"prediction\">const field = document.getElementById('task');\nfield.addEventListener('input', () =&gt; {\n  console.log('入力が変化した');\n});</pre><p>CSSのinputは入力欄を選ぶ指定です。JavaScriptの一行目はtaskというIDの要素を取得し、二行目から入力が変化した時の処理を登録しています。このような操作や状態変化を<span data-reviewed-term=\"c24_event\">イベント</span>と呼びます。このJavaScriptは先のHTMLのtaskという要素が作られた後に実行することを前提とします。イベントが起きるたびに開発者向けのコンソールへ通知するだけで、送信や保存はしていません。細かな文法は覚えなくて構いません。</p><p>利用者がキーボードや読み上げ機能などでも操作できる性質を<span data-reviewed-term=\"c24_accessibility\">アクセシビリティ</span>と呼びます。入力欄の名前を明示し、見た目だけで意味を伝えないことが重要です。HTMLやCSSが見えることと、データが保存されたことは別です。</p>",
+      "after": "<p>ブラウザで入力欄を表示し、利用者が入力した作業名を送る画面を考えます。Pythonはサーバー側の処理などに使えますが、ブラウザが受け取る画面の文書には<span data-reviewed-term=\"c24_html\">HTML</span>などが使われます。HTMLは文書の内容や構造を表す言語で、通常は計算の手順を書くためのPythonとは役割が異なります。</p><p>以下は説明用HTMLの一部です。教材内のコード欄で読むための記録であり、実際に送信するフォームではありません。</p><p>HTMLの例</p><pre class=\"prediction\">&lt;form action=\"/tasks\" method=\"post\"&gt;\n  &lt;label for=\"task\"&gt;作業名&lt;/label&gt;\n  &lt;input id=\"task\" name=\"name\" required&gt;\n  &lt;button type=\"submit\"&gt;登録&lt;/button&gt;\n&lt;/form&gt;</pre><p>formで囲む範囲は<span data-reviewed-term=\"c24_form\">フォーム</span>です。actionは送信先、methodはHTTPのメソッドを表します。labelのforとinputのidがtaskで一致しているため、入力欄と表示名を対応付けています。name=\"name\"は送信データの項目名です。idは文書中の要素を識別する値で、データベースの行のIDとは別の用途です。requiredはブラウザで必須入力の検査に使われますが、サーバー側の検証は引き続き必要です。</p><p>文書の配置や色などを指定する<span data-reviewed-term=\"c24_css\">CSS</span>、プログラムとして操作に応じた処理を記述する<span data-reviewed-term=\"c24_js\">JavaScript</span>も利用できます。HTMLからブラウザが構成した文書をプログラムで操作する仕組みが<span data-reviewed-term=\"c24_dom\">DOM</span>です。</p><p>CSSの例</p><pre class=\"prediction\">input { width: 12rem; }\nbutton { font-weight: bold; }</pre><p>JavaScriptの例（独立した操作例）</p><pre class=\"prediction\">const field = document.getElementById('task');\nfield.addEventListener('input', () =&gt; {\n  console.log('入力が変化した');\n});</pre><p>CSSのinputは入力欄を選ぶ指定です。JavaScriptの一行目はtaskというIDの要素を取得し、二行目から入力が変化した時の処理を登録しています。このような操作や状態変化を<span data-reviewed-term=\"c24_event\">イベント</span>と呼びます。このJavaScriptは先のHTMLのtaskという要素が作られた後に実行することを前提とします。イベントが起きるたびに開発者向けのコンソールへ通知するだけで、送信や保存はしていません。細かな文法は覚えなくて構いません。</p><p>利用者がキーボードや読み上げ機能などでも操作できる性質を<span data-reviewed-term=\"c24_accessibility\">アクセシビリティ</span>と呼びます。入力欄の名前を明示し、見た目だけで意味を伝えないことが重要です。HTMLやCSSが見えることと、データが保存されたことは別です。</p>\n<h3>画面の入力が処理へ渡るまで</h3><p>上のフォームで作業名に「点検」と入力して登録を選ぶと、通常はPOST /tasksの要求にnameという項目と入力値が含まれます。id=\"task\"は画面内のラベルと入力欄を対応付ける識別値で、送信する項目名nameとは役割が異なります。サーバー側では受け取った値を取り出し、空でないなどの条件を検査してから保存処理へ渡します。画面で入力できたこと、要求が送られたこと、処理側で受理されたこと、保存されたことを別々に確認します。</p>",
+      "reason": "因果関係と具体的な検査手順を補足"
+    },
+    {
+      "issue": "X-22",
+      "chapter": 24,
+      "lesson": "service-data",
+      "path": "body",
+      "before": "<p>作業を登録する機能では、入力の名前が許容条件に合うか判断し、保存し、利用者に結果を伝える必要があります。複数の画面から同じ登録を行うなら、登録規則を一か所にまとめると変更の矛盾を減らせる場合があります。</p><p>利用目的に応じた処理をまとめる構成部分を<span data-reviewed-term=\"c24_service_layer\">サービス層</span>、DBなどの保存先とのやり取りを担当する部分を<span data-reviewed-term=\"c24_data_access\">データアクセス層</span>と呼ぶことがあります。例えば登録関数は有効な名前かを確認し、保存関数へ処理を依頼します。次の例では保存先をリストとし、実データへは接続しません。</p><pre><code>def register(name, save):\n    if not isinstance(name, str) or not name.strip():\n        raise ValueError('作業名が必要')\n    save(name)\n    return '登録済み'\n\nrecords = []\nprint(register('掃除', records.append))\ntry:\n    register(' ', records.append)\nexcept ValueError:\n    print('拒否')\nprint(records)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>登録済み\n拒否\n['掃除']</pre></div><p>registerのsave引数には関数として利用できるrecords.appendを渡しています。register自身はリストの名前やDBの表名を知りません。空白だけの文字列を拒否し、正常例だけが保存されます。必要な機能を外部から渡す考え方は<span data-reviewed-term=\"c24_dependency_injection\">依存性注入</span>の一例です。実際のDB保存へ変更する場合、同じ保存契約を満たす関数を渡せる可能性があります。この例の契約では正常終了したsaveは保存成功、失敗時は例外で通知すると決めています。単にFalseを返す保存関数をそのまま渡すとregisterは成功と誤判定するため、戻り値・例外・永続化の契約も合わせます。</p><p>ただし保存先が成功することも失敗することもあり得ます。次は別の模擬例です。storeは何も保存せずに例外を発生させる関数で、実際にはファイル操作をしません。この例では未保存と分かっています。</p><pre><code>def store(name):\n    raise OSError('保存できない')\n\ndef register(name):\n    store(name)\n    return '登録済み'\n\ntry:\n    print(register('点検'))\nexcept OSError:\n    print('登録失敗')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>登録失敗</pre></div><p>storeが例外を発生させるため、registerのreturnへは到達しません。画面側に相当する例外処理は登録失敗を表示します。成功表示は保存の結果を確認してから出すようにします。実際の保存で途中まで変更された可能性がある場合には、トランザクションや再確認の契約も必要です。</p><p>画面側で入力形式を案内すること、処理側で業務規則を検証すること、DBで一意性などを守ることは重複して見えても役割が異なります。すべての層を必ず設けるのではなく、変更範囲、再利用、検査のしやすさと複雑化の負担を比較します。</p>",
+      "after": "<p>作業を登録する機能では、入力の名前が許容条件に合うか判断し、保存し、利用者に結果を伝える必要があります。複数の画面から同じ登録を行うなら、登録規則を一か所にまとめると変更の矛盾を減らせる場合があります。</p><p>利用目的に応じた処理をまとめる構成部分を<span data-reviewed-term=\"c24_service_layer\">サービス層</span>、DBなどの保存先とのやり取りを担当する部分を<span data-reviewed-term=\"c24_data_access\">データアクセス層</span>と呼ぶことがあります。例えば登録関数は有効な名前かを確認し、保存関数へ処理を依頼します。次の例では保存先をリストとし、実データへは接続しません。</p><pre><code>def register(name, save):\n    if not isinstance(name, str) or not name.strip():\n        raise ValueError('作業名が必要')\n    save(name)\n    return '登録済み'\n\nrecords = []\nprint(register('掃除', records.append))\ntry:\n    register(' ', records.append)\nexcept ValueError:\n    print('拒否')\nprint(records)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>登録済み\n拒否\n['掃除']</pre></div><p>registerのsave引数には関数として利用できるrecords.appendを渡しています。register自身はリストの名前やDBの表名を知りません。空白だけの文字列を拒否し、正常例だけが保存されます。必要な機能を外部から渡す考え方は<span data-reviewed-term=\"c24_dependency_injection\">依存性注入</span>の一例です。実際のDB保存へ変更する場合、同じ保存契約を満たす関数を渡せる可能性があります。この例の契約では正常終了したsaveは保存成功、失敗時は例外で通知すると決めています。単にFalseを返す保存関数をそのまま渡すとregisterは成功と誤判定するため、戻り値・例外・永続化の契約も合わせます。</p><p>ただし保存先が成功することも失敗することもあり得ます。次は別の模擬例です。storeは何も保存せずに例外を発生させる関数で、実際にはファイル操作をしません。この例では未保存と分かっています。</p><pre><code>def store(name):\n    raise OSError('保存できない')\n\ndef register(name):\n    store(name)\n    return '登録済み'\n\ntry:\n    print(register('点検'))\nexcept OSError:\n    print('登録失敗')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>登録失敗</pre></div><p>storeが例外を発生させるため、registerのreturnへは到達しません。画面側に相当する例外処理は登録失敗を表示します。成功表示は保存の結果を確認してから出すようにします。実際の保存で途中まで変更された可能性がある場合には、トランザクションや再確認の契約も必要です。</p><p>画面側で入力形式を案内すること、処理側で業務規則を検証すること、DBで一意性などを守ることは重複して見えても役割が異なります。すべての層を必ず設けるのではなく、変更範囲、再利用、検査のしやすさと複雑化の負担を比較します。</p>\n<h3>保存せずに登録処理を検査する</h3><p>登録関数が保存先の操作を引数として受け取るなら、検査用の関数を渡して、何を何回保存するよう依頼したかをリストなどに記録できます。正常な入力では一回だけ呼び出され、空の入力では一度も呼び出されないことを調べます。保存を拒否する場合の模擬関数を用意すれば、成功表示を返してしまわないかも検査できます。ただし、この方法で確認できるのは登録関数の振る舞いです。実際のDBで保存が確定し、読み直しても記録が残ることは、DBとの組合せを別に検査する必要があります。</p>",
+      "reason": "因果関係と具体的な検査手順を補足"
+    },
+    {
+      "issue": "X-22",
+      "chapter": 24,
+      "lesson": "state-session",
+      "path": "body",
+      "before": "<p>Webアプリで一度ログインしてから記録一覧を表示し、さらに別の記録を追加する場合を考えます。HTTPは<span data-reviewed-term=\"c24_stateless\">状態を持たない通信</span>として設計されています。これはサーバーがデータを一切保存できないという意味ではありません。各要求の意味はそれ以前の接続の状態に依存せず理解できるように設計されています。HTTPそのものがログイン済みの利用者を自動的に記憶するわけではないということです。</p><p>複数の要求にまたがって利用状態を関連付ける仕組みを<span data-reviewed-term=\"c24_session\">セッション</span>と呼びます。サーバー側で状態を保存する構成では、ブラウザから送られた識別値に対応する状態を調べます。その識別値を送るために<span data-reviewed-term=\"c24_cookie\">Cookie</span>を利用することがあります。</p><p>下の表は二回の要求と応答の模擬記録です。値DEMOは説明用の偽の識別値で、実際の資格情報ではありません。各行の左から右へ、送信者・情報・受信者・結果を読んでください。</p><div class=\"edu-table\"><table><thead><tr><th>送信者</th><th>情報</th><th>受信者</th><th>結果</th></tr></thead><tbody><tr><td>ブラウザ</td><td>ログイン要求（詳細省略）</td><td>サーバー</td><td>認証・セッション作成</td></tr><tr><td>サーバー</td><td>Set-Cookie: sid=DEMO</td><td>ブラウザ</td><td>識別値を保存</td></tr><tr><td>ブラウザ</td><td>GET /tasks、Cookie: sid=DEMO</td><td>サーバー</td><td>対応する状態を確認</td></tr><tr><td>サーバー</td><td>許可された一覧</td><td>ブラウザ</td><td>結果を表示</td></tr></tbody></table></div><p>ブラウザは条件に合う要求でCookieを送信します。サーバーは識別値があるだけで許可するのではなく、有効期限や認証状態、操作権限などを検証します。セッションの状態をサーバーに持たず、署名付きの情報などで管理する方式もあります。署名は内容が改変されていないかを確認するために使うもので、内容を隠す暗号化とは異なります。例えばFlaskの標準の署名付きCookieは利用者が内容を読めます。秘密のAPIキーやパスワードなどはクライアント側のCookieに保存しません。</p><pre><code>sessions = {'demo-session': {'user': 'A'}}\n\ndef current_user(session_id):\n    info = sessions.get(session_id)\n    if info is None:\n        return '未認証'\n    return info['user']\n\nprint(current_user('demo-session'))\nprint(current_user('unknown'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\n未認証</pre></div><p>これは辞書の照合だけを示した模擬モデルです。実際の認証方式ではありません。容易に推測できるIDを実際の認証に使わず、フレームワークの安全な仕組みを利用します。Cookieの設定には、保護された通信で送信するSecure、JavaScriptからの読み取りを制限するHttpOnly、別サイトに起因する要求での送信を制限するSameSiteなどがあります。これらを適切に設定し、別の防御策も組み合わせます。秘密値を平文で利用者向け画面やログへ出さないようにします。</p><p>セッションの利用状態と、登録した作業の永続データは別のものです。ログアウトしてセッションが無効になっても、仕様で保存した記録は通常残ります。取得した一覧を一時保存する<span data-reviewed-term=\"c24_cache\">キャッシュ</span>も別です。キャッシュを使用した場合は最新の記録が表示されるか確認します。</p>",
+      "after": "<p>Webアプリで一度ログインしてから記録一覧を表示し、さらに別の記録を追加する場合を考えます。HTTPは<span data-reviewed-term=\"c24_stateless\">状態を持たない通信</span>として設計されています。これはサーバーがデータを一切保存できないという意味ではありません。各要求の意味はそれ以前の接続の状態に依存せず理解できるように設計されています。HTTPそのものがログイン済みの利用者を自動的に記憶するわけではないということです。</p><p>複数の要求にまたがって利用状態を関連付ける仕組みを<span data-reviewed-term=\"c24_session\">セッション</span>と呼びます。サーバー側で状態を保存する構成では、ブラウザから送られた識別値に対応する状態を調べます。その識別値を送るために<span data-reviewed-term=\"c24_cookie\">Cookie</span>を利用することがあります。</p><p>下の表は二回の要求と応答の模擬記録です。値DEMOは説明用の偽の識別値で、実際の資格情報ではありません。各行の左から右へ、送信者・情報・受信者・結果を読んでください。</p><div class=\"edu-table\"><table><thead><tr><th>送信者</th><th>情報</th><th>受信者</th><th>結果</th></tr></thead><tbody><tr><td>ブラウザ</td><td>ログイン要求（詳細省略）</td><td>サーバー</td><td>認証・セッション作成</td></tr><tr><td>サーバー</td><td>Set-Cookie: sid=DEMO</td><td>ブラウザ</td><td>識別値を保存</td></tr><tr><td>ブラウザ</td><td>GET /tasks、Cookie: sid=DEMO</td><td>サーバー</td><td>対応する状態を確認</td></tr><tr><td>サーバー</td><td>許可された一覧</td><td>ブラウザ</td><td>結果を表示</td></tr></tbody></table></div><p>ブラウザは条件に合う要求でCookieを送信します。サーバーは識別値があるだけで許可するのではなく、有効期限や認証状態、操作権限などを検証します。セッションの状態をサーバーに持たず、署名付きの情報などで管理する方式もあります。署名は内容が改変されていないかを確認するために使うもので、内容を隠す暗号化とは異なります。例えばFlaskの標準の署名付きCookieは利用者が内容を読めます。秘密のAPIキーやパスワードなどはクライアント側のCookieに保存しません。</p><pre><code>sessions = {'demo-session': {'user': 'A'}}\n\ndef current_user(session_id):\n    info = sessions.get(session_id)\n    if info is None:\n        return '未認証'\n    return info['user']\n\nprint(current_user('demo-session'))\nprint(current_user('unknown'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\n未認証</pre></div><p>これは辞書の照合だけを示した模擬モデルです。実際の認証方式ではありません。容易に推測できるIDを実際の認証に使わず、フレームワークの安全な仕組みを利用します。Cookieの設定には、保護された通信で送信するSecure、JavaScriptからの読み取りを制限するHttpOnly、別サイトに起因する要求での送信を制限するSameSiteなどがあります。これらを適切に設定し、別の防御策も組み合わせます。秘密値を平文で利用者向け画面やログへ出さないようにします。</p><p>セッションの利用状態と、登録した作業の永続データは別のものです。ログアウトしてセッションが無効になっても、仕様で保存した記録は通常残ります。取得した一覧を一時保存する<span data-reviewed-term=\"c24_cache\">キャッシュ</span>も別です。キャッシュを使用した場合は最新の記録が表示されるか確認します。</p>\n<h3>四種類の状態を区別する</h3><p>利用者Aが作業を登録し、一覧を開いてからログアウトする場面を考えます。Cookieの識別値は利用状態を見つける手がかり、セッションは認証などの利用状態、保存済みの作業記録はアプリが保持すべきデータです。さらに、以前取得した一覧を一時的に使うキャッシュがある場合もあります。ログアウトによってセッションが無効になっても、作業記録を削除する仕様でなければ記録は残ります。逆に、以前の一覧がキャッシュに残っているだけでは、現在も閲覧が許可されているとは判断できません。各状態の更新・失効・取得を別々に設計し、権限も確認します。</p>",
+      "reason": "因果関係と具体的な検査手順を補足"
+    },
+    {
+      "issue": "X-22",
+      "chapter": 22,
+      "lesson": "network",
+      "path": "extra_questions.0",
+      "before": {
+        "question": "サーバーは必ず別の専用機械ですか？",
+        "options": [
+          "はい、同じPCでは動かない",
+          "いいえ、同じPCで動く場合もある",
+          "はい、必ず画面がない"
+        ],
+        "correct": 1,
+        "feedback": [
+          "役割の概念です。",
+          "要求に応じて提供するプログラムもサーバーです。",
+          "画面の有無で決まりません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：役割と物理装置"
+      },
+      "after": {
+        "question": "同じPC上でブラウザが別のプログラムへ要求を送り、そのプログラムが応答を返しています。この構成について正しい説明はどれですか？",
+        "options": [
+          "別の機械でないためサーバーの役割は存在しない",
+          "同じPCでも要求側と応答側の役割を分けられる",
+          "ブラウザが画面を表示するため常にサーバーになる"
+        ],
+        "correct": 1,
+        "feedback": [
+          "役割は機械の台数で決まりません。",
+          "要求する側がクライアント、応答する側がサーバーです。",
+          "画面の表示と通信上の役割は別です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：役割と物理装置",
+        "revision": "r7-whole-correction-4"
+      },
+      "reason": "独立した状況と現実的な誤答を明示"
+    },
+    {
+      "issue": "X-22",
+      "chapter": 23,
+      "lesson": "join-db",
+      "path": "extra_questions.0",
+      "before": {
+        "question": "上のSELECTによる結合を行った後、元のbooksの行数はどうなりましたか？",
+        "options": [
+          "一行",
+          "二行のまま",
+          "必ず三行"
+        ],
+        "correct": 1,
+        "feedback": [
+          "結果と元の表は別です。",
+          "結合で元表は変更しません。",
+          "新規行の保存はしていません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：結果と保存"
+      },
+      "after": {
+        "question": "booksに二行あり、そのうち一行だけがauthorsの行に対応しています。INNER JOINで一行の結果が返った後、元のbooksの行数はどうなっていますか？",
+        "options": [
+          "対応する一行だけになった",
+          "二行のまま",
+          "結合結果が追加されて三行になった"
+        ],
+        "correct": 1,
+        "feedback": [
+          "問い合わせ結果から除外された行も元の表には残ります。",
+          "このSELECTは元の表を変更しません。",
+          "結果を別途保存する処理はありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：結果と保存",
+        "revision": "r7-whole-correction-4"
+      },
+      "reason": "独立した状況と現実的な誤答を明示"
+    },
+    {
+      "issue": "X-22",
+      "chapter": 24,
+      "lesson": "app-layers",
+      "path": "extra_questions.1",
+      "before": {
+        "question": "空の入力を拒否し、保存しない仕様です。画面の入力検査だけで十分ですか？",
+        "options": [
+          "入力欄に検査があるので保存も保証される",
+          "画面側で拒否したら実際の保存先は調べない",
+          "処理側の検証と保存結果も確認する"
+        ],
+        "correct": 2,
+        "feedback": [
+          "別経路の入力もあり得ます。",
+          "保全を確認する必要があります。",
+          "検査と保存の結果を確認します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：境界の検証"
+      },
+      "after": {
+        "question": "空の入力を拒否し、保存しないという仕様があります。画面側の入力検査を実装した後、何を追加で確認する必要がありますか？",
+        "options": [
+          "画面の入力検査が働けば処理側の検査は省略できる",
+          "画面にエラーが表示されれば保存内容の確認は不要",
+          "処理側でも空の入力を拒否し、保存内容が変わらないこと"
+        ],
+        "correct": 2,
+        "feedback": [
+          "画面側の検査を経由しない要求もあり得ます。",
+          "表示と保存結果は別の事実です。",
+          "処理側の入力条件と実際の保存状態を確認します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：境界の検証",
+        "revision": "r7-whole-correction-4"
+      },
+      "reason": "独立した状況と現実的な誤答を明示"
+    },
+    {
+      "issue": "X-22",
+      "chapter": 24,
+      "lesson": "routing",
+      "path": "extra_questions.0",
+      "before": {
+        "question": "模擬dispatchが201を返しました。実際のDBへの登録を確認できましたか？",
+        "options": [
+          "必ず確認できた",
+          "DBファイルが必ず作られた",
+          "模擬応答だけでは確認できない"
+        ],
+        "correct": 2,
+        "feedback": [
+          "保存していない例です。",
+          "ファイル操作はありません。",
+          "実際の保存結果は別に検査します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：模擬と実処理"
+      },
+      "after": {
+        "question": "保存処理を持たない模擬dispatchが201を返しました。実際の登録機能について、まだ何を検査する必要がありますか？",
+        "options": [
+          "同じ模擬応答をもう一度返せることだけ",
+          "201が表示されるまで画面の文言を変更すること",
+          "実際の保存処理が成功し、読み直して記録を確認できること"
+        ],
+        "correct": 2,
+        "feedback": [
+          "振分けの再確認だけでは保存を検査できません。",
+          "表示を変更しても保存の証拠にはなりません。",
+          "実際の保存先と登録結果の確認が別途必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：模擬と実処理",
+        "revision": "r7-whole-correction-4"
+      },
+      "reason": "独立した状況と現実的な誤答を明示"
     }
   ],
   "base_blobs": [
@@ -935,6 +1179,18 @@
     {
       "path": "src/redesign-r3/chapter21.json",
       "blob": "c79091242775638bf56cf3e789d6617a5cbc820e"
+    },
+    {
+      "path": "src/redesign-r3/chapter22.json",
+      "blob": "2103bcef9811eead93dcc3961e9e553b80079278"
+    },
+    {
+      "path": "src/redesign-r3/chapter23.json",
+      "blob": "a16e81d8fb18a9d022dcf8146b53d32d6143f92d"
+    },
+    {
+      "path": "src/redesign-r3/chapter24.json",
+      "blob": "dd1b51d4df6678f15647794ff6fdc8a2448ad37d"
     }
   ],
   "direct": [
@@ -984,7 +1240,18 @@
     "class-attributes",
     "design-model",
     "acceptance",
-    "automation-mini"
+    "automation-mini",
+    "network",
+    "api-contract",
+    "remote-failure",
+    "schema",
+    "join-db",
+    "write-db",
+    "web-ui",
+    "service-data",
+    "state-session",
+    "app-layers",
+    "routing"
   ],
   "one_hop_candidates": [
     "expect",
@@ -1065,12 +1332,26 @@
     "api-contract",
     "http-code",
     "auth-secret",
+    "remote-failure",
     "api-check",
     "schema",
+    "select",
+    "join-db",
+    "write-db",
+    "python-db",
+    "db-check",
+    "app-layers",
+    "web-ui",
+    "routing",
+    "service-data",
+    "state-session",
+    "ui-feedback",
+    "app-check",
     "trust",
     "access",
     "dependency-risk",
     "reliability",
+    "performance",
     "privacy",
     "risk-check",
     "review-diff",
@@ -1141,6 +1422,17 @@
     "design-model",
     "acceptance",
     "automation-mini",
+    "network",
+    "api-contract",
+    "remote-failure",
+    "schema",
+    "join-db",
+    "write-db",
+    "web-ui",
+    "service-data",
+    "state-session",
+    "app-layers",
+    "routing",
     "entry-check",
     "function-contract",
     "function-check",
@@ -1209,25 +1501,14 @@
     "tradeoffs",
     "plan",
     "design-review",
-    "network",
     "http",
-    "api-contract",
     "http-code",
     "auth-secret",
-    "remote-failure",
     "api-check",
     "db",
-    "schema",
     "select",
-    "join-db",
-    "write-db",
     "python-db",
     "db-check",
-    "app-layers",
-    "web-ui",
-    "routing",
-    "service-data",
-    "state-session",
     "ui-feedback",
     "app-check",
     "access",

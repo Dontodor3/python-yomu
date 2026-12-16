@@ -1,0 +1,947 @@
+[
+  {
+    "id": "R3-24.1",
+    "stable_id": "app-layers",
+    "chapter": "第24章",
+    "title": "一つのアプリの中の役割",
+    "goal": "利用者の入力から処理・保存・応答までの経路を説明する。",
+    "track": "python",
+    "example": "この節の到達目標：利用者の入力から処理・保存・応答までの経路を説明する。",
+    "source": "https://flask.palletsprojects.com/en/stable/quickstart/、https://www.rfc-editor.org/rfc/rfc9110.html",
+    "prerequisites": [
+      "decompose",
+      "api-check",
+      "db-check",
+      "class-check",
+      "design-review"
+    ],
+    "introduces": [
+      "app-layers"
+    ],
+    "body": "<p>作業記録を登録し、後から一覧で確認する道具を考えます。このように目的に応じた処理を提供するソフトウェアを<span data-reviewed-term=\"c24_app\">アプリケーション</span>と呼びます。利用者は画面に作業名を入力し、登録されたかを知りたいとします。入力と結果を受け取る接点が<span data-reviewed-term=\"c24_ui\">ユーザーインターフェース</span>です。端末で文字を入力する仕組みも含まれます。</p><p>ブラウザで使うWebアプリでは、利用者側の画面や操作を<span data-reviewed-term=\"c24_frontend\">フロントエンド</span>、要求を受けて処理するサーバー側などを<span data-reviewed-term=\"c24_backend\">バックエンド</span>と呼ぶことがあります。両者は役割であり、必ず別の機械で動くとは限りません。ブラウザは利用者の端末で、バックエンドはサーバーで動くのが典型ですが、開発中は同じ端末上で動かすこともあります。登録の規則を扱う<span data-reviewed-term=\"c24_processing_layer\">処理層</span>とデータの保存・取得を担当する<span data-reviewed-term=\"c24_data_layer\">データ層</span>を分けることもできます。</p><p>次の表は一回の登録の経路です。各行が一つの段階、矢印の向きが情報の移動方向、右端がその段階の仕事を表します。上から下へ追ってください。</p><div class=\"edu-table\"><table><thead><tr><th>経路</th><th>移動する情報</th><th>仕事</th></tr></thead><tbody><tr><td>画面 → サーバー</td><td>作業名</td><td>入力を送る</td></tr><tr><td>サーバー → 処理</td><td>作業名</td><td>許容条件を検査</td></tr><tr><td>処理 → 保存先</td><td>有効な記録</td><td>保存</td></tr><tr><td>保存先 → 処理</td><td>成否</td><td>結果を判断</td></tr><tr><td>サーバー → 画面</td><td>結果や失敗理由</td><td>利用者に伝える</td></tr></tbody></table></div><p>入力を拒否する場合は保存の段階へ進みません。ここでは実通信やDBを使わず、役割を関数で表します。</p><pre><code>records = []\n\ndef save(name):\n    records.append(name)\n\ndef register(text):\n    if not text.strip():\n        return '作業名が必要'\n    save(text)\n    return '登録済み'\n\nprint(register('点検'))\nprint(register(''))\nprint(records)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>登録済み\n作業名が必要\n['点検']</pre></div><p>registerが入力を確認し、saveが教材のリストへ記録します。printは結果を利用者に見せる代わりです。空の入力ではsaveを呼ばず、リストは一件だけです。実際のアプリでは保存の失敗も扱います。このコードではプロセス終了後にデータが残るとは限りません。</p><p>構成要素と関係の設計を<span data-reviewed-term=\"c24_architecture\">アーキテクチャ</span>と呼ぶことがあります。すべてのアプリが画面・処理・データの三層に分割されるわけではありません。単一ファイルの端末ツールなら同じ役割を少数の関数で担えます。外部APIを使う場合もあります。構成は目的と規模、変更の可能性から選びます。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "画面・処理・保存の役割を模擬する",
+        "code": "records = []\n\ndef save(name):\n    records.append(name)\n\ndef register(text):\n    if not text.strip():\n        return '作業名が必要'\n    save(text)\n    return '登録済み'\n\nprint(register('点検'))\nprint(register(''))\nprint(records)",
+        "stdout": "登録済み\n作業名が必要\n['点検']\n",
+        "task": "入力の検査と保存、表示用の結果を追う。"
+      }
+    ],
+    "terms": [
+      "c24_app",
+      "c24_ui",
+      "c24_frontend",
+      "c24_backend",
+      "c24_processing_layer",
+      "c24_data_layer",
+      "c24_architecture"
+    ],
+    "term_context": {
+      "c24_app": {
+        "definition": "利用者や他のシステムの目的に応じて処理を提供するソフトウェア。",
+        "explanation": "作業記録を登録・閲覧する道具です。",
+        "example": "作業記録アプリ"
+      },
+      "c24_ui": {
+        "definition": "利用者がシステムへ入力し、結果を受け取るための接点。",
+        "explanation": "記録を入力する画面や端末操作です。",
+        "example": "入力欄と結果表示"
+      },
+      "c24_frontend": {
+        "definition": "利用者との接点を担当する構成部分。",
+        "explanation": "Webアプリではブラウザ側の画面や操作などを指します。",
+        "example": "ブラウザのフォーム"
+      },
+      "c24_backend": {
+        "definition": "利用者側の要求に応じて処理や保存などを担当する構成部分。",
+        "explanation": "Webアプリではサーバー側の処理などを指します。",
+        "example": "サーバー側の登録処理"
+      },
+      "c24_processing_layer": {
+        "definition": "業務上の規則に従い入力やデータを処理する責務を持つ構成部分。",
+        "explanation": "作業名の条件を検査します。",
+        "example": "登録の規則"
+      },
+      "c24_data_layer": {
+        "definition": "データの取得・保存などを担当する構成部分。",
+        "explanation": "記録をDBやファイルへ保存します。",
+        "example": "保存処理"
+      },
+      "c24_architecture": {
+        "definition": "システムの主要な構成要素と関係、構成上の決定を表す考え方。",
+        "explanation": "画面、処理、保存の役割を整理します。",
+        "example": "構成図"
+      }
+    },
+    "question": "作業名の入力欄と結果表示を提供する部分の役割はどれですか？",
+    "options": [
+      "ユーザーとの接点",
+      "DBの主キーの定義だけ",
+      "通信先のIPアドレス"
+    ],
+    "correct": 0,
+    "feedback": [
+      "入力や結果を扱います。",
+      "データの識別は別の役割です。",
+      "アドレスそのものではありません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：役割の識別",
+    "extra_questions": [
+      {
+        "question": "端末だけで使う小さなアプリにも、必ず別のWebサーバーが必要ですか？",
+        "options": [
+          "別のWebサーバーが常に必要",
+          "不要な構成もある",
+          "必ず外部APIへネット通信する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "目的によって構成が違います。",
+          "単一プログラムで完結できます。",
+          "ローカルで完結できます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：構成の比較"
+      },
+      {
+        "question": "空の入力を拒否し、保存しないという仕様があります。画面側の入力検査を実装した後、何を追加で確認する必要がありますか？",
+        "options": [
+          "画面の入力検査が働けば処理側の検査は省略できる",
+          "画面にエラーが表示されれば保存内容の確認は不要",
+          "処理側でも空の入力を拒否し、保存内容が変わらないこと"
+        ],
+        "correct": 2,
+        "feedback": [
+          "画面側の検査を経由しない要求もあり得ます。",
+          "表示と保存結果は別の事実です。",
+          "処理側の入力条件と実際の保存状態を確認します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：境界の検証",
+        "revision": "r7-whole-correction-4"
+      }
+    ]
+  },
+  {
+    "id": "R3-24.2",
+    "stable_id": "web-ui",
+    "chapter": "第24章",
+    "title": "ブラウザが画面を組み立てる仕組み",
+    "goal": "HTML・CSS・JavaScript・DOMとフォームの役割を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：HTML・CSS・JavaScript・DOMとフォームの役割を区別する。",
+    "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content、https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms、https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model、https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Events",
+    "prerequisites": [
+      "app-layers",
+      "http"
+    ],
+    "introduces": [
+      "web-ui"
+    ],
+    "body": "<p>ブラウザで入力欄を表示し、利用者が入力した作業名を送る画面を考えます。Pythonはサーバー側の処理などに使えますが、ブラウザが受け取る画面の文書には<span data-reviewed-term=\"c24_html\">HTML</span>などが使われます。HTMLは文書の内容や構造を表す言語で、通常は計算の手順を書くためのPythonとは役割が異なります。</p><p>以下は説明用HTMLの一部です。教材内のコード欄で読むための記録であり、実際に送信するフォームではありません。</p><p>HTMLの例</p><pre class=\"prediction\">&lt;form action=\"/tasks\" method=\"post\"&gt;\n  &lt;label for=\"task\"&gt;作業名&lt;/label&gt;\n  &lt;input id=\"task\" name=\"name\" required&gt;\n  &lt;button type=\"submit\"&gt;登録&lt;/button&gt;\n&lt;/form&gt;</pre><p>formで囲む範囲は<span data-reviewed-term=\"c24_form\">フォーム</span>です。actionは送信先、methodはHTTPのメソッドを表します。labelのforとinputのidがtaskで一致しているため、入力欄と表示名を対応付けています。name=\"name\"は送信データの項目名です。idは文書中の要素を識別する値で、データベースの行のIDとは別の用途です。requiredはブラウザで必須入力の検査に使われますが、サーバー側の検証は引き続き必要です。</p><p>文書の配置や色などを指定する<span data-reviewed-term=\"c24_css\">CSS</span>、プログラムとして操作に応じた処理を記述する<span data-reviewed-term=\"c24_js\">JavaScript</span>も利用できます。HTMLからブラウザが構成した文書をプログラムで操作する仕組みが<span data-reviewed-term=\"c24_dom\">DOM</span>です。</p><p>CSSの例</p><pre class=\"prediction\">input { width: 12rem; }\nbutton { font-weight: bold; }</pre><p>JavaScriptの例（独立した操作例）</p><pre class=\"prediction\">const field = document.getElementById('task');\nfield.addEventListener('input', () =&gt; {\n  console.log('入力が変化した');\n});</pre><p>CSSのinputは入力欄を選ぶ指定です。JavaScriptの一行目はtaskというIDの要素を取得し、二行目から入力が変化した時の処理を登録しています。このような操作や状態変化を<span data-reviewed-term=\"c24_event\">イベント</span>と呼びます。このJavaScriptは先のHTMLのtaskという要素が作られた後に実行することを前提とします。イベントが起きるたびに開発者向けのコンソールへ通知するだけで、送信や保存はしていません。細かな文法は覚えなくて構いません。</p><p>利用者がキーボードや読み上げ機能などでも操作できる性質を<span data-reviewed-term=\"c24_accessibility\">アクセシビリティ</span>と呼びます。入力欄の名前を明示し、見た目だけで意味を伝えないことが重要です。HTMLやCSSが見えることと、データが保存されたことは別です。</p>\n<h3>画面の入力が処理へ渡るまで</h3><p>上のフォームで作業名に「点検」と入力して登録を選ぶと、通常はPOST /tasksの要求にnameという項目と入力値が含まれます。id=\"task\"は画面内のラベルと入力欄を対応付ける識別値で、送信する項目名nameとは役割が異なります。サーバー側では受け取った値を取り出し、空でないなどの条件を検査してから保存処理へ渡します。画面で入力できたこと、要求が送られたこと、処理側で受理されたこと、保存されたことを別々に確認します。</p>",
+    "detail": "",
+    "examples": [],
+    "terms": [
+      "c24_html",
+      "c24_form",
+      "c24_css",
+      "c24_js",
+      "c24_dom",
+      "c24_event",
+      "c24_accessibility"
+    ],
+    "term_context": {
+      "c24_html": {
+        "definition": "Web文書の内容と構造をマークアップする言語。",
+        "explanation": "見出しや入力欄、ボタンなどを表します。",
+        "example": "<label>...</label>"
+      },
+      "c24_form": {
+        "definition": "利用者から入力を受け取り、送信などを行うための仕組み。",
+        "explanation": "作業名の入力欄と送信ボタンです。",
+        "example": "<form>...</form>"
+      },
+      "c24_css": {
+        "definition": "文書の要素の表示や配置などを指定するスタイルシート言語。",
+        "explanation": "入力欄の幅や文字の色などを指定します。",
+        "example": "input { width: 12rem; }"
+      },
+      "c24_js": {
+        "definition": "Webブラウザなどで利用されるプログラミング言語。",
+        "explanation": "操作に応じて表示を変更する処理などを書けます。",
+        "example": "イベントに応じた処理"
+      },
+      "c24_dom": {
+        "definition": "文書をオブジェクトの構造として表し、プログラムから操作できるようにする仕組み。",
+        "explanation": "入力欄などを取得して扱えます。",
+        "example": "document.getElementById"
+      },
+      "c24_event": {
+        "definition": "操作や状態変化などが起きたことをプログラムに伝える事象。",
+        "explanation": "ボタンのクリックやフォーム送信です。",
+        "example": "submit"
+      },
+      "c24_accessibility": {
+        "definition": "障害や利用環境などにかかわらず情報や機能を利用できるようにする性質。",
+        "explanation": "入力欄とラベルを対応させ、キーボードからも操作できるようにします。",
+        "example": "labelとinputの対応"
+      }
+    },
+    "question": "画面の入力欄の構造を記述する言語はどれですか？",
+    "options": [
+      "CSS",
+      "HTML",
+      "SQL"
+    ],
+    "correct": 1,
+    "feedback": [
+      "表示の指定に使います。",
+      "文書の構造を表します。",
+      "DBへの問い合わせ等に使います。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：言語の役割",
+    "extra_questions": [
+      {
+        "question": "HTMLのlabelのforとinputのidを対応させる主な理由はどれですか？",
+        "options": [
+          "入力値を自動で整数に変換する",
+          "DBの主キーの一意性を保証する",
+          "入力欄とラベルを関連付ける"
+        ],
+        "correct": 2,
+        "feedback": [
+          "型変換ではありません。",
+          "保存先の制約とは別です。",
+          "入力欄の意味を利用者にも伝えます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：ラベルの対応"
+      },
+      {
+        "question": "フォームのrequiredで入力を検査しています。サーバー側では何を行いますか？",
+        "options": [
+          "受け取った値を契約に照らして検査する",
+          "検査をすべて削除する",
+          "必ず入力をDBへ直接保存する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "ブラウザの検査を経ない要求にも対応します。",
+          "不正入力を見逃す恐れがあります。",
+          "保存前の検査が必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：検証の境界"
+      }
+    ]
+  },
+  {
+    "id": "R3-24.3",
+    "stable_id": "routing",
+    "chapter": "第24章",
+    "title": "要求を担当する処理につなぐ",
+    "goal": "要求のメソッドとパスから関数を選び、応答まで追う。",
+    "track": "python",
+    "example": "この節の到達目標：要求のメソッドとパスから関数を選び、応答まで追う。",
+    "source": "https://flask.palletsprojects.com/en/stable/quickstart/、https://www.rfc-editor.org/rfc/rfc9110.html",
+    "prerequisites": [
+      "web-ui",
+      "api-contract",
+      "module",
+      "dataclass",
+      "http-code"
+    ],
+    "introduces": [
+      "routing"
+    ],
+    "body": "<p>同じWebアプリでも一覧表示と新規登録は別の操作です。GET /tasksは一覧の取得、POST /tasksは新規登録として扱う契約を定めます。要求に応じて担当する処理を選ぶ仕組みが<span data-reviewed-term=\"c24_routing\">ルーティング</span>です。実際にその要求を処理する関数などを<span data-reviewed-term=\"c24_handler\">ハンドラ</span>と呼びます。</p><p>次はPythonの辞書と関数を使って振分けの原理だけを表した模擬例です。サーバーを起動せず、実通信も保存も行いません。</p><pre><code>def list_tasks():\n    return 200, '一覧'\n\ndef add_task():\n    return 201, '登録結果（模擬）'\n\nroutes = {\n    ('GET', '/tasks'): list_tasks,\n    ('POST', '/tasks'): add_task\n}\n\ndef dispatch(method, path):\n    handler = routes.get((method, path))\n    if handler is None:\n        return 404, '対象なし（模擬）'\n    return handler()\n\nprint(dispatch('GET', '/tasks'))\nprint(dispatch('POST', '/tasks'))\nprint(dispatch('GET', '/other'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>(200, '一覧')\n(201, '登録結果（模擬）')\n(404, '対象なし（模擬）')</pre></div><p>routesはタプルをキー、関数を値とする辞書です。dispatchでは要求された組合せの関数を取得し、見つかればhandler()で呼び出します。GETとPOSTは同じパスでも別の関数です。ここで返す201は、作成が成功したことを表すHTTP状態コードをまねた数値です。実際には登録していないため、これは振分けを調べる例であり、登録成功の証拠ではありません。未登録の組合せはこの教材では404を返しますが、実際のフレームワークではパスは存在するがメソッドが許可されない場合に405などを返すことがあります。</p><p>実際のWebフレームワークではこの振分けを指定するための記法が用意されています。Flaskの文書では例えば次のような形が使われます。これは読解専用の記録で、実行には別途Flaskの導入と環境設定が必要です。</p><p>Flaskの簡略例（実行不要）</p><pre class=\"prediction\">from flask import Flask\napp = Flask(__name__)\n\n@app.route('/tasks', methods=['GET'])\ndef list_tasks():\n    return '一覧'</pre><p>第20章で見た@の記法は定義への処理を適用するデコレータです。ここでは指定した要求と関数を関連付けます。関数から返した文字列などを基にフレームワークが応答を構成します。データからHTMLを作るひな形を<span data-reviewed-term=\"c24_template\">テンプレート</span>と呼びます。<span data-reviewed-term=\"c24_mvc\">MVC</span>のように責務を整理する考え方もありますが、すべてのフレームワークで同じ構造になるわけではありません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "要求を関数へ振り分ける模擬処理",
+        "code": "def list_tasks():\n    return 200, '一覧'\n\ndef add_task():\n    return 201, '登録結果（模擬）'\n\nroutes = {\n    ('GET', '/tasks'): list_tasks,\n    ('POST', '/tasks'): add_task\n}\n\ndef dispatch(method, path):\n    handler = routes.get((method, path))\n    if handler is None:\n        return 404, '対象なし（模擬）'\n    return handler()\n\nprint(dispatch('GET', '/tasks'))\nprint(dispatch('POST', '/tasks'))\nprint(dispatch('GET', '/other'))",
+        "stdout": "(200, '一覧')\n(201, '登録結果（模擬）')\n(404, '対象なし（模擬）')\n",
+        "task": "パスとメソッドで担当する関数を選ぶ。"
+      }
+    ],
+    "terms": [
+      "c24_routing",
+      "c24_handler",
+      "c24_template",
+      "c24_mvc"
+    ],
+    "term_context": {
+      "c24_routing": {
+        "definition": "要求のパスやメソッドなどに応じて担当する処理を選ぶ仕組み。",
+        "explanation": "GETとPOSTの/tasksを異なる処理へ渡せます。",
+        "example": "('GET', '/tasks')"
+      },
+      "c24_handler": {
+        "definition": "特定の要求やイベントを受けて処理を行う関数など。",
+        "explanation": "一覧取得や登録を担当します。",
+        "example": "list_tasks"
+      },
+      "c24_template": {
+        "definition": "文書などの共通構造にデータを組み込んで結果を生成するひな形。",
+        "explanation": "一覧のHTMLを記録から生成できます。",
+        "example": "一覧ページのひな形"
+      },
+      "c24_mvc": {
+        "definition": "データや処理、表示、操作の調整を分ける設計の考え方。",
+        "explanation": "Webフレームワークによって分け方は異なります。",
+        "example": "モデル・ビュー・コントローラ"
+      }
+    },
+    "question": "GET /tasksとPOST /tasksが別の処理を必要とする場合、担当関数を選ぶ条件はどれですか？",
+    "options": [
+      "パスだけに固定する",
+      "パスとメソッド",
+      "利用者の画面色"
+    ],
+    "correct": 1,
+    "feedback": [
+      "メソッドによる違いを扱えません。",
+      "要求の意図を区別します。",
+      "処理の選択とは無関係です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：振分け条件",
+    "extra_questions": [
+      {
+        "question": "保存処理を持たない模擬dispatchが201を返しました。実際の登録機能について、まだ何を検査する必要がありますか？",
+        "options": [
+          "同じ模擬応答をもう一度返せることだけ",
+          "201が表示されるまで画面の文言を変更すること",
+          "実際の保存処理が成功し、読み直して記録を確認できること"
+        ],
+        "correct": 2,
+        "feedback": [
+          "振分けの再確認だけでは保存を検査できません。",
+          "表示を変更しても保存の証拠にはなりません。",
+          "実際の保存先と登録結果の確認が別途必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：模擬と実処理",
+        "revision": "r7-whole-correction-4"
+      },
+      {
+        "question": "Flaskの@app.routeはこの例で何をするための記述ですか？",
+        "options": [
+          "要求と担当関数を関連付ける",
+          "Pythonの全関数を自動実行する",
+          "DBを削除する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "ルートの指定です。",
+          "要求に応じて処理されます。",
+          "保存操作ではありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：記法の意味"
+      }
+    ]
+  },
+  {
+    "id": "R3-24.4",
+    "stable_id": "service-data",
+    "chapter": "第24章",
+    "title": "処理と保存を分ける",
+    "goal": "業務処理・保存・境界の契約と失敗処理を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：業務処理・保存・境界の契約と失敗処理を区別する。",
+    "source": "https://flask.palletsprojects.com/en/stable/quickstart/、https://www.rfc-editor.org/rfc/rfc9110.html",
+    "prerequisites": [
+      "routing",
+      "python-db",
+      "composition"
+    ],
+    "introduces": [
+      "service-data"
+    ],
+    "body": "<p>作業を登録する機能では、入力の名前が許容条件に合うか判断し、保存し、利用者に結果を伝える必要があります。複数の画面から同じ登録を行うなら、登録規則を一か所にまとめると変更の矛盾を減らせる場合があります。</p><p>利用目的に応じた処理をまとめる構成部分を<span data-reviewed-term=\"c24_service_layer\">サービス層</span>、DBなどの保存先とのやり取りを担当する部分を<span data-reviewed-term=\"c24_data_access\">データアクセス層</span>と呼ぶことがあります。例えば登録関数は有効な名前かを確認し、保存関数へ処理を依頼します。次の例では保存先をリストとし、実データへは接続しません。</p><pre><code>def register(name, save):\n    if not isinstance(name, str) or not name.strip():\n        raise ValueError('作業名が必要')\n    save(name)\n    return '登録済み'\n\nrecords = []\nprint(register('掃除', records.append))\ntry:\n    register(' ', records.append)\nexcept ValueError:\n    print('拒否')\nprint(records)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>登録済み\n拒否\n['掃除']</pre></div><p>registerのsave引数には関数として利用できるrecords.appendを渡しています。register自身はリストの名前やDBの表名を知りません。空白だけの文字列を拒否し、正常例だけが保存されます。必要な機能を外部から渡す考え方は<span data-reviewed-term=\"c24_dependency_injection\">依存性注入</span>の一例です。実際のDB保存へ変更する場合、同じ保存契約を満たす関数を渡せる可能性があります。この例の契約では正常終了したsaveは保存成功、失敗時は例外で通知すると決めています。単にFalseを返す保存関数をそのまま渡すとregisterは成功と誤判定するため、戻り値・例外・永続化の契約も合わせます。</p><p>ただし保存先が成功することも失敗することもあり得ます。次は別の模擬例です。storeは何も保存せずに例外を発生させる関数で、実際にはファイル操作をしません。この例では未保存と分かっています。</p><pre><code>def store(name):\n    raise OSError('保存できない')\n\ndef register(name):\n    store(name)\n    return '登録済み'\n\ntry:\n    print(register('点検'))\nexcept OSError:\n    print('登録失敗')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>登録失敗</pre></div><p>storeが例外を発生させるため、registerのreturnへは到達しません。画面側に相当する例外処理は登録失敗を表示します。成功表示は保存の結果を確認してから出すようにします。実際の保存で途中まで変更された可能性がある場合には、トランザクションや再確認の契約も必要です。</p><p>画面側で入力形式を案内すること、処理側で業務規則を検証すること、DBで一意性などを守ることは重複して見えても役割が異なります。すべての層を必ず設けるのではなく、変更範囲、再利用、検査のしやすさと複雑化の負担を比較します。</p>\n<h3>保存せずに登録処理を検査する</h3><p>登録関数が保存先の操作を引数として受け取るなら、検査用の関数を渡して、何を何回保存するよう依頼したかをリストなどに記録できます。正常な入力では一回だけ呼び出され、空の入力では一度も呼び出されないことを調べます。保存を拒否する場合の模擬関数を用意すれば、成功表示を返してしまわないかも検査できます。ただし、この方法で確認できるのは登録関数の振る舞いです。実際のDBで保存が確定し、読み直しても記録が残ることは、DBとの組合せを別に検査する必要があります。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "保存機能を置き換えて検査する",
+        "code": "def register(name, save):\n    if not isinstance(name, str) or not name.strip():\n        raise ValueError('作業名が必要')\n    save(name)\n    return '登録済み'\n\nrecords = []\nprint(register('掃除', records.append))\ntry:\n    register(' ', records.append)\nexcept ValueError:\n    print('拒否')\nprint(records)",
+        "stdout": "登録済み\n拒否\n['掃除']\n",
+        "task": "処理の契約をメモリ内の代替保存先で検査する。"
+      },
+      {
+        "title": "保存に失敗する場合を調べる",
+        "code": "def store(name):\n    raise OSError('保存できない')\n\ndef register(name):\n    store(name)\n    return '登録済み'\n\ntry:\n    print(register('点検'))\nexcept OSError:\n    print('登録失敗')",
+        "stdout": "登録失敗\n",
+        "task": "成功表示が保存成功の後であることを確認。"
+      }
+    ],
+    "terms": [
+      "c24_service_layer",
+      "c24_data_access",
+      "c24_dependency_injection"
+    ],
+    "term_context": {
+      "c24_service_layer": {
+        "definition": "アプリの利用目的に対応する処理をまとめ、必要な他の機能を利用する構成部分。",
+        "explanation": "登録の規則を確認して保存を依頼します。",
+        "example": "register"
+      },
+      "c24_data_access": {
+        "definition": "保存先とのやり取りを担当する構成部分。",
+        "explanation": "登録処理から依頼され、記録を保存します。",
+        "example": "store"
+      },
+      "c24_dependency_injection": {
+        "definition": "構成要素が利用する別の機能を外部から渡す設計方法。",
+        "explanation": "保存関数を引数として渡し、検査用へ置き換えます。",
+        "example": "register(name, save)"
+      }
+    },
+    "question": "登録規則を複数の画面から使いたい場合、設計上の利点がある方法はどれですか？",
+    "options": [
+      "共通の処理へまとめる",
+      "各画面に異なる規則を書く",
+      "検査を保存後だけにする"
+    ],
+    "correct": 0,
+    "feedback": [
+      "規則の再利用と一貫性を確保しやすくなります。",
+      "矛盾が生じ得ます。",
+      "不正な状態が保存される恐れがあります。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：処理の責務",
+    "extra_questions": [
+      {
+        "question": "saveを引数で渡すregisterを検査するとき、どんな方法が可能ですか？",
+        "options": [
+          "必ず実業務DBに接続する",
+          "教材用の保存関数を渡す",
+          "入力検証をなくす"
+        ],
+        "correct": 1,
+        "feedback": [
+          "実データを変更する必要はありません。",
+          "保存の呼出しと入力条件を安全に検査できます。",
+          "仕様を破ります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：依存の置換"
+      },
+      {
+        "question": "保存処理で例外が起き、登録の完了を確認できませんでした。利用者への表示はどうすべきですか？",
+        "options": [
+          "例外が起きても常に登録済みと表示する",
+          "内部の失敗を隠し、正常画面に戻す",
+          "失敗と結果不明を区別する"
+        ],
+        "correct": 2,
+        "feedback": [
+          "成功の証拠がありません。",
+          "利用者が判断できません。",
+          "実際に確認できた状態を伝えます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：失敗時の表示"
+      }
+    ]
+  },
+  {
+    "id": "R3-24.5",
+    "stable_id": "state-session",
+    "chapter": "第24章",
+    "title": "複数回の操作にまたがる状態",
+    "goal": "要求間の状態、Cookie、セッション、永続データを区別する。",
+    "track": "python",
+    "example": "この節の到達目標：要求間の状態、Cookie、セッション、永続データを区別する。",
+    "source": "https://www.rfc-editor.org/rfc/rfc9110.html、https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies、https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/Cookies",
+    "prerequisites": [
+      "routing",
+      "auth-secret",
+      "db"
+    ],
+    "introduces": [
+      "state-session"
+    ],
+    "body": "<p>Webアプリで一度ログインしてから記録一覧を表示し、さらに別の記録を追加する場合を考えます。HTTPは<span data-reviewed-term=\"c24_stateless\">状態を持たない通信</span>として設計されています。これはサーバーがデータを一切保存できないという意味ではありません。各要求の意味はそれ以前の接続の状態に依存せず理解できるように設計されています。HTTPそのものがログイン済みの利用者を自動的に記憶するわけではないということです。</p><p>複数の要求にまたがって利用状態を関連付ける仕組みを<span data-reviewed-term=\"c24_session\">セッション</span>と呼びます。サーバー側で状態を保存する構成では、ブラウザから送られた識別値に対応する状態を調べます。その識別値を送るために<span data-reviewed-term=\"c24_cookie\">Cookie</span>を利用することがあります。</p><p>下の表は二回の要求と応答の模擬記録です。値DEMOは説明用の偽の識別値で、実際の資格情報ではありません。各行の左から右へ、送信者・情報・受信者・結果を読んでください。</p><div class=\"edu-table\"><table><thead><tr><th>送信者</th><th>情報</th><th>受信者</th><th>結果</th></tr></thead><tbody><tr><td>ブラウザ</td><td>ログイン要求（詳細省略）</td><td>サーバー</td><td>認証・セッション作成</td></tr><tr><td>サーバー</td><td>Set-Cookie: sid=DEMO</td><td>ブラウザ</td><td>識別値を保存</td></tr><tr><td>ブラウザ</td><td>GET /tasks、Cookie: sid=DEMO</td><td>サーバー</td><td>対応する状態を確認</td></tr><tr><td>サーバー</td><td>許可された一覧</td><td>ブラウザ</td><td>結果を表示</td></tr></tbody></table></div><p>ブラウザは条件に合う要求でCookieを送信します。サーバーは識別値があるだけで許可するのではなく、有効期限や認証状態、操作権限などを検証します。セッションの状態をサーバーに持たず、署名付きの情報などで管理する方式もあります。署名は内容が改変されていないかを確認するために使うもので、内容を隠す暗号化とは異なります。例えばFlaskの標準の署名付きCookieは利用者が内容を読めます。秘密のAPIキーやパスワードなどはクライアント側のCookieに保存しません。</p><pre><code>sessions = {'demo-session': {'user': 'A'}}\n\ndef current_user(session_id):\n    info = sessions.get(session_id)\n    if info is None:\n        return '未認証'\n    return info['user']\n\nprint(current_user('demo-session'))\nprint(current_user('unknown'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\n未認証</pre></div><p>これは辞書の照合だけを示した模擬モデルです。実際の認証方式ではありません。容易に推測できるIDを実際の認証に使わず、フレームワークの安全な仕組みを利用します。Cookieの設定には、保護された通信で送信するSecure、JavaScriptからの読み取りを制限するHttpOnly、別サイトに起因する要求での送信を制限するSameSiteなどがあります。これらを適切に設定し、別の防御策も組み合わせます。秘密値を平文で利用者向け画面やログへ出さないようにします。</p><p>セッションの利用状態と、登録した作業の永続データは別のものです。ログアウトしてセッションが無効になっても、仕様で保存した記録は通常残ります。取得した一覧を一時保存する<span data-reviewed-term=\"c24_cache\">キャッシュ</span>も別です。キャッシュを使用した場合は最新の記録が表示されるか確認します。</p>\n<h3>四種類の状態を区別する</h3><p>利用者Aが作業を登録し、一覧を開いてからログアウトする場面を考えます。Cookieの識別値は利用状態を見つける手がかり、セッションは認証などの利用状態、保存済みの作業記録はアプリが保持すべきデータです。さらに、以前取得した一覧を一時的に使うキャッシュがある場合もあります。ログアウトによってセッションが無効になっても、作業記録を削除する仕様でなければ記録は残ります。逆に、以前の一覧がキャッシュに残っているだけでは、現在も閲覧が許可されているとは判断できません。各状態の更新・失効・取得を別々に設計し、権限も確認します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "識別値から状態を取得する模擬例",
+        "code": "sessions = {'demo-session': {'user': 'A'}}\n\ndef current_user(session_id):\n    info = sessions.get(session_id)\n    if info is None:\n        return '未認証'\n    return info['user']\n\nprint(current_user('demo-session'))\nprint(current_user('unknown'))",
+        "stdout": "A\n未認証\n",
+        "task": "保存済みの模擬セッションに対応する状態を調べる。"
+      }
+    ],
+    "terms": [
+      "c24_stateless",
+      "c24_session",
+      "c24_cookie",
+      "c24_cache"
+    ],
+    "term_context": {
+      "c24_stateless": {
+        "definition": "各要求の意味を、先行する要求の接続状態に依存せず理解できるようにする性質。",
+        "explanation": "HTTP自体は要求間のアプリの記録を自動管理しません。",
+        "example": "独立したHTTP要求"
+      },
+      "c24_session": {
+        "definition": "複数のやり取りにわたる利用者などの状態を関連付けて扱う仕組みやその単位。",
+        "explanation": "一連の操作を同じ利用者の状態へ対応させます。",
+        "example": "サーバー側の利用状態"
+      },
+      "c24_cookie": {
+        "definition": "サーバーの応答などによりブラウザに保存され、条件に応じ後続の要求で送信されるデータ。",
+        "explanation": "セッションを識別する値を送る用途があります。",
+        "example": "Set-Cookie / Cookie"
+      },
+      "c24_cache": {
+        "definition": "再取得や再計算を減らすために結果などを一時的に保持する仕組み。",
+        "explanation": "一覧を再利用する場合、更新後の古い表示に注意します。",
+        "example": "取得結果の一時保存"
+      }
+    },
+    "question": "HTTPが状態を持たないという説明は、サーバーがDBへ記録を保存できないことを意味しますか？",
+    "options": [
+      "意味しない",
+      "必ず意味する",
+      "Cookie以外の保存は禁止"
+    ],
+    "correct": 0,
+    "feedback": [
+      "通信の性質とアプリの保存は別です。",
+      "状態を別途管理できます。",
+      "そのような規則ではありません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：通信と保存",
+    "extra_questions": [
+      {
+        "question": "サーバーにセッション状態を保存する方式で、Cookieの識別値は何に使われますか？",
+        "options": [
+          "すべてのDB記録を直接保存する",
+          "対応する利用状態を調べる",
+          "必ずパスワードを表示する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "CookieとDBは別です。",
+          "有効性や権限も確認します。",
+          "秘密を表示しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：セッションの役割"
+      },
+      {
+        "question": "利用者がログアウトしました。保存済みの作業記録は必ず消えますか？",
+        "options": [
+          "ログアウトと同時にすべての作業記録が消える",
+          "保存済みの記録は必ずブラウザのCookieに移る",
+          "セッションとは別に通常は保持する"
+        ],
+        "correct": 2,
+        "feedback": [
+          "認証状態の終了と記録削除は別です。",
+          "保存先は設計によります。",
+          "削除する仕様がなければ保持します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：状態の区別"
+      }
+    ]
+  },
+  {
+    "id": "R3-24.6",
+    "stable_id": "ui-feedback",
+    "chapter": "第24章",
+    "title": "人間が使える画面と失敗表示",
+    "goal": "利用者が理解・操作・回復できる表示を設計する。",
+    "track": "python",
+    "example": "この節の到達目標：利用者が理解・操作・回復できる表示を設計する。",
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification、https://www.w3.org/WAI/tutorials/forms/labels/",
+    "prerequisites": [
+      "web-ui",
+      "service-data",
+      "validate"
+    ],
+    "introduces": [
+      "ui-feedback"
+    ],
+    "body": "<p>数量を登録する画面で、利用者がabcと入力した場合と、正しい数量を入力したが通信が切れた場合を考えます。両方に「失敗」とだけ表示すれば、利用者は何を直せばよいか分からないかもしれません。利用者が目的を達成しやすいかという性質を<span data-reviewed-term=\"c24_usability\">ユーザビリティ</span>と呼びます。</p><p>画面を見られる場合だけでなく、キーボードや読み上げなどでも利用できる<span data-reviewed-term=\"c24_accessible_operation\">アクセシブルな操作</span>を考えます。入力欄には意味と単位を示すラベルを付け、エラーを色だけで伝えず、どの項目の何が不正かを文字でも知らせます。小さい画面でもコードや入力内容の意味が崩れないよう配置を確認します。</p><p>次の表の左列は実際に確認できた状況、右列は利用者に伝えることの例です。</p><div class=\"edu-table\"><table><thead><tr><th>状況</th><th>表示と対応</th></tr></thead><tbody><tr><td>数量がabc</td><td>数量は0以上の整数。該当欄を直す</td></tr><tr><td>保存成功を確認</td><td>保存済み。記録を確認できる</td></tr><tr><td>要求後に応答なし</td><td>結果不明。一覧で確認してから再操作</td></tr><tr><td>保存を拒否（権限不足）</td><td>変更できない。必要な権限を確認</td></tr></tbody></table></div><p>失敗理由と対応を知らせる<span data-reviewed-term=\"c24_error_message\">エラー表示</span>は、内部の例外名や長いログをそのまま利用者へ見せるだけでは不十分です。内部の診断記録と利用者向け表示を分け、秘密情報を露出させません。</p><pre><code>def message(result):\n    if result == 'invalid':\n        return '数量は0以上の整数で入力してください。'\n    if result == 'ok':\n        return '保存済み（模擬）'\n    return '保存結果を確認できません。一覧を確認してください。'\n\nfor result in ['invalid', 'unknown', 'ok', 'unexpected']:\n    print(message(result))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>数量は0以上の整数で入力してください。\n保存結果を確認できません。一覧を確認してください。\n保存済み（模擬）\n保存結果を確認できません。一覧を確認してください。</pre></div><p>この例では処理の状況を模擬してメッセージを選びます。okの場合だけ保存済みを表示し、unknownだけでなく予期しないunexpectedも確認不能と扱います。成功状態を明示的に限定する設計です。実際のプログラムでは状態が正しく分類されていることも検証します。結果が不明なときは重複登録を避け、保存済みと断定しません。</p><p>機械検査でラベルやキーボード操作を確認しても、利用者が迷わず使えることまでは証明できません。実際の利用者に操作してもらう<span data-reviewed-term=\"c24_user_evaluation\">ユーザー評価</span>によって、操作のつまずきや失敗からの回復を確認します。WCAGの基準などを参照しつつ、試読や実機の評価と自動検査を区別します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "入力不正と保存失敗を区別する",
+        "code": "def message(result):\n    if result == 'invalid':\n        return '数量は0以上の整数で入力してください。'\n    if result == 'ok':\n        return '保存済み（模擬）'\n    return '保存結果を確認できません。一覧を確認してください。'\n\nfor result in ['invalid', 'unknown', 'ok', 'unexpected']:\n    print(message(result))",
+        "stdout": "数量は0以上の整数で入力してください。\n保存結果を確認できません。一覧を確認してください。\n保存済み（模擬）\n保存結果を確認できません。一覧を確認してください。\n",
+        "task": "確認済み状態に対応したメッセージを選ぶ。"
+      }
+    ],
+    "terms": [
+      "c24_usability",
+      "c24_accessible_operation",
+      "c24_error_message",
+      "c24_user_evaluation"
+    ],
+    "term_context": {
+      "c24_usability": {
+        "definition": "対象の利用者が指定された目的をどの程度適切・効率的に達成できるかに関する性質。",
+        "explanation": "入力方法と失敗の理由が理解できるかを確認します。",
+        "example": "迷わず記録できる"
+      },
+      "c24_accessible_operation": {
+        "definition": "様々な利用者や操作方法でも利用できるようにした操作。",
+        "explanation": "キーボードで入力欄へ移動しボタンを操作できます。",
+        "example": "キーボードと明示ラベル"
+      },
+      "c24_error_message": {
+        "definition": "処理できなかった理由や必要な対応を利用者へ伝える表示。",
+        "explanation": "数量を0以上の整数で入力するよう案内します。",
+        "example": "数量は0以上の整数で入力してください。"
+      },
+      "c24_user_evaluation": {
+        "definition": "実際の利用者などに目的の操作を行ってもらい、理解や使いにくさを確認する方法。",
+        "explanation": "登録と失敗からの回復を観察します。",
+        "example": "試用と観察"
+      }
+    },
+    "question": "数量は0以上の整数という入力条件です。数量にabcを入力した利用者に伝える内容として適切なのはどれですか？",
+    "options": [
+      "失敗という赤色だけ",
+      "数量を0以上の整数で入力するという説明",
+      "内部ログの秘密キー"
+    ],
+    "correct": 1,
+    "feedback": [
+      "色だけでは原因や対応を伝えられません。",
+      "入力条件を具体的に伝えます。",
+      "秘密情報は表示しません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：エラーからの回復",
+    "extra_questions": [
+      {
+        "question": "登録要求の後で通信が切れ、保存結果が確認できませんでした。適切な表示はどれですか？",
+        "options": [
+          "必ず保存成功",
+          "すぐに何度も登録してください",
+          "結果不明なので保存状態を確認してください"
+        ],
+        "correct": 2,
+        "feedback": [
+          "成功を確認していません。",
+          "二重登録の恐れがあります。",
+          "不確定な状態を伝え、再操作前に確認します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：結果不明"
+      },
+      {
+        "question": "機械検査で入力欄とラベルの対応が正しいと確認しました。この結果だけでは未確認のことはどれですか？",
+        "options": [
+          "実際の利用者が迷わず操作できるか",
+          "ラベルが入力欄に対応しているか",
+          "検査でラベルの対応が合格したか"
+        ],
+        "correct": 0,
+        "feedback": [
+          "人間による利用評価は別です。",
+          "機械検査で確認済みです。",
+          "存在確認以上の評価が必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：評価の範囲"
+      }
+    ]
+  },
+  {
+    "id": "R3-24.7",
+    "stable_id": "app-check",
+    "chapter": "第24章",
+    "title": "機能追加の影響範囲を追う",
+    "goal": "画面・通信・処理・保存・検査を横断して変更を判断する。",
+    "track": "python",
+    "example": "この節の到達目標：画面・通信・処理・保存・検査を横断して変更を判断する。",
+    "source": "https://flask.palletsprojects.com/en/stable/quickstart/、https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+    "prerequisites": [
+      "service-data",
+      "state-session",
+      "ui-feedback"
+    ],
+    "introduces": [
+      "app-check"
+    ],
+    "body": "<p>既存の記録アプリに新しい項目を追加するとき、画面だけを変更しても保存や一覧が対応していない場合があります。何が入力され、どんな契約で処理し、どの形式で保存し、どんな結果を返すかを追います。</p><h3>確認用例題</h3><p>商品名と数量を登録する仕様です。数量は1以上の組み込み整数とします。次の教材コードの表示と、最後に残る記録を予測してください。</p><pre class=\"prediction\">def register(name, count, records):\n    if type(count) is not int or count &lt; 1:\n        return '数量を確認'\n    records.append({'name': name, 'count': count})\n    return '登録済み'\n\nrows = []\nprint(register('紙', 2, rows))\nprint(register('ペン', 0, rows))\nprint(rows)</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>def register(name, count, records):\n    if type(count) is not int or count &lt; 1:\n        return '数量を確認'\n    records.append({'name': name, 'count': count})\n    return '登録済み'\n\nrows = []\nprint(register('紙', 2, rows))\nprint(register('ペン', 0, rows))\nprint(rows)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>登録済み\n数量を確認\n[{'name': '紙', 'count': 2}]</pre></div><p>数量2の紙だけが記録され、数量0のペンは拒否されます。画面で数量を入力できることだけでなく、処理の契約、保存される項目、一覧表示、無効入力を検査する必要があります。この例では商品名の検査や永続化はまだ行いません。</p></details><h3>章末評価</h3><p>必須問題は機能追加の影響範囲、画面の意味、ルート、保存結果、権限、入力検査、エラー表示です。構成比較と人間による利用評価の追加問題は任意・飛ばしてよい問題です。各問題の状況は独立しており、実際のWebサービスやDBへの接続は不要です。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "新しい入力項目の検査",
+        "code": "def register(name, count, records):\n    if type(count) is not int or count < 1:\n        return '数量を確認'\n    records.append({'name': name, 'count': count})\n    return '登録済み'\n\nrows = []\nprint(register('紙', 2, rows))\nprint(register('ペン', 0, rows))\nprint(rows)",
+        "stdout": "登録済み\n数量を確認\n[{'name': '紙', 'count': 2}]\n",
+        "task": "追加項目の契約と保存結果を確認する。"
+      }
+    ],
+    "terms": [],
+    "term_context": {},
+    "question": "アプリの構成を検討する際、何を最初に明らかにしますか？",
+    "options": [
+      "利用者の目的と必要な処理の経路",
+      "必ず使うファイル数",
+      "画面色だけ"
+    ],
+    "correct": 0,
+    "feedback": [
+      "必要な責務を特定します。",
+      "構成は目的に応じます。",
+      "それだけでは判断できません。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：復習",
+    "extra_questions": [
+      {
+        "question": "次の追加要求を満たすため、どの範囲の変更と検査を計画する必要がありますか？",
+        "options": [
+          "入力欄と登録の処理だけを変更し、保存済みデータを取得する一覧処理と表示は既存のままにする",
+          "入力・送信、処理契約、保存、一覧の取得・表示、正常・無効入力と再読込の検査",
+          "保存先の列と一覧表示だけを変更し、入力値の送信や登録処理の契約は既存のままにする"
+        ],
+        "correct": 1,
+        "feedback": [
+          "保存や再読込後の一覧で優先度が保持されることを確認できません。",
+          "入力から保存、次回の一覧まで情報が通るすべての境界と検査を確認します。",
+          "新しい入力値を送信・検証して保存する経路が不足しています。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：変更の影響範囲",
+        "question_code": [
+          {
+            "label": "変更要求",
+            "code": "作業名に加えて優先度を入力し、次回の一覧にも表示する。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c24-impact",
+        "revision": "r7-c24-correction1"
+      },
+      {
+        "question": "次のHTML案には入力欄の表示名がありません。読み上げでも何を入力するか理解できるようにするには、どの変更が必要ですか？",
+        "options": [
+          "入力欄を削除して固定値を自動的に送信する",
+          "背景色だけを変え、項目の意味は表示しない",
+          "意味を示すラベルを対応付ける"
+        ],
+        "correct": 2,
+        "feedback": [
+          "入力できなくなります。",
+          "意味を示すものではありません。",
+          "何を入力するか伝わります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：画面の意味",
+        "question_code": [
+          {
+            "label": "HTML案（実行不要）",
+            "code": "<input id=\"priority\" name=\"priority\">",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c24-label",
+        "revision": "r7-c24-v2"
+      },
+      {
+        "question": "次のルートの記録で、POST /notesの担当はどれですか？",
+        "options": [
+          "create_note",
+          "list_notes",
+          "両方を常に実行"
+        ],
+        "correct": 0,
+        "feedback": [
+          "メソッドとパスに対応します。",
+          "GETの担当です。",
+          "一つの要求の担当を選びます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：要求の経路",
+        "question_code": [
+          {
+            "label": "ルート表",
+            "code": "GET /notes → list_notes\nPOST /notes → create_note",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c24-route",
+        "revision": "r7-c24-v1"
+      },
+      {
+        "question": "次の処理で保存の完了を確認できない場合、利用者への表示はどうするべきですか？",
+        "options": [
+          "保存前に成功表示",
+          "保存の成否と結果不明を区別して伝える",
+          "保存の処理で例外が起きたらDBを削除して再実行する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "保存を確認していません。",
+          "観測できた状態に合わせます。",
+          "破壊的な操作です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：保存の境界",
+        "question_code": [
+          {
+            "label": "処理案",
+            "code": "入力検証 → 保存を依頼 → 結果を表示",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c24-save",
+        "revision": "r7-c24-v2"
+      },
+      {
+        "question": "次のセッション記録で、記録を変更する前に追加で確認すべきものはどれですか？",
+        "options": [
+          "利用者の画面サイズ",
+          "Cookie文字列の長さだけ",
+          "有効な認証状態と変更権限"
+        ],
+        "correct": 2,
+        "feedback": [
+          "権限の根拠ではありません。",
+          "値の長さは有効性を示しません。",
+          "認証と認可の両方が必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：セッションと権限",
+        "question_code": [
+          {
+            "label": "模擬要求",
+            "code": "POST /notes/4\nCookie: sid=DEMO\n保存済みのセッション状態は未確認",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c24-session",
+        "revision": "r7-c24-v1"
+      },
+      {
+        "question": "次の処理で表示されるリストはどれですか？",
+        "options": [
+          "[]",
+          "[' ']",
+          "['A', ' ']"
+        ],
+        "correct": 0,
+        "feedback": [
+          "空白だけの値を拒否し、正常例はこのコードでは実行していません。",
+          "空白はstripすると空になります。",
+          "Aは渡されていません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：入力検証と保存",
+        "question_code": [
+          {
+            "code": "def save_text(value, rows):\n    if not value.strip():\n        return False\n    rows.append(value)\n    return True\nitems = []\nsave_text(' ', items)\nprint(items)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def save_text(value, rows):\n    if not value.strip():\n        return False\n    rows.append(value)\n    return True\nitems = []\nsave_text(' ', items)\nprint(items)",
+            "stdout": "[]\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c24-validation",
+        "revision": "r7-c24-v1"
+      },
+      {
+        "question": "次の操作で利用者に最も必要な表示はどれですか？",
+        "options": [
+          "内部の例外名や生ログを全てそのまま表示する",
+          "対象項目と修正すべき条件",
+          "説明を出さず赤い空白だけを画面に表示する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "秘密情報などを含む恐れもあります。",
+          "失敗から回復するための情報です。",
+          "内容が分かりません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：エラー表示",
+        "question_code": [
+          {
+            "label": "入力条件",
+            "code": "優先度は1〜3の整数",
+            "kind": "record"
+          },
+          {
+            "label": "実際の入力",
+            "code": "9",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c24-error",
+        "revision": "r7-c24-v1"
+      },
+      {
+        "question": "保存先をファイルからDBへ変更する予定です。次の二案が同じ要求を満たすとき、どんな比較が適切ですか？",
+        "options": [
+          "分割した案Bはどの環境でも必ず高速になる",
+          "一つの関数で実装した案Aは常に安全性が高い",
+          "変更範囲と分割の負担"
+        ],
+        "correct": 2,
+        "feedback": [
+          "速度は測定します。",
+          "構成だけで安全性は決まりません。",
+          "契約と維持負担を比較できます。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：構成比較",
+        "question_code": [
+          {
+            "label": "案A",
+            "code": "一つの関数に入力検証とファイル保存を書く。",
+            "kind": "record"
+          },
+          {
+            "label": "案B",
+            "code": "入力検証と保存関数を分ける。",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c24-trade",
+        "revision": "r7-c24-v1"
+      },
+      {
+        "question": "次の自動検査結果だけでは未確認のものはどれですか？",
+        "options": [
+          "実際の利用者が目的の操作を理解できるか",
+          "フォームにラベルがあるか",
+          "キーボードでボタンへ移動できるか"
+        ],
+        "correct": 0,
+        "feedback": [
+          "人間による利用評価が必要です。",
+          "この検査で確認済みです。",
+          "この検査で確認済みです。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：利用者評価",
+        "question_code": [
+          {
+            "label": "機械検査",
+            "code": "ラベルの対応: 合格\nキーボードでボタンへ移動: 合格",
+            "kind": "record"
+          }
+        ],
+        "assessment": "c24-human",
+        "revision": "r7-c24-v1"
+      }
+    ],
+    "practice_count": 1
+  }
+]
