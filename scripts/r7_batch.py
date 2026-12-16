@@ -58,7 +58,8 @@ def check_plan(p):
         scope(b.get("carry_chapters",[])+b["new_chapters"],b)
     stop = blocked(p.plan,plan["known_defects"])
     drafts = plan["drafts"]
-    for chapter, rec in drafts.items():
+    available=set(p.current)
+    for chapter, rec in sorted(drafts.items(),key=lambda x:int(x[0])):
         ids = rp.chapter_ids(p,chapter)
         require(rec["sections"] == ids[:len(rec["sections"])],"draft not a chapter prefix")
         require(not set(rec["sections"]).intersection(stop),"draft depends on blocking defect")
@@ -66,6 +67,23 @@ def check_plan(p):
         # Draft files live outside src; partial drafts must not enter the build.
         if rec["state"] == "draft":
             require(not set(rec["sections"]).intersection(p.current),"partial draft in canonical build")
+            manuscript=rp.load(rp.ROOT/rec["path"])
+            require([l["stable_id"] for l in manuscript]==rec["sections"],"draft manuscript mismatch")
+            terms=rp.load(rp.ROOT/rec["terms_path"])
+            for l in manuscript:
+                require(set(l["prerequisites"])<=available,"missing draft prerequisite")
+                available.add(l["stable_id"])
+                markers=re.findall(r'data-reviewed-term="([^"]+)"',l["body"])
+                require(markers==l["terms"] and set(markers)==set(l["term_context"]),"draft card structure")
+                require(set(markers)<=set(terms)|set(p.terms)|set().union(*(set(x) for x in p.chapter_terms.values())),"unknown draft term")
+                for q in [l]+l["extra_questions"]:
+                    rp.question_signature(q)
+                    require(isinstance(q["required"],bool) and q["requirement_reason"].strip(),"draft requirement")
+                cases=l["examples"]+[c for q in [l]+l["extra_questions"] for c in q.get("practice_cases",[])+q.get("assessment_cases",[])]
+                for c in cases:
+                    result=subprocess.run([sys.executable,"-c",c["code"]],input=c.get("stdin",""),capture_output=True,text=True,timeout=10)
+                    require(result.stdout==c["stdout"],f"draft stdout mismatch {l['id']}")
+                    require((result.returncode!=0 and c["error"]+":" in result.stderr) if c.get("error") else result.returncode==0,f"draft execution mismatch {l['id']}")
     return plan
 
 def check_candidate(p, evidence_path):
