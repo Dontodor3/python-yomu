@@ -1,0 +1,1362 @@
+[
+  {
+    "id": "R3-16.1",
+    "stable_id": "eval-order",
+    "chapter": "第16章",
+    "title": "式のまとまりと評価の順番",
+    "goal": "演算子の優先順位と式の評価順序、連鎖比較を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：演算子の優先順位と式の評価順序、連鎖比較を区別する。",
+    "source": "https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/stdtypes.html",
+    "prerequisites": [
+      "precedence",
+      "short-circuit",
+      "return-value"
+    ],
+    "introduces": [
+      "eval-order"
+    ],
+    "body": "<p>2 + 3 * 4は14です。掛け算が足し算の一方の値を作るからです。このような式のまとまりを決める規則が<span data-reviewed-term=\"precedence\">優先順位</span>です。しかし、式のまとまりと、値を得るためにどの関数が最初に呼ばれるかは別の話です。</p><pre><code>def first():\n    print('A')\n    return 2\n\ndef second():\n    print('B')\n    return 3\n\ndef third():\n    print('C')\n    return 4\n\nprint(first() + second() * third())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nC\n14</pre></div><p>三つの関数は呼び出されると文字を表示し、それぞれ整数を返します。最後の式でfirst()が最初に評価されるためA、次にB、Cが表示されます。second()とthird()の戻り値の積12を求め、それをfirst()の戻り値2に加えて14が得られます。実際に式の部分が評価される順を<span data-reviewed-term=\"evaluation_order\">評価順序</span>と呼びます。掛け算が強く結び付くことは、右側の関数が最初に実行されることを意味しません。</p><h3>比較を連ねて書く</h3><p>例えば人数が2より大きく8より小さいかを判定するとき、2 &lt; n &lt; 8と書けます。これは<span data-reviewed-term=\"c16_chain_compare\">連鎖比較</span>です。2 &lt; nとn &lt; 8の両方が成立するかを左から調べます。ただし中央が関数呼出しなどの式なら、その評価回数に違いがあります。</p><pre><code>def middle():\n    print('中央')\n    return 5\n\nprint(2 &lt; middle() &lt; 8)\nprint(7 &lt; middle() &lt; 8)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>中央\nTrue\n中央\nFalse</pre></div><p>最初のprintではmiddle()が一度呼ばれて5を返します。2 &lt; 5がTrueなので、同じ5を使って5 &lt; 8を比較します。二回目のprintでは7 &lt; 5がFalseになり、残りの比較をしないためFalseになります。連鎖比較では中央を一度だけ評価します。2 &lt; middle() and middle() &lt; 8と単純に書き換えると中央が二度呼ばれる可能性があり、表示や副作用が異なります。通常記法に展開するときは結果だけでなく評価回数を保ちます。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "式の構造と呼出し順",
+        "code": "def first():\n    print('A')\n    return 2\n\ndef second():\n    print('B')\n    return 3\n\ndef third():\n    print('C')\n    return 4\n\nprint(first() + second() * third())",
+        "stdout": "A\nB\nC\n14\n",
+        "task": "呼出しの順と演算のまとまりを比べる。"
+      },
+      {
+        "title": "中央の式は一度評価",
+        "code": "def middle():\n    print('中央')\n    return 5\n\nprint(2 < middle() < 8)\nprint(7 < middle() < 8)",
+        "stdout": "中央\nTrue\n中央\nFalse\n",
+        "task": "比較の連鎖と短絡を観察する。"
+      }
+    ],
+    "terms": [
+      "precedence",
+      "evaluation_order",
+      "c16_chain_compare"
+    ],
+    "term_context": {
+      "precedence": {
+        "definition": "演算子を含む式のまとまりを決める規則。",
+        "explanation": "掛け算が足し算より強く結び付きます。",
+        "example": "a + (b * c)"
+      },
+      "evaluation_order": {
+        "definition": "式の構成要素が実際に評価される順序。",
+        "explanation": "この式では呼出しが左から順に行われます。",
+        "example": "A→B→C"
+      },
+      "c16_chain_compare": {
+        "definition": "複数の比較を連ね、隣接する値の比較を短絡しながら行う記述。",
+        "explanation": "中央の式を一回評価して二つの比較に利用します。",
+        "example": "2 < middle() < 8"
+      }
+    },
+    "question": "次の式の値と関数の呼出し順はどれですか？",
+    "options": [
+      "14、A→B→C",
+      "14、B→C→A",
+      "20、A→B→C"
+    ],
+    "correct": 0,
+    "feedback": [
+      "左から評価し、掛け算の結果を足します。",
+      "優先順位は呼出し順とは別です。",
+      "掛け算のまとまりが優先です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：評価と構造",
+    "question_code": [
+      {
+        "code": "def f(label, n):\n    print(label)\n    return n\nprint(f('A', 2) + f('B', 3) * f('C', 4))"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "def f(label, n):\n    print(label)\n    return n\nprint(f('A', 2) + f('B', 3) * f('C', 4))",
+        "stdout": "A\nB\nC\n14\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次の連鎖比較でfは何回呼び出されますか？",
+        "options": [
+          "2回",
+          "1回",
+          "0回"
+        ],
+        "correct": 1,
+        "feedback": [
+          "中央の式を二度評価しません。",
+          "中央の値を二比較に再利用します。",
+          "最初の比較に値が必要です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：連鎖比較",
+        "question_code": [
+          {
+            "code": "def f():\n    print('call')\n    return 3\nprint(1 < f() < 5)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "def f():\n    print('call')\n    return 3\nprint(1 < f() < 5)",
+            "stdout": "call\nTrue\n"
+          }
+        ]
+      },
+      {
+        "question": "優先順位から直接分かることは何ですか？",
+        "options": [
+          "関数の呼出し回数すべて",
+          "CPUでの処理時間",
+          "式がどうまとまるか"
+        ],
+        "correct": 2,
+        "feedback": [
+          "短絡なども考える必要があります。",
+          "実測時間とは別です。",
+          "演算子間の結び付き方を決めます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：優先順位"
+      }
+    ]
+  },
+  {
+    "id": "R3-16.2",
+    "stable_id": "truthiness",
+    "chapter": "第16章",
+    "title": "真偽値以外を条件に使う",
+    "goal": "条件の判定とand/orが返す対象を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：条件の判定とand/orが返す対象を区別する。",
+    "source": "https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/stdtypes.html",
+    "prerequisites": [
+      "short-circuit",
+      "sequence",
+      "return-value"
+    ],
+    "introduces": [
+      "truthiness"
+    ],
+    "body": "<p>ifの条件に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を真偽値として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、None、数値の0、空の文字列やコレクションなどは偽と判定されます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "空かどうかを条件で調べる",
+        "code": "items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))",
+        "stdout": "なし\nFalse True\n",
+        "task": "空のリストと要素を含むリストを比べる。"
+      },
+      {
+        "title": "andとorが返す値",
+        "code": "print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)",
+        "stdout": "5\n3\n\n7\n",
+        "task": "選ばれたオペランド自体が返る。"
+      }
+    ],
+    "terms": [
+      "truth_testing",
+      "c16_truthy",
+      "c16_falsy"
+    ],
+    "term_context": {
+      "truth_testing": {
+        "definition": "対象を条件として真または偽と判定する処理。",
+        "explanation": "空リストは偽、要素のあるリストは真になります。",
+        "example": "bool([]) はFalse"
+      },
+      "c16_truthy": {
+        "definition": "真理値テストで真と判定される対象を指す呼称。",
+        "explanation": "整数1や要素のあるリストなどです。",
+        "example": "[0]"
+      },
+      "c16_falsy": {
+        "definition": "真理値テストで偽と判定される対象を指す呼称。",
+        "explanation": "0や空の文字列、空のリストなどです。",
+        "example": "[]"
+      }
+    },
+    "question": "次の式の表示はどれですか？",
+    "options": [
+      "False",
+      "12",
+      "True"
+    ],
+    "correct": 1,
+    "feedback": [
+      "orは左が偽なら右の値を返します。",
+      "空文字列は偽なので12を返します。",
+      "boolへ変換した値を返すとは限りません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：値の返却",
+    "question_code": [
+      {
+        "code": "print('' or 12)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "print('' or 12)",
+        "stdout": "12\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "if [0]: の条件はどう判定されますか？",
+        "options": [
+          "要素が0なので偽",
+          "型エラーになる",
+          "空ではないので真"
+        ],
+        "correct": 2,
+        "feedback": [
+          "リスト全体は空ではありません。",
+          "リストは条件に利用できます。",
+          "要素が存在するため真です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：対象の判定"
+      },
+      {
+        "question": "利用者が指定した0も有効です。Noneだけを未指定として扱うにはどうしますか？",
+        "options": [
+          "is Noneで判定する",
+          "orで常に既定値を選ぶ",
+          "boolだけで0とNoneを区別"
+        ],
+        "correct": 0,
+        "feedback": [
+          "0とNoneを区別できます。",
+          "0も偽と判定されます。",
+          "どちらも偽と判定されます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：仕様に合う判定"
+      }
+    ]
+  },
+  {
+    "id": "R3-16.3",
+    "stable_id": "assign-advanced",
+    "chapter": "第16章",
+    "title": "複数代入・複合代入・代入式",
+    "goal": "右辺の評価、名前への束縛、共有対象の変更を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：右辺の評価、名前への束縛、共有対象の変更を区別する。",
+    "source": "https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/stdtypes.html",
+    "prerequisites": [
+      "assignment-symbol",
+      "tuple",
+      "sharing"
+    ],
+    "introduces": [
+      "assign-advanced"
+    ],
+    "body": "<p>二つの名前a、bから得る値を交換したいとします。一時的な名前を使って三つの代入文を書くこともできますが、Pythonでは複数の代入先を一つの文に記述できます。このような記述を<span data-reviewed-term=\"c16_multi_assign\">多重代入</span>と呼びます。</p><pre><code>a = 4\nb = 9\na, b = b, a\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>右辺のb, aから9と4の組を先に得て、それを左辺のaとbへ順に対応させます。a = bの後でb = aと書く場合は両方9になってしまいます。右辺を先に得ることが重要です。左辺の数と得られた要素の数が一致しない場合は通常ValueErrorになります。</p><h3>演算と代入をまとめる</h3><p>n += 1のような<span data-reviewed-term=\"augmented_assignment\">複合代入</span>は、整数ではn = n + 1と同じ数を得ます。しかし、対象の型によっては元の対象の内容を変更することがあります。</p><pre><code>a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]</pre></div><p>最初はaとbが同じリストを指します。リストの+=はそのリストへ要素3を追加するため、bからも3が見えます。一方a + [4]は新しいリストを作り、aへ代入します。bは旧リストを指したままです。+=はどの型でも単純にa = a + ...へ置換できるとは限りません。実際に扱う型と共有関係を確認します。</p><h3>値を返す代入の記述</h3><p>通常の=による代入は文であり、そのまま比較式の中に書けません。Pythonには名前を束縛しつつその値を返す<span data-reviewed-term=\"assignment_expression\">代入式</span>もあり、:=で表します。</p><pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>len('apple')は5を返します。(n := ...)はその5をnに関連付け、式の値としても5を返します。5 &gt; 3が成立するのでprint(n)へ進みます。通常の代入文で先にn = len('apple')と書いてからif n &gt; 3:と書いても同じ結果になります。:=を無理に使う必要はなく、読みやすさを優先します。許される位置や括弧の細則は公式文法で確認します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "名前の対応を交換",
+        "code": "a = 4\nb = 9\na, b = b, a\nprint(a, b)",
+        "stdout": "9 4\n",
+        "task": "右辺の値を先に得てから代入する。"
+      },
+      {
+        "title": "リストの複合代入と再代入",
+        "code": "a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)",
+        "stdout": "[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]\n",
+        "task": "共有対象の変更と新しいリストへの再束縛を比べる。"
+      },
+      {
+        "title": "代入式の値",
+        "code": "if (n := len('apple')) > 3:\n    print(n)",
+        "stdout": "5\n",
+        "task": "名前を束縛し、得た値を条件にも使う。"
+      }
+    ],
+    "terms": [
+      "c16_multi_assign",
+      "augmented_assignment",
+      "assignment_expression"
+    ],
+    "term_context": {
+      "c16_multi_assign": {
+        "definition": "複数の代入先に値を関連付ける代入の記述。",
+        "explanation": "右辺から得た二値をa、bへ対応させます。",
+        "example": "a, b = b, a"
+      },
+      "augmented_assignment": {
+        "definition": "演算と代入を組み合わせる記述。",
+        "explanation": "リストの+=では元のリストを変更します。",
+        "example": "a += [3]"
+      },
+      "assignment_expression": {
+        "definition": "名前への束縛を行い、同時に右辺から得た値を返す式。",
+        "explanation": "nに長さ5を対応させ、5を比較に使います。",
+        "example": "(n := len('apple'))"
+      }
+    },
+    "question": "次の代入後のxとyはどれですか？",
+    "options": [
+      "2、2",
+      "7、7",
+      "7、2"
+    ],
+    "correct": 2,
+    "feedback": [
+      "交換前のxだけではありません。",
+      "右辺を先に得ます。",
+      "右辺の7と2を順に代入します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：複数代入",
+    "question_code": [
+      {
+        "code": "x = 2\ny = 7\nx, y = y, x\nprint(x, y)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "x = 2\ny = 7\nx, y = y, x\nprint(x, y)",
+        "stdout": "7 2\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードでbの内容はどうなりますか？",
+        "options": [
+          "[5, 6]",
+          "[5]",
+          "None"
+        ],
+        "correct": 0,
+        "feedback": [
+          "共有しているリストを変更します。",
+          "+=により要素6が追加されます。",
+          "bの束縛は変わりません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：共有と複合代入",
+        "question_code": [
+          {
+            "code": "a = [5]\nb = a\na += [6]\nprint(b)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "a = [5]\nb = a\na += [6]\nprint(b)",
+            "stdout": "[5, 6]\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードで条件成立時に表示される値はどれですか？",
+        "options": [
+          "True",
+          "4",
+          "None"
+        ],
+        "correct": 1,
+        "feedback": [
+          "nは比較の結果ではありません。",
+          "lenの戻り値4がnに束縛されます。",
+          "代入式は右辺の値を返します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：代入式",
+        "question_code": [
+          {
+            "code": "if (n := len('book')) > 2:\n    print(n)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "if (n := len('book')) > 2:\n    print(n)",
+            "stdout": "4\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-16.4",
+    "stable_id": "conditional-expression",
+    "chapter": "第16章",
+    "title": "条件から一つの値を得る",
+    "goal": "条件式とif文の構造、評価される側を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：条件式とif文の構造、評価される側を区別する。",
+    "source": "https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/stdtypes.html",
+    "prerequisites": [
+      "if-else",
+      "expr",
+      "eval-order"
+    ],
+    "introduces": [
+      "conditional-expression"
+    ],
+    "body": "<p>在庫数が正なら販売中、そうでなければ品切れという文字列を得るとします。これまでのif文を用いると次のように書けます。</p><pre><code>stock = 3\nif stock &gt; 0:\n    label = '販売中'\nelse:\n    label = '品切れ'\nprint(label)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>販売中</pre></div><p>条件がTrueなので最初の代入文だけを実行します。どちらの条件でもlabelという名前を文字列に関連付け、分岐後に表示します。</p><p>一方、条件に応じて値を一つ得る<span data-reviewed-term=\"conditional_expression\">条件式</span>を使うこともできます。</p><pre><code>stock = 3\nlabel = '販売中' if stock &gt; 0 else '品切れ'\nprint(label)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>販売中</pre></div><p>右辺全体が式です。真の場合の式、if、条件、else、偽の場合の式という順に書きます。ただし評価はまず条件からです。stock &gt; 0がTrueなので'販売中'を評価して得た値をlabelへ代入します。偽の場合の式は評価しません。</p><pre><code>def warn():\n    print('警告処理')\n    return '警告'\n\nprint('正常' if True else warn())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>正常</pre></div><p>条件Trueが成立するので'正常'だけが評価され、warnは呼び出されません。このため警告処理という表示はありません。条件式をif文で展開する際にも、先に両方の値を求めてはいけません。選ばれた側だけを評価する仕組みを保つ必要があります。</p><p>if文は複数の文を条件に応じて実行できます。条件式は式として値を得るため、代入の右辺や関数へ渡す値にも使えます。複雑な処理や複数の副作用があるときはif文の方が読みやすいことがあります。短さだけで記法を選びません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "if文で値を選ぶ",
+        "code": "stock = 3\nif stock > 0:\n    label = '販売中'\nelse:\n    label = '品切れ'\nprint(label)",
+        "stdout": "販売中\n",
+        "task": "分岐ごとに代入文を実行する。"
+      },
+      {
+        "title": "条件式で値を選ぶ",
+        "code": "stock = 3\nlabel = '販売中' if stock > 0 else '品切れ'\nprint(label)",
+        "stdout": "販売中\n",
+        "task": "条件式を評価して代入する。"
+      },
+      {
+        "title": "選択された側だけ評価",
+        "code": "def warn():\n    print('警告処理')\n    return '警告'\n\nprint('正常' if True else warn())",
+        "stdout": "正常\n",
+        "task": "選ばれなかった関数は呼ばれない。"
+      }
+    ],
+    "terms": [
+      "conditional_expression"
+    ],
+    "term_context": {
+      "conditional_expression": {
+        "definition": "条件の判定に応じて二つの式の一方を評価し、その値を返す式。",
+        "explanation": "在庫があれば販売中を選びます。",
+        "example": "a if condition else b"
+      }
+    },
+    "question": "次の式の結果はどれですか？",
+    "options": [
+      "大",
+      "小",
+      "False"
+    ],
+    "correct": 0,
+    "feedback": [
+      "8 > 5なので左側の文字列です。",
+      "偽の場合の値です。",
+      "条件式は選んだ値を返します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：条件式の値",
+    "question_code": [
+      {
+        "code": "print('大' if 8 > 5 else '小')"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "print('大' if 8 > 5 else '小')",
+        "stdout": "大\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードの表示はどれですか？",
+        "options": [
+          "AとBとA",
+          "Bだけ",
+          "Aだけ"
+        ],
+        "correct": 2,
+        "feedback": [
+          "両方の関数を呼ぶわけではありません。",
+          "条件が真なのでaだけ呼びます。",
+          "aがAを表示しbは呼びません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：評価の選択",
+        "question_code": [
+          {
+            "code": "def a():\n    print('A')\n    return 1\n\ndef b():\n    print('B')\n    return 2\nn = a() if True else b()"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "def a():\n    print('A')\n    return 1\n\ndef b():\n    print('B')\n    return 2\nn = a() if True else b()",
+            "stdout": "A\n"
+          }
+        ]
+      },
+      {
+        "question": "条件式とif文について適切な説明はどれですか？",
+        "options": [
+          "どちらも必ず値を返す式",
+          "条件式は値を得る式",
+          "if文は常に一つの値を返す"
+        ],
+        "correct": 1,
+        "feedback": [
+          "if文は文です。",
+          "式として代入の右辺に置けます。",
+          "if文全体を値として評価しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：分類"
+      }
+    ]
+  },
+  {
+    "id": "R3-16.5",
+    "stable_id": "comprehension",
+    "chapter": "第16章",
+    "title": "反復からコレクションを作る",
+    "goal": "内包表記をfor・条件・追加処理に対応させて読む。",
+    "track": "python",
+    "example": "この節の到達目標：内包表記をfor・条件・追加処理に対応させて読む。",
+    "source": "https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/stdtypes.html",
+    "prerequisites": [
+      "count-filter",
+      "conditional-expression",
+      "dict-walk"
+    ],
+    "introduces": [
+      "comprehension"
+    ],
+    "body": "<p>整数リストから正の数だけを選び、各数を2倍した新しいリストを作ります。まず普通の反復で書きます。</p><pre><code>nums = [-2, 3, 0, 5]\nresult = []\nfor n in nums:\n    if n &gt; 0:\n        result.append(n * 2)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[6, 10]</pre></div><p>空のresultを用意し、numsの要素を一つずつnに対応させます。条件が成立した場合だけn * 2を計算して追加するため、3から6、5から10が得られます。元のnumsは変更されません。</p><p>同じ結果を<span data-reviewed-term=\"c16_list_comp\">リスト内包表記</span>という式で作れます。</p><pre><code>nums = [-2, 3, 0, 5]\nresult = [n * 2 for n in nums if n &gt; 0]\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[6, 10]</pre></div><p>記述順は左から要素を作る式、for n in nums、if n &gt; 0ですが、実行時にはまず反復対象を得て、各nを条件で判定し、成立した場合だけ左端のn * 2を評価して結果に入れます。</p><div class=\"edu-table\"><table><thead><tr><th>n</th><th>条件</th><th>追加する値</th></tr></thead><tbody><tr><td>-2</td><td>偽</td><td>なし</td></tr><tr><td>3</td><td>真</td><td>6</td></tr><tr><td>0</td><td>偽</td><td>なし</td></tr><tr><td>5</td><td>真</td><td>10</td></tr></tbody></table></div><p>表の一行は反復の一回です。条件の偽の行では左端の式を評価しません。ifを省けば全要素について新しい値を作ります。Python 3の内包表記の反復用の名前は外側の同名の名前に影響しません。外側のfor文へ展開した場合はその違いに注意します。</p><p>キーと値の組を作る<span data-reviewed-term=\"c16_dict_comp\">辞書内包表記</span>、集合を作る<span data-reviewed-term=\"c16_set_comp\">集合内包表記</span>もあります。</p><pre><code>names = ['A', 'BB', 'CCC']\nlengths = {s: len(s) for s in names}\nunique = {n * 2 for n in [1, 1, 2]}\nprint(lengths)\nprint(sorted(unique))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'A': 1, 'BB': 2, 'CCC': 3}\n[2, 4]</pre></div><p>辞書ではコロンの左側をキー、右側を値として作ります。集合では重複する2が一つにまとめられます。集合の表示順は保証されないため、この例は確認のためsortedで整列したリストを表示します。内包表記は主に結果となるコレクションを作るために使います。表示などの副作用が主目的なら通常のfor文を選びます。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "通常のforで作る",
+        "code": "nums = [-2, 3, 0, 5]\nresult = []\nfor n in nums:\n    if n > 0:\n        result.append(n * 2)\nprint(result)",
+        "stdout": "[6, 10]\n",
+        "task": "条件を満たす要素だけ追加する。"
+      },
+      {
+        "title": "内包表記で作る",
+        "code": "nums = [-2, 3, 0, 5]\nresult = [n * 2 for n in nums if n > 0]\nprint(result)",
+        "stdout": "[6, 10]\n",
+        "task": "forと条件と要素式を対応させる。"
+      },
+      {
+        "title": "辞書と集合を作る",
+        "code": "names = ['A', 'BB', 'CCC']\nlengths = {s: len(s) for s in names}\nunique = {n * 2 for n in [1, 1, 2]}\nprint(lengths)\nprint(sorted(unique))",
+        "stdout": "{'A': 1, 'BB': 2, 'CCC': 3}\n[2, 4]\n",
+        "task": "辞書のキーと値、集合の重複除去を確認する。"
+      }
+    ],
+    "terms": [
+      "c16_list_comp",
+      "c16_dict_comp",
+      "c16_set_comp"
+    ],
+    "term_context": {
+      "c16_list_comp": {
+        "definition": "反復と必要に応じた条件から新しいリストを作る式。",
+        "explanation": "正数だけ二倍してリストにします。",
+        "example": "[n * 2 for n in nums if n > 0]"
+      },
+      "c16_dict_comp": {
+        "definition": "反復からキーと値の組を作り、新しい辞書を得る式。",
+        "explanation": "文字列をキー、長さを値にします。",
+        "example": "{s: len(s) for s in names}"
+      },
+      "c16_set_comp": {
+        "definition": "反復から要素を得て新しい集合を作る式。",
+        "explanation": "重複する値は集合の一要素になります。",
+        "example": "{n * 2 for n in nums}"
+      }
+    },
+    "question": "次のコードが作るリストはどれですか？",
+    "options": [
+      "[2, 4, 6]",
+      "[4, 6]",
+      "[1, 2, 3]"
+    ],
+    "correct": 1,
+    "feedback": [
+      "1は条件を満たしません。",
+      "2と3を2倍します。",
+      "左端の式で2倍します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：条件と要素式",
+    "question_code": [
+      {
+        "code": "print([n * 2 for n in [1, 2, 3] if n > 1])"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "print([n * 2 for n in [1, 2, 3] if n > 1])",
+        "stdout": "[4, 6]\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次の辞書にあるBの値はどれですか？",
+        "options": [
+          "B",
+          "1",
+          "2"
+        ],
+        "correct": 2,
+        "feedback": [
+          "キーがBです。",
+          "len('BB')は2です。",
+          "Bに対応する長さは2です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：辞書内包表記",
+        "question_code": [
+          {
+            "code": "d = {s[0]: len(s) for s in ['A', 'BB']}\nprint(d['B'])"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "d = {s[0]: len(s) for s in ['A', 'BB']}\nprint(d['B'])",
+            "stdout": "2\n"
+          }
+        ]
+      },
+      {
+        "question": "各要素を表示するだけで新しいリストが不要です。読みやすい記述として何を選びますか？",
+        "options": [
+          "通常のfor文",
+          "辞書内包表記を必ず使う",
+          "集合内包表記を必ず使う"
+        ],
+        "correct": 0,
+        "feedback": [
+          "表示という処理を直接記述します。",
+          "辞書を作る必要はありません。",
+          "集合を作る必要はありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：用途"
+      }
+    ]
+  },
+  {
+    "id": "R3-16.6",
+    "stable_id": "iteration",
+    "chapter": "第16章",
+    "title": "反復できる対象と反復を進める対象",
+    "goal": "イテラブルとイテレータ、元データと進行状態を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：イテラブルとイテレータ、元データと進行状態を区別する。",
+    "source": "https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/stdtypes.html",
+    "prerequisites": [
+      "for-items",
+      "range",
+      "call"
+    ],
+    "introduces": [
+      "iteration"
+    ],
+    "body": "<p>for文ではリストや文字列などから要素を順に得て処理します。リストの中に「今何番目を読んだか」が必ず記録されるわけではありません。反復に利用できる対象を<span data-reviewed-term=\"c16_iterable\">イテラブル</span>、そこから次の要素を提供する対象を<span data-reviewed-term=\"c16_iterator\">イテレータ</span>と呼びます。イテレータ自体もイテラブルです。</p><pre><code>nums = [4, 7, 9]\nit = iter(nums)\nprint(next(it))\nprint(next(it))\nprint(nums)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4\n7\n[4, 7, 9]</pre></div><p>iter(nums)はこのリストを反復するイテレータを返します。最初のnext(it)は4、次は7を返します。リストの内容はそのままです。イテレータが保持する進行状態と、元データの内容は別です。</p><pre><code>nums = [8, 2]\na = iter(nums)\nb = iter(nums)\nprint(next(a), next(a))\nprint(next(b))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8 2\n8</pre></div><p>同じリストから二つのイテレータを作ったので、aが二要素を得てもbはまだ最初の8を返せます。ただしどのイテラブルでもiterを呼ぶたびに別のイテレータが得られるとは限りません。イテレータ自身にiterを適用すると同じ対象を返すのが規則です。</p><h3>次の要素がなくなったら</h3><pre><code>it = iter([5])\nprint(next(it))\nprint(next(it, '終了'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n終了</pre></div><p>next(it)で5を得た後、次の要素はありません。nextの第二引数に既定値'終了'を指定したため、代わりにその文字列を返します。第二引数がない場合はStopIterationという例外が発生します。for文は通常、この反復の終了を扱う仕組みを持つため、自分でnextや例外処理を書く必要はありません。</p><p>集合のように添字による位置指定を持たない対象も反復できます。また、イテレータのすべての値が最初からリストとして保存されているとは限りません。次節では値を必要に応じて作るイテレータを学びます。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "反復の進行状態",
+        "code": "nums = [4, 7, 9]\nit = iter(nums)\nprint(next(it))\nprint(next(it))\nprint(nums)",
+        "stdout": "4\n7\n[4, 7, 9]\n",
+        "task": "進行と元のリストを区別する。"
+      },
+      {
+        "title": "別々の反復",
+        "code": "nums = [8, 2]\na = iter(nums)\nb = iter(nums)\nprint(next(a), next(a))\nprint(next(b))",
+        "stdout": "8 2\n8\n",
+        "task": "同じリストから独立の進行状態を作る。"
+      },
+      {
+        "title": "使い切ったイテレータ",
+        "code": "it = iter([5])\nprint(next(it))\nprint(next(it, '終了'))",
+        "stdout": "5\n終了\n",
+        "task": "次の要素がない場合の既定値を使う。"
+      }
+    ],
+    "terms": [
+      "c16_iterable",
+      "c16_iterator"
+    ],
+    "term_context": {
+      "c16_iterable": {
+        "definition": "反復するためのイテレータを得られる対象。",
+        "explanation": "リスト、文字列、集合などは反復できます。",
+        "example": "iter([4,7,9])"
+      },
+      "c16_iterator": {
+        "definition": "次の要素を一つずつ提供する反復の進行を担う対象。",
+        "explanation": "nextを呼ぶたびに次の値を得ます。",
+        "example": "next(it)"
+      }
+    },
+    "question": "次のコードの最後の表示は何ですか？",
+    "options": [
+      "6",
+      "3",
+      "[3, 6]"
+    ],
+    "correct": 0,
+    "feedback": [
+      "最初のnextで3を得たので次は6です。",
+      "同じイテレータは進みます。",
+      "nextは一要素を返します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：進行状態",
+    "question_code": [
+      {
+        "code": "it = iter([3, 6])\nnext(it)\nprint(next(it))"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "it = iter([3, 6])\nnext(it)\nprint(next(it))",
+        "stdout": "6\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "リストから別々に作った二つのイテレータについて適切な説明はどれですか？",
+        "options": [
+          "必ず一つの進行状態を共有",
+          "それぞれ独立した進行状態",
+          "元のリストの要素を削除"
+        ],
+        "correct": 1,
+        "feedback": [
+          "リストのiterは別々に作れます。",
+          "各々のnextは自身の進行を進めます。",
+          "nextはこのリストを削除しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：反復と元データ"
+      },
+      {
+        "question": "次のコードの最後の表示は何ですか？",
+        "options": [
+          "4",
+          "StopIteration",
+          "終わり"
+        ],
+        "correct": 2,
+        "feedback": [
+          "4は既に得ました。",
+          "第二引数がない場合の例外です。",
+          "既定値を返します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：終了条件",
+        "question_code": [
+          {
+            "code": "it = iter([4])\nnext(it)\nprint(next(it, '終わり'))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "it = iter([4])\nnext(it)\nprint(next(it, '終わり'))",
+            "stdout": "終わり\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-16.7",
+    "stable_id": "lazy",
+    "chapter": "第16章",
+    "title": "必要になったときに値を作る",
+    "goal": "ジェネレータの作成・中断・再開、リストとの違いを説明する。",
+    "track": "python",
+    "example": "この節の到達目標：ジェネレータの作成・中断・再開、リストとの違いを説明する。",
+    "source": "https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/stdtypes.html",
+    "prerequisites": [
+      "iteration",
+      "define",
+      "comprehension"
+    ],
+    "introduces": [
+      "lazy"
+    ],
+    "body": "<p>反復で使う値をすべて先に作る必要がない場合があります。例えば数を一つずつ計算し、要求があるたびに次の値を返す仕組みです。Pythonにはそのための<span data-reviewed-term=\"c16_generator\">ジェネレータ</span>というイテレータがあります。</p><p>次の関数定義はreturnの代わりに<span data-reviewed-term=\"c16_yield\">yield</span>という記述を含みます。yieldは値を提供したところで関数本体の処理を一時中断できる記述です。</p><pre><code>def numbers():\n    print('開始')\n    yield 4\n    print('再開')\n    yield 7\n\nit = numbers()\nprint('作成済み')\nprint(next(it))\nprint(next(it))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>作成済み\n開始\n4\n再開\n7</pre></div><p>numbers()の呼出しではジェネレータを作りますが、まだ本体のprint('開始')は実行されません。そのため最初の表示は作成済みです。最初のnextで本体が動き、開始と表示してyield 4で値4を提供します。次のnextでは中断位置の続きから再開し、再開と表示して7を提供します。その後本体が終われば反復も終了します。</p><p>このように必要なときまで値の計算を遅らせる考え方を<span data-reviewed-term=\"c16_lazy\">遅延評価</span>と呼びます。すべてを先に計算して保存するリストの作り方と比較します。</p><pre><code>nums = [2, 3, 4]\na = [n * 2 for n in nums]\nb = (n * 2 for n in nums)\nprint(a)\nprint(next(b))\nprint(list(b))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[4, 6, 8]\n4\n[6, 8]</pre></div><p>角括弧の内包表記aはその時点で値を作ったリストです。丸括弧のジェネレータ式bは反復の進行を担う対象です。最初のnextで4を得て、その後list(b)は残りの6、8を集めます。ジェネレータ式では最初のforの反復対象の式は作成時に評価されますが、要素を求める処理は反復時まで遅らされます。</p><p>一度使い切ったジェネレータは通常そのまま再利用できません。新しいジェネレータを作るか、値を保存したリストを使います。必要な値だけ計算したり大きなデータを順に処理したりできる一方、実行順や例外が発生する時点にも影響します。細かな構文よりもいつ処理が進むかを読めることが重要です。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "yieldで停止と再開",
+        "code": "def numbers():\n    print('開始')\n    yield 4\n    print('再開')\n    yield 7\n\nit = numbers()\nprint('作成済み')\nprint(next(it))\nprint(next(it))",
+        "stdout": "作成済み\n開始\n4\n再開\n7\n",
+        "task": "呼出し時とnextの時を区別する。"
+      },
+      {
+        "title": "リストとジェネレータ式",
+        "code": "nums = [2, 3, 4]\na = [n * 2 for n in nums]\nb = (n * 2 for n in nums)\nprint(a)\nprint(next(b))\nprint(list(b))",
+        "stdout": "[4, 6, 8]\n4\n[6, 8]\n",
+        "task": "生成済みリストと未取得の値を区別する。"
+      }
+    ],
+    "terms": [
+      "c16_generator",
+      "c16_yield",
+      "c16_lazy"
+    ],
+    "term_context": {
+      "c16_generator": {
+        "definition": "処理を中断・再開しながら次の値を提供するイテレータの一種。",
+        "explanation": "numbers()は実行を進める対象を返します。",
+        "example": "next(numbers())"
+      },
+      "c16_yield": {
+        "definition": "ジェネレータの実行を中断し、値を呼出し側へ提供する記述。",
+        "explanation": "yield 4の後に中断し、次のnextで再開します。",
+        "example": "yield 4"
+      },
+      "c16_lazy": {
+        "definition": "値の計算を必要になった時点まで遅らせる考え方。",
+        "explanation": "各値の計算をnextまで遅らせます。",
+        "example": "ジェネレータ式"
+      }
+    },
+    "question": "次のコードで最初に表示される文字はどれですか？",
+    "options": [
+      "準備",
+      "開始",
+      "1"
+    ],
+    "correct": 0,
+    "feedback": [
+      "ジェネレータ作成時には本体がまだ動きません。",
+      "nextで本体が始まります。",
+      "yieldの値を表示するのは後です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：作成と実行",
+    "question_code": [
+      {
+        "code": "def gen():\n    print('開始')\n    yield 1\nit = gen()\nprint('準備')\nprint(next(it))"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "def gen():\n    print('開始')\n    yield 1\nit = gen()\nprint('準備')\nprint(next(it))",
+        "stdout": "準備\n開始\n1\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードでlist(it)の表示はどれですか？",
+        "options": [
+          "[2, 3, 4]",
+          "[3, 4]",
+          "[]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "最初の2は既に取得しました。",
+          "残りの値を集めます。",
+          "まだ二要素あります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：消費される反復",
+        "question_code": [
+          {
+            "code": "it = (n for n in [2, 3, 4])\nnext(it)\nprint(list(it))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "it = (n for n in [2, 3, 4])\nnext(it)\nprint(list(it))",
+            "stdout": "[3, 4]\n"
+          }
+        ]
+      },
+      {
+        "question": "ジェネレータを使う理由として適切な説明はどれですか？",
+        "options": [
+          "必ずすべてを先に計算",
+          "必ず添字で取得できる",
+          "必要に応じて処理を進める"
+        ],
+        "correct": 2,
+        "feedback": [
+          "値の生成を遅らせられます。",
+          "イテレータは添字を持つとは限りません。",
+          "次の値が必要なときに処理します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：遅延評価"
+      }
+    ]
+  },
+  {
+    "id": "R3-16.8",
+    "stable_id": "function-values",
+    "chapter": "第16章",
+    "title": "関数を値として扱う記述",
+    "goal": "関数そのものと呼出し結果を区別し、keyとlambdaを読む。",
+    "track": "python",
+    "example": "この節の到達目標：関数そのものと呼出し結果を区別し、keyとlambdaを読む。",
+    "source": "https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/stdtypes.html",
+    "prerequisites": [
+      "call",
+      "scope",
+      "conditional-expression",
+      "sort",
+      "arguments"
+    ],
+    "introduces": [
+      "function-values"
+    ],
+    "body": "<p>文字列を文字数の短い順に並べたいとします。普通のsortedは文字列自身を比較しますが、keyという引数に各要素から比較用の値を求める関数を渡せます。Pythonの関数は呼び出せる対象であり、その対象自体を他の関数へ渡せます。この性質を<span data-reviewed-term=\"c16_first_class\">第一級関数</span>という言葉で説明することがあります。</p><pre><code>def length(s):\n    return len(s)\n\nnames = ['BB', 'A', 'CCC']\nprint(sorted(names, key=length))\nprint(sorted(names, key=len))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A', 'BB', 'CCC']\n['A', 'BB', 'CCC']</pre></div><p>lengthは一つの文字列を受け取り、文字数を返す関数です。sortedのkey=lengthはその関数そのものを指定し、sortedが各要素について長さを求めて比較します。length()と書けばその場で呼び出す記述になり、必要な引数がないので失敗します。lenも関数なので直接渡せます。</p><h3>短い関数をその場で作る</h3><p>一つの式を計算して返すだけの関数を短く作る<span data-reviewed-term=\"c16_lambda\">lambda式</span>があります。lambdaの後に仮引数、コロンの後に返す値を求める式を書きます。</p><pre><code>names = ['BB', 'A', 'CCC']\nprint(sorted(names, key=lambda s: len(s)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A', 'BB', 'CCC']</pre></div><p>lambda s: len(s)は関数を作る式であり、len(s)をこの場で一度実行した結果を指定しているわけではありません。sortedが要素を渡してその関数を呼び出します。例えば長さが同じ文字列があれば、安定ソートなので元の相対順序を保ちます。</p><p>通常のdefによる関数定義の方が長い処理や説明を付けやすい場合があります。lambdaは一つの式に限定されるため、何でも短縮するための記法ではありません。関数を受け取る仕組みを利用する際は、どんな引数を渡されて何を返す関数なのかを契約として確認します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "関数を渡す",
+        "code": "def length(s):\n    return len(s)\n\nnames = ['BB', 'A', 'CCC']\nprint(sorted(names, key=length))\nprint(sorted(names, key=len))",
+        "stdout": "['A', 'BB', 'CCC']\n['A', 'BB', 'CCC']\n",
+        "task": "関数自体を比較キーの計算に使う。"
+      },
+      {
+        "title": "lambdaで関数を作る",
+        "code": "names = ['BB', 'A', 'CCC']\nprint(sorted(names, key=lambda s: len(s)))",
+        "stdout": "['A', 'BB', 'CCC']\n",
+        "task": "一つの式を返す関数を用意する。"
+      }
+    ],
+    "terms": [
+      "c16_first_class",
+      "c16_lambda"
+    ],
+    "term_context": {
+      "c16_first_class": {
+        "definition": "関数を他の対象と同様に名前への束縛・引数・戻り値などに利用できる性質を表す言い方。",
+        "explanation": "sortedに関数そのものを渡せます。",
+        "example": "key=length"
+      },
+      "c16_lambda": {
+        "definition": "一つの式を本体とする関数を作る式。",
+        "explanation": "sを受け取りlen(s)を返す関数を作ります。",
+        "example": "lambda s: len(s)"
+      }
+    },
+    "question": "次のコードでkey=lenが渡しているものは何ですか？",
+    "options": [
+      "各文字列の長さの合計",
+      "lenの戻り値一つ",
+      "lenという関数そのもの"
+    ],
+    "correct": 2,
+    "feedback": [
+      "合計は求めていません。",
+      "ここでlenを呼び出していません。",
+      "sortedが必要時に各要素で呼び出します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：関数値",
+    "question_code": [
+      {
+        "code": "print(sorted(['CCC', 'A', 'BB'], key=len))"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "print(sorted(['CCC', 'A', 'BB'], key=len))",
+        "stdout": "['A', 'BB', 'CCC']\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のf(4)の戻り値はどれですか？",
+        "options": [
+          "12",
+          "4",
+          "None"
+        ],
+        "correct": 0,
+        "feedback": [
+          "n * 3を返します。",
+          "引数そのものではありません。",
+          "lambda式で作った関数は式の値を返します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：lambdaの契約",
+        "question_code": [
+          {
+            "code": "f = lambda n: n * 3\nprint(f(4))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "f = lambda n: n * 3\nprint(f(4))",
+            "stdout": "12\n"
+          }
+        ]
+      },
+      {
+        "question": "keyに渡す処理が複数の文を必要とします。読みやすい記述はどれですか？",
+        "options": [
+          "lambdaに複数の文を無理に書く",
+          "defで関数を定義して渡す",
+          "関数の結果を一度だけ渡す"
+        ],
+        "correct": 1,
+        "feedback": [
+          "lambda本体は一つの式です。",
+          "複数の文で処理を表現できます。",
+          "各要素について関数を呼べる必要があります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：記法選択"
+      }
+    ]
+  },
+  {
+    "id": "R3-16.9",
+    "stable_id": "syntax2-check",
+    "chapter": "第16章",
+    "title": "簡潔なコードを展開して読む",
+    "goal": "短縮記法を既習の処理に展開し、値・評価順・副作用を確認する。",
+    "track": "python",
+    "example": "この節の到達目標：短縮記法を既習の処理に展開し、値・評価順・副作用を確認する。",
+    "source": "https://docs.python.org/3.14/reference/expressions.html、https://docs.python.org/3.14/reference/simple_stmts.html、https://docs.python.org/3.14/library/stdtypes.html",
+    "prerequisites": [
+      "eval-order",
+      "truthiness",
+      "assign-advanced",
+      "comprehension",
+      "lazy",
+      "function-values"
+    ],
+    "introduces": [
+      "syntax2-check"
+    ],
+    "body": "<p>この章で学んだ短い記述は、コードを読む際に普通の代入文、条件分岐、反復、関数の呼出しと対応させて理解できます。単に結果だけでなく、どの部分を何回評価し、どの対象を変更するかも確認します。</p><h3>確認用例題</h3><p>次のコードでresultに入るリストを予測してください。</p><pre class=\"prediction\">nums = [0, 3, -1, 4]\nresult = [n + 1 for n in nums if n &gt; 0]\nprint(result)</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>nums = [0, 3, -1, 4]\nresult = [n + 1 for n in nums if n &gt; 0]\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[4, 5]</pre></div><p>0、3、-1、4の順に調べ、正の数3と4だけに対してn + 1を計算します。通常のfor文で空リストを作ってif n &gt; 0:のときappend(n + 1)を行うことと、得るリストの内容が同じです。ただし反復用の名前が外側に残るかなど、記法による違いは別に確認します。</p></details><h3>章末評価</h3><p>各問題は独立した短いコードです。必須問題では式の評価順・真理値テスト・代入・条件式・内包表記・反復・関数の渡し方を扱います。任意問題は飛ばして構いません。構文を暗記して一から書くことより、AIが生成したコードの動作を正しく説明できることを重視します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "内包表記の結果を追う",
+        "code": "nums = [0, 3, -1, 4]\nresult = [n + 1 for n in nums if n > 0]\nprint(result)",
+        "stdout": "[4, 5]\n",
+        "task": "条件と要素式を順に適用する。"
+      }
+    ],
+    "terms": [],
+    "term_context": {},
+    "question": "条件式は、条件を判定してからどの値を得ますか？",
+    "options": [
+      "両方の式の値",
+      "選ばれた側の式の値",
+      "常にTrue"
+    ],
+    "correct": 1,
+    "feedback": [
+      "選ばれない側は評価しません。",
+      "条件に応じ一方を選びます。",
+      "値の型は選んだ式によります。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：既習の復習",
+    "extra_questions": [
+      {
+        "question": "次の式の表示順と値はどれですか？",
+        "options": [
+          "L、M、R、11",
+          "M、R、L、11",
+          "L、M、R、15"
+        ],
+        "correct": 0,
+        "feedback": [
+          "呼出しは左から、2×4を3に加えます。",
+          "優先順位は呼出し順ではありません。",
+          "積のまとまりが優先されます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：評価順",
+        "question_code": [
+          {
+            "code": "def f(label, n):\n    print(label)\n    return n\nprint(f('L', 3) + f('M', 2) * f('R', 4))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def f(label, n):\n    print(label)\n    return n\nprint(f('L', 3) + f('M', 2) * f('R', 4))",
+            "stdout": "L\nM\nR\n11\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c16-eval",
+        "revision": "r7-c16-v1"
+      },
+      {
+        "question": "次の式の表示はどれですか？",
+        "options": [
+          "True",
+          "'未設定'",
+          "0"
+        ],
+        "correct": 1,
+        "feedback": [
+          "orは必ずboolを返すわけではありません。",
+          "0は偽なので右の文字列を返します。",
+          "左は偽と判定されます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：真理値と値",
+        "question_code": [
+          {
+            "code": "print(0 or '未設定')"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "print(0 or '未設定')",
+            "stdout": "未設定\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c16-truth",
+        "revision": "r7-c16-v1"
+      },
+      {
+        "question": "次のコードの最後の表示はどれですか？",
+        "options": [
+          "[1, 2, 3]",
+          "[1, 2]",
+          "[1]"
+        ],
+        "correct": 2,
+        "feedback": [
+          "aは新しいリストに再束縛されます。",
+          "共有リストを変更していません。",
+          "bは元のリストを指し続けます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：代入と共有",
+        "question_code": [
+          {
+            "code": "a = [1]\nb = a\na = a + [2, 3]\nprint(b)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "a = [1]\nb = a\na = a + [2, 3]\nprint(b)",
+            "stdout": "[1]\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c16-assign",
+        "revision": "r7-c16-v1"
+      },
+      {
+        "question": "次の条件式をif文に展開する場合に保つべきことはどれですか？",
+        "options": [
+          "条件が真ならleftだけ呼ぶ",
+          "先に両方の関数を呼ぶ",
+          "条件は後で判定する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "選択された式だけが評価されます。",
+          "副作用の回数が変わります。",
+          "まず条件を判定します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：条件式の評価",
+        "question_code": [
+          {
+            "code": "def left():\n    return 8\n\ndef right():\n    print('R')\n    return 9\nn = left() if 3 > 1 else right()\nprint(n)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def left():\n    return 8\n\ndef right():\n    print('R')\n    return 9\nn = left() if 3 > 1 else right()\nprint(n)",
+            "stdout": "8\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c16-cond",
+        "revision": "r7-c16-v1"
+      },
+      {
+        "question": "次のリスト内包表記が作るリストはどれですか？",
+        "options": [
+          "[4, 9, 16]",
+          "[4, 16]",
+          "[2, 4]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "3は偶数ではありません。",
+          "2と4だけ二乗します。",
+          "左端の計算を行います。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：反復の展開",
+        "question_code": [
+          {
+            "code": "print([n * n for n in [2, 3, 4] if n % 2 == 0])"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "print([n * n for n in [2, 3, 4] if n % 2 == 0])",
+            "stdout": "[4, 16]\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c16-comp",
+        "revision": "r7-c16-v1"
+      },
+      {
+        "question": "次のコードの最後の表示はどれですか？",
+        "options": [
+          "10",
+          "20",
+          "30"
+        ],
+        "correct": 2,
+        "feedback": [
+          "最初のnextで10を得ました。",
+          "二回目で20を得ました。",
+          "三回目は30です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：反復の進行",
+        "question_code": [
+          {
+            "code": "it = iter([10, 20, 30])\nnext(it)\nnext(it)\nprint(next(it))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "it = iter([10, 20, 30])\nnext(it)\nnext(it)\nprint(next(it))",
+            "stdout": "30\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c16-iter",
+        "revision": "r7-c16-v1"
+      },
+      {
+        "question": "次のコードは最初に何を表示しますか？",
+        "options": [
+          "ready",
+          "run",
+          "3"
+        ],
+        "correct": 0,
+        "feedback": [
+          "作成時は本体が実行されません。",
+          "nextで初めて実行します。",
+          "yieldの値は後で表示します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：中断と再開",
+        "question_code": [
+          {
+            "code": "def one():\n    print('run')\n    yield 3\ng = one()\nprint('ready')\nprint(next(g))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def one():\n    print('run')\n    yield 3\ng = one()\nprint('ready')\nprint(next(g))",
+            "stdout": "ready\nrun\n3\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c16-lazy",
+        "revision": "r7-c16-v1"
+      },
+      {
+        "question": "次のコードの表示はどれですか？",
+        "options": [
+          "['AAA', 'B', 'CC']",
+          "['B', 'CC', 'AAA']",
+          "[1, 2, 3]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "文字列の長さの昇順に並べ替えます。",
+          "lambdaが各文字列の長さを返します。",
+          "sortedは元の要素を並べたリストを返します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：関数値とキー",
+        "question_code": [
+          {
+            "code": "print(sorted(['AAA', 'B', 'CC'], key=lambda s: len(s)))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "print(sorted(['AAA', 'B', 'CC'], key=lambda s: len(s)))",
+            "stdout": "['B', 'CC', 'AAA']\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c16-key",
+        "revision": "r7-c16-v1"
+      },
+      {
+        "question": "次の連鎖比較でmidは何回実行されますか？",
+        "options": [
+          "0回",
+          "2回",
+          "1回"
+        ],
+        "correct": 2,
+        "feedback": [
+          "中央の値が必要です。",
+          "中央を再評価しません。",
+          "中央の式は一度だけ評価します。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：連鎖比較",
+        "question_code": [
+          {
+            "code": "def mid():\n    print('mid')\n    return 6\nprint(4 < mid() < 9)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def mid():\n    print('mid')\n    return 6\nprint(4 < mid() < 9)",
+            "stdout": "mid\nTrue\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c16-chain",
+        "revision": "r7-c16-v1"
+      },
+      {
+        "question": "次のコードでnには何が関連付けられますか？",
+        "options": [
+          "整数3",
+          "真偽値True",
+          "文字列cat"
+        ],
+        "correct": 0,
+        "feedback": [
+          "lenの値が束縛されます。",
+          "比較結果は条件の値です。",
+          "lenは長さを返します。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：代入式",
+        "question_code": [
+          {
+            "code": "if (n := len('cat')) == 3:\n    print(n)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "if (n := len('cat')) == 3:\n    print(n)",
+            "stdout": "3\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c16-walrus",
+        "revision": "r7-c16-v1"
+      }
+    ],
+    "practice_count": 1
+  }
+]
