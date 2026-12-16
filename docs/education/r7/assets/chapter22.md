@@ -1,0 +1,2 @@
+# 第22章 資産索引（初稿）
+第14章のコンピュータ/実行位置、第18章API・環境・例外、第19章JSONの説明を接続。ネットワーク/HTTPは旧教材の直接対応節を特定していない。RFC 9110 https://www.rfc-editor.org/rfc/rfc9110.html、RFC 6585 https://www.rfc-editor.org/rfc/rfc6585.html、MDN https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview、Python3.14 https://docs.python.org/3.14/library/urllib.parse.html、https://docs.python.org/3.14/library/os.html、OWASP https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html の公開部分を確認。OpenAPIなど追加参照の原典全文は未確認。全例は実通信・実キー・外部依存なし。初稿7節、28問、7例。著者点検・全機械検査・独立審査未完。

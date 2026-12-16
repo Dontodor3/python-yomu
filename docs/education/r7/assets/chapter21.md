@@ -1,0 +1,3 @@
+# 第21章 資産索引（初稿）
+旧8.12の配送データ構造選択と期待結果、旧7.10の境界値と独立した期待結果の実本文を参照。R7第13.1のテストオラクル、第19.6の入力・保存保全を接続し、Web/DB未習でも成立する設計レビューに再構成。一次資料（確認済み公開部分）：https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs、https://www.gov.uk/service-manual/agile-delivery/writing-user-stories、https://docs.python.org/3.14/library/csv.html。JSON仕様は第19章の資料を再利用。新規の設計概念の用語定義は教材用であり、唯一の分類とはしていない。旧全意味単位比較・著者点検・機械検査・独立審査は未完。
+6節、25問、6例。
