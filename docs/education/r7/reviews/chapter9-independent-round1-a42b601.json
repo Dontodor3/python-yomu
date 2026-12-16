@@ -1,0 +1,575 @@
+{
+  "role": "independent_ai",
+  "session_ref": "2026-12-16 審査チャット1 第9・10章一括独立教育審査",
+  "reviewed_commit": "ad78029c6d2f1c38d42267e43e9efe5722fa485f",
+  "manuscript_commit": "607f8555622407f02651ab56692f48c840fbf9db",
+  "mechanical_commit": "607f8555622407f02651ab56692f48c840fbf9db",
+  "mechanical_run": 49688816379,
+  "scope": "第9・10章全15節本文・詳細、全82問、57例、局所辞典93カードと限定辞典7語、SVG7点、コピー操作模型、章別資産索引と関連旧本文、章別prepare packet、共通UIとCIを照合。既承認57節の承認根拠とfingerprintを保全。",
+  "mechanical": {
+    "run": 49688816379,
+    "job": 153056956073,
+    "steps_success": 26,
+    "all_fingerprints_match": 72,
+    "artifact": 16949109495,
+    "packet_source_git_blob_match": true,
+    "independent_cpython_version": "3.13.5",
+    "independent_cpython_cases": 120,
+    "independent_cpython_errors": 0,
+    "ci_cpython_and_browser": "CI成功。3.14の分類は3.14公式文法を別途照合。",
+    "exact_normalized_fresh_code_reuse": 0
+  },
+  "prior_approval": {
+    "count": 57,
+    "records": [
+      "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+      "docs/education/r7/reviews/chapter7-independent.json",
+      "docs/education/r7/reviews/chapter8-independent.json"
+    ],
+    "unchanged": true
+  },
+  "specifications": [
+    "https://docs.python.org/3.14/reference/lexical_analysis.html#other-tokens",
+    "https://docs.python.org/3.14/reference/lexical_analysis.html#operators-and-delimiters",
+    "https://docs.python.org/3.14/glossary.html#term-hashable",
+    "https://docs.python.org/3.14/library/copy.html",
+    "https://docs.python.org/3.14/reference/simple_stmts.html"
+  ],
+  "limits": "独立CPython3.13.5で57実行例と設問/模型63ケースの計120件を実行、出力と例外一致。3.14字句分類は公式文法と照合（ローカル3.13のtoken分類で代用しない）。旧関連本文の重点比較、局所カード・候補一覧、SVGのコードを確認。旧全意味単位比較、独立ブラウザ再実行、物理端末、人間試読、fingerprint独自再生成、Python record/status全体実行は未実施。利用量未計測。",
+  "publication": "prohibited",
+  "chapter": 9,
+  "round": 1,
+  "manuscript_blob": "81cc4eca4e3b4c8efbeff43e7c0180210dd1f490",
+  "lessons": {
+    "object-model": {
+      "fingerprint": "64213c94f33b54985539798ea912ee8142af1e18432f6e0582b59fecdb26b463",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "fail",
+          "anchor": "isinstanceは派生クラスも含めて判定します。",
+          "evidence": "在庫例→値・型・同一性の三軸→型オブジェクトの順。bool/intの関係補足必要。 修正要求：C9-01"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "isinstanceは派生クラスも含めて判定します。",
+          "evidence": "type(7)と文字列int、type(int)、type(True)/isinstanceの出力正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "isinstanceは派生クラスも含めて判定します。",
+          "evidence": "旧3.2.1/2の三軸を保持、型所属関係の図または同等説明補完。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "isinstanceは派生クラスも含めて判定します。",
+          "evidence": "4問必須3、値・型・所属、任意派生型の結果を確認。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "isinstanceは派生クラスも含めて判定します。",
+          "evidence": "表のA/Bは説明用、isのリンク不足。 修正要求：C910-01"
+        }
+      },
+      "defects": [
+        {
+          "id": "C9-01",
+          "severity": "medium",
+          "sections": [
+            "object-model"
+          ],
+          "category": "readability",
+          "anchor": "isinstanceは派生クラスも含めて判定します。",
+          "finding": "9.1で直後のtype(True) is int / isinstance(True,int)がFalse/Trueになるが、boolがintのサブクラスだという説明が本文にない（局所サブクラスカードと実行例taskにはある）。旧3.2.2はその関係を図と文で明示し、旧3.2.1は7→int→typeの所属と継承を区別する図を備える。現本文は派生型という一般語だけで、なぜTrueが該当するか読者に推測させる。",
+          "impact": "型の完全一致、インスタンス関係、継承を混同しやすい。",
+          "fix": "コードの前にTrue/Falseの型bool、boolとintの継承関係を明示し、typeとisinstanceの問いの違いを各出力に結びつける。7→int→typeの型関係は短い表または図で復元し、継承の矢印ではないと説明。型確認と仕様の適合を区別。派生型の細部は任意のままでよい。"
+        },
+        {
+          "id": "C910-01",
+          "severity": "minor",
+          "sections": [
+            "object-model",
+            "identity",
+            "args-object",
+            "hashable",
+            "token",
+            "expression-statement",
+            "assignment-symbol"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "isinstanceは派生クラスも含めて判定します。",
+          "finding": "9.5 return_valueカードのresultは関数内で新しく作られたリストを参照し、それを返した後の呼出し元はnew_stockが参照する。カードは順序・名前を逆に説明。候補一覧で中心概念の初出リンクが欠落：9.1 is、9.2 CPython/None、9.7 データ構造・キー・TypeError、10.2 list display/演算子、10.5 対話モード/repr、10.6 TypeError/SyntaxError/トークン。一般語や単なる部分一致は除外可。",
+          "impact": "局所カードが現在のコードを誤って説明し、初学者の概念確認が妨げられる。",
+          "fix": "9.5カードをreturn resultで返した対象とnew_stockの束縛に修正。列挙した意味ある節内初出を文脈判定し、現節の具体例で局所カードを整合。旧辞典・旧57節は改変せず、必要な定義は章限定辞典で補う。"
+        }
+      ]
+    },
+    "identity": {
+      "fingerprint": "cc5e0be8d78770effebc1b02f7d7c149ce220bf19f55e51e66110af60ee10fd4",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "対象が存在しなくなった後に同じidが再利用されることがあります。",
+          "evidence": "二店舗の記録から等価/同一性を導く。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "対象が存在しなくなった後に同じidが再利用されることがあります。",
+          "evidence": "別生成list、共有c、型が異なる等価数値、id生存期間/実装差が正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "対象が存在しなくなった後に同じidが再利用されることがあります。",
+          "evidence": "旧3.5.1のキャッシュ非依存・id説明を保持。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "対象が存在しなくなった後に同じidが再利用されることがあります。",
+          "evidence": "4問必須3、別/共有・id・==。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "対象が存在しなくなった後に同じidが再利用されることがあります。",
+          "evidence": "SVGはa/c→A、b→B、CPython等の局所カードを補足。 修正要求：C910-01"
+        }
+      },
+      "defects": [
+        {
+          "id": "C910-01",
+          "severity": "minor",
+          "sections": [
+            "object-model",
+            "identity",
+            "args-object",
+            "hashable",
+            "token",
+            "expression-statement",
+            "assignment-symbol"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "対象が存在しなくなった後に同じidが再利用されることがあります。",
+          "finding": "9.5 return_valueカードのresultは関数内で新しく作られたリストを参照し、それを返した後の呼出し元はnew_stockが参照する。カードは順序・名前を逆に説明。候補一覧で中心概念の初出リンクが欠落：9.1 is、9.2 CPython/None、9.7 データ構造・キー・TypeError、10.2 list display/演算子、10.5 対話モード/repr、10.6 TypeError/SyntaxError/トークン。一般語や単なる部分一致は除外可。",
+          "impact": "局所カードが現在のコードを誤って説明し、初学者の概念確認が妨げられる。",
+          "fix": "9.5カードをreturn resultで返した対象とnew_stockの束縛に修正。列挙した意味ある節内初出を文脈判定し、現節の具体例で局所カードを整合。旧辞典・旧57節は改変せず、必要な定義は章限定辞典で補う。"
+        }
+      ]
+    },
+    "sharing": {
+      "fingerprint": "ff0481753a234c53d91b64ea1deabea5354677366a8757973f60848a1ecc30db",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "整数の+=は計算結果を名前に対応付け",
+          "evidence": "共有→変更→再束縛→+=の型差。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "整数の+=は計算結果を名前に対応付け",
+          "evidence": "状態表A/Bと出力、参照カウントの限定正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "整数の+=は計算結果を名前に対応付け",
+          "evidence": "旧3.5.2/8.5の共有の動作を保持。"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "整数の+=は計算結果を名前に対応付け",
+          "evidence": "4問必須3、list+=の評価不足。 修正要求：C9-04"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "整数の+=は計算結果を名前に対応付け",
+          "evidence": "表の各実行直後状態正確。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C9-04",
+          "severity": "medium",
+          "sections": [
+            "sharing",
+            "object-check"
+          ],
+          "category": "assessment",
+          "anchor": "整数の+=は計算結果を名前に対応付け",
+          "finding": "9.3必須3問は要素置換、再束縛、整数+=を測るが、リスト+=による共有内容変更を必須で測らない。任意index3はリスト+のみ。9.8の必須9問は出力・型・例外の予測で、設計目標「どこをコピー・変更すべきか説明」と本文の元データ保全のテストケース選択を直接測る問題がない。任意2例題は原因を問うだけ。",
+          "impact": "必須だけで同じ記号の型による違い、変更範囲とコピー方式の選択、元の状態を含む検証を確認できない。",
+          "fix": "9.3で整数+=とリスト+=／+を比較する必須問題を既存問の統合または追加で用意。9.8で元のデータを保全する仕様に対してコピーする部分・修正案・検査対象（元と結果）を選ぶ新規初見必須問題を組み込む。既出コードの再利用と正答の先出しを避ける。必須理由を実際の目標に対応させる。"
+        }
+      ]
+    },
+    "copy": {
+      "fingerprint": "eac3a7e0b6b235066a36ecb99a56dfa16e05e33a24ba0c1f60390ef19636e070",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "内側の個数が変わるなら各内側を順にコピーする処理が必要です。",
+          "evidence": "二段取得→平坦コピー→内側共有→独立作成→深いコピー。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "内側の個数が変わるなら各内側を順にコピーする処理が必要です。",
+          "evidence": "浅い/深いコピーと反復共有の全例・図が正確。"
+        },
+        "legacy": {
+          "status": "fail",
+          "anchor": "内側の個数が変わるなら各内側を順にコピーする処理が必要です。",
+          "evidence": "旧8.5の主要資産回収、二段取得図と全行保持の説明補完。 修正要求：C9-02"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "内側の個数が変わるなら各内側を順にコピーする処理が必要です。",
+          "evidence": "4問全必須、浅い/内側コピー・反復・deepcopy内部共有。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "内側の個数が変わるなら各内側を順にコピーする処理が必要です。",
+          "evidence": "2SVGと2モデルの矢印・状態は正確。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C9-02",
+          "severity": "medium",
+          "sections": [
+            "copy"
+          ],
+          "category": "legacy",
+          "anchor": "内側の個数が変わるなら各内側を順にコピーする処理が必要です。",
+          "finding": "旧8.5の二段階アクセスの位置・矢印図を省略し、現9.4は外側1位置→内側0位置の説明だけ。浅いコピー図、反復共有罠、独立生成、deepcopy内部共有図は回収済み。複数行を一行ずつコピーする完全な例は9.8必須初見index10に初登場し、9.4は必要性だけを述べる。旧8.5の操作図は現行のコード・結果選択模型で代替したが、二段階参照の連続性・複数行保持の設計を9.4で直接確認できない。",
+          "impact": "可変件数の表にb=[a[0].copy()]をそのまま使い、他行を失う誤りを診断しにくい。初見評価で複数の既習操作を初めて統合する負荷がある。",
+          "fix": "二段階位置取得について元→日→時刻の経路を短い図/表で回収し、浅いコピー後のb[0][0]代入は外側位置の参照変更ではないことを明示。複数行の内側コピーを全行保持する新しい数値例で説明し、空・複数行も保てる範囲を示す。既存9.8初見コードと同一にしない。deepcopyの実行は第18章のまま。"
+        }
+      ]
+    },
+    "args-object": {
+      "fingerprint": "0b6aed14d5ea33f4cb96159c8377626765607e72c60ec6498ad906d1ea09e29b",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "関数から返された新しいリストをresultが参照します。",
+          "evidence": "共有対象変更と局所再束縛を対照。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "関数から返された新しいリストをresultが参照します。",
+          "evidence": "引数の渡し方・戻り値・元データ保全を正確に区別。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "関数から返された新しいリストをresultが参照します。",
+          "evidence": "前章関数と共有を統合、値渡し/参照渡し二択回避。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "関数から返された新しいリストをresultが参照します。",
+          "evidence": "4問必須3、変更・再束縛・返値。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "関数から返された新しいリストをresultが参照します。",
+          "evidence": "状態表正確、戻り値カードのresult/new_stockを修正。 修正要求：C910-01"
+        }
+      },
+      "defects": [
+        {
+          "id": "C910-01",
+          "severity": "minor",
+          "sections": [
+            "object-model",
+            "identity",
+            "args-object",
+            "hashable",
+            "token",
+            "expression-statement",
+            "assignment-symbol"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "関数から返された新しいリストをresultが参照します。",
+          "finding": "9.5 return_valueカードのresultは関数内で新しく作られたリストを参照し、それを返した後の呼出し元はnew_stockが参照する。カードは順序・名前を逆に説明。候補一覧で中心概念の初出リンクが欠落：9.1 is、9.2 CPython/None、9.7 データ構造・キー・TypeError、10.2 list display/演算子、10.5 対話モード/repr、10.6 TypeError/SyntaxError/トークン。一般語や単なる部分一致は除外可。",
+          "impact": "局所カードが現在のコードを誤って説明し、初学者の概念確認が妨げられる。",
+          "fix": "9.5カードをreturn resultで返した対象とnew_stockの束縛に修正。列挙した意味ある節内初出を文脈判定し、現節の具体例で局所カードを整合。旧辞典・旧57節は改変せず、必要な定義は章限定辞典で補う。"
+        }
+      ]
+    },
+    "typing": {
+      "fingerprint": "273e14b58afc5adc2a9368571ffd35aaf88dba237203ce7f1b35435cfe66bf82",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "型を実行前に規則に沿って検査する",
+          "evidence": "名前xの参照先変更→型エラー→ダックタイピング。"
+        },
+        "accuracy": {
+          "status": "fail",
+          "anchor": "型を実行前に規則に沿って検査する",
+          "evidence": "動的/静的の定義と任意型検査の関係を補正。 修正要求：C9-05"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "型を実行前に規則に沿って検査する",
+          "evidence": "旧3.5.3の名前と型・型注釈を保持、構文後置。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "型を実行前に規則に沿って検査する",
+          "evidence": "5問必須4、index4の定義を明確化。"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "型を実行前に規則に沿って検査する",
+          "evidence": "型表示は正確、静的型付けカードを本文と整合。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C9-05",
+          "severity": "medium",
+          "sections": [
+            "typing"
+          ],
+          "category": "accuracy",
+          "anchor": "型を実行前に規則に沿って検査する",
+          "finding": "静的型付けを実行前の検査そのもの、動的型付けを実行時の操作判断と対置する。外部の静的型検査を利用するPython自体も静的型付けの言語であるかのように読める。静的型付けと型検査という関連するが別の概念の区別が不十分。必須index4もこの二択をそのまま定義として問う。",
+          "impact": "型注釈・型検査ツール・言語の型付けを混同し、後続の静的解析の目的を理解しにくい。",
+          "fix": "静的型付けは式や変数などの型を実行前に規則で決め、適合を検査する仕組み、動的型付けは実行時に対象の型に基づく、という最小限の区別を示す。Pythonの任意の静的型検査・型注釈と通常実行の動的型付けは両立する旨を明示し、カードとindex4を整合。強い/弱いの呼称は定義が一定でないと短く限定。"
+        }
+      ]
+    },
+    "hashable": {
+      "fingerprint": "e2e3c038475bb676d46e19ffd8f5cac0c00e6dc457bb0d898a7e336ea1378ae5",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "異なる対象のハッシュ値が偶然一致する",
+          "evidence": "社員番号→候補場所→衝突→安定性→コンテナ要件。hash()導入を補足。"
+        },
+        "accuracy": {
+          "status": "fail",
+          "anchor": "異なる対象のハッシュ値が偶然一致する",
+          "evidence": "等価キー/衝突のコードは正確、衝突の本文語義を修正。 修正要求：C9-03"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "異なる対象のハッシュ値が偶然一致する",
+          "evidence": "旧8.9/8.10の候補絞り・安定性・タプル・frozenset回収、元の辞書例補完。"
+        },
+        "assessment": {
+          "status": "pass",
+          "anchor": "異なる対象のハッシュ値が偶然一致する",
+          "evidence": "6問必須5、要素/等価/衝突/安定/集合要件を測る。"
+        },
+        "terms_and_figures": {
+          "status": "fail",
+          "anchor": "異なる対象のハッシュ値が偶然一致する",
+          "evidence": "余り表は仮想モデルと明示、各候補正確。初出カードを補足。 修正要求：C910-01"
+        }
+      },
+      "defects": [
+        {
+          "id": "C9-03",
+          "severity": "medium",
+          "sections": [
+            "hashable"
+          ],
+          "category": "accuracy",
+          "anchor": "異なる対象のハッシュ値が偶然一致する",
+          "finding": "ハッシュ衝突を「異なる対象」と記述するが、別個体でも等価なら同じハッシュ値を持つことは要求される。衝突はここでの辞書キーの説明では等しくない対象のハッシュ一致と明示すべき（同節カードの定義は既に正しい）。さらに最初のhash(-1)の前にhash()が何を返す組込み関数か本文で導入せず、旧8.9の実辞書departments[104]と仮想モデルの接続が失われている。",
+          "impact": "同一性の相違と等価性の相違を混同し、等しいキーまで衝突と扱う誤概念につながる。ハッシュ可能性の判定の根拠が不透明になる。",
+          "fix": "衝突の本文を等しくない対象に限定し、等しい別個体との対照を示す。hash(対象)の役割を初出コード前に説明。旧8.9の社員番号辞書の短い取得例をモデル前に復元し、検索するキー・候補・比較・値の取得をつなぐ。等しいタプルのハッシュ一致も既存数値例と同じ原則と説明。旧8.10のfrozenset/内側set、安定性、可変とハッシュ可能性非同義は保持。"
+        },
+        {
+          "id": "C910-01",
+          "severity": "minor",
+          "sections": [
+            "object-model",
+            "identity",
+            "args-object",
+            "hashable",
+            "token",
+            "expression-statement",
+            "assignment-symbol"
+          ],
+          "category": "terms_and_figures",
+          "anchor": "異なる対象のハッシュ値が偶然一致する",
+          "finding": "9.5 return_valueカードのresultは関数内で新しく作られたリストを参照し、それを返した後の呼出し元はnew_stockが参照する。カードは順序・名前を逆に説明。候補一覧で中心概念の初出リンクが欠落：9.1 is、9.2 CPython/None、9.7 データ構造・キー・TypeError、10.2 list display/演算子、10.5 対話モード/repr、10.6 TypeError/SyntaxError/トークン。一般語や単なる部分一致は除外可。",
+          "impact": "局所カードが現在のコードを誤って説明し、初学者の概念確認が妨げられる。",
+          "fix": "9.5カードをreturn resultで返した対象とnew_stockの束縛に修正。列挙した意味ある節内初出を文脈判定し、現節の具体例で局所カードを整合。旧辞典・旧57節は改変せず、必要な定義は章限定辞典で補う。"
+        }
+      ]
+    },
+    "object-check": {
+      "fingerprint": "b036b9af1d2138258472924c6110a2d1bd5f9d05e6b2de2e04615057800ff8ee",
+      "verdict": "fail",
+      "checks": {
+        "readability": {
+          "status": "pass",
+          "anchor": "テストケース",
+          "evidence": "一行の元データ保全仕様、二例の予測。"
+        },
+        "accuracy": {
+          "status": "pass",
+          "anchor": "テストケース",
+          "evidence": "浅いコピーの誤り、内側コピー、全行仕様の注意正確。"
+        },
+        "legacy": {
+          "status": "pass",
+          "anchor": "テストケース",
+          "evidence": "旧共有/コピー資産の検証へ接続。"
+        },
+        "assessment": {
+          "status": "fail",
+          "anchor": "テストケース",
+          "evidence": "12問必須9/初見10、必須の修正・検査選択不足。 修正要求：C9-04"
+        },
+        "terms_and_figures": {
+          "status": "pass",
+          "anchor": "テストケース",
+          "evidence": "例題2件のコード可視、解答fold内、必須/任意の明示確認。"
+        }
+      },
+      "defects": [
+        {
+          "id": "C9-04",
+          "severity": "medium",
+          "sections": [
+            "sharing",
+            "object-check"
+          ],
+          "category": "assessment",
+          "anchor": "テストケース",
+          "finding": "9.3必須3問は要素置換、再束縛、整数+=を測るが、リスト+=による共有内容変更を必須で測らない。任意index3はリスト+のみ。9.8の必須9問は出力・型・例外の予測で、設計目標「どこをコピー・変更すべきか説明」と本文の元データ保全のテストケース選択を直接測る問題がない。任意2例題は原因を問うだけ。",
+          "impact": "必須だけで同じ記号の型による違い、変更範囲とコピー方式の選択、元の状態を含む検証を確認できない。",
+          "fix": "9.3で整数+=とリスト+=／+を比較する必須問題を既存問の統合または追加で用意。9.8で元のデータを保全する仕様に対してコピーする部分・修正案・検査対象（元と結果）を選ぶ新規初見必須問題を組み込む。既出コードの再利用と正答の先出しを避ける。必須理由を実際の目標に対応させる。"
+        }
+      ]
+    }
+  },
+  "defects": [
+    {
+      "id": "C9-01",
+      "severity": "medium",
+      "sections": [
+        "object-model"
+      ],
+      "category": "readability",
+      "anchor": "isinstanceは派生クラスも含めて判定します。",
+      "finding": "9.1で直後のtype(True) is int / isinstance(True,int)がFalse/Trueになるが、boolがintのサブクラスだという説明が本文にない（局所サブクラスカードと実行例taskにはある）。旧3.2.2はその関係を図と文で明示し、旧3.2.1は7→int→typeの所属と継承を区別する図を備える。現本文は派生型という一般語だけで、なぜTrueが該当するか読者に推測させる。",
+      "impact": "型の完全一致、インスタンス関係、継承を混同しやすい。",
+      "fix": "コードの前にTrue/Falseの型bool、boolとintの継承関係を明示し、typeとisinstanceの問いの違いを各出力に結びつける。7→int→typeの型関係は短い表または図で復元し、継承の矢印ではないと説明。型確認と仕様の適合を区別。派生型の細部は任意のままでよい。"
+    },
+    {
+      "id": "C9-02",
+      "severity": "medium",
+      "sections": [
+        "copy"
+      ],
+      "category": "legacy",
+      "anchor": "内側の個数が変わるなら各内側を順にコピーする処理が必要です。",
+      "finding": "旧8.5の二段階アクセスの位置・矢印図を省略し、現9.4は外側1位置→内側0位置の説明だけ。浅いコピー図、反復共有罠、独立生成、deepcopy内部共有図は回収済み。複数行を一行ずつコピーする完全な例は9.8必須初見index10に初登場し、9.4は必要性だけを述べる。旧8.5の操作図は現行のコード・結果選択模型で代替したが、二段階参照の連続性・複数行保持の設計を9.4で直接確認できない。",
+      "impact": "可変件数の表にb=[a[0].copy()]をそのまま使い、他行を失う誤りを診断しにくい。初見評価で複数の既習操作を初めて統合する負荷がある。",
+      "fix": "二段階位置取得について元→日→時刻の経路を短い図/表で回収し、浅いコピー後のb[0][0]代入は外側位置の参照変更ではないことを明示。複数行の内側コピーを全行保持する新しい数値例で説明し、空・複数行も保てる範囲を示す。既存9.8初見コードと同一にしない。deepcopyの実行は第18章のまま。"
+    },
+    {
+      "id": "C9-03",
+      "severity": "medium",
+      "sections": [
+        "hashable"
+      ],
+      "category": "accuracy",
+      "anchor": "異なる対象のハッシュ値が偶然一致する",
+      "finding": "ハッシュ衝突を「異なる対象」と記述するが、別個体でも等価なら同じハッシュ値を持つことは要求される。衝突はここでの辞書キーの説明では等しくない対象のハッシュ一致と明示すべき（同節カードの定義は既に正しい）。さらに最初のhash(-1)の前にhash()が何を返す組込み関数か本文で導入せず、旧8.9の実辞書departments[104]と仮想モデルの接続が失われている。",
+      "impact": "同一性の相違と等価性の相違を混同し、等しいキーまで衝突と扱う誤概念につながる。ハッシュ可能性の判定の根拠が不透明になる。",
+      "fix": "衝突の本文を等しくない対象に限定し、等しい別個体との対照を示す。hash(対象)の役割を初出コード前に説明。旧8.9の社員番号辞書の短い取得例をモデル前に復元し、検索するキー・候補・比較・値の取得をつなぐ。等しいタプルのハッシュ一致も既存数値例と同じ原則と説明。旧8.10のfrozenset/内側set、安定性、可変とハッシュ可能性非同義は保持。"
+    },
+    {
+      "id": "C9-04",
+      "severity": "medium",
+      "sections": [
+        "sharing",
+        "object-check"
+      ],
+      "category": "assessment",
+      "anchor": "必須の到達目標：不変対象と複合代入。",
+      "finding": "9.3必須3問は要素置換、再束縛、整数+=を測るが、リスト+=による共有内容変更を必須で測らない。任意index3はリスト+のみ。9.8の必須9問は出力・型・例外の予測で、設計目標「どこをコピー・変更すべきか説明」と本文の元データ保全のテストケース選択を直接測る問題がない。任意2例題は原因を問うだけ。",
+      "impact": "必須だけで同じ記号の型による違い、変更範囲とコピー方式の選択、元の状態を含む検証を確認できない。",
+      "fix": "9.3で整数+=とリスト+=／+を比較する必須問題を既存問の統合または追加で用意。9.8で元のデータを保全する仕様に対してコピーする部分・修正案・検査対象（元と結果）を選ぶ新規初見必須問題を組み込む。既出コードの再利用と正答の先出しを避ける。必須理由を実際の目標に対応させる。"
+    },
+    {
+      "id": "C9-05",
+      "severity": "medium",
+      "sections": [
+        "typing"
+      ],
+      "category": "accuracy",
+      "anchor": "型を実行前に規則に沿って検査する",
+      "finding": "静的型付けを実行前の検査そのもの、動的型付けを実行時の操作判断と対置する。外部の静的型検査を利用するPython自体も静的型付けの言語であるかのように読める。静的型付けと型検査という関連するが別の概念の区別が不十分。必須index4もこの二択をそのまま定義として問う。",
+      "impact": "型注釈・型検査ツール・言語の型付けを混同し、後続の静的解析の目的を理解しにくい。",
+      "fix": "静的型付けは式や変数などの型を実行前に規則で決め、適合を検査する仕組み、動的型付けは実行時に対象の型に基づく、という最小限の区別を示す。Pythonの任意の静的型検査・型注釈と通常実行の動的型付けは両立する旨を明示し、カードとindex4を整合。強い/弱いの呼称は定義が一定でないと短く限定。"
+    },
+    {
+      "id": "C910-01",
+      "severity": "minor",
+      "sections": [
+        "object-model",
+        "identity",
+        "args-object",
+        "hashable",
+        "token",
+        "expression-statement",
+        "assignment-symbol"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "関数から返された新しいリストをresultが参照します。",
+      "finding": "9.5 return_valueカードのresultは関数内で新しく作られたリストを参照し、それを返した後の呼出し元はnew_stockが参照する。カードは順序・名前を逆に説明。候補一覧で中心概念の初出リンクが欠落：9.1 is、9.2 CPython/None、9.7 データ構造・キー・TypeError、10.2 list display/演算子、10.5 対話モード/repr、10.6 TypeError/SyntaxError/トークン。一般語や単なる部分一致は除外可。",
+      "impact": "局所カードが現在のコードを誤って説明し、初学者の概念確認が妨げられる。",
+      "fix": "9.5カードをreturn resultで返した対象とnew_stockの束縛に修正。列挙した意味ある節内初出を文脈判定し、現節の具体例で局所カードを整合。旧辞典・旧57節は改変せず、必要な定義は章限定辞典で補う。"
+    }
+  ],
+  "assessment_audit": {
+    "questions": 43,
+    "required": 34,
+    "optional": 9,
+    "fresh": 10,
+    "fresh_required": 9,
+    "positions": [
+      13,
+      14,
+      16
+    ],
+    "length_cues": [
+      15,
+      12,
+      8,
+      9
+    ],
+    "required_fresh_correct_positions": [
+      3,
+      3,
+      3
+    ],
+    "required_fresh_length_cues": [
+      2,
+      2,
+      0,
+      2
+    ],
+    "cue_order": "longest-first,longest-last,shortest-first,shortest-last",
+    "exact_code_reuse": 0,
+    "interpretation": "章末の正答先出し・一覧・任意ラベルはCIと原稿で確認。初見必須の第9章位置3/3/3、第10章2/4/4、最長先頭2/9、5/10。第10章は正答の長さ・位置を改訂時に注意するが、小標本と内容の正確性から単独不合格根拠にしない。第9章必須評価不足と第10章前提/実行条件を修正要求。"
+  },
+  "chapter_verdict": "fail",
+  "summary": {
+    "sections": 8,
+    "passed": 0,
+    "failed": 8,
+    "defect_groups": 6
+  }
+}
