@@ -1,0 +1,591 @@
+{
+  "role": "independent_ai",
+  "session_ref": "審査チャット2 2026-12-16 最終4章並行暫定独立教育審査",
+  "status": "preliminary_content_review_saved",
+  "candidate_commit": "01bfdc5ba9802b061f03a9018a0f6a3ab06591c5",
+  "reviewed_head": "01bfdc5ba9802b061f03a9018a0f6a3ab06591c5",
+  "scope": {
+    "chapters": [
+      25,
+      26,
+      27,
+      28
+    ],
+    "sections": 27,
+    "questions": 129,
+    "required": 105,
+    "initial_assessments": 64,
+    "examples": 26,
+    "counts": [
+      {
+        "chapter": 25,
+        "blob": "a14eb550212287e74d69b1a490a7d09ef21ea57e",
+        "sections": 7,
+        "questions": 27,
+        "required": 24,
+        "initial_assessment": 8,
+        "examples": 7
+      },
+      {
+        "chapter": 26,
+        "blob": "dc6f4e46d33bd63cd1c7bb6594565b40871abff3",
+        "sections": 7,
+        "questions": 27,
+        "required": 24,
+        "initial_assessment": 8,
+        "examples": 7
+      },
+      {
+        "chapter": 27,
+        "blob": "f872c6ef4e94e1aa5a183b33e27221a0307e3178",
+        "sections": 7,
+        "questions": 27,
+        "required": 24,
+        "initial_assessment": 8,
+        "examples": 7
+      },
+      {
+        "chapter": 28,
+        "blob": "3022f898630ef67a8a1423e2059ecd39f3518811",
+        "sections": 6,
+        "questions": 48,
+        "required": 33,
+        "initial_assessment": 40,
+        "examples": 5
+      }
+    ]
+  },
+  "prior_approval": {
+    "count": 175,
+    "manuscript_and_dictionary_unchanged_by_git_compare": true,
+    "fingerprint_confirmation": "pending"
+  },
+  "lessons": {
+    "trust": {
+      "chapter": 25,
+      "blob": "a14eb550212287e74d69b1a490a7d09ef21ea57e",
+      "goal": "入力の正しさと操作の許可を別々に判定する。",
+      "observation": "入力条件と認可、信頼境界、脅威・脆弱性・攻撃面を区別。表の型/権限/判断の列を説明、正常3と文字列・bool・範囲外を区別。3必須の問い・選択肢・解説は一致。参照先の改善。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C25-02"
+      ],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "access": {
+      "chapter": 25,
+      "blob": "a14eb550212287e74d69b1a490a7d09ef21ea57e",
+      "goal": "利用者・対象・操作の組合せから権限を判断する。",
+      "observation": "最小権限・認証済み主体と保存済み所有者、拒否優先を具体化。can_editの6条件を独立実行し期待一致。3必須は認可/最小権限/パスワード保存。辞典の直接資料改善。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C25-02"
+      ],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "dependency-risk": {
+      "chapter": 25,
+      "blob": "a14eb550212287e74d69b1a490a7d09ef21ea57e",
+      "goal": "外部コードの採用前に出所と影響を調べる。",
+      "observation": "架空の依存と影響版、出所・版・許可・ライセンス・監査の限界、間接依存を区別。3必須は出所/監査範囲/更新。SBOM等の出典改善。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C25-02"
+      ],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "reliability": {
+      "chapter": 25,
+      "blob": "a14eb550212287e74d69b1a490a7d09ef21ea57e",
+      "goal": "障害時に何が残り、どう回復するかを検証する。",
+      "observation": "正常0と失敗None、許容時間以内の過去値、回復・復元確認を区別。viewの4条件を独立実行。3必須は鮮度・復元・結果不明。模擬の範囲明示。",
+      "provisional_content_verdict": "no_defect_identified_in_read_scope",
+      "defects": [],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "performance": {
+      "chapter": 25,
+      "blob": "a14eb550212287e74d69b1a490a7d09ef21ea57e",
+      "goal": "計測条件と改善対象を区別し、古い結果の扱いを説明する。",
+      "observation": "400→360msの加算モデル、レイテンシ/スループット、キャッシュ、並行/並列/非同期。perf_counterは実測の値を正答としない。3必須、辞典直接資料改善。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C25-02"
+      ],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "privacy": {
+      "chapter": 25,
+      "blob": "a14eb550212287e74d69b1a490a7d09ef21ea57e",
+      "goal": "目的に必要なデータだけを取り扱い、記録の漏えいを防ぐ。",
+      "observation": "最小化・機密性・マスキング・保存期間、IDの置換と匿名化を区別。架空ログから項目選択。3必須、実秘密不要。",
+      "provisional_content_verdict": "no_defect_identified_in_read_scope",
+      "defects": [],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "risk-check": {
+      "chapter": 25,
+      "blob": "a14eb550212287e74d69b1a490a7d09ef21ea57e",
+      "goal": "リスクと対応する確認テストを選び、未確認を区別する。",
+      "observation": "8初見6必須、任意2、通常復習1任意。認可・依存・結果不明・計測・ログ・復元の条件。may_deleteの未明示契約と前節の安全性の退行を独立反例で確認。例題fold/一覧の最終画面検査は未確定。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C25-01"
+      ],
+      "questions": 9,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "review-diff": {
+      "chapter": 26,
+      "blob": "dc6f4e46d33bd63cd1c7bb6594565b40871abff3",
+      "goal": "変更前後の差と、要求に必要な変更を照合する。",
+      "observation": "統一差分の記号、境界変更と保存先の不要変更、レビュー指摘、影響範囲。3必須の問いと解説、PRの出典改善。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C26-02"
+      ],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "refactor": {
+      "chapter": 26,
+      "blob": "dc6f4e46d33bd63cd1c7bb6594565b40871abff3",
+      "goal": "外部動作を変えない整理と機能変更を区別する。",
+      "observation": "整数の戻り値比較、観察可能な動作を維持、共通化の契約と負担。3必須は目的・共通化・回帰。定義参照改善。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C26-02"
+      ],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "ci": {
+      "chapter": 26,
+      "blob": "dc6f4e46d33bd63cd1c7bb6594565b40871abff3",
+      "goal": "自動検査の結果と検査していない範囲を区別する。",
+      "observation": "自動ビルド、パイプライン、対象版・未実施、YAMLとPythonを区別。CI/CD略語と統合の意味を明示する必要。独立unittest discoverで空ディレクトリは0件・CPython3.13.5終了5。収集確認の補足が必要。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C26-01"
+      ],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "deploy": {
+      "chapter": 26,
+      "blob": "dc6f4e46d33bd63cd1c7bb6594565b40871abff3",
+      "goal": "配備・公開・環境設定・承認を別々に確認する。",
+      "observation": "開発/本番、配備/リリース、環境設定、承認を区別。readyは模擬判定で公開なし。3必須、権限と承認を明示。",
+      "provisional_content_verdict": "no_defect_identified_in_read_scope",
+      "defects": [],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "observe": {
+      "chapter": 26,
+      "blob": "dc6f4e46d33bd63cd1c7bb6594565b40871abff3",
+      "goal": "観測記録から仮説を立て、確定事実と区別する。",
+      "observation": "時系列と原因仮説、ログ/指標/トレース、要求IDの区別、5xxの分母と0件。3必須、模擬ログと観測の限界。",
+      "provisional_content_verdict": "no_defect_identified_in_read_scope",
+      "defects": [],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "rollback": {
+      "chapter": 26,
+      "blob": "dc6f4e46d33bd63cd1c7bb6594565b40871abff3",
+      "goal": "ソース版の復元と保存データの復元を区別する。",
+      "observation": "ソース/DB/アプリ復元、列の互換性と型・意味、データ移行、段階的リリース。3必須、集合の比較は必要条件のみ。",
+      "provisional_content_verdict": "no_defect_identified_in_read_scope",
+      "defects": [],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "maintenance-check": {
+      "chapter": 26,
+      "blob": "dc6f4e46d33bd63cd1c7bb6594565b40871abff3",
+      "goal": "差分、検査、配備承認、障害復旧の証拠を読む。",
+      "observation": "8初見6必須。差分/内部整理/対象版/配備/原因/復帰を評価。Noneを拒否と読ませる契約が不足。監視と復元追加は任意。画面検査未確定。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C26-03"
+      ],
+      "questions": 9,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "ai-context": {
+      "chapter": 27,
+      "blob": "f872c6ef4e94e1aa5a183b33e27221a0307e3178",
+      "goal": "目的・既存状態・制約・根拠をAIへ必要な範囲で渡す。",
+      "observation": "目的・期待実値・制約・対象コード、情報不足、権限と過去会話の可用性を明示。3必須、AI用語の参照不整合。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C27-01"
+      ],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "ai-plan": {
+      "chapter": 27,
+      "blob": "f872c6ef4e94e1aa5a183b33e27221a0307e3178",
+      "goal": "変更前に範囲、依存、検査、承認条件を確認する。",
+      "observation": "変更計画・依存・権限境界、不要な操作を毎回承認させない方針。allowedとproposedの集合差。3必須。",
+      "provisional_content_verdict": "no_defect_identified_in_read_scope",
+      "defects": [],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "ai-read": {
+      "chapter": 27,
+      "blob": "f872c6ef4e94e1aa5a183b33e27221a0307e3178",
+      "goal": "AIの説明、公式仕様、実際の動作、要件適合を区別する。",
+      "observation": "sortedの新リストとsortの元変更、公式仕様/実行/要求の区別、生成説明だけでは独立証拠でない。3必須、直接参照不足。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C27-01"
+      ],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "ai-debug": {
+      "chapter": 27,
+      "blob": "f872c6ef4e94e1aa5a183b33e27221a0307e3178",
+      "goal": "再現可能な報告を作り、原因仮説と修正を区別する。",
+      "observation": "0誤受理、期待/実際、仮説、a/bの-1対照、整数の前提。3必須、修正と検査の区別。",
+      "provisional_content_verdict": "no_defect_identified_in_read_scope",
+      "defects": [],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "ai-security": {
+      "chapter": 27,
+      "blob": "f872c6ef4e94e1aa5a183b33e27221a0307e3178",
+      "goal": "AIが読んだ情報と許可された命令を区別する。",
+      "observation": "外部文書を命令と区別、操作・対象・宛先の権限、模擬モデルと実ツールの違い。3必須。",
+      "provisional_content_verdict": "no_defect_identified_in_read_scope",
+      "defects": [],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "ai-record": {
+      "chapter": 27,
+      "blob": "f872c6ef4e94e1aa5a183b33e27221a0307e3178",
+      "goal": "別の担当が状態と判断を再検証できる記録を作る。",
+      "observation": "実物・版・環境・実ログ、意思決定、引継ぎ、未実施と失敗。3必須、過去証拠の流用条件を限定。",
+      "provisional_content_verdict": "no_defect_identified_in_read_scope",
+      "defects": [],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "ai-gate": {
+      "chapter": 27,
+      "blob": "f872c6ef4e94e1aa5a183b33e27221a0307e3178",
+      "goal": "AIなしの読解とAIありの開発判断を別の証拠で評価する。",
+      "observation": "8初見6必須、本人読解とAI協働を分ける。discountの正答入力露出と初見説明評価を強化する。実際の本人評価は未実施。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C27-02"
+      ],
+      "questions": 9,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "cap-select": {
+      "chapter": 28,
+      "blob": "3022f898630ef67a8a1423e2059ecd39f3518811",
+      "goal": "題材を選び、目的と範囲、提出する証拠を決める。",
+      "observation": "3題材と架空入力、任意発展、選択と証拠の意義。3必須。作業開始の実行経路を補う。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C28-01"
+      ],
+      "questions": 3,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "cap-spec": {
+      "chapter": 28,
+      "blob": "3022f898630ef67a8a1423e2059ecd39f3518811",
+      "goal": "仕様を実装より先に決め、受入基準を作成する。",
+      "observation": "目的→入力/出力/失敗/保全、仕様先行、提出物1、A/B/Cの条件。8初見6必須、任意2。要件と実装の区別。",
+      "provisional_content_verdict": "no_defect_identified_in_read_scope",
+      "defects": [],
+      "questions": 9,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "cap-build": {
+      "chapter": 28,
+      "blob": "3022f898630ef67a8a1423e2059ecd39f3518811",
+      "goal": "小さい変更を作り、読解と実行検査を繰り返す。",
+      "observation": "提出物2、二段階の変更、主処理と入出力分離、重複報告の必須コード問は独立実行[2,2]で正答確認。最小の環境・実行手順補強。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C28-01"
+      ],
+      "questions": 9,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "cap-verify": {
+      "chapter": 28,
+      "blob": "3022f898630ef67a8a1423e2059ecd39f3518811",
+      "goal": "実装者の説明に依存せず、失敗条件と未確認を記録する。",
+      "observation": "提出物3、正常・失敗・未確認、結果不明、検査表、模擬OSErrorと実保全の区別。8初見6必須。空CSVの契約区別を補う。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C28-02"
+      ],
+      "questions": 9,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "cap-change": {
+      "chapter": 28,
+      "blob": "3022f898630ef67a8a1423e2059ecd39f3518811",
+      "goal": "追加要求を一つ選び、既存仕様を保って改修する。",
+      "observation": "提出物4、追加要求、新旧仕様・差分・回帰、期間境界、復元。8初見6必須。new/old/minimumの回帰例は独立実行2,4,4。",
+      "provisional_content_verdict": "no_defect_identified_in_read_scope",
+      "defects": [],
+      "questions": 9,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    },
+    "cap-deliver": {
+      "chapter": 28,
+      "blob": "3022f898630ef67a8a1423e2059ecd39f3518811",
+      "goal": "成果物の説明と未知の変更判断で、学習成果を確認する。",
+      "observation": "提出物5、6評価観点、三段階と未確認、AIなしの読解と協働、運用適合を区別。8初見6必須。自習時の未知要求の取得と実行可能な評価基準を補強。本人による成果物・学習効果は未確認。",
+      "provisional_content_verdict": "correction_required",
+      "defects": [
+        "C28-03"
+      ],
+      "questions": 9,
+      "ui": "pending_mechanical",
+      "legacy_exhaustive": "not_done"
+    }
+  },
+  "defects": [
+    {
+      "id": "C25-01",
+      "sections": [
+        "risk-check"
+      ],
+      "category": "accuracy",
+      "anchor": "return authenticated and actor == item['owner']",
+      "finding": "25.2では本人確認がTrueで空でない文字列IDのみ許すという明示的な契約と実例を教えたが、25.7の必須認可問ではmay_deleteの引数条件がなく、この関数を使う削除処理の追加検査を問う。独立CPythonでactor=None, owner=None, authenticated=TrueがTrue、actor=owner='U7', authenticated='false'もTrue。章末で前節の欠落/真理値誤許可を再導入し、正答の検査条件が未認証と不正な認証値/IDを含まない。実データを使わないモデルでも入力契約が必要。",
+      "fix": "認証済み主体と保存済みowner、型・欠落・厳密Trueの条件を明記し、妥当な認可判定を示すか、この不備を発見する必須問へ改訂。拒否時の保存保全と正常経路の検査は維持。revision更新。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "provisional_defect"
+    },
+    {
+      "id": "C25-02",
+      "sections": [
+        "trust",
+        "access",
+        "dependency-risk",
+        "performance"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "パスワードハッシュ",
+      "finding": "章辞典の参照先が内容を直接説明していない。脅威モデル・パスワードハッシュがAuthorization Cheat Sheet、SBOM/依存監査がPyPA総合トップ、並行/並列/非同期・キャッシュ無効化がPython timeの資料。学習者が詳細を調べるという辞典の目的に合わない。",
+      "fix": "少なくともOWASP Threat Modeling / Password Storage / Secrets Management、SBOMの公的定義またはSPDX、依存監査のPyPA pip-audit、並行/並列/非同期はPythonのconcurrency/asyncio公式案内、キャッシュは関連直接資料へ置換。レベルと教材用定義は維持。今回OWASP Threat Modeling/Password Storage公開内容を確認済み。他は著者が直接資料の対応を確認する。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "provisional_defect"
+    },
+    {
+      "id": "C26-01",
+      "sections": [
+        "ci"
+      ],
+      "category": "readability",
+      "anchor": "CIでは小さな変更を統合できる状態に保ち",
+      "finding": "CIという略語が初出から本文・カードのいずれにもContinuous Integration（継続的インテグレーション/継続的統合）の展開なし。CDもContinuous DeliveryとContinuous Deploymentという異なる実践の名前が示されない。CIを単なるテスト起動と取り違えやすい。YAMLのunittest discoverは構成によって意図したテストを発見できない。",
+      "fix": "CI/CDを各正式名称と意味で導入し、共有コードへの頻繁な統合と自動検査の関係を具体化。CDの二義を別に説明。YAML例は実際に発見されるテスト配置・収集件数を確認する必要があると補足し、公開工程なしは維持。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "provisional_defect"
+    },
+    {
+      "id": "C26-02",
+      "sections": [
+        "review-diff",
+        "refactor"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "プルリクエスト",
+      "finding": "プルリクエスト辞典出典はGitのdiffマニュアルで、統合提案の仕組みの資料ではない。リファクタリング/コードスメルの出典もunittestで定義の直接資料になっていない。",
+      "fix": "GitHub Docs About pull requests（https://docs.github.com/en/pull-requests/get-started/about-pull-requests）と直接のレビュー資料、リファクタリングはFowler等の定義・カタログの直接参照にする。差分/テストに関する資料はその語に維持。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "provisional_defect"
+    },
+    {
+      "id": "C26-03",
+      "sections": [
+        "maintenance-check"
+      ],
+      "category": "assessment",
+      "anchor": "負数を拒否する旧動作が変わった",
+      "finding": "旧関数が負数でNoneを返すことはコードから読めるが、Noneが拒否を表すという契約は問題文にない。負数の戻り値が変化すること自体は一意。F25として意味の推測を要求しないようにする。",
+      "fix": "『旧仕様では負数ならNoneを返す』と前置きするか『負数のときの戻り値が変わった』に変更し、正答・誤答解説を合わせる。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "provisional_defect"
+    },
+    {
+      "id": "C27-01",
+      "sections": [
+        "ai-context",
+        "ai-read"
+      ],
+      "category": "terms_and_figures",
+      "anchor": "コンテキストウィンドウ",
+      "finding": "AIのコンテキスト、プロンプト、エージェント、コンテキストウィンドウ、ハルシネーション、生成の不確実性の参照先がPython3.14総合トップで、対象概念の資料ではない。sorted/list.sortは名称を説明するが公式の直接参照が本文で不足。AI協働の中心章で根拠のたどり方を教える内容と矛盾。",
+      "fix": "AI概念は公式モデル/エージェント/プロンプト文書・適切な一次資料、教材用の分類ならその旨を明記。sortedとlist.sortは対象版の直接公式リンクへ接続する。既承認章の用語定義は変えない。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "provisional_defect"
+    },
+    {
+      "id": "C27-02",
+      "sections": [
+        "ai-gate"
+      ],
+      "category": "assessment",
+      "anchor": "print(discount(50, True))",
+      "finding": "仕様違反を確認できる呼出しを選ぶ必須問のコード欄に、正答discount(50, True)が最初に書かれており、どのケースを新たに設計するかという評価は弱い。初見読解は直前の同一リスト例に対する浅いコピーの基本問題1問のみ。最終協働ゲートの目標は本人の読解と検証判断の区別で、単純選択だけでは説明能力を測れない。",
+      "fix": "仕様違反の問は関数定義のみと候補呼出しを提示し、どの入力が違反か実行前に判断させる。初見読解は既習の評価順/副作用/例外などを組み合わせた短い新規コードにし、選択後に理由の自己説明を促す。AIなし/AIありの実際の評価証拠は別に記録する。revision更新。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "provisional_defect"
+    },
+    {
+      "id": "C28-01",
+      "sections": [
+        "cap-select",
+        "cap-build"
+      ],
+      "category": "readability",
+      "anchor": "教材専用フォルダの入力ファイルに保存します",
+      "finding": "3題材の入力例と段階別設計は良いが、実制作を開始する手順が『教材専用フォルダに保存』『AIへ依頼』に留まる。初心者がどの環境でどのファイルを用意し、AIのコードをどこに保存してどう実行・確認し、五つの提出物をどこへ保存するか、既習章から具体的な実行経路への橋渡しが不足。第14章の実行環境の知識を持つことと初めて一つの課題を実行できることは別。Aの表の2件例と開始用CSVの3件例も明示区別した方がよい。",
+      "fix": "最小のローカル制作経路を一つ提示（教材専用フォルダ、入力・main.py・テスト・記録の例、Python版/作業ディレクトリ確認、実行コマンド例、結果とファイル保全の確認、AIへ渡す最小指示例）。OS/環境別の詳細は第14/18/19章参照、Git・Web公開・実データは必須にしない。解答コードの丸写しにはしない。2件の概念例と3件のファイルを区別。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "provisional_defect"
+    },
+    {
+      "id": "C28-02",
+      "sections": [
+        "cap-verify"
+      ],
+      "category": "readability",
+      "anchor": "空ファイルを検査し",
+      "finding": "AのCSVの空入力が完全に空のファイルなのか、必要なヘッダーだけでデータ行がないのかが不明。19章で両者を区別し、cap-specで有効行・異常条件を定める方針なのに具体的検査の設計が曖昧。",
+      "fix": "ヘッダーだけのCSVとヘッダー欠落（完全空を含む）を別の条件として列挙し、期待値は選んだ仕様から決めるよう明記。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "provisional_defect"
+    },
+    {
+      "id": "C28-03",
+      "sections": [
+        "cap-deliver"
+      ],
+      "category": "assessment",
+      "anchor": "未知の変更要求を一つ受け取り",
+      "finding": "本人の初見説明と未知の改修判断を評価する設計は適切だが、自習者が未見の変更要求をどこから取得するか、評価者がいない場合の進め方・記録、支援付き達成と独立達成を判別する具体的判定基準が未実装。提出物と選択問題だけでは最終目標の達成判定にならないと書きながら、実行可能な評価手順が不足。",
+      "fix": "題材別に未知の変更要求を提示する評価用指示（AIに問題だけ生成させ、本人回答前に答え・修正コードを出させない）、本人の説明→根拠照合→採点の順、未達/支援付き/独立達成/未確認の具体的判断条件と記録用テンプレートを整備。自習者の自己報告と第三者確認を区別し、独立教育審査や人間試読の代替としない。",
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "global_impact": false,
+      "status": "provisional_defect"
+    }
+  ],
+  "mechanical": {
+    "run": 49787977023,
+    "job": 153388099181,
+    "status_at_review": "in_progress",
+    "browser": "in_progress",
+    "formal_fingerprints": "not_finalized",
+    "approval": "withheld"
+  },
+  "independent_probes": {
+    "python": "3.13.5",
+    "can_edit_6": "expected_match",
+    "may_delete_counterexamples": [
+      {
+        "condition": "actor=None, owner=None, authenticated=True",
+        "result": true
+      },
+      {
+        "condition": "actor=owner='U7', authenticated='false'",
+        "result": true
+      }
+    ],
+    "view_4": "expected_match",
+    "duplicate_report": [
+      2,
+      2
+    ],
+    "regression_outputs": [
+      2,
+      4,
+      4
+    ],
+    "unittest_empty_discovery": {
+      "exit_code": 5,
+      "stderr": "Ran 0 tests; NO TESTS RAN"
+    }
+  },
+  "source_rechecks": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+    "https://docs.github.com/en/pull-requests/get-started/about-pull-requests",
+    "https://docs.github.com/en/actions/get-started/continuous-integration"
+  ],
+  "limits": [
+    "全27節本文・129問の問い・選択肢・解説、章辞典・局所カード・資産索引・guardを取得して読解。28章は長大な出力が切詰められたためcap-verifyの本文を別取得。全設問の厳密な機械的比較と全候補語個別除外台帳は未完。",
+    "独立実行は上記重点転記ケースのみ。全例/全問実行・全旧意味単位比較・全原典再取得・独立指紋生成・独立ブラウザ・物理端末・人間試読は未実施。F25/F27の局所指摘を記録、F26の実画面検査結果は未確定。",
+    "機械検査実行中のため本線を書き換えず審査専用refに保存。最終承認なし。次回は最新本線の候補/実ログと照合し、この記録の非影響範囲を再利用する。"
+  ],
+  "next": "実行チャット3：固定候補01bfdc5の暫定独立審査記録を審査用ref review/r7-final-01bfdc5 から取得し、最新rebuild/r7の自動証拠保存結果と照合。候補が一致するなら10欠陥グループの修正を一括実施。候補が変化している場合は実差分と依存影響を照合。既承認175節・旧証拠を保全。最終4章の修正・著者点検・必要機械検査・限定独立再審査資料と、全体最終統合検査計画を整備。利用者にCI確認のみの再開を求めない。",
+  "publication": "prohibited"
+}
