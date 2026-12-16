@@ -1,0 +1,64 @@
+name: R7 whole-correction isolated preview (no deployment)
+on:
+  push:
+    branches: ['rebuild/r7-whole-correction-8062eb2']
+    paths:
+      - 'scripts/r7_whole_preview.py'
+      - '.github/workflows/r7-whole-preview.yml'
+      - 'docs/education/r7/drafts/whole-correction-8062eb2/**'
+      - 'docs/education/r7/reviews/whole-term-manual-decisions.json'
+      - 'docs/education/r7/reviews/whole-legacy-coverage.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: r7-whole-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/rebuild/r7-whole-correction-8062eb2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python scripts/check_curriculum_r3.py
+      - run: python tests/test_r6_pipeline.py
+      - run: python tests/test_r7_pipeline.py
+      - run: python tests/test_r7_ci_finalize.py
+      - run: python tests/test_r7_batch.py
+      - name: Replay isolated revision and generate audit inputs
+        run: python scripts/r7_whole_preview.py --overlay
+      - name: Build and execute examples in CPython 3.14
+        run: python scripts/build_redesign_r3.py
+      - name: Verify isolated pytest examples
+        run: |
+          python -m venv "$RUNNER_TEMP/r7-pytest"
+          "$RUNNER_TEMP/r7-pytest/bin/python" -m pip install pytest==9.0.2
+          "$RUNNER_TEMP/r7-pytest/bin/python" tests/r7_pytest_isolated.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and execute examples in CPython 3.12
+        run: python scripts/build_redesign_r3.py
+      - run: pip install -r requirements-test.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/redesign_r3_browser.py
+      - run: python tests/r6_run_browser.py
+      - run: python tests/r6_math_browser.py
+      - run: python tests/r6_runtime.py
+      - run: python tests/regression.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r7-whole-preview-evidence
+          path: |
+            r7-work/whole-preview/
+            r3-build/
+            test-results/
+          retention-days: 14
