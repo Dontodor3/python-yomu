@@ -1,0 +1,2 @@
+# 第19章 資産索引（初稿）
+既習のパス、文字列・バイト列、例外、辞書、仕様と検証を接続。Python3.14公式 https://docs.python.org/3.14/tutorial/inputoutput.html、https://docs.python.org/3.14/library/csv.html、https://docs.python.org/3.14/library/json.html、https://docs.python.org/3.14/library/exceptions.html、https://docs.python.org/3.14/library/os.html の内容に基づく。旧資産は第18章までの参照資産を保全し、直接の旧対応節・全意味単位の追加確認は未完。全7節、27問、12実行例。実ファイル操作は一時ディレクトリに限定しexternal_only、選択実習は未検査条件を明示。著者点検、機械検査、独立審査未完。
