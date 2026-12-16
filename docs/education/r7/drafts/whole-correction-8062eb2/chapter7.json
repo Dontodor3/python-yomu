@@ -1,0 +1,1734 @@
+[
+  {
+    "id": "R3-7.1",
+    "stable_id": "for-items",
+    "chapter": "第7章",
+    "title": "各要素について同じ処理を行う",
+    "goal": "リストなどを順に取り出すfor文を読み、各回の名前の参照先と実行範囲を追う。",
+    "track": "python",
+    "example": "この節の到達目標：リストなどを順に取り出すfor文を読み、各回の名前の参照先と実行範囲を追う。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/compound_stmts.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/simple_stmts.html",
+    "prerequisites": [
+      "sequence",
+      "name",
+      "if-basic"
+    ],
+    "introduces": [
+      "for-items"
+    ],
+    "body": "<p>倉庫で三種類の商品が入荷し、それぞれ2個、4個、6個でした。各商品の入荷数を一行ずつ表示したいとします。<span data-reviewed-term=\"list_type\">リスト</span>に件数をまとめれば一つの<span data-reviewed-term=\"name\">名前</span>から扱えますが、固定した三件に対してprintを三文書く方法では、商品の種類が四つに増えれば四文目が必要です。同じ指示を対象を替えながら何回も実行することを<span data-reviewed-term=\"loop_r7\">反復</span>と呼びます。反復を使えば、入荷数のリストの長さが増減しても同じ本体で全件を処理できます。</p>\n<p>Pythonでは<span data-reviewed-term=\"for_r7\">for文</span>によって、まとまりから対象を順に取り出し、その対象ごとに同じ文を実行できます。次のコードでは最初の行で入荷数をまとめ、2行目でそのまとまりを使うことを指定します。</p>\n<pre><code>counts = [2, 4, 6]\nfor n in counts:\n    print(n)\nprint(\"完了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n4\n6\n完了</pre></div>\n<p>2行目のforとinの間にあるnが、取り出した<span data-reviewed-term=\"collection_element\">要素</span>を受け取る<span data-reviewed-term=\"loop_var_r7\">反復変数</span>です。inの右のcountsを評価してリストを得ます。末尾のコロンは本体が続くことを示し、次の行を<span data-reviewed-term=\"indentation\">インデント</span>で内側に置きます。字下げされた文のまとまりを<span data-reviewed-term=\"loop_body_r7\">反復本体</span>と呼びます。リストから2を取得してnに<span data-reviewed-term=\"assignment\">代入</span>し、本体を一回実行します。次に4、次に6を同じ手順で処理します。最後のprintは字下げされていないため、反復が終了してから一度だけ実行されます。</p>\n<p>下の表は各回の開始時にnが指す整数と、その回の表示を対応付けています。上から順に読み、最後の行だけは反復の外にあることを確認します。位置番号ではなく要素そのものがnに対応します。このようにまとまりの要素を順に調べていく操作を走査と呼びます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">段階</th><th scope=\"col\">nの参照先</th><th scope=\"col\">追加される表示</th></tr></thead><tbody><tr><td>1回目</td><td>2</td><td>2</td></tr><tr><td>2回目</td><td>4</td><td>4</td></tr><tr><td>3回目</td><td>6</td><td>6</td></tr><tr><td>反復後</td><td>6</td><td>完了</td></tr></tbody></table></div>\n<h3>回数は対象によって決まる</h3>\n<p><span data-reviewed-term=\"string\">文字列</span>から一文字ずつ取り出す場合と、空のリストを調べる場合を比べます。</p>\n<pre><code>for ch in \"AB\":\n    print(ch)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB</pre></div>\n<pre><code>n = 99\nfor n in []:\n    print(n)\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>99</pre></div>\n<p>文字列も順に取得でき、空のリストでは一回も本体を実行しません。for文はそれ自体で新しい名前の有効範囲を作りません。空でなければ最後に代入されたnが残り、空で元々nが存在しなければその後の取得は<span data-reviewed-term=\"name_error\">NameError</span>になります。このように順に要素を取り出せる対象を<span data-reviewed-term=\"iterable_r7\">イテラブル</span>と呼びます。順に取得できることは、元の対象が決まった順序を保証することとは別です。イテラブルの詳細は後続章で学ぶので、ここでは概要を知っていれば十分です。</p>\n",
+    "detail": "<p>for文の一般的な構文やイテレータの詳細は後続の反復可能オブジェクトの章と公式言語リファレンスを参照。</p>\n",
+    "examples": [
+      {
+        "title": "入荷数を順に表示",
+        "code": "counts = [2, 4, 6]\nfor n in counts:\n    print(n)\nprint(\"完了\")",
+        "stdout": "2\n4\n6\n完了\n",
+        "task": "各要素を一つずつ名前nに結び付け、最後に完了を表示する。"
+      },
+      {
+        "title": "文字列から一文字ずつ",
+        "code": "for ch in \"AB\":\n    print(ch)",
+        "stdout": "A\nB\n",
+        "task": "文字列の場合も順に一文字の文字列を取得する。"
+      },
+      {
+        "title": "空リストと既存の名前",
+        "code": "n = 99\nfor n in []:\n    print(n)\nprint(n)",
+        "stdout": "99\n",
+        "task": "要素がなければ本体もnへの代入も行われない。"
+      }
+    ],
+    "terms": [
+      "list_type",
+      "name",
+      "loop_r7",
+      "for_r7",
+      "collection_element",
+      "loop_var_r7",
+      "indentation",
+      "loop_body_r7",
+      "assignment",
+      "string",
+      "name_error",
+      "iterable_r7"
+    ],
+    "term_context": {
+      "list_type": {
+        "definition": "順序を持ち、内容を変更できるPythonの型list。",
+        "explanation": "順序を持ち、内容を変更できるPythonの型list。",
+        "example": "[2, 4, 6]"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "対象を利用するための呼び名。",
+        "example": "n"
+      },
+      "loop_r7": {
+        "definition": "一定の処理を複数回行うこと。",
+        "explanation": "対象の件数が変わっても、同じprintを要素ごとに実行します。",
+        "example": "for文でリストを順に扱う。"
+      },
+      "for_r7": {
+        "definition": "反復可能な対象から要素を順に得て、各要素について本体を実行する複合文。",
+        "explanation": "countsの要素2、4、6をnに一つずつ対応させます。",
+        "example": "for n in [2, 4]: ..."
+      },
+      "collection_element": {
+        "definition": "まとまりの中の個々の対象。",
+        "explanation": "まとまりの中の個々の対象。",
+        "example": "リスト内の2"
+      },
+      "loop_var_r7": {
+        "definition": "反復の各回に取り出された対象を受け取る名前などの代入先。",
+        "explanation": "各回の値を受け取るnは位置番号ではありません。",
+        "example": "for n in [2, 4]: のn"
+      },
+      "indentation": {
+        "definition": "行頭の空白による字下げ。Pythonでは文の所属を表す。",
+        "explanation": "行頭の空白による字下げ。Pythonでは文の所属を表す。",
+        "example": "for文の内側を4空白で字下げ"
+      },
+      "loop_body_r7": {
+        "definition": "反復の一回ごとに実行する、反復文の内側の文のまとまり。",
+        "explanation": "字下げされたprint(n)は一回ごと、外のprintは終了後です。",
+        "example": "字下げされたprint(n)"
+      },
+      "assignment": {
+        "definition": "対象を名前やその他の代入先へ対応付ける操作。",
+        "explanation": "通常の代入文では右辺を評価して代入します。for文では反復から得た次の要素を代入先に対応付けます。",
+        "example": "for n in counts: で各要素をnに代入する。"
+      },
+      "iterable_r7": {
+        "definition": "for文などで要素を一つずつ取り出せる対象。取り出し順を保証するとは限らない。",
+        "explanation": "文字列や空のリストもforの右側で使用できます。",
+        "example": "リスト、文字列、range"
+      },
+      "string": {
+        "definition": "文字の並びを表す型str。",
+        "explanation": "forでは一文字ずつ文字列を取り出します。",
+        "example": "\"AB\""
+      },
+      "name_error": {
+        "definition": "名前を解決できないときに起こる例外。",
+        "explanation": "空の反復で新しい名前に代入されなかった場合です。",
+        "example": "未定義のn"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "0、1、2（3行）",
+      "8、3（2行）",
+      "8、3、8（3行）"
+    ],
+    "correct": 2,
+    "feedback": [
+      "位置番号ではありません。",
+      "重複は除去されません。",
+      "リストの要素を順に取得し、重複も処理します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：forの反復対象と順序。",
+    "question_code": [
+      {
+        "code": "for x in [8, 3, 8]:\n    print(x)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "for x in [8, 3, 8]:\n    print(x)",
+        "stdout": "8\n3\n8\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "4、7、0（3行）",
+          "0（1行）",
+          "4、0、7、0（4行）"
+        ],
+        "correct": 0,
+        "feedback": [
+          "外側のprintは終了後一度です。",
+          "本体も二回実行されます。",
+          "0は本体に属していません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：字下げと反復後の処理。",
+        "question_code": [
+          {
+            "code": "for x in [4, 7]:\n    print(x)\nprint(0)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "for x in [4, 7]:\n    print(x)\nprint(0)",
+            "stdout": "4\n7\n0\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "NameError",
+          "5",
+          "0"
+        ],
+        "correct": 1,
+        "feedback": [
+          "xは先に設定されています。",
+          "既存の名前は空リストのため更新されません。",
+          "0への代入はありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：空の反復での名前の状態。",
+        "question_code": [
+          {
+            "code": "x = 5\nfor x in []:\n    print(x)\nprint(x)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "x = 5\nfor x in []:\n    print(x)\nprint(x)",
+            "stdout": "5\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "x、y（2行）",
+          "xy（1行）",
+          "0、1（2行）"
+        ],
+        "correct": 0,
+        "feedback": [
+          "文字列の各文字を得ます。",
+          "全体を一回渡すわけではありません。",
+          "位置番号ではありません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：文字列での追加練習。",
+        "question_code": [
+          {
+            "code": "for ch in \"xy\":\n    print(ch)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "for ch in \"xy\":\n    print(ch)",
+            "stdout": "x\ny\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-7.2",
+    "stable_id": "range",
+    "chapter": "第7章",
+    "title": "数を順番に使う反復",
+    "goal": "rangeが表す整数列とその開始・終了・回数を区別し、境界の誤りを判断する。",
+    "track": "python",
+    "example": "この節の到達目標：rangeが表す整数列とその開始・終了・回数を区別し、境界の誤りを判断する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/compound_stmts.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/simple_stmts.html",
+    "prerequisites": [
+      "for-items",
+      "arith"
+    ],
+    "introduces": [
+      "range"
+    ],
+    "body": "<p>0から2までの整数を一行ずつ表示するプログラムを考えます。3個の要素を手で<span data-reviewed-term=\"list_type\">リスト</span>に書く代わりに、必要な回数に対応する<span data-reviewed-term=\"integer_r3\">整数</span>の並びを用意できます。Pythonの<span data-reviewed-term=\"range_r7\">range</span>は、開始から一定の間隔で整数を取り出せる<span data-reviewed-term=\"immutable\">不変</span>な<span data-reviewed-term=\"sequence_concept\">シーケンス</span>型です。range(3)はこの型の一つのオブジェクトを作り、<span data-reviewed-term=\"for_r7\">for文</span>はそこから0、1、2を順に取得します。</p>\n<pre><code>for i in range(3):\n    print(i)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0\n1\n2</pre></div>\n<p>range(3)の3は最後に使う整数ではなく、そこに達したら取り出さない境界です。0、1、2を得るので回数は3回です。開始位置を指定すると、次のように開始は含み終了は含みません。</p>\n<pre><code>for i in range(2, 5):\n    print(i)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n3\n4</pre></div>\n<p>表の各行は一つのrangeの指定です。左列の記述を読み、中央列に取り出す整数、右列にその個数を確認します。例えばrange(2, 5)の終了値5は中央列に含まれず、2、3、4の三つです。開始と終了が整数で、間隔が1かつ開始が終了以下の場合、回数は終了−開始になります。この範囲を半開区間と呼ぶこともあります。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記述</th><th scope=\"col\">取り出す整数</th><th scope=\"col\">回数</th></tr></thead><tbody><tr><td>range(3)</td><td>0, 1, 2</td><td>3</td></tr><tr><td>range(2, 5)</td><td>2, 3, 4</td><td>3</td></tr><tr><td>range(5, 5)</td><td>なし</td><td>0</td></tr><tr><td>range(5, 2)</td><td>なし</td><td>0</td></tr></tbody></table></div>\n<h3>rangeそのものと取り出した整数</h3>\n<p>range型のオブジェクトrをprintするとrangeの記述が表示されます。list(r)はrから整数を順に取り出して新しいリストを作る操作です。len(r)はその整数列の長さを得ます。次のコードで三者を比較します。</p>\n\n<pre><code>r = range(2, 5)\nprint(r)\nprint(list(r))\nprint(len(r))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>range(2, 5)\n[2, 3, 4]\n3</pre></div>\n<p>rangeはすべての整数を最初にリストとして並べる型ではありません。list(r)はrangeから整数を取り出して新しいリストを作ります。for文ではこの変換を挟む必要はありません。例えば5人を1番から5番と表示したいときはrange(1, 6)を使います。</p>\n<pre><code>for i in range(6, 0, -2):\n    print(i)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n4\n2</pre></div>\n<p>三番目に間隔を指定できます。負なら小さい方向へ進み、終了の0は含みません。間隔0は<span data-reviewed-term=\"value_error\">ValueError</span>です。開始と進行方向が合わなければ空になります。</p>\n<p>下の操作欄で開始・終了の組を選びます。選択ボタンを切り替えると、コード欄・範囲の説明・画面出力が対応して変わります。空の範囲では出力がないことを比較してください。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>",
+    "detail": "<p>range(start, stop, step)の引数と整数以外の制約は公式標準型のrangeを参照。</p>\n",
+    "examples": [
+      {
+        "title": "3回の反復",
+        "code": "for i in range(3):\n    print(i)",
+        "stdout": "0\n1\n2\n",
+        "task": "0から始まり3を含まない三つの整数を取得する。"
+      },
+      {
+        "title": "開始と終了を指定",
+        "code": "for i in range(2, 5):\n    print(i)",
+        "stdout": "2\n3\n4\n",
+        "task": "開始2を含み、終了5を含まない。"
+      },
+      {
+        "title": "rangeの表示を比較",
+        "code": "r = range(2, 5)\nprint(r)\nprint(list(r))\nprint(len(r))",
+        "stdout": "range(2, 5)\n[2, 3, 4]\n3\n",
+        "task": "range自体、リストへの変換、長さを区別する。"
+      },
+      {
+        "title": "間隔を指定",
+        "code": "for i in range(6, 0, -2):\n    print(i)",
+        "stdout": "6\n4\n2\n",
+        "task": "三番目の引数は隣り合う整数の差を指定する。"
+      }
+    ],
+    "terms": [
+      "list_type",
+      "integer_r3",
+      "range_r7",
+      "immutable",
+      "sequence_concept",
+      "for_r7",
+      "value_error"
+    ],
+    "term_context": {
+      "range_r7": {
+        "definition": "整数の等差的な並びを表す不変のシーケンス型。",
+        "explanation": "range(2, 5)では2、3、4の三つの整数を得ます。",
+        "example": "range(2, 5)は2、3、4"
+      },
+      "immutable": {
+        "definition": "オブジェクト自身の内容を作成後に変更できない性質。",
+        "explanation": "オブジェクト自身の内容を作成後に変更できない性質。",
+        "example": "range、整数"
+      },
+      "list_type": {
+        "definition": "順序付きの複数の対象を保持し、内容を変更できるPythonの型list。",
+        "explanation": "回数分の要素を手書きせず、rangeで整数列を表します。",
+        "example": "[2, 4, 6]"
+      },
+      "integer_r3": {
+        "definition": "0、正の整数、負の整数からなる数。",
+        "explanation": "0から終了の手前までの数を順に取り出します。",
+        "example": "2、0、-1"
+      },
+      "for_r7": {
+        "definition": "反復可能な対象から要素を順に得て、各要素について本体を実行する複合文。",
+        "explanation": "rangeから直接整数を取得する反復です。",
+        "example": "for i in range(3): ..."
+      },
+      "sequence_concept": {
+        "definition": "順序を持ち位置で取得できる系列。",
+        "explanation": "rangeも整数を順に取得できる型です。",
+        "example": "range(3)"
+      },
+      "value_error": {
+        "definition": "型が適合していても値が許容されない場合の例外。",
+        "explanation": "rangeの間隔0は使えません。",
+        "example": "range(0, 3, 0)"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "0、1、2、3",
+      "1、2、3、4",
+      "0、1、2、3、4"
+    ],
+    "correct": 0,
+    "feedback": [
+      "開始0、終了4は含みません。",
+      "開始は0です。",
+      "終了4は含みません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：rangeの開始・終了。",
+    "question_code": [
+      {
+        "code": "for k in range(4):\n    print(k)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "for k in range(4):\n    print(k)",
+        "stdout": "0\n1\n2\n3\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "7、8、9、10",
+          "8、9、10",
+          "7、8、9"
+        ],
+        "correct": 2,
+        "feedback": [
+          "10は除外されます。",
+          "7は含まれます。",
+          "終了10を含まず3回です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：開始指定と回数。",
+        "question_code": [
+          {
+            "code": "for k in range(7, 10):\n    print(k)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "for k in range(7, 10):\n    print(k)",
+            "stdout": "7\n8\n9\n"
+          }
+        ]
+      },
+      {
+        "question": "1番から6番まで一度ずつ扱うためのrangeの指定はどれですか？",
+        "options": [
+          "range(1, 6)",
+          "range(6)",
+          "range(1, 7)"
+        ],
+        "correct": 2,
+        "feedback": [
+          "6を取得できません。",
+          "0から5を取得します。",
+          "開始1を含み、終了7を含まないため、1から6まで取得します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：仕様に合う境界。"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[1, 3, 5]",
+          "[5, 3, 1]",
+          "[5, 3, 1, 0]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "負の間隔なので降順です。",
+          "5から2ずつ減らします。",
+          "終了0は含みません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：負の間隔の追加練習。",
+        "question_code": [
+          {
+            "code": "print(list(range(5, 0, -2)))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "print(list(range(5, 0, -2)))",
+            "stdout": "[5, 3, 1]\n"
+          }
+        ]
+      }
+    ],
+    "r7_model": {
+      "label": "rangeの境界",
+      "rows": [
+        {
+          "choice": "0から3の手前",
+          "code": "for i in range(3):\n    print(i)",
+          "state": "開始0を含み、終了3は含まない。3回。",
+          "stdout": "0\n1\n2\n"
+        },
+        {
+          "choice": "2から5の手前",
+          "code": "for i in range(2, 5):\n    print(i)",
+          "state": "開始2を含み、終了5は含まない。3回。",
+          "stdout": "2\n3\n4\n"
+        },
+        {
+          "choice": "5から5の手前",
+          "code": "for i in range(5, 5):\n    print(i)",
+          "state": "取り出す整数なし。0回。",
+          "stdout": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "R3-7.3",
+    "stable_id": "accumulate",
+    "chapter": "第7章",
+    "title": "反復しながら結果を蓄積する",
+    "goal": "初期値と更新を区別して反復中の合計を追い、複合代入の意味と誤りを説明する。",
+    "track": "python",
+    "example": "この節の到達目標：初期値と更新を区別して反復中の合計を追い、複合代入の意味と誤りを説明する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/compound_stmts.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/simple_stmts.html",
+    "prerequisites": [
+      "for-items",
+      "rebind",
+      "arith"
+    ],
+    "introduces": [
+      "accumulate"
+    ],
+    "body": "<p>三回の入荷で2個、4個、6個の商品が届きました。総入荷数を求めるには、最初は合計0個として、一件ずつ足せばよいことになります。このように途中までの結果へ次の対象を反映していく処理を<span data-reviewed-term=\"accumulate_r7\">累積</span>と呼びます。処理の開始前に設定する値が<span data-reviewed-term=\"initial_r7\">初期値</span>です。</p>\n<pre><code>total = 0\nfor n in [2, 4, 6]:\n    total = total + n\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12</pre></div>\n<p>totalはその時点までの合計を保持する累積変数です。total = total + nではまず右辺の足し算で新しい整数を得てから、<span data-reviewed-term=\"name\">名前</span>totalの<span data-reviewed-term=\"reference\">参照</span>先をその整数へ変更します。右辺を評価する前にtotalが指していた値を失うわけではありません。反復終了後のtotalが総合計です。</p>\n<p>下の表は各回の計算前と計算後の<span data-reviewed-term=\"state\">状態</span>を示しています。一行ずつ計算し、右端の値を次の行の左から二番目へ引き継ぎます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">回</th><th scope=\"col\">更新前total</th><th scope=\"col\">n</th><th scope=\"col\">更新後total</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>2</td><td>2</td></tr><tr><td>2</td><td>2</td><td>4</td><td>6</td></tr><tr><td>3</td><td>6</td><td>6</td><td>12</td></tr></tbody></table></div>\n<h3>初期化する位置が結果を決める</h3>\n<pre><code>for n in [2, 4, 6]:\n    total = 0\n    total = total + n\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6</pre></div>\n<p>同じ入力でも、total = 0を本体の内側に移すと前回の合計が消えます。空リストならそもそもtotalへの代入がなく、元の名前がなければ最後のprintで<span data-reviewed-term=\"name_error\">NameError</span>が発生します。先に0を設定する正しい例では空の合計も0です。</p>\n<h3>演算と代入を一つにする記法</h3>\n<p><span data-reviewed-term=\"augassign_r7\">複合代入</span>の一つである += を使うと、整数の合計ではtotal = total + nと同じ結果になります。ただしリスト等では元のオブジェクトを変更することがあるため、あらゆる対象で単純な置換が成り立つわけではありません。</p>\n<pre><code>total = 0\nfor n in [2, 4, 6]:\n    total += n\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12</pre></div>\n<pre><code>a = [1]\nb = a\na += [2]\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]</pre></div>\n<p>名前bの参照先は変わりません。aとbが参照する同じリストの内容が変更されたため、print(b)には[1, 2]が表示されます。a = a + [2]と書けば、新しいリストを作ってaを結び直すのでbは元のリスト[1]を参照し続けます。整数の累積の読み方を他の型に無条件で一般化しないようにします。</p>\n",
+    "detail": "<p>累積中は「処理済みの要素の合計と初期値」がtotalに入る、という関係を各回で確かめられます。このような途中の性質を不変条件と呼ぶことがあります。</p>\n",
+    "examples": [
+      {
+        "title": "入荷数を合計",
+        "code": "total = 0\nfor n in [2, 4, 6]:\n    total = total + n\nprint(total)",
+        "stdout": "12\n",
+        "task": "合計0から始め各回の値を加えて12にする。"
+      },
+      {
+        "title": "毎回0に戻す誤り",
+        "code": "for n in [2, 4, 6]:\n    total = 0\n    total = total + n\nprint(total)",
+        "stdout": "6\n",
+        "task": "本体の最初で毎回0に戻すため最後の値しか残らない。"
+      },
+      {
+        "title": "複合代入",
+        "code": "total = 0\nfor n in [2, 4, 6]:\n    total += n\nprint(total)",
+        "stdout": "12\n",
+        "task": "整数の累積では同じ合計になる。"
+      },
+      {
+        "title": "リストの共有と+=",
+        "code": "a = [1]\nb = a\na += [2]\nprint(b)",
+        "stdout": "[1, 2]\n",
+        "task": "リストの+=は同じリストを変更し共有先にも見える。"
+      }
+    ],
+    "terms": [
+      "accumulate_r7",
+      "initial_r7",
+      "name",
+      "reference",
+      "state",
+      "name_error",
+      "augassign_r7"
+    ],
+    "term_context": {
+      "accumulate_r7": {
+        "definition": "反復中にそれまでの結果へ新たな値を反映していく処理。",
+        "explanation": "0から2、6、12と途中の合計を更新します。",
+        "example": "total = total + n"
+      },
+      "initial_r7": {
+        "definition": "処理を始める前に設定する値。",
+        "explanation": "total = 0はforの外で一度だけ行う必要があります。",
+        "example": "合計を求めるtotal = 0"
+      },
+      "state": {
+        "definition": "ある時点の値や名前の参照先などの状況。",
+        "explanation": "ある時点の値や名前の参照先などの状況。",
+        "example": "totalが6を指す。"
+      },
+      "augassign_r7": {
+        "definition": "演算と代入を組み合わせる文。対象によっては元のオブジェクトも変更する。",
+        "explanation": "整数totalには+=で値を加えますが、リストは共有先にも影響します。",
+        "example": "total += n"
+      },
+      "name": {
+        "definition": "対象を利用するための呼び名。",
+        "explanation": "totalは途中の合計を得るための呼び名です。",
+        "example": "total"
+      },
+      "reference": {
+        "definition": "対象を指して利用する関係。",
+        "explanation": "totalが利用する整数を更新します。",
+        "example": "total = total + n"
+      },
+      "name_error": {
+        "definition": "名前を解決できない場合の例外。",
+        "explanation": "空リストでは本体の代入が実行されず、未定義なら発生します。",
+        "example": "print(total)"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "5",
+      "7",
+      "10"
+    ],
+    "correct": 2,
+    "feedback": [
+      "更新を無視しています。",
+      "最後の2だけを加えた結果です。",
+      "初期値5に3と2を加えます。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：初期値からの累積。",
+    "question_code": [
+      {
+        "code": "total = 5\nfor n in [3, 2]:\n    total += n\nprint(total)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "total = 5\nfor n in [3, 2]:\n    total += n\nprint(total)",
+        "stdout": "10\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "13",
+          "0",
+          "9"
+        ],
+        "correct": 2,
+        "feedback": [
+          "前回の値は保存されません。",
+          "最後に9を加えます。",
+          "毎回0に戻すため最後の9です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：初期化位置の誤り。",
+        "question_code": [
+          {
+            "code": "for n in [4, 9]:\n    total = 0\n    total += n\nprint(total)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "for n in [4, 9]:\n    total = 0\n    total += n\nprint(total)",
+            "stdout": "9\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "NameError",
+          "None",
+          "0"
+        ],
+        "correct": 2,
+        "feedback": [
+          "totalは設定済みです。",
+          "Noneの代入はありません。",
+          "本体は実行せず初期値0を表示します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：空入力の初期値。",
+        "question_code": [
+          {
+            "code": "total = 0\nfor n in []:\n    total += n\nprint(total)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "total = 0\nfor n in []:\n    total += n\nprint(total)",
+            "stdout": "0\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[7]",
+          "[4, 7]",
+          "[4]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "元の要素は残ります。",
+          "同じリストの内容が変わります。",
+          "リストの+=は新しいリストへの再束縛だけではありません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：可変対象への複合代入の追加確認。",
+        "question_code": [
+          {
+            "code": "a = [4]\nb = a\na += [7]\nprint(b)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "a = [4]\nb = a\na += [7]\nprint(b)",
+            "stdout": "[4, 7]\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-7.4",
+    "stable_id": "count-filter",
+    "chapter": "第7章",
+    "title": "条件に合うものを数える・集める",
+    "goal": "条件に合う件数と値の収集を区別し、ifとforの実行範囲を追う。",
+    "track": "python",
+    "example": "この節の到達目標：条件に合う件数と値の収集を区別し、ifとforの実行範囲を追う。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/compound_stmts.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/simple_stmts.html",
+    "prerequisites": [
+      "accumulate",
+      "if-basic",
+      "method"
+    ],
+    "introduces": [
+      "count-filter"
+    ],
+    "body": "<p>室温の異常判定用に、測定の目標値からの差が-2、3、0、5だったとします。正の差だけについて件数と実際の値を知りたいとします。<span data-reviewed-term=\"condition\">条件</span>を満たした対象の件数を数える処理を<span data-reviewed-term=\"count_r7\">カウント</span>、条件に合う対象を選び出す処理を<span data-reviewed-term=\"filter_r7\">フィルタリング</span>と呼びます。</p>\n<p>各値を<span data-reviewed-term=\"for_r7\">for文</span>で受け取り、正かどうかを<span data-reviewed-term=\"if_statement\">if文</span>で調べます。正ならcountに1を加えます。selectedは初めは空の<span data-reviewed-term=\"list_type\">リスト</span>で、<span data-reviewed-term=\"append_r7\">append</span>によって正の値を一つずつ末尾へ追加します。</p>\n<pre><code>count = 0\nselected = []\nfor n in [-2, 3, 0, 5]:\n    if n &gt; 0:\n        count += 1\n        selected.append(n)\nprint(count)\nprint(selected)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n[3, 5]</pre></div>\n<p>forの内側は4空白、ifの内側はさらに4空白です。各回、n > 0を評価します。偽ならif本体の二文を実行せず次の値へ進み、真なら二文とも実行します。最後の二文はforが終わった後です。</p>\n<p>表は各回が終わった時点のcountとselectedを示します。上から下に同じ名前の変化を追い、偽の行で値が更新されないことを確かめます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">n</th><th scope=\"col\">n &gt; 0</th><th scope=\"col\">count</th><th scope=\"col\">selected</th></tr></thead><tbody><tr><td>-2</td><td>False</td><td>0</td><td>[]</td></tr><tr><td>3</td><td>True</td><td>1</td><td>[3]</td></tr><tr><td>0</td><td>False</td><td>1</td><td>[3]</td></tr><tr><td>5</td><td>True</td><td>2</td><td>[3, 5]</td></tr></tbody></table></div>\n<h3>合計・件数・収集は別の目的</h3>\n<pre><code>total = 0\nfor n in [-2, 3, 0, 5]:\n    if n &gt; 0:\n        total += n\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8</pre></div>\n<p>件数を数えるなら1を足し、合計ならnを足し、値を残すならリストへ追加します。条件が真になる回がなければ件数と合計は0、収集結果は空のリストです。重複する正の値は一件ずつ扱います。</p>\n<pre><code>selected = []\nfor n in [-4, 0]:\n    if n &gt; 0:\n        selected.append(n)\nprint(selected)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[]</pre></div>\n<p>for文で順に調べている元のリストの要素を処理中に削除したり追加したりすると、次に取得する対象が意図しないものになることがあります。上のように新しいリストへ追加すれば、元のデータを残しながら選択できます。</p>\n",
+    "detail": "",
+    "examples": [
+      {
+        "title": "正の差を数え収集",
+        "code": "count = 0\nselected = []\nfor n in [-2, 3, 0, 5]:\n    if n > 0:\n        count += 1\n        selected.append(n)\nprint(count)\nprint(selected)",
+        "stdout": "2\n[3, 5]\n",
+        "task": "正の値だけで件数を増やし、値を収集する。"
+      },
+      {
+        "title": "合計だけ求める",
+        "code": "total = 0\nfor n in [-2, 3, 0, 5]:\n    if n > 0:\n        total += n\nprint(total)",
+        "stdout": "8\n",
+        "task": "1ではなくnを加えると正の値の合計になる。"
+      },
+      {
+        "title": "該当なし",
+        "code": "selected = []\nfor n in [-4, 0]:\n    if n > 0:\n        selected.append(n)\nprint(selected)",
+        "stdout": "[]\n",
+        "task": "空結果も一つのリストである。"
+      }
+    ],
+    "terms": [
+      "condition",
+      "count_r7",
+      "filter_r7",
+      "for_r7",
+      "if_statement",
+      "list_type",
+      "append_r7"
+    ],
+    "term_context": {
+      "count_r7": {
+        "definition": "条件を満たす対象などの件数を数える処理。",
+        "explanation": "正の差があった回だけcountに1を足します。",
+        "example": "count += 1"
+      },
+      "filter_r7": {
+        "definition": "条件を満たす対象を選び出す処理。",
+        "explanation": "正の差を元の順序でselectedに追加します。",
+        "example": "正の整数だけ別のリストへ追加"
+      },
+      "if_statement": {
+        "definition": "条件の真偽によって本体を実行するか決める文。",
+        "explanation": "条件の真偽によって本体を実行するか決める文。",
+        "example": "if n > 0:"
+      },
+      "append_r7": {
+        "definition": "リストの末尾に対象を一要素として追加するメソッド。",
+        "explanation": "リストの末尾に対象を一要素として追加するメソッド。",
+        "example": "out.append(n)"
+      },
+      "condition": {
+        "definition": "真偽によって処理を選ぶための判断の基準。",
+        "explanation": "n > 0が真になる回だけ数えます。",
+        "example": "n > 0"
+      },
+      "for_r7": {
+        "definition": "反復可能な対象から要素を順に得て、各要素について本体を実行する複合文。",
+        "explanation": "一件ごとにnを受け取ります。",
+        "example": "for i in range(3): ..."
+      },
+      "list_type": {
+        "definition": "順序付きの複数の対象を保持し、内容を変更できるPythonの型list。",
+        "explanation": "選択した値を順に追加する新しいまとまりです。",
+        "example": "[2, 4, 6]"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "3",
+      "2",
+      "8"
+    ],
+    "correct": 1,
+    "feedback": [
+      "0は正ではありません。",
+      "正の値は二件です。",
+      "8は正の値の合計です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：件数と合計の区別。",
+    "question_code": [
+      {
+        "code": "count = 0\nfor n in [4, 0, -2, 4]:\n    if n > 0:\n        count += 1\nprint(count)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "count = 0\nfor n in [4, 0, -2, 4]:\n    if n > 0:\n        count += 1\nprint(count)",
+        "stdout": "2\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[6]",
+          "[6, 3]",
+          "[3, 6]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "3も条件を満たします。",
+          "3以上を元の順序で追加します。",
+          "並べ替えは行いません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：条件と収集順序。",
+        "question_code": [
+          {
+            "code": "out = []\nfor n in [1, 6, 3]:\n    if n >= 3:\n        out.append(n)\nprint(out)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "out = []\nfor n in [1, 6, 3]:\n    if n >= 3:\n        out.append(n)\nprint(out)",
+            "stdout": "[6, 3]\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "3（1行）",
+          "2、1（2行）",
+          "2、3（2行）"
+        ],
+        "correct": 2,
+        "feedback": [
+          "2も表示します。",
+          "真の回だけに限定されていません。",
+          "countの更新はifの外で毎回です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：字下げによる所属。",
+        "question_code": [
+          {
+            "code": "count = 0\nfor n in [-1, 2, 0]:\n    if n > 0:\n        print(n)\n    count += 1\nprint(count)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "count = 0\nfor n in [-1, 2, 0]:\n    if n > 0:\n        print(n)\n    count += 1\nprint(count)",
+            "stdout": "2\n3\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "None",
+          "[]",
+          "[-1, -4]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "リストはそのままです。",
+          "一回も追加しないため空リストです。",
+          "条件を満たす値はありません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：該当なしの追加練習。",
+        "question_code": [
+          {
+            "code": "out = []\nfor n in [-1, -4]:\n    if n > 0:\n        out.append(n)\nprint(out)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "out = []\nfor n in [-1, -4]:\n    if n > 0:\n        out.append(n)\nprint(out)",
+            "stdout": "[]\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-7.5",
+    "stable_id": "while-loop",
+    "chapter": "第7章",
+    "title": "条件が成立する間続ける",
+    "goal": "条件を再評価するwhile文を追跡し、停止・更新・境界の誤りを識別する。",
+    "track": "python",
+    "example": "この節の到達目標：条件を再評価するwhile文を追跡し、停止・更新・境界の誤りを識別する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/compound_stmts.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/simple_stmts.html",
+    "prerequisites": [
+      "short-circuit",
+      "rebind",
+      "if-basic",
+      "for-items"
+    ],
+    "introduces": [
+      "while-loop"
+    ],
+    "body": "<p>装置の残り処理件数が3件で、一回の処理で1件減るとします。残りがある限り処理して、残り0になったら終了したいとします。回数を先に並べる代わりに、現在の<span data-reviewed-term=\"condition\">条件</span>に基づいて次の処理を行うか決める方法があります。<span data-reviewed-term=\"while_r7\">while文</span>は条件が真である間、本体を繰り返す文です。</p>\n<pre><code>n = 3\nwhile n &gt; 0:\n    print(n)\n    n = n - 1\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n2\n1\n0</pre></div>\n<p>2行目ではn > 0を評価して<span data-reviewed-term=\"boolean\">真偽値</span>を得ます。真なら字下げされた二文を実行し、もう一度2行目の条件を評価します。偽なら本体に入らず最後のprintへ進みます。ここではnが0以下になることが<span data-reviewed-term=\"termination_r7\">終了条件</span>です。</p>\n<p>表では各行の最初に条件を調べます。真の行では右の二列が実行されます。偽の行では本体に入らず、最後のprintへ移ることを表しています。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件確認時n</th><th scope=\"col\">n &gt; 0</th><th scope=\"col\">本体の表示</th><th scope=\"col\">更新後n</th></tr></thead><tbody><tr><td>3</td><td>真</td><td>3</td><td>2</td></tr><tr><td>2</td><td>真</td><td>2</td><td>1</td></tr><tr><td>1</td><td>真</td><td>1</td><td>0</td></tr><tr><td>0</td><td>偽</td><td>なし</td><td>更新なし</td></tr></tbody></table></div>\n<pre><code>n = 0\nwhile n &gt; 0:\n    print(n)\n    n -= 1\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>終了</pre></div>\n<h3>終了しないコードを見抜く</h3>\n<p>例えば下の記述ではnが3から変わりません。条件が常に真になり、<span data-reviewed-term=\"loop_r7\">反復</span>が終わらない<span data-reviewed-term=\"infinite_r7\">無限ループ</span>になります。この記述は実行欄には用意せず、理由だけを確認します。</p>\n<pre class=\"prediction\"><code>n = 3\nwhile n &gt; 0:\n    print(n)</code></pre>\n<p>更新の位置・方向も確認します。減らすべき値に1を足してしまうと条件が偽になる方向へ進みません。反復の回数が入力などによって決まる場合も、条件が偽になる経路や途中終了の仕組みが必要です。</p>\n<pre><code>n = 2\nwhile n &gt;= 0:\n    print(n)\n    n -= 1\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n1\n0\n-1</pre></div>\n<p>>=と>の違いは一回分の処理に現れます。仕様から最後に扱う値と終了後の値を別々に決めると誤りを発見しやすくなります。</p>\n",
+    "detail": "<p>長時間実行を避けるため、終了が保証されないコードを実行する場合は停止機能や時間制限が必要です。この教材では危険な無限反復を実行例にしません。</p>\n",
+    "examples": [
+      {
+        "title": "残り件数を減らす",
+        "code": "n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(n)",
+        "stdout": "3\n2\n1\n0\n",
+        "task": "条件を確認し、真なら表示と更新、偽なら反復後へ進む。"
+      },
+      {
+        "title": "最初から偽",
+        "code": "n = 0\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"終了\")",
+        "stdout": "終了\n",
+        "task": "最初から偽なら一度も実行しない。"
+      },
+      {
+        "title": "境界の違い",
+        "code": "n = 2\nwhile n >= 0:\n    print(n)\n    n -= 1\nprint(n)",
+        "stdout": "2\n1\n0\n-1\n",
+        "task": "0でも条件が真なので一回多く動く。"
+      }
+    ],
+    "terms": [
+      "condition",
+      "while_r7",
+      "boolean",
+      "termination_r7",
+      "loop_r7",
+      "infinite_r7"
+    ],
+    "term_context": {
+      "condition": {
+        "definition": "真偽によって処理を選ぶための判断の基準。",
+        "explanation": "真偽によって処理を選ぶための判断の基準。",
+        "example": "n > 0"
+      },
+      "while_r7": {
+        "definition": "条件の真偽を調べ、真である間、本体を繰り返す複合文。",
+        "explanation": "残り件数nを減らしながら毎回n > 0を判定します。",
+        "example": "while n > 0: ..."
+      },
+      "boolean": {
+        "definition": "真または偽を表す値。",
+        "explanation": "真または偽を表す値。",
+        "example": "True、False"
+      },
+      "termination_r7": {
+        "definition": "繰り返しを終えることになる条件。while文では継続条件が偽になることなど。",
+        "explanation": "この例ではnが0以下になると本体へ入りません。",
+        "example": "n <= 0になればwhile n > 0を終了"
+      },
+      "infinite_r7": {
+        "definition": "終わるための条件が満たされず、反復が続く状態。",
+        "explanation": "nを変更しない例は終了せず、実行欄には入れません。",
+        "example": "正のnを変更しないwhile n > 0"
+      },
+      "loop_r7": {
+        "definition": "一定の処理を複数回行うこと。",
+        "explanation": "条件が偽になるまで同じ本体を実行します。",
+        "example": "forまたはwhileの繰り返し"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "1、0（2行）",
+      "1（1行）",
+      "2、1（2行）"
+    ],
+    "correct": 0,
+    "feedback": [
+      "更新後に表示するため1と0です。",
+      "n=1で条件が真です。",
+      "表示と更新の順が逆です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：更新と条件再評価。",
+    "question_code": [
+      {
+        "code": "n = 2\nwhile n > 0:\n    n -= 1\n    print(n)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "n = 2\nwhile n > 0:\n    n -= 1\n    print(n)",
+        "stdout": "1\n0\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードについて、最初のprint以降も反復が終了しない理由はどれですか？",
+        "options": [
+          "nが変わらず条件が真のまま",
+          "printが条件を偽にするため",
+          "nが自動で1ずつ減るため"
+        ],
+        "correct": 0,
+        "feedback": [
+          "nを変える文がなく、4 > 0は真です。",
+          "printはこの条件を変更しません。",
+          "whileはnを自動更新しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：更新欠如と終了条件。",
+        "question_code": [
+          {
+            "code": "n = 4\nwhile n > 0:\n    print(n)"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "0",
+          "-1",
+          "1"
+        ],
+        "correct": 0,
+        "feedback": [
+          "最初から偽なので本体を実行しません。",
+          "減算は実行されません。",
+          "増加も行いません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：条件が最初から偽。",
+        "question_code": [
+          {
+            "code": "n = 0\nwhile n > 0:\n    n -= 1\nprint(n)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "n = 0\nwhile n > 0:\n    n -= 1\nprint(n)",
+            "stdout": "0\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "1（1行）",
+          "1、0、-1（3行）",
+          "1、0（2行）"
+        ],
+        "correct": 2,
+        "feedback": [
+          "0でも本体を実行します。",
+          "-1で条件が偽です。",
+          "0は条件を満たし、-1は満たしません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：whileの継続条件に0を含める場合の境界と実行回数。",
+        "question_code": [
+          {
+            "code": "n = 1\nwhile n >= 0:\n    print(n)\n    n -= 1"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "n = 1\nwhile n >= 0:\n    print(n)\n    n -= 1",
+            "stdout": "1\n0\n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-7.6",
+    "stable_id": "loop-control",
+    "chapter": "第7章",
+    "title": "途中でやめる・一回を飛ばす",
+    "goal": "breakとcontinueの実行後の流れを区別し、最初の一致を探す処理を読む。",
+    "track": "python",
+    "example": "この節の到達目標：breakとcontinueの実行後の流れを区別し、最初の一致を探す処理を読む。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/compound_stmts.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/simple_stmts.html",
+    "prerequisites": [
+      "for-items",
+      "while-loop",
+      "if-basic"
+    ],
+    "introduces": [
+      "loop-control"
+    ],
+    "body": "<p>商品番号8を記録[3, 8, 5, 8]から探します。最初の一致が分かれば、それ以降を調べなくてよいという仕様にします。先頭から順に候補を比較する探索を<span data-reviewed-term=\"linear_search_r7\">線形探索</span>と呼びます。<span data-reviewed-term=\"loop_r7\">反復</span>を途中で終了するには<span data-reviewed-term=\"break_r7\">break</span>を使います。</p>\n<pre><code>for code in [3, 8, 5, 8]:\n    print(code)\n    if code == 8:\n        break\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n8\n終了</pre></div>\n<p>3のとき条件が偽なのでbreakに達しません。8では条件が真なのでbreakを実行し、for全体を終了します。次の5と8は取得しません。最後のprintはforの外なので実行します。breakは関数全体を終了するreturnとは別です。</p>\n<h3>今回の残りだけ飛ばす</h3>\n<p>欠測の印として-1が混ざった測定記録で、有効な値だけを表示したいとします。<span data-reviewed-term=\"continue_r7\">continue</span>はその回の残りの処理を行わず次の反復の判定へ進むための文です。forなら次の要素があれば、whileなら条件が真なら次回の本体を実行します。</p>\n<pre><code>for n in [6, -1, 9]:\n    if n == -1:\n        continue\n    print(n)\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n9\n終了</pre></div>\n<p>continueは反復全体を終了しません。表では同じ位置でbreakまたはcontinueを実行した場合を比較します。上の二例の違いは、条件成立後に次の対象を調べるかどうかです。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">文</th><th scope=\"col\">今回の残り</th><th scope=\"col\">次の対象</th></tr></thead><tbody><tr><td>break</td><td>実行しない</td><td>調べない</td></tr><tr><td>continue</td><td>実行しない</td><td>次の対象があれば調べる</td></tr><tr><td>どちらも実行しない</td><td>通常どおり</td><td>次の対象があれば調べる</td></tr></tbody></table></div>\n<h3>見つからなかった場合も扱う</h3>\n<pre><code>found = False\nfor code in [3, 5, 7]:\n    if code == 8:\n        found = True\n        break\nprint(found)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False</pre></div>\n<p>foundは探索結果を保持する名前です。初期値Falseなので空の記録や一致がない場合にもfoundはFalseを保持し、最後のprintでFalseを表示します。関数からその値を返す場合はreturn foundと書きます。while文でもbreakとcontinueを使えますが、continueより後に更新文があるとその回は更新されません。終了に必要な更新を飛ばしてしまわないように注意します。</p>\n",
+    "detail": "<p>for/whileのelseは、forで要素を取り出し終えた場合、またはwhileの条件が偽になった場合という通常の終了時に実行されます。breakで反復を抜けた場合や、return・例外で途中離脱した場合は実行されません。使用法は公式リファレンスに分離し、ここではfoundを使う明示的な方法を基本とします。</p>\n",
+    "examples": [
+      {
+        "title": "最初の一致で終了",
+        "code": "for code in [3, 8, 5, 8]:\n    print(code)\n    if code == 8:\n        break\nprint(\"終了\")",
+        "stdout": "3\n8\n終了\n",
+        "task": "3と8を調べ、8で反復を抜ける。"
+      },
+      {
+        "title": "欠測を飛ばす",
+        "code": "for n in [6, -1, 9]:\n    if n == -1:\n        continue\n    print(n)\nprint(\"終了\")",
+        "stdout": "6\n9\n終了\n",
+        "task": "-1の回だけprintを飛ばす。"
+      },
+      {
+        "title": "結果を保持する",
+        "code": "found = False\nfor code in [3, 5, 7]:\n    if code == 8:\n        found = True\n        break\nprint(found)",
+        "stdout": "False\n",
+        "task": "見つかった場合だけTrueに変える。"
+      }
+    ],
+    "terms": [
+      "linear_search_r7",
+      "loop_r7",
+      "break_r7",
+      "continue_r7"
+    ],
+    "term_context": {
+      "linear_search_r7": {
+        "definition": "候補を順に調べ、目的の対象があるか、どこにあるかを探す方法。",
+        "explanation": "記録の先頭から商品番号8を探します。",
+        "example": "商品コードを一件ずつ比較"
+      },
+      "break_r7": {
+        "definition": "実行された位置を囲む最も内側のfor文またはwhile文を途中で終了する文。",
+        "explanation": "最初の8に一致したらforを抜けます。",
+        "example": "見つかったらbreak"
+      },
+      "continue_r7": {
+        "definition": "最も内側の反復の今回の残りを省き、次回へ向かう文。",
+        "explanation": "欠測を表す-1の回だけ表示を飛ばします。",
+        "example": "対象外の値ならcontinue"
+      },
+      "loop_r7": {
+        "definition": "一定の処理を複数回行うこと。",
+        "explanation": "最初の一致で調べる処理を終えます。",
+        "example": "forまたはwhileの繰り返し"
+      }
+    },
+    "question": "次のコードを実行すると、画面には何が表示されますか？",
+    "options": [
+      "2、4、0（3行）",
+      "2（1行）",
+      "2、0（2行）"
+    ],
+    "correct": 2,
+    "feedback": [
+      "continueの場合に近い流れです。",
+      "forの外は実行します。",
+      "7でfor全体を抜け最後に0を表示します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：breakの終了範囲。",
+    "question_code": [
+      {
+        "code": "for n in [2, 7, 4]:\n    if n == 7:\n        break\n    print(n)\nprint(0)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "for n in [2, 7, 4]:\n    if n == 7:\n        break\n    print(n)\nprint(0)",
+        "stdout": "2\n0\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "2（1行）",
+          "2、4（2行）",
+          "2、7、4（3行）"
+        ],
+        "correct": 1,
+        "feedback": [
+          "反復全体は終わりません。",
+          "7の回だけ表示を飛ばします。",
+          "7は表示されません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：continueの実行範囲。",
+        "question_code": [
+          {
+            "code": "for n in [2, 7, 4]:\n    if n == 7:\n        continue\n    print(n)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "for n in [2, 7, 4]:\n    if n == 7:\n        continue\n    print(n)",
+            "stdout": "2\n4\n"
+          }
+        ]
+      },
+      {
+        "question": "探索結果を表すfoundをFalseで初期化し、一致したときだけTrueにする理由は何ですか？",
+        "options": [
+          "一致がない場合もFalseを得るため",
+          "一致した対象を自動で削除するため",
+          "反復が必ず一回動くようにするため"
+        ],
+        "correct": 0,
+        "feedback": [
+          "空の記録にも結果を定められます。",
+          "削除の操作ではありません。",
+          "初期値は回数を保証しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：一致なしの結果設計。"
+      },
+      {
+        "question": "while文の中でcontinueより後ろにあるn -= 1を毎回飛ばすと、どのような問題が起こり得ますか？",
+        "options": [
+          "continueがbreakに変化する",
+          "条件が真のままで停止しない",
+          "nが自動で減って停止する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "二つは別の文です。",
+          "更新が省略されるためです。",
+          "自動更新はありません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：whileとcontinueの追加確認。"
+      }
+    ]
+  },
+  {
+    "id": "R3-7.7",
+    "stable_id": "nested-loop",
+    "chapter": "第7章",
+    "title": "反復の内側の反復",
+    "goal": "外側と内側の反復の順序を追い、回数とbreakの作用範囲を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：外側と内側の反復の順序を追い、回数とbreakの作用範囲を区別する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/compound_stmts.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/simple_stmts.html",
+    "prerequisites": [
+      "range",
+      "loop-control",
+      "nested-if"
+    ],
+    "introduces": [
+      "nested-loop"
+    ],
+    "body": "<p>二日間、毎日三つの時刻に測定する予定を表示します。一日分の時刻を三回表示し、それを二日間繰り返せば合計六回になります。一つの<span data-reviewed-term=\"loop_r7\">反復</span>の本体に別の反復を置く構造を<span data-reviewed-term=\"nested_loop_r7\">二重ループ</span>と呼びます。</p>\n<pre><code>for day in [1, 2]:\n    for hour in [9, 12, 15]:\n        print(day, hour)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 9\n1 12\n1 15\n2 9\n2 12\n2 15</pre></div>\n<p>外側のforがdayを1にすると、内側のforを開始します。hourは9、12、15となり、それぞれ同じdayと表示します。内側が終わってから外側がdayを2にし、新たに内側を開始します。printは二つのforの内側なので各組について実行します。</p>\n<p>下の表は出力順を表す表です。行はday、列はhourで、セルの数字は何番目に表示するかを示します。まず左上から右へ、次に下の行を左から右へ読みます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">day / hour</th><th scope=\"col\">9</th><th scope=\"col\">12</th><th scope=\"col\">15</th></tr></thead><tbody><tr><td>1</td><td>1回目</td><td>2回目</td><td>3回目</td></tr><tr><td>2</td><td>4回目</td><td>5回目</td><td>6回目</td></tr></tbody></table></div>\n<p>外側が2回、内側が毎回3回で途中終了しなければ、最も内側の文は2×3回です。外側ごとに内側の回数が変わる場合や<span data-reviewed-term=\"break_r7\">break</span>で途中終了する場合には、単純な積ではありません。</p>\n<pre><code>for day in [1, 2]:\n    for hour in [9, 12]:\n        print(day, hour)\n    print(\"日終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 9\n1 12\n日終了\n2 9\n2 12\n日終了</pre></div>\n<h3>breakは最も内側を終了する</h3>\n<pre><code>for row in [1, 2]:\n    for col in [1, 2, 3]:\n        if col == 2:\n            break\n        print(row, col)\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 1\n2 1\n終了</pre></div>\n<p>breakはそれを囲む最も内側のforまたはwhileだけを終了します。この例ではrowの反復は終わりません。両方を止めたいときは別の条件を外側に用意する、あるいは関数の中でreturn文を実行して関数呼出し全体を終了するなど、目的に合う構成が必要です。</p>\n",
+    "detail": "",
+    "examples": [
+      {
+        "title": "二日×三時刻",
+        "code": "for day in [1, 2]:\n    for hour in [9, 12, 15]:\n        print(day, hour)",
+        "stdout": "1 9\n1 12\n1 15\n2 9\n2 12\n2 15\n",
+        "task": "一日について三時刻を全部処理してから次の日へ進む。"
+      },
+      {
+        "title": "日ごとの終了表示",
+        "code": "for day in [1, 2]:\n    for hour in [9, 12]:\n        print(day, hour)\n    print(\"日終了\")",
+        "stdout": "1 9\n1 12\n日終了\n2 9\n2 12\n日終了\n",
+        "task": "日終了は外側だけに属し、日ごとに一度表示される。"
+      },
+      {
+        "title": "内側を途中終了",
+        "code": "for row in [1, 2]:\n    for col in [1, 2, 3]:\n        if col == 2:\n            break\n        print(row, col)\nprint(\"終了\")",
+        "stdout": "1 1\n2 1\n終了\n",
+        "task": "colが2で内側を終了し、外側の次のrowへ進む。"
+      }
+    ],
+    "terms": [
+      "loop_r7",
+      "nested_loop_r7",
+      "break_r7"
+    ],
+    "term_context": {
+      "nested_loop_r7": {
+        "definition": "一つの反復文の本体にもう一つの反復文を含む構造。",
+        "explanation": "外側の一日について内側の全時刻を調べます。",
+        "example": "各日について各時刻を調べる。"
+      },
+      "loop_r7": {
+        "definition": "一定の処理を複数回行うこと。",
+        "explanation": "一日分の時刻を調べる処理を日ごとに繰り返します。",
+        "example": "forまたはwhileの繰り返し"
+      },
+      "break_r7": {
+        "definition": "実行された位置を囲む最も内側のfor文またはwhile文を途中で終了する文。",
+        "explanation": "内側のforだけを終了することができます。",
+        "example": "if n == 8: break"
+      }
+    },
+    "question": "次のコードでprintは何回実行されますか？",
+    "options": [
+      "5回",
+      "3回",
+      "6回"
+    ],
+    "correct": 2,
+    "feedback": [
+      "回数を足すのではありません。",
+      "内側も反復します。",
+      "3回それぞれ内側が2回です。"
+    ],
+    "required": true,
+    "requirement_reason": "必須の到達目標：入れ子の実行回数。",
+    "question_code": [
+      {
+        "code": "for a in [1, 2, 3]:\n    for b in [4, 5]:\n        print(a, b)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "for a in [1, 2, 3]:\n    for b in [4, 5]:\n        print(a, b)",
+        "stdout": "1 4\n1 5\n2 4\n2 5\n3 4\n3 5\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "1 3、2 3、1 4、2 4",
+          "1 3、2 4",
+          "1 3、1 4、2 3、2 4"
+        ],
+        "correct": 2,
+        "feedback": [
+          "外側と内側を逆に読んでいます。",
+          "すべての組を扱います。",
+          "外側の一回について内側を完了します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：外側と内側の順序。",
+        "question_code": [
+          {
+            "code": "for a in [1, 2]:\n    for b in [3, 4]:\n        print(a, b)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "for a in [1, 2]:\n    for b in [3, 4]:\n        print(a, b)",
+            "stdout": "1 3\n1 4\n2 3\n2 4\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "5（1行）",
+          "5、6（2行）",
+          "1、5、1、6（4行）"
+        ],
+        "correct": 1,
+        "feedback": [
+          "外側は終了しません。",
+          "内側だけを終了し外側のprintを行います。",
+          "breakより後のprint(b)は行いません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：breakが作用する最内側。",
+        "question_code": [
+          {
+            "code": "for a in [5, 6]:\n    for b in [1, 2]:\n        if b == 1:\n            break\n        print(b)\n    print(a)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "for a in [5, 6]:\n    for b in [1, 2]:\n        if b == 1:\n            break\n        print(b)\n    print(a)",
+            "stdout": "5\n6\n"
+          }
+        ]
+      },
+      {
+        "question": "外側の反復が3回で、内側が毎回空のリストを対象にする場合、内側の本体は何回実行されますか？",
+        "options": [
+          "0回",
+          "1回",
+          "3回"
+        ],
+        "correct": 0,
+        "feedback": [
+          "各回で内側の本体は実行されません。",
+          "空リストから値は得られません。",
+          "外側の回数とは異なります。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：空の内側の追加確認。"
+      }
+    ]
+  },
+  {
+    "id": "R3-7.8",
+    "stable_id": "loop-check",
+    "chapter": "第7章",
+    "title": "反復を使う短い関数の読解",
+    "goal": "反復関数の仕様を入力・出力・途中状態に分け、初期化・境界・終了・探索の誤りを未知のコードで判断する。",
+    "track": "python",
+    "example": "この節の到達目標：反復関数の仕様を入力・出力・途中状態に分け、初期化・境界・終了・探索の誤りを未知のコードで判断する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/compound_stmts.html 、https://docs.python.org/3.14/library/stdtypes.html 、https://docs.python.org/3.14/reference/simple_stmts.html",
+    "prerequisites": [
+      "accumulate",
+      "count-filter",
+      "while-loop",
+      "loop-control",
+      "define"
+    ],
+    "introduces": [
+      "loop-check"
+    ],
+    "body": "<p><span data-reviewed-term=\"loop_r7\">反復</span>を含むコードを検証するときは、まず<span data-reviewed-term=\"specification\">仕様</span>から期待する結果を決め、次に各回の更新と本体の範囲を追います。例題では受け取るデータ、計算の対象、<span data-reviewed-term=\"return_value\">戻り値</span>を分けて考えます。以下の練習は任意です。問題のコードは開閉せずに読めるので、結果を予測してから解答を確認してください。</p>\n<h3>例題1（任意・飛ばしてよい）：正の合計の誤り</h3>\n<p>温度差のリストから正の値だけを合計する関数を作ります。入力[2, -1, 4]なら期待する戻り値は6です。次のコードはどこで前回の合計を失うでしょうか。</p>\n<pre class=\"prediction\"><code>def positive_total(values):\n    for n in values:\n        total = 0\n        if n &gt; 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><pre><code>def positive_total(values):\n    for n in values:\n        total = 0\n        if n &gt; 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4</pre></div><p>本体にtotal = 0があるため毎回初期化され、最後の4しか残らない。</p>\n</details>\n<h3>例題2（任意・飛ばしてよい）：空入力にも対応する</h3>\n<p>同じ仕様で初期値を反復の外に置く関数を考えます。入力が空なら合計0を返す仕様です。三件と空の二つの入力について予測してください。</p>\n<pre class=\"prediction\"><code>def positive_total(values):\n    total = 0\n    for n in values:\n        if n &gt; 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))\nprint(positive_total([]))</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><pre><code>def positive_total(values):\n    total = 0\n    for n in values:\n        if n &gt; 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))\nprint(positive_total([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n0</pre></div><p>初期値を一回だけ設定して正の値を累積する。空の場合も0を返す。</p>\n</details>\n<p>入力と期待結果を組にした<span data-reviewed-term=\"testcase\">テストケース</span>を複数用意すると、一つの入力だけでは見つからない誤りを検出できます。例えば空、正の値がない、正の値が複数、同じ値が複数という場合です。AIが作ったコードの検証では「例と一致する」だけでなく、どのケースがどの誤りを検出するか説明します。次の章末評価では、見たことのないコードに対して値と実行範囲を追ってください。</p>\n",
+    "detail": "<p>反復の終了条件・初期化・更新・returnの位置を確認します。数え上げ、集計、探索を目的別に選択してください。</p>\n",
+    "examples": [
+      {
+        "title": "初期化の誤り",
+        "code": "def positive_total(values):\n    for n in values:\n        total = 0\n        if n > 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))",
+        "stdout": "4\n",
+        "task": "本体にtotal = 0があるため毎回初期化され、最後の4しか残らない。"
+      },
+      {
+        "title": "初期値を外側に設定",
+        "code": "def positive_total(values):\n    total = 0\n    for n in values:\n        if n > 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))\nprint(positive_total([]))",
+        "stdout": "6\n0\n",
+        "task": "初期値を一回だけ設定して正の値を累積する。空の場合も0を返す。"
+      }
+    ],
+    "terms": [
+      "loop_r7",
+      "specification",
+      "return_value",
+      "testcase"
+    ],
+    "term_context": {
+      "specification": {
+        "definition": "プログラムが満たすべき動作や条件。",
+        "explanation": "プログラムが満たすべき動作や条件。",
+        "example": "正の値だけを合計する。"
+      },
+      "return_value": {
+        "definition": "正常終了した関数から呼び出し側に返される値。",
+        "explanation": "正常終了した関数から呼び出し側に返される値。",
+        "example": "return totalで返す整数"
+      },
+      "testcase": {
+        "definition": "入力と期待結果などを組にした検査の条件。",
+        "explanation": "入力と期待結果などを組にした検査の条件。",
+        "example": "空リストなら合計0"
+      },
+      "loop_r7": {
+        "definition": "一定の処理を複数回行うこと。",
+        "explanation": "各回の更新と初期化の位置を追います。",
+        "example": "forまたはwhileの繰り返し"
+      }
+    },
+    "question": "例題1で、合計を毎回0に戻してしまう文はどれですか？",
+    "options": [
+      "return total",
+      "total = 0",
+      "if n > 0:"
+    ],
+    "correct": 1,
+    "feedback": [
+      "反復後に値を返します。",
+      "初期化がfor本体内です。",
+      "正かどうかの判断です。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：本文例題の復習。",
+    "extra_questions": [
+      {
+        "question": "例題2で空リストを受け取ったときの戻り値はどれですか？",
+        "options": [
+          "0",
+          "4",
+          "None"
+        ],
+        "correct": 0,
+        "feedback": [
+          "初期値0を返します。",
+          "値を加える回はありません。",
+          "return totalがあります。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：空入力の復習。"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "6、1、8",
+          "6、1、6、8",
+          "0、1、2、8"
+        ],
+        "correct": 1,
+        "feedback": [
+          "重複も扱います。",
+          "要素を順に扱い外のprintを一回実行。",
+          "位置番号ではありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：反復対象と本体範囲。",
+        "question_code": [
+          {
+            "code": "for v in [6, 1, 6]:\n    print(v)\nprint(8)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "for v in [6, 1, 6]:\n    print(v)\nprint(8)",
+            "stdout": "6\n1\n6\n8\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "for-order",
+        "revision": "r7-c7-v1"
+      },
+      {
+        "question": "次のコードでprintが実行される回数はいくつですか？",
+        "options": [
+          "5回",
+          "4回",
+          "6回"
+        ],
+        "correct": 0,
+        "feedback": [
+          "3、4、5、6、7の五回です。",
+          "開始を含みます。",
+          "終了8は含みません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：rangeの境界と回数。",
+        "question_code": [
+          {
+            "code": "for k in range(3, 8):\n    print(k)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "for k in range(3, 8):\n    print(k)",
+            "stdout": "3\n4\n5\n6\n7\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "range-count",
+        "revision": "r7-c7-v1"
+      },
+      {
+        "question": "次のコードで、2回目のtotal += nを実行した直後のtotalと、最後に表示されるtotalの組はどれですか？",
+        "options": [
+          "16、16",
+          "10、15",
+          "11、16"
+        ],
+        "correct": 2,
+        "feedback": [
+          "2回目にはまだ5を加えていません。",
+          "初期値1を含めていません。",
+          "初期値1から8、2を加えると11、さらに5を加えると16です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：累積途中の状態と最終結果の区別。",
+        "assessment": "sum",
+        "revision": "r7-c7-v2",
+        "question_code": [
+          {
+            "code": "total = 1\nfor n in [8, 2, 5]:\n    total += n\nprint(total)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "total = 1\nfor n in [8, 2, 5]:\n    total += n\nprint(total)",
+            "stdout": "16\n",
+            "mode": "exec"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "2",
+          "14",
+          "0"
+        ],
+        "correct": 0,
+        "feedback": [
+          "条件を満たす二回で1ずつ増えます。",
+          "値の合計ではありません。",
+          "7は条件に含まれます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：条件付き件数。",
+        "question_code": [
+          {
+            "code": "count = 0\nfor n in [7, 2, 7, 1]:\n    if n >= 7:\n        count += 1\nprint(count)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "count = 0\nfor n in [7, 2, 7, 1]:\n    if n >= 7:\n        count += 1\nprint(count)",
+            "stdout": "2\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "count",
+        "revision": "r7-c7-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "3、2、1、9",
+          "2、1、0、9",
+          "2、1、9"
+        ],
+        "correct": 1,
+        "feedback": [
+          "表示前に減らします。",
+          "減らしてから表示し、0で終了します。",
+          "n=1の回に0を表示します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：while条件と更新順。",
+        "question_code": [
+          {
+            "code": "n = 3\nwhile n >= 1:\n    n -= 1\n    print(n)\nprint(9)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "n = 3\nwhile n >= 1:\n    n -= 1\n    print(n)\nprint(9)",
+            "stdout": "2\n1\n0\n9\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "while",
+        "revision": "r7-c7-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "9、4",
+          "9",
+          "9、4、7"
+        ],
+        "correct": 1,
+        "feedback": [
+          "4のprintに達しません。",
+          "1は飛ばし4で反復を終了します。",
+          "breakで7も処理しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：breakとcontinueの区別。",
+        "question_code": [
+          {
+            "code": "for n in [9, 1, 4, 7]:\n    if n == 1:\n        continue\n    if n == 4:\n        break\n    print(n)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "for n in [9, 1, 4, 7]:\n    if n == 1:\n        continue\n    if n == 4:\n        break\n    print(n)",
+            "stdout": "9\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "control",
+        "revision": "r7-c7-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "4 8、5 8",
+          "4 8のみ",
+          "4 8、4 9、5 8、5 9"
+        ],
+        "correct": 0,
+        "feedback": [
+          "各外側の回で内側の9に達すると内側だけ終了。",
+          "外側は続きます。",
+          "9ではprint前に終了。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：二重ループの終了範囲。",
+        "question_code": [
+          {
+            "code": "for row in [4, 5]:\n    for col in [8, 9]:\n        if col == 9:\n            break\n        print(row, col)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "for row in [4, 5]:\n    for col in [8, 9]:\n        if col == 9:\n            break\n        print(row, col)",
+            "stdout": "4 8\n5 8\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "nested",
+        "revision": "r7-c7-v1"
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "18",
+          "0",
+          "9"
+        ],
+        "correct": 0,
+        "feedback": [
+          "重複する二件をともに足します。",
+          "初期値に二回足します。",
+          "最後だけではありません。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：関数による追加転移。",
+        "question_code": [
+          {
+            "code": "def sum_values(values):\n    total = 0\n    for n in values:\n        total += n\n    return total\nprint(sum_values([9, 9]))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def sum_values(values):\n    total = 0\n    for n in values:\n        total += n\n    return total\nprint(sum_values([9, 9]))",
+            "stdout": "18\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "function",
+        "revision": "r7-c7-v1"
+      },
+      {
+        "question": "次の関数は、リスト内の正の値の件数を返す仕様です。次の三つの入力のうち、仕様どおりの件数と実際の戻り値が異なるものはどれですか？",
+        "options": [
+          "[4]",
+          "[4, 5]",
+          "[-2]"
+        ],
+        "correct": 1,
+        "feedback": [
+          "一件だけなので、期待も実際も1です。",
+          "二件とも正なので期待は2ですが、最初の回でreturnするため1です。returnをforの外へ移すと両方を数えられます。",
+          "一件だけで正ではないので、期待も実際も0です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：関数の早すぎるreturnの原因と誤りを検出する入力。",
+        "assessment": "early-return",
+        "revision": "r7-c7-v2",
+        "question_code": [
+          {
+            "code": "def count_pos(values):\n    count = 0\n    for n in values:\n        if n > 0:\n            count += 1\n        return count"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def count_pos(values):\n    count = 0\n    for n in values:\n        if n > 0:\n            count += 1\n        return count\nprint(count_pos([4, 5]))",
+            "mode": "exec",
+            "stdout": "1\n"
+          },
+          {
+            "code": "def count_pos(values):\n    count = 0\n    for n in values:\n        if n > 0:\n            count += 1\n        return count\nprint(count_pos([4]))",
+            "mode": "exec",
+            "stdout": "1\n"
+          },
+          {
+            "code": "def count_pos(values):\n    count = 0\n    for n in values:\n        if n > 0:\n            count += 1\n        return count\nprint(count_pos([-2]))",
+            "mode": "exec",
+            "stdout": "0\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードを実行すると、画面には何が表示されますか？",
+        "options": [
+          "[2, 5, 2]",
+          "[2, 5]",
+          "[8, 5]"
+        ],
+        "correct": 0,
+        "feedback": [
+          "5以下の値を元の順序で重複も含めて収集します。",
+          "重複を除く処理はありません。",
+          "8は条件を満たしません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須の到達目標：条件に合う値の順序と重複を維持する収集。",
+        "question_code": [
+          {
+            "code": "out = []\nfor v in [8, 2, 5, 2]:\n    if v <= 5:\n        out.append(v)\nprint(out)"
+          }
+        ],
+        "assessment": "filter",
+        "revision": "r7-c7-v1",
+        "assessment_cases": [
+          {
+            "code": "out = []\nfor v in [8, 2, 5, 2]:\n    if v <= 5:\n        out.append(v)\nprint(out)",
+            "mode": "exec",
+            "stdout": "[2, 5, 2]\n"
+          }
+        ]
+      }
+    ],
+    "practice_count": 2
+  }
+]

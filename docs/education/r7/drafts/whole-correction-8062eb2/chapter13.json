@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "R3-13.1",
+    "stable_id": "test-oracle",
+    "chapter": "第13章",
+    "title": "正しさを何に照らすか",
+    "goal": "仕様に従って期待結果を独立に求め、実際の結果と比較する。",
+    "track": "python",
+    "example": "この節の到達目標：仕様に従って期待結果を独立に求め、実際の結果と比較する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement、https://docs.python.org/3.14/library/unittest.html",
+    "prerequisites": [
+      "function-contract",
+      "boundary",
+      "expect"
+    ],
+    "introduces": [
+      "test-oracle"
+    ],
+    "body": "<p>税抜価格から税込価格を計算する<span data-reviewed-term=\"function\">関数</span>をAIに作ってもらいます。入力は10円の倍数である0以上の整数円、税率は10%、<span data-reviewed-term=\"return_value\">戻り値</span>は税込価格の整数円という<span data-reviewed-term=\"specification\">仕様</span>です。この例では税の端数が生じません。税抜1200円なら税額は120円なので、税込価格は1320円です。このように指定した条件で正しく得られるべき結果を<span data-reviewed-term=\"expected\">期待結果</span>と呼びます。結果が数などの値であるときは、それを期待値と呼びます。</p><p>正しいかどうかを判定する根拠や仕組みを<span data-reviewed-term=\"c13_oracle\">テストオラクル</span>と呼びます。仕様から手計算した結果、信頼できる別の実装、既知の正しいデータなどが判定の根拠になります。検査対象のコードが返した値をそのまま期待値にしてはいけません。</p><h3>実行できるコードも誤っていることがある</h3><pre><code>def total(price):\n    return price + price // 5\n\nprint(total(1200))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1440</pre></div><p>totalはpriceにprice // 5を加えています。1200 // 5は240なので実際の戻り値は1440です。例外は発生していませんが期待値1320と異なります。コードが20%の税額を加えているためです。ここで1440を期待値として採用すると、誤りを正しいと判定してしまいます。</p><p>一回の検査に用いる条件と期待する振る舞いを組にしたものを<span data-reviewed-term=\"testcase\">テストケース</span>と呼びます。下の表では左列の入力に対して中央列の税額を手計算し、右列に期待する戻り値を示します。</p><div class=\"edu-table\"><table><thead><tr><th>税抜価格</th><th>税額</th><th>期待値</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1200</td><td>120</td><td>1320</td></tr><tr><td>2500</td><td>250</td><td>2750</td></tr></tbody></table></div><p>仕様を具体的なコードで実現したものを<span data-reviewed-term=\"c13_implementation\">実装</span>と呼びます。実装を修正し、先に求めた期待値と比較します。</p><pre><code>def total(price):\n    return price + price // 10\n\nprint(total(1200) == 1320)\nprint(total(2500) == 2750)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nTrue</pre></div><p>==の左辺は関数が実際に返した値、右辺は仕様から求めた値です。二つのTrueは試した二条件で一致したことを示します。まだ試していない全入力の正しさを保証するわけではありません。検査する条件の選び方を次節で学びます。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "税率が違う実装",
+        "code": "def total(price):\n    return price + price // 5\n\nprint(total(1200))",
+        "stdout": "1440\n",
+        "task": "10%の税率と照合する。"
+      },
+      {
+        "title": "期待値との比較",
+        "code": "def total(price):\n    return price + price // 10\n\nprint(total(1200) == 1320)\nprint(total(2500) == 2750)",
+        "stdout": "True\nTrue\n",
+        "task": "手計算の結果と戻り値を比較する。"
+      }
+    ],
+    "terms": [
+      "function",
+      "return_value",
+      "specification",
+      "expected",
+      "c13_oracle",
+      "testcase",
+      "c13_implementation"
+    ],
+    "term_context": {
+      "c13_oracle": {
+        "definition": "実際の結果が正しいか判定する根拠や仕組み。",
+        "explanation": "税率10%の仕様に基づく手計算を判定根拠とします。",
+        "example": "税抜1200円→税込1320円"
+      },
+      "c13_implementation": {
+        "definition": "仕様を実現する具体的なコードや仕組み。",
+        "explanation": "税額を加えた税込価格を返す関数の本体です。",
+        "example": "return price + price // 10"
+      },
+      "specification": {
+        "definition": "ソフトウェアが満たすべき動作や制約。",
+        "explanation": "税込価格の入力、税率と返す値を定めます。",
+        "example": "1200円の10%を加えて1320円"
+      },
+      "expected": {
+        "definition": "仕様に基づき、検査対象の実装とは独立に決めた、得られるべき結果（値なら期待値）。",
+        "explanation": "税込価格1320円を手計算します。",
+        "example": "1200円→1320円"
+      },
+      "testcase": {
+        "definition": "一回の検査の条件と期待する振る舞いを定めたもの。",
+        "explanation": "価格と期待する戻り値を対応させます。",
+        "example": "入力2500、期待2750"
+      },
+      "function": {
+        "definition": "呼び出すと定められた処理を行う対象。",
+        "explanation": "totalは価格から税込価格を求めます。",
+        "example": "total(1200)"
+      },
+      "return_value": {
+        "definition": "呼び出しが正常に終わったときに呼出し側が得る値。",
+        "explanation": "税込価格の整数を返します。",
+        "example": "1320"
+      }
+    },
+    "question": "税抜800円、税率10%、端数なしの仕様です。期待する税込価格はどれですか？",
+    "options": [
+      "880",
+      "960",
+      "800"
+    ],
+    "correct": 0,
+    "feedback": [
+      "税額80円を加えます。",
+      "20%を加えています。",
+      "税が加算されていません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：独立した期待値",
+    "extra_questions": [
+      {
+        "question": "次の関数を税率10%の仕様で検査します。priceが600の場合の期待値はどれですか？",
+        "options": [
+          "720",
+          "660",
+          "600"
+        ],
+        "correct": 1,
+        "feedback": [
+          "誤った実装の結果です。",
+          "仕様から60円を加えます。",
+          "税額を加えていません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：実装との区別",
+        "question_code": [
+          {
+            "code": "def total(price):\n    return price + price // 5\nprint(total(600))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "def total(price):\n    return price + price // 5\nprint(total(600))",
+            "stdout": "720\n"
+          }
+        ]
+      },
+      {
+        "question": "二つの入力で期待と実際が一致しました。何が確認できましたか？",
+        "options": [
+          "全入力の正しさ",
+          "選んだ二条件の一致",
+          "税率の数学的証明"
+        ],
+        "correct": 1,
+        "feedback": [
+          "未検査の入力があります。",
+          "観察した二条件の一致です。",
+          "テストは一般的証明とは異なります。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：検査範囲",
+        "revision": "r7-c13-author3"
+      }
+    ],
+    "revision": "r7-c13-author3"
+  },
+  {
+    "id": "R3-13.2",
+    "stable_id": "partition",
+    "chapter": "第13章",
+    "title": "代表値と境界を選ぶ",
+    "goal": "仕様から入力を分類し、境界の誤りを見つける条件を選ぶ。",
+    "track": "python",
+    "example": "この節の到達目標：仕様から入力を分類し、境界の誤りを見つける条件を選ぶ。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement、https://docs.python.org/3.14/library/unittest.html",
+    "prerequisites": [
+      "test-oracle",
+      "validate"
+    ],
+    "introduces": [
+      "partition"
+    ],
+    "body": "<p>会議室を15分以上90分以下の整数分だけ予約できるとします。負数や範囲外の整数は拒否し、文字列や小数は渡されない前提です。可能な整数をすべて試すことは現実的ではありません。そこで同じ結果が期待される入力を分ける<span data-reviewed-term=\"c13_partition\">同値分割</span>を使います。</p><div class=\"edu-table\"><table><thead><tr><th>範囲</th><th>期待する戻り値</th><th>代表例</th></tr></thead><tbody><tr><td>15未満</td><td>False</td><td>14</td></tr><tr><td>15〜90</td><td>True</td><td>45</td></tr><tr><td>90超</td><td>False</td><td>91</td></tr></tbody></table></div><p>表の各行は同じ振る舞いを期待する入力のまとまりです。45分の検査だけでは15分を受理できるか分かりません。下限を誤って15 &lt; nと書いても45分は受理されるためです。切替点とその近くを重点的に試す<span data-reviewed-term=\"c13_boundary\">境界値分析</span>を用います。</p><pre><code>def allowed(n):\n    return 15 &lt;= n and n &lt;= 90\n\nfor n in [14, 15, 16, 45, 89, 90, 91]:\n    print(n, allowed(n))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>14 False\n15 True\n16 True\n45 True\n89 True\n90 True\n91 False</pre></div><p>出力の各行は左が入力、右が実際の<span data-reviewed-term=\"return_value\">戻り値</span>です。14から15に変わると受理され、90から91に変わると拒否されます。<span data-reviewed-term=\"boundary_value\">境界</span>の直前・境界・直後を照合すると、以上とより大きいを混同した誤りを発見しやすくなります。</p><p>通常の成功を期待する条件を<span data-reviewed-term=\"c13_normal\">正常系</span>、拒否などの失敗への対応を期待する条件を<span data-reviewed-term=\"c13_abnormal\">異常系</span>と呼びます。拒否が期待されるときに正しく拒否されればテストは成功です。拒否をFalseで表すか<span data-reviewed-term=\"exception\">例外</span>で表すかは関数の契約に従います。</p><h3>入力の分類は仕様によって決まる</h3><p>もし30分以上で追加料金が生じる<span data-reviewed-term=\"specification\">仕様</span>もあるなら、受理範囲を15〜29分と30〜90分に分け、29、30、31も候補になります。空のリスト、重複項目、文字列の長さなども仕様によって分類の基準になります。代表値で成功しても、そのまとまりの全入力で正しいことを証明したわけではありません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "受理範囲の境界",
+        "code": "def allowed(n):\n    return 15 <= n and n <= 90\n\nfor n in [14, 15, 16, 45, 89, 90, 91]:\n    print(n, allowed(n))",
+        "stdout": "14 False\n15 True\n16 True\n45 True\n89 True\n90 True\n91 False\n",
+        "task": "境界の直前、境界、直後を比較する。"
+      }
+    ],
+    "terms": [
+      "c13_partition",
+      "c13_boundary",
+      "return_value",
+      "boundary_value",
+      "c13_normal",
+      "c13_abnormal",
+      "exception",
+      "specification"
+    ],
+    "term_context": {
+      "c13_partition": {
+        "definition": "同じ振る舞いを期待する入力をグループに分け代表を選ぶ方法。",
+        "explanation": "15未満、15〜90、90超の三群を作ります。",
+        "example": "14、45、91"
+      },
+      "c13_boundary": {
+        "definition": "振る舞いが切り替わる境界とその周辺を重点的に検査する方法。",
+        "explanation": "整数の下限15と上限90の前後を選びます。",
+        "example": "14、15、16、89、90、91"
+      },
+      "c13_normal": {
+        "definition": "仕様が通常の成功を定める条件や経路。",
+        "explanation": "予約時間が範囲内なら受理する。",
+        "example": "45分"
+      },
+      "c13_abnormal": {
+        "definition": "仕様が拒否や失敗への対応を定める条件や経路。",
+        "explanation": "範囲外は正しく拒否する。",
+        "example": "91分"
+      },
+      "boundary_value": {
+        "definition": "振る舞いが切り替わる境目の値。",
+        "explanation": "15分と90分が受理範囲の端です。",
+        "example": "14、15、16"
+      },
+      "specification": {
+        "definition": "処理が満たすべき条件や振る舞い。",
+        "explanation": "予約は15〜90分の整数。",
+        "example": "予約は15〜90分の整数。"
+      },
+      "return_value": {
+        "definition": "呼出しが正常に終わったときに得る値。",
+        "explanation": "受理ならTrue、拒否ならFalse。",
+        "example": "受理ならTrue、拒否ならFalse。"
+      },
+      "exception": {
+        "definition": "通常の実行を中断し、例外処理の対象になる事象。",
+        "explanation": "拒否条件などで発生させる場合があります。",
+        "example": "ValueError"
+      }
+    },
+    "question": "0〜20の整数を受理する仕様で上限付近を検査します。適切な入力はどれですか？",
+    "options": [
+      "1、2、3",
+      "5、10、15",
+      "19、20、21"
+    ],
+    "correct": 2,
+    "feedback": [
+      "下限付近だけです。",
+      "上限とその外側がありません。",
+      "上限の前後を検査できます。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：境界選定",
+    "extra_questions": [
+      {
+        "question": "次の関数は1〜8の整数を受理する仕様です。どの入力で実際の結果が期待と異なりますか？",
+        "options": [
+          "8",
+          "4",
+          "0"
+        ],
+        "correct": 0,
+        "feedback": [
+          "8を受理すべきですがFalseになります。",
+          "4は受理されます。",
+          "範囲外なのでFalseです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：境界診断",
+        "question_code": [
+          {
+            "code": "def ok(n):\n    return 1 <= n and n < 8\nprint(ok(0), ok(4), ok(8))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "def ok(n):\n    return 1 <= n and n < 8\nprint(ok(0), ok(4), ok(8))",
+            "stdout": "False True False\n"
+          }
+        ],
+        "revision": "r7-c13-author3"
+      },
+      {
+        "question": "拒否すべき入力を渡すと、仕様どおり拒否されました。テストの判定はどれですか？",
+        "options": [
+          "判定不能",
+          "成功",
+          "失敗"
+        ],
+        "correct": 1,
+        "feedback": [
+          "期待する動作は明確です。",
+          "期待と実際が一致しています。",
+          "処理の拒否とテスト失敗は別です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：異常系の判定",
+        "revision": "r7-c13-author3"
+      }
+    ],
+    "revision": "r7-c13-author3"
+  },
+  {
+    "id": "R3-13.3",
+    "stable_id": "assertion",
+    "chapter": "第13章",
+    "title": "自動で期待と比較する",
+    "goal": "assert文の成功と失敗を説明し、本番の入力検証と区別する。",
+    "track": "python",
+    "example": "この節の到達目標：assert文の成功と失敗を説明し、本番の入力検証と区別する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement、https://docs.python.org/3.14/library/unittest.html",
+    "prerequisites": [
+      "test-oracle",
+      "compare",
+      "define",
+      "failure-kinds"
+    ],
+    "introduces": [
+      "assertion"
+    ],
+    "body": "<p>1個180円の商品をn個購入するとき、0以上の整数nを受け取って合計の整数円を返す関数を検証します。実行結果を毎回目で確認する代わりに、成立するはずの条件をコードに書いて確認できます。この考え方を<span data-reviewed-term=\"c13_assertion\">アサーション</span>と呼び、Pythonではassert文が利用できます。</p><pre><code>def cost(n):\n    return n * 180\n\nassert cost(2) == 360\nassert cost(5) == 900\nprint(\"検査完了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>検査完了</pre></div><p>最初のassertの後ろの式は、cost(2)が返した360と期待値360を比較するのでTrueになります。続く比較もTrueであり、最後の表示に到達します。assert自体は成功時に何も表示しません。</p><pre><code>def cost(n):\n    return n * 160\n\nassert cost(3) == 540\nprint(\"検査完了\")</code></pre><p>こちらのcost(3)は480を返すため、540との比較はFalseです。そのとき<span data-reviewed-term=\"c13_assertion_error\">AssertionError</span>という<span data-reviewed-term=\"exception\">例外</span>が発生します。この例では例外を捕捉していないので最後のprintは実行されません。実行環境によってはトレースバックに行番号などが表示されます。</p><h3>テストを繰り返し実行する</h3><p>検査手順をまとめた関数を<span data-reviewed-term=\"c13_test_function\">テスト関数</span>と呼びます。関数定義を実行しただけでは中の検査は行われません。次の例ではtest_cost()を呼び出して二つの条件を確かめています。</p><pre><code>def cost(n):\n    return n * 180\n\ndef test_cost():\n    assert cost(0) == 0\n    assert cost(4) == 720\n\ntest_cost()\nprint(\"OK\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>OK</pre></div><p>後の章ではテスト関数を自動で見つけ、複数の結果をまとめて報告する道具を学びます。ここではassertの動作を先に理解します。</p><h3>利用者の入力を拒否する処理には使わない</h3><p>Pythonでは最適化を指定して実行するとassert文が省略される場合があります。したがって不正入力の拒否やアクセス権確認をassertだけに任せてはいけません。負の個数を拒否する仕様なら、ifで判定して必要に応じて<span data-reviewed-term=\"value_error\">ValueError</span>を発生させます。テストのassertはその契約が守られたかを調べるものです。テストを通過することは全入力についての証明ではありません。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "期待値を自動比較",
+        "code": "def cost(n):\n    return n * 180\n\nassert cost(2) == 360\nassert cost(5) == 900\nprint(\"検査完了\")",
+        "stdout": "検査完了\n",
+        "task": "両方の比較が成立すると最後まで進む。"
+      },
+      {
+        "title": "失敗を検出",
+        "code": "def cost(n):\n    return n * 160\n\nassert cost(3) == 540\nprint(\"検査完了\")",
+        "stdout": "",
+        "task": "期待と一致せずAssertionError。",
+        "error": "AssertionError"
+      },
+      {
+        "title": "検査を関数にまとめる",
+        "code": "def cost(n):\n    return n * 180\n\ndef test_cost():\n    assert cost(0) == 0\n    assert cost(4) == 720\n\ntest_cost()\nprint(\"OK\")",
+        "stdout": "OK\n",
+        "task": "定義した検査関数を呼び出す。"
+      }
+    ],
+    "terms": [
+      "c13_assertion",
+      "c13_assertion_error",
+      "exception",
+      "c13_test_function",
+      "value_error"
+    ],
+    "term_context": {
+      "c13_assertion": {
+        "definition": "成立するはずの条件を明示して確認すること。",
+        "explanation": "assert文で期待する等しさを確認します。",
+        "example": "assert cost(2) == 360"
+      },
+      "c13_assertion_error": {
+        "definition": "assert文の条件が偽と判定されたときに発生する例外。",
+        "explanation": "480と540が異なるため失敗します。",
+        "example": "assert cost(3) == 540"
+      },
+      "c13_test_function": {
+        "definition": "検査の手順をまとめた関数。",
+        "explanation": "検査用関数を呼び出すとassertが実行されます。",
+        "example": "test_cost()"
+      },
+      "exception": {
+        "definition": "通常の実行を中断し、例外処理の対象になる事象。",
+        "explanation": "拒否条件などで発生させる場合があります。",
+        "example": "ValueError"
+      },
+      "value_error": {
+        "definition": "値が処理の許容条件を満たさない場合などの例外。",
+        "explanation": "負の個数を拒否する契約で使用できます。",
+        "example": "raise ValueError"
+      }
+    },
+    "question": "通常のPythonで次のコードを実行するとどうなりますか？",
+    "options": [
+      "完了を表示する",
+      "AssertionErrorが発生する",
+      "Falseを表示する"
+    ],
+    "correct": 1,
+    "feedback": [
+      "21と20は一致しません。",
+      "比較がFalseなのでprintに進みません。",
+      "assertはFalseを表示しません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：assert失敗",
+    "question_code": [
+      {
+        "code": "def triple(n):\n    return n * 3\nassert triple(7) == 20\nprint('完了')"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "def triple(n):\n    return n * 3\nassert triple(7) == 20\nprint('完了')",
+        "stdout": "",
+        "error": "AssertionError"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "負数の入力を本番で必ず拒否する仕様です。適切な実装はどれですか？",
+        "options": [
+          "ifで判定し必要なら例外",
+          "assertだけで判定",
+          "負数を常に0へ変更"
+        ],
+        "correct": 0,
+        "feedback": [
+          "入力契約を通常の制御で実現します。",
+          "最適化時に省略されることがあります。",
+          "仕様にない変更です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：入力検証との区別"
+      },
+      {
+        "question": "通常のPythonで次のコードの画面出力は何ですか？",
+        "options": [
+          "何も表示しない",
+          "OK",
+          "True"
+        ],
+        "correct": 1,
+        "feedback": [
+          "printが実行されます。",
+          "条件が成立してprintに進みます。",
+          "assertはTrueを表示しません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：assert成功",
+        "question_code": [
+          {
+            "code": "assert 8 + 4 == 12\nprint('OK')"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "assert 8 + 4 == 12\nprint('OK')",
+            "stdout": "OK\n"
+          }
+        ],
+        "revision": "r7-c13-author3"
+      }
+    ],
+    "revision": "r7-c13-author3"
+  },
+  {
+    "id": "R3-13.4",
+    "stable_id": "test-level",
+    "chapter": "第13章",
+    "title": "何を組み合わせて検証するか",
+    "goal": "単体・結合・受入・回帰という検査の範囲と目的を区別する。",
+    "track": "python",
+    "example": "この節の到達目標：単体・結合・受入・回帰という検査の範囲と目的を区別する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement、https://docs.python.org/3.14/library/unittest.html",
+    "prerequisites": [
+      "assertion",
+      "decompose"
+    ],
+    "introduces": [
+      "test-level"
+    ],
+    "body": "<p>通販で商品代金の合計が3000円以上なら送料無料、それ未満なら送料300円とします。価格と個数は0以上の整数で、subtotalは商品代金、shippingは送料、totalは送料込みの金額を返す<span data-reviewed-term=\"function\">関数</span>です。</p><pre><code>def subtotal(price, n):\n    return price * n\n\ndef shipping(amount):\n    if amount &gt;= 3000:\n        return 0\n    return 300\n\ndef total(price, n):\n    amount = subtotal(price, n)\n    return amount + shipping(n)\n\nprint(subtotal(1500, 2))\nprint(shipping(3000))\nprint(total(1500, 2))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3000\n0\n3300</pre></div><p>最初の二つは商品代金3000円、送料0円という期待に一致します。個別の関数など小さな部分を分けて確かめる<span data-reviewed-term=\"c13_unit\">単体テスト</span>ではこれらの振る舞いを検査できます。しかし最後の合計は3300円で、期待する3000円とは異なります。totalのreturn文でshippingに渡しているのは商品代金amountでなく個数nです。送料関数が個数2を金額として扱ってしまいます。</p><p>複数の部分を組み合わせて受け渡しなどを調べる<span data-reviewed-term=\"c13_integration\">結合テスト</span>は、このような問題を検出します。関数を個別に検査して合格しても、組合せが正しいとは限りません。</p><pre><code>def subtotal(price, n):\n    return price * n\n\ndef shipping(amount):\n    if amount &gt;= 3000:\n        return 0\n    return 300\n\ndef total(price, n):\n    amount = subtotal(price, n)\n    return amount + shipping(amount)\n\nassert total(1500, 2) == 3000\nassert total(900, 2) == 2100\nprint('OK')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>OK</pre></div><p>shipping(amount)に修正しました。最初のassertは送料無料、次は1800円の商品代金に送料300円を加える条件です。利用者が求めた結果や条件を満たすか確認する<span data-reviewed-term=\"c13_acceptance\">受入テスト</span>では、例えば注文全体の金額を検査します。アプリによっては画面や実際の注文処理まで含みます。</p><p>以前正しかった有料条件が修正で壊れていないか確かめる<span data-reviewed-term=\"c13_regression\">回帰テスト</span>も必要です。回帰という名称は検査する目的を表すため、単体テストにも結合テストにも適用できます。単体・結合・受入は必ずしも排他的な分類ではありません。何を確認したいのかを先に決め、結果の適用範囲を判断します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "個別の成功と結合の失敗",
+        "code": "def subtotal(price, n):\n    return price * n\n\ndef shipping(amount):\n    if amount >= 3000:\n        return 0\n    return 300\n\ndef total(price, n):\n    amount = subtotal(price, n)\n    return amount + shipping(n)\n\nprint(subtotal(1500, 2))\nprint(shipping(3000))\nprint(total(1500, 2))",
+        "stdout": "3000\n0\n3300\n",
+        "task": "値の受け渡しが誤っている。"
+      },
+      {
+        "title": "修正後の検査",
+        "code": "def subtotal(price, n):\n    return price * n\n\ndef shipping(amount):\n    if amount >= 3000:\n        return 0\n    return 300\n\ndef total(price, n):\n    amount = subtotal(price, n)\n    return amount + shipping(amount)\n\nassert total(1500, 2) == 3000\nassert total(900, 2) == 2100\nprint('OK')",
+        "stdout": "OK\n",
+        "task": "送料無料と有料を確認する。"
+      }
+    ],
+    "terms": [
+      "function",
+      "c13_unit",
+      "c13_integration",
+      "c13_acceptance",
+      "c13_regression"
+    ],
+    "term_context": {
+      "c13_unit": {
+        "definition": "小さな検査単位を他の部分から切り分けて確認するテスト。",
+        "explanation": "送料関数の契約を単独で調べます。",
+        "example": "shipping(3000) が0"
+      },
+      "c13_integration": {
+        "definition": "複数の部分を組み合わせ、受け渡しや相互作用を検査すること。",
+        "explanation": "totalで金額がshippingへ渡るか確認します。",
+        "example": "total(1500, 2)"
+      },
+      "c13_acceptance": {
+        "definition": "依頼者や利用者の受入条件を満たすか確認するテスト。",
+        "explanation": "最終金額が購入条件と一致するか確かめます。",
+        "example": "3000円以上で送料無料"
+      },
+      "c13_regression": {
+        "definition": "変更によって以前正しかった動作が壊れていないか調べるテスト。",
+        "explanation": "送料無料の修正後も有料条件を確認します。",
+        "example": "1800円なら送料300円"
+      },
+      "function": {
+        "definition": "呼び出すと定められた処理を行う対象。",
+        "explanation": "各関数が異なる仕事を担当します。",
+        "example": "shipping(3000)"
+      }
+    },
+    "question": "個々の関数は検査に合格しましたが、組合せでは誤った値が出ます。何を優先して調べますか？",
+    "options": [
+      "関数間の受け渡しと契約",
+      "関数の内部だけを再検査する",
+      "単体テストの合格を全体の合格とする"
+    ],
+    "correct": 0,
+    "feedback": [
+      "呼出し側が契約に合う値を渡しているか確認します。",
+      "個別動作だけでは受け渡しの問題が見つからない場合があります。",
+      "全体の動作は別に検査します。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：結合の検査",
+    "extra_questions": [
+      {
+        "question": "送料無料の修正後に以前正しかった有料注文を再検査する理由はどれですか？",
+        "options": [
+          "関数を省くため",
+          "既存動作の退行を見つけるため",
+          "税率を決めるため"
+        ],
+        "correct": 1,
+        "feedback": [
+          "関数の削減は目的ではありません。",
+          "維持すべき条件を再確認します。",
+          "税率変更ではありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：回帰検査",
+        "revision": "r7-c13-author3"
+      },
+      {
+        "question": "利用者の最終金額が受入条件を満たすか確認する観点はどれですか？",
+        "options": [
+          "変数名の検査",
+          "受入テスト",
+          "行数の検査"
+        ],
+        "correct": 1,
+        "feedback": [
+          "変数名では結果を判定できません。",
+          "要求と最終結果を照合します。",
+          "行数では要求充足を判定できません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：受入条件",
+        "revision": "r7-c13-author3"
+      }
+    ],
+    "revision": "r7-c13-author3"
+  },
+  {
+    "id": "R3-13.5",
+    "stable_id": "test-quality",
+    "chapter": "第13章",
+    "title": "テストにも誤りがあり得る",
+    "goal": "検査不足と期待値の誤りを見分け、カバレッジの限界を説明する。",
+    "track": "python",
+    "example": "この節の到達目標：検査不足と期待値の誤りを見分け、カバレッジの限界を説明する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement、https://docs.python.org/3.14/library/unittest.html",
+    "prerequisites": [
+      "partition",
+      "test-level",
+      "debug"
+    ],
+    "introduces": [
+      "test-quality"
+    ],
+    "body": "<p>購入金額が5000円以上の場合だけ割引額500円を返し、5000円未満なら0を返す関数を考えます。入力は0以上の整数円とします。次はAIが生成した実装とテストです。</p><pre><code>def discount(amount):\n    if amount &gt;= 5000:\n        return 500\n    return 500\n\nassert discount(6000) == 500\nprint('OK')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>OK</pre></div><p>6000円ではifの条件がTrueで500を返し、期待値と一致します。しかしFalse側でも500を返してしまいます。検査中にコードのどの行や分岐などを通ったか測る指標を<span data-reviewed-term=\"c13_coverage\">カバレッジ</span>と呼びます。行を通った割合を測る方法と分岐の各経路を通ったか調べる方法は区別します。この検査ではFalse側を通っていません。</p><pre><code>def discount(amount):\n    if amount &gt;= 5000:\n        return 500\n    return 500\n\nassert discount(4999) == 0\nprint('OK')</code></pre><p>4999円ではFalse側に進み500を返すため、期待値0と異なり<span data-reviewed-term=\"c13_assertion_error\">AssertionError</span>が発生します。両分岐を通る検査を追加すると誤りを発見しやすくなります。ただし両側を一度通っても、5000円の切替が正しいとは限りません。分岐カバレッジ100%は仕様適合の証明ではありません。</p><h3>テストの判定も検査する</h3><p>ここでは「陽性」を不具合があると判定することとします。正しい処理を誤って失敗とする<span data-reviewed-term=\"c13_fp\">偽陽性</span>と、誤った処理を見逃す<span data-reviewed-term=\"c13_fn\">偽陰性</span>があり得ます。例えば正しい割引額0を誤って500と比較すれば失敗と報告されます。逆にassert 10 == 10は常に成立し、対象の関数を調べていません。期待値を仕様から導き、実際にどの関数が呼ばれ何が比較されたかを確認します。</p><p>多数の入力に対して保つべき性質を調べるプロパティベーステストや、わざと誤りを加えたコードを検査が検出できるか調べるミューテーションテストもあります。実装の詳細は後で参照すればよく、まずどの誤りが見つかるかを考えます。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "片側だけの検査",
+        "code": "def discount(amount):\n    if amount >= 5000:\n        return 500\n    return 500\n\nassert discount(6000) == 500\nprint('OK')",
+        "stdout": "OK\n",
+        "task": "低額側の不具合を見逃す。"
+      },
+      {
+        "title": "低額側の検査",
+        "code": "def discount(amount):\n    if amount >= 5000:\n        return 500\n    return 500\n\nassert discount(4999) == 0\nprint('OK')",
+        "stdout": "",
+        "task": "低額側の誤りを検出する。",
+        "error": "AssertionError"
+      }
+    ],
+    "terms": [
+      "c13_coverage",
+      "c13_assertion_error",
+      "c13_fp",
+      "c13_fn"
+    ],
+    "term_context": {
+      "c13_coverage": {
+        "definition": "検査対象のうち実行・確認された部分の割合などを表す指標。",
+        "explanation": "条件分岐の両側を通ったか確認する観点です。",
+        "example": "True側だけ"
+      },
+      "c13_fp": {
+        "definition": "本節では、不具合がないのに不具合があると判定すること。",
+        "explanation": "正しい戻り値を誤った期待値と比較して失敗とする。",
+        "example": "正しい0を500と比較"
+      },
+      "c13_fn": {
+        "definition": "本節では、不具合があるのに不具合なしと判定すること。",
+        "explanation": "誤実装に都合のよい条件だけを検査する。",
+        "example": "6000円だけを検査"
+      },
+      "c13_assertion_error": {
+        "definition": "assertの条件が偽のとき発生する例外。",
+        "explanation": "4999円の期待値と実際の値が異なります。",
+        "example": "assert discount(4999) == 0"
+      }
+    },
+    "question": "割引額を常に500円返す誤実装について高額側だけを検査すると全合格しました。何が起きていますか？",
+    "options": [
+      "不具合を見逃した",
+      "低額側を検査した",
+      "正しさを証明した"
+    ],
+    "correct": 0,
+    "feedback": [
+      "低額側が未検査です。",
+      "低額側は試していません。",
+      "全入力を保証していません。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：検査不足",
+    "extra_questions": [
+      {
+        "question": "次のテストの問題は何ですか？",
+        "options": [
+          "False側だけを検査する",
+          "関数の結果を比較していない",
+          "期待値の独立性を保証する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "関数が呼ばれていません。",
+          "assertは関数と無関係です。",
+          "仕様から期待値を求めた保証はありません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：比較対象",
+        "question_code": [
+          {
+            "code": "def discount(n):\n    return 100\nassert 10 == 10\nprint('pass')"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "def discount(n):\n    return 100\nassert 10 == 10\nprint('pass')",
+            "stdout": "pass\n"
+          }
+        ]
+      },
+      {
+        "question": "全分岐を通ったテストをどう評価しますか？",
+        "options": [
+          "仕様適合を証明した",
+          "境界と期待値も点検する",
+          "期待値は必ず正しい"
+        ],
+        "correct": 1,
+        "feedback": [
+          "通過と正しさは別です。",
+          "カバレッジ以外の検証も必要です。",
+          "期待値の誤りは残り得ます。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：カバレッジの限界",
+        "revision": "r7-c13-author3"
+      }
+    ],
+    "revision": "r7-c13-author3"
+  },
+  {
+    "id": "R3-13.6",
+    "stable_id": "ai-test",
+    "chapter": "第13章",
+    "title": "AIの修正を独立に検証する",
+    "goal": "修正要求と維持すべき動作を明示し、独立したテスト結果で判断する。",
+    "track": "python",
+    "example": "この節の到達目標：修正要求と維持すべき動作を明示し、独立したテスト結果で判断する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement、https://docs.python.org/3.14/library/unittest.html",
+    "prerequisites": [
+      "test-quality",
+      "expect",
+      "debug-check"
+    ],
+    "introduces": [
+      "ai-test"
+    ],
+    "body": "<p>商品の個数が4個以上なら送料0円、1〜3個なら送料200円という<span data-reviewed-term=\"specification\">仕様</span>です。個数は正の整数とします。旧版で4個の注文にも送料200円がかかると報告されたので、まず失敗する入力を再現します。</p><pre><code>def fee(n):\n    if n &gt; 4:\n        return 0\n    return 200\n\nprint(fee(4), fee(5), fee(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>200 0 200</pre></div><p>三つの出力は左から4個、5個、3個の送料です。4個だけが期待0円と異なります。何を変え何を維持するかを明確にした要求を<span data-reviewed-term=\"c13_change_request\">変更要求</span>と呼びます。ここでは4個を無料条件に含め、他の送料規則や<span data-reviewed-term=\"return_value\">戻り値</span>の型を変えないことが要求です。</p><pre><code>def fee(n):\n    if n &gt;= 4:\n        return 0\n    return 200\n\nassert fee(4) == 0\nassert fee(5) == 0\nassert fee(3) == 200\nprint('OK')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>OK</pre></div><p>比較記号&gt;を&gt;=へ変更しました。4個は新たに条件を満たし、5個は引き続きTrue、3個はFalseです。例えばn &gt;= 3に変更しても4個の問題は直りますが、3個の正常動作が壊れます。こうした変更による不具合を<span data-reviewed-term=\"c13_regression_bug\">回帰バグ</span>と呼びます。</p><h3>判定の根拠を保存する</h3><p>検査対象の版、入力、期待、実際の結果など、後から判断を確認できる記録を<span data-reviewed-term=\"c13_evidence\">検証証拠</span>と呼びます。表の左から条件、期待、旧版、修正版を読みます。4個の行で不具合の修正、5個と3個の行で正常動作の維持を確認できます。</p><div class=\"edu-table\"><table><thead><tr><th>個数</th><th>期待</th><th>旧版</th><th>修正版</th></tr></thead><tbody><tr><td>4</td><td>0</td><td>200</td><td>0</td></tr><tr><td>5</td><td>0</td><td>0</td><td>0</td></tr><tr><td>3</td><td>200</td><td>200</td><td>200</td></tr></tbody></table></div><p>AIの「修正済み」「すべて合格」という文章だけでは検証証拠になりません。変更の実物と、仕様に基づき、検査対象の実装とは独立に期待結果を決めたテストの結果を調べます。実行テストでは分からない説明の分かりやすさや安全性などは別に確認します。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "旧版の不具合を再現",
+        "code": "def fee(n):\n    if n > 4:\n        return 0\n    return 200\n\nprint(fee(4), fee(5), fee(3))",
+        "stdout": "200 0 200\n",
+        "task": "4個の期待結果と比較する。"
+      },
+      {
+        "title": "修正候補で既存条件も検査",
+        "code": "def fee(n):\n    if n >= 4:\n        return 0\n    return 200\n\nassert fee(4) == 0\nassert fee(5) == 0\nassert fee(3) == 200\nprint('OK')",
+        "stdout": "OK\n",
+        "task": "変更条件と維持条件の三つを確認。"
+      }
+    ],
+    "terms": [
+      "specification",
+      "c13_change_request",
+      "return_value",
+      "c13_regression_bug",
+      "c13_evidence"
+    ],
+    "term_context": {
+      "c13_change_request": {
+        "definition": "何を変え、どの条件を維持するかを明示した要求。",
+        "explanation": "4個ちょうどの送料を0にし、他の条件を維持します。",
+        "example": "4個を送料無料にする"
+      },
+      "c13_regression_bug": {
+        "definition": "変更により以前正しかった動作が損なわれる不具合。",
+        "explanation": "4個を直すとき3個まで無料にしてしまう。",
+        "example": "3個で送料0"
+      },
+      "c13_evidence": {
+        "definition": "検査対象版・条件・期待・実結果など、判定を後で確認できる記録。",
+        "explanation": "旧版と修正版の結果を比較します。",
+        "example": "4個：旧200、期待0、新0"
+      },
+      "specification": {
+        "definition": "処理が満たすべき条件や振る舞い。",
+        "explanation": "4個以上は送料無料。",
+        "example": "4個以上は送料無料。"
+      },
+      "return_value": {
+        "definition": "呼出しが正常に終わったときに得る値。",
+        "explanation": "送料の整数円。",
+        "example": "送料の整数円。"
+      }
+    },
+    "question": "料金の境界の誤りを修正するとき、先に決めるべきものは何ですか？",
+    "options": [
+      "新しい関数名",
+      "修正行の文字数",
+      "失敗する入力と期待結果"
+    ],
+    "correct": 2,
+    "feedback": [
+      "名前だけでは失敗を特定できません。",
+      "文字数では仕様を判定できません。",
+      "再現条件と正しい結果を明確にします。"
+    ],
+    "required": true,
+    "requirement_reason": "必須：変更要求",
+    "extra_questions": [
+      {
+        "question": "5個以上無料、1〜4個は送料100円という仕様です。次の修正版で既存条件の退行を見つける入力はどれですか？",
+        "options": [
+          "4",
+          "6",
+          "5"
+        ],
+        "correct": 0,
+        "feedback": [
+          "4個は100円のはずですが0を返します。",
+          "6個も正しいです。",
+          "5個は無料で正しいです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：回帰検査",
+        "question_code": [
+          {
+            "code": "def fee(n):\n    if n >= 4:\n        return 0\n    return 100\nprint(fee(4), fee(5), fee(6))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "def fee(n):\n    if n >= 4:\n        return 0\n    return 100\nprint(fee(4), fee(5), fee(6))",
+            "stdout": "0 0 0\n"
+          }
+        ],
+        "revision": "r7-c13-author3"
+      },
+      {
+        "question": "AIが全合格と報告しました。優先して確認するものはどれですか？",
+        "options": [
+          "対象版と実際の検査結果",
+          "報告の長さ",
+          "修正行数"
+        ],
+        "correct": 0,
+        "feedback": [
+          "対象版と検査条件・実結果を確認します。",
+          "長さは根拠ではありません。",
+          "行数では正しさを判定できません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：証拠",
+        "revision": "r7-c13-author3"
+      }
+    ],
+    "revision": "r7-c13-author3"
+  },
+  {
+    "id": "R3-13.7",
+    "stable_id": "core-gate",
+    "chapter": "第13章",
+    "title": "小規模プログラムの総合評価",
+    "goal": "既習のコード読解・仕様・検証を統合し、修正方針を説明する。",
+    "track": "python",
+    "example": "この節の到達目標：既習のコード読解・仕様・検証を統合し、修正方針を説明する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement、https://docs.python.org/3.14/library/unittest.html",
+    "prerequisites": [
+      "structure-check",
+      "object-check",
+      "syntax-check",
+      "design-check",
+      "ai-test",
+      "control-check",
+      "sequence-check",
+      "loop-check",
+      "debug-check"
+    ],
+    "introduces": [
+      "core-gate"
+    ],
+    "body": "<p>この節では第1〜13章で学んだコード読解と検証を組み合わせます。<span data-reviewed-term=\"specification\">仕様</span>から期待する結果を決め、コードの実行を追い、差があればどこを修正するか説明します。新しい文法を暗記することが目的ではありません。</p><h3>確認用の例題</h3><p>整数のリストから正の整数だけを数える関数です。空のリストでは0、0は数えず、元のリストは変更しない仕様です。下のコードが表示する二つの値を予測してください。</p><pre class=\"prediction\">def count_valid(values):\n    count = 0\n    for n in values:\n        if n &gt;= 0:\n            count += 1\n    return count\n\nprint(count_valid([3, 0, -2]))\nprint(count_valid([]))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>def count_valid(values):\n    count = 0\n    for n in values:\n        if n &gt;= 0:\n            count += 1\n    return count\n\nprint(count_valid([3, 0, -2]))\nprint(count_valid([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n0</pre></div><p>最初の呼出しでは3と0がn &gt;= 0を満たすので2を返します。期待値は1です。空のリストでは反復が一度も行われず0を返し、仕様に合います。比較をn &gt; 0へ直し、正・0・負の値と空のリストで検査します。元のリストを変更しない条件も検査対象です。例えば実行前の内容を別のリストに保存し、呼出し後の内容と比較できます。</p></details><h3>章末評価の取り組み方</h3><p>以下は独立した問題です。初回はAIに答えを尋ねず、仕様とコードを読み、根拠を考えて選択してください。必須問題は前半の基礎読解に必要な範囲、任意問題は追加の確認なので飛ばして構いません。回答後の解説を読んで理由を確かめます。</p><p>AIを用いた制作では、仕様、失敗する入力と期待、変えてはいけない条件を伝えて修正を依頼し、結果を独立に検査します。AIなしの初回読解とAIありの制作結果は別に記録します。この章の評価は前半の理解を確認するものであり、後半の実務的な開発環境まで習得したことを意味しません。</p><h3>任意：AIを利用した制作の練習</h3><p>飛ばしても基本ルートの評価は下がりません。整数のリストから0以上の要素だけの合計を返し、元のリストを変更しない関数をAIに作ってもらうとします。先に[-3, 0, 4, 6]なら10、空なら0と決め、実際の生成コードを読んで実行します。別の入力も一つ選んでください。結果が違えば期待値と実際の値、維持条件を伝え、修正後は以前正しかった条件も再確認します。制作の<span data-reviewed-term=\"c13_evidence\">検証証拠</span>はコードの版・入力・期待・実結果として保存します。これは上の初回評価とは別の任意活動です。</p>",
+    "detail": "",
+    "examples": [
+      {
+        "title": "集計関数の検査",
+        "code": "def count_valid(values):\n    count = 0\n    for n in values:\n        if n >= 0:\n            count += 1\n    return count\n\nprint(count_valid([3, 0, -2]))\nprint(count_valid([]))",
+        "stdout": "2\n0\n",
+        "task": "正の整数だけ数える仕様と照合。"
+      }
+    ],
+    "terms": [
+      "specification",
+      "c13_evidence"
+    ],
+    "term_context": {
+      "specification": {
+        "definition": "処理が満たすべき条件や振る舞い。",
+        "explanation": "正の整数だけを数え、元のリストは変更しない。",
+        "example": "正の整数だけを数え、元のリストは変更しない。"
+      },
+      "c13_evidence": {
+        "definition": "対象版、条件、期待と実結果の記録。",
+        "explanation": "後から同じ検査を照合できます。",
+        "example": "コードの版・入力・期待・実結果"
+      }
+    },
+    "question": "正の整数だけを数える仕様で[4, 0, -1]を渡すと、期待する戻り値はどれですか？",
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "correct": 2,
+    "feedback": [
+      "正の4があります。",
+      "0は含めません。",
+      "正の4だけを数えます。"
+    ],
+    "required": false,
+    "requirement_reason": "任意：既習内容の復習",
+    "extra_questions": [
+      {
+        "question": "次の関数は1回80円の料金を返す仕様です。4回について期待する戻り値と実際の戻り値の組はどれですか？",
+        "options": [
+          "84、320",
+          "320、84",
+          "320、320"
+        ],
+        "correct": 1,
+        "feedback": [
+          "期待と実際が逆です。",
+          "仕様は80×4、実装は80+4です。",
+          "実装は加算なので84です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：独立期待",
+        "question_code": [
+          {
+            "code": "def price(n):\n    return 80 + n\nprint(price(4))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def price(n):\n    return 80 + n\nprint(price(4))",
+            "stdout": "84\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c13-oracle",
+        "revision": "r7-c13-author3"
+      },
+      {
+        "question": "整数の温度が2以上8以下ならTrueを返す仕様です。次の関数の境界の誤りを検出する入力はどれですか？",
+        "options": [
+          "5",
+          "9",
+          "2"
+        ],
+        "correct": 2,
+        "feedback": [
+          "5は正しく受理されます。",
+          "9は範囲外です。",
+          "2は受理すべきですがFalseです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：境界",
+        "question_code": [
+          {
+            "code": "def safe(t):\n    return 2 < t and t <= 8\nprint(safe(2),safe(5),safe(9))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def safe(t):\n    return 2 < t and t <= 8\nprint(safe(2),safe(5),safe(9))",
+            "stdout": "False True False\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c13-boundary",
+        "revision": "r7-c13-author3"
+      },
+      {
+        "question": "通常のPythonで次のコードを実行したときの結果はどれですか？",
+        "options": [
+          "AとBを表示",
+          "AとFalseを表示",
+          "Aを表示後に例外"
+        ],
+        "correct": 2,
+        "feedback": [
+          "assertで停止します。",
+          "Falseは表示しません。",
+          "最初のprintの後でAssertionErrorが発生します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：失敗位置",
+        "question_code": [
+          {
+            "code": "print('A')\nassert 6 * 7 == 40\nprint('B')"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "print('A')\nassert 6 * 7 == 40\nprint('B')",
+            "stdout": "A\n",
+            "mode": "exec",
+            "error": "AssertionError"
+          }
+        ],
+        "assessment": "c13-assert",
+        "revision": "r7-c13-v1"
+      },
+      {
+        "question": "1個100円、商品代金500円以上なら50円引きの仕様です。total(5)が期待と異なる直接の原因はどれですか？",
+        "options": [
+          "割引の判定に個数を渡す",
+          "totalが整数を返す",
+          "商品代金を掛け算する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "discountは金額を期待します。",
+          "整数の金額を返すことは契約に合います。",
+          "100×nは仕様どおりです。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：受け渡し",
+        "question_code": [
+          {
+            "code": "def discount(amount):\n    if amount >= 500:\n        return 50\n    return 0\n\ndef total(n):\n    amount = n * 100\n    return amount - discount(n)\nprint(total(5))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def discount(amount):\n    if amount >= 500:\n        return 50\n    return 0\n\ndef total(n):\n    amount = n * 100\n    return amount - discount(n)\nprint(total(5))",
+            "stdout": "500\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c13-integration",
+        "revision": "r7-c13-author3"
+      },
+      {
+        "question": "点数60以上ならTrueを返す仕様です。次のテストが見逃した不具合を検出する入力はどれですか？",
+        "options": [
+          "59",
+          "80",
+          "95"
+        ],
+        "correct": 0,
+        "feedback": [
+          "59はFalseのはずですがTrueになります。",
+          "すでに検査済みの条件です。",
+          "95は合格側です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：見逃し",
+        "question_code": [
+          {
+            "code": "def passed(score):\n    return True\nassert passed(80) == True\nprint('OK')"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def passed(score):\n    return True\nassert passed(80) == True\nprint('OK')",
+            "stdout": "OK\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c13-missing",
+        "revision": "r7-c13-author3"
+      },
+      {
+        "question": "3個以上で100円引き、1〜2個は値引きなしの仕様です。境界を直した候補で回帰バグを検出できる入力はどれですか？",
+        "options": [
+          "4",
+          "2",
+          "3"
+        ],
+        "correct": 1,
+        "feedback": [
+          "4も値引きされる条件です。",
+          "2は値引きなしのはずです。",
+          "3は値引きされる条件です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：回帰検証",
+        "question_code": [
+          {
+            "code": "def reduction(n):\n    if n >= 2:\n        return 100\n    return 0\nprint(reduction(2),reduction(3),reduction(4))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def reduction(n):\n    if n >= 2:\n        return 100\n    return 0\nprint(reduction(2),reduction(3),reduction(4))",
+            "stdout": "100 100 100\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c13-regression",
+        "revision": "r7-c13-author3"
+      },
+      {
+        "question": "空でない整数リストを受け取り、元の内容を変えず、先頭を0にした別のリストを返す仕様です。次の検査で確認すべき三つの条件はどれですか？",
+        "options": [
+          "例外がないこと、要素数、先頭の値",
+          "元の内容が不変、結果が期待どおり、別オブジェクト",
+          "元と結果が同じオブジェクト、要素数、先頭の値"
+        ],
+        "correct": 1,
+        "feedback": [
+          "元の内容や同一性を確認できません。",
+          "三つの比較がすべてTrueならこの入力で契約を満たします。提示コードではFalse、True、Falseです。",
+          "同一オブジェクトを返してはいけません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：共有と契約",
+        "question_code": [
+          {
+            "code": "def reset_first(items):\n    result = items\n    result[0] = 0\n    return result\nold = [9, 8]\nsaved = old.copy()\nnew = reset_first(old)\nprint(old == saved, new == [0, 8], new is not old)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def reset_first(items):\n    result = items\n    result[0] = 0\n    return result\nold = [9, 8]\nsaved = old.copy()\nnew = reset_first(old)\nprint(old == saved, new == [0, 8], new is not old)",
+            "stdout": "False True False\n",
+            "mode": "exec"
+          },
+          {
+            "code": "def reset_first(items):\n    result = items\n    result[0] = 0\n    return result\nold = [0, 8]\nsaved = old.copy()\nnew = reset_first(old)\nprint(old == saved, new == [0, 8], new is not old)",
+            "stdout": "True True False\n",
+            "mode": "exec"
+          },
+          {
+            "code": "def reset_first(items):\n    result = items.copy()\n    result[0] = 0\n    return result\nold = [9, 8]\nsaved = old.copy()\nnew = reset_first(old)\nprint(old == saved, new == [0, 8], new is not old)",
+            "stdout": "True True True\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c13-sharing",
+        "revision": "r7-aggregate-fix1"
+      },
+      {
+        "question": "次のテストの成功が示すものは何ですか？",
+        "options": [
+          "全入力の正しさ",
+          "作成者がAIであること",
+          "選んだ入力での一致"
+        ],
+        "correct": 2,
+        "feedback": [
+          "他の入力は未検査です。",
+          "作成者は判断できません。",
+          "3個の条件で一致しました。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：結果の限界",
+        "question_code": [
+          {
+            "code": "def charge(n):\n    return n * 70\nassert charge(3) == 210\nprint('pass')"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def charge(n):\n    return n * 70\nassert charge(3) == 210\nprint('pass')",
+            "stdout": "pass\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c13-limit",
+        "revision": "r7-c13-author3"
+      },
+      {
+        "question": "整数を受け取り、負の値ではValueErrorを発生させる仕様です。次の実装の判定はどれですか？",
+        "options": [
+          "例外がなく契約違反",
+          "0を返すので適合",
+          "例外がないので適合"
+        ],
+        "correct": 0,
+        "feedback": [
+          "拒否方法が仕様と異なります。",
+          "仕様はValueErrorを要求します。",
+          "例外が必要です。"
+        ],
+        "required": false,
+        "requirement_reason": "任意：失敗契約",
+        "question_code": [
+          {
+            "code": "def read_count(n):\n    if n < 0:\n        return 0\n    return n\nprint(read_count(-3))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def read_count(n):\n    if n < 0:\n        return 0\n    return n\nprint(read_count(-3))",
+            "stdout": "0\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "c13-error",
+        "revision": "r7-c13-author3"
+      }
+    ],
+    "practice_count": 1,
+    "revision": "r7-c13-author3"
+  }
+]
