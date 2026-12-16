@@ -1,0 +1,1538 @@
+{
+  "status": "manuscript_draft",
+  "chapter": 12,
+  "lessons": [
+    {
+      "id": "R3-12.1",
+      "stable_id": "decompose",
+      "chapter": "第12章",
+      "title": "一つの仕事を小さな仕事に分ける",
+      "goal": "複数の関数へ仕事を分割する目的を理解し、各関数の入力・戻り値・責務を特定する。",
+      "track": "python",
+      "example": "この節の到達目標：複数の関数へ仕事を分割する目的を理解し、各関数の入力・戻り値・責務を特定する。",
+      "source": "Python 3.14 https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions、https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+      "prerequisites": [
+        "function-contract",
+        "loop-check",
+        "debug"
+      ],
+      "introduces": [
+        "decompose"
+      ],
+      "body": "<p>ある店では、購入した商品の金額を合計して画面に表示します。各金額は0以上の整数であり、負数が含まれていれば計算せず案内を表示するという仕様です。まず、検証、集計、表示をひと続きに書いた場合を考えます。</p>\n<pre><code>def report(prices):\n    total = 0\n    for price in prices:\n        if price &lt; 0:\n            print(\"金額が不正です\")\n            return\n        total += price\n    print(\"合計\", total)\n\nreport([120, 80])\nreport([120, -80])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>合計 200\n金額が不正です</pre></div>\n<p>この関数は二つの入力に対して仕様どおり表示します。しかし、合計金額を別の処理へ渡して使いたい場合はどうでしょうか。reportは合計を画面に表示するだけなので、呼出しの結果から合計金額を直接取得することはできません。</p>\n<p>一つの大きな目的を、実行・検証しやすい複数の小さな仕事に分ける考え方を<span data-reviewed-term=\"c12_decompose\">問題分解</span>と呼びます。それぞれの仕事が担当する範囲を<span data-reviewed-term=\"c12_responsibility\">処理の責務</span>と呼びます。</p>\n<h3>仕事の境界を関数として表す</h3>\n<pre><code>def validate(prices):\n    for price in prices:\n        if price &lt; 0:\n            raise ValueError(\"金額が不正です\")\n\ndef calculate(prices):\n    validate(prices)\n    total = 0\n    for price in prices:\n        total += price\n    return total\n\ndef report(prices):\n    try:\n        total = calculate(prices)\n    except ValueError:\n        print(\"金額が不正です\")\n    else:\n        print(\"合計\", total)\n\nreport([120, 80])\nreport([120, -80])\nprint(calculate([50, 70]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>合計 200\n金額が不正です\n120</pre></div>\n<p>validateは不正な金額があるかを検証し、見つけた場合だけ例外を発生させます。calculateはその検証を利用して、安全に合計できることを確認した後、整数の合計を返します。reportはcalculateの結果を表示し、ValueErrorが起きた場合は案内を出します。</p>\n<p>下の表では上の関数を、入力、成功時の結果、失敗時の振る舞いで区別します。左から右へ読み、どの関数が数値を計算し、どの関数が画面を変更するかを確認してください。</p>\n<div class=\"edu-table\"><table><thead><tr><th>関数</th><th>入力</th><th>成功時</th><th>負数があるとき</th></tr></thead><tbody><tr><td>validate</td><td>金額のリスト</td><td>正常に終了（None）</td><td>ValueError</td></tr><tr><td>calculate</td><td>金額のリスト</td><td>合計の整数を返す</td><td>ValueErrorが伝わる</td></tr><tr><td>report</td><td>金額のリスト</td><td>合計を表示</td><td>案内を表示</td></tr></tbody></table></div>\n<p>calculateを利用する側は、金額を渡せば合計が返るという契約を理解すればよく、反復の細かな実装を毎回考え直す必要はありません。必要な特徴を取り出し、内部の詳しい仕組みと利用するための情報を分けることを<span data-reviewed-term=\"abstraction\">抽象化</span>と呼びます。同じ処理を複数の場所で利用することを<span data-reviewed-term=\"c12_reuse\">再利用</span>といいます。</p>\n<h3>短くするだけが目的ではない</h3>\n<p>分割するだけではコード全体が短くなるとは限りません。今回の例では関数定義や呼出しが増えています。重要なのは、変更・検証・利用の範囲が明確になることです。検証規則だけを変える、合計を独立して確認する、画面表示を変更しても合計の意味を変えない、という利点があります。一方で、まとまりのない1行ごとの関数を多数作ると、読み手は仕事の関係を追いにくくなります。何が一つの仕事なのかを先に決めます。</p>",
+      "detail": "<p>詳細仕様は公式資料を参照。発展的な引数指定や名前解決は、必要になる章で扱います。</p>",
+      "examples": [
+        {
+          "title": "一つの関数で仕事を行う",
+          "code": "def report(prices):\n    total = 0\n    for price in prices:\n        if price < 0:\n            print(\"金額が不正です\")\n            return\n        total += price\n    print(\"合計\", total)\n\nreport([120, 80])\nreport([120, -80])",
+          "stdout": "合計 200\n金額が不正です\n",
+          "task": "検証と集計と表示を一つの関数にまとめている。"
+        },
+        {
+          "title": "検証・集計・表示を分割",
+          "code": "def validate(prices):\n    for price in prices:\n        if price < 0:\n            raise ValueError(\"金額が不正です\")\n\ndef calculate(prices):\n    validate(prices)\n    total = 0\n    for price in prices:\n        total += price\n    return total\n\ndef report(prices):\n    try:\n        total = calculate(prices)\n    except ValueError:\n        print(\"金額が不正です\")\n    else:\n        print(\"合計\", total)\n\nreport([120, 80])\nreport([120, -80])\nprint(calculate([50, 70]))",
+          "stdout": "合計 200\n金額が不正です\n120\n",
+          "task": "同じ集計処理を画面以外の呼出し元から利用できる。"
+        }
+      ],
+      "terms": [
+        "c12_decompose",
+        "c12_responsibility",
+        "abstraction",
+        "c12_reuse"
+      ],
+      "term_context": {
+        "c12_decompose": {
+          "definition": "大きな問題を、意味を持つ複数の小問題へ分けること。",
+          "explanation": "入力検証・合計計算・表示を別の仕事として考えます。",
+          "example": "検証／集計／表示"
+        },
+        "c12_responsibility": {
+          "definition": "関数や処理が担当するべき仕事の範囲。",
+          "explanation": "合計を返す関数と画面に表示する関数は異なる責務を持ちます。",
+          "example": "合計を返す"
+        },
+        "abstraction": {
+          "definition": "目的に必要な特徴を取り出し、詳細と区別して扱うこと。",
+          "explanation": "calculateの利用者には合計を返す契約が重要です。",
+          "example": "calculate([50, 70])"
+        },
+        "c12_reuse": {
+          "definition": "一度用意した処理を別の箇所や用途から利用すること。",
+          "explanation": "report以外の呼出し元もcalculateを利用できます。",
+          "example": "print(calculate([50,70]))"
+        }
+      },
+      "question": "次のコードで、合計の整数を画面に表示せずに取得できる関数はどれですか？",
+      "options": [
+        "print",
+        "total",
+        "show"
+      ],
+      "feedback": [
+        "printは渡された値を表示します。",
+        "totalは合計を戻り値として返します。",
+        "showは合計を表示し、合計自体は返しません。"
+      ],
+      "correct": 1,
+      "required": true,
+      "requirement_reason": "必須：責務と戻り値の識別",
+      "question_code": [
+        {
+          "code": "def total(a, b):\n    return a + b\n\ndef show(a, b):\n    print(total(a, b))\nshow(4, 7)"
+        }
+      ],
+      "practice_cases": [
+        {
+          "code": "def total(a, b):\n    return a + b\n\ndef show(a, b):\n    print(total(a, b))\nshow(4, 7)",
+          "stdout": "11\n"
+        }
+      ],
+      "extra_questions": [
+        {
+          "question": "次のコードの画面表示の形式だけを変更したいとします。どの関数を変更するのが適切ですか？",
+          "options": [
+            "amount",
+            "二つとも必ず変更",
+            "show"
+          ],
+          "feedback": [
+            "amountは料金の計算を担当します。",
+            "計算仕様は変わらないため両方の変更は不要です。",
+            "表示の形式はshowが担当します。"
+          ],
+          "correct": 2,
+          "required": true,
+          "requirement_reason": "必須：変更範囲",
+          "question_code": [
+            {
+              "code": "def amount(n):\n    return n * 90\n\ndef show(n):\n    print(\"料金\", amount(n))\nshow(3)"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "def amount(n):\n    return n * 90\n\ndef show(n):\n    print(\"料金\", amount(n))\nshow(3)",
+              "stdout": "料金 270\n"
+            }
+          ]
+        },
+        {
+          "question": "複数の画面で同じ料金計算を使用する場合、料金計算の規則を一箇所にまとめる利点は何ですか？",
+          "options": [
+            "規則の変更と検査を一箇所で行いやすい",
+            "関数呼出しが必ず不要になる",
+            "すべての入力で正しいと自動的に証明される"
+          ],
+          "feedback": [
+            "同じ計算を複数箇所に書く必要が減ります。",
+            "再利用では関数呼出しを用います。",
+            "正しさの確認は別途必要です。"
+          ],
+          "correct": 0,
+          "required": true,
+          "requirement_reason": "必須：再利用の理由"
+        },
+        {
+          "question": "関数への分割が適切か判断する際に、優先して調べるべきことはどれですか？",
+          "options": [
+            "関数名の文字数が同じか",
+            "分割後の仕事と契約が明確か",
+            "各関数の行数が同じか"
+          ],
+          "feedback": [
+            "名前の長さより役割の明確さが大切です。",
+            "責務と契約をもとに判断します。",
+            "行数が等しい必要はありません。"
+          ],
+          "correct": 1,
+          "required": false,
+          "requirement_reason": "任意：分割設計の追加確認"
+        }
+      ]
+    },
+    {
+      "id": "R3-12.2",
+      "stable_id": "scope",
+      "chapter": "第12章",
+      "title": "名前が見える範囲を追う",
+      "goal": "同じ綴りの名前がどこに結び付いているかを読み、関数内の参照と代入を区別する。",
+      "track": "python",
+      "example": "この節の到達目標：同じ綴りの名前がどこに結び付いているかを読み、関数内の参照と代入を区別する。",
+      "source": "Python 3.14 https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions、https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+      "prerequisites": [
+        "call-frame",
+        "unbound",
+        "define"
+      ],
+      "introduces": [
+        "scope"
+      ],
+      "body": "<p>プログラムの外側でxに10を代入し、関数の本体でもxという名前を使います。同じ名前を書いても、必ず同じ対象を参照するとは限りません。次のコードで、二つのprintに渡る値を追います。</p>\n<pre><code>x = 10\n\ndef show():\n    x = 3\n    print(x)\n\nshow()\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n10</pre></div>\n<p>ここでは関数内でxへ3を代入しています。これは関数の呼出しの中で利用するxの結び付けです。関数の外側にあるxの結び付けは変わりません。名前を対象に結び付ける対応関係を管理する仕組みを<span data-reviewed-term=\"namespace\">名前空間</span>と呼びます。どの範囲のコードでその名前の結び付けを参照できるかを<span data-reviewed-term=\"scope\">スコープ</span>と呼びます。名前空間は対応関係、スコープは参照される範囲という異なる観点です。</p>\n<p>関数内部で局所的な名前を参照する範囲を<span data-reviewed-term=\"c12_local\">局所スコープ</span>、モジュール（ここでは一つのファイル）の最上位にある名前を参照する範囲を<span data-reviewed-term=\"c12_global_scope\">大域スコープ</span>と呼びます。最上位で結び付けられた名前を使う変数は<span data-reviewed-term=\"c12_global_var\">大域変数</span>と呼ばれます。</p>\n<p>表はshowの実行中の二つの名前空間を表します。列の値はコピーしたという意味ではなく、名前が参照する値です。show内のxを読むと局所のxが選ばれ、showの外のprintでは大域のxが選ばれます。</p>\n<div class=\"edu-table\"><table><thead><tr><th>名前空間</th><th>名前</th><th>参照対象</th><th>参照する場所</th></tr></thead><tbody><tr><td>最上位</td><td>x</td><td>10</td><td>外側のprint(x)</td></tr><tr><td>showの呼出し内</td><td>x</td><td>3</td><td>show内のprint(x)</td></tr></tbody></table></div>\n<h3>関数内で外側の名前を読む</h3>\n<pre><code>rate = 100\n\ndef price(n):\n    return n * rate\n\nprint(price(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>300</pre></div>\n<p>price内にはrateへ代入する記述がありません。この単純な構成では外側のrateが参照されます。関数が入れ子になる場合は、外側の関数にある名前も探索対象になります。通常の関数では局所、囲む関数、大域、組み込みの順で名前を探すと整理できます（LEGB）。ただし次の例に注意します。</p>\n<pre><code>x = 10\n\ndef show():\n    print(x)\n    x = 3\n\nshow()</code></pre><div class=\"edu-terminal\"><span>例外が処理されなかった場合の出力（末尾の型）</span><pre>UnboundLocalError</pre></div>\n<p>関数の末尾にx = 3が書かれているため、Pythonは関数本体内のxを局所名として扱います。最初のprint(x)を実行する時点では局所のxにまだ値が結び付いていません。外側のxを自動的に使うわけではないため、<span data-reviewed-term=\"c12_unbound_local\">UnboundLocalError</span>が発生します。NameErrorの派生型です。名前が探索範囲のどこにも見つからない場合はNameErrorになります。</p>\n<h3>外側の状態を変更することと名前の再束縛を分ける</h3>\n<pre><code>items = []\n\ndef add():\n    items.append(4)\n\nadd()\nprint(items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[4]</pre></div>\n<p>この例ではitems自体に代入していません。外側のitemsを参照し、そのリストを変更しているため、外側からも変更が見えます。スコープと共有オブジェクトの内容変更を混同しないようにします。大域名を再束縛するためのglobalや、囲む関数の名前を再束縛するnonlocalという記述もありますが、外側の状態を変更する契約が本当に必要かを検討します。基本の関数設計では引数と戻り値を用いる方法を優先して読めるようにします。</p>",
+      "detail": "<p>詳細仕様は公式資料を参照。発展的な引数指定や名前解決は、必要になる章で扱います。</p>",
+      "examples": [
+        {
+          "title": "内側と外側の同名の名前",
+          "code": "x = 10\n\ndef show():\n    x = 3\n    print(x)\n\nshow()\nprint(x)",
+          "stdout": "3\n10\n",
+          "task": "関数内でxを結び付けても外側のxは10のまま。"
+        },
+        {
+          "title": "局所の代入がない場合",
+          "code": "rate = 100\n\ndef price(n):\n    return n * rate\n\nprint(price(3))",
+          "stdout": "300\n",
+          "task": "nは仮引数の局所名。rateは外側の大域名を参照する。"
+        },
+        {
+          "title": "局所変数がまだ結び付けられていない",
+          "code": "x = 10\n\ndef show():\n    print(x)\n    x = 3\n\nshow()",
+          "stdout": "",
+          "task": "show内の代入によりxは局所名と判断される。print時点では未束縛。",
+          "error": "UnboundLocalError"
+        },
+        {
+          "title": "外のリストの内容を変更",
+          "code": "items = []\n\ndef add():\n    items.append(4)\n\nadd()\nprint(items)",
+          "stdout": "[4]\n",
+          "task": "itemsという名前の再束縛ではなく、参照先のリストの内容変更。"
+        }
+      ],
+      "terms": [
+        "namespace",
+        "scope",
+        "c12_local",
+        "c12_global_scope",
+        "c12_global_var",
+        "c12_unbound_local"
+      ],
+      "term_context": {
+        "namespace": {
+          "definition": "名前とその名前が参照する対象との対応を管理する仕組み。",
+          "explanation": "関数呼出しの局所的な対応とファイルの最上位の対応を分けます。",
+          "example": "外側x→10／内側x→3"
+        },
+        "scope": {
+          "definition": "プログラム内で名前の結び付けが参照される範囲。",
+          "explanation": "どのxを使うかは書かれた位置と名前解決の規則で決まります。",
+          "example": "show内とファイル最上位"
+        },
+        "c12_local": {
+          "definition": "関数内で局所的な名前の結び付けが参照される範囲。",
+          "explanation": "x = 3があるshowではxは局所名です。",
+          "example": "showの本体"
+        },
+        "c12_global_scope": {
+          "definition": "モジュールの最上位の名前の結び付けを参照できる範囲。",
+          "explanation": "ファイル最上位のxはそのモジュールの大域名です。",
+          "example": "ファイル最上位のx"
+        },
+        "c12_global_var": {
+          "definition": "モジュールの最上位で結び付けられた変数。",
+          "explanation": "ここでの大域は全プログラム共通という意味ではなく、モジュールごとです。",
+          "example": "x = 10"
+        },
+        "c12_unbound_local": {
+          "definition": "局所変数が値に結び付く前にその名前を参照したときの例外型。",
+          "explanation": "関数内の代入がまだ実行されていない状態でxを読むと発生します。",
+          "example": "print(x)の後にx = 3"
+        }
+      },
+      "question": "次のコードは何を表示しますか？",
+      "options": [
+        "6、6の順に2行",
+        "20、20の順に2行",
+        "6、20の順に2行"
+      ],
+      "feedback": [
+        "外側のnは再束縛されません。",
+        "関数内では局所のnが参照されます。",
+        "関数内と外で別の名前の結び付けがあります。"
+      ],
+      "correct": 2,
+      "required": true,
+      "requirement_reason": "必須：局所と大域の区別",
+      "question_code": [
+        {
+          "code": "n = 20\n\ndef change():\n    n = 6\n    print(n)\nchange()\nprint(n)"
+        }
+      ],
+      "practice_cases": [
+        {
+          "code": "n = 20\n\ndef change():\n    n = 6\n    print(n)\nchange()\nprint(n)",
+          "stdout": "6\n20\n"
+        }
+      ],
+      "extra_questions": [
+        {
+          "question": "次のコードの実行結果は何ですか？",
+          "options": [
+            "12",
+            "7",
+            "NameError"
+          ],
+          "feedback": [
+            "baseは大域名、nは局所名です。",
+            "baseの値も加算します。",
+            "baseは外側に結び付いています。"
+          ],
+          "correct": 0,
+          "required": true,
+          "requirement_reason": "必須：外側の名前の参照",
+          "question_code": [
+            {
+              "code": "base = 5\n\ndef calc(n):\n    return base + n\nprint(calc(7))"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "base = 5\n\ndef calc(n):\n    return base + n\nprint(calc(7))",
+              "stdout": "12\n"
+            }
+          ]
+        },
+        {
+          "question": "次のコードのprint(x)では何が起きますか？",
+          "options": [
+            "後の代入によって2が表示される",
+            "UnboundLocalErrorが発生する",
+            "大域の8が表示される"
+          ],
+          "feedback": [
+            "後の代入はまだ実行していません。",
+            "関数内のxは局所名ですが、まだ未束縛です。",
+            "代入があるため大域のxを選びません。"
+          ],
+          "correct": 1,
+          "required": true,
+          "requirement_reason": "必須：局所名の未束縛",
+          "question_code": [
+            {
+              "code": "x = 8\n\ndef f():\n    print(x)\n    x = 2\nf()"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "x = 8\n\ndef f():\n    print(x)\n    x = 2\nf()",
+              "stdout": "",
+              "error": "UnboundLocalError"
+            }
+          ]
+        },
+        {
+          "question": "次のコードを実行した後、外側のリストはどうなりますか？",
+          "options": [
+            "[1]",
+            "NameError",
+            "[1, 8]"
+          ],
+          "feedback": [
+            "appendは同じリストを変更します。",
+            "dataは外側に結び付いています。",
+            "外側のリストを参照して内容を変更します。"
+          ],
+          "correct": 2,
+          "required": true,
+          "requirement_reason": "必須：スコープと共有変更",
+          "question_code": [
+            {
+              "code": "data = [1]\n\ndef add():\n    data.append(8)\nadd()\nprint(data)"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "data = [1]\n\ndef add():\n    data.append(8)\nadd()\nprint(data)",
+              "stdout": "[1, 8]\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3-12.3",
+      "stable_id": "arguments",
+      "chapter": "第12章",
+      "title": "引数の指定方法と既定値",
+      "goal": "位置引数・キーワード引数・仮引数の既定値の対応を読み、呼出しの成立条件を判断する。",
+      "track": "python",
+      "example": "この節の到達目標：位置引数・キーワード引数・仮引数の既定値の対応を読み、呼出しの成立条件を判断する。",
+      "source": "Python 3.14 https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions、https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+      "prerequisites": [
+        "function-contract",
+        "args-object",
+        "scope"
+      ],
+      "introduces": [
+        "arguments"
+      ],
+      "body": "<p>値を何倍かする関数を考えます。2倍にすることが多いものの、ときには3倍など別の倍率を指定したいとします。関数定義では倍率を省略した場合の値を用意できます。</p>\n<pre><code>def scale(n, factor=2):\n    return n * factor\n\nprint(scale(5))\nprint(scale(5, 3))\nprint(scale(n=5, factor=4))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>10\n15\n20</pre></div>\n<p>defの行にあるnとfactorは仮引数です。呼出しの際に渡される値が、それらの名前に結び付きます。factor=2は、呼出しでfactorへの値を指定しなかった場合に利用する<span data-reviewed-term=\"c12_default\">仮引数の既定値</span>を指定しています。このように既定値がある仮引数に対応する引数を省略できる仕組みを、既定引数と呼ぶことがあります。省略されたときに2が利用されるのであり、明示した3を2に上書きするのではありません。</p>\n<p>scale(5, 3)の5と3のように、並び順によって仮引数と対応する引数を<span data-reviewed-term=\"positional_argument\">位置引数</span>と呼びます。scale(n=5, factor=4)のように仮引数名を指定して対応を決める引数を<span data-reviewed-term=\"keyword_argument\">キーワード引数</span>と呼びます。呼出しの中の=は通常の代入文ではありません。</p>\n<p>次の表は同じ関数への呼出しを一行ずつ比較します。各行のn、factorは関数を実行するときの結び付けです。どこから値が選ばれたかを見てください。</p>\n<div class=\"edu-table\"><table><thead><tr><th>呼出し</th><th>n</th><th>factor</th><th>戻り値</th></tr></thead><tbody><tr><td>scale(5)</td><td>5（位置）</td><td>2（既定値）</td><td>10</td></tr><tr><td>scale(5, 3)</td><td>5（位置）</td><td>3（位置）</td><td>15</td></tr><tr><td>scale(n=5, factor=4)</td><td>5（名前指定）</td><td>4（名前指定）</td><td>20</td></tr><tr><td>scale(factor=4, n=5)</td><td>5（名前指定）</td><td>4（名前指定）</td><td>20</td></tr></tbody></table></div>\n<h3>値の対応が成立しない呼出し</h3>\n<pre><code>def scale(n, factor=2):\n    return n * factor\nprint(scale())</code></pre><div class=\"edu-terminal\"><span>例外が処理されなかった場合の出力（末尾の型）</span><pre>TypeError</pre></div>\n<pre><code>def scale(n, factor=2):\n    return n * factor\nprint(scale(5, n=3))</code></pre><div class=\"edu-terminal\"><span>例外が処理されなかった場合の出力（末尾の型）</span><pre>TypeError</pre></div>\n<p>これらは関数本体での掛け算の問題ではありません。引数を仮引数に結び付ける段階で失敗しています。一般的な関数では位置引数の後にキーワード引数を置きます。同じ仮引数への重複指定や、既定値のない必須の仮引数への指定漏れは許されません。特別な引数展開構文や位置専用・キーワード専用の仮引数は、必要になったときに学びます。</p>\n<p>既定値は呼出しのたびに新しく評価されるわけではありません。関数定義時に用意されるという重要な規則を、次の節ではリストを用いた例で詳しく確認します。</p>",
+      "detail": "<p>詳細仕様は公式資料を参照。発展的な引数指定や名前解決は、必要になる章で扱います。</p>",
+      "examples": [
+        {
+          "title": "既定値を利用する",
+          "code": "def scale(n, factor=2):\n    return n * factor\n\nprint(scale(5))\nprint(scale(5, 3))\nprint(scale(n=5, factor=4))",
+          "stdout": "10\n15\n20\n",
+          "task": "倍率省略時と明示指定時の結果を比べる。"
+        },
+        {
+          "title": "必須引数が足りない",
+          "code": "def scale(n, factor=2):\n    return n * factor\nprint(scale())",
+          "stdout": "",
+          "task": "nの値を指定しておらず、呼出し時にTypeError。",
+          "error": "TypeError"
+        },
+        {
+          "title": "同じ仮引数に二度指定",
+          "code": "def scale(n, factor=2):\n    return n * factor\nprint(scale(5, n=3))",
+          "stdout": "",
+          "task": "位置引数5でnを指定済みなのにn=3も指定している。",
+          "error": "TypeError"
+        }
+      ],
+      "terms": [
+        "c12_default",
+        "positional_argument",
+        "keyword_argument"
+      ],
+      "term_context": {
+        "c12_default": {
+          "definition": "対応する引数が省略されたときに使われる、関数定義で用意した値。",
+          "explanation": "factorを指定しないscale(5)ではfactorが2を参照します。",
+          "example": "def scale(n, factor=2)"
+        },
+        "positional_argument": {
+          "definition": "引数の並び順に従って仮引数と対応する引数。",
+          "explanation": "先頭の5はn、次の3はfactorに対応します。",
+          "example": "scale(5, 3)"
+        },
+        "keyword_argument": {
+          "definition": "仮引数名を明示して値を渡す引数。",
+          "explanation": "factor=4はfactorに4を渡す指定です。",
+          "example": "scale(n=5, factor=4)"
+        }
+      },
+      "question": "次のコードの画面出力は何ですか？",
+      "options": [
+        "120",
+        "30",
+        "TypeError"
+      ],
+      "feedback": [
+        "nは4、unitは既定値30になります。",
+        "nとの掛け算を行います。",
+        "unitは省略可能です。"
+      ],
+      "correct": 0,
+      "required": true,
+      "requirement_reason": "必須：既定値の利用",
+      "question_code": [
+        {
+          "code": "def cost(n, unit=30):\n    return n * unit\nprint(cost(4))"
+        }
+      ],
+      "practice_cases": [
+        {
+          "code": "def cost(n, unit=30):\n    return n * unit\nprint(cost(4))",
+          "stdout": "120\n"
+        }
+      ],
+      "extra_questions": [
+        {
+          "question": "次のコードの画面出力は何ですか？",
+          "options": [
+            "8",
+            "5",
+            "-5"
+          ],
+          "feedback": [
+            "bを明示したので既定値1は使いません。",
+            "a=9、b=4として計算します。",
+            "名前指定の順番はaとbの対応を逆転させません。"
+          ],
+          "correct": 1,
+          "required": true,
+          "requirement_reason": "必須：キーワード引数の対応",
+          "question_code": [
+            {
+              "code": "def difference(a, b=1):\n    return a - b\nprint(difference(b=4, a=9))"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "def difference(a, b=1):\n    return a - b\nprint(difference(b=4, a=9))",
+              "stdout": "5\n"
+            }
+          ]
+        },
+        {
+          "question": "次のコードの呼出しにある問題は何ですか？",
+          "options": [
+            "unitを省略している",
+            "2と4の型が異なる",
+            "nに値を二重指定している"
+          ],
+          "feedback": [
+            "unitには既定値があります。",
+            "両方とも整数です。",
+            "位置引数2がnを指定し、n=4もnを指定しています。"
+          ],
+          "correct": 2,
+          "required": true,
+          "requirement_reason": "必須：引数の重複",
+          "question_code": [
+            {
+              "code": "def pay(n, unit=100):\n    return n * unit\nprint(pay(2, n=4))"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "def pay(n, unit=100):\n    return n * unit\nprint(pay(2, n=4))",
+              "stdout": "",
+              "error": "TypeError"
+            }
+          ]
+        },
+        {
+          "question": "次のコードでは関数の本体へ進めますか？",
+          "options": [
+            "進めずTypeErrorになる",
+            "yは自動的に0になる",
+            "yはxと同じ5になる"
+          ],
+          "feedback": [
+            "既定値のないyへの指定がありません。",
+            "Pythonは0を補いません。",
+            "同じ値が自動的に割り当てられるわけではありません。"
+          ],
+          "correct": 0,
+          "required": true,
+          "requirement_reason": "必須：必須の引数",
+          "question_code": [
+            {
+              "code": "def move(x, y):\n    return x + y\nprint(move(5))"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "def move(x, y):\n    return x + y\nprint(move(5))",
+              "stdout": "",
+              "error": "TypeError"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3-12.4",
+      "stable_id": "defaults",
+      "chapter": "第12章",
+      "title": "共有される既定値の落とし穴",
+      "goal": "可変な既定値が関数呼出し間で共有される理由を理解し、目的に応じた代替を選ぶ。",
+      "track": "python",
+      "example": "この節の到達目標：可変な既定値が関数呼出し間で共有される理由を理解し、目的に応じた代替を選ぶ。",
+      "source": "Python 3.14 https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions、https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+      "prerequisites": [
+        "arguments",
+        "sharing",
+        "args-object"
+      ],
+      "introduces": [
+        "defaults"
+      ],
+      "body": "<p>値をリストへ追加して返す関数を作ります。追加先を指定しなかったときは、新しいリストを用意したいという仕様です。一見、そのためには仮引数の既定値を空リストにすればよさそうです。</p>\n<pre><code>def collect(x, items=[]):\n    items.append(x)\n    return items\n\nprint(collect(4))\nprint(collect(7))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[4]\n[4, 7]</pre></div>\n<p>1回目は[4]、2回目は[7]ではなく[4, 7]です。なぜでしょうか。Pythonでは仮引数の既定値を指定する式は、def文が実行されて関数が作られる時点で評価されます。これをここでは<span data-reviewed-term=\"c12_evaluation\">定義時の評価</span>と呼びます。同じ関数への後の呼出しでは、引数を省略するとそのときに用意した対象が使われます。</p>\n<p>既定値として、リストのように内容を変更できる対象を使う場合、それを<span data-reviewed-term=\"c12_mutable_default\">可変な既定値</span>と呼びます。既定値そのものが変わったというより、既定値として参照されるリストの内容が変わっています。</p>\n<p>次の表では、def文の実行によって用意した一つのリストをLと名付けています。Lは説明用の識別名で、Pythonコード内の変数ではありません。各段階でitemsが参照する対象を確認します。</p>\n<div class=\"edu-table\"><table><thead><tr><th>時点</th><th>itemsの参照先</th><th>リストLの内容</th></tr></thead><tbody><tr><td>def実行後</td><td>まだ呼出しなし</td><td>[]</td></tr><tr><td>collect(4)の実行中</td><td>L</td><td>[4]</td></tr><tr><td>collect(7)の実行中</td><td>同じL</td><td>[4, 7]</td></tr></tbody></table></div>\n<pre><code>def collect(x, items=[]):\n    items.append(x)\n    return items\n\na = collect(4)\nb = collect(7)\nprint(a is b)\nprint(a)\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\n[4, 7]\n[4, 7]</pre></div>\n<p>既定値として別のリストを作り直す処理がないので、aとbの両方が同じ対象を参照します。aを得た時点で[4]だったとしても、2回目の呼出しによる変更後にaを読むと[4, 7]が見えます。</p>\n<h3>省略時に新しい対象を作る</h3>\n<p>省略された場合にだけ関数本体で新しいリストを作るようにします。ここではNoneを『追加先が指定されていない』ことを示す値として使います。Noneが実際の追加先として使われる契約ではないことを先に決めます。</p>\n<pre><code>def collect(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n\na = collect(4)\nb = collect(7)\nprint(a is b)\nprint(a)\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n[4]\n[7]</pre></div>\n<p>1回目も2回目も、省略時はitemsがNoneを参照して関数本体へ入ります。ifの本体で別々に空リストを作るので、独立した結果を得られます。一方、呼出し側がリストを明示的に渡したときは、そのリストを変更するという契約です。</p>\n<pre><code>def collect(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n\nexisting = [1]\nresult = collect(9, existing)\nprint(existing)\nprint(result is existing)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 9]\nTrue</pre></div>\n<p>既定値に整数や文字列のような不変の値を使うことまで禁止する必要はありません。また、意図的に呼出し間で状態を共有したい設計は別にあります。問題は、独立したリストを期待する契約に対して、一つのリストが共有されてしまうことです。Noneにも意味があるデータを扱う場合には、未指定を別の方法で表す必要があります。</p>",
+      "detail": "<p>詳細仕様は公式資料を参照。発展的な引数指定や名前解決は、必要になる章で扱います。</p>",
+      "examples": [
+        {
+          "title": "既定値のリストが使い回される",
+          "code": "def collect(x, items=[]):\n    items.append(x)\n    return items\n\nprint(collect(4))\nprint(collect(7))",
+          "stdout": "[4]\n[4, 7]\n",
+          "task": "2回目も同じ既定値のリストを使う。"
+        },
+        {
+          "title": "同一性を確かめる",
+          "code": "def collect(x, items=[]):\n    items.append(x)\n    return items\n\na = collect(4)\nb = collect(7)\nprint(a is b)\nprint(a)\nprint(b)",
+          "stdout": "True\n[4, 7]\n[4, 7]\n",
+          "task": "aとbも同じリストを参照している。"
+        },
+        {
+          "title": "省略時は新しいリストを生成",
+          "code": "def collect(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n\na = collect(4)\nb = collect(7)\nprint(a is b)\nprint(a)\nprint(b)",
+          "stdout": "False\n[4]\n[7]\n",
+          "task": "各呼出しの中で新しいリストを生成する。"
+        },
+        {
+          "title": "明示されたリストは共有する",
+          "code": "def collect(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n\nexisting = [1]\nresult = collect(9, existing)\nprint(existing)\nprint(result is existing)",
+          "stdout": "[1, 9]\nTrue\n",
+          "task": "既存リストへの追加という明示的な契約を維持する。"
+        }
+      ],
+      "terms": [
+        "c12_evaluation",
+        "c12_mutable_default"
+      ],
+      "term_context": {
+        "c12_evaluation": {
+          "definition": "関数を作るdef文の実行時に既定値の式が評価されること。",
+          "explanation": "items=[]の空リストはこのdefの実行時に作られます。",
+          "example": "def collect(x, items=[])"
+        },
+        "c12_mutable_default": {
+          "definition": "内容を変更できる対象を仮引数の既定値として保持するもの。",
+          "explanation": "呼出し時に同じリストが使用され、appendの結果が残ります。",
+          "example": "items=[]"
+        }
+      },
+      "question": "次のコードで二つの呼出しが返すリストの関係はどれですか？",
+      "options": [
+        "二つともNoneを参照する",
+        "同じリストを参照する",
+        "同じ内容の別々のリストを参照する"
+      ],
+      "feedback": [
+        "returnはリストを返します。",
+        "定義時に作られた既定値を共有します。",
+        "呼出しのたびに別のリストを作っていません。"
+      ],
+      "correct": 1,
+      "required": true,
+      "requirement_reason": "必須：既定値の同一性",
+      "question_code": [
+        {
+          "code": "def add(n, data=[]):\n    data.append(n)\n    return data\na = add(2)\nb = add(8)\nprint(a is b)"
+        }
+      ],
+      "practice_cases": [
+        {
+          "code": "def add(n, data=[]):\n    data.append(n)\n    return data\na = add(2)\nb = add(8)\nprint(a is b)",
+          "stdout": "True\n"
+        }
+      ],
+      "extra_questions": [
+        {
+          "question": "次のコードの最後のprintで表示される値は何ですか？",
+          "options": [
+            "[5]",
+            "[1]",
+            "[5, 1]"
+          ],
+          "feedback": [
+            "aは1回目の状態を独立保存していません。",
+            "appendは前の要素を消しません。",
+            "aも2回目に変更された同じリストを参照します。"
+          ],
+          "correct": 2,
+          "required": true,
+          "requirement_reason": "必須：共有状態の追跡",
+          "question_code": [
+            {
+              "code": "def add(n, data=[]):\n    data.append(n)\n    return data\na = add(5)\nb = add(1)\nprint(a)"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "def add(n, data=[]):\n    data.append(n)\n    return data\na = add(5)\nb = add(1)\nprint(a)",
+              "stdout": "[5, 1]\n"
+            }
+          ]
+        },
+        {
+          "question": "次のコードでは二つの戻り値は同一のリストですか？",
+          "options": [
+            "異なるリスト",
+            "同じリスト",
+            "None同士"
+          ],
+          "feedback": [
+            "呼出しごとに本体で新しいリストを作ります。",
+            "空リストを作る式は呼出し時に実行されます。",
+            "戻り値はリストです。"
+          ],
+          "correct": 0,
+          "required": true,
+          "requirement_reason": "必須：独立生成",
+          "question_code": [
+            {
+              "code": "def add(n, data=None):\n    if data is None:\n        data = []\n    data.append(n)\n    return data\na = add(5)\nb = add(1)\nprint(a is b)"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "def add(n, data=None):\n    if data is None:\n        data = []\n    data.append(n)\n    return data\na = add(5)\nb = add(1)\nprint(a is b)",
+              "stdout": "False\n"
+            }
+          ]
+        },
+        {
+          "question": "次のコードで、呼出し後のoriginalはどうなりますか？",
+          "options": [
+            "[]",
+            "[3, 6]",
+            "[3]"
+          ],
+          "feedback": [
+            "appendは元の要素を残します。",
+            "明示されたリストをそのまま変更します。",
+            "Noneではないので新しいリストを作りません。"
+          ],
+          "correct": 1,
+          "required": true,
+          "requirement_reason": "必須：明示指定の契約",
+          "question_code": [
+            {
+              "code": "def add(n, data=None):\n    if data is None:\n        data = []\n    data.append(n)\n    return data\noriginal = [3]\nadd(6, original)\nprint(original)"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "def add(n, data=None):\n    if data is None:\n        data = []\n    data.append(n)\n    return data\noriginal = [3]\nadd(6, original)\nprint(original)",
+              "stdout": "[3, 6]\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3-12.5",
+      "stable_id": "effects",
+      "chapter": "第12章",
+      "title": "戻り値以外に何が変わるか",
+      "goal": "関数の戻り値、外部への影響、入力以外の状態への依存を別々に判断する。",
+      "track": "python",
+      "example": "この節の到達目標：関数の戻り値、外部への影響、入力以外の状態への依存を別々に判断する。",
+      "source": "Python 3.14 https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions、https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+      "prerequisites": [
+        "args-object",
+        "decompose",
+        "return-value"
+      ],
+      "introduces": [
+        "effects"
+      ],
+      "body": "<p>同じ金額を計算する二つの関数でも、計算結果をどのように利用できるか、呼出し後に何が変わるかは異なります。まず数を2倍にする関数と、結果を画面に表示する関数を比較します。</p>\n<pre><code>def double(n):\n    return n * 2\n\nresult = double(5)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>10</pre></div>\n<pre><code>def show_double(n):\n    print(n * 2)\n\nresult = show_double(5)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>10\nNone</pre></div>\n<p>関数が呼出しの外側から観察できる状態を変化させることを<span data-reviewed-term=\"side_effect\">副作用</span>と呼びます。結果の表示も、画面という状態を変える処理です。</p>\n<p>引数として与えられた値に基づいて同じ入力に対し同じ結果を返し、外部から観察できる副作用を持たない関数を、ここでは<span data-reviewed-term=\"c12_pure\">純粋関数</span>と呼びます。この説明は整数を受け取るという契約の下で考えています。Pythonのdefに純粋か否かを自動的に指定する構文があるわけではありません。</p>\n<h3>引数が同じでも結果が変わる場合</h3>\n<pre><code>rate = 100\n\ndef cost(n):\n    return n * rate\n\nprint(cost(3))\nrate = 120\nprint(cost(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>300\n360</pre></div>\n<p>cost自体はrateを変更しませんが、結果は引数nだけで決まりません。このような<span data-reviewed-term=\"c12_state_dependency\">状態への依存</span>と、副作用は区別します。外の状態を読むことと外の状態を変更することは同じではありません。</p>\n<pre><code>def add_bonus(scores):\n    scores.append(10)\n\nrecords = [30, 40]\nresult = add_bonus(records)\nprint(records)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[30, 40, 10]\nNone</pre></div>\n<pre><code>def with_bonus(scores):\n    return scores + [10]\n\nrecords = [30, 40]\nresult = with_bonus(records)\nprint(records)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[30, 40]\n[30, 40, 10]</pre></div>\n<p>表は各関数を、戻り値、状態の変更、結果の外部状態への依存という三つの観点から比較します。『None』は何も起きなかったという意味ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th>関数</th><th>戻り値</th><th>外への変更</th><th>外部状態への依存</th></tr></thead><tbody><tr><td>double</td><td>整数</td><td>なし</td><td>なし（整数入力）</td></tr><tr><td>show_double</td><td>None</td><td>画面出力</td><td>表示先等</td></tr><tr><td>cost</td><td>整数</td><td>なし</td><td>rate</td></tr><tr><td>add_bonus</td><td>None</td><td>リスト変更</td><td>入力リストの状態</td></tr></tbody></table></div>\n<p>画面表示、ファイル保存、データ更新など、外部を変えること自体が目的の仕事には副作用が必要です。全てを排除するのではなく、何が変わるかを契約に書き、呼出し側が予測できるようにします。計算部分を副作用のない関数として独立させれば、同じ入力を渡す検査を行いやすくなります。</p>",
+      "detail": "<p>詳細仕様は公式資料を参照。発展的な引数指定や名前解決は、必要になる章で扱います。</p>",
+      "examples": [
+        {
+          "title": "戻り値を得る関数",
+          "code": "def double(n):\n    return n * 2\n\nresult = double(5)\nprint(result)",
+          "stdout": "10\n",
+          "task": "double自体は表示せず、呼出し側が戻り値を表示する。"
+        },
+        {
+          "title": "結果を表示する関数",
+          "code": "def show_double(n):\n    print(n * 2)\n\nresult = show_double(5)\nprint(result)",
+          "stdout": "10\nNone\n",
+          "task": "最初の10は関数内の表示、戻り値はNone。"
+        },
+        {
+          "title": "外側の状態に依存する計算",
+          "code": "rate = 100\n\ndef cost(n):\n    return n * rate\n\nprint(cost(3))\nrate = 120\nprint(cost(3))",
+          "stdout": "300\n360\n",
+          "task": "同じ引数3でも外側のrateが変わるため結果が変わる。"
+        },
+        {
+          "title": "外のリストを変更する関数",
+          "code": "def add_bonus(scores):\n    scores.append(10)\n\nrecords = [30, 40]\nresult = add_bonus(records)\nprint(records)\nprint(result)",
+          "stdout": "[30, 40, 10]\nNone\n",
+          "task": "戻り値はNoneだが、渡したリストの内容が変わる。"
+        },
+        {
+          "title": "元のリストを保って新しい結果を返す",
+          "code": "def with_bonus(scores):\n    return scores + [10]\n\nrecords = [30, 40]\nresult = with_bonus(records)\nprint(records)\nprint(result)",
+          "stdout": "[30, 40]\n[30, 40, 10]\n",
+          "task": "新しい外側リストを作って返し、元のリストを変更しない。"
+        }
+      ],
+      "terms": [
+        "side_effect",
+        "c12_pure",
+        "c12_state_dependency"
+      ],
+      "term_context": {
+        "side_effect": {
+          "definition": "結果を値として返すこととは別に、外部から観察できる状態を変化させること。",
+          "explanation": "画面出力や共有リストの内容変更は副作用です。",
+          "example": "print(n * 2)"
+        },
+        "c12_pure": {
+          "definition": "結果が入力により決まり、外部から観察できる副作用を持たない関数。",
+          "explanation": "整数を受け取るdoubleはこの条件を満たします。",
+          "example": "def double(n): return n * 2"
+        },
+        "c12_state_dependency": {
+          "definition": "関数の振る舞いが引数のほか、外部の変化し得る状態にも左右されること。",
+          "explanation": "同じnでもrateが変われば戻り値も変わります。",
+          "example": "return n * rate"
+        }
+      },
+      "question": "次のコードで、関数を呼び出した後に変化しているものは何ですか？",
+      "options": [
+        "resultに格納された整数4",
+        "外側のnumsという名前の参照先",
+        "numsが参照するリストの内容"
+      ],
+      "feedback": [
+        "明示的なreturnがないためNoneです。",
+        "名前の参照先は変わらず、内容が変わります。",
+        "同じリストの内容をappendで変更します。"
+      ],
+      "correct": 2,
+      "required": true,
+      "requirement_reason": "必須：副作用と戻り値",
+      "question_code": [
+        {
+          "code": "def update(values):\n    values.append(4)\n\nnums = [2]\nresult = update(nums)\nprint(nums)\nprint(result)"
+        }
+      ],
+      "practice_cases": [
+        {
+          "code": "def update(values):\n    values.append(4)\n\nnums = [2]\nresult = update(nums)\nprint(nums)\nprint(result)",
+          "stdout": "[2, 4]\nNone\n"
+        }
+      ],
+      "extra_questions": [
+        {
+          "question": "次のコードの関数は、同じ引数n=2に対して異なる値を返す場合があります。理由は何ですか？",
+          "options": [
+            "外側のfactorの値を読むため",
+            "scaleがfactorを変更するため",
+            "同じnでもPythonが掛け算を変えるため"
+          ],
+          "feedback": [
+            "結果が外部状態に依存します。",
+            "factorの変更は関数の外で行っています。",
+            "整数の掛け算の意味は変わりません。"
+          ],
+          "correct": 0,
+          "required": true,
+          "requirement_reason": "必須：状態への依存",
+          "question_code": [
+            {
+              "code": "factor = 3\n\ndef scale(n):\n    return n * factor\nprint(scale(2))\nfactor = 5\nprint(scale(2))"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "factor = 3\n\ndef scale(n):\n    return n * factor\nprint(scale(2))\nfactor = 5\nprint(scale(2))",
+              "stdout": "6\n10\n"
+            }
+          ]
+        },
+        {
+          "question": "次の関数は整数を受け取るものとします。どの説明が正しいですか？",
+          "options": [
+            "squareは外側のnを再束縛する",
+            "square自体は外部状態を変えず、入力から結果を返す",
+            "squareが画面に16を表示する"
+          ],
+          "feedback": [
+            "仮引数nは局所名です。",
+            "整数を引数とする計算だけです。",
+            "画面表示は呼出し側のprintが行います。"
+          ],
+          "correct": 1,
+          "required": true,
+          "requirement_reason": "必須：純粋な計算の識別",
+          "question_code": [
+            {
+              "code": "def square(n):\n    return n * n\nprint(square(4))"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "def square(n):\n    return n * n\nprint(square(4))",
+              "stdout": "16\n"
+            }
+          ]
+        },
+        {
+          "question": "関数の目的が画面に受付結果を表示することなら、表示による副作用はどう扱うべきですか？",
+          "options": [
+            "副作用なので必ず禁止する",
+            "Noneを返すなら表示も起きないとみなす",
+            "仕様に含まれる必要な処理として明記する"
+          ],
+          "feedback": [
+            "全ての副作用が誤りではありません。",
+            "戻り値と表示は別です。",
+            "副作用は仕事によって必要になります。"
+          ],
+          "correct": 2,
+          "required": false,
+          "requirement_reason": "任意：副作用の設計判断"
+        }
+      ]
+    },
+    {
+      "id": "R3-12.6",
+      "stable_id": "recursion",
+      "chapter": "第12章",
+      "title": "自分自身を呼ぶ処理を読む",
+      "goal": "少数の再帰呼出しについて、停止条件と戻り値が伝わる順序を追跡する。",
+      "track": "python",
+      "example": "この節の到達目標：少数の再帰呼出しについて、停止条件と戻り値が伝わる順序を追跡する。",
+      "source": "Python 3.14 https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions、https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+      "prerequisites": [
+        "scope",
+        "if-basic",
+        "call-frame",
+        "arith"
+      ],
+      "introduces": [
+        "recursion"
+      ],
+      "body": "<p>1から指定された整数nまでの合計を求めます。例えばn=3なら1+2+3で6です。3までの合計は、2までの合計に3を加えたものと考えることもできます。2までの合計は、1までの合計に2を加えたものです。最後に0までの合計を0と決めれば、小さい問題を順に使って結果を求められます。</p>\n<p>関数の処理が自分自身の呼出しを利用することを<span data-reviewed-term=\"c12_recursion\">再帰</span>と呼びます。自分自身を呼び出す箇所が<span data-reviewed-term=\"c12_recursive_call\">再帰呼出し</span>です。</p>\n<pre><code>def sum_to(n):\n    if n == 0:\n        return 0\n    return n + sum_to(n - 1)\n\nprint(sum_to(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6</pre></div>\n<p>この関数の入力は0以上の整数とします。nが0ならすぐに0を返します。このように再帰呼出しを行わずに結果を返せる条件を<span data-reviewed-term=\"c12_base\">基底条件</span>と呼びます。nが正ならn - 1で同じ関数を呼び出すので、繰り返すうちに0へ達します。</p>\n<h3>呼出しが重なる段階と、戻り値が返る段階</h3>\n<p>下の表はsum_to(3)を実行している途中の呼出しを整理したものです。上から下へ読んでください。各行は別の呼出しであり、局所名nも呼出しごとに別です。『待つ式』は内側の戻り値がまだ得られていない式を表しています。</p>\n<div class=\"edu-table\"><table><thead><tr><th>呼出し</th><th>局所のn</th><th>待つ式または結果</th></tr></thead><tbody><tr><td>sum_to(3)</td><td>3</td><td>3 + sum_to(2)</td></tr><tr><td>sum_to(2)</td><td>2</td><td>2 + sum_to(1)</td></tr><tr><td>sum_to(1)</td><td>1</td><td>1 + sum_to(0)</td></tr><tr><td>sum_to(0)</td><td>0</td><td>0を返す</td></tr></tbody></table></div>\n<p>最後の呼出しが0を返した後は、下から上へ戻ります。sum_to(1)で1+0=1、sum_to(2)で2+1=3、sum_to(3)で3+3=6が得られます。外側のprintが表示するのは最後に得られた6です。途中の関数はそれぞれ自分の呼出し元に値を返すのであって、全てがprintへ直接値を返すわけではありません。</p>\n<pre><code>def sum_to(n):\n    print(\"呼出し\", n)\n    if n == 0:\n        print(\"戻り\", 0)\n        return 0\n    result = n + sum_to(n - 1)\n    print(\"戻り\", result)\n    return result\n\nprint(\"合計\", sum_to(2))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>呼出し 2\n呼出し 1\n呼出し 0\n戻り 0\n戻り 1\n戻り 3\n合計 3</pre></div>\n<h3>停止する条件が必要</h3>\n<p>基底条件を書いても、入力や再帰の引数の変化によってそこへ到達しない場合があります。例えば負の整数を受け取り、nを1ずつ減らせば0に近づきません。上の関数は0以上という前提が必要です。Pythonには再帰呼出しの深さに制限があり、深くなりすぎると通常RecursionErrorが起こります。長い反復の代わりに再帰を使うことが常に有利ではありません。単純な合計ならforによる累積でも実装できます。今は、少数の呼出しを追い、どの条件で停止し、どこへ値を返すか読めれば十分です。</p>",
+      "detail": "<p>詳細仕様は公式資料を参照。発展的な引数指定や名前解決は、必要になる章で扱います。</p>",
+      "examples": [
+        {
+          "title": "0から3までの合計を計算",
+          "code": "def sum_to(n):\n    if n == 0:\n        return 0\n    return n + sum_to(n - 1)\n\nprint(sum_to(3))",
+          "stdout": "6\n",
+          "task": "0に達したら再帰せず0を返し、呼出し元で加算する。"
+        },
+        {
+          "title": "入り口と戻る順番を観察",
+          "code": "def sum_to(n):\n    print(\"呼出し\", n)\n    if n == 0:\n        print(\"戻り\", 0)\n        return 0\n    result = n + sum_to(n - 1)\n    print(\"戻り\", result)\n    return result\n\nprint(\"合計\", sum_to(2))",
+          "stdout": "呼出し 2\n呼出し 1\n呼出し 0\n戻り 0\n戻り 1\n戻り 3\n合計 3\n",
+          "task": "呼出しと戻る方向を表示で観察する。"
+        }
+      ],
+      "terms": [
+        "c12_recursion",
+        "c12_recursive_call",
+        "c12_base"
+      ],
+      "term_context": {
+        "c12_recursion": {
+          "definition": "問題をより小さい問題などへ帰着させ、関数が自分自身を呼び出して処理する方法。",
+          "explanation": "sum_to(3)がsum_to(2)を利用する例です。",
+          "example": "sum_to(n - 1)"
+        },
+        "c12_recursive_call": {
+          "definition": "関数がその処理の途中で自分自身を呼び出すこと。",
+          "explanation": "nを1減らした値で同じ関数を呼びます。",
+          "example": "sum_to(n - 1)"
+        },
+        "c12_base": {
+          "definition": "再帰処理で、追加の再帰呼出しをせずに結果を決める条件。",
+          "explanation": "n==0なら0を返し、それ以上呼び出しません。",
+          "example": "if n == 0:"
+        }
+      },
+      "question": "次のコードのbase(0)の戻り値は何ですか？",
+      "options": [
+        "1",
+        "0",
+        "RecursionError"
+      ],
+      "feedback": [
+        "n==0が成立するので1を返します。",
+        "returnに書かれた値は1です。",
+        "基底条件で再帰せず終了します。"
+      ],
+      "correct": 0,
+      "required": true,
+      "requirement_reason": "必須：基底条件",
+      "question_code": [
+        {
+          "code": "def base(n):\n    if n == 0:\n        return 1\n    return n * base(n - 1)\nprint(base(0))"
+        }
+      ],
+      "practice_cases": [
+        {
+          "code": "def base(n):\n    if n == 0:\n        return 1\n    return n * base(n - 1)\nprint(base(0))",
+          "stdout": "1\n"
+        }
+      ],
+      "extra_questions": [
+        {
+          "question": "次のコードを実行すると何が表示されますか？",
+          "options": [
+            "6",
+            "3",
+            "0"
+          ],
+          "feedback": [
+            "nではなく1を加えます。",
+            "0から戻るたびに1を加えて3になります。",
+            "最も内側の戻り値は0ですが、外側で加算します。"
+          ],
+          "correct": 1,
+          "required": true,
+          "requirement_reason": "必須：戻り値の伝播",
+          "question_code": [
+            {
+              "code": "def count(n):\n    if n == 0:\n        return 0\n    return 1 + count(n - 1)\nprint(count(3))"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "def count(n):\n    if n == 0:\n        return 0\n    return 1 + count(n - 1)\nprint(count(3))",
+              "stdout": "3\n"
+            }
+          ]
+        },
+        {
+          "question": "次のコードでは各呼出しのnはどのように変わりますか？",
+          "options": [
+            "同じ呼出しのnが0になるまで代入される",
+            "最初の呼出しのnは0に上書きされる",
+            "2、1、0と別々の呼出しに渡る"
+          ],
+          "feedback": [
+            "代入ではなく新しい呼出しです。",
+            "外側の呼出しではn=2のままです。",
+            "呼出しごとに仮引数nの結び付けを持ちます。"
+          ],
+          "correct": 2,
+          "required": true,
+          "requirement_reason": "必須：呼出しごとの局所名",
+          "question_code": [
+            {
+              "code": "def step(n):\n    if n == 0:\n        return 0\n    return n + step(n - 1)\nprint(step(2))"
+            }
+          ],
+          "practice_cases": [
+            {
+              "code": "def step(n):\n    if n == 0:\n        return 0\n    return n + step(n - 1)\nprint(step(2))",
+              "stdout": "3\n"
+            }
+          ]
+        },
+        {
+          "question": "0以上の整数を受け取る再帰関数で、停止できるか判断するには何を確認しますか？",
+          "options": [
+            "基底条件と、各呼出しでそこへ近づくか",
+            "関数名が短いか",
+            "returnが最後の行に一つだけあるか"
+          ],
+          "feedback": [
+            "条件に到達することを確認する必要があります。",
+            "名前の長さは停止と無関係です。",
+            "returnの個数だけでは判断できません。"
+          ],
+          "correct": 0,
+          "required": true,
+          "requirement_reason": "必須：停止性の確認"
+        }
+      ]
+    },
+    {
+      "id": "R3-12.7",
+      "stable_id": "design-check",
+      "chapter": "第12章",
+      "title": "関数の契約と状態の検査",
+      "goal": "未見の複数関数について責務、引数と名前の対応、共有状態、戻り値の契約を検査する。",
+      "track": "python",
+      "example": "この節の到達目標：未見の複数関数について責務、引数と名前の対応、共有状態、戻り値の契約を検査する。",
+      "source": "Python 3.14 https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions、https://docs.python.org/3.14/reference/executionmodel.html、https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+      "prerequisites": [
+        "decompose",
+        "scope",
+        "defaults",
+        "effects",
+        "recursion"
+      ],
+      "introduces": [
+        "design-check"
+      ],
+      "body": "<p>この章では関数の仕事の境界、名前の参照範囲、引数の対応、呼出し間で共有される既定値、副作用、再帰を学びました。章末では関数を読んで、呼出し側から利用できる結果と外側で変わるものを調べます。最初の復習問題は任意なので飛ばしてよいです。その後の初見問題のうち必須の問題に取り組んでください。</p>\n<h3>設計を検査する見本</h3>\n<p>気温の数値に補正値を加える処理と、補正後の気温を表示する処理を考えます。補正値の既定値は2です。元の気温のリストは変更しないという仕様です。</p>\n<pre><code>def corrected(value, offset=2):\n    return value + offset\n\ndef report(values):\n    for value in values:\n        print(corrected(value))\n\noriginal = [20, 24]\nreport(original)\nprint(original)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>22\n26\n[20, 24]</pre></div>\n<p>correctedは数値の加算を行い、reportは各値の補正結果を表示します。補正値を変えたいときは引数offsetを指定でき、元のリストの要素への代入もappendもありません。表示を別の形式へ変更する場合はreportを変えればよいと考えられます。</p>\n<p>この構成が唯一の正解というわけではありません。補正結果を一覧として別の処理で利用するなら、リストを新しく作って返す関数があると便利かもしれません。設計を評価する際は、元のコードが誤っているかだけでなく、次に必要な仕事や変更範囲を考えます。</p>",
+      "detail": "<p>詳細仕様は公式資料を参照。発展的な引数指定や名前解決は、必要になる章で扱います。</p>",
+      "examples": [
+        {
+          "title": "計算と表示を分離する",
+          "code": "def corrected(value, offset=2):\n    return value + offset\n\ndef report(values):\n    for value in values:\n        print(corrected(value))\n\noriginal = [20, 24]\nreport(original)\nprint(original)",
+          "stdout": "22\n26\n[20, 24]\n",
+          "task": "計算関数は値を返し、表示関数は画面に出力する。元のリストは変わらない。"
+        }
+      ],
+      "terms": [],
+      "term_context": {},
+      "question": "計算結果を他の処理から利用したい場合、関数の契約として何を優先して確認しますか？",
+      "options": [
+        "画面に何文字表示するかだけ",
+        "どの値を引数で受け取り、何を戻り値として返すか",
+        "関数の行数が必ず3行か"
+      ],
+      "feedback": [
+        "表示だけでは戻り値を判断できません。",
+        "呼出し側が利用する値と処理の境界を明確にします。",
+        "行数は契約の本質ではありません。"
+      ],
+      "correct": 1,
+      "required": false,
+      "requirement_reason": "任意：章末復習",
+      "extra_questions": [
+        {
+          "question": "次のコードで、画面表示の書式を変更し、計算方法を保ちたい場合、どの関数を主に変更しますか？",
+          "options": [
+            "area",
+            "二つとも必ず変更する",
+            "report"
+          ],
+          "feedback": [
+            "areaは面積計算を担当します。",
+            "計算の契約は保つので両方を変える必要はありません。",
+            "表示の責務はreportにあります。"
+          ],
+          "correct": 2,
+          "required": true,
+          "requirement_reason": "必須：責務の判断",
+          "question_code": [
+            {
+              "code": "def area(w, h):\n    return w * h\n\ndef report(w, h):\n    print(\"面積\", area(w, h))\nreport(3, 8)"
+            }
+          ],
+          "assessment_cases": [
+            {
+              "code": "def area(w, h):\n    return w * h\n\ndef report(w, h):\n    print(\"面積\", area(w, h))\nreport(3, 8)",
+              "stdout": "面積 24\n",
+              "mode": "exec"
+            }
+          ],
+          "assessment": "responsibility",
+          "revision": "r7-c12-v1"
+        },
+        {
+          "question": "次のコードの最後のprintで表示される値は何ですか？",
+          "options": [
+            "40",
+            "12",
+            "None"
+          ],
+          "feedback": [
+            "関数内の代入は外側のlimitを変更しません。",
+            "12は関数内のprintで表示されます。",
+            "limitは40を参照しています。"
+          ],
+          "correct": 0,
+          "required": true,
+          "requirement_reason": "必須：スコープ",
+          "question_code": [
+            {
+              "code": "limit = 40\n\ndef check():\n    limit = 12\n    print(limit)\ncheck()\nprint(limit)"
+            }
+          ],
+          "assessment_cases": [
+            {
+              "code": "limit = 40\n\ndef check():\n    limit = 12\n    print(limit)\ncheck()\nprint(limit)",
+              "stdout": "12\n40\n",
+              "mode": "exec"
+            }
+          ],
+          "assessment": "scope-separation",
+          "revision": "r7-c12-v1"
+        },
+        {
+          "question": "次の関数で発生する例外の理由は何ですか？",
+          "options": [
+            "整数9と3を同じ名前に指定する構文が不正",
+            "関数内のsizeは局所名だが、最初の参照時に未束縛",
+            "大域のsizeを読むことは常に禁止"
+          ],
+          "feedback": [
+            "代入の構文自体は成立します。",
+            "関数内の代入があるため局所名と判断されます。",
+            "局所名でない場合は大域名を参照できます。"
+          ],
+          "correct": 1,
+          "required": true,
+          "requirement_reason": "必須：局所名の未束縛",
+          "question_code": [
+            {
+              "code": "size = 9\n\ndef f():\n    print(size)\n    size = 3\nf()"
+            }
+          ],
+          "assessment_cases": [
+            {
+              "code": "size = 9\n\ndef f():\n    print(size)\n    size = 3\nf()",
+              "stdout": "",
+              "error": "UnboundLocalError",
+              "mode": "exec"
+            }
+          ],
+          "assessment": "scope-unbound",
+          "revision": "r7-c12-v1"
+        },
+        {
+          "question": "次のコードの画面出力は何ですか？",
+          "options": [
+            "480",
+            "50",
+            "300"
+          ],
+          "feedback": [
+            "既定値80は明示指定で使われません。",
+            "nとの掛け算も行います。",
+            "nは6、priceは明示された50です。"
+          ],
+          "correct": 2,
+          "required": true,
+          "requirement_reason": "必須：引数と既定値",
+          "question_code": [
+            {
+              "code": "def charge(n, price=80):\n    return n * price\nprint(charge(price=50, n=6))"
+            }
+          ],
+          "assessment_cases": [
+            {
+              "code": "def charge(n, price=80):\n    return n * price\nprint(charge(price=50, n=6))",
+              "stdout": "300\n",
+              "mode": "exec"
+            }
+          ],
+          "assessment": "arguments",
+          "revision": "r7-c12-v1"
+        },
+        {
+          "question": "次のコードで、最後に表示されるリストは何ですか？",
+          "options": [
+            "['A', 'B']",
+            "['A']",
+            "['B']"
+          ],
+          "feedback": [
+            "firstが参照するリストを2回目の呼出しが変更します。",
+            "firstは別のリストを保存していません。",
+            "appendはAを消しません。"
+          ],
+          "correct": 0,
+          "required": true,
+          "requirement_reason": "必須：可変な既定値の追跡",
+          "question_code": [
+            {
+              "code": "def register(name, names=[]):\n    names.append(name)\n    return names\nfirst = register(\"A\")\nsecond = register(\"B\")\nprint(first)"
+            }
+          ],
+          "assessment_cases": [
+            {
+              "code": "def register(name, names=[]):\n    names.append(name)\n    return names\nfirst = register(\"A\")\nsecond = register(\"B\")\nprint(first)",
+              "stdout": "['A', 'B']\n",
+              "mode": "exec"
+            }
+          ],
+          "assessment": "mutable-default",
+          "revision": "r7-c12-v1"
+        },
+        {
+          "question": "次のコードで、呼出し後の元のリストと戻り値はどうなりますか？",
+          "options": [
+            "元は[2, 4, 9]、結果はNone",
+            "元は[2, 4]、結果は[2, 4, 9]",
+            "元も結果も[2, 4, 9]"
+          ],
+          "feedback": [
+            "returnで新しいリストを返します。",
+            "連結で新しいリストを作り、元を変更しません。",
+            "元のリストへのappendはありません。"
+          ],
+          "correct": 1,
+          "required": true,
+          "requirement_reason": "必須：副作用の有無",
+          "question_code": [
+            {
+              "code": "def extended(xs):\n    return xs + [9]\noriginal = [2, 4]\nresult = extended(original)\nprint(original)\nprint(result)"
+            }
+          ],
+          "assessment_cases": [
+            {
+              "code": "def extended(xs):\n    return xs + [9]\noriginal = [2, 4]\nresult = extended(original)\nprint(original)\nprint(result)",
+              "stdout": "[2, 4]\n[2, 4, 9]\n",
+              "mode": "exec"
+            }
+          ],
+          "assessment": "effect-contract",
+          "revision": "r7-c12-v1"
+        },
+        {
+          "question": "次のコードでは同じ引数4で結果が変化します。理由を選んでください。",
+          "options": [
+            "関数自身がrateを毎回変更する",
+            "関数の仮引数が2回目に失われる",
+            "結果が外部のrateの状態に依存する"
+          ],
+          "feedback": [
+            "関数内でrateへ代入していません。",
+            "毎回nに4が結び付きます。",
+            "外側でrateを再束縛したためです。"
+          ],
+          "correct": 2,
+          "required": true,
+          "requirement_reason": "必須：状態依存の判断",
+          "question_code": [
+            {
+              "code": "rate = 2\n\ndef adjust(n):\n    return rate + n\nprint(adjust(4))\nrate = 7\nprint(adjust(4))"
+            }
+          ],
+          "assessment_cases": [
+            {
+              "code": "rate = 2\n\ndef adjust(n):\n    return rate + n\nprint(adjust(4))\nrate = 7\nprint(adjust(4))",
+              "stdout": "6\n11\n",
+              "mode": "exec"
+            }
+          ],
+          "assessment": "state-dependence",
+          "revision": "r7-c12-v1"
+        },
+        {
+          "question": "次のコードの実行結果は何ですか？",
+          "options": [
+            "8",
+            "6",
+            "1"
+          ],
+          "feedback": [
+            "内側の1から2倍を3回行い8になります。",
+            "nの加算ではなく2倍です。",
+            "外側の呼出しで掛け算を続けます。"
+          ],
+          "correct": 0,
+          "required": true,
+          "requirement_reason": "必須：再帰の戻り値",
+          "question_code": [
+            {
+              "code": "def power(n):\n    if n == 0:\n        return 1\n    return 2 * power(n - 1)\nprint(power(3))"
+            }
+          ],
+          "assessment_cases": [
+            {
+              "code": "def power(n):\n    if n == 0:\n        return 1\n    return 2 * power(n - 1)\nprint(power(3))",
+              "stdout": "8\n",
+              "mode": "exec"
+            }
+          ],
+          "assessment": "recursion-return",
+          "revision": "r7-c12-v1"
+        },
+        {
+          "question": "次のコードは、引数を省略した呼出しごとに新しいリストを作るという仕様です。aとbの関係を選んでください。",
+          "options": [
+            "両方がNoneである",
+            "別々のリストである",
+            "同じリストである"
+          ],
+          "feedback": [
+            "returnはリストを返します。",
+            "各呼出しで本体が空リストを生成します。",
+            "Noneの参照を共有しても、作られるリストは別です。"
+          ],
+          "correct": 1,
+          "required": false,
+          "requirement_reason": "任意：既定値修正の追加転移",
+          "question_code": [
+            {
+              "code": "def add(item, basket=None):\n    if basket is None:\n        basket = []\n    basket.append(item)\n    return basket\na = add(\"red\")\nb = add(\"blue\")\nprint(a is b)"
+            }
+          ],
+          "assessment_cases": [
+            {
+              "code": "def add(item, basket=None):\n    if basket is None:\n        basket = []\n    basket.append(item)\n    return basket\na = add(\"red\")\nb = add(\"blue\")\nprint(a is b)",
+              "stdout": "False\n",
+              "mode": "exec"
+            }
+          ],
+          "assessment": "default-repair",
+          "revision": "r7-c12-v1"
+        }
+      ],
+      "practice_count": 1
+    }
+  ],
+  "terms": {
+    "c12_decompose": {
+      "name": "問題分解",
+      "en": "",
+      "section": "R3-12.1",
+      "definition": "大きな問題を、意味を持つ複数の小問題へ分けること。",
+      "explain": "入力検証・合計計算・表示を別の仕事として考えます。",
+      "example": "検証／集計／表示",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>入力検証・合計計算・表示を別の仕事として考えます。</p>"
+    },
+    "c12_responsibility": {
+      "name": "処理の責務",
+      "en": "",
+      "section": "R3-12.1",
+      "definition": "関数や処理が担当するべき仕事の範囲。",
+      "explain": "合計を返す関数と画面に表示する関数は異なる責務を持ちます。",
+      "example": "合計を返す",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>合計を返す関数と画面に表示する関数は異なる責務を持ちます。</p>"
+    },
+    "c12_reuse": {
+      "name": "再利用",
+      "en": "",
+      "section": "R3-12.1",
+      "definition": "一度用意した処理を別の箇所や用途から利用すること。",
+      "explain": "report以外の呼出し元もcalculateを利用できます。",
+      "example": "print(calculate([50,70]))",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>report以外の呼出し元もcalculateを利用できます。</p>"
+    },
+    "c12_local": {
+      "name": "局所スコープ",
+      "en": "",
+      "section": "R3-12.2",
+      "definition": "関数内で局所的な名前の結び付けが参照される範囲。",
+      "explain": "x = 3があるshowではxは局所名です。",
+      "example": "showの本体",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>x = 3があるshowではxは局所名です。</p>"
+    },
+    "c12_global_scope": {
+      "name": "大域スコープ",
+      "en": "",
+      "section": "R3-12.2",
+      "definition": "モジュールの最上位の名前の結び付けを参照できる範囲。",
+      "explain": "ファイル最上位のxはそのモジュールの大域名です。",
+      "example": "ファイル最上位のx",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>ファイル最上位のxはそのモジュールの大域名です。</p>"
+    },
+    "c12_global_var": {
+      "name": "大域変数",
+      "en": "",
+      "section": "R3-12.2",
+      "definition": "モジュールの最上位で結び付けられた変数。",
+      "explain": "ここでの大域は全プログラム共通という意味ではなく、モジュールごとです。",
+      "example": "x = 10",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>ここでの大域は全プログラム共通という意味ではなく、モジュールごとです。</p>"
+    },
+    "c12_unbound_local": {
+      "name": "UnboundLocalError",
+      "en": "",
+      "section": "R3-12.2",
+      "definition": "局所変数が値に結び付く前にその名前を参照したときの例外型。",
+      "explain": "関数内の代入がまだ実行されていない状態でxを読むと発生します。",
+      "example": "print(x)の後にx = 3",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>関数内の代入がまだ実行されていない状態でxを読むと発生します。</p>"
+    },
+    "c12_default": {
+      "name": "仮引数の既定値",
+      "en": "",
+      "section": "R3-12.3",
+      "definition": "対応する引数が省略されたときに使われる、関数定義で用意した値。",
+      "explain": "factorを指定しないscale(5)ではfactorが2を参照します。",
+      "example": "def scale(n, factor=2)",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>factorを指定しないscale(5)ではfactorが2を参照します。</p>"
+    },
+    "c12_evaluation": {
+      "name": "定義時の評価",
+      "en": "",
+      "section": "R3-12.4",
+      "definition": "関数を作るdef文の実行時に既定値の式が評価されること。",
+      "explain": "items=[]の空リストはこのdefの実行時に作られます。",
+      "example": "def collect(x, items=[])",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>items=[]の空リストはこのdefの実行時に作られます。</p>"
+    },
+    "c12_mutable_default": {
+      "name": "可変な既定値",
+      "en": "",
+      "section": "R3-12.4",
+      "definition": "内容を変更できる対象を仮引数の既定値として保持するもの。",
+      "explain": "呼出し時に同じリストが使用され、appendの結果が残ります。",
+      "example": "items=[]",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>呼出し時に同じリストが使用され、appendの結果が残ります。</p>"
+    },
+    "c12_pure": {
+      "name": "純粋関数",
+      "en": "",
+      "section": "R3-12.5",
+      "definition": "結果が入力により決まり、外部から観察できる副作用を持たない関数。",
+      "explain": "整数を受け取るdoubleはこの条件を満たします。",
+      "example": "def double(n): return n * 2",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>整数を受け取るdoubleはこの条件を満たします。</p>"
+    },
+    "c12_state_dependency": {
+      "name": "状態への依存",
+      "en": "",
+      "section": "R3-12.5",
+      "definition": "関数の振る舞いが引数のほか、外部の変化し得る状態にも左右されること。",
+      "explain": "同じnでもrateが変われば戻り値も変わります。",
+      "example": "return n * rate",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>同じnでもrateが変われば戻り値も変わります。</p>"
+    },
+    "c12_recursion": {
+      "name": "再帰",
+      "en": "",
+      "section": "R3-12.6",
+      "definition": "問題をより小さい問題などへ帰着させ、関数が自分自身を呼び出して処理する方法。",
+      "explain": "sum_to(3)がsum_to(2)を利用する例です。",
+      "example": "sum_to(n - 1)",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>sum_to(3)がsum_to(2)を利用する例です。</p>"
+    },
+    "c12_recursive_call": {
+      "name": "再帰呼出し",
+      "en": "",
+      "section": "R3-12.6",
+      "definition": "関数がその処理の途中で自分自身を呼び出すこと。",
+      "explain": "nを1減らした値で同じ関数を呼びます。",
+      "example": "sum_to(n - 1)",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>nを1減らした値で同じ関数を呼びます。</p>"
+    },
+    "c12_base": {
+      "name": "基底条件",
+      "en": "",
+      "section": "R3-12.6",
+      "definition": "再帰処理で、追加の再帰呼出しをせずに結果を決める条件。",
+      "explain": "n==0なら0を返し、それ以上呼び出しません。",
+      "example": "if n == 0:",
+      "category": "関数設計・スコープ",
+      "related": [],
+      "source": "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions",
+      "level": "必須",
+      "explain_html": "<p>n==0なら0を返し、それ以上呼び出しません。</p>"
+    }
+  },
+  "asset_index": "設計：カリキュラム第12章の7節、既習の関数契約・オブジェクト共有・条件・反復・第11章例外処理を接続。旧5.7/5.8の呼出し・戻り値・表示、旧3.5.2の可変/不変、旧8.5の入れ子共有を回収対象とする。旧実本文全意味単位の照合・辞典候補照合・実行検査は未実施。公式Python 3.14 tutorial/controlflow、executionmodel、compound_stmtsを参照。",
+  "limits": "原稿初稿。独立審査、著者の全段落再読、辞典候補照合、旧資産全文回収、CI・fingerprintは未完。実装数にはまだ含めない。"
+}
