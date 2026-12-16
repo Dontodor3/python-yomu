@@ -222,7 +222,7 @@ def status(p,write=True):
             data['assessment_review'].update(status='stale',approval='withheld')
         elif integrated:
             data['assessment_review']=dict(previous.get('assessment_review',{}),status='approved',approval='approved_all_six',review=str(integrated_path.relative_to(ROOT)))
-        for pair,evidence_name,review_key in ((('7','8'),'chapter78-evidence.json','chapter78_review'),(('9','10'),'chapter910-evidence.json','chapter910_review')):
+        for pair,evidence_name,review_key in ((('7','8'),'chapter78-evidence.json','chapter78_review'),(('9','10'),'chapter910-evidence.json','chapter910_review'),(('11','12'),'chapter1112-evidence.json','chapter1112_review')):
             if review_key in previous:data[review_key]=previous[review_key]
             for ch in pair:
                 if all(id in p.current for id in chapter_ids(p,ch)):
@@ -689,8 +689,27 @@ def chapter910(p):
     dump(W/'chapter910-report.json',data)
     print('CHAPTER910',json.dumps(data,ensure_ascii=False))
 
+def chapter1112(p):
+    import subprocess
+    prior=check_integrated_approval(p)['fingerprints']
+    for pair,name in ((('7','8'),'chapter78-evidence.json'),(('9','10'),'chapter910-evidence.json')):
+        prior={**prior,**check_pair_approval(p,pair,name)['fingerprints']}
+    assert len(prior)==72
+    baseline='27d5257b3ac3e8570c3fe2b69a4856312b5ebca8'
+    paths=[f'src/redesign-r3/chapter{i}.json' for i in range(1,11)]+['src/redesign-r3/terms.json']+[f'src/redesign-r3/terms-chapter{i}.json' for i in range(7,11)]+['docs/education/curriculum-r3.json','docs/education/r7/reviews/assessment-f25-f27-final-independent.json','docs/education/r7/reviews/chapter78-evidence.json','docs/education/r7/reviews/chapter910-evidence.json']+[f'docs/education/r7/reviews/chapter{i}-independent.json' for i in range(7,11)]
+    for path in paths:
+        assert (ROOT/path).read_bytes()==subprocess.check_output(['git','show',baseline+':'+path],cwd=ROOT),path
+    assert prior=={id:fingerprint(p,id) for id in prior}
+    state=status(p,write=False)
+    assert all(state['chapter_gates'][str(ch)]['status']=='approved' for ch in range(1,11)),state['chapter_gates']
+    reports=check_new_pair(p,('11','12'))
+    assert len(p.current)>=86
+    data={'approved_fingerprints':prior,'reports':reports,'approved_count':72,'new_count':14}
+    dump(W/'chapter1112-report.json',data)
+    print('CHAPTER1112',json.dumps(data,ensure_ascii=False))
+
 def main():
-    a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate','chapter2-batch','chapter34','chapter56','chapter78','chapter910','assessment-refresh']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
+    a=argparse.ArgumentParser();a.add_argument('cmd',choices=['scan','prepare','pilot','record','gate','chapter2-batch','chapter34','chapter56','chapter78','chapter910','chapter1112','assessment-refresh']);a.add_argument('--chapter',default='1');a.add_argument('--input',type=Path);args=a.parse_args();p=r6.Project()
     if args.cmd=='prepare':prepare(p,args.chapter)
     elif args.cmd=='pilot':pilot(p)
     elif args.cmd=='chapter2-batch':chapter2_batch(p)
@@ -698,6 +717,7 @@ def main():
     elif args.cmd=='chapter56':chapter56(p)
     elif args.cmd=='chapter78':chapter78(p)
     elif args.cmd=='chapter910':chapter910(p)
+    elif args.cmd=='chapter1112':chapter1112(p)
     elif args.cmd=='assessment-refresh':assessment_refresh(p)
     elif args.cmd=='record':
         assert args.input is not None,'--input required'; review=validate_review(p,load(args.input));dump(R/'reviews'/f"chapter{review['chapter']}-independent.json",review);print('Review format and current fingerprints verified; independent provenance not machine-certified.');status(p)

@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "R3-11.1",
+    "stable_id": "failure-kinds",
+    "chapter": "第11章",
+    "title": "実行できない・途中で止まる・結果が違う",
+    "goal": "構文の不成立、実行中の例外、仕様と結果の不一致を区別し、適切な調査箇所を選ぶ。",
+    "track": "python",
+    "example": "この節の到達目標：構文の不成立、実行中の例外、仕様と結果の不一致を区別し、適切な調査箇所を選ぶ。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/errors.html、https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement",
+    "prerequisites": [
+      "syntax",
+      "unbound",
+      "boundary"
+    ],
+    "introduces": [
+      "failure-kinds"
+    ],
+    "body": "<p>一人当たりの費用を求めるプログラムを考えます。合計600円を3人で等分するなら、期待する結果は200円です。まず、失敗していないコードを実行して、<span data-reviewed-term=\"function\">関数</span>の計算と表示を確認します。</p>\n<pre><code>def per_person(total, people):\n    return total / people\n\nprint(per_person(600, 3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>200.0</pre></div>\n<p>コードが期待どおりに動かないとき、まずどの段階で何が起きたのかを区別します。以下は一つずつ独立したプログラムです。</p>\n<h3>1. Pythonが文の構造を読み取れない</h3>\n<pre><code>def per_person(total, people)\n    return total / people\n\nprint(per_person(600, 3))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n<p>関数定義の1行目にはコロンが必要です。このようにPythonの記述規則に合わないため構文の解析が成立しない失敗を<span data-reviewed-term=\"syntax_error\">構文エラー</span>と呼びます。エラー表示の指示位置は検出位置であり、そこより前に誤りがある場合もあります。</p>\n<h3>2. 文の構造は正しいが実行中に処理を続けられない</h3>\n<pre><code>def per_person(total, people):\n    return total / people\n\nprint(per_person(600, 0))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>このコードは構文規則に合っています。しかし0による除算では結果を返せません。Pythonがこのような事象を知らせ、通常の処理の流れを中断する仕組みが<span data-reviewed-term=\"exception\">例外</span>です。実行中に発生する例外をここでは<span data-reviewed-term=\"c11_runtime\">実行時例外</span>と呼びます。例外は後の節で処理する方法を学びます。なおSyntaxErrorもPythonの例外型の一つであり、構文の失敗と実行中の失敗という区分は、例外型の分類とは別です。</p>\n<h3>3. 最後まで実行できても、求めていた結果とは違う</h3>\n<pre><code>def per_person(total, people):\n    return total * people\n\nprint(per_person(600, 3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1800</pre></div>\n<p>結果が1800円になりました。Pythonには掛け算が正しく実行できていますが、人が求める等分という目的に反しています。このように、実行可能な処理が仕様に合わない誤りを<span data-reviewed-term=\"c11_logic\">論理誤り</span>と呼びます。期待結果を先に決めなければ、誤りに気づかない場合があります。</p>\n<p>ここまでの三例を比較します。表の各行は異なる故障であり、列は『どこまで実行したか』『何を根拠に調べるか』を示します。</p>\n<div class=\"edu-table\"><table><thead><tr><th>失敗</th><th>実行の状況</th><th>まず調べること</th></tr></thead><tbody><tr><td>構文</td><td>対象ファイルの実行前に検出</td><td>記号・字下げ・構造</td></tr><tr><td>実行時</td><td>除算の段階で停止</td><td>値と操作の成立条件</td></tr><tr><td>論理</td><td>正常に終了</td><td>仕様と観測結果の差</td></tr></tbody></table></div>\n<p>実行環境の不足、必要なファイルがないなど、プログラム以外に原因がある場合もあります。まず観察された事実を分け、原因を決めつけず調べます。</p>",
+    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "examples": [
+      {
+        "title": "正常な計算",
+        "code": "def per_person(total, people):\n    return total / people\n\nprint(per_person(600, 3))",
+        "stdout": "200.0\n",
+        "task": "600を3で割った値を返し、呼出し側で表示する。"
+      },
+      {
+        "title": "コロンの不足",
+        "code": "def per_person(total, people)\n    return total / people\n\nprint(per_person(600, 3))",
+        "stdout": "",
+        "task": "defのヘッダの末尾にコロンがない。ファイル全体を実行する場合、本文は開始されない。",
+        "error": "SyntaxError"
+      },
+      {
+        "title": "0人で割る",
+        "code": "def per_person(total, people):\n    return total / people\n\nprint(per_person(600, 0))",
+        "stdout": "",
+        "task": "呼出しは開始するが、関数本体で0除算が起こる。",
+        "error": "ZeroDivisionError"
+      },
+      {
+        "title": "演算の選択が目的と異なる",
+        "code": "def per_person(total, people):\n    return total * people\n\nprint(per_person(600, 3))",
+        "stdout": "1800\n",
+        "task": "掛け算として正常に実行されるが、等分の仕様には合わない。"
+      }
+    ],
+    "terms": [
+      "function",
+      "syntax_error",
+      "exception",
+      "c11_runtime",
+      "c11_logic"
+    ],
+    "term_context": {
+      "syntax_error": {
+        "definition": "Pythonの構文規則に合わないコードを検出したエラー。",
+        "explanation": "この例ではdefの行末に:が必要です。",
+        "example": "def f() の行末に:がない"
+      },
+      "exception": {
+        "definition": "通常の実行経路を中断し、対応する処理へ制御を移すための事象。",
+        "explanation": "処理されないZeroDivisionErrorは呼出し元へ伝わります。",
+        "example": "600 / 0"
+      },
+      "c11_runtime": {
+        "definition": "コードの実行過程で発生する例外。",
+        "explanation": "構文が成立しても値の条件によって例外は起こります。",
+        "example": "ZeroDivisionError"
+      },
+      "c11_logic": {
+        "definition": "実行結果や処理の振る舞いが目的・仕様に合わない誤り。",
+        "explanation": "例外が出ないことと仕様どおりであることは別です。",
+        "example": "等分に*を使う"
+      },
+      "function": {
+        "definition": "呼び出すと定められた処理を行う対象。",
+        "explanation": "関数に値を渡し、処理結果を利用できます。",
+        "example": "def f(n): return n"
+      }
+    },
+    "question": "次のコードを一つのファイルとして実行すると、どのような失敗になりますか？",
+    "options": [
+      "掛け算の実行時例外",
+      "戻り値だけの論理誤り",
+      "関数定義の構文エラー"
+    ],
+    "feedback": [
+      "掛け算を実行する前に検出されます。",
+      "関数本体は実行されません。",
+      "defの行末に:がありません。"
+    ],
+    "correct": 2,
+    "required": true,
+    "requirement_reason": "必須：失敗段階の識別",
+    "question_code": [
+      {
+        "code": "def double(n)\n    return n * 2\nprint(double(4))"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "def double(n)\n    return n * 2\nprint(double(4))",
+        "stdout": "",
+        "error": "SyntaxError"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "1冊120円の本を2冊買うときの合計を求めたいとします。次のコードの問題は何ですか？",
+        "options": [
+          "計算は実行されるが、合計金額の仕様に反する",
+          "二つの整数を足せないため例外になる",
+          "printの構文が成立していない"
+        ],
+        "feedback": [
+          "120×2が必要です。",
+          "整数の加算自体は成立します。",
+          "printの呼出しは構文上正しいです。"
+        ],
+        "correct": 0,
+        "required": true,
+        "requirement_reason": "必須：仕様と計算の照合",
+        "question_code": [
+          {
+            "code": "print(120 + 2)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "print(120 + 2)",
+            "stdout": "122\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードで、関数呼出しの後に何が起きますか？",
+        "options": [
+          "関数内の除算で例外が起きる",
+          "関数を定義する段階で構文エラーになる",
+          "0.0という値が返る"
+        ],
+        "feedback": [
+          "0による除算はZeroDivisionErrorです。",
+          "関数定義の構文は成立しています。",
+          "0除算は0.0を返しません。"
+        ],
+        "correct": 0,
+        "required": true,
+        "requirement_reason": "必須：実行時例外の識別",
+        "question_code": [
+          {
+            "code": "def average(total, count):\n    return total / count\nprint(average(25, 0))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "def average(total, count):\n    return total / count\nprint(average(25, 0))",
+            "stdout": "",
+            "error": "ZeroDivisionError"
+          }
+        ]
+      },
+      {
+        "question": "コードが例外を出さずに終了したとき、仕様への適合について何が言えますか？",
+        "options": [
+          "構文エラーが起きたことを示す",
+          "期待結果と照合する必要がある",
+          "すべての入力で正しいと証明できる"
+        ],
+        "feedback": [
+          "構文エラーとは別の状況です。",
+          "論理誤りは残り得ます。",
+          "正常終了は全入力の正しさを保証しません。"
+        ],
+        "correct": 1,
+        "required": false,
+        "requirement_reason": "任意：追加の概念確認"
+      }
+    ]
+  },
+  {
+    "id": "R3-11.2",
+    "stable_id": "traceback",
+    "chapter": "第11章",
+    "title": "エラー表示を読んで場所を絞る",
+    "goal": "例外型、メッセージ、呼出しの履歴を読み、失敗した操作と原因候補を切り分ける。",
+    "track": "python",
+    "example": "この節の到達目標：例外型、メッセージ、呼出しの履歴を読み、失敗した操作と原因候補を切り分ける。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/errors.html、https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement",
+    "prerequisites": [
+      "failure-kinds",
+      "call-frame"
+    ],
+    "introduces": [
+      "traceback"
+    ],
+    "body": "<p>在庫の総数を箱の数で割り、一箱当たりの個数を求めます。計算する<span data-reviewed-term=\"function\">関数</span>を別の関数から呼び出す構成にすると、実行中に<span data-reviewed-term=\"exception\">例外</span>が起きたとき、どの関数から調べればよいでしょうか。</p>\n<pre><code>def divide(total, boxes):\n    return total / boxes\n\ndef report(boxes):\n    return divide(24, boxes)\n\nprint(report(4))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6.0</pre></div>\n<p>最後の行をprint(report(0))にした場合、divideで0除算が起きます。Pythonをファイルとして実行したときのエラー表示には、通常、失敗に至るまでの呼出しの情報が含まれます。</p>\n<pre><code>def divide(total, boxes):\n    return total / boxes\n\ndef report(boxes):\n    return divide(24, boxes)\n\nprint(report(0))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>下は上の失敗時にCPythonで得られるトレースバックの説明用抜粋です。ファイル名や位置を示す印は実行環境により異なるので省略しています。行番号は上の失敗コードをファイルに保存した場合の番号です。</p>\n<pre><code>Traceback (most recent call last):\n  File \"stock.py\", line 7, in &lt;module&gt;\n    print(report(0))\n  File \"stock.py\", line 5, in report\n    return divide(24, boxes)\n  File \"stock.py\", line 2, in divide\n    return total / boxes\nZeroDivisionError: division by zero</code></pre>\n<p>最終行より前の呼出し履歴を<span data-reviewed-term=\"c11_traceback\">トレースバック</span>と呼びます。現在の呼出しの重なりを表す<span data-reviewed-term=\"c11_stack\">呼出しスタック</span>の情報を利用して、どの関数を経由したかがわかります。通常のトレースバックでは、外側の呼出しが上、例外が検出された内側の処理が下に表示されます。</p>\n<p>最終行のコロンより前にあるZeroDivisionErrorは<span data-reviewed-term=\"c11_etype\">例外型</span>、後ろのdivision by zeroは<span data-reviewed-term=\"c11_message\">例外メッセージ</span>です。まず末尾で何が起きたかを把握し、その直前の場所を確認します。その後、上方向へたどり、失敗した値がどこから渡されたかを調べます。</p>\n<h3>発生箇所と根本原因は同じとは限らない</h3>\n<p>2行目にある除算は失敗の発生箇所です。しかし、0という値が渡された理由は7行目の呼出し側にもあります。箱が0個のときの仕様が未定なら、その仕様を決める必要があります。単に2行目を掛け算へ変えても、求める値は得られません。修正箇所は失敗した操作、入力の契約、期待する処理を照合して決めます。</p>\n<p>AIへ調査を頼むときは、例外型だけでなく、呼出しコード、再現入力、末尾を含むエラー表示、期待する結果を示します。</p>",
+    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "examples": [
+      {
+        "title": "正常な呼出し",
+        "code": "def divide(total, boxes):\n    return total / boxes\n\ndef report(boxes):\n    return divide(24, boxes)\n\nprint(report(4))",
+        "stdout": "6.0\n",
+        "task": "reportからdivideを呼び、戻り値を受け取る。"
+      },
+      {
+        "title": "例外の伝播",
+        "code": "def divide(total, boxes):\n    return total / boxes\n\ndef report(boxes):\n    return divide(24, boxes)\n\nprint(report(0))",
+        "stdout": "",
+        "task": "divideで発生した例外がreport、さらに外側へ伝わる。",
+        "error": "ZeroDivisionError"
+      }
+    ],
+    "terms": [
+      "function",
+      "exception",
+      "c11_traceback",
+      "c11_stack",
+      "c11_etype",
+      "c11_message"
+    ],
+    "term_context": {
+      "c11_traceback": {
+        "definition": "例外発生時の呼出し経路と実行位置をたどる情報。",
+        "explanation": "上の例では外側からreport、divideの順に並びます。",
+        "example": "Traceback (most recent call last):"
+      },
+      "c11_stack": {
+        "definition": "完了していない関数呼出しの情報を保持する構造。",
+        "explanation": "外側の呼出しは内側の関数の結果を待ちます。",
+        "example": "report → divide"
+      },
+      "c11_etype": {
+        "definition": "例外を種類によって区別する型。",
+        "explanation": "0除算と存在しない名前の参照は別の種類です。",
+        "example": "ZeroDivisionError"
+      },
+      "c11_message": {
+        "definition": "発生した例外の具体的な事情を示す文字情報。",
+        "explanation": "型だけでは対象が分からない場合に追加の手掛かりとなります。",
+        "example": "division by zero"
+      },
+      "function": {
+        "definition": "呼び出すと定められた処理を行う対象。",
+        "explanation": "関数に値を渡し、処理結果を利用できます。",
+        "example": "def f(n): return n"
+      },
+      "exception": {
+        "definition": "通常の実行経路を中断し、対応する処理に制御を移す事象。",
+        "explanation": "捕捉されない例外は呼出し元へ伝わります。",
+        "example": "int(\"abc\")"
+      }
+    },
+    "question": "次のコードの例外が検出されるのは、どの処理ですか？",
+    "options": [
+      "printによる文字の表示",
+      "div内のa / b",
+      "runの関数定義"
+    ],
+    "feedback": [
+      "printに渡す値を得る前に例外が発生します。",
+      "divで0除算が起きます。",
+      "定義自体は成立します。"
+    ],
+    "correct": 1,
+    "required": true,
+    "requirement_reason": "必須：例外の発生箇所",
+    "question_code": [
+      {
+        "code": "def div(a, b):\n    return a / b\n\ndef run():\n    return div(9, 0)\nprint(run())"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "def div(a, b):\n    return a / b\n\ndef run():\n    return div(9, 0)\nprint(run())",
+        "stdout": "",
+        "error": "ZeroDivisionError"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "二つの関数を経由した呼出しで例外が起きたとします。トレースバックから原因候補を調べるにはどうしますか？",
+        "options": [
+          "例外メッセージを消して再実行する",
+          "最初の行だけを見て原因を断定する",
+          "内側の失敗した操作を確認し、外側へ値の由来をたどる"
+        ],
+        "feedback": [
+          "情報を消すと原因調査が難しくなります。",
+          "外側の行は呼出し位置で、発生箇所とは限りません。",
+          "検出箇所と入力の由来を区別します。"
+        ],
+        "correct": 2,
+        "required": true,
+        "requirement_reason": "必須：呼出し経路による診断"
+      },
+      {
+        "question": "次のコードのエラー表示の末尾に「ValueError: invalid literal for int()」と書かれました。この表示の例外型はどれですか？",
+        "options": [
+          "ZeroDivisionError",
+          "NameError",
+          "ValueError"
+        ],
+        "feedback": [
+          "除算はありません。",
+          "intは利用できる名前です。",
+          "整数への変換に適さない文字列です。"
+        ],
+        "correct": 2,
+        "required": false,
+        "requirement_reason": "任意：例外型の識別",
+        "question_code": [
+          {
+            "code": "print(int(\"青\"))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "print(int(\"青\"))",
+            "stdout": "",
+            "error": "ValueError"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R3-11.3",
+    "stable_id": "debug",
+    "chapter": "第11章",
+    "title": "観察から原因の仮説を作る",
+    "goal": "再現条件を記録し、値の観察から原因の仮説を立て、最小修正と再確認を行う。",
+    "track": "python",
+    "example": "この節の到達目標：再現条件を記録し、値の観察から原因の仮説を立て、最小修正と再確認を行う。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/errors.html、https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement",
+    "prerequisites": [
+      "traceback",
+      "expect",
+      "loop-check"
+    ],
+    "introduces": [
+      "debug"
+    ],
+    "body": "<p>ある店の一日の売上を合計する関数を作ります。金額が100円、250円、50円なら合計は400円です。ところが次の関数を実行すると50になります。</p>\n<pre><code>def total_amount(amounts):\n    for amount in amounts:\n        total = 0\n        total += amount\n    return total\n\nprint(total_amount([100, 250, 50]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>50</pre></div>\n<p>プログラムの誤りを調べて修正する作業を<span data-reviewed-term=\"c11_debug\">デバッグ</span>と呼びます。最初に、どんなコードを、どんな入力で実行したら不具合が起きるかという<span data-reviewed-term=\"c11_repro\">再現条件</span>を記録します。入力が1個だけならこのコードでも正しいので、成功した一例だけでは不具合を発見できません。</p>\n<h3>値を観察して原因の仮説を立てる</h3>\n<p>全ての処理をやみくもに変更する代わりに、反復ごとにtotalがいくらになるかを調べます。途中の値を表示するためのprintを2箇所加えます。調べたい値の位置を<span data-reviewed-term=\"c11_probe\">計測点</span>と呼びます。</p>\n<pre><code>def total_amount(amounts):\n    for amount in amounts:\n        total = 0\n        print(\"前\", total)\n        total += amount\n        print(\"後\", total)\n    return total\n\nprint(total_amount([100, 250, 50]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>前 0\n後 100\n前 0\n後 250\n前 0\n後 50\n50</pre></div>\n<p>次の表では、反復番号を左列に、加算の前後のtotalを並べています。期待する合計なら前回の加算後の値が次回の加算前の値になるはずです。2回目の開始時に100ではなく0になっている点に注目します。</p>\n<div class=\"edu-table\"><table><thead><tr><th>反復</th><th>加算前</th><th>加算後</th><th>期待する加算後</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>250</td><td>350</td></tr><tr><td>3</td><td>0</td><td>50</td><td>400</td></tr></tbody></table></div>\n<p>観察から、total = 0が繰り返し実行されるため前回の合計を失う、と考えられます。このような検証可能な原因の説明を<span data-reviewed-term=\"c11_hypothesis\">仮説</span>と呼びます。</p>\n<h3>修正し、同じ条件と別の条件で確かめる</h3>\n<pre><code>def total_amount(amounts):\n    total = 0\n    for amount in amounts:\n        total += amount\n    return total\n\nprint(total_amount([100, 250, 50]))\nprint(total_amount([90]))\nprint(total_amount([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>400\n90\n0</pre></div>\n<p>元の入力で400になりました。さらに1件の入力、空リストの場合も、合計の<span data-reviewed-term=\"specification\">仕様</span>に照らして検証します。元のコードは空の場合にtotalへ値を代入しないため、戻り値を求める段階でも失敗します。反復前に初期化する修正は、この場合も0を返せることを確認しました。</p>\n<p>大きいプログラムでは問題の部分だけを取り出し、なお同じ問題が起きる短い例を作ることがあります。これが<span data-reviewed-term=\"c11_minimal\">最小再現例</span>です。短くした結果、問題が消えたなら再現条件を失っています。何を削ったときに変わったかも調査材料です。</p>\n<p>発展：専用のデバッガでは指定位置で実行を一時停止して状態を確認できます。この位置をブレークポイントと呼びます。まずはprintによる観察で、何をどこで確かめるかを身につけます。</p>",
+    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "examples": [
+      {
+        "title": "合計が最後の金額になる",
+        "code": "def total_amount(amounts):\n    for amount in amounts:\n        total = 0\n        total += amount\n    return total\n\nprint(total_amount([100, 250, 50]))",
+        "stdout": "50\n",
+        "task": "各反復でtotalが0に戻る。空リストでは別の問題もある。"
+      },
+      {
+        "title": "加算前後の値の観察",
+        "code": "def total_amount(amounts):\n    for amount in amounts:\n        total = 0\n        print(\"前\", total)\n        total += amount\n        print(\"後\", total)\n    return total\n\nprint(total_amount([100, 250, 50]))",
+        "stdout": "前 0\n後 100\n前 0\n後 250\n前 0\n後 50\n50\n",
+        "task": "各回の加算前にtotalが0に戻ることを確認する。"
+      },
+      {
+        "title": "初期化を反復前へ移動",
+        "code": "def total_amount(amounts):\n    total = 0\n    for amount in amounts:\n        total += amount\n    return total\n\nprint(total_amount([100, 250, 50]))\nprint(total_amount([90]))\nprint(total_amount([]))",
+        "stdout": "400\n90\n0\n",
+        "task": "複数、単数、空の入力で結果を確かめる。"
+      }
+    ],
+    "terms": [
+      "c11_debug",
+      "c11_repro",
+      "c11_probe",
+      "c11_hypothesis",
+      "specification",
+      "c11_minimal"
+    ],
+    "term_context": {
+      "c11_debug": {
+        "definition": "不具合の原因を特定し、修正して確認する作業。",
+        "explanation": "観測した結果と期待結果の差を出発点にします。",
+        "example": "合計50→400"
+      },
+      "c11_repro": {
+        "definition": "問題の現象をもう一度観測するための入力・実行状態などの条件。",
+        "explanation": "[100,250,50]で期待400、実際50を記録します。",
+        "example": "入力[100,250,50]"
+      },
+      "c11_probe": {
+        "definition": "処理の途中で値や状態を観察する位置。",
+        "explanation": "加算の前後にprintを置いてtotalを比較します。",
+        "example": "print(total)"
+      },
+      "c11_hypothesis": {
+        "definition": "観測された現象について、追加の観察や実験で確かめられる説明。",
+        "explanation": "初期化を反復の前に移せば合計が保持されると予測します。",
+        "example": "totalの初期化位置が原因"
+      },
+      "c11_minimal": {
+        "definition": "調査対象の問題が再現するように必要な部分に絞った例。",
+        "explanation": "反復内の初期化が疑わしければ、外部のデータ読み込み等を外します。",
+        "example": "固定のリストで問題を再現する"
+      },
+      "specification": {
+        "definition": "処理が満たすべき要求や条件。",
+        "explanation": "期待した結果と実際の結果を比較します。",
+        "example": "0以上の整数を受理"
+      }
+    },
+    "question": "次のコードでは、リスト内の数の合計を求めたいのに5が表示されます。どの値を調べると原因を切り分けやすくなりますか？",
+    "options": [
+      "printの文字列の長さ",
+      "各反復で加算する直前のtotal",
+      "リストの型だけ"
+    ],
+    "feedback": [
+      "文字の長さは合計の状態を示しません。",
+      "2回目の加算前に0へ戻ることが分かります。",
+      "型だけでは初期化の問題は分かりません。"
+    ],
+    "correct": 1,
+    "required": true,
+    "requirement_reason": "必須：観察箇所の選択",
+    "question_code": [
+      {
+        "code": "for n in [2, 5]:\n    total = 0\n    total += n\nprint(total)"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "for n in [2, 5]:\n    total = 0\n    total += n\nprint(total)",
+        "stdout": "5\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次の修正後のコードを、空リストの合計が0という仕様でも検査します。結果は何ですか？",
+        "options": [
+          "何も表示しない",
+          "例外が起きる",
+          "0"
+        ],
+        "feedback": [
+          "printは反復の外です。",
+          "totalは定義済みです。",
+          "反復は0回でも初期化とprintは実行されます。"
+        ],
+        "correct": 2,
+        "required": true,
+        "requirement_reason": "必須：境界条件での再確認",
+        "question_code": [
+          {
+            "code": "total = 0\nfor n in []:\n    total += n\nprint(total)"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "total = 0\nfor n in []:\n    total += n\nprint(total)",
+            "stdout": "0\n"
+          }
+        ]
+      },
+      {
+        "question": "ある不具合が入力[2,5]で再現すると分かりました。原因候補を調べる最初の実験として適切なのはどれですか？",
+        "options": [
+          "結果が変わるまで無関係な行を削る",
+          "入力を固定し、疑っている一箇所の前後の値を観察する",
+          "入力と計算式と表示を同時に変更する"
+        ],
+        "feedback": [
+          "再現条件を失うおそれがあります。",
+          "変更の効果を切り分けることができます。",
+          "どの変更が結果に影響したか分かりにくくなります。"
+        ],
+        "correct": 1,
+        "required": true,
+        "requirement_reason": "必須：仮説の検証"
+      },
+      {
+        "question": "最小再現例を作る途中で、ある処理を除くと問題が起きなくなりました。次に行うこととして適切なのはどれですか？",
+        "options": [
+          "別の入力でも問題がないと判断する",
+          "問題が直ったと判断して元のコードも捨てる",
+          "除いた処理を戻し、その処理と故障の関係を調べる"
+        ],
+        "feedback": [
+          "他の条件は未検証です。",
+          "削除が仕様を壊す可能性があります。",
+          "再現に必要な条件の候補が得られました。"
+        ],
+        "correct": 2,
+        "required": false,
+        "requirement_reason": "任意：再現条件の追加確認"
+      }
+    ]
+  },
+  {
+    "id": "R3-11.4",
+    "stable_id": "handle",
+    "chapter": "第11章",
+    "title": "例外に応じて別の処理を行う",
+    "goal": "tryとexceptの実行経路を読み、対応する例外型と捕捉範囲を選ぶ。",
+    "track": "python",
+    "example": "この節の到達目標：tryとexceptの実行経路を読み、対応する例外型と捕捉範囲を選ぶ。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/errors.html、https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement",
+    "prerequisites": [
+      "failure-kinds",
+      "if-else",
+      "input-convert"
+    ],
+    "introduces": [
+      "handle"
+    ],
+    "body": "<p>数字が書かれた文字列を整数へ変換する処理を考えます。文字列が\"12\"ならintで12を得られますが、\"abc\"は整数の表記として変換できません。</p>\n<pre><code>text = \"12\"\nnumber = int(text)\nprint(number)\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12\n終了</pre></div>\n<pre><code>text = \"abc\"\nnumber = int(text)\nprint(number)\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ValueError</p>\n<p>この場合に発生する<span data-reviewed-term=\"value_error\">ValueError</span>に対して、失敗を知らせる表示をして処理を続けたいとします。そのためには<span data-reviewed-term=\"exception\">例外</span>に対応する処理を用意します。</p>\n<p>Pythonでは<span data-reviewed-term=\"c11_try\">try</span>の本体で処理を試み、対応する<span data-reviewed-term=\"c11_except\">except</span>の本体で失敗時の処理を記述できます。このような仕組みを<span data-reviewed-term=\"c11_handling\">例外処理</span>と呼びます。例外がexceptに対応して処理されることを<span data-reviewed-term=\"c11_catch\">捕捉</span>といいます。</p>\n<pre><code>text = \"abc\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"整数に変換できません\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>整数に変換できません\n終了</pre></div>\n<p>tryの本体では、intの呼出しで例外が起きた時点で残りの文を飛ばします。numberへの代入は完了せず、続くprint(number)も実行しません。ValueErrorに対応するexceptの本体を実行し、その後、try文の外のprintへ進みます。</p>\n<pre><code>text = \"8\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"整数に変換できません\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8\n終了</pre></div>\n<p>正常経路と例外経路を比べます。表の左列は処理、右二列は各経路でその処理を実行するかどうかです。exceptはifの条件を調べる箇所ではなく、例外の発生と種類に応じて選ばれます。</p>\n<div class=\"edu-table\"><table><thead><tr><th>処理</th><th>\"8\"</th><th>\"abc\"</th></tr></thead><tbody><tr><td>intの呼出し</td><td>成功</td><td>例外</td></tr><tr><td>print(number)</td><td>実行</td><td>飛ばす</td></tr><tr><td>exceptの本体</td><td>飛ばす</td><td>実行</td></tr><tr><td>最後のprint</td><td>実行</td><td>実行</td></tr></tbody></table></div>\n<h3>対応できる失敗だけを捕捉する</h3>\n<pre><code>try:\n    print(10 / 0)\nexcept ValueError:\n    print(\"変換失敗\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>except ValueErrorはValueErrorとその派生型に対応します（型の継承は後の章で学びます）。この例の0除算は別の型なので処理されません。処理する対象を必要な操作に絞ると、予期しない故障を別の失敗と取り違えにくくなります。型を指定しないexceptで全てを受け取って無視する書き方は、原因を隠しやすいためここでは用いません。</p>\n<h3>操作して実行経路を比較</h3>\n<p>ボタンで独立した三つのプログラムを選びます。上のコードと下の矢印でつないだ実行順を照合してください。出力欄は画面出力と例外型を区別します。</p><div id=\"r7-choice-model\" class=\"demo\"></div>",
+    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "examples": [
+      {
+        "title": "変換に成功する",
+        "code": "text = \"12\"\nnumber = int(text)\nprint(number)\nprint(\"終了\")",
+        "stdout": "12\n終了\n",
+        "task": "変換後の表示を行う。"
+      },
+      {
+        "title": "変換に失敗する",
+        "code": "text = \"abc\"\nnumber = int(text)\nprint(number)\nprint(\"終了\")",
+        "stdout": "",
+        "task": "変換時の例外を処理しないため後続のprintを実行しない。",
+        "error": "ValueError"
+      },
+      {
+        "title": "失敗を案内する",
+        "code": "text = \"abc\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"整数に変換できません\")\nprint(\"終了\")",
+        "stdout": "整数に変換できません\n終了\n",
+        "task": "変換失敗後はexceptへ移り、その後try文の外へ進む。"
+      },
+      {
+        "title": "正常時の経路",
+        "code": "text = \"8\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"整数に変換できません\")\nprint(\"終了\")",
+        "stdout": "8\n終了\n",
+        "task": "変換成功時はexceptの本体を実行しない。"
+      },
+      {
+        "title": "別の例外は処理されない",
+        "code": "try:\n    print(10 / 0)\nexcept ValueError:\n    print(\"変換失敗\")",
+        "stdout": "",
+        "task": "ZeroDivisionErrorはValueErrorに対応するexceptでは捕捉されない。",
+        "error": "ZeroDivisionError"
+      }
+    ],
+    "terms": [
+      "value_error",
+      "exception",
+      "c11_try",
+      "c11_except",
+      "c11_handling",
+      "c11_catch"
+    ],
+    "term_context": {
+      "value_error": {
+        "definition": "操作に適さない値が渡されたときなどに発生する例外型。",
+        "explanation": "intは文字列を受け取れますが、abcは整数として変換できません。",
+        "example": "int(\"abc\")"
+      },
+      "c11_try": {
+        "definition": "例外発生を考慮して実行する本体を導くキーワード。",
+        "explanation": "tryの本体に変換処理を置きます。",
+        "example": "try:"
+      },
+      "c11_except": {
+        "definition": "発生した例外に対応する本体を導くキーワード。",
+        "explanation": "except ValueError:はValueErrorに対応します。",
+        "example": "except ValueError:"
+      },
+      "c11_handling": {
+        "definition": "発生した例外に対応する処理を指定し、制御の流れを扱うこと。",
+        "explanation": "変換に失敗したときだけ案内を出す処理が一例です。",
+        "example": "try ... except"
+      },
+      "c11_catch": {
+        "definition": "発生した例外を対応する例外処理で受け取ること。",
+        "explanation": "型が一致するexceptが実行されます。",
+        "example": "except ValueError:"
+      },
+      "exception": {
+        "definition": "通常の実行経路を中断し、対応する処理に制御を移す事象。",
+        "explanation": "捕捉されない例外は呼出し元へ伝わります。",
+        "example": "int(\"abc\")"
+      }
+    },
+    "question": "次のコードの実行結果は何ですか？",
+    "options": [
+      "9、失敗、完了の順に3行",
+      "9、完了の順に2行",
+      "失敗、完了の順に2行"
+    ],
+    "feedback": [
+      "正常時にはexceptを飛ばします。",
+      "変換が成功しexceptは実行されません。",
+      "9は整数へ変換できます。"
+    ],
+    "correct": 1,
+    "required": true,
+    "requirement_reason": "必須：正常経路",
+    "question_code": [
+      {
+        "code": "try:\n    print(int(\"9\"))\nexcept ValueError:\n    print(\"失敗\")\nprint(\"完了\")"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "try:\n    print(int(\"9\"))\nexcept ValueError:\n    print(\"失敗\")\nprint(\"完了\")",
+        "stdout": "9\n完了\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードの実行結果は何ですか？",
+        "options": [
+          "入力不正、確認終了の順に2行",
+          "変換済み、入力不正、確認終了の順に3行",
+          "入力不正だけ"
+        ],
+        "feedback": [
+          "例外以降のtry本体を飛ばし、exceptの後に外へ進みます。",
+          "intの例外で変換済みの表示は実行しません。",
+          "try文の外のprintも実行します。"
+        ],
+        "correct": 0,
+        "required": true,
+        "requirement_reason": "必須：例外経路",
+        "question_code": [
+          {
+            "code": "try:\n    print(int(\"x\"))\n    print(\"変換済み\")\nexcept ValueError:\n    print(\"入力不正\")\nprint(\"確認終了\")"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "try:\n    print(int(\"x\"))\n    print(\"変換済み\")\nexcept ValueError:\n    print(\"入力不正\")\nprint(\"確認終了\")",
+            "stdout": "入力不正\n確認終了\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードは0除算を処理できますか？",
+        "options": [
+          "ValueErrorとして捕捉され不正と表示する",
+          "処理されずZeroDivisionErrorが伝わる",
+          "0.0と表示する"
+        ],
+        "feedback": [
+          "この0除算はValueErrorではありません。",
+          "例外型が対応しません。",
+          "0除算は値を返しません。"
+        ],
+        "correct": 1,
+        "required": true,
+        "requirement_reason": "必須：捕捉対象の型",
+        "question_code": [
+          {
+            "code": "try:\n    print(7 / 0)\nexcept ValueError:\n    print(\"不正\")"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "try:\n    print(7 / 0)\nexcept ValueError:\n    print(\"不正\")",
+            "stdout": "",
+            "error": "ZeroDivisionError"
+          }
+        ]
+      },
+      {
+        "question": "整数変換の失敗だけを処理したい場合、どの方針が適切ですか？",
+        "options": [
+          "変換処理の周囲でValueErrorを処理する",
+          "プログラム全体の例外を全て無視する",
+          "構文エラーをifで判定する"
+        ],
+        "feedback": [
+          "対応を決めた失敗に対象を絞ります。",
+          "別の故障を隠す危険があります。",
+          "構文の不成立と実行時の条件判定は別です。"
+        ],
+        "correct": 0,
+        "required": false,
+        "requirement_reason": "任意：捕捉範囲の追加確認"
+      }
+    ],
+    "r7_model": {
+      "label": "変換の成功・失敗・異なる例外",
+      "rows": [
+        {
+          "choice": "成功",
+          "code": "try:\n    n = int(\"23\")\n    print(n)\nexcept ValueError:\n    print(\"失敗\")\nprint(\"終了\")",
+          "stdout": "23\n終了\n",
+          "state": "int成功 → print(n) → exceptを飛ばす → 最後のprint"
+        },
+        {
+          "choice": "変換失敗",
+          "code": "try:\n    n = int(\"青\")\n    print(n)\nexcept ValueError:\n    print(\"失敗\")\nprint(\"終了\")",
+          "stdout": "失敗\n終了\n",
+          "state": "ValueError → print(n)を飛ばす → except → 最後のprint"
+        },
+        {
+          "choice": "別の例外",
+          "code": "try:\n    print(18 / 0)\nexcept ValueError:\n    print(\"失敗\")\nprint(\"終了\")",
+          "stdout": "",
+          "error": "ZeroDivisionError",
+          "state": "0除算 → exceptの型が対応しない → 例外が伝わり、最後のprintに進まない"
+        }
+      ]
+    }
+  },
+  {
+    "id": "R3-11.5",
+    "stable_id": "raise-cleanup",
+    "chapter": "第11章",
+    "title": "失敗を伝える・後始末する",
+    "goal": "例外を明示的に発生させる処理、正常時のelse、終了時のfinallyを読み分ける。",
+    "track": "python",
+    "example": "この節の到達目標：例外を明示的に発生させる処理、正常時のelse、終了時のfinallyを読み分ける。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/errors.html、https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement",
+    "prerequisites": [
+      "handle",
+      "function-contract"
+    ],
+    "introduces": [
+      "raise-cleanup"
+    ],
+    "body": "<p>品物の個数から料金を求める関数を考えます。個数は0以上の整数という仕様です。負数が渡されたとき、負の料金を返してしまうと、呼出し側が正常な結果だと誤解するかもしれません。</p>\n<p>条件に合わない値を受け取ったことを<span data-reviewed-term=\"exception\">例外</span>として知らせるには、<span data-reviewed-term=\"c11_raise\">raise</span>文を使えます。ValueErrorの後ろの括弧にメッセージを渡すと、その例外を表すオブジェクトが作られます。raiseはそれを発生させます。</p>\n<pre><code>def cost(count):\n    if count &lt; 0:\n        raise ValueError(\"個数は0以上\")\n    return count * 80\n\nprint(cost(3))\nprint(cost(-1))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>240</pre></div><p>エラーの種類：ValueError</p>\n<p>cost(3)は240を返します。cost(-1)ではifの本体で例外を発生させるため、正常な<span data-reviewed-term=\"return_value\">戻り値</span>は得られません。returnで文字列を返すこととraiseで例外を伝えることは別の仕組みです。呼出し側が対応を決められます。</p>\n<pre><code>def cost(count):\n    if count &lt; 0:\n        raise ValueError(\"個数は0以上\")\n    return count * 80\n\ntry:\n    print(cost(-2))\nexcept ValueError:\n    print(\"個数を確認\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>個数を確認</pre></div>\n<h3>正常時だけ行う処理と、終了時に行う処理</h3>\n<p>try文にはexceptの後にelseを付けられます。<span data-reviewed-term=\"c11_try_else\">tryのelse</span>は例外がなかった経路を明示するものです。elseで新たに例外が発生しても、同じtry文のexceptはそれを捕捉しません。</p>\n<p>成功・失敗にかかわらず試行を終える際に行う処理には<span data-reviewed-term=\"c11_finally\">finally</span>を使います。このような終了時の処理を<span data-reviewed-term=\"c11_cleanup\">後始末</span>と呼びます。</p>\n<pre><code>try:\n    n = int(\"15\")\nexcept ValueError:\n    print(\"変換失敗\")\nelse:\n    print(n)\nfinally:\n    print(\"試行終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>15\n試行終了</pre></div>\n<pre><code>try:\n    n = int(\"a\")\nexcept ValueError:\n    print(\"変換失敗\")\nelse:\n    print(n)\nfinally:\n    print(\"試行終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>変換失敗\n試行終了</pre></div>\n<p>finallyを付けても例外が自動で解消するわけではありません。次ではexceptを書かず、終了時の表示だけを行います。</p>\n<pre><code>try:\n    print(4 / 0)\nfinally:\n    print(\"試行終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre>試行終了</pre></div><p>エラーの種類：ZeroDivisionError</p>\n<p>最後の例ではfinallyの表示はありますが、例外は残ります。finallyの本体で新たな例外やreturnを発生させると、元の例外や戻り値に影響する場合があります。後始末に必要な処理へ範囲を絞ります。</p>\n<h3>returnで関数を離れるときのfinally</h3>\n<pre><code>def calculate():\n    try:\n        return 8\n    finally:\n        print(\"終了処理\")\n\nprint(calculate())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>終了処理\n8</pre></div><p>戻す値が決まってからfinallyを実行し、その後で呼出し側に8を返します。finallyで新たなreturnは行っていません。</p>",
+    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "examples": [
+      {
+        "title": "仕様に反する個数を拒否",
+        "code": "def cost(count):\n    if count < 0:\n        raise ValueError(\"個数は0以上\")\n    return count * 80\n\nprint(cost(3))\nprint(cost(-1))",
+        "stdout": "240\n",
+        "task": "負数ではreturnへ進まず、例外を呼出し側へ伝える。",
+        "error": "ValueError"
+      },
+      {
+        "title": "呼出し側での処理",
+        "code": "def cost(count):\n    if count < 0:\n        raise ValueError(\"個数は0以上\")\n    return count * 80\n\ntry:\n    print(cost(-2))\nexcept ValueError:\n    print(\"個数を確認\")",
+        "stdout": "個数を確認\n",
+        "task": "呼び出した関数から伝わった例外を外側で処理する。"
+      },
+      {
+        "title": "正常時とfinally",
+        "code": "try:\n    n = int(\"15\")\nexcept ValueError:\n    print(\"変換失敗\")\nelse:\n    print(n)\nfinally:\n    print(\"試行終了\")",
+        "stdout": "15\n試行終了\n",
+        "task": "tryが正常に終わるためelse、その後finally。"
+      },
+      {
+        "title": "失敗時とfinally",
+        "code": "try:\n    n = int(\"a\")\nexcept ValueError:\n    print(\"変換失敗\")\nelse:\n    print(n)\nfinally:\n    print(\"試行終了\")",
+        "stdout": "変換失敗\n試行終了\n",
+        "task": "例外時はexcept、その後finally。"
+      },
+      {
+        "title": "処理されない例外とfinally",
+        "code": "try:\n    print(4 / 0)\nfinally:\n    print(\"試行終了\")",
+        "stdout": "試行終了\n",
+        "task": "finallyが実行された後、0除算の例外が外側へ伝わる。",
+        "error": "ZeroDivisionError"
+      },
+      {
+        "title": "returnで関数を離れるときのfinally",
+        "code": "def calculate():\n    try:\n        return 8\n    finally:\n        print(\"終了処理\")\n\nprint(calculate())",
+        "stdout": "終了処理\n8\n",
+        "task": "戻す値が決まってからfinallyを実行し、その後で呼出し側に8を返します。finallyで新たなreturnは行っていません。"
+      }
+    ],
+    "terms": [
+      "exception",
+      "c11_raise",
+      "return_value",
+      "c11_try_else",
+      "c11_finally",
+      "c11_cleanup"
+    ],
+    "term_context": {
+      "c11_raise": {
+        "definition": "指定した例外を発生させる文を導くキーワード。",
+        "explanation": "raise ValueError(...)で値の不適切さを知らせます。",
+        "example": "raise ValueError(\"負数\")"
+      },
+      "c11_try_else": {
+        "definition": "tryの本体が例外を起こさず、途中離脱もせずに完了した場合に実行する節。",
+        "explanation": "変換が正常に完了した後だけ表示する処理を置けます。",
+        "example": "try ... except ... else"
+      },
+      "c11_finally": {
+        "definition": "try文の実行を離れる際に実行する節を導くキーワード。",
+        "explanation": "正常終了、例外の伝播、returnによる離脱でも原則実行されます。",
+        "example": "finally:"
+      },
+      "c11_cleanup": {
+        "definition": "処理の終了時に、確保した資源を解放したり状態を整えたりする仕事。",
+        "explanation": "ここでは終了の表示で順番を観察し、資源の解放は後の章で学びます。",
+        "example": "終了時の処理"
+      },
+      "exception": {
+        "definition": "通常の実行経路を中断し、対応する処理に制御を移す事象。",
+        "explanation": "捕捉されない例外は呼出し元へ伝わります。",
+        "example": "int(\"abc\")"
+      },
+      "return_value": {
+        "definition": "処理が呼出し側へ返す値。",
+        "explanation": "戻り値を別の計算や代入に利用できます。",
+        "example": "return n * 2"
+      }
+    },
+    "question": "次の関数を呼び出した場合、どのような結果になりますか？",
+    "options": [
+      "文字列「負数」が正常な戻り値になる",
+      "ValueErrorが発生し、料金は返らない",
+      "負の料金-15が表示される"
+    ],
+    "feedback": [
+      "例外メッセージは戻り値ではありません。",
+      "raiseで通常のreturnへの経路を離れます。",
+      "returnには到達しません。"
+    ],
+    "correct": 1,
+    "required": true,
+    "requirement_reason": "必須：raiseとreturn",
+    "question_code": [
+      {
+        "code": "def fee(n):\n    if n < 0:\n        raise ValueError(\"負数\")\n    return n * 5\nprint(fee(-3))"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "def fee(n):\n    if n < 0:\n        raise ValueError(\"負数\")\n    return n * 5\nprint(fee(-3))",
+        "stdout": "",
+        "error": "ValueError"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次のコードで表示される文字は何ですか？",
+        "options": [
+          "失敗、終了の順に2行",
+          "成功だけ",
+          "成功、終了の順に2行"
+        ],
+        "feedback": [
+          "変換は成功します。",
+          "finallyも実行されます。",
+          "正常経路のelseの後にfinallyが実行されます。"
+        ],
+        "correct": 2,
+        "required": true,
+        "requirement_reason": "必須：elseとfinally",
+        "question_code": [
+          {
+            "code": "try:\n    n = int(\"20\")\nexcept ValueError:\n    print(\"失敗\")\nelse:\n    print(\"成功\")\nfinally:\n    print(\"終了\")"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "try:\n    n = int(\"20\")\nexcept ValueError:\n    print(\"失敗\")\nelse:\n    print(\"成功\")\nfinally:\n    print(\"終了\")",
+            "stdout": "成功\n終了\n"
+          }
+        ]
+      },
+      {
+        "question": "次のコードで、例外の伝播について正しい説明はどれですか？",
+        "options": [
+          "確認を表示した後にValueErrorが伝わる",
+          "ValueErrorが起きるため確認は表示されない",
+          "確認を表示すればValueErrorは消える"
+        ],
+        "feedback": [
+          "finallyは実行されますが捕捉はしていません。",
+          "例外が伝わる前にfinallyが実行されます。",
+          "finallyだけでは捕捉になりません。"
+        ],
+        "correct": 0,
+        "required": true,
+        "requirement_reason": "必須：後始末と捕捉の区別",
+        "question_code": [
+          {
+            "code": "try:\n    int(\"bad\")\nfinally:\n    print(\"確認\")"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "try:\n    int(\"bad\")\nfinally:\n    print(\"確認\")",
+            "stdout": "確認\n",
+            "error": "ValueError"
+          }
+        ]
+      },
+      {
+        "question": "関数が正常な値を返せない入力を明確に拒否したいとき、呼出し側に例外で伝えるための文はどれですか？",
+        "options": [
+          "raise ValueError(...)",
+          "return ValueError(...)",
+          "print(ValueError(...))"
+        ],
+        "feedback": [
+          "raiseが例外を発生させます。",
+          "returnはオブジェクトを値として返します。",
+          "printは表示する処理です。"
+        ],
+        "correct": 0,
+        "required": false,
+        "requirement_reason": "任意：例外発生の追加確認"
+      }
+    ]
+  },
+  {
+    "id": "R3-11.6",
+    "stable_id": "validate",
+    "chapter": "第11章",
+    "title": "入力条件を事前に検証する",
+    "goal": "文字列の変換可否と値の範囲を分け、仕様に合わない入力への対応を選ぶ。",
+    "track": "python",
+    "example": "この節の到達目標：文字列の変換可否と値の範囲を分け、仕様に合わない入力への対応を選ぶ。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/errors.html、https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement",
+    "prerequisites": [
+      "handle",
+      "raise-cleanup",
+      "boundary"
+    ],
+    "introduces": [
+      "validate"
+    ],
+    "body": "<p>予約する人数を画面から受け取るプログラムを考えます。受け付ける人数は1〜6人と決めます。文字列の\"3\"、\"abc\"、\"0\"、\"7\"はすべて利用者が入力し得ますが、そのまま人数として扱えるとは限りません。</p>\n<p>外から受け取ったデータが処理の前提や許容条件に合っているか確認することを<span data-reviewed-term=\"input_validation\">入力検証</span>と呼びます。まず文字列を整数に変換できるかを調べ、変換できた場合だけ整数として範囲を比較します。</p>\n<pre><code>def check_people(text):\n    try:\n        people = int(text)\n    except ValueError:\n        return \"整数を入力してください\"\n    if people &lt; 1 or people &gt; 6:\n        return \"1〜6人を指定してください\"\n    return \"受付可能\"\n\nprint(check_people(\"3\"))\nprint(check_people(\"abc\"))\nprint(check_people(\"0\"))\nprint(check_people(\"7\"))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>受付可能\n整数を入力してください\n1〜6人を指定してください\n1〜6人を指定してください</pre></div>\n<p>check_peopleは画面用の案内文字列を返す関数です。intが失敗した場合はexceptからreturnするため、peopleの範囲比較まで進みません。変換が成功した場合は、ifで1未満または6より大きい値を拒否します。両条件に当てはまらない場合だけ受付可能です。</p>\n<p>表はそれぞれの入力に対して、変換と範囲確認がどこまで進んだかを示します。範囲欄の『未実施』は失敗した判定ではなく、先の段階で返ったため調べていないことを意味します。</p>\n<div class=\"edu-table\"><table><thead><tr><th>文字列</th><th>intの結果</th><th>範囲</th></tr></thead><tbody><tr><td>\"3\"</td><td>3</td><td>適合</td></tr><tr><td>\"abc\"</td><td>ValueError</td><td>未実施</td></tr><tr><td>\"0\"</td><td>0</td><td>範囲外</td></tr><tr><td>\"7\"</td><td>7</td><td>範囲外</td></tr><tr><td>\"\"</td><td>ValueError</td><td>未実施</td></tr></tbody></table></div>\n<h3>どの層で何をするか決める</h3>\n<p>別の関数からも使う人数変換処理なら、案内文字列と人数の整数を混ぜるより、成功時には人数を返し、失敗時には<span data-reviewed-term=\"exception\">例外</span>で知らせる設計が適切な場合があります。成功時の結果だけでなく、失敗時に何を返すか、何を発生させるかを決めた取り決めを<span data-reviewed-term=\"c11_failure_contract\">失敗時の契約</span>と呼びます。</p>\n<pre><code>def parse_people(text):\n    people = int(text)\n    if people &lt; 1 or people &gt; 6:\n        raise ValueError(\"人数は1〜6\")\n    return people\n\ntry:\n    print(parse_people(\"6\"))\n    print(parse_people(\"8\"))\nexcept ValueError:\n    print(\"人数を確認してください\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n人数を確認してください</pre></div>\n<p>最初の関数は案内文を返す仕事、次の関数は整数を得る仕事で、契約が異なります。どちらが常に正しいということではありません。再入力させたいなら利用者とのやり取りを担当する側で行う、処理を中断したいなら例外を伝えるなど、必要な振る舞いを先に決めます。</p>\n<p>境界の検証では0、1、6、7のように条件が切り替わる直前と直後を調べます。空文字や変換不能な文字列も別に検査します。intは符号や前後の空白なども受け付けます。受理する文字の表記まで限定する必要があれば、その<span data-reviewed-term=\"specification\">仕様</span>は別途決めます。</p>",
+    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "examples": [
+      {
+        "title": "変換と範囲の確認",
+        "code": "def check_people(text):\n    try:\n        people = int(text)\n    except ValueError:\n        return \"整数を入力してください\"\n    if people < 1 or people > 6:\n        return \"1〜6人を指定してください\"\n    return \"受付可能\"\n\nprint(check_people(\"3\"))\nprint(check_people(\"abc\"))\nprint(check_people(\"0\"))\nprint(check_people(\"7\"))",
+        "stdout": "受付可能\n整数を入力してください\n1〜6人を指定してください\n1〜6人を指定してください\n",
+        "task": "変換不能と範囲外を別々に扱う。"
+      },
+      {
+        "title": "整数を返す関数と案内を分離",
+        "code": "def parse_people(text):\n    people = int(text)\n    if people < 1 or people > 6:\n        raise ValueError(\"人数は1〜6\")\n    return people\n\ntry:\n    print(parse_people(\"6\"))\n    print(parse_people(\"8\"))\nexcept ValueError:\n    print(\"人数を確認してください\")",
+        "stdout": "6\n人数を確認してください\n",
+        "task": "成功時の型は整数、入力の失敗は例外。"
+      }
+    ],
+    "terms": [
+      "input_validation",
+      "exception",
+      "c11_failure_contract",
+      "specification"
+    ],
+    "term_context": {
+      "input_validation": {
+        "definition": "入力されたデータが処理の契約・許容条件に適合するか調べること。",
+        "explanation": "整数として変換できるかと、1〜6かを分けて調べます。",
+        "example": "予約人数1〜6"
+      },
+      "c11_failure_contract": {
+        "definition": "処理が前提を満たさない入力を受けた場合などに、どのように失敗を伝えるかを定めた取り決め。",
+        "explanation": "成功は整数、失敗はValueErrorという設計ができます。",
+        "example": "人数の変換と範囲の検証"
+      },
+      "exception": {
+        "definition": "通常の実行経路を中断し、対応する処理に制御を移す事象。",
+        "explanation": "捕捉されない例外は呼出し元へ伝わります。",
+        "example": "int(\"abc\")"
+      },
+      "specification": {
+        "definition": "処理が満たすべき要求や条件。",
+        "explanation": "期待した結果と実際の結果を比較します。",
+        "example": "0以上の整数を受理"
+      }
+    },
+    "question": "次のコードでは予約人数を1〜4人に制限します。画面には何が表示されますか？",
+    "options": [
+      "変換不能",
+      "受付",
+      "範囲外"
+    ],
+    "feedback": [
+      "5は整数に変換できます。",
+      "上限4を超えています。",
+      "整数への変換は成功し、範囲の条件で拒否されます。"
+    ],
+    "correct": 2,
+    "required": true,
+    "requirement_reason": "必須：変換と範囲の区別",
+    "question_code": [
+      {
+        "code": "text = \"5\"\ntry:\n    n = int(text)\nexcept ValueError:\n    print(\"変換不能\")\nelse:\n    if n < 1 or n > 4:\n        print(\"範囲外\")\n    else:\n        print(\"受付\")"
+      }
+    ],
+    "practice_cases": [
+      {
+        "code": "text = \"5\"\ntry:\n    n = int(text)\nexcept ValueError:\n    print(\"変換不能\")\nelse:\n    if n < 1 or n > 4:\n        print(\"範囲外\")\n    else:\n        print(\"受付\")",
+        "stdout": "範囲外\n"
+      }
+    ],
+    "extra_questions": [
+      {
+        "question": "次の関数は成功時に正の整数を返す契約です。空文字を渡すと何が起きますか？",
+        "options": [
+          "intの段階でValueErrorが発生する",
+          "nが0になってifの本体を実行する",
+          "空文字を戻り値として返す"
+        ],
+        "feedback": [
+          "空文字はintで整数に変換できません。",
+          "nへの代入は完了しません。",
+          "例外が伝わりreturnには進みません。"
+        ],
+        "correct": 0,
+        "required": true,
+        "requirement_reason": "必須：失敗の発生段階",
+        "question_code": [
+          {
+            "code": "def parse(text):\n    n = int(text)\n    if n < 1:\n        raise ValueError(\"正の整数\")\n    return n\nprint(parse(\"\"))"
+          }
+        ],
+        "practice_cases": [
+          {
+            "code": "def parse(text):\n    n = int(text)\n    if n < 1:\n        raise ValueError(\"正の整数\")\n    return n\nprint(parse(\"\"))",
+            "stdout": "",
+            "error": "ValueError"
+          }
+        ]
+      },
+      {
+        "question": "成功時には1〜6の整数、失敗時にはValueErrorという契約の関数について、境界の確認に適した入力の組はどれですか？",
+        "options": [
+          "\"1\"、\"6\"だけ",
+          "\"0\"、\"1\"、\"6\"、\"7\"、\"abc\"",
+          "\"2\"、\"3\"、\"4\"だけ"
+        ],
+        "feedback": [
+          "境界の外や変換不能を検証できません。",
+          "上下限の内外と変換の失敗を確認できます。",
+          "範囲外が検証されません。"
+        ],
+        "correct": 1,
+        "required": true,
+        "requirement_reason": "必須：境界条件の選定"
+      },
+      {
+        "question": "人数の変換関数を複数の画面から利用したい場合、再入力を促す表示をどこに置く設計が考えられますか？",
+        "options": [
+          "範囲外を全て1に変更する",
+          "intの戻り値に必ず文字列を混ぜる",
+          "変換関数の呼出し側に置く"
+        ],
+        "feedback": [
+          "利用者の入力を勝手に変更します。",
+          "契約を不明確にする可能性があります。",
+          "変換の仕事と画面の仕事を分けられます。"
+        ],
+        "correct": 2,
+        "required": false,
+        "requirement_reason": "任意：責務の追加確認"
+      }
+    ]
+  },
+  {
+    "id": "R3-11.7",
+    "stable_id": "debug-check",
+    "chapter": "第11章",
+    "title": "未知の故障を診断する",
+    "goal": "未見のコードについて、失敗の種類・原因候補・修正案・再検証条件を判断する。",
+    "track": "python",
+    "example": "この節の到達目標：未見のコードについて、失敗の種類・原因候補・修正案・再検証条件を判断する。",
+    "source": "Python 3.14 https://docs.python.org/3.14/tutorial/errors.html、https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement",
+    "prerequisites": [
+      "debug",
+      "validate"
+    ],
+    "introduces": [
+      "debug-check"
+    ],
+    "body": "<p>下の解説付き例題と復習問題は任意なので飛ばしてよいです。コードを読んでから解答を開いてください。章末評価では必須の問題に取り組みます。</p>\n<h3>例題：境界の不一致を診断（任意・飛ばしてよい）</h3>\n<p>温度が30以上なら警告、30未満なら通常と表示する<span data-reviewed-term=\"specification\">仕様</span>です。次のコードの出力を予測し、仕様に反する入力と修正箇所を考えてください。</p>\n<pre class=\"prediction\"><code>def alert(temp):\n    if temp &gt; 30:\n        return \"警告\"\n    return \"通常\"\nprint(alert(29))\nprint(alert(30))\nprint(alert(31))</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>通常\n通常\n警告</pre></div><p>29は通常、30と31は警告が期待値です。30で通常と表示する論理誤りがあり、条件の&gt;を&gt;=に変えます。修正後は境界の前・境界・境界の後を再検査します。</p><pre><code>def alert(temp):\n    if temp &gt;= 30:\n        return \"警告\"\n    return \"通常\"\nprint(alert(29))\nprint(alert(30))\nprint(alert(31))</code></pre><div class=\"edu-terminal\"><span>修正後の画面出力</span><pre>通常\n警告\n警告</pre></div><p>AIへ依頼するときも仕様・再現入力・期待値・実際の値を示します。</p></details>\n<p>以下の章末評価では別のコードを使います。初回は自分で結果と理由を考えてください。</p>",
+    "detail": "<p>詳細な例外型の一覧、連鎖例外と例外階層は公式資料を参照。</p>",
+    "examples": [
+      {
+        "title": "境界条件に誤りがある",
+        "code": "def alert(temp):\n    if temp > 30:\n        return \"警告\"\n    return \"通常\"\nprint(alert(29))\nprint(alert(30))\nprint(alert(31))",
+        "stdout": "通常\n通常\n警告\n",
+        "task": "30の場合の期待値と実際の結果が違う。"
+      },
+      {
+        "title": "修正後の境界検証",
+        "code": "def alert(temp):\n    if temp >= 30:\n        return \"警告\"\n    return \"通常\"\nprint(alert(29))\nprint(alert(30))\nprint(alert(31))",
+        "stdout": "通常\n警告\n警告\n",
+        "task": "境界の前・境界・境界の後を比較する。"
+      }
+    ],
+    "terms": [
+      "specification"
+    ],
+    "term_context": {
+      "specification": {
+        "definition": "処理が満たすべき要求や条件。",
+        "explanation": "期待した結果と実際の結果を比較します。",
+        "example": "0以上の整数を受理"
+      }
+    },
+    "question": "境界条件を修正した後、修正箇所以外が壊れていないか確かめるにはどうしますか？",
+    "options": [
+      "失敗した入力に加えて、元から成功していた入力も再実行する",
+      "エラー表示を見ずに修正を採用する",
+      "失敗した入力だけで正しさを断定する"
+    ],
+    "feedback": [
+      "変更による退行も検査できます。",
+      "実際の結果を確認する必要があります。",
+      "元の成功条件を壊すことがあります。"
+    ],
+    "correct": 0,
+    "required": false,
+    "requirement_reason": "任意：復習",
+    "extra_questions": [
+      {
+        "question": "次のファイルを実行した場合、何が起きますか？",
+        "options": [
+          "構文エラー、表示なし",
+          "開始だけ表示してから例外になる",
+          "開始、続行の順に表示される"
+        ],
+        "feedback": [
+          "ファイル全体の構文解析が成立しません。",
+          "実行前に構文エラーが検出されます。",
+          "ifの末尾に:がありません。"
+        ],
+        "correct": 0,
+        "required": true,
+        "requirement_reason": "必須：構文と実行の識別",
+        "question_code": [
+          {
+            "code": "print(\"開始\")\nif 3 > 1\n    print(\"続行\")"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "print(\"開始\")\nif 3 > 1\n    print(\"続行\")",
+            "stdout": "",
+            "error": "SyntaxError",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "failure-syntax",
+        "revision": "r7-c11-v1"
+      },
+      {
+        "question": "次のコードは1個90円の商品を4個買う合計を求めるつもりです。どの説明が正しいですか？",
+        "options": [
+          "加算時に型の例外が起きる",
+          "関数呼出しの構文が不成立",
+          "正常終了する論理誤り"
+        ],
+        "feedback": [
+          "整数同士の加算は成立します。",
+          "構文は成立しています。",
+          "期待値360に対して94です。"
+        ],
+        "correct": 2,
+        "required": true,
+        "requirement_reason": "必須：論理誤り",
+        "question_code": [
+          {
+            "code": "def price(n):\n    return n + 90\nprint(price(4))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def price(n):\n    return n + 90\nprint(price(4))",
+            "stdout": "94\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "failure-logic",
+        "revision": "r7-c11-v1"
+      },
+      {
+        "question": "次のコードで失敗した操作と、調査すべき値の由来の組はどれですか？",
+        "options": [
+          "printの表示と、戻り値48",
+          "orderの定義と、関数名share",
+          "shareの除算、orderの0"
+        ],
+        "feedback": [
+          "printへ値を渡す前に失敗します。",
+          "名前と定義は成立しています。",
+          "除算の分母が0になる経路を調べます。"
+        ],
+        "correct": 2,
+        "required": true,
+        "requirement_reason": "必須：発生場所と原因候補",
+        "question_code": [
+          {
+            "code": "def share(x, n):\n    return x / n\n\ndef order():\n    return share(48, 0)\nprint(order())"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def share(x, n):\n    return x / n\n\ndef order():\n    return share(48, 0)\nprint(order())",
+            "stdout": "",
+            "error": "ZeroDivisionError",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "trace-origin",
+        "revision": "r7-c11-v1"
+      },
+      {
+        "question": "次のコードの目的は各個数の合計を得ることです。最小修正として適切なのはどれですか？",
+        "options": [
+          "result += cをresult = cに変える",
+          "result = 0をfor文の直前に移す",
+          "printをfor文の内側へ移す"
+        ],
+        "feedback": [
+          "各回で値を置き換えてしまいます。",
+          "合計を反復間で保持できます。",
+          "表示回数が変わるだけです。"
+        ],
+        "correct": 1,
+        "required": true,
+        "requirement_reason": "必須：原因に対応した修正",
+        "question_code": [
+          {
+            "code": "counts = [4, 6, 2]\nfor c in counts:\n    result = 0\n    result += c\nprint(result)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "counts = [4, 6, 2]\nfor c in counts:\n    result = 0\n    result += c\nprint(result)",
+            "stdout": "2\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "debug-minimal",
+        "revision": "r7-c11-v1"
+      },
+      {
+        "question": "次のコードで実行される表示を選んでください。",
+        "options": [
+          "不正、次への順に2行",
+          "不正だけ",
+          "変換完了、次への順に2行"
+        ],
+        "feedback": [
+          "失敗後はexceptを実行し、その後外側へ進みます。",
+          "外側のprintも実行されます。",
+          "変換は失敗します。"
+        ],
+        "correct": 0,
+        "required": true,
+        "requirement_reason": "必須：捕捉経路",
+        "question_code": [
+          {
+            "code": "try:\n    x = int(\"猫\")\n    print(\"変換完了\")\nexcept ValueError:\n    print(\"不正\")\nprint(\"次へ\")"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "try:\n    x = int(\"猫\")\n    print(\"変換完了\")\nexcept ValueError:\n    print(\"不正\")\nprint(\"次へ\")",
+            "stdout": "不正\n次へ\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "try-flow",
+        "revision": "r7-c11-v1"
+      },
+      {
+        "question": "次のコードを実行すると、何が起きますか？",
+        "options": [
+          "年齢という戻り値が表示される",
+          "ValueErrorが伝わる",
+          "-4が表示される"
+        ],
+        "feedback": [
+          "年齢は例外メッセージです。",
+          "raise後は通常のreturnへ進みません。",
+          "負数は拒否されます。"
+        ],
+        "correct": 1,
+        "required": true,
+        "requirement_reason": "必須：明示的な例外",
+        "question_code": [
+          {
+            "code": "def age(n):\n    if n < 0:\n        raise ValueError(\"年齢\")\n    return n\nprint(age(-4))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def age(n):\n    if n < 0:\n        raise ValueError(\"年齢\")\n    return n\nprint(age(-4))",
+            "stdout": "",
+            "error": "ValueError",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "raise-path",
+        "revision": "r7-c11-v1"
+      },
+      {
+        "question": "次のコードで、画面出力と例外の関係はどうなりますか？",
+        "options": [
+          "片付けが表示され、例外は消える",
+          "何も表示されず例外だけ伝わる",
+          "片付けが表示され、例外は伝わる"
+        ],
+        "feedback": [
+          "後始末と捕捉は異なります。",
+          "伝播の前にfinallyが実行されます。",
+          "finallyは実行されますが例外を捕捉しません。"
+        ],
+        "correct": 2,
+        "required": true,
+        "requirement_reason": "必須：finallyの意味",
+        "question_code": [
+          {
+            "code": "try:\n    print(2 / 0)\nfinally:\n    print(\"片付け\")"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "try:\n    print(2 / 0)\nfinally:\n    print(\"片付け\")",
+            "stdout": "片付け\n",
+            "error": "ZeroDivisionError",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "cleanup-propagate",
+        "revision": "r7-c11-v1"
+      },
+      {
+        "question": "次の関数の契約は、変換できた1〜10の整数を返し、それ以外をValueErrorで拒否することです。入力\"11\"の失敗はどこで起きますか？",
+        "options": [
+          "整数変換後の範囲検証",
+          "intによる整数への変換",
+          "printによる値の表示"
+        ],
+        "feedback": [
+          "11の変換は成功し、ifの本体で例外を発生させます。",
+          "11は整数に変換できます。",
+          "printの引数を得る前に例外になります。"
+        ],
+        "correct": 0,
+        "required": true,
+        "requirement_reason": "必須：入力検証の段階",
+        "question_code": [
+          {
+            "code": "def amount(text):\n    n = int(text)\n    if n < 1 or n > 10:\n        raise ValueError(\"範囲外\")\n    return n\nprint(amount(\"11\"))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def amount(text):\n    n = int(text)\n    if n < 1 or n > 10:\n        raise ValueError(\"範囲外\")\n    return n\nprint(amount(\"11\"))",
+            "stdout": "",
+            "error": "ValueError",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "validate-range",
+        "revision": "r7-c11-v1"
+      },
+      {
+        "question": "次のコードは通常の経路だけを表示する練習です。表示される文字は何ですか？",
+        "options": [
+          "36",
+          "37",
+          "誤り"
+        ],
+        "feedback": [
+          "加算が行われます。",
+          "elseでn+1を表示します。",
+          "変換は成功します。"
+        ],
+        "correct": 1,
+        "required": false,
+        "requirement_reason": "任意：elseの追加転移",
+        "question_code": [
+          {
+            "code": "try:\n    n = int(\"36\")\nexcept ValueError:\n    print(\"誤り\")\nelse:\n    print(n + 1)"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "try:\n    n = int(\"36\")\nexcept ValueError:\n    print(\"誤り\")\nelse:\n    print(n + 1)",
+            "stdout": "37\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "try-else",
+        "revision": "r7-c11-v1"
+      },
+      {
+        "question": "次のコードとエラー表示の抜粋を読みます。例外が発生した関数名はどれですか？",
+        "options": [
+          "print",
+          "run_report",
+          "ratio"
+        ],
+        "correct": 2,
+        "feedback": [
+          "printに渡す値を得る前に失敗します。",
+          "run_reportはratioの呼出し元です。",
+          "最も内側の行はratioの除算です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：エラー表示から発生箇所を特定",
+        "question_code": [
+          {
+            "label": "プログラム",
+            "code": "def ratio(a, b):\n    return a / b\n\ndef run_report():\n    return ratio(12, 0)\nprint(run_report())"
+          },
+          {
+            "label": "エラー表示（抜粋）",
+            "code": "Traceback (most recent call last):\n  File \"report.py\", line 6, in <module>\n    print(run_report())\n  File \"report.py\", line 5, in run_report\n    return ratio(12, 0)\n  File \"report.py\", line 2, in ratio\n    return a / b\nZeroDivisionError: division by zero"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def ratio(a, b):\n    return a / b\n\ndef run_report():\n    return ratio(12, 0)\nprint(run_report())",
+            "stdout": "",
+            "mode": "exec",
+            "error": "ZeroDivisionError"
+          }
+        ],
+        "assessment": "traceback-display",
+        "revision": "r7-c11-v1"
+      },
+      {
+        "question": "次のコードで、0除算に対応するexceptだけがある場合に何が起きますか？",
+        "options": [
+          "0で割った、と表示する",
+          "ValueErrorが伝わる",
+          "終了だけを表示する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "0除算の処理は選ばれません。",
+          "変換失敗の型はValueErrorで、このexceptには対応しません。",
+          "未捕捉の例外で後続のprintには進みません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：想定外例外を捕捉しない",
+        "question_code": [
+          {
+            "code": "try:\n    print(int(\"two\"))\nexcept ZeroDivisionError:\n    print(\"0で割った\")\nprint(\"終了\")"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "try:\n    print(int(\"two\"))\nexcept ZeroDivisionError:\n    print(\"0で割った\")\nprint(\"終了\")",
+            "stdout": "",
+            "mode": "exec",
+            "error": "ValueError"
+          }
+        ],
+        "assessment": "handler-mismatch",
+        "revision": "r7-c11-v1"
+      },
+      {
+        "question": "次の関数は1〜5の整数だけを受け付ける仕様です。条件の境界に誤りがないか確認するため、最も適切な入力の組を選んでください。",
+        "options": [
+          "0、1、5、6",
+          "2、3、4、5",
+          "1、2、3、4"
+        ],
+        "correct": 0,
+        "feedback": [
+          "上下限の内外を確認できます。",
+          "下限と上下限の外を検査できません。",
+          "上限の外と下限の外が未検査です。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：境界テスト選定",
+        "question_code": [
+          {
+            "code": "def valid(n):\n    return 1 <= n <= 5\nprint(valid(1), valid(5))"
+          }
+        ],
+        "assessment_cases": [
+          {
+            "code": "def valid(n):\n    return 1 <= n <= 5\nprint(valid(1), valid(5))",
+            "stdout": "True True\n",
+            "mode": "exec"
+          }
+        ],
+        "assessment": "boundary-test",
+        "revision": "r7-c11-v1"
+      }
+    ],
+    "practice_count": 1
+  }
+]

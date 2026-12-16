@@ -27,7 +27,7 @@ with sync_playwright() as p:
             assert page.locator('#lesson-prose').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,ident)
             # F26: the prompt must remain visible while answer-only content is closed.
-            answer_counts={'R3-2.7':2,'R3-3.7':2,'R3-4.7':2,'R3-5.8':1,'R3-6.7':1,'R3-7.8':2,'R3-8.7':2,'R3-9.8':2,'R3-10.7':2}
+            answer_counts={'R3-2.7':2,'R3-3.7':2,'R3-4.7':2,'R3-5.8':1,'R3-6.7':1,'R3-7.8':2,'R3-8.7':2,'R3-9.8':2,'R3-10.7':2,'R3-11.7':1,'R3-12.7':1}
             folds=page.locator('#lesson-prose details[data-r7-answer]')
             assert folds.count()==answer_counts.get(ident,0),(ident,'answer fold count')
             if ident in answer_counts:

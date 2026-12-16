@@ -1,5 +1,4 @@
 # Pythonを読む — R7 最新引き継ぎ
-手動運用。第1〜10章72節内部承認済み。第9・10章限定独立再審査で旧10欠陥全解消、新規3問・変更2問合格。15節85問（必須68・任意17、章末初見23・必須21）、実行例63。候補 31cbeda1fe3bf22a985cf3dfb21cca23dc26b47e、CI 49698030156/job 153088081317 全26工程成功、旧57・新15fingerprint一致、差分台帳一致、旧82問の順序・旧実行例保全、変更2問revision更新。prepare artifact 16954526212の原稿Git blob一致、変更・追加13ケースの独立CPython3.13.5実行成功。局所合格syntax/syntax-checkの原稿JSON同一。両章資産索引変更で15指紋変化を説明。第9/10章の現行章別審査正本 docs/education/r7/reviews/chapter9-independent.json、docs/education/r7/reviews/chapter10-independent.json に合格と根拠。旧審査をround1-a42b601に保存。evidence・corrections・PROGRESS・pilot-status更新。
-次：実行チャット3へ「R7を再開してください」。第11・12章一括制作、著者点検、必要CI、fingerprint、独立審査資料を確定。既承認72節と承認記録・旧回答履歴を保全。deepcopyの実行は第18章で回収。status()の章別ゲート条件は実コードと保存記録を照合し、次回CIで実行回帰を確認。人間試読・実機・独立ブラウザ再実行・fingerprint独自再生成・Python record/status全体実行・旧全意味単位比較は未実施。正式公開・mainマージ・Codex再開禁止。
-
-担当交代：実行チャット3（新規チャット）へ移行。審査チャット1は継続。旧審査証拠内の担当名は歴史記録として保持し、現行担当は本HANDOFFとCONTINUITYを優先する。交代時点で72節の保存済みfingerprintとPROGRESS/pilot-statusの一致、全10章ゲート承認、9/10章独立審査合格を確認。新規原稿制作・CI再起動は実施せず、第11・12章は新担当で開始。
+実行チャット3・手動2章運用。第1〜10章72節内部承認を保全。第11・12章14節の初稿を作成し本編候補へ反映。第11章 36問（必須28、初見12）、実行例24、操作モデル3ケース／第12章 37問（必須33、初見12）、実行例23、操作モデル2ケース。初稿docs/education/r7/drafts、現行候補src/redesign-r3/chapter11.json・chapter12.json。章別辞典・資産索引・章末解答折りたたみ・必要CIを整備。既承認原稿・辞典・審査証拠は変更せず、新CIで72指紋を照合する。CI・新14指紋・著者残点検・独立審査は未完。詳細 docs/education/r7/reviews/chapter1112-evidence.json。
+次：実行チャット3で「R7を再開してください」。最新HEADと候補CIを確認し、失敗時は原因修正、成功時は実ログ照合、旧72指紋の不変、新14指紋・著者残点検（全段落・全問題、初出辞典の文脈、関連資産非退行）、章別審査資料とPROGRESS/pilot-status/HANDOFF保存。審査準備完了後のみ審査チャット1へ渡す。第18章でdeepcopy実行を回収。人間試読・実機・独立ブラウザ再実行は未実施。Codex休止・正式公開・mainマージ禁止。
+全担当共通：CONTINUITY.mdの「思考レベルの推奨」に従い続行ボタン・コピー指示の近くに中／高と理由を記載。次の著者残点検と修正は高推奨。
