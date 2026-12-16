@@ -1,0 +1,553 @@
+{
+  "candidate": "8062eb2a9eed8063c016ed5bef1d0f5c0a813e42",
+  "role": "author",
+  "status": "partial_semantic_audit_findings_saved",
+  "structural_inventory": "docs/education/r7/reviews/whole-audit-inventory-8062eb2.json",
+  "concept_graph": {
+    "nodes": 848,
+    "edges": 309,
+    "backwards": [],
+    "unknown_endpoints": [],
+    "missing_first_lesson": []
+  },
+  "definition_variants": 147,
+  "manual_semantic_scope": [
+    "期待結果・仕様・テストオラクルの導入・再使用（第1～13章カード、21章受入基準、27章検証）",
+    "代入・for文、引数・関数値、オブジェクト/型/同一性/クラス・インスタンス、例外の段階的説明",
+    "後半のAI計画・修正・記録・独立評価の本文と目標",
+    "全202節の定義文字列・本文量・設問構造の抽出。全147変種群の意味比較は未完"
+  ],
+  "issues": [
+    {
+      "id": "X-01",
+      "sections": [
+        "control-check",
+        "test-oracle",
+        "ai-test"
+      ],
+      "severity": "minor",
+      "affects_prerequisite": true,
+      "status": "proposal_not_applied",
+      "finding": "仕様に基づく期待結果を教える一方、仕様から独立に決めるという逆向きの表現が3箇所ある。全202節の本文・カード・設問に対する文字列検索で追加箇所なし。第1・5・13・21・27・28章の検証の鎖に関係。",
+      "fix": "仕様に基づき実装・実際値から独立、と限定。本文の正しい既存説明を維持。"
+    },
+    {
+      "id": "X-02",
+      "sections": [
+        "for-items"
+      ],
+      "severity": "minor",
+      "affects_prerequisite": true,
+      "status": "proposal_not_applied",
+      "finding": "for文の要素代入に対する局所用語カードが右辺/左辺のある通常代入文だけを定義する。本文のfor/inの説明は正しい。代入という操作と代入文の構文を区別する。",
+      "fix": "局所カードのみ明確化、参照 https://docs.python.org/3.14/reference/compound_stmts.html#the-for-statement"
+    },
+    {
+      "id": "X-03",
+      "sections": [
+        "function-values"
+      ],
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "status": "proposal_not_applied",
+      "finding": "引数を『値や記述』とするカードは対象と式を区別しない。第4章の呼出しと第16章の関数値、既存グローバル辞典の二義と接続。",
+      "fix": "実行時に渡す値と、それを指定する式の用語上の二義を明示。https://docs.python.org/3.14/glossary.html#term-argument"
+    },
+    {
+      "id": "X-04",
+      "sections": [
+        "dependency-risk"
+      ],
+      "severity": "minor",
+      "affects_prerequisite": false,
+      "status": "source_followup_open",
+      "finding": "CISAの現URL https://www.cisa.gov/sbom は再取得不能。アクセス障害の原因や全利用者でのリンク切れは未確定。CISA公式資料の存在は検索で確認、SPDXプロジェクトの直接説明ページを取得できた。",
+      "fix": "必要なら辞典・節出典に検証済み代替URLを加える。https://spdx.dev/unraveling-the-world-of-software-bill-of-materials-a-brief-guide/"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "control-check",
+      "path": "term_context.expected.explanation",
+      "before": "仕様から独立に求めた答えです。",
+      "after": "仕様に基づき、検査対象の実際の出力とは独立に求めた答えです。",
+      "reason": "仕様と独立に決めるという逆の意味を除く"
+    },
+    {
+      "id": "test-oracle",
+      "path": "term_context.expected.definition",
+      "before": "仕様から独立に決めた、得られるべき結果（値なら期待値）。",
+      "after": "仕様に基づき、検査対象の実装とは独立に決めた、得られるべき結果（値なら期待値）。",
+      "reason": "本文・第21章の受入基準と一致"
+    },
+    {
+      "id": "ai-test",
+      "path": "body",
+      "before": "仕様から独立に期待を決めたテストの結果",
+      "after": "仕様に基づき、検査対象の実装とは独立に期待結果を決めたテストの結果",
+      "reason": "検証の独立性の対象を正確化"
+    },
+    {
+      "id": "for-items",
+      "path": "term_context.assignment.definition",
+      "before": "右辺で得た対象を左辺で指定した場所や名前に対応付ける操作。",
+      "after": "対象を名前やその他の代入先へ対応付ける操作。",
+      "reason": "代入文に限らないforの代入を説明"
+    },
+    {
+      "id": "for-items",
+      "path": "term_context.assignment.explanation",
+      "before": "右辺で得た対象を左辺で指定した場所や名前に対応付ける操作。",
+      "after": "通常の代入文では右辺を評価して代入します。for文では反復から得た次の要素を代入先に対応付けます。",
+      "reason": "本文の実行過程と一致"
+    },
+    {
+      "id": "for-items",
+      "path": "term_context.assignment.example",
+      "before": "n = 3",
+      "after": "for n in counts: で各要素をnに代入する。",
+      "reason": "本文の具体例と対応"
+    },
+    {
+      "id": "function-values",
+      "path": "term_context.argument.definition",
+      "before": "呼出し時に関数へ渡す値や記述。",
+      "after": "呼出し時に関数へ渡す値。呼出し記述中の、その値を指定する式も引数と呼ぶことがある。",
+      "reason": "値と式の二義を明示、Python glossaryの説明と整合"
+    }
+  ],
+  "impact": {
+    "direct": [
+      "control-check",
+      "test-oracle",
+      "ai-test",
+      "for-items",
+      "function-values"
+    ],
+    "one_hop_fingerprint_candidates": [
+      "control-check",
+      "test-oracle",
+      "ai-test",
+      "for-items",
+      "function-values",
+      "range",
+      "accumulate",
+      "while-loop",
+      "loop-control",
+      "dict-walk",
+      "partition",
+      "assertion",
+      "test-level",
+      "test-quality",
+      "core-gate",
+      "git-basics",
+      "algorithm",
+      "correctness",
+      "comprehension",
+      "iteration",
+      "syntax2-check",
+      "rounding",
+      "dataclass",
+      "acceptance",
+      "review-diff",
+      "refactor",
+      "ai-read",
+      "ai-debug",
+      "ai-record"
+    ],
+    "conservative_semantic_dependency_closure": [
+      "control-check",
+      "test-oracle",
+      "ai-test",
+      "for-items",
+      "function-values",
+      "range",
+      "accumulate",
+      "count-filter",
+      "while-loop",
+      "loop-control",
+      "nested-loop",
+      "loop-check",
+      "dict-walk",
+      "sets",
+      "choose-structure",
+      "structure-check",
+      "hashable",
+      "object-check",
+      "assignment-symbol",
+      "syntax-check",
+      "debug",
+      "debug-check",
+      "decompose",
+      "effects",
+      "design-check",
+      "partition",
+      "assertion",
+      "test-level",
+      "test-quality",
+      "core-gate",
+      "git-basics",
+      "git-branch",
+      "env-check",
+      "algorithm",
+      "correctness",
+      "search",
+      "sort",
+      "complexity",
+      "measure",
+      "algo-check",
+      "assign-advanced",
+      "comprehension",
+      "iteration",
+      "lazy",
+      "syntax2-check",
+      "rounding",
+      "representation-check",
+      "module",
+      "import-execution",
+      "packages",
+      "install",
+      "docs-api",
+      "standard-tools",
+      "regex",
+      "pytest-use",
+      "annotations",
+      "multi-file-check",
+      "file-io",
+      "with-file",
+      "csv",
+      "json",
+      "file-errors",
+      "file-check",
+      "automation-mini",
+      "class-purpose",
+      "instance",
+      "class-method",
+      "class-attributes",
+      "composition",
+      "inheritance",
+      "dataclass",
+      "class-check",
+      "development-base-gate",
+      "requirements",
+      "acceptance",
+      "design-model",
+      "tradeoffs",
+      "plan",
+      "design-review",
+      "http",
+      "api-contract",
+      "http-code",
+      "auth-secret",
+      "remote-failure",
+      "api-check",
+      "db",
+      "schema",
+      "select",
+      "join-db",
+      "write-db",
+      "python-db",
+      "db-check",
+      "app-layers",
+      "web-ui",
+      "routing",
+      "service-data",
+      "state-session",
+      "ui-feedback",
+      "app-check",
+      "trust",
+      "access",
+      "dependency-risk",
+      "reliability",
+      "performance",
+      "privacy",
+      "risk-check",
+      "review-diff",
+      "refactor",
+      "ci",
+      "deploy",
+      "observe",
+      "rollback",
+      "maintenance-check",
+      "ai-context",
+      "ai-plan",
+      "ai-read",
+      "ai-debug",
+      "ai-security",
+      "ai-record",
+      "ai-gate",
+      "cap-select",
+      "cap-spec",
+      "cap-build",
+      "cap-verify",
+      "cap-change",
+      "cap-deliver"
+    ],
+    "note": "r6_pipeline.impact_hashesの1-hopは依存先の本文全体を含む。実fingerprint変化は再計算必須。依存閉包は再読候補であり、全節の実際の意味変更ではない。既承認候補は改変せず、提案を隔離保存。"
+  },
+  "chapter_density": [
+    {
+      "chapter": 1,
+      "title": "最初の実行とプログラムの役割",
+      "nonassessment": 5,
+      "median_prose_chars": 4052,
+      "median_terms": 22,
+      "examples": 16,
+      "min_prose": "run-modes"
+    },
+    {
+      "chapter": 2,
+      "title": "値と型、式を読む",
+      "nonassessment": 6,
+      "median_prose_chars": 2363,
+      "median_terms": 23,
+      "examples": 31,
+      "min_prose": "value"
+    },
+    {
+      "chapter": 3,
+      "title": "名前と代入、実行状態",
+      "nonassessment": 6,
+      "median_prose_chars": 1271,
+      "median_terms": 21,
+      "examples": 22,
+      "min_prose": "unbound"
+    },
+    {
+      "chapter": 4,
+      "title": "関数の利用と定義",
+      "nonassessment": 6,
+      "median_prose_chars": 1514,
+      "median_terms": 27.5,
+      "examples": 28,
+      "min_prose": "return-value"
+    },
+    {
+      "chapter": 5,
+      "title": "比較・条件・実行経路",
+      "nonassessment": 7,
+      "median_prose_chars": 788,
+      "median_terms": 13,
+      "examples": 25,
+      "min_prose": "if-basic"
+    },
+    {
+      "chapter": 6,
+      "title": "複数の値と順序",
+      "nonassessment": 6,
+      "median_prose_chars": 1086.5,
+      "median_terms": 18.5,
+      "examples": 34,
+      "min_prose": "index"
+    },
+    {
+      "chapter": 7,
+      "title": "反復・集計・探索",
+      "nonassessment": 7,
+      "median_prose_chars": 750,
+      "median_terms": 7,
+      "examples": 23,
+      "min_prose": "nested-loop"
+    },
+    {
+      "chapter": 8,
+      "title": "データ構造と使い分け",
+      "nonassessment": 6,
+      "median_prose_chars": 980.5,
+      "median_terms": 11.5,
+      "examples": 27,
+      "min_prose": "tuple"
+    },
+    {
+      "chapter": 9,
+      "title": "オブジェクト・参照・型の厳密化",
+      "nonassessment": 7,
+      "median_prose_chars": 741,
+      "median_terms": 5,
+      "examples": 32,
+      "min_prose": "args-object"
+    },
+    {
+      "chapter": 10,
+      "title": "Pythonの記述を体系化する I",
+      "nonassessment": 6,
+      "median_prose_chars": 964.5,
+      "median_terms": 8.5,
+      "examples": 27,
+      "min_prose": "symbols"
+    },
+    {
+      "chapter": 11,
+      "title": "エラー・例外・デバッグ",
+      "nonassessment": 6,
+      "median_prose_chars": 893,
+      "median_terms": 7,
+      "examples": 23,
+      "min_prose": "raise-cleanup"
+    },
+    {
+      "chapter": 12,
+      "title": "関数による設計・抽象化・スコープ",
+      "nonassessment": 6,
+      "median_prose_chars": 1032.5,
+      "median_terms": 6,
+      "examples": 24,
+      "min_prose": "arguments"
+    },
+    {
+      "chapter": 13,
+      "title": "テスト・検証・学習の統合",
+      "nonassessment": 6,
+      "median_prose_chars": 655,
+      "median_terms": 5,
+      "examples": 12,
+      "min_prose": "ai-test"
+    },
+    {
+      "chapter": 14,
+      "title": "実行環境・ファイル・Git",
+      "nonassessment": 6,
+      "median_prose_chars": 848,
+      "median_terms": 7,
+      "examples": 2,
+      "min_prose": "paths"
+    },
+    {
+      "chapter": 15,
+      "title": "アルゴリズム・正しさ・計算量",
+      "nonassessment": 6,
+      "median_prose_chars": 651.5,
+      "median_terms": 4,
+      "examples": 10,
+      "min_prose": "algorithm"
+    },
+    {
+      "chapter": 16,
+      "title": "Pythonの記述を体系化する II",
+      "nonassessment": 8,
+      "median_prose_chars": 683.5,
+      "median_terms": 4,
+      "examples": 21,
+      "min_prose": "conditional-expression"
+    },
+    {
+      "chapter": 17,
+      "title": "数値・文字・データの表現",
+      "nonassessment": 5,
+      "median_prose_chars": 936,
+      "median_terms": 5,
+      "examples": 14,
+      "min_prose": "format"
+    },
+    {
+      "chapter": 18,
+      "title": "モジュール・ライブラリ・依存関係",
+      "nonassessment": 9,
+      "median_prose_chars": 740,
+      "median_terms": 3,
+      "examples": 11,
+      "min_prose": "regex"
+    },
+    {
+      "chapter": 19,
+      "title": "ファイルとデータの入出力",
+      "nonassessment": 6,
+      "median_prose_chars": 656.5,
+      "median_terms": 3,
+      "examples": 12,
+      "min_prose": "with-file"
+    },
+    {
+      "chapter": 20,
+      "title": "クラス・オブジェクト指向・設計",
+      "nonassessment": 7,
+      "median_prose_chars": 726,
+      "median_terms": 3,
+      "examples": 16,
+      "min_prose": "class-method"
+    },
+    {
+      "chapter": 21,
+      "title": "要件・仕様・設計レビュー",
+      "nonassessment": 5,
+      "median_prose_chars": 846,
+      "median_terms": 5,
+      "examples": 5,
+      "min_prose": "acceptance"
+    },
+    {
+      "chapter": 22,
+      "title": "ネットワーク・HTTP・API",
+      "nonassessment": 6,
+      "median_prose_chars": 865.5,
+      "median_terms": 6.5,
+      "examples": 6,
+      "min_prose": "api-contract"
+    },
+    {
+      "chapter": 23,
+      "title": "データベースとSQL",
+      "nonassessment": 6,
+      "median_prose_chars": 839,
+      "median_terms": 6.5,
+      "examples": 6,
+      "min_prose": "select"
+    },
+    {
+      "chapter": 24,
+      "title": "アプリケーションの構造",
+      "nonassessment": 6,
+      "median_prose_chars": 833.5,
+      "median_terms": 4,
+      "examples": 6,
+      "min_prose": "routing"
+    },
+    {
+      "chapter": 25,
+      "title": "安全性・信頼性・性能",
+      "nonassessment": 6,
+      "median_prose_chars": 652,
+      "median_terms": 5,
+      "examples": 6,
+      "min_prose": "privacy"
+    },
+    {
+      "chapter": 26,
+      "title": "変更・保守・配備・運用",
+      "nonassessment": 6,
+      "median_prose_chars": 628.5,
+      "median_terms": 4.5,
+      "examples": 6,
+      "min_prose": "rollback"
+    },
+    {
+      "chapter": 27,
+      "title": "AI協働開発の統合",
+      "nonassessment": 6,
+      "median_prose_chars": 516,
+      "median_terms": 4,
+      "examples": 6,
+      "min_prose": "ai-debug"
+    },
+    {
+      "chapter": 28,
+      "title": "総合制作・改修プロジェクト",
+      "nonassessment": 1,
+      "median_prose_chars": 1686,
+      "median_terms": 2,
+      "examples": 0,
+      "min_prose": "cap-select"
+    }
+  ],
+  "legacy": {
+    "catalog_python_count": 96,
+    "catalog_math_count": 17,
+    "exhaustive_meaning_unit_comparison": "not_done",
+    "note": "章資産索引は過去証拠として維持。原文→新版の意味単位対照を別作業とする。"
+  },
+  "limitations": [
+    "文字数・カード数は優先度抽出に用い合格基準にしない。",
+    "全966問を教育意味まで独立再審査したとは扱わない。",
+    "全候補語個別除外台帳、旧意味単位比較、独立ブラウザ、実機、人間試読は未完。"
+  ]
+}
