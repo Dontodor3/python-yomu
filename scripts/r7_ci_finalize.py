@@ -304,6 +304,14 @@ def main():
         job_log_sha256=hashlib.sha256(raw_logs).hexdigest(),
         normalized_job_log_sha256=hashlib.sha256(logs.encode("utf-8")).hexdigest(),
         log_report_matched=True,review_packets="r7-pilot-evidence artifact; repository manuscripts canonical")
+    if isinstance(e.get("batch"),dict) and e["batch"].get("carry_chapters"):
+        require(e["batch"]["carry_chapters"]==[11,12],"unknown carry correction gate")
+        rp.check_chapter1112_corrections(project)
+        carry=e["carry_previous"]["fingerprints"]
+        verification["carry_corrections_passed"]=True
+        verification["carry_corrections_sha256"]=sha(R/"reviews"/"chapter1112-corrections.json")
+        verification["carry_changed_fingerprints"]=[k for k in carry if carry[k]!=new[k]]
+        verification["carry_unchanged_fingerprints"]=[k for k in carry if carry[k]==new[k]]
     correction=R/"reviews"/(stem+"-corrections.json")
     if correction.exists():
         # The pair-specific gate must actually execute this ledger check in verify.

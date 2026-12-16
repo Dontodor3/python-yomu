@@ -98,6 +98,13 @@ def check_plan(p):
                     result=subprocess.run([sys.executable,"-c",c["code"]],input=c.get("stdin",""),capture_output=True,text=True,timeout=10)
                     require(result.stdout==c["stdout"],f"draft stdout mismatch {l['id']}")
                     require(matches_exception(result,c["error"]) if c.get("error") else result.returncode==0,f"draft execution mismatch {l['id']}: expected {c.get('error') or 'success'}, actual exit {result.returncode}, final stderr {result.stderr.splitlines()[-1:]}")
+        else:
+            require(rec["sections"] == ids,"incomplete reviewed chapter")
+            manuscript=rp.load(rp.ROOT/rec["path"])
+            require([l["stable_id"] for l in manuscript]==ids,"reviewed draft scope")
+            require(all(i in p.current for i in ids),"reviewed chapter absent from build")
+            require(manuscript==[p.current[i][1] for i in ids],"reviewed draft differs from candidate")
+            require(rp.load(rp.ROOT/rec["terms_path"])==p.chapter_terms[int(chapter)],"reviewed dictionary differs")
     return plan
 
 def check_candidate(p, evidence_path):
@@ -118,6 +125,11 @@ def check_candidate(p, evidence_path):
     require(set(prior).isdisjoint(ids),"prior/candidate overlap")
     if e.get("status") != "approved":
         require(set(p.current)==set(prior)|set(ids),"unaccounted canonical lessons")
+    if e["batch"].get("carry_chapters"):
+        require(e["batch"]["carry_chapters"]==[11,12],"unknown carry ledger")
+        rp.check_chapter1112_corrections(p)
+        carry=e["carry_previous"]
+        require(set(carry["fingerprints"])==set(i for ch in (11,12) for i in rp.chapter_ids(p,str(ch))),"carry fingerprint scope")
     reports=rp.check_new_pair(p,tuple(map(str,chapters)))
     data={"approved_fingerprints":prior,"reports":reports,"approved_count":len(prior),"new_count":len(ids)}
     stem="chapter"+"".join(map(str,chapters))
