@@ -1,3 +1,5 @@
 # Pythonを読む — R7 最新引き継ぎ
 手動運用。第1〜10章72節内部承認済み。第9・10章限定独立再審査で旧10欠陥全解消、新規3問・変更2問合格。15節85問（必須68・任意17、章末初見23・必須21）、実行例63。候補 31cbeda1fe3bf22a985cf3dfb21cca23dc26b47e、CI 49698030156/job 153088081317 全26工程成功、旧57・新15fingerprint一致、差分台帳一致、旧82問の順序・旧実行例保全、変更2問revision更新。prepare artifact 16954526212の原稿Git blob一致、変更・追加13ケースの独立CPython3.13.5実行成功。局所合格syntax/syntax-checkの原稿JSON同一。両章資産索引変更で15指紋変化を説明。第9/10章の現行章別審査正本 docs/education/r7/reviews/chapter9-independent.json、docs/education/r7/reviews/chapter10-independent.json に合格と根拠。旧審査をround1-a42b601に保存。evidence・corrections・PROGRESS・pilot-status更新。
-次：実行チャット2へ「R7を再開してください」。第11・12章一括制作、著者点検、必要CI、fingerprint、独立審査資料を確定。既承認72節と承認記録・旧回答履歴を保全。deepcopyの実行は第18章で回収。status()の章別ゲート条件は実コードと保存記録を照合し、次回CIで実行回帰を確認。人間試読・実機・独立ブラウザ再実行・fingerprint独自再生成・Python record/status全体実行・旧全意味単位比較は未実施。正式公開・mainマージ・Codex再開禁止。
+次：実行チャット3へ「R7を再開してください」。第11・12章一括制作、著者点検、必要CI、fingerprint、独立審査資料を確定。既承認72節と承認記録・旧回答履歴を保全。deepcopyの実行は第18章で回収。status()の章別ゲート条件は実コードと保存記録を照合し、次回CIで実行回帰を確認。人間試読・実機・独立ブラウザ再実行・fingerprint独自再生成・Python record/status全体実行・旧全意味単位比較は未実施。正式公開・mainマージ・Codex再開禁止。
+
+担当交代：実行チャット3（新規チャット）へ移行。審査チャット1は継続。旧審査証拠内の担当名は歴史記録として保持し、現行担当は本HANDOFFとCONTINUITYを優先する。交代時点で72節の保存済みfingerprintとPROGRESS/pilot-statusの一致、全10章ゲート承認、9/10章独立審査合格を確認。新規原稿制作・CI再起動は実施せず、第11・12章は新担当で開始。
