@@ -1,5 +1,5 @@
 {
-  "status": "correction_ci_pending",
+  "status": "ready_for_limited_independent_re_review",
   "baseline": "9182328da8e543015cde2cf85dfb421a9d755326",
   "candidate_commit": "a6c506022b48b02f711b1d694e9033f2c8ca842d",
   "prior_approval": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
@@ -107,13 +107,98 @@
     ],
     "prior_content": "42 approved lessons unchanged, glossary additions scoped to new chapters, integrated gate verified against fingerprints",
     "review_instruction": "11欠陥グループの修正箇所・新規/変更問題と依存影響範囲のみ独立再審査。旧非影響部分は旧審査根拠再利用。章別資産索引変更で全15fingerprintが変化することを想定し、全原稿差分とCI実測を照合する。",
-    "correction_ledger": "docs/education/r7/reviews/chapter78-corrections.json"
+    "correction_ledger": "docs/education/r7/reviews/chapter78-corrections.json",
+    "final_re_review": {
+      "defect_groups": [
+        "C7-01",
+        "C7-02",
+        "C7-03",
+        "C7-04",
+        "C8-01",
+        "C8-02",
+        "C8-03",
+        "C8-04",
+        "C8-05",
+        "C8-06",
+        "C78-01"
+      ],
+      "changed_questions": [
+        {
+          "lesson": "range",
+          "index": 2,
+          "added": false
+        },
+        {
+          "lesson": "while-loop",
+          "index": 3,
+          "added": false
+        },
+        {
+          "lesson": "loop-check",
+          "index": 4,
+          "added": false
+        },
+        {
+          "lesson": "loop-check",
+          "index": 10,
+          "added": false
+        },
+        {
+          "lesson": "tuple",
+          "index": 4,
+          "added": true
+        },
+        {
+          "lesson": "sets",
+          "index": 5,
+          "added": true
+        },
+        {
+          "lesson": "sets",
+          "index": 6,
+          "added": true
+        },
+        {
+          "lesson": "choose-structure",
+          "index": 4,
+          "added": true
+        },
+        {
+          "lesson": "choose-structure",
+          "index": 5,
+          "added": true
+        },
+        {
+          "lesson": "structure-check",
+          "index": 12,
+          "added": true
+        }
+      ],
+      "changed_lessons": [
+        "for-items",
+        "range",
+        "accumulate",
+        "count-filter",
+        "while-loop",
+        "loop-control",
+        "nested-loop",
+        "loop-check",
+        "tuple",
+        "dictionary",
+        "dict-walk",
+        "sets",
+        "nested-data",
+        "choose-structure",
+        "structure-check"
+      ],
+      "old_evidence_reuse": "Nonaffected passages/questions: reuse previous checks; count-filter only wording and upstream impact; no full reread of chapters 1–6. All 15 need verdict for current fingerprint."
+    }
   },
   "ci": {
     "run_id": 49677214671,
     "job_id": 153016681280,
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "steps": [
       {
         "name": "Set up job",
@@ -177,72 +262,105 @@
       },
       {
         "name": "Run actions/upload-artifact@v4",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run pip install -r requirements-test.txt",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run python -m playwright install --with-deps chromium",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run python tests/redesign_r3_browser.py",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run python tests/r6_run_browser.py",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run python tests/r6_math_browser.py",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run python tests/r6_runtime.py",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Verify original assets and old version regression",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Run actions/upload-artifact@v4",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Post Run actions/setup-python@v5",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Post Run actions/setup-python@v5",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Post Run actions/checkout@v4",
-        "status": "pending",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16944043381,
+        "name": "r7-pilot-evidence",
+        "expired": false
+      },
+      {
+        "id": 16942968896,
+        "name": "r7-preview-html",
+        "expired": false
       }
     ]
   },
-  "fingerprints": null,
+  "fingerprints": {
+    "for-items": "3289c076e2c9cb62dfce21de47801f36963ef120b1075868d7f545ea7cb296fb",
+    "range": "3d9a13967ff9ffd99f0c1e6502cb0d97cc871ce9d08375d90579d19083d0ec56",
+    "accumulate": "1ff696f578043c0c3e879068abc3d11d998ca1dee2bbe07fa7fbea295da584ac",
+    "count-filter": "5a97056ec3a2c9031fab4d46db4a8f8670c6c137564d6e3ad8e5e6a6e4ab25d5",
+    "while-loop": "d1d9a6e2073241386a7309ad49a8fd8ffa71e8dbcddb32d0661e07fb2ae54545",
+    "loop-control": "6d68bfceef2de95a0d436f25800972d0fc846e8503cb3a323f694164112e1acf",
+    "nested-loop": "6abd24da1bb9abb3ff2c2143d3135bcc05ab3a52257603c53657c39e2eefd854",
+    "loop-check": "b1ba7aeb670fd11729019b9c1bdc29f87ebb27711f65d83bf012a8c90626f213",
+    "tuple": "4ebc7d83da9c7e96bf56a40575fe58fc3b5eac8ad7fcf1bb72c6a22cbf7bfc70",
+    "dictionary": "4bc9c1f6682dd3999007fdc6e73d52829e7649ef4037fe17ca6ffdf9b93020db",
+    "dict-walk": "46ab7a79f5e20e7ea800457b2412b1a6d85ddf8ec184e5f92487ec6edf850a6d",
+    "sets": "78a75197d5eb8c204387d067af09f20ce4ec032a3f4b6325f2271aad5be6e89a",
+    "nested-data": "643f9f0c8d18a8929ff9d797fecd24e513728b80e0bf3e9e1a912c6b44fd5863",
+    "choose-structure": "7741aa1a3e75d1d98c9bfc9fd97efe57961c55821d3db4a392780ab155ff89f8",
+    "structure-check": "29abdba09efdabec7cd4f18dedacb2eb86702f5851ede9954888077beb4acbb8"
+  },
   "author_review": {
     "status": "reviewed",
     "scope": "15節の原稿を著者が読み、コードの意味、初出用語と局所辞典、設問の条件・選択肢・解説、F25–27、初回評価・選択肢配置、前提・旧資産を点検。全問の作成・再読、用語位置修正、モデル説明、章末の条件付き収集・辞書items・二段階取得を追加/必須化。機械結果は未確定。",
     "limits": "独立審査ではない。旧版全意味単位の完全比較、全候補語の独立判定、人間試読・実機未実施。",
-    "mechanical_result": "pending",
+    "mechanical_result": "passed",
     "correction": {
       "scope": "修正箇所と新規/変更問を読み直し、出力・正答・誤答説明、前提、用語順、章末の問題可視/解答折りたたみ、旧質問順・版、選択肢の長さ/位置を点検。機械的な実行結果はCI待ち。",
       "remaining": "独立再審査、人間試読、物理端末、旧教材全意味単位の完全比較は未実施。"
@@ -252,14 +370,189 @@
   "physical_device": "not_run",
   "independent_review": "pending_limited_re_review",
   "publication": "prohibited",
-  "verification": null,
-  "next": {
-    "role": "author",
-    "chat": "実行チャット2",
-    "instruction": "R7を再開してください。",
-    "scope": "修正CI 49677214671 の完了後、全工程、差分台帳、旧42一致・新15fingerprintを確定して審査チャット1へ限定再審査を引き渡す。"
+  "verification": {
+    "candidate_commit": "a6c506022b48b02f711b1d694e9033f2c8ca842d",
+    "verified_head": "c20c8f7e32e4e4d82ddfb88f38434e7e06faa621",
+    "baseline": "ef25f0bdb48396379cf18623cd7258ab2589e103",
+    "approved_fingerprints": {
+      "run": "5bb507b1ce2dc66526ae3eed040bc4feaed927b64a878705cb0697f866cc835b",
+      "data-flow": "ecb2eb6bc877534e9cfa32fee801c04d9d4a97842becfff5e9849e0315772288",
+      "language": "6de0060b1260828da881706f9056db07f1ed8bd4f220dc7b77b6bb2ec336834d",
+      "run-modes": "a4e1f4856e78049cb60f48e8d11f1dd727a1b960cc6535a5af76711d8ac7ec4a",
+      "expect": "aaca4cb47e48abec5e04f065ce5439c27e150be1c38a7b1f8d86668da385380c",
+      "entry-check": "49ab57c61dd3c76b2330e8169f34d9798c466e2270ea2f6a584f685c5f181cf4",
+      "value": "ab11b6bf57ffdcc763d3b28c756a6358ebbecc08f45c899eefdaf2438f09a023",
+      "type": "95ca73315db2c192d0d864f5ffb1e366e853ebd0e15a20d48c7a47e304532a97",
+      "expr": "dce2960074c61651756f7387b9f7285beb5c364f3d6aec3bf7f782644ebf0e68",
+      "operator": "e96f5e90b85c00005c00820a2591b4efc910974204484d84681c7b883eb2fc7d",
+      "arith": "0989be23f1d926f9256bf609d6c972e063e82a6efcc2482b11535896f13a9197",
+      "precedence": "c2e2124f4068c4b018d62305aac1d6976ce24eca70ea9f03b8335426c628553a",
+      "value-check": "1a0357ea10af07e83c2052668aadf1c867019c5b5081ca4dc23dbc6e7f439481",
+      "name": "b0d38bdbd9e5eeb7786553cdb3f83c253f0223e681c72004fedbd1b4e026fcc7",
+      "name-rules": "dbb1dfeaf89563a8ed3769d1b925c13b8eed12a93481238023aa2a759f71782e",
+      "object-min": "3f89c4fd3a4ca2269461cf5028fa0fa23862e488695d89c5b67578208e96637a",
+      "rebind": "5b586805d8149a0a136b8440f6513e3294185c9db412d636ba784c31bfbe350e",
+      "statement": "84043fae5c6b07b9b4f82564de4a6e0f7c0927de8ed5ae9f6d3407790f661d9f",
+      "unbound": "0be5405ce559b9eed2434a307f1a2ea6f590a8d9ececf251870fd5250cb19e89",
+      "state-check": "27fcf8a15ba7161cc269818f6433e8736fa2066d7169a5fd95d02204896d53a9",
+      "call": "d81dc114ada2aacebd17a5a0c98b79692784aca2523d1531b77b0f7b7a424d2f",
+      "return-value": "dc9c576739e8621d5a76e99daaa0b4f08663ed538cd49a65ff9c4d013dde1904",
+      "define": "c105ef9e03ac28ef00d05b3a1076f9d0291ce955be44c316a2125608b852888c",
+      "call-frame": "35801bb0f9fe40f38242a2d50d4ab8f458b880f0e2f048f6dff9ec9a441bdab8",
+      "function-contract": "798853e271ffccc2d77888a3a1f5a4f74b1ffcd7d78c87a52f3512e6706ba11d",
+      "input-convert": "ed725ceb9737c1b79d52ddb376aa6f6b9716bc1652815ec4604c6a40980385d7",
+      "function-check": "b77ee4cf1e19b8441472f6a60c1c88ff8fb5255fe94b29da470da879082d703c",
+      "compare": "8e6b06e8e2a43a0f5a641e1f1e67b34a9eb897ccbaa1ba1eba8bbf42f67f07bf",
+      "if-basic": "5af8b4a90c7fa4233ead90c0946a0505434b3a0a8d2df1993d289c6a37874859",
+      "if-else": "0f5d26bac31df2ef91fbc8c8e6f9cbd5b5d0b4b50980b18d0494176817c842eb",
+      "boolean-logic": "fd11e7e56d3aa9061810fe95f280af54b724d8a5353f8f3da996c704dbbe08d3",
+      "short-circuit": "23f0800e7ef2503ccecaa6d2a34c464ffe99fda3cb373a30ff8f17e6228b1a9d",
+      "nested-if": "bea7879969c78a953afef3712d5e74b5a29b4665a07cfef9fc310af06dbc5a80",
+      "boundary": "02419d6991b4b661f3d5f56b886e5eb194cc7385048ecfafe3bb16b07926977e",
+      "control-check": "f7909a2701ced817461d02cf5c0a33b4b5d05f692d081d2f93443a5d7e150d1a",
+      "sequence": "81f5a2d19fead02388458d866d92c68cb3048c1fb217beeec3cd29a2046f3924",
+      "index": "8c6296a6fed6f3a7f5a06e077a7f910004e33916b68b56025a2d71bf49626fbb",
+      "slice": "b98778abd1c736d38d9a00323749c1e3f6fa4fdf34141a7f2a504b611f232806",
+      "mutate": "0edebc52dab8bb06ca6ad33cd3ec8012ef14651215f1fa288b7eb5b73b0cf034",
+      "method": "fad0d5a11a1c8859cc5f8b842d00742fd04d779dc6991ec180e38224c7df1d1b",
+      "text-ops": "ef673a7ab8d3243c4f7d2db2e8be6da696a1fe0bad964a67cf545af07caf6e7c",
+      "sequence-check": "337e97a5b87b346993705926039a344b0987d23e345080f7eefd925efce22b0d"
+    },
+    "approved_fingerprint_count": 42,
+    "approved_mismatch": [],
+    "approval_record_unchanged": true,
+    "approved_manuscripts_and_base_dictionary_byte_equal_verified_by_chapter78": true,
+    "prior_candidate_files": [
+      "HANDOFF.md",
+      "docs/education/r7/PROGRESS.json",
+      "docs/education/r7/assets/chapter7.md",
+      "docs/education/r7/assets/chapter8.md",
+      "docs/education/r7/reviews/chapter78-corrections.json",
+      "docs/education/r7/reviews/chapter78-evidence.json",
+      "docs/education/r7/reviews/pilot-status.json",
+      "scripts/r7_pipeline.py",
+      "src/redesign-r3/chapter7.json",
+      "src/redesign-r3/chapter8.json",
+      "src/redesign-r3/terms-chapter7.json",
+      "tests/test_r7_pipeline.py"
+    ],
+    "post_candidate_files": [
+      "HANDOFF.md",
+      "docs/education/r7/PROGRESS.json",
+      "docs/education/r7/reviews/chapter78-corrections.json",
+      "docs/education/r7/reviews/chapter78-evidence.json"
+    ],
+    "new_fingerprint_count": 15,
+    "changed_fingerprints": [
+      "for-items",
+      "range",
+      "accumulate",
+      "count-filter",
+      "while-loop",
+      "loop-control",
+      "nested-loop",
+      "loop-check",
+      "tuple",
+      "dictionary",
+      "dict-walk",
+      "sets",
+      "nested-data",
+      "choose-structure",
+      "structure-check"
+    ],
+    "unexplained_changes": [],
+    "reason": "Both chapter asset indexes are inputs to all section fingerprints; all 15 own lesson JSONs also have corrections. Dependency digests may additionally change. All prior 42 unchanged.",
+    "counts": [
+      {
+        "chapter": 7,
+        "questions": 40,
+        "required": 31,
+        "optional": 9,
+        "fresh": 10,
+        "fresh_required": 9,
+        "examples": 25,
+        "executed_question_model_cases": 38,
+        "choice_cues": {
+          "n": 40,
+          "positions": {
+            "0": 14,
+            "1": 14,
+            "2": 12
+          },
+          "longest_first": 12,
+          "longest_last": 13,
+          "shortest_first": 12,
+          "shortest_last": 8
+        },
+        "fresh_cues": {
+          "n": 10,
+          "positions": {
+            "0": 5,
+            "1": 4,
+            "2": 1
+          },
+          "longest_first": 5,
+          "longest_last": 5,
+          "shortest_first": 3,
+          "shortest_last": 2
+        },
+        "terms": 50
+      },
+      {
+        "chapter": 8,
+        "questions": 43,
+        "required": 34,
+        "optional": 9,
+        "fresh": 11,
+        "fresh_required": 10,
+        "examples": 31,
+        "executed_question_model_cases": 37,
+        "choice_cues": {
+          "n": 43,
+          "positions": {
+            "0": 12,
+            "1": 16,
+            "2": 15
+          },
+          "longest_first": 9,
+          "longest_last": 12,
+          "shortest_first": 13,
+          "shortest_last": 15
+        },
+        "fresh_cues": {
+          "n": 11,
+          "positions": {
+            "0": 5,
+            "1": 4,
+            "2": 2
+          },
+          "longest_first": 3,
+          "longest_last": 2,
+          "shortest_first": 6,
+          "shortest_last": 5
+        },
+        "terms": 66
+      }
+    ],
+    "all_steps_passed": true,
+    "delta_test_passed": true,
+    "question_model_cases": 75,
+    "all_candidate_runtime_examples": 243,
+    "browser_pages": 57,
+    "browser_widths": [
+      360,
+      393,
+      768,
+      1280
+    ],
+    "review_packets": "r7-pilot-evidence artifact; repo manuscripts and asset indexes canonical"
   },
-  "fingerprint_status": "15 new hashes pending; both chapter asset indexes changed, predicting all 15 changes. Preserve prior 42 approved fingerprints.",
+  "next": {
+    "role": "independent_ai",
+    "chat": "審査チャット1",
+    "instruction": "R7を再開してください。最新HANDOFF.md、chapter78-evidence.json、chapter78-corrections.jsonと旧chapter7/8-independent.jsonに従い、第7・8章の11欠陥グループの修正、新規6問・変更4問、変更・依存影響範囲を一括限定独立再審査してください。実原稿・章別資産索引・CI・全15新fingerprintを照合し、非影響部分と既承認42節の旧審査根拠は再利用してください。全合格なら第7・8章内部承認を確定し、現行版の章別審査記録・PROGRESS・pilot-status・HANDOFFを保存してください。旧審査記録は履歴で保全し、原稿修正は実行担当へ戻してください。正式公開・mainマージ・Codex再開は禁止。"
+  },
+  "fingerprint_status": "All 15 changed as predicted: chapter asset index changes affect every section, with actual lesson changes and prerequisite digests. Prior 42 unchanged; actual log verified.",
   "operation": "manual",
   "approval": "withheld_chapters_7_8",
   "previous_round": {
