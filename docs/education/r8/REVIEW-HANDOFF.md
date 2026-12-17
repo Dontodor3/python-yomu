@@ -37,3 +37,6 @@
 
 ## v5限定独立再審査実施済み（最新）
 docs/education/r8/reviews/q2-limited-rereview-v5-independent.json（cffed162、blob ee3f886c204f687c6a0c6392f7a38af37fddca75）。解消2/条件付き7/未解消1、conditional。前提閉包済み限定執筆可、共通テンプレート無制限量産・本番記録移行不可。次は著者による07〜09共通集約パッチと02/03局所・必要橋渡し、変更された共通ゲートのみ限定審査。全10群反復不要。実CI成功と対象7blob一致を確認済み。全節承認0。推奨思考レベル：中（限定修正の具体化済み）。最新HANDOFF優先。
+
+## v6 共通最終限定審査（最新、上記に優先）
+候補 93d54a5dd8b2ff09b709028fa3a4dd69ee2ddd21、検査 53f8f90a1241b5d8f0ca20158c8aba9ac7609476。docs/education/r8/reviews/q2-final-focused-v6-request.json と docs/education/r8/reviews/q2-v6-focused-correction-evidence.json を取得。v5で解消済01/05と旧CI、旧Git/HTTP、安全18+1を再利用、全10群の再審査は禁止。07–09共通設計と変更・間接影響のみ。CI50062290909成功、28新規/変更Python、27一致再利用、実Chromium4幅・実localStorage。A01/A02新規著者原稿は閉包済みの本制作（旧13目標/27辺/外部0）で、全節教育承認は別の通常バッチ審査。共通ゲート量産可否と残る局所依存条件を判断し保存。推奨思考レベル：中（限定範囲、成功証拠再利用）。
