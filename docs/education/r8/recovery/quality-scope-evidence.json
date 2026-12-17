@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-18",
+  "status": "LOCKED; mechanism tested locally; current representative content not changed",
+  "source": "cbfe88b3b37b0dec5281a5292a8288455d9d1ab6",
+  "checked_candidate": "29ee6ddf6a167a09b6f40e1a2d2c6235aa643e1a",
+  "inputs": [
+    "src/redesign-r3/chapter3.json (fixed source)",
+    "docs/education/r8/recovery/chapter3-revision.json (rebuild/r8 latest at b7d006f4)"
+  ],
+  "local_python_audit": {
+    "scope": {
+      "lessons": 7,
+      "questions": 36,
+      "choices": 108
+    },
+    "groups": {
+      "chapter_end/optional": {
+        "total": 6,
+        "patched": 6,
+        "unpatched": 0,
+        "shared_reason_text": 0
+      },
+      "chapter_end/required": {
+        "total": 6,
+        "patched": 6,
+        "unpatched": 0,
+        "shared_reason_text": 0
+      },
+      "page_extra/optional": {
+        "total": 7,
+        "patched": 7,
+        "unpatched": 0,
+        "shared_reason_text": 7
+      },
+      "page_extra/required": {
+        "total": 11,
+        "patched": 11,
+        "unpatched": 0,
+        "shared_reason_text": 11
+      },
+      "page_main/required": {
+        "total": 6,
+        "patched": 6,
+        "unpatched": 0,
+        "shared_reason_text": 6
+      }
+    },
+    "patch_coverage": {
+      "patched": 36,
+      "unpatched": []
+    },
+    "manual_check_shared_correct_reason": [
+      {
+        "question": "R3-3.7/0",
+        "mode": "add"
+      },
+      {
+        "question": "R3-3.7/1",
+        "mode": "add"
+      },
+      {
+        "question": "R3-3.7/2",
+        "mode": "add"
+      },
+      {
+        "question": "R3-3.7/3",
+        "mode": "add"
+      },
+      {
+        "question": "R3-3.7/4",
+        "mode": "add"
+      },
+      {
+        "question": "R3-3.7/5",
+        "mode": "add"
+      },
+      {
+        "question": "R3-3.7/6",
+        "mode": "add"
+      },
+      {
+        "question": "R3-3.7/7",
+        "mode": "add"
+      },
+      {
+        "question": "R3-3.7/8",
+        "mode": "add"
+      },
+      {
+        "question": "R3-3.7/9",
+        "mode": "add"
+      },
+      {
+        "question": "R3-3.7/10",
+        "mode": "add"
+      },
+      {
+        "question": "R3-3.7/11",
+        "mode": "add"
+      }
+    ],
+    "outside_scope_review_targets": [],
+    "limit": "An unpatched question may already be good. Shared wording is only a visible structural signal; different wording can be valid, identical wording can be poor. No semantic approval or actual rendered-UI verification.",
+    "selftest": "PASS scope omission, single missing question, missing choice and duplicate checks (where applicable)"
+  },
+  "negative_control": {
+    "patch": "actual chapter-end-only subset of current patch",
+    "patched": 12,
+    "unpatched": 24,
+    "require_complete_exit": 1
+  },
+  "manual_findings": [
+    {
+      "question": "R3-3.7/0",
+      "observed": "誤答a=6、b=8ではaの更新だけを説明、b=8の導出や正答の組を明示していない。",
+      "action": "show correct answer, step-by-step a and b updates, specific reason for selected wrong option"
+    },
+    {
+      "question": "R3-3.7/1",
+      "observed": "printを削除する誤答では表示が必須という理由のみで、どのように代入順を修正するか説明されない。",
+      "action": "show correct edit and the before/after state, then explain selected wrong option"
+    }
+  ],
+  "proposal": {
+    "status": "recommended for next permitted representative revision; not implemented here",
+    "text": "同じ解説の学習支援仕様を章末・通常・任意等で共有し、内容は設問固有にする。章末12問と例題を見直し、全36問108択の実表示・復習・戻る・回答保持を確認。既存の代表実物試験範囲に組み込む。"
+  },
+  "limits": [
+    "This is a source-and-patch comparison, not a new browser test or human trial.",
+    "Different correct reasoning can be expressed in different wording; the shared-string signal is not semantic proof.",
+    "Other chapters, worked examples embedded in body/detail, and public/recovery UI beyond prior evidence are not audited here.",
+    "No authoring outside representative scope; no formal publishing or lock changes."
+  ]
+}
