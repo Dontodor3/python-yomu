@@ -893,7 +893,7 @@
     "introduces": [
       "annotations"
     ],
-    "body": "<p>関数を呼ぶ側が、どの型の値を渡し、どの型を受け取ることが期待されるか分かると便利です。Pythonではその情報をコードに書けます。この記述を<span data-reviewed-term=\"c18_annotation\">型注釈</span>、型に関する手掛かりとして<span data-reviewed-term=\"c18_hint\">型ヒント</span>と呼びます。</p><pre><code>def label(n: int) -&gt; str:\n    return '番号:' + str(n)\nprint(label(4))\nprint(label('A'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>番号:4\n番号:A</pre></div><p>n: intはnに整数を渡す意図、-&gt; strは文字列を返す意図を示します。しかし通常のPythonはこの注釈だけで入力を拒否するわけではありません。label('A')でもstr(n)で文字列を作る処理が実行されます。型注釈を付けることと、入力型の検証を実装することは別です。</p><pre><code>def double(n: int) -&gt; int:\n    if type(n) is not int:\n        raise TypeError('整数が必要')\n    return n * 2\nprint(double(3))\ntry:\n    double('3')\nexcept TypeError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n拒否</pre></div><p>この例はtype(n) is not intという条件を実行して、組み込みint型そのもの以外を拒否します。文字列を渡すとTypeErrorになるのは注釈ではなくifとraiseの処理のためです。サブクラスも許す契約ならisinstanceなど別の判定を選びます。型注釈だけでは値の範囲や単位も表し切れないので、仕様・説明・テストを併用します。</p><p>通常のプログラムの実行とは別に、コードを解析して型の不整合などを報告する<span data-reviewed-term=\"c18_checker\">静的型チェッカー</span>があります。例えばintを要求する関数にstrを渡している箇所を指摘できます。使う道具や設定によって検出できる範囲は異なり、全ての不具合を見つけるものではありません。</p><p>list[int]は整数を要素とするリストという型ヒント、int | Noneは整数またはNoneという意図の表現です。これらは型の組み合わせを読むための記法であり、詳細は必要時に<a href=\"https://docs.python.org/3.14/library/typing.html\">typingの公式資料</a>で調べます。</p><h3>型だけでは表現できない条件</h3><p>例えば年齢を受け取る関数の引数にintと注釈しても、負の整数を拒否するか、上限を設けるかはその注釈から分かりません。静的型チェッカーが整数の引数を認めても、年齢の仕様を満たすことまでは保証しません。型注釈は読む人と解析する道具に型の意図を伝え、実行時の条件は必要に応じ別のコードで検査します。AIの生成コードでは、型の意図・値の制約・実際の拒否処理が一致しているかを調べます。</p>",
+    "body": "<p>関数を呼ぶ側が、どの<span data-reviewed-term=\"type\">型</span>の値を渡し、どの型を受け取ることが期待されるか分かると便利です。Pythonではその情報をコードに書けます。この記述を<span data-reviewed-term=\"c18_annotation\">型注釈</span>、型に関する手掛かりとして<span data-reviewed-term=\"c18_hint\">型ヒント</span>と呼びます。</p><pre><code>def label(n: int) -&gt; str:\n    return '番号:' + str(n)\nprint(label(4))\nprint(label('A'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>番号:4\n番号:A</pre></div><p>n: intはnに整数を渡す意図、-&gt; strは文字列を返す意図を示します。しかし通常のPythonはこの注釈だけで入力を拒否するわけではありません。label('A')でもstr(n)で文字列を作る処理が実行されます。型注釈を付けることと、入力型の検証を実装することは別です。</p><pre><code>def double(n: int) -&gt; int:\n    if type(n) is not int:\n        raise TypeError('整数が必要')\n    return n * 2\nprint(double(3))\ntry:\n    double('3')\nexcept TypeError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n拒否</pre></div><p>この例はtype(n) is not intという条件を実行して、組み込みint型そのもの以外を拒否します。文字列を渡すとTypeErrorになるのは注釈ではなくifとraiseの処理のためです。サブクラスも許す契約ならisinstanceなど別の判定を選びます。型注釈だけでは値の範囲や単位も表し切れないので、仕様・説明・テストを併用します。</p><p>通常のプログラムの実行とは別に、コードを解析して型の不整合などを報告する<span data-reviewed-term=\"c18_checker\">静的型チェッカー</span>があります。例えばintを要求する関数にstrを渡している箇所を指摘できます。使う道具や設定によって検出できる範囲は異なり、全ての不具合を見つけるものではありません。</p><p>list[int]は整数を要素とするリストという型ヒント、int | Noneは整数またはNoneという意図の表現です。これらは型の組み合わせを読むための記法であり、詳細は必要時に<a href=\"https://docs.python.org/3.14/library/typing.html\">typingの公式資料</a>で調べます。</p><h3>型だけでは表現できない条件</h3><p>例えば年齢を受け取る関数の引数にintと注釈しても、負の整数を拒否するか、上限を設けるかはその注釈から分かりません。静的型チェッカーが整数の引数を認めても、年齢の仕様を満たすことまでは保証しません。型注釈は読む人と解析する道具に型の意図を伝え、実行時の条件は必要に応じ別のコードで検査します。AIの生成コードでは、型の意図・値の制約・実際の拒否処理が一致しているかを調べます。</p>",
     "detail": "",
     "examples": [
       {
@@ -910,6 +910,7 @@
       }
     ],
     "terms": [
+      "type",
       "c18_annotation",
       "c18_hint",
       "c18_checker"
@@ -929,6 +930,11 @@
         "definition": "コードを通常実行せずに型の整合性などを解析する道具。",
         "explanation": "型ヒントと呼出しの整合を調べます。",
         "example": "型の不一致の報告"
+      },
+      "type": {
+        "definition": "対象が取り得る値や対応する操作を定める種類。",
+        "explanation": "引数や戻り値について期待される種類を注釈で表します。",
+        "example": "int"
       }
     },
     "question": "関数定義のn: intは何を表していますか？",

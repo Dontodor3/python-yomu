@@ -567,7 +567,7 @@
     "introduces": [
       "format"
     ],
-    "body": "<p>測定した温度23.5を一覧表で23.50℃と表示したいとします。値を別の数に変える必要はなく、表示に使う文字列を作ればよい場合です。引用符の前にfを付ける<span data-reviewed-term=\"f_string\">f文字列</span>では波括弧の中の式を評価して、その結果を埋め込めます。</p><pre><code>n = 23.5\ntext = f'{n:.2f}℃'\nprint(text)\nprint(type(text))\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>23.50℃\n&lt;class 'str'&gt;\n23.5</pre></div><p>{n:.2f}ではコロンの左に式n、右に<span data-reviewed-term=\"format_spec\">書式指定</span>を書きます。.2fは小数点以下2桁の固定小数点表記を指定し、℃はそのまま文字列の内容になります。type(text)は文字列型strを示します。textは文字列ですが、元のnはfloatの23.5のままです。</p><p>数を丸めたものを計算に使う場合と、文字を整える場合では、同じ3.14という表示でも扱いが異なります。</p><pre><code>n = 3.14159\nrounded = round(n, 2)\ntext = format(n, '.2f')\nprint(rounded * 2)\nprint(text * 2)\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6.28\n3.143.14\n3.14159</pre></div><p>round(n, 2)はこの例ではfloatの3.14を返します。format(n, '.2f')は文字列を返すので、*2は文字列を二度繰り返します。formatは書式を整える機能であって元の数の精度を増すものではありません。計算は必要な精度で行い、最後に表示用の文字列を作る方が意図に合うことがあります。</p><p>コード上の引用符や<span data-reviewed-term=\"escape_sequence\">エスケープシーケンス</span>と、得られる文字列の内容も区別します。</p><pre><code>label = 'A\\nB'\nprint(label)\nprint(len(label))\nprint(len(r'A\\nB'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\n3\n4</pre></div><p>通常の文字列リテラル中の\\nは一つの改行文字になります。raw文字列リテラルのr'A\\nB'ではこの例のバックスラッシュとnを別々の文字として保持するので長さ4です。引用符は範囲を指定する記号で、内容には含まれません。ファイル形式や通信形式には独自の規則があり、単に画面で整って見える表記をそのまま保存形式とすることが適切とは限りません。</p>",
+    "body": "<p>測定した温度23.5を一覧表で23.50℃と表示したいとします。値を別の数に変える必要はなく、表示に使う文字列を作ればよい場合です。引用符の前にfを付ける<span data-reviewed-term=\"f_string\">f文字列</span>では波括弧の中の<span data-reviewed-term=\"expression\">式</span>を評価して、その結果を埋め込めます。</p><pre><code>n = 23.5\ntext = f'{n:.2f}℃'\nprint(text)\nprint(type(text))\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>23.50℃\n&lt;class 'str'&gt;\n23.5</pre></div><p>{n:.2f}ではコロンの左に式n、右に<span data-reviewed-term=\"format_spec\">書式指定</span>を書きます。.2fは小数点以下2桁の固定小数点表記を指定し、℃はそのまま文字列の内容になります。type(text)は文字列型strを示します。textは文字列ですが、元のnはfloatの23.5のままです。</p><p>数を丸めたものを計算に使う場合と、文字を整える場合では、同じ3.14という表示でも扱いが異なります。</p><pre><code>n = 3.14159\nrounded = round(n, 2)\ntext = format(n, '.2f')\nprint(rounded * 2)\nprint(text * 2)\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6.28\n3.143.14\n3.14159</pre></div><p>round(n, 2)はこの例ではfloatの3.14を返します。format(n, '.2f')は文字列を返すので、*2は文字列を二度繰り返します。formatは書式を整える機能であって元の数の精度を増すものではありません。計算は必要な精度で行い、最後に表示用の文字列を作る方が意図に合うことがあります。</p><p>コード上の引用符や<span data-reviewed-term=\"escape_sequence\">エスケープシーケンス</span>と、得られる文字列の内容も区別します。</p><pre><code>label = 'A\\nB'\nprint(label)\nprint(len(label))\nprint(len(r'A\\nB'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\n3\n4</pre></div><p>通常の文字列リテラル中の\\nは一つの改行文字になります。raw文字列リテラルのr'A\\nB'ではこの例のバックスラッシュとnを別々の文字として保持するので長さ4です。引用符は範囲を指定する記号で、内容には含まれません。ファイル形式や通信形式には独自の規則があり、単に画面で整って見える表記をそのまま保存形式とすることが適切とは限りません。</p>",
     "detail": "\n<h3>任意：引用符と表記の指定</h3><p>文字列を一重引用符で囲むか二重引用符で囲むかは、通常その内容を変えません。例えば 'りんご' と \"りんご\" は同じ内容です。' \"A\" 'のように外側を一重引用符にすると、内側の二重引用符は文字列の内容になります。通常の文字列リテラルで \\t はタブ、\\\\ は一つのバックスラッシュを指定します。三重引用符は複数行の文字列を記述するときにも使えます。外側の記号と得られる内容を区別します。</p><p>f'{7:03d}'は文字列007を作りますが、f'{1234:03d}'は1234です。03dは最低三桁の整数表記であり、長い番号を切り詰めません。f'{12000:,}'は12,000、f'{0.25:.0%}'は25%を作ります。これらは数を別の値に変える処理ではありません。f文字列の中で波括弧そのものを表示したい場合は {{ と }} を使います。書式を暗記せず、目的に合うものを公式資料から調べてください。<a href=\"#lesson/6.4\">旧引用符・エスケープ</a>、<a href=\"#lesson/6.8\">旧書式指定</a>も参照できます。</p>",
     "examples": [
       {
@@ -591,6 +591,7 @@
     ],
     "terms": [
       "f_string",
+      "expression",
       "format_spec",
       "escape_sequence"
     ],
@@ -609,6 +610,11 @@
         "definition": "バックスラッシュなどで通常の記述とは異なる文字を指定する記法。",
         "explanation": "\\nは一つの改行文字を表します。",
         "example": "'A\\nB'"
+      },
+      "expression": {
+        "definition": "評価によって値を得る種類の記述。",
+        "explanation": "f文字列の中で値を得て文字列に埋め込みます。",
+        "example": "f'{n + 1}'"
       }
     },
     "question": "次のコードの表示は何ですか？",

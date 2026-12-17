@@ -16,7 +16,7 @@
     "introduces": [
       "class-purpose"
     ],
-    "body": "<p>商品を数える小さなカウンタを考えます。現在の個数を保持し、必要に応じて1増やすという処理です。辞書と関数を使えば次のように表せます。</p><pre><code>def increase(counter):\n    counter['count'] += 1\n\nc = {'count': 2}\nincrease(c)\nprint(c['count'])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3</pre></div><p>辞書のcountは現在の個数を表します。対象がある時点で保持している情報を<span data-reviewed-term=\"c20_state\">状態</span>と呼び、その対象に対して行える処理を<span data-reviewed-term=\"c20_behavior\">振る舞い</span>と呼びます。この例では辞書に状態を保持し、increaseという関数で変更しています。</p><p>Pythonでは、関連する情報や処理を一つの種類として定義する方法もあります。次の例ではclassで種類を定義し、Counter(2)で個別のカウンタを用意します。selfは各処理の対象を指し、__init__は初期値を設定する処理です。その種類を<span data-reviewed-term=\"class_concept\">クラス</span>と呼び、class文で定義できます。</p><pre><code>class Counter:\n    def __init__(self, count):\n        self.count = count\n\n    def increase(self):\n        self.count += 1\n\nc = Counter(2)\nc.increase()\nprint(c.count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3</pre></div><p>class Counter:から字下げされた範囲がクラスの定義です。Counter(2)によって個別のカウンタを得ます。selfは処理の対象となるカウンタを指す名前で、self.countはその個数です。__init__で初期状態を設定し、increaseで個数を増やします。詳しい実行の順序は次の二節で扱います。</p><div class=\"edu-table\"><table><thead><tr><th>役割</th><th>辞書と関数</th><th>クラス</th></tr></thead><tbody><tr><td>個数の保持</td><td>c['count']</td><td>c.count</td></tr><tr><td>個数を増やす</td><td>increase(c)</td><td>c.increase()</td></tr><tr><td>表示する値</td><td>3</td><td>3</td></tr></tbody></table></div><p>表の各行は、同じ役割を二つの構成でどう表しているかを対応させています。結果は同じです。対象を中心としてプログラムを構成する考え方を<span data-reviewed-term=\"c20_oop\">オブジェクト指向</span>と呼びます。クラスはそのために利用できる仕組みの一つです。</p><p>対象ごとに状態を保持し、多くの処理から利用するときはクラスが役立つ場合があります。一方、二つの数を足すだけの処理なら関数だけで十分です。クラスを使用したという事実だけでは、設計がよいとは判断できません。</p><h3>種類と個別の対象の関係</h3><p>Counterはカウンタという種類を表すクラスです。Counter(2)で得る対象はその種類に属する個別のオブジェクトです。Pythonでは組み込みのintやlistもクラスであり、整数3やリスト[1, 2]はそれぞれのインスタンスです。自分でクラスを作ることは、新しい種類の対象とその操作を定義することに相当します。クラス自身もPythonで扱えるオブジェクトです。第9章の型とオブジェクトの説明をここへ接続します。</p>",
+    "body": "<p>商品を数える小さなカウンタを考えます。現在の個数を保持し、必要に応じて1増やすという処理です。辞書と<span data-reviewed-term=\"function\">関数</span>を使えば次のように表せます。</p><pre><code>def increase(counter):\n    counter['count'] += 1\n\nc = {'count': 2}\nincrease(c)\nprint(c['count'])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3</pre></div><p>辞書のcountは現在の個数を表します。対象がある時点で保持している情報を<span data-reviewed-term=\"c20_state\">状態</span>と呼び、その対象に対して行える処理を<span data-reviewed-term=\"c20_behavior\">振る舞い</span>と呼びます。この例では辞書に状態を保持し、increaseという関数で変更しています。</p><p>Pythonでは、関連する情報や処理を一つの種類として定義する方法もあります。次の例ではclassで種類を定義し、Counter(2)で個別のカウンタを用意します。selfは各処理の対象を指し、__init__は初期値を設定する処理です。その種類を<span data-reviewed-term=\"class_concept\">クラス</span>と呼び、class文で定義できます。</p><pre><code>class Counter:\n    def __init__(self, count):\n        self.count = count\n\n    def increase(self):\n        self.count += 1\n\nc = Counter(2)\nc.increase()\nprint(c.count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3</pre></div><p>class Counter:から字下げされた範囲がクラスの定義です。Counter(2)によって個別のカウンタを得ます。selfは処理の対象となるカウンタを指す名前で、self.countはその個数です。__init__で初期状態を設定し、increaseで個数を増やします。詳しい実行の順序は次の二節で扱います。</p><div class=\"edu-table\"><table><thead><tr><th>役割</th><th>辞書と関数</th><th>クラス</th></tr></thead><tbody><tr><td>個数の保持</td><td>c['count']</td><td>c.count</td></tr><tr><td>個数を増やす</td><td>increase(c)</td><td>c.increase()</td></tr><tr><td>表示する値</td><td>3</td><td>3</td></tr></tbody></table></div><p>表の各行は、同じ役割を二つの構成でどう表しているかを対応させています。結果は同じです。対象を中心としてプログラムを構成する考え方を<span data-reviewed-term=\"c20_oop\">オブジェクト指向</span>と呼びます。クラスはそのために利用できる仕組みの一つです。</p><p>対象ごとに状態を保持し、多くの処理から利用するときはクラスが役立つ場合があります。一方、二つの数を足すだけの処理なら関数だけで十分です。クラスを使用したという事実だけでは、設計がよいとは判断できません。</p><h3>種類と個別の対象の関係</h3><p>Counterはカウンタという種類を表すクラスです。Counter(2)で得る対象はその種類に属する個別のオブジェクトです。Pythonでは組み込みのintやlistもクラスであり、整数3やリスト[1, 2]はそれぞれのインスタンスです。自分でクラスを作ることは、新しい種類の対象とその操作を定義することに相当します。クラス自身もPythonで扱えるオブジェクトです。第9章の型とオブジェクトの説明をここへ接続します。</p>",
     "detail": "",
     "examples": [
       {
@@ -33,6 +33,7 @@
       }
     ],
     "terms": [
+      "function",
       "c20_state",
       "c20_behavior",
       "class_concept",
@@ -58,6 +59,11 @@
         "definition": "関連する状態と処理を持つ対象を中心にプログラムを構成する考え方。",
         "explanation": "対象の責務と相互作用を考える。",
         "example": "カウンタとその増加操作"
+      },
+      "function": {
+        "definition": "呼び出すことで定められた処理を行い、正常終了時に値を返す対象。",
+        "explanation": "情報を保持する辞書と、それを処理する関数を組み合わせます。",
+        "example": "個数を増やす関数"
       }
     },
     "question": "二つの数を受け取って合計を返すだけの処理について、適切な判断はどれですか？",
@@ -126,7 +132,7 @@
     "introduces": [
       "instance"
     ],
-    "body": "<p>同じ種類のカウンタでも、商品Aを3個、商品Bを8個と、別々の個数を保持したい場合があります。クラスで定められた種類の個別のオブジェクトを<span data-reviewed-term=\"instance_concept\">インスタンス</span>と呼びます。</p><pre><code>class Meter:\n    def __init__(self, value):\n        self.value = value\n\na = Meter(3)\nb = Meter(8)\nprint(a.value, b.value)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3 8\nFalse</pre></div><p>Meter(3)とMeter(8)という呼び出しで、この例では別々のインスタンスが得られます。生成過程では、通常、新たな対象を作る処理と初期状態を設定する処理が行われます。<span data-reviewed-term=\"c20_init\">__init__</span>は後者を担当します。__init__そのものがオブジェクトを作って返すわけではありません。</p><p>第一引数<span data-reviewed-term=\"c20_self\">self</span>には対象が渡されます。Meter(3)の初期化ではaが後に参照する対象、Meter(8)の初期化ではbが後に参照する対象です。引数valueには、それぞれ3と8が渡されます。self.value = valueはその対象にvalueという<span data-reviewed-term=\"attribute_concept\">属性</span>を設定します。このように対象ごとに設定する属性を<span data-reviewed-term=\"c20_instance_attr\">インスタンス属性</span>と呼びます。</p><div class=\"edu-table\"><table><thead><tr><th>名前から参照する対象</th><th>種類</th><th>value</th></tr></thead><tbody><tr><td>a</td><td>Meter</td><td>3</td></tr><tr><td>b</td><td>Meter</td><td>8</td></tr></tbody></table></div><p>この表では各行が別のインスタンスです。右端はその属性値です。aとbは同じクラスのインスタンスですが、isの結果はFalseなので同一のオブジェクトではありません。</p><pre><code>class Box:\n    def __init__(self, size):\n        self.size = size\n\nleft = Box(4)\nright = Box(4)\nleft.size = 9\nprint(left.size, right.size)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>left.sizeへの代入はleftの対象に対する変更です。rightは別のインスタンスなので、この例では影響しません。属性にリストなどを格納した場合、同じリストを二つの対象から参照していれば共有が起き得ます。インスタンスが別であることと、その属性が参照する対象がすべて別であることは区別します。</p><h3>生成・初期化・束縛を順に読む</h3><p>本文のa = Meter(3)では、まず右辺のMeter(3)を評価します。通常は新しいインスタンスが作られ、初期化の処理にその対象と整数3が渡されます。self.value = valueで、その対象のvalue属性を3に関連付けます。初期化が正常に終わると、呼出しから得られたインスタンスを左辺のaに関連付けます。初期化の時点でaという名前が必要なのではありません。</p><p>b = Meter(8)も別の対象について同じ流れで行われます。二つの名前から同じクラスの別の対象を参照していても、個別の状態をそれぞれ持てます。<a href=\"#lesson/3.2.1\">旧教材の型・クラス・インスタンスの図</a>も参照できます。</p>",
+    "body": "<p>同じ種類のカウンタでも、商品Aを3個、商品Bを8個と、別々の個数を保持したい場合があります。<span data-reviewed-term=\"class_concept\">クラス</span>で定められた種類の個別のオブジェクトを<span data-reviewed-term=\"instance_concept\">インスタンス</span>と呼びます。</p><pre><code>class Meter:\n    def __init__(self, value):\n        self.value = value\n\na = Meter(3)\nb = Meter(8)\nprint(a.value, b.value)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3 8\nFalse</pre></div><p>Meter(3)とMeter(8)という呼び出しで、この例では別々のインスタンスが得られます。生成過程では、通常、新たな対象を作る処理と初期状態を設定する処理が行われます。<span data-reviewed-term=\"c20_init\">__init__</span>は後者を担当します。__init__そのものがオブジェクトを作って返すわけではありません。</p><p>第一引数<span data-reviewed-term=\"c20_self\">self</span>には対象が渡されます。Meter(3)の初期化ではaが後に参照する対象、Meter(8)の初期化ではbが後に参照する対象です。引数valueには、それぞれ3と8が渡されます。self.value = valueはその対象にvalueという<span data-reviewed-term=\"attribute_concept\">属性</span>を設定します。このように対象ごとに設定する属性を<span data-reviewed-term=\"c20_instance_attr\">インスタンス属性</span>と呼びます。</p><div class=\"edu-table\"><table><thead><tr><th>名前から参照する対象</th><th>種類</th><th>value</th></tr></thead><tbody><tr><td>a</td><td>Meter</td><td>3</td></tr><tr><td>b</td><td>Meter</td><td>8</td></tr></tbody></table></div><p>この表では各行が別のインスタンスです。右端はその属性値です。aとbは同じクラスのインスタンスですが、isの結果はFalseなので同一のオブジェクトではありません。</p><pre><code>class Box:\n    def __init__(self, size):\n        self.size = size\n\nleft = Box(4)\nright = Box(4)\nleft.size = 9\nprint(left.size, right.size)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>left.sizeへの代入はleftの対象に対する変更です。rightは別のインスタンスなので、この例では影響しません。属性にリストなどを格納した場合、同じリストを二つの対象から参照していれば共有が起き得ます。インスタンスが別であることと、その属性が参照する対象がすべて別であることは区別します。</p><h3>生成・初期化・束縛を順に読む</h3><p>本文のa = Meter(3)では、まず右辺のMeter(3)を評価します。通常は新しいインスタンスが作られ、初期化の処理にその対象と整数3が渡されます。self.value = valueで、その対象のvalue属性を3に関連付けます。初期化が正常に終わると、呼出しから得られたインスタンスを左辺のaに関連付けます。初期化の時点でaという名前が必要なのではありません。</p><p>b = Meter(8)も別の対象について同じ流れで行われます。二つの名前から同じクラスの別の対象を参照していても、個別の状態をそれぞれ持てます。<a href=\"#lesson/3.2.1\">旧教材の型・クラス・インスタンスの図</a>も参照できます。</p>",
     "detail": "",
     "examples": [
       {
@@ -143,6 +149,7 @@
       }
     ],
     "terms": [
+      "class_concept",
       "instance_concept",
       "c20_init",
       "c20_self",
@@ -174,6 +181,11 @@
         "definition": "個別のインスタンスに設定された属性。",
         "explanation": "Meterのvalueは個別の対象に設定されます。",
         "example": "self.value = value"
+      },
+      "class_concept": {
+        "definition": "オブジェクトの種類と対応する処理などを定めるもの。",
+        "explanation": "一つのクラスから別々の対象を作れます。",
+        "example": "Counter"
       }
     },
     "question": "Meter(3)の初期化中、selfは何を参照していますか？",
@@ -341,7 +353,7 @@
     "introduces": [
       "class-attributes"
     ],
-    "body": "<p>複数のカバンを管理するとき、それぞれ別の持ち物リストを持たせたいとします。クラスの定義内でリストを一度作った場合と、対象を初期化するたびに作った場合では結果が異なります。</p><pre><code>class Bag:\n    items = []\n\na = Bag()\nb = Bag()\na.items.append('pen')\nprint(a.items, b.items)\nprint(a.items is b.items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['pen'] ['pen']\nTrue</pre></div><p>items = []はクラスの定義の実行時に一度リストを作り、クラスBag自身に属性を設定します。このような属性を<span data-reviewed-term=\"c20_class_attr\">クラス属性</span>と呼びます。この例ではa.items、b.itemsはどちらも同じクラス上のリストを取得しています。クラス属性がインスタンスにコピーされたのではありません。aとbは別対象ですが、どちらからもBag.itemsの同じリストを取得しています。</p><p>次は初期化するたびにリストを作ります。</p><pre><code>class Bag:\n    def __init__(self):\n        self.items = []\n\na = Bag()\nb = Bag()\na.items.append('pen')\nprint(a.items, b.items)\nprint(a.items is b.items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['pen'] []\nFalse</pre></div><p>self.items = []は初期化のたびに新しいリストを作り、それぞれの対象に設定します。個別の対象に設定された属性を<span data-reviewed-term=\"c20_instance_attr\">インスタンス属性</span>と呼びます。aとbのリストは別なので一方に追加しても他方は空です。</p><div class=\"edu-table\"><table><thead><tr><th>比較項目</th><th>クラスに一つ設定したリスト</th><th>初期化ごとに作るリスト</th></tr></thead><tbody><tr><td>参照するリスト</td><td>aとbで共有</td><td>aとbで独立</td></tr><tr><td>aにpenを追加したときのb</td><td>['pen']</td><td>[]</td></tr></tbody></table></div><p>ここでの共有はリストへの参照の共有です。クラスが同じだからといって、すべての個別属性が共有されるわけではありません。</p><pre><code>class Label:\n    text = 'common'\n\na = Label()\nb = Label()\na.text = 'local'\nprint(a.text, b.text, Label.text)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>local common common</pre></div><p>単純な属性について、a.textで対応する値を調べる<span data-reviewed-term=\"c20_attr_lookup\">属性検索</span>では個別の属性が利用できればそれを使い、なければクラス側などを調べます。a.text = 'local'はこの例では個別属性を設定します。b.textとLabel.textはcommonのままです。共有リストをappendで変更する操作とは異なります。</p><p>属性検索の厳密な規則にはプロパティなどの仕組みも関わります。今は通常の属性の例に限定し、全属性に対する万能な規則だと思わないようにします。</p><h3>属性に代入することと参照先を変更すること</h3><p>共有リストを持つBagの例で、a.items.append('pen')は取得したリストの内容を変更します。これに対しa.items = []と書けば、単純な属性のこの例ではaに新しい個別属性を設定します。もとのクラス属性のリストを空にする操作ではありません。その後a.itemsから得られるリストとb.itemsから得られるリストが違うことがあります。AIがこの二つの処理を置き換えた場合、変更される属性と共有されている対象の両方を確認します。</p>",
+    "body": "<p>複数のカバンを管理するとき、それぞれ別の持ち物リストを持たせたいとします。<span data-reviewed-term=\"class_concept\">クラス</span>の定義内でリストを一度作った場合と、対象を初期化するたびに作った場合では結果が異なります。</p><pre><code>class Bag:\n    items = []\n\na = Bag()\nb = Bag()\na.items.append('pen')\nprint(a.items, b.items)\nprint(a.items is b.items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['pen'] ['pen']\nTrue</pre></div><p>items = []はクラスの定義の実行時に一度リストを作り、クラスBag自身に属性を設定します。このような属性を<span data-reviewed-term=\"c20_class_attr\">クラス属性</span>と呼びます。この例ではa.items、b.itemsはどちらも同じクラス上のリストを取得しています。クラス属性がインスタンスにコピーされたのではありません。aとbは別対象ですが、どちらからもBag.itemsの同じリストを取得しています。</p><p>次は初期化するたびにリストを作ります。</p><pre><code>class Bag:\n    def __init__(self):\n        self.items = []\n\na = Bag()\nb = Bag()\na.items.append('pen')\nprint(a.items, b.items)\nprint(a.items is b.items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['pen'] []\nFalse</pre></div><p>self.items = []は初期化のたびに新しいリストを作り、それぞれの対象に設定します。個別の対象に設定された属性を<span data-reviewed-term=\"c20_instance_attr\">インスタンス属性</span>と呼びます。aとbのリストは別なので一方に追加しても他方は空です。</p><div class=\"edu-table\"><table><thead><tr><th>比較項目</th><th>クラスに一つ設定したリスト</th><th>初期化ごとに作るリスト</th></tr></thead><tbody><tr><td>参照するリスト</td><td>aとbで共有</td><td>aとbで独立</td></tr><tr><td>aにpenを追加したときのb</td><td>['pen']</td><td>[]</td></tr></tbody></table></div><p>ここでの共有はリストへの参照の共有です。クラスが同じだからといって、すべての個別属性が共有されるわけではありません。</p><pre><code>class Label:\n    text = 'common'\n\na = Label()\nb = Label()\na.text = 'local'\nprint(a.text, b.text, Label.text)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>local common common</pre></div><p>単純な属性について、a.textで対応する値を調べる<span data-reviewed-term=\"c20_attr_lookup\">属性検索</span>では個別の属性が利用できればそれを使い、なければクラス側などを調べます。a.text = 'local'はこの例では個別属性を設定します。b.textとLabel.textはcommonのままです。共有リストをappendで変更する操作とは異なります。</p><p>属性検索の厳密な規則にはプロパティなどの仕組みも関わります。今は通常の属性の例に限定し、全属性に対する万能な規則だと思わないようにします。</p><h3>属性に代入することと参照先を変更すること</h3><p>共有リストを持つBagの例で、a.items.append('pen')は取得したリストの内容を変更します。これに対しa.items = []と書けば、単純な属性のこの例ではaに新しい個別属性を設定します。もとのクラス属性のリストを空にする操作ではありません。その後a.itemsから得られるリストとb.itemsから得られるリストが違うことがあります。AIがこの二つの処理を置き換えた場合、変更される属性と共有されている対象の両方を確認します。</p>",
     "detail": "",
     "examples": [
       {
@@ -364,6 +376,7 @@
       }
     ],
     "terms": [
+      "class_concept",
       "c20_class_attr",
       "c20_instance_attr",
       "c20_attr_lookup"
@@ -383,6 +396,11 @@
         "definition": "属性名に対して対応する対象を取得する仕組み。",
         "explanation": "単純な例では個別属性がなければクラス属性も検索される。",
         "example": "bag.items"
+      },
+      "class_concept": {
+        "definition": "オブジェクトの種類と対応する処理などを定めるもの。",
+        "explanation": "クラス側の情報と各対象の情報を区別します。",
+        "example": "クラスの属性"
       }
     },
     "question": "Bagのクラス属性itemsを二つの対象が参照しています。a.items.append('pen')の影響はどれですか？",
@@ -666,7 +684,7 @@
     "introduces": [
       "dataclass"
     ],
-    "body": "<p>名前と個数のような複数の値をまとめるクラスでは、各引数を同じ名前の属性へ設定する定型的な初期化が多くなります。</p><pre><code>class Record:\n    def __init__(self, name, count):\n        self.name = name\n        self.count = count\n\nitem = Record('A', 3)\nprint(item.name, item.count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A 3</pre></div><p>標準ライブラリdataclassesを利用すると、このような記録を短く記述できます。次の@dataclassはクラス定義に処理を適用し、name: strなどの型注釈で指定した項目（フィールド）から初期化などを用意する記法です。</p><pre><code>from dataclasses import dataclass\n\n@dataclass\nclass Record:\n    name: str\n    count: int\n\nitem = Record('A', 3)\nprint(item)\nprint(item.name, item.count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>Record(name='A', count=3)\nA 3</pre></div><p>from dataclasses import dataclassは標準ライブラリの機能を読み込みます。@dataclassはクラス定義に処理を適用する<span data-reviewed-term=\"c20_decorator\">デコレータ</span>の記法です。dataclassによって処理されたクラスを<span data-reviewed-term=\"c20_dataclass\">データクラス</span>と呼びます。ここではnameとcountの型注釈をもとに初期化のメソッドなどが生成されます。Record('A', 3)で値が設定され、print(item)では生成された表現が表示されます。</p><p>型注釈name: strとcount: intは、型に関する情報を表します。dataclassを使っただけで入力が必ずその型か検証されるわけではありません。入力条件の検査は必要に応じて実装します。また、データクラスも通常のクラスと同じく、自分で処理を定義できます。</p><pre><code>from dataclasses import dataclass, field\n\n@dataclass\nclass Basket:\n    items: list = field(default_factory=list)\n\na = Basket()\nb = Basket()\na.items.append('A')\nprint(a.items, b.items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A'] []</pre></div><p>itemsの既定値を個別に作りたい場合には、fieldの<span data-reviewed-term=\"c20_default_factory\">default_factory</span>を利用できます。ここでlistは新しいリストを作る呼出し可能な対象です。default_factory=listによって既定値が必要な各インスタンスに別のリストが用意されます。items: list = []と直接書くと、現在のdataclassesではこのような可変既定値の指定は拒否されます。</p><p>dataclassの設定により生成するメソッドを変えることもできます。デコレータの実装方法まで暗記する必要はありません。何が自動生成され、何を自分で検査する必要があるかを公式資料で確認してください。</p>",
+    "body": "<p>名前と個数のような複数の値をまとめる<span data-reviewed-term=\"class_concept\">クラス</span>では、各引数を同じ名前の属性へ設定する定型的な初期化が多くなります。</p><pre><code>class Record:\n    def __init__(self, name, count):\n        self.name = name\n        self.count = count\n\nitem = Record('A', 3)\nprint(item.name, item.count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A 3</pre></div><p>標準ライブラリdataclassesを利用すると、このような記録を短く記述できます。次の@dataclassはクラス定義に処理を適用し、name: strなどの型注釈で指定した項目（フィールド）から初期化などを用意する記法です。</p><pre><code>from dataclasses import dataclass\n\n@dataclass\nclass Record:\n    name: str\n    count: int\n\nitem = Record('A', 3)\nprint(item)\nprint(item.name, item.count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>Record(name='A', count=3)\nA 3</pre></div><p>from dataclasses import dataclassは標準ライブラリの機能を読み込みます。@dataclassはクラス定義に処理を適用する<span data-reviewed-term=\"c20_decorator\">デコレータ</span>の記法です。dataclassによって処理されたクラスを<span data-reviewed-term=\"c20_dataclass\">データクラス</span>と呼びます。ここではnameとcountの型注釈をもとに初期化のメソッドなどが生成されます。Record('A', 3)で値が設定され、print(item)では生成された表現が表示されます。</p><p>型注釈name: strとcount: intは、型に関する情報を表します。dataclassを使っただけで入力が必ずその型か検証されるわけではありません。入力条件の検査は必要に応じて実装します。また、データクラスも通常のクラスと同じく、自分で処理を定義できます。</p><pre><code>from dataclasses import dataclass, field\n\n@dataclass\nclass Basket:\n    items: list = field(default_factory=list)\n\na = Basket()\nb = Basket()\na.items.append('A')\nprint(a.items, b.items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A'] []</pre></div><p>itemsの既定値を個別に作りたい場合には、fieldの<span data-reviewed-term=\"c20_default_factory\">default_factory</span>を利用できます。ここでlistは新しいリストを作る呼出し可能な対象です。default_factory=listによって既定値が必要な各インスタンスに別のリストが用意されます。items: list = []と直接書くと、現在のdataclassesではこのような可変既定値の指定は拒否されます。</p><p>dataclassの設定により生成するメソッドを変えることもできます。デコレータの実装方法まで暗記する必要はありません。何が自動生成され、何を自分で検査する必要があるかを公式資料で確認してください。</p>",
     "detail": "",
     "examples": [
       {
@@ -689,6 +707,7 @@
       }
     ],
     "terms": [
+      "class_concept",
       "c20_decorator",
       "c20_dataclass",
       "c20_default_factory"
@@ -708,6 +727,11 @@
         "definition": "データクラスのフィールドで、必要時に既定値を作る引数。",
         "explanation": "listを指定すると個別に新しいリストを作れる。",
         "example": "field(default_factory=list)"
+      },
+      "class_concept": {
+        "definition": "オブジェクトの種類と対応する処理などを定めるもの。",
+        "explanation": "複数の属性を持つ対象の種類を定義します。",
+        "example": "データを保持するクラス"
       }
     },
     "question": "@dataclassを使用したRecordで自動生成される機能の例はどれですか？",
@@ -777,7 +801,7 @@
     "introduces": [
       "class-check"
     ],
-    "body": "<p>これまでのクラスに関する知識を使い、状態、参照、メソッドの呼出し先、設計の選択を判断します。まず復習例で確認してください。</p><pre class=\"prediction\">class Tray:\n    def __init__(self):\n        self.goods = []\n\nfirst = Tray()\nsecond = Tray()\nfirst.goods.append('book')\nprint(first.goods, second.goods)</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>class Tray:\n    def __init__(self):\n        self.goods = []\n\nfirst = Tray()\nsecond = Tray()\nfirst.goods.append('book')\nprint(first.goods, second.goods)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['book'] []</pre></div><p>初期化のたびに別のリストを作るため、firstの変更はsecondに現れません。表示値だけでなく、どの対象が同一であるか、どこでリストが生成されたかを説明できることが重要です。</p></details><h3>章内評価</h3><p>以降は初見の例です。各問いは独立しています。クラスの書き方を暗記するのではなく、コードの追跡と設計判断を行ってください。任意問題は飛ばせます。</p>",
+    "body": "<p>これまでの<span data-reviewed-term=\"class_concept\">クラス</span>に関する知識を使い、<span data-reviewed-term=\"c20_state\">状態</span>、参照、メソッドの呼出し先、設計の選択を判断します。まず復習例で確認してください。</p><pre class=\"prediction\">class Tray:\n    def __init__(self):\n        self.goods = []\n\nfirst = Tray()\nsecond = Tray()\nfirst.goods.append('book')\nprint(first.goods, second.goods)</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>class Tray:\n    def __init__(self):\n        self.goods = []\n\nfirst = Tray()\nsecond = Tray()\nfirst.goods.append('book')\nprint(first.goods, second.goods)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['book'] []</pre></div><p>初期化のたびに別のリストを作るため、firstの変更はsecondに現れません。表示値だけでなく、どの対象が同一であるか、どこでリストが生成されたかを説明できることが重要です。</p></details><h3>章内評価</h3><p>以降は初見の例です。各問いは独立しています。クラスの書き方を暗記するのではなく、コードの追跡と設計判断を行ってください。任意問題は飛ばせます。</p>",
     "detail": "",
     "examples": [
       {
@@ -787,8 +811,22 @@
         "task": "個別のリストの変更を確認。"
       }
     ],
-    "terms": [],
-    "term_context": {},
+    "terms": [
+      "class_concept",
+      "c20_state"
+    ],
+    "term_context": {
+      "class_concept": {
+        "definition": "オブジェクトの種類と対応する処理などを定めるもの。",
+        "explanation": "種類の定義と各対象の状態を区別して読解します。",
+        "example": "クラスから作る複数の対象"
+      },
+      "c20_state": {
+        "definition": "ある時点で対象が保持している情報。",
+        "explanation": "各対象が保持する値を追います。",
+        "example": "個別のカウンタの個数"
+      }
+    },
     "question": "同じクラスから作った二つの個別対象について、種類と同一性を区別する理由は何ですか？",
     "options": [
       "同じ種類でも別の状態を持てるから",

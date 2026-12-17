@@ -299,7 +299,7 @@
     "introduces": [
       "assertion"
     ],
-    "body": "<p>1個180円の商品をn個購入するとき、0以上の整数nを受け取って合計の整数円を返す関数を検証します。実行結果を毎回目で確認する代わりに、成立するはずの条件をコードに書いて確認できます。この考え方を<span data-reviewed-term=\"c13_assertion\">アサーション</span>と呼び、Pythonではassert文が利用できます。</p><pre><code>def cost(n):\n    return n * 180\n\nassert cost(2) == 360\nassert cost(5) == 900\nprint(\"検査完了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>検査完了</pre></div><p>最初のassertの後ろの式は、cost(2)が返した360と期待値360を比較するのでTrueになります。続く比較もTrueであり、最後の表示に到達します。assert自体は成功時に何も表示しません。</p><pre><code>def cost(n):\n    return n * 160\n\nassert cost(3) == 540\nprint(\"検査完了\")</code></pre><p>こちらのcost(3)は480を返すため、540との比較はFalseです。そのとき<span data-reviewed-term=\"c13_assertion_error\">AssertionError</span>という<span data-reviewed-term=\"exception\">例外</span>が発生します。この例では例外を捕捉していないので最後のprintは実行されません。実行環境によってはトレースバックに行番号などが表示されます。</p><h3>テストを繰り返し実行する</h3><p>検査手順をまとめた関数を<span data-reviewed-term=\"c13_test_function\">テスト関数</span>と呼びます。関数定義を実行しただけでは中の検査は行われません。次の例ではtest_cost()を呼び出して二つの条件を確かめています。</p><pre><code>def cost(n):\n    return n * 180\n\ndef test_cost():\n    assert cost(0) == 0\n    assert cost(4) == 720\n\ntest_cost()\nprint(\"OK\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>OK</pre></div><p>後の章ではテスト関数を自動で見つけ、複数の結果をまとめて報告する道具を学びます。ここではassertの動作を先に理解します。</p><h3>利用者の入力を拒否する処理には使わない</h3><p>Pythonでは最適化を指定して実行するとassert文が省略される場合があります。したがって不正入力の拒否やアクセス権確認をassertだけに任せてはいけません。負の個数を拒否する仕様なら、ifで判定して必要に応じて<span data-reviewed-term=\"value_error\">ValueError</span>を発生させます。テストのassertはその契約が守られたかを調べるものです。テストを通過することは全入力についての証明ではありません。</p>",
+    "body": "<p>1個180円の商品をn個購入するとき、0以上の整数nを受け取って合計の整数円を返す関数を<span data-reviewed-term=\"verification_r3\">検証</span>します。実行結果を毎回目で確認する代わりに、成立するはずの条件をコードに書いて確認できます。この考え方を<span data-reviewed-term=\"c13_assertion\">アサーション</span>と呼び、Pythonではassert文が利用できます。</p><pre><code>def cost(n):\n    return n * 180\n\nassert cost(2) == 360\nassert cost(5) == 900\nprint(\"検査完了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>検査完了</pre></div><p>最初のassertの後ろの式は、cost(2)が返した360と期待値360を比較するのでTrueになります。続く比較もTrueであり、最後の表示に到達します。assert自体は成功時に何も表示しません。</p><pre><code>def cost(n):\n    return n * 160\n\nassert cost(3) == 540\nprint(\"検査完了\")</code></pre><p>こちらのcost(3)は480を返すため、540との比較はFalseです。そのとき<span data-reviewed-term=\"c13_assertion_error\">AssertionError</span>という<span data-reviewed-term=\"exception\">例外</span>が発生します。この例では例外を捕捉していないので最後のprintは実行されません。実行環境によってはトレースバックに行番号などが表示されます。</p><h3>テストを繰り返し実行する</h3><p>検査手順をまとめた関数を<span data-reviewed-term=\"c13_test_function\">テスト関数</span>と呼びます。関数定義を実行しただけでは中の検査は行われません。次の例ではtest_cost()を呼び出して二つの条件を確かめています。</p><pre><code>def cost(n):\n    return n * 180\n\ndef test_cost():\n    assert cost(0) == 0\n    assert cost(4) == 720\n\ntest_cost()\nprint(\"OK\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>OK</pre></div><p>後の章ではテスト関数を自動で見つけ、複数の結果をまとめて報告する道具を学びます。ここではassertの動作を先に理解します。</p><h3>利用者の入力を拒否する処理には使わない</h3><p>Pythonでは最適化を指定して実行するとassert文が省略される場合があります。したがって不正入力の拒否やアクセス権確認をassertだけに任せてはいけません。負の個数を拒否する仕様なら、ifで判定して必要に応じて<span data-reviewed-term=\"value_error\">ValueError</span>を発生させます。テストのassertはその契約が守られたかを調べるものです。テストを通過することは全入力についての証明ではありません。</p>",
     "detail": "",
     "examples": [
       {
@@ -323,6 +323,7 @@
       }
     ],
     "terms": [
+      "verification_r3",
       "c13_assertion",
       "c13_assertion_error",
       "exception",
@@ -354,6 +355,11 @@
         "definition": "値が処理の許容条件を満たさない場合などの例外。",
         "explanation": "負の個数を拒否する契約で使用できます。",
         "example": "raise ValueError"
+      },
+      "verification_r3": {
+        "definition": "仕様や根拠と照合して動作が正しいかを確かめること。",
+        "explanation": "期待する金額と実際の戻り値を照合します。",
+        "example": "assert cost(2) == 360"
       }
     },
     "question": "通常のPythonで次のコードを実行するとどうなりますか？",
@@ -825,7 +831,7 @@
     "introduces": [
       "core-gate"
     ],
-    "body": "<p>この節では第1〜13章で学んだコード読解と検証を組み合わせます。<span data-reviewed-term=\"specification\">仕様</span>から期待する結果を決め、コードの実行を追い、差があればどこを修正するか説明します。新しい文法を暗記することが目的ではありません。</p><h3>確認用の例題</h3><p>整数のリストから正の整数だけを数える関数です。空のリストでは0、0は数えず、元のリストは変更しない仕様です。下のコードが表示する二つの値を予測してください。</p><pre class=\"prediction\">def count_valid(values):\n    count = 0\n    for n in values:\n        if n &gt;= 0:\n            count += 1\n    return count\n\nprint(count_valid([3, 0, -2]))\nprint(count_valid([]))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>def count_valid(values):\n    count = 0\n    for n in values:\n        if n &gt;= 0:\n            count += 1\n    return count\n\nprint(count_valid([3, 0, -2]))\nprint(count_valid([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n0</pre></div><p>最初の呼出しでは3と0がn &gt;= 0を満たすので2を返します。期待値は1です。空のリストでは反復が一度も行われず0を返し、仕様に合います。比較をn &gt; 0へ直し、正・0・負の値と空のリストで検査します。元のリストを変更しない条件も検査対象です。例えば実行前の内容を別のリストに保存し、呼出し後の内容と比較できます。</p></details><h3>章末評価の取り組み方</h3><p>以下は独立した問題です。初回はAIに答えを尋ねず、仕様とコードを読み、根拠を考えて選択してください。必須問題は前半の基礎読解に必要な範囲、任意問題は追加の確認なので飛ばして構いません。回答後の解説を読んで理由を確かめます。</p><p>AIを用いた制作では、仕様、失敗する入力と期待、変えてはいけない条件を伝えて修正を依頼し、結果を独立に検査します。AIなしの初回読解とAIありの制作結果は別に記録します。この章の評価は前半の理解を確認するものであり、後半の実務的な開発環境まで習得したことを意味しません。</p><h3>任意：AIを利用した制作の練習</h3><p>飛ばしても基本ルートの評価は下がりません。整数のリストから0以上の要素だけの合計を返し、元のリストを変更しない関数をAIに作ってもらうとします。先に[-3, 0, 4, 6]なら10、空なら0と決め、実際の生成コードを読んで実行します。別の入力も一つ選んでください。結果が違えば期待値と実際の値、維持条件を伝え、修正後は以前正しかった条件も再確認します。制作の<span data-reviewed-term=\"c13_evidence\">検証証拠</span>はコードの版・入力・期待・実結果として保存します。これは上の初回評価とは別の任意活動です。</p>",
+    "body": "<p>この節では第1〜13章で学んだコード読解と<span data-reviewed-term=\"verification_r3\">検証</span>を組み合わせます。<span data-reviewed-term=\"specification\">仕様</span>から期待する結果を決め、コードの実行を追い、差があればどこを修正するか説明します。新しい文法を暗記することが目的ではありません。</p><h3>確認用の例題</h3><p>整数のリストから正の整数だけを数える関数です。空のリストでは0、0は数えず、元のリストは変更しない仕様です。下のコードが表示する二つの値を予測してください。</p><pre class=\"prediction\">def count_valid(values):\n    count = 0\n    for n in values:\n        if n &gt;= 0:\n            count += 1\n    return count\n\nprint(count_valid([3, 0, -2]))\nprint(count_valid([]))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>def count_valid(values):\n    count = 0\n    for n in values:\n        if n &gt;= 0:\n            count += 1\n    return count\n\nprint(count_valid([3, 0, -2]))\nprint(count_valid([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n0</pre></div><p>最初の呼出しでは3と0がn &gt;= 0を満たすので2を返します。期待値は1です。空のリストでは反復が一度も行われず0を返し、仕様に合います。比較をn &gt; 0へ直し、正・0・負の値と空のリストで検査します。元のリストを変更しない条件も検査対象です。例えば実行前の内容を別のリストに保存し、呼出し後の内容と比較できます。</p></details><h3>章末評価の取り組み方</h3><p>以下は独立した問題です。初回はAIに答えを尋ねず、仕様とコードを読み、根拠を考えて選択してください。必須問題は前半の基礎読解に必要な範囲、任意問題は追加の確認なので飛ばして構いません。回答後の解説を読んで理由を確かめます。</p><p>AIを用いた制作では、仕様、失敗する入力と期待、変えてはいけない条件を伝えて修正を依頼し、結果を独立に検査します。AIなしの初回読解とAIありの制作結果は別に記録します。この章の評価は前半の理解を確認するものであり、後半の実務的な開発環境まで習得したことを意味しません。</p><h3>任意：AIを利用した制作の練習</h3><p>飛ばしても基本ルートの評価は下がりません。整数のリストから0以上の要素だけの合計を返し、元のリストを変更しない関数をAIに作ってもらうとします。先に[-3, 0, 4, 6]なら10、空なら0と決め、実際の生成コードを読んで実行します。別の入力も一つ選んでください。結果が違えば期待値と実際の値、維持条件を伝え、修正後は以前正しかった条件も再確認します。制作の<span data-reviewed-term=\"c13_evidence\">検証証拠</span>はコードの版・入力・期待・実結果として保存します。これは上の初回評価とは別の任意活動です。</p>",
     "detail": "",
     "examples": [
       {
@@ -836,6 +842,7 @@
       }
     ],
     "terms": [
+      "verification_r3",
       "specification",
       "c13_evidence"
     ],
@@ -849,6 +856,11 @@
         "definition": "対象版、条件、期待と実結果の記録。",
         "explanation": "後から同じ検査を照合できます。",
         "example": "コードの版・入力・期待・実結果"
+      },
+      "verification_r3": {
+        "definition": "仕様や根拠と照合して動作が正しいかを確かめること。",
+        "explanation": "仕様から期待する動作を決め、コードや実際の結果と照合します。",
+        "example": "期待結果と実行結果を比べる"
       }
     },
     "question": "正の整数だけを数える仕様で[4, 0, -1]を渡すと、期待する戻り値はどれですか？",

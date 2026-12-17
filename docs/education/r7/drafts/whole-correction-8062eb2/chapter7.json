@@ -457,7 +457,7 @@
     "introduces": [
       "accumulate"
     ],
-    "body": "<p>三回の入荷で2個、4個、6個の商品が届きました。総入荷数を求めるには、最初は合計0個として、一件ずつ足せばよいことになります。このように途中までの結果へ次の対象を反映していく処理を<span data-reviewed-term=\"accumulate_r7\">累積</span>と呼びます。処理の開始前に設定する値が<span data-reviewed-term=\"initial_r7\">初期値</span>です。</p>\n<pre><code>total = 0\nfor n in [2, 4, 6]:\n    total = total + n\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12</pre></div>\n<p>totalはその時点までの合計を保持する累積変数です。total = total + nではまず右辺の足し算で新しい整数を得てから、<span data-reviewed-term=\"name\">名前</span>totalの<span data-reviewed-term=\"reference\">参照</span>先をその整数へ変更します。右辺を評価する前にtotalが指していた値を失うわけではありません。反復終了後のtotalが総合計です。</p>\n<p>下の表は各回の計算前と計算後の<span data-reviewed-term=\"state\">状態</span>を示しています。一行ずつ計算し、右端の値を次の行の左から二番目へ引き継ぎます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">回</th><th scope=\"col\">更新前total</th><th scope=\"col\">n</th><th scope=\"col\">更新後total</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>2</td><td>2</td></tr><tr><td>2</td><td>2</td><td>4</td><td>6</td></tr><tr><td>3</td><td>6</td><td>6</td><td>12</td></tr></tbody></table></div>\n<h3>初期化する位置が結果を決める</h3>\n<pre><code>for n in [2, 4, 6]:\n    total = 0\n    total = total + n\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6</pre></div>\n<p>同じ入力でも、total = 0を本体の内側に移すと前回の合計が消えます。空リストならそもそもtotalへの代入がなく、元の名前がなければ最後のprintで<span data-reviewed-term=\"name_error\">NameError</span>が発生します。先に0を設定する正しい例では空の合計も0です。</p>\n<h3>演算と代入を一つにする記法</h3>\n<p><span data-reviewed-term=\"augassign_r7\">複合代入</span>の一つである += を使うと、整数の合計ではtotal = total + nと同じ結果になります。ただしリスト等では元のオブジェクトを変更することがあるため、あらゆる対象で単純な置換が成り立つわけではありません。</p>\n<pre><code>total = 0\nfor n in [2, 4, 6]:\n    total += n\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12</pre></div>\n<pre><code>a = [1]\nb = a\na += [2]\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]</pre></div>\n<p>名前bの参照先は変わりません。aとbが参照する同じリストの内容が変更されたため、print(b)には[1, 2]が表示されます。a = a + [2]と書けば、新しいリストを作ってaを結び直すのでbは元のリスト[1]を参照し続けます。整数の累積の読み方を他の型に無条件で一般化しないようにします。</p>\n",
+    "body": "<p>三回の入荷で2個、4個、6個の商品が届きました。総入荷数を求めるには、最初は合計0個として、一件ずつ足せばよいことになります。このように途中までの結果へ次の対象を反映していく処理を<span data-reviewed-term=\"accumulate_r7\">累積</span>と呼びます。処理の開始前に設定する値が<span data-reviewed-term=\"initial_r7\">初期値</span>です。</p>\n<pre><code>total = 0\nfor n in [2, 4, 6]:\n    total = total + n\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12</pre></div>\n<p>totalはその時点までの合計を保持する累積変数です。total = total + nではまず右辺の足し算で新しい整数を得てから、<span data-reviewed-term=\"name\">名前</span>totalの<span data-reviewed-term=\"reference\">参照</span>先をその整数へ変更します。右辺を評価する前にtotalが指していた値を失うわけではありません。<span data-reviewed-term=\"loop_r7\">反復</span>終了後のtotalが総合計です。</p>\n<p>下の表は各回の計算前と計算後の<span data-reviewed-term=\"state\">状態</span>を示しています。一行ずつ計算し、右端の値を次の行の左から二番目へ引き継ぎます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">回</th><th scope=\"col\">更新前total</th><th scope=\"col\">n</th><th scope=\"col\">更新後total</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>2</td><td>2</td></tr><tr><td>2</td><td>2</td><td>4</td><td>6</td></tr><tr><td>3</td><td>6</td><td>6</td><td>12</td></tr></tbody></table></div>\n<h3>初期化する位置が結果を決める</h3>\n<pre><code>for n in [2, 4, 6]:\n    total = 0\n    total = total + n\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6</pre></div>\n<p>同じ入力でも、total = 0を本体の内側に移すと前回の合計が消えます。空リストならそもそもtotalへの<span data-reviewed-term=\"assignment_operation_r7\">代入</span>がなく、元の名前がなければ最後のprintで<span data-reviewed-term=\"name_error\">NameError</span>が発生します。先に0を設定する正しい例では空の合計も0です。</p>\n<h3>演算と代入を一つにする記法</h3>\n<p><span data-reviewed-term=\"augassign_r7\">複合代入</span>の一つである += を使うと、整数の合計ではtotal = total + nと同じ結果になります。ただしリスト等では元のオブジェクトを変更することがあるため、あらゆる対象で単純な置換が成り立つわけではありません。</p>\n<pre><code>total = 0\nfor n in [2, 4, 6]:\n    total += n\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>12</pre></div>\n<pre><code>a = [1]\nb = a\na += [2]\nprint(b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]</pre></div>\n<p>名前bの参照先は変わりません。aとbが参照する同じリストの内容が変更されたため、print(b)には[1, 2]が表示されます。a = a + [2]と書けば、新しいリストを作ってaを結び直すのでbは元のリスト[1]を参照し続けます。整数の累積の読み方を他の型に無条件で一般化しないようにします。</p>\n",
     "detail": "<p>累積中は「処理済みの要素の合計と初期値」がtotalに入る、という関係を各回で確かめられます。このような途中の性質を不変条件と呼ぶことがあります。</p>\n",
     "examples": [
       {
@@ -490,7 +490,9 @@
       "initial_r7",
       "name",
       "reference",
+      "loop_r7",
       "state",
+      "assignment_operation_r7",
       "name_error",
       "augassign_r7"
     ],
@@ -529,6 +531,16 @@
         "definition": "名前を解決できない場合の例外。",
         "explanation": "空リストでは本体の代入が実行されず、未定義なら発生します。",
         "example": "print(total)"
+      },
+      "loop_r7": {
+        "definition": "定めた処理を繰り返すこと。",
+        "explanation": "各回で次の値を加えます。",
+        "example": "forで各入荷数を処理"
+      },
+      "assignment_operation_r7": {
+        "definition": "名前への値の割当てなどを行う操作。",
+        "explanation": "空リストでは本体が実行されず、名前への対応が作られない場合があります。",
+        "example": "total = total + n"
       }
     },
     "question": "次のコードを実行すると、画面には何が表示されますか？",
@@ -1355,7 +1367,7 @@
     "introduces": [
       "loop-check"
     ],
-    "body": "<p><span data-reviewed-term=\"loop_r7\">反復</span>を含むコードを検証するときは、まず<span data-reviewed-term=\"specification\">仕様</span>から期待する結果を決め、次に各回の更新と本体の範囲を追います。例題では受け取るデータ、計算の対象、<span data-reviewed-term=\"return_value\">戻り値</span>を分けて考えます。以下の練習は任意です。問題のコードは開閉せずに読めるので、結果を予測してから解答を確認してください。</p>\n<h3>例題1（任意・飛ばしてよい）：正の合計の誤り</h3>\n<p>温度差のリストから正の値だけを合計する関数を作ります。入力[2, -1, 4]なら期待する戻り値は6です。次のコードはどこで前回の合計を失うでしょうか。</p>\n<pre class=\"prediction\"><code>def positive_total(values):\n    for n in values:\n        total = 0\n        if n &gt; 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><pre><code>def positive_total(values):\n    for n in values:\n        total = 0\n        if n &gt; 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4</pre></div><p>本体にtotal = 0があるため毎回初期化され、最後の4しか残らない。</p>\n</details>\n<h3>例題2（任意・飛ばしてよい）：空入力にも対応する</h3>\n<p>同じ仕様で初期値を反復の外に置く関数を考えます。入力が空なら合計0を返す仕様です。三件と空の二つの入力について予測してください。</p>\n<pre class=\"prediction\"><code>def positive_total(values):\n    total = 0\n    for n in values:\n        if n &gt; 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))\nprint(positive_total([]))</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><pre><code>def positive_total(values):\n    total = 0\n    for n in values:\n        if n &gt; 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))\nprint(positive_total([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n0</pre></div><p>初期値を一回だけ設定して正の値を累積する。空の場合も0を返す。</p>\n</details>\n<p>入力と期待結果を組にした<span data-reviewed-term=\"testcase\">テストケース</span>を複数用意すると、一つの入力だけでは見つからない誤りを検出できます。例えば空、正の値がない、正の値が複数、同じ値が複数という場合です。AIが作ったコードの検証では「例と一致する」だけでなく、どのケースがどの誤りを検出するか説明します。次の章末評価では、見たことのないコードに対して値と実行範囲を追ってください。</p>\n",
+    "body": "<p><span data-reviewed-term=\"loop_r7\">反復</span>を含むコードを検証するときは、まず<span data-reviewed-term=\"specification\">仕様</span>から期待する結果を決め、次に各回の更新と本体の範囲を追います。例題では受け取るデータ、計算の対象、<span data-reviewed-term=\"return_value\">戻り値</span>を分けて考えます。以下の練習は任意です。問題のコードは開閉せずに読めるので、結果を予測してから解答を確認してください。</p>\n<h3>例題1（任意・飛ばしてよい）：正の合計の誤り</h3>\n<p>温度差のリストから正の値だけを合計する<span data-reviewed-term=\"function\">関数</span>を作ります。入力[2, -1, 4]なら期待する戻り値は6です。次のコードはどこで前回の合計を失うでしょうか。</p>\n<pre class=\"prediction\"><code>def positive_total(values):\n    for n in values:\n        total = 0\n        if n &gt; 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><pre><code>def positive_total(values):\n    for n in values:\n        total = 0\n        if n &gt; 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4</pre></div><p>本体にtotal = 0があるため毎回初期化され、最後の4しか残らない。</p>\n</details>\n<h3>例題2（任意・飛ばしてよい）：空入力にも対応する</h3>\n<p>同じ仕様で初期値を反復の外に置く関数を考えます。入力が空なら合計0を返す仕様です。三件と空の二つの入力について予測してください。</p>\n<pre class=\"prediction\"><code>def positive_total(values):\n    total = 0\n    for n in values:\n        if n &gt; 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))\nprint(positive_total([]))</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><pre><code>def positive_total(values):\n    total = 0\n    for n in values:\n        if n &gt; 0:\n            total += n\n    return total\nprint(positive_total([2, -1, 4]))\nprint(positive_total([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n0</pre></div><p>初期値を一回だけ設定して正の値を累積する。空の場合も0を返す。</p>\n</details>\n<p>入力と期待結果を組にした<span data-reviewed-term=\"testcase\">テストケース</span>を複数用意すると、一つの入力だけでは見つからない誤りを検出できます。例えば空、正の値がない、正の値が複数、同じ値が複数という場合です。AIが作ったコードの検証では「例と一致する」だけでなく、どのケースがどの誤りを検出するか説明します。次の章末評価では、見たことのないコードに対して値と実行範囲を追ってください。</p>\n",
     "detail": "<p>反復の終了条件・初期化・更新・returnの位置を確認します。数え上げ、集計、探索を目的別に選択してください。</p>\n",
     "examples": [
       {
@@ -1375,6 +1387,7 @@
       "loop_r7",
       "specification",
       "return_value",
+      "function",
       "testcase"
     ],
     "term_context": {
@@ -1397,6 +1410,11 @@
         "definition": "一定の処理を複数回行うこと。",
         "explanation": "各回の更新と初期化の位置を追います。",
         "example": "forまたはwhileの繰り返し"
+      },
+      "function": {
+        "definition": "呼び出すことで定められた処理を行い、正常終了時に値を返す対象。",
+        "explanation": "正の値の合計を計算して返します。",
+        "example": "温度差の合計を求める関数"
       }
     },
     "question": "例題1で、合計を毎回0に戻してしまう文はどれですか？",

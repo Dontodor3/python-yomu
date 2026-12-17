@@ -16,7 +16,7 @@
     "introduces": [
       "eval-order"
     ],
-    "body": "<p>2 + 3 * 4は14です。掛け算が足し算の一方の値を作るからです。このような<span data-reviewed-term=\"expression\">式</span>のまとまりを決める規則が<span data-reviewed-term=\"precedence\">優先順位</span>です。しかし、式のまとまりと、値を得るためにどの<span data-reviewed-term=\"function\">関数</span>が最初に呼ばれるかは別の話です。</p><pre><code>def first():\n    print('A')\n    return 2\n\ndef second():\n    print('B')\n    return 3\n\ndef third():\n    print('C')\n    return 4\n\nprint(first() + second() * third())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nC\n14</pre></div><p>三つの関数は呼び出されると文字を表示し、それぞれ整数を返します。最後の式でfirst()が最初に<span data-reviewed-term=\"evaluation\">評価</span>されるためA、次にB、Cが表示されます。second()とthird()の<span data-reviewed-term=\"return_value\">戻り値</span>の積12を求め、それをfirst()の戻り値2に加えて14が得られます。実際に式の部分が評価される順を<span data-reviewed-term=\"evaluation_order\">評価順序</span>と呼びます。掛け算が強く結び付くことは、右側の関数が最初に実行されることを意味しません。下表は値が得られる順と、それを使う演算を区別しています。</p><div class=\"edu-table\"><table><thead><tr><th>段階</th><th>処理</th><th>値</th></tr></thead><tbody><tr><td>1</td><td>first()</td><td>2</td></tr><tr><td>2</td><td>second()</td><td>3</td></tr><tr><td>3</td><td>third()</td><td>4</td></tr><tr><td>4</td><td>3 * 4</td><td>12</td></tr><tr><td>5</td><td>2 + 12</td><td>14</td></tr></tbody></table></div><h3>比較を連ねて書く</h3><p>例えば人数が2より大きく8より小さいかを判定するとき、2 &lt; n &lt; 8と書けます。これは<span data-reviewed-term=\"chained_comparison\">連鎖比較</span>です。2 &lt; nとn &lt; 8の両方が成立するかを左から調べます。ただし中央が関数呼出しなどの式なら、その評価回数に違いがあります。</p><pre><code>def middle():\n    print('中央')\n    return 5\n\nprint(2 &lt; middle() &lt; 8)\nprint(7 &lt; middle() &lt; 8)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>中央\nTrue\n中央\nFalse</pre></div><p>最初のprintではmiddle()が一度呼ばれて5を返します。2 &lt; 5がTrueなので、同じ5を使って5 &lt; 8を比較します。二回目のprintでは7 &lt; 5がFalseになり、残りの比較をしないためFalseになります。連鎖比較では中央を一度だけ評価します。2 &lt; middle() and middle() &lt; 8と単純に書き換えると中央が二度呼ばれる可能性があり、表示や<span data-reviewed-term=\"side_effect\">副作用</span>が異なります。通常記法に展開するときは結果だけでなく評価回数を保ちます。</p>",
+    "body": "<p>2 + 3 * 4は14です。掛け算が足し算の一方の値を作るからです。このような<span data-reviewed-term=\"expression\">式</span>のまとまりを決める規則が<span data-reviewed-term=\"precedence\">優先順位</span>です。しかし、式のまとまりと、値を得るためにどの<span data-reviewed-term=\"function\">関数</span>が最初に呼ばれるかは別の話です。</p><pre><code>def first():\n    print('A')\n    return 2\n\ndef second():\n    print('B')\n    return 3\n\ndef third():\n    print('C')\n    return 4\n\nprint(first() + second() * third())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nC\n14</pre></div><p>三つの関数は呼び出されると文字を表示し、それぞれ整数を返します。最後の式でfirst()が最初に<span data-reviewed-term=\"evaluation\">評価</span>されるためA、次にB、Cが表示されます。second()とthird()の<span data-reviewed-term=\"return_value\">戻り値</span>の積12を求め、それをfirst()の戻り値2に加えて14が得られます。実際に式の部分が評価される順を<span data-reviewed-term=\"evaluation_order\">評価順序</span>と呼びます。掛け算が強く結び付くことは、右側の関数が最初に実行されることを意味しません。下表は値が得られる順と、それを使う演算を区別しています。</p><div class=\"edu-table\"><table><thead><tr><th>段階</th><th>処理</th><th>値</th></tr></thead><tbody><tr><td>1</td><td>first()</td><td>2</td></tr><tr><td>2</td><td>second()</td><td>3</td></tr><tr><td>3</td><td>third()</td><td>4</td></tr><tr><td>4</td><td>3 * 4</td><td>12</td></tr><tr><td>5</td><td>2 + 12</td><td>14</td></tr></tbody></table></div><h3>途中の失敗で後の式に進まない場合</h3><p>次の二つは独立した実行例です。文字列badは整数に変換できず、0による除算も値を得られません。二つの失敗を含む記述でも、実際に起こる例外は評価がどこまで進んだかによって異なります。最初にどの式が評価されるかを考えてから比べてください。</p><pre><code>print(int(\"bad\") + 1 / 0)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ValueError</p><pre><code>print(1 / 0 + int(\"bad\"))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：ZeroDivisionError</p><p>最初の例では左のint(\"bad\")が失敗し、右の1 / 0は未評価です。二つ目では左の除算が失敗し、右のint(\"bad\")は未評価です。どちらも加算の結果が得られないためprintの呼出しには進みません。未評価とは、FalseやNoneを得たことではなく、値を得る処理を始めていないことです。<a href=\"#lesson/5.4\">旧教材の評価順序の切替操作</a>でも確認できます。</p><h3>比較を連ねて書く</h3><p>例えば人数が2より大きく8より小さいかを判定するとき、2 &lt; n &lt; 8と書けます。これは<span data-reviewed-term=\"chained_comparison\">連鎖比較</span>です。2 &lt; nとn &lt; 8の両方が成立するかを左から調べます。ただし中央が関数呼出しなどの式なら、その評価回数に違いがあります。</p><pre><code>def middle():\n    print('中央')\n    return 5\n\nprint(2 &lt; middle() &lt; 8)\nprint(7 &lt; middle() &lt; 8)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>中央\nTrue\n中央\nFalse</pre></div><p>最初のprintではmiddle()が一度呼ばれて5を返します。2 &lt; 5がTrueなので、同じ5を使って5 &lt; 8を比較します。二回目のprintでは7 &lt; 5がFalseになり、残りの比較をしないためFalseになります。連鎖比較では中央を一度だけ評価します。2 &lt; middle() and middle() &lt; 8と単純に書き換えると中央が二度呼ばれる可能性があり、表示や<span data-reviewed-term=\"side_effect\">副作用</span>が異なります。通常記法に展開するときは結果だけでなく評価回数を保ちます。</p>",
     "detail": "\n<h3>任意：例外の発生順を使って評価順序を確かめる</h3><p>print(int(\"bad\") + 1 / 0)では、左側のint(\"bad\")でValueErrorが発生し、右側の除算は未評価です。左右を入れ替えたprint(1 / 0 + int(\"bad\"))ではZeroDivisionErrorが先に発生します。右側が未評価というのは、そこからFalseやNoneを得たという意味ではありません。掛け算や割り算の優先順位は式の構造に関する規則で、左右を評価する順番とは別です。C言語の通常の二項加算では左右の評価順序がPythonと同じように固定されていません。言語を移る際にはその言語の仕様を確認します。<a href=\"#lesson/5.4\">旧教材の比較操作</a>も参照できます。</p>",
     "examples": [
       {
@@ -30,6 +30,20 @@
         "code": "def middle():\n    print('中央')\n    return 5\n\nprint(2 < middle() < 8)\nprint(7 < middle() < 8)",
         "stdout": "中央\nTrue\n中央\nFalse\n",
         "task": "比較の連鎖と短絡を観察する。"
+      },
+      {
+        "title": "左の式が先に失敗する場合",
+        "code": "print(int(\"bad\") + 1 / 0)",
+        "stdout": "",
+        "task": "左の変換が失敗するため右の除算を評価せず、printを呼び出さない。",
+        "error": "ValueError"
+      },
+      {
+        "title": "失敗する二つの式の位置を入れ替える場合",
+        "code": "print(1 / 0 + int(\"bad\"))",
+        "stdout": "",
+        "task": "左の除算が失敗するため右の変換を評価せず、printを呼び出さない。",
+        "error": "ZeroDivisionError"
       }
     ],
     "terms": [
@@ -175,7 +189,7 @@
     "introduces": [
       "truthiness"
     ],
-    "body": "<p>ifの条件に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>（真偽判定）と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を<span data-reviewed-term=\"boolean\">真偽値</span>として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、<span data-reviewed-term=\"none\">None</span>、数値の0、空の<span data-reviewed-term=\"string\">文字列</span>やコレクションなどは偽と判定されます。</p><h3>空かどうかと文字列の意味は別</h3><p>例えば設定に文字列の\"yes\"または\"no\"が入り、\"yes\"のときだけ処理を許可する仕様を考えます。bool(\"no\")もbool(\"False\")もTrueです。どちらも空でない文字列だからであり、英語の意味から真偽を決めているわけではありません。この仕様で許可するかを判定するなら設定値と\"yes\"を比較します。\"yes\"と\"no\"以外を受け取る可能性があるなら、許される表記かどうかも別に検査します。数の0やNoneを偽と判定する場合も、0という測定結果と未測定を同じ意味とみなしてよいかは仕様から決めます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+    "body": "<p>ifの<span data-reviewed-term=\"condition\">条件</span>に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>（真偽判定）と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を<span data-reviewed-term=\"boolean\">真偽値</span>として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、<span data-reviewed-term=\"none\">None</span>、数値の0、空の<span data-reviewed-term=\"string\">文字列</span>やコレクションなどは偽と判定されます。</p><h3>空かどうかと文字列の意味は別</h3><p>例えば設定に文字列の\"yes\"または\"no\"が入り、\"yes\"のときだけ処理を許可する仕様を考えます。bool(\"no\")もbool(\"False\")もTrueです。どちらも空でない文字列だからであり、英語の意味から真偽を決めているわけではありません。この仕様で許可するかを判定するなら設定値と\"yes\"を比較します。\"yes\"と\"no\"以外を受け取る可能性があるなら、許される表記かどうかも別に検査します。数の0やNoneを偽と判定する場合も、0という測定結果と未測定を同じ意味とみなしてよいかは仕様から決めます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
     "detail": "",
     "examples": [
       {
@@ -192,6 +206,7 @@
       }
     ],
     "terms": [
+      "condition",
       "truth_testing",
       "boolean",
       "c16_truthy",
@@ -229,6 +244,11 @@
         "definition": "文字を順に並べたデータ。Pythonではstr型の値。",
         "explanation": "空でない文字列は、その英語の意味にかかわらず真と判定されます。",
         "example": "bool(\"False\") → True"
+      },
+      "condition": {
+        "definition": "真偽によって処理を選ぶための判断の基準。",
+        "explanation": "対象の真理値テストの結果で本体を選びます。",
+        "example": "if items:"
       }
     },
     "question": "次の式の表示はどれですか？",
@@ -310,7 +330,7 @@
     "introduces": [
       "assign-advanced"
     ],
-    "body": "<p>二つの名前a、bから得る値を交換したいとします。一時的な名前を使って三つの代入文を書くこともできますが、Pythonでは複数の代入先を一つの文に記述できます。このような記述を<span data-reviewed-term=\"c16_multi_assign\">多重代入</span>と呼びます。</p><pre><code>a = 4\nb = 9\na, b = b, a\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>右辺のb, aから9と4の組を先に得て、それを左辺のaとbへ順に対応させます。a = bの後でb = aと書く場合は両方9になってしまいます。右辺を先に得ることが重要です。左辺の数と得られた要素の数が一致しない場合は通常<span data-reviewed-term=\"value_error\">ValueError</span>になります。</p><h3>演算と代入をまとめる</h3><p>n += 1のような<span data-reviewed-term=\"augmented_assignment\">複合代入</span>（累算代入文）は、整数ではn = n + 1と同じ数を得ます。しかし、対象の型によっては元の対象の内容を変更することがあります。</p><pre><code>a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]</pre></div><p>最初はaとbが同じリストを指します。リストの+=はそのリストへ要素3を追加するため、bからも3が見えます。一方a + [4]は新しいリストを作り、aへ代入します。bは旧リストを指したままです。+=はどの型でも単純にa = a + ...へ置換できるとは限りません。実際に扱う型と共有関係を確認します。</p><h3>値を返す代入の記述</h3><p>通常の=による代入は文であり、そのまま比較式の中に書けません。Pythonには名前を<span data-reviewed-term=\"binding\">束縛</span>しつつその値を返す（代入先は名前）<span data-reviewed-term=\"assignment_expression\">代入式</span>もあり、:=で表します。</p><pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>len('apple')は5を返します。(n := ...)はその5をnに関連付け、式の値としても5を返します。5 &gt; 3が成立するのでprint(n)へ進みます。通常の代入文で先にn = len('apple')と書いてからif n &gt; 3:と書いても同じ結果になります。:=を無理に使う必要はなく、読みやすさを優先します。許される位置や括弧の細則は公式文法で確認します。</p><h3>同じ結果に見える書換えを検証する</h3><p>例えば整数のaに4を対応させ、b = aの後にa += 1を実行すると、aから5、bから4が得られます。整数自身を変更するわけではないためです。一方、本文のリストの場合はa += [3]が共有されたリストの内容を変更します。AIが複合代入を通常の代入へ書き換えたときは、変更される対象の型、別の名前からの参照、代入先の評価回数を調べます。表示されたaの内容が同じでも、bから見える状態が変われば、プログラム全体の動作は同じとは言えません。</p>\n<h3>一つの対象を共有する代入と要素を分ける代入</h3><p>a = b = [10, 20]では、右側の式を一度評価し、得られた一つのリストをaとbに対応させます。このような書き方を<span data-reviewed-term=\"chained_assignment\">連鎖代入</span>と呼びます。一方、a, b = [10, 20]では右側のリストから二つの要素を取り出し、aに整数10、bに整数20を割り当てます（<span data-reviewed-term=\"unpacking\">アンパッキング</span>）。前者でa.append(30)を実行するとbからも[10, 20, 30]が見えます。後者のaは整数なので同じ操作はできません。どちらも名前が二つ現れますが、=の数とカンマの位置から、右側の対象全体を渡すのか、要素を分けて渡すのかを区別します。<a href=\"#lesson/4.4.1\">旧教材の比較図</a>も利用できます。</p>",
+    "body": "<p>二つの名前a、bから得る値を交換したいとします。一時的な名前を使って三つの代入文を書くこともできますが、Pythonでは複数の代入先を一つの文に記述できます。このような記述を<span data-reviewed-term=\"c16_multi_assign\">多重代入</span>と呼びます。</p><pre><code>a = 4\nb = 9\na, b = b, a\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>右辺のb, aから9と4の組を先に得て、それを左辺のaとbへ順に対応させます。a = bの後でb = aと書く場合は両方9になってしまいます。右辺を先に得ることが重要です。左辺の数と得られた要素の数が一致しない場合は通常<span data-reviewed-term=\"value_error\">ValueError</span>になります。</p><h3>演算と代入をまとめる</h3><p>n += 1のような<span data-reviewed-term=\"augmented_assignment\">複合代入</span>（累算代入文）は、整数ではn = n + 1と同じ数を得ます。しかし、対象の型によっては元の対象の内容を変更することがあります。</p><pre><code>a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]</pre></div><p>最初はaとbが同じリストを指します。リストの+=はそのリストへ要素3を追加するため、bからも3が見えます。一方a + [4]は新しいリストを作り、aへ代入します。bは旧リストを指したままです。+=はどの型でも単純にa = a + ...へ置換できるとは限りません。実際に扱う型と共有関係を確認します。</p><h3>値を返す代入の記述</h3><p>通常の=による代入は文であり、そのまま比較式の中に書けません。Pythonには名前を<span data-reviewed-term=\"binding\">束縛</span>しつつその値を返す（代入先は名前）<span data-reviewed-term=\"assignment_expression\">代入式</span>もあり、:=で表します。</p><pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>len('apple')は5を返します。(n := ...)はその5をnに関連付け、式の値としても5を返します。5 &gt; 3が成立するのでprint(n)へ進みます。通常の代入文で先にn = len('apple')と書いてからif n &gt; 3:と書いても同じ結果になります。:=を無理に使う必要はなく、読みやすさを優先します。許される位置や括弧の細則は公式文法で確認します。</p><h3>同じ結果に見える書換えを検証する</h3><p>例えば整数のaに4を対応させ、b = aの後にa += 1を実行すると、aから5、bから4が得られます。整数自身を変更するわけではないためです。一方、本文のリストの場合はa += [3]が共有されたリストの内容を変更します。AIが複合代入を通常の代入へ書き換えたときは、変更される対象の型、別の名前からの参照、代入先の評価回数を調べます。表示されたaの内容が同じでも、bから見える状態が変われば、プログラム全体の動作は同じとは言えません。<a href=\"#lesson/4.4.2\">旧教材の累算代入の比較操作と図</a>で整数とリストの違いも確かめられます。</p>\n<h3>一つの対象を共有する代入と要素を分ける代入</h3><p>a = b = [10, 20]では、右側の式を一度評価し、得られた一つのリストをaとbに対応させます。このような書き方を<span data-reviewed-term=\"chained_assignment\">連鎖代入</span>と呼びます。一方、a, b = [10, 20]では右側のリストから二つの要素を取り出し、aに整数10、bに整数20を割り当てます（<span data-reviewed-term=\"unpacking\">アンパッキング</span>）。前者でa.append(30)を実行するとbからも[10, 20, 30]が見えます。後者のaは整数なので同じ操作はできません。どちらも名前が二つ現れますが、=の数とカンマの位置から、右側の対象全体を渡すのか、要素を分けて渡すのかを区別します。<a href=\"#lesson/4.4.1\">旧教材の比較図</a>も利用できます。</p>",
     "detail": "",
     "examples": [
       {
@@ -609,7 +629,7 @@
     "introduces": [
       "comprehension"
     ],
-    "body": "<p>整数リストから正の数だけを選び、各数を2倍した新しいリストを作ります。まず普通の反復で書きます。</p><pre><code>nums = [-2, 3, 0, 5]\nresult = []\nfor n in nums:\n    if n &gt; 0:\n        result.append(n * 2)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[6, 10]</pre></div><p>空のresultを用意し、numsの要素を一つずつnに対応させます。条件が成立した場合だけn * 2を計算して追加するため、3から6、5から10が得られます。元のnumsは変更されません。</p><p>同じ結果を<span data-reviewed-term=\"c16_list_comp\">リスト内包表記</span>という式で作れます。</p><pre><code>nums = [-2, 3, 0, 5]\nresult = [n * 2 for n in nums if n &gt; 0]\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[6, 10]</pre></div><p>記述順は左から要素を作る式、for n in nums、if n &gt; 0ですが、実行時にはまず反復対象を得て、各nを条件で判定し、成立した場合だけ左端のn * 2を評価して結果に入れます。</p><div class=\"edu-table\"><table><thead><tr><th>n</th><th>条件</th><th>追加する値</th></tr></thead><tbody><tr><td>-2</td><td>偽</td><td>なし</td></tr><tr><td>3</td><td>真</td><td>6</td></tr><tr><td>0</td><td>偽</td><td>なし</td></tr><tr><td>5</td><td>真</td><td>10</td></tr></tbody></table></div><p>表の一行は反復の一回です。条件の偽の行では左端の式を評価しません。ifを省けば全要素について新しい値を作ります。Python 3の内包表記の反復用の名前は外側の同名の名前に影響しません。外側のfor文へ展開した場合はその違いに注意します。</p><pre><code>n = 99\nresult = [n * 2 for n in [1, 2]]\nprint(result)\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[2, 4]\n99</pre></div><p>resultの内容は[2, 4]ですが、外側のnは99のままです。通常のfor n in ...と書けば外側のnが変更されるため、等価な展開を考えるとき名前の影響も区別します。</p><p>キーと値の組を作る<span data-reviewed-term=\"c16_dict_comp\">辞書内包表記</span>、集合を作る<span data-reviewed-term=\"c16_set_comp\">集合内包表記</span>もあります。</p><pre><code>names = ['A', 'BB', 'CCC']\nlengths = {s: len(s) for s in names}\nunique = {n * 2 for n in [1, 1, 2]}\nprint(lengths)\nprint(sorted(unique))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'A': 1, 'BB': 2, 'CCC': 3}\n[2, 4]</pre></div><p>辞書ではコロンの左側をキー、右側を値として作ります。集合では重複する2が一つにまとめられます。集合の表示順は保証されないため、この例は確認のためsortedで整列したリストを表示します。内包表記は主に結果となるコレクションを作るために使います。表示などの<span data-reviewed-term=\"side_effect\">副作用</span>が主目的なら通常のfor文を選びます。</p>",
+    "body": "<p>整数リストから正の数だけを選び、各数を2倍した新しいリストを作ります。まず普通の<span data-reviewed-term=\"loop_r7\">反復</span>で書きます。</p><pre><code>nums = [-2, 3, 0, 5]\nresult = []\nfor n in nums:\n    if n &gt; 0:\n        result.append(n * 2)\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[6, 10]</pre></div><p>空のresultを用意し、numsの要素を一つずつnに対応させます。<span data-reviewed-term=\"condition\">条件</span>が成立した場合だけn * 2を計算して追加するため、3から6、5から10が得られます。元のnumsは変更されません。</p><p>同じ結果を<span data-reviewed-term=\"c16_list_comp\">リスト内包表記</span>という式で作れます。</p><pre><code>nums = [-2, 3, 0, 5]\nresult = [n * 2 for n in nums if n &gt; 0]\nprint(result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[6, 10]</pre></div><p>記述順は左から要素を作る式、for n in nums、if n &gt; 0ですが、実行時にはまず反復対象を得て、各nを条件で判定し、成立した場合だけ左端のn * 2を評価して結果に入れます。</p><div class=\"edu-table\"><table><thead><tr><th>n</th><th>条件</th><th>追加する値</th></tr></thead><tbody><tr><td>-2</td><td>偽</td><td>なし</td></tr><tr><td>3</td><td>真</td><td>6</td></tr><tr><td>0</td><td>偽</td><td>なし</td></tr><tr><td>5</td><td>真</td><td>10</td></tr></tbody></table></div><p>表の一行は反復の一回です。条件の偽の行では左端の式を評価しません。ifを省けば全要素について新しい値を作ります。Python 3の内包表記の反復用の名前は外側の同名の名前に影響しません。外側のfor文へ展開した場合はその違いに注意します。</p><pre><code>n = 99\nresult = [n * 2 for n in [1, 2]]\nprint(result)\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[2, 4]\n99</pre></div><p>resultの内容は[2, 4]ですが、外側のnは99のままです。通常のfor n in ...と書けば外側のnが変更されるため、等価な展開を考えるとき名前の影響も区別します。</p><p>キーと値の組を作る<span data-reviewed-term=\"c16_dict_comp\">辞書内包表記</span>、集合を作る<span data-reviewed-term=\"c16_set_comp\">集合内包表記</span>もあります。</p><pre><code>names = ['A', 'BB', 'CCC']\nlengths = {s: len(s) for s in names}\nunique = {n * 2 for n in [1, 1, 2]}\nprint(lengths)\nprint(sorted(unique))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'A': 1, 'BB': 2, 'CCC': 3}\n[2, 4]</pre></div><p>辞書ではコロンの左側をキー、右側を値として作ります。集合では重複する2が一つにまとめられます。集合の表示順は保証されないため、この例は確認のためsortedで整列したリストを表示します。内包表記は主に結果となるコレクションを作るために使います。表示などの<span data-reviewed-term=\"side_effect\">副作用</span>が主目的なら通常のfor文を選びます。</p>",
     "detail": "",
     "examples": [
       {
@@ -638,6 +658,8 @@
       }
     ],
     "terms": [
+      "loop_r7",
+      "condition",
       "c16_list_comp",
       "c16_dict_comp",
       "c16_set_comp",
@@ -663,6 +685,16 @@
         "definition": "戻り値を得ること以外に生じる外部から観察可能な変化。",
         "explanation": "表示や共有リストの変更などです。",
         "example": "printによる表示"
+      },
+      "loop_r7": {
+        "definition": "定めた処理を繰り返すこと。",
+        "explanation": "通常のfor文と内包表記の対応を確認します。",
+        "example": "forで要素を順に扱う"
+      },
+      "condition": {
+        "definition": "真偽によって処理を選ぶための判断の基準。",
+        "explanation": "条件に合う要素だけ新しいリストに含めます。",
+        "example": "n > 0"
       }
     },
     "question": "次のコードが作るリストはどれですか？",
@@ -756,7 +788,7 @@
     "introduces": [
       "iteration"
     ],
-    "body": "<p>for文ではリストや文字列などから要素を順に得て処理します。リストの中に「今何番目を読んだか」が必ず記録されるわけではありません。反復に利用できる対象を<span data-reviewed-term=\"c16_iterable\">イテラブル</span>、そこから次の要素を提供する対象を<span data-reviewed-term=\"c16_iterator\">イテレータ</span>と呼びます。イテレータ自体もイテラブルです。</p><pre><code>nums = [4, 7, 9]\nit = iter(nums)\nprint(next(it))\nprint(next(it))\nprint(nums)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4\n7\n[4, 7, 9]</pre></div><p>iter(nums)はこのリストを反復するイテレータを返します。最初のnext(it)は4、次は7を返します。リストの内容はそのままです。イテレータが保持する進行状態と、元データの内容は別です。下表の各行は同じイテレータの状態であり、元リストは[4, 7, 9]のままです。</p><div class=\"edu-table\"><table><thead><tr><th>時点</th><th>今回得た値</th><th>次に得る値</th></tr></thead><tbody><tr><td>作成直後</td><td>なし</td><td>4</td></tr><tr><td>1回後</td><td>4</td><td>7</td></tr><tr><td>2回後</td><td>7</td><td>9</td></tr></tbody></table></div><pre><code>nums = [8, 2]\na = iter(nums)\nb = iter(nums)\nprint(next(a), next(a))\nprint(next(b))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8 2\n8</pre></div><p>同じリストから二つのイテレータを作ったので、aが二要素を得てもbはまだ最初の8を返せます。ただしどのイテラブルでもiterを呼ぶたびに別のイテレータが得られるとは限りません。イテレータ自身にiterを適用すると同じ対象を返すのが規則です。</p><h3>次の要素がなくなったら</h3><pre><code>it = iter([5])\nprint(next(it))\nprint(next(it, '終了'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n終了</pre></div><p>next(it)で5を得た後、次の要素はありません。nextの第二引数に既定値'終了'を指定したため、代わりにその文字列を返します。第二引数がない場合は<span data-reviewed-term=\"c16_stop_iteration\">StopIteration</span>という例外が発生します。for文は通常、この反復の終了を扱う仕組みを持つため、自分でnextや例外処理を書く必要はありません。</p><p>集合のように添字による位置指定を持たない対象も反復できます。また、イテレータのすべての値が最初からリストとして保存されているとは限りません。次節では値を必要に応じて作るイテレータを学びます。</p><h3>反復の進行状態を追う</h3><p>同じイテレータを二つの名前で利用することと、同じリストから別々のイテレータを作ることは違います。例えばit = iter([4, 7, 9])の後にother = itとすると、itとotherは一つのイテレータを指します。next(it)で4を得た後のnext(other)は7を返します。元のリストから要素を削除したわけではなく、共有しているイテレータの進行状態が変わったからです。</p><p>for文を読む際は、反復対象からiterによってイテレータを得て、nextに相当する処理で次の要素を取得し、その要素を反復変数に代入して本体を実行する、という流れを考えます。反復が終了した後に同じイテレータを再度使う場合、最初から取り直せるとは限りません。</p>",
+    "body": "<p>for文ではリストや文字列などから要素を順に得て処理します。リストの中に「今何番目を読んだか」が必ず記録されるわけではありません。<span data-reviewed-term=\"loop_r7\">反復</span>に利用できる対象を<span data-reviewed-term=\"c16_iterable\">イテラブル</span>、そこから次の要素を提供する対象を<span data-reviewed-term=\"c16_iterator\">イテレータ</span>と呼びます。イテレータ自体もイテラブルです。</p><pre><code>nums = [4, 7, 9]\nit = iter(nums)\nprint(next(it))\nprint(next(it))\nprint(nums)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4\n7\n[4, 7, 9]</pre></div><p>iter(nums)はこのリストを反復するイテレータを返します。最初のnext(it)は4、次は7を返します。リストの内容はそのままです。イテレータが保持する進行状態と、元データの内容は別です。下表の各行は同じイテレータの状態であり、元リストは[4, 7, 9]のままです。</p><div class=\"edu-table\"><table><thead><tr><th>時点</th><th>今回得た値</th><th>次に得る値</th></tr></thead><tbody><tr><td>作成直後</td><td>なし</td><td>4</td></tr><tr><td>1回後</td><td>4</td><td>7</td></tr><tr><td>2回後</td><td>7</td><td>9</td></tr></tbody></table></div><pre><code>nums = [8, 2]\na = iter(nums)\nb = iter(nums)\nprint(next(a), next(a))\nprint(next(b))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>8 2\n8</pre></div><p>同じリストから二つのイテレータを作ったので、aが二要素を得てもbはまだ最初の8を返せます。ただしどのイテラブルでもiterを呼ぶたびに別のイテレータが得られるとは限りません。イテレータ自身にiterを適用すると同じ対象を返すのが規則です。</p><h3>次の要素がなくなったら</h3><pre><code>it = iter([5])\nprint(next(it))\nprint(next(it, '終了'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n終了</pre></div><p>next(it)で5を得た後、次の要素はありません。nextの第二引数に既定値'終了'を指定したため、代わりにその文字列を返します。第二引数がない場合は<span data-reviewed-term=\"c16_stop_iteration\">StopIteration</span>という例外が発生します。for文は通常、この反復の終了を扱う仕組みを持つため、自分でnextや例外処理を書く必要はありません。</p><p>集合のように添字による位置指定を持たない対象も反復できます。また、イテレータのすべての値が最初からリストとして保存されているとは限りません。次節では値を必要に応じて作るイテレータを学びます。</p><h3>反復の進行状態を追う</h3><p>同じイテレータを二つの名前で利用することと、同じリストから別々のイテレータを作ることは違います。例えばit = iter([4, 7, 9])の後にother = itとすると、itとotherは一つのイテレータを指します。next(it)で4を得た後のnext(other)は7を返します。元のリストから要素を削除したわけではなく、共有しているイテレータの進行状態が変わったからです。</p><p>for文を読む際は、反復対象からiterによってイテレータを得て、nextに相当する処理で次の要素を取得し、その要素を反復変数に代入して本体を実行する、という流れを考えます。反復が終了した後に同じイテレータを再度使う場合、最初から取り直せるとは限りません。</p>",
     "detail": "",
     "examples": [
       {
@@ -779,6 +811,7 @@
       }
     ],
     "terms": [
+      "loop_r7",
       "c16_iterable",
       "c16_iterator",
       "c16_stop_iteration"
@@ -798,6 +831,11 @@
         "definition": "イテレータから次の値を得られないことを伝える例外。",
         "explanation": "nextに既定値がないときに発生し、forは反復終了として扱います。",
         "example": "next(iter([]))"
+      },
+      "loop_r7": {
+        "definition": "定めた処理を繰り返すこと。",
+        "explanation": "要素を順に取得する操作を行います。",
+        "example": "forでリストを処理する"
       }
     },
     "question": "次のコードの最後の表示は何ですか？",

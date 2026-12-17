@@ -70,15 +70,17 @@ def overlay(d):
                     check(l.get(key)==r.get(key),('protected lesson field',path,l['stable_id'],key))
                 if l.get('examples')!=r.get('examples'):
                     extra_examples={'syntax':{"title":"同じコードを三つの観点から読む","code":"total = 120 * 3\nprint(total)","stdout":"360\n","task":"右辺を評価してtotalを整数360に結び付け、次の行で表示する。"},'if-else':{"title":"独立したif文では先の処理が後の条件に影響する","code":"x = 0\nif x == 0:\n    x = 1\nif x == 1:\n    print(\"変更後\")","stdout":"変更後\n","task":"最初のifの本体がxの対応を変更し、次の独立したifは変更後の値で条件を調べる。"}}
-                    check(l['stable_id'] in extra_examples and r['examples']==l['examples']+[extra_examples[l['stable_id']]],('unapproved example change',l['stable_id']))
+                    extra_examples={k:[v] for k,v in extra_examples.items()}
+                    extra_examples['eval-order']=[{"title":"左の式が先に失敗する場合","code":"print(int(\"bad\") + 1 / 0)","stdout":"","task":"左の変換が失敗するため右の除算を評価せず、printを呼び出さない。","error":"ValueError"},{"title":"失敗する二つの式の位置を入れ替える場合","code":"print(1 / 0 + int(\"bad\"))","stdout":"","task":"左の除算が失敗するため右の変換を評価せず、printを呼び出さない。","error":"ZeroDivisionError"}]
+                    check(l['stable_id'] in extra_examples and r['examples']==l['examples']+extra_examples[l['stable_id']],('unapproved example change',l['stable_id']))
                 term_changes=[c for _,c in rows if c.get('lesson')==l['stable_id'] and c['path']=='terms']
                 allowed={'assignment':'assignment_operation_r7','comparison':'comparison_operation_r7'}
                 additions={'assign-advanced':{'chained_assignment','unpacking'},'truthiness':{'boolean','none','string'},'regex':{'c18_stdlib','none'},'api-contract':{'c22_http','c19_json','c22_status','c22_body'}}
-                check(all(c['issue'] in ('X-52','X-53','X-54','X-59','X-61','X-62') for c in term_changes),('unapproved term-list change',l['stable_id']))
+                check(all(c['issue'] in ('X-52','X-53','X-54','X-59','X-61','X-62','X-64','X-65') for c in term_changes),('unapproved term-list change',l['stable_id']))
                 for c in term_changes:
-                    if c['issue'] in ('X-59','X-61'):
+                    if c['issue'] in ('X-59','X-61','X-64'):
                         check(len(c['before'])==len(c['after']) and set(c['before'])==set(c['after']),('X-59 may only reorder terms',l['stable_id']))
-                new_additions={"for-items":["execution"],"while-loop":["evaluation"],"choose-structure":["dict_key"],"args-object":["function"],"syntax":["source","evaluation"],"scope":["function"],"eval-order":["expression","evaluation"],"assign-advanced":["binding"],"packages":["c18_module"],"pytest-use":["c13_test_function"],"schema":["c23_row","c23_column"]}
+                new_additions={"for-items":["execution"],"while-loop":["evaluation"],"choose-structure":["dict_key"],"args-object":["function"],"syntax":["source","evaluation"],"scope":["function","reference","assignment_operation_r7"],"eval-order":["expression","evaluation"],"assign-advanced":["binding"],"packages":["c18_module"],"pytest-use":["c13_test_function"],"schema":["c23_row","c23_column"],"accumulate":["loop_r7","assignment_operation_r7"],"loop-check":["function"],"tuple":["function"],"dict-walk":["loop_r7"],"nested-data":["type"],"object-check":["function"],"defaults":["function"],"effects":["function"],"assertion":["verification_r3"],"core-gate":["verification_r3"],"algorithm":["c13_implementation"],"correctness":["loop_r7"],"truthiness":["condition"],"comprehension":["loop_r7","condition"],"iteration":["loop_r7"],"format":["expression"],"annotations":["type"],"class-purpose":["function"],"instance":["class_concept"],"class-attributes":["class_concept"],"dataclass":["class_concept"],"class-check":["class_concept","c20_state"],"select":["c23_row","c23_column"],"join-db":["c23_row"]}
                 for ident,keys in new_additions.items():
                     additions.setdefault(ident,set()).update(keys)
                 expected_terms={allowed.get(k,k) if allowed.get(k) in r['terms'] else k for k in l['terms']} | additions.get(l['stable_id'],set())

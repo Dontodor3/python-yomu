@@ -1471,7 +1471,7 @@
     "introduces": [
       "object-check"
     ],
-    "body": "<p>元の測定記録は変更せず、仮の変更結果を返すという<span data-reviewed-term=\"specification\">仕様</span>を考えます。例題は任意です。コードを読んで結果を予測してから解答を開いてください。</p>\n<h3>例題1（任意・飛ばしてよい）：外側だけコピーした場合</h3>\n<p>一日分の測定記録を受け取り、午前だけ9にした仮の記録を返します。元の記録も変わるでしょうか。</p>\n<pre class=\"prediction\"><code>def simulate(rows):\n    result = rows.copy()\n    result[0][0] = 9\n    return result\noriginal = [[1, 2]]\nnew = simulate(original)\nprint(original)\nprint(new)</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>[[9, 2]]\n[[9, 2]]</pre></div><p>外側は別々ですが、どちらの位置0も同じ内側リストを参照しています。result[0][0] = 9はこの共有された内側の位置0を変更するため、originalからも9が見えます。</p>\n</details>\n<h3>例題2（任意・飛ばしてよい）：内側も別にする</h3>\n<p>一行だけの入力を受け取る仕様です。次の関数で元の記録と新しい記録の両方がどうなるか予測します。</p>\n<pre class=\"prediction\"><code>def simulate(rows):\n    result = [rows[0].copy()]\n    result[0][0] = 9\n    return result\noriginal = [[1, 2]]\nnew = simulate(original)\nprint(original)\nprint(new)</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 2]]\n[[9, 2]]</pre></div><p>resultを作る際に内側のリストもコピーしています。result[0][0] = 9は新しい内側だけを変更するため、originalは[[1, 2]]のままです。</p>\n</details>\n<p>検査の<span data-reviewed-term=\"testcase\">テストケース</span>には、戻り値と元のデータの両方を含めます。一行以外も受け取る仕様なら、複数行や空の入力も検査し、全行を保持する設計に変更する必要があります。次の章末評価は初見のコードを使います。</p>\n",
+    "body": "<p>元の測定記録は変更せず、仮の変更結果を返すという<span data-reviewed-term=\"specification\">仕様</span>を考えます。例題は任意です。コードを読んで結果を予測してから解答を開いてください。</p>\n<h3>例題1（任意・飛ばしてよい）：外側だけコピーした場合</h3>\n<p>一日分の測定記録を受け取り、午前だけ9にした仮の記録を返します。元の記録も変わるでしょうか。</p>\n<pre class=\"prediction\"><code>def simulate(rows):\n    result = rows.copy()\n    result[0][0] = 9\n    return result\noriginal = [[1, 2]]\nnew = simulate(original)\nprint(original)\nprint(new)</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>[[9, 2]]\n[[9, 2]]</pre></div><p>外側は別々ですが、どちらの位置0も同じ内側リストを参照しています。result[0][0] = 9はこの共有された内側の位置0を変更するため、originalからも9が見えます。</p>\n</details>\n<h3>例題2（任意・飛ばしてよい）：内側も別にする</h3>\n<p>一行だけの入力を受け取る仕様です。次の<span data-reviewed-term=\"function\">関数</span>で元の記録と新しい記録の両方がどうなるか予測します。</p>\n<pre class=\"prediction\"><code>def simulate(rows):\n    result = [rows[0].copy()]\n    result[0][0] = 9\n    return result\noriginal = [[1, 2]]\nnew = simulate(original)\nprint(original)\nprint(new)</code></pre><details data-r7-answer><summary>実行結果と考え方を確認</summary><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 2]]\n[[9, 2]]</pre></div><p>resultを作る際に内側のリストもコピーしています。result[0][0] = 9は新しい内側だけを変更するため、originalは[[1, 2]]のままです。</p>\n</details>\n<p>検査の<span data-reviewed-term=\"testcase\">テストケース</span>には、戻り値と元のデータの両方を含めます。一行以外も受け取る仕様なら、複数行や空の入力も検査し、全行を保持する設計に変更する必要があります。次の章末評価は初見のコードを使います。</p>\n",
     "detail": "<p>元データ保全を仕様に含める場合は、出力だけでなく元データの状態も確認する。</p>\n",
     "examples": [
       {
@@ -1489,6 +1489,7 @@
     ],
     "terms": [
       "specification",
+      "function",
       "testcase"
     ],
     "term_context": {
@@ -1501,6 +1502,11 @@
         "definition": "入力と期待結果などを組にした検査条件。",
         "explanation": "期待値だけでなく元データの状態も確認します。",
         "example": "元が[[1, 2]]のままか"
+      },
+      "function": {
+        "definition": "呼び出すことで定められた処理を行い、正常終了時に値を返す対象。",
+        "explanation": "元の記録を変えず、新しい記録を返す処理を読みます。",
+        "example": "記録を変換する関数"
       }
     },
     "question": "例題1で元の記録まで変更される理由はどれですか？",
