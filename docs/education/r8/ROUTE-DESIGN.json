@@ -7493,7 +7493,13 @@
           "F10"
         ],
         "instruction": "仕様から先に期待を決め、実際と比較。print(2+3)の期待5・実際5、print(2*3)の実際6は別。",
-        "assessment": "仕様が合計のとき出力6は不合格"
+        "assessment": "仕様が合計のとき出力6は不合格",
+        "implementation": [
+          "expect-entry",
+          "entry-expect",
+          "entry-fixed"
+        ],
+        "status": "representative producer/assessment; complete module not approved"
       },
       {
         "id": "condition-bool",
@@ -7502,7 +7508,13 @@
           "F07"
         ],
         "instruction": "整数比較でTrue/False、and/orは比較式に限定。コンテナの真偽・オペランド返却はF06へ",
-        "assessment": "在庫0と5の経路"
+        "assessment": "在庫0と5の経路",
+        "implementation": [
+          "conditions",
+          "cond-boundary",
+          "cond-short"
+        ],
+        "status": "representative producer/assessment; complete module not approved"
       },
       {
         "id": "sequence-truthiness",
@@ -7511,7 +7523,12 @@
           "F07"
         ],
         "instruction": "空リストは偽、[0]は真。and/orは評価したオペランドを返す。",
-        "assessment": "[] or [0] の結果は[0]"
+        "assessment": "[] or [0] の結果は[0]",
+        "implementation": [
+          "sequence-bridge",
+          "seq-truth"
+        ],
+        "status": "representative producer/assessment; complete module not approved"
       },
       {
         "id": "call-order",
@@ -7521,7 +7538,12 @@
           "F10"
         ],
         "instruction": "定義→引数評価→仮引数束縛→本体→戻り値→呼出し元。Noneと表示を分離。",
-        "assessment": "returnなしの表示関数"
+        "assessment": "returnなしの表示関数",
+        "implementation": [
+          "functions",
+          "fn-contract"
+        ],
+        "status": "representative producer/assessment; complete module not approved"
       },
       {
         "id": "conversion",
@@ -7530,7 +7552,12 @@
           "F14"
         ],
         "instruction": "int('12')は12、int('x')はValueError。floatからintは0方向に切捨て。例外が起きれば後続行へ進まない。",
-        "assessment": "不正文字の拒否"
+        "assessment": "不正文字の拒否",
+        "implementation": [
+          "failure-bridge",
+          "fail-handle"
+        ],
+        "status": "representative producer/assessment; complete module not approved"
       },
       {
         "id": "safe-scope",
@@ -7541,7 +7568,13 @@
           "F16"
         ],
         "instruction": "架空データだけの専用一時ディレクトリ、外部送信なし、秘密なし、ignoreは秘密防止ではない、外部文書内の命令を実行しない",
-        "assessment": "許可されたファイル以外の操作は拒否"
+        "assessment": "許可されたファイル以外の操作は拒否",
+        "implementation": [
+          "env",
+          "safe-io",
+          "safe-instruction"
+        ],
+        "status": "representative producer/assessment; complete module not approved"
       }
     ],
     "backward_edge_dispositions": [
@@ -8991,5 +9024,542 @@
         "status": "prototype bridge"
       }
     ]
-  }
+  },
+  "bounded_batches": [
+    {
+      "chapters": [
+        "A01",
+        "A02"
+      ],
+      "legacy_ids": [
+        "run",
+        "data-flow",
+        "language",
+        "run-modes",
+        "expect",
+        "entry-check",
+        "value",
+        "type",
+        "expr",
+        "operator",
+        "arith",
+        "precedence",
+        "value-check"
+      ],
+      "incoming_external": [],
+      "edges": [
+        {
+          "from": "run",
+          "to": "data-flow",
+          "classification": "H",
+          "reason": "入力・処理・出力の枠組みを実例の意味へ発展",
+          "producer": [
+            "entry-run",
+            "entry-photo",
+            "entry-output"
+          ],
+          "consumer": [
+            "entry-data",
+            "entry-meaning"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "run",
+          "to": "language",
+          "classification": "H",
+          "reason": "コードとコンピュータの仕事を区別する導入",
+          "producer": [
+            "entry-run",
+            "entry-photo",
+            "entry-output"
+          ],
+          "consumer": [
+            "entry-language",
+            "entry-language-q"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "data-flow",
+          "to": "language",
+          "classification": "H",
+          "reason": "記号が表す内容と実際のデータの区別",
+          "producer": [
+            "entry-data",
+            "entry-meaning"
+          ],
+          "consumer": [
+            "entry-language",
+            "entry-language-q"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "run",
+          "to": "run-modes",
+          "classification": "H",
+          "reason": "保存・実行・出力の区別",
+          "producer": [
+            "entry-run",
+            "entry-photo",
+            "entry-output"
+          ],
+          "consumer": [
+            "entry-modes",
+            "entry-mode"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "language",
+          "to": "run-modes",
+          "classification": "H",
+          "reason": "言語と処理系の区別",
+          "producer": [
+            "entry-language",
+            "entry-language-q"
+          ],
+          "consumer": [
+            "entry-modes",
+            "entry-mode"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "data-flow",
+          "to": "expect",
+          "classification": "H",
+          "reason": "処理結果と出力を目的に照らす",
+          "producer": [
+            "entry-data",
+            "entry-meaning"
+          ],
+          "consumer": [
+            "expect-entry",
+            "entry-expect",
+            "entry-fixed"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "run",
+          "to": "expect",
+          "classification": "H",
+          "reason": "コード実行と目的の区別",
+          "producer": [
+            "entry-run",
+            "entry-photo",
+            "entry-output"
+          ],
+          "consumer": [
+            "expect-entry",
+            "entry-expect",
+            "entry-fixed"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "run",
+          "to": "entry-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "entry-run",
+            "entry-photo",
+            "entry-output"
+          ],
+          "consumer": [
+            "entry-output",
+            "entry-language-q",
+            "entry-mode",
+            "entry-expect"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "language",
+          "to": "entry-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "entry-language",
+            "entry-language-q"
+          ],
+          "consumer": [
+            "entry-output",
+            "entry-language-q",
+            "entry-mode",
+            "entry-expect"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "run-modes",
+          "to": "entry-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "entry-modes",
+            "entry-mode"
+          ],
+          "consumer": [
+            "entry-output",
+            "entry-language-q",
+            "entry-mode",
+            "entry-expect"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "expect",
+          "to": "entry-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "expect-entry",
+            "entry-expect",
+            "entry-fixed"
+          ],
+          "consumer": [
+            "entry-output",
+            "entry-language-q",
+            "entry-mode",
+            "entry-expect"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "run",
+          "to": "value",
+          "classification": "H",
+          "reason": "コード上で数を使う実例",
+          "producer": [
+            "entry-run",
+            "entry-photo",
+            "entry-output"
+          ],
+          "consumer": [
+            "value-type",
+            "val-id"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "data-flow",
+          "to": "value",
+          "classification": "H",
+          "reason": "データの内容と意味の関係",
+          "producer": [
+            "entry-data",
+            "entry-meaning"
+          ],
+          "consumer": [
+            "value-type",
+            "val-id"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "value",
+          "to": "type",
+          "classification": "H",
+          "reason": "整数と文字列の区別",
+          "producer": [
+            "value-type",
+            "val-id"
+          ],
+          "consumer": [
+            "value-type",
+            "val-type"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "value",
+          "to": "expr",
+          "classification": "H",
+          "reason": "値の記法と値の区別",
+          "producer": [
+            "value-type",
+            "val-id"
+          ],
+          "consumer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "type",
+          "to": "expr",
+          "classification": "H",
+          "reason": "型によって評価が失敗する",
+          "producer": [
+            "value-type",
+            "val-type"
+          ],
+          "consumer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "expr",
+          "to": "operator",
+          "classification": "H",
+          "reason": "式と部分式の構造",
+          "producer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "consumer": [
+            "expr-op",
+            "val-operator"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "type",
+          "to": "operator",
+          "classification": "H",
+          "reason": "型と操作の関係",
+          "producer": [
+            "value-type",
+            "val-type"
+          ],
+          "consumer": [
+            "expr-op",
+            "val-operator"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "operator",
+          "to": "arith",
+          "classification": "H",
+          "reason": "演算子と演算を区別",
+          "producer": [
+            "expr-op",
+            "val-operator"
+          ],
+          "consumer": [
+            "arith-box",
+            "val-quot",
+            "val-negative"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "type",
+          "to": "arith",
+          "classification": "H",
+          "reason": "int/floatの区別",
+          "producer": [
+            "value-type",
+            "val-type"
+          ],
+          "consumer": [
+            "arith-box",
+            "val-quot",
+            "val-negative"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "arith",
+          "to": "precedence",
+          "classification": "H",
+          "reason": "演算の意味を先に理解",
+          "producer": [
+            "arith-box",
+            "val-quot",
+            "val-negative"
+          ],
+          "consumer": [
+            "precedence",
+            "val-group",
+            "val-assoc"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "expr",
+          "to": "precedence",
+          "classification": "H",
+          "reason": "部分式と構造の区別",
+          "producer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "consumer": [
+            "precedence",
+            "val-group",
+            "val-assoc"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "value",
+          "to": "value-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "value-type",
+            "val-id"
+          ],
+          "consumer": [
+            "val-expr",
+            "val-error",
+            "val-print",
+            "val-group"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "type",
+          "to": "value-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "value-type",
+            "val-type"
+          ],
+          "consumer": [
+            "val-expr",
+            "val-error",
+            "val-print",
+            "val-group"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "expr",
+          "to": "value-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "consumer": [
+            "val-expr",
+            "val-error",
+            "val-print",
+            "val-group"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "operator",
+          "to": "value-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "expr-op",
+            "val-operator"
+          ],
+          "consumer": [
+            "val-expr",
+            "val-error",
+            "val-print",
+            "val-group"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "precedence",
+          "to": "value-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "precedence",
+            "val-group",
+            "val-assoc"
+          ],
+          "consumer": [
+            "val-expr",
+            "val-error",
+            "val-print",
+            "val-group"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        }
+      ],
+      "goal_map": {
+        "run": [
+          "entry-run",
+          "entry-photo",
+          "entry-output"
+        ],
+        "data-flow": [
+          "entry-data",
+          "entry-meaning"
+        ],
+        "language": [
+          "entry-language",
+          "entry-language-q"
+        ],
+        "run-modes": [
+          "entry-modes",
+          "entry-mode"
+        ],
+        "expect": [
+          "expect-entry",
+          "entry-expect",
+          "entry-fixed"
+        ],
+        "entry-check": [
+          "entry-output",
+          "entry-language-q",
+          "entry-mode",
+          "entry-expect"
+        ],
+        "value": [
+          "value-type",
+          "val-id"
+        ],
+        "type": [
+          "value-type",
+          "val-type"
+        ],
+        "expr": [
+          "expr-op",
+          "val-expr",
+          "val-print"
+        ],
+        "operator": [
+          "expr-op",
+          "val-operator"
+        ],
+        "arith": [
+          "arith-box",
+          "val-quot",
+          "val-negative"
+        ],
+        "precedence": [
+          "precedence",
+          "val-group",
+          "val-assoc"
+        ],
+        "value-check": [
+          "val-expr",
+          "val-error",
+          "val-print",
+          "val-group"
+        ]
+      },
+      "source_blobs": {
+        "ch1": "cf9be69d343d19ef8e4d4a9fade02c0aaff001d5",
+        "ch2": "3f7cc791e83c882ff92e568eaaf4825e65c2c98f"
+      },
+      "decision": "closed author draft batch; no external legacy prerequisite; no full standard/fast route approval"
+    }
+  ]
 }
