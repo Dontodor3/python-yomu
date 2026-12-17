@@ -69,7 +69,8 @@ def overlay(d):
                 for key in ('id','stable_id','prerequisites','practice_count'):
                     check(l.get(key)==r.get(key),('protected lesson field',path,l['stable_id'],key))
                 if l.get('examples')!=r.get('examples'):
-                    check(l['stable_id']=='syntax' and r['examples'][:-1]==l['examples'] and r['examples'][-1]=={"title":"同じコードを三つの観点から読む","code":"total = 120 * 3\nprint(total)","stdout":"360\n","task":"右辺を評価してtotalを整数360に結び付け、次の行で表示する。"},('unapproved example change',l['stable_id']))
+                    extra_examples={'syntax':{"title":"同じコードを三つの観点から読む","code":"total = 120 * 3\nprint(total)","stdout":"360\n","task":"右辺を評価してtotalを整数360に結び付け、次の行で表示する。"},'if-else':{"title":"独立したif文では先の処理が後の条件に影響する","code":"x = 0\nif x == 0:\n    x = 1\nif x == 1:\n    print(\"変更後\")","stdout":"変更後\n","task":"最初のifの本体がxの対応を変更し、次の独立したifは変更後の値で条件を調べる。"}}
+                    check(l['stable_id'] in extra_examples and r['examples']==l['examples']+[extra_examples[l['stable_id']]],('unapproved example change',l['stable_id']))
                 term_changes=[c for _,c in rows if c.get('lesson')==l['stable_id'] and c['path']=='terms']
                 allowed={'assignment':'assignment_operation_r7','comparison':'comparison_operation_r7'}
                 additions={'assign-advanced':{'chained_assignment','unpacking'},'truthiness':{'boolean','none','string'},'regex':{'c18_stdlib','none'},'api-contract':{'c22_http','c19_json','c22_status','c22_body'}}

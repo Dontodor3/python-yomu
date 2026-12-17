@@ -1,0 +1,81 @@
+{
+  "role": "author",
+  "source_artifact": 17071096845,
+  "source_candidate": "8aeaefec31ef5acd48ffb26360080708fa686e0f",
+  "current_candidate": "fc65bb1bdad95845b35b69788e4476f613e672a1",
+  "method": "成功済みHTMLのdata JSONから旧実物と新版の本文・設問コード・模型・SVGを対照。今回変更後のsyntaxは隔離原稿も照合。画像/実操作の再視認は未実施。",
+  "rows": [
+    {
+      "old": "2.5.1",
+      "targets": [
+        "token",
+        "syntax",
+        "expression-statement"
+      ],
+      "old_questions": 3,
+      "finding": "トークン認識、構文役割、実行結果の新設問は存在。ただし整数リテラルと式の重なり、字句認識だけでは代入完了でないことの同一例確認が弱い。X-58とX-63で三観点と任意の自己説明を本文に回収。",
+      "status": "repaired_pending_browser"
+    },
+    {
+      "old": "1.2",
+      "targets": [
+        "data-flow",
+        "run"
+      ],
+      "old_questions": 2,
+      "finding": "電卓の三役と出力/入力の視点切替。新版温度差の段階模型・2図、録音→文字起こし/測定装置→サービスの設問を確認。題材変更で教育機能保持。",
+      "status": "functional_coverage"
+    },
+    {
+      "old": "1.6",
+      "targets": [
+        "run-modes"
+      ],
+      "old_questions": 2,
+      "finding": "2+3とprint(2+3)の対話/スクリプト比較模型、表、自動表示理由の設問を確認。",
+      "status": "functional_coverage"
+    },
+    {
+      "old": "2.4.3",
+      "targets": [
+        "return-value",
+        "expression-statement"
+      ],
+      "old_questions": 3,
+      "finding": "absとprintの戻り値と出力を分ける模型・表・コード、len呼出し式の問題を確認。旧三つの観点を別の例で保持。",
+      "status": "functional_coverage"
+    },
+    {
+      "old": "4.2.1",
+      "targets": [
+        "rebind",
+        "eval-order"
+      ],
+      "old_questions": 3,
+      "finding": "右辺評価後/代入後の段階模型、失敗時のx保持、代入前のxと評価結果の問題を確認。",
+      "status": "functional_coverage"
+    },
+    {
+      "old": "7.5",
+      "targets": [
+        "if-else",
+        "control-check"
+      ],
+      "old_questions": 4,
+      "finding": "独立ifとelifの警告例・設問、条件未評価の選択模型を確認。先行ifでx更新が次の独立if条件に影響する例が弱い。X-63で復元。",
+      "status": "repaired_pending_runtime"
+    },
+    {
+      "old": "8.8",
+      "targets": [
+        "dict-walk"
+      ],
+      "old_questions": 4,
+      "finding": "登録済0/None/未登録の3条件模型、getの既定値とinの例、ビューの意味と設問を確認。False例は旧版に保存。",
+      "status": "functional_coverage"
+    }
+  ],
+  "limits": [
+    "全旧図・全旧操作・全旧設問の完全比較ではない。機能対応を見た7件の追加重点監査。新しい画面表示の検査は次CI。著者点検で独立承認ではない。"
+  ]
+}

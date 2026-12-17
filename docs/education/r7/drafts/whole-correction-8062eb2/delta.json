@@ -64,7 +64,8 @@
     "X-59",
     "X-60",
     "X-61",
-    "X-62"
+    "X-62",
+    "X-63"
   ],
   "changes": [
     {
@@ -8905,6 +8906,115 @@
         "c23_normalization"
       ],
       "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-63",
+      "chapter": 5,
+      "lesson": "if-else",
+      "path": "body",
+      "before": "<p>試験で60点以上なら「合格」、それ以外なら「不合格」と表示する仕組みを作ります。これはどちらか一方を表示するという<span data-reviewed-term=\"specification\">仕様</span>です。score &gt;= 60という<span data-reviewed-term=\"condition\">条件</span>がTrue（真）ならifの本体、False（偽）ならelseの本体を<span data-reviewed-term=\"execution\">実行</span>します。<span data-reviewed-term=\"else_clause\">else節</span>には別の条件を書きません。</p>\n<pre><code>score = 54\nif score &gt;= 60:\n    print(\"合格\")\nelse:\n    print(\"不合格\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>不合格\n終了</pre></div>\n<p>ifの実行では最初の本体を飛ばしelseの内側を実行します。else:はifと同じ深さに書き、内部の<span data-reviewed-term=\"statement\">文</span>は字下げします。選ばれる<span data-reviewed-term=\"execution_path\">実行経路</span>は一方だけです。どちらでも最後の表示を行います。</p>\n<h3>三つ以上の候補</h3>\n<p>80点以上がA、60点以上80点未満がB、60点未満がCという分類です。最初の条件が偽の場合に次の条件を調べる<span data-reviewed-term=\"elif_clause\">elif節</span>を追加します。</p>\n<pre><code>score = 85\nif score &gt;= 80:\n    print(\"A\")\nelif score &gt;= 60:\n    print(\"B\")\nelse:\n    print(\"C\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\n終了</pre></div>\n<p>85は80以上なので最初の本体を実行します。85は60以上でもありますが、elifの比較はそもそも<span data-reviewed-term=\"evaluation\">評価</span>されません。一つの<span data-reviewed-term=\"if_statement\">if文</span>で複数の本体が同時に選ばれることはありません。順番も重要です。先に60以上を調べると85点もその本体を選んでしまいます。</p>\n<p>操作欄では59・60・79・80・85を選びます。中央に各条件の真・偽・未評価と選ばれた本体、下に表示を示します。未評価は偽という答えを得たことではありません。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>独立したif文との違い</h3>\n<p>温度30℃以上なら温度警告、圧力100以上なら圧力警告を出す装置では両方の警告が必要な場合があります。ここでは別々のif文を使います。</p>\n<pre><code>temp = 31\npressure = 110\nif temp &gt;= 30:\n    print(\"温度\")\nif pressure &gt;= 100:\n    print(\"圧力\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>温度\n圧力</pre></div>\n<pre><code>temp = 31\npressure = 110\nif temp &gt;= 30:\n    print(\"温度\")\nelif pressure &gt;= 100:\n    print(\"圧力\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>温度</pre></div>\n<p>後者はエラーなく動きますが両方を知らせる仕様には反します。一つの候補を選ぶのか、複数の判定を独立に行うのかで構造を選びます。</p>\n<h3>分岐の後で使う名前</h3>\n<p>会員なら料金0円、それ以外なら500円を設定して表示したいとします。次の誤例ではmemberに会員でないというFalseを設定しています。料金を設定する文が動かないことに注目します。</p>\n<pre><code>member = False\nif member:\n    fee = 0\nprint(fee)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：NameError</p>\n<p>feeという<span data-reviewed-term=\"name\">名前</span>は外側にも設定されていないため、最後の行で<span data-reviewed-term=\"name_error\">NameError</span>になります。elseの本体でもfeeを設定すればどちらの正常な経路でも利用できます。</p>\n<pre><code>member = False\nif member:\n    fee = 0\nelse:\n    fee = 500\nprint(fee)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>500</pre></div>\n",
+      "after": "<p>試験で60点以上なら「合格」、それ以外なら「不合格」と表示する仕組みを作ります。これはどちらか一方を表示するという<span data-reviewed-term=\"specification\">仕様</span>です。score &gt;= 60という<span data-reviewed-term=\"condition\">条件</span>がTrue（真）ならifの本体、False（偽）ならelseの本体を<span data-reviewed-term=\"execution\">実行</span>します。<span data-reviewed-term=\"else_clause\">else節</span>には別の条件を書きません。</p>\n<pre><code>score = 54\nif score &gt;= 60:\n    print(\"合格\")\nelse:\n    print(\"不合格\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>不合格\n終了</pre></div>\n<p>ifの実行では最初の本体を飛ばしelseの内側を実行します。else:はifと同じ深さに書き、内部の<span data-reviewed-term=\"statement\">文</span>は字下げします。選ばれる<span data-reviewed-term=\"execution_path\">実行経路</span>は一方だけです。どちらでも最後の表示を行います。</p>\n<h3>三つ以上の候補</h3>\n<p>80点以上がA、60点以上80点未満がB、60点未満がCという分類です。最初の条件が偽の場合に次の条件を調べる<span data-reviewed-term=\"elif_clause\">elif節</span>を追加します。</p>\n<pre><code>score = 85\nif score &gt;= 80:\n    print(\"A\")\nelif score &gt;= 60:\n    print(\"B\")\nelse:\n    print(\"C\")\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\n終了</pre></div>\n<p>85は80以上なので最初の本体を実行します。85は60以上でもありますが、elifの比較はそもそも<span data-reviewed-term=\"evaluation\">評価</span>されません。一つの<span data-reviewed-term=\"if_statement\">if文</span>で複数の本体が同時に選ばれることはありません。順番も重要です。先に60以上を調べると85点もその本体を選んでしまいます。</p>\n<p>操作欄では59・60・79・80・85を選びます。中央に各条件の真・偽・未評価と選ばれた本体、下に表示を示します。未評価は偽という答えを得たことではありません。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>\n<h3>独立したif文との違い</h3>\n<p>温度30℃以上なら温度警告、圧力100以上なら圧力警告を出す装置では両方の警告が必要な場合があります。ここでは別々のif文を使います。</p>\n<pre><code>temp = 31\npressure = 110\nif temp &gt;= 30:\n    print(\"温度\")\nif pressure &gt;= 100:\n    print(\"圧力\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>温度\n圧力</pre></div>\n<pre><code>temp = 31\npressure = 110\nif temp &gt;= 30:\n    print(\"温度\")\nelif pressure &gt;= 100:\n    print(\"圧力\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>温度</pre></div>\n<p>後者はエラーなく動きますが両方を知らせる仕様には反します。一つの候補を選ぶのか、複数の判定を独立に行うのかで構造を選びます。</p>\n<h3>最初のifが次の条件に影響する場合</h3>\n<p>二つの独立したif文の条件は、それぞれの実行時点で調べられます。次の例では最初の条件を調べた後、本体で名前xの対応を変えます。二番目の条件を調べるとき、xから得られる値は最初の0のままでしょうか。</p>\n<pre><code>x = 0\nif x == 0:\n    x = 1\nif x == 1:\n    print(\"変更後\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>変更後</pre></div>\n<p>最初のifは0 == 0が成立するためxに1を対応させます。次のifはその時点の1を用いて1 == 1を調べるので、本体を実行します。二つ目をelifに変えると、最初の条件が真だった時点で同じif文の残りの条件は調べません。最初の本体の実行後にxが変わっていても同じです。独立したifが二つあると、両方の本体が実行されるだけでなく、先の処理が後の判定に影響する場合があります。</p>\n<h3>分岐の後で使う名前</h3>\n<p>会員なら料金0円、それ以外なら500円を設定して表示したいとします。次の誤例ではmemberに会員でないというFalseを設定しています。料金を設定する文が動かないことに注目します。</p>\n<pre><code>member = False\nif member:\n    fee = 0\nprint(fee)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p class=\"r3-error\">エラーの種類：NameError</p>\n<p>feeという<span data-reviewed-term=\"name\">名前</span>は外側にも設定されていないため、最後の行で<span data-reviewed-term=\"name_error\">NameError</span>になります。elseの本体でもfeeを設定すればどちらの正常な経路でも利用できます。</p>\n<pre><code>member = False\nif member:\n    fee = 0\nelse:\n    fee = 500\nprint(fee)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>500</pre></div>\n",
+      "reason": "旧7.5で扱った、独立したif間で状態の更新が次の判定に影響する意味単位を本文に復元。"
+    },
+    {
+      "issue": "X-63",
+      "chapter": 5,
+      "lesson": "if-else",
+      "path": "examples",
+      "before": [
+        {
+          "title": "二つから一方を選ぶ",
+          "code": "score = 54\nif score >= 60:\n    print(\"合格\")\nelse:\n    print(\"不合格\")\nprint(\"終了\")",
+          "stdout": "不合格\n終了\n",
+          "task": "elseと分岐後の文を区別する。"
+        },
+        {
+          "title": "上から条件を選ぶ",
+          "code": "score = 85\nif score >= 80:\n    print(\"A\")\nelif score >= 60:\n    print(\"B\")\nelse:\n    print(\"C\")\nprint(\"終了\")",
+          "stdout": "A\n終了\n",
+          "task": "前が真なら後は調べない。"
+        },
+        {
+          "title": "二つの警告",
+          "code": "temp = 31\npressure = 110\nif temp >= 30:\n    print(\"温度\")\nif pressure >= 100:\n    print(\"圧力\")",
+          "stdout": "温度\n圧力\n",
+          "task": "独立したifの両方が実行される。"
+        },
+        {
+          "title": "一つにまとめた誤例",
+          "code": "temp = 31\npressure = 110\nif temp >= 30:\n    print(\"温度\")\nelif pressure >= 100:\n    print(\"圧力\")",
+          "stdout": "温度\n",
+          "task": "elifでは両方を表示できない。"
+        },
+        {
+          "title": "設定されない名前",
+          "code": "member = False\nif member:\n    fee = 0\nprint(fee)",
+          "stdout": "",
+          "task": "偽の経路で名前が未設定。",
+          "error": "NameError"
+        },
+        {
+          "title": "どちらでも料金を設定",
+          "code": "member = False\nif member:\n    fee = 0\nelse:\n    fee = 500\nprint(fee)",
+          "stdout": "500\n",
+          "task": "分岐後に使う名前を設定する。"
+        }
+      ],
+      "after": [
+        {
+          "title": "二つから一方を選ぶ",
+          "code": "score = 54\nif score >= 60:\n    print(\"合格\")\nelse:\n    print(\"不合格\")\nprint(\"終了\")",
+          "stdout": "不合格\n終了\n",
+          "task": "elseと分岐後の文を区別する。"
+        },
+        {
+          "title": "上から条件を選ぶ",
+          "code": "score = 85\nif score >= 80:\n    print(\"A\")\nelif score >= 60:\n    print(\"B\")\nelse:\n    print(\"C\")\nprint(\"終了\")",
+          "stdout": "A\n終了\n",
+          "task": "前が真なら後は調べない。"
+        },
+        {
+          "title": "二つの警告",
+          "code": "temp = 31\npressure = 110\nif temp >= 30:\n    print(\"温度\")\nif pressure >= 100:\n    print(\"圧力\")",
+          "stdout": "温度\n圧力\n",
+          "task": "独立したifの両方が実行される。"
+        },
+        {
+          "title": "一つにまとめた誤例",
+          "code": "temp = 31\npressure = 110\nif temp >= 30:\n    print(\"温度\")\nelif pressure >= 100:\n    print(\"圧力\")",
+          "stdout": "温度\n",
+          "task": "elifでは両方を表示できない。"
+        },
+        {
+          "title": "設定されない名前",
+          "code": "member = False\nif member:\n    fee = 0\nprint(fee)",
+          "stdout": "",
+          "task": "偽の経路で名前が未設定。",
+          "error": "NameError"
+        },
+        {
+          "title": "どちらでも料金を設定",
+          "code": "member = False\nif member:\n    fee = 0\nelse:\n    fee = 500\nprint(fee)",
+          "stdout": "500\n",
+          "task": "分岐後に使う名前を設定する。"
+        },
+        {
+          "title": "独立したif文では先の処理が後の条件に影響する",
+          "code": "x = 0\nif x == 0:\n    x = 1\nif x == 1:\n    print(\"変更後\")",
+          "stdout": "変更後\n",
+          "task": "最初のifの本体がxの対応を変更し、次の独立したifは変更後の値で条件を調べる。"
+        }
+      ],
+      "reason": "復元例を実行台帳へ追加。既存例不変。"
+    },
+    {
+      "issue": "X-63",
+      "chapter": 10,
+      "lesson": "syntax",
+      "path": "body",
+      "before": "<p>文字から単位を認識しただけでは<span data-reviewed-term=\"source\">コード</span>の意味は決まりません。例えばx、=、2、+、3を認識した後、それらを代入文の左辺・右辺として組み立てる必要があります。組み立て方の規則が<span data-reviewed-term=\"grammar\">文法</span>、規則に従った構造が<span data-reviewed-term=\"syntax\">構文</span>です。</p>\n<pre><code>x = 2 + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p><span data-reviewed-term=\"parsing\">構文解析</span>は、認識した単位を文法に従って組み立てる処理です。図は1行目の構造を示す簡略図で、実際のPythonの構文木の全属性は示しません。上の枠が文全体、左下が代入先、右下が右辺の加算式です。右辺の二つの下位枠は加算式の構成要素で、矢印は実行順ではなく構成関係です。青い枠は右辺全体の式を強調しています。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 164\" role=\"img\" aria-label=\"代入文は代入先xと加算式2+3を含む\"><rect x=\"105\" y=\"8\" width=\"130\" height=\"34\" class=\"edu-box\"/><text x=\"170\" y=\"29\" text-anchor=\"middle\">代入文</text><path d=\"M170 42L75 62 M170 42L251 62 M251 96L199 122 M251 96L302 122\" class=\"edu-arrow\"/><rect x=\"15\" y=\"62\" width=\"120\" height=\"34\" class=\"edu-box\"/><text x=\"75\" y=\"83\" text-anchor=\"middle\">代入先 x</text><rect x=\"177\" y=\"62\" width=\"148\" height=\"34\" class=\"edu-accent\"/><text x=\"251\" y=\"83\" text-anchor=\"middle\">加算式 2 + 3</text><rect x=\"168\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"199\" y=\"142\" text-anchor=\"middle\">2</text><rect x=\"271\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"302\" y=\"142\" text-anchor=\"middle\">3</text></svg></div><figcaption>文の内部に式があり、式の内部にも式がある。</figcaption></figure><p><span data-reviewed-term=\"ast\">抽象構文木</span>は構造を木の形で表す仕組みです。Pythonの実際のASTには演算子や名前の使用文脈等の情報もあります。ここでは図を読むだけで十分です。</p>\n<h3>同じコードを三つの観点から読む</h3>\n<p>次のコードは単価120円の商品3個分の代金を求めて表示します。下の三つの欄は別々のコードではなく、同じ1行目を調べる観点を変えるためのものです。順に開いて比較してください。</p>\n<pre><code>total = 120 * 3\nprint(total)</code></pre>\n<details><summary>字句：文字をどの単位に分けるか</summary><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">順番</th><th scope=\"col\">まとまり</th><th scope=\"col\">字句分類</th></tr></thead><tbody><tr><td>1</td><td>total</td><td>NAME</td></tr><tr><td>2</td><td>=</td><td>OP</td></tr><tr><td>3</td><td>120</td><td>NUMBER</td></tr><tr><td>4</td><td>*</td><td>OP</td></tr><tr><td>5</td><td>3</td><td>NUMBER</td></tr></tbody></table></div><p>totalは五文字、120は三文字ですが、それぞれ一つの主要なトークンです。行末などは省略しています。この観点ではまだ掛け算も名前への代入も行いません。</p></details>\n<details><summary>構文：それらがどう組み合わさるか</summary><p>文全体は代入文です。左側の名前totalが代入先、右側の120 * 3が掛け算の式です。その式の左部分が整数を指定する式120、右部分が式3です。120は字句上では整数リテラル、構文上では値を得る式です。二つの分類は矛盾しません。</p><p>この構造は上の加算式の木と同じように、代入文の下に代入先と掛け算の式を置き、掛け算の下に120と3を置いて考えられます。枝は構成関係であって、値の移動ではありません。</p></details>\n<details><summary>実行：何が計算され、何が表示されるか</summary><p>1行目の右辺を<span data-reviewed-term=\"evaluation\">評価</span>して整数360を得てから、名前totalをその整数に結び付けます。1行目だけでは表示はありません。2行目でtotalから360を得て、printで表示します。</p><div class=\"edu-terminal\"><span>2行とも実行したときの画面出力</span><pre>360</pre></div></details>\n<p>三つの観点は処理系内部の厳密な実装手順を再現するものではありません。旧教材の<a href=\"#lesson/2.5.1\">字句・構文・実行の切替操作と図</a>でも同じコードについて確認できます。</p>\n<h3>構文が正しくても実行が成功するとは限らない</h3>\n<p>次のコードはそれぞれ独立して実行します。最初は右辺が未完成で、次は構文は成立しているものの型の組合せに問題があります。</p>\n<pre><code>x = +\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<pre><code>x = \"2\" + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p><span data-reviewed-term=\"syntax_error\">SyntaxError</span>と<span data-reviewed-term=\"type_error\">TypeError</span>を区別します。字句・構文の問題の両方がSyntaxErrorとして報告される場合があるので、例外名だけで内部の検査段階を断定しないでください。記述が何を意味しどう実行されるかを定める規則が<span data-reviewed-term=\"semantics\">意味論</span>です。</p>\n<h3>実行が成功しても仕様を満たさない場合</h3>\n<p>価格120円を3個分合計するという<span data-reviewed-term=\"specification\">仕様</span>に対し、次のコードは何をしていますか。</p>\n<pre><code>total = 120 + 3\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123</pre></div>\n<p>表は検査の着眼点を比較します。上から、単位の認識、構文、実行時の意味、要求との一致を調べます。実際の処理系が常にこの順に独立したエラーを報告するという意味ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">観点</th><th scope=\"col\">調べること</th><th scope=\"col\">例</th></tr></thead><tbody><tr><td>字句</td><td>文字のまとまり</td><td>名前の規則</td></tr><tr><td>構文</td><td>単位の組合せ</td><td>x = +</td></tr><tr><td>実行時</td><td>操作と対象の適合</td><td>\"2\" + 3</td></tr><tr><td>仕様</td><td>求める動作との一致</td><td>120 + 3</td></tr></tbody></table></div>\n",
+      "after": "<p>文字から単位を認識しただけでは<span data-reviewed-term=\"source\">コード</span>の意味は決まりません。例えばx、=、2、+、3を認識した後、それらを代入文の左辺・右辺として組み立てる必要があります。組み立て方の規則が<span data-reviewed-term=\"grammar\">文法</span>、規則に従った構造が<span data-reviewed-term=\"syntax\">構文</span>です。</p>\n<pre><code>x = 2 + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p><span data-reviewed-term=\"parsing\">構文解析</span>は、認識した単位を文法に従って組み立てる処理です。図は1行目の構造を示す簡略図で、実際のPythonの構文木の全属性は示しません。上の枠が文全体、左下が代入先、右下が右辺の加算式です。右辺の二つの下位枠は加算式の構成要素で、矢印は実行順ではなく構成関係です。青い枠は右辺全体の式を強調しています。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 164\" role=\"img\" aria-label=\"代入文は代入先xと加算式2+3を含む\"><rect x=\"105\" y=\"8\" width=\"130\" height=\"34\" class=\"edu-box\"/><text x=\"170\" y=\"29\" text-anchor=\"middle\">代入文</text><path d=\"M170 42L75 62 M170 42L251 62 M251 96L199 122 M251 96L302 122\" class=\"edu-arrow\"/><rect x=\"15\" y=\"62\" width=\"120\" height=\"34\" class=\"edu-box\"/><text x=\"75\" y=\"83\" text-anchor=\"middle\">代入先 x</text><rect x=\"177\" y=\"62\" width=\"148\" height=\"34\" class=\"edu-accent\"/><text x=\"251\" y=\"83\" text-anchor=\"middle\">加算式 2 + 3</text><rect x=\"168\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"199\" y=\"142\" text-anchor=\"middle\">2</text><rect x=\"271\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"302\" y=\"142\" text-anchor=\"middle\">3</text></svg></div><figcaption>文の内部に式があり、式の内部にも式がある。</figcaption></figure><p><span data-reviewed-term=\"ast\">抽象構文木</span>は構造を木の形で表す仕組みです。Pythonの実際のASTには演算子や名前の使用文脈等の情報もあります。ここでは図を読むだけで十分です。</p>\n<h3>同じコードを三つの観点から読む</h3>\n<p>次のコードは単価120円の商品3個分の代金を求めて表示します。下の三つの欄は別々のコードではなく、同じ1行目を調べる観点を変えるためのものです。順に開いて比較してください。</p>\n<pre><code>total = 120 * 3\nprint(total)</code></pre>\n<details><summary>字句：文字をどの単位に分けるか</summary><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">順番</th><th scope=\"col\">まとまり</th><th scope=\"col\">字句分類</th></tr></thead><tbody><tr><td>1</td><td>total</td><td>NAME</td></tr><tr><td>2</td><td>=</td><td>OP</td></tr><tr><td>3</td><td>120</td><td>NUMBER</td></tr><tr><td>4</td><td>*</td><td>OP</td></tr><tr><td>5</td><td>3</td><td>NUMBER</td></tr></tbody></table></div><p>totalは五文字、120は三文字ですが、それぞれ一つの主要なトークンです。行末などは省略しています。この観点ではまだ掛け算も名前への代入も行いません。</p></details>\n<details><summary>構文：それらがどう組み合わさるか</summary><p>文全体は代入文です。左側の名前totalが代入先、右側の120 * 3が掛け算の式です。その式の左部分が整数を指定する式120、右部分が式3です。120は字句上では整数リテラル、構文上では値を得る式です。二つの分類は矛盾しません。</p><p>この構造は上の加算式の木と同じように、代入文の下に代入先と掛け算の式を置き、掛け算の下に120と3を置いて考えられます。枝は構成関係であって、値の移動ではありません。</p></details>\n<details><summary>実行：何が計算され、何が表示されるか</summary><p>1行目の右辺を<span data-reviewed-term=\"evaluation\">評価</span>して整数360を得てから、名前totalをその整数に結び付けます。1行目だけでは表示はありません。2行目でtotalから360を得て、printで表示します。</p><div class=\"edu-terminal\"><span>2行とも実行したときの画面出力</span><pre>360</pre></div></details>\n<p>任意の確認（飛ばしてよい）：上の1行目の120は、整数リテラルと式のどちらか一方にしか分類できないでしょうか。また、五つのトークンを認識した時点で、totalから360を利用できるようになっているでしょうか。二つの観点を分けて答えを考えてください。</p>\n<details><summary>考え方を確認</summary><p>120は整数リテラルでもあり、整数を得る式でもあります。分類する観点が違います。五つのトークンを認識しただけでは、計算や代入はまだ行われません。代入文を実行して初めてtotalが整数360を指します。</p></details>\n<p>三つの観点は処理系内部の厳密な実装手順を再現するものではありません。旧教材の<a href=\"#lesson/2.5.1\">字句・構文・実行の切替操作と図</a>でも同じコードについて確認できます。</p>\n<h3>構文が正しくても実行が成功するとは限らない</h3>\n<p>次のコードはそれぞれ独立して実行します。最初は右辺が未完成で、次は構文は成立しているものの型の組合せに問題があります。</p>\n<pre><code>x = +\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<pre><code>x = \"2\" + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p><span data-reviewed-term=\"syntax_error\">SyntaxError</span>と<span data-reviewed-term=\"type_error\">TypeError</span>を区別します。字句・構文の問題の両方がSyntaxErrorとして報告される場合があるので、例外名だけで内部の検査段階を断定しないでください。記述が何を意味しどう実行されるかを定める規則が<span data-reviewed-term=\"semantics\">意味論</span>です。</p>\n<h3>実行が成功しても仕様を満たさない場合</h3>\n<p>価格120円を3個分合計するという<span data-reviewed-term=\"specification\">仕様</span>に対し、次のコードは何をしていますか。</p>\n<pre><code>total = 120 + 3\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123</pre></div>\n<p>表は検査の着眼点を比較します。上から、単位の認識、構文、実行時の意味、要求との一致を調べます。実際の処理系が常にこの順に独立したエラーを報告するという意味ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">観点</th><th scope=\"col\">調べること</th><th scope=\"col\">例</th></tr></thead><tbody><tr><td>字句</td><td>文字のまとまり</td><td>名前の規則</td></tr><tr><td>構文</td><td>単位の組合せ</td><td>x = +</td></tr><tr><td>実行時</td><td>操作と対象の適合</td><td>\"2\" + 3</td></tr><tr><td>仕様</td><td>求める動作との一致</td><td>120 + 3</td></tr></tbody></table></div>\n",
+      "reason": "旧2.5.1の3問のうち新規設問に明示的に残らなかった観点の交差・認識と実行の区別を、任意の自己説明課題として復元。"
     }
   ],
   "base_blobs": [
@@ -9541,6 +9651,7 @@
     "X-53/54: 2初出リンク移動・外部依存のリンク範囲補正、重要語11カード追加。3章の差分再適用と非変更部完全一致。",
     "X-57: 文脈判定付き初出10件修正。X-58: 旧2.5.1の同一コード三観点の段階表示。追加直接対象を台帳に追加。依存候補は暫定、実指紋再計算必須。",
     "CI49955803526 failed at term marker/card structural check. X-57 moved inline markers but footer order was not synchronized. X-59 order-only term-list synchronization, guard rejects membership changes, diagnostic exposes section and mismatched fields. New CI required.",
-    "X-60: CI49956699352のビルド失敗を実ログから修正。X-61: 残A1の実文脈を判定し必要箇所改訂。X-62: 重要未リンク候補から個別選択・ページ辞典追加。全件判定ではない。今回の差分再適用・非変更部保全と新CIを区別。"
+    "X-60: CI49956699352のビルド失敗を実ログから修正。X-61: 残A1の実文脈を判定し必要箇所改訂。X-62: 重要未リンク候補から個別選択・ページ辞典追加。全件判定ではない。今回の差分再適用・非変更部保全と新CIを区別。",
+    "X-63: 旧2.5.1/1.2/1.6/2.4.3/4.2.1/7.5/8.8の実データ（前回成功artifact17071096845のHTML）と新側の例/設問/模型を比較。旧2.5.1任意自己説明課題、旧7.5状態更新を本文に回収。既存設問不変。新版専用ブラウザ検査を追加。"
   ]
 }
