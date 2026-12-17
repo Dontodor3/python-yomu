@@ -1,0 +1,210 @@
+{
+  "schema": "r8-q2-limited-independent-rereview-v5-result-v1",
+  "date": "2026-12-17",
+  "reviewer": "審査チャット3: 独立AI教育・設計審査",
+  "candidate": "44587da501eb512c09eab7e51b4e790f943c8d40",
+  "tested": "52a9506aaa47b26c8846983a0005849cfab7d3f0",
+  "reviewed_head": "7bd97f7f1bd46b57c69c94a9e58a44b5808fdeb1",
+  "baseline": {
+    "path": "docs/education/r8/reviews/independent-design-review-v4.json",
+    "blob": "f3f27198bff189b1f8b6e14c790f585b30f1d089"
+  },
+  "request": {
+    "path": "docs/education/r8/reviews/q2-limited-rereview-v5-request.json",
+    "blob": "173b59af80a2fe4888ae6257eee486b50262c790"
+  },
+  "evidence": {
+    "path": "docs/education/r8/reviews/q2-v5-correction-evidence.json",
+    "blob": "6d394e1963c4d7db9be18bb4163a47d439e7e35b"
+  },
+  "verdict": "conditional",
+  "unrestricted_mass_production": false,
+  "limited_bounded_production": true,
+  "scope": "Q2 common design only; no full section or route approval, no public release",
+  "summary": {
+    "resolved": 2,
+    "conditional": 7,
+    "unresolved": 1
+  },
+  "findings": [
+    {
+      "id": "R8-Q2-01",
+      "status": "resolved",
+      "evidence": [
+        "a1 actual direct/named/changed code and 40/26,40/26,50/30 stdout; # explanation before code; three-part assignment table; name/variable, expression/statement before use; name rules required a-q2",
+        "a2 required prose explicitly distinguishes type-dependent +, same object b=a, equality vs identity; example 5 prints 8/44; a-q7 no longer depends on optional detail"
+      ],
+      "residual": "Minor improvement: '値を名前に結び付けて利用するものを変数と呼ぶことがあります' is vague; explain name/variable terminology with Python-specific scope, not an additional gate. Initial term linking dealt with 08.",
+      "acceptance": "No additional repeat review of these examples unless content changes; fix wording during normal editorial pass.",
+      "gate": "not a blocker"
+    },
+    {
+      "id": "R8-Q2-02",
+      "status": "conditional",
+      "evidence": [
+        "a2 model has RHS 8 before rebinding, a=3/b=3, cumulative 3 then 3\\n8; actual browser test confirms intermediate and final output",
+        "a3 now has both directions of line/statement mapping, misleading comment, bound 0/empty/None, print before NameError and corrected order. a-rhs/a-lines/a-bound/a-comment and a-q6 explicit print constraint"
+      ],
+      "residual": "a-q1 '上から何行ずつ表示' asks quantity although choices ask contents; a-q6 '1行目35' ambiguous with code line. a-lines only tests one direction, a-bound only distinguishes all bound rather than actual empty stdout vs no stdout; old full equivalence not established. a3 '次のコード' and example references separated by long prose because rendering appends all examples. Error traceback intentionally deferred but no error line excerpt.",
+      "acceptance": "Reword a-q1/a-q6 to display lines and explicit standalone execution; at least one unseen multi-physical-line or output/diagnosis task can combine missing skills instead of adding compulsory items; use semantic example anchors. Recheck changed tasks only.",
+      "gate": "A03 draft can expand locally; final assessment and example sequencing not frozen"
+    },
+    {
+      "id": "R8-Q2-03",
+      "status": "conditional",
+      "evidence": [
+        "b1 shell vs Python, add/commit in required text, actual diffs visible, ignore caveat; b2 explicit conflict scenario, main/remote/tracking/live; b3 specific review comment and preservation tests",
+        "envCheckMap 10 IDs correspond semantically to old targets: environment diagnosis env-base; process/source env-source; ../ env-parent; shell/code env-cli; version env-versions; extra operand change b-diff-operand; live version deploy-remote; cwd b-q7; staged b-q1; exit env-exit. All are actual questions, not just placeholders."
+      ],
+      "residual": "env-base introduces ModuleNotFoundError without definition in env body; env-exit tests generic nonzero rather than concrete output+exit contradiction; b3 records list but lacks actual integrated target-commit/interpreter/cwd/exit trace. b-conflict third distractor '両方の金額を加算' implausible. Prereq B03 representative journey has functions, conditions, sequence, env, mini, but arbitrary navigation isn't prerequisites; full B01/B02 and B04 not complete.",
+      "acceptance": "Define error or supply diagnostic record, replace env-exit with actual done+nonzero case, make one integrated evidence reading task (can replace redundant items); review conflict and targeted prerequisites before B03 adoption. Preserve 10-goal mapping with implemented targets.",
+      "gate": "B03/related content drafts allowed with stated prerequisites, no full chapter/gate approval"
+    },
+    {
+      "id": "R8-Q2-04",
+      "status": "conditional",
+      "evidence": [
+        "6 fragments and all 4 reverse edge dispositions defined; actual expect-entry, call-order, sequence-truthiness, conversion pages and assessment present; F05 limited to comparison, F06 explains operand-return truthiness and seq-truth"
+      ],
+      "residual": "F05 boundary and short-circuit of comparison operands not actually taught or assessed by conditions (no and/or, no boundary); expectation at F01 is single 2+3 task, later function contract/diagnostic transfer not adequately assessed; F10 lacks traceback reading, exception handling/cleanup representative despite source goals. Full 17 course is unauthored.",
+      "acceptance": "Before each affected module production, actual fragment + consumer mapping with F05 boundary and conditional short-circuit, F04 contract, F10 failure/traceback and handling; no full-course approval by graph count. Keep F06 teaching before its use.",
+      "gate": "Dependency-specific gate; unrelated content production allowed"
+    },
+    {
+      "id": "R8-Q2-05",
+      "status": "resolved",
+      "evidence": [
+        "safe_io.py fixed input.csv/result.json in private trusted isolated directory, read-only r, strict UTF-8/CSV, exact header, one nonnegative integer field, full validation before exclusive x, cleanup own new output on write failure",
+        "CI log PASS 18 isolated cases including same-file hardlink, output links, malformed header/encoding/CSV, untrusted cell and input/old output unchanged; separate failure injection source inspected, author local PASS matched blob 1fbb2cd; not part of CI. F12/F14/F15/F16 safety policies explicitly scoped."
+      ],
+      "residual": "Resolution applies to scoped representative safety design, not capstone or general sandbox. safe-io text still says write injection 未実施 (stale); no concurrent writers, hostile ancestor paths, crash durability, or real production security promised. Input hard links outside trusted fixture not actively rejected; policy says no links, so clarify trusted precondition vs checked symlinks/output collisions; capstone not built. F16 authorization and external untrusted document scenario must be taught before autonomous action.",
+      "acceptance": "Fix stale label/precise scope; when capstone authored test full operation policy, rejected cases preserving both bytes, tool permissions/external sends and human authorization. No rerun of identical 18 cases needed for educational wording only.",
+      "gate": "Scoped isolated teaching example accepted; general file/AI/capstone expansion requires local safety gate"
+    },
+    {
+      "id": "R8-Q2-06",
+      "status": "conditional",
+      "evidence": [
+        "16 explicit dispositions cover all 15 II→I and design-review→review-diff; I-only separate goal; old multi-file-check and development-base-gate retain II after prerequisites. Prior 620-edge structural audit reused."
+      ],
+      "residual": "All standard dispositions remain pending closure except prototype review bridge. number-model memory/finite representation, sorted/key, import-search, standard-only docs-api, path permissions, Git minimum before I automation and final old assessment location need actual fragments. 535 H? not classified. No semantic proof by preserving order alone.",
+      "acceptance": "Batch-local hard prerequisite evidence and actual assessment producer/consumer IDs before each dependent chapter; keep old gates after actual skills. No need to resolve all 535 before drafting independent early batches; no full route release until closure.",
+      "gate": "Allow bounded prerequisite-closed batches; no affected dependent batch without bridge"
+    },
+    {
+      "id": "R8-Q2-07",
+      "status": "conditional",
+      "evidence": [
+        "canonical examples renderer now visible once; matching embedded JSON and JS parse independently confirmed; actual CI extracts 29 Python examples and browser traverses all canonical examples; binding/Git model regressions addressed"
+      ],
+      "residual": "CI checks .example count/code, errors, not all body pre blocks or displayed stdout equality. functions has two additional raw Python blocks and fixed outputs, conditions one raw example, safe-io raw implementation, env/HTTP/deploy raw records, not included in 29 canonical checks. HTTP duplicates response in two pre blocks. mini lost original amounts=[4,7]; print(sum(amounts)) from v3 while trace says actual11/3; current canonical example only sum([])/sum([0]). v5 condition SVG absent, text trace has 2 code variants but doesn't show branch structure. Appending examples after whole body disrupts a1/a3 cross-reference flow.",
+      "acceptance": "Use one typed example/record schema and stable inline placement, verify all required code/record blocks including unstructured code or explicitly exempt by type; DOM compare visible code/stdout/error and uniqueness beyond .example class. Restore mini example, condition branch diagram or verified equivalent showing active/skipped path, preserve actual Git/HTTP records. Reuse 29 unchanged output tests.",
+      "gate": "Block freezing common example schema/rendering for unrestricted mass production; allow new content in canonical draft format"
+    },
+    {
+      "id": "R8-Q2-08",
+      "status": "unresolved",
+      "evidence": [
+        "Nested independent part/chapter details; actual 4-width browser tested reference return preserves open detail, model step, focus, search zero result, part persistence, Escape and resize. v5 improves v4."
+      ],
+      "residual": "Concrete new shared defect: linkTerms() matches substring via str.includes; in a1 first '文' is inside '文字列の外側', causing a link to statement glossary on just 文 in 文字列, while actual definition 文 later is not linked. Reproduced matching algorithm from source. '初出' coverage not ensured; terms only per-page, glossary uses display labels not stable concept keys; skip code/details can be valid but context must be intentional. Test comment claims independent part/chapter persistence but test only explicitly toggles II part; no sibling independence/focus on chapter switch verified. Reference tables have four comparison/four lookup entries only representative; no whole reference approval.",
+      "acceptance": "Replace naive substring links with explicit authored spans or token/context-aware IDs; regression test 文 vs 文字列, 型 vs compound, Git vs GitHub, HTTP vs HTTPS, and required first occurrences in visible prose; verify actual clickable target and no headings. Browser test independent sibling toggles/reload and keyboard focus; don't require physical-device trial now.",
+      "gate": "Block mass production of auto-link/term markup; bounded drafting with explicit stable term annotations allowed"
+    },
+    {
+      "id": "R8-Q2-09",
+      "status": "conditional",
+      "evidence": [
+        "Actual localhost storage and 4 widths: wrong→correct and reveal→answer independent, selected option persists, synthetic old raw keys preserved/idempotent, quota failure preserves bytes and malformed JSON blocked. Source separates firstAction, firstAttempt, revealBeforeFirst and latestAttempt; no auto-credit."
+      ],
+      "residual": "UI label 解説閲覧 counts only explicit reveal, but every answer shows explanation; clarify as '解説のみ閲覧' or separately track explanation exposure. validRecord accepts some falsy non-null attempt values and contradictory revealBeforeFirst/firstAction combinations partly constrained; tighten schema including record version for future updates. Existing real cross-origin migration/complete actual legacy key inventory not proven; no destructive action now. All 50 prompts reviewed: 48 mandatory (96%); 30/50 correct index 1, 15 index0, 5 index2 (diagnostic, not a hard distribution quota). Several implausible options and duplicated deployment questions; conditions-base asks '1行目を...' but code field empty and separate chapter-end screen; mini-base lacks explicit specification in prompt, depends on remembered lesson. Generic why often does not address all wrong options. Current questions are not final burden selection.",
+      "acceptance": "Make each question standalone or explicit accessible shared case, restore code to conditions-base and mini spec; map targets to distinct required items, downgrade redundant items to optional, plausible misconceptions and option-specific reasoning where needed. Clarify exposure metric, validate strict record invariants and version changes; archive original bytes, never overwrite old; full legacy mapping before production import. Targeted tests for falsy/contradictory records, reveal-after-answer, optional skip and import failure rollback.",
+      "gate": "Common record mechanics accepted for isolated prototype; freeze question/record production rules only after targeted fixes; production migration blocked"
+    },
+    {
+      "id": "R8-Q2-10",
+      "status": "conditional",
+      "evidence": [
+        "v5 journey env before Git, empty input total0 explicit, HTTP request/response separate headings, UTF-8 explanation, deployment architecture and failure paths; actual v3 Git/HTTP/static records retained. No production deployment claimed."
+      ],
+      "residual": "mini missing concrete normal/invalid code (07); HTTP still duplicates records and uses byte/JSON/TLS before sufficient definitions, need explain status/header/body example order and TLS as protocol without deep crypto. v5 conditions textual trace only; functions raw code untested by canonical harness. Prototype has no F15/F16/F17 whole course implementation.",
+      "acceptance": "Retain actual prior evidence, fix 07/04 dependencies; HTTP use one labeled request/response pair, explain count integer vs string and bytes before length, no new full production deployment required. Reuse working sample architecture and scope.",
+      "gate": "Continue unaffected representative format drafting, no claim full course/production competence"
+    }
+  ],
+  "independent_checks": {
+    "all_50_questions_read": true,
+    "all_16_body_pages_read": true,
+    "actual_renderer_source_read": true,
+    "route_fragments_and_dispositions_read": true,
+    "safe_io_and_tests_read": true,
+    "embedded_json_exact": true,
+    "js_parse": true,
+    "question_ids_unique": 50,
+    "required": 48,
+    "canonical_examples": 29,
+    "ci": {
+      "run": 50055128513,
+      "job": 154311279766,
+      "conclusion": "success",
+      "actual_logs_read": true,
+      "verified_commit_run_lookup": true,
+      "verified_tested_candidate_blob_pairs": 7,
+      "actual_python_examples": 29,
+      "isolated_safe_io_cases": 18,
+      "browser_widths": [
+        360,
+        393,
+        768,
+        1280
+      ],
+      "actual_origin_and_storage": true,
+      "limits": "CI source checks canonical example code/visibility/errors, not all unstructured examples, all question quality, real personal data or physical devices."
+    },
+    "write_failure": {
+      "test_blob": "1fbb2cd6700d1b69a7ca9eb04a8b7747515a212d",
+      "source_inspected": true,
+      "author_local_result_reused": true,
+      "not_in_ci": true
+    },
+    "term_defect": {
+      "method": "static independent replay of exact substring selection logic on prose, not new browser execution",
+      "example": "a1 文 in 文字列の外側 matches before the actual 文 definition"
+    },
+    "reuse": [
+      "old 620-edge structural audit and 22 external bridges; not repeated",
+      "R7 immutable source/delta and unchanged v3/v4 Git/HTTP/static records; no approval transfer",
+      "actual successful v5 CI logs on matched seven blobs; no rerun"
+    ],
+    "not_run": [
+      "new independent browser or Python execution",
+      "human trial/physical device",
+      "all 535 semantic classifications",
+      "full old question/diagram equivalence",
+      "real cross-origin personal record migration",
+      "full 17-unit or capstone implementation"
+    ],
+    "limitations": "Directly read actual changed data, source, tests, and CI logs. No separate live browser in this session. Old semantic source comparison reused from v4; no exhaustive old equivalence. No evidence of actual user data loss."
+  },
+  "production_gate": {
+    "allowed_now": [
+      "Bounded prerequisite-closed author batches of prose/examples/assessment drafts using reviewed canonical content principles, with explicit stable term annotations and goal mapping; not dependent on unresolved shared rendering or production record migration.",
+      "Independent concept dependency classification, existing asset recovery and comparison, authored bridge fragments and scoped safe IO lessons.",
+      "Use v5 successful actual CI evidence and tested record mechanics for isolated candidate only; do not redo unchanged checks."
+    ],
+    "blocked_now": [
+      "Unrestricted 30-chapter mass production on current auto-link/renderer/question template, formal shared template freeze, full fast/standard route and production history migration.",
+      "Any dependent lesson whose hard prerequisite fragment is absent; actual arbitrary-file/AI operation or capstone without local safety acceptance."
+    ],
+    "next_batch": "One targeted common-design patch: 07 canonical/inline example and mini/condition, 08 explicit term annotation and sibling navigation, 09 standalone questions and required-selection/feedback plus narrow schema invariants; 02/03 local prompt and integrated records bundled; fix stale safe-io text. Add focused regressions only, retain unchanged evidence. While doing that, draft a prerequisite-closed bounded batch and implement needed bridges (04/06/10). No another whole 10-group cycle. After fixed patch, limited review only unresolved/conditional portions touching common gate; then expand normally with Q2 risk-based batches."
+  },
+  "approval": {
+    "R8_sections": 0,
+    "full_routes": false,
+    "formal_publication": false
+  },
+  "next_thinking": {
+    "level": "中",
+    "reason": "残る共通欠陥の修正は対象箇所と受入条件が具体化済み。複雑な全体依存再設計を同じ工程で行う場合は別工程で高。"
+  }
+}
