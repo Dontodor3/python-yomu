@@ -49,3 +49,6 @@ docs/education/r8/reviews/q2-final-focused-v6-independent.json（bee9babc、blob
 
 ## A01〜A04 v7 通常Q2独立教育審査実施済み（最新）
 docs/education/r8/reviews/q2-chapter-A01-A04-v7-independent.json（94e7c6c、blob 2dea7b8b37c7d3042d96301b8b19c910c789dd0d）。4章conditional、重要9群、共通重大0。16本文/42問/66例、旧27目標・選択実物と旧資産比較、67辺/外部0、CI36+55/4幅確認。旧全個別同等性未確認。次は著者による9群集約修正、その変更・間接影響の限定審査。共通設計pass維持、非依存制作継続可、章独立承認0。推奨思考レベル：中（修正具体化済み）。最新HANDOFF優先。
+
+## 2026-12-18 読者理解ゲート限定独立審査完了（最新）
+docs/education/r8/reviews/q2-reader-A01-A04-limited-independent.json（91e79ae、blob 57aa5f8dbddcff01449f35053f3d847009125b47）。A01固定候補be08ca7の5本文・導入・評価pass、A02〜A04 conditional。残件5群のみ修正後限定審査。C1〜C8、47問/解説/復習先、旧資産、別個の非盲検対照校正を確認。実CI50151093813の2+91例、4幅、93問110リンク181誤答表示を照合済み。旧全個別同等性・人間試読・本番移行なし。共通pass維持、A01不変範囲再審査不要。推奨思考レベル：中。最新HANDOFF優先。
