@@ -15,3 +15,32 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: python docs/education/r8/recovery/check_lock.py
+
+  comparison:
+    if: github.event_name == 'push'
+    needs: preserve
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: pip install -r requirements-test.txt
+      - run: python docs/education/r8/recovery/build_comparison.py "$RUNNER_TEMP/comparison"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-comparison-html
+          path: ${{ runner.temp }}/comparison/
+          retention-days: 30
+      - run: python -m playwright install --with-deps chromium
+      - run: python docs/education/r8/recovery/test_comparison.py "$RUNNER_TEMP/comparison"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-comparison-browser-evidence
+          path: ${{ runner.temp }}/comparison/
+          retention-days: 30
