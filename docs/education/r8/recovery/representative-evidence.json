@@ -1,0 +1,99 @@
+{
+  "schema": "r8-recovery-representative-v1",
+  "date": "2026-12-18",
+  "status": "representative built and tested; user approval pending; ordinary production locked",
+  "candidate": "09a37f4c8905f0aed166685212db53aed38ea9cf",
+  "r7_source": "cbfe88b3b37b0dec5281a5292a8288455d9d1ab6",
+  "public_main": "0a096090599ebfc47fd1119dc6e3e11d6d945383",
+  "frozen_r8": {
+    "commit": "b979de39bee7a3f4ac1e85701dacf6288e5c549b",
+    "files": {
+      "docs/education/r8/prototype/integrated-v7-headings.json": "41b5324940910286bfc96549d50530aa36199f77",
+      "docs/education/r8/prototype/integrated-v7-headings.html": "c0d40c453c3fe680ef4fc792ddaa78e4246780c4"
+    }
+  },
+  "patch_file": "docs/education/r8/recovery/representative-patches.json",
+  "builder": "docs/education/r8/recovery/build_comparison.py",
+  "browser_test": "docs/education/r8/recovery/test_comparison.py",
+  "counts": {
+    "r7": 202,
+    "legacy_archive": 96,
+    "math": 17,
+    "all": 315,
+    "questions": 966,
+    "modified_bodies": 3,
+    "insertions": 5,
+    "question_feedback_only": 2,
+    "deleted_bodies": 0,
+    "unchanged_lesson_objects": 310,
+    "terms": 723,
+    "runner_groups": 292,
+    "diagrams": 50,
+    "r7_embedded_verified_examples": 499
+  },
+  "checks": {
+    "source_body_and_fields_exact_before_patch": true,
+    "approved_insert_only_output_equal": true,
+    "assets_exact": true,
+    "destructive_mutations_rejected": [
+      "body summary",
+      "lesson removal",
+      "figure removal",
+      "feedback removal",
+      "question replacement",
+      "terms removal"
+    ],
+    "lock": "pass; actual latest frozen blob checks",
+    "ci": {
+      "run": 50158208206,
+      "lock_job": 154673720544,
+      "comparison_job": 154673806695,
+      "conclusion": "success",
+      "actual_logs_verified": true,
+      "widths": [
+        393,
+        1280
+      ],
+      "browser_cases": 8,
+      "logs": [
+        "R3: 202 new lessons, 499 verified examples, 96 retained reference lessons, 17 unchanged math lessons; CPython 3.14.11.",
+        "PASS six destructive mutations rejected",
+        "Built textbook: 113 lessons, 266 terms, 299 Python examples",
+        "PASS original 202 bodies, unchanged other data, six destructive mutations, original UI reused",
+        "PASS representative actual browser checks"
+      ]
+    }
+  },
+  "files": {
+    "r7": "93f3f8e887641f654378f8a05385ba97c7f62c4cf7596331f61802661927fe34",
+    "recovery": "4e9005620d704d3320ec9f5eaeb5481ea7808c9b452c85643c59f58c8f3d1f61",
+    "r8": "9dcd7d9a79cec8b70dd086a437c35f56221fe75a33a3601b4159ccd76c1e2b29",
+    "public": "c89b50259f5fd77aad0274f3356d856540a6cb0dbc71386d075065dbdd6c290b"
+  },
+  "artifacts": {
+    "html": 17163537571,
+    "browser_evidence": 17164343947,
+    "expires": "2027-01-16",
+    "run": 50158208206
+  },
+  "comparison": {
+    "public": "main source rebuilt; live URL inaccessible in current environment; not live parity",
+    "r7": "original renderer and complete 202+96+17 content",
+    "r8": "frozen standalone comparison",
+    "recovery": "same R7 renderer plus additive text and selected feedback links; separate storage namespace",
+    "visual_findings": [
+      "mobile public/R7/recovery top course buttons wrap excessively into vertical characters; old defect, not resolved",
+      "R8 simpler presentation and fixed-output operation, R7 retains richer code presentation, dictionary and old course access",
+      "screenshots at 393 and 1280; R7/recovery name page same; public/R8 initial page different, not a controlled four-way identical content comparison"
+    ]
+  },
+  "limits": [
+    "No live public URL or real Pyodide network execution verified this turn; old build executes candidate examples on CPython",
+    "Gate supports insert-only; local replacement/delete exception policy not yet implemented, explicit patch approval and displayed DOM coverage required before scale",
+    "Only two first-question feedback links, not all 966; test representative return not complete behavior",
+    "No new two-part route, complete UI redesign, chapter introductions, all-page browser visibility or human learner evaluation",
+    "Current candidate shows original old R6 header, mobile nav crowding; fix in representative before final direction acceptance if user dislikes",
+    "No formal publication or public hosting; downloadable standalone HTML and ZIP",
+    "Prior R7 and R8 originals not changed; do not lift lock without explicit user approval"
+  ]
+}
