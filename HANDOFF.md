@@ -1,11 +1,11 @@
-# Pythonを読む — R7 実行チャット6
-全28章202節の原稿8062eb2a9eed8063c016ed5bef1d0f5c0a813e42に対する内部承認は063877df8dcc0fa4e9c5edf8c5adaba2fad483c9で確定済み。CI 49792505266成功、承認記録再検査49800892261 completed/success、job結果 [{"id":153432461435,"name":"verify","conclusion":"success","steps":31,"step_states":["success"]},{"id":153443519937,"name":"Save mechanical evidence (no educational approval)","conclusion":"success","steps":9,"step_states":["success"]}]。原稿・承認指紋は保全。
-## 最新固定候補・独立審査後修正
-隔離ブランチ rebuild/r7-whole-correction-8062eb2 の 00e94a2f8b86f4c876beb07f604d48793de05291 を固定。X-01〜69、387差分、直接124節、全28章202節、966問/必須765（設問数・必須区分・正答番号保全）。旧96節/数学17節/正本src/承認指紋を保全。正式承認は移行しない。
-前固定候補0fb1f6020d31e29fcd97af1ed49c947d50987ce8 のCI49965096824全26工程成功、artifact17077750433 (3544770 bytes) SHA256 b15b3b00e6dc5ce9429c9aaba94933b673769b072bd252cf473cb997c820ace3、ZIP CRC一致を実物で確認。202指紋195変化・7不変、480実行ケース、旧独立証拠の保持。独立審査ref review/r7-whole-provisional-0fb1f60 HEAD a65a0b4bbc1353a3d1930aba1ea480b0ef9d36bd、docs/education/r7/reviews/whole-provisional-independent-0fb1f60.json blob 722b45678328b791bda839c58f73e2e876dea744 を取得し隔離候補にも保存。限定合格140、保留58、差戻し4節（3群）。著者・独立・機械の判定を混同しない。
-W-01/X-67：truthinessの整数同士の比較と一般の比較結果、ifの真理値テストの区別。W-02/X-68：ai-read本文・必須1問に元内容/昇順/別オブジェクトの三条件と既整列入力を追加、revision r7-whole-W02。W-03/X-69：instance/class-checkの局所カード例をMeter/Tray.goodsに一致。4節5差分、今回の差分再適用・全非変更フィールド保全・用語順照合成功。反例（非bool比較結果[False]と真理値True、未整列/既整列/空リストの誤実装とsortedの比較）をローカルCPythonで確認。詳細 docs/education/r7/reviews/whole-provisional-corrections-W01-W03.json。
-間接影響：前候補実HTML、前提変更台帳・旧審査を照合し保留58節の個別非影響理由を作成（著者の関連箇所・主問題・前提差分の重点照合。全文・全選択肢の独立再読ではない）。W-01〜03の関連節も重点確認。新たな意味衝突を発見せず、独立判定58保留は解除しない。review/r7-whole-final-00e94a2 の docs/education/r7/reviews/whole-final-author-nonimpact-00e94a2.json に保存。
-新CI49970558871：実行チャット6の再開時点でも25表示工程中20成功、regression実行中、残りartifact uploadとpost処理3、失敗なし。現runは候補00e94a2のpushであることを確認。ログ取得は404 BlobNotFound（未完了）、artifact一覧空。新版指紋・ZIP未照合。CIを再起動しない。
-## 次の実質作業：暫定閲覧版の固定（実行チャット6）
-2026-12-17 引き継ぎ。正本HEAD確認時160c1ebaf18bfd0161ef61b63d6fe6d9bb0f8bc2、隔離候補HEAD00e94a2f8b86f4c876beb07f604d48793de05291。審査ref review/r7-whole-final-00e94a2 HEAD61f913c7bebf8cd3f6434b338bd52790cf5f6737 の docs/education/r7/reviews/whole-final-independent-00e94a2.json blob15817f6febd08824dcf8647a6baaed807a39d69f を取得。独立教育判定は202節合格（旧140再利用、58間接確認、4修正確認）、保留0、不合格0。総合判定provisional_pass、現機械証拠結合待ち。教育審査の追加往復不要（新異常時は影響範囲限定）。
-再開時の追加確認：Git compare 0fb1f60→00e94a2 は1コミット、原稿差分はchapter16/20/27のみ。両版の3原稿JSONを取得し、審査記録と全blob一致。実差分は本文2、局所用語例2、設問一式1（12末端フィールド、設問版r7-whole-W02）、他のフィールド不変。独立判定・原稿の照合完了。未完了は機械証拠と実物のみ。次回はCI49970558871の全工程結果と実ログ、現artifact ZIPのSHA256/CRC/draft_commit/202指紋を照合し、前候補との差を4節5差分と依存関係で説明。審査記録と結合し、異常がなければ閲覧可能な暫定版を固定し、保存・取得方法を提示。PROGRESS.jsonの既承認8062eb2の指紋・原稿を破壊せず、隔離候補の状態と混同しない。前候補用語未分類3734群（欠陥数ではない）、旧96節主要説明比較済みだが全76操作/全図/全演習等価未確定、人間試読・物理端末・実Pyodide未確認。正式公開/mainマージ/Codex/定期通知禁止。利用者にCI確認やファイル作業を求めない。新規監査ループへ戻らず暫定完成に収束。推奨思考レベル：高。
+# Pythonを読む — R7 実行チャット6：暫定完成
+2026-12-17 暫定閲覧版を固定。原稿 commit 00e94a2f8b86f4c876beb07f604d48793de05291（rebuild/r7-whole-correction-8062eb2）。全28章202節、966問（必須765）、旧96節、数学17節。正本の既内部承認8062eb2/063877dfと公開版は変更しない。
+## 結合証拠
+- 独立教育審査：review/r7-whole-final-00e94a2 commit 61f913c7bebf8cd3f6434b338bd52790cf5f6737 / docs/education/r7/reviews/whole-final-independent-00e94a2.json blob15817f6febd08824dcf8647a6baaed807a39d69f。202合格（140再利用、58間接確認、4修正確認）、保留・不合格0。
+- 機械検査：CI49970558871 job154027496709 全26工程成功、実ログ確認、artifact17079540546 3546667 bytes SHA256 e77b8f63ecfc33730f86b6e3df055dccced9202785175072bc1e4b09c2bbe227、92ファイルCRC一致。旧ZIPも再照合。
+- 全202指紋照合済み。前候補との差は直接4節・一段依存8節、190節不変。正本指紋との比較は195変化・7不変。実HTMLの315節の順序・ID一致、直接4節の対象フィールドのみ変化、他のJSON・コード不変。480モデル検査。
+- 結合証拠と全202指紋：docs/education/r7/reviews/whole-final-preview-00e94a2.json blob d0b40d54eddb533812f2d3c0552645cedb668545。PROGRESSの既承認行は保全し、暫定版を別欄に記録。
+## 閲覧と保存
+https://github.com/Dontodor3/python-yomu/actions/runs/49970558871/artifacts/17079540546 （期限2026-12-31 04:04:07 UTC）。ZIP内 r3-build/index.html（4212777 bytes、SHA256 93f3f8e887641f654378f8a05385ba97c7f62c4cf7596331f61802661927fe34）。実行チャット6で同一HTMLとZIPを利用者に提供。期限後も原稿固定commitと隔離ビルド手順、結合証拠から再生成可能。正式公開/mainマージはしていない。
+## 残課題・次の判断
+既知重大欠陥の差戻しなし。用語未分類3743群は欠陥数ではない。旧96節の主要説明比較済み、全76操作/全図/全演習の教育的等価、人間試読、物理端末、実Pyodideは未確認。Node.js 20非推奨警告は今回の失敗ではない。暫定完成を区切りとし、利用者の閲覧・新しい改訂指示がなければ新規監査ループへ戻らない。正式公開は別承認、Codex休止、定期通知なし。個別校正や技術作業を利用者に委ねない。
