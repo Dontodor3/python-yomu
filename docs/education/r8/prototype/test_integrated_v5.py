@@ -53,7 +53,7 @@ try:
                 assert page.locator('.example').count() == len(lesson['examples']), lesson['id']
                 for i, e in enumerate(lesson['examples']):
                     x = page.locator(f'.example[data-example="{i}"]')
-                    assert x.is_visible() and x.locator('pre').first.inner_text() == e['code'], lesson['id']
+                    assert x.is_visible() and x.locator('pre').first.text_content() == e['code'], lesson['id']
                     if e.get('error'):
                         assert e['error'] in x.inner_text()
             go('a2')
@@ -124,6 +124,14 @@ try:
             page.set_viewport_size({'width': 1000 if width <= 720 else 393, 'height':850})
             page.wait_for_timeout(80)
             assert not page.locator('#main').evaluate('(e)=>e.inert')
+            # Simulated quota failure on an actual served origin: preserve last stored bytes.
+            go_current = page.evaluate('current')
+            oldbytes = page.evaluate('(k)=>localStorage.getItem(k)', key)
+            page.evaluate("Storage.prototype.setItem=function(){throw new DOMException('quota','QuotaExceededError')}")
+            page.evaluate('save()')
+            assert '保存不可' in page.locator('#status').inner_text()
+            assert page.evaluate('(k)=>localStorage.getItem(k)', key) == oldbytes
+            page.reload()
             page.evaluate('(k)=>localStorage.setItem(k,"{bad")', key)
             page.reload()
             assert '保存不可' in page.locator('#status').inner_text()
