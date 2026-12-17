@@ -46,3 +46,6 @@ docs/education/r8/reviews/q2-final-focused-v6-independent.json（bee9babc、blob
 
 ## v7 通常Q2章教育審査（最新、上記に優先）
 共通ゲートv6 pass、10群反復終了。候補 4b9d811e0d0610d43b29af436bb901011d3dc95d。docs/education/r8/reviews/q2-chapter-A01-A04-v7-request.json、docs/education/r8/reviews/v7-chapter-batch-evidence.json、docs/education/r8/reviews/v7-author-asset-audit.json。A01〜A04の16本文/42問、旧27節・67前提（外部0）を教育審査。A05基本は別途著者候補、truthiness保留。CI50067405421/job154353646556実ログ成功、36新規/変更例、55一致再利用、Chromium実4幅。旧120例/173問/15図の台帳と選択比較あり、全意味非退行未確認。既存共通合格・実検査・R7資産を再利用、独立章承認は別。推奨思考レベル：高。
+
+## A01〜A04 v7 通常Q2独立教育審査実施済み（最新）
+docs/education/r8/reviews/q2-chapter-A01-A04-v7-independent.json（94e7c6c、blob 2dea7b8b37c7d3042d96301b8b19c910c789dd0d）。4章conditional、重要9群、共通重大0。16本文/42問/66例、旧27目標・選択実物と旧資産比較、67辺/外部0、CI36+55/4幅確認。旧全個別同等性未確認。次は著者による9群集約修正、その変更・間接影響の限定審査。共通設計pass維持、非依存制作継続可、章独立承認0。推奨思考レベル：中（修正具体化済み）。最新HANDOFF優先。
