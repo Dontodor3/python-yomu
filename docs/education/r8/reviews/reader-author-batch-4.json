@@ -1,0 +1,879 @@
+{
+  "date": "2026-12-17",
+  "candidate": "2c017077bbb76e6c0a3afcd197dd123c62fc7440",
+  "blobs": {
+    "json": "8eef450d985312d0eca3428c7e948334698f7c4d",
+    "html": "c7023e095a71f5e101a63384a39cb6f1b6f04971"
+  },
+  "scope": "author consolidation; independent review not yet requested as final",
+  "questions": 93,
+  "required": 75,
+  "recovery_links": 111,
+  "changes": {
+    "prior": "88 links and 7 explanations already saved in latest HEAD, retained",
+    "new_questions": [
+      "entry-hardware",
+      "entry-input-units",
+      "val-literal-mixed",
+      "val-delimiter",
+      "fn-alias"
+    ],
+    "changed_questions": [
+      "val-negative",
+      "a-q3",
+      "a-lines"
+    ],
+    "explanation_rewrites": [
+      "val-id",
+      "val-type",
+      "val-expr",
+      "val-group",
+      "a-q7",
+      "fn-timing",
+      "fn-return-ends",
+      "cond-branch-name",
+      "cond-or",
+      "env-parent",
+      "http-header",
+      "deploy-version"
+    ],
+    "new_examples": [
+      "value-type-e6-reader",
+      "input-convert-e6-reader"
+    ],
+    "review_link_part_labels": true
+  },
+  "legacy_crosswalk": [
+    {
+      "legacy_id": "run",
+      "goal": "コードの記述・実行・計算・表示を区別し、簡単なコードの結果を予測する。",
+      "pages": [
+        "entry-run",
+        "entry-modes"
+      ],
+      "required": [
+        "entry-photo",
+        "entry-output",
+        "entry-hardware"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "data-flow",
+      "goal": "データと意味、処理結果と出力、入力と出力の関係先を区別する。",
+      "pages": [
+        "entry-data",
+        "expect-entry"
+      ],
+      "required": [
+        "entry-meaning",
+        "entry-boundary",
+        "entry-direction"
+      ],
+      "optional": [
+        "entry-input-units"
+      ],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "language",
+      "goal": "プログラミング言語、具体的な記述、実行する仕組みを区別する。",
+      "pages": [
+        "entry-language"
+      ],
+      "required": [
+        "entry-language-q"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "run-modes",
+      "goal": "コードの実行環境、対話画面、保存したコードの実行を区別する。",
+      "pages": [
+        "entry-modes"
+      ],
+      "required": [
+        "entry-mode"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "expect",
+      "goal": "仕様と期待結果を定め、実際の出力を比較して、修正指示と再検証を行う。",
+      "pages": [
+        "expect-entry",
+        "entry-data"
+      ],
+      "required": [
+        "entry-expect",
+        "entry-fixed",
+        "entry-direction"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "entry-check",
+      "goal": "目的・コード・実行・出力を説明し、初見の短いコードの仕様適合を判断する。",
+      "pages": [
+        "entry-run",
+        "entry-modes",
+        "entry-language",
+        "expect-entry"
+      ],
+      "required": [
+        "entry-output",
+        "entry-language-q",
+        "entry-mode",
+        "entry-expect"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "value",
+      "goal": "数と文字列、コード上の表記、実行中の値、表示を区別する。",
+      "pages": [
+        "value-type",
+        "expr-op"
+      ],
+      "required": [
+        "val-id",
+        "val-literal-mixed"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "type",
+      "goal": "int・str・floatを区別し、型と操作・結果・エラーの関係を説明する。",
+      "pages": [
+        "value-type",
+        "expr-op"
+      ],
+      "required": [
+        "val-type",
+        "val-literal-mixed"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "expr",
+      "goal": "値を得る記述とその結果を区別し、式・部分式・非式を識別する。",
+      "pages": [
+        "expr-op",
+        "call-basics",
+        "value-type"
+      ],
+      "required": [
+        "val-expr",
+        "val-print",
+        "val-literal-mixed"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "operator",
+      "goal": "記号一般、演算・演算子・被演算子、単項と二項の違いを理解する。",
+      "pages": [
+        "expr-op"
+      ],
+      "required": [
+        "val-operator"
+      ],
+      "optional": [
+        "val-delimiter"
+      ],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "arith",
+      "goal": "数値演算の記法と結果を区別し、床除算と剰余、ゼロ除算を説明する。",
+      "pages": [
+        "arith-box"
+      ],
+      "required": [
+        "val-quot",
+        "val-negative"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "precedence",
+      "goal": "優先順位、結合規則、部分式のまとまり、評価順序との違いを理解する。",
+      "pages": [
+        "precedence"
+      ],
+      "required": [
+        "val-group",
+        "val-assoc",
+        "val-optional"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "value-check",
+      "goal": "未知の短い記述から値・型・式・演算の構造を判定し、失敗の原因を説明する。",
+      "pages": [
+        "expr-op",
+        "arith-box",
+        "call-basics",
+        "precedence"
+      ],
+      "required": [
+        "val-expr",
+        "val-error",
+        "val-print",
+        "val-group"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "name",
+      "goal": "名前と値を区別し、名前への代入と名前の評価を説明できる。",
+      "pages": [
+        "a1"
+      ],
+      "required": [
+        "a-q1"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "name-rules",
+      "goal": "識別子の基本規則と、読みやすい名前の選び方を区別する。",
+      "pages": [
+        "a1",
+        "a3"
+      ],
+      "required": [
+        "a-q2",
+        "a-q5"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "object-min",
+      "goal": "名前・対象・値・型の関係を区別し、二つの名前が同じ対象を指す仕組みを説明する。",
+      "pages": [
+        "a2"
+      ],
+      "required": [
+        "a-q3",
+        "a-q7"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "rebind",
+      "goal": "右辺の評価と再束縛を分け、実行途中の状態を追跡できる。",
+      "pages": [
+        "a2"
+      ],
+      "required": [
+        "a-rhs",
+        "a-q6",
+        "a-q8"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "statement",
+      "goal": "式、式文、代入文、コメント、行を別の観点から識別する。",
+      "pages": [
+        "a3",
+        "a1"
+      ],
+      "required": [
+        "a-q4",
+        "a-lines"
+      ],
+      "optional": [
+        "a-comment"
+      ],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "unbound",
+      "goal": "名前の綴りの正しさと束縛の有無を区別し、NameErrorを診断できる。",
+      "pages": [
+        "a3",
+        "a1"
+      ],
+      "required": [
+        "a-q5",
+        "a-bound"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "state-check",
+      "goal": "未見のコードを追跡し、状態・出力・仕様不一致を自力で説明する。",
+      "pages": [
+        "a2",
+        "a3"
+      ],
+      "required": [
+        "a-q3",
+        "a-q4",
+        "a-q6",
+        "a-q8",
+        "a-rhs"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "call",
+      "goal": "関数と呼び出し式を区別し、引数・評価結果を追える。",
+      "pages": [
+        "call-basics",
+        "a2"
+      ],
+      "required": [
+        "fn-nested",
+        "fn-alias"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "return-value",
+      "goal": "戻り値・画面出力・副作用を区別し、Noneを扱う。",
+      "pages": [
+        "call-basics",
+        "functions",
+        "call-frame"
+      ],
+      "required": [
+        "functions-display",
+        "fn-contract"
+      ],
+      "optional": [
+        "functions-base"
+      ],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "define",
+      "goal": "関数定義・呼び出し・仮引数・return・字下げの役割を説明する。",
+      "pages": [
+        "functions"
+      ],
+      "required": [
+        "fn-timing",
+        "fn-return-ends"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "call-frame",
+      "goal": "関数内の名前と外の名前、呼び出しごとの局所状態を区別する。",
+      "pages": [
+        "call-frame"
+      ],
+      "required": [
+        "fn-local"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "function-contract",
+      "goal": "関数の利用条件と期待する戻り値を仕様として定め、実装を検証する。",
+      "pages": [
+        "call-frame",
+        "functions"
+      ],
+      "required": [
+        "fn-contract"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "input-convert",
+      "goal": "inputの戻り値、型変換、変換失敗と仕様上の条件を区別する。",
+      "pages": [
+        "input-convert",
+        "call-frame"
+      ],
+      "required": [
+        "fn-input",
+        "fn-badinput"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    },
+    {
+      "legacy_id": "function-check",
+      "goal": "関数の引数・局所状態・戻り値を追い、AI生成コードの仕様違反を見つける。",
+      "pages": [
+        "call-frame",
+        "functions",
+        "input-convert",
+        "call-basics",
+        "a2"
+      ],
+      "required": [
+        "fn-local",
+        "fn-contract",
+        "fn-input",
+        "fn-badinput",
+        "fn-return-ends",
+        "fn-alias"
+      ],
+      "optional": [],
+      "status": "mapped current assessment and recovery destinations; author comparison only; individual old feedback/diagram equivalence not established"
+    }
+  ],
+  "assessment_skill_map": [
+    {
+      "id": "entry-photo",
+      "skill": "未見の日付順と処理対象",
+      "required": true,
+      "pages": [
+        "entry-run"
+      ]
+    },
+    {
+      "id": "entry-output",
+      "skill": "保存と実行順",
+      "required": true,
+      "pages": [
+        "entry-run",
+        "entry-modes"
+      ]
+    },
+    {
+      "id": "entry-meaning",
+      "skill": "記録と推論範囲",
+      "required": true,
+      "pages": [
+        "entry-data"
+      ]
+    },
+    {
+      "id": "entry-language-q",
+      "skill": "言語・コード・処理系",
+      "required": true,
+      "pages": [
+        "entry-language"
+      ]
+    },
+    {
+      "id": "entry-mode",
+      "skill": "実行方式と表示なし",
+      "required": true,
+      "pages": [
+        "entry-modes"
+      ]
+    },
+    {
+      "id": "entry-expect",
+      "skill": "期待値と実装の不一致",
+      "required": true,
+      "pages": [
+        "expect-entry"
+      ]
+    },
+    {
+      "id": "entry-fixed",
+      "skill": "同一実装への別入力",
+      "required": true,
+      "pages": [
+        "expect-entry"
+      ]
+    },
+    {
+      "id": "entry-optional",
+      "skill": "送料条件の追加",
+      "required": false,
+      "pages": [
+        "expect-entry"
+      ]
+    },
+    {
+      "id": "entry-boundary",
+      "skill": "システム境界",
+      "required": true,
+      "pages": [
+        "entry-data"
+      ]
+    },
+    {
+      "id": "entry-direction",
+      "skill": "変化量の方向",
+      "required": true,
+      "pages": [
+        "entry-data",
+        "expect-entry"
+      ]
+    },
+    {
+      "id": "entry-hardware",
+      "skill": "CPU・メモリ・OS",
+      "required": true,
+      "pages": [
+        "entry-run"
+      ]
+    },
+    {
+      "id": "entry-input-units",
+      "skill": "単位と実行時入力",
+      "required": false,
+      "pages": [
+        "entry-data",
+        "expect-entry"
+      ]
+    },
+    {
+      "id": "val-id",
+      "skill": "番号の表記",
+      "required": true,
+      "pages": [
+        "value-type"
+      ]
+    },
+    {
+      "id": "val-type",
+      "skill": "型による加算・連結",
+      "required": true,
+      "pages": [
+        "value-type"
+      ]
+    },
+    {
+      "id": "val-expr",
+      "skill": "構文と評価失敗",
+      "required": true,
+      "pages": [
+        "expr-op"
+      ]
+    },
+    {
+      "id": "val-operator",
+      "skill": "単項二項の区別",
+      "required": true,
+      "pages": [
+        "expr-op"
+      ]
+    },
+    {
+      "id": "val-quot",
+      "skill": "演算子の選択",
+      "required": true,
+      "pages": [
+        "arith-box"
+      ]
+    },
+    {
+      "id": "val-negative",
+      "skill": "負数の床除算と剰余",
+      "required": true,
+      "pages": [
+        "arith-box"
+      ]
+    },
+    {
+      "id": "val-group",
+      "skill": "仕様から括弧の誤り発見",
+      "required": true,
+      "pages": [
+        "precedence"
+      ]
+    },
+    {
+      "id": "val-assoc",
+      "skill": "累乗の結合",
+      "required": true,
+      "pages": [
+        "precedence"
+      ]
+    },
+    {
+      "id": "val-print",
+      "skill": "評価と表示",
+      "required": true,
+      "pages": [
+        "expr-op",
+        "call-basics"
+      ]
+    },
+    {
+      "id": "val-error",
+      "skill": "失敗までの出力",
+      "required": true,
+      "pages": [
+        "expr-op",
+        "arith-box"
+      ]
+    },
+    {
+      "id": "val-optional",
+      "skill": "部分式の構造",
+      "required": true,
+      "pages": [
+        "precedence"
+      ]
+    },
+    {
+      "id": "val-literal-mixed",
+      "skill": "リテラル・式・型",
+      "required": true,
+      "pages": [
+        "expr-op",
+        "value-type"
+      ]
+    },
+    {
+      "id": "val-delimiter",
+      "skill": "区切り記号",
+      "required": false,
+      "pages": [
+        "expr-op"
+      ]
+    },
+    {
+      "id": "a-q1",
+      "skill": "名前と文字列",
+      "required": true,
+      "pages": [
+        "a1"
+      ]
+    },
+    {
+      "id": "a-q2",
+      "skill": "識別子の書き方",
+      "required": true,
+      "pages": [
+        "a1"
+      ]
+    },
+    {
+      "id": "a-q3",
+      "skill": "複数段階の状態追跡",
+      "required": true,
+      "pages": [
+        "a2"
+      ]
+    },
+    {
+      "id": "a-q4",
+      "skill": "式文・代入文",
+      "required": true,
+      "pages": [
+        "a3"
+      ]
+    },
+    {
+      "id": "a-q5",
+      "skill": "大文字小文字と名前解決",
+      "required": true,
+      "pages": [
+        "a3",
+        "a1"
+      ]
+    },
+    {
+      "id": "a-q6",
+      "skill": "更新前後の保存",
+      "required": true,
+      "pages": [
+        "a2"
+      ]
+    },
+    {
+      "id": "a-q7",
+      "skill": "対象の型による動作",
+      "required": true,
+      "pages": [
+        "a2"
+      ]
+    },
+    {
+      "id": "a-q8",
+      "skill": "失敗時の旧束縛",
+      "required": true,
+      "pages": [
+        "a2"
+      ]
+    },
+    {
+      "id": "a-rhs",
+      "skill": "代入途中の値",
+      "required": true,
+      "pages": [
+        "a2"
+      ]
+    },
+    {
+      "id": "a-lines",
+      "skill": "物理行と文",
+      "required": true,
+      "pages": [
+        "a3"
+      ]
+    },
+    {
+      "id": "a-bound",
+      "skill": "None・空文字列・0",
+      "required": true,
+      "pages": [
+        "a3"
+      ]
+    },
+    {
+      "id": "a-comment",
+      "skill": "コメントと#の内容",
+      "required": false,
+      "pages": [
+        "a3",
+        "a1"
+      ]
+    },
+    {
+      "id": "functions-base",
+      "skill": "未表示の戻り値",
+      "required": false,
+      "pages": [
+        "functions"
+      ]
+    },
+    {
+      "id": "functions-display",
+      "skill": "表示とNone",
+      "required": true,
+      "pages": [
+        "functions"
+      ]
+    },
+    {
+      "id": "fn-contract",
+      "skill": "正常終了と契約違反",
+      "required": true,
+      "pages": [
+        "call-frame",
+        "functions"
+      ]
+    },
+    {
+      "id": "fn-nested",
+      "skill": "戻り値の式への利用",
+      "required": true,
+      "pages": [
+        "call-basics"
+      ]
+    },
+    {
+      "id": "fn-timing",
+      "skill": "定義時と呼出し時",
+      "required": true,
+      "pages": [
+        "functions"
+      ]
+    },
+    {
+      "id": "fn-local",
+      "skill": "呼出しごとの状態",
+      "required": true,
+      "pages": [
+        "call-frame"
+      ]
+    },
+    {
+      "id": "fn-return-ends",
+      "skill": "return後の行",
+      "required": true,
+      "pages": [
+        "functions"
+      ]
+    },
+    {
+      "id": "fn-input",
+      "skill": "入力と型変換後の対象",
+      "required": true,
+      "pages": [
+        "input-convert"
+      ]
+    },
+    {
+      "id": "fn-badinput",
+      "skill": "変換・除算・入力条件",
+      "required": true,
+      "pages": [
+        "input-convert",
+        "call-frame"
+      ]
+    },
+    {
+      "id": "fn-alias",
+      "skill": "関数オブジェクトと名前",
+      "required": true,
+      "pages": [
+        "call-basics",
+        "a2"
+      ]
+    }
+  ],
+  "checks": {
+    "embedded_equal": true,
+    "all_links_existing": true,
+    "all_original_example_tuples_retained": true,
+    "local_python": {
+      "version": "3.13.5",
+      "passed": [
+        "float",
+        "negative stdin",
+        "floor",
+        "state",
+        "alias",
+        "literal mixed",
+        "delimiter"
+      ],
+      "note": "2 exact new lesson examples and 5 question snippets/diagnostic forms; no browser local"
+    },
+    "ci": {
+      "run": 50082268717,
+      "head": "2c017077bbb76e6c0a3afcd197dd123c62fc7440",
+      "status": "completed/success",
+      "workflow": ".github/workflows/r8-reader-check.yml",
+      "test": "docs/education/r8/prototype/test_reader_b3.py",
+      "logs": "not yet verified"
+    },
+    "independent": false,
+    "human": false
+  },
+  "nine_groups": {
+    "A0101": "hardware required and unit/runtime input optional added; full required target balance pending",
+    "A0102": "same-model table and unseen fixed case; worked recovery exists; old interactive equivalence pending",
+    "A0201": "literal/mixed and delimiters tasks, float example; same-output and mixed-type explicit required coverage still needs judgement",
+    "A0202": "unseen negative, // and %, precedence wording; actual model and advanced optional lookup pending",
+    "A0301": "case/identifier/comment and comma explanation, old optional references pending",
+    "A0302": "multi-step state, failure, different names/lines; optional worked trace feedback pending",
+    "A0401": "alias and multiple calls, frame explanation; optional multiple/no-arg scope review pending",
+    "A0402": "contract wrong arithmetic and negative stdin, conversion distinctions; actual new code local passed",
+    "BATCH01": "27-goal/47-skill crosswalk and all recovery links; full old assets/option-specific explanation and mandatory balance incomplete"
+  },
+  "remaining": [
+    "Read actual CI logs and fix if needed; do not report browser pass without logs",
+    "All 93 explanations, wrong-choice-specific feedback, full reader gate and old individual assets remain incomplete; no chapter approval",
+    "New key v6 isolates v4/v5 raw history; test import/reload/return; production migration not authorized",
+    "Return button immediate navigation only; persistence after reload while on review page not guaranteed",
+    "Independent calibration and scoped Q2 after remaining educational issues resolved; no common gate restart"
+  ]
+}
