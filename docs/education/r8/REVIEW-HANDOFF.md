@@ -43,3 +43,6 @@ docs/education/r8/reviews/q2-limited-rereview-v5-independent.json（cffed162、b
 
 ## v6最終限定独立審査完了（最新）
 docs/education/r8/reviews/q2-final-focused-v6-independent.json（bee9babc、blob 8c2c333286a007bbca97f5e50df251f47da9c3e5）。共通形式pass、本格制作許可。全10群の反復審査終了。次は通常Q2章教育審査（A01/A02著者候補と次の閉包済み章を集約）。全節承認0、本番記録移行/全経路/公開は未承認。実CI・6blob一致、現行依存27辺/外部0を確認済み。推奨思考レベル：高（章教育・旧資産・依存意味比較）。最新HANDOFF優先。
+
+## v7 通常Q2章教育審査（最新、上記に優先）
+共通ゲートv6 pass、10群反復終了。候補 4b9d811e0d0610d43b29af436bb901011d3dc95d。docs/education/r8/reviews/q2-chapter-A01-A04-v7-request.json、docs/education/r8/reviews/v7-chapter-batch-evidence.json、docs/education/r8/reviews/v7-author-asset-audit.json。A01〜A04の16本文/42問、旧27節・67前提（外部0）を教育審査。A05基本は別途著者候補、truthiness保留。CI50067405421/job154353646556実ログ成功、36新規/変更例、55一致再利用、Chromium実4幅。旧120例/173問/15図の台帳と選択比較あり、全意味非退行未確認。既存共通合格・実検査・R7資産を再利用、独立章承認は別。推奨思考レベル：高。
