@@ -127,7 +127,7 @@ try:
             # Simulated quota failure on an actual served origin: preserve last stored bytes.
             go_current = page.evaluate('current')
             oldbytes = page.evaluate('(k)=>localStorage.getItem(k)', key)
-            page.evaluate("Storage.prototype.setItem=function(){throw new DOMException('quota','QuotaExceededError')}")
+            page.evaluate("()=>{Storage.prototype.setItem=function(){throw new DOMException('quota','QuotaExceededError')}}")
             page.evaluate('save()')
             assert '保存不可' in page.locator('#status').inner_text()
             assert page.evaluate('(k)=>localStorage.getItem(k)', key) == oldbytes
