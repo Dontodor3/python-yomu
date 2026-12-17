@@ -34,3 +34,6 @@
 
 ## Q2集約修正後の限定再審査（最新、上記に優先）
 候補 44587da501eb512c09eab7e51b4e790f943c8d40、実検査対象 52a9506aaa47b26c8846983a0005849cfab7d3f0。docs/education/r8/reviews/q2-limited-rereview-v5-request.json と q2-v5-correction-evidence.json を取得。10欠陥の変更・間接影響だけ独立再審査し、旧不変証拠とCI50055128513を再利用。実オリジン・実localStorage・4幅合格、Python29例、隔離IO18+1成功。旧v4 blockedは新審査まで維持、全節承認0。代表単位/旧記録/依存意味閉包/評価負担の残件は証拠に明記。独立審査結果をGitHubに保存。推奨思考レベル：高（教育・安全・記録・共通設計の変更判定）。
+
+## v5限定独立再審査実施済み（最新）
+docs/education/r8/reviews/q2-limited-rereview-v5-independent.json（cffed162、blob ee3f886c204f687c6a0c6392f7a38af37fddca75）。解消2/条件付き7/未解消1、conditional。前提閉包済み限定執筆可、共通テンプレート無制限量産・本番記録移行不可。次は著者による07〜09共通集約パッチと02/03局所・必要橋渡し、変更された共通ゲートのみ限定審査。全10群反復不要。実CI成功と対象7blob一致を確認済み。全節承認0。推奨思考レベル：中（限定修正の具体化済み）。最新HANDOFF優先。
