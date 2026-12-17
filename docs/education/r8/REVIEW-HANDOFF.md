@@ -31,3 +31,6 @@
 
 ## 審査チャット3の実施結果（追記・上記の未実施状態を更新）
 固定候補34431adのQ2独立設計審査を実施し、docs/education/r8/reviews/independent-design-review-v4.json（80bea634、blob f3f27198bff189b1f8b6e14c790f585b30f1d089）に10欠陥グループ・受入条件・証拠の限界を保存。判定blocked、重大3/重要7、全節承認0。次は著者による集約修正、実検査・差分記録、変更と依存影響のみ限定独立再審査。最新HANDOFF/PROGRESS優先。推奨思考レベル：高（横断修正・限定独立再審査）。
+
+## Q2集約修正後の限定再審査（最新、上記に優先）
+候補 44587da501eb512c09eab7e51b4e790f943c8d40、実検査対象 52a9506aaa47b26c8846983a0005849cfab7d3f0。docs/education/r8/reviews/q2-limited-rereview-v5-request.json と q2-v5-correction-evidence.json を取得。10欠陥の変更・間接影響だけ独立再審査し、旧不変証拠とCI50055128513を再利用。実オリジン・実localStorage・4幅合格、Python29例、隔離IO18+1成功。旧v4 blockedは新審査まで維持、全節承認0。代表単位/旧記録/依存意味閉包/評価負担の残件は証拠に明記。独立審査結果をGitHubに保存。推奨思考レベル：高（教育・安全・記録・共通設計の変更判定）。
