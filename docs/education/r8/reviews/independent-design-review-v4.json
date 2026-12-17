@@ -1,0 +1,189 @@
+{
+  "schema": "r8-independent-design-review-v1",
+  "date": "2026-12-17",
+  "reviewer": "independent review chat 3; AI educational/design review, not human trial",
+  "candidate": "34431ad03a98ad16fd8c1a95af15eba5a3bdbd66",
+  "reviewed_head": "08f7a8f8f8e8f7fabf30f839ba5cd14a082e4cad",
+  "source": "cbfe88b3b37b0dec5281a5292a8288455d9d1ab6",
+  "request": "docs/education/r8/review-request-v4.json",
+  "settings": "P2/A2/Q2/U2",
+  "blobs": {
+    "request": "205fc044865f0f17773fb5d3c051f53c0d5a7445",
+    "route": "912444758141d0b0743ad9d7e9d0de4dc4abf7ba",
+    "v4_json": "cbbbd666cbf34019c2d4b193db4e1c8434bbdd96",
+    "v4_html": "ca8ed31e769ed32b837f643f5fdf478efcdd1197",
+    "v4_evidence": "ded2d71fef2cca02afbcfe5b75f000a329f89ee4",
+    "v3": "264cfc3440f0c078af7258ef82f3e1f5b11cef39",
+    "v3_evidence": "9bd05b0abce20d3556a51b9b145e8c1809451cd8",
+    "migration": "f24cec3769c2d944262c69d6b22ba727ffa51f44",
+    "dependencies": "4076ace7f5d65674714cbaa1167a3246dc3686dc",
+    "workflow": "5d5b69d4ed6af09c8b37c37983db0d75587f3e12",
+    "design": "845bd6672f1bdad68520c0d618dfde888824beef",
+    "old_ch3": "ead918651c4827eef868e44a1a6325cd54538a67",
+    "old_ch14": "66ac5c3405e9fd81cd50d885650dc5abc193051c",
+    "old_ch26": "a8055e0368d6387139b542231b1c988a01732d31"
+  },
+  "verdict": "blocked",
+  "scope_verdicts": {
+    "A03": "conditional: conceptual direction sound, content/assessment repair needed",
+    "B03": "conditional: real records sound in scope, bridge and assessment repair needed",
+    "fast": "blocked: unauthored and unsafe IO prerequisites not yet designed sufficiently",
+    "standard": "conditional for planning only; not approved for mass production",
+    "common_ui": "blocked: visible examples, reference/navigation, record migration and browser proof",
+    "two_part_architecture": "conditional: retain two parts and distinct fast goal, no need for wholesale redesign"
+  },
+  "approval": {
+    "r8_independent_sections": 0,
+    "full_route": false,
+    "mass_production_shared_design": false,
+    "publication": false
+  },
+  "independent_checks": {
+    "scope": "actual fetched v4 JSON/HTML and v3 targeted code; old seven A03 sections goals/examples/questions and selected detailed text, B03 old four sections; route nodes, all 22 bridge requirements, 15 reverse edges, source graph structure",
+    "graph": {
+      "edges": 620,
+      "exact_migration_edge_set_match": true,
+      "unique_standard_nodes": 202,
+      "order_violations": 0,
+      "classification": {
+        "H?": 535,
+        "E": 47,
+        "H": 38
+      },
+      "fast_sources": 89,
+      "outside_incoming": 22,
+      "explicit_bridge_count": 22,
+      "missing_bridge_entries": 0,
+      "backward_internal_edges": 4
+    },
+    "v4": {
+      "embedded_json_equals_source": true,
+      "js_parse": true,
+      "questions": 15,
+      "required": 12,
+      "inline_term_links": 5,
+      "footer_term_lists": 29,
+      "example_render": "not referenced by render()"
+    },
+    "reused_author_evidence": "v4 CPython 17 selected cases, isolated Git records; v3 isolated DOM 4 widths/mock storage; not independently rerun here",
+    "not_run": [
+      "v4 actual browser/real localStorage",
+      "legacy migration/import",
+      "CI",
+      "independent execution of Python/Git examples",
+      "human trial",
+      "whole 535 H? semantic classification",
+      "full old question/diagram equivalence and all 202 section review"
+    ],
+    "limitations": "Old chapter3 output partly truncated during retrieval; all seven goals/examples reviewed, detailed comparison limited to retrieved excerpts; no exhaustive old question-by-question equivalence. Static source review of browser behavior is not browser execution. Findings marked risks on unimplemented scope, not claims of observed data loss."
+  },
+  "findings": [
+    {
+      "id": "R8-Q2-01",
+      "severity": "重要",
+      "location": "chapters-v4.json a1,a2; A03",
+      "evidence": "a1 begins with 横8、縦5をそれぞれ二度書く but lacks the actual unbound calculation and displayed comparison; calls 代入文 before defining 文; only explains # after showing it. a2 puts same-name different-type demonstration in details, but a-q7 requires it; old name includes three-part assignment table, explicit name/string outputs, Python name/variable terminology; old object-min shows x+x for int and str and explains identity vs equal value.",
+      "impact": "A03/F03 and common explanation sequence; later functions, mutation and sharing",
+      "correction": "Use direct-number code+40/26 versus named code+40/26 and changed width+50/30; explain comment before use, name/variable relationship, assignment target/RHS/statement and evaluation before use. Bring type-dependent operation into required text; distinguish same object vs equal values, with optional later strict treatment. Keep useful old details (declaration/init, builtin shadowing, Unicode/soft keywords) in mapped reference rather than mandatory expansion.",
+      "acceptance": "Beginner can explain why names help, label three parts, predict quoted/unquoted and int/str outputs, explain b=a does not create a separate object; all required assessment prerequisites visible without opening optional details."
+    },
+    {
+      "id": "R8-Q2-02",
+      "severity": "重要",
+      "location": "chapters-v4.json a2,a3 and A03 final a-q1–8; chapters-v4.html render/bind",
+      "evidence": "Old rebind has RHS-evaluated-before-binding question and r7-rebind-stage model; a2 only steps by completed line, not RHS intermediate state. Old statement shows 4 physical/2 logical/2 statements, reverse case x=2; y=3 and inaccurate comment example; old unbound contrasts before assignment, corrected order, case difference, 0, empty string, None, and preserves already printed output on error. New a3 only typo and None; old r7-line-model and r7-name-status absent. A03 final has no required assessment of these distinctions, and name-rules is optional despite a1 goal. a-q6 lost old explicit constraint keeping print positions/order. a-q1/a-q6 '12、length' etc. could be clarified as separate lines.",
+      "impact": "A03/F03; common asset migration and assessment coverage",
+      "correction": "Restore minimal counterexamples and outputs (not necessarily every old paragraph); add RHS intermediate state, line count in both directions, # within string vs misleading comment, legal-but-unbound before assignment vs zero/empty/None; error line and stdout distinction. Give explicit execution context and display order in questions; map old skills to required items or explicit later assessments. Keep legacy models as optional or equivalent if pedagogically useful; no automatic restoration of every old question.",
+      "acceptance": "Unseen tasks distinguish RHS value vs old target, two directions of line/statement mapping, comment vs actual action, unbound vs bound None/0/empty, and repair before/after state; valid name basics tested or explicit justified alternative; expected outputs/errors visible and match executable examples."
+    },
+    {
+      "id": "R8-Q2-03",
+      "severity": "重要",
+      "location": "chapters-v4.json b1,b2,b3 and B03 final; old chapter14 git-basics/git-branch/env-check and chapter26 review-diff",
+      "evidence": "b1/b2 preserve useful real staged/unstaged/conflict/fetch records but the latter two and explicit add/commit meanings sit in details; b-q1 tests add/commit. b2 gives conflict prose but no decision exercise; b3 removes old concrete review comment and downstream caller/data format/existing-test impact. '実行したPythonの版・作業場所・対象コミット' is stated without an integrated trace. Old env-check also assesses process vs source, shell vs Python, ../, IDE/interpreter versions, release commit, failure exit status; b-q7 is optional and uses irrelevant distractors. Intro contains author note '旧env-check...割り当て直す' rather than learner-facing orientation.",
+      "impact": "B03/F15/F16, B01/B02, deploy, review and environment skill coverage",
+      "correction": "Start with a file/repository/command context, show a labeled real add→edit→diff→commit record and local/remote/tracking-ref/deployment contrast; include conflict resolution decision and explicit review-comment worked example. Teach boundary tests as separate from full correctness. Require functions/return, list/for, bool/comparison, path/process, shell vs Python, independent expected results and basic requirements before b3. Map all old env-check assessment targets to B01/B02/B03/deploy with actual items, not archive only. Move author-only note out of learner UI.",
+      "acceptance": "Learner can interpret actual diff and explain why not run as Python, choose staged vs unstaged, resolve conflict by specification not arbitrary choice, distinguish fetch/main/remote/live version, write/select precise review finding and choose safe environment diagnosis; env-check target mapping points to implemented instruction + assessment."
+    },
+    {
+      "id": "R8-Q2-04",
+      "severity": "重要",
+      "location": "ROUTE-DESIGN.json fast F01/F04/F05/F06/F10/F11",
+      "evidence": "Recomputed four cross-module backward edges: expect→function-contract (F11→F04), expect→boundary (F11→F05), expect→debug (F11→F10), sequence→truthiness (F06→F05). F01 includes expectation entrance but no explicit checks for boundary/debug reuse; F05 says container truthiness later, F06 goal does not mention truthiness. F10 source includes input-convert and handle/raise-cleanup, but number-model bridge only says int/float conversion; F02 / result distinction not sufficient for all F10 examples.",
+      "impact": "Fast semantic closure; standard common fragments",
+      "correction": "Specify subskill-level producer/consumer before each use: expected outcome vs actual and independent test at F01, function contract F04, boundary F05, diagnostic expectation F10, deepening F11; bool/comparison only in F05 with sequence truthiness explicitly taught+tested at F06, distinguish short-circuit operand return if used. Teach conversion/error prerequisites before examples; define function call/return, local state and syntax order within F04. Split source selection into semantic fragments rather than whole-section equivalence.",
+      "acceptance": "All 4 backward edges have actual prior fragment/assessment or justified scope restriction; run initial learner route without external assumed terminology. No 17-module completion claim until actual content and assessment."
+    },
+    {
+      "id": "R8-Q2-05",
+      "severity": "重大",
+      "location": "ROUTE-DESIGN.json F14/F16/F17; bridge requirements",
+      "evidence": "F14 promises 入力を保全、上書き拒否 but no concrete output collision/same-file policy, safe open mode or verification; F16 safety appears after file writing and F15 Git; F17 promises reading/isolated data but doesn't specify sandbox boundary or malformed CSV/JSON handling. 22 incoming bridges enumerated; they cover legacy edges only, not newly introduced operation risks.",
+      "impact": "Fast and standard file/AI operation, potential user data loss",
+      "correction": "Before any write/AI execution teach read-only source, isolated fixture, path/permissions, no existing output overwrite (exclusive create or equivalent safe mechanism), reject same-file and unsuitable paths, validate header/rows/types including missing/empty/negative per explicit policy; define UTF-8/bytes, CSV newline/header, JSON shape, with/open modes and expected error behavior. Before F15/F16 distinguish Git ignore vs secret prevention, review untrusted content, tool scope, external sends/publication and human approval; avoid real credentials/production; capstone explicitly requires independently verified failure and unchanged source/output on rejection.",
+      "acceptance": "Isolated tests on absent/existing output, same source/destination, invalid/missing header, bad/negative/empty data, encoding errors, no unauthorized writes or external sends, and review task with untrusted instructions; match stated policy, preserve input and existing output bytes. Do not teach unsafe example as default."
+    },
+    {
+      "id": "R8-Q2-06",
+      "severity": "重要",
+      "location": "ROUTE-DESIGN.json standard.order_check.II_to_I_list, part_I_bridges, part_II_bridges",
+      "evidence": "All 15 II→I edges present. Broad F12/F11/F13/F06 bridges don't explicitly place computer-system→number-model and sort→function-values; install→docs-api is only separable if examples remain standard-library; install/pytest-use→multi-file-check still H despite later-assessment remedy; B04 design-review→B03 review-diff needs scoped requirements before B03. Old env-check/algo-check→development-base-gate are assessment dependencies, not simply content.",
+      "impact": "Standard/I-only/fast, order and completion semantics",
+      "correction": "Make 15-edge disposition table: test-quality→ai-test,file-check early independent expected/normal/boundary/regression; sort→function-values minimal sorted/key or defer sorting example; computer-system→number-model memory/finite representation before numeric model; paths→module/standard-tools/file-io/file-errors explain path/cwd/permissions; env→module interpreter/import search; install→docs-api standard-only then external docs after install; install+pytest-use→multi-file-check preserve old assessment after both or new separately labeled local goal; env-check→automation-mini teach safe execution/git skills before task without requiring old exam; env-check+algo-check→development-base-gate retain old gate after skills. Handle design-review→review-diff via minimal requirements/review before B03, detailed B04 later.",
+      "acceptance": "Published learner TOC and actual fragment IDs/assessments resolve all 15 and B03 reverse dependency; I-only has separate target, no equivalence to old gate; 535 H? and tentative H/E resolved incrementally from actual lessons before dependent batches."
+    },
+    {
+      "id": "R8-Q2-07",
+      "severity": "重大",
+      "location": "chapters-v4.html render(), bind(), git(), data sections.examples; v3 supplement",
+      "evidence": "v4 render inserts s.body and footer but never renders s.examples. Thus verified outputs such as a1 changed width 50/30 and a3 None/#, error examples are in JSON but absent from visible learning screen unless manually duplicated; actual binding figure states show 4/5-line output only one at a time, no cumulative output or RHS evaluation step; Git model allows commit with identical stage/HEAD and displays '100 → 100' as diff rather than no changes. v3 names RHS question exists but v4 drops it.",
+      "impact": "Common renderer/diagram and all later chapters, structural evidence vs visible learning experience",
+      "correction": "Define canonical example presentation (code, task, fixed/actual output, stderr/error, mode and explanation), avoid duplicate source/body. Render required examples or verify explicit equivalent. Preserve state and cumulative output, distinguish modeled state from actual execution; no-change Git commit model should explicitly say nothing to commit and empty diff; show selected vs unselected. Integrate best v3 facilities rather than fork renderer.",
+      "acceptance": "For actual v4 successor DOM assert all required examples and error outputs are reachable, no missing/duplicate example; simulate every step, compare state/output and no-change commit to isolated Git record. Browser and data mapping evidence for integrated candidate, not v3."
+    },
+    {
+      "id": "R8-Q2-08",
+      "severity": "重要",
+      "location": "chapters-v4.html tree(), render(ref), go(), back; chapters-v4.json terms; v3 tree()",
+      "evidence": "v4 has one details per chapter with part text, no independent part nodes; v3 actually had nested part/chapter nodes. Only 5 inline data-term buttons across six pages, three pages zero; 29 glossary entries not full term inventory. References are flat definitions plus a one-sentence concept comparison and external links; return restores page+scroll but rerender destroys open details, model step, focused term; sticky header/nav focus/resizing unverified. v4 part/route selection absent as labeled isolated draft.",
+      "impact": "Common UI across 30 chapters, mobile, reference retrieval",
+      "correction": "Unify v3 nested part/chapter and v4 page levels, stable concept IDs, initial required inline term definitions, distinct concept-comparison and lookup tables, search across titles/terms/reference, preserve open details and diagram position/focus on return, restore scroll and avoid hidden current page. Keep full route selector unimplemented label until actual routes exist.",
+      "acceptance": "Real browser on served origin at 360/393/768/1280: part/chapters independently open/close, state survives reload, keyboard/Escape and resize, term lookup and return to same expanded state/step/focus, searches/no results, first occurrence coverage and no headings auto-linked."
+    },
+    {
+      "id": "R8-Q2-09",
+      "severity": "重大",
+      "location": "chapters-v4.html assessment(), progress(), save(); v3 record key; chapters-v4-evidence.json",
+      "evidence": "records[k]={first:...||outcome,latest:outcome} stores reveal as first, which appropriately excludes initial self-correct but conflates first interaction with first attempt; progress only displays initial correct, not separate latest/answered/revealed totals. Answer display uses one generic why and no selected option persistence/aria-live; B03 distractors often implausible and some answers don't explain each wrong choice. No import/record mapping, separate keys only; v4 browser not run.",
+      "impact": "Common evaluation and user history; risk of misleading mastery/record loss if integrated",
+      "correction": "Preserve immutable first action, first attempted answer and whether prior reveal; latest choice/outcome, viewed state and unattempted as distinct; make initial independent mastery metric explicit, show latest/answered separately, never auto-credit semantically changed old questions. Versioned mapping, archive unknown first/old records, non-destructive import. Use plausible misconceptions, option-specific explanation and meaningful scenario rather than irrelevant distractors; announce feedback accessibly.",
+      "acceptance": "Tests wrong→correct, reveal→answer, reload, optional skip, unattempted and save failure, malformed/legacy records, repeated import idempotent and byte-for-byte old preservation; actual browser and migration proof before integrated progress expansion."
+    },
+    {
+      "id": "R8-Q2-10",
+      "severity": "重要",
+      "location": "prototype/v3.html functions/conditions/mini/env/http/deploy; v3-evidence.json",
+      "evidence": "v3 has real isolated environment/HTTP/static delivery records and clear distinction of return vs display, 200 vs contract, venv vs isolation. But fast routes omit env while including Git; mini says empty input among cases without explicit expected outcome; HTTP combines request and response in initial block, uses TLS/JSON/bytes before full bridges; deploy uses two static directories only, no full artifact→server→user entry→version diagram or failure flow for dynamic service. v3 tests injected DOM with mock storage only.",
+      "impact": "P2 remaining representative formats, actual deployment and fast route",
+      "correction": "Keep v3 successes and clarify page-level scope. Use explicit env bridge before Git, define expected empty input, distinguish request vs response blocks and byte/encoding/URL, show architecture and failure path for deploy with actual local evidence labeled static only. Functions/conditions use unseen explanation and state traces. Do not require production deployment for preview; no inference of real-world full deployment competence.",
+      "acceptance": "Integrated representative journey with actual prerequisites, visible records, goal-linked exercises and reproducible browser checks; retain prior v3 evidence for unchanged v3 only."
+    }
+  ],
+  "accepted_design": [
+    "Two-part goal separation and distinct fast outcome (no old completion equivalence).",
+    "Preserving all 620 legacy edges pending semantic review; structural check independently reproduced.",
+    "A03 model uses arrows rather than physical addresses; RHS evaluation and integer immutability direction sound.",
+    "B03 actual Git staging, conflict and fetch evidence better than Python simulation; boundary and storage-change distinction valid.",
+    "List chapter assessments and mark optional items; separate versioned prototype keys, no current destructive migration.",
+    "Use v3 evidence only for matching v3; no human trial claims."
+  ],
+  "next": {
+    "author": "Group corrections in three bundles: pedagogy A03/B03 (01–03), semantic route and safe operation (04–06,10), integrated renderer/records/browser (07–09). Continue unaffected inventory/semantic work; pause mass production depending on shared template or unsafe path. Do not redo fixed R7 transfer or prior structural graph checks unless changed. Present integrated optional preview after blockers corrected; retain user approval boundaries.",
+    "review": "Limited independent re-review of changed findings and indirect effects, reuse unchanged evidence. No full section approvals yet.",
+    "thinking": {
+      "level": "高",
+      "reason": "共通UI・記録・安全なファイル処理と概念依存の横断修正、再設計の手戻り防止"
+    }
+  },
+  "publication": "not authorized"
+}
