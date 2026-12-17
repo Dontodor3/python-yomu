@@ -1,0 +1,152 @@
+{
+  "role": "author",
+  "source_artifact": 17069115872,
+  "candidate": "60eb8e7fc2b22f87bdfc3692ce1ea10bb76e4714",
+  "moves": [
+    {
+      "lesson": "eval-order",
+      "key": "function",
+      "first_anchor": "どの関数が最初に呼ばれるか",
+      "reason": "本文中の先行する専門用例"
+    },
+    {
+      "lesson": "function-values",
+      "key": "function",
+      "first_anchor": "比較用の値を求める関数を渡せます",
+      "reason": "本文中の先行する専門用例"
+    },
+    {
+      "lesson": "multi-file-check",
+      "key": "c18_external",
+      "old_surface": "依存",
+      "new_surface": "外部依存",
+      "reason": "一般的な依存でなく外部依存の概念"
+    }
+  ],
+  "additions": [
+    {
+      "lesson": "assign-advanced",
+      "key": "chained_assignment",
+      "surface": "連鎖代入",
+      "anchor": "書き方を連鎖代入と呼びます",
+      "card": {
+        "definition": "一つの右辺の評価結果を複数の代入先に割り当てる代入文。",
+        "explanation": "右辺のリストを一回作り、aとbが同じリストを利用します。",
+        "example": "a = b = [10, 20]"
+      }
+    },
+    {
+      "lesson": "assign-advanced",
+      "key": "unpacking",
+      "surface": "アンパッキング",
+      "anchor": "20を割り当てます（アンパッキング）",
+      "card": {
+        "definition": "まとまりから要素を取り出して複数の代入先へ対応付ける操作。",
+        "explanation": "右辺の二要素をaとbに別々に対応付けます。",
+        "example": "a, b = [10, 20]"
+      }
+    },
+    {
+      "lesson": "truthiness",
+      "key": "boolean",
+      "surface": "真偽値",
+      "anchor": "判定結果を真偽値として返します",
+      "card": {
+        "definition": "真または偽を表すPythonの値。",
+        "explanation": "bool([0])の結果はTrueです。リストの要素0自体の判定とは異なります。",
+        "example": "True、False"
+      }
+    },
+    {
+      "lesson": "truthiness",
+      "key": "none",
+      "surface": "None",
+      "anchor": "False、None、数値の0",
+      "card": {
+        "definition": "意味のある結果がないことや未指定などを表すために使える特別な値。",
+        "explanation": "真理値テストでは偽ですが、数値0と同じ意味とは限りません。",
+        "example": "quantity is None"
+      }
+    },
+    {
+      "lesson": "truthiness",
+      "key": "string",
+      "surface": "文字列",
+      "anchor": "空の文字列やコレクション",
+      "card": {
+        "definition": "文字を順に並べたデータ。Pythonではstr型の値。",
+        "explanation": "空でない文字列は、その英語の意味にかかわらず真と判定されます。",
+        "example": "bool(\"False\") → True"
+      }
+    },
+    {
+      "lesson": "regex",
+      "key": "c18_stdlib",
+      "surface": "標準ライブラリ",
+      "anchor": "Pythonの標準ライブラリre",
+      "card": {
+        "definition": "Pythonとともに提供される再利用可能な機能の集まり。",
+        "explanation": "reは正規表現を扱う標準ライブラリのモジュールです。",
+        "example": "import re"
+      }
+    },
+    {
+      "lesson": "regex",
+      "key": "none",
+      "surface": "None",
+      "anchor": "合わなければNoneを返します",
+      "card": {
+        "definition": "意味のある結果がないことなどを表すために使う特別な値。",
+        "explanation": "re.fullmatchは一致しないとNoneを返すためis not Noneで一致を判定できます。",
+        "example": "re.fullmatch(pattern, text) is not None"
+      }
+    },
+    {
+      "lesson": "api-contract",
+      "key": "c22_http",
+      "surface": "HTTP",
+      "anchor": "HTTPで利用するAPIはその一種",
+      "card": {
+        "definition": "要求と応答を交換するためのアプリケーション層の通信プロトコル。",
+        "explanation": "この節ではGETによる在庫の要求と、その応答に含まれるデータを扱います。",
+        "example": "GET /stock/A"
+      }
+    },
+    {
+      "lesson": "api-contract",
+      "key": "c19_json",
+      "surface": "JSON",
+      "anchor": "JSONとして正しい文字列でも契約",
+      "card": {
+        "definition": "構造化したデータをテキストで表す形式。",
+        "explanation": "読み取れるJSONであることと、countが非負整数であるというAPI契約に合うことは別です。",
+        "example": "{\"count\":5}"
+      }
+    },
+    {
+      "lesson": "api-contract",
+      "key": "c22_status",
+      "surface": "状態コード",
+      "anchor": "次に期待する状態コードか",
+      "card": {
+        "definition": "HTTP応答の結果の種類を示す3桁の番号。ステータスコードともいう。",
+        "explanation": "200と404では応答の結果の種類が違います。200でも本文の内容の確認は別途必要です。",
+        "example": "200、404"
+      }
+    },
+    {
+      "lesson": "api-contract",
+      "key": "c22_body",
+      "surface": "本文",
+      "anchor": "それから本文をJSONとして",
+      "card": {
+        "definition": "HTTPメッセージで運ばれる内容の部分。",
+        "explanation": "応答の本文をJSONとして読み、必要な項目の値を検査します。",
+        "example": "{\"count\":5}"
+      }
+    }
+  ],
+  "limits": [
+    "個別に選んだリンクだけを修正。全候補の意味審査ではない。実際の候補検出位置とカード構造は次回CIで照合。"
+  ]
+}

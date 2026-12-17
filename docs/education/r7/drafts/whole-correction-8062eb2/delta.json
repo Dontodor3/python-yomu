@@ -57,7 +57,8 @@
     "X-52",
     "X-53",
     "X-55",
-    "X-56"
+    "X-56",
+    "X-54"
   ],
   "changes": [
     {
@@ -5482,6 +5483,1203 @@
       "before": "<p>関連旧教材：<a href=\"#lesson/8.10\">旧8.10 集合</a>、<a href=\"#lesson/8.11\">旧8.11 集合演算</a>。frozensetは要素の追加・削除ができない集合型です。a |= b等は元のsetを変更し得るのでa = a | bと区別します。位置を指定するs[0]はTypeErrorになります。通常のsetを別のsetの要素にすることもできません。これらのハッシュ可能性・frozensetの詳細は第9章「キーとして使えるもの」（hashable）で扱います。詳細は公式標準型を参照。</p>\n",
       "after": "<p>関連旧教材：<a href=\"#lesson/8.10\">旧8.10 集合</a>、<a href=\"#lesson/8.11\">旧8.11 集合演算</a>。frozensetは要素の追加・削除ができない集合型です。a |= b等は元のsetを変更し得るのでa = a | bと区別します。位置を指定するs[0]はTypeErrorになります。通常のsetを別のsetの要素にすることもできません。これらのハッシュ可能性・frozensetの詳細は第9章「キーとして使えるもの」（hashable）で扱います。詳細は公式標準型を参照。</p>\n<h3>任意：和集合を作る操作と集合自体の更新</h3><p>別々の例でa = {1}、b = aを実行します。a = a | {2}なら新しい集合をaに対応させ、bは{1}のままです。a |= {2}なら組み込みsetの内容を更新するため、bからも{1, 2}が見えます。どちらもaの内容は同じように見えますが、共有している別の名前からの結果が異なります。出力順に依存しないようsorted(b)で調べると、前者は[1]、後者は[1, 2]です。旧8.11の参照共有の演習も必要時に利用できます。</p>",
       "reason": "旧8.11の集合複合代入の共有状態を具体例で復元"
+    },
+    {
+      "issue": "X-53",
+      "chapter": 16,
+      "lesson": "eval-order",
+      "path": "body",
+      "before": "<p>2 + 3 * 4は14です。掛け算が足し算の一方の値を作るからです。このような式のまとまりを決める規則が<span data-reviewed-term=\"precedence\">優先順位</span>です。しかし、式のまとまりと、値を得るためにどの関数が最初に呼ばれるかは別の話です。</p><pre><code>def first():\n    print('A')\n    return 2\n\ndef second():\n    print('B')\n    return 3\n\ndef third():\n    print('C')\n    return 4\n\nprint(first() + second() * third())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nC\n14</pre></div><p>三つの<span data-reviewed-term=\"function\">関数</span>は呼び出されると文字を表示し、それぞれ整数を返します。最後の式でfirst()が最初に評価されるためA、次にB、Cが表示されます。second()とthird()の<span data-reviewed-term=\"return_value\">戻り値</span>の積12を求め、それをfirst()の戻り値2に加えて14が得られます。実際に式の部分が評価される順を<span data-reviewed-term=\"evaluation_order\">評価順序</span>と呼びます。掛け算が強く結び付くことは、右側の関数が最初に実行されることを意味しません。下表は値が得られる順と、それを使う演算を区別しています。</p><div class=\"edu-table\"><table><thead><tr><th>段階</th><th>処理</th><th>値</th></tr></thead><tbody><tr><td>1</td><td>first()</td><td>2</td></tr><tr><td>2</td><td>second()</td><td>3</td></tr><tr><td>3</td><td>third()</td><td>4</td></tr><tr><td>4</td><td>3 * 4</td><td>12</td></tr><tr><td>5</td><td>2 + 12</td><td>14</td></tr></tbody></table></div><h3>比較を連ねて書く</h3><p>例えば人数が2より大きく8より小さいかを判定するとき、2 &lt; n &lt; 8と書けます。これは<span data-reviewed-term=\"chained_comparison\">連鎖比較</span>です。2 &lt; nとn &lt; 8の両方が成立するかを左から調べます。ただし中央が関数呼出しなどの式なら、その評価回数に違いがあります。</p><pre><code>def middle():\n    print('中央')\n    return 5\n\nprint(2 &lt; middle() &lt; 8)\nprint(7 &lt; middle() &lt; 8)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>中央\nTrue\n中央\nFalse</pre></div><p>最初のprintではmiddle()が一度呼ばれて5を返します。2 &lt; 5がTrueなので、同じ5を使って5 &lt; 8を比較します。二回目のprintでは7 &lt; 5がFalseになり、残りの比較をしないためFalseになります。連鎖比較では中央を一度だけ評価します。2 &lt; middle() and middle() &lt; 8と単純に書き換えると中央が二度呼ばれる可能性があり、表示や<span data-reviewed-term=\"side_effect\">副作用</span>が異なります。通常記法に展開するときは結果だけでなく評価回数を保ちます。</p>",
+      "after": "<p>2 + 3 * 4は14です。掛け算が足し算の一方の値を作るからです。このような式のまとまりを決める規則が<span data-reviewed-term=\"precedence\">優先順位</span>です。しかし、式のまとまりと、値を得るためにどの<span data-reviewed-term=\"function\">関数</span>が最初に呼ばれるかは別の話です。</p><pre><code>def first():\n    print('A')\n    return 2\n\ndef second():\n    print('B')\n    return 3\n\ndef third():\n    print('C')\n    return 4\n\nprint(first() + second() * third())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nC\n14</pre></div><p>三つの関数は呼び出されると文字を表示し、それぞれ整数を返します。最後の式でfirst()が最初に評価されるためA、次にB、Cが表示されます。second()とthird()の<span data-reviewed-term=\"return_value\">戻り値</span>の積12を求め、それをfirst()の戻り値2に加えて14が得られます。実際に式の部分が評価される順を<span data-reviewed-term=\"evaluation_order\">評価順序</span>と呼びます。掛け算が強く結び付くことは、右側の関数が最初に実行されることを意味しません。下表は値が得られる順と、それを使う演算を区別しています。</p><div class=\"edu-table\"><table><thead><tr><th>段階</th><th>処理</th><th>値</th></tr></thead><tbody><tr><td>1</td><td>first()</td><td>2</td></tr><tr><td>2</td><td>second()</td><td>3</td></tr><tr><td>3</td><td>third()</td><td>4</td></tr><tr><td>4</td><td>3 * 4</td><td>12</td></tr><tr><td>5</td><td>2 + 12</td><td>14</td></tr></tbody></table></div><h3>比較を連ねて書く</h3><p>例えば人数が2より大きく8より小さいかを判定するとき、2 &lt; n &lt; 8と書けます。これは<span data-reviewed-term=\"chained_comparison\">連鎖比較</span>です。2 &lt; nとn &lt; 8の両方が成立するかを左から調べます。ただし中央が関数呼出しなどの式なら、その評価回数に違いがあります。</p><pre><code>def middle():\n    print('中央')\n    return 5\n\nprint(2 &lt; middle() &lt; 8)\nprint(7 &lt; middle() &lt; 8)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>中央\nTrue\n中央\nFalse</pre></div><p>最初のprintではmiddle()が一度呼ばれて5を返します。2 &lt; 5がTrueなので、同じ5を使って5 &lt; 8を比較します。二回目のprintでは7 &lt; 5がFalseになり、残りの比較をしないためFalseになります。連鎖比較では中央を一度だけ評価します。2 &lt; middle() and middle() &lt; 8と単純に書き換えると中央が二度呼ばれる可能性があり、表示や<span data-reviewed-term=\"side_effect\">副作用</span>が異なります。通常記法に展開するときは結果だけでなく評価回数を保ちます。</p>",
+      "reason": "本文の先行する明確な技術用例へリンクを移動"
+    },
+    {
+      "issue": "X-53",
+      "chapter": 16,
+      "lesson": "function-values",
+      "path": "body",
+      "before": "<p>文字列を文字数の短い順に並べたいとします。普通のsortedは文字列自身を比較しますが、keyという<span data-reviewed-term=\"argument\">引数</span>に各要素から比較用の値を求める関数を渡せます。Pythonの関数は呼び出せる対象であり、その対象自体を他の関数へ渡せます。この性質を<span data-reviewed-term=\"c16_first_class\">第一級関数</span>という言葉で説明することがあります。</p><pre><code>def length(s):\n    return len(s)\n\nnames = ['BB', 'A', 'CCC']\nprint(sorted(names, key=length))\nprint(sorted(names, key=len))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A', 'BB', 'CCC']\n['A', 'BB', 'CCC']</pre></div><p>lengthは一つの文字列を受け取り、文字数を返す<span data-reviewed-term=\"function\">関数</span>です。sortedのkey=lengthはその関数そのものを指定し、sortedが各要素について長さを求めて比較します。length()と書けばその場で呼び出す記述になり、必要な引数がないので失敗します。lenも関数なので直接渡せます。</p><h3>短い関数をその場で作る</h3><p>一つの式を計算して返すだけの関数を短く作る<span data-reviewed-term=\"c16_lambda\">lambda式</span>があります。lambdaの後に仮引数、コロンの後に返す値を求める式を書きます。</p><pre><code>names = ['BB', 'A', 'CCC']\nprint(sorted(names, key=lambda s: len(s)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A', 'BB', 'CCC']</pre></div><p>lambda s: len(s)は関数を作る式であり、len(s)をこの場で一度実行した結果を指定しているわけではありません。sortedが要素を渡してその関数を呼び出します。例えば長さが同じ文字列があれば、安定ソートなので元の相対順序を保ちます。</p><p>通常のdefによる関数定義の方が長い処理や説明を付けやすい場合があります。lambdaは一つの式に限定されるため、何でも短縮するための記法ではありません。関数を受け取る仕組みを利用する際は、どんな引数を渡されて何を返す関数なのかを契約として確認します。</p><h3>関数を渡す側と呼び出す側</h3><p>本文のsorted(names, key=len)では、sortedへ渡すのはlenという関数そのものです。sortedは例えばBBをlenに渡して2、Aを渡して1、CCCを渡して3という比較用の値を得て、その大小で元の文字列を並べ替えます。最終的なリストに入るのは比較用の整数ではなく文字列です。keyに渡す関数がどんな値を受け取って何を返すのかを確かめれば、AIが書いたlambda式も同じ契約に照らして読めます。</p>",
+      "after": "<p>文字列を文字数の短い順に並べたいとします。普通のsortedは文字列自身を比較しますが、keyという<span data-reviewed-term=\"argument\">引数</span>に各要素から比較用の値を求める<span data-reviewed-term=\"function\">関数</span>を渡せます。Pythonの関数は呼び出せる対象であり、その対象自体を他の関数へ渡せます。この性質を<span data-reviewed-term=\"c16_first_class\">第一級関数</span>という言葉で説明することがあります。</p><pre><code>def length(s):\n    return len(s)\n\nnames = ['BB', 'A', 'CCC']\nprint(sorted(names, key=length))\nprint(sorted(names, key=len))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A', 'BB', 'CCC']\n['A', 'BB', 'CCC']</pre></div><p>lengthは一つの文字列を受け取り、文字数を返す関数です。sortedのkey=lengthはその関数そのものを指定し、sortedが各要素について長さを求めて比較します。length()と書けばその場で呼び出す記述になり、必要な引数がないので失敗します。lenも関数なので直接渡せます。</p><h3>短い関数をその場で作る</h3><p>一つの式を計算して返すだけの関数を短く作る<span data-reviewed-term=\"c16_lambda\">lambda式</span>があります。lambdaの後に仮引数、コロンの後に返す値を求める式を書きます。</p><pre><code>names = ['BB', 'A', 'CCC']\nprint(sorted(names, key=lambda s: len(s)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>['A', 'BB', 'CCC']</pre></div><p>lambda s: len(s)は関数を作る式であり、len(s)をこの場で一度実行した結果を指定しているわけではありません。sortedが要素を渡してその関数を呼び出します。例えば長さが同じ文字列があれば、安定ソートなので元の相対順序を保ちます。</p><p>通常のdefによる関数定義の方が長い処理や説明を付けやすい場合があります。lambdaは一つの式に限定されるため、何でも短縮するための記法ではありません。関数を受け取る仕組みを利用する際は、どんな引数を渡されて何を返す関数なのかを契約として確認します。</p><h3>関数を渡す側と呼び出す側</h3><p>本文のsorted(names, key=len)では、sortedへ渡すのはlenという関数そのものです。sortedは例えばBBをlenに渡して2、Aを渡して1、CCCを渡して3という比較用の値を得て、その大小で元の文字列を並べ替えます。最終的なリストに入るのは比較用の整数ではなく文字列です。keyに渡す関数がどんな値を受け取って何を返すのかを確かめれば、AIが書いたlambda式も同じ契約に照らして読めます。</p>",
+      "reason": "本文の先行する明確な技術用例へリンクを移動"
+    },
+    {
+      "issue": "X-53",
+      "chapter": 16,
+      "lesson": "function-values",
+      "path": "terms",
+      "before": [
+        "argument",
+        "c16_first_class",
+        "function",
+        "c16_lambda"
+      ],
+      "after": [
+        "argument",
+        "function",
+        "c16_first_class",
+        "c16_lambda"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
+    },
+    {
+      "issue": "X-53",
+      "chapter": 18,
+      "lesson": "multi-file-check",
+      "path": "body",
+      "before": "<p>複数ファイルのコードを読むときは、どのファイルから実行が始まり、どの<span data-reviewed-term=\"c18_module\">モジュール</span>を利用し、どんな値を渡すのかを追います。外部の<span data-reviewed-term=\"c18_external\">依存</span>とPythonの標準機能も分けて確認します。</p><h3>確認用の例題</h3><p>次のコードの出力と、利用している機能の出所を予測してください。</p><pre class=\"prediction\">from math import sqrt\nprint(sqrt(36))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>from math import sqrt\nprint(sqrt(36))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6.0</pre></div><p>mathは標準ライブラリで、sqrtはその中の関数です。36の平方根をfloatの6.0として返します。使い方は公式資料で確認できます。from importは関数の定義をコピーして貼り付ける操作ではありません。</p></details><h3>章末評価</h3><p>必須問題では複数ファイル、起動条件、版管理、APIの実在性、深いコピー、テスト結果、型注釈を確認します。環境診断の追加問題と正規表現の問題は任意で、飛ばして構いません。端末の模擬診断・実ログ・コードの予測を混同せず、判断の根拠を説明してください。</p>",
+      "after": "<p>複数ファイルのコードを読むときは、どのファイルから実行が始まり、どの<span data-reviewed-term=\"c18_module\">モジュール</span>を利用し、どんな値を渡すのかを追います。<span data-reviewed-term=\"c18_external\">外部依存</span>とPythonの標準機能も分けて確認します。</p><h3>確認用の例題</h3><p>次のコードの出力と、利用している機能の出所を予測してください。</p><pre class=\"prediction\">from math import sqrt\nprint(sqrt(36))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>from math import sqrt\nprint(sqrt(36))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6.0</pre></div><p>mathは標準ライブラリで、sqrtはその中の関数です。36の平方根をfloatの6.0として返します。使い方は公式資料で確認できます。from importは関数の定義をコピーして貼り付ける操作ではありません。</p></details><h3>章末評価</h3><p>必須問題では複数ファイル、起動条件、版管理、APIの実在性、深いコピー、テスト結果、型注釈を確認します。環境診断の追加問題と正規表現の問題は任意で、飛ばして構いません。端末の模擬診断・実ログ・コードの予測を混同せず、判断の根拠を説明してください。</p>",
+      "reason": "外部依存の限定を落とさないリンク範囲に修正"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "assign-advanced",
+      "path": "body",
+      "before": "<p>二つの名前a、bから得る値を交換したいとします。一時的な名前を使って三つの代入文を書くこともできますが、Pythonでは複数の代入先を一つの文に記述できます。このような記述を<span data-reviewed-term=\"c16_multi_assign\">多重代入</span>と呼びます。</p><pre><code>a = 4\nb = 9\na, b = b, a\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>右辺のb, aから9と4の組を先に得て、それを左辺のaとbへ順に対応させます。a = bの後でb = aと書く場合は両方9になってしまいます。右辺を先に得ることが重要です。左辺の数と得られた要素の数が一致しない場合は通常<span data-reviewed-term=\"value_error\">ValueError</span>になります。</p><h3>演算と代入をまとめる</h3><p>n += 1のような（累算代入文とも呼ばれる）<span data-reviewed-term=\"augmented_assignment\">複合代入</span>は、整数ではn = n + 1と同じ数を得ます。しかし、対象の型によっては元の対象の内容を変更することがあります。</p><pre><code>a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]</pre></div><p>最初はaとbが同じリストを指します。リストの+=はそのリストへ要素3を追加するため、bからも3が見えます。一方a + [4]は新しいリストを作り、aへ代入します。bは旧リストを指したままです。+=はどの型でも単純にa = a + ...へ置換できるとは限りません。実際に扱う型と共有関係を確認します。</p><h3>値を返す代入の記述</h3><p>通常の=による代入は文であり、そのまま比較式の中に書けません。Pythonには名前を束縛しつつその値を返す（代入先は名前）<span data-reviewed-term=\"assignment_expression\">代入式</span>もあり、:=で表します。</p><pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>len('apple')は5を返します。(n := ...)はその5をnに関連付け、式の値としても5を返します。5 &gt; 3が成立するのでprint(n)へ進みます。通常の代入文で先にn = len('apple')と書いてからif n &gt; 3:と書いても同じ結果になります。:=を無理に使う必要はなく、読みやすさを優先します。許される位置や括弧の細則は公式文法で確認します。</p><h3>同じ結果に見える書換えを検証する</h3><p>例えば整数のaに4を対応させ、b = aの後にa += 1を実行すると、aから5、bから4が得られます。整数自身を変更するわけではないためです。一方、本文のリストの場合はa += [3]が共有されたリストの内容を変更します。AIが複合代入を通常の代入へ書き換えたときは、変更される対象の型、別の名前からの参照、代入先の評価回数を調べます。表示されたaの内容が同じでも、bから見える状態が変われば、プログラム全体の動作は同じとは言えません。</p>\n<h3>一つの対象を共有する代入と要素を分ける代入</h3><p>a = b = [10, 20]では、右側の式を一度評価し、得られた一つのリストをaとbに対応させます。このような書き方を連鎖代入と呼びます。一方、a, b = [10, 20]では右側のリストから二つの要素を取り出し、aに整数10、bに整数20を割り当てます（アンパッキング）。前者でa.append(30)を実行するとbからも[10, 20, 30]が見えます。後者のaは整数なので同じ操作はできません。どちらも名前が二つ現れますが、=の数とカンマの位置から、右側の対象全体を渡すのか、要素を分けて渡すのかを区別します。<a href=\"#lesson/4.4.1\">旧教材の比較図</a>も利用できます。</p>",
+      "after": "<p>二つの名前a、bから得る値を交換したいとします。一時的な名前を使って三つの代入文を書くこともできますが、Pythonでは複数の代入先を一つの文に記述できます。このような記述を<span data-reviewed-term=\"c16_multi_assign\">多重代入</span>と呼びます。</p><pre><code>a = 4\nb = 9\na, b = b, a\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>右辺のb, aから9と4の組を先に得て、それを左辺のaとbへ順に対応させます。a = bの後でb = aと書く場合は両方9になってしまいます。右辺を先に得ることが重要です。左辺の数と得られた要素の数が一致しない場合は通常<span data-reviewed-term=\"value_error\">ValueError</span>になります。</p><h3>演算と代入をまとめる</h3><p>n += 1のような（累算代入文とも呼ばれる）<span data-reviewed-term=\"augmented_assignment\">複合代入</span>は、整数ではn = n + 1と同じ数を得ます。しかし、対象の型によっては元の対象の内容を変更することがあります。</p><pre><code>a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]</pre></div><p>最初はaとbが同じリストを指します。リストの+=はそのリストへ要素3を追加するため、bからも3が見えます。一方a + [4]は新しいリストを作り、aへ代入します。bは旧リストを指したままです。+=はどの型でも単純にa = a + ...へ置換できるとは限りません。実際に扱う型と共有関係を確認します。</p><h3>値を返す代入の記述</h3><p>通常の=による代入は文であり、そのまま比較式の中に書けません。Pythonには名前を束縛しつつその値を返す（代入先は名前）<span data-reviewed-term=\"assignment_expression\">代入式</span>もあり、:=で表します。</p><pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>len('apple')は5を返します。(n := ...)はその5をnに関連付け、式の値としても5を返します。5 &gt; 3が成立するのでprint(n)へ進みます。通常の代入文で先にn = len('apple')と書いてからif n &gt; 3:と書いても同じ結果になります。:=を無理に使う必要はなく、読みやすさを優先します。許される位置や括弧の細則は公式文法で確認します。</p><h3>同じ結果に見える書換えを検証する</h3><p>例えば整数のaに4を対応させ、b = aの後にa += 1を実行すると、aから5、bから4が得られます。整数自身を変更するわけではないためです。一方、本文のリストの場合はa += [3]が共有されたリストの内容を変更します。AIが複合代入を通常の代入へ書き換えたときは、変更される対象の型、別の名前からの参照、代入先の評価回数を調べます。表示されたaの内容が同じでも、bから見える状態が変われば、プログラム全体の動作は同じとは言えません。</p>\n<h3>一つの対象を共有する代入と要素を分ける代入</h3><p>a = b = [10, 20]では、右側の式を一度評価し、得られた一つのリストをaとbに対応させます。このような書き方を<span data-reviewed-term=\"chained_assignment\">連鎖代入</span>と呼びます。一方、a, b = [10, 20]では右側のリストから二つの要素を取り出し、aに整数10、bに整数20を割り当てます（アンパッキング）。前者でa.append(30)を実行するとbからも[10, 20, 30]が見えます。後者のaは整数なので同じ操作はできません。どちらも名前が二つ現れますが、=の数とカンマの位置から、右側の対象全体を渡すのか、要素を分けて渡すのかを区別します。<a href=\"#lesson/4.4.1\">旧教材の比較図</a>も利用できます。</p>",
+      "reason": "重要語の初出に文脈別用語リンクを追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "assign-advanced",
+      "path": "term_context",
+      "before": {
+        "c16_multi_assign": {
+          "definition": "複数の代入先に値を関連付ける代入の記述。",
+          "explanation": "右辺から得た二値をa、bへ対応させます。",
+          "example": "a, b = b, a"
+        },
+        "augmented_assignment": {
+          "definition": "演算と代入を組み合わせる記述。",
+          "explanation": "リストの+=では元のリストを変更します。",
+          "example": "a += [3]"
+        },
+        "assignment_expression": {
+          "definition": "名前への束縛を行い、同時に右辺から得た値を返す式。",
+          "explanation": "nに長さ5を対応させ、5を比較に使います。",
+          "example": "(n := len('apple'))"
+        },
+        "value_error": {
+          "definition": "値が処理の許容条件を満たさない場合などの例外。",
+          "explanation": "多重代入で代入先が二つなのに右辺から三つの要素を得るとValueErrorになります。",
+          "example": "a, b = [1, 2, 3]"
+        }
+      },
+      "after": {
+        "c16_multi_assign": {
+          "definition": "複数の代入先に値を関連付ける代入の記述。",
+          "explanation": "右辺から得た二値をa、bへ対応させます。",
+          "example": "a, b = b, a"
+        },
+        "augmented_assignment": {
+          "definition": "演算と代入を組み合わせる記述。",
+          "explanation": "リストの+=では元のリストを変更します。",
+          "example": "a += [3]"
+        },
+        "assignment_expression": {
+          "definition": "名前への束縛を行い、同時に右辺から得た値を返す式。",
+          "explanation": "nに長さ5を対応させ、5を比較に使います。",
+          "example": "(n := len('apple'))"
+        },
+        "value_error": {
+          "definition": "値が処理の許容条件を満たさない場合などの例外。",
+          "explanation": "多重代入で代入先が二つなのに右辺から三つの要素を得るとValueErrorになります。",
+          "example": "a, b = [1, 2, 3]"
+        },
+        "chained_assignment": {
+          "definition": "一つの右辺の評価結果を複数の代入先に割り当てる代入文。",
+          "explanation": "右辺のリストを一回作り、aとbが同じリストを利用します。",
+          "example": "a = b = [10, 20]"
+        }
+      },
+      "reason": "当該例に即した辞典説明を追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "assign-advanced",
+      "path": "terms",
+      "before": [
+        "c16_multi_assign",
+        "value_error",
+        "augmented_assignment",
+        "assignment_expression"
+      ],
+      "after": [
+        "c16_multi_assign",
+        "value_error",
+        "augmented_assignment",
+        "assignment_expression",
+        "chained_assignment"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "assign-advanced",
+      "path": "body",
+      "before": "<p>二つの名前a、bから得る値を交換したいとします。一時的な名前を使って三つの代入文を書くこともできますが、Pythonでは複数の代入先を一つの文に記述できます。このような記述を<span data-reviewed-term=\"c16_multi_assign\">多重代入</span>と呼びます。</p><pre><code>a = 4\nb = 9\na, b = b, a\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>右辺のb, aから9と4の組を先に得て、それを左辺のaとbへ順に対応させます。a = bの後でb = aと書く場合は両方9になってしまいます。右辺を先に得ることが重要です。左辺の数と得られた要素の数が一致しない場合は通常<span data-reviewed-term=\"value_error\">ValueError</span>になります。</p><h3>演算と代入をまとめる</h3><p>n += 1のような（累算代入文とも呼ばれる）<span data-reviewed-term=\"augmented_assignment\">複合代入</span>は、整数ではn = n + 1と同じ数を得ます。しかし、対象の型によっては元の対象の内容を変更することがあります。</p><pre><code>a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]</pre></div><p>最初はaとbが同じリストを指します。リストの+=はそのリストへ要素3を追加するため、bからも3が見えます。一方a + [4]は新しいリストを作り、aへ代入します。bは旧リストを指したままです。+=はどの型でも単純にa = a + ...へ置換できるとは限りません。実際に扱う型と共有関係を確認します。</p><h3>値を返す代入の記述</h3><p>通常の=による代入は文であり、そのまま比較式の中に書けません。Pythonには名前を束縛しつつその値を返す（代入先は名前）<span data-reviewed-term=\"assignment_expression\">代入式</span>もあり、:=で表します。</p><pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>len('apple')は5を返します。(n := ...)はその5をnに関連付け、式の値としても5を返します。5 &gt; 3が成立するのでprint(n)へ進みます。通常の代入文で先にn = len('apple')と書いてからif n &gt; 3:と書いても同じ結果になります。:=を無理に使う必要はなく、読みやすさを優先します。許される位置や括弧の細則は公式文法で確認します。</p><h3>同じ結果に見える書換えを検証する</h3><p>例えば整数のaに4を対応させ、b = aの後にa += 1を実行すると、aから5、bから4が得られます。整数自身を変更するわけではないためです。一方、本文のリストの場合はa += [3]が共有されたリストの内容を変更します。AIが複合代入を通常の代入へ書き換えたときは、変更される対象の型、別の名前からの参照、代入先の評価回数を調べます。表示されたaの内容が同じでも、bから見える状態が変われば、プログラム全体の動作は同じとは言えません。</p>\n<h3>一つの対象を共有する代入と要素を分ける代入</h3><p>a = b = [10, 20]では、右側の式を一度評価し、得られた一つのリストをaとbに対応させます。このような書き方を<span data-reviewed-term=\"chained_assignment\">連鎖代入</span>と呼びます。一方、a, b = [10, 20]では右側のリストから二つの要素を取り出し、aに整数10、bに整数20を割り当てます（アンパッキング）。前者でa.append(30)を実行するとbからも[10, 20, 30]が見えます。後者のaは整数なので同じ操作はできません。どちらも名前が二つ現れますが、=の数とカンマの位置から、右側の対象全体を渡すのか、要素を分けて渡すのかを区別します。<a href=\"#lesson/4.4.1\">旧教材の比較図</a>も利用できます。</p>",
+      "after": "<p>二つの名前a、bから得る値を交換したいとします。一時的な名前を使って三つの代入文を書くこともできますが、Pythonでは複数の代入先を一つの文に記述できます。このような記述を<span data-reviewed-term=\"c16_multi_assign\">多重代入</span>と呼びます。</p><pre><code>a = 4\nb = 9\na, b = b, a\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>右辺のb, aから9と4の組を先に得て、それを左辺のaとbへ順に対応させます。a = bの後でb = aと書く場合は両方9になってしまいます。右辺を先に得ることが重要です。左辺の数と得られた要素の数が一致しない場合は通常<span data-reviewed-term=\"value_error\">ValueError</span>になります。</p><h3>演算と代入をまとめる</h3><p>n += 1のような（累算代入文とも呼ばれる）<span data-reviewed-term=\"augmented_assignment\">複合代入</span>は、整数ではn = n + 1と同じ数を得ます。しかし、対象の型によっては元の対象の内容を変更することがあります。</p><pre><code>a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]</pre></div><p>最初はaとbが同じリストを指します。リストの+=はそのリストへ要素3を追加するため、bからも3が見えます。一方a + [4]は新しいリストを作り、aへ代入します。bは旧リストを指したままです。+=はどの型でも単純にa = a + ...へ置換できるとは限りません。実際に扱う型と共有関係を確認します。</p><h3>値を返す代入の記述</h3><p>通常の=による代入は文であり、そのまま比較式の中に書けません。Pythonには名前を束縛しつつその値を返す（代入先は名前）<span data-reviewed-term=\"assignment_expression\">代入式</span>もあり、:=で表します。</p><pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>len('apple')は5を返します。(n := ...)はその5をnに関連付け、式の値としても5を返します。5 &gt; 3が成立するのでprint(n)へ進みます。通常の代入文で先にn = len('apple')と書いてからif n &gt; 3:と書いても同じ結果になります。:=を無理に使う必要はなく、読みやすさを優先します。許される位置や括弧の細則は公式文法で確認します。</p><h3>同じ結果に見える書換えを検証する</h3><p>例えば整数のaに4を対応させ、b = aの後にa += 1を実行すると、aから5、bから4が得られます。整数自身を変更するわけではないためです。一方、本文のリストの場合はa += [3]が共有されたリストの内容を変更します。AIが複合代入を通常の代入へ書き換えたときは、変更される対象の型、別の名前からの参照、代入先の評価回数を調べます。表示されたaの内容が同じでも、bから見える状態が変われば、プログラム全体の動作は同じとは言えません。</p>\n<h3>一つの対象を共有する代入と要素を分ける代入</h3><p>a = b = [10, 20]では、右側の式を一度評価し、得られた一つのリストをaとbに対応させます。このような書き方を<span data-reviewed-term=\"chained_assignment\">連鎖代入</span>と呼びます。一方、a, b = [10, 20]では右側のリストから二つの要素を取り出し、aに整数10、bに整数20を割り当てます（<span data-reviewed-term=\"unpacking\">アンパッキング</span>）。前者でa.append(30)を実行するとbからも[10, 20, 30]が見えます。後者のaは整数なので同じ操作はできません。どちらも名前が二つ現れますが、=の数とカンマの位置から、右側の対象全体を渡すのか、要素を分けて渡すのかを区別します。<a href=\"#lesson/4.4.1\">旧教材の比較図</a>も利用できます。</p>",
+      "reason": "重要語の初出に文脈別用語リンクを追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "assign-advanced",
+      "path": "term_context",
+      "before": {
+        "c16_multi_assign": {
+          "definition": "複数の代入先に値を関連付ける代入の記述。",
+          "explanation": "右辺から得た二値をa、bへ対応させます。",
+          "example": "a, b = b, a"
+        },
+        "augmented_assignment": {
+          "definition": "演算と代入を組み合わせる記述。",
+          "explanation": "リストの+=では元のリストを変更します。",
+          "example": "a += [3]"
+        },
+        "assignment_expression": {
+          "definition": "名前への束縛を行い、同時に右辺から得た値を返す式。",
+          "explanation": "nに長さ5を対応させ、5を比較に使います。",
+          "example": "(n := len('apple'))"
+        },
+        "value_error": {
+          "definition": "値が処理の許容条件を満たさない場合などの例外。",
+          "explanation": "多重代入で代入先が二つなのに右辺から三つの要素を得るとValueErrorになります。",
+          "example": "a, b = [1, 2, 3]"
+        },
+        "chained_assignment": {
+          "definition": "一つの右辺の評価結果を複数の代入先に割り当てる代入文。",
+          "explanation": "右辺のリストを一回作り、aとbが同じリストを利用します。",
+          "example": "a = b = [10, 20]"
+        }
+      },
+      "after": {
+        "c16_multi_assign": {
+          "definition": "複数の代入先に値を関連付ける代入の記述。",
+          "explanation": "右辺から得た二値をa、bへ対応させます。",
+          "example": "a, b = b, a"
+        },
+        "augmented_assignment": {
+          "definition": "演算と代入を組み合わせる記述。",
+          "explanation": "リストの+=では元のリストを変更します。",
+          "example": "a += [3]"
+        },
+        "assignment_expression": {
+          "definition": "名前への束縛を行い、同時に右辺から得た値を返す式。",
+          "explanation": "nに長さ5を対応させ、5を比較に使います。",
+          "example": "(n := len('apple'))"
+        },
+        "value_error": {
+          "definition": "値が処理の許容条件を満たさない場合などの例外。",
+          "explanation": "多重代入で代入先が二つなのに右辺から三つの要素を得るとValueErrorになります。",
+          "example": "a, b = [1, 2, 3]"
+        },
+        "chained_assignment": {
+          "definition": "一つの右辺の評価結果を複数の代入先に割り当てる代入文。",
+          "explanation": "右辺のリストを一回作り、aとbが同じリストを利用します。",
+          "example": "a = b = [10, 20]"
+        },
+        "unpacking": {
+          "definition": "まとまりから要素を取り出して複数の代入先へ対応付ける操作。",
+          "explanation": "右辺の二要素をaとbに別々に対応付けます。",
+          "example": "a, b = [10, 20]"
+        }
+      },
+      "reason": "当該例に即した辞典説明を追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "assign-advanced",
+      "path": "terms",
+      "before": [
+        "c16_multi_assign",
+        "value_error",
+        "augmented_assignment",
+        "assignment_expression",
+        "chained_assignment"
+      ],
+      "after": [
+        "c16_multi_assign",
+        "value_error",
+        "augmented_assignment",
+        "assignment_expression",
+        "chained_assignment",
+        "unpacking"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "truthiness",
+      "path": "body",
+      "before": "<p>ifの条件に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理（真偽判定）を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を真偽値として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、None、数値の0、空の文字列やコレクションなどは偽と判定されます。</p><h3>空かどうかと文字列の意味は別</h3><p>例えば設定に文字列の\"yes\"または\"no\"が入り、\"yes\"のときだけ処理を許可する仕様を考えます。bool(\"no\")もbool(\"False\")もTrueです。どちらも空でない文字列だからであり、英語の意味から真偽を決めているわけではありません。この仕様で許可するかを判定するなら設定値と\"yes\"を比較します。\"yes\"と\"no\"以外を受け取る可能性があるなら、許される表記かどうかも別に検査します。数の0やNoneを偽と判定する場合も、0という測定結果と未測定を同じ意味とみなしてよいかは仕様から決めます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+      "after": "<p>ifの条件に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理（真偽判定）を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を<span data-reviewed-term=\"boolean\">真偽値</span>として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、None、数値の0、空の文字列やコレクションなどは偽と判定されます。</p><h3>空かどうかと文字列の意味は別</h3><p>例えば設定に文字列の\"yes\"または\"no\"が入り、\"yes\"のときだけ処理を許可する仕様を考えます。bool(\"no\")もbool(\"False\")もTrueです。どちらも空でない文字列だからであり、英語の意味から真偽を決めているわけではありません。この仕様で許可するかを判定するなら設定値と\"yes\"を比較します。\"yes\"と\"no\"以外を受け取る可能性があるなら、許される表記かどうかも別に検査します。数の0やNoneを偽と判定する場合も、0という測定結果と未測定を同じ意味とみなしてよいかは仕様から決めます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+      "reason": "重要語の初出に文脈別用語リンクを追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "truthiness",
+      "path": "term_context",
+      "before": {
+        "truth_testing": {
+          "definition": "対象を条件として真または偽と判定する処理。",
+          "explanation": "空リストは偽、要素のあるリストは真になります。",
+          "example": "bool([]) はFalse"
+        },
+        "c16_truthy": {
+          "definition": "真理値テストで真と判定される対象を指す呼称。",
+          "explanation": "整数1や要素のあるリストなどです。",
+          "example": "[0]"
+        },
+        "c16_falsy": {
+          "definition": "真理値テストで偽と判定される対象を指す呼称。",
+          "explanation": "0や空の文字列、空のリストなどです。",
+          "example": "[]"
+        }
+      },
+      "after": {
+        "truth_testing": {
+          "definition": "対象を条件として真または偽と判定する処理。",
+          "explanation": "空リストは偽、要素のあるリストは真になります。",
+          "example": "bool([]) はFalse"
+        },
+        "c16_truthy": {
+          "definition": "真理値テストで真と判定される対象を指す呼称。",
+          "explanation": "整数1や要素のあるリストなどです。",
+          "example": "[0]"
+        },
+        "c16_falsy": {
+          "definition": "真理値テストで偽と判定される対象を指す呼称。",
+          "explanation": "0や空の文字列、空のリストなどです。",
+          "example": "[]"
+        },
+        "boolean": {
+          "definition": "真または偽を表すPythonの値。",
+          "explanation": "bool([0])の結果はTrueです。リストの要素0自体の判定とは異なります。",
+          "example": "True、False"
+        }
+      },
+      "reason": "当該例に即した辞典説明を追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "truthiness",
+      "path": "terms",
+      "before": [
+        "truth_testing",
+        "c16_truthy",
+        "c16_falsy"
+      ],
+      "after": [
+        "truth_testing",
+        "boolean",
+        "c16_truthy",
+        "c16_falsy"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "truthiness",
+      "path": "body",
+      "before": "<p>ifの条件に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理（真偽判定）を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を<span data-reviewed-term=\"boolean\">真偽値</span>として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、None、数値の0、空の文字列やコレクションなどは偽と判定されます。</p><h3>空かどうかと文字列の意味は別</h3><p>例えば設定に文字列の\"yes\"または\"no\"が入り、\"yes\"のときだけ処理を許可する仕様を考えます。bool(\"no\")もbool(\"False\")もTrueです。どちらも空でない文字列だからであり、英語の意味から真偽を決めているわけではありません。この仕様で許可するかを判定するなら設定値と\"yes\"を比較します。\"yes\"と\"no\"以外を受け取る可能性があるなら、許される表記かどうかも別に検査します。数の0やNoneを偽と判定する場合も、0という測定結果と未測定を同じ意味とみなしてよいかは仕様から決めます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+      "after": "<p>ifの条件に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理（真偽判定）を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を<span data-reviewed-term=\"boolean\">真偽値</span>として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、<span data-reviewed-term=\"none\">None</span>、数値の0、空の文字列やコレクションなどは偽と判定されます。</p><h3>空かどうかと文字列の意味は別</h3><p>例えば設定に文字列の\"yes\"または\"no\"が入り、\"yes\"のときだけ処理を許可する仕様を考えます。bool(\"no\")もbool(\"False\")もTrueです。どちらも空でない文字列だからであり、英語の意味から真偽を決めているわけではありません。この仕様で許可するかを判定するなら設定値と\"yes\"を比較します。\"yes\"と\"no\"以外を受け取る可能性があるなら、許される表記かどうかも別に検査します。数の0やNoneを偽と判定する場合も、0という測定結果と未測定を同じ意味とみなしてよいかは仕様から決めます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+      "reason": "重要語の初出に文脈別用語リンクを追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "truthiness",
+      "path": "term_context",
+      "before": {
+        "truth_testing": {
+          "definition": "対象を条件として真または偽と判定する処理。",
+          "explanation": "空リストは偽、要素のあるリストは真になります。",
+          "example": "bool([]) はFalse"
+        },
+        "c16_truthy": {
+          "definition": "真理値テストで真と判定される対象を指す呼称。",
+          "explanation": "整数1や要素のあるリストなどです。",
+          "example": "[0]"
+        },
+        "c16_falsy": {
+          "definition": "真理値テストで偽と判定される対象を指す呼称。",
+          "explanation": "0や空の文字列、空のリストなどです。",
+          "example": "[]"
+        },
+        "boolean": {
+          "definition": "真または偽を表すPythonの値。",
+          "explanation": "bool([0])の結果はTrueです。リストの要素0自体の判定とは異なります。",
+          "example": "True、False"
+        }
+      },
+      "after": {
+        "truth_testing": {
+          "definition": "対象を条件として真または偽と判定する処理。",
+          "explanation": "空リストは偽、要素のあるリストは真になります。",
+          "example": "bool([]) はFalse"
+        },
+        "c16_truthy": {
+          "definition": "真理値テストで真と判定される対象を指す呼称。",
+          "explanation": "整数1や要素のあるリストなどです。",
+          "example": "[0]"
+        },
+        "c16_falsy": {
+          "definition": "真理値テストで偽と判定される対象を指す呼称。",
+          "explanation": "0や空の文字列、空のリストなどです。",
+          "example": "[]"
+        },
+        "boolean": {
+          "definition": "真または偽を表すPythonの値。",
+          "explanation": "bool([0])の結果はTrueです。リストの要素0自体の判定とは異なります。",
+          "example": "True、False"
+        },
+        "none": {
+          "definition": "意味のある結果がないことや未指定などを表すために使える特別な値。",
+          "explanation": "真理値テストでは偽ですが、数値0と同じ意味とは限りません。",
+          "example": "quantity is None"
+        }
+      },
+      "reason": "当該例に即した辞典説明を追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "truthiness",
+      "path": "terms",
+      "before": [
+        "truth_testing",
+        "boolean",
+        "c16_truthy",
+        "c16_falsy"
+      ],
+      "after": [
+        "truth_testing",
+        "boolean",
+        "c16_truthy",
+        "c16_falsy",
+        "none"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "truthiness",
+      "path": "body",
+      "before": "<p>ifの条件に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理（真偽判定）を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を<span data-reviewed-term=\"boolean\">真偽値</span>として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、<span data-reviewed-term=\"none\">None</span>、数値の0、空の文字列やコレクションなどは偽と判定されます。</p><h3>空かどうかと文字列の意味は別</h3><p>例えば設定に文字列の\"yes\"または\"no\"が入り、\"yes\"のときだけ処理を許可する仕様を考えます。bool(\"no\")もbool(\"False\")もTrueです。どちらも空でない文字列だからであり、英語の意味から真偽を決めているわけではありません。この仕様で許可するかを判定するなら設定値と\"yes\"を比較します。\"yes\"と\"no\"以外を受け取る可能性があるなら、許される表記かどうかも別に検査します。数の0やNoneを偽と判定する場合も、0という測定結果と未測定を同じ意味とみなしてよいかは仕様から決めます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+      "after": "<p>ifの条件に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理（真偽判定）を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を<span data-reviewed-term=\"boolean\">真偽値</span>として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、<span data-reviewed-term=\"none\">None</span>、数値の0、空の<span data-reviewed-term=\"string\">文字列</span>やコレクションなどは偽と判定されます。</p><h3>空かどうかと文字列の意味は別</h3><p>例えば設定に文字列の\"yes\"または\"no\"が入り、\"yes\"のときだけ処理を許可する仕様を考えます。bool(\"no\")もbool(\"False\")もTrueです。どちらも空でない文字列だからであり、英語の意味から真偽を決めているわけではありません。この仕様で許可するかを判定するなら設定値と\"yes\"を比較します。\"yes\"と\"no\"以外を受け取る可能性があるなら、許される表記かどうかも別に検査します。数の0やNoneを偽と判定する場合も、0という測定結果と未測定を同じ意味とみなしてよいかは仕様から決めます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+      "reason": "重要語の初出に文脈別用語リンクを追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "truthiness",
+      "path": "term_context",
+      "before": {
+        "truth_testing": {
+          "definition": "対象を条件として真または偽と判定する処理。",
+          "explanation": "空リストは偽、要素のあるリストは真になります。",
+          "example": "bool([]) はFalse"
+        },
+        "c16_truthy": {
+          "definition": "真理値テストで真と判定される対象を指す呼称。",
+          "explanation": "整数1や要素のあるリストなどです。",
+          "example": "[0]"
+        },
+        "c16_falsy": {
+          "definition": "真理値テストで偽と判定される対象を指す呼称。",
+          "explanation": "0や空の文字列、空のリストなどです。",
+          "example": "[]"
+        },
+        "boolean": {
+          "definition": "真または偽を表すPythonの値。",
+          "explanation": "bool([0])の結果はTrueです。リストの要素0自体の判定とは異なります。",
+          "example": "True、False"
+        },
+        "none": {
+          "definition": "意味のある結果がないことや未指定などを表すために使える特別な値。",
+          "explanation": "真理値テストでは偽ですが、数値0と同じ意味とは限りません。",
+          "example": "quantity is None"
+        }
+      },
+      "after": {
+        "truth_testing": {
+          "definition": "対象を条件として真または偽と判定する処理。",
+          "explanation": "空リストは偽、要素のあるリストは真になります。",
+          "example": "bool([]) はFalse"
+        },
+        "c16_truthy": {
+          "definition": "真理値テストで真と判定される対象を指す呼称。",
+          "explanation": "整数1や要素のあるリストなどです。",
+          "example": "[0]"
+        },
+        "c16_falsy": {
+          "definition": "真理値テストで偽と判定される対象を指す呼称。",
+          "explanation": "0や空の文字列、空のリストなどです。",
+          "example": "[]"
+        },
+        "boolean": {
+          "definition": "真または偽を表すPythonの値。",
+          "explanation": "bool([0])の結果はTrueです。リストの要素0自体の判定とは異なります。",
+          "example": "True、False"
+        },
+        "none": {
+          "definition": "意味のある結果がないことや未指定などを表すために使える特別な値。",
+          "explanation": "真理値テストでは偽ですが、数値0と同じ意味とは限りません。",
+          "example": "quantity is None"
+        },
+        "string": {
+          "definition": "文字を順に並べたデータ。Pythonではstr型の値。",
+          "explanation": "空でない文字列は、その英語の意味にかかわらず真と判定されます。",
+          "example": "bool(\"False\") → True"
+        }
+      },
+      "reason": "当該例に即した辞典説明を追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 16,
+      "lesson": "truthiness",
+      "path": "terms",
+      "before": [
+        "truth_testing",
+        "boolean",
+        "c16_truthy",
+        "c16_falsy",
+        "none"
+      ],
+      "after": [
+        "truth_testing",
+        "boolean",
+        "c16_truthy",
+        "c16_falsy",
+        "none",
+        "string"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 18,
+      "lesson": "regex",
+      "path": "body",
+      "before": "<p>この節は選択学習（任意・飛ばしてよい）です。基本ルートの修了条件には影響しません。入力文字列が決められた形式かを確認したい場合、例えば会員番号はASCIIの数字0〜9だけを一文字以上含むという条件を考えます。</p><p>文字の並びの条件を記述する方法に<span data-reviewed-term=\"c18_regex\">正規表現</span>があります。その条件を<span data-reviewed-term=\"c18_pattern\">パターン</span>と呼び、対象が条件に適合することを<span data-reviewed-term=\"c18_match\">マッチ</span>と呼びます。Pythonの標準ライブラリreにこの機能があります。</p><pre><code>import re\nfor s in ['123', '12A', '', '１２']:\n    print(re.fullmatch('[0-9]+', s) is not None)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse\nFalse</pre></div><p>re.fullmatchは文字列全体がパターンに合えばマッチの情報を表すオブジェクトを返し、合わなければNoneを返します。そのためis not Noneで合ったかを真偽値にします。[0-9]はASCII数字のどれか一文字、+は直前のまとまりを一回以上繰り返すという指定です。角括弧はこの文字列の中ではリストを作るPython構文ではなく、正規表現の記号です。</p><p>123は三文字とも数字、12AはAを含み、空文字列は一回以上を満たしません。全角の１２もこのASCII数字の条件には合いません。\\dのような別の指定ではUnicodeの数字も対象になる場合があるので、仕様に合わせて選びます。文字列の一部に合うかを調べるsearchとは異なります。複雑なパターン、文字クラス、繰り返し、取り出した部分の利用方法は<a href=\"https://docs.python.org/3.14/library/re.html\">公式re資料</a>で必要時に確認してください。</p>",
+      "after": "<p>この節は選択学習（任意・飛ばしてよい）です。基本ルートの修了条件には影響しません。入力文字列が決められた形式かを確認したい場合、例えば会員番号はASCIIの数字0〜9だけを一文字以上含むという条件を考えます。</p><p>文字の並びの条件を記述する方法に<span data-reviewed-term=\"c18_regex\">正規表現</span>があります。その条件を<span data-reviewed-term=\"c18_pattern\">パターン</span>と呼び、対象が条件に適合することを<span data-reviewed-term=\"c18_match\">マッチ</span>と呼びます。Pythonの<span data-reviewed-term=\"c18_stdlib\">標準ライブラリ</span>reにこの機能があります。</p><pre><code>import re\nfor s in ['123', '12A', '', '１２']:\n    print(re.fullmatch('[0-9]+', s) is not None)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse\nFalse</pre></div><p>re.fullmatchは文字列全体がパターンに合えばマッチの情報を表すオブジェクトを返し、合わなければNoneを返します。そのためis not Noneで合ったかを真偽値にします。[0-9]はASCII数字のどれか一文字、+は直前のまとまりを一回以上繰り返すという指定です。角括弧はこの文字列の中ではリストを作るPython構文ではなく、正規表現の記号です。</p><p>123は三文字とも数字、12AはAを含み、空文字列は一回以上を満たしません。全角の１２もこのASCII数字の条件には合いません。\\dのような別の指定ではUnicodeの数字も対象になる場合があるので、仕様に合わせて選びます。文字列の一部に合うかを調べるsearchとは異なります。複雑なパターン、文字クラス、繰り返し、取り出した部分の利用方法は<a href=\"https://docs.python.org/3.14/library/re.html\">公式re資料</a>で必要時に確認してください。</p>",
+      "reason": "重要語の初出に文脈別用語リンクを追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 18,
+      "lesson": "regex",
+      "path": "term_context",
+      "before": {
+        "c18_regex": {
+          "definition": "文字の並びに対するパターンを表す記法。",
+          "explanation": "数字だけの文字列かどうかを判定できます。",
+          "example": "[0-9]+"
+        },
+        "c18_pattern": {
+          "definition": "文字の並びが満たす条件の記述。",
+          "explanation": "[0-9]はASCII数字一文字を表します。",
+          "example": "[0-9]+"
+        },
+        "c18_match": {
+          "definition": "指定パターンが対象文字列に適合すること。",
+          "explanation": "fullmatchは文字列全体を対象にします。",
+          "example": "re.fullmatch('[0-9]+', '123')"
+        }
+      },
+      "after": {
+        "c18_regex": {
+          "definition": "文字の並びに対するパターンを表す記法。",
+          "explanation": "数字だけの文字列かどうかを判定できます。",
+          "example": "[0-9]+"
+        },
+        "c18_pattern": {
+          "definition": "文字の並びが満たす条件の記述。",
+          "explanation": "[0-9]はASCII数字一文字を表します。",
+          "example": "[0-9]+"
+        },
+        "c18_match": {
+          "definition": "指定パターンが対象文字列に適合すること。",
+          "explanation": "fullmatchは文字列全体を対象にします。",
+          "example": "re.fullmatch('[0-9]+', '123')"
+        },
+        "c18_stdlib": {
+          "definition": "Pythonとともに提供される再利用可能な機能の集まり。",
+          "explanation": "reは正規表現を扱う標準ライブラリのモジュールです。",
+          "example": "import re"
+        }
+      },
+      "reason": "当該例に即した辞典説明を追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 18,
+      "lesson": "regex",
+      "path": "terms",
+      "before": [
+        "c18_regex",
+        "c18_pattern",
+        "c18_match"
+      ],
+      "after": [
+        "c18_regex",
+        "c18_pattern",
+        "c18_match",
+        "c18_stdlib"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 18,
+      "lesson": "regex",
+      "path": "body",
+      "before": "<p>この節は選択学習（任意・飛ばしてよい）です。基本ルートの修了条件には影響しません。入力文字列が決められた形式かを確認したい場合、例えば会員番号はASCIIの数字0〜9だけを一文字以上含むという条件を考えます。</p><p>文字の並びの条件を記述する方法に<span data-reviewed-term=\"c18_regex\">正規表現</span>があります。その条件を<span data-reviewed-term=\"c18_pattern\">パターン</span>と呼び、対象が条件に適合することを<span data-reviewed-term=\"c18_match\">マッチ</span>と呼びます。Pythonの<span data-reviewed-term=\"c18_stdlib\">標準ライブラリ</span>reにこの機能があります。</p><pre><code>import re\nfor s in ['123', '12A', '', '１２']:\n    print(re.fullmatch('[0-9]+', s) is not None)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse\nFalse</pre></div><p>re.fullmatchは文字列全体がパターンに合えばマッチの情報を表すオブジェクトを返し、合わなければNoneを返します。そのためis not Noneで合ったかを真偽値にします。[0-9]はASCII数字のどれか一文字、+は直前のまとまりを一回以上繰り返すという指定です。角括弧はこの文字列の中ではリストを作るPython構文ではなく、正規表現の記号です。</p><p>123は三文字とも数字、12AはAを含み、空文字列は一回以上を満たしません。全角の１２もこのASCII数字の条件には合いません。\\dのような別の指定ではUnicodeの数字も対象になる場合があるので、仕様に合わせて選びます。文字列の一部に合うかを調べるsearchとは異なります。複雑なパターン、文字クラス、繰り返し、取り出した部分の利用方法は<a href=\"https://docs.python.org/3.14/library/re.html\">公式re資料</a>で必要時に確認してください。</p>",
+      "after": "<p>この節は選択学習（任意・飛ばしてよい）です。基本ルートの修了条件には影響しません。入力文字列が決められた形式かを確認したい場合、例えば会員番号はASCIIの数字0〜9だけを一文字以上含むという条件を考えます。</p><p>文字の並びの条件を記述する方法に<span data-reviewed-term=\"c18_regex\">正規表現</span>があります。その条件を<span data-reviewed-term=\"c18_pattern\">パターン</span>と呼び、対象が条件に適合することを<span data-reviewed-term=\"c18_match\">マッチ</span>と呼びます。Pythonの<span data-reviewed-term=\"c18_stdlib\">標準ライブラリ</span>reにこの機能があります。</p><pre><code>import re\nfor s in ['123', '12A', '', '１２']:\n    print(re.fullmatch('[0-9]+', s) is not None)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse\nFalse</pre></div><p>re.fullmatchは文字列全体がパターンに合えばマッチの情報を表すオブジェクトを返し、合わなければ<span data-reviewed-term=\"none\">None</span>を返します。そのためis not Noneで合ったかを真偽値にします。[0-9]はASCII数字のどれか一文字、+は直前のまとまりを一回以上繰り返すという指定です。角括弧はこの文字列の中ではリストを作るPython構文ではなく、正規表現の記号です。</p><p>123は三文字とも数字、12AはAを含み、空文字列は一回以上を満たしません。全角の１２もこのASCII数字の条件には合いません。\\dのような別の指定ではUnicodeの数字も対象になる場合があるので、仕様に合わせて選びます。文字列の一部に合うかを調べるsearchとは異なります。複雑なパターン、文字クラス、繰り返し、取り出した部分の利用方法は<a href=\"https://docs.python.org/3.14/library/re.html\">公式re資料</a>で必要時に確認してください。</p>",
+      "reason": "重要語の初出に文脈別用語リンクを追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 18,
+      "lesson": "regex",
+      "path": "term_context",
+      "before": {
+        "c18_regex": {
+          "definition": "文字の並びに対するパターンを表す記法。",
+          "explanation": "数字だけの文字列かどうかを判定できます。",
+          "example": "[0-9]+"
+        },
+        "c18_pattern": {
+          "definition": "文字の並びが満たす条件の記述。",
+          "explanation": "[0-9]はASCII数字一文字を表します。",
+          "example": "[0-9]+"
+        },
+        "c18_match": {
+          "definition": "指定パターンが対象文字列に適合すること。",
+          "explanation": "fullmatchは文字列全体を対象にします。",
+          "example": "re.fullmatch('[0-9]+', '123')"
+        },
+        "c18_stdlib": {
+          "definition": "Pythonとともに提供される再利用可能な機能の集まり。",
+          "explanation": "reは正規表現を扱う標準ライブラリのモジュールです。",
+          "example": "import re"
+        }
+      },
+      "after": {
+        "c18_regex": {
+          "definition": "文字の並びに対するパターンを表す記法。",
+          "explanation": "数字だけの文字列かどうかを判定できます。",
+          "example": "[0-9]+"
+        },
+        "c18_pattern": {
+          "definition": "文字の並びが満たす条件の記述。",
+          "explanation": "[0-9]はASCII数字一文字を表します。",
+          "example": "[0-9]+"
+        },
+        "c18_match": {
+          "definition": "指定パターンが対象文字列に適合すること。",
+          "explanation": "fullmatchは文字列全体を対象にします。",
+          "example": "re.fullmatch('[0-9]+', '123')"
+        },
+        "c18_stdlib": {
+          "definition": "Pythonとともに提供される再利用可能な機能の集まり。",
+          "explanation": "reは正規表現を扱う標準ライブラリのモジュールです。",
+          "example": "import re"
+        },
+        "none": {
+          "definition": "意味のある結果がないことなどを表すために使う特別な値。",
+          "explanation": "re.fullmatchは一致しないとNoneを返すためis not Noneで一致を判定できます。",
+          "example": "re.fullmatch(pattern, text) is not None"
+        }
+      },
+      "reason": "当該例に即した辞典説明を追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 18,
+      "lesson": "regex",
+      "path": "terms",
+      "before": [
+        "c18_regex",
+        "c18_pattern",
+        "c18_match",
+        "c18_stdlib"
+      ],
+      "after": [
+        "c18_regex",
+        "c18_pattern",
+        "c18_match",
+        "c18_stdlib",
+        "none"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 22,
+      "lesson": "api-contract",
+      "path": "body",
+      "before": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。HTTPで利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。JSONとして正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>\n<h3>成功を段階ごとに判定する</h3><p>在庫数を取得する処理では、まず応答を受信できたか、次に期待する状態コードか、それから本文をJSONとして読み取れるかを確認します。さらに、読み取った値にcountが存在し、その型と範囲が仕様に合うことを確認します。例えばcountが欠けている場合、nullの場合、trueの場合、文字列の「5」の場合はいずれもこの契約に違反します。整数の0は正常な在庫数です。404や通信失敗を0へ置き換えると、実際に在庫がないのか取得できなかったのかを区別できません。失敗時にどの情報を利用者に返すかも契約として決めます。</p>",
+      "after": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。<span data-reviewed-term=\"c22_http\">HTTP</span>で利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。JSONとして正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>\n<h3>成功を段階ごとに判定する</h3><p>在庫数を取得する処理では、まず応答を受信できたか、次に期待する状態コードか、それから本文をJSONとして読み取れるかを確認します。さらに、読み取った値にcountが存在し、その型と範囲が仕様に合うことを確認します。例えばcountが欠けている場合、nullの場合、trueの場合、文字列の「5」の場合はいずれもこの契約に違反します。整数の0は正常な在庫数です。404や通信失敗を0へ置き換えると、実際に在庫がないのか取得できなかったのかを区別できません。失敗時にどの情報を利用者に返すかも契約として決めます。</p>",
+      "reason": "重要語の初出に文脈別用語リンクを追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 22,
+      "lesson": "api-contract",
+      "path": "term_context",
+      "before": {
+        "c22_http_api": {
+          "definition": "HTTPで利用するために要求・応答などの取り決めを定めたインターフェース。",
+          "explanation": "既習のAPIの一種です。",
+          "example": "記録取得API"
+        },
+        "c22_endpoint": {
+          "definition": "APIで特定の機能やリソースを利用するための接点。",
+          "explanation": "メソッドと対象パスの組合せで区別する場合があります。",
+          "example": "GET /stock/A"
+        },
+        "c22_req_format": {
+          "definition": "要求のメソッド、対象、追加情報、内容などに関する取り決め。",
+          "explanation": "指定されたIDをパスに含めます。",
+          "example": "GET /stock/A"
+        },
+        "c22_res_format": {
+          "definition": "応答の状態コード、ヘッダー、内容の構造や意味などの取り決め。",
+          "explanation": "成功ならcountという非負整数を含むJSONです。",
+          "example": "{\"count\": 5}"
+        },
+        "c22_rest": {
+          "definition": "ネットワーク上のシステムの構成に関するアーキテクチャスタイル。",
+          "explanation": "HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。",
+          "example": "リソースに着目した設計"
+        },
+        "c22_openapi": {
+          "definition": "HTTP APIのインターフェースを機械可読な形式で記述するための仕様。",
+          "explanation": "要求や応答の形式を共有するのに使えます。",
+          "example": "APIの記述文書"
+        },
+        "c18_api": {
+          "definition": "プログラムから機能を利用するための取り決めや接点。",
+          "explanation": "関数を呼び出すAPIも、HTTPを使うAPIもあります。",
+          "example": "math.sqrt(x) または HTTP API"
+        }
+      },
+      "after": {
+        "c22_http_api": {
+          "definition": "HTTPで利用するために要求・応答などの取り決めを定めたインターフェース。",
+          "explanation": "既習のAPIの一種です。",
+          "example": "記録取得API"
+        },
+        "c22_endpoint": {
+          "definition": "APIで特定の機能やリソースを利用するための接点。",
+          "explanation": "メソッドと対象パスの組合せで区別する場合があります。",
+          "example": "GET /stock/A"
+        },
+        "c22_req_format": {
+          "definition": "要求のメソッド、対象、追加情報、内容などに関する取り決め。",
+          "explanation": "指定されたIDをパスに含めます。",
+          "example": "GET /stock/A"
+        },
+        "c22_res_format": {
+          "definition": "応答の状態コード、ヘッダー、内容の構造や意味などの取り決め。",
+          "explanation": "成功ならcountという非負整数を含むJSONです。",
+          "example": "{\"count\": 5}"
+        },
+        "c22_rest": {
+          "definition": "ネットワーク上のシステムの構成に関するアーキテクチャスタイル。",
+          "explanation": "HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。",
+          "example": "リソースに着目した設計"
+        },
+        "c22_openapi": {
+          "definition": "HTTP APIのインターフェースを機械可読な形式で記述するための仕様。",
+          "explanation": "要求や応答の形式を共有するのに使えます。",
+          "example": "APIの記述文書"
+        },
+        "c18_api": {
+          "definition": "プログラムから機能を利用するための取り決めや接点。",
+          "explanation": "関数を呼び出すAPIも、HTTPを使うAPIもあります。",
+          "example": "math.sqrt(x) または HTTP API"
+        },
+        "c22_http": {
+          "definition": "要求と応答を交換するためのアプリケーション層の通信プロトコル。",
+          "explanation": "この節ではGETによる在庫の要求と、その応答に含まれるデータを扱います。",
+          "example": "GET /stock/A"
+        }
+      },
+      "reason": "当該例に即した辞典説明を追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 22,
+      "lesson": "api-contract",
+      "path": "terms",
+      "before": [
+        "c18_api",
+        "c22_http_api",
+        "c22_endpoint",
+        "c22_req_format",
+        "c22_res_format",
+        "c22_rest",
+        "c22_openapi"
+      ],
+      "after": [
+        "c18_api",
+        "c22_http",
+        "c22_http_api",
+        "c22_endpoint",
+        "c22_req_format",
+        "c22_res_format",
+        "c22_rest",
+        "c22_openapi"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 22,
+      "lesson": "api-contract",
+      "path": "body",
+      "before": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。<span data-reviewed-term=\"c22_http\">HTTP</span>で利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。JSONとして正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>\n<h3>成功を段階ごとに判定する</h3><p>在庫数を取得する処理では、まず応答を受信できたか、次に期待する状態コードか、それから本文をJSONとして読み取れるかを確認します。さらに、読み取った値にcountが存在し、その型と範囲が仕様に合うことを確認します。例えばcountが欠けている場合、nullの場合、trueの場合、文字列の「5」の場合はいずれもこの契約に違反します。整数の0は正常な在庫数です。404や通信失敗を0へ置き換えると、実際に在庫がないのか取得できなかったのかを区別できません。失敗時にどの情報を利用者に返すかも契約として決めます。</p>",
+      "after": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。<span data-reviewed-term=\"c22_http\">HTTP</span>で利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。<span data-reviewed-term=\"c19_json\">JSON</span>として正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>\n<h3>成功を段階ごとに判定する</h3><p>在庫数を取得する処理では、まず応答を受信できたか、次に期待する状態コードか、それから本文をJSONとして読み取れるかを確認します。さらに、読み取った値にcountが存在し、その型と範囲が仕様に合うことを確認します。例えばcountが欠けている場合、nullの場合、trueの場合、文字列の「5」の場合はいずれもこの契約に違反します。整数の0は正常な在庫数です。404や通信失敗を0へ置き換えると、実際に在庫がないのか取得できなかったのかを区別できません。失敗時にどの情報を利用者に返すかも契約として決めます。</p>",
+      "reason": "重要語の初出に文脈別用語リンクを追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 22,
+      "lesson": "api-contract",
+      "path": "term_context",
+      "before": {
+        "c22_http_api": {
+          "definition": "HTTPで利用するために要求・応答などの取り決めを定めたインターフェース。",
+          "explanation": "既習のAPIの一種です。",
+          "example": "記録取得API"
+        },
+        "c22_endpoint": {
+          "definition": "APIで特定の機能やリソースを利用するための接点。",
+          "explanation": "メソッドと対象パスの組合せで区別する場合があります。",
+          "example": "GET /stock/A"
+        },
+        "c22_req_format": {
+          "definition": "要求のメソッド、対象、追加情報、内容などに関する取り決め。",
+          "explanation": "指定されたIDをパスに含めます。",
+          "example": "GET /stock/A"
+        },
+        "c22_res_format": {
+          "definition": "応答の状態コード、ヘッダー、内容の構造や意味などの取り決め。",
+          "explanation": "成功ならcountという非負整数を含むJSONです。",
+          "example": "{\"count\": 5}"
+        },
+        "c22_rest": {
+          "definition": "ネットワーク上のシステムの構成に関するアーキテクチャスタイル。",
+          "explanation": "HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。",
+          "example": "リソースに着目した設計"
+        },
+        "c22_openapi": {
+          "definition": "HTTP APIのインターフェースを機械可読な形式で記述するための仕様。",
+          "explanation": "要求や応答の形式を共有するのに使えます。",
+          "example": "APIの記述文書"
+        },
+        "c18_api": {
+          "definition": "プログラムから機能を利用するための取り決めや接点。",
+          "explanation": "関数を呼び出すAPIも、HTTPを使うAPIもあります。",
+          "example": "math.sqrt(x) または HTTP API"
+        },
+        "c22_http": {
+          "definition": "要求と応答を交換するためのアプリケーション層の通信プロトコル。",
+          "explanation": "この節ではGETによる在庫の要求と、その応答に含まれるデータを扱います。",
+          "example": "GET /stock/A"
+        }
+      },
+      "after": {
+        "c22_http_api": {
+          "definition": "HTTPで利用するために要求・応答などの取り決めを定めたインターフェース。",
+          "explanation": "既習のAPIの一種です。",
+          "example": "記録取得API"
+        },
+        "c22_endpoint": {
+          "definition": "APIで特定の機能やリソースを利用するための接点。",
+          "explanation": "メソッドと対象パスの組合せで区別する場合があります。",
+          "example": "GET /stock/A"
+        },
+        "c22_req_format": {
+          "definition": "要求のメソッド、対象、追加情報、内容などに関する取り決め。",
+          "explanation": "指定されたIDをパスに含めます。",
+          "example": "GET /stock/A"
+        },
+        "c22_res_format": {
+          "definition": "応答の状態コード、ヘッダー、内容の構造や意味などの取り決め。",
+          "explanation": "成功ならcountという非負整数を含むJSONです。",
+          "example": "{\"count\": 5}"
+        },
+        "c22_rest": {
+          "definition": "ネットワーク上のシステムの構成に関するアーキテクチャスタイル。",
+          "explanation": "HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。",
+          "example": "リソースに着目した設計"
+        },
+        "c22_openapi": {
+          "definition": "HTTP APIのインターフェースを機械可読な形式で記述するための仕様。",
+          "explanation": "要求や応答の形式を共有するのに使えます。",
+          "example": "APIの記述文書"
+        },
+        "c18_api": {
+          "definition": "プログラムから機能を利用するための取り決めや接点。",
+          "explanation": "関数を呼び出すAPIも、HTTPを使うAPIもあります。",
+          "example": "math.sqrt(x) または HTTP API"
+        },
+        "c22_http": {
+          "definition": "要求と応答を交換するためのアプリケーション層の通信プロトコル。",
+          "explanation": "この節ではGETによる在庫の要求と、その応答に含まれるデータを扱います。",
+          "example": "GET /stock/A"
+        },
+        "c19_json": {
+          "definition": "構造化したデータをテキストで表す形式。",
+          "explanation": "読み取れるJSONであることと、countが非負整数であるというAPI契約に合うことは別です。",
+          "example": "{\"count\":5}"
+        }
+      },
+      "reason": "当該例に即した辞典説明を追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 22,
+      "lesson": "api-contract",
+      "path": "terms",
+      "before": [
+        "c18_api",
+        "c22_http",
+        "c22_http_api",
+        "c22_endpoint",
+        "c22_req_format",
+        "c22_res_format",
+        "c22_rest",
+        "c22_openapi"
+      ],
+      "after": [
+        "c18_api",
+        "c22_http",
+        "c22_http_api",
+        "c22_endpoint",
+        "c22_req_format",
+        "c22_res_format",
+        "c19_json",
+        "c22_rest",
+        "c22_openapi"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 22,
+      "lesson": "api-contract",
+      "path": "body",
+      "before": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。<span data-reviewed-term=\"c22_http\">HTTP</span>で利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。<span data-reviewed-term=\"c19_json\">JSON</span>として正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>\n<h3>成功を段階ごとに判定する</h3><p>在庫数を取得する処理では、まず応答を受信できたか、次に期待する状態コードか、それから本文をJSONとして読み取れるかを確認します。さらに、読み取った値にcountが存在し、その型と範囲が仕様に合うことを確認します。例えばcountが欠けている場合、nullの場合、trueの場合、文字列の「5」の場合はいずれもこの契約に違反します。整数の0は正常な在庫数です。404や通信失敗を0へ置き換えると、実際に在庫がないのか取得できなかったのかを区別できません。失敗時にどの情報を利用者に返すかも契約として決めます。</p>",
+      "after": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。<span data-reviewed-term=\"c22_http\">HTTP</span>で利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。<span data-reviewed-term=\"c19_json\">JSON</span>として正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>\n<h3>成功を段階ごとに判定する</h3><p>在庫数を取得する処理では、まず応答を受信できたか、次に期待する<span data-reviewed-term=\"c22_status\">状態コード</span>か、それから本文をJSONとして読み取れるかを確認します。さらに、読み取った値にcountが存在し、その型と範囲が仕様に合うことを確認します。例えばcountが欠けている場合、nullの場合、trueの場合、文字列の「5」の場合はいずれもこの契約に違反します。整数の0は正常な在庫数です。404や通信失敗を0へ置き換えると、実際に在庫がないのか取得できなかったのかを区別できません。失敗時にどの情報を利用者に返すかも契約として決めます。</p>",
+      "reason": "重要語の初出に文脈別用語リンクを追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 22,
+      "lesson": "api-contract",
+      "path": "term_context",
+      "before": {
+        "c22_http_api": {
+          "definition": "HTTPで利用するために要求・応答などの取り決めを定めたインターフェース。",
+          "explanation": "既習のAPIの一種です。",
+          "example": "記録取得API"
+        },
+        "c22_endpoint": {
+          "definition": "APIで特定の機能やリソースを利用するための接点。",
+          "explanation": "メソッドと対象パスの組合せで区別する場合があります。",
+          "example": "GET /stock/A"
+        },
+        "c22_req_format": {
+          "definition": "要求のメソッド、対象、追加情報、内容などに関する取り決め。",
+          "explanation": "指定されたIDをパスに含めます。",
+          "example": "GET /stock/A"
+        },
+        "c22_res_format": {
+          "definition": "応答の状態コード、ヘッダー、内容の構造や意味などの取り決め。",
+          "explanation": "成功ならcountという非負整数を含むJSONです。",
+          "example": "{\"count\": 5}"
+        },
+        "c22_rest": {
+          "definition": "ネットワーク上のシステムの構成に関するアーキテクチャスタイル。",
+          "explanation": "HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。",
+          "example": "リソースに着目した設計"
+        },
+        "c22_openapi": {
+          "definition": "HTTP APIのインターフェースを機械可読な形式で記述するための仕様。",
+          "explanation": "要求や応答の形式を共有するのに使えます。",
+          "example": "APIの記述文書"
+        },
+        "c18_api": {
+          "definition": "プログラムから機能を利用するための取り決めや接点。",
+          "explanation": "関数を呼び出すAPIも、HTTPを使うAPIもあります。",
+          "example": "math.sqrt(x) または HTTP API"
+        },
+        "c22_http": {
+          "definition": "要求と応答を交換するためのアプリケーション層の通信プロトコル。",
+          "explanation": "この節ではGETによる在庫の要求と、その応答に含まれるデータを扱います。",
+          "example": "GET /stock/A"
+        },
+        "c19_json": {
+          "definition": "構造化したデータをテキストで表す形式。",
+          "explanation": "読み取れるJSONであることと、countが非負整数であるというAPI契約に合うことは別です。",
+          "example": "{\"count\":5}"
+        }
+      },
+      "after": {
+        "c22_http_api": {
+          "definition": "HTTPで利用するために要求・応答などの取り決めを定めたインターフェース。",
+          "explanation": "既習のAPIの一種です。",
+          "example": "記録取得API"
+        },
+        "c22_endpoint": {
+          "definition": "APIで特定の機能やリソースを利用するための接点。",
+          "explanation": "メソッドと対象パスの組合せで区別する場合があります。",
+          "example": "GET /stock/A"
+        },
+        "c22_req_format": {
+          "definition": "要求のメソッド、対象、追加情報、内容などに関する取り決め。",
+          "explanation": "指定されたIDをパスに含めます。",
+          "example": "GET /stock/A"
+        },
+        "c22_res_format": {
+          "definition": "応答の状態コード、ヘッダー、内容の構造や意味などの取り決め。",
+          "explanation": "成功ならcountという非負整数を含むJSONです。",
+          "example": "{\"count\": 5}"
+        },
+        "c22_rest": {
+          "definition": "ネットワーク上のシステムの構成に関するアーキテクチャスタイル。",
+          "explanation": "HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。",
+          "example": "リソースに着目した設計"
+        },
+        "c22_openapi": {
+          "definition": "HTTP APIのインターフェースを機械可読な形式で記述するための仕様。",
+          "explanation": "要求や応答の形式を共有するのに使えます。",
+          "example": "APIの記述文書"
+        },
+        "c18_api": {
+          "definition": "プログラムから機能を利用するための取り決めや接点。",
+          "explanation": "関数を呼び出すAPIも、HTTPを使うAPIもあります。",
+          "example": "math.sqrt(x) または HTTP API"
+        },
+        "c22_http": {
+          "definition": "要求と応答を交換するためのアプリケーション層の通信プロトコル。",
+          "explanation": "この節ではGETによる在庫の要求と、その応答に含まれるデータを扱います。",
+          "example": "GET /stock/A"
+        },
+        "c19_json": {
+          "definition": "構造化したデータをテキストで表す形式。",
+          "explanation": "読み取れるJSONであることと、countが非負整数であるというAPI契約に合うことは別です。",
+          "example": "{\"count\":5}"
+        },
+        "c22_status": {
+          "definition": "HTTP応答の結果の種類を示す3桁の番号。ステータスコードともいう。",
+          "explanation": "200と404では応答の結果の種類が違います。200でも本文の内容の確認は別途必要です。",
+          "example": "200、404"
+        }
+      },
+      "reason": "当該例に即した辞典説明を追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 22,
+      "lesson": "api-contract",
+      "path": "terms",
+      "before": [
+        "c18_api",
+        "c22_http",
+        "c22_http_api",
+        "c22_endpoint",
+        "c22_req_format",
+        "c22_res_format",
+        "c19_json",
+        "c22_rest",
+        "c22_openapi"
+      ],
+      "after": [
+        "c18_api",
+        "c22_http",
+        "c22_http_api",
+        "c22_endpoint",
+        "c22_req_format",
+        "c22_res_format",
+        "c19_json",
+        "c22_rest",
+        "c22_openapi",
+        "c22_status"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 22,
+      "lesson": "api-contract",
+      "path": "body",
+      "before": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。<span data-reviewed-term=\"c22_http\">HTTP</span>で利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。<span data-reviewed-term=\"c19_json\">JSON</span>として正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>\n<h3>成功を段階ごとに判定する</h3><p>在庫数を取得する処理では、まず応答を受信できたか、次に期待する<span data-reviewed-term=\"c22_status\">状態コード</span>か、それから本文をJSONとして読み取れるかを確認します。さらに、読み取った値にcountが存在し、その型と範囲が仕様に合うことを確認します。例えばcountが欠けている場合、nullの場合、trueの場合、文字列の「5」の場合はいずれもこの契約に違反します。整数の0は正常な在庫数です。404や通信失敗を0へ置き換えると、実際に在庫がないのか取得できなかったのかを区別できません。失敗時にどの情報を利用者に返すかも契約として決めます。</p>",
+      "after": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。<span data-reviewed-term=\"c22_http\">HTTP</span>で利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。<span data-reviewed-term=\"c19_json\">JSON</span>として正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>\n<h3>成功を段階ごとに判定する</h3><p>在庫数を取得する処理では、まず応答を受信できたか、次に期待する<span data-reviewed-term=\"c22_status\">状態コード</span>か、それから<span data-reviewed-term=\"c22_body\">本文</span>をJSONとして読み取れるかを確認します。さらに、読み取った値にcountが存在し、その型と範囲が仕様に合うことを確認します。例えばcountが欠けている場合、nullの場合、trueの場合、文字列の「5」の場合はいずれもこの契約に違反します。整数の0は正常な在庫数です。404や通信失敗を0へ置き換えると、実際に在庫がないのか取得できなかったのかを区別できません。失敗時にどの情報を利用者に返すかも契約として決めます。</p>",
+      "reason": "重要語の初出に文脈別用語リンクを追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 22,
+      "lesson": "api-contract",
+      "path": "term_context",
+      "before": {
+        "c22_http_api": {
+          "definition": "HTTPで利用するために要求・応答などの取り決めを定めたインターフェース。",
+          "explanation": "既習のAPIの一種です。",
+          "example": "記録取得API"
+        },
+        "c22_endpoint": {
+          "definition": "APIで特定の機能やリソースを利用するための接点。",
+          "explanation": "メソッドと対象パスの組合せで区別する場合があります。",
+          "example": "GET /stock/A"
+        },
+        "c22_req_format": {
+          "definition": "要求のメソッド、対象、追加情報、内容などに関する取り決め。",
+          "explanation": "指定されたIDをパスに含めます。",
+          "example": "GET /stock/A"
+        },
+        "c22_res_format": {
+          "definition": "応答の状態コード、ヘッダー、内容の構造や意味などの取り決め。",
+          "explanation": "成功ならcountという非負整数を含むJSONです。",
+          "example": "{\"count\": 5}"
+        },
+        "c22_rest": {
+          "definition": "ネットワーク上のシステムの構成に関するアーキテクチャスタイル。",
+          "explanation": "HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。",
+          "example": "リソースに着目した設計"
+        },
+        "c22_openapi": {
+          "definition": "HTTP APIのインターフェースを機械可読な形式で記述するための仕様。",
+          "explanation": "要求や応答の形式を共有するのに使えます。",
+          "example": "APIの記述文書"
+        },
+        "c18_api": {
+          "definition": "プログラムから機能を利用するための取り決めや接点。",
+          "explanation": "関数を呼び出すAPIも、HTTPを使うAPIもあります。",
+          "example": "math.sqrt(x) または HTTP API"
+        },
+        "c22_http": {
+          "definition": "要求と応答を交換するためのアプリケーション層の通信プロトコル。",
+          "explanation": "この節ではGETによる在庫の要求と、その応答に含まれるデータを扱います。",
+          "example": "GET /stock/A"
+        },
+        "c19_json": {
+          "definition": "構造化したデータをテキストで表す形式。",
+          "explanation": "読み取れるJSONであることと、countが非負整数であるというAPI契約に合うことは別です。",
+          "example": "{\"count\":5}"
+        },
+        "c22_status": {
+          "definition": "HTTP応答の結果の種類を示す3桁の番号。ステータスコードともいう。",
+          "explanation": "200と404では応答の結果の種類が違います。200でも本文の内容の確認は別途必要です。",
+          "example": "200、404"
+        }
+      },
+      "after": {
+        "c22_http_api": {
+          "definition": "HTTPで利用するために要求・応答などの取り決めを定めたインターフェース。",
+          "explanation": "既習のAPIの一種です。",
+          "example": "記録取得API"
+        },
+        "c22_endpoint": {
+          "definition": "APIで特定の機能やリソースを利用するための接点。",
+          "explanation": "メソッドと対象パスの組合せで区別する場合があります。",
+          "example": "GET /stock/A"
+        },
+        "c22_req_format": {
+          "definition": "要求のメソッド、対象、追加情報、内容などに関する取り決め。",
+          "explanation": "指定されたIDをパスに含めます。",
+          "example": "GET /stock/A"
+        },
+        "c22_res_format": {
+          "definition": "応答の状態コード、ヘッダー、内容の構造や意味などの取り決め。",
+          "explanation": "成功ならcountという非負整数を含むJSONです。",
+          "example": "{\"count\": 5}"
+        },
+        "c22_rest": {
+          "definition": "ネットワーク上のシステムの構成に関するアーキテクチャスタイル。",
+          "explanation": "HTTP APIの設計で参考にされますが、HTTP APIの同義語ではありません。",
+          "example": "リソースに着目した設計"
+        },
+        "c22_openapi": {
+          "definition": "HTTP APIのインターフェースを機械可読な形式で記述するための仕様。",
+          "explanation": "要求や応答の形式を共有するのに使えます。",
+          "example": "APIの記述文書"
+        },
+        "c18_api": {
+          "definition": "プログラムから機能を利用するための取り決めや接点。",
+          "explanation": "関数を呼び出すAPIも、HTTPを使うAPIもあります。",
+          "example": "math.sqrt(x) または HTTP API"
+        },
+        "c22_http": {
+          "definition": "要求と応答を交換するためのアプリケーション層の通信プロトコル。",
+          "explanation": "この節ではGETによる在庫の要求と、その応答に含まれるデータを扱います。",
+          "example": "GET /stock/A"
+        },
+        "c19_json": {
+          "definition": "構造化したデータをテキストで表す形式。",
+          "explanation": "読み取れるJSONであることと、countが非負整数であるというAPI契約に合うことは別です。",
+          "example": "{\"count\":5}"
+        },
+        "c22_status": {
+          "definition": "HTTP応答の結果の種類を示す3桁の番号。ステータスコードともいう。",
+          "explanation": "200と404では応答の結果の種類が違います。200でも本文の内容の確認は別途必要です。",
+          "example": "200、404"
+        },
+        "c22_body": {
+          "definition": "HTTPメッセージで運ばれる内容の部分。",
+          "explanation": "応答の本文をJSONとして読み、必要な項目の値を検査します。",
+          "example": "{\"count\":5}"
+        }
+      },
+      "reason": "当該例に即した辞典説明を追加"
+    },
+    {
+      "issue": "X-54",
+      "chapter": 22,
+      "lesson": "api-contract",
+      "path": "terms",
+      "before": [
+        "c18_api",
+        "c22_http",
+        "c22_http_api",
+        "c22_endpoint",
+        "c22_req_format",
+        "c22_res_format",
+        "c19_json",
+        "c22_rest",
+        "c22_openapi",
+        "c22_status"
+      ],
+      "after": [
+        "c18_api",
+        "c22_http",
+        "c22_http_api",
+        "c22_endpoint",
+        "c22_req_format",
+        "c22_res_format",
+        "c19_json",
+        "c22_rest",
+        "c22_openapi",
+        "c22_status",
+        "c22_body"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
     }
   ],
   "base_blobs": [
@@ -5703,7 +6901,8 @@
     "copy",
     "scope",
     "dictionary",
-    "sets"
+    "sets",
+    "multi-file-check"
   ],
   "one_hop_candidates": [
     "expect",
@@ -5991,6 +7190,7 @@
     "scope",
     "dictionary",
     "sets",
+    "multi-file-check",
     "entry-check",
     "statement",
     "state-check",
@@ -6049,7 +7249,6 @@
     "module",
     "import-execution",
     "standard-tools",
-    "multi-file-check",
     "with-file",
     "file-errors",
     "file-check",
@@ -6101,6 +7300,7 @@
     "旧第3章15節主要単位を実成果物の本文で比較。X-39 repr、X-40 文字列の真理値テスト、X-41 複数料金の検査例。2章差分再適用・全設問等保全。第28章の12候補除外追加。",
     "旧残44節の主要説明単位比較と10箇所の説明回収。複合語に限定した118群の除外候補追加。変更章の全差分再適用・今回変更以外の完全一致。",
     "X-52: 旧辞典の代入文・比較式と操作用ページカードの名称衝突を実成果物で確認。操作専用辞典2項目を追加し12節13リンク移管。本文文字列・既存カード内容・演習不変。既存辞典項目も不変。隔離previewに新規キー限定検査を追加。",
-    "X-53/55/56: 4リンク初出移動、旧8.7操作3ケースの復元、旧8.11集合の共有例を補足。非変更部分保全。"
+    "X-53/55/56: 4リンク初出移動、旧8.7操作3ケースの復元、旧8.11集合の共有例を補足。非変更部分保全。",
+    "X-53/54: 2初出リンク移動・外部依存のリンク範囲補正、重要語11カード追加。3章の差分再適用と非変更部完全一致。"
   ]
 }

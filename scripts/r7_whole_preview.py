@@ -70,8 +70,9 @@ def overlay(d):
                     check(l.get(key)==r.get(key),('protected lesson field',path,l['stable_id'],key))
                 term_changes=[c for _,c in rows if c.get('lesson')==l['stable_id'] and c['path']=='terms']
                 allowed={'assignment':'assignment_operation_r7','comparison':'comparison_operation_r7'}
-                check(all(c['issue'] in ('X-52','X-53') for c in term_changes),('unapproved term-list change',l['stable_id']))
-                expected_terms={allowed.get(k,k) if allowed.get(k) in r['terms'] else k for k in l['terms']}
+                additions={'assign-advanced':{'chained_assignment','unpacking'},'truthiness':{'boolean','none','string'},'regex':{'c18_stdlib','none'},'api-contract':{'c22_http','c19_json','c22_status','c22_body'}}
+                check(all(c['issue'] in ('X-52','X-53','X-54') for c in term_changes),('unapproved term-list change',l['stable_id']))
+                expected_terms={allowed.get(k,k) if allowed.get(k) in r['terms'] else k for k in l['terms']} | additions.get(l['stable_id'],set())
                 check(set(r['terms'])==expected_terms and len(r['terms'])==len(expected_terms),('protected term identities',l['stable_id']))
                 check(set(r['terms'])==set(r['term_context']),('term context mismatch',l['stable_id']))
                 if l.get('r7_model')!=r.get('r7_model'):

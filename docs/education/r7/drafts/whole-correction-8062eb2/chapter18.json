@@ -657,7 +657,7 @@
     "introduces": [
       "regex"
     ],
-    "body": "<p>この節は選択学習（任意・飛ばしてよい）です。基本ルートの修了条件には影響しません。入力文字列が決められた形式かを確認したい場合、例えば会員番号はASCIIの数字0〜9だけを一文字以上含むという条件を考えます。</p><p>文字の並びの条件を記述する方法に<span data-reviewed-term=\"c18_regex\">正規表現</span>があります。その条件を<span data-reviewed-term=\"c18_pattern\">パターン</span>と呼び、対象が条件に適合することを<span data-reviewed-term=\"c18_match\">マッチ</span>と呼びます。Pythonの標準ライブラリreにこの機能があります。</p><pre><code>import re\nfor s in ['123', '12A', '', '１２']:\n    print(re.fullmatch('[0-9]+', s) is not None)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse\nFalse</pre></div><p>re.fullmatchは文字列全体がパターンに合えばマッチの情報を表すオブジェクトを返し、合わなければNoneを返します。そのためis not Noneで合ったかを真偽値にします。[0-9]はASCII数字のどれか一文字、+は直前のまとまりを一回以上繰り返すという指定です。角括弧はこの文字列の中ではリストを作るPython構文ではなく、正規表現の記号です。</p><p>123は三文字とも数字、12AはAを含み、空文字列は一回以上を満たしません。全角の１２もこのASCII数字の条件には合いません。\\dのような別の指定ではUnicodeの数字も対象になる場合があるので、仕様に合わせて選びます。文字列の一部に合うかを調べるsearchとは異なります。複雑なパターン、文字クラス、繰り返し、取り出した部分の利用方法は<a href=\"https://docs.python.org/3.14/library/re.html\">公式re資料</a>で必要時に確認してください。</p>",
+    "body": "<p>この節は選択学習（任意・飛ばしてよい）です。基本ルートの修了条件には影響しません。入力文字列が決められた形式かを確認したい場合、例えば会員番号はASCIIの数字0〜9だけを一文字以上含むという条件を考えます。</p><p>文字の並びの条件を記述する方法に<span data-reviewed-term=\"c18_regex\">正規表現</span>があります。その条件を<span data-reviewed-term=\"c18_pattern\">パターン</span>と呼び、対象が条件に適合することを<span data-reviewed-term=\"c18_match\">マッチ</span>と呼びます。Pythonの<span data-reviewed-term=\"c18_stdlib\">標準ライブラリ</span>reにこの機能があります。</p><pre><code>import re\nfor s in ['123', '12A', '', '１２']:\n    print(re.fullmatch('[0-9]+', s) is not None)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\nFalse\nFalse</pre></div><p>re.fullmatchは文字列全体がパターンに合えばマッチの情報を表すオブジェクトを返し、合わなければ<span data-reviewed-term=\"none\">None</span>を返します。そのためis not Noneで合ったかを真偽値にします。[0-9]はASCII数字のどれか一文字、+は直前のまとまりを一回以上繰り返すという指定です。角括弧はこの文字列の中ではリストを作るPython構文ではなく、正規表現の記号です。</p><p>123は三文字とも数字、12AはAを含み、空文字列は一回以上を満たしません。全角の１２もこのASCII数字の条件には合いません。\\dのような別の指定ではUnicodeの数字も対象になる場合があるので、仕様に合わせて選びます。文字列の一部に合うかを調べるsearchとは異なります。複雑なパターン、文字クラス、繰り返し、取り出した部分の利用方法は<a href=\"https://docs.python.org/3.14/library/re.html\">公式re資料</a>で必要時に確認してください。</p>",
     "detail": "",
     "examples": [
       {
@@ -670,7 +670,9 @@
     "terms": [
       "c18_regex",
       "c18_pattern",
-      "c18_match"
+      "c18_match",
+      "c18_stdlib",
+      "none"
     ],
     "term_context": {
       "c18_regex": {
@@ -687,6 +689,16 @@
         "definition": "指定パターンが対象文字列に適合すること。",
         "explanation": "fullmatchは文字列全体を対象にします。",
         "example": "re.fullmatch('[0-9]+', '123')"
+      },
+      "c18_stdlib": {
+        "definition": "Pythonとともに提供される再利用可能な機能の集まり。",
+        "explanation": "reは正規表現を扱う標準ライブラリのモジュールです。",
+        "example": "import re"
+      },
+      "none": {
+        "definition": "意味のある結果がないことなどを表すために使う特別な値。",
+        "explanation": "re.fullmatchは一致しないとNoneを返すためis not Noneで一致を判定できます。",
+        "example": "re.fullmatch(pattern, text) is not None"
       }
     },
     "question": "正規表現のパターンに文字列全体が適合するかを調べるPythonの関数はどれですか？",
@@ -987,7 +999,7 @@
     "introduces": [
       "multi-file-check"
     ],
-    "body": "<p>複数ファイルのコードを読むときは、どのファイルから実行が始まり、どの<span data-reviewed-term=\"c18_module\">モジュール</span>を利用し、どんな値を渡すのかを追います。外部の<span data-reviewed-term=\"c18_external\">依存</span>とPythonの標準機能も分けて確認します。</p><h3>確認用の例題</h3><p>次のコードの出力と、利用している機能の出所を予測してください。</p><pre class=\"prediction\">from math import sqrt\nprint(sqrt(36))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>from math import sqrt\nprint(sqrt(36))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6.0</pre></div><p>mathは標準ライブラリで、sqrtはその中の関数です。36の平方根をfloatの6.0として返します。使い方は公式資料で確認できます。from importは関数の定義をコピーして貼り付ける操作ではありません。</p></details><h3>章末評価</h3><p>必須問題では複数ファイル、起動条件、版管理、APIの実在性、深いコピー、テスト結果、型注釈を確認します。環境診断の追加問題と正規表現の問題は任意で、飛ばして構いません。端末の模擬診断・実ログ・コードの予測を混同せず、判断の根拠を説明してください。</p>",
+    "body": "<p>複数ファイルのコードを読むときは、どのファイルから実行が始まり、どの<span data-reviewed-term=\"c18_module\">モジュール</span>を利用し、どんな値を渡すのかを追います。<span data-reviewed-term=\"c18_external\">外部依存</span>とPythonの標準機能も分けて確認します。</p><h3>確認用の例題</h3><p>次のコードの出力と、利用している機能の出所を予測してください。</p><pre class=\"prediction\">from math import sqrt\nprint(sqrt(36))</pre><details data-r7-answer><summary>結果と理由を確認する</summary><pre><code>from math import sqrt\nprint(sqrt(36))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6.0</pre></div><p>mathは標準ライブラリで、sqrtはその中の関数です。36の平方根をfloatの6.0として返します。使い方は公式資料で確認できます。from importは関数の定義をコピーして貼り付ける操作ではありません。</p></details><h3>章末評価</h3><p>必須問題では複数ファイル、起動条件、版管理、APIの実在性、深いコピー、テスト結果、型注釈を確認します。環境診断の追加問題と正規表現の問題は任意で、飛ばして構いません。端末の模擬診断・実ログ・コードの予測を混同せず、判断の根拠を説明してください。</p>",
     "detail": "",
     "examples": [
       {

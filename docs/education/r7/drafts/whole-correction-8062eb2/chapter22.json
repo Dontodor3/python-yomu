@@ -269,7 +269,7 @@
     "introduces": [
       "api-contract"
     ],
-    "body": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。HTTPで利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。JSONとして正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>\n<h3>成功を段階ごとに判定する</h3><p>在庫数を取得する処理では、まず応答を受信できたか、次に期待する状態コードか、それから本文をJSONとして読み取れるかを確認します。さらに、読み取った値にcountが存在し、その型と範囲が仕様に合うことを確認します。例えばcountが欠けている場合、nullの場合、trueの場合、文字列の「5」の場合はいずれもこの契約に違反します。整数の0は正常な在庫数です。404や通信失敗を0へ置き換えると、実際に在庫がないのか取得できなかったのかを区別できません。失敗時にどの情報を利用者に返すかも契約として決めます。</p>",
+    "body": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。<span data-reviewed-term=\"c22_http\">HTTP</span>で利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。<span data-reviewed-term=\"c19_json\">JSON</span>として正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>\n<h3>成功を段階ごとに判定する</h3><p>在庫数を取得する処理では、まず応答を受信できたか、次に期待する<span data-reviewed-term=\"c22_status\">状態コード</span>か、それから<span data-reviewed-term=\"c22_body\">本文</span>をJSONとして読み取れるかを確認します。さらに、読み取った値にcountが存在し、その型と範囲が仕様に合うことを確認します。例えばcountが欠けている場合、nullの場合、trueの場合、文字列の「5」の場合はいずれもこの契約に違反します。整数の0は正常な在庫数です。404や通信失敗を0へ置き換えると、実際に在庫がないのか取得できなかったのかを区別できません。失敗時にどの情報を利用者に返すかも契約として決めます。</p>",
     "detail": "",
     "examples": [
       {
@@ -281,12 +281,16 @@
     ],
     "terms": [
       "c18_api",
+      "c22_http",
       "c22_http_api",
       "c22_endpoint",
       "c22_req_format",
       "c22_res_format",
+      "c19_json",
       "c22_rest",
-      "c22_openapi"
+      "c22_openapi",
+      "c22_status",
+      "c22_body"
     ],
     "term_context": {
       "c22_http_api": {
@@ -323,6 +327,26 @@
         "definition": "プログラムから機能を利用するための取り決めや接点。",
         "explanation": "関数を呼び出すAPIも、HTTPを使うAPIもあります。",
         "example": "math.sqrt(x) または HTTP API"
+      },
+      "c22_http": {
+        "definition": "要求と応答を交換するためのアプリケーション層の通信プロトコル。",
+        "explanation": "この節ではGETによる在庫の要求と、その応答に含まれるデータを扱います。",
+        "example": "GET /stock/A"
+      },
+      "c19_json": {
+        "definition": "構造化したデータをテキストで表す形式。",
+        "explanation": "読み取れるJSONであることと、countが非負整数であるというAPI契約に合うことは別です。",
+        "example": "{\"count\":5}"
+      },
+      "c22_status": {
+        "definition": "HTTP応答の結果の種類を示す3桁の番号。ステータスコードともいう。",
+        "explanation": "200と404では応答の結果の種類が違います。200でも本文の内容の確認は別途必要です。",
+        "example": "200、404"
+      },
+      "c22_body": {
+        "definition": "HTTPメッセージで運ばれる内容の部分。",
+        "explanation": "応答の本文をJSONとして読み、必要な項目の値を検査します。",
+        "example": "{\"count\":5}"
       }
     },
     "question": "成功時のcountは非負整数という教材APIの契約です。次の200応答の本文について、どう判定しますか？",
