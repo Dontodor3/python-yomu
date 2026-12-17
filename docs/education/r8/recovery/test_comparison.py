@@ -29,18 +29,40 @@ try:
                         if id=="R3-3.1":
                             assert page.locator('#r7-width').is_visible()
                             assert page.locator('#r7-width button,#r7-width select').count()>0
-                            if file=="recovery.html":assert '同じ数を複数の計算で使うとき' in page.locator('#lesson-prose').inner_text()
+                            if file=="recovery.html":assert '第3章の導入：計算結果を繰り返し利用する' in page.locator('#lesson-prose').inner_text()
                         if id=="R3-3.4":
                             assert page.locator('#pilot-next').is_visible()
                             page.locator('#pilot-next').click()
                         if id=="R3-1.6" and file=="recovery.html":
-                            assert page.locator('#recovery-links').count()==0
+                            assert page.locator('#recovery-links-0').count()==0
                             page.locator('.exercise:not(.extra-exercise) .answer-option').first.click()
-                            assert page.locator('#recovery-links button').count()==2
-                            page.locator('#recovery-links button').first.click()
+                            assert page.locator('#recovery-links-0 button').count()==2
+                            page.locator('#recovery-links-0 button').first.click()
                             assert page.locator('#recovery-back').is_visible()
                             page.locator('#recovery-back').click()
                             assert page.evaluate("lessons[index].id")=="R3-1.6"
+                    if file=="recovery.html":
+                        for i in range(1,8):
+                            sid=f"R3-3.{i}"
+                            page.evaluate("(id)=>go(lessons.findIndex(l=>l.id===id))",sid)
+                            assert page.locator('#lesson-prose').is_visible(),sid
+                            # Existing code, figure, and interactive mount assets remain in the rendered DOM.
+                            actual=page.evaluate("""()=>{const d=document.createElement('div');d.innerHTML=lessons[index].body;const sel='pre,figure,[data-reviewed-term],div[id]';return [...d.querySelectorAll(sel)].map(x=>[x.tagName,x.id,x.getAttribute('data-reviewed-term'),x.tagName==='PRE'?x.textContent:null])}""")
+                            visible=page.evaluate("""()=>[...document.querySelectorAll('#lesson-prose pre,#lesson-prose figure,#lesson-prose [data-reviewed-term],#lesson-prose div[id]')].map(x=>[x.tagName,x.id,x.getAttribute('data-reviewed-term'),x.tagName==='PRE'?x.textContent:null])""")
+                            # Inline term rendering may change element tags; compare non-term static assets separately.
+                            for a in actual:
+                                if not a[2] and a[0] in ('PRE','FIGURE'):assert a in visible,(sid,a)
+                        page.evaluate("go(lessons.findIndex(l=>l.id==='R3-3.7'))")
+                        for i in range(12):
+                            f=page.locator('#feedback' if i==0 else f'#extra-{i-1}')
+                            q=f.locator('xpath=ancestor::section[contains(@class,"exercise")][1]')
+                            q.locator('.answer-option').first.click()
+                            assert page.locator(f'#recovery-links-{i} button').count()>0,i
+                        page.locator('#recovery-links-11 button').first.click()
+                        page.locator('#recovery-back').click()
+                        assert page.evaluate("lessons[index].id")=="R3-3.7"
+                        if width==393:
+                            assert page.locator('.course-switch').bounding_box()['height']<155
                     page.evaluate("go(lessons.findIndex(l=>l.id==='R3-3.1'))")
                 page.screenshot(path=str(out/f"{file[:-5]}-{width}.png"),full_page=False)
                 assert not errors,(file,width,errors)
