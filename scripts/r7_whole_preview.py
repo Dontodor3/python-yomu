@@ -66,12 +66,17 @@ def overlay(d):
         if kind=='chapter':
             check(len(before)==len(after),('lesson count',path))
             for l,r in zip(before,after):
-                for key in ('id','stable_id','prerequisites','examples','practice_count','r7_model'):
+                for key in ('id','stable_id','prerequisites','examples','practice_count'):
                     check(l.get(key)==r.get(key),('protected lesson field',path,l['stable_id'],key))
                 term_changes=[c for _,c in rows if c.get('lesson')==l['stable_id'] and c['path']=='terms']
                 allowed={'assignment':'assignment_operation_r7','comparison':'comparison_operation_r7'}
-                check(all(c['issue']=='X-52' for c in term_changes),('unapproved term-list change',l['stable_id']))
-                check([allowed.get(k,k) if allowed.get(k) in r['terms'] else k for k in l['terms']]==r['terms'],('protected term identities',l['stable_id']))
+                check(all(c['issue'] in ('X-52','X-53') for c in term_changes),('unapproved term-list change',l['stable_id']))
+                expected_terms={allowed.get(k,k) if allowed.get(k) in r['terms'] else k for k in l['terms']}
+                check(set(r['terms'])==expected_terms and len(r['terms'])==len(expected_terms),('protected term identities',l['stable_id']))
+                check(set(r['terms'])==set(r['term_context']),('term context mismatch',l['stable_id']))
+                if l.get('r7_model')!=r.get('r7_model'):
+                    model_delta=[c for _,c in rows if c.get('lesson')==l['stable_id'] and c['path']=='r7_model']
+                    check(l['stable_id']=='dictionary' and len(model_delta)==1 and model_delta[0]['issue']=='X-55' and not l.get('r7_model') and len(r['r7_model']['rows'])==3,('unapproved model change',l['stable_id']))
                 check(len(questions(l))==len(questions(r)),('question count',l['stable_id']))
                 for q,s in zip(questions(l),questions(r)):
                     for key in ('correct','required','requirement_reason','assessment','assessment_cases','practice_cases','question_code'):

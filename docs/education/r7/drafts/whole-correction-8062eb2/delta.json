@@ -54,7 +54,10 @@
     "X-49",
     "X-50",
     "X-51",
-    "X-52"
+    "X-52",
+    "X-53",
+    "X-55",
+    "X-56"
   ],
   "changes": [
     {
@@ -5330,6 +5333,155 @@
         "level": "必須"
       },
       "reason": "新版の操作概念専用辞典。旧文法分類の辞典項目を保持"
+    },
+    {
+      "issue": "X-53",
+      "chapter": 7,
+      "lesson": "range",
+      "path": "body",
+      "before": "<p>0から2までの整数を一行ずつ表示するプログラムを考えます。3個の要素を手で<span data-reviewed-term=\"list_type\">リスト</span>に書く代わりに、必要な回数に対応する<span data-reviewed-term=\"integer_r3\">整数</span>の並びを用意できます。Pythonの<span data-reviewed-term=\"range_r7\">range</span>は、開始から一定の間隔で整数を取り出せる<span data-reviewed-term=\"immutable\">不変</span>な<span data-reviewed-term=\"sequence_concept\">シーケンス</span>型です。range(3)はこの型の一つのオブジェクトを作り、<span data-reviewed-term=\"for_r7\">for文</span>はそこから0、1、2を順に取得します。</p>\n<pre><code>for i in range(3):\n    print(i)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0\n1\n2</pre></div>\n<p>range(3)の3は最後に使う整数ではなく、そこに達したら取り出さない境界です。0、1、2を得るので回数は3回です。開始位置を指定すると、次のように開始は含み終了は含みません。</p>\n<pre><code>for i in range(2, 5):\n    print(i)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n3\n4</pre></div>\n<p>表の各行は一つのrangeの指定です。左列の記述を読み、中央列に取り出す整数、右列にその個数を確認します。例えばrange(2, 5)の終了値5は中央列に含まれず、2、3、4の三つです。開始と終了が整数で、間隔が1かつ開始が終了以下の場合、回数は終了−開始になります。この範囲を半開区間と呼ぶこともあります。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記述</th><th scope=\"col\">取り出す整数</th><th scope=\"col\">回数</th></tr></thead><tbody><tr><td>range(3)</td><td>0, 1, 2</td><td>3</td></tr><tr><td>range(2, 5)</td><td>2, 3, 4</td><td>3</td></tr><tr><td>range(5, 5)</td><td>なし</td><td>0</td></tr><tr><td>range(5, 2)</td><td>なし</td><td>0</td></tr></tbody></table></div>\n<h3>rangeそのものと取り出した整数</h3>\n<p>range型のオブジェクトrをprintするとrangeの記述が表示されます。list(r)はrから整数を順に取り出して新しいリストを作る操作です。len(r)はその整数列の長さを得ます。次のコードで三者を比較します。</p>\n\n<pre><code>r = range(2, 5)\nprint(r)\nprint(list(r))\nprint(len(r))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>range(2, 5)\n[2, 3, 4]\n3</pre></div>\n<p>rangeはすべての整数を最初にリストとして並べる型ではありません。list(r)はrangeから整数を取り出して新しいリストを作ります。for文ではこの変換を挟む必要はありません。例えば5人を1番から5番と表示したいときはrange(1, 6)を使います。</p>\n<pre><code>for i in range(6, 0, -2):\n    print(i)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n4\n2</pre></div>\n<p>三番目に間隔を指定できます。負なら小さい方向へ進み、終了の0は含みません。間隔0は<span data-reviewed-term=\"value_error\">ValueError</span>です。開始と進行方向が合わなければ空になります。</p>\n<p>下の操作欄で開始・終了の組を選びます。選択ボタンを切り替えると、コード欄・範囲の説明・画面出力が対応して変わります。空の範囲では出力がないことを比較してください。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>",
+      "after": "<p>0から2までの<span data-reviewed-term=\"integer_r3\">整数</span>を一行ずつ表示するプログラムを考えます。3個の要素を手で<span data-reviewed-term=\"list_type\">リスト</span>に書く代わりに、必要な回数に対応する整数の並びを用意できます。Pythonの<span data-reviewed-term=\"range_r7\">range</span>は、開始から一定の間隔で整数を取り出せる<span data-reviewed-term=\"immutable\">不変</span>な<span data-reviewed-term=\"sequence_concept\">シーケンス</span>型です。range(3)はこの型の一つのオブジェクトを作り、<span data-reviewed-term=\"for_r7\">for文</span>はそこから0、1、2を順に取得します。</p>\n<pre><code>for i in range(3):\n    print(i)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>0\n1\n2</pre></div>\n<p>range(3)の3は最後に使う整数ではなく、そこに達したら取り出さない境界です。0、1、2を得るので回数は3回です。開始位置を指定すると、次のように開始は含み終了は含みません。</p>\n<pre><code>for i in range(2, 5):\n    print(i)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n3\n4</pre></div>\n<p>表の各行は一つのrangeの指定です。左列の記述を読み、中央列に取り出す整数、右列にその個数を確認します。例えばrange(2, 5)の終了値5は中央列に含まれず、2、3、4の三つです。開始と終了が整数で、間隔が1かつ開始が終了以下の場合、回数は終了−開始になります。この範囲を半開区間と呼ぶこともあります。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記述</th><th scope=\"col\">取り出す整数</th><th scope=\"col\">回数</th></tr></thead><tbody><tr><td>range(3)</td><td>0, 1, 2</td><td>3</td></tr><tr><td>range(2, 5)</td><td>2, 3, 4</td><td>3</td></tr><tr><td>range(5, 5)</td><td>なし</td><td>0</td></tr><tr><td>range(5, 2)</td><td>なし</td><td>0</td></tr></tbody></table></div>\n<h3>rangeそのものと取り出した整数</h3>\n<p>range型のオブジェクトrをprintするとrangeの記述が表示されます。list(r)はrから整数を順に取り出して新しいリストを作る操作です。len(r)はその整数列の長さを得ます。次のコードで三者を比較します。</p>\n\n<pre><code>r = range(2, 5)\nprint(r)\nprint(list(r))\nprint(len(r))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>range(2, 5)\n[2, 3, 4]\n3</pre></div>\n<p>rangeはすべての整数を最初にリストとして並べる型ではありません。list(r)はrangeから整数を取り出して新しいリストを作ります。for文ではこの変換を挟む必要はありません。例えば5人を1番から5番と表示したいときはrange(1, 6)を使います。</p>\n<pre><code>for i in range(6, 0, -2):\n    print(i)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6\n4\n2</pre></div>\n<p>三番目に間隔を指定できます。負なら小さい方向へ進み、終了の0は含みません。間隔0は<span data-reviewed-term=\"value_error\">ValueError</span>です。開始と進行方向が合わなければ空になります。</p>\n<p>下の操作欄で開始・終了の組を選びます。選択ボタンを切り替えると、コード欄・範囲の説明・画面出力が対応して変わります。空の範囲では出力がないことを比較してください。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>",
+      "reason": "本文の先行する明確な技術用例へリンクを移動"
+    },
+    {
+      "issue": "X-53",
+      "chapter": 7,
+      "lesson": "range",
+      "path": "terms",
+      "before": [
+        "list_type",
+        "integer_r3",
+        "range_r7",
+        "immutable",
+        "sequence_concept",
+        "for_r7",
+        "value_error"
+      ],
+      "after": [
+        "integer_r3",
+        "list_type",
+        "range_r7",
+        "immutable",
+        "sequence_concept",
+        "for_r7",
+        "value_error"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
+    },
+    {
+      "issue": "X-53",
+      "chapter": 8,
+      "lesson": "dict-walk",
+      "path": "body",
+      "before": "<p>商品Aは登録済みで在庫0個、商品Bは登録済みですが在庫数をまだ確認しておらずNone、商品Cは未登録とします。0個・未確認・未登録を別々に扱います。<span data-reviewed-term=\"dict_type\">辞書</span>の<span data-reviewed-term=\"dict_key\">キー</span>の存在と対応する<span data-reviewed-term=\"dict_value\">値</span>を区別する方法を学びます。</p>\n<p>inは辞書のキーを調べる<span data-reviewed-term=\"membership_test\">包含判定</span>です。not inはその否定で、キーが存在しない場合にTrue、存在する場合にFalseになります。<span data-reviewed-term=\"get_r7\">get</span><span data-reviewed-term=\"method_concept\">メソッド</span>はキーがあればその値、なければ第2引数で指定した値を返します。第2引数を省略した場合、キーがなければ<span data-reviewed-term=\"none\">None</span>を返します。</p>\n<pre><code>stock = {\"A\": 0, \"B\": None}\nprint(\"A\" in stock)\nprint(\"C\" in stock)\nprint(stock.get(\"A\", 99))\nprint(stock.get(\"B\", 99))\nprint(stock.get(\"C\", 99))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\n0\nNone\n99</pre></div>\n<p>getは辞書へ値を追加しません。0やNoneが返ったことだけではキーが登録されているかを必ず判定できません。値が0かNoneの場合にも対応が必要ならinを使って存在を確認します。</p>\n<p>既定値を省略したgetでは、登録済みNoneと未登録のどちらもNoneです。下のコードはBとCの登録有無をnot inで区別します。</p>\n<pre><code>stock = {\"A\": 0, \"B\": None}\nprint(stock.get(\"B\"))\nprint(stock.get(\"C\"))\nprint(\"B\" not in stock)\nprint(\"C\" not in stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None\nNone\nFalse\nTrue</pre></div>\n<h3>キーと値の組を順に取得する</h3>\n<p><span data-reviewed-term=\"for_r7\">for文</span>で辞書をそのまま指定するとキーを順に取り出します。現在のPythonの辞書は挿入順序を保つため、登録順で取得できます。値を取り出すにはキーで取得するか、<span data-reviewed-term=\"items_r7\">items</span>メソッドを使います。itemsはキーと値を組にした二要素の<span data-reviewed-term=\"tuple\">タプル</span>を順に利用できる<span data-reviewed-term=\"dict_view\">辞書ビュー</span>を返します。</p>\n<pre><code>prices = {\"A\": 120, \"B\": 250}\nfor key in prices:\n    print(key)\nfor key, price in prices.items():\n    print(key, price)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nA 120\nB 250</pre></div>\n<p>for key, price in prices.items()の左側では各回の二要素を二つの名前へ<span data-reviewed-term=\"unpacking\">アンパッキング</span>します。keys()、values()、items()はそれぞれキー、値、組を利用できるビューを返します。</p>\n<p>ビューは辞書から独立した一覧を保存するのではなく、辞書の現在の内容を利用する対象です。例えばprices = {\"A\": 120}の後にview = prices.keys()、saved = list(view)を実行してからprices[\"B\"] = 250を実行すると、list(view)は[\"A\", \"B\"]、savedは[\"A\"]になります。先に作ったリストにはBが自動追加されません。ただし値のビューからリストを作ると、可変な値への参照は共有される場合があります。</p>\n<h3>各種類の件数を数える</h3>\n<p>注文記録[\"A\", \"B\", \"A\"]について各商品が何件登場したかを知りたいとします。種類ごとに出現回数を数えることを<span data-reviewed-term=\"frequency_r7\">頻度集計</span>と呼びます。辞書のキーを商品名、値を件数にします。</p>\n<pre><code>orders = [\"A\", \"B\", \"A\"]\ncounts = {}\nfor item in orders:\n    counts[item] = counts.get(item, 0) + 1\nprint(counts)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'A': 2, 'B': 1}</pre></div>\n<p>表は各回のキー、getで得る値、代入後の辞書です。最初のAでは未登録なので0を取得し1を代入します。二回目のAでは既存の1を得て2を代入します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">item</th><th scope=\"col\">getの結果</th><th scope=\"col\">代入後counts</th></tr></thead><tbody><tr><td>A</td><td>0</td><td>{'A': 1}</td></tr><tr><td>B</td><td>0</td><td>{'A': 1, 'B': 1}</td></tr><tr><td>A</td><td>1</td><td>{'A': 2, 'B': 1}</td></tr></tbody></table></div>\n<p>辞書を反復している最中にキーを追加・削除するとエラーや意図しない動作につながるため、この例では注文リストを反復し、別の辞書を更新します。</p>\n<p>下の操作欄ではキーを選びます。コード欄に存在判定とgetを示し、説明欄に取得の理由、出力欄に真偽値と値が表示されます。登録済み0、登録済みNone、未登録を順に比べてください。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>",
+      "after": "<p>商品Aは登録済みで在庫0個、商品Bは登録済みですが在庫数をまだ確認しておらず<span data-reviewed-term=\"none\">None</span>、商品Cは未登録とします。0個・未確認・未登録を別々に扱います。<span data-reviewed-term=\"dict_type\">辞書</span>の<span data-reviewed-term=\"dict_key\">キー</span>の存在と対応する<span data-reviewed-term=\"dict_value\">値</span>を区別する方法を学びます。</p>\n<p>inは辞書のキーを調べる<span data-reviewed-term=\"membership_test\">包含判定</span>です。not inはその否定で、キーが存在しない場合にTrue、存在する場合にFalseになります。<span data-reviewed-term=\"get_r7\">get</span><span data-reviewed-term=\"method_concept\">メソッド</span>はキーがあればその値、なければ第2引数で指定した値を返します。第2引数を省略した場合、キーがなければNoneを返します。</p>\n<pre><code>stock = {\"A\": 0, \"B\": None}\nprint(\"A\" in stock)\nprint(\"C\" in stock)\nprint(stock.get(\"A\", 99))\nprint(stock.get(\"B\", 99))\nprint(stock.get(\"C\", 99))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>True\nFalse\n0\nNone\n99</pre></div>\n<p>getは辞書へ値を追加しません。0やNoneが返ったことだけではキーが登録されているかを必ず判定できません。値が0かNoneの場合にも対応が必要ならinを使って存在を確認します。</p>\n<p>既定値を省略したgetでは、登録済みNoneと未登録のどちらもNoneです。下のコードはBとCの登録有無をnot inで区別します。</p>\n<pre><code>stock = {\"A\": 0, \"B\": None}\nprint(stock.get(\"B\"))\nprint(stock.get(\"C\"))\nprint(\"B\" not in stock)\nprint(\"C\" not in stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>None\nNone\nFalse\nTrue</pre></div>\n<h3>キーと値の組を順に取得する</h3>\n<p><span data-reviewed-term=\"for_r7\">for文</span>で辞書をそのまま指定するとキーを順に取り出します。現在のPythonの辞書は挿入順序を保つため、登録順で取得できます。値を取り出すにはキーで取得するか、<span data-reviewed-term=\"items_r7\">items</span>メソッドを使います。itemsはキーと値を組にした二要素の<span data-reviewed-term=\"tuple\">タプル</span>を順に利用できる<span data-reviewed-term=\"dict_view\">辞書ビュー</span>を返します。</p>\n<pre><code>prices = {\"A\": 120, \"B\": 250}\nfor key in prices:\n    print(key)\nfor key, price in prices.items():\n    print(key, price)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nA 120\nB 250</pre></div>\n<p>for key, price in prices.items()の左側では各回の二要素を二つの名前へ<span data-reviewed-term=\"unpacking\">アンパッキング</span>します。keys()、values()、items()はそれぞれキー、値、組を利用できるビューを返します。</p>\n<p>ビューは辞書から独立した一覧を保存するのではなく、辞書の現在の内容を利用する対象です。例えばprices = {\"A\": 120}の後にview = prices.keys()、saved = list(view)を実行してからprices[\"B\"] = 250を実行すると、list(view)は[\"A\", \"B\"]、savedは[\"A\"]になります。先に作ったリストにはBが自動追加されません。ただし値のビューからリストを作ると、可変な値への参照は共有される場合があります。</p>\n<h3>各種類の件数を数える</h3>\n<p>注文記録[\"A\", \"B\", \"A\"]について各商品が何件登場したかを知りたいとします。種類ごとに出現回数を数えることを<span data-reviewed-term=\"frequency_r7\">頻度集計</span>と呼びます。辞書のキーを商品名、値を件数にします。</p>\n<pre><code>orders = [\"A\", \"B\", \"A\"]\ncounts = {}\nfor item in orders:\n    counts[item] = counts.get(item, 0) + 1\nprint(counts)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'A': 2, 'B': 1}</pre></div>\n<p>表は各回のキー、getで得る値、代入後の辞書です。最初のAでは未登録なので0を取得し1を代入します。二回目のAでは既存の1を得て2を代入します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">item</th><th scope=\"col\">getの結果</th><th scope=\"col\">代入後counts</th></tr></thead><tbody><tr><td>A</td><td>0</td><td>{'A': 1}</td></tr><tr><td>B</td><td>0</td><td>{'A': 1, 'B': 1}</td></tr><tr><td>A</td><td>1</td><td>{'A': 2, 'B': 1}</td></tr></tbody></table></div>\n<p>辞書を反復している最中にキーを追加・削除するとエラーや意図しない動作につながるため、この例では注文リストを反復し、別の辞書を更新します。</p>\n<p>下の操作欄ではキーを選びます。コード欄に存在判定とgetを示し、説明欄に取得の理由、出力欄に真偽値と値が表示されます。登録済み0、登録済みNone、未登録を順に比べてください。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>",
+      "reason": "本文の先行する明確な技術用例へリンクを移動"
+    },
+    {
+      "issue": "X-53",
+      "chapter": 8,
+      "lesson": "dict-walk",
+      "path": "terms",
+      "before": [
+        "dict_type",
+        "dict_key",
+        "dict_value",
+        "membership_test",
+        "get_r7",
+        "method_concept",
+        "none",
+        "for_r7",
+        "items_r7",
+        "tuple",
+        "dict_view",
+        "unpacking",
+        "frequency_r7"
+      ],
+      "after": [
+        "none",
+        "dict_type",
+        "dict_key",
+        "dict_value",
+        "membership_test",
+        "get_r7",
+        "method_concept",
+        "for_r7",
+        "items_r7",
+        "tuple",
+        "dict_view",
+        "unpacking",
+        "frequency_r7"
+      ],
+      "reason": "本文の実出現順に用語一覧を同期"
+    },
+    {
+      "issue": "X-53",
+      "chapter": 9,
+      "lesson": "copy",
+      "path": "body",
+      "before": "<p>午前と午後の測定値を日ごとに記録します。初日の午前10℃・午後12℃、二日目の午前11℃・午後13℃を一つの<span data-reviewed-term=\"list_type\">リスト</span>にまとめます。構造の内部に別の構造を含む形を<span data-reviewed-term=\"nesting\">入れ子</span>と呼びます。</p>\n<pre><code>readings = [[10, 12], [11, 13]]\nsecond_day = readings[1]\nprint(second_day)\nprint(second_day[0])\nprint(readings[1][0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[11, 13]\n11\n11</pre></div>\n<p>外側の位置1から二日目のリストを取得し、内側の位置0から午前の11を取得します。下の表はreadings[1][0]の参照経路を上から順に示します。各段階の右列の結果を次の段階の取得元にします。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">段階</th><th scope=\"col\">指定</th><th scope=\"col\">得られる対象</th></tr></thead><tbody><tr><td>出発点</td><td>readings</td><td>[[10, 12], [11, 13]]</td></tr><tr><td>日を選ぶ</td><td>[1]</td><td>[11, 13]</td></tr><tr><td>時刻を選ぶ</td><td>[0]</td><td>11</td></tr></tbody></table></div>\n<p>内側の要素数は同じでなくても構いません。元の記録を残しながら仮の測定値を試すには、変更する対象が共有されていないか調べる必要があります。</p>\n<pre><code>a = [10, 20]\nb = a.copy()\nb[0] = 99\nprint(a, b)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[10, 20] [99, 20]\nFalse</pre></div>\n<p>copy()で新しい外側を作り、要素への<span data-reviewed-term=\"reference\">参照</span>を引き継ぐ方法が<span data-reviewed-term=\"shallow_copy\">浅いコピー</span>です。平坦なリストの位置を置き換える場合は元の外側に影響しません。しかし内側のリストを変更する場合は異なります。</p>\n<pre><code>a = [[1, 2]]\nb = a.copy()\nb[0][0] = 9\nprint(a)\nprint(b)\nprint(a is b)\nprint(a[0] is b[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[9, 2]]\n[[9, 2]]\nFalse\nTrue</pre></div>\n<p>次の図はb = a.copy()直後の状態です。左の二つの名前はそれぞれ別の外側A・Bを指し、外側の位置0から右の内側Cへ矢印が伸びます。矢印は参照で、数値の移動ではありません。b[0][0] = 9は外側Bの位置0の参照先を置き換えるのではなく、共通の内側Cの位置0を変更します。したがって両方から9が見えます。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 144\" role=\"img\" aria-label=\"aとbは別の外側、両方は同じ内側Cを参照\"><text x=\"8\" y=\"36\">a</text><text x=\"8\" y=\"108\">b</text><path d=\"M24 32H48 m-6 -4 6 4-6 4 M24 104H48 m-6 -4 6 4-6 4 M145 32L213 66 m-8 -1 8 1-5 -6 M145 104L213 79 m-8 0 8 0-5 6\" class=\"edu-arrow\"/><rect x=\"49\" y=\"8\" width=\"96\" height=\"48\" rx=\"4\" class=\"edu-box\"/><rect x=\"49\" y=\"80\" width=\"96\" height=\"48\" rx=\"4\" class=\"edu-box\"/><text x=\"97\" y=\"27\" text-anchor=\"middle\">外側A</text><text x=\"97\" y=\"45\" text-anchor=\"middle\">位置0</text><text x=\"97\" y=\"99\" text-anchor=\"middle\">外側B</text><text x=\"97\" y=\"117\" text-anchor=\"middle\">位置0</text><rect x=\"216\" y=\"48\" width=\"114\" height=\"51\" rx=\"4\" class=\"edu-accent\"/><text x=\"273\" y=\"67\" text-anchor=\"middle\">内側C</text><text x=\"273\" y=\"86\" text-anchor=\"middle\">[1, 2]</text></svg></div><figcaption>外側は二つ、内側Cは一つ。</figcaption></figure><h3>変更する内側も独立させる</h3>\n<pre><code>a = [[1, 2]]\nb = [a[0].copy()]\nb[0][0] = 9\nprint(a)\nprint(b)\nprint(a is b, a[0] is b[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 2]]\n[[9, 2]]\nFalse False</pre></div>\n<p>a[0].copy()は内側を別に作ります。今回は内側が一つで、その要素は整数です。内側の個数が変わるなら各内側を順にコピーする処理が必要です。listの全範囲のスライスa[:]も外側の浅いコピーです。</p>\n<p>二日以上の記録も保持するには、空の外側を作り、元の全行を順にコピーして追加します。次の関数は内側が整数だけのリストである表を受け取ります。空の表なら反復は0回で、空のリストを返します。</p>\n<pre><code>def copy_rows(rows):\n    result = []\n    for row in rows:\n        result.append(row.copy())\n    return result\noriginal = [[14, 16], [18, 20], [22]]\ntrial = copy_rows(original)\ntrial[1][0] = 99\nprint(original)\nprint(trial)\nprint(copy_rows([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[14, 16], [18, 20], [22]]\n[[14, 16], [99, 20], [22]]\n[]</pre></div>\n<p>一行だけをコピーする記述と違い、行数が増減してもすべての行を処理します。さらに深い入れ子では、この方法だけで全内部を独立にできるとは限りません。</p>\n\n<h3>繰り返し演算は内側を複製しない</h3>\n<p>二日分の午前・午後の人数を0で初期化する表を作ります。リストの*は要素への参照を繰り返すので、内側を新しく生成する操作とは異なります。</p>\n<pre><code>rows = [[0, 0]] * 2\nrows[0][0] = 1\nprint(rows)\nprint(rows[0] is rows[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 0], [1, 0]]\nTrue</pre></div>\n<pre><code>rows = [[0, 0], [0, 0]]\nrows[0][0] = 1\nprint(rows)\nprint(rows[0] is rows[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 0], [0, 0]]\nFalse</pre></div>\n<p>日数が変わる場合、空の外側へforで毎回新しい[0, 0]を追加しても独立に生成できます。</p>\n<pre><code>rows = []\nfor day in range(3):\n    rows.append([0, 0])\nrows[0][0] = 1\nprint(rows)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 0], [0, 0], [0, 0]]</pre></div>\n<h3>深いコピーという選択肢</h3>\n<p>入れ子の深さが一定でない場合、内部の参照をたどって必要な対象もコピーする<span data-reviewed-term=\"deep_copy\">深いコピー</span>を利用できます。ただし元の構造内で共有された内側を、コピー先でも共有させる場合があります。すべての対象が別個体になるわけではありません。図では左の元構造と右のコピー先を比較します。各側の外側の二つの位置は同じ内側へ向かいますが、左右の内側は別です。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 146\" role=\"img\" aria-label=\"元構造の二位置はC、コピー先の二位置は別のDを共有\"><text x=\"81\" y=\"15\" text-anchor=\"middle\">元の構造</text><text x=\"259\" y=\"15\" text-anchor=\"middle\">深いコピー先</text><rect x=\"10\" y=\"25\" width=\"142\" height=\"45\" class=\"edu-box\"/><rect x=\"188\" y=\"25\" width=\"142\" height=\"45\" class=\"edu-box\"/><text x=\"44\" y=\"49\" text-anchor=\"middle\">位置0</text><text x=\"118\" y=\"49\" text-anchor=\"middle\">位置1</text><text x=\"222\" y=\"49\" text-anchor=\"middle\">位置0</text><text x=\"296\" y=\"49\" text-anchor=\"middle\">位置1</text><path d=\"M44 70L73 94 m-8 -2 8 2-4 -7 M118 70L89 94 m8 -2 -8 2 4 -7 M222 70L251 94 m-8 -2 8 2-4 -7 M296 70L267 94 m8 -2 -8 2 4 -7\" class=\"edu-arrow\"/><rect x=\"34\" y=\"94\" width=\"94\" height=\"38\" class=\"edu-accent\"/><rect x=\"212\" y=\"94\" width=\"94\" height=\"38\" class=\"edu-accent\"/><text x=\"81\" y=\"118\" text-anchor=\"middle\">C [0, 0]</text><text x=\"259\" y=\"118\" text-anchor=\"middle\">D [0, 0]</text></svg></div><figcaption>元との独立と、コピー先内部の共有の解消は別の目的。</figcaption></figure><p>独立した行が必要なら、最初から各行を別々に作る設計が確実です。意図して共有するデータまで複製する必要はありません。deepcopyの実行は標準ライブラリを学ぶ第18章で扱います。</p>\n<p>下の操作欄では、外側だけをコピーする場合と内側もコピーする場合を選びます。コードと状態説明を読み、元の記録の表示を比較します。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>",
+      "after": "<p>午前と午後の測定値を日ごとに記録します。初日の午前10℃・午後12℃、二日目の午前11℃・午後13℃を一つの<span data-reviewed-term=\"list_type\">リスト</span>にまとめます。構造の内部に別の構造を含む形を<span data-reviewed-term=\"nesting\">入れ子</span>と呼びます。</p>\n<pre><code>readings = [[10, 12], [11, 13]]\nsecond_day = readings[1]\nprint(second_day)\nprint(second_day[0])\nprint(readings[1][0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[11, 13]\n11\n11</pre></div>\n<p>外側の位置1から二日目のリストを取得し、内側の位置0から午前の11を取得します。下の表はreadings[1][0]の<span data-reviewed-term=\"reference\">参照</span>経路を上から順に示します。各段階の右列の結果を次の段階の取得元にします。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">段階</th><th scope=\"col\">指定</th><th scope=\"col\">得られる対象</th></tr></thead><tbody><tr><td>出発点</td><td>readings</td><td>[[10, 12], [11, 13]]</td></tr><tr><td>日を選ぶ</td><td>[1]</td><td>[11, 13]</td></tr><tr><td>時刻を選ぶ</td><td>[0]</td><td>11</td></tr></tbody></table></div>\n<p>内側の要素数は同じでなくても構いません。元の記録を残しながら仮の測定値を試すには、変更する対象が共有されていないか調べる必要があります。</p>\n<pre><code>a = [10, 20]\nb = a.copy()\nb[0] = 99\nprint(a, b)\nprint(a is b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[10, 20] [99, 20]\nFalse</pre></div>\n<p>copy()で新しい外側を作り、要素への参照を引き継ぐ方法が<span data-reviewed-term=\"shallow_copy\">浅いコピー</span>です。平坦なリストの位置を置き換える場合は元の外側に影響しません。しかし内側のリストを変更する場合は異なります。</p>\n<pre><code>a = [[1, 2]]\nb = a.copy()\nb[0][0] = 9\nprint(a)\nprint(b)\nprint(a is b)\nprint(a[0] is b[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[9, 2]]\n[[9, 2]]\nFalse\nTrue</pre></div>\n<p>次の図はb = a.copy()直後の状態です。左の二つの名前はそれぞれ別の外側A・Bを指し、外側の位置0から右の内側Cへ矢印が伸びます。矢印は参照で、数値の移動ではありません。b[0][0] = 9は外側Bの位置0の参照先を置き換えるのではなく、共通の内側Cの位置0を変更します。したがって両方から9が見えます。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 144\" role=\"img\" aria-label=\"aとbは別の外側、両方は同じ内側Cを参照\"><text x=\"8\" y=\"36\">a</text><text x=\"8\" y=\"108\">b</text><path d=\"M24 32H48 m-6 -4 6 4-6 4 M24 104H48 m-6 -4 6 4-6 4 M145 32L213 66 m-8 -1 8 1-5 -6 M145 104L213 79 m-8 0 8 0-5 6\" class=\"edu-arrow\"/><rect x=\"49\" y=\"8\" width=\"96\" height=\"48\" rx=\"4\" class=\"edu-box\"/><rect x=\"49\" y=\"80\" width=\"96\" height=\"48\" rx=\"4\" class=\"edu-box\"/><text x=\"97\" y=\"27\" text-anchor=\"middle\">外側A</text><text x=\"97\" y=\"45\" text-anchor=\"middle\">位置0</text><text x=\"97\" y=\"99\" text-anchor=\"middle\">外側B</text><text x=\"97\" y=\"117\" text-anchor=\"middle\">位置0</text><rect x=\"216\" y=\"48\" width=\"114\" height=\"51\" rx=\"4\" class=\"edu-accent\"/><text x=\"273\" y=\"67\" text-anchor=\"middle\">内側C</text><text x=\"273\" y=\"86\" text-anchor=\"middle\">[1, 2]</text></svg></div><figcaption>外側は二つ、内側Cは一つ。</figcaption></figure><h3>変更する内側も独立させる</h3>\n<pre><code>a = [[1, 2]]\nb = [a[0].copy()]\nb[0][0] = 9\nprint(a)\nprint(b)\nprint(a is b, a[0] is b[0])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 2]]\n[[9, 2]]\nFalse False</pre></div>\n<p>a[0].copy()は内側を別に作ります。今回は内側が一つで、その要素は整数です。内側の個数が変わるなら各内側を順にコピーする処理が必要です。listの全範囲のスライスa[:]も外側の浅いコピーです。</p>\n<p>二日以上の記録も保持するには、空の外側を作り、元の全行を順にコピーして追加します。次の関数は内側が整数だけのリストである表を受け取ります。空の表なら反復は0回で、空のリストを返します。</p>\n<pre><code>def copy_rows(rows):\n    result = []\n    for row in rows:\n        result.append(row.copy())\n    return result\noriginal = [[14, 16], [18, 20], [22]]\ntrial = copy_rows(original)\ntrial[1][0] = 99\nprint(original)\nprint(trial)\nprint(copy_rows([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[14, 16], [18, 20], [22]]\n[[14, 16], [99, 20], [22]]\n[]</pre></div>\n<p>一行だけをコピーする記述と違い、行数が増減してもすべての行を処理します。さらに深い入れ子では、この方法だけで全内部を独立にできるとは限りません。</p>\n\n<h3>繰り返し演算は内側を複製しない</h3>\n<p>二日分の午前・午後の人数を0で初期化する表を作ります。リストの*は要素への参照を繰り返すので、内側を新しく生成する操作とは異なります。</p>\n<pre><code>rows = [[0, 0]] * 2\nrows[0][0] = 1\nprint(rows)\nprint(rows[0] is rows[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 0], [1, 0]]\nTrue</pre></div>\n<pre><code>rows = [[0, 0], [0, 0]]\nrows[0][0] = 1\nprint(rows)\nprint(rows[0] is rows[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 0], [0, 0]]\nFalse</pre></div>\n<p>日数が変わる場合、空の外側へforで毎回新しい[0, 0]を追加しても独立に生成できます。</p>\n<pre><code>rows = []\nfor day in range(3):\n    rows.append([0, 0])\nrows[0][0] = 1\nprint(rows)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[[1, 0], [0, 0], [0, 0]]</pre></div>\n<h3>深いコピーという選択肢</h3>\n<p>入れ子の深さが一定でない場合、内部の参照をたどって必要な対象もコピーする<span data-reviewed-term=\"deep_copy\">深いコピー</span>を利用できます。ただし元の構造内で共有された内側を、コピー先でも共有させる場合があります。すべての対象が別個体になるわけではありません。図では左の元構造と右のコピー先を比較します。各側の外側の二つの位置は同じ内側へ向かいますが、左右の内側は別です。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 146\" role=\"img\" aria-label=\"元構造の二位置はC、コピー先の二位置は別のDを共有\"><text x=\"81\" y=\"15\" text-anchor=\"middle\">元の構造</text><text x=\"259\" y=\"15\" text-anchor=\"middle\">深いコピー先</text><rect x=\"10\" y=\"25\" width=\"142\" height=\"45\" class=\"edu-box\"/><rect x=\"188\" y=\"25\" width=\"142\" height=\"45\" class=\"edu-box\"/><text x=\"44\" y=\"49\" text-anchor=\"middle\">位置0</text><text x=\"118\" y=\"49\" text-anchor=\"middle\">位置1</text><text x=\"222\" y=\"49\" text-anchor=\"middle\">位置0</text><text x=\"296\" y=\"49\" text-anchor=\"middle\">位置1</text><path d=\"M44 70L73 94 m-8 -2 8 2-4 -7 M118 70L89 94 m8 -2 -8 2 4 -7 M222 70L251 94 m-8 -2 8 2-4 -7 M296 70L267 94 m8 -2 -8 2 4 -7\" class=\"edu-arrow\"/><rect x=\"34\" y=\"94\" width=\"94\" height=\"38\" class=\"edu-accent\"/><rect x=\"212\" y=\"94\" width=\"94\" height=\"38\" class=\"edu-accent\"/><text x=\"81\" y=\"118\" text-anchor=\"middle\">C [0, 0]</text><text x=\"259\" y=\"118\" text-anchor=\"middle\">D [0, 0]</text></svg></div><figcaption>元との独立と、コピー先内部の共有の解消は別の目的。</figcaption></figure><p>独立した行が必要なら、最初から各行を別々に作る設計が確実です。意図して共有するデータまで複製する必要はありません。deepcopyの実行は標準ライブラリを学ぶ第18章で扱います。</p>\n<p>下の操作欄では、外側だけをコピーする場合と内側もコピーする場合を選びます。コードと状態説明を読み、元の記録の表示を比較します。</p>\n<div id=\"r7-choice-model\" class=\"demo\"></div>",
+      "reason": "本文の先行する明確な技術用例へリンクを移動"
+    },
+    {
+      "issue": "X-53",
+      "chapter": 12,
+      "lesson": "scope",
+      "path": "body",
+      "before": "<p>関数の外側でxに10を代入し、関数の本体でもxという名前を使います。同じ<span data-reviewed-term=\"name\">名前</span>を書いても、必ず同じ対象を参照するとは限りません。次のコードで、二つのprintに渡る値を追います。</p>\n<pre><code>x = 10\n\ndef show():\n    x = 3\n    print(x)\n\nshow()\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n10</pre></div>\n<p>ここでは関数内でxへ3を代入しています。これは関数の呼出しの中で利用するxの結び付けです。関数の外側にあるxの結び付けは変わりません。名前を対象に結び付ける対応関係を管理する仕組みを<span data-reviewed-term=\"namespace\">名前空間</span>と呼びます。どの範囲のコードでその名前の結び付けを参照できるかを<span data-reviewed-term=\"scope\">スコープ</span>と呼びます。名前空間は対応関係、スコープは参照される範囲という異なる観点です。</p>\n<p>関数内部で局所的な名前を参照する範囲を<span data-reviewed-term=\"c12_local\">局所スコープ</span>、モジュール（ここでは一つのファイル）の最上位にある名前を参照する範囲を<span data-reviewed-term=\"c12_global_scope\">大域スコープ</span>と呼びます。最上位で結び付けられた名前を使う変数は<span data-reviewed-term=\"c12_global_var\">大域変数</span>と呼ばれます。</p>\n<p>表はshowの実行中の二つの名前空間を表します。列の値はコピーしたという意味ではなく、名前が参照する値です。show内のxを読むと局所のxが選ばれ、showの外のprintでは大域のxが選ばれます。</p>\n<div class=\"edu-table\"><table><thead><tr><th>名前空間</th><th>名前</th><th>参照対象</th><th>参照する場所</th></tr></thead><tbody><tr><td>最上位</td><td>x</td><td>10</td><td>外側のprint(x)</td></tr><tr><td>showの呼出し内</td><td>x</td><td>3</td><td>show内のprint(x)</td></tr></tbody></table></div>\n<h3>関数内で外側の名前を読む</h3>\n<pre><code>rate = 100\n\ndef price(n):\n    return n * rate\n\nprint(price(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>300</pre></div>\n<p>price内にはrateへ代入する記述がありません。この単純な構成では外側のrateが参照されます。次に、関数定義の位置が異なる二つのプログラムを比較します。</p>\n<p>まず、outerの本体の中でinnerを定義します。innerは自分の局所にrateを持たないので、定義を囲むouterのrateを読みます。</p><pre><code>rate = 10\n\ndef outer():\n    rate = 30\n    def inner():\n        return rate\n    return inner()\n\nprint(outer())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>30</pre></div><p>一方、read_rateはファイル最上位で定義され、callerの内側には書かれていません。</p><pre><code>rate = 10\n\ndef read_rate():\n    return rate\n\ndef caller():\n    rate = 30\n    return read_rate()\n\nprint(caller())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>10</pre></div><p>通常の関数で外側の名前を読むときの探索順は、局所（Local）、定義を囲む関数（Enclosing）、モジュールの最上位（Global）、printなどの組み込み名（Built-in）です。頭文字を取ってLEGBと呼びます。どの関数が囲んでいるかはコード上の定義位置で決まり、実行中の呼出しスタックとは別です。仮引数も局所名になります。</p><p>次は、外側と同じ名前に関数内で代入する場合です。</p><pre><code>x = 10\n\ndef show():\n    print(x)\n    x = 3\n\nshow()</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：UnboundLocalError</p>\n<p>関数本体にx = 3という代入が書かれているため、この関数ではxが局所名と判断されます。実際にその代入が実行される前から、名前をどこで探すかは決まっています。最初のprint(x)を実行する時点では局所のxにまだ値が結び付いていません。外側のxを自動的に使うわけではないため、<span data-reviewed-term=\"c12_unbound_local\">UnboundLocalError</span>が発生します。<span data-reviewed-term=\"name_error\">NameError</span>の派生型です。名前が探索範囲のどこにも見つからない場合はNameErrorになります。</p>\n<h3>外側の状態を変更することと名前の再束縛を分ける</h3>\n<pre><code>items = []\n\ndef add():\n    items.append(4)\n\nadd()\nprint(items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[4]</pre></div>\n<p>この例ではitems自体に代入していません。外側のitemsを参照し、そのリストを変更しているため、外側からも変更が見えます。スコープと共有オブジェクトの内容変更を混同しないようにします。大域名を<span data-reviewed-term=\"rebinding\">再束縛</span>するためのglobalや、囲む関数の名前を再束縛するnonlocalという記述もありますが、外側の状態を変更する契約が本当に必要かを検討します。基本の関数設計では引数と戻り値を用いる方法を優先して読めるようにします。</p>\n<h3>探索できる名前が存在しない場合</h3>\n<pre><code>def show():\n    print(missing_name)\n\nshow()</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：NameError</p><p>関数内にも外側にもmissing_nameの結び付けがなく、NameErrorが発生します。局所名と決まっているが未束縛の場合のUnboundLocalErrorとは区別します。</p>",
+      "after": "<p>関数の外側でxに10を代入し、関数の本体でもxという<span data-reviewed-term=\"name\">名前</span>を使います。同じ名前を書いても、必ず同じ対象を参照するとは限りません。次のコードで、二つのprintに渡る値を追います。</p>\n<pre><code>x = 10\n\ndef show():\n    x = 3\n    print(x)\n\nshow()\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n10</pre></div>\n<p>ここでは関数内でxへ3を代入しています。これは関数の呼出しの中で利用するxの結び付けです。関数の外側にあるxの結び付けは変わりません。名前を対象に結び付ける対応関係を管理する仕組みを<span data-reviewed-term=\"namespace\">名前空間</span>と呼びます。どの範囲のコードでその名前の結び付けを参照できるかを<span data-reviewed-term=\"scope\">スコープ</span>と呼びます。名前空間は対応関係、スコープは参照される範囲という異なる観点です。</p>\n<p>関数内部で局所的な名前を参照する範囲を<span data-reviewed-term=\"c12_local\">局所スコープ</span>、モジュール（ここでは一つのファイル）の最上位にある名前を参照する範囲を<span data-reviewed-term=\"c12_global_scope\">大域スコープ</span>と呼びます。最上位で結び付けられた名前を使う変数は<span data-reviewed-term=\"c12_global_var\">大域変数</span>と呼ばれます。</p>\n<p>表はshowの実行中の二つの名前空間を表します。列の値はコピーしたという意味ではなく、名前が参照する値です。show内のxを読むと局所のxが選ばれ、showの外のprintでは大域のxが選ばれます。</p>\n<div class=\"edu-table\"><table><thead><tr><th>名前空間</th><th>名前</th><th>参照対象</th><th>参照する場所</th></tr></thead><tbody><tr><td>最上位</td><td>x</td><td>10</td><td>外側のprint(x)</td></tr><tr><td>showの呼出し内</td><td>x</td><td>3</td><td>show内のprint(x)</td></tr></tbody></table></div>\n<h3>関数内で外側の名前を読む</h3>\n<pre><code>rate = 100\n\ndef price(n):\n    return n * rate\n\nprint(price(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>300</pre></div>\n<p>price内にはrateへ代入する記述がありません。この単純な構成では外側のrateが参照されます。次に、関数定義の位置が異なる二つのプログラムを比較します。</p>\n<p>まず、outerの本体の中でinnerを定義します。innerは自分の局所にrateを持たないので、定義を囲むouterのrateを読みます。</p><pre><code>rate = 10\n\ndef outer():\n    rate = 30\n    def inner():\n        return rate\n    return inner()\n\nprint(outer())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>30</pre></div><p>一方、read_rateはファイル最上位で定義され、callerの内側には書かれていません。</p><pre><code>rate = 10\n\ndef read_rate():\n    return rate\n\ndef caller():\n    rate = 30\n    return read_rate()\n\nprint(caller())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>10</pre></div><p>通常の関数で外側の名前を読むときの探索順は、局所（Local）、定義を囲む関数（Enclosing）、モジュールの最上位（Global）、printなどの組み込み名（Built-in）です。頭文字を取ってLEGBと呼びます。どの関数が囲んでいるかはコード上の定義位置で決まり、実行中の呼出しスタックとは別です。仮引数も局所名になります。</p><p>次は、外側と同じ名前に関数内で代入する場合です。</p><pre><code>x = 10\n\ndef show():\n    print(x)\n    x = 3\n\nshow()</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：UnboundLocalError</p>\n<p>関数本体にx = 3という代入が書かれているため、この関数ではxが局所名と判断されます。実際にその代入が実行される前から、名前をどこで探すかは決まっています。最初のprint(x)を実行する時点では局所のxにまだ値が結び付いていません。外側のxを自動的に使うわけではないため、<span data-reviewed-term=\"c12_unbound_local\">UnboundLocalError</span>が発生します。<span data-reviewed-term=\"name_error\">NameError</span>の派生型です。名前が探索範囲のどこにも見つからない場合はNameErrorになります。</p>\n<h3>外側の状態を変更することと名前の再束縛を分ける</h3>\n<pre><code>items = []\n\ndef add():\n    items.append(4)\n\nadd()\nprint(items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[4]</pre></div>\n<p>この例ではitems自体に代入していません。外側のitemsを参照し、そのリストを変更しているため、外側からも変更が見えます。スコープと共有オブジェクトの内容変更を混同しないようにします。大域名を<span data-reviewed-term=\"rebinding\">再束縛</span>するためのglobalや、囲む関数の名前を再束縛するnonlocalという記述もありますが、外側の状態を変更する契約が本当に必要かを検討します。基本の関数設計では引数と戻り値を用いる方法を優先して読めるようにします。</p>\n<h3>探索できる名前が存在しない場合</h3>\n<pre><code>def show():\n    print(missing_name)\n\nshow()</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：NameError</p><p>関数内にも外側にもmissing_nameの結び付けがなく、NameErrorが発生します。局所名と決まっているが未束縛の場合のUnboundLocalErrorとは区別します。</p>",
+      "reason": "本文の先行する明確な技術用例へリンクを移動"
+    },
+    {
+      "issue": "X-55",
+      "chapter": 8,
+      "lesson": "dictionary",
+      "path": "body",
+      "before": "<p>商品コードA12の商品は120円、B05の商品は250円とします。価格だけを順にリストへ入れると、どの位置がどの商品を表すかも管理しなければなりません。コードから対応する価格を直接取得したい場合は<span data-reviewed-term=\"dict_type\">辞書</span>（dict）が適しています。</p>\n<p>対応関係を表す構造を<span data-reviewed-term=\"mapping_concept\">マッピング</span>と呼びます。検索する識別情報が<span data-reviewed-term=\"dict_key\">キー</span>、対応する対象が<span data-reviewed-term=\"dict_value\">値</span>です。波括弧の内側にキー: 値という組をコンマで区切って書きます。一組を辞書の<span data-reviewed-term=\"dict_item\">項目</span>と呼びます。</p>\n<pre><code>prices = {\"A12\": 120, \"B05\": 250}\nprint(prices[\"B05\"])\nprint(len(prices))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>250\n2</pre></div>\n<p>角括弧を使う点はリストと似ていますが、辞書で指定するのは順番の位置ではなくキーです。下の表は各キーと値の対応を示しています。B05を指定した場合、キーがB05の行から右の250を取得します。行番号を指定しているわけではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">キー</th><th scope=\"col\">対応する価格</th></tr></thead><tbody><tr><td>\"A12\"</td><td>120</td></tr><tr><td>\"B05\"</td><td>250</td></tr></tbody></table></div>\n<pre><code>stock = {10: 4, 0: 7}\nprint(stock[0])\nprint(stock[10])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7\n4</pre></div>\n<h3>更新・追加・削除</h3>\n<pre><code>stock = {\"A12\": 10}\nstock[\"A12\"] = 13\nstock[\"B05\"] = 5\nprint(stock)\ndel stock[\"A12\"]\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'A12': 13, 'B05': 5}\n{'B05': 5}</pre></div>\n<p>既存キーへの代入は対応する値を置き換え、存在しないキーへの代入は組を追加します。delは指定キーの組を削除する文です。一つのキーには一つの値が対応します。同じキーを重ねて指定すれば後の値が残ります。同じ値を持つ異なるキーは使えます。現在のPythonの辞書は挿入順序を保持しますが、それは整数の位置で取得できるという意味ではありません。</p>\n<p>キーが同じというのは、記述や型が同じという意味だけではありません。例えば整数1と浮動小数点数1.0は等しく、辞書では同じキーとして扱われます。</p>\n<pre><code>d = {1: \"先\", 1.0: \"後\"}\nprint(len(d))\nprint(d[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1\n後</pre></div>\n<p>キーから値は一つに決まりますが、値からキーが一つに決まるとは限りません。例えばAとBの両方が120円なら、価格120円だけで商品コードを一意に特定できません。</p>\n<h3>キーが存在しない場合</h3>\n<pre><code>prices = {\"A12\": 120}\nprint(prices[\"C31\"])</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：KeyError</p>\n\n<p>存在しないキーで角括弧による取得を行うと<span data-reviewed-term=\"key_error\">KeyError</span>が発生します。0やNoneが自動的に返るわけではありません。キーの存在を調べてから取得する方法を次節で扱います。{}は空の辞書です。通常、整数や文字列をキーとして使えますが、リストはキーにできません。正式な条件の説明はハッシュを扱う後続章へ分けます。</p>\n",
+      "after": "<p>商品コードA12の商品は120円、B05の商品は250円とします。価格だけを順にリストへ入れると、どの位置がどの商品を表すかも管理しなければなりません。コードから対応する価格を直接取得したい場合は<span data-reviewed-term=\"dict_type\">辞書</span>（dict）が適しています。</p>\n<p>対応関係を表す構造を<span data-reviewed-term=\"mapping_concept\">マッピング</span>と呼びます。検索する識別情報が<span data-reviewed-term=\"dict_key\">キー</span>、対応する対象が<span data-reviewed-term=\"dict_value\">値</span>です。波括弧の内側にキー: 値という組をコンマで区切って書きます。一組を辞書の<span data-reviewed-term=\"dict_item\">項目</span>と呼びます。</p>\n<pre><code>prices = {\"A12\": 120, \"B05\": 250}\nprint(prices[\"B05\"])\nprint(len(prices))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>250\n2</pre></div>\n<p>角括弧を使う点はリストと似ていますが、辞書で指定するのは順番の位置ではなくキーです。下の表は各キーと値の対応を示しています。B05を指定した場合、キーがB05の行から右の250を取得します。行番号を指定しているわけではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">キー</th><th scope=\"col\">対応する価格</th></tr></thead><tbody><tr><td>\"A12\"</td><td>120</td></tr><tr><td>\"B05\"</td><td>250</td></tr></tbody></table></div>\n<pre><code>stock = {10: 4, 0: 7}\nprint(stock[0])\nprint(stock[10])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>7\n4</pre></div>\n<h3>更新・追加・削除</h3>\n<pre><code>stock = {\"A12\": 10}\nstock[\"A12\"] = 13\nstock[\"B05\"] = 5\nprint(stock)\ndel stock[\"A12\"]\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>{'A12': 13, 'B05': 5}\n{'B05': 5}</pre></div>\n<p>既存キーへの代入は対応する値を置き換え、存在しないキーへの代入は組を追加します。delは指定キーの組を削除する文です。一つのキーには一つの値が対応します。同じキーを重ねて指定すれば後の値が残ります。同じ値を持つ異なるキーは使えます。現在のPythonの辞書は挿入順序を保持しますが、それは整数の位置で取得できるという意味ではありません。</p>\n<p>キーが同じというのは、記述や型が同じという意味だけではありません。例えば整数1と浮動小数点数1.0は等しく、辞書では同じキーとして扱われます。</p>\n<pre><code>d = {1: \"先\", 1.0: \"後\"}\nprint(len(d))\nprint(d[1])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1\n後</pre></div>\n<p>キーから値は一つに決まりますが、値からキーが一つに決まるとは限りません。例えばAとBの両方が120円なら、価格120円だけで商品コードを一意に特定できません。</p>\n<h3>キーが存在しない場合</h3>\n<pre><code>prices = {\"A12\": 120}\nprint(prices[\"C31\"])</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：KeyError</p>\n\n<p>存在しないキーで角括弧による取得を行うと<span data-reviewed-term=\"key_error\">KeyError</span>が発生します。0やNoneが自動的に返るわけではありません。キーの存在を調べてから取得する方法を次節で扱います。{}は空の辞書です。通常、整数や文字列をキーとして使えますが、リストはキーにできません。正式な条件の説明はハッシュを扱う後続章へ分けます。</p>\n\n<h3>キーを変えて取得先を確認する</h3><p>下の操作欄で三つの独立したコードを切り替えます。上の枠の角括弧内が指定するキー、中央はどの組を選んだか、下は得られる出力または例外の種類です。商品コードB05は250に対応します。整数のキー0は先頭の位置ではなく、キー0に対応する7を取得します。登録のないC31では取得する組がないのでKeyErrorになります。表の行の順序だけで結果を判断しないでください。</p><div id=\"r7-choice-model\" class=\"demo\"></div>",
+      "reason": "旧8.7のキー選択操作を新版本文へ回収"
+    },
+    {
+      "issue": "X-55",
+      "chapter": 8,
+      "lesson": "dictionary",
+      "path": "r7_model",
+      "before": null,
+      "before_absent": true,
+      "after": {
+        "label": "辞書から取得するキー",
+        "rows": [
+          {
+            "choice": "登録済み文字列キー B05",
+            "code": "prices = {\"A12\": 120, \"B05\": 250}\nprint(prices[\"B05\"])",
+            "state": "キーB05 → 値250",
+            "stdout": "250\n"
+          },
+          {
+            "choice": "整数キー 0",
+            "code": "stock = {10: 4, 0: 7}\nprint(stock[0])",
+            "state": "位置0ではない。キー0 → 値7",
+            "stdout": "7\n"
+          },
+          {
+            "choice": "未登録キー C31",
+            "code": "prices = {\"A12\": 120, \"B05\": 250}\nprint(prices[\"C31\"])",
+            "state": "C31に対応する組がない。値を取得できず例外。",
+            "stdout": "",
+            "error": "KeyError"
+          }
+        ]
+      },
+      "reason": "新規操作3条件の実行ケースと観測内容"
+    },
+    {
+      "issue": "X-56",
+      "chapter": 8,
+      "lesson": "sets",
+      "path": "detail",
+      "before": "<p>関連旧教材：<a href=\"#lesson/8.10\">旧8.10 集合</a>、<a href=\"#lesson/8.11\">旧8.11 集合演算</a>。frozensetは要素の追加・削除ができない集合型です。a |= b等は元のsetを変更し得るのでa = a | bと区別します。位置を指定するs[0]はTypeErrorになります。通常のsetを別のsetの要素にすることもできません。これらのハッシュ可能性・frozensetの詳細は第9章「キーとして使えるもの」（hashable）で扱います。詳細は公式標準型を参照。</p>\n",
+      "after": "<p>関連旧教材：<a href=\"#lesson/8.10\">旧8.10 集合</a>、<a href=\"#lesson/8.11\">旧8.11 集合演算</a>。frozensetは要素の追加・削除ができない集合型です。a |= b等は元のsetを変更し得るのでa = a | bと区別します。位置を指定するs[0]はTypeErrorになります。通常のsetを別のsetの要素にすることもできません。これらのハッシュ可能性・frozensetの詳細は第9章「キーとして使えるもの」（hashable）で扱います。詳細は公式標準型を参照。</p>\n<h3>任意：和集合を作る操作と集合自体の更新</h3><p>別々の例でa = {1}、b = aを実行します。a = a | {2}なら新しい集合をaに対応させ、bは{1}のままです。a |= {2}なら組み込みsetの内容を更新するため、bからも{1, 2}が見えます。どちらもaの内容は同じように見えますが、共有している別の名前からの結果が異なります。出力順に依存しないようsorted(b)で調べると、前者は[1]、後者は[1, 2]です。旧8.11の参照共有の演習も必要時に利用できます。</p>",
+      "reason": "旧8.11の集合複合代入の共有状態を具体例で復元"
     }
   ],
   "base_blobs": [
@@ -5546,7 +5698,12 @@
     "object-min",
     "rebind",
     "compare",
-    "mutate"
+    "mutate",
+    "range",
+    "copy",
+    "scope",
+    "dictionary",
+    "sets"
   ],
   "one_hop_candidates": [
     "expect",
@@ -5584,6 +5741,7 @@
     "count-filter",
     "while-loop",
     "loop-control",
+    "nested-loop",
     "tuple",
     "dictionary",
     "dict-walk",
@@ -5593,8 +5751,10 @@
     "object-model",
     "identity",
     "sharing",
+    "copy",
     "args-object",
     "typing",
+    "hashable",
     "object-check",
     "symbols",
     "token",
@@ -5652,6 +5812,7 @@
     "format",
     "representation-check",
     "module",
+    "import-execution",
     "packages",
     "install",
     "docs-api",
@@ -5825,6 +5986,11 @@
     "rebind",
     "compare",
     "mutate",
+    "range",
+    "copy",
+    "scope",
+    "dictionary",
+    "sets",
     "entry-check",
     "statement",
     "state-check",
@@ -5839,7 +6005,6 @@
     "slice",
     "text-ops",
     "sequence-check",
-    "range",
     "accumulate",
     "count-filter",
     "while-loop",
@@ -5847,15 +6012,12 @@
     "nested-loop",
     "loop-check",
     "tuple",
-    "dictionary",
-    "sets",
     "nested-data",
     "choose-structure",
     "structure-check",
     "object-model",
     "identity",
     "sharing",
-    "copy",
     "typing",
     "hashable",
     "symbols",
@@ -5867,7 +6029,6 @@
     "debug",
     "raise-cleanup",
     "debug-check",
-    "scope",
     "arguments",
     "defaults",
     "effects",
@@ -5939,6 +6100,7 @@
     "X-38: 旧2.6.1/2.6.3の言語横断比較を第10章任意詳細に復元。",
     "旧第3章15節主要単位を実成果物の本文で比較。X-39 repr、X-40 文字列の真理値テスト、X-41 複数料金の検査例。2章差分再適用・全設問等保全。第28章の12候補除外追加。",
     "旧残44節の主要説明単位比較と10箇所の説明回収。複合語に限定した118群の除外候補追加。変更章の全差分再適用・今回変更以外の完全一致。",
-    "X-52: 旧辞典の代入文・比較式と操作用ページカードの名称衝突を実成果物で確認。操作専用辞典2項目を追加し12節13リンク移管。本文文字列・既存カード内容・演習不変。既存辞典項目も不変。隔離previewに新規キー限定検査を追加。"
+    "X-52: 旧辞典の代入文・比較式と操作用ページカードの名称衝突を実成果物で確認。操作専用辞典2項目を追加し12節13リンク移管。本文文字列・既存カード内容・演習不変。既存辞典項目も不変。隔離previewに新規キー限定検査を追加。",
+    "X-53/55/56: 4リンク初出移動、旧8.7操作3ケースの復元、旧8.11集合の共有例を補足。非変更部分保全。"
   ]
 }
