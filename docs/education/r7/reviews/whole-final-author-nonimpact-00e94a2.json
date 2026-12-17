@@ -1,0 +1,1362 @@
+{
+  "schema": "r7-whole-final-author-nonimpact-v1",
+  "role": "author",
+  "candidate": "00e94a2f8b86f4c876beb07f604d48793de05291",
+  "previous_candidate": "0fb1f6020d31e29fcd97af1ed49c947d50987ce8",
+  "previous_review_blob": "722b45678328b791bda839c58f73e2e876dea744",
+  "source": {
+    "artifact": 17077750433,
+    "digest": "b15b3b00e6dc5ce9429c9aaba94933b673769b072bd252cf473cb997c820ace3",
+    "verified_zip_crc": true,
+    "verified_sha256": true,
+    "source": "prior successful HTML lesson data; changed prerequisite issue delta reasons; prior independent scope"
+  },
+  "rows": [
+    {
+      "id": "entry-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "run",
+        "language",
+        "run-modes",
+        "expect"
+      ],
+      "direct_prerequisite_changes": [
+        "expect"
+      ],
+      "prerequisite_issues": [
+        "X-05"
+      ],
+      "reason": "AIの一例合格と他条件確認、期待27と実出力12の区別はAI一般/生成AIの定義明確化に依存しない。",
+      "fingerprint_before_correction": "6d88f4bdef01ddd937eae43bc4edd2d77d583cf52c9f3da3f7dfda7f1156ba76",
+      "prior_evidence": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "statement",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "name",
+        "rebind",
+        "expr"
+      ],
+      "direct_prerequisite_changes": [
+        "name",
+        "rebind"
+      ],
+      "prerequisite_issues": [
+        "X-52"
+      ],
+      "reason": "代入文全体と右辺の式、式文・出力なしを区別。代入操作カード分離で文の分類・物理行/論理行の正答は変わらない。",
+      "fingerprint_before_correction": "c516e3d2cc26534b9ba6828d078f5b3721d8e2348d2fae3c79f05b9c1793dce0",
+      "prior_evidence": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "state-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "name-rules",
+        "rebind",
+        "statement",
+        "unbound"
+      ],
+      "direct_prerequisite_changes": [
+        "name-rules",
+        "rebind",
+        "unbound"
+      ],
+      "prerequisite_issues": [
+        "X-31",
+        "X-52"
+      ],
+      "reason": "再束縛・未設定名・誤記の読解。操作名の分離と束縛解除の任意説明は既存の名前追跡を変更しない。",
+      "fingerprint_before_correction": "adc18328b4efe83e6e3c5b64998a4e1fb620c9f4742888d3a6cc3a73ba9346fe",
+      "prior_evidence": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "define",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "call",
+        "return-value",
+        "statement"
+      ],
+      "direct_prerequisite_changes": [
+        "call",
+        "return-value"
+      ],
+      "prerequisite_issues": [
+        "X-32",
+        "X-39",
+        "X-45",
+        "X-52"
+      ],
+      "reason": "def本体は呼出しまで動かず、仮引数n・returnを区別。引数/sep/end/表示の補足はこの例の規則を変えない。",
+      "fingerprint_before_correction": "bda31a0d327f89d8b3655eeee1dc4f402e6740bb5c6702d98c0fb92ce1707bfd",
+      "prior_evidence": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "call-frame",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "define",
+        "rebind",
+        "object-min"
+      ],
+      "direct_prerequisite_changes": [
+        "rebind",
+        "object-min"
+      ],
+      "prerequisite_issues": [
+        "X-52"
+      ],
+      "reason": "外側n=100と各呼出しのn、NameErrorと戻り値の区別は束縛用語分離後も成立。",
+      "fingerprint_before_correction": "495a8a00c6c66bafcf48d02ef50ef65796efa50ef9380ea3fa886ff80ef42d09",
+      "prior_evidence": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "function-contract",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "define",
+        "expect",
+        "return-value"
+      ],
+      "direct_prerequisite_changes": [
+        "expect",
+        "return-value"
+      ],
+      "prerequisite_issues": [
+        "X-05",
+        "X-39",
+        "X-52"
+      ],
+      "reason": "整数を2倍して返す仕様、Noneと表示を区別。一例の結果を仕様の証明としない。生成AI定義・表示補足に依存しない。",
+      "fingerprint_before_correction": "40938a2d8d7f9a592687f692f1c38bc40b98111969abe63519ea5b0d138f3eb5",
+      "prior_evidence": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "if-basic",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "compare",
+        "define",
+        "statement"
+      ],
+      "direct_prerequisite_changes": [
+        "compare"
+      ],
+      "prerequisite_issues": [
+        "X-52"
+      ],
+      "reason": "stock==0の組込み整数比較、本文が真偽値を得る例に限定している。比較操作の定義範囲と矛盾せずW-01にも適合。",
+      "fingerprint_before_correction": "b9e880565d635c1670278583882ce9d10456bfd298b2d5f43020bc54444ccd14",
+      "prior_evidence": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "boolean-logic",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "compare",
+        "if-basic"
+      ],
+      "direct_prerequisite_changes": [
+        "compare"
+      ],
+      "prerequisite_issues": [
+        "X-52"
+      ],
+      "reason": "左右が真偽値の場合と明記。組込みboolのand/or/notの正答不変。",
+      "fingerprint_before_correction": "4d442d4bd122c6baf9af379629633797c5097182f79c7a484bb3da92d0642f6f",
+      "prior_evidence": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "short-circuit",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "boolean-logic",
+        "arith"
+      ],
+      "direct_prerequisite_changes": [],
+      "prerequisite_issues": [],
+      "reason": "正整数peopleの比較、右辺未評価と失敗の順序。組込み真偽値の範囲が明記されている。",
+      "fingerprint_before_correction": "3457f563fd3bb16cc187957b4efec40b0656aae6884b12089d8bd7acbf621533",
+      "prior_evidence": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "nested-if",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "if-else",
+        "define"
+      ],
+      "direct_prerequisite_changes": [
+        "if-else"
+      ],
+      "prerequisite_issues": [
+        "X-49",
+        "X-63",
+        "X-64"
+      ],
+      "reason": "地域外なら金額比較未評価、字下げによるelseの所属。独立ifの状態更新追加はこの入れ子例を変えない。",
+      "fingerprint_before_correction": "a8f198bb98425dc43acaa77bb98bdf2c13c32aca09811b8458cf0c77ac97d343",
+      "prior_evidence": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "index",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "sequence",
+        "expr"
+      ],
+      "direct_prerequisite_changes": [
+        "sequence"
+      ],
+      "prerequisite_issues": [
+        "X-51"
+      ],
+      "reason": "位置番号と要素取得、リスト/文字列の型とIndexError。言語一般とPythonの区別を詳細追加してもPythonの位置規則不変。",
+      "fingerprint_before_correction": "815e33398a77491c6280ad1e2685b6c67f78d6f711496d49978b6e77c2ee5ff7",
+      "prior_evidence": "docs/education/r7/reviews/chapter7-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "text-ops",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "slice",
+        "method",
+        "return-value"
+      ],
+      "direct_prerequisite_changes": [
+        "method",
+        "return-value"
+      ],
+      "prerequisite_issues": [
+        "X-26",
+        "X-39",
+        "X-52"
+      ],
+      "reason": "strip/splitで元文字列と取得結果を分ける。リストのappend/extendの共有例追加とreturn/表示の補足は不変型の説明に影響しない。",
+      "fingerprint_before_correction": "b38eef881f79344cd4cca5c405030caf7e599b5f0b9554bb3d51cb949ee60a27",
+      "prior_evidence": "docs/education/r7/reviews/chapter7-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "sequence-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "index",
+        "slice",
+        "mutate",
+        "method",
+        "text-ops"
+      ],
+      "direct_prerequisite_changes": [
+        "mutate",
+        "method"
+      ],
+      "prerequisite_issues": [
+        "X-26",
+        "X-52",
+        "X-57"
+      ],
+      "reason": "スライスのリスト型、別名の共有、appendの戻り値と変更の区別。操作/文の分離と共有補足に整合。",
+      "fingerprint_before_correction": "1ff049ac6bd24db3602f087409c872f5238360cc69ae015ebc1b57cbb926329f",
+      "prior_evidence": "docs/education/r7/reviews/chapter7-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "count-filter",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "accumulate",
+        "if-basic",
+        "method"
+      ],
+      "direct_prerequisite_changes": [
+        "accumulate",
+        "method"
+      ],
+      "prerequisite_issues": [
+        "X-26",
+        "X-52",
+        "X-65"
+      ],
+      "reason": "正の整数だけ数えappendで新規リストを作る。accumulateの反復・代入カードとmethodの追加単位の補足に整合。",
+      "fingerprint_before_correction": "8c2ba40568fe321f695cc011e3d7fe44dac0c6c1a782e0a50fac4834eda4f5f0",
+      "prior_evidence": "docs/education/r7/reviews/chapter8-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "loop-control",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "for-items",
+        "while-loop",
+        "if-basic"
+      ],
+      "direct_prerequisite_changes": [
+        "for-items",
+        "while-loop"
+      ],
+      "prerequisite_issues": [
+        "X-02",
+        "X-06",
+        "X-52",
+        "X-62"
+      ],
+      "reason": "break/continueで取得・更新を飛ばす。forの代入操作の明確化とwhile評価のカードは動作を変えない。",
+      "fingerprint_before_correction": "22d9305642b36a944aaf524672de554e8647c1c79a7e0b86633753c2f24418fc",
+      "prior_evidence": "docs/education/r7/reviews/chapter8-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "nested-loop",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "range",
+        "loop-control",
+        "nested-if"
+      ],
+      "direct_prerequisite_changes": [
+        "range"
+      ],
+      "prerequisite_issues": [
+        "X-53"
+      ],
+      "reason": "二重反復の6回表示と最内側break。rangeの初出移動は反復範囲を変更しない。",
+      "fingerprint_before_correction": "00c8c7278cceac7664031aaf0e1e958351330868176389bbd44fcdaa64debbad",
+      "prior_evidence": "docs/education/r7/reviews/chapter8-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "structure-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "choose-structure",
+        "loop-check"
+      ],
+      "direct_prerequisite_changes": [
+        "choose-structure",
+        "loop-check"
+      ],
+      "prerequisite_issues": [
+        "X-62",
+        "X-65"
+      ],
+      "reason": "注文記録の重複と集合、辞書のキー取得、0/未登録。重要語カード追加はデータ選択・検査条件を変更しない。",
+      "fingerprint_before_correction": "d3f3e7758a367e9ca9a4d0a55c4373e5253756a7eafd268df813a35fe818eb63",
+      "prior_evidence": "docs/education/r7/reviews/chapter9-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "object-model",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "object-min",
+        "mutate",
+        "tuple"
+      ],
+      "direct_prerequisite_changes": [
+        "object-min",
+        "mutate",
+        "tuple"
+      ],
+      "prerequisite_issues": [
+        "X-52",
+        "X-57",
+        "X-65"
+      ],
+      "reason": "値・型・同一性の三観点、同じ内容の別リスト、bool/intの区別。代入操作と共有例補足に整合。",
+      "fingerprint_before_correction": "f64a72bab2aff5aa701bafd27c6d854e445156ebcc9137dbe65ee0af9d4612db",
+      "prior_evidence": "docs/education/r7/reviews/chapter10-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "identity",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "object-model",
+        "compare"
+      ],
+      "direct_prerequisite_changes": [
+        "compare"
+      ],
+      "prerequisite_issues": [
+        "X-52"
+      ],
+      "reason": "==とisの比較をリストで確認。等価性と同一性の区別は比較操作辞典分離と整合し、W-02の前提を保持。",
+      "fingerprint_before_correction": "f8a55abcd2d74565f2ee98f189082bf448f48bd0f0e0418ca191a81d31ce0aca",
+      "prior_evidence": "docs/education/r7/reviews/chapter10-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "sharing",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "identity",
+        "mutate",
+        "method"
+      ],
+      "direct_prerequisite_changes": [
+        "mutate",
+        "method"
+      ],
+      "prerequisite_issues": [
+        "X-26",
+        "X-52",
+        "X-57"
+      ],
+      "reason": "b=aの別名、appendによる共有対象の変更と再束縛。append/extendの追加説明は同じ原理。",
+      "fingerprint_before_correction": "f0ab9ab74a7c55a4b33795c6f8e53b22b17af31d79a8d612eac48d04f5622d66",
+      "prior_evidence": "docs/education/r7/reviews/chapter10-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "typing",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "object-model",
+        "rebind",
+        "type"
+      ],
+      "direct_prerequisite_changes": [
+        "rebind"
+      ],
+      "prerequisite_issues": [
+        "X-52"
+      ],
+      "reason": "xが整数から文字列へ再束縛されてもoldの型はint。用語リンク分離は対象と名前の区別を変えない。",
+      "fingerprint_before_correction": "4d6d79532234fd355c06ab312866255d944a8f01142f32fc6aa745b0526c9045",
+      "prior_evidence": "docs/education/r7/reviews/chapter10-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "symbols",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "operator",
+        "name-rules",
+        "define",
+        "if-basic"
+      ],
+      "direct_prerequisite_changes": [
+        "name-rules"
+      ],
+      "prerequisite_issues": [
+        "X-52"
+      ],
+      "reason": "記号の役割を文脈で区別、引用符内の+はデータ。名前規則の操作辞典分離は記号の構文分類を変えない。",
+      "fingerprint_before_correction": "61c5069c7d6a924b0a05a0036b74964148f4b3440dfbe37a413f528f114ea65b",
+      "prior_evidence": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "expression-statement",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "syntax",
+        "lines",
+        "call",
+        "return-value"
+      ],
+      "direct_prerequisite_changes": [
+        "syntax",
+        "lines",
+        "call",
+        "return-value"
+      ],
+      "prerequisite_issues": [
+        "X-32",
+        "X-37",
+        "X-39",
+        "X-45",
+        "X-52",
+        "X-58",
+        "X-60",
+        "X-62",
+        "X-63"
+      ],
+      "reason": "代入文/式/部分式/式文を構造で区別。三観点復元、言語横断の任意詳細、呼出し・返値補足と整合。",
+      "fingerprint_before_correction": "958972e6e5b885ae1298c86c21d59ce1d97234f750fbc9d5ebb086f900d4ad97",
+      "prior_evidence": "docs/education/r7/reviews/assessment-f25-f27-final-independent.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "failure-kinds",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "syntax",
+        "unbound",
+        "boundary"
+      ],
+      "direct_prerequisite_changes": [
+        "syntax",
+        "unbound",
+        "boundary"
+      ],
+      "prerequisite_issues": [
+        "X-31",
+        "X-33",
+        "X-52",
+        "X-58",
+        "X-60",
+        "X-62",
+        "X-63"
+      ],
+      "reason": "構文不成立・実行例外・仕様不一致を分離。字句構文の補足、未束縛例、入力と認可の区別を含めても失敗分類不変。",
+      "fingerprint_before_correction": "399abf4341af969783317e51541a1608e0c5983751f6f55ec372b89e1f2d0483",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "debug",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "traceback",
+        "expect",
+        "loop-check"
+      ],
+      "direct_prerequisite_changes": [
+        "expect",
+        "loop-check"
+      ],
+      "prerequisite_issues": [
+        "X-05",
+        "X-65"
+      ],
+      "reason": "期待400と実際50、反復ごとの初期化。生成AIの定義と関数カード補強で原因診断・正答は変化しない。",
+      "fingerprint_before_correction": "7271dc1593c845de18edbc51a4e0fc373b8a7feddf29cacf0c7fea7ab1909fea",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "raise-cleanup",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "handle",
+        "function-contract"
+      ],
+      "direct_prerequisite_changes": [
+        "handle"
+      ],
+      "prerequisite_issues": [
+        "X-29"
+      ],
+      "reason": "負数のValueError、finallyの実行と返値。例外処理が状態取消ではないという補強に矛盾しない。",
+      "fingerprint_before_correction": "6b747cc975329d096d350a3d480db70bdd5601bcfba894ded52071a8015145c3",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "debug-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "debug",
+        "validate"
+      ],
+      "direct_prerequisite_changes": [
+        "validate"
+      ],
+      "prerequisite_issues": [
+        "X-29",
+        "X-50"
+      ],
+      "reason": "境界30の例、失敗入力と既存成功入力の再検査。厳格な入力検証の詳細追加は境界の仕様を変えない。",
+      "fingerprint_before_correction": "8efa8916730b0243aca3151b6c473f4d2fac5045fd841ea3956a57c660bb9ba7",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "arguments",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "function-contract",
+        "args-object",
+        "scope"
+      ],
+      "direct_prerequisite_changes": [
+        "args-object",
+        "scope"
+      ],
+      "prerequisite_issues": [
+        "X-03",
+        "X-08",
+        "X-28",
+        "X-53",
+        "X-62",
+        "X-65"
+      ],
+      "reason": "scaleの既定値、位置/名前指定、仮引数の束縛。局所名と対象共有の区別、scope補強に整合。",
+      "fingerprint_before_correction": "235ecd38c765a8648e563b3a3f8d8466552cdf1b1046b419dca2f317483865bb",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "design-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "decompose",
+        "scope",
+        "defaults",
+        "effects",
+        "recursion"
+      ],
+      "direct_prerequisite_changes": [
+        "decompose",
+        "scope",
+        "defaults",
+        "effects",
+        "recursion"
+      ],
+      "prerequisite_issues": [
+        "X-30",
+        "X-53",
+        "X-62",
+        "X-65"
+      ],
+      "reason": "補正計算と表示の責務、元リスト保全、引数/戻り値。分割・既定値・副作用・再帰上限の補足は既存契約を変えない。",
+      "fingerprint_before_correction": "8e3723a5e0e8ef60ed3e0dcec36e9597a06020df449cfaa442e256057c1bda11",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "partition",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "test-oracle",
+        "validate"
+      ],
+      "direct_prerequisite_changes": [
+        "test-oracle",
+        "validate"
+      ],
+      "prerequisite_issues": [
+        "X-01",
+        "X-23",
+        "X-29",
+        "X-50",
+        "X-57",
+        "X-59"
+      ],
+      "reason": "15〜90の整数と代表境界、別条件の分割。期待値は仕様から決める補強、形式/範囲の別検査と整合。",
+      "fingerprint_before_correction": "ff32431bcaee4a9344273f51328919b7e79aef4e6f64a7bec8e47a9d34ae3eea",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "paths",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "computer-system",
+        "run-modes"
+      ],
+      "direct_prerequisite_changes": [
+        "computer-system"
+      ],
+      "prerequisite_issues": [
+        "X-14",
+        "X-37"
+      ],
+      "reason": "相対パスは作業ディレクトリを基準とする。CPU/RAM/SSD任意詳細、環境の説明補強と非衝突。",
+      "fingerprint_before_correction": "12539902e0b57193086eea8e760ec8084dfa0abde66447ebaa330982834c6fc6",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "git-branch",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "git-basics"
+      ],
+      "direct_prerequisite_changes": [
+        "git-basics"
+      ],
+      "prerequisite_issues": [
+        "X-15"
+      ],
+      "reason": "ブランチは履歴先端、mainとtrialの分離、未記録変更の保全。Gitの観察手順補足に整合。",
+      "fingerprint_before_correction": "c171bf659da806f55b4c1852a58412587fe5e45c34762f0199c00841555ff73d",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "env-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "env",
+        "git-branch"
+      ],
+      "direct_prerequisite_changes": [
+        "env"
+      ],
+      "prerequisite_issues": [
+        "X-15"
+      ],
+      "reason": "Pythonの版と作業場所、相対パスと履歴を切り分ける。envの観測手順補足は正答を変更しない。",
+      "fingerprint_before_correction": "c9a0faac8c2b01b53d79e40932e0dda4c38b304a4a2a98d53d258aaa2da5548a",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "measure",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "complexity",
+        "choose-structure",
+        "test-quality"
+      ],
+      "direct_prerequisite_changes": [
+        "complexity",
+        "choose-structure",
+        "test-quality"
+      ],
+      "prerequisite_issues": [
+        "X-17",
+        "X-24",
+        "X-62"
+      ],
+      "reason": "比較回数と実測時間を区別、同じデータ/環境で計測、正しさを先に確認。計算量とテスト品質の補足に整合。",
+      "fingerprint_before_correction": "0424cda5d8aaecddcab61a14f9da1186dc59643c812b09fcb829f09565b1305f",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "algo-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "correctness",
+        "measure"
+      ],
+      "direct_prerequisite_changes": [
+        "correctness"
+      ],
+      "prerequisite_issues": [
+        "X-13",
+        "X-24",
+        "X-57",
+        "X-59",
+        "X-65"
+      ],
+      "reason": "空リストの探索、整列の前提、操作回数。正しさの証明例/反復用語の補足は探索仕様に影響しない。",
+      "fingerprint_before_correction": "2a9ac763d6e45b49a450ad65b4a6a1b78fe0334ae7916ac0cf43f38681e9beab",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "convert",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "input-convert",
+        "number-model",
+        "handle"
+      ],
+      "direct_prerequisite_changes": [
+        "input-convert",
+        "number-model",
+        "handle"
+      ],
+      "prerequisite_issues": [
+        "X-25",
+        "X-29",
+        "X-36",
+        "X-41",
+        "X-46"
+      ],
+      "reason": "整数変換と床除算、識別番号の表記、変換可能と妥当性の区別。floatの近似や例外と取消の補足と整合。",
+      "fingerprint_before_correction": "db09e044937eb9a458ccb2e61223c6988c3b1841e8cc5d8f0eddfa8d06616578",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "module",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "decompose",
+        "paths",
+        "env",
+        "scope"
+      ],
+      "direct_prerequisite_changes": [
+        "decompose",
+        "env",
+        "scope"
+      ],
+      "prerequisite_issues": [
+        "X-15",
+        "X-30",
+        "X-53",
+        "X-62",
+        "X-65"
+      ],
+      "reason": "math.sqrtとcalcの名前空間、importの束縛。分割・環境・scopeの補足でモジュールの意味を変えない。",
+      "fingerprint_before_correction": "f0a51b04801e3d3a22a8ffa43bf100b27af232899ef75866f0d98551b246cecf",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "import-execution",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "module",
+        "run-modes",
+        "scope"
+      ],
+      "direct_prerequisite_changes": [
+        "scope"
+      ],
+      "prerequisite_issues": [
+        "X-53",
+        "X-62",
+        "X-65"
+      ],
+      "reason": "トップレベル初期化と__main__条件、再importの通常動作。scopeの初出/カード追加に非影響。",
+      "fingerprint_before_correction": "b2755c8d05a7e86afc0fe457df08f104a3bf3f28a1baf4a28bc1a2b5d6423cbf",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "standard-tools",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "docs-api",
+        "copy",
+        "rounding",
+        "paths"
+      ],
+      "direct_prerequisite_changes": [
+        "docs-api",
+        "copy",
+        "rounding"
+      ],
+      "prerequisite_issues": [
+        "X-15",
+        "X-25",
+        "X-53"
+      ],
+      "reason": "浅いコピーとdeepcopyの共有、用途別ライブラリ。公式資料の確認とcopyリンク移動、丸め補足に整合。",
+      "fingerprint_before_correction": "7b912209e8949e2f91885fbbe44053ee6ccc6378696fef81b924ad669f2f4af3",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "with-file",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "file-io",
+        "raise-cleanup"
+      ],
+      "direct_prerequisite_changes": [
+        "file-io"
+      ],
+      "prerequisite_issues": [
+        "X-18"
+      ],
+      "reason": "with終了時のcloseと保存失敗の可能性を区別。file-io補強、例外が取消ではない原則に整合。",
+      "fingerprint_before_correction": "639da2daee86a2fa39a1aff72687201bd411b91907cee8e2f119e8dabfdd2691",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "file-errors",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "with-file",
+        "validate",
+        "paths"
+      ],
+      "direct_prerequisite_changes": [
+        "validate"
+      ],
+      "prerequisite_issues": [
+        "X-29",
+        "X-50"
+      ],
+      "reason": "指定パス/作業位置、権限・途中書込み、保全。validateの形式と範囲の検査補足は例外の意味を変えない。",
+      "fingerprint_before_correction": "ba0ec76dd5623408756bef5e7d6a22fb55e326ccb39fbd8dcd884bb0c9f7d992",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "file-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "csv",
+        "json",
+        "file-errors",
+        "test-quality"
+      ],
+      "direct_prerequisite_changes": [
+        "csv",
+        "json",
+        "test-quality"
+      ],
+      "prerequisite_issues": [
+        "X-17",
+        "X-18"
+      ],
+      "reason": "CSV数量の数値変換、JSONと元データ保全、異常入力/書込みの検査。各形式の補足とtest-qualityに整合。",
+      "fingerprint_before_correction": "52177ded036d7b3f7d2f0cf6cc80ec896415e3edbca22cea30c72840147fa8cc",
+      "prior_evidence": "docs/education/r7/reviews/chapter11121314151617181920-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "requirements",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "file-check",
+        "expect",
+        "core-gate"
+      ],
+      "direct_prerequisite_changes": [
+        "expect",
+        "core-gate"
+      ],
+      "prerequisite_issues": [
+        "X-05",
+        "X-23",
+        "X-65"
+      ],
+      "reason": "利用者の集計対象・結果・保全を先に定める。生成AIの定義と料金の設問明確化は要件の意味を変更しない。",
+      "fingerprint_before_correction": "0c137a43c42db62afa9880e6e4f9e69f3a07bb36b342547db28ce77d81dd25ec",
+      "prior_evidence": "docs/education/r7/reviews/chapter21222324-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "tradeoffs",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "design-model",
+        "measure",
+        "decompose",
+        "file-check"
+      ],
+      "direct_prerequisite_changes": [
+        "design-model",
+        "decompose"
+      ],
+      "prerequisite_issues": [
+        "X-17",
+        "X-30"
+      ],
+      "reason": "CSV/JSON、入れ子と型、分割コスト。設計モデル・分割の前提補足と整合。",
+      "fingerprint_before_correction": "bff36aa8fef6b2ebf894c966aa747ae96829b8bbabab8f29c50d72c4773d0e4e",
+      "prior_evidence": "docs/education/r7/reviews/chapter21222324-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "plan",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "acceptance",
+        "tradeoffs",
+        "git-branch",
+        "test-level"
+      ],
+      "direct_prerequisite_changes": [
+        "acceptance",
+        "test-level"
+      ],
+      "prerequisite_issues": [
+        "X-18",
+        "X-19",
+        "X-23"
+      ],
+      "reason": "依存する作業と検査、対象版と完了範囲。受入条件・検査レベルの説明補強は依存関係の正答を変えない。",
+      "fingerprint_before_correction": "7f4e2fbca55dd8624c0526ce7cc6f5ed29c9242dba46d91e7df331c382d9aae0",
+      "prior_evidence": "docs/education/r7/reviews/chapter21222324-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "design-review",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "plan",
+        "design-model"
+      ],
+      "direct_prerequisite_changes": [
+        "design-model"
+      ],
+      "prerequisite_issues": [
+        "X-17"
+      ],
+      "reason": "未確定要件、期待値、ID一意性、元データ保全。設計モデルの具体化と矛盾しない。",
+      "fingerprint_before_correction": "d695afdbbd6c7067ddac5162383c53ccb4eb77a3a835e0945835fb8d87bc6386",
+      "prior_evidence": "docs/education/r7/reviews/chapter21222324-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "http",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "network",
+        "docs-api"
+      ],
+      "direct_prerequisite_changes": [
+        "network",
+        "docs-api"
+      ],
+      "prerequisite_issues": [
+        "X-15",
+        "X-20",
+        "X-22"
+      ],
+      "reason": "URL、状態コードと本文の契約、応答なしを区別。ネットワークの同一PC例と公式資料の確認補足に整合。",
+      "fingerprint_before_correction": "855edd75b793c448656787ca8b4637ac95fb8580c1d7c9eb055510b493507c48",
+      "prior_evidence": "docs/education/r7/reviews/chapter21222324-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "http-code",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "api-contract",
+        "module",
+        "handle",
+        "docs-api"
+      ],
+      "direct_prerequisite_changes": [
+        "api-contract",
+        "handle",
+        "docs-api"
+      ],
+      "prerequisite_issues": [
+        "X-15",
+        "X-20",
+        "X-29",
+        "X-54"
+      ],
+      "reason": "模擬応答の範囲、符号化、タイムアウトでコード未確認。API契約のカード、例外と取消の区別に整合。",
+      "fingerprint_before_correction": "fe8a82e9fb3eed222b5719fa7c2333d17b625a9e3ca1909a38547f63461af545",
+      "prior_evidence": "docs/education/r7/reviews/chapter21222324-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "auth-secret",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "http-code",
+        "env",
+        "validate"
+      ],
+      "direct_prerequisite_changes": [
+        "env",
+        "validate"
+      ],
+      "prerequisite_issues": [
+        "X-15",
+        "X-29",
+        "X-50"
+      ],
+      "reason": "認証と認可、環境変数の秘密、ログ露出防止。環境観測・入力形式の補足は権限の意味を変えない。",
+      "fingerprint_before_correction": "158cb0f2d8aa961016befe51bd9ac95c379b10053db5bedb57206738c4ebbfff",
+      "prior_evidence": "docs/education/r7/reviews/chapter21222324-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "api-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "api-contract",
+        "auth-secret",
+        "remote-failure",
+        "test-quality"
+      ],
+      "direct_prerequisite_changes": [
+        "api-contract",
+        "remote-failure",
+        "test-quality"
+      ],
+      "prerequisite_issues": [
+        "X-17",
+        "X-20",
+        "X-54"
+      ],
+      "reason": "状態コード/本文/契約、結果不明と再試行、秘密管理。前提の因果補足とテスト品質に整合。",
+      "fingerprint_before_correction": "bee401bbd71b4e158a260caa23b9c51b14dbae36678dfd3edbe5ceb817e75b83",
+      "prior_evidence": "docs/education/r7/reviews/chapter21222324-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "python-db",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "write-db",
+        "module",
+        "auth-secret"
+      ],
+      "direct_prerequisite_changes": [
+        "write-db"
+      ],
+      "prerequisite_issues": [
+        "X-21"
+      ],
+      "reason": "パラメータで値とSQLを分離、認可/範囲は別検査。write-dbのトランザクション補足と矛盾しない。",
+      "fingerprint_before_correction": "ce7b6a1711be8f47678479ed030e0c00dcb2489d5f1c619ff3ea020c3f5da288",
+      "prior_evidence": "docs/education/r7/reviews/chapter21222324-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "db-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "join-db",
+        "python-db",
+        "test-level"
+      ],
+      "direct_prerequisite_changes": [
+        "join-db",
+        "test-level"
+      ],
+      "prerequisite_issues": [
+        "X-21",
+        "X-22",
+        "X-23",
+        "X-65"
+      ],
+      "reason": "ID一意性、JOIN、更新対象、ROLLBACK、外部キー。join-dbの問の明確化と検査レベル補足に整合。",
+      "fingerprint_before_correction": "056a45d2ee8748b25b287df927d058a5a51a676b13ef9b45b5759b0f0243d2ea",
+      "prior_evidence": "docs/education/r7/reviews/chapter21222324-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "ui-feedback",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "web-ui",
+        "service-data",
+        "validate"
+      ],
+      "direct_prerequisite_changes": [
+        "web-ui",
+        "service-data",
+        "validate"
+      ],
+      "prerequisite_issues": [
+        "X-22",
+        "X-29",
+        "X-50",
+        "X-61"
+      ],
+      "reason": "abcと通信失敗を区別、結果不明と保存成功の表示、人間評価。フォーム導入や保存契約・形式検査補強に整合。クラス局所カード非依存。",
+      "fingerprint_before_correction": "585d44fa2950c6cb7a78ed54c0a1c43d7adb7de584e1362640e454f7edf2cc61",
+      "prior_evidence": "docs/education/r7/reviews/chapter21222324-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "app-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "service-data",
+        "state-session",
+        "ui-feedback"
+      ],
+      "direct_prerequisite_changes": [
+        "service-data",
+        "state-session"
+      ],
+      "prerequisite_issues": [
+        "X-22"
+      ],
+      "reason": "数量は組込みint、入力/保存/再表示を区別、認証と認可。状態・フォームの説明補足と整合しW-01の組込み型限定にも適合。",
+      "fingerprint_before_correction": "2b56e7679007e37e5dd4f90bb79ba3705e5b540bbc42dc2a51397d710dca7a39",
+      "prior_evidence": "docs/education/r7/reviews/chapter21222324-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "access",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "trust",
+        "auth-secret",
+        "state-session"
+      ],
+      "direct_prerequisite_changes": [
+        "trust",
+        "state-session"
+      ],
+      "prerequisite_issues": [
+        "X-11",
+        "X-22"
+      ],
+      "reason": "本人確認済みID、厳密な認証、所有者一致と権限を区別。trust/セッション補強に整合しクラス局所例に非依存。",
+      "fingerprint_before_correction": "0b0b495de28fa84af7c27582c25dfe3dbb626d36907496d78614c52e1734452e",
+      "prior_evidence": "docs/education/r7/reviews/chapter25262728-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "risk-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "reliability",
+        "performance",
+        "privacy"
+      ],
+      "direct_prerequisite_changes": [
+        "reliability",
+        "performance",
+        "privacy"
+      ],
+      "prerequisite_issues": [
+        "X-11",
+        "X-12",
+        "X-57",
+        "X-59"
+      ],
+      "reason": "認可と記録保全、結果不明、性能条件、ログ保護。局所状態カードに非依存、前提の保護/測定/復元の補足に整合。",
+      "fingerprint_before_correction": "c0ef946e7290ac1cb4e7b099600535c9fc4de6a39c51fc51af512c74513d4662",
+      "prior_evidence": "docs/education/r7/reviews/chapter25262728-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "refactor",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "review-diff",
+        "tradeoffs",
+        "test-quality"
+      ],
+      "direct_prerequisite_changes": [
+        "review-diff",
+        "test-quality"
+      ],
+      "prerequisite_issues": [
+        "X-11",
+        "X-17"
+      ],
+      "reason": "外部動作・例外・副作用を保つ、同じ入力で結果比較。差分・検査品質の補足は契約を変えない。",
+      "fingerprint_before_correction": "1c11897ce0d748865058c9444d8b14b4100b4754a275a020f20de5fa95d5c7f1",
+      "prior_evidence": "docs/education/r7/reviews/chapter25262728-evidence.json",
+      "independent_status": "pending_confirmation"
+    },
+    {
+      "id": "maintenance-check",
+      "previous_verdict": "pending",
+      "author_verdict": "no_new_semantic_conflict_identified_in_focused_dependency_check",
+      "requires": [
+        "refactor",
+        "ci",
+        "rollback"
+      ],
+      "direct_prerequisite_changes": [
+        "ci",
+        "rollback"
+      ],
+      "prerequisite_issues": [
+        "X-11",
+        "X-57"
+      ],
+      "reason": "版に対応する証拠、配備承認、復元とデータ互換性。CIの初出移動・rollbackの補足と整合。クラス局所例非依存。",
+      "fingerprint_before_correction": "25457345db7e64724eacf27ade62540dc5c1cf7161d70fdd14ebfa1ef683431c",
+      "prior_evidence": "docs/education/r7/reviews/chapter25262728-evidence.json",
+      "independent_status": "pending_confirmation"
+    }
+  ],
+  "correction_specific": {
+    "W01": {
+      "targets": [
+        "truthiness",
+        "syntax2-check",
+        "if-basic",
+        "boolean-logic",
+        "short-circuit",
+        "app-check"
+      ],
+      "basis": "整数/真偽値の既習例に限定。syntax2-checkの組込み比較・連鎖比較の正答不変。反例T.__eq__が[False]を返してboolがTrueを独立再現。"
+    },
+    "W02": {
+      "targets": [
+        "ai-read",
+        "ai-gate",
+        "identity",
+        "test-quality"
+      ],
+      "basis": "同一性と内容を区別する既習原則を具体化。未整列/整列/空の入力に対し誤実装とsortedを比較し、新規対象条件で誤実装を検出。ai-gateの本人理解/協働評価の正答非影響。"
+    },
+    "W03": {
+      "targets": [
+        "instance",
+        "class-check",
+        "class-method",
+        "class-attributes",
+        "composition",
+        "inheritance",
+        "dataclass",
+        "development-base-gate"
+      ],
+      "basis": "Meter/Trayの局所カード例だけを変更。各別例・定義・正答は不変。"
+    }
+  },
+  "limits": [
+    "実HTMLの本文の関連箇所・設問の正答、前提変更理由を用いた重点著者点検。全58節の全文・全選択肢の独立再読ではない。",
+    "上記58節の独立保留はこの記録だけで解除しない。別セッションの確認対象。",
+    "最終版の実指紋とCIは未確定。"
+  ]
+}

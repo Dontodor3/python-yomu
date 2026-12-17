@@ -1,0 +1,216 @@
+{
+  "schema": "r7-whole-final-limited-review-v1",
+  "role": "author_handoff",
+  "candidate": "00e94a2f8b86f4c876beb07f604d48793de05291",
+  "previous_candidate": "0fb1f6020d31e29fcd97af1ed49c947d50987ce8",
+  "review_branch": "review/r7-whole-final-00e94a2",
+  "review_file": "docs/education/r7/reviews/whole-provisional-independent-0fb1f60.json",
+  "review_commit": "a65a0b4bbc1353a3d1930aba1ea480b0ef9d36bd",
+  "review_blob": "722b45678328b791bda839c58f73e2e876dea744",
+  "delta_blob": "34510356d03eb23f068f392adb1b4405c9755934",
+  "corrections_file": "docs/education/r7/reviews/whole-provisional-corrections-W01-W03.json",
+  "impact_file": "docs/education/r7/reviews/whole-final-author-nonimpact-00e94a2.json",
+  "direct_sections": [
+    "truthiness",
+    "ai-read",
+    "instance",
+    "class-check"
+  ],
+  "new_delta": [
+    {
+      "issue": "X-67",
+      "lesson": "truthiness",
+      "path": "body",
+      "before": "<p>ifの<span data-reviewed-term=\"condition\">条件</span>に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>（真偽判定）と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を<span data-reviewed-term=\"boolean\">真偽値</span>として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、<span data-reviewed-term=\"none\">None</span>、数値の0、空の<span data-reviewed-term=\"string\">文字列</span>やコレクションなどは偽と判定されます。</p><h3>空かどうかと文字列の意味は別</h3><p>例えば設定に文字列の\"yes\"または\"no\"が入り、\"yes\"のときだけ処理を許可する仕様を考えます。bool(\"no\")もbool(\"False\")もTrueです。どちらも空でない文字列だからであり、英語の意味から真偽を決めているわけではありません。この仕様で許可するかを判定するなら設定値と\"yes\"を比較します。\"yes\"と\"no\"以外を受け取る可能性があるなら、許される表記かどうかも別に検査します。数の0やNoneを偽と判定する場合も、0という測定結果と未測定を同じ意味とみなしてよいかは仕様から決めます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+      "after": "<p>これまで扱った整数同士の比較式などではTrueまたはFalseを得ます。ifの<span data-reviewed-term=\"condition\">条件</span>に式を書くと、その式から得た対象を真か偽か判定します。この判定を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>（真偽判定）と呼びます。Pythonではリストを直接条件に使うこともできます。比較式でも、対象の種類によってはTrueやFalse以外の結果を得る場合があります。その場合もifは得られた対象を真理値テストします。比較演算の詳しい仕様は必要になったときに参照すれば十分です。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を<span data-reviewed-term=\"boolean\">真偽値</span>として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、<span data-reviewed-term=\"none\">None</span>、数値の0、空の<span data-reviewed-term=\"string\">文字列</span>やコレクションなどは偽と判定されます。</p><h3>空かどうかと文字列の意味は別</h3><p>例えば設定に文字列の\"yes\"または\"no\"が入り、\"yes\"のときだけ処理を許可する仕様を考えます。bool(\"no\")もbool(\"False\")もTrueです。どちらも空でない文字列だからであり、英語の意味から真偽を決めているわけではありません。この仕様で許可するかを判定するなら設定値と\"yes\"を比較します。\"yes\"と\"no\"以外を受け取る可能性があるなら、許される表記かどうかも別に検査します。数の0やNoneを偽と判定する場合も、0という測定結果と未測定を同じ意味とみなしてよいかは仕様から決めます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+      "reason": "W-01: 比較式一般と整数の通常比較を区別し、条件式の結果の真理値テストを明示。既存例・設問を保全。"
+    },
+    {
+      "issue": "X-68",
+      "lesson": "ai-read",
+      "path": "body",
+      "before": "<p>AIが「sortedは元のリストを変更する」と説明したとします。もっともらしい説明でも誤りを含む場合があります。AIによる根拠のない内容や誤情報の生成を<span data-reviewed-term=\"c27_3_1\">ハルシネーション</span>と呼ぶことがあります。まず使用するPythonの版に対応した公式資料で関数の契約を調べ、実際のコードを読んで、例を実行します。sortedは組み込み関数の一覧（built-in functions）に載っています。参照先はPython 3.14の公式資料のsorted項目と、組み込み型のlist.sort項目です（このページの出典欄）。関連する名前のlist.sortはリストのメソッドで、元リストを変更し、Noneを返すため区別します。</p><p><span data-reviewed-term=\"c27_3_2\">独立検証</span>では、公式仕様による言語・APIの確認、実行したコードの観測、要求に基づく期待値を区別します。公式資料で正しい関数でも、利用方法が要求を満たすとは限りません。テスト成功も与えた入力と環境の範囲です。次の例では元リストを変えない契約に注目します。</p><p>AIの<span data-reviewed-term=\"c27_3_3\">生成の不確実性</span>（ここでは回答の誤りや生成条件による変動をまとめた教材上の表現）に対応するため、提案されたライブラリが実在するか、使用版にその機能があるか、変更範囲が適切かも確かめます。AIにコード説明を再度求めることは理解の助けになりますが、それだけで独立した証拠にはなりません。</p><h3>元リストの状態も確認</h3><p>並べ替えた新リストを得て元のリストは変更しない仕様です。</p><pre><code>items = [3, 1, 2]\nresult = sorted(items)\nprint(result)\nprint(items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3]\n[3, 1, 2]</pre></div><p>sortedは新しいリストを返します。この例は元リストの状態も検査します。</p><h3>説明・仕様・実行結果を照合する順序</h3><p>公式資料からsortedが新しいリストを返すことを確認しても、それだけでは生成されたコードが正しいとは言えません。例えば並べ替えの後で元リストの全要素を削除する処理が付いていれば、sorted自体の利用方法が正しくても元データを保つ要求には反します。呼出しの前後も読みます。</p><p>この例では期待する並び順を先に決め、処理後の新リストと元リストの両方を確認します。次に空のリストや同じ比較値を持つ要素を考えます。何を検査するかは公式資料だけでなく今回の要求から決めます。公式仕様に記載された事実、今回観測した結果、まだ確認していない条件を分けて記録すると、AIの説明をどこまで採用できるか判断できます。</p>",
+      "after": "<p>AIが「sortedは元のリストを変更する」と説明したとします。もっともらしい説明でも誤りを含む場合があります。AIによる根拠のない内容や誤情報の生成を<span data-reviewed-term=\"c27_3_1\">ハルシネーション</span>と呼ぶことがあります。まず使用するPythonの版に対応した公式資料で関数の契約を調べ、実際のコードを読んで、例を実行します。sortedは組み込み関数の一覧（built-in functions）に載っています。参照先はPython 3.14の公式資料のsorted項目と、組み込み型のlist.sort項目です（このページの出典欄）。関連する名前のlist.sortはリストのメソッドで、元リストを変更し、Noneを返すため区別します。</p><p><span data-reviewed-term=\"c27_3_2\">独立検証</span>では、公式仕様による言語・APIの確認、実行したコードの観測、要求に基づく期待値を区別します。公式資料で正しい関数でも、利用方法が要求を満たすとは限りません。テスト成功も与えた入力と環境の範囲です。次の例では元リストを変えない契約に注目します。</p><p>AIの<span data-reviewed-term=\"c27_3_3\">生成の不確実性</span>（ここでは回答の誤りや生成条件による変動をまとめた教材上の表現）に対応するため、提案されたライブラリが実在するか、使用版にその機能があるか、変更範囲が適切かも確かめます。AIにコード説明を再度求めることは理解の助けになりますが、それだけで独立した証拠にはなりません。</p><h3>元リストの状態も確認</h3><p>並べ替えた新リストを得て元のリストは変更しない仕様です。</p><pre><code>items = [3, 1, 2]\nresult = sorted(items)\nprint(result)\nprint(items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3]\n[3, 1, 2]</pre></div><p>sortedは新しいリストを返します。この例は元リストの状態も検査します。</p><h3>説明・仕様・実行結果を照合する順序</h3><p>公式資料からsortedが新しいリストを返すことを確認しても、それだけでは生成されたコードが正しいとは言えません。例えば並べ替えの後で元リストの全要素を削除する処理が付いていれば、sorted自体の利用方法が正しくても元データを保つ要求には反します。呼出しの前後も読みます。</p><p>この例では期待する並び順を先に決め、処理後の結果と、元リストの内容が変わっていないことを確認します。さらに、result is not items がTrueかを調べ、結果が元リストと別のオブジェクトであることも確かめます。内容が同じでも別のリストである場合があり、内容の比較だけでは新しいリストを返したかどうかは判定できません。例えば既に整列している[1, 2, 3]を受け取ったときだけ元リストをそのまま返す実装は、未整列の[3, 1, 2]だけでは見逃す可能性があります。既整列の入力でも内容・順序・同一性を確かめ、必要に応じて空のリストや同じ比較値を持つ要素も調べます。何を検査するかは公式資料だけでなく今回の要求から決めます。公式仕様に記載された事実、今回観測した結果、まだ確認していない条件を分けて記録すると、AIの説明をどこまで採用できるか判断できます。</p>",
+      "reason": "W-02: 独立検証の三条件と既整列時の反例を本文で導入。"
+    },
+    {
+      "issue": "X-68",
+      "lesson": "ai-read",
+      "path": "extra_questions.1",
+      "before": {
+        "question": "元のリストを変更せず、並べ替えた新しいリストを返すことが仕様です。入力を[3, 1, 2]として関数を実行するとき、何を比較すればこの二つの条件を確かめられますか？",
+        "options": [
+          "戻り値が[1, 2, 3]で、元のリストが[3, 1, 2]のままか",
+          "戻り値が[1, 2, 3]で、元のリストも[1, 2, 3]になったか",
+          "戻り値の要素数と元のリストの要素数がともに3か"
+        ],
+        "correct": 0,
+        "feedback": [
+          "戻り値の順序と、元リストを変更しない条件の両方を確認します。",
+          "元リストも並べ替わっているなら元の内容を保つ条件に反します。",
+          "要素数が同じでも、並び順と元リストの内容が正しいとは限りません。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：独立検証",
+        "revision": "r7-whole-correction1"
+      },
+      "after": {
+        "question": "元のリストを変更せず、昇順に並べ替えた新しいリストを返す関数を検査します。未整列の[3, 1, 2]と既に整列している[1, 2, 3]をそれぞれ入力する場合、両方で何を確かめる必要がありますか？",
+        "options": [
+          "結果が[1, 2, 3]で、元の内容が呼出し前のまま、かつ結果と元が別のリストであること",
+          "結果と元のリストがどちらも[1, 2, 3]であること",
+          "結果が[1, 2, 3]で、元の内容が呼出し前のままであることだけ"
+        ],
+        "correct": 0,
+        "feedback": [
+          "期待する順序、元の内容の保全、結果と元が別の対象という三条件を検査します。別の対象かはresult is not originalで確認できます。",
+          "未整列入力の元リストが並べ替われば元の内容を保つ仕様に反します。",
+          "既整列の入力で元リストそのものを返しても内容は一致するため、新しいリストという条件の違反を見逃します。"
+        ],
+        "required": true,
+        "requirement_reason": "必須：独立検証",
+        "revision": "r7-whole-W02"
+      },
+      "reason": "W-02: 既整列も含めた独立検証。正答番号・必須分類・評価目標を維持し、問題版を更新。"
+    },
+    {
+      "issue": "X-69",
+      "lesson": "instance",
+      "path": "term_context.class_concept.example",
+      "before": "Counter",
+      "after": "Meter（Meter(3)とMeter(8)は同じクラスの別の対象）",
+      "reason": "W-03: 当該本文の実例に合わせる。定義不変。"
+    },
+    {
+      "issue": "X-69",
+      "lesson": "class-check",
+      "path": "term_context.c20_state.example",
+      "before": "個別のカウンタの個数",
+      "after": "Trayの各インスタンスのgoods属性が参照する品物のリスト（firstは['book']、secondは[]）",
+      "reason": "W-03: 当該復習例の出力と対応させる。定義不変。"
+    }
+  ],
+  "prior_counts": {
+    "pass": 140,
+    "pending": 58,
+    "fail": 4
+  },
+  "pending_indirect": [
+    "entry-check",
+    "statement",
+    "state-check",
+    "define",
+    "call-frame",
+    "function-contract",
+    "if-basic",
+    "boolean-logic",
+    "short-circuit",
+    "nested-if",
+    "index",
+    "text-ops",
+    "sequence-check",
+    "count-filter",
+    "loop-control",
+    "nested-loop",
+    "structure-check",
+    "object-model",
+    "identity",
+    "sharing",
+    "typing",
+    "symbols",
+    "expression-statement",
+    "failure-kinds",
+    "debug",
+    "raise-cleanup",
+    "debug-check",
+    "arguments",
+    "design-check",
+    "partition",
+    "paths",
+    "git-branch",
+    "env-check",
+    "measure",
+    "algo-check",
+    "convert",
+    "module",
+    "import-execution",
+    "standard-tools",
+    "with-file",
+    "file-errors",
+    "file-check",
+    "requirements",
+    "tradeoffs",
+    "plan",
+    "design-review",
+    "http",
+    "http-code",
+    "auth-secret",
+    "api-check",
+    "python-db",
+    "db-check",
+    "ui-feedback",
+    "app-check",
+    "access",
+    "risk-check",
+    "refactor",
+    "maintenance-check"
+  ],
+  "prior_pass": 140,
+  "mechanical": {
+    "current_run": 49970558871,
+    "observed": [
+      {
+        "id": 154027496709,
+        "status": "in_progress",
+        "conclusion": null,
+        "passed": 16
+      }
+    ],
+    "prior_verified": {
+      "run": 49965096824,
+      "job": 154009458258,
+      "conclusion": "success",
+      "steps_all_success": 26,
+      "artifact_id": 17077750433,
+      "artifact_bytes": 3544770,
+      "artifact_digest": "b15b3b00e6dc5ce9429c9aaba94933b673769b072bd252cf473cb997c820ace3",
+      "artifact_digest_verified_by_local_sha256": true,
+      "artifact_zip_crc": "all_entries_passed",
+      "head_sha": "0fb1f6020d31e29fcd97af1ed49c947d50987ce8",
+      "artifact_fingerprint_file": "r7-work/whole-preview/fingerprints.json",
+      "fingerprint_identity": {
+        "ids_sha256": "eeb48ba6bd39268dd81e8ee32a48abd83721db890470bdb2a1496f20b0a25ad9",
+        "old_sorted_value_concat_sha256": "f52cfa5e7073e6f7ea409d17a141c697b2fbcfc8a6e05ad90542cf76094cbb4d",
+        "new_sorted_value_concat_sha256": "21b4986bd390ebda06cc7352d8da1bf107a8eb1d0b9880ba83c7741ac75b31f1",
+        "old_progress_match": 202,
+        "new_exact": 202,
+        "changed": 195,
+        "same": 7,
+        "same_ids": [
+          "arith",
+          "cap-select",
+          "expr",
+          "operator",
+          "precedence",
+          "slice",
+          "traceback"
+        ]
+      },
+      "assessment_report": {
+        "questions": 966,
+        "required": 765,
+        "executed_question_model_cases": 480
+      },
+      "evidence": "現CI API全工程と実ログ、artifact metadata、ダウンロードZIP本体を照合。旧成功runでは代用しない。全例独立再実行ではない。",
+      "approval": "not_transferred"
+    }
+  },
+  "instructions": [
+    "固定候補の4節5差分を実draftと台帳から限定独立再審査。W-01〜03の反例と正答・説明・カードを確認。既存140節の合格は変更/意味影響がない範囲で再利用する。",
+    "58保留節の著者非影響記録を独立に検討。実原稿と変更前提・旧独立証拠から非影響を確認できる範囲を確定し、残る疑義は具体的に記録。全202節の再執筆や全問再審査を反復しない。",
+    "現CIと成果物・全202指紋を確認。前版と同一/変化、直接本文変更/辞典由来変化を区別し、旧証拠の再利用根拠を示す。機械未確定なら暫定判定。",
+    "審査結果を同ブランチの whole-final-independent-00e94a2.json に保存。著者点検の代用ではない。未分類語群や旧全操作の等価、人間試読・物理端末・実Pyodideを全合格扱いしない。",
+    "正式公開・mainマージ・Codex禁止。正本の承認は移行しない。重大差戻しがなければ暫定閲覧版の固定に進む。"
+  ],
+  "publication": "prohibited"
+}
