@@ -1,0 +1,114 @@
+{
+  "role": "author",
+  "source_artifact": 17071096845,
+  "candidate": "8aeaefec31ef5acd48ffb26360080708fa686e0f",
+  "link_decisions": [
+    {
+      "id": "mutate",
+      "key": "assignment_operation_r7",
+      "from": "代入",
+      "to": "代入",
+      "reason": "最初の代入が操作としての初出。"
+    },
+    {
+      "id": "dictionary",
+      "key": "dict_item",
+      "from": "項目",
+      "to": "辞書の項目",
+      "reason": "辞書の項目という一つの用語全体をリンクする。"
+    },
+    {
+      "id": "hashable",
+      "key": "tuple",
+      "from": "タプル",
+      "to": "タプル",
+      "reason": "型tupleの意味で使う最初の独立した語。"
+    },
+    {
+      "id": "hashable",
+      "key": "hashable",
+      "from": "ハッシュ可能",
+      "to": "ハッシュ可能",
+      "reason": "hashの対象となる性質の最初の用例。後段で条件を詳述する。"
+    },
+    {
+      "id": "syntax-check",
+      "key": "specification",
+      "from": "仕様",
+      "to": "仕様",
+      "reason": "要求される動作という意味の初出。"
+    },
+    {
+      "id": "test-oracle",
+      "key": "c13_implementation",
+      "from": "実装",
+      "to": "実装",
+      "reason": "仕様を実現するコードを指す初出。"
+    },
+    {
+      "id": "terminal",
+      "key": "program",
+      "from": "プログラム",
+      "to": "プログラム",
+      "reason": "起動される処理の指示のまとまりという意味の初出。"
+    },
+    {
+      "id": "correctness",
+      "key": "c15_correctness",
+      "from": "正しさ",
+      "to": "正しさ",
+      "reason": "要求された結果を得ることの正しさを表す初出。"
+    },
+    {
+      "id": "performance",
+      "key": "c25_5_4",
+      "from": "並行処理",
+      "to": "並行処理",
+      "reason": "複数の仕事の進行を重ねる構成を指す初出。"
+    },
+    {
+      "id": "ci",
+      "key": "c26_3_2",
+      "from": "自動ビルド",
+      "to": "自動ビルド",
+      "reason": "CIで自動的に利用する形を作る処理の初出。"
+    }
+  ],
+  "retained_candidates": [
+    {
+      "lesson": "sets",
+      "key": "set",
+      "reason": "集合型・英語setはPythonの型で数学の集合とは別。"
+    },
+    {
+      "lesson": "hashable",
+      "key": "hash_concept",
+      "reason": "先行ヒットはハッシュ値の一部。"
+    },
+    {
+      "lesson": "partition",
+      "key": "boundary_value",
+      "reason": "先行ヒットは別概念の境界値分析リンク内。"
+    },
+    {
+      "lesson": "class-purpose",
+      "key": "class_concept",
+      "reason": "classキーワードとクラス概念の区別。"
+    }
+  ],
+  "legacy": {
+    "old": "2.5.1",
+    "old_demo": "c2layers",
+    "new_targets": [
+      "token",
+      "syntax",
+      "rebind"
+    ],
+    "finding": "旧393px図を視認。旧操作は同一total=120*3の切替、現行tokenはtotal、syntaxはx=2+3、rebindはa/xで分散。一体比較が欠ける。",
+    "repair": "syntax本文に同一コードの三つのnative detailsを追加。旧図と切替操作へのリンクを本文に置く。旧SVG切替の完全複製ではない。",
+    "limits": "現行描画と開閉・実行は未検査。旧3問の完全同等性未判定。"
+  },
+  "limits": [
+    "A1全29件の判定完了ではない。A2/B1/B2/Cは残る。"
+  ]
+}

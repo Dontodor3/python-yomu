@@ -62,8 +62,8 @@
     "mutate": {
       "assignment_operation_r7": {
         "surface": "代入",
-        "reason": "操作を表す文脈。旧辞典の文・式の項目とは別概念。",
-        "anchor": null
+        "anchor": null,
+        "reason": "最初の代入が操作としての初出。"
       }
     },
     "method": {
@@ -203,9 +203,71 @@
         "reason": "必須概念の当該ページ内の文脈別説明と例を追加。",
         "anchor": "それから本文をJSONとして"
       }
+    },
+    "dictionary": {
+      "dict_item": {
+        "surface": "辞書の項目",
+        "anchor": null,
+        "reason": "辞書の項目という一つの用語全体をリンクする。"
+      }
+    },
+    "hashable": {
+      "tuple": {
+        "surface": "タプル",
+        "anchor": null,
+        "reason": "型tupleの意味で使う最初の独立した語。"
+      },
+      "hashable": {
+        "surface": "ハッシュ可能",
+        "anchor": null,
+        "reason": "hashの対象となる性質の最初の用例。後段で条件を詳述する。"
+      }
+    },
+    "syntax-check": {
+      "specification": {
+        "surface": "仕様",
+        "anchor": null,
+        "reason": "要求される動作という意味の初出。"
+      }
+    },
+    "test-oracle": {
+      "c13_implementation": {
+        "surface": "実装",
+        "anchor": null,
+        "reason": "仕様を実現するコードを指す初出。"
+      }
+    },
+    "terminal": {
+      "program": {
+        "surface": "プログラム",
+        "anchor": null,
+        "reason": "起動される処理の指示のまとまりという意味の初出。"
+      }
+    },
+    "correctness": {
+      "c15_correctness": {
+        "surface": "正しさ",
+        "anchor": null,
+        "reason": "要求された結果を得ることの正しさを表す初出。"
+      }
+    },
+    "performance": {
+      "c25_5_4": {
+        "surface": "並行処理",
+        "anchor": null,
+        "reason": "複数の仕事の進行を重ねる構成を指す初出。"
+      }
+    },
+    "ci": {
+      "c26_3_2": {
+        "surface": "自動ビルド",
+        "anchor": null,
+        "reason": "CIで自動的に利用する形を作る処理の初出。"
+      }
     }
   },
   "limits": [
-    "指定されたリンク1個、実出現文脈、先行候補の不存在を検証。先行部分一致がある群は保留に戻す。全リンク審査ではない。"
+    "指定されたリンク1個、実出現文脈、先行候補の不存在を検証。先行部分一致がある群は保留に戻す。全リンク審査ではない。",
+    "X-57の10群はartifact 17071096845の実文脈と隔離原稿に照合。次回CIで全候補位置を再確認。"
   ]
 }
