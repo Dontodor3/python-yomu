@@ -113,6 +113,9 @@ def term_inventory(p,old_packets,new_packets):
     prior=prior_decisions()
     manual=load(R/'reviews'/'whole-term-manual-decisions.json')['decisions']
     summary=Counter()
+    priority_summary=Counter()
+    linked_repairs=load(R/'reviews'/'whole-term-linked-repairs.json')['decisions']
+    pending_linked=[]
     pending_manual=[]
     for ch in p.plan['chapters']:
         result={}
@@ -134,6 +137,14 @@ def term_inventory(p,old_packets,new_packets):
                         decision='author_exclusion_context_checked';reason=authored['reason']
                     else:
                         pending_manual.append([ident,k,'uncovered or linked occurrence'])
+                elif k in linked_repairs.get(ident,{}):
+                    repair=linked_repairs[ident][k]
+                    if len(observed)==1 and observed[0]['surface']==repair['surface']:
+                        hit=observed[0]; txt=links['blocks'][hit['block']]['text']
+                        if (repair.get('anchor') is None or repair['anchor'] in txt) and not any((h['block'],h['start'])<(hit['block'],hit['start']) for h in hits):
+                            decision='author_link_context_checked'; reason=repair['reason']
+                        else: pending_linked.append([ident,k,'earlier candidate or context mismatch'])
+                    else: pending_linked.append([ident,k,'wrong marker'])
                 elif previous:
                     same=group_shape(packet,k)==group_shape(old_packets[ident],k)
                     marker_matches=(previous['status']=='linked' and len(observed)==1 and
@@ -144,16 +155,31 @@ def term_inventory(p,old_packets,new_packets):
                         # Prior decisions predate the approved source; carry as evidence, not fresh judgment.
                         decision='prior_reason_reusable_candidate';reason=previous['reason']
                 summary[decision]+=1
-                groups[k]={'status':decision,'reason':reason,'prior':previous,'authored':authored,
+                priority='recorded_evidence'
+                if decision=='pending_semantic_review':
+                    if observed:
+                        priority='A1_earlier_candidate' if any((h['block'],h['start'])<(observed[0]['block'],observed[0]['start']) for h in hits) else 'A2_link_meaning'
+                    else:
+                        other_markers=[h for key,hs in links['groups'].items() if key!=k for h in hs if h['linked']]
+                        if all(any(m['block']==h['block'] and m['start']<=h['start'] and h['end']<=m['end'] for m in other_markers) for h in hits):
+                            priority='C_overlap_check'
+                        elif any(h['surface'] in packet['lesson'].get('goal','') or h['surface'] in packet['lesson'].get('title','') for h in hits) or packet['dictionary'].get(k,{}).get('section')==packet['lesson']['id']:
+                            priority='B1_core_unlinked'
+                        else:
+                            priority='B2_unlinked_context'
+                priority_summary[priority]+=1
+                groups[k]={'status':decision,'priority':priority,'reason':reason,'prior':previous,'authored':authored,
                            'hits':[{**h,'context':links['blocks'][h['block']]['text']} for h in hits]}
+            for k in linked_repairs.get(ident,{}):
+                if k not in groups:pending_linked.append([ident,k,'not detected'])
             for k in manual.get(ident,{}):
                 if k not in groups:pending_manual.append([ident,k,'not detected'])
             result[ident]={'groups':groups,'stale_prior_keys':sorted(set(prior.get(ident,{}))-set(groups)),
                            'structural_errors':links['structural_errors']}
         dump('terms-'+ch['id']+'.json',result)
     dump('term-summary.json',{'counts':dict(summary),'prior_sections':len(prior),
-         'prior_groups':sum(map(len,prior.values())),'manual_pending':pending_manual,
-         'limit':'Only explicit context-checked author exclusions are new semantic decisions; other candidates require review.'})
+         'prior_groups':sum(map(len,prior.values())),'manual_pending':pending_manual,'linked_pending':pending_linked,'priority_counts':dict(priority_summary),
+         'limit':'Author decisions require context checks. Priority categories are a reading queue, never educational approval. Other candidates remain pending.'})
 def legacy_inventory(p):
     coverage=load(R/'reviews'/'whole-legacy-coverage.json')
     rows={r['old']:r for r in coverage['rows']}
