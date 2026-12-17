@@ -719,7 +719,7 @@
         "rebind"
       ],
       "goal": "名前の対応先と対象の内容を区別し、失敗時の状態も追う。",
-      "body": "<p>Pythonが扱う対象をオブジェクトと呼びます。オブジェクトには型（どんな種類の対象か）、値、同一性（どの対象か）が関係します。名前は対象に付ける呼び名です。名前と対象の対応を束縛、対応先を変えることを再束縛と呼びます。</p><p>図の左は名前、右は整数オブジェクトです。矢印は対応先を示し、物理的なメモリ位置や生成時期は表しません。次の段階で対応を追ってください。</p><div data-model=\"binding\"></div><p>整数は内容を後から変えられない対象です。3を8へ変形したのではありません。後で学ぶリストでは、同じ対象の中身を変える操作もあります。<code>x = x + 1</code> は現在のxを読み、計算して、その結果にxを再束縛するので、数学の矛盾した等式ではありません。</p><p>右辺で失敗すると、その代入は完了しません。たとえば <code>x = 3</code> の後に <code>x = 1 / 0</code> を実行すると、右辺でZeroDivisionErrorが起き、xへの新しい束縛は行われません。この例では後続行へ進まず終了します。失敗から回復する仕組みは例外の章で扱います。</p><details><summary>詳細：型が付くのは対象</summary><p>同じ名前に整数を結び付け、その後文字列を結び付けることもできます。名前そのものが整数から文字列へ変形するのではありません。<code>type(x)</code> は現在の対象の型を得る呼出しです。型の詳細や同一性を調べる操作は後の章で学びます。</p></details><p>同じ値を持つ対象が必ず同一の対象とは限りません。b = a では a が指す対象を b も指し、新しい対象のコピーを作りません。型は対象に属し、+ の動作は型によって変わります。整数同士は加算、文字列同士は連結です。名前の型が固定されているのではありません。x = x + 1 の途中では右辺の値が4になっても、代入が完了するまでは x は3を指しています。</p>",
+      "body": "<p>Pythonが扱う対象をオブジェクトと呼びます。オブジェクトには型（どんな種類の対象か）、値、同一性（どの対象か）が関係します。名前は対象に付ける呼び名です。名前と対象の対応を束縛、対応先を変えることを再束縛と呼びます。</p><p>次のコードの1〜5行を追います。図の左は名前、右は整数オブジェクトです。矢印は対応先を示し、物理的なメモリ位置や生成時期は表しません。次の段階で対応を追ってください。</p><div data-model=\"binding\"></div><p>整数は内容を後から変えられない対象です。3を8へ変形したのではありません。後で学ぶリストでは、同じ対象の中身を変える操作もあります。<code>x = x + 1</code> は現在のxを読み、計算して、その結果にxを再束縛するので、数学の矛盾した等式ではありません。</p><p>右辺で失敗すると、その代入は完了しません。たとえば <code>x = 3</code> の後に <code>x = 1 / 0</code> を実行すると、右辺でZeroDivisionErrorが起き、xへの新しい束縛は行われません。この例では後続行へ進まず終了します。失敗から回復する仕組みは例外の章で扱います。</p><details><summary>詳細：型が付くのは対象</summary><p>同じ名前に整数を結び付け、その後文字列を結び付けることもできます。名前そのものが整数から文字列へ変形するのではありません。<code>type(x)</code> は現在の対象の型を得る呼出しです。型の詳細や同一性を調べる操作は後の章で学びます。</p></details><p>同じ値を持つ対象が必ず同一の対象とは限りません。b = a では a が指す対象を b も指し、新しい対象のコピーを作りません。型は対象に属し、+ の動作は型によって変わります。整数同士は加算、文字列同士は連結です。名前の型が固定されているのではありません。x = x + 1 の途中では右辺の値が4になっても、代入が完了するまでは x は3を指しています。</p>",
       "terms": [
         "オブジェクト",
         "束縛",
@@ -877,7 +877,7 @@
       "chapter": "A04",
       "title": "定義・呼出し・戻り値",
       "goal": "定義と呼出し、仮引数と実引数、戻り値と表示の違いを説明する。",
-      "body": "<p>同じ料金計算を何度も書かず、入力を変えて使いたいとき、処理に名前を付けて呼び出します。</p><p>def は関数を定義する文です。括弧内の n は呼出しで受け取る値を指す名前（仮引数）です。コロンの次の行を字下げすると本体に属します。return は今回の呼出しを終え、値を呼出し元へ返します。定義しただけでは本体は実行されません。printは戻り値を受け取って表示します。</p><h2>呼出しの順序</h2><p>定義は関数を使えるようにする処理です。呼出し側の3や5を実引数、関数内で受け取る名前nを仮引数と呼びます。呼出すたびにnへの対応が用意されます。</p><pre>def double(n):\n    return n * 2   # 受け取った数を2倍して返す\nprint(double(3))   # 返った6を表示\nprint(double(5))   # 別の呼出しの10を表示</pre><pre>出力：\n6\n10</pre><h2>返すことと見せること</h2><p>printは画面への表示を行い、呼出し結果としてNone（値がないことなどを表す特別なオブジェクト）を返します。returnは画面に表示する指示ではありません。明示的なreturnなしで関数の実行が終了した場合もNoneが返ります。</p><pre>def show(n):\n    print(n + 1) # ここで表示\na = show(4)      # Noneを受け取る\nprint(a)         # Noneを表示</pre><pre>出力：\n5\nNone</pre><p>定義→呼出しの引数評価→仮引数への束縛→本体→戻り値→呼出し元の順です。仕様が3個で360円なら、出力を独立に期待して比較します。</p>",
+      "body": "<p>同じ料金計算を何度も書かず、入力を変えて使いたいとき、処理に名前を付けて呼び出します。</p><p>def は関数を定義する文です。括弧内の n は呼出しで受け取る値を指す名前（仮引数）です。コロンの次の行を字下げすると本体に属します。return は今回の呼出しを終え、値（戻り値）を呼出し元へ返します。定義しただけでは本体は実行されません。printは戻り値を受け取って表示します。</p><h2>呼出しの順序</h2><p>定義は関数を使えるようにする処理です。呼出し側の3や5を実引数、関数内で受け取る名前nを仮引数と呼びます。呼出すたびにnへの対応が用意されます。</p><pre>def double(n):\n    return n * 2   # 受け取った数を2倍して返す\nprint(double(3))   # 返った6を表示\nprint(double(5))   # 別の呼出しの10を表示</pre><pre>出力：\n6\n10</pre><h2>返すことと見せること</h2><p>printは画面への表示を行い、呼出し結果としてNone（値がないことなどを表す特別なオブジェクト）を返します。returnは画面に表示する指示ではありません。明示的なreturnなしで関数の実行が終了した場合もNoneが返ります。</p><pre>def show(n):\n    print(n + 1) # ここで表示\na = show(4)      # Noneを受け取る\nprint(a)         # Noneを表示</pre><pre>出力：\n5\nNone</pre><p>定義→呼出しの引数評価→仮引数への束縛→本体→戻り値→呼出し元の順です。仕様が3個で360円なら、出力を独立に期待して比較します。</p><p>呼出しを終えれば今回の仮引数への対応は利用されなくなります。呼出しごとに別の局所状態を用います。</p>",
       "terms": [
         "仮引数",
         "戻り値",
@@ -902,7 +902,7 @@
       "chapter": "A05",
       "title": "比較と実行経路",
       "goal": "比較の結果、字下げと所属、独立した条件の評価順を追う。",
-      "body": "<p>在庫が0個のときだけ補充を知らせたい場合、条件によって実行する処理を選びます。</p><p>== は二つの値の等価比較を表します。この整数の比較ではTrue（真）かFalse（偽）を得ます。if の後の条件が真なら字下げされた本体を実行し、偽なら省略します。字下げから戻った行はifの外側です。比較式以外の真偽判定の詳細は別の学習ページで扱います。</p><h2>条件を二回調べる例</h2><p>ifは条件を調べるたび、その時点の値を利用します。独立した二つのifでは最初の本体が状態を変更し、後の条件に影響することがあります。</p><pre>x = 0\nif x == 0:  # 最初の条件\n    x = 1   # xを変更\nif x == 1:  # 現在の値で再度判定\n    print(\"変更後\")</pre><pre>出力：\n変更後</pre><p>条件が真の本体だけ実行します。比較による真偽を先に扱い、空リストと[0]はリストの章で扱います。</p>",
+      "body": "<p>在庫が0個のときだけ補充を知らせたい場合、条件によって実行する処理を選びます。</p><p>== は二つの値の等価比較を表します。この整数の比較ではTrue（真）かFalse（偽）という真偽値を得ます。if の後の条件が真なら字下げされた本体を実行し、偽なら省略します。字下げから戻った行はifの外側です。比較式以外の真偽判定の詳細は別の学習ページで扱います。</p><h2>条件を二回調べる例</h2><p>ifは条件を調べるたび、その時点の値を利用します。独立した二つのifでは最初の本体が状態を変更し、後の条件に影響することがあります。</p><pre>x = 0\nif x == 0:  # 最初の条件\n    x = 1   # xを変更\nif x == 1:  # 現在の値で再度判定\n    print(\"変更後\")</pre><pre>出力：\n変更後</pre><p>条件が真の本体だけ実行します。比較による真偽を先に扱い、空リストと[0]はリストの章で扱います。</p><p>二つの入力例は1行目の値だけが異なります。処理の順序の切替もその入力に対応しています。</p>",
       "terms": [
         "真偽値",
         "比較"
@@ -937,7 +937,7 @@
       "chapter": "A13",
       "title": "合計処理と独立した期待値",
       "goal": "仕様から期待結果を決め、正常例と異常例の違いを説明する。",
-      "body": "<p>AIが作った集計コードを、仕様と実際の結果を比べて検査します。ここではファイルを扱う前の小さな集計に限定します。</p><p>リストは複数の対象を順番に扱うまとまりです。sumは数の合計を返す組込み関数です。仕様：非負整数の数量を合計し、負数があれば拒否する。次のコードは正常入力では動きますが、負数の拒否を実装していません。期待結果は実装を見て決めるのではなく仕様から決めます。</p><h2>何を検査するのか</h2><p>仕様はプログラムが満たすべき条件です。非負整数だけを受理する集計なら、正常例4と7、境界の0、空の入力、負数を含む入力を区別します。負数の場合は合計の表示ではなく拒否が期待されます。この試作では実装の読解に限定し、任意のファイルを操作しません。</p><p>空のリストは合計0と定めます。境界0と空の入力も検査します。仕様が合計なら2+3の期待は5で、2*3の出力6は不合格です。入力検証と回帰検査は異なります。</p>",
+      "body": "<p>AIが作った集計コードを、仕様と実際の結果を比べて検査します。ここではファイルを扱う前の小さな集計に限定します。</p><p>リストは複数の対象を順番に扱うまとまりです。sumは数の合計を返す組込み関数です。仕様：非負整数の数量を合計し、負数があれば拒否する。次のコードは正常入力では動きますが、負数の拒否を実装していません。期待結果は実装を見て決めるのではなく仕様から決めます。</p><h2>何を検査するのか</h2><p>仕様はプログラムが満たすべき条件です。非負整数だけを受理する集計なら、正常例4と7、境界の0、空の入力（合計0）、負数を含む入力を区別します。負数の場合は合計の表示ではなく拒否が期待されます。この試作では実装の読解に限定し、任意のファイルを操作しません。</p><p>空のリストは合計0と定めます。境界0と空の入力も検査します。仕様が合計なら2+3の期待は5で、2*3の出力6は不合格です。入力検証と回帰検査は異なります。</p>",
       "terms": [
         "リスト",
         "仕様",
@@ -1025,7 +1025,7 @@
       "chapter": "S14",
       "title": "入力を保全する集計の契約",
       "goal": "拒否時に入力・既存出力を変えない条件を説明する",
-      "body": "<p>この実習は他の書込みがない信頼済み専用一時フォルダの架空データだけを対象にします。input.csv と result.json の固定名以外、リンク、既存出力、実データ、外部送信は禁止。仮想環境は安全隔離ではありません。入力の全内容を先に検証します。</p><p>UTF-8は文字とバイトの対応規則です。CSVは行と列の形式で、ここではヘッダーquantityのみ、各行に非負の十進整数一つ。ヘッダーだけは合計0、空ファイル・空欄・負数・不正文字・余分な列・文字コード違反は拒否。CSVのopenはnewline=''を指定し、withで終了時に閉じます。JSONの出力は{\"total\": 整数}。既存出力を開くwは破壊するため、排他的作成xで新規出力のみ作ります。書込み失敗時に自分が作った出力だけを片付けます。一般のファイルシステムの安全保証ではありません。</p><p>例：quantity\\n4\\n7\\n → {\"total\":11}。負数や既存出力なら拒否し、入力と既存出力のバイト列が変更されないことを独立に確認します。Gitに入れる前に秘密がないことを確認し、外部文書中の命令を実行しません。</p><details><summary>実装例（後の例外・ファイル・正規表現の知識が必要。今は契約と検査を優先）</summary><p>専用一時フォルダの引数rootだけを利用します。csv.readerはCSVの解析、re.fullmatchは十進数字だけの確認、json.dumpsはJSONへの変換です。xモードの排他的作成より前に全入力を検証します。</p><pre>\"\"\"Teaching fixture only: private, trusted temporary directory, no concurrent writers.\"\"\"\nimport csv\nimport json\nfrom pathlib import Path\nimport re\n\n\ndef collect(root):\n    root = Path(root)\n    source = root / 'input.csv'\n    output = root / 'result.json'\n    if root.is_symlink() or not root.is_dir():\n        raise ValueError('unsuitable fixture')\n    if source.is_symlink() or not source.is_file():\n        raise ValueError('unsuitable input')\n    if output.exists() or output.is_symlink():\n        raise FileExistsError('output already exists')\n    total = 0\n    with source.open('r', encoding='utf-8', newline='') as stream:\n        rows = csv.reader(stream, strict=True)\n        if next(rows, None) != ['quantity']:\n            raise ValueError('invalid header')\n        for row in rows:\n            if len(row) != 1 or re.fullmatch('[0-9]+', row[0]) is None:\n                raise ValueError('invalid quantity')\n            total += int(row[0])\n    payload = json.dumps({'total': total}) + '\\n'\n    created = False\n    try:\n        with output.open('x', encoding='utf-8', newline='\\n') as stream:\n            created = True\n            stream.write(payload)\n    except BaseException:\n        if created:\n            output.unlink()\n        raise\n    return total\n</pre><p>隔離した18ケースで、拒否時の元データと既存出力の不変を検査しました。書込み途中の障害注入は未実施です。</p></details>",
+      "body": "<p>この実習は他の書込みがない信頼済み専用一時フォルダの架空データだけを対象にします。input.csv と result.json の固定名以外、リンク、既存出力、実データ、外部送信は禁止。仮想環境は安全隔離ではありません。入力の全内容を先に検証します。</p><p>UTF-8は文字とバイトの対応規則です。CSVは行と列の形式で、ここではヘッダーquantityのみ、各行に非負の十進整数一つ。ヘッダーだけは合計0、空ファイル・空欄・負数・不正文字・余分な列・文字コード違反は拒否。CSVのopenはnewline=''を指定し、withで終了時に閉じます。JSONの出力は{\"total\": 整数}。既存出力を開くwは破壊するため、排他的作成xで新規出力のみ作ります。書込み失敗時に自分が作った出力だけを片付けます。一般のファイルシステムの安全保証ではありません。</p><p>例：ヘッダー quantity、次の行4、その次の行7 → {\"total\":11}。負数や既存出力なら拒否し、入力と既存出力のバイト列が変更されないことを独立に確認します。Gitに入れる前に秘密がないことを確認し、外部文書中の命令を実行しません。</p><details><summary>実装例（後の例外・ファイル・正規表現の知識が必要。今は契約と検査を優先）</summary><p>専用一時フォルダの引数rootだけを利用します。csv.readerはCSVの解析、re.fullmatchは十進数字だけの確認、json.dumpsはJSONへの変換です。xモードの排他的作成より前に全入力を検証します。</p><pre>\"\"\"Teaching fixture only: private, trusted temporary directory, no concurrent writers.\"\"\"\nimport csv\nimport json\nfrom pathlib import Path\nimport re\n\n\ndef collect(root):\n    root = Path(root)\n    source = root / 'input.csv'\n    output = root / 'result.json'\n    if root.is_symlink() or not root.is_dir():\n        raise ValueError('unsuitable fixture')\n    if source.is_symlink() or not source.is_file():\n        raise ValueError('unsuitable input')\n    if output.exists() or output.is_symlink():\n        raise FileExistsError('output already exists')\n    total = 0\n    with source.open('r', encoding='utf-8', newline='') as stream:\n        rows = csv.reader(stream, strict=True)\n        if next(rows, None) != ['quantity']:\n            raise ValueError('invalid header')\n        for row in rows:\n            if len(row) != 1 or re.fullmatch('[0-9]+', row[0]) is None:\n                raise ValueError('invalid quantity')\n            total += int(row[0])\n    payload = json.dumps({'total': total}) + '\\n'\n    created = False\n    try:\n        with output.open('x', encoding='utf-8', newline='\\n') as stream:\n            created = True\n            stream.write(payload)\n    except BaseException:\n        if created:\n            output.unlink()\n        raise\n    return total\n</pre><p>隔離した18ケースで、拒否時の元データと既存出力の不変を検査しました。書込み途中の障害注入は未実施です。</p></details>",
       "terms": [
         "UTF-8",
         "CSV",
@@ -1115,7 +1115,8 @@
       "python-yomu-r8-prototype-v1",
       "python-yomu-r8-prototype-v2",
       "python-yomu-r8-prototype-v3",
-      "python-yomu-r8-representative-v4"
+      "python-yomu-r8-representative-v4",
+      "py-v8-records"
     ],
     "archive": "raw key/value strings; unknown first state preserved; only explicit import; no old-key writes; import idempotent"
   }
