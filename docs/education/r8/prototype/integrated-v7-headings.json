@@ -281,15 +281,15 @@
         [
           "val-id",
           true,
-          "ロッカー番号0068を4文字のまま保持するには？",
-          "",
+          "番号0068を4文字のまま保持する記述と、下の二つの表示の関係はどれですか。",
+          "print(68)\nprint(\"68\")",
           [
-            "68という整数",
-            "\"0068\"という文字列",
-            "0068という整数記法"
+            "0068を整数で保持し、両方の型はint",
+            "\"0068\"で保持し、両方68と表示するが型はintとstr",
+            "68で保持し、二つは異なる文字を表示する"
           ],
           1,
-          "番号0068は数量を表す数ではなく、四つの文字を並べた識別用の記録です。引用符で囲むと先頭の0を含む文字列を作れます。整数68は数としては同じですが、0から始まる四文字という表記を保持しません。0068はPythonの通常の十進整数表記として成立しません。"
+          "番号の先頭0を残すには文字列\"0068\"を使います。print(68)とprint(\"68\")は同じ68を表示しますが、前者の値は整数、後者は文字列です。表示だけでは型を判定できません。"
         ],
         [
           "val-type",
@@ -371,16 +371,16 @@
         ],
         [
           "val-assoc",
-          true,
-          "次の表示は？",
-          "print(2 ** 3 ** 2)\nprint((2 ** 3) ** 2)",
+          false,
+          "次の二行の表示は何ですか。",
+          "print(2 ** 2 ** 3)\nprint((2 ** 2) ** 3)",
           [
             "64、64",
-            "512、64",
-            "512、512"
+            "256、64",
+            "256、256"
           ],
           1,
-          "括弧のない2 ** 3 ** 2は2 ** (3 ** 2)とまとまります。3の2乗は9、2の9乗は512です。二行目は括弧により2の3乗を先に求め、その8の2乗が64になります。"
+          "最初は2 ** (2 ** 3)なので2の8乗256。次は(2 ** 2) ** 3なので4の3乗64です。"
         ],
         [
           "val-print",
@@ -411,15 +411,15 @@
         [
           "val-optional",
           true,
-          "次の式で掛け算の対象になる二つの式はどれですか。",
-          "6 + 4 * 5",
+          "式のまとまりと、実際に式を評価する順序について、正しい説明はどれですか。",
+          "2 + 4 * 5\nprint(\"A\") + print(\"B\")",
           [
-            "6 + 4 と 5",
-            "4 と 5",
-            "6 と 4"
+            "最初の式は4 * 5がまとまり、次の式はA、Bを表示してから加算に失敗する",
+            "最初の式は2 + 4がまとまり、次の式はB、Aを表示する",
+            "最初の式は4 * 5がまとまり、次の式はNoneを返すのでAもBも表示しない"
           ],
-          1,
-          "掛け算が足し算より強く結び付くので4 * 5がまとまり、6はその結果に加えられます。"
+          0,
+          "掛け算は足し算より強く結び付くので4 * 5が部分式です。二つ目の式は左の呼出し、右の呼出し、加算の順に評価します。AとBが表示され、戻り値None同士の加算でTypeErrorになります。"
         ],
         [
           "val-literal-mixed",
@@ -436,23 +436,23 @@
         ],
         [
           "val-delimiter",
-          false,
-          "次のコードについて、括弧、引用符、+の役割はどれですか。",
-          "print(\"2 + 3\")",
+          true,
+          "次のコードの括弧、引用符、+の役割はどれですか。",
+          "print(\"2 + 3\")\nprint(2 + 3)",
           [
-            "括弧は呼出し、引用符は文字列の範囲、+は文字列の内容",
-            "括弧も引用符も+も演算子",
-            "+は足し算なので5を表示"
+            "最初の+は文字列の内容、次の+は2と3を対象にする演算子。括弧は呼出し、引用符は文字列の範囲",
+            "両方の+は加算の指示",
+            "括弧も引用符も演算子"
           ],
           0,
-          "printの括弧は渡す記述の範囲を示し、引用符は文字列の範囲を示します。引用符の中の+は足し算の指示ではなく、文字列の一文字です。表示は2 + 3です。"
+          "引用符内の+は文字です。二行目の+は2と3を被演算子とする加算演算子です。括弧は呼出し、引用符は文字列の範囲を示すため、表示は2 + 3、5です。"
         ]
       ],
       "assessmentPlan": [
         {
           "id": "val-id",
           "required": true,
-          "reason": "distinct skill or integrated transfer target; chapter review confirms selection"
+          "reason": "識別番号・同じ表示と異なる型"
         },
         {
           "id": "val-type",
@@ -486,8 +486,8 @@
         },
         {
           "id": "val-assoc",
-          "required": true,
-          "reason": "distinct skill or integrated transfer target; chapter review confirms selection"
+          "required": false,
+          "reason": "任意：未見の累乗の結合規則"
         },
         {
           "id": "val-print",
@@ -502,7 +502,7 @@
         {
           "id": "val-optional",
           "required": true,
-          "reason": "優先順位と部分式"
+          "reason": "部分式のまとまりと左右評価順を区別する"
         },
         {
           "id": "val-literal-mixed",
@@ -511,8 +511,8 @@
         },
         {
           "id": "val-delimiter",
-          "required": false,
-          "reason": "任意：記号の役割を区別する復習"
+          "required": true,
+          "reason": "記号・演算子・被演算子を識別"
         }
       ],
       "introduction": [
@@ -584,15 +584,15 @@
         [
           "a-q4",
           true,
-          "1行目と2行目の文の分類を選んでください。",
-          "amount = 6 + 2\nprint(amount)",
+          "次の二行の文の種類と、二行目の表示はどれですか。",
+          "amount = 6 + 2 # 足し算\nprint(\"#\") # 記号を表示",
           [
-            "両方代入文",
-            "代入文、式文",
-            "両方式文"
+            "代入文と式文、#を表示",
+            "代入文と代入文、何も表示しない",
+            "式文と式文、8を表示"
           ],
-          1,
-          "1行目は6+2の結果8にamountを結び付ける代入文です。2行目のprint(amount)は呼出し式を単独で文として書いた式文です。右側が式でも代入文全体は式ではありません。"
+          0,
+          "1行目は値8をamountに結び付ける代入文です。2行目は呼出し式を単独で書いた式文です。引用符の内側の#は文字列の内容、外側の#はコメントの開始なので、#だけを表示します。"
         ],
         [
           "a-q5",
@@ -662,15 +662,15 @@
         [
           "a-lines",
           true,
-          "AとBは別々のPythonファイルの中身です。各ファイルに書かれた物理行（一行ずつ数えた行）と文の数はどれですか。",
+          "AとBは別ファイルの中身です。物理行・論理行・文の数をそれぞれ選んでください。画面の折返しは数えません。",
           "A:\ncount = 7; total = 9\n\nB:\ncount = (\n    4 * 2\n)",
           [
-            "Aは1行2文、Bは3行1文",
-            "Aは1行1文、Bは3行3文",
-            "Aは2行2文、Bは1行1文"
+            "Aは1・1・2、Bは3・1・1",
+            "Aは1・2・2、Bは3・3・3",
+            "Aは2・2・2、Bは1・1・1"
           ],
           0,
-          "Aはセミコロンで二つの代入文を区切っていますが、画面上は一行です。Bは括弧の中で改行しており、三行で一つの代入文を構成します。"
+          "Aはソース上の改行がない一行にセミコロンで二つの単純文を置いています。物理行1、論理行1、文2です。Bは三物理行を括弧内の改行によって一論理行として扱う一つの代入文です。"
         ],
         [
           "a-bound",
@@ -718,7 +718,7 @@
         {
           "id": "a-q4",
           "required": true,
-          "reason": "distinct skill or integrated transfer target; chapter review confirms selection"
+          "reason": "文の分類と引用符内外の#を統合"
         },
         {
           "id": "a-q5",
@@ -748,7 +748,7 @@
         {
           "id": "a-lines",
           "required": true,
-          "reason": "distinct skill or integrated transfer target; chapter review confirms selection"
+          "reason": "物理行・論理行・文の三分類"
         },
         {
           "id": "a-bound",
@@ -897,15 +897,15 @@
         [
           "fn-badinput",
           true,
-          "12個のお菓子を正の人数で等分する仕様です。次のコードにabc、0、-2をそれぞれ別の実行で入力した場合、どの説明が正しいですか。",
-          "n = int(input())\nprint(12 / n)",
+          "60個の部品を正の個数ずつ配る仕様です。xyz、0、-3をそれぞれ別の実行で入力するとどうなりますか。",
+          "n = int(input())\nprint(60 / n)",
           [
-            "abcは変換失敗、0は除算失敗、-2は計算できるが仕様違反",
-            "すべて整数に変換できない",
-            "-2は正常に計算できるので仕様にも合う"
+            "xyzは変換失敗、0は除算失敗、-3は計算成功だが仕様違反",
+            "すべて変換失敗",
+            "-3は計算できるので仕様も満たす"
           ],
           0,
-          "まず入力された文字をintで整数に変換します。abcは変換できずValueErrorとなり、除算には進みません。0は整数に変換できますが12 / 0でZeroDivisionErrorになります。-2は整数に変換でき、12 / (-2)で-6.0が表示されます。しかし人数は正という仕様に反します。正常終了・型の正しさ・用途上の条件は別々に確認します。"
+          "xyzは整数に変換できずValueErrorになります。0は変換できても60/0でZeroDivisionErrorになります。-3は変換も計算も成功し-20.0を表示しますが、正の個数という入力条件に違反します。"
         ],
         [
           "fn-alias",
@@ -966,7 +966,7 @@
         {
           "id": "fn-badinput",
           "required": true,
-          "reason": "型変換・演算・入力条件の区別"
+          "reason": "未見の入力で型変換・演算・仕様を区別"
         },
         {
           "id": "fn-alias",
@@ -2178,7 +2178,7 @@
         "unbound"
       ],
       "goal": "コードを異なる観点で分類し、未束縛と値Noneを区別する。",
-      "body": "<p><button type=\"button\" class=\"term\" data-concept=\"c010\">式</button>は評価して値を得る記述、<button type=\"button\" class=\"term\" data-concept=\"c011\">文</button>は文法に従い処理を指定するまとまりです。7 + 5は式です。単独で文として書けば<button type=\"button\" class=\"term\" data-concept=\"c012\">式文</button>となります。total = 7 + 5は代入文で、右辺は式です。print(total)も呼出し式を単独で使う式文です。</p><p>画面に見える一行一行を物理行と呼びます。Pythonがコードの書き方の規則によって、複数の物理行を一つにつなげて扱うことがあります。このようにまとめた行を論理行と呼びます。物理行の数と文の数は一致するとは限りません。括弧の内側で改行すると複数の物理行を一つの論理行として扱えます。次の4物理行は2論理行、2文です。</p><div data-example-slot=\"0\"></div><p>反対にセミコロンで一つの論理行に複数の単純文を置くこともできます。次は1物理行、1論理行、2文です。通常は行を分けて読みやすくします。</p><div data-example-slot=\"1\"></div><p>ファイルの中の式文が値を得ても、printなどの表示指示がなければ通常は表示されません。</p><div data-example-slot=\"2\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c013\">コメント</button>は説明です。誤ったコメントを書いても加算は加算です。文字列内の # は文字列の内容です。</p><div data-example-slot=\"3\"></div><p>合法な名前でも、参照時に対応先がなければ<button type=\"button\" class=\"term\" data-concept=\"c014\">NameError</button>になります。countとcoutは異なる名前です。</p><div data-example-slot=\"4\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c015\">None</button>は結果がないことなどを表す特別な対象で、未束縛とは別です。</p><div data-example-slot=\"5\"></div><p>代入前に参照しても失敗します。先に出力した「開始」は消えません。診断の末尾にNameErrorが出て、失敗した行はprint(amount)です。</p><div data-example-slot=\"6\"></div><p>先に代入するよう直します。0、空文字列、Noneのいずれも束縛された対象で、空文字列の表示は空行になります。</p><div data-example-slot=\"7\"></div>",
+      "body": "<p><button type=\"button\" class=\"term\" data-concept=\"c010\">式</button>は評価して値を得る記述、<button type=\"button\" class=\"term\" data-concept=\"c011\">文</button>は文法に従い処理を指定するまとまりです。7 + 5は式です。単独で文として書けば<button type=\"button\" class=\"term\" data-concept=\"c012\">式文</button>となります。total = 7 + 5は代入文で、右辺は式です。print(total)も呼出し式を単独で使う式文です。</p><p>ソースコードに書かれた改行で区切られる行を物理行と呼びます。画面が狭くて一行が自動的に折り返されても、コードに改行が増えたわけではありません。Pythonがコードの書き方の規則によって、複数の物理行を一つにつなげて扱うことがあります。このようにまとめた行を論理行と呼びます。物理行の数と文の数は一致するとは限りません。括弧の内側で改行すると複数の物理行を一つの論理行として扱えます。次の4物理行は2論理行、2文です。</p><div data-example-slot=\"0\"></div><p>代入文や式文のように、一つの論理行に置ける種類の文を単純文と呼びます。後の章で学ぶ関数定義や条件分岐は、複数の文を含められる複合文です。反対にセミコロン（;）で一つの論理行に複数の単純文を置くこともできます。次は1物理行、1論理行、2文です。通常は行を分けて読みやすくします。</p><div data-example-slot=\"1\"></div><p>ファイルの中の式文が値を得ても、printなどの表示指示がなければ通常は表示されません。</p><div data-example-slot=\"2\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c013\">コメント</button>は説明です。誤ったコメントを書いても加算は加算です。文字列内の # は文字列の内容です。</p><div data-example-slot=\"3\"></div><p>合法な名前でも、参照時に対応先がなければ<button type=\"button\" class=\"term\" data-concept=\"c014\">NameError</button>になります。countとcoutは異なる名前です。</p><div data-example-slot=\"4\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c015\">None</button>は結果がないことなどを表す特別な対象で、未束縛とは別です。</p><div data-example-slot=\"5\"></div><p>代入前に参照しても失敗します。先に出力した「開始」は消えません。診断の末尾にNameErrorが出て、失敗した行はprint(amount)です。</p><div data-example-slot=\"6\"></div><p>先に代入するよう直します。0、空文字列、Noneのいずれも束縛された対象で、空文字列の表示は空行になります。</p><div data-example-slot=\"7\"></div><details><summary>補足：名前の対応を解除する</summary><p>x = 5の後にdel xを実行すると、名前xと対象の対応が解除されます。その後print(x)を実行すると、他に同じ名前の対応がない通常のファイル実行ではNameErrorになります。対象そのものが必ず消えるという意味ではありません。</p></details>",
       "terms": [
         "式",
         "文",
@@ -2425,7 +2425,7 @@
       "chapter": "A04",
       "title": "定義・呼出し・戻り値",
       "goal": "定義と呼出し、仮引数と実引数、戻り値と表示の違いを説明する。",
-      "body": "<p>同じ料金計算を何度も書かず、入力を変えて使いたいとき、処理に名前を付けて呼び出します。</p><p>def は関数を定義する文です。括弧内の n は呼出しで受け取る値を指す名前（<button type=\"button\" class=\"term\" data-concept=\"c032\">仮引数</button>）です。コロンの次の行を字下げすると本体に属します。return は今回の呼出しを終え、値（<button type=\"button\" class=\"term\" data-concept=\"c033\">戻り値</button>）を呼出し元へ返します。定義しただけでは本体は実行されません。次の例ではtotal(3)から得た値をprintに渡して表示します。printは関数の戻り値に限らず、数や文字列なども表示できます。</p><div data-example-slot=\"0\"></div><p>次の図は、total(3)を呼び出したときに3がnに結び付き、計算結果360が呼出し元に返る過程を示します。各段階で実行位置と値の対応を確認します。</p><div data-model=\"trace\"></div><h2>呼出しの順序</h2><p>定義は関数を使えるようにする処理です。呼出し側の3や5を実引数、関数内で受け取る名前nを仮引数と呼びます。呼出すたびにnへの対応が用意されます。</p><div data-example-slot=\"1\"></div><h2>返すことと見せること</h2><p>printは画面への表示を行い、呼出し結果として<button type=\"button\" class=\"term\" data-concept=\"c015\">None</button>（値がないことなどを表す特別なオブジェクト）を返します。returnは画面に表示する指示ではありません。明示的なreturnなしで関数の実行が終了した場合もNoneが返ります。</p><div data-example-slot=\"2\"></div><p>定義→呼出しの引数評価→仮引数への束縛→本体→戻り値→呼出し元の順です。仕様が3個で360円なら、出力を独立に期待して比較します。</p><p>通常、今回の呼出しが終わると、その呼出しの名前と値の対応を使って処理を続けることはありません。次の呼出しでは新たな対応が用意されます。詳しくは次節で扱います。</p><p>関数の契約は何を受け取り何を返すかという約束です。個数nが非負整数なら120*nを返すと定めた場合、n=0の期待は0、n=3は360です。表示しただけで値を返さなければこの契約には不合格です。</p><p>returnに到達した場合、その呼出しの本体の後続文は実行されません。字下げされた範囲が本体で、字下げを戻した文は本体の外です。次では定義したときには「本体」が表示されず、呼出しのときにだけ表示されます。</p><div data-example-slot=\"3\"></div><p>呼出さなければ本体は実行されません。def文自体は実行され、名前greetが関数を指すようになります。</p><div data-example-slot=\"4\"></div>",
+      "body": "<p>同じ料金計算を何度も書かず、入力を変えて使いたいとき、処理に名前を付けて呼び出します。</p><p>def は関数を定義する文です。括弧内の n は呼出しで受け取る値を指す名前（<button type=\"button\" class=\"term\" data-concept=\"c032\">仮引数</button>）です。定義の最初の行はコロン（:）で終えます。その次から、行頭に空白を置いて字下げした行が関数の本体です。複数の文を同じ深さで字下げすれば、すべて本体に含まれます。元の深さに戻した行は本体の外です。return は今回の呼出しを終え、値（<button type=\"button\" class=\"term\" data-concept=\"c033\">戻り値</button>）を呼出し元へ返します。定義しただけでは本体は実行されません。次の例ではtotal(3)から得た値をprintに渡して表示します。printは関数の戻り値に限らず、数や文字列なども表示できます。</p><div data-example-slot=\"0\"></div><p>次の図は、total(3)を呼び出したときに3がnに結び付き、計算結果360が呼出し元に返る過程を示します。各段階で実行位置と値の対応を確認します。</p><div data-model=\"trace\"></div><h2>呼出しの順序</h2><p>定義は関数を使えるようにする処理です。呼出し側の3や5を実引数、関数内で受け取る名前nを仮引数と呼びます。呼出すたびにnへの対応が用意されます。</p><div data-example-slot=\"1\"></div><h2>返すことと見せること</h2><p>printは画面への表示を行い、呼出し結果として<button type=\"button\" class=\"term\" data-concept=\"c015\">None</button>（値がないことなどを表す特別なオブジェクト）を返します。returnは画面に表示する指示ではありません。明示的なreturnなしで関数の実行が終了した場合もNoneが返ります。</p><div data-example-slot=\"2\"></div><p>定義→呼出しの引数評価→仮引数への束縛→本体→戻り値→呼出し元の順です。仕様が3個で360円なら、出力を独立に期待して比較します。</p><p>通常、今回の呼出しが終わると、その呼出しの名前と値の対応を使って処理を続けることはありません。次の呼出しでは新たな対応が用意されます。詳しくは次節で扱います。</p><p>関数の契約は何を受け取り何を返すかという約束です。個数nが非負整数なら120*nを返すと定めた場合、n=0の期待は0、n=3は360です。表示しただけで値を返さなければこの契約には不合格です。</p><p>returnに到達した場合、その呼出しの本体の後続文は実行されません。字下げされた範囲が本体で、字下げを戻した文は本体の外です。次では定義したときには「本体」が表示されず、呼出しのときにだけ表示されます。</p><div data-example-slot=\"3\"></div><p>呼出さなければ本体は実行されません。def文自体は実行され、名前greetが関数を指すようになります。</p><div data-example-slot=\"4\"></div>",
       "terms": [
         "仮引数",
         "戻り値",
@@ -3361,7 +3361,7 @@
       "chapter": "A02",
       "title": "計算の種類と結果の型",
       "goal": "通常除算・床除算・剰余、負数、ゼロ除算を区別",
-      "body": "<p>割り算では、商と余りを別々に求めたい場合があります。例えば、17個の品物を5個ずつ箱に詰める場合です。満杯は3箱、余り2個です。通常除算/は17/5=3.4、<button type=\"button\" class=\"term\" data-concept=\"c098\">床除算</button>//は商以下で最大の整数3、<button type=\"button\" class=\"term\" data-concept=\"c099\">剰余</button>%は2を得ます。整数同士の/はfloat、整数同士の//と%は整数です。</p><div data-example-slot=\"0\"></div><p>下は1個の丸を品物1個、括弧を満杯の箱として表した図です。余りにも箱を使うなら必要な箱は4箱です。</p><div data-model=\"boxes\"></div><p>床除算は割り算の結果を超えない最大の整数を選ぶ操作です。負数では小数部分を取り除く操作と異なります。-17/5=-3.4は数直線上で-4と-3の間にあり、-3は-3.4より大きいため選べません。したがって-4を選びます。剰余は-17 = 5×(-4)+3を満たす3です。箱詰めの解釈は非負整数の場合だけです。</p><div data-example-slot=\"1\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c100\">べき乗</button>**は累乗を求めます。ゼロでの除算は通常の値を得ず<button type=\"button\" class=\"term\" data-concept=\"c101\">ZeroDivisionError</button>になります。書き方が成立することと演算が成功することは別です。</p><div data-example-slot=\"2\"></div><div data-example-slot=\"3\"></div><details><summary>算術演算の参照表（必要時に確認）</summary><table><tr><th>操作</th><th>記法</th></tr><tr><td>加算・減算・乗算</td><td>+　-　*</td></tr><tr><td>通常除算・床除算・剰余</td><td>/　//　%</td></tr><tr><td>べき乗</td><td>**</td></tr><tr><td>単項の符号</td><td>+x　-x</td></tr></table></details><p>通常除算 /、床除算 //、剰余 % はいずれも、右側が0なら通常の数の計算結果を得られずZeroDivisionErrorになります。</p>",
+      "body": "<p>割り算では、商と余りを別々に求めたい場合があります。例えば、17個の品物を5個ずつ箱に詰める場合です。満杯は3箱、余り2個です。通常除算/は17/5=3.4、<button type=\"button\" class=\"term\" data-concept=\"c098\">床除算</button>//は商以下で最大の整数3、<button type=\"button\" class=\"term\" data-concept=\"c099\">剰余</button>%は2を得ます。整数同士の/はfloat、整数同士の//と%は、右側が0でなければ整数を返します。</p><div data-example-slot=\"0\"></div><p>下は1個の丸を品物1個、括弧を満杯の箱として表した図です。余りにも箱を使うなら必要な箱は4箱です。</p><div data-model=\"boxes\"></div><p>床除算は割り算の結果を超えない最大の整数を選ぶ操作です。負数では小数部分を取り除く操作と異なります。-17/5=-3.4は数直線上で-4と-3の間にあり、-3は-3.4より大きいため選べません。したがって-4を選びます。剰余は-17 = 5×(-4)+3を満たす3です。箱詰めの解釈は非負整数の場合だけです。</p><div data-example-slot=\"1\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c100\">べき乗</button>**は累乗を求めます。ゼロでの除算は通常の値を得ず<button type=\"button\" class=\"term\" data-concept=\"c101\">ZeroDivisionError</button>になります。書き方が成立することと演算が成功することは別です。</p><div data-example-slot=\"2\"></div><div data-example-slot=\"3\"></div><details><summary>算術演算の参照表（必要時に確認）</summary><table><tr><th>操作</th><th>記法</th></tr><tr><td>加算・減算・乗算</td><td>+　-　*</td></tr><tr><td>通常除算・床除算・剰余</td><td>/　//　%</td></tr><tr><td>べき乗</td><td>**</td></tr><tr><td>単項の符号</td><td>+x　-x</td></tr></table><p>補足：除数が負なら剰余は0または除数と同じ負の符号になります。例えば17 % -5は-3です。floatを含む床除算はfloatを返し、17.0 // 5は3.0です。これらは必要になったときに確認すれば十分です。</p></details><p>通常除算 /、床除算 //、剰余 % はいずれも、右側が0なら通常の数の計算結果を得られずZeroDivisionErrorになります。</p>",
       "terms": [
         "床除算",
         "剰余",
@@ -3422,7 +3422,7 @@
       "chapter": "A02",
       "title": "括弧と式の構造",
       "goal": "優先順位・結合規則・評価順序の違いを説明",
-      "body": "<p>2+3*4を読むとき、Pythonは掛け算が足し算より強く結び付く規則を使います。演算子の結び付きの強さを<button type=\"button\" class=\"term\" data-concept=\"c102\">優先順位</button>と呼びます。括弧で範囲を示す<button type=\"button\" class=\"term\" data-concept=\"c103\">グループ化</button>を行うと、(2+3)*4のように構造を変更できます。</p><div data-example-slot=\"0\"></div><p>次の模型では、二つの式をどの部分から成るまとまりとして読むかを比べます。2 + 3 * 4では3 * 4がまとまり、(2 + 3) * 4では2 + 3がまとまります。これは式の構造の比較で、実行時刻の順序を示すものではありません。</p><div data-model=\"precedence\"></div><p>同じ優先順位の演算子が連続するときのまとまり方を<button type=\"button\" class=\"term\" data-concept=\"c104\">結合規則</button>と呼びます。減算は通常左からまとまり、べき乗は右からまとまります。</p><div data-example-slot=\"1\"></div><p>優先順位・結合規則は式の構造を決める規則です。<button type=\"button\" class=\"term\" data-concept=\"c105\">評価順序</button>は実際にどの部分がいつ評価されるかで、別の概念です。画面表示のように値を得る以外の動作を伴う式では、この違いが重要になります。まず括弧と構造を読み、期待する計算を確認します。</p><p>式の構造と実行順序を比較する例です。printは表示を行ってNoneを返すため、+の左右にある二つのprintは左側から実行されます。続く加算はNone同士なので失敗します。</p><div data-example-slot=\"2\"></div>",
+      "body": "<p>2+3*4を読むとき、Pythonは掛け算が足し算より強く結び付く規則を使います。演算子の結び付きの強さを<button type=\"button\" class=\"term\" data-concept=\"c102\">優先順位</button>と呼びます。括弧で範囲を示す<button type=\"button\" class=\"term\" data-concept=\"c103\">グループ化</button>を行うと、(2+3)*4のように構造を変更できます。</p><div data-example-slot=\"0\"></div><p>次の模型では、二つの式をどの部分から成るまとまりとして読むかを比べます。2 + 3 * 4では3 * 4がまとまり、(2 + 3) * 4では2 + 3がまとまります。これは式の構造の比較で、実行時刻の順序を示すものではありません。</p><div data-model=\"precedence\"></div><p>同じ優先順位の演算子が連続するときのまとまり方を<button type=\"button\" class=\"term\" data-concept=\"c104\">結合規則</button>と呼びます。減算は通常左からまとまり、べき乗は右からまとまります。</p><div data-example-slot=\"1\"></div><p>優先順位・結合規則は式の構造を決める規則です。<button type=\"button\" class=\"term\" data-concept=\"c105\">評価順序</button>は実際にどの部分がいつ評価されるかで、別の概念です。画面表示のように値を得る以外の動作を伴う式では、この違いが重要になります。まず括弧と構造を読み、期待する計算を確認します。</p><p>式の構造と実行順序を比較する例です。Pythonはこのような二項演算の左側の式を先に評価し、次に右側の式を評価します。左のprintが「左」を表示し、右のprintが「右」を表示します。両方の戻り値がNoneなので、その後の加算でTypeErrorになります。左から評価する規則は戻り値の種類とは関係ありません。</p><div data-example-slot=\"2\"></div><details><summary>補足：べき乗と単項マイナス</summary><p>-2 ** 2は-(2 ** 2)とまとまるため-4です。(-2) ** 2なら4です。一方2 ** -2は2 ** (-2)とまとまるため0.25です。迷う場合は括弧で意図を明示します。</p></details>",
       "terms": [
         "優先順位",
         "グループ化",
@@ -3552,7 +3552,7 @@
         "call-frame",
         "function-contract"
       ],
-      "body": "<p>名前が同じだからといって同じ対応関係を使うとは限りません。名前をどの範囲で参照できるかを表す概念がスコープです。仮引数など、関数内で使う局所的な名前の範囲を<button type=\"button\" class=\"term\" data-concept=\"c112\">局所スコープ</button>と呼びます。関数を呼び出すたび、その呼出しの実行状態を保持する<button type=\"button\" class=\"term\" data-concept=\"c113\">フレーム</button>が用意されます。以下では名前と値の対応を取り出して表にします。</p><div data-example-slot=\"0\"></div><p>下表は名前と対応先だけを示した模型です。外側のnは10のまま、呼出しごとに内側のnが別に用意されます。</p><table><tr><th>時点</th><th>外側n</th><th>今回の内側n</th><th>戻り値</th></tr><tr><td>第1呼出し開始</td><td>10</td><td>3</td><td>未確定</td></tr><tr><td>加算後</td><td>10</td><td>4</td><td>4</td></tr><tr><td>第2呼出し開始</td><td>10</td><td>8</td><td>未確定</td></tr><tr><td>終了</td><td>10</td><td>今回の呼出し終了</td><td>9</td></tr></table><p>関数の<button type=\"button\" class=\"term\" data-concept=\"c114\">契約</button>は実装と別です。非負整数nを受け取り、120*nを返し、関数自身は表示しないという契約なら、n=0で0、n=3で360を返すことが期待されます。</p><div data-example-slot=\"1\"></div><p>異なる計算方法でも契約を満たすことはできます。しかし次は360を表示しても、戻り値はNoneで契約違反です。</p><div data-example-slot=\"2\"></div><p>関数内部の名前が必ずすべて局所的とは限りません。ここではfeeへの局所的な代入がなく、外側のfeeを読みます。nは仮引数です。名前の探索規則は後の章で詳しく扱います。</p><div data-example-slot=\"3\"></div><p>関数内部で初めて束縛した名前resultは通常、外側からその名前で参照できません。呼出し元へ渡したい値はreturnで返し、外側の名前へ結び付けます。</p><div data-example-slot=\"4\"></div><p>同じ非負整数を2倍して返す契約でも、足し算と掛け算の異なる実装があり得ます。何を返すかという契約と、どう計算するかという実装を分けて考えます。</p><div data-example-slot=\"5\"></div><p>契約には、どんな入力を受け付けるかという条件と、どんな値を返すか、表示などを行うかという約束があります。入力条件を事前条件、処理後に満たす約束を事後条件と呼ぶことがあります。Pythonがこれらを自動的に保証するわけではありません。例えば120*nを返す契約なのに120+nを返すコードは、整数を返して正常終了してもn=3で123となり不合格です。</p>",
+      "body": "<p>名前が同じだからといって同じ対応関係を使うとは限りません。名前をどの範囲で参照できるかを表す概念がスコープです。仮引数など、関数内で使う局所的な名前の範囲を<button type=\"button\" class=\"term\" data-concept=\"c112\">局所スコープ</button>と呼びます。関数を呼び出すたび、その呼出しの実行状態を保持する<button type=\"button\" class=\"term\" data-concept=\"c113\">フレーム</button>が用意されます。以下では名前と値の対応を取り出して表にします。</p><div data-example-slot=\"0\"></div><p>下表は名前と対応先だけを示した模型です。外側のnは10のまま、呼出しごとに内側のnが別に用意されます。</p><table><tr><th>時点</th><th>外側n</th><th>今回の内側n</th><th>戻り値</th></tr><tr><td>第1呼出し開始</td><td>10</td><td>3</td><td>未確定</td></tr><tr><td>第1回の代入後</td><td>10</td><td>4</td><td>まだ返していない</td></tr><tr><td>return nで終了</td><td>10</td><td>今回の呼出し終了</td><td>4</td></tr><tr><td>第2呼出し開始</td><td>10</td><td>8</td><td>未確定</td></tr><tr><td>第2回の代入後</td><td>10</td><td>9</td><td>まだ返していない</td></tr><tr><td>return nで終了</td><td>10</td><td>今回の呼出し終了</td><td>9</td></tr></table><p>関数の<button type=\"button\" class=\"term\" data-concept=\"c114\">契約</button>は実装と別です。非負整数nを受け取り、120*nを返し、関数自身は表示しないという契約なら、n=0で0、n=3で360を返すことが期待されます。</p><div data-example-slot=\"1\"></div><p>異なる計算方法でも契約を満たすことはできます。しかし次は360を表示しても、戻り値はNoneで契約違反です。</p><div data-example-slot=\"2\"></div><p>関数内部から外側の名前を利用することもできます。次の例では外側のfeeを料金として使い、仮引数nを受け取ります。関数の中でfeeに代入していないため、外側のfeeを読み取ります。名前の探索規則は後の章で詳しく扱います。</p><div data-example-slot=\"3\"></div><p>関数内部で初めて束縛した名前resultは通常、外側からその名前で参照できません。呼出し元へ渡したい値はreturnで返し、外側の名前へ結び付けます。</p><div data-example-slot=\"4\"></div><p>同じ非負整数を2倍して返す契約でも、足し算と掛け算の異なる実装があり得ます。何を返すかという契約と、どう計算するかという実装を分けて考えます。</p><div data-example-slot=\"5\"></div><p>契約には、どんな入力を受け付けるかという条件と、どんな値を返すか、表示などを行うかという約束があります。入力条件を事前条件、処理後に満たす約束を事後条件と呼ぶことがあります。Pythonがこれらを自動的に保証するわけではありません。例えば120*nを返す契約なのに120+nを返すコードは、整数を返して正常終了してもn=3で123となり不合格です。</p>",
       "examples": [
         {
           "id": "call-frame-e1",
@@ -3838,7 +3838,7 @@
         "boundary",
         "control-check"
       ],
-      "body": "<p>商品数20個以上でTrueを返す関数を依頼したとします。<button type=\"button\" class=\"term\" data-concept=\"c120\">境界値</button>の前19、ちょうど20、後21を選ぶと、以上と超過の誤りを区別できます。期待結果は実際のコードではなく依頼の条件から決めます。19は対象外、20と21は対象です。次の表ではその期待と、誤って20より大きい場合だけ対象にするコードを比べます。</p><table><tr><th>入力</th><th>期待</th><th>誤実装 n &gt; 20</th></tr><tr><td>19</td><td>False</td><td>False</td></tr><tr><td>20</td><td>True</td><td>False</td></tr><tr><td>21</td><td>True</td><td>True</td></tr></table><div data-example-slot=\"0\"></div><p>境界20だけを直して終わりではなく、19と21も再検査します。条件に応じた戻り値が必要ならreturnを使い、表示だけでは契約を満たしません。</p><div data-example-slot=\"1\"></div>",
+      "body": "<p>商品数20個以上でTrueを返す関数を依頼したとします。<button type=\"button\" class=\"term\" data-concept=\"c120\">境界値</button>の前19、ちょうど20、後21を選ぶと、以上と超過の誤りを区別できます。期待結果は実際のコードではなく依頼の条件から決めます。19は対象外、20と21は対象です。次の表ではその期待と、誤って20より大きい場合だけ対象にするコードを比べます。</p><p>境界値の検査では、条件を満たすかどうかが切り替わる数の直前・ちょうど・直後を比較します。例えば20以上という条件なら19、20、21を選び、それぞれの期待をコードを読む前に決めておきます。</p><table><tr><th>入力</th><th>期待</th><th>誤実装 n &gt; 20</th></tr><tr><td>19</td><td>False</td><td>False</td></tr><tr><td>20</td><td>True</td><td>False</td></tr><tr><td>21</td><td>True</td><td>True</td></tr></table><div data-example-slot=\"0\"></div><p>境界20だけを直して終わりではなく、19と21も再検査します。条件に応じた戻り値が必要ならreturnを使い、表示だけでは契約を満たしません。</p><div data-example-slot=\"1\"></div>",
       "examples": [
         {
           "id": "boundary-e1",
@@ -4013,7 +4013,7 @@
   },
   "recordPolicy": {
     "version": "v6",
-    "equivalence": "Separate v6 key; earlier v5/v4 raw archive; no automatic scoring credit.",
+    "equivalence": "Same v6 storage envelope; unchanged question keys retained; changed questions @v7, historical @v6 preserved but excluded from current scoring.",
     "legacyKeys": [
       "py-v5-progress",
       "py-r6-candidate-v1-progress",
@@ -4035,745 +4035,652 @@
       {
         "id": "entry-photo",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-output",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-meaning",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-language-q",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-mode",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-expect",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-fixed",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-optional",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-boundary",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-direction",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-hardware",
         "current": "v6",
-        "previous": null,
-        "content_equal": false,
-        "scoring_equal": false,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-input-units",
         "current": "v6",
-        "previous": null,
-        "content_equal": false,
-        "scoring_equal": false,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-id",
-        "current": "v6",
-        "previous": "v5",
+        "current": "v7",
+        "previous": "v6",
         "content_equal": false,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-type",
         "current": "v6",
-        "previous": "v5",
-        "content_equal": false,
-        "scoring_equal": true,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-expr",
         "current": "v6",
-        "previous": "v5",
-        "content_equal": false,
-        "scoring_equal": true,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-operator",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-quot",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-negative",
         "current": "v6",
-        "previous": "v5",
-        "content_equal": false,
-        "scoring_equal": false,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-group",
         "current": "v6",
-        "previous": "v5",
-        "content_equal": false,
-        "scoring_equal": true,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-assoc",
-        "current": "v6",
-        "previous": "v5",
-        "content_equal": true,
-        "scoring_equal": true,
-        "mandatory_changed": false
+        "current": "v7",
+        "previous": "v6",
+        "content_equal": false,
+        "mandatory_changed": true
       },
       {
         "id": "val-print",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-error",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-optional",
-        "current": "v6",
-        "previous": "v5",
-        "content_equal": true,
-        "scoring_equal": true,
+        "current": "v7",
+        "previous": "v6",
+        "content_equal": false,
         "mandatory_changed": false
       },
       {
         "id": "val-literal-mixed",
         "current": "v6",
-        "previous": null,
-        "content_equal": false,
-        "scoring_equal": false,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-delimiter",
-        "current": "v6",
-        "previous": null,
+        "current": "v7",
+        "previous": "v6",
         "content_equal": false,
-        "scoring_equal": false,
-        "mandatory_changed": false
+        "mandatory_changed": true
       },
       {
         "id": "a-q1",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-q2",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-q3",
         "current": "v6",
-        "previous": "v5",
-        "content_equal": false,
-        "scoring_equal": false,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-q4",
-        "current": "v6",
-        "previous": "v5",
-        "content_equal": true,
-        "scoring_equal": true,
+        "current": "v7",
+        "previous": "v6",
+        "content_equal": false,
         "mandatory_changed": false
       },
       {
         "id": "a-q5",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-q6",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-q7",
         "current": "v6",
-        "previous": "v5",
-        "content_equal": false,
-        "scoring_equal": true,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-q8",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-rhs",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-lines",
-        "current": "v6",
-        "previous": "v5",
+        "current": "v7",
+        "previous": "v6",
         "content_equal": false,
-        "scoring_equal": false,
         "mandatory_changed": false
       },
       {
         "id": "a-bound",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-comment",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "functions-base",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "functions-display",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-contract",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-nested",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-timing",
         "current": "v6",
-        "previous": "v5",
-        "content_equal": false,
-        "scoring_equal": true,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-local",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-return-ends",
         "current": "v6",
-        "previous": "v5",
-        "content_equal": false,
-        "scoring_equal": true,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-input",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-badinput",
-        "current": "v6",
-        "previous": "v5",
-        "content_equal": true,
-        "scoring_equal": true,
+        "current": "v7",
+        "previous": "v6",
+        "content_equal": false,
         "mandatory_changed": false
       },
       {
         "id": "fn-alias",
         "current": "v6",
-        "previous": null,
-        "content_equal": false,
-        "scoring_equal": false,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "conditions-base",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "conditions-two-if",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-boundary",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-short",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-compare",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-elif",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-bool",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-nested",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-branch-name",
         "current": "v6",
-        "previous": "v5",
-        "content_equal": false,
-        "scoring_equal": true,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-or",
         "current": "v6",
-        "previous": "v5",
-        "content_equal": false,
-        "scoring_equal": true,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-contract",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "seq-truth",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "seq-loop",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fail-expect",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fail-handle",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "mini-base",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "mini-regression",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-base",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-isolation",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-process",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-parent",
         "current": "v6",
-        "previous": "v5",
-        "content_equal": false,
-        "scoring_equal": true,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-exit",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-source",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-cli",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-versions",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "safe-existing",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "safe-header",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "safe-instruction",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q1",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q2",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q3",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q4",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q5",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q6",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q7",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-conflict",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-review",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-diff-operand",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-evidence",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "http-base",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "http-header",
         "current": "v6",
-        "previous": "v5",
-        "content_equal": false,
-        "scoring_equal": true,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "http-no-response",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "deploy-base",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "deploy-served",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "deploy-version",
         "current": "v6",
-        "previous": "v5",
-        "content_equal": false,
-        "scoring_equal": true,
+        "previous": "v6",
+        "content_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "deploy-remote",
         "current": "v6",
-        "previous": "v5",
+        "previous": "v6",
         "content_equal": true,
-        "scoring_equal": true,
         "mandatory_changed": false
       }
     ]
@@ -5470,9 +5377,9 @@
       "数が同じでも何を表すかや入力条件は違います。"
     ],
     "val-id": [
-      "整数68は先頭の0という文字の情報を保持しません。",
+      "0068は通常の十進整数表記として不正で、文字列の68はintではありません。",
       "",
-      "0068は通常の十進整数の書き方に合いません。"
+      "整数68は先頭0を保持せず、二つの表示は同じです。"
     ],
     "val-operator": [
       "",
@@ -5495,9 +5402,9 @@
       "元の式では基本料金まで7倍されます。"
     ],
     "val-assoc": [
-      "括弧なしのべき乗は右からまとまり2の9乗です。",
+      "括弧がない場合は右からまとまります。",
       "",
-      "二行目の括弧は2の3乗を先に求める指示です。"
+      "二行目は括弧の指定に従います。"
     ],
     "val-print": [
       "printは表示した7を戻り値として返しません。",
@@ -5510,9 +5417,9 @@
       "Aは構文エラー、Bは実行中の例外です。"
     ],
     "val-optional": [
-      "掛け算が足し算より強くまとまります。",
       "",
-      "6は4×5の結果に足す値です。"
+      "優先順位と左右の評価順を混同しています。",
+      "printの表示は戻り値とは別の動作です。"
     ],
     "val-literal-mixed": [
       "7+0は値を直接書いた記法ではなく加算を含む式です。",
@@ -5521,8 +5428,8 @@
     ],
     "val-delimiter": [
       "",
-      "括弧と引用符はここでは範囲を指定する記号です。",
-      "引用符内の+は文字列の内容なので計算されません。"
+      "引用符内の文字は計算されません。",
+      "ここで括弧と引用符は範囲を示します。"
     ],
     "a-q2": [
       "ハイフンは識別子に含められません。",
@@ -5535,9 +5442,9 @@
       "4行目はqだけの対応先を変更します。"
     ],
     "a-q4": [
-      "2行目は名前への代入ではありません。",
       "",
-      "1行目全体は代入文です。"
+      "二行目は名前への代入ではなく、引用符内の#を表示します。",
+      "一行目は代入文で、二行目はamountを表示していません。"
     ],
     "a-q5": [
       "Countとcountは別の名前です。",
@@ -5566,8 +5473,8 @@
     ],
     "a-lines": [
       "",
-      "Aはセミコロンで二文を区切り、Bは括弧内の改行を含む一文です。",
-      "Aの物理行は一行、Bは三行です。"
+      "セミコロンは論理行を増やさず、括弧内の改行は一論理行にまとめられます。",
+      "画面上の文の区切りとソースの改行は別です。"
     ],
     "a-bound": [
       "",
@@ -5621,8 +5528,8 @@
     ],
     "fn-badinput": [
       "",
-      "0と-2は整数に変換できます。",
-      "計算が正常でも正の人数という条件を満たしません。"
+      "0と-3は整数に変換できます。",
+      "計算成功と用途上の入力条件は別です。"
     ],
     "fn-alias": [
       "",
@@ -5925,7 +5832,8 @@
       "precedence"
     ],
     "val-optional": [
-      "precedence"
+      "precedence",
+      "expr-op"
     ],
     "a-q1": [
       "a1"
@@ -5949,7 +5857,8 @@
       "a2"
     ],
     "a-q4": [
-      "a3"
+      "a3",
+      "a1"
     ],
     "a-q5": [
       "a3",
@@ -6157,5 +6066,23 @@
       "call-basics",
       "a2"
     ]
+  },
+  "questionVersions": {
+    "val-optional": 7,
+    "val-id": 7,
+    "val-assoc": 7,
+    "val-delimiter": 7,
+    "a-lines": 7,
+    "a-q4": 7,
+    "fn-badinput": 7
+  },
+  "previousQuestionChoices": {
+    "val-optional": 3,
+    "val-id": 3,
+    "val-assoc": 3,
+    "val-delimiter": 3,
+    "a-lines": 3,
+    "a-q4": 3,
+    "fn-badinput": 3
   }
 }
