@@ -52,6 +52,30 @@ try:
                             # Inline term rendering may change element tags; compare non-term static assets separately.
                             for a in actual:
                                 if not a[2] and a[0] in ('PRE','FIGURE'):assert a in visible,(sid,a)
+                        # All page-level questions, all three choices: complete reasoning and exact recovery destination.
+                        for section in range(1,7):
+                            sid=f"R3-3.{section}"
+                            page.evaluate("(id)=>go(lessons.findIndex(l=>l.id===id))",sid)
+                            qs=page.evaluate("()=>[lessons[index],...lessons[index].extra_questions].map(q=>({feedback:q.feedback,correct:q.correct,options:q.options}))")
+                            assert len(qs)==4
+                            for i,qdata in enumerate(qs):
+                                f=page.locator('#feedback' if i==0 else f'#extra-{i-1}')
+                                card=f.locator('xpath=ancestor::section[contains(@class,"exercise")][1]')
+                                assert page.locator(f'#recovery-links-{i}').count()==0
+                                for j in range(3):
+                                    card.locator('.answer-option').nth(j).click()
+                                    assert qdata['feedback'][j] in f.text_content(),(sid,i,j)
+                                    assert '正解：'+qdata['options'][qdata['correct']] in f.text_content()
+                                    assert page.locator(f'#recovery-links-{i} button').count()==1
+                                    assert sid.replace('R3-','') in page.locator(f'#recovery-links-{i} button').inner_text()
+                                # Self-page review links should scroll to the relevant body without destroying answers.
+                            page.locator('#recovery-links-3 button').first.click()
+                            assert page.evaluate("lessons[index].id")==sid
+                            assert page.locator('#lesson-prose').is_visible()
+                            assert page.locator('#recovery-self-back').is_visible()
+                            page.locator('#recovery-self-back').click()
+                            assert qs[3]['feedback'][2] in page.locator('#extra-2').text_content()
+                        print("PASS 24 page questions / 72 choice explanations and review links",width,flush=True)
                         page.evaluate("go(lessons.findIndex(l=>l.id==='R3-3.7'))")
                         for i in range(12):
                             f=page.locator('#feedback' if i==0 else f'#extra-{i-1}')
