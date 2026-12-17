@@ -10,7 +10,7 @@
     "Q": 2,
     "U": 2
   },
-  "phase": "risk_prototype_v3",
+  "phase": "representative_chapters_v4_review_candidate",
   "migration": {
     "sections": 202,
     "chapters": 30,
@@ -22,7 +22,7 @@
     "fast_legacy_closure": 178,
     "coverage": "all 202 stable ids unique and assigned",
     "semantic_audit": "pending",
-    "edge_classification": "44 forward edges provisional H38/E6; 576 unclassified, original 620 preserved; see DEPENDENCIES.json",
+    "edge_classification": "620 edges preserved; 38 H provisional, 47 E provisional/structural candidates, 535 H? unclassified semantic; 252 structurally transitive redundant (not removed); 15 II→I direct edges to bridge",
     "asset_migration": "pending",
     "source_recovery": "replayed 387/387 changes across 29/29 base files; 202/966/765 counts verified. Materialized immutable snapshot cbfe88b3b37b0dec5281a5292a8288455d9d1ab6 on archive/r8-r7-preview-source-00e94a2; original fixed source retained. Full R7 fingerprint recalculation pending.",
     "source_evidence": "docs/education/r8/source-tree-evidence.json"
@@ -156,6 +156,53 @@
   },
   "next_thinking": {
     "level": "高",
-    "reason": "概念依存関係の意味判定と学習経路、問題・記録の互換設計、独立審査資料の統合を行うため。"
+    "reason": "独立設計審査と横断的な前提・教育品質の判定が必要"
+  },
+  "route_design": {
+    "path": "docs/education/r8/ROUTE-DESIGN.json",
+    "fast_modules": 17,
+    "old_source_ids": 89,
+    "explicit_bridge_requirements": 22,
+    "status": "author design only, full route not authored, not independently approved",
+    "standard_topological_order": 202
+  },
+  "representative_chapters": {
+    "source": "docs/education/r8/prototype/chapters-v4.json",
+    "html": "docs/education/r8/prototype/chapters-v4.html",
+    "candidate": "34431ad03a98ad16fd8c1a95af15eba5a3bdbd66",
+    "evidence": "docs/education/r8/prototype/chapters-v4-evidence.json",
+    "review_request": "docs/education/r8/review-request-v4.json",
+    "scope": "A03 and B03 author drafts, 10 screens, 15 questions, 12 required",
+    "status": "not integrated, not independent approval",
+    "mechanical": {
+      "embedded_json_equals_source": true,
+      "js_parse": "pass",
+      "chapters": 2,
+      "lesson_pages": 6,
+      "intro_pages": 2,
+      "assessment_pages": 2,
+      "questions": 15,
+      "required": 12,
+      "optional": 3,
+      "glossary": 29,
+      "unique_question_ids": true,
+      "valid_answer_indices": true,
+      "all_footer_term_keys_exist": true,
+      "old_graph_topological_order": "202/202, 620 edges retained",
+      "fast_graph_order": "17/17, 22 explicit bridge requirements; not semantic verification",
+      "python": {
+        "version": "3.13.5",
+        "result": "17/17 expected outputs/errors passed",
+        "scope": "11 manuscript cases copied into isolated harness + 6 selected assessment cases/variants; not every question is executable and not automatically extracted from remote"
+      },
+      "git": {
+        "version": "2.47.3",
+        "result": "stage/commit, branch, bare remote, fast-forward merge, merge conflict, fetch pass in temporary repos",
+        "test_defect": "first extended fetch test used bare remote default HEAD master rather than main; clone created wrong local branch, push main failed. Reran fetch with bare -b main; passed. Lesson records conflict and fetch independently."
+      },
+      "browser": "not run for v4; previous v3 browser evidence cannot be transferred",
+      "record_migration": "not run for v4; separate key, no import mapping or real user data used",
+      "CI": "not run"
+    }
   }
 }
