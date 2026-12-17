@@ -71,7 +71,10 @@ def overlay(d):
                 term_changes=[c for _,c in rows if c.get('lesson')==l['stable_id'] and c['path']=='terms']
                 allowed={'assignment':'assignment_operation_r7','comparison':'comparison_operation_r7'}
                 additions={'assign-advanced':{'chained_assignment','unpacking'},'truthiness':{'boolean','none','string'},'regex':{'c18_stdlib','none'},'api-contract':{'c22_http','c19_json','c22_status','c22_body'}}
-                check(all(c['issue'] in ('X-52','X-53','X-54') for c in term_changes),('unapproved term-list change',l['stable_id']))
+                check(all(c['issue'] in ('X-52','X-53','X-54','X-59') for c in term_changes),('unapproved term-list change',l['stable_id']))
+                for c in term_changes:
+                    if c['issue']=='X-59':
+                        check(len(c['before'])==len(c['after']) and set(c['before'])==set(c['after']),('X-59 may only reorder terms',l['stable_id']))
                 expected_terms={allowed.get(k,k) if allowed.get(k) in r['terms'] else k for k in l['terms']} | additions.get(l['stable_id'],set())
                 check(set(r['terms'])==expected_terms and len(r['terms'])==len(expected_terms),('protected term identities',l['stable_id']))
                 check(set(r['terms'])==set(r['term_context']),('term context mismatch',l['stable_id']))
@@ -213,7 +216,8 @@ def main():
     new_fp={i:rp.fingerprint(p,i,x) for i,x in new_packets.items()}
     changed=[i for i in p.order if old_fp[i]!=new_fp[i]]
     check(set(d['direct'])<=set(changed),'direct change did not change fingerprint')
-    check(not any(x['links']['structural_errors'] for x in new_packets.values()),'term marker/card structural defect')
+    errors={i:x['links']['structural_errors'] for i,x in new_packets.items() if x['links']['structural_errors']}
+    check(not errors,('term marker/card structural defect',errors))
     report={'draft_commit':git('rev-parse','HEAD').decode().strip(),'approved_base':d['base'],
         'source_paths':paths,'changes':len(d['changes']),'direct':d['direct'],
         'changed_fingerprints':changed,'same_fingerprints':[i for i in p.order if i not in changed],

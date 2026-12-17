@@ -60,7 +60,8 @@
     "X-56",
     "X-54",
     "X-57",
-    "X-58"
+    "X-58",
+    "X-59"
   ],
   "changes": [
     {
@@ -6781,6 +6782,148 @@
       "before": "<p>文字から単位を認識しただけではコードの意味は決まりません。例えばx、=、2、+、3を認識した後、それらを代入文の左辺・右辺として組み立てる必要があります。組み立て方の規則が<span data-reviewed-term=\"grammar\">文法</span>、規則に従った構造が<span data-reviewed-term=\"syntax\">構文</span>です。</p>\n<pre><code>x = 2 + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p><span data-reviewed-term=\"parsing\">構文解析</span>は、認識した単位を文法に従って組み立てる処理です。図は1行目の構造を示す簡略図で、実際のPythonの構文木の全属性は示しません。上の枠が文全体、左下が代入先、右下が右辺の加算式です。右辺の二つの下位枠は加算式の構成要素で、矢印は実行順ではなく構成関係です。青い枠は右辺全体の式を強調しています。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 164\" role=\"img\" aria-label=\"代入文は代入先xと加算式2+3を含む\"><rect x=\"105\" y=\"8\" width=\"130\" height=\"34\" class=\"edu-box\"/><text x=\"170\" y=\"29\" text-anchor=\"middle\">代入文</text><path d=\"M170 42L75 62 M170 42L251 62 M251 96L199 122 M251 96L302 122\" class=\"edu-arrow\"/><rect x=\"15\" y=\"62\" width=\"120\" height=\"34\" class=\"edu-box\"/><text x=\"75\" y=\"83\" text-anchor=\"middle\">代入先 x</text><rect x=\"177\" y=\"62\" width=\"148\" height=\"34\" class=\"edu-accent\"/><text x=\"251\" y=\"83\" text-anchor=\"middle\">加算式 2 + 3</text><rect x=\"168\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"199\" y=\"142\" text-anchor=\"middle\">2</text><rect x=\"271\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"302\" y=\"142\" text-anchor=\"middle\">3</text></svg></div><figcaption>文の内部に式があり、式の内部にも式がある。</figcaption></figure><p><span data-reviewed-term=\"ast\">抽象構文木</span>は構造を木の形で表す仕組みです。Pythonの実際のASTには演算子や名前の使用文脈等の情報もあります。ここでは図を読むだけで十分です。</p>\n<h3>構文が正しくても実行が成功するとは限らない</h3>\n<p>次のコードはそれぞれ独立して実行します。最初は右辺が未完成で、次は構文は成立しているものの型の組合せに問題があります。</p>\n<pre><code>x = +\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<pre><code>x = \"2\" + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p><span data-reviewed-term=\"syntax_error\">SyntaxError</span>と<span data-reviewed-term=\"type_error\">TypeError</span>を区別します。字句・構文の問題の両方がSyntaxErrorとして報告される場合があるので、例外名だけで内部の検査段階を断定しないでください。記述が何を意味しどう実行されるかを定める規則が<span data-reviewed-term=\"semantics\">意味論</span>です。</p>\n<h3>実行が成功しても仕様を満たさない場合</h3>\n<p>価格120円を3個分合計するという<span data-reviewed-term=\"specification\">仕様</span>に対し、次のコードは何をしていますか。</p>\n<pre><code>total = 120 + 3\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123</pre></div>\n<p>表は検査の着眼点を比較します。上から、単位の認識、構文、実行時の意味、要求との一致を調べます。実際の処理系が常にこの順に独立したエラーを報告するという意味ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">観点</th><th scope=\"col\">調べること</th><th scope=\"col\">例</th></tr></thead><tbody><tr><td>字句</td><td>文字のまとまり</td><td>名前の規則</td></tr><tr><td>構文</td><td>単位の組合せ</td><td>x = +</td></tr><tr><td>実行時</td><td>操作と対象の適合</td><td>\"2\" + 3</td></tr><tr><td>仕様</td><td>求める動作との一致</td><td>120 + 3</td></tr></tbody></table></div>\n",
       "after": "<p>文字から単位を認識しただけではコードの意味は決まりません。例えばx、=、2、+、3を認識した後、それらを代入文の左辺・右辺として組み立てる必要があります。組み立て方の規則が<span data-reviewed-term=\"grammar\">文法</span>、規則に従った構造が<span data-reviewed-term=\"syntax\">構文</span>です。</p>\n<pre><code>x = 2 + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p><span data-reviewed-term=\"parsing\">構文解析</span>は、認識した単位を文法に従って組み立てる処理です。図は1行目の構造を示す簡略図で、実際のPythonの構文木の全属性は示しません。上の枠が文全体、左下が代入先、右下が右辺の加算式です。右辺の二つの下位枠は加算式の構成要素で、矢印は実行順ではなく構成関係です。青い枠は右辺全体の式を強調しています。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 164\" role=\"img\" aria-label=\"代入文は代入先xと加算式2+3を含む\"><rect x=\"105\" y=\"8\" width=\"130\" height=\"34\" class=\"edu-box\"/><text x=\"170\" y=\"29\" text-anchor=\"middle\">代入文</text><path d=\"M170 42L75 62 M170 42L251 62 M251 96L199 122 M251 96L302 122\" class=\"edu-arrow\"/><rect x=\"15\" y=\"62\" width=\"120\" height=\"34\" class=\"edu-box\"/><text x=\"75\" y=\"83\" text-anchor=\"middle\">代入先 x</text><rect x=\"177\" y=\"62\" width=\"148\" height=\"34\" class=\"edu-accent\"/><text x=\"251\" y=\"83\" text-anchor=\"middle\">加算式 2 + 3</text><rect x=\"168\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"199\" y=\"142\" text-anchor=\"middle\">2</text><rect x=\"271\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"302\" y=\"142\" text-anchor=\"middle\">3</text></svg></div><figcaption>文の内部に式があり、式の内部にも式がある。</figcaption></figure><p><span data-reviewed-term=\"ast\">抽象構文木</span>は構造を木の形で表す仕組みです。Pythonの実際のASTには演算子や名前の使用文脈等の情報もあります。ここでは図を読むだけで十分です。</p>\n<h3>同じコードを三つの観点から読む</h3>\n<p>次のコードは単価120円の商品3個分の代金を求めて表示します。下の三つの欄は別々のコードではなく、同じ1行目を調べる観点を変えるためのものです。順に開いて比較してください。</p>\n<pre><code>total = 120 * 3\nprint(total)</code></pre>\n<details><summary>字句：文字をどの単位に分けるか</summary><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">順番</th><th scope=\"col\">まとまり</th><th scope=\"col\">字句分類</th></tr></thead><tbody><tr><td>1</td><td>total</td><td>NAME</td></tr><tr><td>2</td><td>=</td><td>OP</td></tr><tr><td>3</td><td>120</td><td>NUMBER</td></tr><tr><td>4</td><td>*</td><td>OP</td></tr><tr><td>5</td><td>3</td><td>NUMBER</td></tr></tbody></table></div><p>totalは五文字、120は三文字ですが、それぞれ一つの主要なトークンです。行末などは省略しています。この観点ではまだ掛け算も名前への代入も行いません。</p></details>\n<details><summary>構文：それらがどう組み合わさるか</summary><p>文全体は代入文です。左側の名前totalが代入先、右側の120 * 3が掛け算の式です。その式の左部分が整数を指定する式120、右部分が式3です。120は字句上では整数リテラル、構文上では値を得る式です。二つの分類は矛盾しません。</p><p>この構造は上の加算式の木と同じように、代入文の下に代入先と掛け算の式を置き、掛け算の下に120と3を置いて考えられます。枝は構成関係であって、値の移動ではありません。</p></details>\n<details><summary>実行：何が計算され、何が表示されるか</summary><p>1行目の右辺を評価して整数360を得てから、名前totalをその整数に結び付けます。1行目だけでは表示はありません。2行目でtotalから360を得て、printで表示します。</p><div class=\"edu-terminal\"><span>2行とも実行したときの画面出力</span><pre>360</pre></div></details>\n<p>三つの観点は処理系内部の厳密な実装手順を再現するものではありません。旧教材の<a href=\"#lesson/2.5.1\">字句・構文・実行の切替操作と図</a>でも同じコードについて確認できます。</p>\n<h3>構文が正しくても実行が成功するとは限らない</h3>\n<p>次のコードはそれぞれ独立して実行します。最初は右辺が未完成で、次は構文は成立しているものの型の組合せに問題があります。</p>\n<pre><code>x = +\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<pre><code>x = \"2\" + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p><span data-reviewed-term=\"syntax_error\">SyntaxError</span>と<span data-reviewed-term=\"type_error\">TypeError</span>を区別します。字句・構文の問題の両方がSyntaxErrorとして報告される場合があるので、例外名だけで内部の検査段階を断定しないでください。記述が何を意味しどう実行されるかを定める規則が<span data-reviewed-term=\"semantics\">意味論</span>です。</p>\n<h3>実行が成功しても仕様を満たさない場合</h3>\n<p>価格120円を3個分合計するという<span data-reviewed-term=\"specification\">仕様</span>に対し、次のコードは何をしていますか。</p>\n<pre><code>total = 120 + 3\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123</pre></div>\n<p>表は検査の着眼点を比較します。上から、単位の認識、構文、実行時の意味、要求との一致を調べます。実際の処理系が常にこの順に独立したエラーを報告するという意味ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">観点</th><th scope=\"col\">調べること</th><th scope=\"col\">例</th></tr></thead><tbody><tr><td>字句</td><td>文字のまとまり</td><td>名前の規則</td></tr><tr><td>構文</td><td>単位の組合せ</td><td>x = +</td></tr><tr><td>実行時</td><td>操作と対象の適合</td><td>\"2\" + 3</td></tr><tr><td>仕様</td><td>求める動作との一致</td><td>120 + 3</td></tr></tbody></table></div>\n",
       "reason": "旧2.5.1の同一コード三観点を、別々の例に分散させず新版本文から段階表示で比較できるように回収。旧操作への直接導線を保持。"
+    },
+    {
+      "issue": "X-59",
+      "chapter": 9,
+      "lesson": "hashable",
+      "path": "terms",
+      "before": [
+        "dict_type",
+        "dict_key",
+        "hash_value",
+        "hash_concept",
+        "data_structure",
+        "hash_table_r7",
+        "hash_collision",
+        "hashable",
+        "tuple",
+        "type_error",
+        "set_type",
+        "frozenset_type"
+      ],
+      "after": [
+        "dict_type",
+        "dict_key",
+        "hash_value",
+        "hash_concept",
+        "hashable",
+        "data_structure",
+        "hash_table_r7",
+        "hash_collision",
+        "tuple",
+        "type_error",
+        "set_type",
+        "frozenset_type"
+      ],
+      "reason": "X-57の初出移動に合わせ本文マーカー順と末尾用語一覧の順序を同期。用語集合・カード不変。"
+    },
+    {
+      "issue": "X-59",
+      "chapter": 10,
+      "lesson": "syntax-check",
+      "path": "terms",
+      "before": [
+        "syntax",
+        "specification"
+      ],
+      "after": [
+        "specification",
+        "syntax"
+      ],
+      "reason": "X-57の初出移動に合わせ本文マーカー順と末尾用語一覧の順序を同期。用語集合・カード不変。"
+    },
+    {
+      "issue": "X-59",
+      "chapter": 13,
+      "lesson": "test-oracle",
+      "path": "terms",
+      "before": [
+        "function",
+        "return_value",
+        "specification",
+        "expected",
+        "c13_oracle",
+        "testcase",
+        "c13_implementation"
+      ],
+      "after": [
+        "function",
+        "return_value",
+        "specification",
+        "expected",
+        "c13_oracle",
+        "c13_implementation",
+        "testcase"
+      ],
+      "reason": "X-57の初出移動に合わせ本文マーカー順と末尾用語一覧の順序を同期。用語集合・カード不変。"
+    },
+    {
+      "issue": "X-59",
+      "chapter": 14,
+      "lesson": "terminal",
+      "path": "terms",
+      "before": [
+        "c14_terminal",
+        "c14_shell",
+        "c14_cli",
+        "c14_command",
+        "program",
+        "c14_cliarg",
+        "c14_exitcode"
+      ],
+      "after": [
+        "c14_terminal",
+        "program",
+        "c14_shell",
+        "c14_cli",
+        "c14_command",
+        "c14_cliarg",
+        "c14_exitcode"
+      ],
+      "reason": "X-57の初出移動に合わせ本文マーカー順と末尾用語一覧の順序を同期。用語集合・カード不変。"
+    },
+    {
+      "issue": "X-59",
+      "chapter": 15,
+      "lesson": "correctness",
+      "path": "terms",
+      "before": [
+        "test",
+        "c15_invariant",
+        "c15_termination",
+        "c15_correctness"
+      ],
+      "after": [
+        "test",
+        "c15_correctness",
+        "c15_invariant",
+        "c15_termination"
+      ],
+      "reason": "X-57の初出移動に合わせ本文マーカー順と末尾用語一覧の順序を同期。用語集合・カード不変。"
+    },
+    {
+      "issue": "X-59",
+      "chapter": 25,
+      "lesson": "performance",
+      "path": "terms",
+      "before": [
+        "c25_5_1",
+        "c25_5_2",
+        "c25_5_3",
+        "c25_5_4",
+        "c25_5_5",
+        "c25_5_6"
+      ],
+      "after": [
+        "c25_5_1",
+        "c25_5_2",
+        "c25_5_4",
+        "c25_5_3",
+        "c25_5_5",
+        "c25_5_6"
+      ],
+      "reason": "X-57の初出移動に合わせ本文マーカー順と末尾用語一覧の順序を同期。用語集合・カード不変。"
     }
   ],
   "base_blobs": [
@@ -7410,6 +7553,7 @@
     "X-52: 旧辞典の代入文・比較式と操作用ページカードの名称衝突を実成果物で確認。操作専用辞典2項目を追加し12節13リンク移管。本文文字列・既存カード内容・演習不変。既存辞典項目も不変。隔離previewに新規キー限定検査を追加。",
     "X-53/55/56: 4リンク初出移動、旧8.7操作3ケースの復元、旧8.11集合の共有例を補足。非変更部分保全。",
     "X-53/54: 2初出リンク移動・外部依存のリンク範囲補正、重要語11カード追加。3章の差分再適用と非変更部完全一致。",
-    "X-57: 文脈判定付き初出10件修正。X-58: 旧2.5.1の同一コード三観点の段階表示。追加直接対象を台帳に追加。依存候補は暫定、実指紋再計算必須。"
+    "X-57: 文脈判定付き初出10件修正。X-58: 旧2.5.1の同一コード三観点の段階表示。追加直接対象を台帳に追加。依存候補は暫定、実指紋再計算必須。",
+    "CI49955803526 failed at term marker/card structural check. X-57 moved inline markers but footer order was not synchronized. X-59 order-only term-list synchronization, guard rejects membership changes, diagnostic exposes section and mismatched fields. New CI required."
   ]
 }
