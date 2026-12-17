@@ -1,0 +1,109 @@
+{
+  "schema": "r8-recovery-chapter3-complete-feedback-v1",
+  "date": "2026-12-18",
+  "candidate": "e32a7d20f51aa2cc43d642728fd5559b8406742e",
+  "previous": "b7a56ea98e4371d8bdad66377e2f3467481e7a36",
+  "fixed_source": "cbfe88b3b37b0dec5281a5292a8288455d9d1ab6",
+  "status": "LOCKED; author revision and mechanical testing passed; independent education review and human trial pending",
+  "scope": {
+    "page_questions": 24,
+    "chapter_end_questions": 12,
+    "total_questions": 36,
+    "choices": 108,
+    "review_links": 41,
+    "worked_example_disclosures": 3,
+    "checked_existing_python_examples": 26,
+    "new_body_insertions": 8,
+    "unchanged_question_properties": [
+      "prompt",
+      "code",
+      "choices",
+      "correct index",
+      "required flag",
+      "revision"
+    ],
+    "prior_retained_additions": 3
+  },
+  "findings": [
+    {
+      "cause": "章末の誤答説明に正解の導出が含まれず、各節でも並び順と表現の揺れ",
+      "action": "全36問の全108択で正答→具体的考え方→選んだ誤答固有の理由。各設問の内容に即して執筆し、既存の説明を活かす。既定案であり利用者の明示決定ではない。"
+    },
+    {
+      "cause": "識別子の構文違反と名前未対応による実行時失敗、計算値と表示、型と名前の曖昧な区別",
+      "action": "3.2〜3.5の例の失敗段階・出力・評価・代入・文の読み方を補う。3.7の三例では途中状態、修正前後、別条件の結果、文分類と実行可否を解答開示内で補足。任意復習4問と章末評価8問の区別を明記。必須数は変更しない。"
+    },
+    {
+      "cause": "復習先を経由して元のページに戻ると採点履歴は残るが選択肢と説明が消える",
+      "action": "同節・別節・入れ子の復帰で元のページの回答表示を復元し、選択肢へフォーカスを戻す。保存済みレコード変化時は古い表示を復元しない。復帰時は採点を追加しない。記録スキーマは変更しない。"
+    }
+  ],
+  "verification": {
+    "local": {
+      "source_scope": "独立固定データで36/36問・108/108択の網羅。章末のみ・単一問題欠落・選択肢欠落・重複の負例検出。全36の正解理由共通化を確認。文字列検査は教育品質を証明しない。",
+      "python": "CPython 3.12.16: 既存26例の出力/例外一致、識別子・ASTによる文分類・代入途中状態・失敗時状態・30→35の追加確認に合格",
+      "syntax": "Python/Node syntax pass",
+      "prior_html_sha256": "ac174cce4b0d2607bf7afbc46f7b4fd4cb2ed14daa221b33a37edcf34ff1173f",
+      "data_comparison": "315 lesson objects; only chapter3 body/feedback changed; original prompts/choices etc and other lessons preserved",
+      "rebuilt_html_sha256": "730e880d18efda2785e9fc3158635991bacba662d520fa691dc9d13ea45442cd"
+    },
+    "ci": {
+      "run": 50174779398,
+      "lock_job": 154731923009,
+      "comparison_job": 154732021904,
+      "conclusion": "success",
+      "actual_job_logs_verified": true,
+      "lock_checks": [
+        "PASS lock negative/positive path cases",
+        "PASS frozen candidate and recovery-only change scope"
+      ],
+      "logs": [
+        "2026-12-17T22:38:25.1711287Z PASS six destructive mutations rejected",
+        "2026-12-17T22:38:30.1583305Z PASS source 202 sections, authorized local revisions, unchanged assets, six destructive mutations rejected",
+        "2026-12-17T22:39:26.0234450Z PASS 36 questions / 108 choices / 41 review links and exact answer/record restoration 393",
+        "2026-12-17T22:39:26.3052810Z PASS nested review return and three worked-example disclosure checks 393",
+        "2026-12-17T22:39:38.1232281Z PASS 36 questions / 108 choices / 41 review links and exact answer/record restoration 1280",
+        "2026-12-17T22:39:38.4118438Z PASS nested review return and three worked-example disclosure checks 1280",
+        "2026-12-17T22:39:38.5453317Z PASS representative actual browser checks [['public.html', 393], ['r7.html', 393], ['r8.html', 393], ['recovery.html', 393], ['public.html', 1280], ['r7.html', 1280], ['r8.html', 1280], ['recovery.html', 1280]]"
+      ],
+      "widths": [
+        393,
+        1280
+      ],
+      "all_choices_per_width": 108,
+      "all_review_links_per_width": 41,
+      "nested_return": true,
+      "worked_example_disclosures": true,
+      "representatives": [
+        "public",
+        "r7",
+        "r8",
+        "recovery"
+      ],
+      "record_and_answer_snapshots_unchanged_on_review": true
+    }
+  },
+  "artifacts": {
+    "html_zip": {
+      "id": 17171789773,
+      "sha256": "dc09029fbd203ba1b0ad234ee1e20769cde1dbb6cef7359aa444d543e99a12cc"
+    },
+    "browser_evidence_zip": {
+      "id": 17170633715,
+      "sha256": "73570dcce1b979f2e7e96f4a1c316b039f51061ba51b9e5042205f1b6a05d6d8"
+    },
+    "actual_recovery_html_sha256": "730e880d18efda2785e9fc3158635991bacba662d520fa691dc9d13ea45442cd",
+    "actual_ci_zip_downloaded_and_locally_reconstructed_html_byte_identical": true,
+    "ci_artifacts_expiry": "2027-01-16"
+  },
+  "limits": [
+    "著者点検と機械検査のみ。独立教育審査・人間試読・実機評価未実施。",
+    "復習往復時の同一セッションの選択表示・解説復元。ブラウザ再読込後の選択肢と解説の永続復元は未実装・未検証。既存採点記録の保存仕様は変更なし。",
+    "他章の全問網羅・全画面視覚審査は未実施。第3章の代表回復のみ、R8正式制作・公開・統合・ロック解除なし。"
+  ],
+  "next": {
+    "thinking": "高",
+    "reason": "教材全体の方向と局所修正の整合・代表比較・教育/操作トレードオフを検討",
+    "prompt": "R8を再開してください。最新HANDOFFと自律的品質改善規約に従い、回復版の第3章を基準に、第1章の入口（1.1）と実践側の代表節（26.4）の実原稿・実画面を公開旧版、固定R7、凍結R8、回復版で比較してください。既存の検査を再利用し、導入・概念依存・解説品質・学習負担・操作性の欠陥を大局と細部から検討し、許可済み代表範囲の明白な欠陥だけを改善してください。重要な設計判断は具体例と推奨案を回答内に提示し、比較結果と検査証拠をGitHubに保存してください。LOCKEDを維持し、量産・正式公開・main統合は禁止です。終了報告には続行ボタンとコピーボタンを直接埋め込んでください。"
+  }
+}
