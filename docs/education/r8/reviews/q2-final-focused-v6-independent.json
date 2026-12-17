@@ -1,0 +1,98 @@
+{
+  "schema": "r8-q2-final-focused-v6-independent-v1",
+  "date": "2026-12-17",
+  "candidate": "93d54a5dd8b2ff09b709028fa3a4dd69ee2ddd21",
+  "tested": "53f8f90a1241b5d8f0ca20158c8aba9ac7609476",
+  "reviewed_head": "c5156ead4b18b799e57267df0490891427b97839",
+  "request_blob": "615bca7133f2044cac8ab9b34995f14f92dcc2d4",
+  "evidence_blob": "dd3b0f513ad595c155d89600b9579078e61d4986",
+  "baseline_blob": "ee3f886c204f687c6a0c6392f7a38af37fddca75",
+  "verdict": "pass",
+  "common_format_expansion": true,
+  "scope": "共通形式の本格制作許可。章教育承認・全経路承認・本番記録移行・公開とは別。",
+  "findings": [
+    {
+      "gate": "07",
+      "status": "pass",
+      "evidence": "55 Python例＋15型付き記録、70一意ID、全slotが一対一、raw preなし。実HTML文中配置、mini正常11/不正3と条件分岐SVGの実装を確認。CIで全型付きDOM内容照合、28新規変更実行・27旧タプル一致再利用を確認。安全IO記録は実ファイルと一致。",
+      "residual": "mini例番号が2,3,1の表示順、a3も配列順と異なる。表示順に番号を振るか参照ラベルを明示する局所改善。optional details内の例は開いて読む設計。今後は各章で新形式・新実例の検査を追加。"
+    },
+    {
+      "gate": "08",
+      "status": "pass",
+      "evidence": "部分一致関数廃止、105一意概念ラベル/ID、128明示ボタン、定義ラベル一致、a1文は文法の定義に付与、文字列内に誤リンクなし。b2 GitHubとhttp HTTPの独立ボタン、a2型の文脈確認。CIで兄弟章開閉・reload・keyboard/focus・参照復帰を確認。",
+      "residual": "全初出語網羅ではない。既存IDを再割当しない。表示ラベル検索は現状一意なので可、将来同名概念を導入する場合はIDで参照先を指定。章ごとに定義文脈・見出し非リンクを点検。"
+    },
+    {
+      "gate": "09",
+      "status": "pass",
+      "evidence": "73問56必須17任意。v5の48/50から必須割合減少、変更問題を実読。conditions-baseにコード、mini-baseに仕様、a-q1/q6出力明示、a-lines両方向、a-bound空行。13選択肢別フィードバックの配列長一致。v3記録はnull/整数範囲/version/firstAction/reveal不変条件を強化、明示解説操作を区別。CIで旧v5原文保全・再取込・保存失敗時rollback・回答状態を確認。",
+      "residual": "各章の必須選抜、誤答理由、未見性は普通の教育審査で判定。fail-handleは例と同一なので転移問題に改稿。b-q2等の任意化で固有目標を失わないよう評価台帳を照合。将来の問題追加・意味変更では既存記録を破損扱いしない版別読取/アーカイブ方針を先行設計。現行v6試作内の保存を承認、本番移行は未承認。"
+    },
+    {
+      "gate": "indirect/local",
+      "status": "pass for common gate; chapter-local closure pending",
+      "evidence": "a-q1/q6/lines/bound修正、env-exit done+7規約、b-evidence統合診断、fn-contract、cond-boundary/short、failure例外処理を確認。HTTPは単一要求/応答、bytes/JSON/TLS先行、safe-io障害注入記述とハードリンク前提を修正。",
+      "residual": "failure-bridge本文の『次の例』はtryで捕捉しトレースバックを出さない。診断表示を読む実例は章制作時に追加。F05/F10等の全技能閉包、残り標準橋渡しは各バッチの前提ゲートで扱う。"
+    },
+    {
+      "gate": "bounded production",
+      "status": "pass for expansion; no chapter approval",
+      "evidence": "A01/A02 13旧目標、27辺を現行old_graphから独立抽出、台帳完全一致、外部入辺0、goal_map全参照先存在。新規原稿・共通形式に重大な波及欠陥なし。",
+      "residual": "26辺の記述は27へ修正。A01/A02を次の通常Q2章教育審査に含め、旧問題・図・説明の意味非退行を評価。"
+    }
+  ],
+  "independent_checks": {
+    "candidate_tested_six_blobs_equal": true,
+    "route_blob_candidate": "ce6cd6f735acb38266bf375701bd693a22449a13",
+    "route_blob_equal_to_tested": false,
+    "route_changed_top_keys": [
+      "fast",
+      "bounded_batches"
+    ],
+    "route_static_check": "candidate actual graph local 27 edges exact, 0 external, all goal ids exist; route not part of six CI tested blobs; no claim CI tested later route",
+    "js_parse": true,
+    "embedded_json_equal": true,
+    "blocks": 70,
+    "slot_errors": 0,
+    "concept_label_errors": 0,
+    "questions_unique": 73,
+    "feedback_length_errors": 0,
+    "ci": {
+      "run": 50062290909,
+      "job": 154335945598,
+      "actual_log_read": true,
+      "checkout_confirmed": true,
+      "new_python": 28,
+      "reused_exact_tuples": 27,
+      "served_browser_widths": [
+        360,
+        393,
+        768,
+        1280
+      ]
+    },
+    "reuse": "v5 01/05 resolved, safe IO18+1, old Git/HTTP/static records and v5 successful tuple evidence reused; no ten-group repetition",
+    "not_run": [
+      "new independent browser/Python run",
+      "human trial/physical devices",
+      "real personal records migration",
+      "full chapter educational review",
+      "full 17-unit or standard route semantic closure"
+    ]
+  },
+  "production": {
+    "allowed": "本格制作を共通形式で開始。章/依存関係ごとのQ2通常集約審査と変更に応じた機械検査を継続。未解決前提のある範囲だけ保留。",
+    "blocked": "本番個人記録移行、全経路承認、正式公開/mainマージ。新たな重大共通欠陥が実証された場合のみ影響範囲を再開審査。",
+    "next": "A01/A02著者完成候補と次の前提閉包済み章を通常Q2の集約制作・章教育審査に移す。局所修正を同時処理し、共通設計10群再審査は終了。各章の旧資産・目標・必須評価の意味非退行と実例・図の検査を保存。"
+  },
+  "approval": {
+    "sections": 0,
+    "full_routes": false,
+    "publication": false
+  },
+  "next_thinking": {
+    "level": "高",
+    "reason": "次工程は共通設計再審査ではなく複数章の本格教育制作・概念依存と旧資産の意味比較を含むため。"
+  }
+}
