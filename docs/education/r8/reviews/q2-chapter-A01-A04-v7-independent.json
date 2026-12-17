@@ -1,0 +1,329 @@
+{
+  "schema": "r8-q2-ordinary-chapter-v7-independent-v1",
+  "date": "2026-12-17",
+  "reviewer": "独立教育審査チャット3",
+  "candidate": "4b9d811e0d0610d43b29af436bb901011d3dc95d",
+  "reviewed_head": "a21792f8dbbd904aa138555d95fcc7ec030b299c",
+  "source": "cbfe88b3b37b0dec5281a5292a8288455d9d1ab6",
+  "request_blob": "fffe0a64596d836fd006879468e8ffae3dd1a1fd",
+  "evidence_blob": "b4383df1818f71628ffae8dd4b45e61564f60f29",
+  "asset_audit_blob": "fdd4bbd5d154a87987335ba016dd28630220599d",
+  "common_gate": "v6 pass retained; no new severe shared defect established",
+  "verdict": "conditional",
+  "chapter_results": [
+    {
+      "chapter": "A01",
+      "verdict": "conditional",
+      "pages": 5,
+      "questions": 10,
+      "required": 9,
+      "groups": [
+        "A0101",
+        "A0102",
+        "BATCH01"
+      ],
+      "positive": "photo/data boundary/language/expectation distinctions present; direction and fixed output restored"
+    },
+    {
+      "chapter": "A02",
+      "verdict": "conditional",
+      "pages": 4,
+      "questions": 11,
+      "required": 11,
+      "groups": [
+        "A0201",
+        "A0202",
+        "BATCH01"
+      ],
+      "positive": "type/error, numeric floor, grouping, evaluation vs display examples accurate"
+    },
+    {
+      "chapter": "A03",
+      "verdict": "conditional",
+      "pages": 3,
+      "questions": 12,
+      "required": 11,
+      "groups": [
+        "A0301",
+        "A0302",
+        "BATCH01"
+      ],
+      "positive": "strong name/binding/rebinding model, clear output/errors and case examples"
+    },
+    {
+      "chapter": "A04",
+      "verdict": "conditional",
+      "pages": 4,
+      "questions": 9,
+      "required": 8,
+      "groups": [
+        "A0401",
+        "A0402",
+        "BATCH01"
+      ],
+      "positive": "nested call, def timing, return, local frame, actual stdin implemented"
+    }
+  ],
+  "findings": [
+    {
+      "id": "A0101",
+      "chapter": "A01",
+      "severity": "important",
+      "legacy": [
+        "run",
+        "data-flow",
+        "language"
+      ],
+      "locations": [
+        "entry-run",
+        "entry-data",
+        "entry-language",
+        "entry-photo",
+        "entry-meaning"
+      ],
+      "evidence": "Old actual run explains app, CPU/memory/OS/software relationship, explicit selection of oldest remaining photo, algorithm vs required order, halfwidth symbols, print and newline; v7 compresses into one paragraph and omits CPU/OS role and code/source definition, halfwidth/print case/newline. Current photo item input already ordered (駅12,海13,山14), repeats taught order; old required hardware/software, incompatible semantic units (21℃+21個), no runtime input assessment omitted. Formal language is one abstract sentence whereas old optional AB/BA counterexample explains language as set of strings, not meaning. Current record meaning question assesses inference/misrecording, not incompatible units.",
+      "correction": "Restore compact CPU/memory/OS/app roles in one concrete example (or explicit accessible B02 cross-ref plus minimum here); define code, execution, print parentheses/halfwidth/newline before first example. Restore formal-language AB/BA example optional. Replace photo prompt with unseen unsorted dates and sort only criterion, integrate distinct hardware/runtime-input/semantic-unit targets via combined or optional practice as justified; avoid raw proliferation.",
+      "acceptance": "Beginner can distinguish hardware/OS/app/processor/language/source; code saved versus execution; input hardcoded vs runtime; same numeral unlike units. Questions contain independent unordered case, no mere recall of displayed answer. Old specific targets mapped and tested or justified later placement."
+    },
+    {
+      "id": "A0102",
+      "chapter": "A01",
+      "severity": "important",
+      "legacy": [
+        "run-modes",
+        "expect",
+        "entry-check"
+      ],
+      "locations": [
+        "entry-modes",
+        "expect-entry",
+        "entry-fixed",
+        "entry-expect"
+      ],
+      "evidence": "Old modes demo contrasts same expression/print across modes, >>> is not input, output 0 vs absence; old test demo varies input while keeping implementation unchanged. v7 static transcript and fixed-file examples are accurate but removes these manipulations; especially expect-entry claims separate conditions yet replaces constants in source for every case, so does not actually test a single reusable tool. Body says '固定出力' at end after correct examples; no direct contrast of differing implementation, missing-record test or regression after fix; entry-fixed only asks vague '別の単価・個数'.",
+      "correction": "Explicitly distinguish editing a fixed illustrative file from passing inputs to unchanged tool; restore small controlled two-mode and test-input model (or equivalent table with selectable input/implementation, clearly simulated), show fixed vs product for 4 and 3 and zero with same implementation, and a before/after regression or omitted item case. Restore optional worked prediction/feedback and recovery links; no need duplicate all old problems.",
+      "acceptance": "Two modes same expression vs print, no output vs 0; select concrete discriminating input and show expected/actual with unchanged model; evaluate correction and preserve prior correct conditions. Local model verification if new; no shared renderer reopen."
+    },
+    {
+      "id": "A0201",
+      "chapter": "A02",
+      "severity": "important",
+      "legacy": [
+        "value",
+        "type",
+        "expr",
+        "operator"
+      ],
+      "locations": [
+        "value-type",
+        "expr-op",
+        "val-id",
+        "val-type",
+        "val-expr",
+        "val-operator"
+      ],
+      "evidence": "Old required items directly discriminate literal vs expression, same display vs different values, mixed int/float result type, delimiters vs operator, and direct operands. Current body mostly retains concepts but 11/11 mandatory questions skip several distinct targets; val-expr only asks which invalid syntax, and val-id asks representation not literal/nonliteral. Old 0.1+0.2 example and single/double quotes absent; v7 merely says float finite precision. 'データの内容を値' is overly broad without written representation/evaluated object distinction; 'リテラル' first used before definition, '呼出し式' and None introduced before A04 (brief bridge exists but no first-use explanation in value-type).",
+      "correction": "Add concise same-value different literal spelling and same-output different values, concrete float approximation 0.1+0.2 with explanation not exact decimal; define literal before first use or defer label; clarify negative number unary expression and type() output. Replace/consolidate redundant questions with explicit literal/nonliteral, delimiters/operand, mixed numeric result type and same output not same value; provide distinct rationale for required vs optional. Keep detailed type model later.",
+      "acceptance": "Unseen assessment actually distinguishes expression/literal/representation/value/type/output, identifies operand and delimiter, predicts mixed int/float and mixed str failure. All newly shown output checked; optional reference not necessary for required task."
+    },
+    {
+      "id": "A0202",
+      "chapter": "A02",
+      "severity": "important",
+      "legacy": [
+        "arith",
+        "precedence",
+        "value-check"
+      ],
+      "locations": [
+        "arith-box",
+        "precedence",
+        "val-quot",
+        "val-negative",
+        "val-optional",
+        "val-group"
+      ],
+      "evidence": "Old box and negative-number-line diagrams plus actual branching expression-tree figure, precedence reference table, zero / // % cases and optional negative divisor/float floor division/power unary precedence. v7 box model preserves nonnegative case, but no negative number-line, precedence prose refers to '枝' despite renderer showing a two-column table without branches (v6 model reused). No direct assessment of priority determining structure not execution order, val-optional required yet its ID is misleading and exact expression 2+3*4 is taught; val-quot only arithmetic numbers, not Python //,% selection. No direct general zero-divisor scope or optional negative divisor explanation.",
+      "correction": "Use actual tree or correct table-reading prose (prefer real tree for structural concept), explain negative floor with small number line or equivalent, link // and % to chosen operands in val-quot; concise reference for zero / // %, negative divisor sign, float result and unary/power asymmetry where deferred. Test an unseen grouping/precedence-vs-evaluation and operation-selection problem; keep advanced details optional.",
+      "acceptance": "Figure description matches actual UI, learner can identify parent/child structure and left-to-right evaluation independent of precedence, choose // and % with unseen context, correctly interpret negative floor and error. Check local figure/typed examples."
+    },
+    {
+      "id": "A0301",
+      "chapter": "A03",
+      "severity": "important",
+      "legacy": [
+        "name",
+        "name-rules",
+        "object-min",
+        "statement",
+        "unbound"
+      ],
+      "locations": [
+        "a1",
+        "a2",
+        "a3",
+        "a-q2",
+        "a-q4",
+        "a-comment"
+      ],
+      "evidence": "v7 retains strong length-width comparison, binding model, same object and type, syntax/case sample. However a1 first three examples are displayed BEFORE three-part assignment explanation; novice sees =, width/height and third print with two comma-separated args before meanings; previous A02 assumes names not yet introduced. '名前は英字・数字…' needs basic ASCII scope; valid identifier vs available name vs keyword, case and # inside string not measured directly; a-comment optional tests misleading comment but not literal #. Old mandatory case mismatch and quoted # and name-evaluation targets reduced; old optional del and class/instance references not integrated or explicitly assigned.",
+      "correction": "Place minimum assignment anatomy and name-vs-literal before named example, explain multiple print arguments or simplify. Define ASCII-only basic rule, valid name vs bound vs reserved, include case mismatch and # in string in integrated unseen question, or map to distinct required tasks. Preserve optional del/dynamic typing/class-instance as precise later lookup with target not recreate all now. Explicitly distinguish assignment statement vs expression and simple/compound terminology before A04 as needed.",
+      "acceptance": "Learner can read new named example from preceding text, explain = not equality, predict case-sensitive NameError, distinguish literal # vs comment and identifier syntax/availability. Scope and terms stable; targeted question check."
+    },
+    {
+      "id": "A0302",
+      "chapter": "A03",
+      "severity": "important",
+      "legacy": [
+        "rebind",
+        "state-check",
+        "unbound"
+      ],
+      "locations": [
+        "a2",
+        "a3",
+        "a-q8",
+        "a-rhs",
+        "a-bound",
+        "a-q6"
+      ],
+      "evidence": "Model tracks a=3/b=3→a=8 and cumulative output; current a-q8 checks prior stdout/error and explanation says no rebinding, but no direct choice tests old value surviving failed RHS. a-rhs exactly duplicates a2 x=3; x=x+1, a-bound exactly uses same a=0,b='',c=None as a3, and a-lines A is same sample; old state-check includes multi-step independent state and feedback. Current a-q6 is exact old state-check item (fine for new learner) but lacks explicit purpose '35 stock before/after subtract 4' as old prompt and position constraint ambiguous if moving line changes line number.",
+      "correction": "Add or combine a failure-state/previous output task with explicit old binding at failure (not pretending post-exception print runs); change a-rhs/a-bound or a-lines values/order to genuine transfer, include one multi-step state trace with independent rebindings. Clarify a-q6 keeping final print statements in same relative order and expected before/after semantics. Provide optional worked state-check before unseen mandatory items with per-choice feedback.",
+      "acceptance": "Assess intermediate state, failed assignment old binding, no output vs blank vs None and multi-step trace independently; no increase in compulsory questions unless distinct target cannot be combined."
+    },
+    {
+      "id": "A0401",
+      "chapter": "A04",
+      "severity": "important",
+      "legacy": [
+        "call",
+        "return-value",
+        "define",
+        "call-frame"
+      ],
+      "locations": [
+        "call-basics",
+        "functions",
+        "call-frame",
+        "fn-nested",
+        "fn-local",
+        "fn-timing"
+      ],
+      "evidence": "Actual new examples nested len, alias/shadow, abs, no-call def, return early, outer name reading and NameError restore much of old scope. But functions says 'printは戻り値を受け取って表示します' as general definition, print accepts arbitrary arguments, not necessarily returned values. call-frame defines scope as '関数の本体の中で使う名前の範囲' misleading for outer names and local names with assignment; frame is described as model itself, rather than actual execution state represented by model. No direct assessment of function object vs call/alias (old mandatory measure=len), multiple calls in one trace, multiple/no-argument calls (old optional max example), return vs side effect independent; functions-display and fn-contract both same missing return phenomenon. Old nested len question included arithmetic after call; fn-nested only changes string length from taught examples.",
+      "correction": "Correct print to 'この例では返された値を引数に渡して表示'; define scope as name visibility/resolution region, frame as per-call execution state represented by diagram/table, not physical memory deletion. Add compact multiple/no-arg example and explicit argument expression vs evaluated object, Unicode len caveat optional. Replace redundant or integrate required alias-vs-call/shadowing and two-call local state task; retain no-call def/early return distinct. Explain local name lookup limits and outer access without global details.",
+      "acceptance": "Unseen alias call vs integer shadow, two calls with different args and outer state, nested return use (e.g. len +2), indentation membership. New explanation does not imply print can only display return values or all names inside function local."
+    },
+    {
+      "id": "A0402",
+      "chapter": "A04",
+      "severity": "important",
+      "legacy": [
+        "function-contract",
+        "input-convert",
+        "function-check"
+      ],
+      "locations": [
+        "call-frame",
+        "input-convert",
+        "fn-contract",
+        "fn-input",
+        "fn-badinput"
+      ],
+      "evidence": "Old required precondition meaning, two requirements return/no output, AI wrong arithmetic implementation, negative input that converts/calculates but violates positive-person spec, zero converts but division fails. v7 examples cover return/no output, two equivalent implementations and zero/error stdin, but mandatory fn-contract duplicates no-return, fn-input and fn-badinput cover conversion only; no assessment of valid conversion but domain violation, successful wrong calculation, contract not automatically enforced. No explicit terms precondition/postcondition/interface or accessible optional equivalent. Old optional str roundtrip/repr useful lookup missing.",
+      "correction": "Teach input conditions vs promised output/effects and their nonautomatic enforcement; give explicit positive-person spec with -2 valid conversion and division but invalid specification and zero conversion success vs division failure. Add unseen contract arithmetic violation and distinguish 3 cases (invalid conversion/zero/domain-invalid) via integrated replacement; don't inflate workload. Optional string-number roundtrip and repr or explicit later reference.",
+      "acceptance": "Mandatory item evaluates actual mathematical wrong result vs valid return, and conversion success ≠ domain success; correct reasoning distinguishes input type/semantic constraints/return/output. Verify new stdin and output/error tuples."
+    },
+    {
+      "id": "BATCH01",
+      "chapter": "A01–A04",
+      "severity": "important",
+      "legacy": [
+        "entry-check",
+        "value-check",
+        "state-check",
+        "function-check"
+      ],
+      "locations": [
+        "all assessmentPlan",
+        "production_batches[0].goal_map",
+        "prototype/integrated-v7.json"
+      ],
+      "evidence": "All 27 goal entries have at least one required ID, but generic assessmentPlan reason is identical ('distinct skill...') not evidence of distinct coverage. 39/42 required (92.9%), A02 11/11; exact worked examples recur (a-rhs, val-negative etc), previous R7 optional worked exercises and explanations hidden behind prediction removed; all current end questions read, answer indices checked conceptually, generally correct but coverage and transfer differ from old. No full equivalent of 173 old questions required; preserving old source alone isn't instructional access.",
+      "correction": "Build concise per-chapter target-to-question crosswalk at meaningful skill level, mark old optional explanatory assets retained/replaced/deferred with real destination; integrate above gaps by replacing redundant items, retain optional worked examples with feedback and recovery page references. Use question wording with clear context/units/expected output; apply option-specific reasoning to genuine misconceptions. Preserve version IDs/old raw history for changes.",
+      "acceptance": "Each unique mandatory skill supported by unseen or integrated assessment, optional items explicitly skippable, no required item depends on unexplained term; targeted code/DOM regression and exact changed question/version mapping. Avoid blanket restoring 173 items."
+    }
+  ],
+  "summary": {
+    "important": 9,
+    "critical_shared": 0,
+    "approved_chapters": 0
+  },
+  "independent_checks": {
+    "all_16_body_pages_and_4_intros_and_42_questions_read": true,
+    "scope_examples_read": 66,
+    "scope_required": 39,
+    "old_source_files": [
+      {
+        "chapter": 1,
+        "blob": "cf9be69d343d19ef8e4d4a9fade02c0aaff001d5"
+      },
+      {
+        "chapter": 2,
+        "blob": "3f7cc791e83c882ff92e568eaaf4825e65c2c98f"
+      },
+      {
+        "chapter": 3,
+        "blob": "ead918651c4827eef868e44a1a6325cd54538a67"
+      },
+      {
+        "chapter": 4,
+        "blob": "d395444cc1f9b7c05e0fb8bd9fce2ef565b4690e"
+      }
+    ],
+    "old_comparison": "all 27 old goals/headings, selected actual body passages and source examples/required/optional question prompts examined; old 120/173/15 counts from author inventory; exhaustive individual old feedback, all body text and all diagram equivalence not established; tool output truncation on large old question listing mitigated by targeted chapter2/3 retrieval, not full old individual proof",
+    "graph": {
+      "actual_edges": 67,
+      "production_batch_filtered_edges": 67,
+      "exact": true,
+      "external": 0,
+      "goals": 27,
+      "missing_refs": 0,
+      "goals_without_required_id": 0,
+      "semantic": "structural closure not full instructional prerequisite or assessment adequacy; above local deficiencies"
+    },
+    "js_parse": true,
+    "embedded_json_equal": true,
+    "ci": {
+      "run": 50067405421,
+      "job": 154353646556,
+      "checkout_candidate_confirmed": true,
+      "actual_logs_read": true,
+      "job_success": true,
+      "new_changed": 36,
+      "reused_exact_tuples_independent_count": 55,
+      "widths": [
+        360,
+        393,
+        768,
+        1280
+      ]
+    },
+    "a05": "indirect only; draft conditions depends on A03 binding and A04 return; truthiness held until sequence. No A05 approval; downstream dependent drafts may proceed with correction obligations, no dependent final acceptance yet.",
+    "limits": [
+      "No new independent live Python/browser execution; reuse actual matching CI",
+      "No exhaustive old 173 item feedback/equivalence, no human or physical device evaluation",
+      "No real personal record migration or publication"
+    ]
+  },
+  "decision": "Four chapters conditional pending one consolidated author correction; preserve common format pass. No need repeat unchanged 66 examples or all prior common checks. Continue A05/A07 and other prerequisite-closed drafts concurrently, keep semantic prerequisites with actual affected corrections. Re-review only 9 groups and indirect impacts; approve chapter/section only on actual evidence.",
+  "approval": {
+    "chapters": 0,
+    "sections": 0,
+    "full_routes": false,
+    "publication": false
+  },
+  "next_thinking": {
+    "level": "中",
+    "reason": "修正箇所と受入条件を具体化済みの4章集約修正。後続章の新規依存設計・複数章制作を同時に深く行う場合は別工程で高。"
+  }
+}
