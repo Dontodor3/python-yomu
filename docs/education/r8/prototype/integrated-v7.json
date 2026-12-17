@@ -1873,21 +1873,21 @@
         {
           "code": "print(8 * 5)\nprint(2 * (8 + 5))",
           "stdout": "40\n26\n",
-          "task": "例1：直接数を指定",
+          "task": "直接数を指定",
           "id": "a1-e1",
           "kind": "python-file"
         },
         {
           "code": "width = 8     # 横幅\nheight = 5    # 縦幅\nprint(width * height)\nprint(2 * (width + height))",
           "stdout": "40\n26\n",
-          "task": "例2：名前で同じ計算",
+          "task": "名前で同じ計算",
           "id": "a1-e2",
           "kind": "python-file"
         },
         {
           "code": "width = 10\nheight = 5\nprint(width * height)\nprint(2 * (width + height))\nprint(\"width\", width)",
           "stdout": "50\n30\nwidth 10\n",
-          "task": "例3：横幅を一箇所変更し、名前と文字列も比較",
+          "task": "横幅を一箇所変更し、名前と文字列も比較",
           "id": "a1-e3",
           "kind": "python-file"
         },
@@ -2000,7 +2000,7 @@
         "unbound"
       ],
       "goal": "コードを異なる観点で分類し、未束縛と値Noneを区別する。",
-      "body": "<p><button type=\"button\" class=\"term\" data-concept=\"c010\">式</button>は評価して値を得る記述、<button type=\"button\" class=\"term\" data-concept=\"c011\">文</button>は文法に従い処理を指定するまとまりです。7 + 5は式です。単独で文として書けば<button type=\"button\" class=\"term\" data-concept=\"c012\">式文</button>となります。total = 7 + 5は代入文で、右辺は式です。print(total)も呼出し式を単独で使う式文です。</p><p>画面に見える物理行と文の数は一致するとは限りません。括弧の内側で改行すると複数の物理行を一つの論理行として扱えます。次の4物理行は2論理行、2文です。</p><div data-example-slot=\"0\"></div><p>反対にセミコロンで一つの論理行に複数の単純文を置くこともできます。次は1物理行、1論理行、2文です。通常は行を分けて読みやすくします。</p><div data-example-slot=\"4\"></div><p>ファイルの中の式文が値を得ても、printなどの表示指示がなければ通常は表示されません。</p><div data-example-slot=\"1\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c013\">コメント</button>は説明です。誤ったコメントを書いても加算は加算です。文字列内の # は文字列の内容です。</p><div data-example-slot=\"5\"></div><p>合法な名前でも、参照時に対応先がなければ<button type=\"button\" class=\"term\" data-concept=\"c014\">NameError</button>になります。countとcoutは異なる名前です。</p><div data-example-slot=\"2\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c015\">None</button>は結果がないことなどを表す特別な対象で、未束縛とは別です。</p><div data-example-slot=\"3\"></div><p>代入前に参照しても失敗します。先に出力した「開始」は消えません。診断の末尾にNameErrorが出て、失敗した行はprint(amount)です。</p><div data-example-slot=\"6\"></div><p>先に代入するよう直します。0、空文字列、Noneのいずれも束縛された対象で、空文字列の表示は空行になります。</p><div data-example-slot=\"7\"></div>",
+      "body": "<p><button type=\"button\" class=\"term\" data-concept=\"c010\">式</button>は評価して値を得る記述、<button type=\"button\" class=\"term\" data-concept=\"c011\">文</button>は文法に従い処理を指定するまとまりです。7 + 5は式です。単独で文として書けば<button type=\"button\" class=\"term\" data-concept=\"c012\">式文</button>となります。total = 7 + 5は代入文で、右辺は式です。print(total)も呼出し式を単独で使う式文です。</p><p>画面に見える物理行と文の数は一致するとは限りません。括弧の内側で改行すると複数の物理行を一つの論理行として扱えます。次の4物理行は2論理行、2文です。</p><div data-example-slot=\"0\"></div><p>反対にセミコロンで一つの論理行に複数の単純文を置くこともできます。次は1物理行、1論理行、2文です。通常は行を分けて読みやすくします。</p><div data-example-slot=\"1\"></div><p>ファイルの中の式文が値を得ても、printなどの表示指示がなければ通常は表示されません。</p><div data-example-slot=\"2\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c013\">コメント</button>は説明です。誤ったコメントを書いても加算は加算です。文字列内の # は文字列の内容です。</p><div data-example-slot=\"3\"></div><p>合法な名前でも、参照時に対応先がなければ<button type=\"button\" class=\"term\" data-concept=\"c014\">NameError</button>になります。countとcoutは異なる名前です。</p><div data-example-slot=\"4\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c015\">None</button>は結果がないことなどを表す特別な対象で、未束縛とは別です。</p><div data-example-slot=\"5\"></div><p>代入前に参照しても失敗します。先に出力した「開始」は消えません。診断の末尾にNameErrorが出て、失敗した行はprint(amount)です。</p><div data-example-slot=\"6\"></div><p>先に代入するよう直します。0、空文字列、Noneのいずれも束縛された対象で、空文字列の表示は空行になります。</p><div data-example-slot=\"7\"></div>",
       "terms": [
         "式",
         "文",
@@ -2017,9 +2017,23 @@
           "kind": "python-file"
         },
         {
+          "code": "x = 2; y = 3\n",
+          "stdout": "",
+          "task": "ファイルとして実行した結果を予測する。",
+          "id": "a3-e5",
+          "kind": "python-file"
+        },
+        {
           "code": "7 + 5",
           "stdout": "",
           "id": "a3-e2",
+          "kind": "python-file"
+        },
+        {
+          "code": "x = 2\nx = x + 1 # 減らす（誤ったコメント）\nprint(x)\nprint(\"#\")",
+          "stdout": "3\n#\n",
+          "task": "ファイルとして実行した結果を予測する。",
+          "id": "a3-e6",
           "kind": "python-file"
         },
         {
@@ -2033,20 +2047,6 @@
           "code": "count = None\nprint(count)\nprint('#')",
           "stdout": "None\n#\n",
           "id": "a3-e4",
-          "kind": "python-file"
-        },
-        {
-          "code": "x = 2; y = 3\n",
-          "stdout": "",
-          "task": "ファイルとして実行した結果を予測する。",
-          "id": "a3-e5",
-          "kind": "python-file"
-        },
-        {
-          "code": "x = 2\nx = x + 1 # 減らす（誤ったコメント）\nprint(x)\nprint(\"#\")",
-          "stdout": "3\n#\n",
-          "task": "ファイルとして実行した結果を予測する。",
-          "id": "a3-e6",
           "kind": "python-file"
         },
         {
@@ -2377,7 +2377,7 @@
       "chapter": "A13",
       "title": "合計処理と独立した期待値",
       "goal": "仕様から期待結果を決め、正常例と異常例の違いを説明する。",
-      "body": "<p>AIが作った集計コードを、仕様と実際の結果を比べて検査します。ここではファイルを扱う前の小さな集計に限定します。</p><p><button type=\"button\" class=\"term\" data-concept=\"c035\">リスト</button>は複数の対象を順番に扱うまとまりです。sumは数の合計を返す組込み関数です。<button type=\"button\" class=\"term\" data-concept=\"c028\">仕様</button>：非負整数の数量を合計し、負数があれば拒否する。次のコードは正常入力では動きますが、負数の拒否を実装していません。<button type=\"button\" class=\"term\" data-concept=\"c036\">期待結果</button>は実装を見て決めるのではなく仕様から決めます。</p><div data-example-slot=\"1\"></div><div data-example-slot=\"2\"></div><h2>何を検査するのか</h2><p>仕様はプログラムが満たすべき条件です。非負整数だけを受理する集計なら、正常例4と7、境界の0、空の入力（合計0）、負数を含む入力を区別します。負数の場合は合計の表示ではなく拒否が期待されます。この試作では実装の読解に限定し、任意のファイルを操作しません。</p><p>空のリストは合計0と定めます。境界0と空の入力も検査します。仕様が合計なら2+3の期待は5で、2*3の出力6は不合格です。入力検証と<button type=\"button\" class=\"term\" data-concept=\"c037\">回帰検査</button>は異なります。</p><div data-example-slot=\"0\"></div>",
+      "body": "<p>AIが作った集計コードを、仕様と実際の結果を比べて検査します。ここではファイルを扱う前の小さな集計に限定します。</p><p><button type=\"button\" class=\"term\" data-concept=\"c035\">リスト</button>は複数の対象を順番に扱うまとまりです。sumは数の合計を返す組込み関数です。<button type=\"button\" class=\"term\" data-concept=\"c028\">仕様</button>：非負整数の数量を合計し、負数があれば拒否する。次のコードは正常入力では動きますが、負数の拒否を実装していません。<button type=\"button\" class=\"term\" data-concept=\"c036\">期待結果</button>は実装を見て決めるのではなく仕様から決めます。</p><div data-example-slot=\"0\"></div><div data-example-slot=\"1\"></div><h2>何を検査するのか</h2><p>仕様はプログラムが満たすべき条件です。非負整数だけを受理する集計なら、正常例4と7、境界の0、空の入力（合計0）、負数を含む入力を区別します。負数の場合は合計の表示ではなく拒否が期待されます。この試作では実装の読解に限定し、任意のファイルを操作しません。</p><p>空のリストは合計0と定めます。境界0と空の入力も検査します。仕様が合計なら2+3の期待は5で、2*3の出力6は不合格です。入力検証と<button type=\"button\" class=\"term\" data-concept=\"c037\">回帰検査</button>は異なります。</p><div data-example-slot=\"2\"></div>",
       "terms": [
         "リスト",
         "仕様",
@@ -2385,13 +2385,6 @@
         "回帰検査"
       ],
       "examples": [
-        {
-          "code": "print(sum([]))\nprint(sum([0]))",
-          "stdout": "0\n0\n",
-          "task": "ファイルとして実行した結果を予測する。",
-          "id": "mini-e1",
-          "kind": "python-file"
-        },
         {
           "code": "amounts = [4, 7]\nprint(sum(amounts))",
           "stdout": "11\n",
@@ -2404,6 +2397,13 @@
           "stdout": "3\n",
           "task": "独立したファイルとして実行",
           "id": "mini-e3",
+          "kind": "python-file"
+        },
+        {
+          "code": "print(sum([]))\nprint(sum([0]))",
+          "stdout": "0\n0\n",
+          "task": "ファイルとして実行した結果を予測する。",
+          "id": "mini-e1",
           "kind": "python-file"
         }
       ],
@@ -2864,7 +2864,7 @@
       "chapter": "A01",
       "title": "コードをどこでどう実行するか",
       "goal": "対話モードとファイル実行・結果表示を区別",
-      "body": "<p><button type=\"button\" class=\"term\" data-concept=\"c072\">実行環境</button>は処理系や周囲のソフトウェアなどコードを実行する条件のまとまりです。ブラウザ上の実行環境と自分のPCの実行環境は同じとは限りません。次は<button type=\"button\" class=\"term\" data-concept=\"c073\">対話モード</button>の模式画面です。>>>は入力待ちの印で、入力するコードには含めません。</p><div data-record-slot=\"0\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c074\">ファイル</button>は名前などで識別して保存したデータのまとまりです。calc.pyのような名前でコードを保存し、まとめて実行することもできます。実行するための一連のコードを<button type=\"button\" class=\"term\" data-concept=\"c075\">スクリプト</button>と呼ぶことがあります。ファイル名の末尾.pyは<button type=\"button\" class=\"term\" data-concept=\"c076\">拡張子</button>で、中身の正しさを保証しません。</p><div data-example-slot=\"0\"></div><div data-example-slot=\"1\"></div><p>どちらも計算を行いますが、ファイル実行では普通、式の結果を自動表示しません。printで表示を指定します。出力がないだけで未実行や失敗と断定しません。実データを扱うAIコードは実行条件と権限を先に調べます。</p>",
+      "body": "<p><button type=\"button\" class=\"term\" data-concept=\"c072\">実行環境</button>は処理系や周囲のソフトウェアなどコードを実行する条件のまとまりです。ブラウザ上の実行環境と自分のPCの実行環境は同じとは限りません。次は<button type=\"button\" class=\"term\" data-concept=\"c073\">対話モード</button>の模式画面です。3個の大なり記号は入力待ちの印で、入力するコードには含めません。</p><div data-record-slot=\"0\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c074\">ファイル</button>は名前などで識別して保存したデータのまとまりです。calc.pyのような名前でコードを保存し、まとめて実行することもできます。実行するための一連のコードを<button type=\"button\" class=\"term\" data-concept=\"c075\">スクリプト</button>と呼ぶことがあります。ファイル名の末尾.pyは<button type=\"button\" class=\"term\" data-concept=\"c076\">拡張子</button>で、中身の正しさを保証しません。</p><div data-example-slot=\"0\"></div><div data-example-slot=\"1\"></div><p>どちらも計算を行いますが、ファイル実行では普通、式の結果を自動表示しません。printで表示を指定します。出力がないだけで未実行や失敗と断定しません。実データを扱うAIコードは実行条件と権限を先に調べます。</p>",
       "terms": [
         "実行環境",
         "対話モード",
@@ -3747,7 +3747,7 @@
     "境界値": "条件や動作が切り替わる境目にある値。"
   },
   "recordPolicy": {
-    "version": "v3",
+    "version": "v4",
     "equivalence": "v7 separate prototype key; prior v6 schema raw archive, no automatic credit; production migration pending. Future production needs per-question version registry and semantic-equivalence mapping.",
     "legacyKeys": [
       "py-v5-progress",
@@ -3761,9 +3761,627 @@
       "python-yomu-r8-integrated-v5",
       "python-yomu-r8-integrated-v6"
     ],
-    "archive": "raw key/value strings; unknown first state preserved; only explicit import; no old-key writes; import idempotent",
-    "schema": "r8-record-v3",
-    "candidate": "v7"
+    "archive": "raw key/value strings; explicit import of v6 and older, no old-key writes; no automatic scoring credit even for equal prompts until semantic equivalence review; import idempotent",
+    "schema": "r8-record-v4",
+    "candidate": "v7",
+    "versionRegistry": [
+      {
+        "id": "entry-photo",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "entry-output",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "entry-meaning",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "entry-language-q",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "entry-mode",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "entry-expect",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "entry-fixed",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "entry-optional",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "entry-boundary",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "entry-direction",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "val-id",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "val-type",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "val-expr",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "val-operator",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "val-quot",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "val-negative",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "val-group",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "val-assoc",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "val-print",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "val-error",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "val-optional",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": true
+      },
+      {
+        "id": "a-q1",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "a-q2",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "a-q3",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": true
+      },
+      {
+        "id": "a-q4",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "a-q5",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "a-q6",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "a-q7",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "a-q8",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": false,
+        "mandatory_changed": true
+      },
+      {
+        "id": "a-rhs",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "a-lines",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "a-bound",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "a-comment",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "functions-base",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "functions-display",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "fn-contract",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "fn-nested",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "fn-timing",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "fn-local",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "fn-return-ends",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "fn-input",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "fn-badinput",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "conditions-base",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "conditions-two-if",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "cond-boundary",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": true
+      },
+      {
+        "id": "cond-short",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": true
+      },
+      {
+        "id": "cond-compare",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "cond-elif",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "cond-bool",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "cond-nested",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "cond-branch-name",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "cond-or",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "cond-contract",
+        "v7": "v4",
+        "v6": null,
+        "content_equal": false,
+        "mandatory_changed": null
+      },
+      {
+        "id": "seq-truth",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "seq-loop",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "fail-expect",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "fail-handle",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": false,
+        "mandatory_changed": false
+      },
+      {
+        "id": "mini-base",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "mini-regression",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "env-base",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "env-isolation",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "env-process",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "env-parent",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "env-exit",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "env-source",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "env-cli",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "env-versions",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "safe-existing",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "safe-header",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "safe-instruction",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "b-q1",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "b-q2",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "b-q3",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "b-q4",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "b-q5",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "b-q6",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "b-q7",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "b-conflict",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "b-review",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "b-diff-operand",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "b-evidence",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "http-base",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "http-header",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "http-no-response",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "deploy-base",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "deploy-served",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "deploy-version",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "deploy-remote",
+        "v7": "v4",
+        "v6": "v3",
+        "content_equal": true,
+        "mandatory_changed": false
+      }
+    ]
   },
   "envCheckMap": {
     "primary": "env-base",
