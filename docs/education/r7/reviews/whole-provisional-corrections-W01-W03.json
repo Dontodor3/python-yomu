@@ -1,0 +1,172 @@
+{
+  "role": "author",
+  "prior_candidate": "0fb1f6020d31e29fcd97af1ed49c947d50987ce8",
+  "independent_review_commit": "a65a0b4bbc1353a3d1930aba1ea480b0ef9d36bd",
+  "independent_review_blob": "722b45678328b791bda839c58f73e2e876dea744",
+  "review_scope": {
+    "chapters": 28,
+    "sections": 202,
+    "source_files": 29,
+    "chapter_files": 27,
+    "dictionary_files": 2,
+    "changes": 382,
+    "issue_groups": 66,
+    "direct": 124,
+    "one_hop_candidates": 185,
+    "conservative_closure": 191,
+    "indirect_candidates": 67,
+    "outside": 11,
+    "questions": 966,
+    "required": 765,
+    "changed_questions": 22,
+    "counts": {
+      "pass": 140,
+      "pending": 58,
+      "fail": 4
+    },
+    "by_scope": {
+      "outside_semantic_closure": {
+        "pass": 11
+      },
+      "direct": {
+        "pass": 120,
+        "fail": 4
+      },
+      "indirect_candidate": {
+        "pending": 58,
+        "pass": 9
+      }
+    }
+  },
+  "prior_mechanical": {
+    "run": 49965096824,
+    "job": 154009458258,
+    "conclusion": "success",
+    "steps_all_success": 26,
+    "artifact_id": 17077750433,
+    "artifact_bytes": 3544770,
+    "artifact_digest": "b15b3b00e6dc5ce9429c9aaba94933b673769b072bd252cf473cb997c820ace3",
+    "artifact_digest_verified_by_local_sha256": true,
+    "artifact_zip_crc": "all_entries_passed",
+    "head_sha": "0fb1f6020d31e29fcd97af1ed49c947d50987ce8",
+    "artifact_fingerprint_file": "r7-work/whole-preview/fingerprints.json",
+    "fingerprint_identity": {
+      "ids_sha256": "eeb48ba6bd39268dd81e8ee32a48abd83721db890470bdb2a1496f20b0a25ad9",
+      "old_sorted_value_concat_sha256": "f52cfa5e7073e6f7ea409d17a141c697b2fbcfc8a6e05ad90542cf76094cbb4d",
+      "new_sorted_value_concat_sha256": "21b4986bd390ebda06cc7352d8da1bf107a8eb1d0b9880ba83c7741ac75b31f1",
+      "old_progress_match": 202,
+      "new_exact": 202,
+      "changed": 195,
+      "same": 7,
+      "same_ids": [
+        "arith",
+        "cap-select",
+        "expr",
+        "operator",
+        "precedence",
+        "slice",
+        "traceback"
+      ]
+    },
+    "assessment_report": {
+      "questions": 966,
+      "required": 765,
+      "executed_question_model_cases": 480
+    },
+    "evidence": "現CI API全工程と実ログ、artifact metadata、ダウンロードZIP本体を照合。旧成功runでは代用しない。全例独立再実行ではない。",
+    "approval": "not_transferred"
+  },
+  "defects": [
+    {
+      "id": "W-01",
+      "issues": [
+        "X-40",
+        "X-54",
+        "X-61",
+        "X-65"
+      ],
+      "sections": [
+        "truthiness"
+      ],
+      "severity": "minor",
+      "category": "accuracy",
+      "anchor": "ifの条件に比較式を書けばTrueまたはFalseを得ます。",
+      "finding": "比較式が常にboolを返すように読める。今回追加の比較操作辞典はbool以外の比較結果を認めており、真理値テスト節との説明範囲が不一致。整数等の通常比較例に限定すれば正しい。",
+      "counterexample": "class T: def __eq__(self, other): return [False]（実際の実行は適切な字下げ）。T()==T()はlist [False]、boolはTrue。",
+      "source": "https://docs.python.org/3.14/reference/datamodel.html#object.__lt__",
+      "fix": "『これまで扱った整数同士の比較式などではTrueまたはFalseを得ます。』と限定し、ifが式の結果を真理値テストすることを説明。bool以外の比較結果の詳細は参照レベルでよい。既習例と問題は保全。",
+      "dependency": "syntax2-check等の既存組み込み型の設問には正答変化なし。比較操作カードと真理値テストの用語関係だけ再照合。"
+    },
+    {
+      "id": "W-02",
+      "issues": [
+        "X-10"
+      ],
+      "sections": [
+        "ai-read"
+      ],
+      "severity": "minor",
+      "category": "assessment_coverage",
+      "anchor": "元のリストを変更せず、並べ替えた新しいリストを返すことが仕様です。",
+      "finding": "正答は固定された未整列入力については一意で妥当。ただし内容だけの比較を『新しいリスト』の独立検証として教えると、既整列時の同一対象返却を見逃す。13章で既習の同一性検査が27章の必須転移問題で欠落。",
+      "counterexample": "def wrong(xs): return xs if xs==sorted(xs) else sorted(xs)。[3,1,2]では現設問の条件に合格し、[1,2,3]では元をそのまま返す。独立実行確認。",
+      "fix": "現行問題の意図・安定IDを保ち、元内容・結果順序・result is not originalを比較し、既整列入力も検査することを正答/解説に追加。必要に応じ空入力を補足。",
+      "dependency": "ai-gateの既存必須問題の正答は変わらない。独立検証の説明のみ再照合。"
+    },
+    {
+      "id": "W-03",
+      "issues": [
+        "X-65"
+      ],
+      "sections": [
+        "instance",
+        "class-check"
+      ],
+      "severity": "minor",
+      "category": "terms_and_figures",
+      "anchor": "instance.term_context.class_concept.example=Counter; class-check.term_context.c20_state.example=個別のカウンタの個数",
+      "finding": "新規局所カードの例が当該節の実コードに合わない。instanceはMeterとBox、class-checkの復習例はTray.goods。別節のCounter/個数を引用せず対応関係を明確にする。概念定義自体は正しい。",
+      "fix": "instance例をMeter（またはBox）、class-checkの状態例をTray.goodsに保持する品物のリストとする。説明と出力を一致させる。",
+      "dependency": "class-methodのCounter/Score、compositionのLine/Order、inheritanceのPrice/Discount、development-base-gateの属性共有問題を実物確認。定義変更不要、非影響。"
+    }
+  ],
+  "corrections": [
+    {
+      "issue": "X-67",
+      "lesson": "truthiness",
+      "path": "body",
+      "reason": "W-01: 比較式一般と整数の通常比較を区別し、条件式の結果の真理値テストを明示。既存例・設問を保全。"
+    },
+    {
+      "issue": "X-68",
+      "lesson": "ai-read",
+      "path": "body",
+      "reason": "W-02: 独立検証の三条件と既整列時の反例を本文で導入。"
+    },
+    {
+      "issue": "X-68",
+      "lesson": "ai-read",
+      "path": "extra_questions.1",
+      "reason": "W-02: 既整列も含めた独立検証。正答番号・必須分類・評価目標を維持し、問題版を更新。"
+    },
+    {
+      "issue": "X-69",
+      "lesson": "instance",
+      "path": "term_context.class_concept.example",
+      "reason": "W-03: 当該本文の実例に合わせる。定義不変。"
+    },
+    {
+      "issue": "X-69",
+      "lesson": "class-check",
+      "path": "term_context.c20_state.example",
+      "reason": "W-03: 当該復習例の出力と対応させる。定義不変。"
+    }
+  ],
+  "local_replay": "5 exact changes; all other fields unchanged; markers/order checked; prior question count and required classification and correct index preserved",
+  "status": "corrections_written_pending_mechanical_and_limited_independent_review",
+  "limits": [
+    "author correction not independent approval",
+    "58 indirect pending require separate nonimpact assessment",
+    "no formal publication"
+  ]
+}
