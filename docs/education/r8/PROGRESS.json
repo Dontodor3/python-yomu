@@ -844,7 +844,7 @@
     "policy": "docs/education/r8/RECOVERY-POLICY.md",
     "guard": "docs/education/r8/recovery/check_lock.py",
     "guard_status": "CI completed/success; actual checkout and pass logs verified",
-    "next": "Restore exact R7 baseline UI and representative original text, compare actual learner-facing pages to R8 and public older version; construct isolated additive comparison; user direction approval before scaling",
+    "next": "Read user evaluation of actual recovery.html and comparisons; improve representative mobile navigation and any quality issues, implement full displayed-asset and local exception gate before user-approved scaling. Do not ask user to run CI or resume production.",
     "guard_evidence": {
       "head": "9d9f59ad6d15a54e1f73f07be4c3500185e76a08",
       "run": 50156072725,
@@ -855,6 +855,50 @@
       ],
       "prototype_blobs_retrieved_unchanged": true,
       "branch_protection": "not verified; CI cannot prevent direct writes"
+    },
+    "representative": {
+      "report": "docs/education/r8/recovery/representative-evidence.json",
+      "candidate": "09a37f4c8905f0aed166685212db53aed38ea9cf",
+      "artifact": {
+        "html": 17163537571,
+        "browser_evidence": 17164343947,
+        "expires": "2027-01-16",
+        "run": 50158208206
+      },
+      "checks": {
+        "source_body_and_fields_exact_before_patch": true,
+        "approved_insert_only_output_equal": true,
+        "assets_exact": true,
+        "destructive_mutations_rejected": [
+          "body summary",
+          "lesson removal",
+          "figure removal",
+          "feedback removal",
+          "question replacement",
+          "terms removal"
+        ],
+        "lock": "pass; actual latest frozen blob checks",
+        "ci": {
+          "run": 50158208206,
+          "lock_job": 154673720544,
+          "comparison_job": 154673806695,
+          "conclusion": "success",
+          "actual_logs_verified": true,
+          "widths": [
+            393,
+            1280
+          ],
+          "browser_cases": 8,
+          "logs": [
+            "R3: 202 new lessons, 499 verified examples, 96 retained reference lessons, 17 unchanged math lessons; CPython 3.14.11.",
+            "PASS six destructive mutations rejected",
+            "Built textbook: 113 lessons, 266 terms, 299 Python examples",
+            "PASS original 202 bodies, unchanged other data, six destructive mutations, original UI reused",
+            "PASS representative actual browser checks"
+          ]
+        }
+      },
+      "status": "tested representative; awaiting user direction; lock retained"
     }
   }
 }
