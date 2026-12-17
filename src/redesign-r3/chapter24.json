@@ -106,20 +106,21 @@
         "requirement_reason": "必須：構成の比較"
       },
       {
-        "question": "空の入力を拒否し、保存しない仕様です。画面の入力検査だけで十分ですか？",
+        "question": "空の入力を拒否し、保存しないという仕様があります。画面側の入力検査を実装した後、何を追加で確認する必要がありますか？",
         "options": [
-          "入力欄に検査があるので保存も保証される",
-          "画面側で拒否したら実際の保存先は調べない",
-          "処理側の検証と保存結果も確認する"
+          "画面の入力検査が働けば処理側の検査は省略できる",
+          "画面にエラーが表示されれば保存内容の確認は不要",
+          "処理側でも空の入力を拒否し、保存内容が変わらないこと"
         ],
         "correct": 2,
         "feedback": [
-          "別経路の入力もあり得ます。",
-          "保全を確認する必要があります。",
-          "検査と保存の結果を確認します。"
+          "画面側の検査を経由しない要求もあり得ます。",
+          "表示と保存結果は別の事実です。",
+          "処理側の入力条件と実際の保存状態を確認します。"
         ],
         "required": true,
-        "requirement_reason": "必須：境界の検証"
+        "requirement_reason": "必須：境界の検証",
+        "revision": "r7-whole-correction-4"
       }
     ]
   },
@@ -139,7 +140,7 @@
     "introduces": [
       "web-ui"
     ],
-    "body": "<p>ブラウザで入力欄を表示し、利用者が入力した作業名を送る画面を考えます。Pythonはサーバー側の処理などに使えますが、ブラウザが受け取る画面の文書には<span data-reviewed-term=\"c24_html\">HTML</span>などが使われます。HTMLは文書の内容や構造を表す言語で、通常は計算の手順を書くためのPythonとは役割が異なります。</p><p>以下は説明用HTMLの一部です。教材内のコード欄で読むための記録であり、実際に送信するフォームではありません。</p><p>HTMLの例</p><pre class=\"prediction\">&lt;form action=\"/tasks\" method=\"post\"&gt;\n  &lt;label for=\"task\"&gt;作業名&lt;/label&gt;\n  &lt;input id=\"task\" name=\"name\" required&gt;\n  &lt;button type=\"submit\"&gt;登録&lt;/button&gt;\n&lt;/form&gt;</pre><p>formで囲む範囲は<span data-reviewed-term=\"c24_form\">フォーム</span>です。actionは送信先、methodはHTTPのメソッドを表します。labelのforとinputのidがtaskで一致しているため、入力欄と表示名を対応付けています。name=\"name\"は送信データの項目名です。idは文書中の要素を識別する値で、データベースの行のIDとは別の用途です。requiredはブラウザで必須入力の検査に使われますが、サーバー側の検証は引き続き必要です。</p><p>文書の配置や色などを指定する<span data-reviewed-term=\"c24_css\">CSS</span>、プログラムとして操作に応じた処理を記述する<span data-reviewed-term=\"c24_js\">JavaScript</span>も利用できます。HTMLからブラウザが構成した文書をプログラムで操作する仕組みが<span data-reviewed-term=\"c24_dom\">DOM</span>です。</p><p>CSSの例</p><pre class=\"prediction\">input { width: 12rem; }\nbutton { font-weight: bold; }</pre><p>JavaScriptの例（独立した操作例）</p><pre class=\"prediction\">const field = document.getElementById('task');\nfield.addEventListener('input', () =&gt; {\n  console.log('入力が変化した');\n});</pre><p>CSSのinputは入力欄を選ぶ指定です。JavaScriptの一行目はtaskというIDの要素を取得し、二行目から入力が変化した時の処理を登録しています。このような操作や状態変化を<span data-reviewed-term=\"c24_event\">イベント</span>と呼びます。このJavaScriptは先のHTMLのtaskという要素が作られた後に実行することを前提とします。イベントが起きるたびに開発者向けのコンソールへ通知するだけで、送信や保存はしていません。細かな文法は覚えなくて構いません。</p><p>利用者がキーボードや読み上げ機能などでも操作できる性質を<span data-reviewed-term=\"c24_accessibility\">アクセシビリティ</span>と呼びます。入力欄の名前を明示し、見た目だけで意味を伝えないことが重要です。HTMLやCSSが見えることと、データが保存されたことは別です。</p>",
+    "body": "<p>ブラウザで入力欄を表示し、利用者が入力した作業名を送る画面を考えます。Pythonはサーバー側の処理などに使えますが、ブラウザが受け取る画面の文書には<span data-reviewed-term=\"c24_html\">HTML</span>などが使われます。HTMLは文書の内容や構造を表す言語で、通常は計算の手順を書くためのPythonとは役割が異なります。</p><p>入力欄と送信操作をまとめたものを<span data-reviewed-term=\"c24_form\">フォーム</span>と呼びます。以下は説明用HTMLの一部です。教材内のコード欄で読むための記録であり、実際には送信しません。</p><p>HTMLの例</p><pre class=\"prediction\">&lt;form action=\"/tasks\" method=\"post\"&gt;\n  &lt;label for=\"task\"&gt;作業名&lt;/label&gt;\n  &lt;input id=\"task\" name=\"name\" required&gt;\n  &lt;button type=\"submit\"&gt;登録&lt;/button&gt;\n&lt;/form&gt;</pre><p>formで囲む範囲がフォームです。actionは送信先、methodはHTTPのメソッドを表します。labelのforとinputのidがtaskで一致しているため、入力欄と表示名を対応付けています。name=\"name\"は送信データの項目名です。idは文書中の要素を識別する値で、データベースの行のIDとは別の用途です。requiredはブラウザで必須入力の検査に使われますが、サーバー側の検証は引き続き必要です。</p><p>文書の配置や色などを指定する<span data-reviewed-term=\"c24_css\">CSS</span>、プログラムとして操作に応じた処理を記述する<span data-reviewed-term=\"c24_js\">JavaScript</span>も利用できます。HTMLからブラウザが構成した文書をプログラムで操作する仕組みが<span data-reviewed-term=\"c24_dom\">DOM</span>です。</p><p>CSSの例</p><pre class=\"prediction\">input { width: 12rem; }\nbutton { font-weight: bold; }</pre><p>JavaScriptの例（独立した操作例）</p><pre class=\"prediction\">const field = document.getElementById('task');\nfield.addEventListener('input', () =&gt; {\n  console.log('入力が変化した');\n});</pre><p>CSSのinputは入力欄を選ぶ指定です。JavaScriptの一行目はtaskというIDの要素を取得し、二行目から入力が変化した時の処理を登録しています。このような操作や状態変化を<span data-reviewed-term=\"c24_event\">イベント</span>と呼びます。このJavaScriptは先のHTMLのtaskという要素が作られた後に実行することを前提とします。イベントが起きるたびに開発者向けのコンソールへ通知するだけで、送信や保存はしていません。細かな文法は覚えなくて構いません。</p><p>利用者がキーボードや読み上げ機能などでも操作できる性質を<span data-reviewed-term=\"c24_accessibility\">アクセシビリティ</span>と呼びます。入力欄の名前を明示し、見た目だけで意味を伝えないことが重要です。HTMLやCSSが見えることと、データが保存されたことは別です。</p>\n<h3>画面の入力が処理へ渡るまで</h3><p>上のフォームで作業名に「点検」と入力して登録を選ぶと、通常はPOST /tasksの要求にnameという項目と入力値が含まれます。id=\"task\"は画面内のラベルと入力欄を対応付ける識別値で、送信する項目名nameとは役割が異なります。サーバー側では受け取った値を取り出し、空でないなどの条件を検査してから保存処理へ渡します。画面で入力できたこと、要求が送られたこと、処理側で受理されたこと、保存されたことを別々に確認します。</p>",
     "detail": "",
     "examples": [],
     "terms": [
@@ -310,20 +311,21 @@
     "requirement_reason": "必須：振分け条件",
     "extra_questions": [
       {
-        "question": "模擬dispatchが201を返しました。実際のDBへの登録を確認できましたか？",
+        "question": "保存処理を持たない模擬dispatchが201を返しました。実際の登録機能について、まだ何を検査する必要がありますか？",
         "options": [
-          "必ず確認できた",
-          "DBファイルが必ず作られた",
-          "模擬応答だけでは確認できない"
+          "同じ模擬応答をもう一度返せることだけ",
+          "201が表示されるまで画面の文言を変更すること",
+          "実際の保存処理が成功し、読み直して記録を確認できること"
         ],
         "correct": 2,
         "feedback": [
-          "保存していない例です。",
-          "ファイル操作はありません。",
-          "実際の保存結果は別に検査します。"
+          "振分けの再確認だけでは保存を検査できません。",
+          "表示を変更しても保存の証拠にはなりません。",
+          "実際の保存先と登録結果の確認が別途必要です。"
         ],
         "required": true,
-        "requirement_reason": "必須：模擬と実処理"
+        "requirement_reason": "必須：模擬と実処理",
+        "revision": "r7-whole-correction-4"
       },
       {
         "question": "Flaskの@app.routeはこの例で何をするための記述ですか？",
@@ -360,7 +362,7 @@
     "introduces": [
       "service-data"
     ],
-    "body": "<p>作業を登録する機能では、入力の名前が許容条件に合うか判断し、保存し、利用者に結果を伝える必要があります。複数の画面から同じ登録を行うなら、登録規則を一か所にまとめると変更の矛盾を減らせる場合があります。</p><p>利用目的に応じた処理をまとめる構成部分を<span data-reviewed-term=\"c24_service_layer\">サービス層</span>、DBなどの保存先とのやり取りを担当する部分を<span data-reviewed-term=\"c24_data_access\">データアクセス層</span>と呼ぶことがあります。例えば登録関数は有効な名前かを確認し、保存関数へ処理を依頼します。次の例では保存先をリストとし、実データへは接続しません。</p><pre><code>def register(name, save):\n    if not isinstance(name, str) or not name.strip():\n        raise ValueError('作業名が必要')\n    save(name)\n    return '登録済み'\n\nrecords = []\nprint(register('掃除', records.append))\ntry:\n    register(' ', records.append)\nexcept ValueError:\n    print('拒否')\nprint(records)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>登録済み\n拒否\n['掃除']</pre></div><p>registerのsave引数には関数として利用できるrecords.appendを渡しています。register自身はリストの名前やDBの表名を知りません。空白だけの文字列を拒否し、正常例だけが保存されます。必要な機能を外部から渡す考え方は<span data-reviewed-term=\"c24_dependency_injection\">依存性注入</span>の一例です。実際のDB保存へ変更する場合、同じ保存契約を満たす関数を渡せる可能性があります。この例の契約では正常終了したsaveは保存成功、失敗時は例外で通知すると決めています。単にFalseを返す保存関数をそのまま渡すとregisterは成功と誤判定するため、戻り値・例外・永続化の契約も合わせます。</p><p>ただし保存先が成功することも失敗することもあり得ます。次は別の模擬例です。storeは何も保存せずに例外を発生させる関数で、実際にはファイル操作をしません。この例では未保存と分かっています。</p><pre><code>def store(name):\n    raise OSError('保存できない')\n\ndef register(name):\n    store(name)\n    return '登録済み'\n\ntry:\n    print(register('点検'))\nexcept OSError:\n    print('登録失敗')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>登録失敗</pre></div><p>storeが例外を発生させるため、registerのreturnへは到達しません。画面側に相当する例外処理は登録失敗を表示します。成功表示は保存の結果を確認してから出すようにします。実際の保存で途中まで変更された可能性がある場合には、トランザクションや再確認の契約も必要です。</p><p>画面側で入力形式を案内すること、処理側で業務規則を検証すること、DBで一意性などを守ることは重複して見えても役割が異なります。すべての層を必ず設けるのではなく、変更範囲、再利用、検査のしやすさと複雑化の負担を比較します。</p>",
+    "body": "<p>作業を登録する機能では、入力の名前が許容条件に合うか判断し、保存し、利用者に結果を伝える必要があります。複数の画面から同じ登録を行うなら、登録規則を一か所にまとめると変更の矛盾を減らせる場合があります。</p><p>利用目的に応じた処理をまとめる構成部分を<span data-reviewed-term=\"c24_service_layer\">サービス層</span>、DBなどの保存先とのやり取りを担当する部分を<span data-reviewed-term=\"c24_data_access\">データアクセス層</span>と呼ぶことがあります。例えば登録関数は有効な名前かを確認し、保存関数へ処理を依頼します。次の例では保存先をリストとし、実データへは接続しません。</p><pre><code>def register(name, save):\n    if not isinstance(name, str) or not name.strip():\n        raise ValueError('作業名が必要')\n    save(name)\n    return '登録済み'\n\nrecords = []\nprint(register('掃除', records.append))\ntry:\n    register(' ', records.append)\nexcept ValueError:\n    print('拒否')\nprint(records)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>登録済み\n拒否\n['掃除']</pre></div><p>registerのsave引数には関数として利用できるrecords.appendを渡しています。register自身はリストの名前やDBの表名を知りません。空白だけの文字列を拒否し、正常例だけが保存されます。必要な機能を外部から渡す考え方は<span data-reviewed-term=\"c24_dependency_injection\">依存性注入</span>の一例です。実際のDB保存へ変更する場合、同じ保存契約を満たす関数を渡せる可能性があります。この例の契約では正常終了したsaveは保存成功、失敗時は例外で通知すると決めています。単にFalseを返す保存関数をそのまま渡すとregisterは成功と誤判定するため、戻り値・例外・永続化の契約も合わせます。</p><p>ただし保存先が成功することも失敗することもあり得ます。次は別の模擬例です。storeは何も保存せずに例外を発生させる関数で、実際にはファイル操作をしません。この例では未保存と分かっています。</p><pre><code>def store(name):\n    raise OSError('保存できない')\n\ndef register(name):\n    store(name)\n    return '登録済み'\n\ntry:\n    print(register('点検'))\nexcept OSError:\n    print('登録失敗')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>登録失敗</pre></div><p>storeが例外を発生させるため、registerのreturnへは到達しません。画面側に相当する例外処理は登録失敗を表示します。成功表示は保存の結果を確認してから出すようにします。実際の保存で途中まで変更された可能性がある場合には、トランザクションや再確認の契約も必要です。</p><p>画面側で入力形式を案内すること、処理側で業務規則を検証すること、DBで一意性などを守ることは重複して見えても役割が異なります。すべての層を必ず設けるのではなく、変更範囲、再利用、検査のしやすさと複雑化の負担を比較します。</p>\n<h3>保存せずに登録処理を検査する</h3><p>登録関数が保存先の操作を引数として受け取るなら、検査用の関数を渡して、何を何回保存するよう依頼したかをリストなどに記録できます。正常な入力では一回だけ呼び出され、空の入力では一度も呼び出されないことを調べます。保存を拒否する場合の模擬関数を用意すれば、成功表示を返してしまわないかも検査できます。ただし、この方法で確認できるのは登録関数の振る舞いです。実際のDBで保存が確定し、読み直しても記録が残ることは、DBとの組合せを別に検査する必要があります。</p>",
     "detail": "",
     "examples": [
       {
@@ -464,7 +466,7 @@
     "introduces": [
       "state-session"
     ],
-    "body": "<p>Webアプリで一度ログインしてから記録一覧を表示し、さらに別の記録を追加する場合を考えます。HTTPは<span data-reviewed-term=\"c24_stateless\">状態を持たない通信</span>として設計されています。これはサーバーがデータを一切保存できないという意味ではありません。各要求の意味はそれ以前の接続の状態に依存せず理解できるように設計されています。HTTPそのものがログイン済みの利用者を自動的に記憶するわけではないということです。</p><p>複数の要求にまたがって利用状態を関連付ける仕組みを<span data-reviewed-term=\"c24_session\">セッション</span>と呼びます。サーバー側で状態を保存する構成では、ブラウザから送られた識別値に対応する状態を調べます。その識別値を送るために<span data-reviewed-term=\"c24_cookie\">Cookie</span>を利用することがあります。</p><p>下の表は二回の要求と応答の模擬記録です。値DEMOは説明用の偽の識別値で、実際の資格情報ではありません。各行の左から右へ、送信者・情報・受信者・結果を読んでください。</p><div class=\"edu-table\"><table><thead><tr><th>送信者</th><th>情報</th><th>受信者</th><th>結果</th></tr></thead><tbody><tr><td>ブラウザ</td><td>ログイン要求（詳細省略）</td><td>サーバー</td><td>認証・セッション作成</td></tr><tr><td>サーバー</td><td>Set-Cookie: sid=DEMO</td><td>ブラウザ</td><td>識別値を保存</td></tr><tr><td>ブラウザ</td><td>GET /tasks、Cookie: sid=DEMO</td><td>サーバー</td><td>対応する状態を確認</td></tr><tr><td>サーバー</td><td>許可された一覧</td><td>ブラウザ</td><td>結果を表示</td></tr></tbody></table></div><p>ブラウザは条件に合う要求でCookieを送信します。サーバーは識別値があるだけで許可するのではなく、有効期限や認証状態、操作権限などを検証します。セッションの状態をサーバーに持たず、署名付きの情報などで管理する方式もあります。署名は内容が改変されていないかを確認するために使うもので、内容を隠す暗号化とは異なります。例えばFlaskの標準の署名付きCookieは利用者が内容を読めます。秘密のAPIキーやパスワードなどはクライアント側のCookieに保存しません。</p><pre><code>sessions = {'demo-session': {'user': 'A'}}\n\ndef current_user(session_id):\n    info = sessions.get(session_id)\n    if info is None:\n        return '未認証'\n    return info['user']\n\nprint(current_user('demo-session'))\nprint(current_user('unknown'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\n未認証</pre></div><p>これは辞書の照合だけを示した模擬モデルです。実際の認証方式ではありません。容易に推測できるIDを実際の認証に使わず、フレームワークの安全な仕組みを利用します。Cookieの設定には、保護された通信で送信するSecure、JavaScriptからの読み取りを制限するHttpOnly、別サイトに起因する要求での送信を制限するSameSiteなどがあります。これらを適切に設定し、別の防御策も組み合わせます。秘密値を平文で利用者向け画面やログへ出さないようにします。</p><p>セッションの利用状態と、登録した作業の永続データは別のものです。ログアウトしてセッションが無効になっても、仕様で保存した記録は通常残ります。取得した一覧を一時保存する<span data-reviewed-term=\"c24_cache\">キャッシュ</span>も別です。キャッシュを使用した場合は最新の記録が表示されるか確認します。</p>",
+    "body": "<p>Webアプリで一度ログインしてから記録一覧を表示し、さらに別の記録を追加する場合を考えます。HTTPは<span data-reviewed-term=\"c24_stateless\">状態を持たない通信</span>として設計されています。これはサーバーがデータを一切保存できないという意味ではありません。各要求の意味はそれ以前の接続の状態に依存せず理解できるように設計されています。HTTPそのものがログイン済みの利用者を自動的に記憶するわけではないということです。</p><p>複数の要求にまたがって利用状態を関連付ける仕組みを<span data-reviewed-term=\"c24_session\">セッション</span>と呼びます。サーバー側で状態を保存する構成では、ブラウザから送られた識別値に対応する状態を調べます。その識別値を送るために<span data-reviewed-term=\"c24_cookie\">Cookie</span>を利用することがあります。</p><p>下の表は二回の要求と応答の模擬記録です。値DEMOは説明用の偽の識別値で、実際の資格情報ではありません。各行の左から右へ、送信者・情報・受信者・結果を読んでください。</p><div class=\"edu-table\"><table><thead><tr><th>送信者</th><th>情報</th><th>受信者</th><th>結果</th></tr></thead><tbody><tr><td>ブラウザ</td><td>ログイン要求（詳細省略）</td><td>サーバー</td><td>認証・セッション作成</td></tr><tr><td>サーバー</td><td>Set-Cookie: sid=DEMO</td><td>ブラウザ</td><td>識別値を保存</td></tr><tr><td>ブラウザ</td><td>GET /tasks、Cookie: sid=DEMO</td><td>サーバー</td><td>対応する状態を確認</td></tr><tr><td>サーバー</td><td>許可された一覧</td><td>ブラウザ</td><td>結果を表示</td></tr></tbody></table></div><p>ブラウザは条件に合う要求でCookieを送信します。サーバーは識別値があるだけで許可するのではなく、有効期限や認証状態、操作権限などを検証します。セッションの状態をサーバーに持たず、署名付きの情報などで管理する方式もあります。署名は内容が改変されていないかを確認するために使うもので、内容を隠す暗号化とは異なります。例えばFlaskの標準の署名付きCookieは利用者が内容を読めます。秘密のAPIキーやパスワードなどはクライアント側のCookieに保存しません。</p><pre><code>sessions = {'demo-session': {'user': 'A'}}\n\ndef current_user(session_id):\n    info = sessions.get(session_id)\n    if info is None:\n        return '未認証'\n    return info['user']\n\nprint(current_user('demo-session'))\nprint(current_user('unknown'))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\n未認証</pre></div><p>これは辞書の照合だけを示した模擬モデルです。実際の認証方式ではありません。容易に推測できるIDを実際の認証に使わず、フレームワークの安全な仕組みを利用します。Cookieの設定には、保護された通信で送信するSecure、JavaScriptからの読み取りを制限するHttpOnly、別サイトに起因する要求での送信を制限するSameSiteなどがあります。これらを適切に設定し、別の防御策も組み合わせます。秘密値を平文で利用者向け画面やログへ出さないようにします。</p><p>セッションの利用状態と、登録した作業の永続データは別のものです。ログアウトしてセッションが無効になっても、仕様で保存した記録は通常残ります。取得した一覧を一時保存する<span data-reviewed-term=\"c24_cache\">キャッシュ</span>も別です。キャッシュを使用した場合は最新の記録が表示されるか確認します。</p>\n<h3>四種類の状態を区別する</h3><p>利用者Aが作業を登録し、一覧を開いてからログアウトする場面を考えます。Cookieの識別値は利用状態を見つける手がかり、セッションは認証などの利用状態、保存済みの作業記録はアプリが保持すべきデータです。さらに、以前取得した一覧を一時的に使うキャッシュがある場合もあります。ログアウトによってセッションが無効になっても、作業記録を削除する仕様でなければ記録は残ります。逆に、以前の一覧がキャッシュに残っているだけでは、現在も閲覧が許可されているとは判断できません。各状態の更新・失効・取得を別々に設計し、権限も確認します。</p>",
     "detail": "",
     "examples": [
       {

@@ -16,7 +16,7 @@
     "introduces": [
       "algorithm"
     ],
-    "body": "<p>測定した温度のリストから最大の値を返す関数を作ります。入力は空でない整数のリストとし、元のリストを変更しないものとします。最大値を求めることが問題であり、入力と出力、変更の制約を定めたものが<span data-reviewed-term=\"specification\">仕様</span>です。</p><p>どうやって求めるかは別に決められます。まず先頭の値を最大の候補にします。各要素を順に調べ、候補より大きい値があれば候補を更新し、全要素を調べ終えたら返します。このような問題解決の手順を<span data-reviewed-term=\"algorithm\">アルゴリズム</span>と呼びます。特定のPythonの記号そのものを指すのではありません。</p><p>手順をプログラミング言語の厳密な文法に縛られずに表す記述を<span data-reviewed-term=\"c15_pseudocode\">疑似コード</span>と呼びます。例えば次の四行は実際のPythonコードではなく、考え方を表しています。</p><pre class=\"prediction\">候補を先頭の値にする\n各要素について\n    候補より大きければ候補を更新\n候補を返す</pre><pre><code>def largest(nums):\n    best = nums[0]\n    for n in nums:\n        if n &gt; best:\n            best = n\n    return best\n\nprint(largest([4, 9, 2, 7]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9</pre></div><p>Pythonによる実装ではbestが候補を保持します。リストの4、9、2、7を順に確認すると、最初は4、9を読んだとき9に更新し、後の2と7では更新しません。bestの変化は実行中の状態であり、アルゴリズムそのものではありません。</p><p>Pythonには最大値を求めるmaxもあります。</p><pre><code>print(max([4, 9, 2, 7]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9</pre></div><p>この二つは与えたリストに対して同じ結果を返します。自作手順が必要な場合と、信頼できる既存機能を使う場合を区別します。仕様が同じでも異なるアルゴリズムや実装があり得ます。空リストの場合は今回の入力条件に含まれません。空を扱いたいなら戻り値や例外の仕様を別に決めます。</p>",
+    "body": "<p>測定した温度のリストから最大の値を返す関数を作ります。入力は空でない整数のリストとし、元のリストを変更しないものとします。最大値を求めることが問題であり、入力と出力、変更の制約を定めたものが<span data-reviewed-term=\"specification\">仕様</span>です。</p><p>どうやって求めるかは別に決められます。まず先頭の値を最大の候補にします。各要素を順に調べ、候補より大きい値があれば候補を更新し、全要素を調べ終えたら返します。このような問題解決の手順を<span data-reviewed-term=\"algorithm\">アルゴリズム</span>と呼びます。特定のPythonの記号そのものを指すのではありません。</p><p>手順をプログラミング言語の厳密な文法に縛られずに表す記述を<span data-reviewed-term=\"c15_pseudocode\">疑似コード</span>と呼びます。例えば次の四行は実際のPythonコードではなく、考え方を表しています。</p><pre class=\"prediction\">候補を先頭の値にする\n各要素について\n    候補より大きければ候補を更新\n候補を返す</pre><pre><code>def largest(nums):\n    best = nums[0]\n    for n in nums:\n        if n &gt; best:\n            best = n\n    return best\n\nprint(largest([4, 9, 2, 7]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9</pre></div><p>Pythonによる<span data-reviewed-term=\"c13_implementation\">実装</span>ではbestが候補を保持します。リストの4、9、2、7を順に確認すると、最初は4、9を読んだとき9に更新し、後の2と7では更新しません。bestの変化は実行中の状態であり、アルゴリズムそのものではありません。</p><p>Pythonには最大値を求めるmaxもあります。</p><pre><code>print(max([4, 9, 2, 7]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9</pre></div><p>この二つは与えたリストに対して同じ結果を返します。自作手順が必要な場合と、信頼できる既存機能を使う場合を区別します。仕様が同じでも異なるアルゴリズムや実装があり得ます。空リストの場合は今回の入力条件に含まれません。空を扱いたいなら戻り値や例外の仕様を別に決めます。</p>",
     "detail": "",
     "examples": [
       {
@@ -35,7 +35,8 @@
     "terms": [
       "specification",
       "algorithm",
-      "c15_pseudocode"
+      "c15_pseudocode",
+      "c13_implementation"
     ],
     "term_context": {
       "algorithm": {
@@ -52,6 +53,11 @@
         "definition": "処理が満たすべき入力・出力・制約。",
         "explanation": "空でない整数リストの最大値を返し元を変更しない条件です。",
         "example": "[4,9,2,7]→9"
+      },
+      "c13_implementation": {
+        "definition": "仕様を具体的なコードなどで実現すること。",
+        "explanation": "候補を保持し最大値を求める手順をコードにします。",
+        "example": "bestを更新するコード"
       }
     },
     "question": "アルゴリズムとPythonコードの関係はどれですか？",
@@ -134,8 +140,8 @@
     "introduces": [
       "correctness"
     ],
-    "body": "<p>整数リストの合計を求める手順が、なぜどんな有限リストにも使えるのかを考えます。三つの<span data-reviewed-term=\"test\">テスト</span>が成功しても、それだけで全入力の正しさを示したことにはなりません。コードが保つ性質から理由を組み立てます。</p><pre><code>def total(nums):\n    s = 0\n    for n in nums:\n        s += n\n        print(s)\n    return s\n\nprint('結果', total([3, 5, -2]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n8\n6\n結果 6</pre></div><p>反復の前はsが0で、まだ処理した要素がありません。最初の3を加えると3、次の5を加えると8、最後の-2を加えると6です。下の表は処理済みの範囲とsの対応です。各行は反復を終えた時点の状態で、別々のリストを作る処理ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>時点</th><th>処理済み</th><th>s</th></tr></thead><tbody><tr><td>開始前</td><td>なし</td><td>0</td></tr><tr><td>1回後</td><td>3</td><td>3</td></tr><tr><td>2回後</td><td>3, 5</td><td>8</td></tr><tr><td>3回後</td><td>3, 5, -2</td><td>6</td></tr></tbody></table></div><p>開始前と各反復終了時に「sは処理済みの要素の合計である」という性質が成立します。このような性質を<span data-reviewed-term=\"c15_invariant\">ループ不変条件</span>と呼びます。不変とはsの値が変わらないという意味ではなく、sについて述べた性質が保たれるという意味です。</p><p>初めは空の部分の合計0なので成立します。各回で次の要素を一つだけ加えるので、その性質は次の回でも成立します。全要素を処理した時点では、処理済み部分がリスト全体であるためsが全体の合計です。これが求めた結果が正しい理由です。</p><p>さらに有限のリストを順に調べるので、反復が終わります。手順が有限の処理で終わる性質を<span data-reviewed-term=\"c15_termination\">終了性</span>と呼びます。終わることだけでは答えの<span data-reviewed-term=\"c15_correctness\">正しさ</span>は保証されず、正しい値を保持することだけでも終わるとは限りません。両方が必要です。</p><p>実際の検証ではこの理由が成り立つ前提を確かめ、空のリスト、負数、複数要素などのテストも行います。論理的な説明と具体的なテストは互いを補います。</p>",
-    "detail": "",
+    "body": "<p>整数リストの合計を求める手順が、なぜどんな有限リストにも使えるのかを考えます。三つの<span data-reviewed-term=\"test\">テスト</span>が成功しても、それだけで全入力の<span data-reviewed-term=\"c15_correctness\">正しさ</span>を示したことにはなりません。コードが保つ性質から理由を組み立てます。</p><pre><code>def total(nums):\n    s = 0\n    for n in nums:\n        s += n\n        print(s)\n    return s\n\nprint('結果', total([3, 5, -2]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n8\n6\n結果 6</pre></div><p><span data-reviewed-term=\"loop_r7\">反復</span>の前はsが0で、まだ処理した要素がありません。最初の3を加えると3、次の5を加えると8、最後の-2を加えると6です。下の表は処理済みの範囲とsの対応です。各行は反復を終えた時点の状態で、別々のリストを作る処理ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>時点</th><th>処理済み</th><th>s</th></tr></thead><tbody><tr><td>開始前</td><td>なし</td><td>0</td></tr><tr><td>1回後</td><td>3</td><td>3</td></tr><tr><td>2回後</td><td>3, 5</td><td>8</td></tr><tr><td>3回後</td><td>3, 5, -2</td><td>6</td></tr></tbody></table></div><p>開始前と各反復終了時に「sは処理済みの要素の合計である」という性質が成立します。このような性質を<span data-reviewed-term=\"c15_invariant\">ループ不変条件</span>と呼びます。不変とはsの値が変わらないという意味ではなく、sについて述べた性質が保たれるという意味です。</p><p>初めは空の部分の合計0なので成立します。各回で次の要素を一つだけ加えるので、その性質は次の回でも成立します。全要素を処理した時点では、処理済み部分がリスト全体であるためsが全体の合計です。これが求めた結果が正しい理由です。</p><p>さらに有限のリストを順に調べるので、反復が終わります。手順が有限の処理で終わる性質を<span data-reviewed-term=\"c15_termination\">終了性</span>と呼びます。終わることだけでは答えの正しさは保証されず、正しい値を保持することだけでも終わるとは限りません。両方が必要です。</p><p>実際の検証ではこの理由が成り立つ前提を確かめ、空のリスト、負数、複数要素などのテストも行います。論理的な説明と具体的なテストは互いを補います。</p>\n<h3>他の手順にも同じ考え方を適用する</h3><p>最大値を求める前節の手順なら、最初の値を候補とし、調べ終えた部分の最大値をbestに保つことを考えます。次の値がbestより大きいときだけ更新するので、この性質を維持できます。すべての要素を調べ終えれば、bestは全体の最大値です。ただし、空でないという入力前提が必要です。初期値を0に変更すると、負数だけのリストでは性質を最初から満たしません。このように、開始時に成立するか、一回の反復で維持されるか、終了時に目的の答えとなるかを順に確認します。</p>",
+    "detail": "<h3>任意：箱数の計算式が正しい理由</h3><p>商品数nは0以上の整数、箱の容量cは正の整数とします。満杯の箱数を求めるn // cだけでは、余った商品を入れる箱が不足することがあります。例えば13個・容量6なら2箱では足りず3箱必要です。余りが0なら満杯の箱数のまま、余りがあるときだけ1箱増やします。</p><p>同じ結果を式 (n + c - 1) // c でも求められます。容量6なら5を加えるため、12個の場合は17 // 6 = 2、13個の場合は18 // 6 = 3です。実際の商品を増やす操作ではありません。余りがあるときだけ次の容量の倍数に届くよう、計算に使う数を調整します。</p><p>一般に、満杯の箱数をq、余りをrとすると、n = q × c + r、0 ≤ r &lt; cです。n + c - 1 = q × c + (r + c - 1)です。rが0なら最後の括弧内はc未満、rが1以上ならc以上2c未満なので、床除算の結果はそれぞれq、q + 1です。この理由はnとcの前提に依存します。商品数0、容量1、余り0、余りありの検査を区別し、容量0などは別の入力検査で扱います。<a href=\"#lesson/5.9\">旧教材の図・操作・実行例</a>も参照できます。</p>",
     "examples": [
       {
         "title": "途中までの合計を追跡",
@@ -146,9 +152,10 @@
     ],
     "terms": [
       "test",
+      "c15_correctness",
+      "loop_r7",
       "c15_invariant",
-      "c15_termination",
-      "c15_correctness"
+      "c15_termination"
     ],
     "term_context": {
       "c15_invariant": {
@@ -170,6 +177,11 @@
         "definition": "定めた条件に対し動作を確かめる活動。",
         "explanation": "特定の入力で合計を検査します。",
         "example": "[3,5,-2]→6"
+      },
+      "loop_r7": {
+        "definition": "定めた処理を繰り返すこと。",
+        "explanation": "各回で処理済みの要素の合計を更新します。",
+        "example": "for n in nums"
       }
     },
     "question": "合計のループ不変条件として適切なものはどれですか？",
@@ -329,7 +341,7 @@
         "revision": "r7-c15-author3"
       },
       {
-        "question": "次の範囲更新のあと、探索を続けますか？",
+        "question": "次の二分探索のコードでloとhiを更新した後、まだ調べるべき添字が残っていますか？",
         "options": [
           "続け、添字3を調べる",
           "終了して見つからないと判断",
@@ -353,7 +365,8 @@
             "code": "lo = 3\nhi = 2\nprint(lo <= hi)",
             "stdout": "False\n"
           }
-        ]
+        ],
+        "revision": "r7-whole-correction-5"
       }
     ],
     "revision": "r7-c15-author3"
@@ -375,7 +388,7 @@
     "introduces": [
       "sort"
     ],
-    "body": "<p>測定値を小さい順に並べると、後の探索や比較がしやすくなります。定めた基準で要素を並べ替えることを<span data-reviewed-term=\"sorting_concept\">ソート</span>と呼びます。小さい側から大きい側へ並ぶ<span data-reviewed-term=\"c15_asc\">昇順</span>と、その逆の<span data-reviewed-term=\"c15_desc\">降順</span>があります。元の要素を失わず、要求する順序にすることが仕様です。</p><p>未整列部分の最小の要素を見つけ、その部分の先頭へ移す方法を<span data-reviewed-term=\"c15_selection_sort\">選択ソート</span>と呼びます。下の実装は外側のiで次に確定する位置を示し、内側のjで残りを調べます。bestは見つかった最小値そのものではなく、その添字です。</p><pre><code>nums = [7, 5, 3, 1]\nfor i in range(len(nums)):\n    best = i\n    for j in range(i + 1, len(nums)):\n        if nums[j] &lt; nums[best]:\n            best = j\n    old = nums[i]\n    nums[i] = nums[best]\n    nums[best] = old\n    print(nums)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 5, 3, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]</pre></div><p>最初の反復で1が位置3にあると分かり、先頭の7と交換します。oldへ先頭を保存しておくので、二つの代入で元の7を失いません。次の反復からは確定した先頭部分を除いて最小を探します。最初は[1, 5, 3, 7]です。次は位置1以降の最小値3を位置1へ移すので[1, 3, 5, 7]になります。その後は同じ位置を交換し、並びが変わりません。</p><h3>既存機能を利用するときの契約</h3><pre><code>nums = [8, 2, 5]\nordered = sorted(nums)\nprint(nums, ordered)\nresult = nums.sort()\nprint(nums, result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[8, 2, 5] [2, 5, 8]\n[2, 5, 8] None</pre></div><p>sorted(nums)は要素を並べ替えた新しいリストを返し、元のnumsの並びを変更しません。nums.sort()は元のリストの並びを変更し、<span data-reviewed-term=\"return_value\">戻り値</span>はNoneです。したがってnums = nums.sort()と書くと、名前numsはNoneに関連付けられます。降順にする場合はreverse=Trueを指定できます。</p><p>複数の人が同じ点数なら、点数だけで並べ替えたとき元の相対順序を保ちたい場合があります。この性質を<span data-reviewed-term=\"c15_stable\">安定性</span>と呼びます。Pythonのsortedとlist.sortは安定ですが、上の交換型選択ソートは一般には安定ではありません。例えば同じ比較値を持つAとBが並んだ後にもっと小さいCがあると、AとCの交換でBがAより先になることがあります。比較基準を指定するkeyは第16章で扱います。</p>",
+    "body": "<p>測定値を小さい順に並べると、後の探索や比較がしやすくなります。定めた基準で要素の順序を変えることを<span data-reviewed-term=\"sorting_concept\">ソート</span>（並べ替え）と呼びます。小さい側から大きい側へ並ぶ<span data-reviewed-term=\"c15_asc\">昇順</span>と、その逆の<span data-reviewed-term=\"c15_desc\">降順</span>があります。元の要素を失わず、要求する順序にすることが仕様です。</p><p>未整列部分の最小の要素を見つけ、その部分の先頭へ移す方法を<span data-reviewed-term=\"c15_selection_sort\">選択ソート</span>と呼びます。下の実装は外側のiで次に確定する位置を示し、内側のjで残りを調べます。bestは見つかった最小値そのものではなく、その添字です。</p><pre><code>nums = [7, 5, 3, 1]\nfor i in range(len(nums)):\n    best = i\n    for j in range(i + 1, len(nums)):\n        if nums[j] &lt; nums[best]:\n            best = j\n    old = nums[i]\n    nums[i] = nums[best]\n    nums[best] = old\n    print(nums)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 5, 3, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]</pre></div><p>最初の反復で1が位置3にあると分かり、先頭の7と交換します。oldへ先頭を保存しておくので、二つの代入で元の7を失いません。次の反復からは確定した先頭部分を除いて最小を探します。最初は[1, 5, 3, 7]です。次は位置1以降の最小値3を位置1へ移すので[1, 3, 5, 7]になります。その後は同じ位置を交換し、並びが変わりません。</p><h3>既存機能を利用するときの契約</h3><pre><code>nums = [8, 2, 5]\nordered = sorted(nums)\nprint(nums, ordered)\nresult = nums.sort()\nprint(nums, result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[8, 2, 5] [2, 5, 8]\n[2, 5, 8] None</pre></div><p>sorted(nums)は要素を並べ替えた新しいリストを返し、元のnumsの並びを変更しません。nums.sort()は元のリストの並びを変更し、<span data-reviewed-term=\"return_value\">戻り値</span>はNoneです。したがってnums = nums.sort()と書くと、名前numsはNoneに関連付けられます。降順にする場合はreverse=Trueを指定できます。</p><p>複数の人が同じ点数なら、点数だけで並べ替えたとき元の相対順序を保ちたい場合があります。この性質を<span data-reviewed-term=\"c15_stable\">安定性</span>と呼びます。Pythonのsortedとlist.sortは安定ですが、上の交換型選択ソートは一般には安定ではありません。例えば同じ比較値を持つAとBが並んだ後にもっと小さいCがあると、AとCの交換でBがAより先になることがあります。比較基準を指定するkeyは第16章で扱います。</p>",
     "detail": "",
     "examples": [
       {
@@ -511,7 +524,7 @@
     "introduces": [
       "complexity"
     ],
-    "body": "<p>100個のデータならすぐ終わる処理が、100万個では長くかかるかもしれません。リストの要素数など、入力の大きさを表す尺度を<span data-reviewed-term=\"c15_size\">入力規模</span>と呼び、ここではnで表します。線形探索は見つからない場合に全n要素を調べます。各要素を他の全要素と組み合わせる二重反復はn×n回になります。</p><pre><code>for n in [4, 8, 16]:\n    count = 0\n    for i in range(n):\n        for j in range(n):\n            count += 1\n    print(n, count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4 16\n8 64\n16 256</pre></div><p>左が要素数n、右が内側でcountを増やした回数です。nが2倍になると右は4倍です。基本操作の回数などが入力規模に従ってどう増えるかを調べる<span data-reviewed-term=\"c15_time\">時間計算量</span>では、この違いが重要です。</p><p>入力が十分大きいとき、増加を定数倍の上限で表す記法に<span data-reviewed-term=\"c15_big_o\">Big O</span>があります。ここではnに比例する回数をO(n)、n²に比例する回数をO(n²)と表します。Oは正確な秒数を表しません。厳密には上限なので、O(n)と表せる処理はより緩い上限O(n²)でも表せます。方式比較ではよりきつい上限を示すのが有用です。</p><pre><code>for n in [8, 16, 32]:\n    count = 0\n    while n &gt; 1:\n        n //= 2\n        count += 1\n    print(count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n4\n5</pre></div><p>この例は8、16、32を1になるまで半分にした回数を表示します。それぞれ3、4、5回です。2を何回掛ければnになるかを表す対数log₂ nと対応します。二分探索の比較回数の最悪の場合はO(log n)と表せます。</p><div class=\"edu-table\"><table><thead><tr><th>n</th><th>n回</th><th>n²回</th><th>半減回数</th></tr></thead><tbody><tr><td>8</td><td>8</td><td>64</td><td>3</td></tr><tr><td>16</td><td>16</td><td>256</td><td>4</td></tr><tr><td>32</td><td>32</td><td>1024</td><td>5</td></tr></tbody></table></div><p>表は実測秒数ではなく代表的な操作回数です。入力を2倍にしたとき各列がどう変わるか読みます。実際の時間は各操作の費用、環境、データの内容にも左右されます。</p><p>必要な記憶領域の増加を見る<span data-reviewed-term=\"c15_space\">空間計算量</span>もあります。元の入力以外に使う追加領域として考えるなら、固定個数の整数変数を使う探索は通常O(1)、n要素の新しいリストを作る処理はO(n)です（ここでは各要素や添字の記憶費用を一定とする簡略モデル）。時間と追加領域の両方から方式を比較します。</p>",
+    "body": "<p>100個のデータならすぐ終わる処理が、100万個では長くかかるかもしれません。リストの要素数など、入力の大きさを表す尺度を<span data-reviewed-term=\"c15_size\">入力規模</span>と呼び、ここではnで表します。線形探索は見つからない場合に全n要素を調べます。各要素を他の全要素と組み合わせる二重反復はn×n回になります。</p><pre><code>for n in [4, 8, 16]:\n    count = 0\n    for i in range(n):\n        for j in range(n):\n            count += 1\n    print(n, count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>4 16\n8 64\n16 256</pre></div><p>左が要素数n、右が内側でcountを増やした回数です。nが2倍になると右は4倍です。基本操作の回数などが入力規模に従ってどう増えるかを調べる<span data-reviewed-term=\"c15_time\">時間計算量</span>では、この違いが重要です。</p><p>入力が十分大きいとき、増加を定数倍の上限で表す記法に<span data-reviewed-term=\"c15_big_o\">Big O</span>があります。ここではnに比例する回数をO(n)、n²に比例する回数をO(n²)と表します。Oは正確な秒数を表しません。厳密には上限なので、O(n)と表せる処理はより緩い上限O(n²)でも表せます。方式比較ではよりきつい上限を示すのが有用です。</p><pre><code>for n in [8, 16, 32]:\n    count = 0\n    while n &gt; 1:\n        n //= 2\n        count += 1\n    print(count)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n4\n5</pre></div><p>この例は8、16、32を1になるまで半分にした回数を表示します。それぞれ3、4、5回です。2を何回掛ければnになるかを表す対数log₂ nと対応します。二分探索の比較回数の最悪の場合はO(log n)と表せます。</p><div class=\"edu-table\"><table><thead><tr><th>n</th><th>n回</th><th>n²回</th><th>半減回数</th></tr></thead><tbody><tr><td>8</td><td>8</td><td>64</td><td>3</td></tr><tr><td>16</td><td>16</td><td>256</td><td>4</td></tr><tr><td>32</td><td>32</td><td>1024</td><td>5</td></tr></tbody></table></div><p>表は実測秒数ではなく代表的な操作回数です。入力を2倍にしたとき各列がどう変わるか読みます。実際の時間は各操作の費用、環境、データの内容にも左右されます。</p><p>必要な記憶領域の増加を見る<span data-reviewed-term=\"c15_space\">空間計算量</span>もあります。元の入力以外に使う追加領域として考えるなら、固定個数の整数変数を使う探索は通常O(1)、n要素の新しいリストを作る処理はO(n)です（ここでは各要素や添字の記憶費用を一定とする簡略モデル）。時間と追加領域の両方から方式を比較します。</p>\n<h3>入力規模と計測時間の違い</h3><p>例えば二つの実装の操作回数がそれぞれ100nとn²に比例するとします。nが10なら1000回と100回ですが、nが1000なら100000回と1000000回です。入力規模によって有利な方式が変わり得ます。Big Oは十分大きな入力に対する増加の上限を表すため、具体的な回数の係数や実行秒数を表すものではありません。最悪の場合の回数なのか、ある入力での回数なのかも区別し、実際の選択では利用する規模と準備の費用を考えます。</p>",
     "detail": "",
     "examples": [
       {

@@ -144,7 +144,7 @@
     "introduces": [
       "acceptance"
     ],
-    "body": "<p>「売上の合計を求める」という要件だけでは、返品や空の記録の扱いを判断できません。ここでは新しい例として、整数円の入出金を集計し、入金は正、返金は負の値として合計に含めると決めます。データ行がないときは0を返し、数字でない金額があれば集計結果を出さず、エラーを示すことも必要です。</p><p>要件を満たしたと判断するための具体的な条件を<span data-reviewed-term=\"c21_acceptance\">受入基準</span>と呼びます。次の表の右端は、コードを実行する前に仕様から決めた<span data-reviewed-term=\"expected\">期待結果</span>です。R1などは要件を見分けるための番号、T1などは検査条件の番号です。</p><div class=\"edu-table\"><table><thead><tr><th>要件</th><th>検査条件</th><th>期待結果</th></tr></thead><tbody><tr><td>R1 合計</td><td>T1: 500、200</td><td>700円</td></tr><tr><td>R1 合計</td><td>T2: 500、-100</td><td>400円</td></tr><tr><td>R1 合計</td><td>T3: データ行なし</td><td>0円</td></tr><tr><td>R2 入力拒否</td><td>T4: 500、abc</td><td>集計結果を出さずエラー</td></tr><tr><td>R3 元データ保全</td><td>T5: 正常・異常の各入力（処理前後の内容比較）</td><td>元ファイルの内容不変</td></tr></tbody></table></div><p>一つの要件に複数の検査条件が対応しています。このように、要件と設計や検査を対応付けてたどれる性質を<span data-reviewed-term=\"c21_traceability\">要求の追跡可能性</span>と呼びます。T4だけ合格してもR1の正しさは分かりません。また元ファイルを保全するR3は、表示された金額だけを調べても確認できません。</p><pre><code>def total(values):\n    return sum(n for n in values if n &gt; 0)\n\nprint(total([500, -100]))\nprint(total([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>500\n0</pre></div><p>実装は正の値だけを合計しているのでT2は500となり、期待400と異なります。T3は0で合格です。期待値を500へ変えてテストを通すと、返金を含めるという要件を破ります。仕様そのものを変える場合は理由と影響を別に記録します。</p><p>受入基準の表現には<span data-reviewed-term=\"c21_gwt\">Given-When-Then</span>という書き方もあります。例えば「返金を含む500円と-100円の記録がある（前提）／合計を求める（行為）／400円を返す（結果）」です。書式の暗記は不要です。正常な例だけでなく、境界、異常、変更してはいけない対象を含めて、何を確認すればよいかが伝わる記述を作ります。</p>",
+    "body": "<p>「売上の合計を求める」という要件だけでは、返品や空の記録の扱いを判断できません。ここでは新しい例として、整数円の入出金を集計し、入金は正、返金は負の値として合計に含めると決めます。データ行がないときは0を返し、数字でない金額があれば集計結果を出さず、エラーを示すことも必要です。</p><p>要件を満たしたと判断するための具体的な条件を<span data-reviewed-term=\"c21_acceptance\">受入基準</span>と呼びます。次の表の右端は、コードを実行する前に仕様から決めた<span data-reviewed-term=\"expected\">期待結果</span>です。R1などは要件を見分けるための番号、T1などは検査条件の番号です。</p><div class=\"edu-table\"><table><thead><tr><th>要件</th><th>検査条件</th><th>期待結果</th></tr></thead><tbody><tr><td>R1 合計</td><td>T1: 500、200</td><td>700円</td></tr><tr><td>R1 合計</td><td>T2: 500、-100</td><td>400円</td></tr><tr><td>R1 合計</td><td>T3: データ行なし</td><td>0円</td></tr><tr><td>R2 入力拒否</td><td>T4: 500、abc</td><td>集計結果を出さずエラー</td></tr><tr><td>R3 元データ保全</td><td>T5: 正常・異常の各入力（処理前後の内容比較）</td><td>元ファイルの内容不変</td></tr></tbody></table></div><p>一つの要件に複数の検査条件が対応しています。このように、要件と設計や検査を対応付けてたどれる性質を<span data-reviewed-term=\"c21_traceability\">要求の追跡可能性</span>と呼びます。T4だけ合格してもR1の正しさは分かりません。また元ファイルを保全するR3は、表示された金額だけを調べても確認できません。</p><pre><code>def total(values):\n    return sum(n for n in values if n &gt; 0)\n\nprint(total([500, -100]))\nprint(total([]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>500\n0</pre></div><p>実装は正の値だけを合計しているのでT2は500となり、期待400と異なります。T3は0で合格です。期待値を500へ変えてテストを通すと、返金を含めるという要件を破ります。仕様そのものを変える場合は理由と影響を別に記録します。</p><p>受入基準の表現には<span data-reviewed-term=\"c21_gwt\">Given-When-Then</span>という書き方もあります。例えば「返金を含む500円と-100円の記録がある（前提）／合計を求める（行為）／400円を返す（結果）」です。書式の暗記は不要です。正常な例だけでなく、境界、異常、変更してはいけない対象を含めて、何を確認すればよいかが伝わる記述を作ります。</p><h3>一つの成功を全体の合格としない</h3><p>例えばT1とT3が合格しても、返金を扱うT2が失敗すればR1は未達です。またR1とR2が合格しても、元ファイルを守るR3が未検査なら全体を合格とは判定できません。各要件について、どの検査をどの版で行い、どの条件が成功・失敗・未実施なのか記録します。仕様が追加されたら、対応する検査があるかを調べて追加します。実装の完了と、その実装が要件を満たしたという証拠の確認を区別します。</p>",
     "detail": "",
     "examples": [
       {
@@ -214,20 +214,21 @@
         "requirement_reason": "必須：保全の受入基準"
       },
       {
-        "question": "コードの実際の結果が先に決めた期待値と異なりました。最初に行うことはどれですか？",
+        "question": "合計を計算するコードの実際の戻り値が、仕様から先に決めた期待値と異なりました。仕様の変更は依頼されていません。最初にどう判断しますか？",
         "options": [
-          "要件と実装の不一致を確認する",
-          "実際値をそのまま新しい期待値にする",
-          "失敗した検査を削除する"
+          "入力条件と仕様・実装を照合し、不一致の原因を確認する",
+          "実際値が新しい正解だと考えて期待値だけ書き換える",
+          "その入力の検査を除外し、残る条件だけで全体を合格にする"
         ],
         "correct": 0,
         "feedback": [
-          "原因を切り分け、必要なら実装を修正します。",
-          "要件を無断で変更することになります。",
-          "欠陥が見えなくなります。"
+          "仕様と対象版、実際の動作を照合して原因を特定します。",
+          "実際の動作を正解にする根拠はありません。",
+          "未解決の不一致を隠してしまいます。"
         ],
         "required": true,
-        "requirement_reason": "必須：独立した期待結果"
+        "requirement_reason": "必須：独立した期待結果",
+        "revision": "r7-whole-correction4"
       }
     ]
   },
@@ -249,7 +250,7 @@
     "introduces": [
       "design-model"
     ],
-    "body": "<p>点検作業を記録する道具を作るとします。同じ「点検」という名前の作業が二件あっても、個別に完了を記録したい場合があります。そこで必要なデータと制約を先に整理します。この設計上の記述を<span data-reviewed-term=\"c21_data_model\">データモデル</span>と呼びます。</p><div class=\"edu-table\"><table><thead><tr><th>項目</th><th>内容</th><th>制約</th></tr></thead><tbody><tr><td>id</td><td>記録を区別する値</td><td>重複しない文字列</td></tr><tr><td>name</td><td>作業名</td><td>空でない文字列</td></tr><tr><td>done</td><td>完了したか</td><td>TrueまたはFalse</td></tr></tbody></table></div><p>idにはR-01やR-02を入れます。この値は<span data-reviewed-term=\"c21_record_id\">データ識別用ID</span>です。Pythonで変数の名前を表す識別子とは別であり、文字列として保存できます。nameは同じでもidは違うため、どちらの記録か区別できます。</p><pre><code>records = [\n    {'id': 'R-01', 'name': '点検', 'done': False},\n    {'id': 'R-02', 'name': '点検', 'done': False}\n]\nfor item in records:\n    if item['id'] == 'R-02':\n        item['done'] = True\nprint([item['done'] for item in records])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[False, True]</pre></div><p>recordsは辞書のリストです。ループで各記録のidを調べ、R-02だけdoneをTrueにします。結果はFalse、Trueで、一件目を誤って変更していません。ただしこの例ではIDが重複していないことを前提にしており、重複入力の検証を別途実装する必要があります。</p><p>次に操作を設計します。例えばcomplete(records, target_id)は記録と対象IDを受け取り、該当する記録だけ完了へ変更する、対象がなければ拒否するという<span data-reviewed-term=\"c21_operation_contract\">契約</span>を決めます。ここで示したfor文は対象が存在する場合の状態変更だけを実装しているので、この契約をすべて満たす実装ではありません。該当なしの場合の失敗と、IDの一意性も別途検査します。このような境界での取り決めが<span data-reviewed-term=\"c21_interface_design\">インターフェース設計</span>です。IDを重複させないといった<span data-reviewed-term=\"c21_design_constraint\">設計制約</span>を同時に定めます。</p><p>操作による状態の変化は<span data-reviewed-term=\"c21_state_transition\">状態遷移図</span>で表せます。下の表は状態遷移図の内容を表形式にしたものです。左列と右列は一つの記録の操作前・操作後の状態、中央列の矢印はその操作による変化を示します。上の行は未完了の場合、下の行は既に完了の場合です。時間がたっただけで状態が変わるという意味ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>操作前の状態</th><th>操作（矢印の意味）</th><th>操作後の状態</th></tr></thead><tbody><tr><td>未完了（False）</td><td>完了にする →</td><td>完了（True）</td></tr><tr><td>完了（True）</td><td>もう一度完了にする →</td><td>完了（True）</td></tr></tbody></table></div><p>二行目ではすでに完了している場合に状態を変えないと決めています。失敗条件も別に記述します。例えば存在しないIDなら全記録をそのまま保ちます。担当者と記録を別の種類のデータにする場合は、関係を示す<span data-reviewed-term=\"c21_er_diagram\">ER図</span>も役立ちます。後のデータベースの章で詳しく扱います。今は表・矢印と実際の値がどう対応するかを理解すれば十分です。</p>",
+    "body": "<p>点検作業を記録する道具を作るとします。同じ「点検」という名前の作業が二件あっても、個別に完了を記録したい場合があります。そこで必要なデータと制約を先に整理します。この設計上の記述を<span data-reviewed-term=\"c21_data_model\">データモデル</span>と呼びます。</p><div class=\"edu-table\"><table><thead><tr><th>項目</th><th>内容</th><th>制約</th></tr></thead><tbody><tr><td>id</td><td>記録を区別する値</td><td>重複しない文字列</td></tr><tr><td>name</td><td>作業名</td><td>空でない文字列</td></tr><tr><td>done</td><td>完了したか</td><td>TrueまたはFalse</td></tr></tbody></table></div><p>idにはR-01やR-02を入れます。この値は<span data-reviewed-term=\"c21_record_id\">データ識別用ID</span>です。Pythonで変数の名前を表す識別子とは別であり、文字列として保存できます。nameは同じでもidは違うため、どちらの記録か区別できます。</p><pre><code>records = [\n    {'id': 'R-01', 'name': '点検', 'done': False},\n    {'id': 'R-02', 'name': '点検', 'done': False}\n]\nfor item in records:\n    if item['id'] == 'R-02':\n        item['done'] = True\nprint([item['done'] for item in records])</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[False, True]</pre></div><p>recordsは辞書のリストです。ループで各記録のidを調べ、R-02だけdoneをTrueにします。結果はFalse、Trueで、一件目を誤って変更していません。ただしこの例ではIDが重複していないことを前提にしており、重複入力の検証を別途実装する必要があります。</p><p>次に操作を設計します。例えばcomplete(records, target_id)は記録と対象IDを受け取り、該当する記録だけ完了へ変更する、対象がなければ拒否するという<span data-reviewed-term=\"c21_operation_contract\">契約</span>を決めます。ここで示したfor文は対象が存在する場合の状態変更だけを実装しているので、この契約をすべて満たす実装ではありません。該当なしの場合の失敗と、IDの一意性も別途検査します。このような境界での取り決めが<span data-reviewed-term=\"c21_interface_design\">インターフェース設計</span>です。IDを重複させないといった<span data-reviewed-term=\"c21_design_constraint\">設計制約</span>を同時に定めます。</p><p>操作による状態の変化は<span data-reviewed-term=\"c21_state_transition\">状態遷移図</span>で表せます。下の表は状態遷移図の内容を表形式にしたものです。左列と右列は一つの記録の操作前・操作後の状態、中央列の矢印はその操作による変化を示します。上の行は未完了の場合、下の行は既に完了の場合です。時間がたっただけで状態が変わるという意味ではありません。</p><div class=\"edu-table\"><table><thead><tr><th>操作前の状態</th><th>操作（矢印の意味）</th><th>操作後の状態</th></tr></thead><tbody><tr><td>未完了（False）</td><td>完了にする →</td><td>完了（True）</td></tr><tr><td>完了（True）</td><td>もう一度完了にする →</td><td>完了（True）</td></tr></tbody></table></div><p>二行目ではすでに完了している場合に状態を変えないと決めています。失敗条件も別に記述します。例えば存在しないIDなら全記録をそのまま保ちます。担当者と記録を別の種類のデータにする場合は、関係を示す<span data-reviewed-term=\"c21_er_diagram\">ER図</span>も役立ちます。後のデータベースの章で詳しく扱います。今は表・矢印と実際の値がどう対応するかを理解すれば十分です。</p><h3>データの意味と必要な操作から構造を選ぶ（任意の追加例）</h3><p>配送先をA、B、Aの順に三件記録し、Aへの送料は100円、Bへの送料は200円とします。配送件数と送料合計と異なる配送先の数が必要なら、期待結果は3件、400円、2か所です。配送順と重複を保つリスト、配送先から料金を取得する辞書、異なる配送先だけを数える集合を使い分けます。</p><p>先に配送順を集合へ置き換えてしまうと、Aへの二件目の記録がなくなり、件数2、料金300円という誤りが生じます。集合は種類数を得る目的だけに使い、配送の元記録は保ちます。空、一件、重複、未登録の配送先Cを別条件として考えます。Cの料金を0円とみなしてよいかは別の要件です。<a href=\"#lesson/8.12\">旧教材の配送例・検査表・操作図</a>も参照できます。</p>",
     "detail": "",
     "examples": [
       {

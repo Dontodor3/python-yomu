@@ -16,7 +16,7 @@
     "introduces": [
       "review-diff"
     ],
-    "body": "<p>既存アプリで割引の対象を1000円以上に変更するとします。AIがコードを生成した場合も、どこが変わり、何が変わっていないかを確認します。変更前後の差を差分と呼び、<span data-reviewed-term=\"c26_1_1\">コードレビュー</span>では要求と照合します。Gitの統一差分では、本文の削除行に-、追加行に+、周囲の行には空白が付きます。ファイル名などの見出しにも記号があるため、どの部分の記号か区別します。これらの記号はPythonの実行コードではありません。</p><p>例えば条件を price &gt; 1000 から price &gt;= 1000 に変えるのは境界値の変更です。同時に保存先の名前まで変わっていれば、その変更が必要か調べます。呼び出す側、データ形式、既存テストなどの<span data-reviewed-term=\"c26_1_2\">変更影響範囲</span>も確認します。差分が小さいだけでは安全とは言えません。</p><p>問題を発見したときは、場所・要求・現状・期待動作・検証条件を具体的な<span data-reviewed-term=\"c26_1_3\">レビュー指摘</span>として残します。<span data-reviewed-term=\"c26_1_4\">プルリクエスト</span>は変更を提案し、統合前に検討する仕組みの一例です。差分は周囲のコードとセットで読み、要求のない変更を勝手に承認しないようにします。</p><p>次は割引を変更する差分の簡略記録です。左端の-は削除、+は追加、記号のない行は周囲のコードです。二つの変更を別々に読みます。</p><pre class=\"prediction\">  def eligible(price):\n-     return price &gt; 1000\n+     return price &gt;= 1000\n- STORAGE = 'records.csv'\n+ STORAGE = 'new_records.csv'</pre><p>先頭の変更は1000円ちょうどを対象にします。後半は保存先の変更です。後半は割引条件を満たすために必要とは限りません。例えば既存記録を読まなくなる可能性を調べます。差分の-と+をそのままPythonとして実行しないでください。</p><h3>境界値の差を比較</h3><p>1000円以上が対象という新仕様に対して、変更の効果を確認します。</p><pre><code>def before(price):\n    return price &gt; 1000\n\ndef after(price):\n    return price &gt;= 1000\nfor price in [999, 1000, 1001]:\n    print(price, before(price), after(price))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>999 False False\n1000 False True\n1001 True True</pre></div><p>1000だけがこの入力範囲で変わります。実際には他の入力条件や呼出し元も確認します。</p>",
+    "body": "<p>既存アプリで割引の対象を1000円以上に変更するとします。AIがコードを生成した場合も、どこが変わり、何が変わっていないかを確認します。変更前後の差を差分と呼び、<span data-reviewed-term=\"c26_1_1\">コードレビュー</span>では要求と照合します。Gitの統一差分では、本文の削除行に-、追加行に+、周囲の行には空白が付きます。ファイル名などの見出しにも記号があるため、どの部分の記号か区別します。これらの記号はPythonの実行コードではありません。</p><p>例えば条件を price &gt; 1000 から price &gt;= 1000 に変えるのは境界値の変更です。同時に保存先の名前まで変わっていれば、その変更が必要か調べます。呼び出す側、データ形式、既存テストなどの<span data-reviewed-term=\"c26_1_2\">変更影響範囲</span>も確認します。差分が小さいだけでは安全とは言えません。</p><p>問題を発見したときは、場所・要求・現状・期待動作・検証条件を具体的な<span data-reviewed-term=\"c26_1_3\">レビュー指摘</span>として残します。<span data-reviewed-term=\"c26_1_4\">プルリクエスト</span>は変更を提案し、統合前に検討する仕組みの一例です。差分は周囲のコードとセットで読み、要求のない変更を勝手に承認しないようにします。</p><p>次は割引を変更する差分の簡略記録です。左端の-は削除、+は追加、記号のない行は周囲のコードです。二つの変更を別々に読みます。</p><pre class=\"prediction\">  def eligible(price):\n-     return price &gt; 1000\n+     return price &gt;= 1000\n- STORAGE = 'records.csv'\n+ STORAGE = 'new_records.csv'</pre><p>先頭の変更は1000円ちょうどを対象にします。後半は保存先の変更です。後半は割引条件を満たすために必要とは限りません。例えば既存記録を読まなくなる可能性を調べます。差分の-と+をそのままPythonとして実行しないでください。</p><h3>境界値の差を比較</h3><p>1000円以上が対象という新仕様に対して、変更の効果を確認します。</p><pre><code>def before(price):\n    return price &gt; 1000\n\ndef after(price):\n    return price &gt;= 1000\nfor price in [999, 1000, 1001]:\n    print(price, before(price), after(price))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>999 False False\n1000 False True\n1001 True True</pre></div><p>1000だけがこの入力範囲で変わります。実際には他の入力条件や呼出し元も確認します。</p><h3>レビューの指摘を作る</h3><p>この差分では1000円を対象にする変更と、保存先の変更を分けます。前者は999・1000・1001円で確認でき、後者は既存の記録を引き続き読み書きできるかという別の問題です。例えば「保存先の変更は割引条件の要求に含まれていない。既存records.csvの読み込みに影響する可能性があるので、必要性を説明し、既存記録が保持されることを確認する」と指摘します。何が確認済みで何が仮説かも区別します。</p>",
     "detail": "",
     "examples": [
       {
@@ -218,7 +218,7 @@
     "introduces": [
       "ci"
     ],
-    "body": "<p>変更するたびに手で全テストを実行すると、実行忘れや環境の違いが生じます。<span data-reviewed-term=\"c26_3_1\">CI</span>（Continuous Integration、継続的インテグレーション・継続的統合）では、複数人の小さな変更を共有するコードへ頻繁に統合し、統合によって不具合が生じないか自動ビルドやテストで早期に調べます。単にテストを起動するだけでなく、頻繁な統合と組み合わせる実践です。例えばGitへの変更保存をきっかけに、決めた環境で構文・単体・統合の検査を行うことができます。</p><p><span data-reviewed-term=\"c26_3_2\">自動ビルド</span>は利用する形を作る作業であり、Pythonを必ず機械語へコンパイルするという意味ではありません。教材HTMLを生成する場合もあります。複数の検査を組み合わせた<span data-reviewed-term=\"c26_3_3\">テストパイプライン</span>で、前段に失敗したら後段を停止するなどの規則を設定します。報告や生成ファイルなどの<span data-reviewed-term=\"c26_3_4\">成果物</span>は、どのソース版のものか確認します。</p><p>CIが成功しても、設定した検査の範囲で成功したことしか分かりません。人間の利用評価や実運用での障害、未登録の条件などは別に確認します。<span data-reviewed-term=\"c26_3_5\">CD</span>には二つの意味があります。Continuous Delivery（継続的デリバリー）は変更を検査して配布可能な状態に保ち、本番への配備は人間の承認を経る構成を含みます。Continuous Deployment（継続的デプロイメント）は所定の検査を通った変更を本番環境へ自動配備する実践です。自動検査を設定したからといって自動公開も許可したことにはなりません。</p><div class=\"edu-table\"><table><thead><tr><th>工程</th><th>対象</th><th>判定</th></tr></thead><tbody><tr><td>単体テスト</td><td>計算関数の境界値</td><td>成功</td></tr><tr><td>統合テスト</td><td>読込→計算→表示</td><td>失敗</td></tr><tr><td>配布用ビルド</td><td>利用可能なファイル生成</td><td>未実施</td></tr></tbody></table></div><p>この表では上から順に工程を読み、二行目の失敗と三行目の未実施を区別します。実行されていないビルドを成功に数えません。実際のCIの画面では対象のcommitや実行したコマンド、終了状態、ログも確認します。</p><p>GitHub Actionsの設定例（読解用。実際の公開やアカウントは不要）</p><pre class=\"prediction\">name: Check\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: '3.12'\n      - run: python -m unittest discover</pre><p>これはYAMLという設定の記法で、Pythonコードではありません。onは実行のきっかけ、jobsは仕事、stepsは順序付きの工程です。最初の二工程で対象ソースとPython環境を用意し、最後のrunで検査コマンドを実行します。unittest discoverはテストを探して実行する命令です。例えばルートにtest_sample.pyを置き、その中にunittest.TestCaseのサブクラスとtest_で始まるメソッドを定義する構成なら発見できます。別ディレクトリに置く場合は探索の開始位置やパターン、インポート可能性を確認します。ログで意図したテスト名と件数を照合し、0件や不足は合格とみなしません。実際に導入する場合はリポジトリの構成や利用する版、権限を公式資料から確認します。ここには公開する工程を含めていません。</p><h3>検査工程の模擬判定</h3><p>三工程の模擬結果を表示します。</p><pre><code>checks = [('構文', True), ('単体', True), ('統合', False)]\nfor name, passed in checks:\n    print(name, '合格' if passed else '失敗')\n    if not passed:\n        break\nprint('公開は別途判断')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>構文 合格\n単体 合格\n統合 失敗\n公開は別途判断</pre></div><p>本物の検査は実行していません。実際のCIでは各工程の実行結果と終了状態を確認します。</p>",
+    "body": "<p>変更するたびに手で全テストを実行すると、実行忘れや環境の違いが生じます。<span data-reviewed-term=\"c26_3_1\">CI</span>（Continuous Integration、継続的インテグレーション・継続的統合）では、複数人の小さな変更を共有するコードへ頻繁に統合し、統合によって不具合が生じないか<span data-reviewed-term=\"c26_3_2\">自動ビルド</span>やテストで早期に調べます。単にテストを起動するだけでなく、頻繁な統合と組み合わせる実践です。例えばGitへの変更保存をきっかけに、決めた環境で構文・単体・統合の検査を行うことができます。</p><p>自動ビルドは利用する形を作る作業であり、Pythonを必ず機械語へコンパイルするという意味ではありません。教材HTMLを生成する場合もあります。複数の検査を組み合わせた<span data-reviewed-term=\"c26_3_3\">テストパイプライン</span>で、前段に失敗したら後段を停止するなどの規則を設定します。報告や生成ファイルなどの<span data-reviewed-term=\"c26_3_4\">成果物</span>は、どのソース版のものか確認します。</p><p>CIが成功しても、設定した検査の範囲で成功したことしか分かりません。人間の利用評価や実運用での障害、未登録の条件などは別に確認します。<span data-reviewed-term=\"c26_3_5\">CD</span>には二つの意味があります。Continuous Delivery（継続的デリバリー）は変更を検査して配布可能な状態に保ち、本番への配備は人間の承認を経る構成を含みます。Continuous Deployment（継続的デプロイメント）は所定の検査を通った変更を本番環境へ自動配備する実践です。自動検査を設定したからといって自動公開も許可したことにはなりません。</p><div class=\"edu-table\"><table><thead><tr><th>工程</th><th>対象</th><th>判定</th></tr></thead><tbody><tr><td>単体テスト</td><td>計算関数の境界値</td><td>成功</td></tr><tr><td>統合テスト</td><td>読込→計算→表示</td><td>失敗</td></tr><tr><td>配布用ビルド</td><td>利用可能なファイル生成</td><td>未実施</td></tr></tbody></table></div><p>この表では上から順に工程を読み、二行目の失敗と三行目の未実施を区別します。実行されていないビルドを成功に数えません。実際のCIの画面では対象のcommitや実行したコマンド、終了状態、ログも確認します。</p><p>GitHub Actionsの設定例（読解用。実際の公開やアカウントは不要）</p><pre class=\"prediction\">name: Check\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: '3.12'\n      - run: python -m unittest discover</pre><p>これはYAMLという設定の記法で、Pythonコードではありません。onは実行のきっかけ、jobsは仕事、stepsは順序付きの工程です。最初の二工程で対象ソースとPython環境を用意し、最後のrunで検査コマンドを実行します。unittest discoverはテストを探して実行する命令です。例えばルートにtest_sample.pyを置き、その中にunittest.TestCaseのサブクラスとtest_で始まるメソッドを定義する構成なら発見できます。別ディレクトリに置く場合は探索の開始位置やパターン、インポート可能性を確認します。ログで意図したテスト名と件数を照合し、0件や不足は合格とみなしません。実際に導入する場合はリポジトリの構成や利用する版、権限を公式資料から確認します。ここには公開する工程を含めていません。</p><h3>検査工程の模擬判定</h3><p>三工程の模擬結果を表示します。</p><pre><code>checks = [('構文', True), ('単体', True), ('統合', False)]\nfor name, passed in checks:\n    print(name, '合格' if passed else '失敗')\n    if not passed:\n        break\nprint('公開は別途判断')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>構文 合格\n単体 合格\n統合 失敗\n公開は別途判断</pre></div><p>本物の検査は実行していません。実際のCIでは各工程の実行結果と終了状態を確認します。</p>",
     "detail": "",
     "examples": [
       {
@@ -328,7 +328,7 @@
     "introduces": [
       "deploy"
     ],
-    "body": "<p>作ったWebアプリを試験用サーバーに置き、関係者だけが使えるようにすることがあります。所定の環境へ配置することを<span data-reviewed-term=\"c26_4_1\">配備</span>と呼びます。<span data-reviewed-term=\"c26_4_2\">開発環境と本番環境</span>では、接続先やデータ、権限、外部から利用できる範囲が異なります。開発中に本番DBを誤って変更しないようにします。</p><p>同じコードでも、接続先などの<span data-reviewed-term=\"c26_4_3\">設定</span>が違えば動作は変わります。設定の値が本番の資格情報である場合はコードに書かず、安全に管理します。配備した版を実際の利用者へ提供することを<span data-reviewed-term=\"c26_4_4\">リリース</span>と呼びます。試験環境に置いたことと正式公開したことは別です。</p><p>アプリを稼働させる場所を提供する<span data-reviewed-term=\"c26_4_5\">ホスティング</span>や、実行条件をまとめる<span data-reviewed-term=\"c26_4_6\">コンテナ</span>を利用することもあります。技術選択にかかわらず、対象版・環境・権限・費用・公開範囲・復旧手段を確認します。例えば同じファイル名の試験版と本番版がある場合、ファイル名だけでなくcommitなどで内容を特定します。配備後も利用者へ公開されていない状態や、公開済みでも一部機能だけ利用可能な状態があります。次の例は条件が全て明示的に成立した時だけ公開の候補とする模擬判定で、実際の配備を行いません。</p><h3>公開条件の模擬判定</h3><p>検査・明示承認・設定確認の三条件を要求する例です。</p><pre><code>def ready(tests, approval, config):\n    return tests is True and approval is True and config is True\nprint(ready(True, False, True))\nprint(ready(True, True, True))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div><p>検査だけでは許可されません。Trueでもこの関数は公開処理を実行していません。</p>",
+    "body": "<p>作ったWebアプリを試験用サーバーに置き、関係者だけが使えるようにすることがあります。所定の環境へ配置することを<span data-reviewed-term=\"c26_4_1\">配備</span>と呼びます。<span data-reviewed-term=\"c26_4_2\">開発環境と本番環境</span>では、接続先やデータ、権限、外部から利用できる範囲が異なります。開発中に本番DBを誤って変更しないようにします。</p><p>同じコードでも、接続先などの<span data-reviewed-term=\"c26_4_3\">設定</span>が違えば動作は変わります。設定の値が本番の資格情報である場合はコードに書かず、安全に管理します。配備した版を実際の利用者へ提供することを<span data-reviewed-term=\"c26_4_4\">リリース</span>と呼びます。試験環境に置いたことと正式公開したことは別です。</p><p>アプリを稼働させる場所を提供する<span data-reviewed-term=\"c26_4_5\">ホスティング</span>や、実行条件をまとめる<span data-reviewed-term=\"c26_4_6\">コンテナ</span>を利用することもあります。技術選択にかかわらず、対象版・環境・権限・費用・公開範囲・復旧手段を確認します。例えば同じファイル名の試験版と本番版がある場合、ファイル名だけでなくcommitなどで内容を特定します。配備後も利用者へ公開されていない状態や、公開済みでも一部機能だけ利用可能な状態があります。次の例は条件が全て明示的に成立した時だけ公開の候補とする模擬判定で、実際の配備を行いません。</p><h3>公開条件の模擬判定</h3><p>検査・明示承認・設定確認の三条件を要求する例です。</p><pre><code>def ready(tests, approval, config):\n    return tests is True and approval is True and config is True\nprint(ready(True, False, True))\nprint(ready(True, True, True))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\nTrue</pre></div><p>検査だけでは許可されません。Trueでもこの関数は公開処理を実行していません。</p><h3>同じ版でも動作が変わる場合</h3><p>試験環境では架空の記録を保存し、本番環境では利用者の記録を保存するとします。同じコードでも接続先の設定が違えば、変更の影響は全く異なります。試験の成功を根拠にする場合は、検査した版と配備する版が一致するか、異なる設定で維持すべき動作は何かを確認します。</p><p>配備前に対象版、接続先、必要な権限、公開範囲、復元方法を記録します。試験環境の検査が成功していても、本番設定と承認が未確認なら公開は保留です。配備後も対象版の確認と必要な機能検査を行い、試験時の記録とは別に残します。</p>",
     "detail": "",
     "examples": [
       {
@@ -394,20 +394,21 @@
     "requirement_reason": "必須：環境と公開",
     "extra_questions": [
       {
-        "question": "本番環境への配備で、検査合格に加えて何を確認しますか？",
+        "question": "本番環境へ配備する候補の自動検査が成功しました。配備を実行する前に追加で確認するものはどれですか？",
         "options": [
-          "公開対象の設定を確認せず試験版をそのまま使う",
-          "対象版・設定・権限・承認",
-          "試験環境の実行結果だけを本番環境の証拠にする"
+          "試験環境で利用した接続先をそのまま本番にも使うこと",
+          "配備する版・本番設定・必要な権限・承認",
+          "試験環境の検査結果を本番の実行結果として記録すること"
         ],
         "correct": 1,
         "feedback": [
-          "本番の条件を確認していません。",
-          "配備の必要条件を確認します。",
-          "環境が異なるため不足します。"
+          "試験用と本番用の接続先は目的やデータが異なるため、本番設定を確認します。",
+          "検査した対象と配備する対象、実行環境、権限、承認が一致しているかを確認します。",
+          "試験の成功は本番で同じ検査が行われた証拠ではありません。"
         ],
         "required": true,
-        "requirement_reason": "必須：承認"
+        "requirement_reason": "必須：承認",
+        "revision": "r7-whole-correction2"
       },
       {
         "question": "開発環境のデータと本番の利用者データはどう扱いますか？",
@@ -526,20 +527,21 @@
         "requirement_reason": "必須：指標"
       },
       {
-        "question": "一つの要求の処理経路を調べたい場合、適切な情報はどれですか？",
+        "question": "要求IDがdemo-7の一覧表示で失敗が報告されました。同じ要求の処理経路を調べるため、最初に探す記録はどれですか？",
         "options": [
-          "画面の背景色",
-          "関連する要求IDと各段階の記録",
-          "全員のパスワード"
+          "失敗が起きた時間帯の平均応答時間だけ",
+          "demo-7に対応する各処理段階の時刻と結果",
+          "同じ利用者の別の要求が成功した記録だけ"
         ],
         "correct": 1,
         "feedback": [
-          "処理経路を示しません。",
-          "同じ要求の経路を追えます。",
-          "診断に不要な秘密です。"
+          "全体の平均値ではこの要求がどこで失敗したか分かりません。",
+          "要求IDを手掛かりに、受信・DB処理・応答などの経路を結び付けられます。",
+          "別要求の成功はdemo-7の処理が成功した証拠にはなりません。"
         ],
         "required": true,
-        "requirement_reason": "必須：観測情報"
+        "requirement_reason": "必須：観測情報",
+        "revision": "r7-whole-correction2"
       }
     ]
   },
@@ -561,7 +563,7 @@
     "introduces": [
       "rollback"
     ],
-    "body": "<p>新しい版の配備で障害が発生し、以前の版へ戻したいとします。変更を取り消して以前の状態などへ戻すことを<span data-reviewed-term=\"c26_6_1\">ロールバック</span>と呼びます。Gitでソースを戻す操作と、DBのトランザクションを取り消す操作と、稼働中のアプリを旧版に戻す操作は対象が異なります。</p><p>例えば版1はname列を読み、版2はその列をtitleに置換する<span data-reviewed-term=\"c26_6_2\">データ移行</span>を行ったとします。版1のコードを再配備してもDBが自動でname列を持つ状態には戻りません。復元前に、旧版が現在のデータを読めるか、移行後の追加データを失わないか、復元に必要なバックアップがあるかを確認します。</p><p><span data-reviewed-term=\"c26_6_3\">復元手順</span>は対象と版、操作、検証条件、失敗時の判断を定めます。新旧のアプリが同時に動く期間には、両方が共有データを扱えるかも確認します。例えばname列をすぐ削除せず、新旧両版が扱える移行期間を設ける案があります。ただし二つの列が矛盾しない設計・検査が必要です。公開範囲を少しずつ広げる<span data-reviewed-term=\"c26_6_4\">段階的リリース</span>も影響を抑える方法ですが、データ保全の代替にはなりません。以下は構造の互換性を簡単な集合で検査する模擬例です。</p><h3>旧版が必要とする列を確認</h3><p>旧版がidとnameを必要とする契約です。</p><pre><code>required_v1 = {'id', 'name'}\ncurrent_columns = {'id', 'title'}\nprint(required_v1 &lt;= current_columns)\nprint(sorted(required_v1 - current_columns))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n['name']</pre></div><p>nameがないため旧版の必要条件を満たしません。列が揃っても型や値の意味などは別に検査します。</p>",
+    "body": "<p>新しい版の配備で障害が発生し、以前の版へ戻したいとします。変更を取り消して以前の状態などへ戻すことを<span data-reviewed-term=\"c26_6_1\">ロールバック</span>と呼びます。Gitでソースを戻す操作と、DBのトランザクションを取り消す操作と、稼働中のアプリを旧版に戻す操作は対象が異なります。</p><p>例えば版1はname列を読み、版2はその列をtitleに置換する<span data-reviewed-term=\"c26_6_2\">データ移行</span>を行ったとします。版1のコードを再配備してもDBが自動でname列を持つ状態には戻りません。復元前に、旧版が現在のデータを読めるか、移行後の追加データを失わないか、復元に必要なバックアップがあるかを確認します。</p><p><span data-reviewed-term=\"c26_6_3\">復元手順</span>は対象と版、操作、検証条件、失敗時の判断を定めます。新旧のアプリが同時に動く期間には、両方が共有データを扱えるかも確認します。例えばname列をすぐ削除せず、新旧両版が扱える移行期間を設ける案があります。ただし二つの列が矛盾しない設計・検査が必要です。公開範囲を少しずつ広げる<span data-reviewed-term=\"c26_6_4\">段階的リリース</span>も影響を抑える方法ですが、データ保全の代替にはなりません。以下は構造の互換性を簡単な集合で検査する模擬例です。</p><h3>旧版が必要とする列を確認</h3><p>旧版がidとnameを必要とする契約です。</p><pre><code>required_v1 = {'id', 'name'}\ncurrent_columns = {'id', 'title'}\nprint(required_v1 &lt;= current_columns)\nprint(sorted(required_v1 - current_columns))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n['name']</pre></div><p>nameがないため旧版の必要条件を満たしません。列が揃っても型や値の意味などは別に検査します。</p><h3>戻す対象を個別に決める</h3><p>版2へ移行してから新たな記録が追加された場合、移行前のバックアップをそのまま復元すると、その後の記録を失う可能性があります。旧版のソースが残っているだけでは、データを失わずに戻せることは分かりません。現在のデータを別途保全し、旧版が必要とする列と現在の列の関係を確認し、試験用の複製で復元と読み書きを検査します。</p><p>戻せないと判断した場合には、旧版への復帰ではなく、現在のデータ構造を保った修正版を配備する方法も考えられます。どの方法でも、必要な機能が回復することと保存データが維持されることを別々に確かめます。</p>",
     "detail": "",
     "examples": [
       {

@@ -15,7 +15,7 @@
     "introduces": [
       "network"
     ],
-    "body": "<p>自分のPCで保存済みの表を集計する場合、必要なデータはPC内にあります。一方、別の場所で更新される記録を知りたい場合には、他のコンピュータから取得する必要があるかもしれません。機器同士がデータを交換できるよう接続された仕組みを<span data-reviewed-term=\"c22_network\">ネットワーク</span>と呼びます。インターネットはその大規模な一例です。</p><p>ブラウザが情報を要求し、別のプログラムが内容を返す状況では、要求する側を<span data-reviewed-term=\"c22_client\">クライアント</span>、提供する側を<span data-reviewed-term=\"c22_server\">サーバー</span>と呼びます。サーバーは必ずしも専用の機械ではありません。同じPCで両方のプログラムが動く場合もあります。どちらの役割かは、ここで何を要求し何を提供するかで判断します。</p><p>次の図は一回の情報取得を単純化したものです。左の枠は利用者側のプログラム、右の枠はサービス側のプログラムです。矢印はデータの送信方向で、上が要求、下が応答です。実際の通信は複数の機器や処理を経由する場合があります。</p><div class=\"edu-table\"><table><thead><tr><th>利用者側</th><th>データの移動</th><th>提供側</th></tr></thead><tbody><tr><td>ブラウザ</td><td>記録を要求 →</td><td>サービス</td></tr><tr><td>ブラウザ</td><td>← 記録を返す</td><td>サービス</td></tr></tbody></table></div><p>通信には相手を指定する情報も必要です。IP（Internet Protocol）という通信規則で利用する<span data-reviewed-term=\"c22_ip\">IPアドレス</span>は通信先などの指定に使います。人が利用しやすい名前として<span data-reviewed-term=\"c22_domain\">ドメイン名</span>が使われ、<span data-reviewed-term=\"c22_dns\">DNS</span>でその名前に関連するアドレスなどを調べられます。一つのアドレスで複数のサービスを扱うとき、データの伝送に使うTCPなどの規則では<span data-reviewed-term=\"c22_port\">ポート</span>という番号も利用します。例えば同じコンピュータが複数の通信サービスを提供している場合、ポート番号が接続先のサービスを区別する情報の一つになります。名前、アドレス、サービスの番号は役割が違います。</p><p>宛先が分かっても、送ったデータの意味を双方が同じ規則で理解しなければ利用できません。こうした規則が<span data-reviewed-term=\"c22_protocol\">通信プロトコル</span>です。次節でWebの通信規則であるHTTPを学びます。教材のexample.invalidは説明用の名前であり、アクセスする必要はありません。</p>",
+    "body": "<p>自分のPCで保存済みの表を集計する場合、必要なデータはPC内にあります。一方、別の場所で更新される記録を知りたい場合には、他のコンピュータから取得する必要があるかもしれません。機器同士がデータを交換できるよう接続された仕組みを<span data-reviewed-term=\"c22_network\">ネットワーク</span>と呼びます。インターネットはその大規模な一例です。</p><p>ブラウザが情報を要求し、別のプログラムが内容を返す状況では、要求する側を<span data-reviewed-term=\"c22_client\">クライアント</span>、提供する側を<span data-reviewed-term=\"c22_server\">サーバー</span>と呼びます。サーバーは必ずしも専用の機械ではありません。同じPCで両方のプログラムが動く場合もあります。どちらの役割かは、ここで何を要求し何を提供するかで判断します。</p><p>次の図は一回の情報取得を単純化したものです。左の枠は利用者側のプログラム、右の枠はサービス側のプログラムです。矢印はデータの送信方向で、上が要求、下が応答です。実際の通信は複数の機器や処理を経由する場合があります。</p><div class=\"edu-table\"><table><thead><tr><th>利用者側</th><th>データの移動</th><th>提供側</th></tr></thead><tbody><tr><td>ブラウザ</td><td>記録を要求 →</td><td>サービス</td></tr><tr><td>ブラウザ</td><td>← 記録を返す</td><td>サービス</td></tr></tbody></table></div><p>通信には相手を指定する情報も必要です。IP（Internet Protocol）という通信規則で利用する<span data-reviewed-term=\"c22_ip\">IPアドレス</span>は通信先などの指定に使います。人が利用しやすい名前として<span data-reviewed-term=\"c22_domain\">ドメイン名</span>が使われ、<span data-reviewed-term=\"c22_dns\">DNS</span>でその名前に関連するアドレスなどを調べられます。一つのアドレスで複数のサービスを扱うとき、データの伝送に使うTCPなどの規則では<span data-reviewed-term=\"c22_port\">ポート</span>という番号も利用します。例えば同じコンピュータが複数の通信サービスを提供している場合、ポート番号が接続先のサービスを区別する情報の一つになります。名前、アドレス、サービスの番号は役割が違います。</p><p>宛先が分かっても、送ったデータの意味を双方が同じ規則で理解しなければ利用できません。こうした規則が<span data-reviewed-term=\"c22_protocol\">通信プロトコル</span>です。次節でWebの通信規則であるHTTPを学びます。教材のexample.invalidは説明用の名前であり、アクセスする必要はありません。</p>\n<h3>名前・接続先・要求内容の役割</h3><p>例えばブラウザで在庫一覧を取得する場面を考えます。ドメイン名は接続先を名前で指定するために使い、DNSによって対応するIPアドレスなどを調べます。一つの名前に複数のアドレスが対応する場合もあります。IPアドレスとポート番号は、どこへ通信するかに関係します。一方、HTTPのメソッドやパスは、接続した相手に何を要求するかを表します。住所が分かることと、そこで何を頼むかが決まることは別です。同じコンピュータ上の二つのプログラムがこのような役割を分担することもあります。</p>",
     "detail": "",
     "examples": [],
     "terms": [
@@ -86,20 +86,21 @@
     "requirement_reason": "必須：通信の役割",
     "extra_questions": [
       {
-        "question": "サーバーは必ず別の専用機械ですか？",
+        "question": "同じPC上でブラウザが別のプログラムへ要求を送り、そのプログラムが応答を返しています。この構成について正しい説明はどれですか？",
         "options": [
-          "はい、同じPCでは動かない",
-          "いいえ、同じPCで動く場合もある",
-          "はい、必ず画面がない"
+          "別の機械でないためサーバーの役割は存在しない",
+          "同じPCでも要求側と応答側の役割を分けられる",
+          "ブラウザが画面を表示するため常にサーバーになる"
         ],
         "correct": 1,
         "feedback": [
-          "役割の概念です。",
-          "要求に応じて提供するプログラムもサーバーです。",
-          "画面の有無で決まりません。"
+          "役割は機械の台数で決まりません。",
+          "要求する側がクライアント、応答する側がサーバーです。",
+          "画面の表示と通信上の役割は別です。"
         ],
         "required": true,
-        "requirement_reason": "必須：役割と物理装置"
+        "requirement_reason": "必須：役割と物理装置",
+        "revision": "r7-whole-correction-4"
       },
       {
         "question": "ドメイン名とIPアドレスの関係について適切な説明はどれですか？",
@@ -268,7 +269,7 @@
     "introduces": [
       "api-contract"
     ],
-    "body": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。HTTPで利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。JSONとして正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>",
+    "body": "<p><span data-reviewed-term=\"c18_api\">API</span>とは、プログラムから機能を利用するための取り決めや接点です。第18章ではモジュールの関数などのAPIを確認しました。<span data-reviewed-term=\"c22_http\">HTTP</span>で利用するAPIはその一種で、<span data-reviewed-term=\"c22_http_api\">HTTP API</span>と呼びます。例えば教材用の在庫サービスが品物Aの残数を返すとします。APIの個別の接点を<span data-reviewed-term=\"c22_endpoint\">エンドポイント</span>と呼ぶことがあります。この例ではGET /stock/Aです。</p><p>サービスの仕様書から<span data-reviewed-term=\"c22_req_format\">リクエスト形式</span>と<span data-reviewed-term=\"c22_res_format\">レスポンス形式</span>を確認します。ここでは次のような架空の契約を定めます。</p><div class=\"edu-table\"><table><thead><tr><th>条件</th><th>期待する応答</th></tr></thead><tbody><tr><td>登録済みID A</td><td>200、JSONにcount（非負整数）</td></tr><tr><td>存在しないID</td><td>404、理由を示すJSON</td></tr><tr><td>不正な要求</td><td>400、理由を示すJSON</td></tr></tbody></table></div><p>成功応答でcountが非負整数という条件は、HTTPの規則ではなく、このAPI独自の契約です。<span data-reviewed-term=\"c19_json\">JSON</span>として正しい文字列でも契約に合わないことがあります。以下では実通信をせず、受信したと仮定した文字列を検査します。</p><pre><code>import json\n\ndef read_count(text):\n    obj = json.loads(text)\n    if not isinstance(obj, dict) or 'count' not in obj:\n        raise ValueError('countがない')\n    n = obj['count']\n    if type(n) is not int or n &lt; 0:\n        raise ValueError('countが不正')\n    return n\n\nprint(read_count('{\"count\": 5}'))\ntry:\n    read_count('{\"count\": \"5\"}')\nexcept ValueError:\n    print('拒否')</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n拒否</pre></div><p>正常例は整数5を返します。二つ目はJSONとして読めますがcountが文字列なので拒否します。type(n) is not intは組み込みの整数型そのものを要求し、Trueなどの真偽値も数として受け付けないようにしています。JSONの構造が辞書か、必要な項目があるか、型と範囲が合うかを確認しています。</p><p>API文書にはメソッドやURL、引数、認証、戻るデータ、失敗条件、利用上限などが記載されます。<span data-reviewed-term=\"c22_rest\">REST</span>は設計の考え方、<span data-reviewed-term=\"c22_openapi\">OpenAPI</span>はAPIを記述する仕様であり、いずれもHTTP APIそのものと同義ではありません。利用時は実際のサービスの版に合う文書を参照します。今はこの契約に従って検査することを重視します。</p>\n<h3>成功を段階ごとに判定する</h3><p>在庫数を取得する処理では、まず応答を受信できたか、次に期待する<span data-reviewed-term=\"c22_status\">状態コード</span>か、それから<span data-reviewed-term=\"c22_body\">本文</span>をJSONとして読み取れるかを確認します。さらに、読み取った値にcountが存在し、その型と範囲が仕様に合うことを確認します。例えばcountが欠けている場合、nullの場合、trueの場合、文字列の「5」の場合はいずれもこの契約に違反します。整数の0は正常な在庫数です。404や通信失敗を0へ置き換えると、実際に在庫がないのか取得できなかったのかを区別できません。失敗時にどの情報を利用者に返すかも契約として決めます。</p>",
     "detail": "",
     "examples": [
       {
@@ -280,12 +281,16 @@
     ],
     "terms": [
       "c18_api",
+      "c22_http",
       "c22_http_api",
       "c22_endpoint",
       "c22_req_format",
       "c22_res_format",
+      "c19_json",
       "c22_rest",
-      "c22_openapi"
+      "c22_openapi",
+      "c22_status",
+      "c22_body"
     ],
     "term_context": {
       "c22_http_api": {
@@ -322,6 +327,26 @@
         "definition": "プログラムから機能を利用するための取り決めや接点。",
         "explanation": "関数を呼び出すAPIも、HTTPを使うAPIもあります。",
         "example": "math.sqrt(x) または HTTP API"
+      },
+      "c22_http": {
+        "definition": "要求と応答を交換するためのアプリケーション層の通信プロトコル。",
+        "explanation": "この節ではGETによる在庫の要求と、その応答に含まれるデータを扱います。",
+        "example": "GET /stock/A"
+      },
+      "c19_json": {
+        "definition": "構造化したデータをテキストで表す形式。",
+        "explanation": "読み取れるJSONであることと、countが非負整数であるというAPI契約に合うことは別です。",
+        "example": "{\"count\":5}"
+      },
+      "c22_status": {
+        "definition": "HTTP応答の結果の種類を示す3桁の番号。ステータスコードともいう。",
+        "explanation": "200と404では応答の結果の種類が違います。200でも本文の内容の確認は別途必要です。",
+        "example": "200、404"
+      },
+      "c22_body": {
+        "definition": "HTTPメッセージで運ばれる内容の部分。",
+        "explanation": "応答の本文をJSONとして読み、必要な項目の値を検査します。",
+        "example": "{\"count\":5}"
       }
     },
     "question": "成功時のcountは非負整数という教材APIの契約です。次の200応答の本文について、どう判定しますか？",
@@ -624,7 +649,7 @@
     "introduces": [
       "remote-failure"
     ],
-    "body": "<p>外部サービスが一時的に混雑している場合、少し後で同じ要求を送ると成功することがあります。失敗した処理をもう一度試すことを<span data-reviewed-term=\"c22_retry\">再試行</span>と呼びます。ただし、どの失敗にも再試行が適切とは限りません。入力条件が不正な400なら、同じ要求を繰り返しても問題は直らない場合があります。</p><p>サービスは単位時間などで要求の量を制限する<span data-reviewed-term=\"c22_rate_limit\">レート制限</span>を設けることがあります。429は要求が多すぎる状態を表し、Retry-Afterというヘッダーで再試行までの時間を示す場合があります。503などの一時的な障害も、契約・応答・回数上限を見て判断します。<span data-reviewed-term=\"c22_backoff\">指数バックオフ</span>では基本待機時間に一定倍率を繰り返し掛けます。例えば1秒から2倍ずつ増やすと1、2、4秒になります。実運用では待機間隔の上限を設けることもあります。実際には多数のクライアントが同時に再試行しないよう時間にばらつきを加える方式もあります。</p><p>再試行で特に重要なのは、応答を受け取れなかったからといってサーバーでの処理も失敗したとは限らないことです。登録や決済などが完了した後に通信が切れた場合、同じ要求を送ると二重登録になる恐れがあります。同じ操作を繰り返しても意図された効果が一回と同じである性質が<span data-reviewed-term=\"c22_idempotency\">冪等性</span>です。</p><pre><code>stock = 10\nfor _ in range(2):\n    stock = 5\nprint(stock)\n\nstock = 10\nfor _ in range(2):\n    stock += 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n20</pre></div><p>上半分では同じ値5へ設定する操作を二回行っても結果は5です。下半分では5を加える処理を二回行うため20になります。一度なら15なので効果が異なります。実際のHTTPメソッドではGETなどの意図や、PUT/DELETEの冪等性の規定がありますが、サーバー側の実装が契約を守っているか、再試行の対象の意味が同じかを確認します。POSTの再試行は安全だと無条件に判断しません。サービスが提供する重複防止用のキーや処理状態確認などの契約を使います。</p><pre><code>responses = [503, 503, 200]\nmax_attempts = 3\nfor attempt, status in enumerate(responses[:max_attempts], start=1):\n    print(attempt, status)\n    if status == 200:\n        break\n    if status not in (429, 503):\n        break</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 503\n2 503\n3 200</pre></div><p>この例は応答コードを並べた教材内の模擬処理です。実通信も待機も行いません。responsesの先頭から最大三件だけを調べます。200なら終了し、429・503以外の失敗でも終了します。ここでは再試行できる取得操作を想定し、実サービスの契約による可否判断や待機は省いています。例えば400が最初なら再試行しません。実際の再試行では対象の操作が繰返し可能か、失敗が一時的か、待機・回数・全体時間の上限があるかを先に決めます。成功が不明なら不明と伝え、状態を確認する経路を設けます。</p>",
+    "body": "<p>外部サービスが一時的に混雑している場合、少し後で同じ要求を送ると成功することがあります。失敗した処理をもう一度試すことを<span data-reviewed-term=\"c22_retry\">再試行</span>と呼びます。ただし、どの失敗にも再試行が適切とは限りません。入力条件が不正な400なら、同じ要求を繰り返しても問題は直らない場合があります。</p><p>サービスは単位時間などで要求の量を制限する<span data-reviewed-term=\"c22_rate_limit\">レート制限</span>を設けることがあります。429は要求が多すぎる状態を表し、Retry-Afterというヘッダーで再試行までの時間を示す場合があります。503などの一時的な障害も、契約・応答・回数上限を見て判断します。<span data-reviewed-term=\"c22_backoff\">指数バックオフ</span>では基本待機時間に一定倍率を繰り返し掛けます。例えば1秒から2倍ずつ増やすと1、2、4秒になります。実運用では待機間隔の上限を設けることもあります。実際には多数のクライアントが同時に再試行しないよう時間にばらつきを加える方式もあります。</p><p>再試行で特に重要なのは、応答を受け取れなかったからといってサーバーでの処理も失敗したとは限らないことです。登録や決済などが完了した後に通信が切れた場合、同じ要求を送ると二重登録になる恐れがあります。同じ操作を繰り返しても意図された効果が一回と同じである性質が<span data-reviewed-term=\"c22_idempotency\">冪等性</span>です。</p><pre><code>stock = 10\nfor _ in range(2):\n    stock = 5\nprint(stock)\n\nstock = 10\nfor _ in range(2):\n    stock += 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n20</pre></div><p>上半分では同じ値5へ設定する操作を二回行っても結果は5です。下半分では5を加える処理を二回行うため20になります。一度なら15なので効果が異なります。実際のHTTPメソッドではGETなどの意図や、PUT/DELETEの冪等性の規定がありますが、サーバー側の実装が契約を守っているか、再試行の対象の意味が同じかを確認します。POSTの再試行は安全だと無条件に判断しません。サービスが提供する重複防止用のキーや処理状態確認などの契約を使います。</p><pre><code>responses = [503, 503, 200]\nmax_attempts = 3\nfor attempt, status in enumerate(responses[:max_attempts], start=1):\n    print(attempt, status)\n    if status == 200:\n        break\n    if status not in (429, 503):\n        break</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>1 503\n2 503\n3 200</pre></div><p>この例は応答コードを並べた教材内の模擬処理です。実通信も待機も行いません。responsesの先頭から最大三件だけを調べます。200なら終了し、429・503以外の失敗でも終了します。ここでは再試行できる取得操作を想定し、実サービスの契約による可否判断や待機は省いています。例えば400が最初なら再試行しません。実際の再試行では対象の操作が繰返し可能か、失敗が一時的か、待機・回数・全体時間の上限があるかを先に決めます。成功が不明なら不明と伝え、状態を確認する経路を設けます。</p>\n<h3>再試行する前に判断すること</h3><p>503が返った場合でも、まず同じ要求を繰り返してよいか確認します。取得なら再試行できることがありますが、注文の追加などでは最初の要求が既に処理された可能性を調べなければなりません。次に一時的な失敗か、入力や権限の修正が必要な失敗かを区別します。429ならサービスが示した待機条件を尊重します。再試行できる場合でも、待機時間・試行回数・全体の時間の上限を決めます。例えば最初の試行を含めて最大三回なら、追加の再試行は最大二回です。上限までに成功を確認できなければ、成功として扱わず失敗または結果不明を伝えます。</p>",
     "detail": "",
     "examples": [
       {
