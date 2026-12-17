@@ -18,6 +18,23 @@ with tempfile.TemporaryDirectory() as td:
             assert (p.returncode!=0 and e['error'] in p.stderr.splitlines()[-1]) if e.get('error') else p.returncode==0,(e,p.stderr)
             fresh+=1
 print('Python changed/new',fresh,'exact frozen tuples reused',reused,flush=True)
+# Exact changed assessment snippets and optional reference claims.
+for code,stdin,out,error in [
+('print(68)\nprint("68")','','68\n68\n',None),
+('print("A") + print("B")','','A\nB\n','TypeError'),
+('print(2 ** 2 ** 3)\nprint((2 ** 2) ** 3)','','256\n64\n',None),
+('print("2 + 3")\nprint(2 + 3)','','2 + 3\n5\n',None),
+('amount = 6 + 2 # 足し算\nprint("#") # 記号を表示','','#\n',None),
+('n = int(input())\nprint(60 / n)','xyz\n','','ValueError'),
+('n = int(input())\nprint(60 / n)','0\n','','ZeroDivisionError'),
+('n = int(input())\nprint(60 / n)','-3\n','-20.0\n',None),
+('print(17 % -5)\nprint(17.0 // 5)\nprint(-2 ** 2)\nprint((-2) ** 2)\nprint(2 ** -2)','','-3\n3.0\n-4\n4\n0.25\n',None),
+('x = 5\ndel x\nprint(x)','','','NameError')]:
+    p=subprocess.run([sys.executable,'-I','-c',code],input=stdin,capture_output=True,text=True,timeout=10)
+    assert p.stdout==out,(code,p.stdout,p.stderr)
+    assert (p.returncode!=0 and error in p.stderr.splitlines()[-1]) if error else p.returncode==0,(code,p.stderr)
+print('PASS changed assessment and optional reference cases 10',flush=True)
+
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root)))
@@ -64,7 +81,7 @@ try:
                 for c in data['chapters']:
                     go(c['id']+'-end')
                     for q in c['questions']:
-                        card=page.locator(f'[data-question="{q[0]}@v6"]')
+                        card=page.locator(f'[data-question="{q[0]}@v{data.get('questionVersions',{}).get(q[0],6)}"]')
                         ans=card.locator('.answer')
                         assert not ans.is_visible()
                         card.get_by_role('button',name='解説だけを見る').click()
@@ -84,7 +101,7 @@ try:
                 for c in data['chapters']:
                     go(c['id']+'-end')
                     for q in c['questions']:
-                        card=page.locator(f'[data-question="{q[0]}@v6"]')
+                        card=page.locator(f'[data-question="{q[0]}@v{data.get('questionVersions',{}).get(q[0],6)}"]')
                         for i in range(len(q[4])):
                             if i==q[5]: continue
                             card.locator('button').nth(i).click()
@@ -108,6 +125,25 @@ try:
             assert page.evaluate('(k)=>JSON.parse(localStorage.getItem(k)).records',key)==before
             assert page.evaluate('(k)=>JSON.parse(localStorage.getItem(k)).schema',key)=='r8-record-v6'
             assert before['a-q8@v6']['version']==6
+            # Old changed-question records remain intact but never count for the new item.
+            legacy={'version':6,'firstAction':'answer','firstAttempt':{'choice':1},'latestAttempt':{'choice':1},'revealed':False,'revealBeforeFirst':False}
+            page.evaluate('([k,r])=>{let x=JSON.parse(localStorage.getItem(k));x.records["val-id@v6"]=r;x.records["entry-output@v6"]=r;localStorage.setItem(k,JSON.stringify(x))}',[key,legacy])
+            page.reload()
+            go('A02-end')
+            changed=page.locator('[data-question="val-id@v7"]')
+            assert not changed.locator('.answer').is_visible()
+            assert '初回自力 0/' in page.locator('#status').inner_text()
+            changed.locator('button').nth(1).click()
+            go('A01-end')
+            assert page.locator('[data-question="entry-output@v6"] .answer').is_visible()
+            before=page.evaluate('(k)=>JSON.parse(localStorage.getItem(k)).records',key)
+            assert before['val-id@v6']==legacy and before['entry-output@v6']==legacy
+            assert before['val-id@v7']['version']==7
+            page.reload()
+            assert page.evaluate('(k)=>JSON.parse(localStorage.getItem(k)).records',key)==before
+            go('precedence')
+            assert '表' in page.locator('figure figcaption').inner_text()
+            assert '枝' not in page.locator('figure figcaption').inner_text()
             for oldkey in oldkeys:
                 page.evaluate('k=>localStorage.setItem(k,"old bytes "+k)',oldkey)
             page.locator('#history').click()
