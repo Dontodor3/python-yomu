@@ -40,18 +40,23 @@ def overlay(d):
     for b in d['base_blobs']:
         path=b['path']
         m=re.fullmatch(r'src/redesign-r3/(chapter|terms-chapter)(\d+)\.json',path)
-        check(m is not None and path not in planned,('invalid base path',path))
-        kind,n=m.group(1),int(m.group(2))
+        check((m is not None or path=='src/redesign-r3/terms.json') and path not in planned,('invalid base path',path))
+        kind,n=(m.group(1),int(m.group(2))) if m else ('terms-global',0)
         check(git('rev-parse',d['base']+':'+path).decode().strip()==b['blob'], ('wrong base blob',path))
         check(git('hash-object',path).decode().strip()==b['blob'], ('wrong worktree blob',path))
         before=load(ROOT/path)
         after=copy.deepcopy(before)
-        rows=[(i,c) for i,c in enumerate(d['changes']) if c['chapter']==n and bool(c.get('term'))==(kind=='terms-chapter')]
+        rows=[(i,c) for i,c in enumerate(d['changes']) if c['chapter']==n and bool(c.get('term'))==(kind!='chapter')]
         check(bool(rows),('no delta for file',path))
         for i,c in rows:
             if kind=='chapter':
                 obj=next(l for l in after if l['stable_id']==c['lesson'])
                 direct.add(c['lesson'])
+            elif kind=='terms-global':
+                check(c['issue']=='X-52' and c['path']=='__entry__' and c.get('before_absent') and c['term'] in ('assignment_operation_r7','comparison_operation_r7') and c['term'] not in after, ('unapproved dictionary addition',c.get('term')))
+                after[c['term']]=c['after']
+                changes.append(i)
+                continue
             else:
                 obj=after[c['term']]
             patch_value(obj,c)
@@ -61,8 +66,12 @@ def overlay(d):
         if kind=='chapter':
             check(len(before)==len(after),('lesson count',path))
             for l,r in zip(before,after):
-                for key in ('id','stable_id','prerequisites','examples','terms','practice_count','r7_model'):
+                for key in ('id','stable_id','prerequisites','examples','practice_count','r7_model'):
                     check(l.get(key)==r.get(key),('protected lesson field',path,l['stable_id'],key))
+                term_changes=[c for _,c in rows if c.get('lesson')==l['stable_id'] and c['path']=='terms']
+                allowed={'assignment':'assignment_operation_r7','comparison':'comparison_operation_r7'}
+                check(all(c['issue']=='X-52' for c in term_changes),('unapproved term-list change',l['stable_id']))
+                check([allowed.get(k,k) if allowed.get(k) in r['terms'] else k for k in l['terms']]==r['terms'],('protected term identities',l['stable_id']))
                 check(len(questions(l))==len(questions(r)),('question count',l['stable_id']))
                 for q,s in zip(questions(l),questions(r)):
                     for key in ('correct','required','requirement_reason','assessment','assessment_cases','practice_cases','question_code'):
@@ -70,6 +79,8 @@ def overlay(d):
                     if any(q.get(key)!=s.get(key) for key in ('question','options','feedback')):
                         # Prior section-level revision was also used for main-question changes.
                         check(q.get('revision')!=s.get('revision'),('missing changed-question revision',l['stable_id'],q.get('assessment')))
+        elif kind=='terms-global':
+            check(all(after[k]==v for k,v in before.items()) and set(after)-set(before)=={'assignment_operation_r7','comparison_operation_r7'},('global dictionary preservation',path))
         else:
             check(set(before)==set(after),('dictionary identity',path))
         planned[path]=saved

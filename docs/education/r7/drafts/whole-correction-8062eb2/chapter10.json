@@ -1066,7 +1066,7 @@
     "introduces": [
       "assignment-symbol"
     ],
-    "body": "<p>在庫を5個に更新することと、在庫が5個かを調べることは異なります。ここでは名前と対象の対応を設定・変更する<span data-reviewed-term=\"assignment\">代入</span>を扱います。代入先にはリストの位置なども使えます。名前への代入と、等しさを判定する<span data-reviewed-term=\"comparison\">比較</span>を比較します。</p>\n<pre><code>stock = 2\nprint(stock == 5)\nprint(stock)\nstock = 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n2\n5</pre></div>\n<p>==は比較<span data-reviewed-term=\"operator\">演算子</span>です。通常の=を含むstock = 5全体は代入文であり、値を得る比較式ではありません。式の中に通常の代入文を置くことはできません。</p>\n<p>ここで、呼出しの括弧内に=がある場合には別の解釈が生じることに注意します。</p>\n<pre><code>print(stock = 5)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p>ただし上のコードは構文エラーではありません。括弧内のstock = 5は代入文ではなく、仮引数名などを指定して値を渡す<span data-reviewed-term=\"keyword_argument\">キーワード引数</span>として解釈されます。printはstockという名前での引数指定を受け付けないため<span data-reviewed-term=\"type_error\">TypeError</span>です。通常の代入文を式の位置に置けない例では<span data-reviewed-term=\"syntax_error\">SyntaxError</span>が発生します。次のコードを見ます。</p>\n<pre><code>print((stock = 5))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<h3>同じ=でも文脈が違う</h3>\n<p>キーワード引数では、呼出し先が受け付ける仮引数名などを指定するためにも=を使います。これは呼出し元の名前への代入ではありません。</p>\n<pre><code>sep = \"!\"\nprint(2, 3, sep=\"-\")\nprint(sep)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2-3\n!</pre></div>\n<p><span data-reviewed-term=\"augmented_assignment\">複合代入</span>は演算と代入を組み合わせた文です。整数ではn += 2とn = n + 2は同じ数の結果になりますが、可変対象では元の対象を変更することがあります。</p>\n<pre><code>n = 4\nn += 2\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6</pre></div>\n<h3>公式仕様の分類と説明上の呼称</h3>\n<p>Python 3.14の字句文法では演算子や区切り記号として働く記号の<span data-reviewed-term=\"token\">トークン</span>をまとめてOPとしています。ただしand、is、inなどはNAMEのキーワードを用いる演算子です。また*は掛け算以外にアンパッキングなどにも使われます。公式仕様も演算子と区切り記号の役割の境界が厳密には分けられないことを述べています。その下の規則では通常の=はother_delimiter（その他の区切り記号）、==はcomparison_operator、+=や:=はassignment_operatorに分類されます。一方、一般のプログラミング用語では=を代入演算子と呼ぶこともあり、公式資料でも代入に関する説明に演算子という語が登場します。文脈と版を区別してください。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記号</th><th scope=\"col\">3.14の字句文法上の分類</th><th scope=\"col\">ここでの構文・意味</th></tr></thead><tbody><tr><td>=</td><td>OP / other_delimiter</td><td>代入文・引数名指定等</td></tr><tr><td>==</td><td>OP / comparison_operator</td><td>比較式</td></tr><tr><td>+=</td><td>OP / assignment_operator</td><td>複合代入文</td></tr><tr><td>:=</td><td>OP / assignment_operator</td><td>代入式</td></tr></tbody></table></div>\n<p>:=は<span data-reviewed-term=\"assignment_expression\">代入式</span>に使う別の記号です。通常の=とは異なります。ここでは存在だけ知っていれば十分です。単に「=は演算子ではない」と一般化したり、通常の代入文を式とみなしたりせず、字句上の分類と構文・意味の分類を分けて理解します。</p>\n",
+    "body": "<p>在庫を5個に更新することと、在庫が5個かを調べることは異なります。ここでは名前と対象の対応を設定・変更する<span data-reviewed-term=\"assignment_operation_r7\">代入</span>を扱います。代入先にはリストの位置なども使えます。名前への代入と、等しさを判定する<span data-reviewed-term=\"comparison_operation_r7\">比較</span>を比較します。</p>\n<pre><code>stock = 2\nprint(stock == 5)\nprint(stock)\nstock = 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n2\n5</pre></div>\n<p>==は比較<span data-reviewed-term=\"operator\">演算子</span>です。通常の=を含むstock = 5全体は代入文であり、値を得る比較式ではありません。式の中に通常の代入文を置くことはできません。</p>\n<p>ここで、呼出しの括弧内に=がある場合には別の解釈が生じることに注意します。</p>\n<pre><code>print(stock = 5)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p>ただし上のコードは構文エラーではありません。括弧内のstock = 5は代入文ではなく、仮引数名などを指定して値を渡す<span data-reviewed-term=\"keyword_argument\">キーワード引数</span>として解釈されます。printはstockという名前での引数指定を受け付けないため<span data-reviewed-term=\"type_error\">TypeError</span>です。通常の代入文を式の位置に置けない例では<span data-reviewed-term=\"syntax_error\">SyntaxError</span>が発生します。次のコードを見ます。</p>\n<pre><code>print((stock = 5))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<h3>同じ=でも文脈が違う</h3>\n<p>キーワード引数では、呼出し先が受け付ける仮引数名などを指定するためにも=を使います。これは呼出し元の名前への代入ではありません。</p>\n<pre><code>sep = \"!\"\nprint(2, 3, sep=\"-\")\nprint(sep)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2-3\n!</pre></div>\n<p><span data-reviewed-term=\"augmented_assignment\">複合代入</span>は演算と代入を組み合わせた文です。整数ではn += 2とn = n + 2は同じ数の結果になりますが、可変対象では元の対象を変更することがあります。</p>\n<pre><code>n = 4\nn += 2\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6</pre></div>\n<h3>公式仕様の分類と説明上の呼称</h3>\n<p>Python 3.14の字句文法では演算子や区切り記号として働く記号の<span data-reviewed-term=\"token\">トークン</span>をまとめてOPとしています。ただしand、is、inなどはNAMEのキーワードを用いる演算子です。また*は掛け算以外にアンパッキングなどにも使われます。公式仕様も演算子と区切り記号の役割の境界が厳密には分けられないことを述べています。その下の規則では通常の=はother_delimiter（その他の区切り記号）、==はcomparison_operator、+=や:=はassignment_operatorに分類されます。一方、一般のプログラミング用語では=を代入演算子と呼ぶこともあり、公式資料でも代入に関する説明に演算子という語が登場します。文脈と版を区別してください。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記号</th><th scope=\"col\">3.14の字句文法上の分類</th><th scope=\"col\">ここでの構文・意味</th></tr></thead><tbody><tr><td>=</td><td>OP / other_delimiter</td><td>代入文・引数名指定等</td></tr><tr><td>==</td><td>OP / comparison_operator</td><td>比較式</td></tr><tr><td>+=</td><td>OP / assignment_operator</td><td>複合代入文</td></tr><tr><td>:=</td><td>OP / assignment_operator</td><td>代入式</td></tr></tbody></table></div>\n<p>:=は<span data-reviewed-term=\"assignment_expression\">代入式</span>に使う別の記号です。通常の=とは異なります。ここでは存在だけ知っていれば十分です。単に「=は演算子ではない」と一般化したり、通常の代入文を式とみなしたりせず、字句上の分類と構文・意味の分類を分けて理解します。</p>\n",
     "detail": "<p>関連旧教材：<a href=\"#lesson/2.6.1\">旧2.6.1</a>。Python 3.14字句文法2.7と単純文7.2、式6章の代入式を参照。</p>\n<p>言語一般への補足：C言語では通常の代入を式として使える場合があります。例えば、整数型の変数xを宣言済みなら、<code>(x = 5)</code>という式はxに5を代入し、式としても5を得ます。Pythonでは通常の代入文<code>x = 5</code>を同じように式の中へ置けません。Pythonで名前への代入と式の値を同時に扱う記法は、別の記号<code>:=</code>を使う代入式です。各言語で同じ記号が同じ構文上の役割を持つとは限りません。</p>",
     "examples": [
       {
@@ -1103,8 +1103,8 @@
       }
     ],
     "terms": [
-      "assignment",
-      "comparison",
+      "assignment_operation_r7",
+      "comparison_operation_r7",
       "operator",
       "keyword_argument",
       "type_error",
@@ -1114,12 +1114,12 @@
       "assignment_expression"
     ],
     "term_context": {
-      "assignment": {
+      "assignment_operation_r7": {
         "definition": "評価結果を名前や位置などの代入先へ対応付ける操作。",
         "explanation": "stock = 5で名前を整数5に関連付けます。",
         "example": "stock = 5"
       },
-      "comparison": {
+      "comparison_operation_r7": {
         "definition": "対象間の関係を判定する操作。",
         "explanation": "比較は対象間の関係を調べる操作です。その操作を記述したstock == 5などは比較式で、ここでは評価すると真偽値が得られます。",
         "example": "stock == 5"

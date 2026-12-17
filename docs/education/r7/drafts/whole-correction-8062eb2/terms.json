@@ -1,0 +1,521 @@
+{
+  "verification_r3": {
+    "name": "検証",
+    "en": "verification",
+    "section": "R3-1.5",
+    "definition": "仕様・基準・証拠に照らし、記述や実装、動作などが要求された条件を満たすか確認すること。",
+    "category": "品質と検証",
+    "explain": "テストは実行結果から確かめる方法の一つです。コード読解、仕様との照合なども検証に用いられます。すべての条件を確認したとは限らないため、証拠と確認範囲を区別します。",
+    "example": "期待結果480と実際の出力124を比較し、修正後に別条件もテストする。",
+    "related": [
+      "specification",
+      "test",
+      "expected",
+      "bug"
+    ],
+    "source": "https://utokyo-ipp.github.io/1/1-1.html",
+    "level": "必須",
+    "explain_html": "<p>テストは実行結果から確かめる方法の一つです。コード読解、仕様との照合なども検証に用いられます。すべての条件を確認したとは限らないため、証拠と確認範囲を区別します。</p>"
+  },
+  "integer_r3": {
+    "name": "整数",
+    "en": "integer",
+    "section": "R3-2.1",
+    "definition": "負の整数、0、正の整数からなる数の集合の要素。",
+    "category": "数・データ",
+    "explain": "数学的な整数という概念と、Pythonの整数型int、整数を表すコード上の記法を区別します。負の整数を表す -5 はPythonの字句上は単項マイナスと整数リテラル5からなる式です。",
+    "example": "-5、0、12",
+    "related": [
+      "int_type",
+      "number",
+      "literal",
+      "value"
+    ],
+    "source": "https://docs.python.org/3.14/reference/expressions.html",
+    "level": "必須",
+    "explain_html": "<p>数学的な整数という概念と、Pythonの整数型int、整数を表すコード上の記法を区別します。負の整数を表す -5 はPythonの字句上は単項マイナスと整数リテラル5からなる式です。</p>"
+  },
+  "function_definition_r3": {
+    "name": "関数定義",
+    "en": "function definition",
+    "section": "R3-4.3",
+    "definition": "関数を作り、名前などを設定する記述。",
+    "category": "関数・設計",
+    "explain": "def double(n): とその本体が関数定義文を構成します。定義しただけでは本体を実行しません。",
+    "example": "def double(n): …",
+    "related": [
+      "function",
+      "call",
+      "statement"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>def double(n): とその本体が関数定義文を構成します。定義しただけでは本体を実行しません。</p>"
+  },
+  "parameter_r3": {
+    "name": "仮引数",
+    "en": "parameter",
+    "section": "R3-4.3",
+    "definition": "関数定義で、呼び出し時に渡される引数を受け取るために指定する名前など。",
+    "category": "関数・設計",
+    "explain": "double(n)のnが仮引数、double(3)で渡される整数3が実引数です。",
+    "example": "n",
+    "related": [
+      "argument",
+      "function_definition_r3",
+      "binding"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>double(n)のnが仮引数、double(3)で渡される整数3が実引数です。</p>"
+  },
+  "function_body_r3": {
+    "name": "関数本体",
+    "en": "function body",
+    "section": "R3-4.3",
+    "definition": "関数が呼び出されたときに実行する文のまとまり。",
+    "category": "関数・設計",
+    "explain": "この例ではreturn n * 2が本体です。",
+    "example": "return n * 2",
+    "related": [
+      "function_definition_r3",
+      "statement"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>この例ではreturn n * 2が本体です。</p>"
+  },
+  "local_variable_r3": {
+    "name": "局所変数",
+    "en": "local variable",
+    "section": "R3-4.4",
+    "definition": "関数などの局所的な範囲に属する変数。",
+    "category": "関数・設計",
+    "explain": "doubleのnやresultは呼び出しごとに別の局所的な対応を持ちます。",
+    "example": "result",
+    "related": [
+      "scope",
+      "binding",
+      "parameter_r3"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>doubleのnやresultは呼び出しごとに別の局所的な対応を持ちます。</p>"
+  },
+  "call_frame_r3": {
+    "name": "呼び出しフレーム",
+    "en": "call frame",
+    "section": "R3-4.4",
+    "definition": "関数呼び出しなどの実行に必要な局所状態と進行情報を扱うまとまり。",
+    "category": "関数・設計",
+    "explain": "double(3)とdouble(5)は別の呼び出しフレームで実行されます。",
+    "example": "double(3)の実行中",
+    "related": [
+      "local_variable_r3",
+      "scope",
+      "call"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>double(3)とdouble(5)は別の呼び出しフレームで実行されます。</p>"
+  },
+  "interface_r3": {
+    "name": "インターフェース",
+    "en": "interface",
+    "section": "R3-4.5",
+    "definition": "ある仕組みを別の仕組みから利用するための接点・規則。",
+    "category": "関数・設計",
+    "explain": "関数の場合、呼び出し方、受け取る引数、戻り値などが利用の取り決めになります。",
+    "example": "double(3)",
+    "related": [
+      "call",
+      "argument",
+      "return_value",
+      "specification"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>関数の場合、呼び出し方、受け取る引数、戻り値などが利用の取り決めになります。</p>"
+  },
+  "precondition_r3": {
+    "name": "前提条件",
+    "en": "precondition",
+    "section": "R3-4.5",
+    "definition": "処理を利用する前に満たすべき条件。",
+    "category": "関数・設計",
+    "explain": "この例では引数が整数であることを求めます。",
+    "example": "整数を一つ渡す",
+    "related": [
+      "specification",
+      "argument"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>この例では引数が整数であることを求めます。</p>"
+  },
+  "postcondition_r3": {
+    "name": "事後条件",
+    "en": "postcondition",
+    "section": "R3-4.5",
+    "definition": "定められた前提条件の下で正常終了した後に満たすべき条件。",
+    "category": "関数・設計",
+    "explain": "ここでは戻り値が引数の2倍の整数であること、余分な画面出力がないことです。",
+    "example": "3 → 6",
+    "related": [
+      "specification",
+      "return_value"
+    ],
+    "source": "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions",
+    "level": "必須",
+    "explain_html": "<p>ここでは戻り値が引数の2倍の整数であること、余分な画面出力がないことです。</p>"
+  },
+  "assignment_stmt_r3": {
+    "name": "代入文",
+    "en": "assignment statement",
+    "section": "R3-3.1",
+    "definition": "右辺の評価結果を代入対象に割り当てる文。",
+    "category": "Pythonの記述と実行",
+    "explain": "名前への通常の代入文全体は式ではなく、右辺には式がある。",
+    "example": "x = 3",
+    "related": [
+      "assignment",
+      "statement",
+      "expression"
+    ],
+    "source": "https://docs.python.org/3.14/reference/",
+    "level": "必須",
+    "explain_html": "<p>名前への通常の代入文全体は式ではなく、右辺には式がある。</p>"
+  },
+  "return_stmt_r3": {
+    "name": "return文",
+    "en": "return statement",
+    "section": "R3-4.3",
+    "definition": "通常の関数から値を返して、その呼び出しを終える文。",
+    "category": "Pythonの記述と実行",
+    "explain": "returnの右側の式から値を得て呼び出した側へ返す。式を省略した場合はNoneを返す。",
+    "example": "return n * 2",
+    "related": [
+      "return_value",
+      "statement",
+      "function_definition_r3"
+    ],
+    "source": "https://docs.python.org/3.14/reference/",
+    "level": "必須",
+    "explain_html": "<p>returnの右側の式から値を得て呼び出した側へ返す。式を省略した場合はNoneを返す。</p>"
+  },
+  "environment": {
+    "name": "実行環境",
+    "en": "runtime environment",
+    "section": "R3-1.1",
+    "level": "概要",
+    "definition": "プログラムの実行に必要な処理系・OS・設定などの条件や仕組みのまとまり。",
+    "category": "実行の条件・基盤",
+    "example": "PC上のPython処理系とOS、またはWeb上の実行サービス。",
+    "related": [
+      "implementation",
+      "os",
+      "browser",
+      "execution"
+    ],
+    "source": "",
+    "explain": "コードを別のPCで動かそうとすると、必要なPythonが入っていなかったり、必要な機能が利用できなかったりする場合があります。コードを動かすためにそろっている必要があるソフトウェアや設定などを実行環境と呼びます。",
+    "explain_html": "コードを別のPCで動かそうとすると、必要なPythonが入っていなかったり、必要な機能が利用できなかったりする場合があります。コードを動かすためにそろっている必要があるソフトウェアや設定などを実行環境と呼びます。"
+  },
+  "print": {
+    "name": "print",
+    "en": "print",
+    "section": "R3-1.1",
+    "level": "概要",
+    "definition": "Pythonに標準で備わる、与えられた内容を文字として出力する関数。",
+    "category": "組み込み関数",
+    "example": "print(5) は通常、5を文字として出力して改行します。呼び出し元に返す値は None です。表示と戻り値の違いは4.2で扱います。",
+    "related": [
+      "function",
+      "output",
+      "python"
+    ],
+    "source": "https://docs.python.org/3.14/library/functions.html#print",
+    "explain": "Pythonで計算した数を画面に出したいときは、標準で用意されている print を使えます。例えば print(7 + 5) は7と5を足した答えの12を出力します。画面に出す内容と、プログラムの中で次の計算に使うために受け取る値は区別します。",
+    "explain_html": "Pythonで計算した数を画面に出したいときは、標準で用意されている print を使えます。例えば print(7 + 5) は7と5を足した答えの12を出力します。画面に出す内容と、プログラムの中で次の計算に使うために受け取る値は区別します。"
+  },
+  "newline": {
+    "name": "改行",
+    "en": "newline",
+    "section": "R3-1.1",
+    "definition": "テキストで行の区切りを示す文字や、その区切りによって次の行へ移ること。",
+    "explain": "print(\"A\")の後にprint(\"B\")を実行すると通常は別々の行に表示されます。printは末尾に改行を追加するためです。Pythonの文字列リテラルでは改行を\\nと表記できます。",
+    "explain_html": "print(&quot;A&quot;)の後にprint(&quot;B&quot;)を実行すると通常は別々の行に表示されます。printは末尾に改行を追加するためです。Pythonの文字列リテラルでは改行を\\nと表記できます。",
+    "example": "print(\"A\", end=\"\")なら末尾に改行を追加しない。",
+    "related": [
+      "string",
+      "physical_line",
+      "print"
+    ],
+    "source": "https://docs.python.org/3.12/library/functions.html#print",
+    "category": "文字と行の区切り",
+    "level": "必須"
+  },
+  "ai": {
+    "name": "AI（人工知能）",
+    "en": "artificial intelligence",
+    "section": "R3-1.1",
+    "level": "概要",
+    "definition": "人間の知的な作業に関係する課題をコンピュータで扱う技術・仕組みの総称。本章ではコードを生成するAIを使う。",
+    "category": "技術・仕組み",
+    "example": "文章の指示からPythonコードを生成するAI。コード生成と実行・検証は別。",
+    "related": [
+      "source",
+      "test",
+      "execution"
+    ],
+    "source": "",
+    "explain": "文章の作成、画像の認識、コードの生成など、人間が知的な作業として行ってきた課題に対して使われる技術の総称です。ここで使うAIは、依頼文からコードを作ることができますが、作ったコードが目的を満たすかは別に確かめる必要があります。",
+    "explain_html": "文章の作成、画像の認識、コードの生成など、人間が知的な作業として行ってきた課題に対して使われる技術の総称です。ここで使うAIは、依頼文からコードを作ることができますが、作ったコードが目的を満たすかは別に確かめる必要があります。"
+  },
+  "software": {
+    "name": "ソフトウェア",
+    "en": "software",
+    "section": "R3-1.1",
+    "level": "概要",
+    "definition": "コンピュータの動作を担うプログラムや、それに付随する設定・データなどのまとまり。",
+    "category": "コンピュータを動作させる構成要素",
+    "example": "OSや写真編集アプリ。CPUという物理的な部品とは異なる。プログラムとソフトウェアは文脈により重なる。",
+    "related": [
+      "hardware",
+      "program",
+      "app",
+      "os",
+      "implementation"
+    ],
+    "source": "",
+    "explain": "同じスマートフォンでも、電卓アプリを開けば計算、地図アプリを開けば地図の表示ができます。本体を交換したわけではなく、そこで動く指示のまとまりが変わったからです。プログラムや付随する設定など、コンピュータの動作を担うものをまとめてソフトウェアと呼びます。",
+    "explain_html": "同じスマートフォンでも、電卓アプリを開けば計算、地図アプリを開けば地図の表示ができます。本体を交換したわけではなく、そこで動く指示のまとまりが変わったからです。プログラムや付随する設定など、コンピュータの動作を担うものをまとめてソフトウェアと呼びます。"
+  },
+  "os": {
+    "name": "OS（オペレーティングシステム）",
+    "en": "operating system",
+    "section": "R3-1.1",
+    "level": "概要",
+    "definition": "コンピュータの装置や実行中のプログラムを管理し、アプリに共通の機能を提供する基盤ソフトウェア。",
+    "category": "ソフトウェアの一種",
+    "example": "Windows、macOS、Android。OSもアプリもソフトウェアだが、OSは他のプログラムが動くための基盤を提供する。",
+    "related": [
+      "software",
+      "hardware",
+      "process",
+      "app"
+    ],
+    "source": "",
+    "explain": "文章を編集しながら音楽を再生するとき、二つのアプリは同じパソコンのCPUやメモリを使います。どちらのアプリがいつCPUを使うかを調整したり、各アプリが使えるメモリの範囲を管理したりするのがOSです。ファイルを開くなど、アプリが共通に使う機能も提供します。",
+    "explain_html": "文章を編集しながら音楽を再生するとき、二つのアプリは同じパソコンのCPUやメモリを使います。どちらのアプリがいつCPUを使うかを調整したり、各アプリが使えるメモリの範囲を管理したりするのがOSです。ファイルを開くなど、アプリが共通に使う機能も提供します。"
+  },
+  "programming": {
+    "name": "プログラミング",
+    "en": "programming",
+    "section": "R3-1.1",
+    "level": "必須",
+    "definition": "目的に合う処理を行うプログラムを設計し、記述する活動。",
+    "category": "開発活動",
+    "example": "買い物の合計を求めるプログラムを作る。AIがコードを生成しても、人間が目的を決め、結果を確認する活動は残る。",
+    "related": [
+      "program",
+      "language",
+      "algorithm",
+      "source",
+      "test"
+    ],
+    "source": "",
+    "explain": "何を作るか決め、そのために必要な処理を考え、コンピュータが扱える形にする活動です。AIにコードを作らせる場合でも、処理の設計やコードの検証はこの活動に関係します。",
+    "explain_html": "何を作るか決め、そのために必要な処理を考え、コンピュータが扱える形にする活動です。AIにコードを作らせる場合でも、処理の設計やコードの検証はこの活動に関係します。"
+  },
+  "language": {
+    "name": "プログラミング言語",
+    "en": "programming language",
+    "section": "R3-1.1",
+    "level": "必須",
+    "definition": "プログラムを記述するための言語。記述できる形と、その記述の意味を定めた規則を持つ。",
+    "category": "形式的な規則を持つ人工言語",
+    "example": "Python、C、Java、JavaScript。特定の言語で書いたコードや、その実行ソフトウェアとは別。",
+    "related": [
+      "language_general",
+      "natural",
+      "artificial",
+      "python",
+      "source",
+      "implementation"
+    ],
+    "source": "https://docs.python.org/3.14/tutorial/appetite.html",
+    "explain": "人間に計算を頼むときは、例えば「120円の商品を3個買った代金を教えて」と言えます。普通の電卓はその文章を直接受け付けないので、数字と掛け算の記号で指定します。コンピュータで動かすプログラムを書く場合にも、受け付ける文字・記号の組み合わせと意味を決めておく必要があります。 Pythonでは print(120 * 3) と書くことで掛け算の結果を出力するよう指定できます。このようにプログラムを記述するための規則を持つ言語がプログラミング言語です。日本語とは成り立ちや用途が異なります。",
+    "visual": "<p>表の左列で、同じ掛け算を日本語とPythonでどう書くかを見比べます。Pythonでは二つの数の間の半角の <code>*</code> が掛け算を表します。右列には、その書き方が何を意味するかを示します。</p><table><thead><tr><th>表し方</th><th>意味</th></tr></thead><tbody><tr><td>日本語：120と3を掛ける</td><td>人間向けの言葉</td></tr><tr><td>Python：<code>120 * 3</code></td><td>Pythonの規則に従った掛け算の式</td></tr></tbody></table><p>同じ計算を異なる言語で表しています。言語はコードや実行する装置とは区別します。</p>",
+    "explain_html": "<p>人間に計算を頼むときは、例えば「120円の商品を3個買った代金を教えて」と言えます。普通の電卓はその文章を直接受け付けないので、数字と掛け算の記号で指定します。コンピュータで動かすプログラムを書く場合にも、受け付ける文字・記号の組み合わせと意味を決めておく必要があります。</p><p>Pythonでは掛け算を半角の <code>*</code> で表し、<code>print(120 * 3)</code> と書くことで掛け算の結果を出力するよう指定できます。このようにプログラムを記述するための規則を持つ言語がプログラミング言語です。日本語とは成り立ちや用途が異なります。</p>"
+  },
+  "data": {
+    "name": "データ",
+    "en": "data",
+    "section": "R3-1.1",
+    "level": "必須",
+    "definition": "記録・伝達・処理に使える形で表された内容。",
+    "category": "表現された内容",
+    "example": "「朝・室温・25℃」という記録、写真、氏名。温度という現象そのものとは異なる。記録された25℃はデータであり、それが伝える室温の情報でもある。",
+    "related": [
+      "information",
+      "representation",
+      "bit"
+    ],
+    "source": "",
+    "explain": "朝と昼の部屋の温度を比べるため、朝8時に測った25℃をメモします。昼には28℃と書き足します。実際の部屋の温度をそのまま保存したのではなく、温度を数と文字で表した記録を残しています。こうすると後から読んだり、28−25を計算したりできます。 このような利用可能な形に表されたものがデータです。数、文字、写真、音の記録などが含まれます。保存前の入力もデータです。記録の形に着目した呼び方であり、その記録が伝える意味に着目すれば情報とも呼べます。",
+    "visual": "<p>次の図は朝の記録を上からたどります。最初の矢印は室温を測って25℃と記録すること、次の矢印はその記録から室温を知ることを示します。</p><div class=\"sequence\"><div>実際の対象：部屋の温度</div><span>↓ 測定して記録する</span><div>データ：室温25℃</div><span>↓ 読み取る</span><div>伝わる情報：室温が25℃だった</div></div><p>これは記録を作って読む流れです。データと情報が必ず時間的に別々に生じるという分類ではありません。</p>",
+    "explain_html": "<p>朝と昼の部屋の温度を比べるため、朝8時に測った25℃をメモします。昼には28℃と書き足します。実際の部屋の温度をそのまま保存したのではなく、温度を数と文字で表した記録を残しています。こうすると後から読んだり、28−25を計算したりできます。</p><p>このような利用可能な形に表されたものがデータです。数、文字、写真、音の記録などが含まれます。保存前の入力もデータです。記録の形に着目した呼び方であり、その記録が伝える意味に着目すれば情報とも呼べます。</p>"
+  },
+  "interactive": {
+    "name": "対話モード",
+    "en": "interactive mode",
+    "section": "R3-1.1",
+    "level": "概要",
+    "definition": "コードを入力して実行し、次の入力を受け付けることを繰り返す処理系の利用方法。",
+    "category": "実行の利用形態",
+    "example": "Pythonの通常の対話モードでは2 + 3の結果が表示される。ファイルとして実行する場合とは表示規則が違う。",
+    "related": [
+      "implementation",
+      "script",
+      "execution"
+    ],
+    "source": "https://docs.python.org/3.14/tutorial/interpreter.html",
+    "explain": "Pythonの実行用の画面を開くと、通常 >>> という入力待ちの記号が出ます。その右に2 + 3と入力しEnterを押すと、5と表示され、再び >>> が出ます。そこで次の計算を入力できます。これが対話モードです。AIとの会話ではなく、Pythonのコードを順次実行する使い方です。保存したファイルをまとめて実行する方法とは区別します。",
+    "explain_html": "<p>Pythonの実行用の画面を開くと、通常 >>> という入力待ちの記号が出ます。その右に2 + 3と入力しEnterを押すと、5と表示され、再び >>> が出ます。そこで次の計算を入力できます。これが対話モードです。AIとの会話ではなく、Pythonのコードを順次実行する使い方です。保存したファイルをまとめて実行する方法とは区別します。</p>",
+    "visual": "<p>次の例で、行頭の <code>&gt;&gt;&gt;</code> はPythonが入力を待っている合図です。その右側が人の書いたコードで、すぐ下の行が自動で表示された答えです。最初は2と3の足し算、次は4と6の掛け算です。数の間の半角の <code>*</code> は掛け算を指定します。</p><pre><code>&gt;&gt;&gt; 2 + 3\n5\n&gt;&gt;&gt; 4 * 6\n24\n&gt;&gt;&gt;</code></pre><p>5と24が表示された後、最後の行では次の入力を待っています。実際の起動画面は環境によって異なります。</p>"
+  },
+  "append_r7": {
+    "name": "append",
+    "en": "append",
+    "section": "R3-6.5",
+    "definition": "リストの末尾に指定した対象を一つの要素として追加するメソッド。",
+    "category": "Pythonの標準型と操作",
+    "explain": "リストの末尾に指定した対象を一つの要素として追加するメソッド。",
+    "example": "a.append(3)",
+    "related": [
+      "method_concept",
+      "return_value"
+    ],
+    "source": "https://docs.python.org/3.14/library/stdtypes.html",
+    "level": "必須",
+    "explain_html": "<p>リストの末尾に指定した対象を一つの要素として追加するメソッド。</p>"
+  },
+  "pop_r7": {
+    "name": "pop",
+    "en": "pop",
+    "section": "R3-6.5",
+    "definition": "リストから指定した位置の要素（省略時は末尾）を取り除き、その対象を返すメソッド。",
+    "category": "Pythonの標準型と操作",
+    "explain": "リストから指定した位置の要素（省略時は末尾）を取り除き、その対象を返すメソッド。",
+    "example": "a.pop(0)",
+    "related": [
+      "method_concept",
+      "return_value"
+    ],
+    "source": "https://docs.python.org/3.14/library/stdtypes.html",
+    "level": "必須",
+    "explain_html": "<p>リストから指定した位置の要素（省略時は末尾）を取り除き、その対象を返すメソッド。</p>"
+  },
+  "strip_r7": {
+    "name": "strip",
+    "en": "strip",
+    "section": "R3-6.6",
+    "definition": "文字列の前後から指定した文字を除いた文字列を返すメソッド。引数なしでは空白類を除く。",
+    "category": "Pythonの標準型と操作",
+    "explain": "文字列の前後から指定した文字を除いた文字列を返すメソッド。引数なしでは空白類を除く。",
+    "example": "text.strip()",
+    "related": [
+      "method_concept",
+      "return_value"
+    ],
+    "source": "https://docs.python.org/3.14/library/stdtypes.html",
+    "level": "必須",
+    "explain_html": "<p>文字列の前後から指定した文字を除いた文字列を返すメソッド。引数なしでは空白類を除く。</p>"
+  },
+  "split_r7": {
+    "name": "split",
+    "en": "split",
+    "section": "R3-6.6",
+    "definition": "文字列を区切りに従って分け、部分文字列のリストを返すメソッド。",
+    "category": "Pythonの標準型と操作",
+    "explain": "文字列を区切りに従って分け、部分文字列のリストを返すメソッド。",
+    "example": "text.split(\",\")",
+    "related": [
+      "method_concept",
+      "return_value"
+    ],
+    "source": "https://docs.python.org/3.14/library/stdtypes.html",
+    "level": "必須",
+    "explain_html": "<p>文字列を区切りに従って分け、部分文字列のリストを返すメソッド。</p>"
+  },
+  "join_r7": {
+    "name": "join",
+    "en": "join",
+    "section": "R3-6.6",
+    "definition": "区切りとなる文字列を各文字列の間に挟んで一つの文字列を返すメソッド。",
+    "category": "Pythonの標準型と操作",
+    "explain": "区切りとなる文字列を各文字列の間に挟んで一つの文字列を返すメソッド。",
+    "example": "\"-\".join(parts)",
+    "related": [
+      "method_concept",
+      "return_value"
+    ],
+    "source": "https://docs.python.org/3.14/library/stdtypes.html",
+    "level": "必須",
+    "explain_html": "<p>区切りとなる文字列を各文字列の間に挟んで一つの文字列を返すメソッド。</p>"
+  },
+  "replace_r7": {
+    "name": "replace",
+    "en": "replace",
+    "section": "R3-6.6",
+    "definition": "文字列内の指定した部分を別の文字列に置換した結果を返すメソッド。",
+    "category": "Pythonの標準型と操作",
+    "explain": "文字列内の指定した部分を別の文字列に置換した結果を返すメソッド。",
+    "example": "text.replace(\"A\", \"B\")",
+    "related": [
+      "method_concept",
+      "return_value"
+    ],
+    "source": "https://docs.python.org/3.14/library/stdtypes.html",
+    "level": "必須",
+    "explain_html": "<p>文字列内の指定した部分を別の文字列に置換した結果を返すメソッド。</p>"
+  },
+  "assignment_operation_r7": {
+    "name": "代入",
+    "en": "assignment",
+    "section": "R3-3.1",
+    "definition": "得られた対象を指定された代入先に割り当てる操作。",
+    "category": "処理・操作",
+    "explain": "名前への代入は名前と対象を結び付けます。要素や属性への代入は対象の状態を変更する場合があります。代入文は代入を指示する文であり、for文の反復変数への割当てなども代入です。",
+    "explain_html": "<p>名前への代入は名前と対象を結び付けます。要素や属性への代入は対象の状態を変更する場合があります。代入文は代入を指示する文であり、for文の反復変数への割当てなども代入です。</p>",
+    "example": "stock = 5、for n in counts: の各回のnへの代入。",
+    "related": [
+      "assignment_stmt_r3",
+      "binding",
+      "assignment_target",
+      "assignment_expression",
+      "rebinding"
+    ],
+    "source": "https://docs.python.org/3.14/reference/simple_stmts.html#assignment-statements",
+    "level": "必須"
+  },
+  "comparison_operation_r7": {
+    "name": "比較",
+    "en": "comparison",
+    "section": "R3-10.6",
+    "definition": "複数の対象の等しさ、大小などの関係を判定する操作。",
+    "category": "処理・操作",
+    "explain": "比較式は比較を指定する式です。一般的な組み込み型の比較では真偽値を得ますが、比較演算の結果は常にboolとは限りません。代入は対象を割り当てる操作であり比較とは異なります。",
+    "explain_html": "<p>比較式は比較を指定する式です。一般的な組み込み型の比較では真偽値を得ますが、比較演算の結果は常にboolとは限りません。代入は対象を割り当てる操作であり比較とは異なります。</p>",
+    "example": "stock == 5は等しいかを比較する式。",
+    "related": [
+      "comparison",
+      "expression",
+      "boolean",
+      "assignment_operation_r7"
+    ],
+    "source": "https://docs.python.org/3.14/reference/expressions.html#comparisons",
+    "level": "必須"
+  }
+}

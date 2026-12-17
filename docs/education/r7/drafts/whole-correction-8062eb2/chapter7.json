@@ -16,7 +16,7 @@
     "introduces": [
       "for-items"
     ],
-    "body": "<p>倉庫で三種類の商品が入荷し、それぞれ2個、4個、6個でした。各商品の入荷数を一行ずつ表示したいとします。<span data-reviewed-term=\"list_type\">リスト</span>に件数をまとめれば一つの<span data-reviewed-term=\"name\">名前</span>から扱えますが、固定した三件に対してprintを三文書く方法では、商品の種類が四つに増えれば四文目が必要です。同じ指示を対象を替えながら何回も実行することを<span data-reviewed-term=\"loop_r7\">反復</span>と呼びます。反復を使えば、入荷数のリストの長さが増減しても同じ本体で全件を処理できます。</p>\n<p>Pythonでは<span data-reviewed-term=\"for_r7\">for文</span>によって、まとまりから対象を順に取り出し、その対象ごとに同じ文を実行できます。次のコードでは最初の行で入荷数をまとめ、2行目でそのまとまりを使うことを指定します。</p>\n<pre><code>counts = [2, 4, 6]\nfor n in counts:\n    print(n)\nprint(\"完了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n4\n6\n完了</pre></div>\n<p>2行目のforとinの間にあるnが、取り出した<span data-reviewed-term=\"collection_element\">要素</span>を受け取る<span data-reviewed-term=\"loop_var_r7\">反復変数</span>です。inの右のcountsを評価してリストを得ます。末尾のコロンは本体が続くことを示し、次の行を<span data-reviewed-term=\"indentation\">インデント</span>で内側に置きます。字下げされた文のまとまりを<span data-reviewed-term=\"loop_body_r7\">反復本体</span>と呼びます。リストから2を取得してnに<span data-reviewed-term=\"assignment\">代入</span>し、本体を一回実行します。次に4、次に6を同じ手順で処理します。最後のprintは字下げされていないため、反復が終了してから一度だけ実行されます。</p>\n<p>下の表は各回の開始時にnが指す整数と、その回の表示を対応付けています。上から順に読み、最後の行だけは反復の外にあることを確認します。位置番号ではなく要素そのものがnに対応します。このようにまとまりの要素を順に調べていく操作を走査と呼びます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">段階</th><th scope=\"col\">nの参照先</th><th scope=\"col\">追加される表示</th></tr></thead><tbody><tr><td>1回目</td><td>2</td><td>2</td></tr><tr><td>2回目</td><td>4</td><td>4</td></tr><tr><td>3回目</td><td>6</td><td>6</td></tr><tr><td>反復後</td><td>6</td><td>完了</td></tr></tbody></table></div>\n<h3>回数は対象によって決まる</h3>\n<p><span data-reviewed-term=\"string\">文字列</span>から一文字ずつ取り出す場合と、空のリストを調べる場合を比べます。</p>\n<pre><code>for ch in \"AB\":\n    print(ch)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB</pre></div>\n<pre><code>n = 99\nfor n in []:\n    print(n)\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>99</pre></div>\n<p>文字列も順に取得でき、空のリストでは一回も本体を実行しません。for文はそれ自体で新しい名前の有効範囲を作りません。空でなければ最後に代入されたnが残り、空で元々nが存在しなければその後の取得は<span data-reviewed-term=\"name_error\">NameError</span>になります。このように順に要素を取り出せる対象を<span data-reviewed-term=\"iterable_r7\">イテラブル</span>と呼びます。順に取得できることは、元の対象が決まった順序を保証することとは別です。イテラブルの詳細は後続章で学ぶので、ここでは概要を知っていれば十分です。</p>\n",
+    "body": "<p>倉庫で三種類の商品が入荷し、それぞれ2個、4個、6個でした。各商品の入荷数を一行ずつ表示したいとします。<span data-reviewed-term=\"list_type\">リスト</span>に件数をまとめれば一つの<span data-reviewed-term=\"name\">名前</span>から扱えますが、固定した三件に対してprintを三文書く方法では、商品の種類が四つに増えれば四文目が必要です。同じ指示を対象を替えながら何回も実行することを<span data-reviewed-term=\"loop_r7\">反復</span>と呼びます。反復を使えば、入荷数のリストの長さが増減しても同じ本体で全件を処理できます。</p>\n<p>Pythonでは<span data-reviewed-term=\"for_r7\">for文</span>によって、まとまりから対象を順に取り出し、その対象ごとに同じ文を実行できます。次のコードでは最初の行で入荷数をまとめ、2行目でそのまとまりを使うことを指定します。</p>\n<pre><code>counts = [2, 4, 6]\nfor n in counts:\n    print(n)\nprint(\"完了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n4\n6\n完了</pre></div>\n<p>2行目のforとinの間にあるnが、取り出した<span data-reviewed-term=\"collection_element\">要素</span>を受け取る<span data-reviewed-term=\"loop_var_r7\">反復変数</span>です。inの右のcountsを評価してリストを得ます。末尾のコロンは本体が続くことを示し、次の行を<span data-reviewed-term=\"indentation\">インデント</span>で内側に置きます。字下げされた文のまとまりを<span data-reviewed-term=\"loop_body_r7\">反復本体</span>と呼びます。リストから2を取得してnに<span data-reviewed-term=\"assignment_operation_r7\">代入</span>し、本体を一回実行します。次に4、次に6を同じ手順で処理します。最後のprintは字下げされていないため、反復が終了してから一度だけ実行されます。</p>\n<p>下の表は各回の開始時にnが指す整数と、その回の表示を対応付けています。上から順に読み、最後の行だけは反復の外にあることを確認します。位置番号ではなく要素そのものがnに対応します。このようにまとまりの要素を順に調べていく操作を走査と呼びます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">段階</th><th scope=\"col\">nの参照先</th><th scope=\"col\">追加される表示</th></tr></thead><tbody><tr><td>1回目</td><td>2</td><td>2</td></tr><tr><td>2回目</td><td>4</td><td>4</td></tr><tr><td>3回目</td><td>6</td><td>6</td></tr><tr><td>反復後</td><td>6</td><td>完了</td></tr></tbody></table></div>\n<h3>回数は対象によって決まる</h3>\n<p><span data-reviewed-term=\"string\">文字列</span>から一文字ずつ取り出す場合と、空のリストを調べる場合を比べます。</p>\n<pre><code>for ch in \"AB\":\n    print(ch)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB</pre></div>\n<pre><code>n = 99\nfor n in []:\n    print(n)\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>99</pre></div>\n<p>文字列も順に取得でき、空のリストでは一回も本体を実行しません。for文はそれ自体で新しい名前の有効範囲を作りません。空でなければ最後に代入されたnが残り、空で元々nが存在しなければその後の取得は<span data-reviewed-term=\"name_error\">NameError</span>になります。このように順に要素を取り出せる対象を<span data-reviewed-term=\"iterable_r7\">イテラブル</span>と呼びます。順に取得できることは、元の対象が決まった順序を保証することとは別です。イテラブルの詳細は後続章で学ぶので、ここでは概要を知っていれば十分です。</p>\n",
     "detail": "<p>for文の一般的な構文やイテレータの詳細は後続の反復可能オブジェクトの章と公式言語リファレンスを参照。</p>\n",
     "examples": [
       {
@@ -47,7 +47,7 @@
       "loop_var_r7",
       "indentation",
       "loop_body_r7",
-      "assignment",
+      "assignment_operation_r7",
       "string",
       "name_error",
       "iterable_r7"
@@ -93,7 +93,7 @@
         "explanation": "字下げされたprint(n)は一回ごと、外のprintは終了後です。",
         "example": "字下げされたprint(n)"
       },
-      "assignment": {
+      "assignment_operation_r7": {
         "definition": "対象を名前やその他の代入先へ対応付ける操作。",
         "explanation": "通常の代入文では右辺を評価して代入します。for文では反復から得た次の要素を代入先に対応付けます。",
         "example": "for n in counts: で各要素をnに代入する。"
