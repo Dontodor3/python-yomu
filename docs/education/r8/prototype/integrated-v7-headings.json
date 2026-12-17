@@ -158,6 +158,32 @@
           ],
           1,
           "期待は増加+5。現状-5は方向が逆、加算は増減ではない。"
+        ],
+        [
+          "entry-hardware",
+          true,
+          "写真アプリを使って写真の日付を比較します。CPU、メモリ、OSの役割として適切なのはどれですか。",
+          "",
+          [
+            "CPUは指示を実行、メモリは処理中のデータを保持、OSはアプリの起動などを管理",
+            "CPUは写真の保存場所、メモリは日付比較の規則、OSは写真そのもの",
+            "CPUとメモリとOSは全て同じソフトウェア"
+          ],
+          0,
+          "写真アプリが仕事の内容を指定します。CPUは比較などの指示を実行し、メモリは処理中のデータを保持します。OSはプログラムの起動や記憶装置の利用を管理します。"
+        ],
+        [
+          "entry-input-units",
+          false,
+          "室温18℃と商品18個を記録する道具について、適切な説明はどれですか。",
+          "",
+          [
+            "18+18=36なので室温と商品数の合計に意味がある",
+            "数の意味は異なる。実行時に入力を受け取る道具ならコードを書き換えずに新しい記録を渡せる",
+            "数が同じなら入力条件も同じ"
+          ],
+          1,
+          "18という数は同じでも、温度と個数は意味と単位が異なります。コードに直接書く数と、実行時に外から渡すデータも別です。"
         ]
       ],
       "prototypeOnly": false,
@@ -211,6 +237,16 @@
           "id": "entry-direction",
           "required": true,
           "reason": "distinct skill or integrated transfer target; chapter review confirms selection"
+        },
+        {
+          "id": "entry-hardware",
+          "required": true,
+          "reason": "装置・OS・アプリの役割を区別する"
+        },
+        {
+          "id": "entry-input-units",
+          "required": false,
+          "reason": "任意：データの意味と実行時入力の復習"
         }
       ],
       "introduction": [
@@ -253,7 +289,7 @@
             "0068という整数記法"
           ],
           1,
-          "文字列なら先頭0を保持。整数68は先頭0を持たず、0068は通常のPythonの十進整数リテラルとして不正。"
+          "番号0068は数量を表す数ではなく、四つの文字を並べた識別用の記録です。引用符で囲むと先頭の0を含む文字列を作れます。整数68は数としては同じですが、0から始まる四文字という表記を保持しません。0068はPythonの通常の十進整数表記として成立しません。"
         ],
         [
           "val-type",
@@ -266,7 +302,7 @@
             "136、+を*へ"
           ],
           1,
-          "文字列連結は136。整数13+6なら19。文字列同士の*も不適切。"
+          "コードの\"13\"と\"6\"はどちらも文字列です。文字列同士の+は二つの文字の並びをつなげるので136と表示されます。求めたいのは個数13と6の合計19なので、引用符を外して整数同士の加算にします。演算子を*に変えても合計にはなりません。"
         ],
         [
           "val-expr",
@@ -279,7 +315,7 @@
             "全て"
           ],
           0,
-          "Aは構文エラー。B/Cは式の構文は成立するが評価中にTypeError/ZeroDivisionError。"
+          "Aは+の右側が欠けているのでPythonが式を読み取れず、構文エラーになります。Bは書き方は正しいものの整数と文字列を足せないため実行中に失敗します。Cも書き方は正しく、0で割ろうとした時点で失敗します。記述の規則に合うことと実際に計算できることは別です。"
         ],
         [
           "val-operator",
@@ -310,15 +346,15 @@
         [
           "val-negative",
           true,
-          "次の出力は？",
-          "print(-17 // 5)\nprint(-17 % 5)",
+          "次のコードを一つのファイルとして実行すると、2行には何が表示されますか。",
+          "print(-23 // 4)\nprint(-23 % 4)",
           [
-            "-3、-2",
-            "-4、3",
-            "-3、2"
+            "-5、-3",
+            "-6、1",
+            "-5、3"
           ],
           1,
-          "床は-3.4以下の最大整数-4。-17=5×(-4)+3。"
+          "-23÷4は-5.75です。床除算はこの数以下の最大整数-6を選びます。余りは-23 = 4×(-6)+1を満たす1です。-5は-5.75より大きいので床除算の結果にはなりません。"
         ],
         [
           "val-group",
@@ -331,7 +367,7 @@
             "現状のまま"
           ],
           0,
-          "商品代84に基本料金45を足す。現状は基本料金も7倍する。"
+          "7個の商品代は12×7=84円です。これに一度だけ45円を足すと129円になります。元の括弧は45と12の合計を7倍するため399円になってしまいます。45 + 12 * 7なら掛け算が先にまとまり、目的に合います。"
         ],
         [
           "val-assoc",
@@ -384,6 +420,32 @@
           ],
           1,
           "掛け算が足し算より強く結び付くので4 * 5がまとまり、6はその結果に加えられます。"
+        ],
+        [
+          "val-literal-mixed",
+          true,
+          "次の三つの記述について正しい説明はどれですか。",
+          "7\n7 + 0\n7 + 0.5",
+          [
+            "全てリテラルで整数になる",
+            "7はリテラル、7 + 0は演算を含む式、7 + 0.5の結果はfloat",
+            "7 + 0はリテラル、7 + 0.5は型が異なるため必ず失敗"
+          ],
+          1,
+          "7は整数を直接指定する記法です。7 + 0は同じ整数7を得ますが加算を含む式なのでリテラルではありません。整数とfloatの加算7 + 0.5は7.5というfloatになります。"
+        ],
+        [
+          "val-delimiter",
+          false,
+          "次のコードについて、括弧、引用符、+の役割はどれですか。",
+          "print(\"2 + 3\")",
+          [
+            "括弧は呼出し、引用符は文字列の範囲、+は文字列の内容",
+            "括弧も引用符も+も演算子",
+            "+は足し算なので5を表示"
+          ],
+          0,
+          "printの括弧は渡す記述の範囲を示し、引用符は文字列の範囲を示します。引用符の中の+は足し算の指示ではなく、文字列の一文字です。表示は2 + 3です。"
         ]
       ],
       "assessmentPlan": [
@@ -441,6 +503,16 @@
           "id": "val-optional",
           "required": true,
           "reason": "優先順位と部分式"
+        },
+        {
+          "id": "val-literal-mixed",
+          "required": true,
+          "reason": "リテラル・式・混合数値型を識別する"
+        },
+        {
+          "id": "val-delimiter",
+          "required": false,
+          "reason": "任意：記号の役割を区別する復習"
         }
       ],
       "introduction": [
@@ -499,15 +571,15 @@
         [
           "a-q3",
           true,
-          "3行目直後のpとqの対応先は何ですか。",
-          "p = 6\nq = p\np = p + 2",
+          "次のコードの4行目が終わった直後、pとqはそれぞれ何を指していますか。",
+          "p = 6\nq = p\np = p + 2\nq = q * 3",
           [
-            "p=8、q=6",
-            "p=8、q=8",
-            "p=6、q=6"
+            "pは8、qは18",
+            "pは8、qは24",
+            "pは18、qは18"
           ],
           0,
-          "右辺p+2は6+2で8。pだけ再束縛。qは元の6を指す。"
+          "1行目でpは6、2行目でqも6を指します。3行目でpだけ8を指すように変わります。4行目でqは元の6を使って18を求めます。pは8のままです。"
         ],
         [
           "a-q4",
@@ -559,7 +631,7 @@
             "エラー、名前の型は固定"
           ],
           1,
-          "xは文字列4へ再束縛されたので文字列2と連結。名前の型を固定したわけではない。"
+          "1行目ではxが整数4を指し、2行目で文字列\"4\"を指すように変わります。最後の式では文字列\"4\"と\"2\"を+でつなぐので42を表示します。名前x自体に整数型が固定されているわけではありません。"
         ],
         [
           "a-q8",
@@ -590,15 +662,15 @@
         [
           "a-lines",
           true,
-          "AとBをそれぞれ別のファイルとして実行する。物理行数と文数の組合せは？",
-          "A:\nx = 2; y = 3\n\nB:\nx = (\n    2 + 3\n)",
+          "AとBは別々のPythonファイルの中身です。各ファイルに書かれた物理行（一行ずつ数えた行）と文の数はどれですか。",
+          "A:\ncount = 7; total = 9\n\nB:\ncount = (\n    4 * 2\n)",
           [
-            "A: 1行2文、B: 3行1文",
-            "A: 1行1文、B: 3行3文",
-            "A: 2行2文、B: 1行1文"
+            "Aは1行2文、Bは3行1文",
+            "Aは1行1文、Bは3行3文",
+            "Aは2行2文、Bは1行1文"
           ],
           0,
-          "セミコロンは同じ物理行の二つの文を区切る。括弧内の改行は一つの代入文の一部。文字として見える行数と文数は別。"
+          "Aはセミコロンで二つの代入文を区切っていますが、画面上は一行です。Bは括弧の中で改行しており、三行で一つの代入文を構成します。"
         ],
         [
           "a-bound",
@@ -781,7 +853,7 @@
             "何もなし"
           ],
           1,
-          "定義文は実行するが関数の本体は呼出しまで実行しない。"
+          "def文を実行するとshowという名前で関数を使えるようになりますが、字下げされた本体のprint(\"A\")はまだ実行されません。関数を呼び出す記述がなく、外側のprint(\"B\")だけが実行されるのでBだけを表示します。"
         ],
         [
           "fn-local",
@@ -807,7 +879,7 @@
             "4だけ"
           ],
           0,
-          "A表示後returnで本体終了。Bは実行せず外側printが4を表示。"
+          "外側のprint(f())の前に、括弧内のf()を実行します。本体のprint(\"A\")でAが表示され、return 4で呼出しが終了します。後にあるprint(\"B\")には進みません。外側のprintが受け取った4を表示するのでA、4の順です。"
         ],
         [
           "fn-input",
@@ -834,6 +906,19 @@
           ],
           0,
           "まず入力された文字をintで整数に変換します。abcは変換できずValueErrorとなり、除算には進みません。0は整数に変換できますが12 / 0でZeroDivisionErrorになります。-2は整数に変換でき、12 / (-2)で-6.0が表示されます。しかし人数は正という仕様に反します。正常終了・型の正しさ・用途上の条件は別々に確認します。"
+        ],
+        [
+          "fn-alias",
+          true,
+          "次のコードを実行すると何が表示されますか。",
+          "count_chars = len\nlen = 8\nprint(count_chars(\"hello\"))",
+          [
+            "5",
+            "8",
+            "TypeError"
+          ],
+          0,
+          "最初の行でcount_charsは元のlen関数を指します。次の行でlenという名前だけが整数8を指すように変わっても、count_charsの対応先は変わりません。helloの5文字を数えます。"
         ]
       ],
       "prototypeOnly": false,
@@ -882,6 +967,11 @@
           "id": "fn-badinput",
           "required": true,
           "reason": "型変換・演算・入力条件の区別"
+        },
+        {
+          "id": "fn-alias",
+          "required": true,
+          "reason": "関数そのものを指す名前と呼出しを区別する"
         }
       ],
       "introduction": [
@@ -1029,7 +1119,7 @@
             "NameError"
           ],
           2,
-          "代入が実行されずpriceが未束縛。0やNoneが自動設定されるわけではない。"
+          "nは2なのでn > 5はFalseです。ifの本体にあるprice = 100は実行されません。最後のprintはifの外にあるので実行しようとしますが、priceに対応する値がなくNameErrorになります。0やNoneが自動的に入る仕組みではありません。"
         ],
         [
           "cond-or",
@@ -1042,7 +1132,7 @@
             "ZeroDivisionError"
           ],
           0,
-          "orの左が真なので右側のゼロ除算は評価しない。"
+          "左側のn == 0はTrueです。orはどちらか一方が真なら結果が真になるので、右側の8 / n > 2は調べなくても結果が決まります。右側の除算を実行しないため、0で割るエラーは起きずTrueを表示します。"
         ],
         [
           "cond-contract",
@@ -1357,7 +1447,7 @@
             "/data.csv"
           ],
           1,
-          "../は親フォルダ。作業場所の親/workからdata.csvを指定。"
+          "作業場所/work/demoを基準にします。../は一つ上のフォルダを示すので/workに移り、そこからdata.csvを指定します。したがって/work/data.csvです。/work/demo/data.csvなら../を含まない指定です。"
         ],
         [
           "env-exit",
@@ -1793,7 +1883,7 @@
             "{\"pages\":20}"
           ],
           1,
-          "Content-Typeは本文のメディアタイプを伝えるヘッダーです。200はHTTP上の状態コード、最後のJSONは本文そのものです。"
+          "最初の行にある200は要求への処理結果を示す状態コードです。Content-Typeという名前のヘッダーにapplication/jsonが指定されており、本文がJSON形式だと伝えています。空行の後のJSONはデータそのものなので、形式を知らせるヘッダーとは別です。"
         ],
         [
           "http-no-response",
@@ -1879,7 +1969,7 @@
             "いいえ、稼働版を確認する"
           ],
           1,
-          "HTTP成功は版一致を示さない。"
+          "コミットAを検査して正常と分かっても、その成果物が本番に配備されたとは限りません。HTTP 200は要求に対する成功を示すだけで、返された版の識別子ではありません。本番が返す本文や版情報と検査対象Aを比較する必要があります。"
         ],
         [
           "deploy-remote",
@@ -3087,7 +3177,7 @@
       "chapter": "A02",
       "title": "値と型を区別する",
       "goal": "整数・文字列・float、同じ表示と異なる操作を説明",
-      "body": "<p>同じ数字でも、データの用途によって扱い方が変わります。例えば、商品番号0068は先頭の0が必要な4文字の記録です。数量68は数として足し算する対象です。Pythonが計算や表示に使う整数68や文字の並び0068などを、ここでは<button type=\"button\" class=\"term\" data-concept=\"c080\">値</button>と呼びます。コードに書く文字と、その記述から得られる値を区別します。Pythonでは68は<button type=\"button\" class=\"term\" data-concept=\"c081\">整数</button>を、\"0068\"は<button type=\"button\" class=\"term\" data-concept=\"c082\">文字列</button>を直接表します。引用符は文字列の範囲を示す記法で、通常は文字列の内容ではありません。</p><div data-example-slot=\"0\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c008\">型</button>は値の種類と利用可能な操作に関係する性質です。整数型<button type=\"button\" class=\"term\" data-concept=\"c083\">int</button>、文字列型<button type=\"button\" class=\"term\" data-concept=\"c084\">str</button>、浮動小数点数型<button type=\"button\" class=\"term\" data-concept=\"c085\">float</button>があります。floatは有限の精度で数を表します。+は整数なら加算、文字列なら連結です。typeは括弧内の対象の型を得る機能です。</p><div data-example-slot=\"1\"></div><p>異なる型の組合せでは操作が成立しない場合があります。整数と文字列を+で直接足そうとすると<button type=\"button\" class=\"term\" data-concept=\"c086\">TypeError</button>になります。値の目的を考えて型を選ぶことが先です。</p><div data-example-slot=\"2\"></div><p>文字列\"3\"を整数3へ変えるint(\"3\")のような変換もありますが、すべての文字列を変換できるわけではありません。失敗の詳細は後の章で学びます。</p><p>整数を直接書く通常の十進表記では、0以外の数を先頭0付きの0068とは書けません。番号の見た目を保つなら文字列を選びます。</p><p>同じ見た目の出力でも値の型は決まりません。次の二行はともに12と表示しますが、一つは整数、一つは文字列です。操作や記録の目的を判断する際は、表示だけでなくコードも確認します。</p><div data-example-slot=\"3\"></div><p>整数と浮動小数点数の組合せで計算できる場合もあります。数の加算では3+0.5は3.5になります。型が違えば常に失敗するという規則ではありません。</p><div data-example-slot=\"4\"></div><p>下表は同じ画面表示12に至る二つの経路です。矢印は記述の評価と表示への受渡しを表します。</p><table><tr><th>記述</th><th>値・型</th><th>画面</th></tr><tr><td>12</td><td>整数12 → int</td><td>12</td></tr><tr><td>\"12\"</td><td>2文字の並び → str</td><td>12</td></tr></table><p>小数を表すfloatには精度の限界があります。例えば0.1と0.2は内部で有限の桁数の二進数として近似されるため、通常のPythonのfloatでは0.1 + 0.2の表示は0.30000000000000004となり、厳密な十進数0.3とは異なります。金額など正確な十進計算が必要な場面では、この違いが重要になります。</p>",
+      "body": "<p>同じ数字でも、データの用途によって扱い方が変わります。例えば、商品番号0068は先頭の0が必要な4文字の記録です。数量68は数として足し算する対象です。Pythonが計算や表示に使う整数68や文字の並び0068などを、ここでは<button type=\"button\" class=\"term\" data-concept=\"c080\">値</button>と呼びます。コードに書く文字と、その記述から得られる値を区別します。Pythonでは68は<button type=\"button\" class=\"term\" data-concept=\"c081\">整数</button>を、\"0068\"は<button type=\"button\" class=\"term\" data-concept=\"c082\">文字列</button>を直接表します。引用符は文字列の範囲を示す記法で、通常は文字列の内容ではありません。</p><div data-example-slot=\"0\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c008\">型</button>は値の種類と利用可能な操作に関係する性質です。整数型<button type=\"button\" class=\"term\" data-concept=\"c083\">int</button>、文字列型<button type=\"button\" class=\"term\" data-concept=\"c084\">str</button>、浮動小数点数型<button type=\"button\" class=\"term\" data-concept=\"c085\">float</button>があります。floatは有限の精度で数を表します。+は整数なら加算、文字列なら連結です。typeは括弧内の対象の型を得る機能です。</p><div data-example-slot=\"1\"></div><p>異なる型の組合せでは操作が成立しない場合があります。整数と文字列を+で直接足そうとすると<button type=\"button\" class=\"term\" data-concept=\"c086\">TypeError</button>になります。値の目的を考えて型を選ぶことが先です。</p><div data-example-slot=\"2\"></div><p>文字列\"3\"を整数3へ変えるint(\"3\")のような変換もありますが、すべての文字列を変換できるわけではありません。失敗の詳細は後の章で学びます。</p><p>整数を直接書く通常の十進表記では、0以外の数を先頭0付きの0068とは書けません。番号の見た目を保つなら文字列を選びます。</p><p>同じ見た目の出力でも値の型は決まりません。次の二行はともに12と表示しますが、一つは整数、一つは文字列です。操作や記録の目的を判断する際は、表示だけでなくコードも確認します。</p><div data-example-slot=\"3\"></div><p>整数と浮動小数点数の組合せで計算できる場合もあります。数の加算では3+0.5は3.5になります。型が違えば常に失敗するという規則ではありません。</p><div data-example-slot=\"4\"></div><p>下表は同じ画面表示12に至る二つの経路です。矢印は記述の評価と表示への受渡しを表します。</p><table><tr><th>記述</th><th>値・型</th><th>画面</th></tr><tr><td>12</td><td>整数12 → int</td><td>12</td></tr><tr><td>\"12\"</td><td>2文字の並び → str</td><td>12</td></tr></table><p>小数を表すfloatには精度の限界があります。例えば0.1と0.2は内部で有限の桁数の二進数として近似されるため、通常のPythonのfloatでは0.1 + 0.2の表示は0.30000000000000004となり、厳密な十進数0.3とは異なります。金額など正確な十進計算が必要な場面では、この違いが重要になります。</p><p>次のコードは小数の近似による違いを確かめる例です。表示された桁の違いは、足し算の指示を間違えたためではありません。</p><div data-example-slot=\"5\"></div>",
       "terms": [
         "値",
         "整数",
@@ -3134,6 +3224,13 @@
           "task": "比較用の独立したファイル",
           "code": "print(7 + 2)\nprint(3.5 + 0.5)\nprint(3 + 0.5)",
           "stdout": "9\n4.0\n3.5\n"
+        },
+        {
+          "id": "value-type-e6-reader",
+          "kind": "python-file",
+          "task": "浮動小数点数の表示を確認",
+          "code": "print(0.1 + 0.2)\nprint(0.3)",
+          "stdout": "0.30000000000000004\n0.3\n"
         }
       ],
       "sourceIds": [
@@ -3527,7 +3624,7 @@
       "sourceIds": [
         "input-convert"
       ],
-      "body": "<p>実行時に利用者からデータを受け取るには、標準的な環境でinputを利用できます。inputは一行の入力を受け取り、改行を除いた文字列を返す関数です。数字の形を入力しても整数になるわけではありません。次の例は入力欄の代わりに検査時に文字12と改行を渡した記録です。</p><div data-example-slot=\"0\"></div><p>文字列から整数への<button type=\"button\" class=\"term\" data-concept=\"c115\">型変換</button>をintで行います。元の文字列textは変化せず、変換した結果はnumberが指します。</p><div data-example-slot=\"1\"></div><p>番号の先頭0など、文字列の見た目を保持する必要がある場合は変換しない方がよい場合があります。また変換できない文字列なら<button type=\"button\" class=\"term\" data-concept=\"c116\">ValueError</button>が発生します。</p><div data-example-slot=\"2\"></div><div data-example-slot=\"3\"></div><p>変換が成功しても別の計算が失敗することがあります。0で割る例では文字列0の整数化は成功しますが、除算は失敗します。変換失敗とその後の計算失敗を区別し、どの入力を受理するかは仕様で決めます。</p><div data-example-slot=\"4\"></div><p>入力を整数に変換できることと、その整数が用途に合っていることは別です。例えば12個のお菓子を正の人数で等分する仕様なら、abcは整数に変換できません。0は整数に変換できますが12/0は失敗します。-2も整数に変換でき、12/(-2)は-6.0になりますが、人数が正でなければならないという仕様には合いません。入力の型と、許される値の範囲を別々に確かめます。</p>",
+      "body": "<p>実行時に利用者からデータを受け取るには、標準的な環境でinputを利用できます。inputは一行の入力を受け取り、改行を除いた文字列を返す関数です。数字の形を入力しても整数になるわけではありません。次の例は入力欄の代わりに検査時に文字12と改行を渡した記録です。</p><div data-example-slot=\"0\"></div><p>文字列から整数への<button type=\"button\" class=\"term\" data-concept=\"c115\">型変換</button>をintで行います。元の文字列textは変化せず、変換した結果はnumberが指します。</p><div data-example-slot=\"1\"></div><p>番号の先頭0など、文字列の見た目を保持する必要がある場合は変換しない方がよい場合があります。また変換できない文字列なら<button type=\"button\" class=\"term\" data-concept=\"c116\">ValueError</button>が発生します。</p><div data-example-slot=\"2\"></div><div data-example-slot=\"3\"></div><p>変換が成功しても別の計算が失敗することがあります。0で割る例では文字列0の整数化は成功しますが、除算は失敗します。変換失敗とその後の計算失敗を区別し、どの入力を受理するかは仕様で決めます。</p><div data-example-slot=\"4\"></div><p>入力を整数に変換できることと、その整数が用途に合っていることは別です。例えば12個のお菓子を正の人数で等分する仕様なら、abcは整数に変換できません。0は整数に変換できますが12/0は失敗します。-2も整数に変換でき、12/(-2)は-6.0になりますが、人数が正でなければならないという仕様には合いません。入力の型と、許される値の範囲を別々に確かめます。</p><p>次の記録では同じコードに-2と改行を渡しています。計算は成功しますが、正の人数という仕様には合いません。</p><div data-example-slot=\"5\"></div>",
       "examples": [
         {
           "id": "input-convert-e1",
@@ -3570,6 +3667,14 @@
           "error": "ZeroDivisionError",
           "stdin": "0\n",
           "task": "独立したファイルとして実行"
+        },
+        {
+          "id": "input-convert-e6-reader",
+          "kind": "python-file",
+          "task": "負の人数を入力",
+          "code": "n = int(input())\nprint(12 / n)",
+          "stdin": "-2\n",
+          "stdout": "-6.0\n"
         }
       ],
       "records": [],
@@ -3907,8 +4012,8 @@
     "境界値": "条件や動作が切り替わる境目にある値。"
   },
   "recordPolicy": {
-    "version": "v5",
-    "equivalence": "Separate v5 prototype key; v4 raw archive; no automatic scoring credit.",
+    "version": "v6",
+    "equivalence": "Separate v6 key; earlier v5/v4 raw archive; no automatic scoring credit.",
     "legacyKeys": [
       "py-v5-progress",
       "py-r6-candidate-v1-progress",
@@ -3920,626 +4025,755 @@
       "py-v8-records",
       "python-yomu-r8-integrated-v5",
       "python-yomu-r8-integrated-v6",
-      "python-yomu-r8-integrated-v7"
+      "python-yomu-r8-integrated-v7",
+      "python-yomu-r8-integrated-v7-reader-b2"
     ],
     "archive": "raw key/value strings; explicit import of v6 and older, no old-key writes; no automatic scoring credit even for equal prompts until semantic equivalence review; import idempotent",
-    "schema": "r8-record-v5",
-    "candidate": "v7-reader-b2",
+    "schema": "r8-record-v6",
+    "candidate": "v7-reader-b3",
     "versionRegistry": [
       {
         "id": "entry-photo",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": false,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-output",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-meaning",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-language-q",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-mode",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-expect",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-fixed",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": false,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-optional",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-boundary",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "entry-direction",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "entry-hardware",
+        "current": "v6",
+        "previous": null,
+        "content_equal": false,
+        "scoring_equal": false,
+        "mandatory_changed": false
+      },
+      {
+        "id": "entry-input-units",
+        "current": "v6",
+        "previous": null,
+        "content_equal": false,
+        "scoring_equal": false,
         "mandatory_changed": false
       },
       {
         "id": "val-id",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-type",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-expr",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-operator",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-quot",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": false,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-negative",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": false,
         "mandatory_changed": false
       },
       {
         "id": "val-group",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-assoc",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-print",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-error",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "val-optional",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "val-literal-mixed",
+        "current": "v6",
+        "previous": null,
         "content_equal": false,
+        "scoring_equal": false,
+        "mandatory_changed": false
+      },
+      {
+        "id": "val-delimiter",
+        "current": "v6",
+        "previous": null,
+        "content_equal": false,
+        "scoring_equal": false,
         "mandatory_changed": false
       },
       {
         "id": "a-q1",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-q2",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-q3",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": false,
         "mandatory_changed": false
       },
       {
         "id": "a-q4",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-q5",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": false,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-q6",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": false,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-q7",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-q8",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": false,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-rhs",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": false,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-lines",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": false,
         "mandatory_changed": false
       },
       {
         "id": "a-bound",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": false,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "a-comment",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": false,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "functions-base",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "functions-display",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-contract",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": false,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-nested",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": false,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-timing",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-local",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": false,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-return-ends",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-input",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fn-badinput",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": true,
+        "scoring_equal": true,
+        "mandatory_changed": false
+      },
+      {
+        "id": "fn-alias",
+        "current": "v6",
+        "previous": null,
         "content_equal": false,
+        "scoring_equal": false,
         "mandatory_changed": false
       },
       {
         "id": "conditions-base",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "conditions-two-if",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-boundary",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-short",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-compare",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-elif",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-bool",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-nested",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-branch-name",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-or",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "cond-contract",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "seq-truth",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "seq-loop",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fail-expect",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "fail-handle",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "mini-base",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "mini-regression",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-base",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-isolation",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-process",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-parent",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-exit",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-source",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-cli",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "env-versions",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "safe-existing",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "safe-header",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "safe-instruction",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q1",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q2",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q3",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q4",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q5",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q6",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-q7",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-conflict",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-review",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-diff-operand",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "b-evidence",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "http-base",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "http-header",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "http-no-response",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "deploy-base",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "deploy-served",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "deploy-version",
-        "current": "v5",
-        "previous": "v4",
-        "content_equal": true,
+        "current": "v6",
+        "previous": "v5",
+        "content_equal": false,
+        "scoring_equal": true,
         "mandatory_changed": false
       },
       {
         "id": "deploy-remote",
-        "current": "v5",
-        "previous": "v4",
+        "current": "v6",
+        "previous": "v5",
         "content_equal": true,
+        "scoring_equal": true,
         "mandatory_changed": false
       }
     ]
@@ -5135,11 +5369,6 @@
       "14は計算前の値です。減算後に表示されるのは12です。",
       "引用符付きlengthは名前の参照ではありません。"
     ],
-    "a-lines": [
-      "Aはセミコロンで2文、Bは括弧内の改行を含む1文です。",
-      "Aには2文、Bには1文があります。",
-      "物理行は表示上の改行で数えます。Aは1行、Bは3行です。"
-    ],
     "conditions-base": [
       "補充の表示は条件が真の場合だけです。",
       "ifの外のprintは実行されます。",
@@ -5495,6 +5724,24 @@
     "deploy-remote": [
       "deploy",
       "b2"
+    ],
+    "entry-hardware": [
+      "entry-run"
+    ],
+    "entry-input-units": [
+      "entry-data",
+      "expect-entry"
+    ],
+    "val-literal-mixed": [
+      "expr-op",
+      "value-type"
+    ],
+    "val-delimiter": [
+      "expr-op"
+    ],
+    "fn-alias": [
+      "call-basics",
+      "a2"
     ]
   }
 }
