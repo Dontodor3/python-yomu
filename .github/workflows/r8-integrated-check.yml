@@ -1,0 +1,22 @@
+name: R8 integrated representative validation (no publication)
+on:
+  push:
+    branches: ['rebuild/r8']
+    paths: ['docs/education/r8/prototype/integrated-v5.*','docs/education/r8/prototype/test_integrated_v5.py','docs/education/r8/prototype/safe_io.py','docs/education/r8/prototype/test_safe_io.py','.github/workflows/r8-integrated-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python docs/education/r8/prototype/test_safe_io.py
+      - run: pip install -r requirements-test.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python docs/education/r8/prototype/test_integrated_v5.py
