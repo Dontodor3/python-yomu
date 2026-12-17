@@ -1,0 +1,120 @@
+{
+  "schema": "r8-prototype-evidence-v1",
+  "candidate": "f6f5989b9adb9c89af0976c0501bbf04395f95ce",
+  "html_blob": "6df23ba3847c966c164f6d0ff1766b02e93c39e6",
+  "html_sha256": "463da809c548bc5a2cc5a41de596a1cae9fd0e0b432548695d05f5cbef06412a",
+  "source_byte_match": "GitHub returned blob SHA equals git hash-object of tested local file",
+  "routes": {
+    "all": [
+      "names",
+      "functions",
+      "conditions",
+      "mini",
+      "env",
+      "git",
+      "http",
+      "deploy"
+    ],
+    "python": [
+      "names",
+      "functions",
+      "conditions",
+      "mini"
+    ],
+    "fast": [
+      "names",
+      "functions",
+      "conditions",
+      "mini",
+      "git"
+    ]
+  },
+  "prototype_dependency_graph": {
+    "names": [],
+    "functions": [
+      "names"
+    ],
+    "conditions": [
+      "names"
+    ],
+    "mini": [
+      "names",
+      "functions"
+    ],
+    "env": [],
+    "git": [],
+    "http": [],
+    "deploy": [
+      "http"
+    ]
+  },
+  "closure_check": {
+    "errors": [],
+    "passed": true,
+    "scope": "only 8 sample pages; assumes integers, strings, simple expressions, print, file editing/saving; not full R8 prerequisites"
+  },
+  "checks": {
+    "js_parse": "pass",
+    "browser": {
+      "version": "Chromium 144.0.7559.96 / Playwright",
+      "normal_file_navigation": "blocked by administrator",
+      "normal_loopback_http_navigation": "blocked by administrator",
+      "method": "page.set_content in about:blank; injected in-memory test storage; restore into a fresh page with copied test store; not served page navigation or real localStorage",
+      "viewports": [
+        360,
+        393,
+        768,
+        1280
+      ],
+      "pass": true,
+      "scenarios": [
+        "initial page and hidden answer",
+        "name stepper to end",
+        "wrong then correct; first attempt remains wrong",
+        "reference and return with displayed latest answer",
+        "5-page fast route next navigation",
+        "condition toggle to 5 changes displayed code and state",
+        "Git edit/add/edit/commit yields 150/120/120",
+        "new-page simulated record restore",
+        "route switching 4/8 pages",
+        "mobile menu, inert content and Escape",
+        "search HTTP, next deploy, viewport horizontal overflow",
+        "no pageerror"
+      ],
+      "limits": "no physical device, origin/storage, real browser URL navigation, full accessibility, all page widths/screens, screenshot visual audit or old record migration"
+    },
+    "python": {
+      "version": "3.13.5",
+      "cases": 6,
+      "pass": true,
+      "scope": "name, function return vs output, condition 0/5, positive/negative sum"
+    },
+    "git": {
+      "pass": true,
+      "actual": "worktree 150, index 120, commit 120 in temporary repository"
+    },
+    "http": {
+      "pass": true,
+      "actual": "isolated Python loopback HTTP/1.1 server GET /items -> 200 application/json Content-Length 11 body {\"count\":3}; not deployment nor browser networking"
+    },
+    "env": {
+      "observed": "CPython 3.13.5 /opt/pyvenv/bin/python",
+      "scope": "one environment only"
+    }
+  },
+  "author_fixes": [
+    "condition alternate was not reflected in source code; synchronized",
+    "function question now explicitly says file execution",
+    "restore current chapter and track/answer in mock store",
+    "restored graphic diagrams for names and branch; code/schematic not live execution",
+    "explicit assumed prerequisite and fast route omissions"
+  ],
+  "unresolved": [
+    "8 samples are not full chapters; introductions, actual exercise bank selection, concept glossary, links, multiple-question chapter final and reference search are incomplete",
+    "full 620-edge semantic closure not verified; 44 provisional decisions and 576 unclassified",
+    "R7 isolated patch reproduction, all 202 content/fingerprints and old record migration not verified",
+    "normal browser navigation blocked; real localStorage, full accessibility and visual screenshots untested",
+    "independent Q2 review and human trial not performed"
+  ],
+  "review": "unreviewed author prototype; not publication or approval"
+}
