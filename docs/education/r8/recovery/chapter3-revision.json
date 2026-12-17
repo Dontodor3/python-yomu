@@ -1,0 +1,261 @@
+{
+  "source": "cbfe88b3b37b0dec5281a5292a8288455d9d1ab6",
+  "mode": "local-edit",
+  "insertions": [
+    {
+      "id": "object-min",
+      "anchor": "<h3>コード・データ・対象を区別する</h3>",
+      "html": "<p>注意したいのは、表示された数が同じであることだけでは、二つの名前が同じオブジェクトを指しているかどうかは判断できない点です。上の例で同じ対象だと分かるのは、b = aがその時点のaから得た対象をbにも対応させるためです。二つの数の表示だけを根拠にした判断ではありません。</p>",
+      "reason": "値の一致と同一性を混同しない"
+    },
+    {
+      "id": "rebind",
+      "anchor": "<h3>右辺の計算が終わってから名前が変わる</h3>",
+      "html": "<p>状態を追うときは、まずその行の右側にある式から何が得られるかを考え、次に左側の名前だけを更新します。表示する文の場合は、どの対象を利用して何を表示するかを確認します。この二つの操作を区別すれば、名前が増えても一行ずつ同じ方法で読めます。</p>",
+      "reason": "読解の手順を明示"
+    },
+    {
+      "id": "state-check",
+      "anchor": "<h3>復習と章末評価</h3>",
+      "html": "<p>ここまでの三つの例では、代入の途中状態、変更前の値の保持、利用できない名前の診断をそれぞれ練習しました。どれもコードを一行ずつ読んで、実際に行われる処理を目的と照らし合わせる方法です。章末評価で迷った場合は、解説を読んだ後に復習先の本文へ戻って、どの規則を使えばよいか確認してください。</p>",
+      "reason": "章末演習への接続"
+    }
+  ],
+  "replacements": [
+    {
+      "id": "name",
+      "old": "<p>横8m、縦5mの長方形について、面積と周囲の長さを求めます。面積は横と縦の積、周囲の長さは横と縦の和の2倍です。<span data-reviewed-term=\"python\">Python</span>で数を指定し、計算して得た<span data-reviewed-term=\"value\">値</span>を<span data-reviewed-term=\"print\">print</span>で表示するには、次のように計算できます。</p>",
+      "html": "<h3>第3章の導入：計算結果を繰り返し利用する</h3><p>第2章までに、数や文字列をコードに書き、式を評価して値を得る方法を学びました。しかし、実際のプログラムでは、同じ値を何度も利用したり、途中で得た計算結果を後の処理に使ったりします。毎回同じ数や式を直接書く方法では、何を計算しているのかが分かりにくくなり、条件を変更したときに一部だけ直し忘れることもあります。</p><p>この章では、値を後から利用するための名前と、その名前に対象を対応させる代入を学びます。まず名前を使う理由と書き方を理解し、次に名前と対象の関係を図で捉えます。そのうえで、複数の代入があるコードを一行ずつ追い、式と文の違いや、名前を参照できない場合の原因を考えます。最後には、AIが生成した計算コードでどの名前が何を指しているかを説明し、必要な修正を判断できるようになることを目指します。</p><h3>同じ値を二つの計算で使うとき</h3><p>例えば、横8m、縦5mの長方形の面積と周囲の長さを計算して表示したいとします。面積は横と縦を掛けて求め、周囲の長さは横と縦を足した値を2倍して求めます。どちらにも同じ横幅8mと縦幅5mが必要です。<span data-reviewed-term=\"python\">Python</span>でそれぞれの数を直接書き、計算して得た<span data-reviewed-term=\"value\">値</span>を<span data-reviewed-term=\"print\">print</span>で表示する方法から始めます。次のコードでは、1行目が面積、2行目が周囲の長さを求めています。</p>",
+      "reason": "唐突な題材導入を章の目的と計算対象から説明する構造へ改稿",
+      "retained": "旧長方形の条件・計算方法・Python・値・printを維持"
+    },
+    {
+      "id": "name",
+      "old": "<p>横の長さが10mになれば、両方の行で8を10に変更する必要があります。片方だけ変更すると、同じ長方形について異なる長さで計算してしまいます。そこで、長さを一度指定し、後の計算ではその数を決まった呼び名で利用できるようにします。</p>",
+      "html": "<p>表示の40は面積（平方メートル）、26は周囲の長さ（メートル）です。コードでは単位を表示する指定をしていないため、画面に現れるのは数だけです。</p><p>ここで横幅だけを8mから10mに変更したとします。正しい面積は10×5＝50、周囲の長さは2×(10＋5)＝30になります。ところが1行目の8だけを10に直すと、面積は50になる一方、2行目は元の横幅8mで計算して26のままです。コードは問題なく動くので、エラーの有無だけでは間違いを発見できません。</p><p>この問題を避けるには、横幅と縦幅をそれぞれ一箇所で指定し、面積の計算と周囲の計算の両方からその値を利用できるようにします。数そのものの代わりに、それが何を表すかを示す決まった名前を使うのです。</p>",
+      "reason": "変更時の誤りと解決の因果を具体化",
+      "retained": "旧の8→10、片方だけ変更する危険、名前による再利用"
+    },
+    {
+      "id": "name",
+      "old": "<p>次の二行では、同じ綴りを引用符で囲むかどうかを比べます。",
+      "html": "<p>名前をコードに書くと、その名前に対応する対象を利用できます。ただし、名前と同じ綴りの文字列を書いた場合は別です。次のコードでは1行目でwidthに8を対応させ、2・3行目で同じ綴りを引用符で囲むかどうかを比べます。",
+      "reason": "三行のコードを二行と呼ぶ曖昧さを修正",
+      "retained": "引用符による違い"
+    },
+    {
+      "id": "name-rules",
+      "old": "<p><span data-reviewed-term=\"name\">名前</span>を自分で選べるといっても、任意の文字の並びを名前として使えるわけではありません。例えば在庫数を記録するとき、どこまでの文字が一つの名前なのかを決める必要があります。これは、<span data-reviewed-term=\"python\">Python</span>がどこからどこまでを一つの名前として読むかについて<span data-reviewed-term=\"rule\">規則</span>を持つためです。</p>",
+      "html": "<p>前節では横幅にwidth、縦幅にheightという<span data-reviewed-term=\"name\">名前</span>を使いました。名前は人間が選びますが、コードを読む<span data-reviewed-term=\"python\">Python</span>が、どこからどこまでを一つの名前として扱うかを判断できなければなりません。例えば品物の個数を表す名前としてitem_count、item count、item-countという候補を考えます。人間にはいずれも意味が通じますが、空白や引き算の記号はコードの別の役割にも使われます。そこでPythonは名前の書き方に<span data-reviewed-term=\"rule\">規則</span>を設けています。この節では書ける名前と書けない名前、さらに読みやすい名前を区別します。</p>",
+      "reason": "識別子の規則の必然性を既習の名前と候補の対照で導入",
+      "retained": "名前の任意性の限界・Pythonの規則・在庫の題材"
+    },
+    {
+      "id": "name-rules",
+      "old": "<p>この規則に合う名前で<span data-reviewed-term=\"assignment_operation_r7\">代入</span>を試します。</p>",
+      "html": "<p>表の判定は、名前の綴りが文字の規則に合うかどうかだけを調べたものです。まだitem3という名前に値を対応させてはいません。そこで、規則に合う名前を一つ選び、実際に<span data-reviewed-term=\"assignment_operation_r7\">代入</span>してから表示してみます。</p>",
+      "reason": "合法な綴りと設定済みの名前の区別を具体例の前に明示",
+      "retained": "item3による代入の検証"
+    },
+    {
+      "id": "object-min",
+      "old": "<p>例えば <code>count = 7</code> と書くと、右辺から得た<span data-reviewed-term=\"integer_r3\">整数</span>7を<span data-reviewed-term=\"name\">名前</span>countで利用できるようになります。<span data-reviewed-term=\"python\">Python</span>では、より厳密に言うと、名前は<span data-reviewed-term=\"execution\">実行</span>中に扱う具体的な対象に結び付けられます。<span data-reviewed-term=\"value\">値</span>はその対象の内容に着目した概念です。この違いは、同じ対象を複数の名前で利用する<span data-reviewed-term=\"source\">コード</span>を理解するために重要です。</p>",
+      "html": "<p>前の二節では、名前に数を対応させ、後からその数を利用する方法を学びました。例えば <code>count = 7</code> と書くと、右辺から得た<span data-reviewed-term=\"integer_r3\">整数</span>7を<span data-reviewed-term=\"name\">名前</span>countで利用できます。では、もう一つの名前にも同じ対象を対応させたとき、対象は二つになるのでしょうか。それとも一つの対象を二つの名前で利用するのでしょうか。この問いを理解するには、コードに書かれた名前と、それによって利用できる対象とを分ける必要があります。</p><p><span data-reviewed-term=\"python\">Python</span>では、より厳密には名前は<span data-reviewed-term=\"execution\">実行</span>中に扱う具体的な対象に結び付けられます。<span data-reviewed-term=\"value\">値</span>はその対象の内容に着目した概念です。この区別を学ぶと、同じ対象を複数の名前で利用する<span data-reviewed-term=\"source\">コード</span>や、一方の名前だけを変更したときの動作を理解できます。</p>",
+      "reason": "抽象定義に先立ち何を区別するかという問いを提示",
+      "retained": "count=7・名前と対象・値・複数の名前の説明"
+    },
+    {
+      "id": "rebind",
+      "old": "<p>例えば <code>a = 3</code> を<span data-reviewed-term=\"execution\">実行</span>すれば<span data-reviewed-term=\"name\">名前</span>aから<span data-reviewed-term=\"integer_r3\">整数</span>3を利用できます。その後 <code>a = 8</code> と書くように、名前が指す対象を変更する<span data-reviewed-term=\"assignment_operation_r7\">代入</span>を<span data-reviewed-term=\"rebinding\">再束縛</span>（rebinding）、日常的には再代入と呼びます。二つの名前が同じ整数を指している場合、一方だけを別の整数に結び付け直すとどうなるでしょうか。</p>",
+      "html": "<p>前節の図では、二つの名前aとbが同じ整数3を指していました。この状態から、aだけを別の対象に対応させるとbはどうなるでしょうか。例えば <code>a = 3</code> を<span data-reviewed-term=\"execution\">実行</span>すれば<span data-reviewed-term=\"name\">名前</span>aから<span data-reviewed-term=\"integer_r3\">整数</span>3を利用できます。その後 <code>a = 8</code> と書けば、同じ名前aから今度は整数8を利用するようになります。</p><p>このように既に設定されている名前を別の対象に結び付け直す<span data-reviewed-term=\"assignment_operation_r7\">代入</span>を<span data-reviewed-term=\"rebinding\">再束縛</span>（rebinding）、日常的には再代入と呼びます。ここで変わるのは名前の対応です。対象の中身まで変わるとは限りません。二つの名前があるときの違いを、実際のコードと操作表で調べます。</p>",
+      "reason": "前節の図から再束縛の問いへ接続し対象の変化と区別",
+      "retained": "a=3→8、再束縛の定義・二つの名前の問い"
+    },
+    {
+      "id": "statement",
+      "old": "<p>正常に<span data-reviewed-term=\"evaluation\">評価</span>できれば<span data-reviewed-term=\"value\">値</span>が得られる記述が<span data-reviewed-term=\"expression\">式</span>です。一方、<span data-reviewed-term=\"python\">Python</span>の<span data-reviewed-term=\"grammar\">文法</span>上、<span data-reviewed-term=\"execution\">実行</span>する<span data-reviewed-term=\"processing\">処理</span>や定義を指定するまとまりが<span data-reviewed-term=\"statement\">文</span>です。ここで、同じ<span data-reviewed-term=\"source\">コード</span>が両方の観点で説明される場合を整理します。</p>",
+      "html": "<p>これまで、<code>x = 3 + 4</code> の右側で計算して値を得ることと、左側の名前にその値を対応させることを区別してきました。この違いを文法の観点から整理すると、コードのどの部分が値を得るために書かれ、どの範囲が一つの指示になっているかを説明できます。</p><p>正常に<span data-reviewed-term=\"evaluation\">評価</span>できれば<span data-reviewed-term=\"value\">値</span>が得られる記述が<span data-reviewed-term=\"expression\">式</span>です。一方、<span data-reviewed-term=\"python\">Python</span>の<span data-reviewed-term=\"grammar\">文法</span>上、<span data-reviewed-term=\"execution\">実行</span>する<span data-reviewed-term=\"processing\">処理</span>や定義を指定するまとまりが<span data-reviewed-term=\"statement\">文</span>です。例えば代入文は右側に式を含みますが、通常の代入文全体は式ではありません。また式を単独で書くと、それを評価する文にもなります。これから具体的な<span data-reviewed-term=\"source\">コード</span>で二つの観点を比較します。</p>",
+      "reason": "式と文の分類を直前の代入の構造に接続",
+      "retained": "旧定義・式文・代入文の分類を保持"
+    },
+    {
+      "id": "statement",
+      "old": "<p>ファイルに記録された<span data-reviewed-term=\"newline\">改行</span>で区切る行を<span data-reviewed-term=\"physical_line\">物理行</span>、Pythonが行継続の<span data-reviewed-term=\"rule\">規則</span>によって一行として扱うまとまりを<span data-reviewed-term=\"logical_line\">論理行</span>と呼びます。これまでの代入文や式文は<span data-reviewed-term=\"simple_statement\">単純文</span>（simple statement）です。一つの文を括弧内で改行して書く場合もあります。次の代入文は右辺の括弧の途中で改行しているだけなので、全体で一つの代入文です。</p>",
+      "html": "<p>これまでの例では、代入文や式文を一行ずつ書いてきました。しかし、長い式を読みやすくするため、括弧の中で途中の行を変えることがあります。その場合、見た目の行の数だけで文の数を判断することはできません。</p><p>ファイルに記録された<span data-reviewed-term=\"newline\">改行</span>で区切る行を<span data-reviewed-term=\"physical_line\">物理行</span>、Pythonが行継続の<span data-reviewed-term=\"rule\">規則</span>によって一行として扱うまとまりを<span data-reviewed-term=\"logical_line\">論理行</span>と呼びます。これまでの代入文や式文は<span data-reviewed-term=\"simple_statement\">単純文</span>（simple statement）です。単純文は一つの論理行の中に書ける種類の文です。次の例では、最初の三物理行が括弧でつながり、一つの論理行として扱われます。その全体が一つの代入文です。最後のprintの行はそれとは別の式文です。</p>",
+      "reason": "物理行・論理行・単純文を具体的な必要性と実例に対応付ける",
+      "retained": "旧分類・括弧内改行・代入文の説明"
+    },
+    {
+      "id": "unbound",
+      "old": "<p><span data-reviewed-term=\"name\">名前</span>を表す<span data-reviewed-term=\"string\">文字列</span>が<span data-reviewed-term=\"python\">Python</span>の名前の<span data-reviewed-term=\"rule\">規則</span>に合っていても、その名前がその時点で利用できるとは限りません。例えば合計を表示したいのに、名前への<span data-reviewed-term=\"assignment_operation_r7\">代入</span>より先に表示する行を書いたとします。各<span data-reviewed-term=\"execution\">実行</span>例は新しい<span data-reviewed-term=\"environment\">実行環境</span>で独立して動かすものです。</p>",
+      "html": "<p>前節までに、名前を利用するには、その時点で対象との対応が設定されている必要があることを学びました。<span data-reviewed-term=\"name\">名前</span>を表す<span data-reviewed-term=\"string\">文字列</span>が<span data-reviewed-term=\"python\">Python</span>の名前の<span data-reviewed-term=\"rule\">規則</span>に合っていても、対応が設定されていなければ利用できません。例えば合計を表示したいのに、名前への<span data-reviewed-term=\"assignment_operation_r7\">代入</span>より先に表示する行を書いたとします。後の行に代入が書いてあるだけで、先の行から値を利用できるでしょうか。この節では各<span data-reviewed-term=\"execution\">実行</span>例を新しい<span data-reviewed-term=\"environment\">実行環境</span>で独立して動かし、失敗の理由を調べます。</p>",
+      "reason": "代入と順序の知識をエラー診断に接続",
+      "retained": "合法な名前と利用可能性・例の独立性"
+    },
+    {
+      "id": "unbound",
+      "old": "<p>失敗した行の後にある代入はまだ実行されていません。<span data-reviewed-term=\"processing\">処理</span>されていないエラーでこの実行は中断されるため、順序を変えることで解決できます。</p>",
+      "html": "<p>この例では1行目でエラーが発生し、それを受けて続行する仕組みもないので<span data-reviewed-term=\"processing\">処理</span>が中断されます。2行目の代入には進みません。したがって、先にtotalを12に対応させ、次に表示する順番にすれば解決できます。後の行に名前が書いてあるというだけでは、実行中にその対応が存在することにはならないのです。</p>",
+      "reason": "エラー処理されていないという曖昧な表現を原因と修正手順に置換",
+      "retained": "先行エラーで後続代入未実行・順序修正"
+    },
+    {
+      "id": "state-check",
+      "old": "<p>ここでは用語を暗記することではなく、短い<span data-reviewed-term=\"source\">コード</span>を読んだときに、各<span data-reviewed-term=\"statement\">文</span>が<span data-reviewed-term=\"name\">名前</span>の対応をどう変更するかを説明できることを確認します。<span data-reviewed-term=\"execution\">実行</span>途中の<span data-reviewed-term=\"state\">状態</span>を表にする場合は、変更された名前とその時点までの<span data-reviewed-term=\"output\">出力</span>だけを記録すれば十分です。</p>",
+      "html": "<p>第3章では、名前を設定して値を再利用し、名前と対象を分けて考え、代入によってその対応が変わる様子を追ってきました。ここでは用語を暗記することではなく、短い<span data-reviewed-term=\"source\">コード</span>を読んだときに、各<span data-reviewed-term=\"statement\">文</span>が<span data-reviewed-term=\"name\">名前</span>の対応をどう変更するかを説明できることを確認します。</p><p>読解の際は、まず右側の式がどの値を得るかを考え、代入が完了したら左側の名前の対応だけを変更します。<span data-reviewed-term=\"execution\">実行</span>途中の<span data-reviewed-term=\"state\">状態</span>を表にする場合は、各時点の名前とその時点までの<span data-reviewed-term=\"output\">出力</span>を記録します。値が変わらなかった名前も表の前の行から引き継ぎます。下の解答付き例題でこの方法を確認した後、初めて見るコードの読解に進みます。</p>",
+      "reason": "章の復習と具体的な状態表の使い方を明示",
+      "retained": "旧の読解目標・状態・出力"
+    }
+  ],
+  "feedback": [
+    {
+      "id": "state-check",
+      "index": 0,
+      "add": [
+        "3行目でaは8×2の16に更新されるので、6のままではありません。",
+        "3行目の左側はaです。bは8のままであり、16を対応させる指示はありません。",
+        "1行目でaは6、2行目でbは6＋2＝8、3行目でaは8×2＝16です。まだ4行目は実行していないのでbは8です。"
+      ],
+      "review": [
+        "R3-3.4"
+      ]
+    },
+    {
+      "id": "state-check",
+      "index": 1,
+      "add": [
+        "表示は仕様に含まれるので削除してはいけません。",
+        "更新前のscoreは20です。before = scoreを先に置けばbeforeは20を保持し、scoreを25に変更した後でも20を表示できます。",
+        "25を20に固定すると、元の得点が異なる場合に対応できません。更新前の値を名前で保持します。"
+      ],
+      "review": [
+        "R3-3.4"
+      ]
+    },
+    {
+      "id": "state-check",
+      "index": 2,
+      "add": [
+        "countは4に対応していますが、coutには対応がありません。括弧内のcoutを評価できず、表示の前にNameErrorになります。",
+        "この+は1を足す演算子です。代入を指定するのは1行目の=です。",
+        "coutから対象が得られていないので、その型を判断する段階ではありません。"
+      ],
+      "review": [
+        "R3-3.6",
+        "R3-3.2"
+      ]
+    },
+    {
+      "id": "state-check",
+      "index": 3,
+      "add": [
+        "x = 2 * 3全体は値を名前に対応させる代入文です。",
+        "右辺2 * 3を評価すると整数6が得られ、次にxを6へ対応させます。",
+        "=単独は値を得る式ではなく、代入文の一部です。"
+      ],
+      "review": [
+        "R3-3.1",
+        "R3-3.5"
+      ]
+    },
+    {
+      "id": "state-check",
+      "index": 4,
+      "add": [
+        "lengthから14を得て2を引くと12です。引用符で囲んだlengthは文字列そのものなので、次にlengthと表示します。",
+        "最初のprintはlengthだけでなくlength - 2を評価します。",
+        "引用符内のlengthを名前として検索しないので、14には置き換わりません。"
+      ],
+      "review": [
+        "R3-3.1"
+      ]
+    },
+    {
+      "id": "state-check",
+      "index": 5,
+      "add": [
+        "ハイフンは引き算などに使われ、一つの名前の一部としては使えません。",
+        "数字は先頭以外に使えます。4boxは先頭の規則に反します。",
+        "_box4は先頭がアンダースコアで、後続に英字と数字があるため規則に合います。"
+      ],
+      "review": [
+        "R3-3.2"
+      ]
+    },
+    {
+      "id": "state-check",
+      "index": 6,
+      "add": [
+        "qはpが19を指した時点の対象に対応しています。pを変更してもqは追従しません。",
+        "3行目の左側はpです。更新される名前を逆にしてはいけません。",
+        "1行目でpは19、2行目でqも19、3行目でpだけが24を指します。qは19のままです。"
+      ],
+      "review": [
+        "R3-3.3",
+        "R3-3.4"
+      ]
+    },
+    {
+      "id": "state-check",
+      "index": 7,
+      "add": [
+        "1行目の代入と2行目の表示は成功します。3行目の18 / 0でZeroDivisionErrorになるため、最後のprintは実行されません。",
+        "0で割る記述は文法上成立するので、実行前の構文エラーではありません。",
+        "3行目で処理が中断され、4行目には進みません。右辺の評価が失敗したためmも変更されていません。"
+      ],
+      "review": [
+        "R3-3.4"
+      ]
+    },
+    {
+      "id": "state-check",
+      "index": 8,
+      "add": [
+        "1行目は代入を指定しますが、2行目はprintを呼び出すだけです。",
+        "1行目の4 * 6は式で全体は代入文です。2行目はprint(size)という式を単独で書いた式文です。",
+        "右辺は値を得る式です。1行目全体を式文とは分類しません。"
+      ],
+      "review": [
+        "R3-3.5"
+      ]
+    },
+    {
+      "id": "state-check",
+      "index": 9,
+      "add": [
+        "itemsは16に対応していますが、大文字Iで始まるItemsは別名なのでNameErrorになります。",
+        "整数を名前に対応させる操作は1行目で成功しています。",
+        "Itemsも文字の規則に合います。問題は名前が設定されていないことです。"
+      ],
+      "review": [
+        "R3-3.2",
+        "R3-3.6"
+      ]
+    },
+    {
+      "id": "state-check",
+      "index": 10,
+      "add": [
+        "stockとoldを分けることで更新前と更新後の対象を両方保持できます。",
+        "表示文の移動は問題文の条件に反し、oldが更新前の35を指すことにもなりません。",
+        "先にoldを35に対応させ、stock = stock - 4でstockを31に更新すれば、最後の二行で35、31を順に表示します。"
+      ],
+      "review": [
+        "R3-3.4"
+      ]
+    },
+    {
+      "id": "state-check",
+      "index": 11,
+      "add": [
+        "最初は整数15ですが、2行目でvの対応先が文字列に変わっています。",
+        "最後のv + vでは二つの文字列15を連結するため1515です。",
+        "名前に一つの型が固定されるわけではなく、ここでは文字列への再代入も加算記号による連結も成立します。"
+      ],
+      "review": [
+        "R3-3.3",
+        "R3-3.4"
+      ]
+    }
+  ]
+}
