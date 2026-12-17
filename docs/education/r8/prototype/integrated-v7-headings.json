@@ -40,7 +40,7 @@
             "風景を比較し、駅→川→公園"
           ],
           0,
-          "11日、15日、18日の順に並べます。変えるのは表示順で、撮影日や写真そのものではありません。"
+          "まず並べ替えの基準を確認します。今回は風景の種類ではなく撮影日です。最も古い11日を選び、残りから15日、18日を選びます。写真や日付そのものを書き換える必要はありません。"
         ],
         [
           "entry-output",
@@ -118,7 +118,7 @@
             "3個を渡す。期待320、両方320"
           ],
           0,
-          "個数3なら80×3=240が期待です。Aは入力に依存しないため320、Bは240となり違いを発見できます。"
+          "4個の場合は二つの道具が同じ320を表示するため、違いが分かりません。3個なら期待は80×3=240です。Aは個数を使わず320を表示し、Bは240を表示します。実装を変更せずに入力だけを変えることが、この比較の要点です。修正後は4個と0個の場合も調べます。"
         ],
         [
           "entry-optional",
@@ -305,7 +305,7 @@
             "74 % 9 と 74 / 9"
           ],
           0,
-          "74=9×8+2なので床除算//は8、剰余%は2を得ます。通常除算/は整数の束数を求める操作ではありません。"
+          "まず74=9×8+2と考えます。満杯の束は8個、余りは2枚です。Pythonでは // が床除算（ここでは満杯の束数）、% が剰余（余り）なので、74 // 9 と 74 % 9 を選びます。/ は通常の割り算なので8と2を別々に得る操作ではありません。"
         ],
         [
           "val-negative",
@@ -572,7 +572,7 @@
             "何も表示されず、xは未束縛"
           ],
           0,
-          "最初のprintは9を表示します。3行目は右側の計算が失敗するため新しい代入が完了せず、xは9のままです。最後のprintは実行されません。"
+          "1行目でxは9を指します。2行目のprintが9を表示します。3行目は、右側の1 / 0を計算してからxに代入するはずですが、0で割るため途中で失敗します。新しい値は得られず、失敗した瞬間のxは9のままです。4行目は実行されません。9の表示が残ることと、最後の行が実行されることを混同しないようにしましょう。"
         ],
         [
           "a-rhs",
@@ -794,7 +794,7 @@
             "22、24、24"
           ],
           0,
-          "1回目は5、2回目は8から計算します。呼出しごとに局所的なnが用意され、外側のnは20のままです。"
+          "最初に外側のnが20を指します。f(5)では関数内のnが5を指し、2を足して7を返します。f(8)では別の呼出しのnが8を指し、10を返します。どちらも外側のnを変更しないので最後は20です。出力順は7、10、20となります。"
         ],
         [
           "fn-return-ends",
@@ -833,7 +833,7 @@
             "-2は正常に計算できるので仕様にも合う"
           ],
           0,
-          "abcはintでValueError、0は変換後にZeroDivisionError。-2は-6.0を表示できますが、正の人数という入力条件を満たしません。"
+          "まず入力された文字をintで整数に変換します。abcは変換できずValueErrorとなり、除算には進みません。0は整数に変換できますが12 / 0でZeroDivisionErrorになります。-2は整数に変換でき、12 / (-2)で-6.0が表示されます。しかし人数は正という仕様に反します。正常終了・型の正しさ・用途上の条件は別々に確認します。"
         ]
       ],
       "prototypeOnly": false,
@@ -1562,7 +1562,7 @@
             "150円"
           ],
           1,
-          "add時点の120円がステージ。後の編集は作業ツリーだけ。通常commitはステージを記録。"
+          "編集直後の作業ファイルは120円です。addはその時点の内容を次の記録の対象として選びます。その後の150円への編集は作業ファイルだけに反映され、選択済みの120円は変わりません。通常のcommitが記録するのは選択済みの状態なので120円です。"
         ],
         [
           "b-q2",
@@ -5215,5 +5215,286 @@
         "第Ⅰ部の基本的なコード読解と検証を前提にします。現在は実行環境・Git・HTTP・配備などの代表試作であり、全章・全経路は未完成です。"
       ]
     }
-  ]
+  ],
+  "reviewLinks": {
+    "entry-photo": [
+      "entry-run"
+    ],
+    "entry-output": [
+      "entry-run",
+      "entry-modes"
+    ],
+    "entry-meaning": [
+      "entry-data"
+    ],
+    "entry-boundary": [
+      "entry-data"
+    ],
+    "entry-direction": [
+      "entry-data",
+      "expect-entry"
+    ],
+    "entry-language-q": [
+      "entry-language"
+    ],
+    "entry-mode": [
+      "entry-modes"
+    ],
+    "entry-expect": [
+      "expect-entry"
+    ],
+    "entry-fixed": [
+      "expect-entry"
+    ],
+    "entry-optional": [
+      "expect-entry"
+    ],
+    "val-id": [
+      "value-type"
+    ],
+    "val-type": [
+      "value-type"
+    ],
+    "val-expr": [
+      "expr-op"
+    ],
+    "val-operator": [
+      "expr-op"
+    ],
+    "val-print": [
+      "expr-op",
+      "call-basics"
+    ],
+    "val-error": [
+      "expr-op",
+      "arith-box"
+    ],
+    "val-quot": [
+      "arith-box"
+    ],
+    "val-negative": [
+      "arith-box"
+    ],
+    "val-group": [
+      "precedence"
+    ],
+    "val-assoc": [
+      "precedence"
+    ],
+    "val-optional": [
+      "precedence"
+    ],
+    "a-q1": [
+      "a1"
+    ],
+    "a-q2": [
+      "a1"
+    ],
+    "a-q3": [
+      "a2"
+    ],
+    "a-q6": [
+      "a2"
+    ],
+    "a-q7": [
+      "a2"
+    ],
+    "a-q8": [
+      "a2"
+    ],
+    "a-rhs": [
+      "a2"
+    ],
+    "a-q4": [
+      "a3"
+    ],
+    "a-q5": [
+      "a3",
+      "a1"
+    ],
+    "a-lines": [
+      "a3"
+    ],
+    "a-bound": [
+      "a3"
+    ],
+    "a-comment": [
+      "a3",
+      "a1"
+    ],
+    "fn-nested": [
+      "call-basics"
+    ],
+    "functions-base": [
+      "functions"
+    ],
+    "functions-display": [
+      "functions"
+    ],
+    "fn-timing": [
+      "functions"
+    ],
+    "fn-return-ends": [
+      "functions"
+    ],
+    "fn-contract": [
+      "call-frame",
+      "functions"
+    ],
+    "fn-local": [
+      "call-frame"
+    ],
+    "fn-input": [
+      "input-convert"
+    ],
+    "fn-badinput": [
+      "input-convert",
+      "call-frame"
+    ],
+    "conditions-base": [
+      "conditions"
+    ],
+    "conditions-two-if": [
+      "conditions"
+    ],
+    "cond-compare": [
+      "compare"
+    ],
+    "cond-elif": [
+      "if-else"
+    ],
+    "cond-nested": [
+      "if-else"
+    ],
+    "cond-branch-name": [
+      "if-else",
+      "a3"
+    ],
+    "cond-short": [
+      "bool-logic",
+      "conditions"
+    ],
+    "cond-bool": [
+      "bool-logic"
+    ],
+    "cond-or": [
+      "bool-logic"
+    ],
+    "cond-boundary": [
+      "boundary"
+    ],
+    "cond-contract": [
+      "boundary"
+    ],
+    "seq-truth": [
+      "sequence-bridge"
+    ],
+    "seq-loop": [
+      "sequence-bridge"
+    ],
+    "fail-expect": [
+      "failure-bridge"
+    ],
+    "fail-handle": [
+      "failure-bridge"
+    ],
+    "mini-base": [
+      "mini"
+    ],
+    "mini-regression": [
+      "mini",
+      "expect-entry"
+    ],
+    "env-base": [
+      "env"
+    ],
+    "env-isolation": [
+      "env"
+    ],
+    "env-process": [
+      "env"
+    ],
+    "env-parent": [
+      "env"
+    ],
+    "env-exit": [
+      "env"
+    ],
+    "env-source": [
+      "env"
+    ],
+    "env-cli": [
+      "env"
+    ],
+    "env-versions": [
+      "env"
+    ],
+    "safe-existing": [
+      "safe-io"
+    ],
+    "safe-header": [
+      "safe-io"
+    ],
+    "safe-instruction": [
+      "safe-io"
+    ],
+    "b-q1": [
+      "b1"
+    ],
+    "b-q2": [
+      "b1"
+    ],
+    "b-q3": [
+      "b2"
+    ],
+    "b-q4": [
+      "b2"
+    ],
+    "b-conflict": [
+      "b2"
+    ],
+    "b-q5": [
+      "b3"
+    ],
+    "b-q6": [
+      "b3"
+    ],
+    "b-q7": [
+      "b3",
+      "env"
+    ],
+    "b-review": [
+      "b3"
+    ],
+    "b-diff-operand": [
+      "b3"
+    ],
+    "b-evidence": [
+      "b3",
+      "env"
+    ],
+    "http-base": [
+      "http",
+      "value-type"
+    ],
+    "http-header": [
+      "http"
+    ],
+    "http-no-response": [
+      "http"
+    ],
+    "deploy-base": [
+      "deploy"
+    ],
+    "deploy-served": [
+      "deploy"
+    ],
+    "deploy-version": [
+      "deploy"
+    ],
+    "deploy-remote": [
+      "deploy",
+      "b2"
+    ]
+  }
 }
