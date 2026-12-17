@@ -1858,7 +1858,7 @@
         "name-rules"
       ],
       "goal": "名前・文字列・値を区別し、正しい識別子を選ぶ。",
-      "body": "<p>長方形の横8、縦5の面積と周囲を求めます。例1では数を直接指定し、例2では名前を使います。横幅を10に直すとき、例1では二箇所、例2では指定箇所一つを変更します。次のコードで名前 width と height は数に対応する呼び名です。# から行末まで（文字列の外側）は人間向けの<button type=\"button\" class=\"term\" data-concept=\"c013\">コメント</button>です。</p><div data-example-slot=\"0\"></div><div data-example-slot=\"1\"></div><div data-example-slot=\"2\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c010\">式</button>は評価すると値を得る記述、<button type=\"button\" class=\"term\" data-concept=\"c011\">文</button>は文法に従って処理を指定するまとまりです。<button type=\"button\" class=\"term\" data-concept=\"c001\">名前</button>は対象を指定する呼び名です。<button type=\"button\" class=\"term\" data-concept=\"c030\">変数</button>は値を保持・参照して処理に使う仕組みの一般的な呼び方です。Pythonの単純な変数は、対象に結び付いた名前として理解できます。<button type=\"button\" class=\"term\" data-concept=\"c003\">代入文</button> width = 8 は次の三部分を持ちます。</p><table><tr><th>左辺 width</th><th>=</th><th>右辺 8</th></tr><tr><td>代入先の名前</td><td>代入を指定</td><td>先に評価する式</td></tr></table><p>右辺を評価してから名前を対象に結び付けます。名前 width と引用符付きの文字列 \"width\" は別です。数学の等式とは違います。</p><p>名前を記述する<button type=\"button\" class=\"term\" data-concept=\"c002\">識別子</button>は英字・数字・アンダースコアを使えますが、数字から開始できず、ハイフンは含められません。if は文法上特別な役割を持つ<button type=\"button\" class=\"term\" data-concept=\"c004\">キーワード</button>なので通常の名前にはできません。Width と width は別です。</p><details><summary>詳細：宣言・初期化・名前の規則</summary><p>単純な代入で初めて名前を束縛でき、通常の変数宣言は不要です。print という名前に別の対象を束縛すると組込み関数を隠す場合があります。Unicodeの識別子規則や特定文脈だけ特別なソフトキーワードは公式字句解析を参照してください。</p></details><p>名前は空白を含められません。total_priceのように役割を表す名前を使うと、後からコードを読む人が数量と金額を区別しやすくなります。命名の読みやすさと、文法上使用できるかは別です。</p><div data-example-slot=\"3\"></div>",
+      "body": "<p>長方形の横8、縦5の面積と周囲を求めます。例1では数を直接指定し、例2では名前を使います。横幅を10に直すとき、例1では二箇所、例2では指定箇所一つを変更します。次のコードで名前 width と height は数に対応する呼び名です。# から行末まで（文字列の外側）は人間向けの<button type=\"button\" class=\"term\" data-concept=\"c013\">コメント</button>です。</p><div data-example-slot=\"0\"></div><div data-example-slot=\"1\"></div><div data-example-slot=\"2\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c010\">式</button>は評価すると値を得る記述、<button type=\"button\" class=\"term\" data-concept=\"c011\">文</button>は文法に従って処理を指定するまとまりです。<button type=\"button\" class=\"term\" data-concept=\"c001\">名前</button>は対象を指定する呼び名です。<button type=\"button\" class=\"term\" data-concept=\"c030\">変数</button>は値を保持・参照して処理に使う仕組みの一般的な呼び方です。Pythonの単純な変数は、対象に結び付いた名前として理解できます。<button type=\"button\" class=\"term\" data-concept=\"c003\">代入文</button> width = 8 は次の三部分を持ちます。</p><table><tr><th>左辺 width</th><th>=</th><th>右辺 8</th></tr><tr><td>代入先の名前</td><td>代入を指定</td><td>先に評価する式</td></tr></table><p>右辺を評価してから名前を対象に結び付けます。名前 width と引用符付きの文字列 \"width\" は別です。数学の等式とは違います。</p><p>名前を記述する<button type=\"button\" class=\"term\" data-concept=\"c002\">識別子</button>は英字・数字・アンダースコアを使えますが、数字から開始できず、ハイフンは含められません。if は文法上特別な役割を持つ<button type=\"button\" class=\"term\" data-concept=\"c004\">キーワード</button>なので通常の名前にはできません。Width と width は別です。</p><details><summary>詳細：宣言・初期化・名前の規則</summary><p>単純な代入で初めて名前を束縛でき、通常の変数宣言は不要です。print という名前に別の対象を束縛すると組込み関数を隠す場合があります。Unicodeの識別子規則や特定文脈だけ特別なソフトキーワードは公式字句解析を参照してください。</p></details><p>名前は空白を含められません。total_priceのように役割を表す名前を使うと、後からコードを読む人が数量と金額を区別しやすくなります。命名の読みやすさと、文法上使用できるかは別です。</p><div data-example-slot=\"3\"></div><p>次の記述は数字で始まる名前を使っているため、左辺の書き方が成立しません。値5の問題でも、名前が未束縛という問題でもありません。</p><div data-example-slot=\"4\"></div>",
       "terms": [
         "名前",
         "識別子",
@@ -1897,6 +1897,14 @@
           "code": "Width = 8\nwidth = 5\nprint(Width)\nprint(width)",
           "stdout": "8\n5\n",
           "task": "独立したファイルとして実行"
+        },
+        {
+          "id": "a1-e5",
+          "kind": "python-file",
+          "task": "比較用の独立したファイル",
+          "code": "3items = 5",
+          "stdout": "",
+          "error": "SyntaxError"
         }
       ],
       "records": [],
@@ -2768,7 +2776,7 @@
       "chapter": "A01",
       "title": "データの意味と処理の境界",
       "goal": "記録・意味・現実の一致と入出力の相手を説明",
-      "body": "<p>朝8時の室温21℃、昼12時の室温24℃を記録しました。21という数字だけでは商品21個なのか室温21℃なのか分かりません。<button type=\"button\" class=\"term\" data-concept=\"c053\">データ</button>から読み取る意味をここでは<button type=\"button\" class=\"term\" data-concept=\"c063\">情報</button>と呼び分けます。室温21℃と書いても、温度計が故障していれば現実とは一致しません。意味が明確であることと記録が正しいことは別です。</p><p>朝を基準に昼までの変化を求めるなら24-21です。途中の温度を測っていないので、ずっと上がり続けたとは判断できません。</p><div data-example-slot=\"0\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c057\">出力</button>した3を次の計算に使うなら新たな<button type=\"button\" class=\"term\" data-concept=\"c056\">入力</button>になります。ある仕組みの出力が別の仕組みへの入力になるため、入出力は何を境界にするかで決まります。画面への表示も出力ですが、ファイルへの記録や別のプログラムに渡すことも出力です。</p><p>ここでコードに書いた24と21は記述の一部として指定したデータです。実行時に利用者が入力欄から渡す数とは違います。数を直接書いた例は入力画面を持つ道具の完成版ではなく、計算の仕組みを確かめる試作です。例えばスキャナーが保存した画像はスキャナーの出力であり、画像縮小アプリには入力です。</p>",
+      "body": "<p>朝8時の室温21℃、昼12時の室温24℃を記録しました。21という数字だけでは商品21個なのか室温21℃なのか分かりません。<button type=\"button\" class=\"term\" data-concept=\"c053\">データ</button>から読み取る意味をここでは<button type=\"button\" class=\"term\" data-concept=\"c063\">情報</button>と呼び分けます。室温21℃と書いても、温度計が故障していれば現実とは一致しません。意味が明確であることと記録が正しいことは別です。</p><p>朝を基準に昼までの変化を求めるなら24-21です。途中の温度を測っていないので、ずっと上がり続けたとは判断できません。</p><div data-example-slot=\"0\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c057\">出力</button>した3を次の計算に使うなら新たな<button type=\"button\" class=\"term\" data-concept=\"c056\">入力</button>になります。ある仕組みの出力が別の仕組みへの入力になるため、入出力は何を境界にするかで決まります。画面への表示も出力ですが、ファイルへの記録や別のプログラムに渡すことも出力です。</p><p>ここでコードに書いた24と21は記述の一部として指定したデータです。実行時に利用者が入力欄から渡す数とは違います。数を直接書いた例は入力画面を持つ道具の完成版ではなく、計算の仕組みを確かめる試作です。例えばスキャナーが保存した画像はスキャナーの出力であり、画像縮小アプリには入力です。</p><p>下の図は一つの記録を二つの境界から見たものです。矢印はデータの受渡しであり、内部の計算が実行される時刻ではありません。</p><table><tr><th>スキャナー</th><th>受渡し</th><th>画像縮小アプリ</th></tr><tr><td>紙を画像にする</td><td>画像データ →</td><td>画像を読み込む</td></tr><tr><td>画像は出力</td><td>同じ画像</td><td>画像は入力</td></tr></table>",
       "terms": [
         "情報",
         "データ",
@@ -2806,7 +2814,7 @@
       "chapter": "A01",
       "title": "記述の規則と言語処理系",
       "goal": "自然言語・人工言語・プログラミング言語と処理系を区別",
-      "body": "<p>駅の矢印は通路そのものではなく方向を表す印です。文字や印など内容を伝える働きを持つものを<button type=\"button\" class=\"term\" data-concept=\"c064\">記号</button>と呼びます。記号を規則に従って組み合わせ、様々な内容を表す仕組みを<button type=\"button\" class=\"term\" data-concept=\"c065\">言語</button>と呼びます。</p><p>日本語や英語は交流の中で発達した<button type=\"button\" class=\"term\" data-concept=\"c066\">自然言語</button>です。人が目的をもって設計した言語を広く<button type=\"button\" class=\"term\" data-concept=\"c067\">人工言語</button>と呼び、エスペラントのような人間同士の交流用もあります。<button type=\"button\" class=\"term\" data-concept=\"c069\">プログラミング言語</button>はコンピュータで利用するプログラムを記述する人工言語です。<button type=\"button\" class=\"term\" data-concept=\"c068\">形式言語</button>は記号列の成立条件が形式的な規則で定められる言語であり、成り立ちによる分類とは別の観点です。</p><p>Pythonという言語は記述の規則を定めます。その規則に従いコードを実行するソフトウェアを<button type=\"button\" class=\"term\" data-concept=\"c070\">処理系</button>と呼びます。<button type=\"button\" class=\"term\" data-concept=\"c071\">CPython</button>は代表的なPython処理系です。Pythonのコードそのものは処理系ではありません。次の二つの記述は同じ目的でも規則に合うかが異なります。</p><div data-example-slot=\"0\"></div><div data-example-slot=\"1\"></div><p>SyntaxErrorはPythonの記述規則に合わない場合などに出る診断です。人間に意味が通じる記述がPythonで実行できるとは限りません。</p><details><summary>詳細：処理系と実行方法</summary><p>インタプリタは記述を処理し実行する仕組み、コンパイラは別の形式へ変換する仕組みです。CPythonも内部で変換と実行を組み合わせるため、Pythonという言語を単純に一方へ分類しないようにします。</p></details><p>AIへの「8と4を掛けて」という日本語の依頼は自然言語です。AIが出したprint(8 * 4)はPythonのコードで、CPythonはその記述を処理します。自然言語の依頼が曖昧なら、コードが実行可能でも利用者の意図とは違うかもしれません。</p>",
+      "body": "<p>駅の矢印は通路そのものではなく方向を表す印です。文字や印など内容を伝える働きを持つものを<button type=\"button\" class=\"term\" data-concept=\"c064\">記号</button>と呼びます。記号を規則に従って組み合わせ、様々な内容を表す仕組みを<button type=\"button\" class=\"term\" data-concept=\"c065\">言語</button>と呼びます。</p><p>日本語や英語は交流の中で発達した<button type=\"button\" class=\"term\" data-concept=\"c066\">自然言語</button>です。人が目的をもって設計した言語を広く<button type=\"button\" class=\"term\" data-concept=\"c067\">人工言語</button>と呼び、エスペラントのような人間同士の交流用もあります。<button type=\"button\" class=\"term\" data-concept=\"c069\">プログラミング言語</button>はコンピュータで利用するプログラムを記述する人工言語です。<button type=\"button\" class=\"term\" data-concept=\"c068\">形式言語</button>は記号列の成立条件が形式的な規則で定められる言語であり、成り立ちによる分類とは別の観点です。</p><p>Pythonという言語は記述の規則を定めます。その規則に従いコードを実行するソフトウェアを<button type=\"button\" class=\"term\" data-concept=\"c070\">処理系</button>と呼びます。<button type=\"button\" class=\"term\" data-concept=\"c071\">CPython</button>は代表的なPython処理系です。Pythonのコードそのものは処理系ではありません。次の二つの記述は同じ目的でも規則に合うかが異なります。</p><div data-example-slot=\"0\"></div><div data-example-slot=\"1\"></div><p>SyntaxErrorはPythonの記述規則に合わない場合などに出る診断です。人間に意味が通じる記述がPythonで実行できるとは限りません。</p><details><summary>詳細：処理系と実行方法</summary><p>インタプリタは記述を処理し実行する仕組み、コンパイラは別の形式へ変換する仕組みです。CPythonも内部で変換と実行を組み合わせるため、Pythonという言語を単純に一方へ分類しないようにします。</p></details><p>AIへの「8と4を掛けて」という日本語の依頼は自然言語です。AIが出したprint(8 * 4)はPythonのコードで、CPythonはその記述を処理します。自然言語の依頼が曖昧なら、コードが実行可能でも利用者の意図とは違うかもしれません。</p><p>下表では同じ仕事を記述と実行に分けて整理します。言語は具体的な一行でも装置でもありません。</p><table><tr><th>区別</th><th>例</th><th>役割</th></tr><tr><td>言語</td><td>Python</td><td>書き方・意味の規則</td></tr><tr><td>コード</td><td>print(8 * 4)</td><td>具体的な記述</td></tr><tr><td>処理系</td><td>CPython</td><td>記述を処理し実行</td></tr></table>",
       "terms": [
         "記号",
         "言語",
@@ -2919,7 +2927,7 @@
       "chapter": "A01",
       "title": "目的から期待結果を決める",
       "goal": "AI案を仕様・独立期待値・別条件で検査",
-      "body": "<p>1個120円の商品を4個買った合計金額を表示する道具を作ります。値引きと送料はないものとし、単価と個数は非負整数です。このように満たすべき動作を具体的に記述したものを<button type=\"button\" class=\"term\" data-concept=\"c028\">仕様</button>と呼びます。正しい場合の<button type=\"button\" class=\"term\" data-concept=\"c036\">期待結果</button>は120×4=480です。<button type=\"button\" class=\"term\" data-concept=\"c077\">生成AI</button>は依頼に応じコードを生成できますが、実行可能か、仕様に合うかは別々に調べます。</p><div data-example-slot=\"0\"></div><p>足し算の指示では124になり、目的を満たしません。修正案は掛け算です。</p><div data-example-slot=\"1\"></div><p>一つの入力だけでは固定値480を出すコードと正しい計算を区別できません。単価120・個数3、単価120・個数0でも期待値を別に決めます。</p><div data-example-slot=\"2\"></div><p>同じ表示が得られた一例だけであらゆる入力を保証しないことが重要です。料金に送料が必要な仕様ならそれも期待値へ反映します。<button type=\"button\" class=\"term\" data-concept=\"c078\">検証</button>は実際と期待を照合する活動です。<button type=\"button\" class=\"term\" data-concept=\"c079\">テスト</button>は具体的な条件で動作を確かめる方法です。</p><p>料金の計算を直す指示には、変更する場所だけでなく維持する条件を書きます。例えば『単価と個数の積を表示し、送料がないという条件を維持する。別の単価・個数・0個で再確認する』です。朝と昼の差も順序を指定する必要があり、昼から朝を引く仕様なら逆の式は不合格です。</p>",
+      "body": "<p>1個120円の商品を4個買った合計金額を表示する道具を作ります。値引きと送料はないものとし、単価と個数は非負整数です。このように満たすべき動作を具体的に記述したものを<button type=\"button\" class=\"term\" data-concept=\"c028\">仕様</button>と呼びます。正しい場合の<button type=\"button\" class=\"term\" data-concept=\"c036\">期待結果</button>は120×4=480です。<button type=\"button\" class=\"term\" data-concept=\"c077\">生成AI</button>は依頼に応じコードを生成できますが、実行可能か、仕様に合うかは別々に調べます。</p><div data-example-slot=\"0\"></div><p>足し算の指示では124になり、目的を満たしません。修正案は掛け算です。</p><div data-example-slot=\"1\"></div><p>一つの入力だけでは固定値480を出すコードと正しい計算を区別できません。単価120・個数3、単価120・個数0でも期待値を別に決めます。</p><div data-example-slot=\"2\"></div><p>同じ表示が得られた一例だけであらゆる入力を保証しないことが重要です。料金に送料が必要な仕様ならそれも期待値へ反映します。<button type=\"button\" class=\"term\" data-concept=\"c078\">検証</button>は実際と期待を照合する活動です。<button type=\"button\" class=\"term\" data-concept=\"c079\">テスト</button>は具体的な条件で動作を確かめる方法です。</p><p>料金の計算を直す指示には、変更する場所だけでなく維持する条件を書きます。例えば『単価と個数の積を表示し、送料がないという条件を維持する。別の単価・個数・0個で再確認する』です。朝と昼の差も順序を指定する必要があり、昼から朝を引く仕様なら逆の式は不合格です。</p><p>固定値を表示する案は単価120・4個だけなら合っています。しかしコードには単価や個数に対応する計算がありません。別条件の仕様を満たすかどうかは、同じ480の表示だけでは分かりません。</p><div data-example-slot=\"3\"></div>",
       "terms": [
         "仕様",
         "期待結果",
@@ -2948,6 +2956,13 @@
           "task": "独立したファイルとして実行",
           "id": "expect-entry-e3",
           "kind": "python-file"
+        },
+        {
+          "id": "expect-entry-e4",
+          "kind": "python-file",
+          "task": "比較用の独立したファイル",
+          "code": "print(480)",
+          "stdout": "480\n"
         }
       ],
       "sourceIds": [
@@ -2974,7 +2989,7 @@
       "chapter": "A02",
       "title": "値と型を区別する",
       "goal": "整数・文字列・float、同じ表示と異なる操作を説明",
-      "body": "<p>商品番号0068は先頭の0が必要な4文字の記録です。数量68は数として足し算する対象です。データの内容を<button type=\"button\" class=\"term\" data-concept=\"c080\">値</button>と呼びます。Pythonでは68は<button type=\"button\" class=\"term\" data-concept=\"c081\">整数</button>を、\"0068\"は<button type=\"button\" class=\"term\" data-concept=\"c082\">文字列</button>を直接表します。引用符は文字列の範囲を示す記法で、通常は文字列の内容ではありません。</p><div data-example-slot=\"0\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c008\">型</button>は値の種類と利用可能な操作に関係する性質です。整数型<button type=\"button\" class=\"term\" data-concept=\"c083\">int</button>、文字列型<button type=\"button\" class=\"term\" data-concept=\"c084\">str</button>、浮動小数点数型<button type=\"button\" class=\"term\" data-concept=\"c085\">float</button>があります。floatは有限の精度で数を表します。+は整数なら加算、文字列なら連結です。typeは括弧内の対象の型を得る機能です。</p><div data-example-slot=\"1\"></div><p>異なる型の組合せでは操作が成立しない場合があります。整数と文字列を+で直接足そうとすると<button type=\"button\" class=\"term\" data-concept=\"c086\">TypeError</button>になります。値の目的を考えて型を選ぶことが先です。</p><div data-example-slot=\"2\"></div><p>文字列\"3\"を整数3へ変えるint(\"3\")のような変換もありますが、すべての文字列を変換できるわけではありません。失敗の詳細は後の章で学びます。</p><p>通常の十進整数リテラルでは、0以外の数を先頭0付きの0068とは書けません。番号の見た目を保つなら文字列を選びます。</p><p>同じ見た目の出力でも値の型は決まりません。次の二行はともに12と表示しますが、一つは整数、一つは文字列です。操作や記録の目的を判断する際は、表示だけでなくコードも確認します。</p><div data-example-slot=\"3\"></div>",
+      "body": "<p>商品番号0068は先頭の0が必要な4文字の記録です。数量68は数として足し算する対象です。データの内容を<button type=\"button\" class=\"term\" data-concept=\"c080\">値</button>と呼びます。Pythonでは68は<button type=\"button\" class=\"term\" data-concept=\"c081\">整数</button>を、\"0068\"は<button type=\"button\" class=\"term\" data-concept=\"c082\">文字列</button>を直接表します。引用符は文字列の範囲を示す記法で、通常は文字列の内容ではありません。</p><div data-example-slot=\"0\"></div><p><button type=\"button\" class=\"term\" data-concept=\"c008\">型</button>は値の種類と利用可能な操作に関係する性質です。整数型<button type=\"button\" class=\"term\" data-concept=\"c083\">int</button>、文字列型<button type=\"button\" class=\"term\" data-concept=\"c084\">str</button>、浮動小数点数型<button type=\"button\" class=\"term\" data-concept=\"c085\">float</button>があります。floatは有限の精度で数を表します。+は整数なら加算、文字列なら連結です。typeは括弧内の対象の型を得る機能です。</p><div data-example-slot=\"1\"></div><p>異なる型の組合せでは操作が成立しない場合があります。整数と文字列を+で直接足そうとすると<button type=\"button\" class=\"term\" data-concept=\"c086\">TypeError</button>になります。値の目的を考えて型を選ぶことが先です。</p><div data-example-slot=\"2\"></div><p>文字列\"3\"を整数3へ変えるint(\"3\")のような変換もありますが、すべての文字列を変換できるわけではありません。失敗の詳細は後の章で学びます。</p><p>通常の十進整数リテラルでは、0以外の数を先頭0付きの0068とは書けません。番号の見た目を保つなら文字列を選びます。</p><p>同じ見た目の出力でも値の型は決まりません。次の二行はともに12と表示しますが、一つは整数、一つは文字列です。操作や記録の目的を判断する際は、表示だけでなくコードも確認します。</p><div data-example-slot=\"3\"></div><p>整数と浮動小数点数の組合せで計算できる場合もあります。数の加算では3+0.5は3.5になります。型が違えば常に失敗するという規則ではありません。</p><div data-example-slot=\"4\"></div><p>下表は同じ画面表示12に至る二つの経路です。矢印は記述の評価と表示への受渡しを表します。</p><table><tr><th>記述</th><th>値・型</th><th>画面</th></tr><tr><td>12</td><td>整数12 → int</td><td>12</td></tr><tr><td>\"12\"</td><td>2文字の並び → str</td><td>12</td></tr></table>",
       "terms": [
         "値",
         "整数",
@@ -3014,6 +3029,13 @@
           "code": "print(12)\nprint(\"12\")",
           "stdout": "12\n12\n",
           "task": "独立したファイルとして実行"
+        },
+        {
+          "id": "value-type-e5",
+          "kind": "python-file",
+          "task": "比較用の独立したファイル",
+          "code": "print(7 + 2)\nprint(3.5 + 0.5)\nprint(3 + 0.5)",
+          "stdout": "9\n4.0\n3.5\n"
         }
       ],
       "sourceIds": [
@@ -3259,7 +3281,7 @@
         "call",
         "return-value"
       ],
-      "body": "<p>文字の個数を数えたり、値を表示したりする処理を毎回書き直さずに利用できると便利です。Pythonでは、そのような処理を呼び出せる対象の一つを<button type=\"button\" class=\"term\" data-concept=\"c108\">関数</button>と呼びます。printやlenはPythonに最初から用意されている関数です。lenは文字列などの要素数を返します。</p><p>len(\"abc\")は関数の<button type=\"button\" class=\"term\" data-concept=\"c109\">呼出し式</button>です。lenは関数を指す名前、括弧内の\"abc\"は渡す<button type=\"button\" class=\"term\" data-concept=\"c110\">引数</button>を得る式です。括弧にはグループ化と呼出しの役割があり、(2+3)はグループ化、len(\"abc\")は呼出しです。</p><div data-example-slot=\"0\"></div><p>内側のlenは3や6を返し、外側のprintは受け取った値を表示します。lenという名前だけなら関数そのものを指し、呼出しにはなりません。次の例ではlenをfという名前にも結び付けてから呼び出します。</p><div data-example-slot=\"1\"></div><p>一方、lenに整数を代入すると、その名前は関数ではなく整数を指すようになります。整数は普通の関数のようには呼び出せないためTypeErrorになります。組込み関数と同じ名前を不用意に使わないようにします。</p><div data-example-slot=\"2\"></div><p>呼出しで得る値を<button type=\"button\" class=\"term\" data-concept=\"c033\">戻り値</button>と呼びます。表示など、戻り値以外に生じる変化を<button type=\"button\" class=\"term\" data-concept=\"c111\">副作用</button>と呼びます。printの表示は副作用であり、戻り値はNoneです。</p><div data-example-slot=\"3\"></div>",
+      "body": "<p>文字の個数を数えたり、値を表示したりする処理を毎回書き直さずに利用できると便利です。Pythonでは、そのような処理を呼び出せる対象の一つを<button type=\"button\" class=\"term\" data-concept=\"c108\">関数</button>と呼びます。printやlenはPythonに最初から用意されている関数です。lenは文字列などの要素数を返します。</p><p>len(\"abc\")は関数の<button type=\"button\" class=\"term\" data-concept=\"c109\">呼出し式</button>です。lenは関数を指す名前、括弧内の\"abc\"は渡す<button type=\"button\" class=\"term\" data-concept=\"c110\">引数</button>を得る式です。括弧にはグループ化と呼出しの役割があり、(2+3)はグループ化、len(\"abc\")は呼出しです。</p><div data-example-slot=\"0\"></div><p>内側のlenは3や6を返し、外側のprintは受け取った値を表示します。lenという名前だけなら関数そのものを指し、呼出しにはなりません。次の例ではlenをfという名前にも結び付けてから呼び出します。</p><div data-example-slot=\"1\"></div><p>一方、lenに整数を代入すると、その名前は関数ではなく整数を指すようになります。整数は普通の関数のようには呼び出せないためTypeErrorになります。組込み関数と同じ名前を不用意に使わないようにします。</p><div data-example-slot=\"2\"></div><p>呼出しで得る値を<button type=\"button\" class=\"term\" data-concept=\"c033\">戻り値</button>と呼びます。表示など、戻り値以外に生じる変化を<button type=\"button\" class=\"term\" data-concept=\"c111\">副作用</button>と呼びます。printの表示は副作用であり、戻り値はNoneです。</p><div data-example-slot=\"3\"></div><p>absは数の絶対値を返す関数です。表示する前に戻り値を名前に結び付け、後の式で使うこともできます。</p><div data-example-slot=\"4\"></div><p>入れ子の呼出しの構造を整理すると次のようになります。値3を外側のprintに渡しますが、外側の式全体が返す値はNoneです。</p><table><tr><th>段階</th><th>記述</th><th>評価結果・変化</th></tr><tr><td>内側</td><td>len(\"abc\")</td><td>整数3</td></tr><tr><td>外側</td><td>print(3)</td><td>表示3、戻り値None</td></tr></table>",
       "examples": [
         {
           "id": "call-basics-e1",
@@ -3289,6 +3311,13 @@
           "code": "a = print(3)\nprint(a)",
           "stdout": "3\nNone\n",
           "task": "独立したファイルとして実行"
+        },
+        {
+          "id": "call-basics-e5",
+          "kind": "python-file",
+          "task": "比較用の独立したファイル",
+          "code": "n = abs(-3)\nprint(n + 1)",
+          "stdout": "4\n"
         }
       ],
       "records": [],
@@ -3323,7 +3352,7 @@
         "call-frame",
         "function-contract"
       ],
-      "body": "<p>名前が同じだからといって同じ対応関係を使うとは限りません。関数の本体の中で使う名前の範囲を<button type=\"button\" class=\"term\" data-concept=\"c112\">局所スコープ</button>と呼びます。呼出しのための実行状態を説明する模型をここでは<button type=\"button\" class=\"term\" data-concept=\"c113\">フレーム</button>と呼びます。</p><div data-example-slot=\"0\"></div><p>下表は名前と対応先だけを示した模型です。外側のnは10のまま、呼出しごとに内側のnが別に用意されます。</p><table><tr><th>時点</th><th>外側n</th><th>今回の内側n</th><th>戻り値</th></tr><tr><td>第1呼出し開始</td><td>10</td><td>3</td><td>未確定</td></tr><tr><td>加算後</td><td>10</td><td>4</td><td>4</td></tr><tr><td>第2呼出し開始</td><td>10</td><td>8</td><td>未確定</td></tr><tr><td>終了</td><td>10</td><td>今回の呼出し終了</td><td>9</td></tr></table><p>関数の<button type=\"button\" class=\"term\" data-concept=\"c114\">契約</button>は実装と別です。非負整数nを受け取り、120*nを返し、関数自身は表示しないという契約なら、n=0で0、n=3で360を返すことが期待されます。</p><div data-example-slot=\"1\"></div><p>異なる計算方法でも契約を満たすことはできます。しかし次は360を表示しても、戻り値はNoneで契約違反です。</p><div data-example-slot=\"2\"></div>",
+      "body": "<p>名前が同じだからといって同じ対応関係を使うとは限りません。関数の本体の中で使う名前の範囲を<button type=\"button\" class=\"term\" data-concept=\"c112\">局所スコープ</button>と呼びます。呼出しのための実行状態を説明する模型をここでは<button type=\"button\" class=\"term\" data-concept=\"c113\">フレーム</button>と呼びます。</p><div data-example-slot=\"0\"></div><p>下表は名前と対応先だけを示した模型です。外側のnは10のまま、呼出しごとに内側のnが別に用意されます。</p><table><tr><th>時点</th><th>外側n</th><th>今回の内側n</th><th>戻り値</th></tr><tr><td>第1呼出し開始</td><td>10</td><td>3</td><td>未確定</td></tr><tr><td>加算後</td><td>10</td><td>4</td><td>4</td></tr><tr><td>第2呼出し開始</td><td>10</td><td>8</td><td>未確定</td></tr><tr><td>終了</td><td>10</td><td>今回の呼出し終了</td><td>9</td></tr></table><p>関数の<button type=\"button\" class=\"term\" data-concept=\"c114\">契約</button>は実装と別です。非負整数nを受け取り、120*nを返し、関数自身は表示しないという契約なら、n=0で0、n=3で360を返すことが期待されます。</p><div data-example-slot=\"1\"></div><p>異なる計算方法でも契約を満たすことはできます。しかし次は360を表示しても、戻り値はNoneで契約違反です。</p><div data-example-slot=\"2\"></div><p>関数内部の名前が必ずすべて局所的とは限りません。ここではfeeへの局所的な代入がなく、外側のfeeを読みます。nは仮引数です。名前の探索規則は後の章で詳しく扱います。</p><div data-example-slot=\"3\"></div><p>関数内部で初めて束縛した名前resultは通常、外側からその名前で参照できません。呼出し元へ渡したい値はreturnで返し、外側の名前へ結び付けます。</p><div data-example-slot=\"4\"></div><p>同じ非負整数を2倍して返す契約でも、足し算と掛け算の異なる実装があり得ます。何を返すかという契約と、どう計算するかという実装を分けて考えます。</p><div data-example-slot=\"5\"></div>",
       "examples": [
         {
           "id": "call-frame-e1",
@@ -3345,6 +3374,28 @@
           "code": "def total(n):\n    print(n * 120)\na = total(3)\nprint(a)",
           "stdout": "360\nNone\n",
           "task": "独立したファイルとして実行"
+        },
+        {
+          "id": "call-frame-e4",
+          "kind": "python-file",
+          "task": "比較用の独立したファイル",
+          "code": "fee = 120\ndef total(n):\n    return fee * n\nprint(total(3))",
+          "stdout": "360\n"
+        },
+        {
+          "id": "call-frame-e5",
+          "kind": "python-file",
+          "task": "比較用の独立したファイル",
+          "code": "def double(n):\n    result = n * 2\n    return result\nprint(double(3))\nprint(result)",
+          "stdout": "6\n",
+          "error": "NameError"
+        },
+        {
+          "id": "call-frame-e6",
+          "kind": "python-file",
+          "task": "比較用の独立したファイル",
+          "code": "def first(n):\n    return n + n\ndef second(n):\n    return n * 2\nprint(first(3), second(3))\nprint(first(0), second(0))",
+          "stdout": "6 6\n0 0\n"
         }
       ],
       "records": [],
