@@ -52,39 +52,92 @@ try:
                             # Inline term rendering may change element tags; compare non-term static assets separately.
                             for a in actual:
                                 if not a[2] and a[0] in ('PRE','FIGURE'):assert a in visible,(sid,a)
-                        # All page-level questions, all three choices: complete reasoning and exact recovery destination.
-                        for section in range(1,7):
+                        # Enumerate all main, additional and chapter-end questions from the independent data.
+                        n_questions=n_choices=n_routes=0
+                        def view_answers():
+                            return page.evaluate("""()=>[...document.querySelectorAll('main .exercise')].map(c=>({text:c.querySelector('.feedback').textContent,pressed:[...c.querySelectorAll('.answer-option')].map(b=>b.getAttribute('aria-pressed'))}))""")
+                        def answer_records():
+                            return page.evaluate("()=>JSON.stringify(records)")
+                        for section in range(1,8):
                             sid=f"R3-3.{section}"
                             page.evaluate("(id)=>go(lessons.findIndex(l=>l.id===id))",sid)
-                            qs=page.evaluate("()=>[lessons[index],...lessons[index].extra_questions].map(q=>({feedback:q.feedback,correct:q.correct,options:q.options}))")
-                            assert len(qs)==4
+                            qs=page.evaluate("()=>[lessons[index],...lessons[index].extra_questions].map(q=>({feedback:q.feedback,correct:q.correct,options:q.options,assessment:!!q.assessment}))")
+                            assert len(qs)==(12 if section==7 else 4)
+                            # Fresh section: no revealed answers or review links before answering.
+                            assert page.locator('[id^="recovery-links-"]').count()==0
                             for i,qdata in enumerate(qs):
                                 f=page.locator('#feedback' if i==0 else f'#extra-{i-1}')
                                 card=f.locator('xpath=ancestor::section[contains(@class,"exercise")][1]')
-                                assert page.locator(f'#recovery-links-{i}').count()==0
-                                for j in range(3):
-                                    card.locator('.answer-option').nth(j).click()
-                                    assert qdata['feedback'][j] in f.text_content(),(sid,i,j)
-                                    assert '正解：'+qdata['options'][qdata['correct']] in f.text_content()
-                                    assert page.locator(f'#recovery-links-{i} button').count()==1
-                                    assert sid.replace('R3-','') in page.locator(f'#recovery-links-{i} button').inner_text()
-                                # Self-page review links should scroll to the relevant body without destroying answers.
-                            page.locator('#recovery-links-3 button').first.click()
-                            assert page.evaluate("lessons[index].id")==sid
-                            assert page.locator('#lesson-prose').is_visible()
-                            assert page.locator('#recovery-self-back').is_visible()
-                            page.locator('#recovery-self-back').click()
-                            assert qs[3]['feedback'][2] in page.locator('#extra-2').text_content()
-                        print("PASS 24 page questions / 72 choice explanations and review links",width,flush=True)
+                                opts=card.locator('.answer-option')
+                                assert opts.count()==len(qdata['options'])==3
+                                n_questions+=1
+                                for j in range(len(qdata['options'])):
+                                    opts.nth(j).click()
+                                    actual=f.text_content()
+                                    assert qdata['feedback'][j] in actual,(sid,i,j)
+                                    assert '正解：'+qdata['options'][qdata['correct']] in actual
+                                    assert '考え方：' in actual
+                                    assert ('選んだ答えについて：' in actual)==(j!=qdata['correct'])
+                                    assert opts.nth(j).get_attribute('aria-pressed')=='true'
+                                    assert page.locator(f'#recovery-links-{i} button').count()>0
+                                    if qdata['assessment']:
+                                        record=page.evaluate("(key)=>records[key]",f"{sid}/{i}")
+                                        assert record['first_status']==('correct' if qdata['correct']==0 else 'wrong'),(sid,i,record)
+                                    n_choices+=1
+                                # Exercise the answer-reveal control as well as an incorrect choice.
+                                # Preserve the revealed/selected distinction and first-attempt status.
+                                if i%2==0:
+                                    card.locator(':scope > button').click()
+                                    assert page.evaluate("(key)=>records[key].status",f"{sid}/{i}")=='revealed'
+                                    assert '正解：' in f.text_content()
+                                else:
+                                    opts.nth((qdata['correct']+1)%3).click()
+                                    assert page.evaluate("(key)=>records[key].status",f"{sid}/{i}")=='wrong'
+                                links=page.locator(f'#recovery-links-{i} button')
+                                destinations=[links.nth(j).inner_text() for j in range(links.count())]
+                                for j,destination in enumerate(destinations):
+                                    before=view_answers()
+                                    rec_before=answer_records()
+                                    target="R3-"+destination.split()[0]
+                                    links.nth(j).click()
+                                    assert page.evaluate("lessons[index].id")==target,(sid,i,j,target)
+                                    assert page.locator('#lesson h1').inner_text()==destination.split(' ',1)[1]
+                                    assert page.locator('#lesson-prose').is_visible()
+                                    ret=page.locator('#recovery-self-back' if target==sid else '#recovery-back')
+                                    assert ret.is_visible()
+                                    ret.click()
+                                    assert page.evaluate("lessons[index].id")==sid
+                                    assert view_answers()==before,(sid,i,j,'answer display not retained')
+                                    assert answer_records()==rec_before,(sid,i,j,'answer record changed on review')
+                                    assert page.evaluate("document.activeElement.matches('.answer-option[aria-pressed=true]')")
+                                    n_routes+=1
+                            # Verify all 3 worked-example answer sections remain collapsed until opened.
+                            if section==7:
+                                prose=page.locator('#lesson-prose')
+                                assert prose.locator('pre.prediction').count()==3
+                                details=prose.locator('details.chapter3-layer')
+                                assert details.count()==5
+                                for i in range(details.count()):
+                                    d=details.nth(i)
+                                    assert d.get_attribute('open') is None
+                                    d.locator('summary').click()
+                                    assert d.get_attribute('open') is not None
+                                    d.locator('summary').click()
+                        assert (n_questions,n_choices)==(36,108)
+                        print("PASS 36 questions / 108 choices /",n_routes,"review links and exact answer/record restoration",width,flush=True)
+                        # Nested review: chapter-end -> target -> same section -> target -> original.
                         page.evaluate("go(lessons.findIndex(l=>l.id==='R3-3.7'))")
-                        for i in range(12):
-                            f=page.locator('#feedback' if i==0 else f'#extra-{i-1}')
-                            q=f.locator('xpath=ancestor::section[contains(@class,"exercise")][1]')
-                            q.locator('.answer-option').first.click()
-                            assert page.locator(f'#recovery-links-{i} button').count()>0,i
-                        page.locator('#recovery-links-11 button').first.click()
+                        page.locator('.exercise').first.locator('.answer-option').first.click()
+                        original=view_answers()
+                        page.locator('#recovery-links-0 button').first.click()
+                        page.locator('.exercise').first.locator('.answer-option').first.click()
+                        intermediate=view_answers()
+                        page.locator('#recovery-links-0 button').first.click()
+                        page.locator('#recovery-self-back').click()
+                        assert view_answers()==intermediate
                         page.locator('#recovery-back').click()
-                        assert page.evaluate("lessons[index].id")=="R3-3.7"
+                        assert view_answers()==original
+                        print("PASS nested review return and three worked-example disclosure checks",width,flush=True)
                         if width==393:
                             assert page.locator('.course-switch').bounding_box()['height']<155
                     page.evaluate("go(lessons.findIndex(l=>l.id==='R3-3.1'))")

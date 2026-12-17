@@ -108,17 +108,75 @@ def main():
             # Recovery links only on revealed feedback, not before answering.
             review={next(l["id"] for l in base if l.get("stable_id")==p["id"])+"/"+str(p["index"]):p["review"] for p in PATCH["feedback"]}
             addon="""<script>
-(()=>{const targets=REVIEW;let back=null;
-function draw(){
-const l=lessons[index];if(!l)return;
-for(const [k,ids] of Object.entries(targets)){
-if(!k.startsWith(l.id+'/'))continue;
-const i=Number(k.split('/')[1]),f=document.getElementById(i===0?'feedback':'extra-'+(i-1));
-if(!f||!f.textContent.trim()||document.getElementById('recovery-links-'+i))continue;
-const d=document.createElement('div');d.id='recovery-links-'+i;d.className='actions';const p=document.createElement('p');p.textContent='復習する節（本文の説明に戻る）';d.append(p);
-for(const id of ids){const t=lessons.find(x=>x.id===id);const b=document.createElement('button');b.type='button';b.textContent=id.replace('R3-','')+' '+t.title;b.onclick=()=>{if(id===l.id){document.getElementById('lesson-prose').scrollIntoView({block:'start'});let old=document.getElementById('recovery-self-back');if(old)old.remove();const ret=document.createElement('button');ret.id='recovery-self-back';ret.type='button';ret.textContent='元の確認問題に戻る';ret.onclick=()=>{f.closest('.exercise')?.scrollIntoView({block:'start'});ret.remove()};document.getElementById('lesson-prose').before(ret);return}back={id:l.id,i};go(lessons.findIndex(x=>x.id===id));draw()};d.append(b)}f.after(d)
+(()=>{
+const targets=REVIEW, stack=[];
+const feedbackAt=i=>document.getElementById(i===0?'feedback':'extra-'+(i-1));
+const cardAt=i=>feedbackAt(i)?.closest('.exercise');
+const rec=(id,i)=>JSON.stringify(records[id+'/'+i]??null);
+function snapshot(id){
+ return [...document.querySelectorAll('main .exercise')].map((card,i)=>{
+  const f=feedbackAt(i);
+  return {i,text:f?.textContent||'',pressed:[...card.querySelectorAll('.answer-option')].map(b=>b.getAttribute('aria-pressed')),record:rec(id,i),label:card.querySelector('.previous-answer')?.textContent||''};
+ }).filter(x=>x.text.trim());
 }
-if(back && l.id!==back.id && !document.getElementById('recovery-back')){const b=document.createElement('button');b.id='recovery-back';b.type='button';b.textContent='元の章末問題に戻る';b.onclick=()=>{const dest=back;back=null;go(lessons.findIndex(x=>x.id===dest.id));const f=document.getElementById(dest.i===0?'feedback':'extra-'+(dest.i-1));f?.closest('.exercise')?.scrollIntoView({block:'start'})};document.querySelector('#lesson h1')?.after(b)}
+function restore(frame){
+ for(const a of frame.answers){
+  const f=feedbackAt(a.i), card=cardAt(a.i);
+  if(!f||!card||f.textContent.trim()||rec(frame.id,a.i)!==a.record)continue;
+  // Display restoration only: never call answer/recordAnswer or regrade.
+  [...card.querySelectorAll('.answer-option')].forEach((b,j)=>b.setAttribute('aria-pressed',a.pressed[j]||'false'));
+  f.textContent=a.text;
+  const label=card.querySelector('.previous-answer');
+  if(label&&a.label)label.textContent=a.label;
+ }
+}
+function navigate(id,i){
+ const l=lessons[index];
+ stack.push({id:l.id,i,answers:snapshot(l.id)});
+ if(id!==l.id)go(lessons.findIndex(x=>x.id===id));
+ draw();
+ const ret=document.getElementById(id===l.id?'recovery-self-back':'recovery-back');
+ if(ret){ret.focus({preventScroll:true});ret.scrollIntoView({block:'start'});}
+}
+function back(){
+ const frame=stack.pop();
+ if(!frame)return;
+ if(lessons[index].id!==frame.id)go(lessons.findIndex(x=>x.id===frame.id));
+ restore(frame);
+ draw();
+ const card=cardAt(frame.i);
+ if(card){
+  const focus=card.querySelector('.answer-option[aria-pressed="true"]')||card.querySelector('.answer-option');
+  focus?.focus({preventScroll:true});
+  card.scrollIntoView({block:'start'});
+ }
+}
+function draw(){
+ const l=lessons[index],prose=document.getElementById('lesson-prose');
+ if(!l||!prose)return;
+ for(const [k,ids] of Object.entries(targets)){
+  if(!k.startsWith(l.id+'/'))continue;
+  const i=Number(k.split('/')[1]),f=feedbackAt(i);
+  if(!f||!f.textContent.trim()||document.getElementById('recovery-links-'+i))continue;
+  const d=document.createElement('div');d.id='recovery-links-'+i;d.className='actions';
+  const p=document.createElement('p');p.textContent='復習する節（本文の説明に戻る）';d.append(p);
+  for(const id of ids){
+   const t=lessons.find(x=>x.id===id),b=document.createElement('button');
+   b.type='button';b.textContent=id.replace('R3-','')+' '+t.title;
+   b.onclick=()=>navigate(id,i);
+   d.append(b);
+  }
+  f.after(d);
+ }
+ const frame=stack.at(-1), wanted=frame?(frame.id===l.id?'recovery-self-back':'recovery-back'):null;
+ for(const id of ['recovery-back','recovery-self-back']){
+  if(id!==wanted)document.getElementById(id)?.remove();
+ }
+ if(frame&&!document.getElementById(wanted)){
+  const b=document.createElement('button');b.id=wanted;b.type='button';
+  b.textContent='元の問題に戻る（'+frame.id.replace('R3-','')+'）';
+  b.onclick=back;prose.before(b);
+ }
 }
 new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:true,subtree:true,characterData:true});draw();
 })();
