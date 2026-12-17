@@ -1,0 +1,334 @@
+{
+  "schema": "r8-q2-reader-limited-independent-v1",
+  "date": "2026-12-18",
+  "candidate": "be08ca7683fcd02e480d1ed8ff5a624c758675e1",
+  "reviewed_head": "34867f6d052cd75bbc0ebcc0ca6c2d65c1492d1b",
+  "request_blob": "35259c3dbce80eaacbf19af88184c87d8123ed4f",
+  "source": "cbfe88b3b37b0dec5281a5292a8288455d9d1ab6",
+  "baseline_blob": "2dea7b8b37c7d3042d96301b8b19c910c789dd0d",
+  "candidate_blobs": {
+    "json": "42bbcc821aef7ef90ee2bdb54e3ff659fba5f1c7",
+    "html": "fe49f90a01ffaf9d14cfec1c62ce7556a17a445b"
+  },
+  "verdict": "conditional",
+  "chapter_results": [
+    {
+      "chapter": "A01",
+      "verdict": "pass",
+      "pages": 5,
+      "questions": 12,
+      "required": 10,
+      "scope": "fixed manuscript educational approval only",
+      "reason": "A0101/02 core actual repairs confirmed. Natural entry, roles, symbols, units/runtime input, distinct modes, controlled same implementation test and regression table. Optional old unit/runtime input assessment accepted with explicit prioritization; same-model table is meaning equivalent, interactive operation not fully equivalent. Nonblocking future refinement: replace exact-taught scanner example with unseen boundary when next changing question; define 非負整数 and initial print/newline in plain language at point of use."
+    },
+    {
+      "chapter": "A02",
+      "verdict": "conditional",
+      "pages": 4,
+      "questions": 13,
+      "required": 12,
+      "groups": [
+        "R-A02-01",
+        "R-A02-02",
+        "R-BATCH-01"
+      ]
+    },
+    {
+      "chapter": "A03",
+      "verdict": "conditional",
+      "pages": 3,
+      "questions": 12,
+      "required": 11,
+      "groups": [
+        "R-A03-01",
+        "R-BATCH-01"
+      ]
+    },
+    {
+      "chapter": "A04",
+      "verdict": "conditional",
+      "pages": 4,
+      "questions": 10,
+      "required": 9,
+      "groups": [
+        "R-A04-01",
+        "R-BATCH-01"
+      ]
+    }
+  ],
+  "prior_nine": {
+    "A0101": "closed; optional unit/runtime item deliberate with later A04 mandatory input; no literal duplication requirement",
+    "A0102": "closed in meaning; static table acceptable for comparison; no claim old interaction same",
+    "A0201": "partially resolved; R-A02-02",
+    "A0202": "partially resolved; R-A02-01/02",
+    "A0301": "partially resolved; R-A03-01",
+    "A0302": "closed; a-q8 old binding, a-rhs changed, a-q3 multi-step, a-bound changed, a-q6 clear",
+    "A0401": "partially resolved; R-A04-01",
+    "A0402": "core restored; transfer residual R-A04-01",
+    "BATCH01": "partially resolved; R-BATCH-01"
+  },
+  "criteria": {
+    "C1": "pass scoped introductions and contexts; 4 actual introduction arrays and part I intro read, part II checked indirect",
+    "C2": "conditional; fee referent and physical line",
+    "C3": "conditional; semicolon/simple statement and first def/indent explanation; nonnegative integer minor",
+    "C4": "conditional; precedence causal error, frame timing",
+    "C5": "conditional; caption branches vs table, frame timing",
+    "C6": "conditional; A02/A03/A04 mandatory selection; no evidence human timing",
+    "C7": "conditional; exact-taught items remain and specific old required skills not directly assessed; A01 enough transfer for fixed approval",
+    "C8": "pass basic visibility/links/recovery in fixed scoped candidate; no claim reload on recovery page or full actual clicks. Optional advanced contents not prerequisite for current required tasks."
+  },
+  "findings": [
+    {
+      "id": "R-A02-01",
+      "severity": "important",
+      "chapter": "A02",
+      "prior": [
+        "A0201",
+        "A0202"
+      ],
+      "criteria": [
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "locations": [
+        "precedence body last paragraph",
+        "precedence model figcaption",
+        "expr-op",
+        "val-optional",
+        "val-literal-mixed"
+      ],
+      "evidence": "本文『printは表示を行ってNoneを返すため、+の左右にある二つのprintは左側から実行されます』は因果が誤り。左→右の評価順序はPythonの規則でありprintの戻り値に依存しない。Noneはその後の加算失敗の理由。模型は2列表なのにfigcaptionには『枝は実行時刻ではありません』が残る。式の構造と評価順を区別する必須設問がない。val-optionalは部分式の識別だけ。",
+      "correction": "評価順序の規則とNoneの加算失敗を分離。たとえばprint(左)+print(右)の左右評価→加算を順に記述。図を枝付きにするか表のcaptionを実物に合わせる。val-optionalを新しい構造/評価順の識別問題に置換し、部分式の測定を統合する。",
+      "acceptance": "説明から左、右、TypeErrorの順を再構成でき、戻り値が異なる呼出しでも評価順規則は変わらないと判断できる。図とcaption一致。新設問は既習だけで解ける。既存実行タプル不変なら再実行不要。"
+    },
+    {
+      "id": "R-A02-02",
+      "severity": "important",
+      "chapter": "A02",
+      "prior": [
+        "A0201",
+        "A0202",
+        "BATCH01"
+      ],
+      "criteria": [
+        "C3",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "locations": [
+        "value-type",
+        "expr-op",
+        "arith-box",
+        "val-id",
+        "val-assoc",
+        "val-delimiter",
+        "val-literal-mixed",
+        "val-expr",
+        "val-error"
+      ],
+      "evidence": "literal/mixed新問・0.1+0.2・除算選択・負数の未見例は修復。なお旧valueの『同じ出力の値・型の違い』の直接必須測定なし、val-idは番号の保存、val-typeは連結。val-delimiterは引用符と記号の役割という独自技能だが任意。val-assocは本文の完全同一コード、A02必須12/13。val-exprは構文成立分類、val-errorは前の行が実行されるかで異なるので両方を重複扱いしない。負数の床/剰余は例で理解可能だが一般的なゼロ除算説明より先に『整数同士の//と%は整数』と無条件に述べる。",
+      "correction": "同じ画面出力を生む数・文字列の型と記述をval-idまたはval-literal-mixedに統合、val-delimiterを必須の演算子識別に統合またはval-assoc同一コードの復習との入替。累乗は未見の値へ。非ゼロ除数の条件を先に示す。負除数の剰余符号・float床除算・単項マイナスと累乗の特殊な結合は現章の任意参照として小さく復元するか、実在する後続参照の受入条件付きに延期。",
+      "acceptance": "必須問題数を増やさず、リテラル・同一表示/異なる型・記号・被演算子・混合型・構造/評価順を直接または統合で確認。任意参照を開かなくても必須問題に答えられる。"
+    },
+    {
+      "id": "R-A03-01",
+      "severity": "important",
+      "chapter": "A03",
+      "prior": [
+        "A0301",
+        "BATCH01"
+      ],
+      "criteria": [
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "locations": [
+        "a3 physical/logical paragraph",
+        "a-lines",
+        "a-comment",
+        "a1 details"
+      ],
+      "evidence": "a1の導入順は解消（名前/代入を例2前、コンマを例3前）。ただしa3『画面に見える一行一行を物理行』は狭幅表示で自動折返しした表示行とソースの改行を区別できない。『セミコロン』『単純文』が未説明のまま論理行説明に入り、同じ箇所を復習先とするa-linesも論理行数を直接測らない。旧必須の引用符内#はa-commentへ復元されたが任意。",
+      "correction": "物理行=ソース上の改行で区切った行（画面の折返しは別）、セミコロン=;、ここでいう単純文=一つの論理行に置ける種類の文、複合文はA04/A05で詳説、と明示。a-linesで物理・論理・文数を統合する。a-commentは既習引用符内の記号とコメントを識別する独自技能なので、既存a-q4等に統合または他の冗長項目との入替で必須にする。delによる束縛解除と型/クラス/インスタンスの詳細は本章必須ではない。delはa3任意補足または後続の実在節への明示的延期、クラス/インスタンスは後続オブジェクト章の受入台帳に保持。",
+      "acceptance": "狭幅でも物理行を誤カウントしない。a-linesの解説だけで三分類を再構成でき、コメント内/外の#の違いを測定できる。未制作の後続節を完成済みリンクとして示さない。"
+    },
+    {
+      "id": "R-A04-01",
+      "severity": "important",
+      "chapter": "A04",
+      "prior": [
+        "A0401",
+        "A0402",
+        "BATCH01"
+      ],
+      "criteria": [
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "locations": [
+        "functions first explanation",
+        "call-frame table and prose",
+        "fn-badinput",
+        "fn-local",
+        "fn-contract"
+      ],
+      "evidence": "alias、2回呼出し、契約違反、負数stdinは修復。call-frameの表『加算後』の戻り値4は実際は次のreturnの実行時に返る（加算とreturnの時点が混同）。『ここではfeeへの局所的な代入がなく』は例4を表示する前に指示対象feeを導入していない。functionsは『コロンの次の行を字下げすると本体』とだけ述べ、複数行の字下げ範囲は後で説明。fn-badinputは教材に示された同じコード・同じabc,0,-2を再問する。",
+      "correction": "表に第1呼出し代入後(戻り値未確定)→return4→第2呼出し開始→代入後9→return9を区別。fee例の目的とコードの名前を先に短く説明。コロン/字下げの記号と複数行の所属を最初の例前に明確にする。fn-badinputは正の入力条件が異なる新しい例（例: 正の個数で60を割る、文字xyz/0/-3）に変更し、正常計算と仕様適合の違いを維持。",
+      "acceptance": "表・例・出力・本文の時点一致。呼出し終了前後と外側nを説明可能。新しい入力条件で三種類の失敗/違反を識別。改訂した設問の版とstdin検査を保存。"
+    },
+    {
+      "id": "R-BATCH-01",
+      "severity": "important",
+      "chapter": "A02–A04",
+      "prior": [
+        "BATCH01"
+      ],
+      "criteria": [
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "locations": [
+        "assessmentPlan",
+        "reviewLinks",
+        "old asset dispositions"
+      ],
+      "evidence": "47問の全共通解説・誤答説明・復習先を実読。全て有効な既習ページIDで、明白な無関係リンクはなし。44?ではなく必須42/47（A01 10,A02 12,A03 11,A04 9）、任意5。a-rhsは代入途中、a-q3は複数再束縛で別技能、両方維持可。val-expr/val-errorも別技能。旧同一データflow・modes・test/precedence/call-frame模型の一部は表で意味を保持、操作体験は完全同等でない。旧任意の段階的解答付き練習を現在は即時出力付き実例と章末フィードバックで代替。問題選択計画の旧定型理由とreader-author-batch4技能表は改訂後の判断を完全には反映していない。",
+      "correction": "A01は追加必須なし（単位の明示説明と任意entry-input-unitsを採用、実行時入力はA04必須にも継続）。A02/A03/A04は上記の置換/統合で必須数42を超えない目安、個数だけのノルマなし。復習先は改訂後の具体的説明を照合し、必要なら同章複数節。各旧残存資産を意味保持/任意参照/実在後続へ延期/操作非同等（理由付き）のいずれかで記録。説明だけなら採点版維持、採点変更は版別に保全。復習中の再読込時に戻り先が消えるのは既知の非承認範囲、通常往復検査済み。",
+      "acceptance": "変更問題の技能・必要性・解説・各誤答・復習先の対応が明示され、同一例の暗記だけに依存しない。既存の実ブラウザ証拠を再利用し変更リンク/問題版のみ必要な検査を行う。"
+    }
+  ],
+  "calibration": {
+    "method": "separate retrospective contrast calibration using actual previous and current manuscript fragments; expectation checked against prior defect acceptance after classification; not blind (reviewer knows prior review); no separate blinded case packet located in retrieved request. No human trial.",
+    "cases": [
+      {
+        "case": "v7 a1 three named examples before explanation vs current first width=8 explained before named example",
+        "judgment": "old defect C3/C5; current pass",
+        "expected": "prior A0301 requires pre-example minimum; matched"
+      },
+      {
+        "case": "v7 expect-entry changed literals per condition vs current fixed A/B comparison table",
+        "judgment": "old incomplete C4/C7; current meaningful equivalent pass",
+        "expected": "A0102 allows equivalent table, not mandatory exact interactive recreation; matched"
+      },
+      {
+        "case": "current a-q8 failure moment vs subsequent print",
+        "judgment": "pass: old x remains9; last print not run",
+        "expected": "A0302 failed RHS acceptance; matched"
+      },
+      {
+        "case": "current precedence says None return causes left-first",
+        "judgment": "defect C4 independent of output correctness",
+        "expected": "prior A0202 requires distinct structure and evaluation order; matched"
+      },
+      {
+        "case": "current call-frame 加算後→returned4",
+        "judgment": "defect C5: return still pending",
+        "expected": "C5 actual state and display correspondence; matched"
+      },
+      {
+        "case": "val-expr vs val-error",
+        "judgment": "both valid distinct targets; avoid over-rejection",
+        "expected": "BATCH01 distinct assessment skill criterion; matched"
+      }
+    ],
+    "limit": "Retrospective known contrasts are diagnostic, not a validated defect detection sensitivity or blinded score."
+  },
+  "representative_reader_reconstruction": [
+    {
+      "page": "entry-run/expect-entry",
+      "result": "photo dates11,15,18; for A/B fixed 320 vs 80*n at n=3 expected240; A320/B240, same implementation; pass"
+    },
+    {
+      "page": "value-type",
+      "result": "12 and \"12\" both display12 but different value/type; 7+0.5 returns float7.5; pass teaching, residual direct assessment"
+    },
+    {
+      "page": "precedence",
+      "result": "6+4*5 has 4*5 as right subtree; print(left)+print(right) prints left/right then TypeError; current explanation incorrectly attributes order to None; fail C4"
+    },
+    {
+      "page": "a2/a3",
+      "result": "p6,q6→p8→q18; x9 stays bound at failed division, last print skipped; NameError distinct from None; pass; physical line definition needs repair"
+    },
+    {
+      "page": "call-frame/input-convert",
+      "result": "f(5)7/f(8)10/outside20; input abc conversion fail, 0 division fail, -2 gives -6.0 but violates positive domain; pass core; return table moment and unseen test residual"
+    }
+  ],
+  "legacy_disposition": {
+    "preserved": "old 27 goals and prior 67 edges/0 external (route blob c4c9e99 unchanged); current actual explanations reviewed against prior v7 independent old sources, author batch4 crosswalk; 173 questions need not be restored literally",
+    "equivalent": "mode comparison, same implementation comparison, negative floor number line explanation, data flow and nested call structural tables adequate in core meaning",
+    "deferred_or_optional": "negative divisor/float floor/unary power reference, del, class-instance, Unicode len and repr/str roundtrip advanced lookup. Author should retain precise destination and actual availability, do not imply current full coverage.",
+    "not_equivalent": "old interactive models not physically reproduced; old individual question/diagram feedback equivalence not exhaustive; accepted static semantic equivalents where learning action not essential. Retain original assets in fixed source."
+  },
+  "assessment": {
+    "scope_total": 47,
+    "required": 42,
+    "optional": 5,
+    "required_fraction": 0.8936170212765957,
+    "all_47_prompt_choices_explanations_feedback_links_read": true,
+    "mandatory_judgment": "A01 10/12 pass; optional entry-input-units is deliberate tradeoff, covered in prose and later mandatory input. A02 12/13 needs better selection and transfer. A03 11/12 integrate comment rather than increase. A04 9/10 substitute unseen domain case. a-rhs/a-q3 and val-expr/val-error distinct; no mechanical ratio target."
+  },
+  "checks": {
+    "all_16_body_pages_and_four_intro_arrays_read": true,
+    "part_intro_I_read": true,
+    "scope_examples": 68,
+    "actual_fixed_candidate_ci": {
+      "run": 50151093813,
+      "job": 154648679119,
+      "checkout_confirmed": true,
+      "job_success": true,
+      "new_examples": 2,
+      "exact_reused_tuples_independently_counted": 91,
+      "all_questions_revealed": 93,
+      "all_links_displayed": 110,
+      "all_incorrect_feedback": 181,
+      "widths": [
+        360,
+        393,
+        768,
+        1280
+      ],
+      "actual_return_representative": "a-q8 all four widths; focus/answers/reload after return preserved",
+      "test_blob": "fa56d0f0337e3bbfa8b1ee626cd5f43462c79b60"
+    },
+    "embedded_json_equal": true,
+    "js_parse": true,
+    "invalid_review_link_ids": 0,
+    "actual_review_link_count": 110,
+    "wrong_choice_feedback_nonempty": 181,
+    "limits": "No new independent execution; actual CI source/logs and exact candidate checked. 110 links DOM checked, not all clicked. Recovery page reload return not guaranteed. No actual personal data, physical devices, human trial, or exhaustive old 173 question comparison. No A05+ approval."
+  },
+  "decision": "A01 fixed candidate educational approval; A02–A04 targeted conditional. Five local groups (4 content/assessment + one cross-cutting selection) only, not all nine repeat. Preserve common pass. Independent A01 approval applies to 5 body pages + chapter intro/assessment as fixed, not whole route. Drafting A05+ continues with prerequisites. No main merge/publication.",
+  "approval": {
+    "chapters": [
+      "A01"
+    ],
+    "body_pages": [
+      "entry-run",
+      "entry-data",
+      "entry-language",
+      "entry-modes",
+      "expect-entry"
+    ],
+    "other_chapters": 0,
+    "full_routes": false,
+    "publication": false,
+    "production_migration": false
+  },
+  "next_thinking": {
+    "level": "中",
+    "reason": "残る5群の具体的な局所修正と受入条件が明確。後続章の新規広範制作は別途高。"
+  }
+}
