@@ -79,6 +79,19 @@ try:
                 # Clear test-only new state so actual attempt checks below are independent.
                 page.evaluate('(k)=>localStorage.removeItem(k)',key)
                 page.reload()
+            # Check all incorrect-choice explanations on a fresh test context at 393px.
+            if width==393:
+                for c in data['chapters']:
+                    go(c['id']+'-end')
+                    for q in c['questions']:
+                        card=page.locator(f'[data-question="{q[0]}@v6"]')
+                        for i in range(len(q[4])):
+                            if i==q[5]: continue
+                            card.locator('button').nth(i).click()
+                            assert data['optionFeedback'][q[0]][i] in card.locator('.answer').inner_text(), (q[0],i)
+                print('All incorrect choices display targeted feedback',sum(len(q[4])-1 for q in allq.values()),flush=True)
+                page.evaluate('(k)=>localStorage.removeItem(k)',key)
+                page.reload()
             go('A03-end')
             card=page.locator('[data-question="a-q8@v6"]')
             assert not card.locator('.answer').is_visible()
