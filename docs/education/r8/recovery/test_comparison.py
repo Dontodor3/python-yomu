@@ -145,6 +145,120 @@ try:
                 assert not errors,(file,width,errors)
                 checks.append([file,width])
                 ctx.close()
+
+        # Controlled comparison: fresh context, exact section titles (old captures ended on 3.1).
+        # Public v13.23 has no deployment section; do not label an unrelated page as equivalent.
+        visual=[]
+        pages=[("public.html","entry","1.1","コンピュータは何をするのか"),
+               ("r7.html","entry","R3-1.1","コードを実行すると何が起こるか"),
+               ("r8.html","entry","entry-run","1.1　コンピュータに仕事を指定する"),
+               ("recovery.html","entry","R3-1.1","コードを実行すると何が起こるか"),
+               ("r7.html","deploy","R3-26.4","開発したものを利用できる場所へ置く"),
+               ("r8.html","deploy","deploy","12.1　成果物・実行環境・利用者"),
+               ("recovery.html","deploy","R3-26.4","開発したものを利用できる場所へ置く")]
+        for width in (393,1280):
+            for file,target,sid,title in pages:
+                ctx=browser.new_context(viewport={"width":width,"height":900})
+                page=ctx.new_page();errors=[];page.on("pageerror",lambda x:errors.append(str(x)))
+                is_r8=file=="r8.html"
+                page.goto(base+file+("" if is_r8 else "#lesson/"+sid))
+                if is_r8:
+                    # Use actual menu controls, not a renamed screenshot of another page.
+                    if width==393 and not page.locator('#toc').is_visible():page.locator('#menu').click()
+                    page.locator('#search').fill(title.split("　")[-1])
+                    page.locator('[data-page="'+sid+'"]').click()
+                h=page.locator('#page h1' if is_r8 else '#lesson h1')
+                h.wait_for()
+                assert h.inner_text()==title,(file,target,h.inner_text(),title)
+                if not is_r8:assert page.evaluate("lessons[index].id")==sid
+                else:assert page.evaluate("current")==sid
+                prose=page.locator('#page' if is_r8 else '#lesson-prose')
+                assert prose.is_visible()
+                page.evaluate("window.scrollTo(0,0)")
+                page.wait_for_function("window.scrollY===0")
+                prefix=f"{file[:-5]}-{target}-{width}"
+                page.screenshot(path=str(out/f"{prefix}-top.png"),animations="disabled")
+                assert h.inner_text()==title
+                first_code=page.locator('#page .example-code' if is_r8 else '#lesson-prose pre')
+                code_y=None
+                if first_code.count():
+                    code_y=round(first_code.first.evaluate("e=>e.getBoundingClientRect().top+scrollY"))
+                top=round(h.evaluate("e=>e.getBoundingClientRect().top+scrollY"))
+                visual.append({"file":file,"target":target,"id":sid,"title":title,"width":width,
+                               "heading_y":top,"first_code_y":code_y,"top_capture":prefix+"-top.png"})
+                if target=="deploy":
+                    # Compare the mechanism/observed-response explanations, not unrelated intros.
+                    detail=prose.get_by_text("配備後に何を確かめるのか" if is_r8 else "公開条件の模擬判定",exact=True)
+                    detail.evaluate("e=>e.scrollIntoView({block:'start'})")
+                    page.screenshot(path=str(out/f"{prefix}-mechanism.png"),animations="disabled")
+                    assert h.inner_text()==title
+                if file=="recovery.html":
+                    # All representative questions, including optional and the five-choice item.
+                    qs=page.evaluate("()=>[lessons[index],...lessons[index].extra_questions].map(q=>({feedback:q.feedback,correct:q.correct,options:q.options,required:q.required}))")
+                    assert len(qs)==(8 if target=="entry" else 3)
+                    assert sum(q["required"] for q in qs)==(5 if target=="entry" else 3)
+                    def displayed():
+                        return page.evaluate("""()=>[...document.querySelectorAll('main .exercise')].map(c=>({text:c.querySelector('.feedback').textContent,pressed:[...c.querySelectorAll('.answer-option')].map(b=>b.getAttribute('aria-pressed'))}))""")
+                    n=routes=0
+                    assert page.locator('[id^="recovery-links-"]').count()==0
+                    for i,q in enumerate(qs):
+                        f=page.locator('#feedback' if i==0 else f'#extra-{i-1}')
+                        card=f.locator('xpath=ancestor::section[contains(@class,"exercise")][1]')
+                        opts=card.locator('.answer-option')
+                        assert opts.count()==len(q["options"])
+                        for j,opt in enumerate(q["options"]):
+                            opts.nth(j).click()
+                            assert q["feedback"][j] in f.text_content()
+                            assert '正解：'+q["options"][q["correct"]] in f.text_content()
+                            assert '考え方：' in f.text_content()
+                            assert ('選んだ答えについて：' in f.text_content())==(j!=q["correct"])
+                            assert opts.nth(j).get_attribute('aria-pressed')=='true'
+                            n+=1
+                        if i==0:
+                            opts.nth((q["correct"]+1)%len(q["options"])).click()
+                            card.evaluate("e=>e.scrollIntoView({block:'start'})")
+                            page.screenshot(path=str(out/f"{prefix}-feedback.png"),animations="disabled")
+                        # Check every actual review destination, including other-section returns.
+                        links=page.locator(f'#recovery-links-{i} button')
+                        assert links.count()>0
+                        for j in range(links.count()):
+                            before=displayed(); rec=page.evaluate("JSON.stringify(records)")
+                            destination=links.nth(j).inner_text()
+                            destid="R3-"+destination.split()[0]
+                            links.nth(j).click()
+                            assert page.evaluate("lessons[index].id")==destid
+                            assert page.locator('#lesson h1').inner_text()==destination.split(' ',1)[1]
+                            page.locator('#recovery-self-back' if destid==sid else '#recovery-back').click()
+                            assert page.evaluate("lessons[index].id")==sid
+                            assert displayed()==before
+                            assert page.evaluate("JSON.stringify(records)")==rec
+                            assert page.evaluate("document.activeElement.matches('.answer-option[aria-pressed=true]')")
+                            routes+=1
+                    assert n==(26 if target=="entry" else 9)
+                    assert routes==(9 if target=="entry" else 4)
+                    assert page.locator('.brand').inner_text()=="Pythonを読む ｜ 回復試読版"
+                    print(f"PASS {target}: {len(qs)} questions / {n} choices / {routes} review routes at {width}",flush=True)
+                assert not errors,(file,target,errors)
+                ctx.close()
+        # Actual local HTTP observation for the educational example, only loopback.
+        import tempfile, urllib.request
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for folder,version in (("trial","v2"),("production-model","v1")):
+                (root/folder).mkdir()
+                (root/folder/"version.json").write_text(json.dumps({"version":version},separators=(",",":")))
+            fixture=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=tmp))
+            th=threading.Thread(target=fixture.serve_forever,daemon=True);th.start()
+            observed={}
+            try:
+                for folder,expected in (("trial","v2"),("production-model","v1")):
+                    with urllib.request.urlopen(f"http://127.0.0.1:{fixture.server_port}/{folder}/version.json",timeout=5) as response:
+                        received=json.loads(response.read())
+                        assert response.status==200 and received=={"version":expected}
+                        observed[folder]={"status":response.status,"body":received}
+            finally:fixture.shutdown();fixture.server_close();th.join()
+        e["controlled_representatives"]={"screens":visual,"public_deploy":"no corresponding section in pinned public source","local_http_observation":observed}
+        print("PASS controlled representative captures",len(visual),"and isolated static HTTP observations",observed,flush=True)
         browser.close()
     e['browser']={"status":"passed","checks":checks,"note":"representative routes and two widths, not full visual or human quality evaluation"}
     (out/'evidence.json').write_text(json.dumps(e,ensure_ascii=False,indent=2))

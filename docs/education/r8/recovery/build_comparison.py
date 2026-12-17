@@ -11,6 +11,10 @@ assert PATCH["source"]==SOURCE and PATCH["mode"]=="local-edit"
 # Preserve the prior representative additions outside chapter 3.
 PATCH["insertions"]=[x for x in PREVIOUS["insertions"] if x["id"] in ("run","deploy")]+PATCH["insertions"]
 PATCH["feedback"]=[x for x in PREVIOUS["feedback"] if x["id"]=="entry-check"]+PATCH["feedback"]
+REP=json.loads((HERE/"entry-deploy-revision.json").read_text())
+assert REP["source"]==SOURCE and REP["mode"]=="local-edit"
+assert all(x["id"] in ("run","deploy") for k in ("insertions","replacements","feedback") for x in REP[k])
+for k in ("insertions","replacements","feedback"):PATCH[k]+=REP[k]
 def data(s,k):
     m=re.search(r'(<script type="application/json" id="'+k+r'">)(.*?)(</script>)',s,re.S)
     assert m,k
@@ -189,7 +193,8 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
                 result=result.replace(key,key+"-recovery-example")
             # Compact mobile menu without removing any controls; label this representative truthfully.
             result=result.replace("</head>",'<style>.feedback{white-space:pre-line;overflow-wrap:anywhere;line-height:1.7}@media(max-width:600px){.course-switch{display:flex!important;flex-wrap:wrap!important;gap:4px!important;align-items:center!important}.course-switch button{flex:0 0 auto!important;width:auto!important;min-width:0!important;white-space:nowrap!important;font-size:12px!important;padding:5px 8px!important;line-height:1.45!important}}</style></head>',1)
-            result=result.replace('<span class="brand">Pythonを読む ｜ ', '<span class="brand">Pythonを読む ｜ 回復試読・',1)
+            assert '<span class="brand">Pythonを読む ｜ R6・第1〜28章 改訂候補（R7-pilot1）</span' in result
+            result=result.replace('<span class="brand">Pythonを読む ｜ R6・第1〜28章 改訂候補（R7-pilot1）</span','<span class="brand">Pythonを読む ｜ 回復試読版</span',1)
             (out/"r7.html").write_text(original)
             (out/"recovery.html").write_text(result)
             frozen=(ROOT/"docs/education/r8/prototype/integrated-v7-headings.html").read_text()
