@@ -7510,9 +7510,13 @@
         "instruction": "整数比較でTrue/False、and/orは比較式に限定。コンテナの真偽・オペランド返却はF06へ",
         "assessment": "在庫0と5の経路",
         "implementation": [
+          "compare",
           "conditions",
-          "cond-boundary",
-          "cond-short"
+          "bool-logic",
+          "boundary",
+          "cond-compare",
+          "cond-contract",
+          "cond-or"
         ],
         "status": "representative producer/assessment; complete module not approved"
       },
@@ -7540,7 +7544,10 @@
         "instruction": "定義→引数評価→仮引数束縛→本体→戻り値→呼出し元。Noneと表示を分離。",
         "assessment": "returnなしの表示関数",
         "implementation": [
+          "call-basics",
           "functions",
+          "call-frame",
+          "fn-local",
           "fn-contract"
         ],
         "status": "representative producer/assessment; complete module not approved"
@@ -9560,6 +9567,1743 @@
         "ch2": "3f7cc791e83c882ff92e568eaaf4825e65c2c98f"
       },
       "decision": "closed author draft batch; no external legacy prerequisite; no full standard/fast route approval"
+    }
+  ],
+  "production_batches": [
+    {
+      "id": "v7-A01-A04",
+      "chapters": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "legacy_ids": [
+        "run",
+        "data-flow",
+        "language",
+        "run-modes",
+        "expect",
+        "entry-check",
+        "value",
+        "type",
+        "expr",
+        "operator",
+        "arith",
+        "precedence",
+        "value-check",
+        "name",
+        "name-rules",
+        "object-min",
+        "rebind",
+        "statement",
+        "unbound",
+        "state-check",
+        "call",
+        "return-value",
+        "define",
+        "call-frame",
+        "function-contract",
+        "input-convert",
+        "function-check"
+      ],
+      "goal_map": {
+        "run": [
+          "entry-run",
+          "entry-photo",
+          "entry-output"
+        ],
+        "data-flow": [
+          "entry-data",
+          "entry-meaning",
+          "entry-boundary",
+          "entry-direction"
+        ],
+        "language": [
+          "entry-language",
+          "entry-language-q"
+        ],
+        "run-modes": [
+          "entry-modes",
+          "entry-mode"
+        ],
+        "expect": [
+          "expect-entry",
+          "entry-expect",
+          "entry-fixed",
+          "entry-direction"
+        ],
+        "entry-check": [
+          "entry-output",
+          "entry-language-q",
+          "entry-mode",
+          "entry-expect"
+        ],
+        "value": [
+          "value-type",
+          "val-id"
+        ],
+        "type": [
+          "value-type",
+          "val-type"
+        ],
+        "expr": [
+          "expr-op",
+          "val-expr",
+          "val-print"
+        ],
+        "operator": [
+          "expr-op",
+          "val-operator"
+        ],
+        "arith": [
+          "arith-box",
+          "val-quot",
+          "val-negative"
+        ],
+        "precedence": [
+          "precedence",
+          "val-group",
+          "val-assoc"
+        ],
+        "value-check": [
+          "val-expr",
+          "val-error",
+          "val-print",
+          "val-group"
+        ],
+        "name": [
+          "a1",
+          "a-q1"
+        ],
+        "name-rules": [
+          "a1",
+          "a-q2"
+        ],
+        "object-min": [
+          "a2",
+          "a-q3",
+          "a-q7"
+        ],
+        "rebind": [
+          "a2",
+          "a-rhs",
+          "a-q6",
+          "a-q8"
+        ],
+        "statement": [
+          "a3",
+          "a-q4",
+          "a-lines",
+          "a-comment"
+        ],
+        "unbound": [
+          "a3",
+          "a-q5",
+          "a-bound"
+        ],
+        "state-check": [
+          "a-q3",
+          "a-q4",
+          "a-q6",
+          "a-q8",
+          "a-rhs"
+        ],
+        "call": [
+          "call-basics",
+          "fn-nested"
+        ],
+        "return-value": [
+          "call-basics",
+          "functions-display",
+          "fn-contract"
+        ],
+        "define": [
+          "functions",
+          "fn-timing",
+          "fn-return-ends"
+        ],
+        "call-frame": [
+          "call-frame",
+          "fn-local"
+        ],
+        "function-contract": [
+          "call-frame",
+          "fn-contract"
+        ],
+        "input-convert": [
+          "input-convert",
+          "fn-input",
+          "fn-badinput"
+        ],
+        "function-check": [
+          "fn-local",
+          "fn-contract",
+          "fn-input",
+          "fn-badinput",
+          "fn-return-ends"
+        ],
+        "compare": [
+          "compare",
+          "cond-compare"
+        ],
+        "if-basic": [
+          "conditions",
+          "conditions-base"
+        ],
+        "if-else": [
+          "if-else",
+          "cond-elif",
+          "cond-branch-name",
+          "conditions-two-if"
+        ],
+        "boolean-logic": [
+          "bool-logic",
+          "cond-bool"
+        ],
+        "short-circuit": [
+          "bool-logic",
+          "cond-short",
+          "cond-or"
+        ],
+        "nested-if": [
+          "if-else",
+          "cond-nested"
+        ],
+        "boundary": [
+          "boundary",
+          "cond-contract"
+        ],
+        "control-check": [
+          "cond-compare",
+          "cond-nested",
+          "cond-contract",
+          "cond-or",
+          "cond-branch-name"
+        ]
+      },
+      "edges": [
+        {
+          "from": "run",
+          "to": "data-flow",
+          "classification": "H",
+          "reason": "入力・処理・出力の枠組みを実例の意味へ発展",
+          "producer": [
+            "entry-run",
+            "entry-photo",
+            "entry-output"
+          ],
+          "consumer": [
+            "entry-data",
+            "entry-meaning"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "run",
+          "to": "language",
+          "classification": "H",
+          "reason": "コードとコンピュータの仕事を区別する導入",
+          "producer": [
+            "entry-run",
+            "entry-photo",
+            "entry-output"
+          ],
+          "consumer": [
+            "entry-language",
+            "entry-language-q"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "data-flow",
+          "to": "language",
+          "classification": "H",
+          "reason": "記号が表す内容と実際のデータの区別",
+          "producer": [
+            "entry-data",
+            "entry-meaning"
+          ],
+          "consumer": [
+            "entry-language",
+            "entry-language-q"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "run",
+          "to": "run-modes",
+          "classification": "H",
+          "reason": "保存・実行・出力の区別",
+          "producer": [
+            "entry-run",
+            "entry-photo",
+            "entry-output"
+          ],
+          "consumer": [
+            "entry-modes",
+            "entry-mode"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "language",
+          "to": "run-modes",
+          "classification": "H",
+          "reason": "言語と処理系の区別",
+          "producer": [
+            "entry-language",
+            "entry-language-q"
+          ],
+          "consumer": [
+            "entry-modes",
+            "entry-mode"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "data-flow",
+          "to": "expect",
+          "classification": "H",
+          "reason": "処理結果と出力を目的に照らす",
+          "producer": [
+            "entry-data",
+            "entry-meaning"
+          ],
+          "consumer": [
+            "expect-entry",
+            "entry-expect",
+            "entry-fixed"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "run",
+          "to": "expect",
+          "classification": "H",
+          "reason": "コード実行と目的の区別",
+          "producer": [
+            "entry-run",
+            "entry-photo",
+            "entry-output"
+          ],
+          "consumer": [
+            "expect-entry",
+            "entry-expect",
+            "entry-fixed"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "run",
+          "to": "entry-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "entry-run",
+            "entry-photo",
+            "entry-output"
+          ],
+          "consumer": [
+            "entry-output",
+            "entry-language-q",
+            "entry-mode",
+            "entry-expect"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "language",
+          "to": "entry-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "entry-language",
+            "entry-language-q"
+          ],
+          "consumer": [
+            "entry-output",
+            "entry-language-q",
+            "entry-mode",
+            "entry-expect"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "run-modes",
+          "to": "entry-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "entry-modes",
+            "entry-mode"
+          ],
+          "consumer": [
+            "entry-output",
+            "entry-language-q",
+            "entry-mode",
+            "entry-expect"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "expect",
+          "to": "entry-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "expect-entry",
+            "entry-expect",
+            "entry-fixed"
+          ],
+          "consumer": [
+            "entry-output",
+            "entry-language-q",
+            "entry-mode",
+            "entry-expect"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "run",
+          "to": "value",
+          "classification": "H",
+          "reason": "コード上で数を使う実例",
+          "producer": [
+            "entry-run",
+            "entry-photo",
+            "entry-output"
+          ],
+          "consumer": [
+            "value-type",
+            "val-id"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "data-flow",
+          "to": "value",
+          "classification": "H",
+          "reason": "データの内容と意味の関係",
+          "producer": [
+            "entry-data",
+            "entry-meaning"
+          ],
+          "consumer": [
+            "value-type",
+            "val-id"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "value",
+          "to": "type",
+          "classification": "H",
+          "reason": "整数と文字列の区別",
+          "producer": [
+            "value-type",
+            "val-id"
+          ],
+          "consumer": [
+            "value-type",
+            "val-type"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "value",
+          "to": "expr",
+          "classification": "H",
+          "reason": "値の記法と値の区別",
+          "producer": [
+            "value-type",
+            "val-id"
+          ],
+          "consumer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "type",
+          "to": "expr",
+          "classification": "H",
+          "reason": "型によって評価が失敗する",
+          "producer": [
+            "value-type",
+            "val-type"
+          ],
+          "consumer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "expr",
+          "to": "operator",
+          "classification": "H",
+          "reason": "式と部分式の構造",
+          "producer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "consumer": [
+            "expr-op",
+            "val-operator"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "type",
+          "to": "operator",
+          "classification": "H",
+          "reason": "型と操作の関係",
+          "producer": [
+            "value-type",
+            "val-type"
+          ],
+          "consumer": [
+            "expr-op",
+            "val-operator"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "operator",
+          "to": "arith",
+          "classification": "H",
+          "reason": "演算子と演算を区別",
+          "producer": [
+            "expr-op",
+            "val-operator"
+          ],
+          "consumer": [
+            "arith-box",
+            "val-quot",
+            "val-negative"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "type",
+          "to": "arith",
+          "classification": "H",
+          "reason": "int/floatの区別",
+          "producer": [
+            "value-type",
+            "val-type"
+          ],
+          "consumer": [
+            "arith-box",
+            "val-quot",
+            "val-negative"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "arith",
+          "to": "precedence",
+          "classification": "H",
+          "reason": "演算の意味を先に理解",
+          "producer": [
+            "arith-box",
+            "val-quot",
+            "val-negative"
+          ],
+          "consumer": [
+            "precedence",
+            "val-group",
+            "val-assoc"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "expr",
+          "to": "precedence",
+          "classification": "H",
+          "reason": "部分式と構造の区別",
+          "producer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "consumer": [
+            "precedence",
+            "val-group",
+            "val-assoc"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "value",
+          "to": "value-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "value-type",
+            "val-id"
+          ],
+          "consumer": [
+            "val-expr",
+            "val-error",
+            "val-print",
+            "val-group"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "type",
+          "to": "value-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "value-type",
+            "val-type"
+          ],
+          "consumer": [
+            "val-expr",
+            "val-error",
+            "val-print",
+            "val-group"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "expr",
+          "to": "value-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "consumer": [
+            "val-expr",
+            "val-error",
+            "val-print",
+            "val-group"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "operator",
+          "to": "value-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "expr-op",
+            "val-operator"
+          ],
+          "consumer": [
+            "val-expr",
+            "val-error",
+            "val-print",
+            "val-group"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "precedence",
+          "to": "value-check",
+          "classification": "H-assessment-target",
+          "reason": "章末評価が測定する技能の前提。受験済フラグへの依存ではない。",
+          "producer": [
+            "precedence",
+            "val-group",
+            "val-assoc"
+          ],
+          "consumer": [
+            "val-expr",
+            "val-error",
+            "val-print",
+            "val-group"
+          ],
+          "confidence": "author checked on source goals and rewritten manuscript; independent equivalence pending"
+        },
+        {
+          "from": "expr",
+          "to": "name",
+          "classification": "H",
+          "reason": "値・式から代入と名前評価へ",
+          "producer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "consumer": [
+            "a1",
+            "a-q1"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "value",
+          "to": "name",
+          "classification": "H",
+          "reason": "値・式から代入と名前評価へ",
+          "producer": [
+            "value-type",
+            "val-id"
+          ],
+          "consumer": [
+            "a1",
+            "a-q1"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "name",
+          "to": "name-rules",
+          "classification": "H",
+          "reason": "名前と記号から識別子規則へ",
+          "producer": [
+            "a1",
+            "a-q1"
+          ],
+          "consumer": [
+            "a1",
+            "a-q2"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "operator",
+          "to": "name-rules",
+          "classification": "H",
+          "reason": "名前と記号から識別子規則へ",
+          "producer": [
+            "expr-op",
+            "val-operator"
+          ],
+          "consumer": [
+            "a1",
+            "a-q2"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "name",
+          "to": "object-min",
+          "classification": "H",
+          "reason": "名前・型から対象の関係へ",
+          "producer": [
+            "a1",
+            "a-q1"
+          ],
+          "consumer": [
+            "a2",
+            "a-q3",
+            "a-q7"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "type",
+          "to": "object-min",
+          "classification": "H",
+          "reason": "名前・型から対象の関係へ",
+          "producer": [
+            "value-type",
+            "val-type"
+          ],
+          "consumer": [
+            "a2",
+            "a-q3",
+            "a-q7"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "object-min",
+          "to": "rebind",
+          "classification": "H",
+          "reason": "同じ対象と計算から再束縛へ",
+          "producer": [
+            "a2",
+            "a-q3",
+            "a-q7"
+          ],
+          "consumer": [
+            "a2",
+            "a-rhs",
+            "a-q6",
+            "a-q8"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "arith",
+          "to": "rebind",
+          "classification": "H",
+          "reason": "同じ対象と計算から再束縛へ",
+          "producer": [
+            "arith-box",
+            "val-quot",
+            "val-negative"
+          ],
+          "consumer": [
+            "a2",
+            "a-rhs",
+            "a-q6",
+            "a-q8"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "name",
+          "to": "statement",
+          "classification": "H",
+          "reason": "名前・再束縛・式から文の分類へ",
+          "producer": [
+            "a1",
+            "a-q1"
+          ],
+          "consumer": [
+            "a3",
+            "a-q4",
+            "a-lines",
+            "a-comment"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "rebind",
+          "to": "statement",
+          "classification": "H",
+          "reason": "名前・再束縛・式から文の分類へ",
+          "producer": [
+            "a2",
+            "a-rhs",
+            "a-q6",
+            "a-q8"
+          ],
+          "consumer": [
+            "a3",
+            "a-q4",
+            "a-lines",
+            "a-comment"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "expr",
+          "to": "statement",
+          "classification": "H",
+          "reason": "名前・再束縛・式から文の分類へ",
+          "producer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "consumer": [
+            "a3",
+            "a-q4",
+            "a-lines",
+            "a-comment"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "rebind",
+          "to": "unbound",
+          "classification": "H",
+          "reason": "名前の規則と状態から診断へ",
+          "producer": [
+            "a2",
+            "a-rhs",
+            "a-q6",
+            "a-q8"
+          ],
+          "consumer": [
+            "a3",
+            "a-q5",
+            "a-bound"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "name-rules",
+          "to": "unbound",
+          "classification": "H",
+          "reason": "名前の規則と状態から診断へ",
+          "producer": [
+            "a1",
+            "a-q2"
+          ],
+          "consumer": [
+            "a3",
+            "a-q5",
+            "a-bound"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "statement",
+          "to": "unbound",
+          "classification": "H",
+          "reason": "名前の規則と状態から診断へ",
+          "producer": [
+            "a3",
+            "a-q4",
+            "a-lines",
+            "a-comment"
+          ],
+          "consumer": [
+            "a3",
+            "a-q5",
+            "a-bound"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "name-rules",
+          "to": "state-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "a1",
+            "a-q2"
+          ],
+          "consumer": [
+            "a-q3",
+            "a-q4",
+            "a-q6",
+            "a-q8",
+            "a-rhs"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "rebind",
+          "to": "state-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "a2",
+            "a-rhs",
+            "a-q6",
+            "a-q8"
+          ],
+          "consumer": [
+            "a-q3",
+            "a-q4",
+            "a-q6",
+            "a-q8",
+            "a-rhs"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "statement",
+          "to": "state-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "a3",
+            "a-q4",
+            "a-lines",
+            "a-comment"
+          ],
+          "consumer": [
+            "a-q3",
+            "a-q4",
+            "a-q6",
+            "a-q8",
+            "a-rhs"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "unbound",
+          "to": "state-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "a3",
+            "a-q5",
+            "a-bound"
+          ],
+          "consumer": [
+            "a-q3",
+            "a-q4",
+            "a-q6",
+            "a-q8",
+            "a-rhs"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "name",
+          "to": "call",
+          "classification": "H",
+          "reason": "名前・文・式から呼出しへ",
+          "producer": [
+            "a1",
+            "a-q1"
+          ],
+          "consumer": [
+            "call-basics",
+            "fn-nested"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "statement",
+          "to": "call",
+          "classification": "H",
+          "reason": "名前・文・式から呼出しへ",
+          "producer": [
+            "a3",
+            "a-q4",
+            "a-lines",
+            "a-comment"
+          ],
+          "consumer": [
+            "call-basics",
+            "fn-nested"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "expr",
+          "to": "call",
+          "classification": "H",
+          "reason": "名前・文・式から呼出しへ",
+          "producer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "consumer": [
+            "call-basics",
+            "fn-nested"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "call",
+          "to": "return-value",
+          "classification": "H",
+          "reason": "関数呼出しと対象から戻り値へ",
+          "producer": [
+            "call-basics",
+            "fn-nested"
+          ],
+          "consumer": [
+            "call-basics",
+            "functions-display",
+            "fn-contract"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "object-min",
+          "to": "return-value",
+          "classification": "H",
+          "reason": "関数呼出しと対象から戻り値へ",
+          "producer": [
+            "a2",
+            "a-q3",
+            "a-q7"
+          ],
+          "consumer": [
+            "call-basics",
+            "functions-display",
+            "fn-contract"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "call",
+          "to": "define",
+          "classification": "H",
+          "reason": "呼出し・戻り値・文から定義へ",
+          "producer": [
+            "call-basics",
+            "fn-nested"
+          ],
+          "consumer": [
+            "functions",
+            "fn-timing",
+            "fn-return-ends"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "return-value",
+          "to": "define",
+          "classification": "H",
+          "reason": "呼出し・戻り値・文から定義へ",
+          "producer": [
+            "call-basics",
+            "functions-display",
+            "fn-contract"
+          ],
+          "consumer": [
+            "functions",
+            "fn-timing",
+            "fn-return-ends"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "statement",
+          "to": "define",
+          "classification": "H",
+          "reason": "呼出し・戻り値・文から定義へ",
+          "producer": [
+            "a3",
+            "a-q4",
+            "a-lines",
+            "a-comment"
+          ],
+          "consumer": [
+            "functions",
+            "fn-timing",
+            "fn-return-ends"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "define",
+          "to": "call-frame",
+          "classification": "H",
+          "reason": "定義・再束縛・対象から局所状態へ",
+          "producer": [
+            "functions",
+            "fn-timing",
+            "fn-return-ends"
+          ],
+          "consumer": [
+            "call-frame",
+            "fn-local"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "rebind",
+          "to": "call-frame",
+          "classification": "H",
+          "reason": "定義・再束縛・対象から局所状態へ",
+          "producer": [
+            "a2",
+            "a-rhs",
+            "a-q6",
+            "a-q8"
+          ],
+          "consumer": [
+            "call-frame",
+            "fn-local"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "object-min",
+          "to": "call-frame",
+          "classification": "H",
+          "reason": "定義・再束縛・対象から局所状態へ",
+          "producer": [
+            "a2",
+            "a-q3",
+            "a-q7"
+          ],
+          "consumer": [
+            "call-frame",
+            "fn-local"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "define",
+          "to": "function-contract",
+          "classification": "H",
+          "reason": "定義・期待結果・戻り値から契約へ",
+          "producer": [
+            "functions",
+            "fn-timing",
+            "fn-return-ends"
+          ],
+          "consumer": [
+            "call-frame",
+            "fn-contract"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "expect",
+          "to": "function-contract",
+          "classification": "H",
+          "reason": "定義・期待結果・戻り値から契約へ",
+          "producer": [
+            "expect-entry",
+            "entry-expect",
+            "entry-fixed",
+            "entry-direction"
+          ],
+          "consumer": [
+            "call-frame",
+            "fn-contract"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "return-value",
+          "to": "function-contract",
+          "classification": "H",
+          "reason": "定義・期待結果・戻り値から契約へ",
+          "producer": [
+            "call-basics",
+            "functions-display",
+            "fn-contract"
+          ],
+          "consumer": [
+            "call-frame",
+            "fn-contract"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "call",
+          "to": "input-convert",
+          "classification": "H",
+          "reason": "呼出し・戻り値・型・名前から入力変換へ",
+          "producer": [
+            "call-basics",
+            "fn-nested"
+          ],
+          "consumer": [
+            "input-convert",
+            "fn-input",
+            "fn-badinput"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "return-value",
+          "to": "input-convert",
+          "classification": "H",
+          "reason": "呼出し・戻り値・型・名前から入力変換へ",
+          "producer": [
+            "call-basics",
+            "functions-display",
+            "fn-contract"
+          ],
+          "consumer": [
+            "input-convert",
+            "fn-input",
+            "fn-badinput"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "type",
+          "to": "input-convert",
+          "classification": "H",
+          "reason": "呼出し・戻り値・型・名前から入力変換へ",
+          "producer": [
+            "value-type",
+            "val-type"
+          ],
+          "consumer": [
+            "input-convert",
+            "fn-input",
+            "fn-badinput"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "name",
+          "to": "input-convert",
+          "classification": "H",
+          "reason": "呼出し・戻り値・型・名前から入力変換へ",
+          "producer": [
+            "a1",
+            "a-q1"
+          ],
+          "consumer": [
+            "input-convert",
+            "fn-input",
+            "fn-badinput"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "define",
+          "to": "function-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "functions",
+            "fn-timing",
+            "fn-return-ends"
+          ],
+          "consumer": [
+            "fn-local",
+            "fn-contract",
+            "fn-input",
+            "fn-badinput",
+            "fn-return-ends"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "call-frame",
+          "to": "function-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "call-frame",
+            "fn-local"
+          ],
+          "consumer": [
+            "fn-local",
+            "fn-contract",
+            "fn-input",
+            "fn-badinput",
+            "fn-return-ends"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "function-contract",
+          "to": "function-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "call-frame",
+            "fn-contract"
+          ],
+          "consumer": [
+            "fn-local",
+            "fn-contract",
+            "fn-input",
+            "fn-badinput",
+            "fn-return-ends"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "input-convert",
+          "to": "function-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "input-convert",
+            "fn-input",
+            "fn-badinput"
+          ],
+          "consumer": [
+            "fn-local",
+            "fn-contract",
+            "fn-input",
+            "fn-badinput",
+            "fn-return-ends"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "expr",
+          "to": "compare",
+          "classification": "H",
+          "reason": "式・型・演算子から比較へ",
+          "producer": [
+            "expr-op",
+            "val-expr",
+            "val-print"
+          ],
+          "consumer": [
+            "compare",
+            "cond-compare"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "type",
+          "to": "compare",
+          "classification": "H",
+          "reason": "式・型・演算子から比較へ",
+          "producer": [
+            "value-type",
+            "val-type"
+          ],
+          "consumer": [
+            "compare",
+            "cond-compare"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "operator",
+          "to": "compare",
+          "classification": "H",
+          "reason": "式・型・演算子から比較へ",
+          "producer": [
+            "expr-op",
+            "val-operator"
+          ],
+          "consumer": [
+            "compare",
+            "cond-compare"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "compare",
+          "to": "if-basic",
+          "classification": "H",
+          "reason": "比較・字下げ・文から分岐へ",
+          "producer": [
+            "compare",
+            "cond-compare"
+          ],
+          "consumer": [
+            "conditions",
+            "conditions-base"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "define",
+          "to": "if-basic",
+          "classification": "H",
+          "reason": "比較・字下げ・文から分岐へ",
+          "producer": [
+            "functions",
+            "fn-timing",
+            "fn-return-ends"
+          ],
+          "consumer": [
+            "conditions",
+            "conditions-base"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "statement",
+          "to": "if-basic",
+          "classification": "H",
+          "reason": "比較・字下げ・文から分岐へ",
+          "producer": [
+            "a3",
+            "a-q4",
+            "a-lines",
+            "a-comment"
+          ],
+          "consumer": [
+            "conditions",
+            "conditions-base"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "if-basic",
+          "to": "if-else",
+          "classification": "H",
+          "reason": "単一ifから複数経路へ",
+          "producer": [
+            "conditions",
+            "conditions-base"
+          ],
+          "consumer": [
+            "if-else",
+            "cond-elif",
+            "cond-branch-name",
+            "conditions-two-if"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "compare",
+          "to": "boolean-logic",
+          "classification": "H",
+          "reason": "真偽値・条件から論理演算へ",
+          "producer": [
+            "compare",
+            "cond-compare"
+          ],
+          "consumer": [
+            "bool-logic",
+            "cond-bool"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "if-basic",
+          "to": "boolean-logic",
+          "classification": "H",
+          "reason": "真偽値・条件から論理演算へ",
+          "producer": [
+            "conditions",
+            "conditions-base"
+          ],
+          "consumer": [
+            "bool-logic",
+            "cond-bool"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "boolean-logic",
+          "to": "short-circuit",
+          "classification": "H",
+          "reason": "論理と算術の失敗から評価省略へ",
+          "producer": [
+            "bool-logic",
+            "cond-bool"
+          ],
+          "consumer": [
+            "bool-logic",
+            "cond-short",
+            "cond-or"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "arith",
+          "to": "short-circuit",
+          "classification": "H",
+          "reason": "論理と算術の失敗から評価省略へ",
+          "producer": [
+            "arith-box",
+            "val-quot",
+            "val-negative"
+          ],
+          "consumer": [
+            "bool-logic",
+            "cond-short",
+            "cond-or"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "if-else",
+          "to": "nested-if",
+          "classification": "H",
+          "reason": "分岐と字下げから入れ子へ",
+          "producer": [
+            "if-else",
+            "cond-elif",
+            "cond-branch-name",
+            "conditions-two-if"
+          ],
+          "consumer": [
+            "if-else",
+            "cond-nested"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "define",
+          "to": "nested-if",
+          "classification": "H",
+          "reason": "分岐と字下げから入れ子へ",
+          "producer": [
+            "functions",
+            "fn-timing",
+            "fn-return-ends"
+          ],
+          "consumer": [
+            "if-else",
+            "cond-nested"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "if-else",
+          "to": "boundary",
+          "classification": "H",
+          "reason": "分岐・契約・期待から境界検証へ",
+          "producer": [
+            "if-else",
+            "cond-elif",
+            "cond-branch-name",
+            "conditions-two-if"
+          ],
+          "consumer": [
+            "boundary",
+            "cond-contract"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "function-contract",
+          "to": "boundary",
+          "classification": "H",
+          "reason": "分岐・契約・期待から境界検証へ",
+          "producer": [
+            "call-frame",
+            "fn-contract"
+          ],
+          "consumer": [
+            "boundary",
+            "cond-contract"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "expect",
+          "to": "boundary",
+          "classification": "H",
+          "reason": "分岐・契約・期待から境界検証へ",
+          "producer": [
+            "expect-entry",
+            "entry-expect",
+            "entry-fixed",
+            "entry-direction"
+          ],
+          "consumer": [
+            "boundary",
+            "cond-contract"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "nested-if",
+          "to": "control-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "if-else",
+            "cond-nested"
+          ],
+          "consumer": [
+            "cond-compare",
+            "cond-nested",
+            "cond-contract",
+            "cond-or",
+            "cond-branch-name"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "short-circuit",
+          "to": "control-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "bool-logic",
+            "cond-short",
+            "cond-or"
+          ],
+          "consumer": [
+            "cond-compare",
+            "cond-nested",
+            "cond-contract",
+            "cond-or",
+            "cond-branch-name"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "boundary",
+          "to": "control-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "boundary",
+            "cond-contract"
+          ],
+          "consumer": [
+            "cond-compare",
+            "cond-nested",
+            "cond-contract",
+            "cond-or",
+            "cond-branch-name"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "entry-check",
+          "to": "control-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "entry-output",
+            "entry-language-q",
+            "entry-mode",
+            "entry-expect"
+          ],
+          "consumer": [
+            "cond-compare",
+            "cond-nested",
+            "cond-contract",
+            "cond-or",
+            "cond-branch-name"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "value-check",
+          "to": "control-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "val-expr",
+            "val-error",
+            "val-print",
+            "val-group"
+          ],
+          "consumer": [
+            "cond-compare",
+            "cond-nested",
+            "cond-contract",
+            "cond-or",
+            "cond-branch-name"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "state-check",
+          "to": "control-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "a-q3",
+            "a-q4",
+            "a-q6",
+            "a-q8",
+            "a-rhs"
+          ],
+          "consumer": [
+            "cond-compare",
+            "cond-nested",
+            "cond-contract",
+            "cond-or",
+            "cond-branch-name"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        },
+        {
+          "from": "function-check",
+          "to": "control-check",
+          "classification": "H-assessment-target",
+          "reason": "評価の測定技能への依存。受験済フラグへの依存ではない。",
+          "producer": [
+            "fn-local",
+            "fn-contract",
+            "fn-input",
+            "fn-badinput",
+            "fn-return-ends"
+          ],
+          "consumer": [
+            "cond-compare",
+            "cond-nested",
+            "cond-contract",
+            "cond-or",
+            "cond-branch-name"
+          ],
+          "confidence": "author local goal mapping; independent review pending"
+        }
+      ],
+      "incoming_external": [],
+      "scope": "90 edges cover cumulative A01–A04 plus A05 basic core; truthiness excluded and deferred to after sequence; no semantic approval",
+      "status": "author draft, review A01-A04 first"
     }
   ]
 }
