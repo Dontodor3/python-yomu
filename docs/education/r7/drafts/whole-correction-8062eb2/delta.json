@@ -61,7 +61,10 @@
     "X-54",
     "X-57",
     "X-58",
-    "X-59"
+    "X-59",
+    "X-60",
+    "X-61",
+    "X-62"
   ],
   "changes": [
     {
@@ -6924,6 +6927,1984 @@
         "c25_5_6"
       ],
       "reason": "X-57の初出移動に合わせ本文マーカー順と末尾用語一覧の順序を同期。用語集合・カード不変。"
+    },
+    {
+      "issue": "X-60",
+      "chapter": 10,
+      "lesson": "syntax",
+      "path": "examples",
+      "before": [
+        {
+          "title": "正しい構文と評価",
+          "code": "x = 2 + 3\nprint(x)",
+          "stdout": "5\n",
+          "task": "右辺の評価後に名前へ代入する。"
+        },
+        {
+          "title": "構文が成立しない",
+          "code": "x = +\nprint(x)",
+          "stdout": "",
+          "task": "単項+に続く式がなく構文が成立しない。",
+          "error": "SyntaxError"
+        },
+        {
+          "title": "構文は成立するが評価できない",
+          "code": "x = \"2\" + 3\nprint(x)",
+          "stdout": "",
+          "task": "文字列と整数の加算を実行できない。",
+          "error": "TypeError"
+        },
+        {
+          "title": "要求との不一致",
+          "code": "total = 120 + 3\nprint(total)",
+          "stdout": "123\n",
+          "task": "加算は実行できるが要求された合計360とは異なる。"
+        }
+      ],
+      "after": [
+        {
+          "title": "正しい構文と評価",
+          "code": "x = 2 + 3\nprint(x)",
+          "stdout": "5\n",
+          "task": "右辺の評価後に名前へ代入する。"
+        },
+        {
+          "title": "構文が成立しない",
+          "code": "x = +\nprint(x)",
+          "stdout": "",
+          "task": "単項+に続く式がなく構文が成立しない。",
+          "error": "SyntaxError"
+        },
+        {
+          "title": "構文は成立するが評価できない",
+          "code": "x = \"2\" + 3\nprint(x)",
+          "stdout": "",
+          "task": "文字列と整数の加算を実行できない。",
+          "error": "TypeError"
+        },
+        {
+          "title": "要求との不一致",
+          "code": "total = 120 + 3\nprint(total)",
+          "stdout": "123\n",
+          "task": "加算は実行できるが要求された合計360とは異なる。"
+        },
+        {
+          "title": "同じコードを三つの観点から読む",
+          "code": "total = 120 * 3\nprint(total)",
+          "stdout": "360\n",
+          "task": "右辺を評価してtotalを整数360に結び付け、次の行で表示する。"
+        }
+      ],
+      "reason": "X-58で追加した実行例を実行検証台帳に追加。既存例を全て保全。"
+    },
+    {
+      "issue": "X-61",
+      "chapter": 10,
+      "lesson": "assignment-symbol",
+      "path": "body",
+      "before": "<p>在庫を5個に更新することと、在庫が5個かを調べることは異なります。ここでは名前と対象の対応を設定・変更する<span data-reviewed-term=\"assignment_operation_r7\">代入</span>を扱います。代入先にはリストの位置なども使えます。名前への代入と、等しさを判定する<span data-reviewed-term=\"comparison_operation_r7\">比較</span>を比較します。</p>\n<pre><code>stock = 2\nprint(stock == 5)\nprint(stock)\nstock = 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n2\n5</pre></div>\n<p>==は比較<span data-reviewed-term=\"operator\">演算子</span>です。通常の=を含むstock = 5全体は代入文であり、値を得る比較式ではありません。式の中に通常の代入文を置くことはできません。</p>\n<p>ここで、呼出しの括弧内に=がある場合には別の解釈が生じることに注意します。</p>\n<pre><code>print(stock = 5)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p>ただし上のコードは構文エラーではありません。括弧内のstock = 5は代入文ではなく、仮引数名などを指定して値を渡す<span data-reviewed-term=\"keyword_argument\">キーワード引数</span>として解釈されます。printはstockという名前での引数指定を受け付けないため<span data-reviewed-term=\"type_error\">TypeError</span>です。通常の代入文を式の位置に置けない例では<span data-reviewed-term=\"syntax_error\">SyntaxError</span>が発生します。次のコードを見ます。</p>\n<pre><code>print((stock = 5))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<h3>同じ=でも文脈が違う</h3>\n<p>キーワード引数では、呼出し先が受け付ける仮引数名などを指定するためにも=を使います。これは呼出し元の名前への代入ではありません。</p>\n<pre><code>sep = \"!\"\nprint(2, 3, sep=\"-\")\nprint(sep)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2-3\n!</pre></div>\n<p><span data-reviewed-term=\"augmented_assignment\">複合代入</span>は演算と代入を組み合わせた文です。整数ではn += 2とn = n + 2は同じ数の結果になりますが、可変対象では元の対象を変更することがあります。</p>\n<pre><code>n = 4\nn += 2\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6</pre></div>\n<h3>公式仕様の分類と説明上の呼称</h3>\n<p>Python 3.14の字句文法では演算子や区切り記号として働く記号の<span data-reviewed-term=\"token\">トークン</span>をまとめてOPとしています。ただしand、is、inなどはNAMEのキーワードを用いる演算子です。また*は掛け算以外にアンパッキングなどにも使われます。公式仕様も演算子と区切り記号の役割の境界が厳密には分けられないことを述べています。その下の規則では通常の=はother_delimiter（その他の区切り記号）、==はcomparison_operator、+=や:=はassignment_operatorに分類されます。一方、一般のプログラミング用語では=を代入演算子と呼ぶこともあり、公式資料でも代入に関する説明に演算子という語が登場します。文脈と版を区別してください。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記号</th><th scope=\"col\">3.14の字句文法上の分類</th><th scope=\"col\">ここでの構文・意味</th></tr></thead><tbody><tr><td>=</td><td>OP / other_delimiter</td><td>代入文・引数名指定等</td></tr><tr><td>==</td><td>OP / comparison_operator</td><td>比較式</td></tr><tr><td>+=</td><td>OP / assignment_operator</td><td>複合代入文</td></tr><tr><td>:=</td><td>OP / assignment_operator</td><td>代入式</td></tr></tbody></table></div>\n<p>:=は<span data-reviewed-term=\"assignment_expression\">代入式</span>に使う別の記号です。通常の=とは異なります。ここでは存在だけ知っていれば十分です。単に「=は演算子ではない」と一般化したり、通常の代入文を式とみなしたりせず、字句上の分類と構文・意味の分類を分けて理解します。</p>\n",
+      "after": "<p>在庫を5個に更新することと、在庫が5個かを調べることは異なります。ここでは名前と対象の対応を設定・変更する<span data-reviewed-term=\"assignment_operation_r7\">代入</span>を扱います。代入先にはリストの位置なども使えます。名前への代入と、等しさを判定する<span data-reviewed-term=\"comparison_operation_r7\">比較</span>を比較します。</p>\n<pre><code>stock = 2\nprint(stock == 5)\nprint(stock)\nstock = 5\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>False\n2\n5</pre></div>\n<p>==は比較<span data-reviewed-term=\"operator\">演算子</span>です。通常の=を含むstock = 5全体は代入文であり、値を得る比較式ではありません。式の中に通常の代入文を置くことはできません。</p>\n<p>ここで、呼出しの括弧内に=がある場合には別の解釈が生じることに注意します。</p>\n<pre><code>print(stock = 5)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p>ただし上のコードは文法上は成立しています。括弧内のstock = 5は代入文ではなく、仮引数名などを指定して値を渡す<span data-reviewed-term=\"keyword_argument\">キーワード引数</span>として解釈されます。printはstockという名前での引数指定を受け付けないため<span data-reviewed-term=\"type_error\">TypeError</span>です。通常の代入文を式の位置に置けない例では<span data-reviewed-term=\"syntax_error\">SyntaxError</span>が発生します。次のコードを見ます。</p>\n<pre><code>print((stock = 5))</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<h3>同じ=でも文脈が違う</h3>\n<p>キーワード引数では、呼出し先が受け付ける仮引数名などを指定するためにも=を使います。これは呼出し元の名前への代入ではありません。</p>\n<pre><code>sep = \"!\"\nprint(2, 3, sep=\"-\")\nprint(sep)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2-3\n!</pre></div>\n<p><span data-reviewed-term=\"augmented_assignment\">複合代入</span>は演算と代入を組み合わせた文です。整数ではn += 2とn = n + 2は同じ数の結果になりますが、可変対象では元の対象を変更することがあります。</p>\n<pre><code>n = 4\nn += 2\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>6</pre></div>\n<h3>公式仕様の分類と説明上の呼称</h3>\n<p>Python 3.14の字句文法では演算子や区切り記号として働く記号の<span data-reviewed-term=\"token\">トークン</span>をまとめてOPとしています。ただしand、is、inなどはNAMEのキーワードを用いる演算子です。また*は掛け算以外にアンパッキングなどにも使われます。公式仕様も演算子と区切り記号の役割の境界が厳密には分けられないことを述べています。その下の規則では通常の=はother_delimiter（その他の区切り記号）、==はcomparison_operator、+=や:=はassignment_operatorに分類されます。一方、一般のプログラミング用語では=を代入演算子と呼ぶこともあり、公式資料でも代入に関する説明に演算子という語が登場します。文脈と版を区別してください。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">記号</th><th scope=\"col\">3.14の字句文法上の分類</th><th scope=\"col\">ここでの構文・意味</th></tr></thead><tbody><tr><td>=</td><td>OP / other_delimiter</td><td>代入文・引数名指定等</td></tr><tr><td>==</td><td>OP / comparison_operator</td><td>比較式</td></tr><tr><td>+=</td><td>OP / assignment_operator</td><td>複合代入文</td></tr><tr><td>:=</td><td>OP / assignment_operator</td><td>代入式</td></tr></tbody></table></div>\n<p>:=は<span data-reviewed-term=\"assignment_expression\">代入式</span>に使う別の記号です。通常の=とは異なります。ここでは存在だけ知っていれば十分です。単に「=は演算子ではない」と一般化したり、通常の代入文を式とみなしたりせず、字句上の分類と構文・意味の分類を分けて理解します。</p>\n",
+      "reason": "先行する否定文を曖昧な別称ではなく成立条件で表し、例外名の説明を初出にする。"
+    },
+    {
+      "issue": "X-61",
+      "chapter": 15,
+      "lesson": "sort",
+      "path": "body",
+      "before": "<p>測定値を小さい順に並べると、後の探索や比較がしやすくなります。定めた基準で要素を並べ替えることを<span data-reviewed-term=\"sorting_concept\">ソート</span>と呼びます。小さい側から大きい側へ並ぶ<span data-reviewed-term=\"c15_asc\">昇順</span>と、その逆の<span data-reviewed-term=\"c15_desc\">降順</span>があります。元の要素を失わず、要求する順序にすることが仕様です。</p><p>未整列部分の最小の要素を見つけ、その部分の先頭へ移す方法を<span data-reviewed-term=\"c15_selection_sort\">選択ソート</span>と呼びます。下の実装は外側のiで次に確定する位置を示し、内側のjで残りを調べます。bestは見つかった最小値そのものではなく、その添字です。</p><pre><code>nums = [7, 5, 3, 1]\nfor i in range(len(nums)):\n    best = i\n    for j in range(i + 1, len(nums)):\n        if nums[j] &lt; nums[best]:\n            best = j\n    old = nums[i]\n    nums[i] = nums[best]\n    nums[best] = old\n    print(nums)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 5, 3, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]</pre></div><p>最初の反復で1が位置3にあると分かり、先頭の7と交換します。oldへ先頭を保存しておくので、二つの代入で元の7を失いません。次の反復からは確定した先頭部分を除いて最小を探します。最初は[1, 5, 3, 7]です。次は位置1以降の最小値3を位置1へ移すので[1, 3, 5, 7]になります。その後は同じ位置を交換し、並びが変わりません。</p><h3>既存機能を利用するときの契約</h3><pre><code>nums = [8, 2, 5]\nordered = sorted(nums)\nprint(nums, ordered)\nresult = nums.sort()\nprint(nums, result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[8, 2, 5] [2, 5, 8]\n[2, 5, 8] None</pre></div><p>sorted(nums)は要素を並べ替えた新しいリストを返し、元のnumsの並びを変更しません。nums.sort()は元のリストの並びを変更し、<span data-reviewed-term=\"return_value\">戻り値</span>はNoneです。したがってnums = nums.sort()と書くと、名前numsはNoneに関連付けられます。降順にする場合はreverse=Trueを指定できます。</p><p>複数の人が同じ点数なら、点数だけで並べ替えたとき元の相対順序を保ちたい場合があります。この性質を<span data-reviewed-term=\"c15_stable\">安定性</span>と呼びます。Pythonのsortedとlist.sortは安定ですが、上の交換型選択ソートは一般には安定ではありません。例えば同じ比較値を持つAとBが並んだ後にもっと小さいCがあると、AとCの交換でBがAより先になることがあります。比較基準を指定するkeyは第16章で扱います。</p>",
+      "after": "<p>測定値を小さい順に並べると、後の探索や比較がしやすくなります。定めた基準で要素の順序を変えることを<span data-reviewed-term=\"sorting_concept\">ソート</span>（並べ替え）と呼びます。小さい側から大きい側へ並ぶ<span data-reviewed-term=\"c15_asc\">昇順</span>と、その逆の<span data-reviewed-term=\"c15_desc\">降順</span>があります。元の要素を失わず、要求する順序にすることが仕様です。</p><p>未整列部分の最小の要素を見つけ、その部分の先頭へ移す方法を<span data-reviewed-term=\"c15_selection_sort\">選択ソート</span>と呼びます。下の実装は外側のiで次に確定する位置を示し、内側のjで残りを調べます。bestは見つかった最小値そのものではなく、その添字です。</p><pre><code>nums = [7, 5, 3, 1]\nfor i in range(len(nums)):\n    best = i\n    for j in range(i + 1, len(nums)):\n        if nums[j] &lt; nums[best]:\n            best = j\n    old = nums[i]\n    nums[i] = nums[best]\n    nums[best] = old\n    print(nums)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 5, 3, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]\n[1, 3, 5, 7]</pre></div><p>最初の反復で1が位置3にあると分かり、先頭の7と交換します。oldへ先頭を保存しておくので、二つの代入で元の7を失いません。次の反復からは確定した先頭部分を除いて最小を探します。最初は[1, 5, 3, 7]です。次は位置1以降の最小値3を位置1へ移すので[1, 3, 5, 7]になります。その後は同じ位置を交換し、並びが変わりません。</p><h3>既存機能を利用するときの契約</h3><pre><code>nums = [8, 2, 5]\nordered = sorted(nums)\nprint(nums, ordered)\nresult = nums.sort()\nprint(nums, result)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[8, 2, 5] [2, 5, 8]\n[2, 5, 8] None</pre></div><p>sorted(nums)は要素を並べ替えた新しいリストを返し、元のnumsの並びを変更しません。nums.sort()は元のリストの並びを変更し、<span data-reviewed-term=\"return_value\">戻り値</span>はNoneです。したがってnums = nums.sort()と書くと、名前numsはNoneに関連付けられます。降順にする場合はreverse=Trueを指定できます。</p><p>複数の人が同じ点数なら、点数だけで並べ替えたとき元の相対順序を保ちたい場合があります。この性質を<span data-reviewed-term=\"c15_stable\">安定性</span>と呼びます。Pythonのsortedとlist.sortは安定ですが、上の交換型選択ソートは一般には安定ではありません。例えば同じ比較値を持つAとBが並んだ後にもっと小さいCがあると、AとCの交換でBがAより先になることがあります。比較基準を指定するkeyは第16章で扱います。</p>",
+      "reason": "定義と別称を自然な順序にして最初の専門語にリンク。"
+    },
+    {
+      "issue": "X-61",
+      "chapter": 16,
+      "lesson": "truthiness",
+      "path": "body",
+      "before": "<p>ifの条件に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理（真偽判定）を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を<span data-reviewed-term=\"boolean\">真偽値</span>として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、<span data-reviewed-term=\"none\">None</span>、数値の0、空の<span data-reviewed-term=\"string\">文字列</span>やコレクションなどは偽と判定されます。</p><h3>空かどうかと文字列の意味は別</h3><p>例えば設定に文字列の\"yes\"または\"no\"が入り、\"yes\"のときだけ処理を許可する仕様を考えます。bool(\"no\")もbool(\"False\")もTrueです。どちらも空でない文字列だからであり、英語の意味から真偽を決めているわけではありません。この仕様で許可するかを判定するなら設定値と\"yes\"を比較します。\"yes\"と\"no\"以外を受け取る可能性があるなら、許される表記かどうかも別に検査します。数の0やNoneを偽と判定する場合も、0という測定結果と未測定を同じ意味とみなしてよいかは仕様から決めます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+      "after": "<p>ifの条件に比較式を書けばTrueまたはFalseを得ます。しかしPythonでは空のリストかどうかを直接条件に使うこともできます。対象を真か偽か判定する処理を<span data-reviewed-term=\"truth_testing\">真理値テスト</span>（真偽判定）と呼びます。</p><pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>なし\nFalse True</pre></div><p>itemsは空リストなので偽と判定されます。boolは同じ判定結果を<span data-reviewed-term=\"boolean\">真偽値</span>として返します。[0]は一つの要素を含むため真です。要素そのものが0であっても、リストが空かどうかは別の性質です。真と判定される対象を<span data-reviewed-term=\"c16_truthy\">truthy</span>、偽と判定される対象を<span data-reviewed-term=\"c16_falsy\">falsy</span>と呼ぶことがあります。False、<span data-reviewed-term=\"none\">None</span>、数値の0、空の<span data-reviewed-term=\"string\">文字列</span>やコレクションなどは偽と判定されます。</p><h3>空かどうかと文字列の意味は別</h3><p>例えば設定に文字列の\"yes\"または\"no\"が入り、\"yes\"のときだけ処理を許可する仕様を考えます。bool(\"no\")もbool(\"False\")もTrueです。どちらも空でない文字列だからであり、英語の意味から真偽を決めているわけではありません。この仕様で許可するかを判定するなら設定値と\"yes\"を比較します。\"yes\"と\"no\"以外を受け取る可能性があるなら、許される表記かどうかも別に検査します。数の0やNoneを偽と判定する場合も、0という測定結果と未測定を同じ意味とみなしてよいかは仕様から決めます。</p><h3>andとorは値そのものを返す</h3><pre><code>print(0 or 5)\nprint('ok' and 3)\nprint('' and 3)\nprint(7 or 9)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5\n3\n\n7</pre></div><p>0 or 5では左の0が偽なので右の5を評価して返します。'ok' and 3では左の文字列が真なので右の3を返します。空文字列 and 3では左が偽なので右を評価せず、空文字列そのものを返します（出力は空行です）。7 or 9では左が真なので7を返し、9は評価しません。</p><div class=\"edu-table\"><table><thead><tr><th>式</th><th>左が真</th><th>左が偽</th></tr></thead><tbody><tr><td>x and y</td><td>yを評価して返す</td><td>xを返す</td></tr><tr><td>x or y</td><td>xを返す</td><td>yを評価して返す</td></tr></tbody></table></div><p>表の列は左側の判定、各セルは式全体が返す対象です。notは判定を反転したboolを返します。例えば利用者が指定した数量0を有効な値として保持したい場合、quantity or 1と書くと0まで1に置き換わります。未指定をNoneとして区別するなら、quantity is Noneを用いて条件を明示します。</p>",
+      "reason": "定義の後、正式名と別称を示す。"
+    },
+    {
+      "issue": "X-61",
+      "chapter": 16,
+      "lesson": "assign-advanced",
+      "path": "body",
+      "before": "<p>二つの名前a、bから得る値を交換したいとします。一時的な名前を使って三つの代入文を書くこともできますが、Pythonでは複数の代入先を一つの文に記述できます。このような記述を<span data-reviewed-term=\"c16_multi_assign\">多重代入</span>と呼びます。</p><pre><code>a = 4\nb = 9\na, b = b, a\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>右辺のb, aから9と4の組を先に得て、それを左辺のaとbへ順に対応させます。a = bの後でb = aと書く場合は両方9になってしまいます。右辺を先に得ることが重要です。左辺の数と得られた要素の数が一致しない場合は通常<span data-reviewed-term=\"value_error\">ValueError</span>になります。</p><h3>演算と代入をまとめる</h3><p>n += 1のような（累算代入文とも呼ばれる）<span data-reviewed-term=\"augmented_assignment\">複合代入</span>は、整数ではn = n + 1と同じ数を得ます。しかし、対象の型によっては元の対象の内容を変更することがあります。</p><pre><code>a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]</pre></div><p>最初はaとbが同じリストを指します。リストの+=はそのリストへ要素3を追加するため、bからも3が見えます。一方a + [4]は新しいリストを作り、aへ代入します。bは旧リストを指したままです。+=はどの型でも単純にa = a + ...へ置換できるとは限りません。実際に扱う型と共有関係を確認します。</p><h3>値を返す代入の記述</h3><p>通常の=による代入は文であり、そのまま比較式の中に書けません。Pythonには名前を束縛しつつその値を返す（代入先は名前）<span data-reviewed-term=\"assignment_expression\">代入式</span>もあり、:=で表します。</p><pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>len('apple')は5を返します。(n := ...)はその5をnに関連付け、式の値としても5を返します。5 &gt; 3が成立するのでprint(n)へ進みます。通常の代入文で先にn = len('apple')と書いてからif n &gt; 3:と書いても同じ結果になります。:=を無理に使う必要はなく、読みやすさを優先します。許される位置や括弧の細則は公式文法で確認します。</p><h3>同じ結果に見える書換えを検証する</h3><p>例えば整数のaに4を対応させ、b = aの後にa += 1を実行すると、aから5、bから4が得られます。整数自身を変更するわけではないためです。一方、本文のリストの場合はa += [3]が共有されたリストの内容を変更します。AIが複合代入を通常の代入へ書き換えたときは、変更される対象の型、別の名前からの参照、代入先の評価回数を調べます。表示されたaの内容が同じでも、bから見える状態が変われば、プログラム全体の動作は同じとは言えません。</p>\n<h3>一つの対象を共有する代入と要素を分ける代入</h3><p>a = b = [10, 20]では、右側の式を一度評価し、得られた一つのリストをaとbに対応させます。このような書き方を<span data-reviewed-term=\"chained_assignment\">連鎖代入</span>と呼びます。一方、a, b = [10, 20]では右側のリストから二つの要素を取り出し、aに整数10、bに整数20を割り当てます（<span data-reviewed-term=\"unpacking\">アンパッキング</span>）。前者でa.append(30)を実行するとbからも[10, 20, 30]が見えます。後者のaは整数なので同じ操作はできません。どちらも名前が二つ現れますが、=の数とカンマの位置から、右側の対象全体を渡すのか、要素を分けて渡すのかを区別します。<a href=\"#lesson/4.4.1\">旧教材の比較図</a>も利用できます。</p>",
+      "after": "<p>二つの名前a、bから得る値を交換したいとします。一時的な名前を使って三つの代入文を書くこともできますが、Pythonでは複数の代入先を一つの文に記述できます。このような記述を<span data-reviewed-term=\"c16_multi_assign\">多重代入</span>と呼びます。</p><pre><code>a = 4\nb = 9\na, b = b, a\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>右辺のb, aから9と4の組を先に得て、それを左辺のaとbへ順に対応させます。a = bの後でb = aと書く場合は両方9になってしまいます。右辺を先に得ることが重要です。左辺の数と得られた要素の数が一致しない場合は通常<span data-reviewed-term=\"value_error\">ValueError</span>になります。</p><h3>演算と代入をまとめる</h3><p>n += 1のような<span data-reviewed-term=\"augmented_assignment\">複合代入</span>（累算代入文）は、整数ではn = n + 1と同じ数を得ます。しかし、対象の型によっては元の対象の内容を変更することがあります。</p><pre><code>a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]</pre></div><p>最初はaとbが同じリストを指します。リストの+=はそのリストへ要素3を追加するため、bからも3が見えます。一方a + [4]は新しいリストを作り、aへ代入します。bは旧リストを指したままです。+=はどの型でも単純にa = a + ...へ置換できるとは限りません。実際に扱う型と共有関係を確認します。</p><h3>値を返す代入の記述</h3><p>通常の=による代入は文であり、そのまま比較式の中に書けません。Pythonには名前を束縛しつつその値を返す（代入先は名前）<span data-reviewed-term=\"assignment_expression\">代入式</span>もあり、:=で表します。</p><pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>len('apple')は5を返します。(n := ...)はその5をnに関連付け、式の値としても5を返します。5 &gt; 3が成立するのでprint(n)へ進みます。通常の代入文で先にn = len('apple')と書いてからif n &gt; 3:と書いても同じ結果になります。:=を無理に使う必要はなく、読みやすさを優先します。許される位置や括弧の細則は公式文法で確認します。</p><h3>同じ結果に見える書換えを検証する</h3><p>例えば整数のaに4を対応させ、b = aの後にa += 1を実行すると、aから5、bから4が得られます。整数自身を変更するわけではないためです。一方、本文のリストの場合はa += [3]が共有されたリストの内容を変更します。AIが複合代入を通常の代入へ書き換えたときは、変更される対象の型、別の名前からの参照、代入先の評価回数を調べます。表示されたaの内容が同じでも、bから見える状態が変われば、プログラム全体の動作は同じとは言えません。</p>\n<h3>一つの対象を共有する代入と要素を分ける代入</h3><p>a = b = [10, 20]では、右側の式を一度評価し、得られた一つのリストをaとbに対応させます。このような書き方を<span data-reviewed-term=\"chained_assignment\">連鎖代入</span>と呼びます。一方、a, b = [10, 20]では右側のリストから二つの要素を取り出し、aに整数10、bに整数20を割り当てます（<span data-reviewed-term=\"unpacking\">アンパッキング</span>）。前者でa.append(30)を実行するとbからも[10, 20, 30]が見えます。後者のaは整数なので同じ操作はできません。どちらも名前が二つ現れますが、=の数とカンマの位置から、右側の対象全体を渡すのか、要素を分けて渡すのかを区別します。<a href=\"#lesson/4.4.1\">旧教材の比較図</a>も利用できます。</p>",
+      "reason": "語順を自然にし、最初の専門語にリンク。"
+    },
+    {
+      "issue": "X-61",
+      "chapter": 23,
+      "lesson": "db",
+      "path": "body",
+      "before": "<p>書籍の名前や冊数をCSVに保存するだけでも記録を管理できます。しかし、必要な書籍だけを検索し、重複を防いで更新し、途中の変更を取り消したい場合には、それらを管理する仕組みが役立ちます。一定の構造でデータを蓄え利用できるようにしたものを<span data-reviewed-term=\"c23_db\">データベース</span>、データの検索・更新などを管理するソフトウェアを<span data-reviewed-term=\"c23_dbms\">DBMS</span>と呼びます。</p><p>データベースは保存された情報、DBMSはそれを操作する仕組みです。プログラム終了後も記録を利用できるように保存することを<span data-reviewed-term=\"c23_persistence\">永続化</span>と呼びます。CSVに書く方法でも永続化できます。データベースも常にファイルへ保存するとは限りません。</p><p>代表的なデータベースの種類に<span data-reviewed-term=\"c23_relational\">リレーショナルデータベース</span>があります。ここではデータを行と列からなる<span data-reviewed-term=\"c23_table\">テーブル</span>で扱います。次の表は二冊の書籍を記録する例です。</p><div class=\"edu-table\"><table><thead><tr><th>id</th><th>title</th></tr></thead><tbody><tr><td>1</td><td>海</td></tr><tr><td>2</td><td>空</td></tr></tbody></table></div><p>横の一まとまりを<span data-reviewed-term=\"c23_row\">行</span>、同じ項目を縦に並べたものを<span data-reviewed-term=\"c23_column\">列</span>と呼びます。CSVにも似た表現がありますが、DBMSは検索や制約、変更の管理などを提供します。<span data-reviewed-term=\"c23_sqlite\">SQLite</span>は専用のサーバープロセスがなくても利用できるDBMSの一例です。</p><p>以下ではCPython 3.12以降の標準モジュールsqlite3を使います。接続のautocommit引数はPython 3.12で追加されたものです。':memory:'は教材専用のメモリ内データベースを作る指定です。接続を閉じるとこのDBは失われ、利用者のファイルは変更しません。<span data-reviewed-term=\"c23_sql\">SQL</span>はデータベースに表の作成、問い合わせ、変更などを伝えるための言語です。詳しい書き方は後の節で学びます。autocommit=TrueはここではSQLで変更を明示的に管理するための設定です。第23.5節で詳しく扱います。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE books (id INTEGER, title TEXT)\")\ndb.execute(\"INSERT INTO books VALUES (1, '海')\")\ndb.execute(\"INSERT INTO books VALUES (2, '空')\")\nprint(db.execute('SELECT id, title FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[(1, '海'), (2, '空')]</pre></div><p>connectでデータベースへの接続を得ます。CREATE TABLEで表、INSERTでデータ行を作り、SELECTで必要な行と列を取得します。fetchallは取得した行をリストで返します。各行はここではタプルです。最後に接続を閉じます。SQLはPythonのコードそのものではなく、文字列としてDBMSへ渡す別の言語です。</p>",
+      "after": "<p>書籍の名前や冊数をCSVに保存するだけでも記録を管理できます。しかし、必要な書籍だけを検索し、重複を防いで更新し、途中の変更を取り消したい場合には、それらを管理する仕組みが役立ちます。一定の構造でデータを蓄え利用できるようにしたものを<span data-reviewed-term=\"c23_db\">データベース</span>、データの検索・更新などを管理するソフトウェアを<span data-reviewed-term=\"c23_dbms\">DBMS</span>と呼びます。</p><p>データベースは保存された情報、DBMSはそれを操作する仕組みです。プログラム終了後も記録を利用できるように保存することを<span data-reviewed-term=\"c23_persistence\">永続化</span>と呼びます。CSVに書く方法でも永続化できます。データベースも常にファイルへ保存するとは限りません。</p><p>代表的なデータベースの種類に<span data-reviewed-term=\"c23_relational\">リレーショナルデータベース</span>があります。ここではデータを<span data-reviewed-term=\"c23_row\">行</span>と列からなる<span data-reviewed-term=\"c23_table\">テーブル</span>で扱います。次の表は二冊の書籍を記録する例です。</p><div class=\"edu-table\"><table><thead><tr><th>id</th><th>title</th></tr></thead><tbody><tr><td>1</td><td>海</td></tr><tr><td>2</td><td>空</td></tr></tbody></table></div><p>横の一まとまりを行、同じ項目を縦に並べたものを<span data-reviewed-term=\"c23_column\">列</span>と呼びます。CSVにも似た表現がありますが、DBMSは検索や制約、変更の管理などを提供します。<span data-reviewed-term=\"c23_sqlite\">SQLite</span>は専用のサーバープロセスがなくても利用できるDBMSの一例です。</p><p>以下ではCPython 3.12以降の標準モジュールsqlite3を使います。接続のautocommit引数はPython 3.12で追加されたものです。':memory:'は教材専用のメモリ内データベースを作る指定です。接続を閉じるとこのDBは失われ、利用者のファイルは変更しません。<span data-reviewed-term=\"c23_sql\">SQL</span>はデータベースに表の作成、問い合わせ、変更などを伝えるための言語です。詳しい書き方は後の節で学びます。autocommit=TrueはここではSQLで変更を明示的に管理するための設定です。第23.5節で詳しく扱います。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE books (id INTEGER, title TEXT)\")\ndb.execute(\"INSERT INTO books VALUES (1, '海')\")\ndb.execute(\"INSERT INTO books VALUES (2, '空')\")\nprint(db.execute('SELECT id, title FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[(1, '海'), (2, '空')]</pre></div><p>connectでデータベースへの接続を得ます。CREATE TABLEで表、INSERTでデータ行を作り、SELECTで必要な行と列を取得します。fetchallは取得した行をリストで返します。各行はここではタプルです。最後に接続を閉じます。SQLはPythonのコードそのものではなく、文字列としてDBMSへ渡す別の言語です。</p>",
+      "reason": "表の行を意味する最初の独立用例。"
+    },
+    {
+      "issue": "X-61",
+      "chapter": 23,
+      "lesson": "db",
+      "path": "terms",
+      "before": [
+        "c23_db",
+        "c23_dbms",
+        "c23_persistence",
+        "c23_relational",
+        "c23_table",
+        "c23_row",
+        "c23_column",
+        "c23_sqlite",
+        "c23_sql"
+      ],
+      "after": [
+        "c23_db",
+        "c23_dbms",
+        "c23_persistence",
+        "c23_relational",
+        "c23_row",
+        "c23_table",
+        "c23_column",
+        "c23_sqlite",
+        "c23_sql"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-61",
+      "chapter": 23,
+      "lesson": "db",
+      "path": "body",
+      "before": "<p>書籍の名前や冊数をCSVに保存するだけでも記録を管理できます。しかし、必要な書籍だけを検索し、重複を防いで更新し、途中の変更を取り消したい場合には、それらを管理する仕組みが役立ちます。一定の構造でデータを蓄え利用できるようにしたものを<span data-reviewed-term=\"c23_db\">データベース</span>、データの検索・更新などを管理するソフトウェアを<span data-reviewed-term=\"c23_dbms\">DBMS</span>と呼びます。</p><p>データベースは保存された情報、DBMSはそれを操作する仕組みです。プログラム終了後も記録を利用できるように保存することを<span data-reviewed-term=\"c23_persistence\">永続化</span>と呼びます。CSVに書く方法でも永続化できます。データベースも常にファイルへ保存するとは限りません。</p><p>代表的なデータベースの種類に<span data-reviewed-term=\"c23_relational\">リレーショナルデータベース</span>があります。ここではデータを<span data-reviewed-term=\"c23_row\">行</span>と列からなる<span data-reviewed-term=\"c23_table\">テーブル</span>で扱います。次の表は二冊の書籍を記録する例です。</p><div class=\"edu-table\"><table><thead><tr><th>id</th><th>title</th></tr></thead><tbody><tr><td>1</td><td>海</td></tr><tr><td>2</td><td>空</td></tr></tbody></table></div><p>横の一まとまりを行、同じ項目を縦に並べたものを<span data-reviewed-term=\"c23_column\">列</span>と呼びます。CSVにも似た表現がありますが、DBMSは検索や制約、変更の管理などを提供します。<span data-reviewed-term=\"c23_sqlite\">SQLite</span>は専用のサーバープロセスがなくても利用できるDBMSの一例です。</p><p>以下ではCPython 3.12以降の標準モジュールsqlite3を使います。接続のautocommit引数はPython 3.12で追加されたものです。':memory:'は教材専用のメモリ内データベースを作る指定です。接続を閉じるとこのDBは失われ、利用者のファイルは変更しません。<span data-reviewed-term=\"c23_sql\">SQL</span>はデータベースに表の作成、問い合わせ、変更などを伝えるための言語です。詳しい書き方は後の節で学びます。autocommit=TrueはここではSQLで変更を明示的に管理するための設定です。第23.5節で詳しく扱います。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE books (id INTEGER, title TEXT)\")\ndb.execute(\"INSERT INTO books VALUES (1, '海')\")\ndb.execute(\"INSERT INTO books VALUES (2, '空')\")\nprint(db.execute('SELECT id, title FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[(1, '海'), (2, '空')]</pre></div><p>connectでデータベースへの接続を得ます。CREATE TABLEで表、INSERTでデータ行を作り、SELECTで必要な行と列を取得します。fetchallは取得した行をリストで返します。各行はここではタプルです。最後に接続を閉じます。SQLはPythonのコードそのものではなく、文字列としてDBMSへ渡す別の言語です。</p>",
+      "after": "<p>書籍の名前や冊数をCSVに保存するだけでも記録を管理できます。しかし、必要な書籍だけを検索し、重複を防いで更新し、途中の変更を取り消したい場合には、それらを管理する仕組みが役立ちます。一定の構造でデータを蓄え利用できるようにしたものを<span data-reviewed-term=\"c23_db\">データベース</span>、データの検索・更新などを管理するソフトウェアを<span data-reviewed-term=\"c23_dbms\">DBMS</span>と呼びます。</p><p>データベースは保存された情報、DBMSはそれを操作する仕組みです。プログラム終了後も記録を利用できるように保存することを<span data-reviewed-term=\"c23_persistence\">永続化</span>と呼びます。CSVに書く方法でも永続化できます。データベースも常にファイルへ保存するとは限りません。</p><p>代表的なデータベースの種類に<span data-reviewed-term=\"c23_relational\">リレーショナルデータベース</span>があります。ここではデータを<span data-reviewed-term=\"c23_row\">行</span>と<span data-reviewed-term=\"c23_column\">列</span>からなる<span data-reviewed-term=\"c23_table\">テーブル</span>で扱います。次の表は二冊の書籍を記録する例です。</p><div class=\"edu-table\"><table><thead><tr><th>id</th><th>title</th></tr></thead><tbody><tr><td>1</td><td>海</td></tr><tr><td>2</td><td>空</td></tr></tbody></table></div><p>横の一まとまりを行、同じ項目を縦に並べたものを列と呼びます。CSVにも似た表現がありますが、DBMSは検索や制約、変更の管理などを提供します。<span data-reviewed-term=\"c23_sqlite\">SQLite</span>は専用のサーバープロセスがなくても利用できるDBMSの一例です。</p><p>以下ではCPython 3.12以降の標準モジュールsqlite3を使います。接続のautocommit引数はPython 3.12で追加されたものです。':memory:'は教材専用のメモリ内データベースを作る指定です。接続を閉じるとこのDBは失われ、利用者のファイルは変更しません。<span data-reviewed-term=\"c23_sql\">SQL</span>はデータベースに表の作成、問い合わせ、変更などを伝えるための言語です。詳しい書き方は後の節で学びます。autocommit=TrueはここではSQLで変更を明示的に管理するための設定です。第23.5節で詳しく扱います。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE books (id INTEGER, title TEXT)\")\ndb.execute(\"INSERT INTO books VALUES (1, '海')\")\ndb.execute(\"INSERT INTO books VALUES (2, '空')\")\nprint(db.execute('SELECT id, title FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[(1, '海'), (2, '空')]</pre></div><p>connectでデータベースへの接続を得ます。CREATE TABLEで表、INSERTでデータ行を作り、SELECTで必要な行と列を取得します。fetchallは取得した行をリストで返します。各行はここではタプルです。最後に接続を閉じます。SQLはPythonのコードそのものではなく、文字列としてDBMSへ渡す別の言語です。</p>",
+      "reason": "表の列を意味する最初の独立用例。"
+    },
+    {
+      "issue": "X-61",
+      "chapter": 23,
+      "lesson": "db",
+      "path": "terms",
+      "before": [
+        "c23_db",
+        "c23_dbms",
+        "c23_persistence",
+        "c23_relational",
+        "c23_row",
+        "c23_table",
+        "c23_column",
+        "c23_sqlite",
+        "c23_sql"
+      ],
+      "after": [
+        "c23_db",
+        "c23_dbms",
+        "c23_persistence",
+        "c23_relational",
+        "c23_row",
+        "c23_column",
+        "c23_table",
+        "c23_sqlite",
+        "c23_sql"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-61",
+      "chapter": 23,
+      "lesson": "schema",
+      "path": "body",
+      "before": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の行を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の列や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次は外部キーの働きだけを観察する独立した簡略例です。先の表にあった書籍のtitle列は省きます。SQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLはNULLを許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないので<span data-reviewed-term=\"c23_integrity_error\">IntegrityError</span>が発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>SQLの<span data-reviewed-term=\"c23_null\">NULL</span>は値がない、または不明であることなどを表す特別な標識です。著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>\n<h3>制約は何を保証するか</h3><p>書籍のauthor_idに99が入り、著者表に99が存在しない場合を考えます。有効な外部キー制約はこの不整合を拒否します。一方、この列がNULLを許すなら、著者が未確定であることをNULLで記録できます。著者の指定を必須にするなら別途NOT NULLなどの条件が必要です。同じ主キーが二つの行に存在しないこと、参照先が存在すること、入力が業務上有効であることは別々の条件です。SQLiteの通常の表で宣言した型だけでは、すべての入力が期待した型になるとは限りません。アプリでの入力検査とDBの制約を組み合わせ、どの違反をどちらで防ぐかを確認します。</p>",
+      "after": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の行を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の列や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次は外部キーの働きだけを観察する独立した簡略例です。先の表にあった書籍のtitle列は省きます。SQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLは、SQLの<span data-reviewed-term=\"c23_null\">NULL</span>（値がない、または不明であることなどを表す特別な標識）を許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないので<span data-reviewed-term=\"c23_integrity_error\">IntegrityError</span>が発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>\n<h3>制約は何を保証するか</h3><p>書籍のauthor_idに99が入り、著者表に99が存在しない場合を考えます。有効な外部キー制約はこの不整合を拒否します。一方、この列がNULLを許すなら、著者が未確定であることをNULLで記録できます。著者の指定を必須にするなら別途NOT NULLなどの条件が必要です。同じ主キーが二つの行に存在しないこと、参照先が存在すること、入力が業務上有効であることは別々の条件です。SQLiteの通常の表で宣言した型だけでは、すべての入力が期待した型になるとは限りません。アプリでの入力検査とDBの制約を組み合わせ、どの違反をどちらで防ぐかを確認します。</p>",
+      "reason": "NULLを制約の説明時点で導入。先行のNOT NULLはSQL構文。"
+    },
+    {
+      "issue": "X-61",
+      "chapter": 23,
+      "lesson": "schema",
+      "path": "terms",
+      "before": [
+        "c23_schema",
+        "c23_primary_key",
+        "c23_foreign_key",
+        "c23_constraint",
+        "c23_integrity_error",
+        "c23_null",
+        "c23_normalization"
+      ],
+      "after": [
+        "c23_schema",
+        "c23_primary_key",
+        "c23_foreign_key",
+        "c23_constraint",
+        "c23_null",
+        "c23_integrity_error",
+        "c23_normalization"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-61",
+      "chapter": 24,
+      "lesson": "web-ui",
+      "path": "body",
+      "before": "<p>ブラウザで入力欄を表示し、利用者が入力した作業名を送る画面を考えます。Pythonはサーバー側の処理などに使えますが、ブラウザが受け取る画面の文書には<span data-reviewed-term=\"c24_html\">HTML</span>などが使われます。HTMLは文書の内容や構造を表す言語で、通常は計算の手順を書くためのPythonとは役割が異なります。</p><p>以下は説明用HTMLの一部です。教材内のコード欄で読むための記録であり、実際に送信するフォームではありません。</p><p>HTMLの例</p><pre class=\"prediction\">&lt;form action=\"/tasks\" method=\"post\"&gt;\n  &lt;label for=\"task\"&gt;作業名&lt;/label&gt;\n  &lt;input id=\"task\" name=\"name\" required&gt;\n  &lt;button type=\"submit\"&gt;登録&lt;/button&gt;\n&lt;/form&gt;</pre><p>formで囲む範囲は<span data-reviewed-term=\"c24_form\">フォーム</span>です。actionは送信先、methodはHTTPのメソッドを表します。labelのforとinputのidがtaskで一致しているため、入力欄と表示名を対応付けています。name=\"name\"は送信データの項目名です。idは文書中の要素を識別する値で、データベースの行のIDとは別の用途です。requiredはブラウザで必須入力の検査に使われますが、サーバー側の検証は引き続き必要です。</p><p>文書の配置や色などを指定する<span data-reviewed-term=\"c24_css\">CSS</span>、プログラムとして操作に応じた処理を記述する<span data-reviewed-term=\"c24_js\">JavaScript</span>も利用できます。HTMLからブラウザが構成した文書をプログラムで操作する仕組みが<span data-reviewed-term=\"c24_dom\">DOM</span>です。</p><p>CSSの例</p><pre class=\"prediction\">input { width: 12rem; }\nbutton { font-weight: bold; }</pre><p>JavaScriptの例（独立した操作例）</p><pre class=\"prediction\">const field = document.getElementById('task');\nfield.addEventListener('input', () =&gt; {\n  console.log('入力が変化した');\n});</pre><p>CSSのinputは入力欄を選ぶ指定です。JavaScriptの一行目はtaskというIDの要素を取得し、二行目から入力が変化した時の処理を登録しています。このような操作や状態変化を<span data-reviewed-term=\"c24_event\">イベント</span>と呼びます。このJavaScriptは先のHTMLのtaskという要素が作られた後に実行することを前提とします。イベントが起きるたびに開発者向けのコンソールへ通知するだけで、送信や保存はしていません。細かな文法は覚えなくて構いません。</p><p>利用者がキーボードや読み上げ機能などでも操作できる性質を<span data-reviewed-term=\"c24_accessibility\">アクセシビリティ</span>と呼びます。入力欄の名前を明示し、見た目だけで意味を伝えないことが重要です。HTMLやCSSが見えることと、データが保存されたことは別です。</p>\n<h3>画面の入力が処理へ渡るまで</h3><p>上のフォームで作業名に「点検」と入力して登録を選ぶと、通常はPOST /tasksの要求にnameという項目と入力値が含まれます。id=\"task\"は画面内のラベルと入力欄を対応付ける識別値で、送信する項目名nameとは役割が異なります。サーバー側では受け取った値を取り出し、空でないなどの条件を検査してから保存処理へ渡します。画面で入力できたこと、要求が送られたこと、処理側で受理されたこと、保存されたことを別々に確認します。</p>",
+      "after": "<p>ブラウザで入力欄を表示し、利用者が入力した作業名を送る画面を考えます。Pythonはサーバー側の処理などに使えますが、ブラウザが受け取る画面の文書には<span data-reviewed-term=\"c24_html\">HTML</span>などが使われます。HTMLは文書の内容や構造を表す言語で、通常は計算の手順を書くためのPythonとは役割が異なります。</p><p>入力欄と送信操作をまとめたものを<span data-reviewed-term=\"c24_form\">フォーム</span>と呼びます。以下は説明用HTMLの一部です。教材内のコード欄で読むための記録であり、実際には送信しません。</p><p>HTMLの例</p><pre class=\"prediction\">&lt;form action=\"/tasks\" method=\"post\"&gt;\n  &lt;label for=\"task\"&gt;作業名&lt;/label&gt;\n  &lt;input id=\"task\" name=\"name\" required&gt;\n  &lt;button type=\"submit\"&gt;登録&lt;/button&gt;\n&lt;/form&gt;</pre><p>formで囲む範囲がフォームです。actionは送信先、methodはHTTPのメソッドを表します。labelのforとinputのidがtaskで一致しているため、入力欄と表示名を対応付けています。name=\"name\"は送信データの項目名です。idは文書中の要素を識別する値で、データベースの行のIDとは別の用途です。requiredはブラウザで必須入力の検査に使われますが、サーバー側の検証は引き続き必要です。</p><p>文書の配置や色などを指定する<span data-reviewed-term=\"c24_css\">CSS</span>、プログラムとして操作に応じた処理を記述する<span data-reviewed-term=\"c24_js\">JavaScript</span>も利用できます。HTMLからブラウザが構成した文書をプログラムで操作する仕組みが<span data-reviewed-term=\"c24_dom\">DOM</span>です。</p><p>CSSの例</p><pre class=\"prediction\">input { width: 12rem; }\nbutton { font-weight: bold; }</pre><p>JavaScriptの例（独立した操作例）</p><pre class=\"prediction\">const field = document.getElementById('task');\nfield.addEventListener('input', () =&gt; {\n  console.log('入力が変化した');\n});</pre><p>CSSのinputは入力欄を選ぶ指定です。JavaScriptの一行目はtaskというIDの要素を取得し、二行目から入力が変化した時の処理を登録しています。このような操作や状態変化を<span data-reviewed-term=\"c24_event\">イベント</span>と呼びます。このJavaScriptは先のHTMLのtaskという要素が作られた後に実行することを前提とします。イベントが起きるたびに開発者向けのコンソールへ通知するだけで、送信や保存はしていません。細かな文法は覚えなくて構いません。</p><p>利用者がキーボードや読み上げ機能などでも操作できる性質を<span data-reviewed-term=\"c24_accessibility\">アクセシビリティ</span>と呼びます。入力欄の名前を明示し、見た目だけで意味を伝えないことが重要です。HTMLやCSSが見えることと、データが保存されたことは別です。</p>\n<h3>画面の入力が処理へ渡るまで</h3><p>上のフォームで作業名に「点検」と入力して登録を選ぶと、通常はPOST /tasksの要求にnameという項目と入力値が含まれます。id=\"task\"は画面内のラベルと入力欄を対応付ける識別値で、送信する項目名nameとは役割が異なります。サーバー側では受け取った値を取り出し、空でないなどの条件を検査してから保存処理へ渡します。画面で入力できたこと、要求が送られたこと、処理側で受理されたこと、保存されたことを別々に確認します。</p>",
+      "reason": "HTMLのフォームをコード提示前に明示する。"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 7,
+      "lesson": "for-items",
+      "path": "body",
+      "before": "<p>倉庫で三種類の商品が入荷し、それぞれ2個、4個、6個でした。各商品の入荷数を一行ずつ表示したいとします。<span data-reviewed-term=\"list_type\">リスト</span>に件数をまとめれば一つの<span data-reviewed-term=\"name\">名前</span>から扱えますが、固定した三件に対してprintを三文書く方法では、商品の種類が四つに増えれば四文目が必要です。同じ指示を対象を替えながら何回も実行することを<span data-reviewed-term=\"loop_r7\">反復</span>と呼びます。反復を使えば、入荷数のリストの長さが増減しても同じ本体で全件を処理できます。</p>\n<p>Pythonでは<span data-reviewed-term=\"for_r7\">for文</span>によって、まとまりから対象を順に取り出し、その対象ごとに同じ文を実行できます。次のコードでは最初の行で入荷数をまとめ、2行目でそのまとまりを使うことを指定します。</p>\n<pre><code>counts = [2, 4, 6]\nfor n in counts:\n    print(n)\nprint(\"完了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n4\n6\n完了</pre></div>\n<p>2行目のforとinの間にあるnが、取り出した<span data-reviewed-term=\"collection_element\">要素</span>を受け取る<span data-reviewed-term=\"loop_var_r7\">反復変数</span>です。inの右のcountsを評価してリストを得ます。末尾のコロンは本体が続くことを示し、次の行を<span data-reviewed-term=\"indentation\">インデント</span>で内側に置きます。字下げされた文のまとまりを<span data-reviewed-term=\"loop_body_r7\">反復本体</span>と呼びます。リストから2を取得してnに<span data-reviewed-term=\"assignment_operation_r7\">代入</span>し、本体を一回実行します。次に4、次に6を同じ手順で処理します。最後のprintは字下げされていないため、反復が終了してから一度だけ実行されます。</p>\n<p>下の表は各回の開始時にnが指す整数と、その回の表示を対応付けています。上から順に読み、最後の行だけは反復の外にあることを確認します。位置番号ではなく要素そのものがnに対応します。このようにまとまりの要素を順に調べていく操作を走査と呼びます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">段階</th><th scope=\"col\">nの参照先</th><th scope=\"col\">追加される表示</th></tr></thead><tbody><tr><td>1回目</td><td>2</td><td>2</td></tr><tr><td>2回目</td><td>4</td><td>4</td></tr><tr><td>3回目</td><td>6</td><td>6</td></tr><tr><td>反復後</td><td>6</td><td>完了</td></tr></tbody></table></div>\n<h3>回数は対象によって決まる</h3>\n<p><span data-reviewed-term=\"string\">文字列</span>から一文字ずつ取り出す場合と、空のリストを調べる場合を比べます。</p>\n<pre><code>for ch in \"AB\":\n    print(ch)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB</pre></div>\n<pre><code>n = 99\nfor n in []:\n    print(n)\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>99</pre></div>\n<p>文字列も順に取得でき、空のリストでは一回も本体を実行しません。for文はそれ自体で新しい名前の有効範囲を作りません。空でなければ最後に代入されたnが残り、空で元々nが存在しなければその後の取得は<span data-reviewed-term=\"name_error\">NameError</span>になります。このように順に要素を取り出せる対象を<span data-reviewed-term=\"iterable_r7\">イテラブル</span>と呼びます。順に取得できることは、元の対象が決まった順序を保証することとは別です。イテラブルの詳細は後続章で学ぶので、ここでは概要を知っていれば十分です。</p>\n",
+      "after": "<p>倉庫で三種類の商品が入荷し、それぞれ2個、4個、6個でした。各商品の入荷数を一行ずつ表示したいとします。<span data-reviewed-term=\"list_type\">リスト</span>に件数をまとめれば一つの<span data-reviewed-term=\"name\">名前</span>から扱えますが、固定した三件に対してprintを三文書く方法では、商品の種類が四つに増えれば四文目が必要です。同じ指示を対象を替えながら何回も<span data-reviewed-term=\"execution\">実行</span>することを<span data-reviewed-term=\"loop_r7\">反復</span>と呼びます。反復を使えば、入荷数のリストの長さが増減しても同じ本体で全件を処理できます。</p>\n<p>Pythonでは<span data-reviewed-term=\"for_r7\">for文</span>によって、まとまりから対象を順に取り出し、その対象ごとに同じ文を実行できます。次のコードでは最初の行で入荷数をまとめ、2行目でそのまとまりを使うことを指定します。</p>\n<pre><code>counts = [2, 4, 6]\nfor n in counts:\n    print(n)\nprint(\"完了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n4\n6\n完了</pre></div>\n<p>2行目のforとinの間にあるnが、取り出した<span data-reviewed-term=\"collection_element\">要素</span>を受け取る<span data-reviewed-term=\"loop_var_r7\">反復変数</span>です。inの右のcountsを評価してリストを得ます。末尾のコロンは本体が続くことを示し、次の行を<span data-reviewed-term=\"indentation\">インデント</span>で内側に置きます。字下げされた文のまとまりを<span data-reviewed-term=\"loop_body_r7\">反復本体</span>と呼びます。リストから2を取得してnに<span data-reviewed-term=\"assignment_operation_r7\">代入</span>し、本体を一回実行します。次に4、次に6を同じ手順で処理します。最後のprintは字下げされていないため、反復が終了してから一度だけ実行されます。</p>\n<p>下の表は各回の開始時にnが指す整数と、その回の表示を対応付けています。上から順に読み、最後の行だけは反復の外にあることを確認します。位置番号ではなく要素そのものがnに対応します。このようにまとまりの要素を順に調べていく操作を走査と呼びます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">段階</th><th scope=\"col\">nの参照先</th><th scope=\"col\">追加される表示</th></tr></thead><tbody><tr><td>1回目</td><td>2</td><td>2</td></tr><tr><td>2回目</td><td>4</td><td>4</td></tr><tr><td>3回目</td><td>6</td><td>6</td></tr><tr><td>反復後</td><td>6</td><td>完了</td></tr></tbody></table></div>\n<h3>回数は対象によって決まる</h3>\n<p><span data-reviewed-term=\"string\">文字列</span>から一文字ずつ取り出す場合と、空のリストを調べる場合を比べます。</p>\n<pre><code>for ch in \"AB\":\n    print(ch)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB</pre></div>\n<pre><code>n = 99\nfor n in []:\n    print(n)\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>99</pre></div>\n<p>文字列も順に取得でき、空のリストでは一回も本体を実行しません。for文はそれ自体で新しい名前の有効範囲を作りません。空でなければ最後に代入されたnが残り、空で元々nが存在しなければその後の取得は<span data-reviewed-term=\"name_error\">NameError</span>になります。このように順に要素を取り出せる対象を<span data-reviewed-term=\"iterable_r7\">イテラブル</span>と呼びます。順に取得できることは、元の対象が決まった順序を保証することとは別です。イテラブルの詳細は後続章で学ぶので、ここでは概要を知っていれば十分です。</p>\n",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 7,
+      "lesson": "for-items",
+      "path": "term_context",
+      "before": {
+        "list_type": {
+          "definition": "順序を持ち、内容を変更できるPythonの型list。",
+          "explanation": "順序を持ち、内容を変更できるPythonの型list。",
+          "example": "[2, 4, 6]"
+        },
+        "name": {
+          "definition": "対象を利用するための呼び名。",
+          "explanation": "対象を利用するための呼び名。",
+          "example": "n"
+        },
+        "loop_r7": {
+          "definition": "一定の処理を複数回行うこと。",
+          "explanation": "対象の件数が変わっても、同じprintを要素ごとに実行します。",
+          "example": "for文でリストを順に扱う。"
+        },
+        "for_r7": {
+          "definition": "反復可能な対象から要素を順に得て、各要素について本体を実行する複合文。",
+          "explanation": "countsの要素2、4、6をnに一つずつ対応させます。",
+          "example": "for n in [2, 4]: ..."
+        },
+        "collection_element": {
+          "definition": "まとまりの中の個々の対象。",
+          "explanation": "まとまりの中の個々の対象。",
+          "example": "リスト内の2"
+        },
+        "loop_var_r7": {
+          "definition": "反復の各回に取り出された対象を受け取る名前などの代入先。",
+          "explanation": "各回の値を受け取るnは位置番号ではありません。",
+          "example": "for n in [2, 4]: のn"
+        },
+        "indentation": {
+          "definition": "行頭の空白による字下げ。Pythonでは文の所属を表す。",
+          "explanation": "行頭の空白による字下げ。Pythonでは文の所属を表す。",
+          "example": "for文の内側を4空白で字下げ"
+        },
+        "loop_body_r7": {
+          "definition": "反復の一回ごとに実行する、反復文の内側の文のまとまり。",
+          "explanation": "字下げされたprint(n)は一回ごと、外のprintは終了後です。",
+          "example": "字下げされたprint(n)"
+        },
+        "assignment_operation_r7": {
+          "definition": "対象を名前やその他の代入先へ対応付ける操作。",
+          "explanation": "通常の代入文では右辺を評価して代入します。for文では反復から得た次の要素を代入先に対応付けます。",
+          "example": "for n in counts: で各要素をnに代入する。"
+        },
+        "iterable_r7": {
+          "definition": "for文などで要素を一つずつ取り出せる対象。取り出し順を保証するとは限らない。",
+          "explanation": "文字列や空のリストもforの右側で使用できます。",
+          "example": "リスト、文字列、range"
+        },
+        "string": {
+          "definition": "文字の並びを表す値。Pythonではstr型のオブジェクトとして扱う。",
+          "explanation": "forでは一文字ずつ文字列を取り出します。",
+          "example": "\"AB\""
+        },
+        "name_error": {
+          "definition": "名前を解決できないときに起こる例外。",
+          "explanation": "空の反復で新しい名前に代入されなかった場合です。",
+          "example": "未定義のn"
+        }
+      },
+      "after": {
+        "list_type": {
+          "definition": "順序を持ち、内容を変更できるPythonの型list。",
+          "explanation": "順序を持ち、内容を変更できるPythonの型list。",
+          "example": "[2, 4, 6]"
+        },
+        "name": {
+          "definition": "対象を利用するための呼び名。",
+          "explanation": "対象を利用するための呼び名。",
+          "example": "n"
+        },
+        "loop_r7": {
+          "definition": "一定の処理を複数回行うこと。",
+          "explanation": "対象の件数が変わっても、同じprintを要素ごとに実行します。",
+          "example": "for文でリストを順に扱う。"
+        },
+        "for_r7": {
+          "definition": "反復可能な対象から要素を順に得て、各要素について本体を実行する複合文。",
+          "explanation": "countsの要素2、4、6をnに一つずつ対応させます。",
+          "example": "for n in [2, 4]: ..."
+        },
+        "collection_element": {
+          "definition": "まとまりの中の個々の対象。",
+          "explanation": "まとまりの中の個々の対象。",
+          "example": "リスト内の2"
+        },
+        "loop_var_r7": {
+          "definition": "反復の各回に取り出された対象を受け取る名前などの代入先。",
+          "explanation": "各回の値を受け取るnは位置番号ではありません。",
+          "example": "for n in [2, 4]: のn"
+        },
+        "indentation": {
+          "definition": "行頭の空白による字下げ。Pythonでは文の所属を表す。",
+          "explanation": "行頭の空白による字下げ。Pythonでは文の所属を表す。",
+          "example": "for文の内側を4空白で字下げ"
+        },
+        "loop_body_r7": {
+          "definition": "反復の一回ごとに実行する、反復文の内側の文のまとまり。",
+          "explanation": "字下げされたprint(n)は一回ごと、外のprintは終了後です。",
+          "example": "字下げされたprint(n)"
+        },
+        "assignment_operation_r7": {
+          "definition": "対象を名前やその他の代入先へ対応付ける操作。",
+          "explanation": "通常の代入文では右辺を評価して代入します。for文では反復から得た次の要素を代入先に対応付けます。",
+          "example": "for n in counts: で各要素をnに代入する。"
+        },
+        "iterable_r7": {
+          "definition": "for文などで要素を一つずつ取り出せる対象。取り出し順を保証するとは限らない。",
+          "explanation": "文字列や空のリストもforの右側で使用できます。",
+          "example": "リスト、文字列、range"
+        },
+        "string": {
+          "definition": "文字の並びを表す値。Pythonではstr型のオブジェクトとして扱う。",
+          "explanation": "forでは一文字ずつ文字列を取り出します。",
+          "example": "\"AB\""
+        },
+        "name_error": {
+          "definition": "名前を解決できないときに起こる例外。",
+          "explanation": "空の反復で新しい名前に代入されなかった場合です。",
+          "example": "未定義のn"
+        },
+        "execution": {
+          "definition": "プログラムの指示に従って実際に処理を行うこと。",
+          "explanation": "対象を替えながら同じ指示を繰り返します。",
+          "example": "for文の本体を一回実行する"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 7,
+      "lesson": "for-items",
+      "path": "terms",
+      "before": [
+        "list_type",
+        "name",
+        "loop_r7",
+        "for_r7",
+        "collection_element",
+        "loop_var_r7",
+        "indentation",
+        "loop_body_r7",
+        "assignment_operation_r7",
+        "string",
+        "name_error",
+        "iterable_r7"
+      ],
+      "after": [
+        "list_type",
+        "name",
+        "execution",
+        "loop_r7",
+        "for_r7",
+        "collection_element",
+        "loop_var_r7",
+        "indentation",
+        "loop_body_r7",
+        "assignment_operation_r7",
+        "string",
+        "name_error",
+        "iterable_r7"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 7,
+      "lesson": "while-loop",
+      "path": "body",
+      "before": "<p>装置の残り処理件数が3件で、一回の処理で1件減るとします。残りがある限り処理して、残り0になったら終了したいとします。回数を先に並べる代わりに、現在の<span data-reviewed-term=\"condition\">条件</span>に基づいて次の処理を行うか決める方法があります。<span data-reviewed-term=\"while_r7\">while文</span>は条件が真である間、本体を繰り返す文です。</p>\n<pre><code>n = 3\nwhile n &gt; 0:\n    print(n)\n    n = n - 1\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n2\n1\n0</pre></div>\n<p>2行目ではn > 0を評価して<span data-reviewed-term=\"boolean\">真偽値</span>を得ます。真なら字下げされた二文を実行し、もう一度2行目の条件を評価します。偽なら本体に入らず最後のprintへ進みます。ここではnが0以下になることが<span data-reviewed-term=\"termination_r7\">終了条件</span>です。</p>\n<p>表では各行の最初に条件を調べます。真の行では右の二列が実行されます。偽の行では本体に入らず、最後のprintへ移ることを表しています。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件確認時n</th><th scope=\"col\">n &gt; 0</th><th scope=\"col\">本体の表示</th><th scope=\"col\">更新後n</th></tr></thead><tbody><tr><td>3</td><td>真</td><td>3</td><td>2</td></tr><tr><td>2</td><td>真</td><td>2</td><td>1</td></tr><tr><td>1</td><td>真</td><td>1</td><td>0</td></tr><tr><td>0</td><td>偽</td><td>なし</td><td>更新なし</td></tr></tbody></table></div>\n<pre><code>n = 0\nwhile n &gt; 0:\n    print(n)\n    n -= 1\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>終了</pre></div>\n<h3>終了しないコードを見抜く</h3>\n<p>例えば下の記述ではnが3から変わりません。条件が常に真になり、<span data-reviewed-term=\"loop_r7\">反復</span>が終わらない<span data-reviewed-term=\"infinite_r7\">無限ループ</span>になります。この記述は実行欄には用意せず、理由だけを確認します。</p>\n<pre class=\"prediction\"><code>n = 3\nwhile n &gt; 0:\n    print(n)</code></pre>\n<p>更新の位置・方向も確認します。減らすべき値に1を足してしまうと条件が偽になる方向へ進みません。反復の回数が入力などによって決まる場合も、条件が偽になる経路や途中終了の仕組みが必要です。</p>\n<pre><code>n = 2\nwhile n &gt;= 0:\n    print(n)\n    n -= 1\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n1\n0\n-1</pre></div>\n<p>>=と>の違いは一回分の処理に現れます。仕様から最後に扱う値と終了後の値を別々に決めると誤りを発見しやすくなります。</p>\n",
+      "after": "<p>装置の残り処理件数が3件で、一回の処理で1件減るとします。残りがある限り処理して、残り0になったら終了したいとします。回数を先に並べる代わりに、現在の<span data-reviewed-term=\"condition\">条件</span>に基づいて次の処理を行うか決める方法があります。<span data-reviewed-term=\"while_r7\">while文</span>は条件が真である間、本体を繰り返す文です。</p>\n<pre><code>n = 3\nwhile n &gt; 0:\n    print(n)\n    n = n - 1\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n2\n1\n0</pre></div>\n<p>2行目ではn > 0を<span data-reviewed-term=\"evaluation\">評価</span>して<span data-reviewed-term=\"boolean\">真偽値</span>を得ます。真なら字下げされた二文を実行し、もう一度2行目の条件を評価します。偽なら本体に入らず最後のprintへ進みます。ここではnが0以下になることが<span data-reviewed-term=\"termination_r7\">終了条件</span>です。</p>\n<p>表では各行の最初に条件を調べます。真の行では右の二列が実行されます。偽の行では本体に入らず、最後のprintへ移ることを表しています。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件確認時n</th><th scope=\"col\">n &gt; 0</th><th scope=\"col\">本体の表示</th><th scope=\"col\">更新後n</th></tr></thead><tbody><tr><td>3</td><td>真</td><td>3</td><td>2</td></tr><tr><td>2</td><td>真</td><td>2</td><td>1</td></tr><tr><td>1</td><td>真</td><td>1</td><td>0</td></tr><tr><td>0</td><td>偽</td><td>なし</td><td>更新なし</td></tr></tbody></table></div>\n<pre><code>n = 0\nwhile n &gt; 0:\n    print(n)\n    n -= 1\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>終了</pre></div>\n<h3>終了しないコードを見抜く</h3>\n<p>例えば下の記述ではnが3から変わりません。条件が常に真になり、<span data-reviewed-term=\"loop_r7\">反復</span>が終わらない<span data-reviewed-term=\"infinite_r7\">無限ループ</span>になります。この記述は実行欄には用意せず、理由だけを確認します。</p>\n<pre class=\"prediction\"><code>n = 3\nwhile n &gt; 0:\n    print(n)</code></pre>\n<p>更新の位置・方向も確認します。減らすべき値に1を足してしまうと条件が偽になる方向へ進みません。反復の回数が入力などによって決まる場合も、条件が偽になる経路や途中終了の仕組みが必要です。</p>\n<pre><code>n = 2\nwhile n &gt;= 0:\n    print(n)\n    n -= 1\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n1\n0\n-1</pre></div>\n<p>>=と>の違いは一回分の処理に現れます。仕様から最後に扱う値と終了後の値を別々に決めると誤りを発見しやすくなります。</p>\n",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 7,
+      "lesson": "while-loop",
+      "path": "term_context",
+      "before": {
+        "condition": {
+          "definition": "真偽によって処理を選ぶための判断の基準。",
+          "explanation": "真偽によって処理を選ぶための判断の基準。",
+          "example": "n > 0"
+        },
+        "while_r7": {
+          "definition": "条件の真偽を調べ、真である間、本体を繰り返す複合文。",
+          "explanation": "残り件数nを減らしながら毎回n > 0を判定します。",
+          "example": "while n > 0: ..."
+        },
+        "boolean": {
+          "definition": "真または偽を表す値。",
+          "explanation": "真または偽を表す値。",
+          "example": "True、False"
+        },
+        "termination_r7": {
+          "definition": "繰り返しを終えることになる条件。while文では継続条件が偽になることなど。",
+          "explanation": "この例ではnが0以下になると本体へ入りません。",
+          "example": "n <= 0になればwhile n > 0を終了"
+        },
+        "infinite_r7": {
+          "definition": "終わるための条件が満たされず、反復が続く状態。",
+          "explanation": "nを変更しない例は終了せず、実行欄には入れません。",
+          "example": "正のnを変更しないwhile n > 0"
+        },
+        "loop_r7": {
+          "definition": "一定の処理を複数回行うこと。",
+          "explanation": "条件が偽になるまで同じ本体を実行します。",
+          "example": "forまたはwhileの繰り返し"
+        }
+      },
+      "after": {
+        "condition": {
+          "definition": "真偽によって処理を選ぶための判断の基準。",
+          "explanation": "真偽によって処理を選ぶための判断の基準。",
+          "example": "n > 0"
+        },
+        "while_r7": {
+          "definition": "条件の真偽を調べ、真である間、本体を繰り返す複合文。",
+          "explanation": "残り件数nを減らしながら毎回n > 0を判定します。",
+          "example": "while n > 0: ..."
+        },
+        "boolean": {
+          "definition": "真または偽を表す値。",
+          "explanation": "真または偽を表す値。",
+          "example": "True、False"
+        },
+        "termination_r7": {
+          "definition": "繰り返しを終えることになる条件。while文では継続条件が偽になることなど。",
+          "explanation": "この例ではnが0以下になると本体へ入りません。",
+          "example": "n <= 0になればwhile n > 0を終了"
+        },
+        "infinite_r7": {
+          "definition": "終わるための条件が満たされず、反復が続く状態。",
+          "explanation": "nを変更しない例は終了せず、実行欄には入れません。",
+          "example": "正のnを変更しないwhile n > 0"
+        },
+        "loop_r7": {
+          "definition": "一定の処理を複数回行うこと。",
+          "explanation": "条件が偽になるまで同じ本体を実行します。",
+          "example": "forまたはwhileの繰り返し"
+        },
+        "evaluation": {
+          "definition": "式の意味に従って値を得る処理。",
+          "explanation": "条件の式から真偽値を得ます。",
+          "example": "n > 0"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 7,
+      "lesson": "while-loop",
+      "path": "terms",
+      "before": [
+        "condition",
+        "while_r7",
+        "boolean",
+        "termination_r7",
+        "loop_r7",
+        "infinite_r7"
+      ],
+      "after": [
+        "condition",
+        "while_r7",
+        "evaluation",
+        "boolean",
+        "termination_r7",
+        "loop_r7",
+        "infinite_r7"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 8,
+      "lesson": "choose-structure",
+      "path": "body",
+      "before": "<p>配送順がA、B、Aの三件あり、配送先ごとの送料はAが100円、Bが200円とします。配送した件数、送料の合計、異なる配送先数を求めます。このようにデータをどのように組織化し利用するかという仕組みを<span data-reviewed-term=\"data_structure\">データ構造</span>と呼びます。必要な処理が何かによって適切な構造は異なります。</p>\n<p>複数の対象をまとまりとして扱うものを<span data-reviewed-term=\"collection_concept\">コレクション</span>、他の対象を内部に保持するものを<span data-reviewed-term=\"container_concept\">コンテナ</span>と呼びます。両者の範囲は重なりますが、データ構造はデータの組織化と操作の仕組みまで含む、より広い概念です。以下の四つの型は代表例であり、すべてのデータ構造ではありません。</p>\n<p>順番と重複を残す配送記録には<span data-reviewed-term=\"list_type\">リスト</span>、配送先から送料を取得する対応表には<span data-reviewed-term=\"dict_type\">辞書</span>、重複を除いた配送先の集合には<span data-reviewed-term=\"set_type\">集合型</span>が適します。順序を持ち変更不要な固定の組には<span data-reviewed-term=\"tuple\">タプル</span>も選べます。リストとタプルは順序付きの<span data-reviewed-term=\"sequence_concept\">シーケンス</span>、辞書はキーと値の対応を表す<span data-reviewed-term=\"mapping_concept\">マッピング</span>です。次の表では、左端に型と分類を示し、続く三列で順序と位置、重複、主な操作を比較します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">型・分類</th><th scope=\"col\">順序・位置</th><th scope=\"col\">重複</th><th scope=\"col\">主な操作・アクセス方法</th></tr></thead><tbody><tr><td>list・シーケンス</td><td>順序あり・位置あり</td><td>残す</td><td>位置による取得、反復</td></tr><tr><td>tuple・シーケンス</td><td>順序あり・位置あり</td><td>残す</td><td>位置による取得、反復</td></tr><tr><td>dict・マッピング</td><td>挿入順あり・位置なし</td><td>キーは一意</td><td>キーによる取得、キー等の反復</td></tr><tr><td>set・集合型</td><td>順序保証なし・位置なし</td><td>残さない</td><td>所属の判定、要素の反復</td></tr></tbody></table></div>\n<p>listは要素の追加・削除・置換が可能、tuple自身の各位置の参照先は変更できません。dictはキーと値の組を更新可能、setは要素の追加・削除が可能です。辞書の挿入順序が保証されてもキーの整数が位置番号になるわけではありません。</p>\n<pre><code>deliveries = [\"A\", \"B\", \"A\"]\nfees = {\"A\": 100, \"B\": 200}\ntotal = 0\nfor dest in deliveries:\n    total += fees[dest]\nprint(len(deliveries))\nprint(total)\nprint(len(set(deliveries)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n400\n2</pre></div>\n<p>三つの結果は件数3、送料400、種類数2です。先にsetへ変換してそれだけで送料を計算すると、同じ配送先への二件目が消えてしまいます。集合への変換は必要な情報の一部を捨てる処理であり、後でlistに戻しても元の順序や重複は復元できません。</p>\n<pre><code>deliveries = [\"A\", \"B\", \"A\"]\nunique = set(deliveries)\nprint(len(deliveries))\nprint(len(unique))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n2</pre></div>\n<h3>何を保存するかと何をできるか</h3>\n<p>構造を選ぶとき、どの操作が必要かも確認します。具体的な内部実装とは分けて、データと提供する操作の性質を定めたものを<span data-reviewed-term=\"abstract_type_r7\">抽象データ型</span>と呼びます。例えば最後に入れたものを先に取り出す<span data-reviewed-term=\"stack_r7\">スタック</span>、先に入れたものを先に取り出す<span data-reviewed-term=\"queue_r7\">キュー</span>という考え方があります。両者の違いは取出し順です。Pythonのリストで履歴の追加と末尾の取出しは表現できますが、実装方法や性能の詳細は後続章で扱います。</p>\n<p>AIに処理を依頼する場合も、最初に順序・重複・一意な識別・更新の要否を明示します。同じ商品コードでも、販売履歴なら繰り返しを残す必要があり、価格表ならコードから価格への対応、登録済み判定だけなら所属が必要です。データの見た目だけから構造を決めないようにします。</p>\n",
+      "after": "<p>配送順がA、B、Aの三件あり、配送先ごとの送料はAが100円、Bが200円とします。配送した件数、送料の合計、異なる配送先数を求めます。このようにデータをどのように組織化し利用するかという仕組みを<span data-reviewed-term=\"data_structure\">データ構造</span>と呼びます。必要な処理が何かによって適切な構造は異なります。</p>\n<p>複数の対象をまとまりとして扱うものを<span data-reviewed-term=\"collection_concept\">コレクション</span>、他の対象を内部に保持するものを<span data-reviewed-term=\"container_concept\">コンテナ</span>と呼びます。両者の範囲は重なりますが、データ構造はデータの組織化と操作の仕組みまで含む、より広い概念です。以下の四つの型は代表例であり、すべてのデータ構造ではありません。</p>\n<p>順番と重複を残す配送記録には<span data-reviewed-term=\"list_type\">リスト</span>、配送先から送料を取得する対応表には<span data-reviewed-term=\"dict_type\">辞書</span>、重複を除いた配送先の集合には<span data-reviewed-term=\"set_type\">集合型</span>が適します。順序を持ち変更不要な固定の組には<span data-reviewed-term=\"tuple\">タプル</span>も選べます。リストとタプルは順序付きの<span data-reviewed-term=\"sequence_concept\">シーケンス</span>、辞書は<span data-reviewed-term=\"dict_key\">キー</span>と値の対応を表す<span data-reviewed-term=\"mapping_concept\">マッピング</span>です。次の表では、左端に型と分類を示し、続く三列で順序と位置、重複、主な操作を比較します。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">型・分類</th><th scope=\"col\">順序・位置</th><th scope=\"col\">重複</th><th scope=\"col\">主な操作・アクセス方法</th></tr></thead><tbody><tr><td>list・シーケンス</td><td>順序あり・位置あり</td><td>残す</td><td>位置による取得、反復</td></tr><tr><td>tuple・シーケンス</td><td>順序あり・位置あり</td><td>残す</td><td>位置による取得、反復</td></tr><tr><td>dict・マッピング</td><td>挿入順あり・位置なし</td><td>キーは一意</td><td>キーによる取得、キー等の反復</td></tr><tr><td>set・集合型</td><td>順序保証なし・位置なし</td><td>残さない</td><td>所属の判定、要素の反復</td></tr></tbody></table></div>\n<p>listは要素の追加・削除・置換が可能、tuple自身の各位置の参照先は変更できません。dictはキーと値の組を更新可能、setは要素の追加・削除が可能です。辞書の挿入順序が保証されてもキーの整数が位置番号になるわけではありません。</p>\n<pre><code>deliveries = [\"A\", \"B\", \"A\"]\nfees = {\"A\": 100, \"B\": 200}\ntotal = 0\nfor dest in deliveries:\n    total += fees[dest]\nprint(len(deliveries))\nprint(total)\nprint(len(set(deliveries)))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n400\n2</pre></div>\n<p>三つの結果は件数3、送料400、種類数2です。先にsetへ変換してそれだけで送料を計算すると、同じ配送先への二件目が消えてしまいます。集合への変換は必要な情報の一部を捨てる処理であり、後でlistに戻しても元の順序や重複は復元できません。</p>\n<pre><code>deliveries = [\"A\", \"B\", \"A\"]\nunique = set(deliveries)\nprint(len(deliveries))\nprint(len(unique))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n2</pre></div>\n<h3>何を保存するかと何をできるか</h3>\n<p>構造を選ぶとき、どの操作が必要かも確認します。具体的な内部実装とは分けて、データと提供する操作の性質を定めたものを<span data-reviewed-term=\"abstract_type_r7\">抽象データ型</span>と呼びます。例えば最後に入れたものを先に取り出す<span data-reviewed-term=\"stack_r7\">スタック</span>、先に入れたものを先に取り出す<span data-reviewed-term=\"queue_r7\">キュー</span>という考え方があります。両者の違いは取出し順です。Pythonのリストで履歴の追加と末尾の取出しは表現できますが、実装方法や性能の詳細は後続章で扱います。</p>\n<p>AIに処理を依頼する場合も、最初に順序・重複・一意な識別・更新の要否を明示します。同じ商品コードでも、販売履歴なら繰り返しを残す必要があり、価格表ならコードから価格への対応、登録済み判定だけなら所属が必要です。データの見た目だけから構造を決めないようにします。</p>\n",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 8,
+      "lesson": "choose-structure",
+      "path": "term_context",
+      "before": {
+        "data_structure": {
+          "definition": "データを組織化し、利用するための仕組み。",
+          "explanation": "データを組織化し、利用するための仕組み。",
+          "example": "リスト、辞書、集合型"
+        },
+        "list_type": {
+          "definition": "順序を持ち、作成後に内容を変更できる型list。",
+          "explanation": "順序を持ち、作成後に内容を変更できる型list。",
+          "example": "[\"A\", \"B\", \"A\"]"
+        },
+        "dict_type": {
+          "definition": "キーと値の対応を保持する可変の型dict。",
+          "explanation": "キーと値の対応を保持する可変の型dict。",
+          "example": "{\"A\": 3}"
+        },
+        "set_type": {
+          "definition": "等しい要素を重複なく保持し、位置番号では取得しない可変の組み込み型set。",
+          "explanation": "等しい要素を重複なく保持し、位置番号では取得しない可変の組み込み型set。",
+          "example": "set([1, 1, 2])"
+        },
+        "tuple": {
+          "definition": "順序を持ち、位置の参照を作成後に置き換えられない型tuple。",
+          "explanation": "順序を持ち、位置の参照を作成後に置き換えられない型tuple。",
+          "example": "(3, 5)"
+        },
+        "abstract_type_r7": {
+          "definition": "具体的な内部実装から分離し、データと提供する操作の性質によって定める概念。",
+          "explanation": "内部の実装ではなく必要な操作や取出し順から考えます。",
+          "example": "後から入れたものを先に取り出すスタック"
+        },
+        "stack_r7": {
+          "definition": "最後に入れた対象を最初に取り出す操作を基本とする抽象データ型。",
+          "explanation": "操作履歴を新しいものから取り消す場合です。",
+          "example": "積み重ねた作業履歴"
+        },
+        "queue_r7": {
+          "definition": "先に入れた対象を先に取り出す操作を基本とする抽象データ型。",
+          "explanation": "先に受付した対象を先に処理する場合です。",
+          "example": "到着順の待ち行列"
+        },
+        "collection_concept": {
+          "definition": "複数の対象をまとまりとして扱う概念。",
+          "explanation": "四つの型はいずれも複数の対象や対応を保持できる代表例です。",
+          "example": "list、tuple、dict、set"
+        },
+        "container_concept": {
+          "definition": "他の対象を内部に保持するもの。",
+          "explanation": "例えば配送先コードを保持するリスト。コレクションと範囲が重なります。",
+          "example": "[\"A\", \"B\"]"
+        },
+        "sequence_concept": {
+          "definition": "順序を持ち位置で要素を取得できる型の概念。",
+          "explanation": "listとtupleは位置0から順に扱えます。",
+          "example": "[1, 2]、(1, 2)"
+        },
+        "mapping_concept": {
+          "definition": "キーと対応値の関係を保持する構造。",
+          "explanation": "配送先コードから送料を得ます。",
+          "example": "{\"A\": 100}"
+        }
+      },
+      "after": {
+        "data_structure": {
+          "definition": "データを組織化し、利用するための仕組み。",
+          "explanation": "データを組織化し、利用するための仕組み。",
+          "example": "リスト、辞書、集合型"
+        },
+        "list_type": {
+          "definition": "順序を持ち、作成後に内容を変更できる型list。",
+          "explanation": "順序を持ち、作成後に内容を変更できる型list。",
+          "example": "[\"A\", \"B\", \"A\"]"
+        },
+        "dict_type": {
+          "definition": "キーと値の対応を保持する可変の型dict。",
+          "explanation": "キーと値の対応を保持する可変の型dict。",
+          "example": "{\"A\": 3}"
+        },
+        "set_type": {
+          "definition": "等しい要素を重複なく保持し、位置番号では取得しない可変の組み込み型set。",
+          "explanation": "等しい要素を重複なく保持し、位置番号では取得しない可変の組み込み型set。",
+          "example": "set([1, 1, 2])"
+        },
+        "tuple": {
+          "definition": "順序を持ち、位置の参照を作成後に置き換えられない型tuple。",
+          "explanation": "順序を持ち、位置の参照を作成後に置き換えられない型tuple。",
+          "example": "(3, 5)"
+        },
+        "abstract_type_r7": {
+          "definition": "具体的な内部実装から分離し、データと提供する操作の性質によって定める概念。",
+          "explanation": "内部の実装ではなく必要な操作や取出し順から考えます。",
+          "example": "後から入れたものを先に取り出すスタック"
+        },
+        "stack_r7": {
+          "definition": "最後に入れた対象を最初に取り出す操作を基本とする抽象データ型。",
+          "explanation": "操作履歴を新しいものから取り消す場合です。",
+          "example": "積み重ねた作業履歴"
+        },
+        "queue_r7": {
+          "definition": "先に入れた対象を先に取り出す操作を基本とする抽象データ型。",
+          "explanation": "先に受付した対象を先に処理する場合です。",
+          "example": "到着順の待ち行列"
+        },
+        "collection_concept": {
+          "definition": "複数の対象をまとまりとして扱う概念。",
+          "explanation": "四つの型はいずれも複数の対象や対応を保持できる代表例です。",
+          "example": "list、tuple、dict、set"
+        },
+        "container_concept": {
+          "definition": "他の対象を内部に保持するもの。",
+          "explanation": "例えば配送先コードを保持するリスト。コレクションと範囲が重なります。",
+          "example": "[\"A\", \"B\"]"
+        },
+        "sequence_concept": {
+          "definition": "順序を持ち位置で要素を取得できる型の概念。",
+          "explanation": "listとtupleは位置0から順に扱えます。",
+          "example": "[1, 2]、(1, 2)"
+        },
+        "mapping_concept": {
+          "definition": "キーと対応値の関係を保持する構造。",
+          "explanation": "配送先コードから送料を得ます。",
+          "example": "{\"A\": 100}"
+        },
+        "dict_key": {
+          "definition": "辞書で対応する値を指定するための対象。",
+          "explanation": "配送先を指定して送料を取り出します。",
+          "example": "送料表の配送先"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 8,
+      "lesson": "choose-structure",
+      "path": "terms",
+      "before": [
+        "data_structure",
+        "collection_concept",
+        "container_concept",
+        "list_type",
+        "dict_type",
+        "set_type",
+        "tuple",
+        "sequence_concept",
+        "mapping_concept",
+        "abstract_type_r7",
+        "stack_r7",
+        "queue_r7"
+      ],
+      "after": [
+        "data_structure",
+        "collection_concept",
+        "container_concept",
+        "list_type",
+        "dict_type",
+        "set_type",
+        "tuple",
+        "sequence_concept",
+        "dict_key",
+        "mapping_concept",
+        "abstract_type_r7",
+        "stack_r7",
+        "queue_r7"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 9,
+      "lesson": "args-object",
+      "path": "body",
+      "before": "<p>在庫リストに商品を追加する関数を作ります。呼出しで渡す<span data-reviewed-term=\"argument\">引数</span>の対象を、関数定義の<span data-reviewed-term=\"parameter_r3\">仮引数</span>から利用します。</p>\n<pre><code>def add(xs):\n    xs.append(3)\nstock = [1, 2]\nadd(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3]</pre></div>\n<p>xsは関数の呼出し中に利用する<span data-reviewed-term=\"local_variable_r3\">ローカル変数</span>です。呼出し元の名前stock自体を関数側へ渡すのではありません。ここでappendは共有されたリストを変更するので、呼出し後のstockからも変更が見えます。</p>\n<pre><code>def replace(xs):\n    xs = [9]\nstock = [1, 2]\nreplace(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]</pre></div>\n<p>こうした受け渡しを<span data-reviewed-term=\"call_by_sharing_r7\">共有による受け渡し</span>と説明することがあります。下の表は呼出し直後の状態と、二種類の関数の本体の文を実行した直後（関数から戻る前）を比較します。AとBはリストの区別を表すラベルです。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">処理</th><th scope=\"col\">stockの参照先</th><th scope=\"col\">xsの参照先</th></tr></thead><tbody><tr><td>呼出し直後</td><td>A [1, 2]</td><td>A [1, 2]</td></tr><tr><td>xs.append(3)</td><td>A [1, 2, 3]</td><td>A [1, 2, 3]</td></tr><tr><td>別の例：xs = [9]</td><td>A [1, 2]</td><td>B [9]</td></tr></tbody></table></div>\n<p>例えばadd(stock)の括弧の中のstockは値を指定する式です。その式を評価して得たリストを引数として渡します。仮引数xsは呼出し中にその対象を利用する別の名前です。したがってxsへの代入と、xsを通じた対象の変更を区別すれば、関数の外側への影響を判断できます。呼出しが終わってxsを利用できなくなっても、stockから同じリストを利用できる限り、そのリストの変更は残ります。</p>\n<h3>変更せずに新しい結果を返す</h3>\n<p>元の記録を残す仕様なら、新しいリストを作って<span data-reviewed-term=\"return_value\">戻り値</span>として返す設計があります。</p>\n<pre><code>def with_extra(xs):\n    result = xs.copy()\n    result.append(3)\n    return result\nstock = [1, 2]\nnew_stock = with_extra(stock)\nprint(stock)\nprint(new_stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]\n[1, 2, 3]</pre></div>\n<p>この例で独立なのは外側です。内側の可変対象を変更するならコピーの深さも検討します。Pythonの引数の渡し方を「値渡しだから絶対変更されない」または「参照渡しだから呼出し元の名前を書き換えられる」という二択で説明すると、実際の動作を誤解します。</p>\n",
+      "after": "<p>在庫リストに商品を追加する<span data-reviewed-term=\"function\">関数</span>を作ります。呼出しで渡す<span data-reviewed-term=\"argument\">引数</span>の対象を、関数定義の<span data-reviewed-term=\"parameter_r3\">仮引数</span>から利用します。</p>\n<pre><code>def add(xs):\n    xs.append(3)\nstock = [1, 2]\nadd(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3]</pre></div>\n<p>xsは関数の呼出し中に利用する<span data-reviewed-term=\"local_variable_r3\">ローカル変数</span>です。呼出し元の名前stock自体を関数側へ渡すのではありません。ここでappendは共有されたリストを変更するので、呼出し後のstockからも変更が見えます。</p>\n<pre><code>def replace(xs):\n    xs = [9]\nstock = [1, 2]\nreplace(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]</pre></div>\n<p>こうした受け渡しを<span data-reviewed-term=\"call_by_sharing_r7\">共有による受け渡し</span>と説明することがあります。下の表は呼出し直後の状態と、二種類の関数の本体の文を実行した直後（関数から戻る前）を比較します。AとBはリストの区別を表すラベルです。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">処理</th><th scope=\"col\">stockの参照先</th><th scope=\"col\">xsの参照先</th></tr></thead><tbody><tr><td>呼出し直後</td><td>A [1, 2]</td><td>A [1, 2]</td></tr><tr><td>xs.append(3)</td><td>A [1, 2, 3]</td><td>A [1, 2, 3]</td></tr><tr><td>別の例：xs = [9]</td><td>A [1, 2]</td><td>B [9]</td></tr></tbody></table></div>\n<p>例えばadd(stock)の括弧の中のstockは値を指定する式です。その式を評価して得たリストを引数として渡します。仮引数xsは呼出し中にその対象を利用する別の名前です。したがってxsへの代入と、xsを通じた対象の変更を区別すれば、関数の外側への影響を判断できます。呼出しが終わってxsを利用できなくなっても、stockから同じリストを利用できる限り、そのリストの変更は残ります。</p>\n<h3>変更せずに新しい結果を返す</h3>\n<p>元の記録を残す仕様なら、新しいリストを作って<span data-reviewed-term=\"return_value\">戻り値</span>として返す設計があります。</p>\n<pre><code>def with_extra(xs):\n    result = xs.copy()\n    result.append(3)\n    return result\nstock = [1, 2]\nnew_stock = with_extra(stock)\nprint(stock)\nprint(new_stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]\n[1, 2, 3]</pre></div>\n<p>この例で独立なのは外側です。内側の可変対象を変更するならコピーの深さも検討します。Pythonの引数の渡し方を「値渡しだから絶対変更されない」または「参照渡しだから呼出し元の名前を書き換えられる」という二択で説明すると、実際の動作を誤解します。</p>\n",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 9,
+      "lesson": "args-object",
+      "path": "term_context",
+      "before": {
+        "argument": {
+          "definition": "呼出し時に関数へ渡す値（対象）。その値を指定する式も引数と呼ぶことがある。",
+          "explanation": "add(stock)ではstockから得たリストを渡します。",
+          "example": "add(stock)"
+        },
+        "parameter_r3": {
+          "definition": "関数定義で受け取る対象を表す名前など。",
+          "explanation": "呼出し中の名前xsが同じリストを参照します。",
+          "example": "def add(xs):"
+        },
+        "local_variable_r3": {
+          "definition": "関数などの局所的な範囲に属する変数（名前）。参照先のオブジェクトが局所的とは限らない。",
+          "explanation": "xsという局所的な名前を通してstockと同じ対象を操作します。",
+          "example": "xs"
+        },
+        "call_by_sharing_r7": {
+          "definition": "関数側の仮引数が呼出し時に渡された同じ対象を参照する受け渡し。",
+          "explanation": "仮引数は同じ対象を参照し、局所名の再束縛は外の名前へ伝わりません。",
+          "example": "add(stock)"
+        },
+        "return_value": {
+          "definition": "正常終了した関数から呼出し側に返される対象。",
+          "explanation": "関数内のresultが参照する新しいリストをreturn resultで返し、呼出し元のnew_stockがその対象を参照します。",
+          "example": "return result"
+        }
+      },
+      "after": {
+        "argument": {
+          "definition": "呼出し時に関数へ渡す値（対象）。その値を指定する式も引数と呼ぶことがある。",
+          "explanation": "add(stock)ではstockから得たリストを渡します。",
+          "example": "add(stock)"
+        },
+        "parameter_r3": {
+          "definition": "関数定義で受け取る対象を表す名前など。",
+          "explanation": "呼出し中の名前xsが同じリストを参照します。",
+          "example": "def add(xs):"
+        },
+        "local_variable_r3": {
+          "definition": "関数などの局所的な範囲に属する変数（名前）。参照先のオブジェクトが局所的とは限らない。",
+          "explanation": "xsという局所的な名前を通してstockと同じ対象を操作します。",
+          "example": "xs"
+        },
+        "call_by_sharing_r7": {
+          "definition": "関数側の仮引数が呼出し時に渡された同じ対象を参照する受け渡し。",
+          "explanation": "仮引数は同じ対象を参照し、局所名の再束縛は外の名前へ伝わりません。",
+          "example": "add(stock)"
+        },
+        "return_value": {
+          "definition": "正常終了した関数から呼出し側に返される対象。",
+          "explanation": "関数内のresultが参照する新しいリストをreturn resultで返し、呼出し元のnew_stockがその対象を参照します。",
+          "example": "return result"
+        },
+        "function": {
+          "definition": "呼び出すことで処理を行い、通常は値を返す対象。",
+          "explanation": "引数で受け取ったリストを処理します。",
+          "example": "商品の追加を行う関数"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 9,
+      "lesson": "args-object",
+      "path": "terms",
+      "before": [
+        "argument",
+        "parameter_r3",
+        "local_variable_r3",
+        "call_by_sharing_r7",
+        "return_value"
+      ],
+      "after": [
+        "function",
+        "argument",
+        "parameter_r3",
+        "local_variable_r3",
+        "call_by_sharing_r7",
+        "return_value"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 10,
+      "lesson": "syntax",
+      "path": "body",
+      "before": "<p>文字から単位を認識しただけではコードの意味は決まりません。例えばx、=、2、+、3を認識した後、それらを代入文の左辺・右辺として組み立てる必要があります。組み立て方の規則が<span data-reviewed-term=\"grammar\">文法</span>、規則に従った構造が<span data-reviewed-term=\"syntax\">構文</span>です。</p>\n<pre><code>x = 2 + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p><span data-reviewed-term=\"parsing\">構文解析</span>は、認識した単位を文法に従って組み立てる処理です。図は1行目の構造を示す簡略図で、実際のPythonの構文木の全属性は示しません。上の枠が文全体、左下が代入先、右下が右辺の加算式です。右辺の二つの下位枠は加算式の構成要素で、矢印は実行順ではなく構成関係です。青い枠は右辺全体の式を強調しています。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 164\" role=\"img\" aria-label=\"代入文は代入先xと加算式2+3を含む\"><rect x=\"105\" y=\"8\" width=\"130\" height=\"34\" class=\"edu-box\"/><text x=\"170\" y=\"29\" text-anchor=\"middle\">代入文</text><path d=\"M170 42L75 62 M170 42L251 62 M251 96L199 122 M251 96L302 122\" class=\"edu-arrow\"/><rect x=\"15\" y=\"62\" width=\"120\" height=\"34\" class=\"edu-box\"/><text x=\"75\" y=\"83\" text-anchor=\"middle\">代入先 x</text><rect x=\"177\" y=\"62\" width=\"148\" height=\"34\" class=\"edu-accent\"/><text x=\"251\" y=\"83\" text-anchor=\"middle\">加算式 2 + 3</text><rect x=\"168\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"199\" y=\"142\" text-anchor=\"middle\">2</text><rect x=\"271\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"302\" y=\"142\" text-anchor=\"middle\">3</text></svg></div><figcaption>文の内部に式があり、式の内部にも式がある。</figcaption></figure><p><span data-reviewed-term=\"ast\">抽象構文木</span>は構造を木の形で表す仕組みです。Pythonの実際のASTには演算子や名前の使用文脈等の情報もあります。ここでは図を読むだけで十分です。</p>\n<h3>同じコードを三つの観点から読む</h3>\n<p>次のコードは単価120円の商品3個分の代金を求めて表示します。下の三つの欄は別々のコードではなく、同じ1行目を調べる観点を変えるためのものです。順に開いて比較してください。</p>\n<pre><code>total = 120 * 3\nprint(total)</code></pre>\n<details><summary>字句：文字をどの単位に分けるか</summary><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">順番</th><th scope=\"col\">まとまり</th><th scope=\"col\">字句分類</th></tr></thead><tbody><tr><td>1</td><td>total</td><td>NAME</td></tr><tr><td>2</td><td>=</td><td>OP</td></tr><tr><td>3</td><td>120</td><td>NUMBER</td></tr><tr><td>4</td><td>*</td><td>OP</td></tr><tr><td>5</td><td>3</td><td>NUMBER</td></tr></tbody></table></div><p>totalは五文字、120は三文字ですが、それぞれ一つの主要なトークンです。行末などは省略しています。この観点ではまだ掛け算も名前への代入も行いません。</p></details>\n<details><summary>構文：それらがどう組み合わさるか</summary><p>文全体は代入文です。左側の名前totalが代入先、右側の120 * 3が掛け算の式です。その式の左部分が整数を指定する式120、右部分が式3です。120は字句上では整数リテラル、構文上では値を得る式です。二つの分類は矛盾しません。</p><p>この構造は上の加算式の木と同じように、代入文の下に代入先と掛け算の式を置き、掛け算の下に120と3を置いて考えられます。枝は構成関係であって、値の移動ではありません。</p></details>\n<details><summary>実行：何が計算され、何が表示されるか</summary><p>1行目の右辺を評価して整数360を得てから、名前totalをその整数に結び付けます。1行目だけでは表示はありません。2行目でtotalから360を得て、printで表示します。</p><div class=\"edu-terminal\"><span>2行とも実行したときの画面出力</span><pre>360</pre></div></details>\n<p>三つの観点は処理系内部の厳密な実装手順を再現するものではありません。旧教材の<a href=\"#lesson/2.5.1\">字句・構文・実行の切替操作と図</a>でも同じコードについて確認できます。</p>\n<h3>構文が正しくても実行が成功するとは限らない</h3>\n<p>次のコードはそれぞれ独立して実行します。最初は右辺が未完成で、次は構文は成立しているものの型の組合せに問題があります。</p>\n<pre><code>x = +\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<pre><code>x = \"2\" + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p><span data-reviewed-term=\"syntax_error\">SyntaxError</span>と<span data-reviewed-term=\"type_error\">TypeError</span>を区別します。字句・構文の問題の両方がSyntaxErrorとして報告される場合があるので、例外名だけで内部の検査段階を断定しないでください。記述が何を意味しどう実行されるかを定める規則が<span data-reviewed-term=\"semantics\">意味論</span>です。</p>\n<h3>実行が成功しても仕様を満たさない場合</h3>\n<p>価格120円を3個分合計するという<span data-reviewed-term=\"specification\">仕様</span>に対し、次のコードは何をしていますか。</p>\n<pre><code>total = 120 + 3\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123</pre></div>\n<p>表は検査の着眼点を比較します。上から、単位の認識、構文、実行時の意味、要求との一致を調べます。実際の処理系が常にこの順に独立したエラーを報告するという意味ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">観点</th><th scope=\"col\">調べること</th><th scope=\"col\">例</th></tr></thead><tbody><tr><td>字句</td><td>文字のまとまり</td><td>名前の規則</td></tr><tr><td>構文</td><td>単位の組合せ</td><td>x = +</td></tr><tr><td>実行時</td><td>操作と対象の適合</td><td>\"2\" + 3</td></tr><tr><td>仕様</td><td>求める動作との一致</td><td>120 + 3</td></tr></tbody></table></div>\n",
+      "after": "<p>文字から単位を認識しただけでは<span data-reviewed-term=\"source\">コード</span>の意味は決まりません。例えばx、=、2、+、3を認識した後、それらを代入文の左辺・右辺として組み立てる必要があります。組み立て方の規則が<span data-reviewed-term=\"grammar\">文法</span>、規則に従った構造が<span data-reviewed-term=\"syntax\">構文</span>です。</p>\n<pre><code>x = 2 + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p><span data-reviewed-term=\"parsing\">構文解析</span>は、認識した単位を文法に従って組み立てる処理です。図は1行目の構造を示す簡略図で、実際のPythonの構文木の全属性は示しません。上の枠が文全体、左下が代入先、右下が右辺の加算式です。右辺の二つの下位枠は加算式の構成要素で、矢印は実行順ではなく構成関係です。青い枠は右辺全体の式を強調しています。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 164\" role=\"img\" aria-label=\"代入文は代入先xと加算式2+3を含む\"><rect x=\"105\" y=\"8\" width=\"130\" height=\"34\" class=\"edu-box\"/><text x=\"170\" y=\"29\" text-anchor=\"middle\">代入文</text><path d=\"M170 42L75 62 M170 42L251 62 M251 96L199 122 M251 96L302 122\" class=\"edu-arrow\"/><rect x=\"15\" y=\"62\" width=\"120\" height=\"34\" class=\"edu-box\"/><text x=\"75\" y=\"83\" text-anchor=\"middle\">代入先 x</text><rect x=\"177\" y=\"62\" width=\"148\" height=\"34\" class=\"edu-accent\"/><text x=\"251\" y=\"83\" text-anchor=\"middle\">加算式 2 + 3</text><rect x=\"168\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"199\" y=\"142\" text-anchor=\"middle\">2</text><rect x=\"271\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"302\" y=\"142\" text-anchor=\"middle\">3</text></svg></div><figcaption>文の内部に式があり、式の内部にも式がある。</figcaption></figure><p><span data-reviewed-term=\"ast\">抽象構文木</span>は構造を木の形で表す仕組みです。Pythonの実際のASTには演算子や名前の使用文脈等の情報もあります。ここでは図を読むだけで十分です。</p>\n<h3>同じコードを三つの観点から読む</h3>\n<p>次のコードは単価120円の商品3個分の代金を求めて表示します。下の三つの欄は別々のコードではなく、同じ1行目を調べる観点を変えるためのものです。順に開いて比較してください。</p>\n<pre><code>total = 120 * 3\nprint(total)</code></pre>\n<details><summary>字句：文字をどの単位に分けるか</summary><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">順番</th><th scope=\"col\">まとまり</th><th scope=\"col\">字句分類</th></tr></thead><tbody><tr><td>1</td><td>total</td><td>NAME</td></tr><tr><td>2</td><td>=</td><td>OP</td></tr><tr><td>3</td><td>120</td><td>NUMBER</td></tr><tr><td>4</td><td>*</td><td>OP</td></tr><tr><td>5</td><td>3</td><td>NUMBER</td></tr></tbody></table></div><p>totalは五文字、120は三文字ですが、それぞれ一つの主要なトークンです。行末などは省略しています。この観点ではまだ掛け算も名前への代入も行いません。</p></details>\n<details><summary>構文：それらがどう組み合わさるか</summary><p>文全体は代入文です。左側の名前totalが代入先、右側の120 * 3が掛け算の式です。その式の左部分が整数を指定する式120、右部分が式3です。120は字句上では整数リテラル、構文上では値を得る式です。二つの分類は矛盾しません。</p><p>この構造は上の加算式の木と同じように、代入文の下に代入先と掛け算の式を置き、掛け算の下に120と3を置いて考えられます。枝は構成関係であって、値の移動ではありません。</p></details>\n<details><summary>実行：何が計算され、何が表示されるか</summary><p>1行目の右辺を評価して整数360を得てから、名前totalをその整数に結び付けます。1行目だけでは表示はありません。2行目でtotalから360を得て、printで表示します。</p><div class=\"edu-terminal\"><span>2行とも実行したときの画面出力</span><pre>360</pre></div></details>\n<p>三つの観点は処理系内部の厳密な実装手順を再現するものではありません。旧教材の<a href=\"#lesson/2.5.1\">字句・構文・実行の切替操作と図</a>でも同じコードについて確認できます。</p>\n<h3>構文が正しくても実行が成功するとは限らない</h3>\n<p>次のコードはそれぞれ独立して実行します。最初は右辺が未完成で、次は構文は成立しているものの型の組合せに問題があります。</p>\n<pre><code>x = +\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<pre><code>x = \"2\" + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p><span data-reviewed-term=\"syntax_error\">SyntaxError</span>と<span data-reviewed-term=\"type_error\">TypeError</span>を区別します。字句・構文の問題の両方がSyntaxErrorとして報告される場合があるので、例外名だけで内部の検査段階を断定しないでください。記述が何を意味しどう実行されるかを定める規則が<span data-reviewed-term=\"semantics\">意味論</span>です。</p>\n<h3>実行が成功しても仕様を満たさない場合</h3>\n<p>価格120円を3個分合計するという<span data-reviewed-term=\"specification\">仕様</span>に対し、次のコードは何をしていますか。</p>\n<pre><code>total = 120 + 3\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123</pre></div>\n<p>表は検査の着眼点を比較します。上から、単位の認識、構文、実行時の意味、要求との一致を調べます。実際の処理系が常にこの順に独立したエラーを報告するという意味ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">観点</th><th scope=\"col\">調べること</th><th scope=\"col\">例</th></tr></thead><tbody><tr><td>字句</td><td>文字のまとまり</td><td>名前の規則</td></tr><tr><td>構文</td><td>単位の組合せ</td><td>x = +</td></tr><tr><td>実行時</td><td>操作と対象の適合</td><td>\"2\" + 3</td></tr><tr><td>仕様</td><td>求める動作との一致</td><td>120 + 3</td></tr></tbody></table></div>\n",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 10,
+      "lesson": "syntax",
+      "path": "term_context",
+      "before": {
+        "grammar": {
+          "definition": "言語で許される記述の組み立て方を定める規則。",
+          "explanation": "代入文には代入先と右辺が必要です。",
+          "example": "x = 2 + 3"
+        },
+        "syntax": {
+          "definition": "言語の規則に従う記述の組み立て方や構造。",
+          "explanation": "右側の加算式を含む代入文です。",
+          "example": "x = 2 + 3"
+        },
+        "parsing": {
+          "definition": "トークンの並びから文法上の構造を認識する処理。",
+          "explanation": "トークン列から代入文と加算式の構造を認識します。",
+          "example": "x = 2 + 3"
+        },
+        "ast": {
+          "definition": "コードの構文構造を必要な情報に絞って木として表したもの。",
+          "explanation": "コードの構造を簡略な木で表す方法です。",
+          "example": "代入文→代入先・右辺"
+        },
+        "syntax_error": {
+          "definition": "Pythonの構文などの不正を処理系が報告する例外。",
+          "explanation": "文法に適さない記述などを処理系が報告します。",
+          "example": "x = +"
+        },
+        "type_error": {
+          "definition": "型に適さない操作などで発生する例外。",
+          "explanation": "構文は有効でも実行時の型が適合しない場合です。",
+          "example": "\"2\" + 3"
+        },
+        "semantics": {
+          "definition": "記述が何を意味し、どのように評価・実行されるかを定める規則やその研究。",
+          "explanation": "右辺を評価し左の名前へ対応付ける動作の規則です。",
+          "example": "x = 2 + 3"
+        },
+        "specification": {
+          "definition": "プログラムに要求される動作や条件。",
+          "explanation": "この場合に必要な結果は360円です。",
+          "example": "120 * 3"
+        }
+      },
+      "after": {
+        "grammar": {
+          "definition": "言語で許される記述の組み立て方を定める規則。",
+          "explanation": "代入文には代入先と右辺が必要です。",
+          "example": "x = 2 + 3"
+        },
+        "syntax": {
+          "definition": "言語の規則に従う記述の組み立て方や構造。",
+          "explanation": "右側の加算式を含む代入文です。",
+          "example": "x = 2 + 3"
+        },
+        "parsing": {
+          "definition": "トークンの並びから文法上の構造を認識する処理。",
+          "explanation": "トークン列から代入文と加算式の構造を認識します。",
+          "example": "x = 2 + 3"
+        },
+        "ast": {
+          "definition": "コードの構文構造を必要な情報に絞って木として表したもの。",
+          "explanation": "コードの構造を簡略な木で表す方法です。",
+          "example": "代入文→代入先・右辺"
+        },
+        "syntax_error": {
+          "definition": "Pythonの構文などの不正を処理系が報告する例外。",
+          "explanation": "文法に適さない記述などを処理系が報告します。",
+          "example": "x = +"
+        },
+        "type_error": {
+          "definition": "型に適さない操作などで発生する例外。",
+          "explanation": "構文は有効でも実行時の型が適合しない場合です。",
+          "example": "\"2\" + 3"
+        },
+        "semantics": {
+          "definition": "記述が何を意味し、どのように評価・実行されるかを定める規則やその研究。",
+          "explanation": "右辺を評価し左の名前へ対応付ける動作の規則です。",
+          "example": "x = 2 + 3"
+        },
+        "specification": {
+          "definition": "プログラムに要求される動作や条件。",
+          "explanation": "この場合に必要な結果は360円です。",
+          "example": "120 * 3"
+        },
+        "source": {
+          "definition": "プログラミング言語で記述した文字のまとまり。",
+          "explanation": "構文を調べる対象となる記述です。",
+          "example": "x = 2 + 3"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 10,
+      "lesson": "syntax",
+      "path": "terms",
+      "before": [
+        "grammar",
+        "syntax",
+        "parsing",
+        "ast",
+        "syntax_error",
+        "type_error",
+        "semantics",
+        "specification"
+      ],
+      "after": [
+        "source",
+        "grammar",
+        "syntax",
+        "parsing",
+        "ast",
+        "syntax_error",
+        "type_error",
+        "semantics",
+        "specification"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 10,
+      "lesson": "syntax",
+      "path": "body",
+      "before": "<p>文字から単位を認識しただけでは<span data-reviewed-term=\"source\">コード</span>の意味は決まりません。例えばx、=、2、+、3を認識した後、それらを代入文の左辺・右辺として組み立てる必要があります。組み立て方の規則が<span data-reviewed-term=\"grammar\">文法</span>、規則に従った構造が<span data-reviewed-term=\"syntax\">構文</span>です。</p>\n<pre><code>x = 2 + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p><span data-reviewed-term=\"parsing\">構文解析</span>は、認識した単位を文法に従って組み立てる処理です。図は1行目の構造を示す簡略図で、実際のPythonの構文木の全属性は示しません。上の枠が文全体、左下が代入先、右下が右辺の加算式です。右辺の二つの下位枠は加算式の構成要素で、矢印は実行順ではなく構成関係です。青い枠は右辺全体の式を強調しています。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 164\" role=\"img\" aria-label=\"代入文は代入先xと加算式2+3を含む\"><rect x=\"105\" y=\"8\" width=\"130\" height=\"34\" class=\"edu-box\"/><text x=\"170\" y=\"29\" text-anchor=\"middle\">代入文</text><path d=\"M170 42L75 62 M170 42L251 62 M251 96L199 122 M251 96L302 122\" class=\"edu-arrow\"/><rect x=\"15\" y=\"62\" width=\"120\" height=\"34\" class=\"edu-box\"/><text x=\"75\" y=\"83\" text-anchor=\"middle\">代入先 x</text><rect x=\"177\" y=\"62\" width=\"148\" height=\"34\" class=\"edu-accent\"/><text x=\"251\" y=\"83\" text-anchor=\"middle\">加算式 2 + 3</text><rect x=\"168\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"199\" y=\"142\" text-anchor=\"middle\">2</text><rect x=\"271\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"302\" y=\"142\" text-anchor=\"middle\">3</text></svg></div><figcaption>文の内部に式があり、式の内部にも式がある。</figcaption></figure><p><span data-reviewed-term=\"ast\">抽象構文木</span>は構造を木の形で表す仕組みです。Pythonの実際のASTには演算子や名前の使用文脈等の情報もあります。ここでは図を読むだけで十分です。</p>\n<h3>同じコードを三つの観点から読む</h3>\n<p>次のコードは単価120円の商品3個分の代金を求めて表示します。下の三つの欄は別々のコードではなく、同じ1行目を調べる観点を変えるためのものです。順に開いて比較してください。</p>\n<pre><code>total = 120 * 3\nprint(total)</code></pre>\n<details><summary>字句：文字をどの単位に分けるか</summary><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">順番</th><th scope=\"col\">まとまり</th><th scope=\"col\">字句分類</th></tr></thead><tbody><tr><td>1</td><td>total</td><td>NAME</td></tr><tr><td>2</td><td>=</td><td>OP</td></tr><tr><td>3</td><td>120</td><td>NUMBER</td></tr><tr><td>4</td><td>*</td><td>OP</td></tr><tr><td>5</td><td>3</td><td>NUMBER</td></tr></tbody></table></div><p>totalは五文字、120は三文字ですが、それぞれ一つの主要なトークンです。行末などは省略しています。この観点ではまだ掛け算も名前への代入も行いません。</p></details>\n<details><summary>構文：それらがどう組み合わさるか</summary><p>文全体は代入文です。左側の名前totalが代入先、右側の120 * 3が掛け算の式です。その式の左部分が整数を指定する式120、右部分が式3です。120は字句上では整数リテラル、構文上では値を得る式です。二つの分類は矛盾しません。</p><p>この構造は上の加算式の木と同じように、代入文の下に代入先と掛け算の式を置き、掛け算の下に120と3を置いて考えられます。枝は構成関係であって、値の移動ではありません。</p></details>\n<details><summary>実行：何が計算され、何が表示されるか</summary><p>1行目の右辺を評価して整数360を得てから、名前totalをその整数に結び付けます。1行目だけでは表示はありません。2行目でtotalから360を得て、printで表示します。</p><div class=\"edu-terminal\"><span>2行とも実行したときの画面出力</span><pre>360</pre></div></details>\n<p>三つの観点は処理系内部の厳密な実装手順を再現するものではありません。旧教材の<a href=\"#lesson/2.5.1\">字句・構文・実行の切替操作と図</a>でも同じコードについて確認できます。</p>\n<h3>構文が正しくても実行が成功するとは限らない</h3>\n<p>次のコードはそれぞれ独立して実行します。最初は右辺が未完成で、次は構文は成立しているものの型の組合せに問題があります。</p>\n<pre><code>x = +\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<pre><code>x = \"2\" + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p><span data-reviewed-term=\"syntax_error\">SyntaxError</span>と<span data-reviewed-term=\"type_error\">TypeError</span>を区別します。字句・構文の問題の両方がSyntaxErrorとして報告される場合があるので、例外名だけで内部の検査段階を断定しないでください。記述が何を意味しどう実行されるかを定める規則が<span data-reviewed-term=\"semantics\">意味論</span>です。</p>\n<h3>実行が成功しても仕様を満たさない場合</h3>\n<p>価格120円を3個分合計するという<span data-reviewed-term=\"specification\">仕様</span>に対し、次のコードは何をしていますか。</p>\n<pre><code>total = 120 + 3\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123</pre></div>\n<p>表は検査の着眼点を比較します。上から、単位の認識、構文、実行時の意味、要求との一致を調べます。実際の処理系が常にこの順に独立したエラーを報告するという意味ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">観点</th><th scope=\"col\">調べること</th><th scope=\"col\">例</th></tr></thead><tbody><tr><td>字句</td><td>文字のまとまり</td><td>名前の規則</td></tr><tr><td>構文</td><td>単位の組合せ</td><td>x = +</td></tr><tr><td>実行時</td><td>操作と対象の適合</td><td>\"2\" + 3</td></tr><tr><td>仕様</td><td>求める動作との一致</td><td>120 + 3</td></tr></tbody></table></div>\n",
+      "after": "<p>文字から単位を認識しただけでは<span data-reviewed-term=\"source\">コード</span>の意味は決まりません。例えばx、=、2、+、3を認識した後、それらを代入文の左辺・右辺として組み立てる必要があります。組み立て方の規則が<span data-reviewed-term=\"grammar\">文法</span>、規則に従った構造が<span data-reviewed-term=\"syntax\">構文</span>です。</p>\n<pre><code>x = 2 + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div>\n<p><span data-reviewed-term=\"parsing\">構文解析</span>は、認識した単位を文法に従って組み立てる処理です。図は1行目の構造を示す簡略図で、実際のPythonの構文木の全属性は示しません。上の枠が文全体、左下が代入先、右下が右辺の加算式です。右辺の二つの下位枠は加算式の構成要素で、矢印は実行順ではなく構成関係です。青い枠は右辺全体の式を強調しています。</p>\n<figure class=\"edu-visual\"><div class=\"edu-canvas\"><svg viewBox=\"0 0 340 164\" role=\"img\" aria-label=\"代入文は代入先xと加算式2+3を含む\"><rect x=\"105\" y=\"8\" width=\"130\" height=\"34\" class=\"edu-box\"/><text x=\"170\" y=\"29\" text-anchor=\"middle\">代入文</text><path d=\"M170 42L75 62 M170 42L251 62 M251 96L199 122 M251 96L302 122\" class=\"edu-arrow\"/><rect x=\"15\" y=\"62\" width=\"120\" height=\"34\" class=\"edu-box\"/><text x=\"75\" y=\"83\" text-anchor=\"middle\">代入先 x</text><rect x=\"177\" y=\"62\" width=\"148\" height=\"34\" class=\"edu-accent\"/><text x=\"251\" y=\"83\" text-anchor=\"middle\">加算式 2 + 3</text><rect x=\"168\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"199\" y=\"142\" text-anchor=\"middle\">2</text><rect x=\"271\" y=\"122\" width=\"62\" height=\"31\" class=\"edu-box\"/><text x=\"302\" y=\"142\" text-anchor=\"middle\">3</text></svg></div><figcaption>文の内部に式があり、式の内部にも式がある。</figcaption></figure><p><span data-reviewed-term=\"ast\">抽象構文木</span>は構造を木の形で表す仕組みです。Pythonの実際のASTには演算子や名前の使用文脈等の情報もあります。ここでは図を読むだけで十分です。</p>\n<h3>同じコードを三つの観点から読む</h3>\n<p>次のコードは単価120円の商品3個分の代金を求めて表示します。下の三つの欄は別々のコードではなく、同じ1行目を調べる観点を変えるためのものです。順に開いて比較してください。</p>\n<pre><code>total = 120 * 3\nprint(total)</code></pre>\n<details><summary>字句：文字をどの単位に分けるか</summary><div class=\"edu-table\"><table><thead><tr><th scope=\"col\">順番</th><th scope=\"col\">まとまり</th><th scope=\"col\">字句分類</th></tr></thead><tbody><tr><td>1</td><td>total</td><td>NAME</td></tr><tr><td>2</td><td>=</td><td>OP</td></tr><tr><td>3</td><td>120</td><td>NUMBER</td></tr><tr><td>4</td><td>*</td><td>OP</td></tr><tr><td>5</td><td>3</td><td>NUMBER</td></tr></tbody></table></div><p>totalは五文字、120は三文字ですが、それぞれ一つの主要なトークンです。行末などは省略しています。この観点ではまだ掛け算も名前への代入も行いません。</p></details>\n<details><summary>構文：それらがどう組み合わさるか</summary><p>文全体は代入文です。左側の名前totalが代入先、右側の120 * 3が掛け算の式です。その式の左部分が整数を指定する式120、右部分が式3です。120は字句上では整数リテラル、構文上では値を得る式です。二つの分類は矛盾しません。</p><p>この構造は上の加算式の木と同じように、代入文の下に代入先と掛け算の式を置き、掛け算の下に120と3を置いて考えられます。枝は構成関係であって、値の移動ではありません。</p></details>\n<details><summary>実行：何が計算され、何が表示されるか</summary><p>1行目の右辺を<span data-reviewed-term=\"evaluation\">評価</span>して整数360を得てから、名前totalをその整数に結び付けます。1行目だけでは表示はありません。2行目でtotalから360を得て、printで表示します。</p><div class=\"edu-terminal\"><span>2行とも実行したときの画面出力</span><pre>360</pre></div></details>\n<p>三つの観点は処理系内部の厳密な実装手順を再現するものではありません。旧教材の<a href=\"#lesson/2.5.1\">字句・構文・実行の切替操作と図</a>でも同じコードについて確認できます。</p>\n<h3>構文が正しくても実行が成功するとは限らない</h3>\n<p>次のコードはそれぞれ独立して実行します。最初は右辺が未完成で、次は構文は成立しているものの型の組合せに問題があります。</p>\n<pre><code>x = +\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：SyntaxError</p>\n\n<pre><code>x = \"2\" + 3\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：TypeError</p>\n\n<p><span data-reviewed-term=\"syntax_error\">SyntaxError</span>と<span data-reviewed-term=\"type_error\">TypeError</span>を区別します。字句・構文の問題の両方がSyntaxErrorとして報告される場合があるので、例外名だけで内部の検査段階を断定しないでください。記述が何を意味しどう実行されるかを定める規則が<span data-reviewed-term=\"semantics\">意味論</span>です。</p>\n<h3>実行が成功しても仕様を満たさない場合</h3>\n<p>価格120円を3個分合計するという<span data-reviewed-term=\"specification\">仕様</span>に対し、次のコードは何をしていますか。</p>\n<pre><code>total = 120 + 3\nprint(total)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>123</pre></div>\n<p>表は検査の着眼点を比較します。上から、単位の認識、構文、実行時の意味、要求との一致を調べます。実際の処理系が常にこの順に独立したエラーを報告するという意味ではありません。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">観点</th><th scope=\"col\">調べること</th><th scope=\"col\">例</th></tr></thead><tbody><tr><td>字句</td><td>文字のまとまり</td><td>名前の規則</td></tr><tr><td>構文</td><td>単位の組合せ</td><td>x = +</td></tr><tr><td>実行時</td><td>操作と対象の適合</td><td>\"2\" + 3</td></tr><tr><td>仕様</td><td>求める動作との一致</td><td>120 + 3</td></tr></tbody></table></div>\n",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 10,
+      "lesson": "syntax",
+      "path": "term_context",
+      "before": {
+        "grammar": {
+          "definition": "言語で許される記述の組み立て方を定める規則。",
+          "explanation": "代入文には代入先と右辺が必要です。",
+          "example": "x = 2 + 3"
+        },
+        "syntax": {
+          "definition": "言語の規則に従う記述の組み立て方や構造。",
+          "explanation": "右側の加算式を含む代入文です。",
+          "example": "x = 2 + 3"
+        },
+        "parsing": {
+          "definition": "トークンの並びから文法上の構造を認識する処理。",
+          "explanation": "トークン列から代入文と加算式の構造を認識します。",
+          "example": "x = 2 + 3"
+        },
+        "ast": {
+          "definition": "コードの構文構造を必要な情報に絞って木として表したもの。",
+          "explanation": "コードの構造を簡略な木で表す方法です。",
+          "example": "代入文→代入先・右辺"
+        },
+        "syntax_error": {
+          "definition": "Pythonの構文などの不正を処理系が報告する例外。",
+          "explanation": "文法に適さない記述などを処理系が報告します。",
+          "example": "x = +"
+        },
+        "type_error": {
+          "definition": "型に適さない操作などで発生する例外。",
+          "explanation": "構文は有効でも実行時の型が適合しない場合です。",
+          "example": "\"2\" + 3"
+        },
+        "semantics": {
+          "definition": "記述が何を意味し、どのように評価・実行されるかを定める規則やその研究。",
+          "explanation": "右辺を評価し左の名前へ対応付ける動作の規則です。",
+          "example": "x = 2 + 3"
+        },
+        "specification": {
+          "definition": "プログラムに要求される動作や条件。",
+          "explanation": "この場合に必要な結果は360円です。",
+          "example": "120 * 3"
+        },
+        "source": {
+          "definition": "プログラミング言語で記述した文字のまとまり。",
+          "explanation": "構文を調べる対象となる記述です。",
+          "example": "x = 2 + 3"
+        }
+      },
+      "after": {
+        "grammar": {
+          "definition": "言語で許される記述の組み立て方を定める規則。",
+          "explanation": "代入文には代入先と右辺が必要です。",
+          "example": "x = 2 + 3"
+        },
+        "syntax": {
+          "definition": "言語の規則に従う記述の組み立て方や構造。",
+          "explanation": "右側の加算式を含む代入文です。",
+          "example": "x = 2 + 3"
+        },
+        "parsing": {
+          "definition": "トークンの並びから文法上の構造を認識する処理。",
+          "explanation": "トークン列から代入文と加算式の構造を認識します。",
+          "example": "x = 2 + 3"
+        },
+        "ast": {
+          "definition": "コードの構文構造を必要な情報に絞って木として表したもの。",
+          "explanation": "コードの構造を簡略な木で表す方法です。",
+          "example": "代入文→代入先・右辺"
+        },
+        "syntax_error": {
+          "definition": "Pythonの構文などの不正を処理系が報告する例外。",
+          "explanation": "文法に適さない記述などを処理系が報告します。",
+          "example": "x = +"
+        },
+        "type_error": {
+          "definition": "型に適さない操作などで発生する例外。",
+          "explanation": "構文は有効でも実行時の型が適合しない場合です。",
+          "example": "\"2\" + 3"
+        },
+        "semantics": {
+          "definition": "記述が何を意味し、どのように評価・実行されるかを定める規則やその研究。",
+          "explanation": "右辺を評価し左の名前へ対応付ける動作の規則です。",
+          "example": "x = 2 + 3"
+        },
+        "specification": {
+          "definition": "プログラムに要求される動作や条件。",
+          "explanation": "この場合に必要な結果は360円です。",
+          "example": "120 * 3"
+        },
+        "source": {
+          "definition": "プログラミング言語で記述した文字のまとまり。",
+          "explanation": "構文を調べる対象となる記述です。",
+          "example": "x = 2 + 3"
+        },
+        "evaluation": {
+          "definition": "式の意味に従って値を得る処理。",
+          "explanation": "右辺の掛け算から整数360を得ます。",
+          "example": "120 * 3"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 10,
+      "lesson": "syntax",
+      "path": "terms",
+      "before": [
+        "source",
+        "grammar",
+        "syntax",
+        "parsing",
+        "ast",
+        "syntax_error",
+        "type_error",
+        "semantics",
+        "specification"
+      ],
+      "after": [
+        "source",
+        "grammar",
+        "syntax",
+        "parsing",
+        "ast",
+        "evaluation",
+        "syntax_error",
+        "type_error",
+        "semantics",
+        "specification"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 12,
+      "lesson": "scope",
+      "path": "body",
+      "before": "<p>関数の外側でxに10を代入し、関数の本体でもxという<span data-reviewed-term=\"name\">名前</span>を使います。同じ名前を書いても、必ず同じ対象を参照するとは限りません。次のコードで、二つのprintに渡る値を追います。</p>\n<pre><code>x = 10\n\ndef show():\n    x = 3\n    print(x)\n\nshow()\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n10</pre></div>\n<p>ここでは関数内でxへ3を代入しています。これは関数の呼出しの中で利用するxの結び付けです。関数の外側にあるxの結び付けは変わりません。名前を対象に結び付ける対応関係を管理する仕組みを<span data-reviewed-term=\"namespace\">名前空間</span>と呼びます。どの範囲のコードでその名前の結び付けを参照できるかを<span data-reviewed-term=\"scope\">スコープ</span>と呼びます。名前空間は対応関係、スコープは参照される範囲という異なる観点です。</p>\n<p>関数内部で局所的な名前を参照する範囲を<span data-reviewed-term=\"c12_local\">局所スコープ</span>、モジュール（ここでは一つのファイル）の最上位にある名前を参照する範囲を<span data-reviewed-term=\"c12_global_scope\">大域スコープ</span>と呼びます。最上位で結び付けられた名前を使う変数は<span data-reviewed-term=\"c12_global_var\">大域変数</span>と呼ばれます。</p>\n<p>表はshowの実行中の二つの名前空間を表します。列の値はコピーしたという意味ではなく、名前が参照する値です。show内のxを読むと局所のxが選ばれ、showの外のprintでは大域のxが選ばれます。</p>\n<div class=\"edu-table\"><table><thead><tr><th>名前空間</th><th>名前</th><th>参照対象</th><th>参照する場所</th></tr></thead><tbody><tr><td>最上位</td><td>x</td><td>10</td><td>外側のprint(x)</td></tr><tr><td>showの呼出し内</td><td>x</td><td>3</td><td>show内のprint(x)</td></tr></tbody></table></div>\n<h3>関数内で外側の名前を読む</h3>\n<pre><code>rate = 100\n\ndef price(n):\n    return n * rate\n\nprint(price(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>300</pre></div>\n<p>price内にはrateへ代入する記述がありません。この単純な構成では外側のrateが参照されます。次に、関数定義の位置が異なる二つのプログラムを比較します。</p>\n<p>まず、outerの本体の中でinnerを定義します。innerは自分の局所にrateを持たないので、定義を囲むouterのrateを読みます。</p><pre><code>rate = 10\n\ndef outer():\n    rate = 30\n    def inner():\n        return rate\n    return inner()\n\nprint(outer())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>30</pre></div><p>一方、read_rateはファイル最上位で定義され、callerの内側には書かれていません。</p><pre><code>rate = 10\n\ndef read_rate():\n    return rate\n\ndef caller():\n    rate = 30\n    return read_rate()\n\nprint(caller())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>10</pre></div><p>通常の関数で外側の名前を読むときの探索順は、局所（Local）、定義を囲む関数（Enclosing）、モジュールの最上位（Global）、printなどの組み込み名（Built-in）です。頭文字を取ってLEGBと呼びます。どの関数が囲んでいるかはコード上の定義位置で決まり、実行中の呼出しスタックとは別です。仮引数も局所名になります。</p><p>次は、外側と同じ名前に関数内で代入する場合です。</p><pre><code>x = 10\n\ndef show():\n    print(x)\n    x = 3\n\nshow()</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：UnboundLocalError</p>\n<p>関数本体にx = 3という代入が書かれているため、この関数ではxが局所名と判断されます。実際にその代入が実行される前から、名前をどこで探すかは決まっています。最初のprint(x)を実行する時点では局所のxにまだ値が結び付いていません。外側のxを自動的に使うわけではないため、<span data-reviewed-term=\"c12_unbound_local\">UnboundLocalError</span>が発生します。<span data-reviewed-term=\"name_error\">NameError</span>の派生型です。名前が探索範囲のどこにも見つからない場合はNameErrorになります。</p>\n<h3>外側の状態を変更することと名前の再束縛を分ける</h3>\n<pre><code>items = []\n\ndef add():\n    items.append(4)\n\nadd()\nprint(items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[4]</pre></div>\n<p>この例ではitems自体に代入していません。外側のitemsを参照し、そのリストを変更しているため、外側からも変更が見えます。スコープと共有オブジェクトの内容変更を混同しないようにします。大域名を<span data-reviewed-term=\"rebinding\">再束縛</span>するためのglobalや、囲む関数の名前を再束縛するnonlocalという記述もありますが、外側の状態を変更する契約が本当に必要かを検討します。基本の関数設計では引数と戻り値を用いる方法を優先して読めるようにします。</p>\n<h3>探索できる名前が存在しない場合</h3>\n<pre><code>def show():\n    print(missing_name)\n\nshow()</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：NameError</p><p>関数内にも外側にもmissing_nameの結び付けがなく、NameErrorが発生します。局所名と決まっているが未束縛の場合のUnboundLocalErrorとは区別します。</p>",
+      "after": "<p><span data-reviewed-term=\"function\">関数</span>の外側でxに10を代入し、関数の本体でもxという<span data-reviewed-term=\"name\">名前</span>を使います。同じ名前を書いても、必ず同じ対象を参照するとは限りません。次のコードで、二つのprintに渡る値を追います。</p>\n<pre><code>x = 10\n\ndef show():\n    x = 3\n    print(x)\n\nshow()\nprint(x)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n10</pre></div>\n<p>ここでは関数内でxへ3を代入しています。これは関数の呼出しの中で利用するxの結び付けです。関数の外側にあるxの結び付けは変わりません。名前を対象に結び付ける対応関係を管理する仕組みを<span data-reviewed-term=\"namespace\">名前空間</span>と呼びます。どの範囲のコードでその名前の結び付けを参照できるかを<span data-reviewed-term=\"scope\">スコープ</span>と呼びます。名前空間は対応関係、スコープは参照される範囲という異なる観点です。</p>\n<p>関数内部で局所的な名前を参照する範囲を<span data-reviewed-term=\"c12_local\">局所スコープ</span>、モジュール（ここでは一つのファイル）の最上位にある名前を参照する範囲を<span data-reviewed-term=\"c12_global_scope\">大域スコープ</span>と呼びます。最上位で結び付けられた名前を使う変数は<span data-reviewed-term=\"c12_global_var\">大域変数</span>と呼ばれます。</p>\n<p>表はshowの実行中の二つの名前空間を表します。列の値はコピーしたという意味ではなく、名前が参照する値です。show内のxを読むと局所のxが選ばれ、showの外のprintでは大域のxが選ばれます。</p>\n<div class=\"edu-table\"><table><thead><tr><th>名前空間</th><th>名前</th><th>参照対象</th><th>参照する場所</th></tr></thead><tbody><tr><td>最上位</td><td>x</td><td>10</td><td>外側のprint(x)</td></tr><tr><td>showの呼出し内</td><td>x</td><td>3</td><td>show内のprint(x)</td></tr></tbody></table></div>\n<h3>関数内で外側の名前を読む</h3>\n<pre><code>rate = 100\n\ndef price(n):\n    return n * rate\n\nprint(price(3))</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>300</pre></div>\n<p>price内にはrateへ代入する記述がありません。この単純な構成では外側のrateが参照されます。次に、関数定義の位置が異なる二つのプログラムを比較します。</p>\n<p>まず、outerの本体の中でinnerを定義します。innerは自分の局所にrateを持たないので、定義を囲むouterのrateを読みます。</p><pre><code>rate = 10\n\ndef outer():\n    rate = 30\n    def inner():\n        return rate\n    return inner()\n\nprint(outer())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>30</pre></div><p>一方、read_rateはファイル最上位で定義され、callerの内側には書かれていません。</p><pre><code>rate = 10\n\ndef read_rate():\n    return rate\n\ndef caller():\n    rate = 30\n    return read_rate()\n\nprint(caller())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>10</pre></div><p>通常の関数で外側の名前を読むときの探索順は、局所（Local）、定義を囲む関数（Enclosing）、モジュールの最上位（Global）、printなどの組み込み名（Built-in）です。頭文字を取ってLEGBと呼びます。どの関数が囲んでいるかはコード上の定義位置で決まり、実行中の呼出しスタックとは別です。仮引数も局所名になります。</p><p>次は、外側と同じ名前に関数内で代入する場合です。</p><pre><code>x = 10\n\ndef show():\n    print(x)\n    x = 3\n\nshow()</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：UnboundLocalError</p>\n<p>関数本体にx = 3という代入が書かれているため、この関数ではxが局所名と判断されます。実際にその代入が実行される前から、名前をどこで探すかは決まっています。最初のprint(x)を実行する時点では局所のxにまだ値が結び付いていません。外側のxを自動的に使うわけではないため、<span data-reviewed-term=\"c12_unbound_local\">UnboundLocalError</span>が発生します。<span data-reviewed-term=\"name_error\">NameError</span>の派生型です。名前が探索範囲のどこにも見つからない場合はNameErrorになります。</p>\n<h3>外側の状態を変更することと名前の再束縛を分ける</h3>\n<pre><code>items = []\n\ndef add():\n    items.append(4)\n\nadd()\nprint(items)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[4]</pre></div>\n<p>この例ではitems自体に代入していません。外側のitemsを参照し、そのリストを変更しているため、外側からも変更が見えます。スコープと共有オブジェクトの内容変更を混同しないようにします。大域名を<span data-reviewed-term=\"rebinding\">再束縛</span>するためのglobalや、囲む関数の名前を再束縛するnonlocalという記述もありますが、外側の状態を変更する契約が本当に必要かを検討します。基本の関数設計では引数と戻り値を用いる方法を優先して読めるようにします。</p>\n<h3>探索できる名前が存在しない場合</h3>\n<pre><code>def show():\n    print(missing_name)\n\nshow()</code></pre><div class=\"edu-terminal\"><span>画面出力（エラー表示は別）</span><pre></pre></div><p>エラーの種類：NameError</p><p>関数内にも外側にもmissing_nameの結び付けがなく、NameErrorが発生します。局所名と決まっているが未束縛の場合のUnboundLocalErrorとは区別します。</p>",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 12,
+      "lesson": "scope",
+      "path": "term_context",
+      "before": {
+        "namespace": {
+          "definition": "名前とその名前が参照する対象との対応を管理する仕組み。",
+          "explanation": "関数呼出しの局所的な対応とファイルの最上位の対応を分けます。",
+          "example": "外側x→10／内側x→3"
+        },
+        "scope": {
+          "definition": "プログラム内で名前の結び付けが参照される範囲。",
+          "explanation": "どのxを使うかは書かれた位置と名前解決の規則で決まります。",
+          "example": "show内とファイル最上位"
+        },
+        "c12_local": {
+          "definition": "関数内で局所的な名前の結び付けが参照される範囲。",
+          "explanation": "x = 3があるshowではxは局所名です。",
+          "example": "showの本体"
+        },
+        "c12_global_scope": {
+          "definition": "モジュールの最上位の名前の結び付けを参照できる範囲。",
+          "explanation": "ファイル最上位のxはそのモジュールの大域名です。",
+          "example": "ファイル最上位のx"
+        },
+        "c12_global_var": {
+          "definition": "モジュールの最上位で結び付けられた変数。",
+          "explanation": "ここでの大域は全プログラム共通という意味ではなく、モジュールごとです。",
+          "example": "x = 10"
+        },
+        "c12_unbound_local": {
+          "definition": "局所変数が値に結び付く前にその名前を参照したときの例外型。",
+          "explanation": "関数内の代入がまだ実行されていない状態でxを読むと発生します。",
+          "example": "print(x)の後にx = 3"
+        },
+        "name": {
+          "definition": "オブジェクトを参照するための識別名。",
+          "explanation": "同じ綴りでも別の結び付けを使う場合があります。",
+          "example": "x"
+        },
+        "name_error": {
+          "definition": "名前の参照に失敗したときの例外型。",
+          "explanation": "局所で未束縛のUnboundLocalErrorはその派生型です。",
+          "example": "print(missing_name)"
+        },
+        "rebinding": {
+          "definition": "既に結び付いた名前を別の対象に結び付け直すこと。",
+          "explanation": "リストの内容変更は名前の再束縛とは異なります。",
+          "example": "x = 3"
+        }
+      },
+      "after": {
+        "namespace": {
+          "definition": "名前とその名前が参照する対象との対応を管理する仕組み。",
+          "explanation": "関数呼出しの局所的な対応とファイルの最上位の対応を分けます。",
+          "example": "外側x→10／内側x→3"
+        },
+        "scope": {
+          "definition": "プログラム内で名前の結び付けが参照される範囲。",
+          "explanation": "どのxを使うかは書かれた位置と名前解決の規則で決まります。",
+          "example": "show内とファイル最上位"
+        },
+        "c12_local": {
+          "definition": "関数内で局所的な名前の結び付けが参照される範囲。",
+          "explanation": "x = 3があるshowではxは局所名です。",
+          "example": "showの本体"
+        },
+        "c12_global_scope": {
+          "definition": "モジュールの最上位の名前の結び付けを参照できる範囲。",
+          "explanation": "ファイル最上位のxはそのモジュールの大域名です。",
+          "example": "ファイル最上位のx"
+        },
+        "c12_global_var": {
+          "definition": "モジュールの最上位で結び付けられた変数。",
+          "explanation": "ここでの大域は全プログラム共通という意味ではなく、モジュールごとです。",
+          "example": "x = 10"
+        },
+        "c12_unbound_local": {
+          "definition": "局所変数が値に結び付く前にその名前を参照したときの例外型。",
+          "explanation": "関数内の代入がまだ実行されていない状態でxを読むと発生します。",
+          "example": "print(x)の後にx = 3"
+        },
+        "name": {
+          "definition": "オブジェクトを参照するための識別名。",
+          "explanation": "同じ綴りでも別の結び付けを使う場合があります。",
+          "example": "x"
+        },
+        "name_error": {
+          "definition": "名前の参照に失敗したときの例外型。",
+          "explanation": "局所で未束縛のUnboundLocalErrorはその派生型です。",
+          "example": "print(missing_name)"
+        },
+        "rebinding": {
+          "definition": "既に結び付いた名前を別の対象に結び付け直すこと。",
+          "explanation": "リストの内容変更は名前の再束縛とは異なります。",
+          "example": "x = 3"
+        },
+        "function": {
+          "definition": "呼び出すことで処理を行い、通常は値を返す対象。",
+          "explanation": "関数の内側と外側で名前を区別します。",
+          "example": "関数本体のx"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 12,
+      "lesson": "scope",
+      "path": "terms",
+      "before": [
+        "name",
+        "namespace",
+        "scope",
+        "c12_local",
+        "c12_global_scope",
+        "c12_global_var",
+        "c12_unbound_local",
+        "name_error",
+        "rebinding"
+      ],
+      "after": [
+        "function",
+        "name",
+        "namespace",
+        "scope",
+        "c12_local",
+        "c12_global_scope",
+        "c12_global_var",
+        "c12_unbound_local",
+        "name_error",
+        "rebinding"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 16,
+      "lesson": "eval-order",
+      "path": "body",
+      "before": "<p>2 + 3 * 4は14です。掛け算が足し算の一方の値を作るからです。このような式のまとまりを決める規則が<span data-reviewed-term=\"precedence\">優先順位</span>です。しかし、式のまとまりと、値を得るためにどの<span data-reviewed-term=\"function\">関数</span>が最初に呼ばれるかは別の話です。</p><pre><code>def first():\n    print('A')\n    return 2\n\ndef second():\n    print('B')\n    return 3\n\ndef third():\n    print('C')\n    return 4\n\nprint(first() + second() * third())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nC\n14</pre></div><p>三つの関数は呼び出されると文字を表示し、それぞれ整数を返します。最後の式でfirst()が最初に評価されるためA、次にB、Cが表示されます。second()とthird()の<span data-reviewed-term=\"return_value\">戻り値</span>の積12を求め、それをfirst()の戻り値2に加えて14が得られます。実際に式の部分が評価される順を<span data-reviewed-term=\"evaluation_order\">評価順序</span>と呼びます。掛け算が強く結び付くことは、右側の関数が最初に実行されることを意味しません。下表は値が得られる順と、それを使う演算を区別しています。</p><div class=\"edu-table\"><table><thead><tr><th>段階</th><th>処理</th><th>値</th></tr></thead><tbody><tr><td>1</td><td>first()</td><td>2</td></tr><tr><td>2</td><td>second()</td><td>3</td></tr><tr><td>3</td><td>third()</td><td>4</td></tr><tr><td>4</td><td>3 * 4</td><td>12</td></tr><tr><td>5</td><td>2 + 12</td><td>14</td></tr></tbody></table></div><h3>比較を連ねて書く</h3><p>例えば人数が2より大きく8より小さいかを判定するとき、2 &lt; n &lt; 8と書けます。これは<span data-reviewed-term=\"chained_comparison\">連鎖比較</span>です。2 &lt; nとn &lt; 8の両方が成立するかを左から調べます。ただし中央が関数呼出しなどの式なら、その評価回数に違いがあります。</p><pre><code>def middle():\n    print('中央')\n    return 5\n\nprint(2 &lt; middle() &lt; 8)\nprint(7 &lt; middle() &lt; 8)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>中央\nTrue\n中央\nFalse</pre></div><p>最初のprintではmiddle()が一度呼ばれて5を返します。2 &lt; 5がTrueなので、同じ5を使って5 &lt; 8を比較します。二回目のprintでは7 &lt; 5がFalseになり、残りの比較をしないためFalseになります。連鎖比較では中央を一度だけ評価します。2 &lt; middle() and middle() &lt; 8と単純に書き換えると中央が二度呼ばれる可能性があり、表示や<span data-reviewed-term=\"side_effect\">副作用</span>が異なります。通常記法に展開するときは結果だけでなく評価回数を保ちます。</p>",
+      "after": "<p>2 + 3 * 4は14です。掛け算が足し算の一方の値を作るからです。このような<span data-reviewed-term=\"expression\">式</span>のまとまりを決める規則が<span data-reviewed-term=\"precedence\">優先順位</span>です。しかし、式のまとまりと、値を得るためにどの<span data-reviewed-term=\"function\">関数</span>が最初に呼ばれるかは別の話です。</p><pre><code>def first():\n    print('A')\n    return 2\n\ndef second():\n    print('B')\n    return 3\n\ndef third():\n    print('C')\n    return 4\n\nprint(first() + second() * third())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nC\n14</pre></div><p>三つの関数は呼び出されると文字を表示し、それぞれ整数を返します。最後の式でfirst()が最初に評価されるためA、次にB、Cが表示されます。second()とthird()の<span data-reviewed-term=\"return_value\">戻り値</span>の積12を求め、それをfirst()の戻り値2に加えて14が得られます。実際に式の部分が評価される順を<span data-reviewed-term=\"evaluation_order\">評価順序</span>と呼びます。掛け算が強く結び付くことは、右側の関数が最初に実行されることを意味しません。下表は値が得られる順と、それを使う演算を区別しています。</p><div class=\"edu-table\"><table><thead><tr><th>段階</th><th>処理</th><th>値</th></tr></thead><tbody><tr><td>1</td><td>first()</td><td>2</td></tr><tr><td>2</td><td>second()</td><td>3</td></tr><tr><td>3</td><td>third()</td><td>4</td></tr><tr><td>4</td><td>3 * 4</td><td>12</td></tr><tr><td>5</td><td>2 + 12</td><td>14</td></tr></tbody></table></div><h3>比較を連ねて書く</h3><p>例えば人数が2より大きく8より小さいかを判定するとき、2 &lt; n &lt; 8と書けます。これは<span data-reviewed-term=\"chained_comparison\">連鎖比較</span>です。2 &lt; nとn &lt; 8の両方が成立するかを左から調べます。ただし中央が関数呼出しなどの式なら、その評価回数に違いがあります。</p><pre><code>def middle():\n    print('中央')\n    return 5\n\nprint(2 &lt; middle() &lt; 8)\nprint(7 &lt; middle() &lt; 8)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>中央\nTrue\n中央\nFalse</pre></div><p>最初のprintではmiddle()が一度呼ばれて5を返します。2 &lt; 5がTrueなので、同じ5を使って5 &lt; 8を比較します。二回目のprintでは7 &lt; 5がFalseになり、残りの比較をしないためFalseになります。連鎖比較では中央を一度だけ評価します。2 &lt; middle() and middle() &lt; 8と単純に書き換えると中央が二度呼ばれる可能性があり、表示や<span data-reviewed-term=\"side_effect\">副作用</span>が異なります。通常記法に展開するときは結果だけでなく評価回数を保ちます。</p>",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 16,
+      "lesson": "eval-order",
+      "path": "term_context",
+      "before": {
+        "precedence": {
+          "definition": "演算子を含む式のまとまりを決める規則。",
+          "explanation": "掛け算が足し算より強く結び付きます。",
+          "example": "a + (b * c)"
+        },
+        "evaluation_order": {
+          "definition": "式の構成要素が実際に評価される順序。",
+          "explanation": "この式では呼出しが左から順に行われます。",
+          "example": "A→B→C"
+        },
+        "function": {
+          "definition": "呼び出すと定められた処理を行う対象。",
+          "explanation": "表示と整数の返却を別々に行う関数です。",
+          "example": "first()"
+        },
+        "return_value": {
+          "definition": "正常に終わった呼出しから得られる値。",
+          "explanation": "secondの戻り値3を掛け算に利用します。",
+          "example": "2、3、4"
+        },
+        "chained_comparison": {
+          "definition": "複数の比較を連ね、隣接する値の比較を短絡しながら行う記述。",
+          "explanation": "中央の式を一回評価して二つの比較に利用します。",
+          "example": "2 < middle() < 8"
+        },
+        "side_effect": {
+          "definition": "戻り値を得ること以外に生じる外部から観察可能な変化。",
+          "explanation": "表示や共有リストの変更などです。",
+          "example": "printによる表示"
+        }
+      },
+      "after": {
+        "precedence": {
+          "definition": "演算子を含む式のまとまりを決める規則。",
+          "explanation": "掛け算が足し算より強く結び付きます。",
+          "example": "a + (b * c)"
+        },
+        "evaluation_order": {
+          "definition": "式の構成要素が実際に評価される順序。",
+          "explanation": "この式では呼出しが左から順に行われます。",
+          "example": "A→B→C"
+        },
+        "function": {
+          "definition": "呼び出すと定められた処理を行う対象。",
+          "explanation": "表示と整数の返却を別々に行う関数です。",
+          "example": "first()"
+        },
+        "return_value": {
+          "definition": "正常に終わった呼出しから得られる値。",
+          "explanation": "secondの戻り値3を掛け算に利用します。",
+          "example": "2、3、4"
+        },
+        "chained_comparison": {
+          "definition": "複数の比較を連ね、隣接する値の比較を短絡しながら行う記述。",
+          "explanation": "中央の式を一回評価して二つの比較に利用します。",
+          "example": "2 < middle() < 8"
+        },
+        "side_effect": {
+          "definition": "戻り値を得ること以外に生じる外部から観察可能な変化。",
+          "explanation": "表示や共有リストの変更などです。",
+          "example": "printによる表示"
+        },
+        "expression": {
+          "definition": "評価によって値を得る種類の記述。",
+          "explanation": "演算を組み合わせる構造と評価の順は別です。",
+          "example": "2 + 3 * 4"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 16,
+      "lesson": "eval-order",
+      "path": "terms",
+      "before": [
+        "precedence",
+        "function",
+        "return_value",
+        "evaluation_order",
+        "chained_comparison",
+        "side_effect"
+      ],
+      "after": [
+        "expression",
+        "precedence",
+        "function",
+        "return_value",
+        "evaluation_order",
+        "chained_comparison",
+        "side_effect"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 16,
+      "lesson": "eval-order",
+      "path": "body",
+      "before": "<p>2 + 3 * 4は14です。掛け算が足し算の一方の値を作るからです。このような<span data-reviewed-term=\"expression\">式</span>のまとまりを決める規則が<span data-reviewed-term=\"precedence\">優先順位</span>です。しかし、式のまとまりと、値を得るためにどの<span data-reviewed-term=\"function\">関数</span>が最初に呼ばれるかは別の話です。</p><pre><code>def first():\n    print('A')\n    return 2\n\ndef second():\n    print('B')\n    return 3\n\ndef third():\n    print('C')\n    return 4\n\nprint(first() + second() * third())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nC\n14</pre></div><p>三つの関数は呼び出されると文字を表示し、それぞれ整数を返します。最後の式でfirst()が最初に評価されるためA、次にB、Cが表示されます。second()とthird()の<span data-reviewed-term=\"return_value\">戻り値</span>の積12を求め、それをfirst()の戻り値2に加えて14が得られます。実際に式の部分が評価される順を<span data-reviewed-term=\"evaluation_order\">評価順序</span>と呼びます。掛け算が強く結び付くことは、右側の関数が最初に実行されることを意味しません。下表は値が得られる順と、それを使う演算を区別しています。</p><div class=\"edu-table\"><table><thead><tr><th>段階</th><th>処理</th><th>値</th></tr></thead><tbody><tr><td>1</td><td>first()</td><td>2</td></tr><tr><td>2</td><td>second()</td><td>3</td></tr><tr><td>3</td><td>third()</td><td>4</td></tr><tr><td>4</td><td>3 * 4</td><td>12</td></tr><tr><td>5</td><td>2 + 12</td><td>14</td></tr></tbody></table></div><h3>比較を連ねて書く</h3><p>例えば人数が2より大きく8より小さいかを判定するとき、2 &lt; n &lt; 8と書けます。これは<span data-reviewed-term=\"chained_comparison\">連鎖比較</span>です。2 &lt; nとn &lt; 8の両方が成立するかを左から調べます。ただし中央が関数呼出しなどの式なら、その評価回数に違いがあります。</p><pre><code>def middle():\n    print('中央')\n    return 5\n\nprint(2 &lt; middle() &lt; 8)\nprint(7 &lt; middle() &lt; 8)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>中央\nTrue\n中央\nFalse</pre></div><p>最初のprintではmiddle()が一度呼ばれて5を返します。2 &lt; 5がTrueなので、同じ5を使って5 &lt; 8を比較します。二回目のprintでは7 &lt; 5がFalseになり、残りの比較をしないためFalseになります。連鎖比較では中央を一度だけ評価します。2 &lt; middle() and middle() &lt; 8と単純に書き換えると中央が二度呼ばれる可能性があり、表示や<span data-reviewed-term=\"side_effect\">副作用</span>が異なります。通常記法に展開するときは結果だけでなく評価回数を保ちます。</p>",
+      "after": "<p>2 + 3 * 4は14です。掛け算が足し算の一方の値を作るからです。このような<span data-reviewed-term=\"expression\">式</span>のまとまりを決める規則が<span data-reviewed-term=\"precedence\">優先順位</span>です。しかし、式のまとまりと、値を得るためにどの<span data-reviewed-term=\"function\">関数</span>が最初に呼ばれるかは別の話です。</p><pre><code>def first():\n    print('A')\n    return 2\n\ndef second():\n    print('B')\n    return 3\n\ndef third():\n    print('C')\n    return 4\n\nprint(first() + second() * third())</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB\nC\n14</pre></div><p>三つの関数は呼び出されると文字を表示し、それぞれ整数を返します。最後の式でfirst()が最初に<span data-reviewed-term=\"evaluation\">評価</span>されるためA、次にB、Cが表示されます。second()とthird()の<span data-reviewed-term=\"return_value\">戻り値</span>の積12を求め、それをfirst()の戻り値2に加えて14が得られます。実際に式の部分が評価される順を<span data-reviewed-term=\"evaluation_order\">評価順序</span>と呼びます。掛け算が強く結び付くことは、右側の関数が最初に実行されることを意味しません。下表は値が得られる順と、それを使う演算を区別しています。</p><div class=\"edu-table\"><table><thead><tr><th>段階</th><th>処理</th><th>値</th></tr></thead><tbody><tr><td>1</td><td>first()</td><td>2</td></tr><tr><td>2</td><td>second()</td><td>3</td></tr><tr><td>3</td><td>third()</td><td>4</td></tr><tr><td>4</td><td>3 * 4</td><td>12</td></tr><tr><td>5</td><td>2 + 12</td><td>14</td></tr></tbody></table></div><h3>比較を連ねて書く</h3><p>例えば人数が2より大きく8より小さいかを判定するとき、2 &lt; n &lt; 8と書けます。これは<span data-reviewed-term=\"chained_comparison\">連鎖比較</span>です。2 &lt; nとn &lt; 8の両方が成立するかを左から調べます。ただし中央が関数呼出しなどの式なら、その評価回数に違いがあります。</p><pre><code>def middle():\n    print('中央')\n    return 5\n\nprint(2 &lt; middle() &lt; 8)\nprint(7 &lt; middle() &lt; 8)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>中央\nTrue\n中央\nFalse</pre></div><p>最初のprintではmiddle()が一度呼ばれて5を返します。2 &lt; 5がTrueなので、同じ5を使って5 &lt; 8を比較します。二回目のprintでは7 &lt; 5がFalseになり、残りの比較をしないためFalseになります。連鎖比較では中央を一度だけ評価します。2 &lt; middle() and middle() &lt; 8と単純に書き換えると中央が二度呼ばれる可能性があり、表示や<span data-reviewed-term=\"side_effect\">副作用</span>が異なります。通常記法に展開するときは結果だけでなく評価回数を保ちます。</p>",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 16,
+      "lesson": "eval-order",
+      "path": "term_context",
+      "before": {
+        "precedence": {
+          "definition": "演算子を含む式のまとまりを決める規則。",
+          "explanation": "掛け算が足し算より強く結び付きます。",
+          "example": "a + (b * c)"
+        },
+        "evaluation_order": {
+          "definition": "式の構成要素が実際に評価される順序。",
+          "explanation": "この式では呼出しが左から順に行われます。",
+          "example": "A→B→C"
+        },
+        "function": {
+          "definition": "呼び出すと定められた処理を行う対象。",
+          "explanation": "表示と整数の返却を別々に行う関数です。",
+          "example": "first()"
+        },
+        "return_value": {
+          "definition": "正常に終わった呼出しから得られる値。",
+          "explanation": "secondの戻り値3を掛け算に利用します。",
+          "example": "2、3、4"
+        },
+        "chained_comparison": {
+          "definition": "複数の比較を連ね、隣接する値の比較を短絡しながら行う記述。",
+          "explanation": "中央の式を一回評価して二つの比較に利用します。",
+          "example": "2 < middle() < 8"
+        },
+        "side_effect": {
+          "definition": "戻り値を得ること以外に生じる外部から観察可能な変化。",
+          "explanation": "表示や共有リストの変更などです。",
+          "example": "printによる表示"
+        },
+        "expression": {
+          "definition": "評価によって値を得る種類の記述。",
+          "explanation": "演算を組み合わせる構造と評価の順は別です。",
+          "example": "2 + 3 * 4"
+        }
+      },
+      "after": {
+        "precedence": {
+          "definition": "演算子を含む式のまとまりを決める規則。",
+          "explanation": "掛け算が足し算より強く結び付きます。",
+          "example": "a + (b * c)"
+        },
+        "evaluation_order": {
+          "definition": "式の構成要素が実際に評価される順序。",
+          "explanation": "この式では呼出しが左から順に行われます。",
+          "example": "A→B→C"
+        },
+        "function": {
+          "definition": "呼び出すと定められた処理を行う対象。",
+          "explanation": "表示と整数の返却を別々に行う関数です。",
+          "example": "first()"
+        },
+        "return_value": {
+          "definition": "正常に終わった呼出しから得られる値。",
+          "explanation": "secondの戻り値3を掛け算に利用します。",
+          "example": "2、3、4"
+        },
+        "chained_comparison": {
+          "definition": "複数の比較を連ね、隣接する値の比較を短絡しながら行う記述。",
+          "explanation": "中央の式を一回評価して二つの比較に利用します。",
+          "example": "2 < middle() < 8"
+        },
+        "side_effect": {
+          "definition": "戻り値を得ること以外に生じる外部から観察可能な変化。",
+          "explanation": "表示や共有リストの変更などです。",
+          "example": "printによる表示"
+        },
+        "expression": {
+          "definition": "評価によって値を得る種類の記述。",
+          "explanation": "演算を組み合わせる構造と評価の順は別です。",
+          "example": "2 + 3 * 4"
+        },
+        "evaluation": {
+          "definition": "式の意味に従って値を得る処理。",
+          "explanation": "最初の関数呼出し式から整数2を得ます。",
+          "example": "first()"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 16,
+      "lesson": "eval-order",
+      "path": "terms",
+      "before": [
+        "expression",
+        "precedence",
+        "function",
+        "return_value",
+        "evaluation_order",
+        "chained_comparison",
+        "side_effect"
+      ],
+      "after": [
+        "expression",
+        "precedence",
+        "function",
+        "evaluation",
+        "return_value",
+        "evaluation_order",
+        "chained_comparison",
+        "side_effect"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 16,
+      "lesson": "assign-advanced",
+      "path": "body",
+      "before": "<p>二つの名前a、bから得る値を交換したいとします。一時的な名前を使って三つの代入文を書くこともできますが、Pythonでは複数の代入先を一つの文に記述できます。このような記述を<span data-reviewed-term=\"c16_multi_assign\">多重代入</span>と呼びます。</p><pre><code>a = 4\nb = 9\na, b = b, a\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>右辺のb, aから9と4の組を先に得て、それを左辺のaとbへ順に対応させます。a = bの後でb = aと書く場合は両方9になってしまいます。右辺を先に得ることが重要です。左辺の数と得られた要素の数が一致しない場合は通常<span data-reviewed-term=\"value_error\">ValueError</span>になります。</p><h3>演算と代入をまとめる</h3><p>n += 1のような<span data-reviewed-term=\"augmented_assignment\">複合代入</span>（累算代入文）は、整数ではn = n + 1と同じ数を得ます。しかし、対象の型によっては元の対象の内容を変更することがあります。</p><pre><code>a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]</pre></div><p>最初はaとbが同じリストを指します。リストの+=はそのリストへ要素3を追加するため、bからも3が見えます。一方a + [4]は新しいリストを作り、aへ代入します。bは旧リストを指したままです。+=はどの型でも単純にa = a + ...へ置換できるとは限りません。実際に扱う型と共有関係を確認します。</p><h3>値を返す代入の記述</h3><p>通常の=による代入は文であり、そのまま比較式の中に書けません。Pythonには名前を束縛しつつその値を返す（代入先は名前）<span data-reviewed-term=\"assignment_expression\">代入式</span>もあり、:=で表します。</p><pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>len('apple')は5を返します。(n := ...)はその5をnに関連付け、式の値としても5を返します。5 &gt; 3が成立するのでprint(n)へ進みます。通常の代入文で先にn = len('apple')と書いてからif n &gt; 3:と書いても同じ結果になります。:=を無理に使う必要はなく、読みやすさを優先します。許される位置や括弧の細則は公式文法で確認します。</p><h3>同じ結果に見える書換えを検証する</h3><p>例えば整数のaに4を対応させ、b = aの後にa += 1を実行すると、aから5、bから4が得られます。整数自身を変更するわけではないためです。一方、本文のリストの場合はa += [3]が共有されたリストの内容を変更します。AIが複合代入を通常の代入へ書き換えたときは、変更される対象の型、別の名前からの参照、代入先の評価回数を調べます。表示されたaの内容が同じでも、bから見える状態が変われば、プログラム全体の動作は同じとは言えません。</p>\n<h3>一つの対象を共有する代入と要素を分ける代入</h3><p>a = b = [10, 20]では、右側の式を一度評価し、得られた一つのリストをaとbに対応させます。このような書き方を<span data-reviewed-term=\"chained_assignment\">連鎖代入</span>と呼びます。一方、a, b = [10, 20]では右側のリストから二つの要素を取り出し、aに整数10、bに整数20を割り当てます（<span data-reviewed-term=\"unpacking\">アンパッキング</span>）。前者でa.append(30)を実行するとbからも[10, 20, 30]が見えます。後者のaは整数なので同じ操作はできません。どちらも名前が二つ現れますが、=の数とカンマの位置から、右側の対象全体を渡すのか、要素を分けて渡すのかを区別します。<a href=\"#lesson/4.4.1\">旧教材の比較図</a>も利用できます。</p>",
+      "after": "<p>二つの名前a、bから得る値を交換したいとします。一時的な名前を使って三つの代入文を書くこともできますが、Pythonでは複数の代入先を一つの文に記述できます。このような記述を<span data-reviewed-term=\"c16_multi_assign\">多重代入</span>と呼びます。</p><pre><code>a = 4\nb = 9\na, b = b, a\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>9 4</pre></div><p>右辺のb, aから9と4の組を先に得て、それを左辺のaとbへ順に対応させます。a = bの後でb = aと書く場合は両方9になってしまいます。右辺を先に得ることが重要です。左辺の数と得られた要素の数が一致しない場合は通常<span data-reviewed-term=\"value_error\">ValueError</span>になります。</p><h3>演算と代入をまとめる</h3><p>n += 1のような<span data-reviewed-term=\"augmented_assignment\">複合代入</span>（累算代入文）は、整数ではn = n + 1と同じ数を得ます。しかし、対象の型によっては元の対象の内容を変更することがあります。</p><pre><code>a = [1, 2]\nb = a\na += [3]\nprint(a, b)\na = a + [4]\nprint(a, b)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]</pre></div><p>最初はaとbが同じリストを指します。リストの+=はそのリストへ要素3を追加するため、bからも3が見えます。一方a + [4]は新しいリストを作り、aへ代入します。bは旧リストを指したままです。+=はどの型でも単純にa = a + ...へ置換できるとは限りません。実際に扱う型と共有関係を確認します。</p><h3>値を返す代入の記述</h3><p>通常の=による代入は文であり、そのまま比較式の中に書けません。Pythonには名前を<span data-reviewed-term=\"binding\">束縛</span>しつつその値を返す（代入先は名前）<span data-reviewed-term=\"assignment_expression\">代入式</span>もあり、:=で表します。</p><pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>5</pre></div><p>len('apple')は5を返します。(n := ...)はその5をnに関連付け、式の値としても5を返します。5 &gt; 3が成立するのでprint(n)へ進みます。通常の代入文で先にn = len('apple')と書いてからif n &gt; 3:と書いても同じ結果になります。:=を無理に使う必要はなく、読みやすさを優先します。許される位置や括弧の細則は公式文法で確認します。</p><h3>同じ結果に見える書換えを検証する</h3><p>例えば整数のaに4を対応させ、b = aの後にa += 1を実行すると、aから5、bから4が得られます。整数自身を変更するわけではないためです。一方、本文のリストの場合はa += [3]が共有されたリストの内容を変更します。AIが複合代入を通常の代入へ書き換えたときは、変更される対象の型、別の名前からの参照、代入先の評価回数を調べます。表示されたaの内容が同じでも、bから見える状態が変われば、プログラム全体の動作は同じとは言えません。</p>\n<h3>一つの対象を共有する代入と要素を分ける代入</h3><p>a = b = [10, 20]では、右側の式を一度評価し、得られた一つのリストをaとbに対応させます。このような書き方を<span data-reviewed-term=\"chained_assignment\">連鎖代入</span>と呼びます。一方、a, b = [10, 20]では右側のリストから二つの要素を取り出し、aに整数10、bに整数20を割り当てます（<span data-reviewed-term=\"unpacking\">アンパッキング</span>）。前者でa.append(30)を実行するとbからも[10, 20, 30]が見えます。後者のaは整数なので同じ操作はできません。どちらも名前が二つ現れますが、=の数とカンマの位置から、右側の対象全体を渡すのか、要素を分けて渡すのかを区別します。<a href=\"#lesson/4.4.1\">旧教材の比較図</a>も利用できます。</p>",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 16,
+      "lesson": "assign-advanced",
+      "path": "term_context",
+      "before": {
+        "c16_multi_assign": {
+          "definition": "複数の代入先に値を関連付ける代入の記述。",
+          "explanation": "右辺から得た二値をa、bへ対応させます。",
+          "example": "a, b = b, a"
+        },
+        "augmented_assignment": {
+          "definition": "演算と代入を組み合わせる記述。",
+          "explanation": "リストの+=では元のリストを変更します。",
+          "example": "a += [3]"
+        },
+        "assignment_expression": {
+          "definition": "名前への束縛を行い、同時に右辺から得た値を返す式。",
+          "explanation": "nに長さ5を対応させ、5を比較に使います。",
+          "example": "(n := len('apple'))"
+        },
+        "value_error": {
+          "definition": "値が処理の許容条件を満たさない場合などの例外。",
+          "explanation": "多重代入で代入先が二つなのに右辺から三つの要素を得るとValueErrorになります。",
+          "example": "a, b = [1, 2, 3]"
+        },
+        "chained_assignment": {
+          "definition": "一つの右辺の評価結果を複数の代入先に割り当てる代入文。",
+          "explanation": "右辺のリストを一回作り、aとbが同じリストを利用します。",
+          "example": "a = b = [10, 20]"
+        },
+        "unpacking": {
+          "definition": "まとまりから要素を取り出して複数の代入先へ対応付ける操作。",
+          "explanation": "右辺の二要素をaとbに別々に対応付けます。",
+          "example": "a, b = [10, 20]"
+        }
+      },
+      "after": {
+        "c16_multi_assign": {
+          "definition": "複数の代入先に値を関連付ける代入の記述。",
+          "explanation": "右辺から得た二値をa、bへ対応させます。",
+          "example": "a, b = b, a"
+        },
+        "augmented_assignment": {
+          "definition": "演算と代入を組み合わせる記述。",
+          "explanation": "リストの+=では元のリストを変更します。",
+          "example": "a += [3]"
+        },
+        "assignment_expression": {
+          "definition": "名前への束縛を行い、同時に右辺から得た値を返す式。",
+          "explanation": "nに長さ5を対応させ、5を比較に使います。",
+          "example": "(n := len('apple'))"
+        },
+        "value_error": {
+          "definition": "値が処理の許容条件を満たさない場合などの例外。",
+          "explanation": "多重代入で代入先が二つなのに右辺から三つの要素を得るとValueErrorになります。",
+          "example": "a, b = [1, 2, 3]"
+        },
+        "chained_assignment": {
+          "definition": "一つの右辺の評価結果を複数の代入先に割り当てる代入文。",
+          "explanation": "右辺のリストを一回作り、aとbが同じリストを利用します。",
+          "example": "a = b = [10, 20]"
+        },
+        "unpacking": {
+          "definition": "まとまりから要素を取り出して複数の代入先へ対応付ける操作。",
+          "explanation": "右辺の二要素をaとbに別々に対応付けます。",
+          "example": "a, b = [10, 20]"
+        },
+        "binding": {
+          "definition": "名前とオブジェクトの結び付き。",
+          "explanation": "代入式は名前を対象に結び付け、その対象を式の値にもします。",
+          "example": "n := len('apple')"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 16,
+      "lesson": "assign-advanced",
+      "path": "terms",
+      "before": [
+        "c16_multi_assign",
+        "value_error",
+        "augmented_assignment",
+        "assignment_expression",
+        "chained_assignment",
+        "unpacking"
+      ],
+      "after": [
+        "c16_multi_assign",
+        "value_error",
+        "augmented_assignment",
+        "binding",
+        "assignment_expression",
+        "chained_assignment",
+        "unpacking"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 18,
+      "lesson": "packages",
+      "path": "body",
+      "before": "<p>複数の機能を関連する名前の下で整理したい場合、Pythonの<span data-reviewed-term=\"c18_package\">パッケージ</span>を利用できます。次の配置ではshopがパッケージ、shop.calcがその中のモジュールです。字下げはディレクトリの包含関係を表します。</p><p>模擬配置</p><pre class=\"prediction\">project/\n  main.py\n  shop/\n    __init__.py\n    calc.py</pre><p>shop/calc.py</p><pre class=\"prediction\">def unit_cost(n):\n    return n * 80\n</pre><p>main.py</p><pre class=\"prediction\">from shop.calc import unit_cost\nprint(unit_cost(4))\n</pre><p>__init__.pyは通常のパッケージを作るためのファイルです。この例では空です（このファイルを用いない種類のパッケージもあります）。from shop.calc import unit_costはshop.calcから関数を取得してunit_costという名前を使えるようにし、320を表示します。</p><p>再利用可能な機能をまとめたものを<span data-reviewed-term=\"c18_library\">ライブラリ</span>と呼びます。Python付属のmathモジュール、自分で書いたshopパッケージ、別途導入するライブラリは入手先や管理方法が異なります。プログラムが動くために外部から必要とする機能などを<span data-reviewed-term=\"c18_external\">外部依存</span>と呼びます。再利用の方法によっては、アプリ全体の構造や実行の仕組みを提供する<span data-reviewed-term=\"c18_framework\">フレームワーク</span>もあります。ライブラリとフレームワークは厳密に排他的な分類ではありません。</p><p>インストールの単位となる<span data-reviewed-term=\"c18_distribution\">配布パッケージ</span>と、importで指定するモジュール・パッケージ名も別です。例えば画像処理のPillowという配布パッケージはPILという名前で利用します。AIが示したimport名だけから勝手に同じ名前の配布物をインストールせず、公式資料で出所・名前・対応する版を確認します。</p><h3>配布物とプログラム内の名前</h3><p>例えば他の開発者が書いた画像処理機能を利用する場合、環境に導入する単位と、コードのimportで指定する名前を分けます。配布物には複数のモジュールやパッケージが含まれることもあります。逆に自分で作ったshopパッケージは、外部から配布物を導入しなくても使える場合があります。必要な機能がどの配布物に含まれ、コードで何という名前を指定すべきかを公式資料で確認します。似た名前というだけで導入先を選びません。</p>",
+      "after": "<p>複数の機能を関連する名前の下で整理したい場合、Pythonの<span data-reviewed-term=\"c18_package\">パッケージ</span>を利用できます。次の配置ではshopがパッケージ、shop.calcがその中の<span data-reviewed-term=\"c18_module\">モジュール</span>です。字下げはディレクトリの包含関係を表します。</p><p>模擬配置</p><pre class=\"prediction\">project/\n  main.py\n  shop/\n    __init__.py\n    calc.py</pre><p>shop/calc.py</p><pre class=\"prediction\">def unit_cost(n):\n    return n * 80\n</pre><p>main.py</p><pre class=\"prediction\">from shop.calc import unit_cost\nprint(unit_cost(4))\n</pre><p>__init__.pyは通常のパッケージを作るためのファイルです。この例では空です（このファイルを用いない種類のパッケージもあります）。from shop.calc import unit_costはshop.calcから関数を取得してunit_costという名前を使えるようにし、320を表示します。</p><p>再利用可能な機能をまとめたものを<span data-reviewed-term=\"c18_library\">ライブラリ</span>と呼びます。Python付属のmathモジュール、自分で書いたshopパッケージ、別途導入するライブラリは入手先や管理方法が異なります。プログラムが動くために外部から必要とする機能などを<span data-reviewed-term=\"c18_external\">外部依存</span>と呼びます。再利用の方法によっては、アプリ全体の構造や実行の仕組みを提供する<span data-reviewed-term=\"c18_framework\">フレームワーク</span>もあります。ライブラリとフレームワークは厳密に排他的な分類ではありません。</p><p>インストールの単位となる<span data-reviewed-term=\"c18_distribution\">配布パッケージ</span>と、importで指定するモジュール・パッケージ名も別です。例えば画像処理のPillowという配布パッケージはPILという名前で利用します。AIが示したimport名だけから勝手に同じ名前の配布物をインストールせず、公式資料で出所・名前・対応する版を確認します。</p><h3>配布物とプログラム内の名前</h3><p>例えば他の開発者が書いた画像処理機能を利用する場合、環境に導入する単位と、コードのimportで指定する名前を分けます。配布物には複数のモジュールやパッケージが含まれることもあります。逆に自分で作ったshopパッケージは、外部から配布物を導入しなくても使える場合があります。必要な機能がどの配布物に含まれ、コードで何という名前を指定すべきかを公式資料で確認します。似た名前というだけで導入先を選びません。</p>",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 18,
+      "lesson": "packages",
+      "path": "term_context",
+      "before": {
+        "c18_package": {
+          "definition": "関連するモジュールを階層的な名前で整理するモジュールの一種。",
+          "explanation": "shop.calcのように階層名でアクセスできます。",
+          "example": "shop/calc.py"
+        },
+        "c18_library": {
+          "definition": "再利用できる機能をまとめたもの。",
+          "explanation": "複数モジュールを含むことがあります。",
+          "example": "Pythonの標準ライブラリ（mathなど）"
+        },
+        "c18_external": {
+          "definition": "動作のために必要とする外部のソフトウェアなど。",
+          "explanation": "pytestを使うテストにはpytestの導入が必要です。",
+          "example": "外部のテスト道具"
+        },
+        "c18_framework": {
+          "definition": "アプリの基本構造や実行の仕組みを提供する再利用可能な枠組み。",
+          "explanation": "枠組みが決めた場所に処理を書く場合があります。",
+          "example": "Webアプリの枠組み"
+        },
+        "c18_distribution": {
+          "definition": "インストール・配布の単位となるソフトウェア。",
+          "explanation": "importで使う名前と配布名は一致しない場合があります。",
+          "example": "配布名Pillow、import名PIL"
+        }
+      },
+      "after": {
+        "c18_package": {
+          "definition": "関連するモジュールを階層的な名前で整理するモジュールの一種。",
+          "explanation": "shop.calcのように階層名でアクセスできます。",
+          "example": "shop/calc.py"
+        },
+        "c18_library": {
+          "definition": "再利用できる機能をまとめたもの。",
+          "explanation": "複数モジュールを含むことがあります。",
+          "example": "Pythonの標準ライブラリ（mathなど）"
+        },
+        "c18_external": {
+          "definition": "動作のために必要とする外部のソフトウェアなど。",
+          "explanation": "pytestを使うテストにはpytestの導入が必要です。",
+          "example": "外部のテスト道具"
+        },
+        "c18_framework": {
+          "definition": "アプリの基本構造や実行の仕組みを提供する再利用可能な枠組み。",
+          "explanation": "枠組みが決めた場所に処理を書く場合があります。",
+          "example": "Webアプリの枠組み"
+        },
+        "c18_distribution": {
+          "definition": "インストール・配布の単位となるソフトウェア。",
+          "explanation": "importで使う名前と配布名は一致しない場合があります。",
+          "example": "配布名Pillow、import名PIL"
+        },
+        "c18_module": {
+          "definition": "Pythonで名前や機能をまとめ、importで利用できる単位。",
+          "explanation": "shop.calcはshop内のモジュールです。",
+          "example": "shop.calc"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 18,
+      "lesson": "packages",
+      "path": "terms",
+      "before": [
+        "c18_package",
+        "c18_library",
+        "c18_external",
+        "c18_framework",
+        "c18_distribution"
+      ],
+      "after": [
+        "c18_package",
+        "c18_module",
+        "c18_library",
+        "c18_external",
+        "c18_framework",
+        "c18_distribution"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 18,
+      "lesson": "pytest-use",
+      "path": "body",
+      "before": "<p>第13章ではassertを用いるテスト関数を自分で呼び出しました。テストの数が増えたとき、対象を探して実行し、失敗した箇所をまとめて報告する<span data-reviewed-term=\"c18_runner\">テストランナー</span>が便利です。Pythonの外部のテストランナーの一つが<span data-reviewed-term=\"c18_pytest\">pytest</span>です。利用には対応する環境に導入されている必要があります。</p><p>calc.py</p><pre class=\"prediction\">def fee(n):\n    return n * 120\n</pre><p>test_calc.py</p><pre class=\"prediction\">from calc import fee\ndef test_fee():\n    assert fee(3) == 360\n</pre><p>calc.pyには機能本体、test_calc.pyには検査を置きます。test_feeを定義しただけではassertはまだ実行されません。通常のpytestの規則ではtest_で始まるファイルや関数などが対象になります。このような収集を<span data-reviewed-term=\"c18_discovery\">テストの自動発見</span>と呼びます。</p><p>端末から対象ディレクトリでpython -m pytestを実行する例を考えます。次は同じcalc.pyとtest_calc.pyを一時ディレクトリで実行して得た実ログの要点です。CPython 3.13.5・pytest 9.0.2で、実行時間等を省いた抜粋です。</p><p>正常例の実ログ抜粋（終了コード0）</p><pre class=\"prediction\">1 passed in 0.00s</pre><p>calc.pyの120を100に変更した失敗例の実ログ抜粋（終了コード1）</p><pre class=\"prediction\">E       assert 300 == 360\nE        +  where 300 = fee(3)\n1 failed in 0.03s</pre><p>正常例では1件のテストが成功し、失敗例では期待360と実際300の不一致が報告されました。収集されたテストの数と対象を確かめ、期待・実値を比較します。収集数が0の場合は、合格数だけを見て成功と判断しません。</p><p>この教材の隔離したCPython検査では、まず同じファイルからtest_feeを明示的に呼び出す対照例を実行対象とします。この対照例はpytestによる収集・報告の検査とは別です。上の実ログとは区別し、CIでも隔離したpytestの成功・失敗を検査する構成にします。テスト用のassertを利用者入力の拒否処理に使わない点は変わりません。fixtureや複数入力をまとめる記法は必要時に<a href=\"https://docs.pytest.org/en/stable/getting-started.html\">公式pytest資料</a>で参照します。</p>",
+      "after": "<p>第13章ではassertを用いる<span data-reviewed-term=\"c13_test_function\">テスト関数</span>を自分で呼び出しました。テストの数が増えたとき、対象を探して実行し、失敗した箇所をまとめて報告する<span data-reviewed-term=\"c18_runner\">テストランナー</span>が便利です。Pythonの外部のテストランナーの一つが<span data-reviewed-term=\"c18_pytest\">pytest</span>です。利用には対応する環境に導入されている必要があります。</p><p>calc.py</p><pre class=\"prediction\">def fee(n):\n    return n * 120\n</pre><p>test_calc.py</p><pre class=\"prediction\">from calc import fee\ndef test_fee():\n    assert fee(3) == 360\n</pre><p>calc.pyには機能本体、test_calc.pyには検査を置きます。test_feeを定義しただけではassertはまだ実行されません。通常のpytestの規則ではtest_で始まるファイルや関数などが対象になります。このような収集を<span data-reviewed-term=\"c18_discovery\">テストの自動発見</span>と呼びます。</p><p>端末から対象ディレクトリでpython -m pytestを実行する例を考えます。次は同じcalc.pyとtest_calc.pyを一時ディレクトリで実行して得た実ログの要点です。CPython 3.13.5・pytest 9.0.2で、実行時間等を省いた抜粋です。</p><p>正常例の実ログ抜粋（終了コード0）</p><pre class=\"prediction\">1 passed in 0.00s</pre><p>calc.pyの120を100に変更した失敗例の実ログ抜粋（終了コード1）</p><pre class=\"prediction\">E       assert 300 == 360\nE        +  where 300 = fee(3)\n1 failed in 0.03s</pre><p>正常例では1件のテストが成功し、失敗例では期待360と実際300の不一致が報告されました。収集されたテストの数と対象を確かめ、期待・実値を比較します。収集数が0の場合は、合格数だけを見て成功と判断しません。</p><p>この教材の隔離したCPython検査では、まず同じファイルからtest_feeを明示的に呼び出す対照例を実行対象とします。この対照例はpytestによる収集・報告の検査とは別です。上の実ログとは区別し、CIでも隔離したpytestの成功・失敗を検査する構成にします。テスト用のassertを利用者入力の拒否処理に使わない点は変わりません。fixtureや複数入力をまとめる記法は必要時に<a href=\"https://docs.pytest.org/en/stable/getting-started.html\">公式pytest資料</a>で参照します。</p>",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 18,
+      "lesson": "pytest-use",
+      "path": "term_context",
+      "before": {
+        "c18_runner": {
+          "definition": "テストを探して実行し、結果をまとめる道具。",
+          "explanation": "複数のテストを一つずつ手動呼出しせず確認できます。",
+          "example": "pytest"
+        },
+        "c18_pytest": {
+          "definition": "Pythonのテストを収集・実行する外部の道具。",
+          "explanation": "test_で始まるテストなどを収集できます。",
+          "example": "python -m pytest"
+        },
+        "c18_discovery": {
+          "definition": "定められた規則に従って実行対象のテストを見つける処理。",
+          "explanation": "test_calc.pyのtest_fee関数を見つける設定が一般的です。",
+          "example": "test_fee"
+        }
+      },
+      "after": {
+        "c18_runner": {
+          "definition": "テストを探して実行し、結果をまとめる道具。",
+          "explanation": "複数のテストを一つずつ手動呼出しせず確認できます。",
+          "example": "pytest"
+        },
+        "c18_pytest": {
+          "definition": "Pythonのテストを収集・実行する外部の道具。",
+          "explanation": "test_で始まるテストなどを収集できます。",
+          "example": "python -m pytest"
+        },
+        "c18_discovery": {
+          "definition": "定められた規則に従って実行対象のテストを見つける処理。",
+          "explanation": "test_calc.pyのtest_fee関数を見つける設定が一般的です。",
+          "example": "test_fee"
+        },
+        "c13_test_function": {
+          "definition": "検査のための処理をまとめた関数。",
+          "explanation": "期待値と実際の値をassertで比較します。",
+          "example": "test_fee()"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 18,
+      "lesson": "pytest-use",
+      "path": "terms",
+      "before": [
+        "c18_runner",
+        "c18_pytest",
+        "c18_discovery"
+      ],
+      "after": [
+        "c13_test_function",
+        "c18_runner",
+        "c18_pytest",
+        "c18_discovery"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 23,
+      "lesson": "schema",
+      "path": "body",
+      "before": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の行を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の列や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次は外部キーの働きだけを観察する独立した簡略例です。先の表にあった書籍のtitle列は省きます。SQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLは、SQLの<span data-reviewed-term=\"c23_null\">NULL</span>（値がない、または不明であることなどを表す特別な標識）を許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないので<span data-reviewed-term=\"c23_integrity_error\">IntegrityError</span>が発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>\n<h3>制約は何を保証するか</h3><p>書籍のauthor_idに99が入り、著者表に99が存在しない場合を考えます。有効な外部キー制約はこの不整合を拒否します。一方、この列がNULLを許すなら、著者が未確定であることをNULLで記録できます。著者の指定を必須にするなら別途NOT NULLなどの条件が必要です。同じ主キーが二つの行に存在しないこと、参照先が存在すること、入力が業務上有効であることは別々の条件です。SQLiteの通常の表で宣言した型だけでは、すべての入力が期待した型になるとは限りません。アプリでの入力検査とDBの制約を組み合わせ、どの違反をどちらで防ぐかを確認します。</p>",
+      "after": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の<span data-reviewed-term=\"c23_row\">行</span>を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の列や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次は外部キーの働きだけを観察する独立した簡略例です。先の表にあった書籍のtitle列は省きます。SQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLは、SQLの<span data-reviewed-term=\"c23_null\">NULL</span>（値がない、または不明であることなどを表す特別な標識）を許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないので<span data-reviewed-term=\"c23_integrity_error\">IntegrityError</span>が発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>\n<h3>制約は何を保証するか</h3><p>書籍のauthor_idに99が入り、著者表に99が存在しない場合を考えます。有効な外部キー制約はこの不整合を拒否します。一方、この列がNULLを許すなら、著者が未確定であることをNULLで記録できます。著者の指定を必須にするなら別途NOT NULLなどの条件が必要です。同じ主キーが二つの行に存在しないこと、参照先が存在すること、入力が業務上有効であることは別々の条件です。SQLiteの通常の表で宣言した型だけでは、すべての入力が期待した型になるとは限りません。アプリでの入力検査とDBの制約を組み合わせ、どの違反をどちらで防ぐかを確認します。</p>",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 23,
+      "lesson": "schema",
+      "path": "term_context",
+      "before": {
+        "c23_schema": {
+          "definition": "データベースの表・列・型・制約などの構造の定義。",
+          "explanation": "書籍表のidとtitleなどを決めます。",
+          "example": "CREATE TABLE books ..."
+        },
+        "c23_primary_key": {
+          "definition": "表の各行を一意に識別するために指定されたキー。",
+          "explanation": "idで特定の書籍を選びます。",
+          "example": "id INTEGER PRIMARY KEY"
+        },
+        "c23_foreign_key": {
+          "definition": "他の表などの候補キーを参照する列の組に設定する制約。",
+          "explanation": "書籍のauthor_idが著者のidを参照します。",
+          "example": "REFERENCES authors(id)"
+        },
+        "c23_constraint": {
+          "definition": "データベースで許されるデータの条件を定める規則。",
+          "explanation": "重複や不正な参照を防ぎます。",
+          "example": "NOT NULL, PRIMARY KEY"
+        },
+        "c23_null": {
+          "definition": "SQLで値がない、または不明であることなどを表す特別な標識。",
+          "explanation": "空文字列や0とは区別します。",
+          "example": "author_id IS NULL"
+        },
+        "c23_normalization": {
+          "definition": "関係データの構造を整理し、重複や更新の矛盾などを減らす設計の考え方。",
+          "explanation": "著者名を各書籍に繰り返し保存せず、著者IDで参照します。",
+          "example": "著者表と書籍表"
+        },
+        "c23_integrity_error": {
+          "definition": "Pythonのsqlite3がデータベースの整合性制約違反などを通知する例外。",
+          "explanation": "存在しない著者を参照する追加を拒否するときに発生します。",
+          "example": "sqlite3.IntegrityError"
+        }
+      },
+      "after": {
+        "c23_schema": {
+          "definition": "データベースの表・列・型・制約などの構造の定義。",
+          "explanation": "書籍表のidとtitleなどを決めます。",
+          "example": "CREATE TABLE books ..."
+        },
+        "c23_primary_key": {
+          "definition": "表の各行を一意に識別するために指定されたキー。",
+          "explanation": "idで特定の書籍を選びます。",
+          "example": "id INTEGER PRIMARY KEY"
+        },
+        "c23_foreign_key": {
+          "definition": "他の表などの候補キーを参照する列の組に設定する制約。",
+          "explanation": "書籍のauthor_idが著者のidを参照します。",
+          "example": "REFERENCES authors(id)"
+        },
+        "c23_constraint": {
+          "definition": "データベースで許されるデータの条件を定める規則。",
+          "explanation": "重複や不正な参照を防ぎます。",
+          "example": "NOT NULL, PRIMARY KEY"
+        },
+        "c23_null": {
+          "definition": "SQLで値がない、または不明であることなどを表す特別な標識。",
+          "explanation": "空文字列や0とは区別します。",
+          "example": "author_id IS NULL"
+        },
+        "c23_normalization": {
+          "definition": "関係データの構造を整理し、重複や更新の矛盾などを減らす設計の考え方。",
+          "explanation": "著者名を各書籍に繰り返し保存せず、著者IDで参照します。",
+          "example": "著者表と書籍表"
+        },
+        "c23_integrity_error": {
+          "definition": "Pythonのsqlite3がデータベースの整合性制約違反などを通知する例外。",
+          "explanation": "存在しない著者を参照する追加を拒否するときに発生します。",
+          "example": "sqlite3.IntegrityError"
+        },
+        "c23_row": {
+          "definition": "表の横方向の一まとまり。",
+          "explanation": "複数の書籍の記録に同じ著者名が保存される場合があります。",
+          "example": "書籍10の記録"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 23,
+      "lesson": "schema",
+      "path": "terms",
+      "before": [
+        "c23_schema",
+        "c23_primary_key",
+        "c23_foreign_key",
+        "c23_constraint",
+        "c23_null",
+        "c23_integrity_error",
+        "c23_normalization"
+      ],
+      "after": [
+        "c23_row",
+        "c23_schema",
+        "c23_primary_key",
+        "c23_foreign_key",
+        "c23_constraint",
+        "c23_null",
+        "c23_integrity_error",
+        "c23_normalization"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 23,
+      "lesson": "schema",
+      "path": "body",
+      "before": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の<span data-reviewed-term=\"c23_row\">行</span>を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の列や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次は外部キーの働きだけを観察する独立した簡略例です。先の表にあった書籍のtitle列は省きます。SQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLは、SQLの<span data-reviewed-term=\"c23_null\">NULL</span>（値がない、または不明であることなどを表す特別な標識）を許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないので<span data-reviewed-term=\"c23_integrity_error\">IntegrityError</span>が発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>\n<h3>制約は何を保証するか</h3><p>書籍のauthor_idに99が入り、著者表に99が存在しない場合を考えます。有効な外部キー制約はこの不整合を拒否します。一方、この列がNULLを許すなら、著者が未確定であることをNULLで記録できます。著者の指定を必須にするなら別途NOT NULLなどの条件が必要です。同じ主キーが二つの行に存在しないこと、参照先が存在すること、入力が業務上有効であることは別々の条件です。SQLiteの通常の表で宣言した型だけでは、すべての入力が期待した型になるとは限りません。アプリでの入力検査とDBの制約を組み合わせ、どの違反をどちらで防ぐかを確認します。</p>",
+      "after": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の<span data-reviewed-term=\"c23_row\">行</span>を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の<span data-reviewed-term=\"c23_column\">列</span>や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次は外部キーの働きだけを観察する独立した簡略例です。先の表にあった書籍のtitle列は省きます。SQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLは、SQLの<span data-reviewed-term=\"c23_null\">NULL</span>（値がない、または不明であることなどを表す特別な標識）を許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないので<span data-reviewed-term=\"c23_integrity_error\">IntegrityError</span>が発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>\n<h3>制約は何を保証するか</h3><p>書籍のauthor_idに99が入り、著者表に99が存在しない場合を考えます。有効な外部キー制約はこの不整合を拒否します。一方、この列がNULLを許すなら、著者が未確定であることをNULLで記録できます。著者の指定を必須にするなら別途NOT NULLなどの条件が必要です。同じ主キーが二つの行に存在しないこと、参照先が存在すること、入力が業務上有効であることは別々の条件です。SQLiteの通常の表で宣言した型だけでは、すべての入力が期待した型になるとは限りません。アプリでの入力検査とDBの制約を組み合わせ、どの違反をどちらで防ぐかを確認します。</p>",
+      "reason": "重要語の最初の独立した専門用例へリンク"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 23,
+      "lesson": "schema",
+      "path": "term_context",
+      "before": {
+        "c23_schema": {
+          "definition": "データベースの表・列・型・制約などの構造の定義。",
+          "explanation": "書籍表のidとtitleなどを決めます。",
+          "example": "CREATE TABLE books ..."
+        },
+        "c23_primary_key": {
+          "definition": "表の各行を一意に識別するために指定されたキー。",
+          "explanation": "idで特定の書籍を選びます。",
+          "example": "id INTEGER PRIMARY KEY"
+        },
+        "c23_foreign_key": {
+          "definition": "他の表などの候補キーを参照する列の組に設定する制約。",
+          "explanation": "書籍のauthor_idが著者のidを参照します。",
+          "example": "REFERENCES authors(id)"
+        },
+        "c23_constraint": {
+          "definition": "データベースで許されるデータの条件を定める規則。",
+          "explanation": "重複や不正な参照を防ぎます。",
+          "example": "NOT NULL, PRIMARY KEY"
+        },
+        "c23_null": {
+          "definition": "SQLで値がない、または不明であることなどを表す特別な標識。",
+          "explanation": "空文字列や0とは区別します。",
+          "example": "author_id IS NULL"
+        },
+        "c23_normalization": {
+          "definition": "関係データの構造を整理し、重複や更新の矛盾などを減らす設計の考え方。",
+          "explanation": "著者名を各書籍に繰り返し保存せず、著者IDで参照します。",
+          "example": "著者表と書籍表"
+        },
+        "c23_integrity_error": {
+          "definition": "Pythonのsqlite3がデータベースの整合性制約違反などを通知する例外。",
+          "explanation": "存在しない著者を参照する追加を拒否するときに発生します。",
+          "example": "sqlite3.IntegrityError"
+        },
+        "c23_row": {
+          "definition": "表の横方向の一まとまり。",
+          "explanation": "複数の書籍の記録に同じ著者名が保存される場合があります。",
+          "example": "書籍10の記録"
+        }
+      },
+      "after": {
+        "c23_schema": {
+          "definition": "データベースの表・列・型・制約などの構造の定義。",
+          "explanation": "書籍表のidとtitleなどを決めます。",
+          "example": "CREATE TABLE books ..."
+        },
+        "c23_primary_key": {
+          "definition": "表の各行を一意に識別するために指定されたキー。",
+          "explanation": "idで特定の書籍を選びます。",
+          "example": "id INTEGER PRIMARY KEY"
+        },
+        "c23_foreign_key": {
+          "definition": "他の表などの候補キーを参照する列の組に設定する制約。",
+          "explanation": "書籍のauthor_idが著者のidを参照します。",
+          "example": "REFERENCES authors(id)"
+        },
+        "c23_constraint": {
+          "definition": "データベースで許されるデータの条件を定める規則。",
+          "explanation": "重複や不正な参照を防ぎます。",
+          "example": "NOT NULL, PRIMARY KEY"
+        },
+        "c23_null": {
+          "definition": "SQLで値がない、または不明であることなどを表す特別な標識。",
+          "explanation": "空文字列や0とは区別します。",
+          "example": "author_id IS NULL"
+        },
+        "c23_normalization": {
+          "definition": "関係データの構造を整理し、重複や更新の矛盾などを減らす設計の考え方。",
+          "explanation": "著者名を各書籍に繰り返し保存せず、著者IDで参照します。",
+          "example": "著者表と書籍表"
+        },
+        "c23_integrity_error": {
+          "definition": "Pythonのsqlite3がデータベースの整合性制約違反などを通知する例外。",
+          "explanation": "存在しない著者を参照する追加を拒否するときに発生します。",
+          "example": "sqlite3.IntegrityError"
+        },
+        "c23_row": {
+          "definition": "表の横方向の一まとまり。",
+          "explanation": "複数の書籍の記録に同じ著者名が保存される場合があります。",
+          "example": "書籍10の記録"
+        },
+        "c23_column": {
+          "definition": "表の同じ項目を縦にまとめたもの。",
+          "explanation": "各表でIDや著者名などの項目を定義します。",
+          "example": "author_id列"
+        }
+      },
+      "reason": "ページの例に即した定義・説明・例"
+    },
+    {
+      "issue": "X-62",
+      "chapter": 23,
+      "lesson": "schema",
+      "path": "terms",
+      "before": [
+        "c23_row",
+        "c23_schema",
+        "c23_primary_key",
+        "c23_foreign_key",
+        "c23_constraint",
+        "c23_null",
+        "c23_integrity_error",
+        "c23_normalization"
+      ],
+      "after": [
+        "c23_row",
+        "c23_column",
+        "c23_schema",
+        "c23_primary_key",
+        "c23_foreign_key",
+        "c23_constraint",
+        "c23_null",
+        "c23_integrity_error",
+        "c23_normalization"
+      ],
+      "reason": "本文出現順に末尾用語一覧を同期"
     }
   ],
   "base_blobs": [
@@ -7152,7 +9133,11 @@
     "terminal",
     "performance",
     "ci",
-    "syntax"
+    "syntax",
+    "sort",
+    "db",
+    "while-loop",
+    "choose-structure"
   ],
   "one_hop_candidates": [
     "expect",
@@ -7337,7 +9322,8 @@
     "cap-verify",
     "cap-change",
     "cap-deliver",
-    "terminal"
+    "terminal",
+    "db"
   ],
   "conservative_semantic_closure": [
     "control-check",
@@ -7554,6 +9540,7 @@
     "X-53/55/56: 4リンク初出移動、旧8.7操作3ケースの復元、旧8.11集合の共有例を補足。非変更部分保全。",
     "X-53/54: 2初出リンク移動・外部依存のリンク範囲補正、重要語11カード追加。3章の差分再適用と非変更部完全一致。",
     "X-57: 文脈判定付き初出10件修正。X-58: 旧2.5.1の同一コード三観点の段階表示。追加直接対象を台帳に追加。依存候補は暫定、実指紋再計算必須。",
-    "CI49955803526 failed at term marker/card structural check. X-57 moved inline markers but footer order was not synchronized. X-59 order-only term-list synchronization, guard rejects membership changes, diagnostic exposes section and mismatched fields. New CI required."
+    "CI49955803526 failed at term marker/card structural check. X-57 moved inline markers but footer order was not synchronized. X-59 order-only term-list synchronization, guard rejects membership changes, diagnostic exposes section and mismatched fields. New CI required.",
+    "X-60: CI49956699352のビルド失敗を実ログから修正。X-61: 残A1の実文脈を判定し必要箇所改訂。X-62: 重要未リンク候補から個別選択・ページ辞典追加。全件判定ではない。今回の差分再適用・非変更部保全と新CIを区別。"
   ]
 }

@@ -16,7 +16,7 @@
     "introduces": [
       "for-items"
     ],
-    "body": "<p>倉庫で三種類の商品が入荷し、それぞれ2個、4個、6個でした。各商品の入荷数を一行ずつ表示したいとします。<span data-reviewed-term=\"list_type\">リスト</span>に件数をまとめれば一つの<span data-reviewed-term=\"name\">名前</span>から扱えますが、固定した三件に対してprintを三文書く方法では、商品の種類が四つに増えれば四文目が必要です。同じ指示を対象を替えながら何回も実行することを<span data-reviewed-term=\"loop_r7\">反復</span>と呼びます。反復を使えば、入荷数のリストの長さが増減しても同じ本体で全件を処理できます。</p>\n<p>Pythonでは<span data-reviewed-term=\"for_r7\">for文</span>によって、まとまりから対象を順に取り出し、その対象ごとに同じ文を実行できます。次のコードでは最初の行で入荷数をまとめ、2行目でそのまとまりを使うことを指定します。</p>\n<pre><code>counts = [2, 4, 6]\nfor n in counts:\n    print(n)\nprint(\"完了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n4\n6\n完了</pre></div>\n<p>2行目のforとinの間にあるnが、取り出した<span data-reviewed-term=\"collection_element\">要素</span>を受け取る<span data-reviewed-term=\"loop_var_r7\">反復変数</span>です。inの右のcountsを評価してリストを得ます。末尾のコロンは本体が続くことを示し、次の行を<span data-reviewed-term=\"indentation\">インデント</span>で内側に置きます。字下げされた文のまとまりを<span data-reviewed-term=\"loop_body_r7\">反復本体</span>と呼びます。リストから2を取得してnに<span data-reviewed-term=\"assignment_operation_r7\">代入</span>し、本体を一回実行します。次に4、次に6を同じ手順で処理します。最後のprintは字下げされていないため、反復が終了してから一度だけ実行されます。</p>\n<p>下の表は各回の開始時にnが指す整数と、その回の表示を対応付けています。上から順に読み、最後の行だけは反復の外にあることを確認します。位置番号ではなく要素そのものがnに対応します。このようにまとまりの要素を順に調べていく操作を走査と呼びます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">段階</th><th scope=\"col\">nの参照先</th><th scope=\"col\">追加される表示</th></tr></thead><tbody><tr><td>1回目</td><td>2</td><td>2</td></tr><tr><td>2回目</td><td>4</td><td>4</td></tr><tr><td>3回目</td><td>6</td><td>6</td></tr><tr><td>反復後</td><td>6</td><td>完了</td></tr></tbody></table></div>\n<h3>回数は対象によって決まる</h3>\n<p><span data-reviewed-term=\"string\">文字列</span>から一文字ずつ取り出す場合と、空のリストを調べる場合を比べます。</p>\n<pre><code>for ch in \"AB\":\n    print(ch)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB</pre></div>\n<pre><code>n = 99\nfor n in []:\n    print(n)\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>99</pre></div>\n<p>文字列も順に取得でき、空のリストでは一回も本体を実行しません。for文はそれ自体で新しい名前の有効範囲を作りません。空でなければ最後に代入されたnが残り、空で元々nが存在しなければその後の取得は<span data-reviewed-term=\"name_error\">NameError</span>になります。このように順に要素を取り出せる対象を<span data-reviewed-term=\"iterable_r7\">イテラブル</span>と呼びます。順に取得できることは、元の対象が決まった順序を保証することとは別です。イテラブルの詳細は後続章で学ぶので、ここでは概要を知っていれば十分です。</p>\n",
+    "body": "<p>倉庫で三種類の商品が入荷し、それぞれ2個、4個、6個でした。各商品の入荷数を一行ずつ表示したいとします。<span data-reviewed-term=\"list_type\">リスト</span>に件数をまとめれば一つの<span data-reviewed-term=\"name\">名前</span>から扱えますが、固定した三件に対してprintを三文書く方法では、商品の種類が四つに増えれば四文目が必要です。同じ指示を対象を替えながら何回も<span data-reviewed-term=\"execution\">実行</span>することを<span data-reviewed-term=\"loop_r7\">反復</span>と呼びます。反復を使えば、入荷数のリストの長さが増減しても同じ本体で全件を処理できます。</p>\n<p>Pythonでは<span data-reviewed-term=\"for_r7\">for文</span>によって、まとまりから対象を順に取り出し、その対象ごとに同じ文を実行できます。次のコードでは最初の行で入荷数をまとめ、2行目でそのまとまりを使うことを指定します。</p>\n<pre><code>counts = [2, 4, 6]\nfor n in counts:\n    print(n)\nprint(\"完了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n4\n6\n完了</pre></div>\n<p>2行目のforとinの間にあるnが、取り出した<span data-reviewed-term=\"collection_element\">要素</span>を受け取る<span data-reviewed-term=\"loop_var_r7\">反復変数</span>です。inの右のcountsを評価してリストを得ます。末尾のコロンは本体が続くことを示し、次の行を<span data-reviewed-term=\"indentation\">インデント</span>で内側に置きます。字下げされた文のまとまりを<span data-reviewed-term=\"loop_body_r7\">反復本体</span>と呼びます。リストから2を取得してnに<span data-reviewed-term=\"assignment_operation_r7\">代入</span>し、本体を一回実行します。次に4、次に6を同じ手順で処理します。最後のprintは字下げされていないため、反復が終了してから一度だけ実行されます。</p>\n<p>下の表は各回の開始時にnが指す整数と、その回の表示を対応付けています。上から順に読み、最後の行だけは反復の外にあることを確認します。位置番号ではなく要素そのものがnに対応します。このようにまとまりの要素を順に調べていく操作を走査と呼びます。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">段階</th><th scope=\"col\">nの参照先</th><th scope=\"col\">追加される表示</th></tr></thead><tbody><tr><td>1回目</td><td>2</td><td>2</td></tr><tr><td>2回目</td><td>4</td><td>4</td></tr><tr><td>3回目</td><td>6</td><td>6</td></tr><tr><td>反復後</td><td>6</td><td>完了</td></tr></tbody></table></div>\n<h3>回数は対象によって決まる</h3>\n<p><span data-reviewed-term=\"string\">文字列</span>から一文字ずつ取り出す場合と、空のリストを調べる場合を比べます。</p>\n<pre><code>for ch in \"AB\":\n    print(ch)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>A\nB</pre></div>\n<pre><code>n = 99\nfor n in []:\n    print(n)\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>99</pre></div>\n<p>文字列も順に取得でき、空のリストでは一回も本体を実行しません。for文はそれ自体で新しい名前の有効範囲を作りません。空でなければ最後に代入されたnが残り、空で元々nが存在しなければその後の取得は<span data-reviewed-term=\"name_error\">NameError</span>になります。このように順に要素を取り出せる対象を<span data-reviewed-term=\"iterable_r7\">イテラブル</span>と呼びます。順に取得できることは、元の対象が決まった順序を保証することとは別です。イテラブルの詳細は後続章で学ぶので、ここでは概要を知っていれば十分です。</p>\n",
     "detail": "<p>for文の一般的な構文やイテレータの詳細は後続の反復可能オブジェクトの章と公式言語リファレンスを参照。</p>\n",
     "examples": [
       {
@@ -41,6 +41,7 @@
     "terms": [
       "list_type",
       "name",
+      "execution",
       "loop_r7",
       "for_r7",
       "collection_element",
@@ -112,6 +113,11 @@
         "definition": "名前を解決できないときに起こる例外。",
         "explanation": "空の反復で新しい名前に代入されなかった場合です。",
         "example": "未定義のn"
+      },
+      "execution": {
+        "definition": "プログラムの指示に従って実際に処理を行うこと。",
+        "explanation": "対象を替えながら同じ指示を繰り返します。",
+        "example": "for文の本体を一回実行する"
       }
     },
     "question": "次のコードを実行すると、画面には何が表示されますか？",
@@ -846,7 +852,7 @@
     "introduces": [
       "while-loop"
     ],
-    "body": "<p>装置の残り処理件数が3件で、一回の処理で1件減るとします。残りがある限り処理して、残り0になったら終了したいとします。回数を先に並べる代わりに、現在の<span data-reviewed-term=\"condition\">条件</span>に基づいて次の処理を行うか決める方法があります。<span data-reviewed-term=\"while_r7\">while文</span>は条件が真である間、本体を繰り返す文です。</p>\n<pre><code>n = 3\nwhile n &gt; 0:\n    print(n)\n    n = n - 1\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n2\n1\n0</pre></div>\n<p>2行目ではn > 0を評価して<span data-reviewed-term=\"boolean\">真偽値</span>を得ます。真なら字下げされた二文を実行し、もう一度2行目の条件を評価します。偽なら本体に入らず最後のprintへ進みます。ここではnが0以下になることが<span data-reviewed-term=\"termination_r7\">終了条件</span>です。</p>\n<p>表では各行の最初に条件を調べます。真の行では右の二列が実行されます。偽の行では本体に入らず、最後のprintへ移ることを表しています。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件確認時n</th><th scope=\"col\">n &gt; 0</th><th scope=\"col\">本体の表示</th><th scope=\"col\">更新後n</th></tr></thead><tbody><tr><td>3</td><td>真</td><td>3</td><td>2</td></tr><tr><td>2</td><td>真</td><td>2</td><td>1</td></tr><tr><td>1</td><td>真</td><td>1</td><td>0</td></tr><tr><td>0</td><td>偽</td><td>なし</td><td>更新なし</td></tr></tbody></table></div>\n<pre><code>n = 0\nwhile n &gt; 0:\n    print(n)\n    n -= 1\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>終了</pre></div>\n<h3>終了しないコードを見抜く</h3>\n<p>例えば下の記述ではnが3から変わりません。条件が常に真になり、<span data-reviewed-term=\"loop_r7\">反復</span>が終わらない<span data-reviewed-term=\"infinite_r7\">無限ループ</span>になります。この記述は実行欄には用意せず、理由だけを確認します。</p>\n<pre class=\"prediction\"><code>n = 3\nwhile n &gt; 0:\n    print(n)</code></pre>\n<p>更新の位置・方向も確認します。減らすべき値に1を足してしまうと条件が偽になる方向へ進みません。反復の回数が入力などによって決まる場合も、条件が偽になる経路や途中終了の仕組みが必要です。</p>\n<pre><code>n = 2\nwhile n &gt;= 0:\n    print(n)\n    n -= 1\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n1\n0\n-1</pre></div>\n<p>>=と>の違いは一回分の処理に現れます。仕様から最後に扱う値と終了後の値を別々に決めると誤りを発見しやすくなります。</p>\n",
+    "body": "<p>装置の残り処理件数が3件で、一回の処理で1件減るとします。残りがある限り処理して、残り0になったら終了したいとします。回数を先に並べる代わりに、現在の<span data-reviewed-term=\"condition\">条件</span>に基づいて次の処理を行うか決める方法があります。<span data-reviewed-term=\"while_r7\">while文</span>は条件が真である間、本体を繰り返す文です。</p>\n<pre><code>n = 3\nwhile n &gt; 0:\n    print(n)\n    n = n - 1\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>3\n2\n1\n0</pre></div>\n<p>2行目ではn > 0を<span data-reviewed-term=\"evaluation\">評価</span>して<span data-reviewed-term=\"boolean\">真偽値</span>を得ます。真なら字下げされた二文を実行し、もう一度2行目の条件を評価します。偽なら本体に入らず最後のprintへ進みます。ここではnが0以下になることが<span data-reviewed-term=\"termination_r7\">終了条件</span>です。</p>\n<p>表では各行の最初に条件を調べます。真の行では右の二列が実行されます。偽の行では本体に入らず、最後のprintへ移ることを表しています。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">条件確認時n</th><th scope=\"col\">n &gt; 0</th><th scope=\"col\">本体の表示</th><th scope=\"col\">更新後n</th></tr></thead><tbody><tr><td>3</td><td>真</td><td>3</td><td>2</td></tr><tr><td>2</td><td>真</td><td>2</td><td>1</td></tr><tr><td>1</td><td>真</td><td>1</td><td>0</td></tr><tr><td>0</td><td>偽</td><td>なし</td><td>更新なし</td></tr></tbody></table></div>\n<pre><code>n = 0\nwhile n &gt; 0:\n    print(n)\n    n -= 1\nprint(\"終了\")</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>終了</pre></div>\n<h3>終了しないコードを見抜く</h3>\n<p>例えば下の記述ではnが3から変わりません。条件が常に真になり、<span data-reviewed-term=\"loop_r7\">反復</span>が終わらない<span data-reviewed-term=\"infinite_r7\">無限ループ</span>になります。この記述は実行欄には用意せず、理由だけを確認します。</p>\n<pre class=\"prediction\"><code>n = 3\nwhile n &gt; 0:\n    print(n)</code></pre>\n<p>更新の位置・方向も確認します。減らすべき値に1を足してしまうと条件が偽になる方向へ進みません。反復の回数が入力などによって決まる場合も、条件が偽になる経路や途中終了の仕組みが必要です。</p>\n<pre><code>n = 2\nwhile n &gt;= 0:\n    print(n)\n    n -= 1\nprint(n)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>2\n1\n0\n-1</pre></div>\n<p>>=と>の違いは一回分の処理に現れます。仕様から最後に扱う値と終了後の値を別々に決めると誤りを発見しやすくなります。</p>\n",
     "detail": "<p>長時間実行を避けるため、終了が保証されないコードを実行する場合は停止機能や時間制限が必要です。この教材では危険な無限反復を実行例にしません。</p>\n",
     "examples": [
       {
@@ -871,6 +877,7 @@
     "terms": [
       "condition",
       "while_r7",
+      "evaluation",
       "boolean",
       "termination_r7",
       "loop_r7",
@@ -906,6 +913,11 @@
         "definition": "一定の処理を複数回行うこと。",
         "explanation": "条件が偽になるまで同じ本体を実行します。",
         "example": "forまたはwhileの繰り返し"
+      },
+      "evaluation": {
+        "definition": "式の意味に従って値を得る処理。",
+        "explanation": "条件の式から真偽値を得ます。",
+        "example": "n > 0"
       }
     },
     "question": "次のコードを実行すると、画面には何が表示されますか？",

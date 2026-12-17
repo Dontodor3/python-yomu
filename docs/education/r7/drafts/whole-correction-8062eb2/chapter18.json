@@ -221,7 +221,7 @@
     "introduces": [
       "packages"
     ],
-    "body": "<p>複数の機能を関連する名前の下で整理したい場合、Pythonの<span data-reviewed-term=\"c18_package\">パッケージ</span>を利用できます。次の配置ではshopがパッケージ、shop.calcがその中のモジュールです。字下げはディレクトリの包含関係を表します。</p><p>模擬配置</p><pre class=\"prediction\">project/\n  main.py\n  shop/\n    __init__.py\n    calc.py</pre><p>shop/calc.py</p><pre class=\"prediction\">def unit_cost(n):\n    return n * 80\n</pre><p>main.py</p><pre class=\"prediction\">from shop.calc import unit_cost\nprint(unit_cost(4))\n</pre><p>__init__.pyは通常のパッケージを作るためのファイルです。この例では空です（このファイルを用いない種類のパッケージもあります）。from shop.calc import unit_costはshop.calcから関数を取得してunit_costという名前を使えるようにし、320を表示します。</p><p>再利用可能な機能をまとめたものを<span data-reviewed-term=\"c18_library\">ライブラリ</span>と呼びます。Python付属のmathモジュール、自分で書いたshopパッケージ、別途導入するライブラリは入手先や管理方法が異なります。プログラムが動くために外部から必要とする機能などを<span data-reviewed-term=\"c18_external\">外部依存</span>と呼びます。再利用の方法によっては、アプリ全体の構造や実行の仕組みを提供する<span data-reviewed-term=\"c18_framework\">フレームワーク</span>もあります。ライブラリとフレームワークは厳密に排他的な分類ではありません。</p><p>インストールの単位となる<span data-reviewed-term=\"c18_distribution\">配布パッケージ</span>と、importで指定するモジュール・パッケージ名も別です。例えば画像処理のPillowという配布パッケージはPILという名前で利用します。AIが示したimport名だけから勝手に同じ名前の配布物をインストールせず、公式資料で出所・名前・対応する版を確認します。</p><h3>配布物とプログラム内の名前</h3><p>例えば他の開発者が書いた画像処理機能を利用する場合、環境に導入する単位と、コードのimportで指定する名前を分けます。配布物には複数のモジュールやパッケージが含まれることもあります。逆に自分で作ったshopパッケージは、外部から配布物を導入しなくても使える場合があります。必要な機能がどの配布物に含まれ、コードで何という名前を指定すべきかを公式資料で確認します。似た名前というだけで導入先を選びません。</p>",
+    "body": "<p>複数の機能を関連する名前の下で整理したい場合、Pythonの<span data-reviewed-term=\"c18_package\">パッケージ</span>を利用できます。次の配置ではshopがパッケージ、shop.calcがその中の<span data-reviewed-term=\"c18_module\">モジュール</span>です。字下げはディレクトリの包含関係を表します。</p><p>模擬配置</p><pre class=\"prediction\">project/\n  main.py\n  shop/\n    __init__.py\n    calc.py</pre><p>shop/calc.py</p><pre class=\"prediction\">def unit_cost(n):\n    return n * 80\n</pre><p>main.py</p><pre class=\"prediction\">from shop.calc import unit_cost\nprint(unit_cost(4))\n</pre><p>__init__.pyは通常のパッケージを作るためのファイルです。この例では空です（このファイルを用いない種類のパッケージもあります）。from shop.calc import unit_costはshop.calcから関数を取得してunit_costという名前を使えるようにし、320を表示します。</p><p>再利用可能な機能をまとめたものを<span data-reviewed-term=\"c18_library\">ライブラリ</span>と呼びます。Python付属のmathモジュール、自分で書いたshopパッケージ、別途導入するライブラリは入手先や管理方法が異なります。プログラムが動くために外部から必要とする機能などを<span data-reviewed-term=\"c18_external\">外部依存</span>と呼びます。再利用の方法によっては、アプリ全体の構造や実行の仕組みを提供する<span data-reviewed-term=\"c18_framework\">フレームワーク</span>もあります。ライブラリとフレームワークは厳密に排他的な分類ではありません。</p><p>インストールの単位となる<span data-reviewed-term=\"c18_distribution\">配布パッケージ</span>と、importで指定するモジュール・パッケージ名も別です。例えば画像処理のPillowという配布パッケージはPILという名前で利用します。AIが示したimport名だけから勝手に同じ名前の配布物をインストールせず、公式資料で出所・名前・対応する版を確認します。</p><h3>配布物とプログラム内の名前</h3><p>例えば他の開発者が書いた画像処理機能を利用する場合、環境に導入する単位と、コードのimportで指定する名前を分けます。配布物には複数のモジュールやパッケージが含まれることもあります。逆に自分で作ったshopパッケージは、外部から配布物を導入しなくても使える場合があります。必要な機能がどの配布物に含まれ、コードで何という名前を指定すべきかを公式資料で確認します。似た名前というだけで導入先を選びません。</p>",
     "detail": "",
     "examples": [
       {
@@ -234,6 +234,7 @@
     ],
     "terms": [
       "c18_package",
+      "c18_module",
       "c18_library",
       "c18_external",
       "c18_framework",
@@ -264,6 +265,11 @@
         "definition": "インストール・配布の単位となるソフトウェア。",
         "explanation": "importで使う名前と配布名は一致しない場合があります。",
         "example": "配布名Pillow、import名PIL"
+      },
+      "c18_module": {
+        "definition": "Pythonで名前や機能をまとめ、importで利用できる単位。",
+        "explanation": "shop.calcはshop内のモジュールです。",
+        "example": "shop.calc"
       }
     },
     "question": "from shop.calc import unit_costのshop.calcは何を指定しますか？",
@@ -781,7 +787,7 @@
     "introduces": [
       "pytest-use"
     ],
-    "body": "<p>第13章ではassertを用いるテスト関数を自分で呼び出しました。テストの数が増えたとき、対象を探して実行し、失敗した箇所をまとめて報告する<span data-reviewed-term=\"c18_runner\">テストランナー</span>が便利です。Pythonの外部のテストランナーの一つが<span data-reviewed-term=\"c18_pytest\">pytest</span>です。利用には対応する環境に導入されている必要があります。</p><p>calc.py</p><pre class=\"prediction\">def fee(n):\n    return n * 120\n</pre><p>test_calc.py</p><pre class=\"prediction\">from calc import fee\ndef test_fee():\n    assert fee(3) == 360\n</pre><p>calc.pyには機能本体、test_calc.pyには検査を置きます。test_feeを定義しただけではassertはまだ実行されません。通常のpytestの規則ではtest_で始まるファイルや関数などが対象になります。このような収集を<span data-reviewed-term=\"c18_discovery\">テストの自動発見</span>と呼びます。</p><p>端末から対象ディレクトリでpython -m pytestを実行する例を考えます。次は同じcalc.pyとtest_calc.pyを一時ディレクトリで実行して得た実ログの要点です。CPython 3.13.5・pytest 9.0.2で、実行時間等を省いた抜粋です。</p><p>正常例の実ログ抜粋（終了コード0）</p><pre class=\"prediction\">1 passed in 0.00s</pre><p>calc.pyの120を100に変更した失敗例の実ログ抜粋（終了コード1）</p><pre class=\"prediction\">E       assert 300 == 360\nE        +  where 300 = fee(3)\n1 failed in 0.03s</pre><p>正常例では1件のテストが成功し、失敗例では期待360と実際300の不一致が報告されました。収集されたテストの数と対象を確かめ、期待・実値を比較します。収集数が0の場合は、合格数だけを見て成功と判断しません。</p><p>この教材の隔離したCPython検査では、まず同じファイルからtest_feeを明示的に呼び出す対照例を実行対象とします。この対照例はpytestによる収集・報告の検査とは別です。上の実ログとは区別し、CIでも隔離したpytestの成功・失敗を検査する構成にします。テスト用のassertを利用者入力の拒否処理に使わない点は変わりません。fixtureや複数入力をまとめる記法は必要時に<a href=\"https://docs.pytest.org/en/stable/getting-started.html\">公式pytest資料</a>で参照します。</p>",
+    "body": "<p>第13章ではassertを用いる<span data-reviewed-term=\"c13_test_function\">テスト関数</span>を自分で呼び出しました。テストの数が増えたとき、対象を探して実行し、失敗した箇所をまとめて報告する<span data-reviewed-term=\"c18_runner\">テストランナー</span>が便利です。Pythonの外部のテストランナーの一つが<span data-reviewed-term=\"c18_pytest\">pytest</span>です。利用には対応する環境に導入されている必要があります。</p><p>calc.py</p><pre class=\"prediction\">def fee(n):\n    return n * 120\n</pre><p>test_calc.py</p><pre class=\"prediction\">from calc import fee\ndef test_fee():\n    assert fee(3) == 360\n</pre><p>calc.pyには機能本体、test_calc.pyには検査を置きます。test_feeを定義しただけではassertはまだ実行されません。通常のpytestの規則ではtest_で始まるファイルや関数などが対象になります。このような収集を<span data-reviewed-term=\"c18_discovery\">テストの自動発見</span>と呼びます。</p><p>端末から対象ディレクトリでpython -m pytestを実行する例を考えます。次は同じcalc.pyとtest_calc.pyを一時ディレクトリで実行して得た実ログの要点です。CPython 3.13.5・pytest 9.0.2で、実行時間等を省いた抜粋です。</p><p>正常例の実ログ抜粋（終了コード0）</p><pre class=\"prediction\">1 passed in 0.00s</pre><p>calc.pyの120を100に変更した失敗例の実ログ抜粋（終了コード1）</p><pre class=\"prediction\">E       assert 300 == 360\nE        +  where 300 = fee(3)\n1 failed in 0.03s</pre><p>正常例では1件のテストが成功し、失敗例では期待360と実際300の不一致が報告されました。収集されたテストの数と対象を確かめ、期待・実値を比較します。収集数が0の場合は、合格数だけを見て成功と判断しません。</p><p>この教材の隔離したCPython検査では、まず同じファイルからtest_feeを明示的に呼び出す対照例を実行対象とします。この対照例はpytestによる収集・報告の検査とは別です。上の実ログとは区別し、CIでも隔離したpytestの成功・失敗を検査する構成にします。テスト用のassertを利用者入力の拒否処理に使わない点は変わりません。fixtureや複数入力をまとめる記法は必要時に<a href=\"https://docs.pytest.org/en/stable/getting-started.html\">公式pytest資料</a>で参照します。</p>",
     "detail": "",
     "examples": [
       {
@@ -793,6 +799,7 @@
       }
     ],
     "terms": [
+      "c13_test_function",
       "c18_runner",
       "c18_pytest",
       "c18_discovery"
@@ -812,6 +819,11 @@
         "definition": "定められた規則に従って実行対象のテストを見つける処理。",
         "explanation": "test_calc.pyのtest_fee関数を見つける設定が一般的です。",
         "example": "test_fee"
+      },
+      "c13_test_function": {
+        "definition": "検査のための処理をまとめた関数。",
+        "explanation": "期待値と実際の値をassertで比較します。",
+        "example": "test_fee()"
       }
     },
     "question": "test_calc.pyにtest_feeを定義しただけで、その中のassertは実行されますか？",

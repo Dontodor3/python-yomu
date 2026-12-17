@@ -66,15 +66,20 @@ def overlay(d):
         if kind=='chapter':
             check(len(before)==len(after),('lesson count',path))
             for l,r in zip(before,after):
-                for key in ('id','stable_id','prerequisites','examples','practice_count'):
+                for key in ('id','stable_id','prerequisites','practice_count'):
                     check(l.get(key)==r.get(key),('protected lesson field',path,l['stable_id'],key))
+                if l.get('examples')!=r.get('examples'):
+                    check(l['stable_id']=='syntax' and r['examples'][:-1]==l['examples'] and r['examples'][-1]=={"title":"同じコードを三つの観点から読む","code":"total = 120 * 3\nprint(total)","stdout":"360\n","task":"右辺を評価してtotalを整数360に結び付け、次の行で表示する。"},('unapproved example change',l['stable_id']))
                 term_changes=[c for _,c in rows if c.get('lesson')==l['stable_id'] and c['path']=='terms']
                 allowed={'assignment':'assignment_operation_r7','comparison':'comparison_operation_r7'}
                 additions={'assign-advanced':{'chained_assignment','unpacking'},'truthiness':{'boolean','none','string'},'regex':{'c18_stdlib','none'},'api-contract':{'c22_http','c19_json','c22_status','c22_body'}}
-                check(all(c['issue'] in ('X-52','X-53','X-54','X-59') for c in term_changes),('unapproved term-list change',l['stable_id']))
+                check(all(c['issue'] in ('X-52','X-53','X-54','X-59','X-61','X-62') for c in term_changes),('unapproved term-list change',l['stable_id']))
                 for c in term_changes:
-                    if c['issue']=='X-59':
+                    if c['issue'] in ('X-59','X-61'):
                         check(len(c['before'])==len(c['after']) and set(c['before'])==set(c['after']),('X-59 may only reorder terms',l['stable_id']))
+                new_additions={"for-items":["execution"],"while-loop":["evaluation"],"choose-structure":["dict_key"],"args-object":["function"],"syntax":["source","evaluation"],"scope":["function"],"eval-order":["expression","evaluation"],"assign-advanced":["binding"],"packages":["c18_module"],"pytest-use":["c13_test_function"],"schema":["c23_row","c23_column"]}
+                for ident,keys in new_additions.items():
+                    additions.setdefault(ident,set()).update(keys)
                 expected_terms={allowed.get(k,k) if allowed.get(k) in r['terms'] else k for k in l['terms']} | additions.get(l['stable_id'],set())
                 check(set(r['terms'])==expected_terms and len(r['terms'])==len(expected_terms),('protected term identities',l['stable_id']))
                 check(set(r['terms'])==set(r['term_context']),('term context mismatch',l['stable_id']))

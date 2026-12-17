@@ -823,7 +823,7 @@
     "introduces": [
       "args-object"
     ],
-    "body": "<p>在庫リストに商品を追加する関数を作ります。呼出しで渡す<span data-reviewed-term=\"argument\">引数</span>の対象を、関数定義の<span data-reviewed-term=\"parameter_r3\">仮引数</span>から利用します。</p>\n<pre><code>def add(xs):\n    xs.append(3)\nstock = [1, 2]\nadd(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3]</pre></div>\n<p>xsは関数の呼出し中に利用する<span data-reviewed-term=\"local_variable_r3\">ローカル変数</span>です。呼出し元の名前stock自体を関数側へ渡すのではありません。ここでappendは共有されたリストを変更するので、呼出し後のstockからも変更が見えます。</p>\n<pre><code>def replace(xs):\n    xs = [9]\nstock = [1, 2]\nreplace(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]</pre></div>\n<p>こうした受け渡しを<span data-reviewed-term=\"call_by_sharing_r7\">共有による受け渡し</span>と説明することがあります。下の表は呼出し直後の状態と、二種類の関数の本体の文を実行した直後（関数から戻る前）を比較します。AとBはリストの区別を表すラベルです。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">処理</th><th scope=\"col\">stockの参照先</th><th scope=\"col\">xsの参照先</th></tr></thead><tbody><tr><td>呼出し直後</td><td>A [1, 2]</td><td>A [1, 2]</td></tr><tr><td>xs.append(3)</td><td>A [1, 2, 3]</td><td>A [1, 2, 3]</td></tr><tr><td>別の例：xs = [9]</td><td>A [1, 2]</td><td>B [9]</td></tr></tbody></table></div>\n<p>例えばadd(stock)の括弧の中のstockは値を指定する式です。その式を評価して得たリストを引数として渡します。仮引数xsは呼出し中にその対象を利用する別の名前です。したがってxsへの代入と、xsを通じた対象の変更を区別すれば、関数の外側への影響を判断できます。呼出しが終わってxsを利用できなくなっても、stockから同じリストを利用できる限り、そのリストの変更は残ります。</p>\n<h3>変更せずに新しい結果を返す</h3>\n<p>元の記録を残す仕様なら、新しいリストを作って<span data-reviewed-term=\"return_value\">戻り値</span>として返す設計があります。</p>\n<pre><code>def with_extra(xs):\n    result = xs.copy()\n    result.append(3)\n    return result\nstock = [1, 2]\nnew_stock = with_extra(stock)\nprint(stock)\nprint(new_stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]\n[1, 2, 3]</pre></div>\n<p>この例で独立なのは外側です。内側の可変対象を変更するならコピーの深さも検討します。Pythonの引数の渡し方を「値渡しだから絶対変更されない」または「参照渡しだから呼出し元の名前を書き換えられる」という二択で説明すると、実際の動作を誤解します。</p>\n",
+    "body": "<p>在庫リストに商品を追加する<span data-reviewed-term=\"function\">関数</span>を作ります。呼出しで渡す<span data-reviewed-term=\"argument\">引数</span>の対象を、関数定義の<span data-reviewed-term=\"parameter_r3\">仮引数</span>から利用します。</p>\n<pre><code>def add(xs):\n    xs.append(3)\nstock = [1, 2]\nadd(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2, 3]</pre></div>\n<p>xsは関数の呼出し中に利用する<span data-reviewed-term=\"local_variable_r3\">ローカル変数</span>です。呼出し元の名前stock自体を関数側へ渡すのではありません。ここでappendは共有されたリストを変更するので、呼出し後のstockからも変更が見えます。</p>\n<pre><code>def replace(xs):\n    xs = [9]\nstock = [1, 2]\nreplace(stock)\nprint(stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]</pre></div>\n<p>こうした受け渡しを<span data-reviewed-term=\"call_by_sharing_r7\">共有による受け渡し</span>と説明することがあります。下の表は呼出し直後の状態と、二種類の関数の本体の文を実行した直後（関数から戻る前）を比較します。AとBはリストの区別を表すラベルです。</p>\n<div class=\"edu-table\"><table><thead><tr><th scope=\"col\">処理</th><th scope=\"col\">stockの参照先</th><th scope=\"col\">xsの参照先</th></tr></thead><tbody><tr><td>呼出し直後</td><td>A [1, 2]</td><td>A [1, 2]</td></tr><tr><td>xs.append(3)</td><td>A [1, 2, 3]</td><td>A [1, 2, 3]</td></tr><tr><td>別の例：xs = [9]</td><td>A [1, 2]</td><td>B [9]</td></tr></tbody></table></div>\n<p>例えばadd(stock)の括弧の中のstockは値を指定する式です。その式を評価して得たリストを引数として渡します。仮引数xsは呼出し中にその対象を利用する別の名前です。したがってxsへの代入と、xsを通じた対象の変更を区別すれば、関数の外側への影響を判断できます。呼出しが終わってxsを利用できなくなっても、stockから同じリストを利用できる限り、そのリストの変更は残ります。</p>\n<h3>変更せずに新しい結果を返す</h3>\n<p>元の記録を残す仕様なら、新しいリストを作って<span data-reviewed-term=\"return_value\">戻り値</span>として返す設計があります。</p>\n<pre><code>def with_extra(xs):\n    result = xs.copy()\n    result.append(3)\n    return result\nstock = [1, 2]\nnew_stock = with_extra(stock)\nprint(stock)\nprint(new_stock)</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[1, 2]\n[1, 2, 3]</pre></div>\n<p>この例で独立なのは外側です。内側の可変対象を変更するならコピーの深さも検討します。Pythonの引数の渡し方を「値渡しだから絶対変更されない」または「参照渡しだから呼出し元の名前を書き換えられる」という二択で説明すると、実際の動作を誤解します。</p>\n",
     "detail": "",
     "examples": [
       {
@@ -846,6 +846,7 @@
       }
     ],
     "terms": [
+      "function",
       "argument",
       "parameter_r3",
       "local_variable_r3",
@@ -877,6 +878,11 @@
         "definition": "正常終了した関数から呼出し側に返される対象。",
         "explanation": "関数内のresultが参照する新しいリストをreturn resultで返し、呼出し元のnew_stockがその対象を参照します。",
         "example": "return result"
+      },
+      "function": {
+        "definition": "呼び出すことで処理を行い、通常は値を返す対象。",
+        "explanation": "引数で受け取ったリストを処理します。",
+        "example": "商品の追加を行う関数"
       }
     },
     "question": "次のコードを実行すると、画面には何が表示されますか？",

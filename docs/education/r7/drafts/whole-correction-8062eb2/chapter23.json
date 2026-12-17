@@ -15,7 +15,7 @@
     "introduces": [
       "db"
     ],
-    "body": "<p>書籍の名前や冊数をCSVに保存するだけでも記録を管理できます。しかし、必要な書籍だけを検索し、重複を防いで更新し、途中の変更を取り消したい場合には、それらを管理する仕組みが役立ちます。一定の構造でデータを蓄え利用できるようにしたものを<span data-reviewed-term=\"c23_db\">データベース</span>、データの検索・更新などを管理するソフトウェアを<span data-reviewed-term=\"c23_dbms\">DBMS</span>と呼びます。</p><p>データベースは保存された情報、DBMSはそれを操作する仕組みです。プログラム終了後も記録を利用できるように保存することを<span data-reviewed-term=\"c23_persistence\">永続化</span>と呼びます。CSVに書く方法でも永続化できます。データベースも常にファイルへ保存するとは限りません。</p><p>代表的なデータベースの種類に<span data-reviewed-term=\"c23_relational\">リレーショナルデータベース</span>があります。ここではデータを行と列からなる<span data-reviewed-term=\"c23_table\">テーブル</span>で扱います。次の表は二冊の書籍を記録する例です。</p><div class=\"edu-table\"><table><thead><tr><th>id</th><th>title</th></tr></thead><tbody><tr><td>1</td><td>海</td></tr><tr><td>2</td><td>空</td></tr></tbody></table></div><p>横の一まとまりを<span data-reviewed-term=\"c23_row\">行</span>、同じ項目を縦に並べたものを<span data-reviewed-term=\"c23_column\">列</span>と呼びます。CSVにも似た表現がありますが、DBMSは検索や制約、変更の管理などを提供します。<span data-reviewed-term=\"c23_sqlite\">SQLite</span>は専用のサーバープロセスがなくても利用できるDBMSの一例です。</p><p>以下ではCPython 3.12以降の標準モジュールsqlite3を使います。接続のautocommit引数はPython 3.12で追加されたものです。':memory:'は教材専用のメモリ内データベースを作る指定です。接続を閉じるとこのDBは失われ、利用者のファイルは変更しません。<span data-reviewed-term=\"c23_sql\">SQL</span>はデータベースに表の作成、問い合わせ、変更などを伝えるための言語です。詳しい書き方は後の節で学びます。autocommit=TrueはここではSQLで変更を明示的に管理するための設定です。第23.5節で詳しく扱います。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE books (id INTEGER, title TEXT)\")\ndb.execute(\"INSERT INTO books VALUES (1, '海')\")\ndb.execute(\"INSERT INTO books VALUES (2, '空')\")\nprint(db.execute('SELECT id, title FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[(1, '海'), (2, '空')]</pre></div><p>connectでデータベースへの接続を得ます。CREATE TABLEで表、INSERTでデータ行を作り、SELECTで必要な行と列を取得します。fetchallは取得した行をリストで返します。各行はここではタプルです。最後に接続を閉じます。SQLはPythonのコードそのものではなく、文字列としてDBMSへ渡す別の言語です。</p>",
+    "body": "<p>書籍の名前や冊数をCSVに保存するだけでも記録を管理できます。しかし、必要な書籍だけを検索し、重複を防いで更新し、途中の変更を取り消したい場合には、それらを管理する仕組みが役立ちます。一定の構造でデータを蓄え利用できるようにしたものを<span data-reviewed-term=\"c23_db\">データベース</span>、データの検索・更新などを管理するソフトウェアを<span data-reviewed-term=\"c23_dbms\">DBMS</span>と呼びます。</p><p>データベースは保存された情報、DBMSはそれを操作する仕組みです。プログラム終了後も記録を利用できるように保存することを<span data-reviewed-term=\"c23_persistence\">永続化</span>と呼びます。CSVに書く方法でも永続化できます。データベースも常にファイルへ保存するとは限りません。</p><p>代表的なデータベースの種類に<span data-reviewed-term=\"c23_relational\">リレーショナルデータベース</span>があります。ここではデータを<span data-reviewed-term=\"c23_row\">行</span>と<span data-reviewed-term=\"c23_column\">列</span>からなる<span data-reviewed-term=\"c23_table\">テーブル</span>で扱います。次の表は二冊の書籍を記録する例です。</p><div class=\"edu-table\"><table><thead><tr><th>id</th><th>title</th></tr></thead><tbody><tr><td>1</td><td>海</td></tr><tr><td>2</td><td>空</td></tr></tbody></table></div><p>横の一まとまりを行、同じ項目を縦に並べたものを列と呼びます。CSVにも似た表現がありますが、DBMSは検索や制約、変更の管理などを提供します。<span data-reviewed-term=\"c23_sqlite\">SQLite</span>は専用のサーバープロセスがなくても利用できるDBMSの一例です。</p><p>以下ではCPython 3.12以降の標準モジュールsqlite3を使います。接続のautocommit引数はPython 3.12で追加されたものです。':memory:'は教材専用のメモリ内データベースを作る指定です。接続を閉じるとこのDBは失われ、利用者のファイルは変更しません。<span data-reviewed-term=\"c23_sql\">SQL</span>はデータベースに表の作成、問い合わせ、変更などを伝えるための言語です。詳しい書き方は後の節で学びます。autocommit=TrueはここではSQLで変更を明示的に管理するための設定です。第23.5節で詳しく扱います。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute(\"CREATE TABLE books (id INTEGER, title TEXT)\")\ndb.execute(\"INSERT INTO books VALUES (1, '海')\")\ndb.execute(\"INSERT INTO books VALUES (2, '空')\")\nprint(db.execute('SELECT id, title FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>[(1, '海'), (2, '空')]</pre></div><p>connectでデータベースへの接続を得ます。CREATE TABLEで表、INSERTでデータ行を作り、SELECTで必要な行と列を取得します。fetchallは取得した行をリストで返します。各行はここではタプルです。最後に接続を閉じます。SQLはPythonのコードそのものではなく、文字列としてDBMSへ渡す別の言語です。</p>",
     "detail": "",
     "examples": [
       {
@@ -31,9 +31,9 @@
       "c23_dbms",
       "c23_persistence",
       "c23_relational",
-      "c23_table",
       "c23_row",
       "c23_column",
+      "c23_table",
       "c23_sqlite",
       "c23_sql"
     ],
@@ -150,7 +150,7 @@
     "introduces": [
       "schema"
     ],
-    "body": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の行を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の列や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次は外部キーの働きだけを観察する独立した簡略例です。先の表にあった書籍のtitle列は省きます。SQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLはNULLを許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないので<span data-reviewed-term=\"c23_integrity_error\">IntegrityError</span>が発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>SQLの<span data-reviewed-term=\"c23_null\">NULL</span>は値がない、または不明であることなどを表す特別な標識です。著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>\n<h3>制約は何を保証するか</h3><p>書籍のauthor_idに99が入り、著者表に99が存在しない場合を考えます。有効な外部キー制約はこの不整合を拒否します。一方、この列がNULLを許すなら、著者が未確定であることをNULLで記録できます。著者の指定を必須にするなら別途NOT NULLなどの条件が必要です。同じ主キーが二つの行に存在しないこと、参照先が存在すること、入力が業務上有効であることは別々の条件です。SQLiteの通常の表で宣言した型だけでは、すべての入力が期待した型になるとは限りません。アプリでの入力検査とDBの制約を組み合わせ、どの違反をどちらで防ぐかを確認します。</p>",
+    "body": "<p>同じ著者が複数の書籍を書いたとします。書籍ごとに著者名を繰り返し保存すると、名前を訂正する際に複数の<span data-reviewed-term=\"c23_row\">行</span>を変更し忘れる恐れがあります。著者を別の表で管理し、書籍側ではそのIDを使って関連を表すことができます。</p><div class=\"edu-table\"><table><thead><tr><th>著者id</th><th>name</th></tr></thead><tbody><tr><td>1</td><td>青木</td></tr><tr><td>2</td><td>田中</td></tr></tbody></table></div><div class=\"edu-table\"><table><thead><tr><th>書籍id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td>10</td><td>海</td><td>1</td></tr><tr><td>11</td><td>山</td><td>1</td></tr><tr><td>12</td><td>空</td><td>2</td></tr></tbody></table></div><p>二つの表の<span data-reviewed-term=\"c23_column\">列</span>や条件を定義したものを<span data-reviewed-term=\"c23_schema\">スキーマ</span>と呼びます。著者idと書籍idはそれぞれの表で行を一意に区別するための<span data-reviewed-term=\"c23_primary_key\">主キー</span>です。Pythonの名前である識別子ではなく、データとして保存する値です。author_idは著者表のidを参照する<span data-reviewed-term=\"c23_foreign_key\">外部キー</span>です。上の書籍10・11の1は同じ著者を参照します。</p><p>このような関係を保つためにDBMSに設定する規則が<span data-reviewed-term=\"c23_constraint\">DB制約</span>です。次は外部キーの働きだけを観察する独立した簡略例です。先の表にあった書籍のtitle列は省きます。SQLiteのメモリDBで外部キー制約を有効にし、存在しない著者99を参照する書籍の追加を試します。</p><pre><code>import sqlite3\ndb = sqlite3.connect(':memory:', autocommit=True)\ndb.execute('PRAGMA foreign_keys=ON')\ndb.execute('CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT NOT NULL)')\ndb.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors(id))')\ndb.execute(\"INSERT INTO authors VALUES (1, '青木')\")\ndb.execute('INSERT INTO books VALUES (10, 1)')\ntry:\n    db.execute('INSERT INTO books VALUES (11, 99)')\nexcept sqlite3.IntegrityError:\n    print('存在しない参照を拒否')\nprint(db.execute('SELECT id, author_id FROM books ORDER BY id').fetchall())\ndb.close()</code></pre><div class=\"edu-terminal\"><span>画面出力</span><pre>存在しない参照を拒否\n[(10, 1)]</pre></div><p>INTEGER PRIMARY KEYはこの例で整数の行識別を定め、NOT NULLは、SQLの<span data-reviewed-term=\"c23_null\">NULL</span>（値がない、または不明であることなどを表す特別な標識）を許さない条件です。REFERENCES authors(id)は参照先を指定します。SQLiteでは外部キー制約の有効化を明示するためPRAGMA foreign_keys=ONを接続直後に実行しています。著者99がいないので<span data-reviewed-term=\"c23_integrity_error\">IntegrityError</span>が発生し、書籍11は追加されません。SQLiteの通常の表では型指定は値の型を厳密に強制するとは限らず、またINTEGER PRIMARY KEY以外の一部の主キー指定では歴史的な互換性のためNULLを許す場合もあります。この教材は整数の主キーを使います。入力の契約や必要なCHECKなどを別に確認します。</p><p>著者不明の書籍を許す設計ならauthor_idをNULLにする場合があります。空文字列、0、存在しないIDとは異なります。Pythonのsqlite3ではNoneと相互変換しますが、SQLでNULLを調べるときはIS NULLを使います。通常の=ではNULL同士も真として比較されません。著者名を分けて更新の矛盾を減らす発想は<span data-reviewed-term=\"c23_normalization\">正規化</span>につながります。今は表の関係と制約が何を保証するかを理解します。</p>\n<h3>制約は何を保証するか</h3><p>書籍のauthor_idに99が入り、著者表に99が存在しない場合を考えます。有効な外部キー制約はこの不整合を拒否します。一方、この列がNULLを許すなら、著者が未確定であることをNULLで記録できます。著者の指定を必須にするなら別途NOT NULLなどの条件が必要です。同じ主キーが二つの行に存在しないこと、参照先が存在すること、入力が業務上有効であることは別々の条件です。SQLiteの通常の表で宣言した型だけでは、すべての入力が期待した型になるとは限りません。アプリでの入力検査とDBの制約を組み合わせ、どの違反をどちらで防ぐかを確認します。</p>",
     "detail": "",
     "examples": [
       {
@@ -162,12 +162,14 @@
       }
     ],
     "terms": [
+      "c23_row",
+      "c23_column",
       "c23_schema",
       "c23_primary_key",
       "c23_foreign_key",
       "c23_constraint",
-      "c23_integrity_error",
       "c23_null",
+      "c23_integrity_error",
       "c23_normalization"
     ],
     "term_context": {
@@ -205,6 +207,16 @@
         "definition": "Pythonのsqlite3がデータベースの整合性制約違反などを通知する例外。",
         "explanation": "存在しない著者を参照する追加を拒否するときに発生します。",
         "example": "sqlite3.IntegrityError"
+      },
+      "c23_row": {
+        "definition": "表の横方向の一まとまり。",
+        "explanation": "複数の書籍の記録に同じ著者名が保存される場合があります。",
+        "example": "書籍10の記録"
+      },
+      "c23_column": {
+        "definition": "表の同じ項目を縦にまとめたもの。",
+        "explanation": "各表でIDや著者名などの項目を定義します。",
+        "example": "author_id列"
       }
     },
     "question": "書籍表に同じtitleの行が二つある場合、特定の一行を区別するのに適切なものはどれですか？",
