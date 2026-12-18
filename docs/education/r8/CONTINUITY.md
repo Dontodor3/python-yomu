@@ -7,3 +7,5 @@
 HANDOFF.mdは現状のみを字数の下限なく簡潔に更新。過去の引き継ぎはGit履歴から必要時だけ参照。再開時はPROGRESS.jsonのcurrent_operationを旧settingsのQ/Uより優先。
 ## 最優先・制作停止と原文保全（2026-12-18、利用者指示）
 LOCKED。RECOVERY-LOCK.json、RECOVERY-POLICY.md、WORKFLOW.mdの制作停止・原文保全を厳守。明示的な対象・範囲つき解除承認なしに拡張しない。独立AI審査は正式公開前の固定候補に限定。制作中は実施しない。
+
+第Ⅰ部Python本編はv7基準で制作解除承認済み。RECOVERY-LOCKのPART_I_AUTHORIZEDを優先。旧代表範囲制限を第Ⅰ部について置換し、A01〜A04を一括改訂する。
