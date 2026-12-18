@@ -288,15 +288,19 @@ try:
             page.locator('#dict-close').click()
             assert page.locator("#h1bar").count()==0
             assert page.evaluate("lessons[index].id")=="R3-1.1"
-            for sid,count in [("R3-1.2",6),("R3-1.3",4)]:
+            for sid,count in [("R3-1.2",6),("R3-1.3",4),("R3-1.4",4)]:
                 page.locator('button[onclick="go(index+1)"]').first.click()
                 assert page.evaluate("lessons[index].id")==sid
                 for i in range(count):
                     f=page.locator('#feedback' if i==0 else f'#extra-{i-1}')
                     opts=f.locator('xpath=ancestor::section[contains(@class,"exercise")][1]').locator('.answer-option')
-                    for j in range(3):
+                    q=page.evaluate("i=>[lessons[index], ...lessons[index].extra_questions][i]",i)
+                    assert opts.count()==len(q['options'])
+                    for j in range(opts.count()):
                         opts.nth(j).click()
-                        assert '正解：' in f.text_content()
+                        assert q['feedback'][j] in f.text_content()
+                        assert q['feedback'][q['correct']] in f.text_content()
+                        assert ('選んだ答えについて：' in f.text_content())==(j!=q['correct'])
                         assert page.locator(f'#recovery-links-{i} button').count()==1
             page.evaluate("go(lessons.findIndex(l=>l.id==='R3-3.4'))")
             assert page.locator('svg[aria-label="名前aとbが同じ整数3を参照"]').first.is_visible()
