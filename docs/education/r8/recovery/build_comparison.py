@@ -26,6 +26,9 @@ PATCH["reading_edits"]=json.loads((HERE/"reading-edits.json").read_text())
 SEQUENTIAL=json.loads((HERE/"sequential-feedback.json").read_text())
 assert [(q["id"],q["index"]) for q in SEQUENTIAL]==[(k,i) for k,n in (("data-flow",6),("language",4),("run-modes",4),("expect",5)) for i in range(n)]
 PATCH["feedback"]+=SEQUENTIAL
+BATCH=json.loads((HERE/"batch-feedback.json").read_text())
+# Expand once from fixed R7 feedback, preserving each original incorrect-answer explanation.
+
 def shared_cards(s):
     cards=json.loads((HERE/"cards.json").read_text())
     terms=data(s,"term-data")[1]
@@ -143,6 +146,14 @@ def main():
             assert len(src)==202
             for a,b in zip(src,base[:202]):
                 assert a["body"]==b["body"] and all(a[k]==b[k] for k in a if k!="examples"),a["id"]
+            for l in base:
+                if l.get("stable_id") not in BATCH:continue
+                qs=[l]+l.get("extra_questions",[])
+                assert len(qs)==len(BATCH[l["stable_id"]])
+                for i,(q,why) in enumerate(zip(qs,BATCH[l["stable_id"]])):
+                    PATCH["feedback"].append(dict(id=l["stable_id"],index=i,
+                        replace=[why+("" if j==q["correct"] else "\\n\\n選んだ答えについて："+fb.removeprefix("正解。")) for j,fb in enumerate(q["feedback"])],
+                        review=[l["id"]],reason="実際のコードに対応した正答への導出を補う"))
             cand=expected(base,PATCH);selftest(base,cand)
             result=original[:m.start(2)]+encode(cand)+original[m.end(2):]
             # Keep the original UI/CSS/JS and all other embedded assets byte-identical.

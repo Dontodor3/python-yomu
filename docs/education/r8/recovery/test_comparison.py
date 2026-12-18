@@ -323,6 +323,30 @@ try:
             assert not errors,errors
             page.close()
             print("PASS H1 trial",w,flush=True)
+        batch=json.loads(Path(__file__).with_name('batch-feedback.json').read_text())
+        for width in (393,1280):
+            page=browser.new_page(viewport={"width":width,"height":900})
+            page.goto(base+"trial.html")
+            count=0
+            for stable in batch:
+                page.evaluate("s=>go(lessons.findIndex(l=>l.stable_id===s))",stable)
+                qs=page.evaluate("()=>[lessons[index],...lessons[index].extra_questions]")
+                for i,q in enumerate(qs):
+                    fb=page.locator('#feedback' if i==0 else f'#extra-{i-1}')
+                    card=fb.locator('xpath=ancestor::section[contains(@class,"exercise")][1]')
+                    for j in range(len(q['options'])):
+                        card.locator('.answer-option').nth(j).click()
+                        assert q['feedback'][q['correct']] in fb.text_content()
+                        assert ('選んだ答えについて：' in fb.text_content())==(j!=q['correct'])
+                        count+=1
+                    before=page.evaluate("JSON.stringify(records)")
+                    text=fb.text_content()
+                    page.locator(f'#recovery-links-{i} button').first.click()
+                    page.locator('#recovery-self-back').click()
+                    assert fb.text_content()==text and page.evaluate("JSON.stringify(records)")==before
+            assert count==284
+            print("PASS batch 95 questions / 284 choices and review returns",width,flush=True)
+            page.close()
         browser.close()
     e['browser']={"status":"passed","checks":checks,"note":"representative routes and two widths, not full visual or human quality evaluation"}
     (out/'evidence.json').write_text(json.dumps(e,ensure_ascii=False,indent=2))

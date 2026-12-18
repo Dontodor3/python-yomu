@@ -21,7 +21,10 @@ def selftest():
 if __name__=='__main__':
     selftest()
     lock=json.loads(POL.read_text())
-    assert lock['status']=='LOCKED', 'Release requires explicit user approval and a new gate'
+    assert lock['status']=='PART_I_AUTHORIZED'
+    assert lock['authorization']['candidate']=='a2ea22677e7fd717d53819540e6a4bde48a59830'
+    assert lock['authorization']['scope'].startswith('第Ⅰ部Python本編のみ')
+    assert set(lock['authorization']['excludes'])=={'第Ⅱ部','情報数学','正式公開','main統合'}
     for path,blob in FROZEN.items():
         assert git('hash-object',path)==blob, f'Frozen prototype modified: {path}'
     paths=git('diff','--name-only',BASE,'HEAD').splitlines()
