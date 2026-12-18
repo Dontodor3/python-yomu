@@ -29,6 +29,8 @@ PATCH["feedback"]+=SEQUENTIAL
 def shared_cards(s):
     cards=json.loads((HERE/"cards.json").read_text())
     terms=data(s,"term-data")[1]
+    details=json.loads((HERE/"part1-details.json").read_text())
+    assert details.keys() <= terms.keys() and all(s.strip() and s.count(chr(96))%2==0 for s in details.values())
     assert cards.keys() <= terms.keys()
     assert all(t["definition"] and t["explain"] for t in terms.values())
     start=s.index("        historyTerms.push({key:k")
@@ -36,7 +38,7 @@ def shared_cards(s):
     s=s[:start]+"        historyTerms.push({key:k || '', face:'brief'});"+s[end:]
     start=s.index("        const lesson=lessons.find(l=>l.id===entry.lessonId);")
     end=s.index('        b.innerHTML = `<h2>${esc(t.name)}',start)
-    s=s[:start]+(HERE/"card-render.js").read_text().replace("__SUMMARY_DATA__",encode(cards))+s[end:]
+    s=s[:start]+(HERE/"card-render.js").read_text().replace("__SUMMARY_DATA__",encode(cards)).replace("__PART1_DETAILS__",encode(details))+s[end:]
     assert "この節での意味" not in s and "この節での定義" not in s
     return s
 def data(s,k):

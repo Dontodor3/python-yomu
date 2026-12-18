@@ -276,6 +276,13 @@ try:
               return keys.length;
             }"""))
             page.locator('#dict-close').click()
+            details=json.loads(Path(__file__).with_name('part1-details.json').read_text())
+            for k,content in details.items():
+                page.evaluate("k=>openDict(k,lessons[index].id)",k)
+                page.locator('#dict-body [data-dict-face="full"]').click()
+                assert page.locator('#dict-body .explain-text').text_content()==content.replace(chr(96),'')
+                page.locator('#dict-close').click()
+            print("PASS detailed cards",len(details),w,flush=True)
             page.evaluate("openDict('input',lessons[index].id)")
             b=page.locator('#dict-body')
             assert '二つの数と計算の指示' in b.inner_text()
