@@ -377,6 +377,31 @@ try:
                     assert fb.text_content()==text and page.evaluate("JSON.stringify(records)")==before
             assert count==284
             print("PASS batch 95 questions / 284 choices and review returns",width,flush=True)
+            # Representative chapter-end answers and review journeys for new chapters.
+            for stable,i,target in [
+                ("control-check",2,"short-circuit"),
+                ("representation-check",5,"encoding"),
+                ("sequence-check",2,"method"),
+                ("structure-check",5,"dict-walk"),
+                ("loop-check",4,"accumulate"),
+            ]:
+                page.evaluate("s=>go(lessons.findIndex(l=>l.stable_id===s))",stable)
+                q=page.evaluate("i=>[lessons[index],...lessons[index].extra_questions][i]",i)
+                fb=page.locator('#feedback' if i==0 else f'#extra-{i-1}')
+                card=fb.locator('xpath=ancestor::section[contains(@class,"exercise")][1]')
+                for j in range(len(q['options'])):
+                    card.locator('.answer-option').nth(j).click()
+                    assert q['feedback'][q['correct']] in fb.text_content()
+                    assert q['feedback'][j] in fb.text_content()
+                before=page.evaluate("JSON.stringify(records)")
+                shown=fb.text_content()
+                page.locator(f'#recovery-links-{i} button').first.click()
+                assert page.evaluate("lessons[index].stable_id")==target
+                page.locator('#recovery-back').click()
+                assert page.evaluate("lessons[index].stable_id")==stable
+                assert fb.text_content()==shown and page.evaluate("JSON.stringify(records)")==before
+            print("PASS A05–08 representative answer and review round trips",width,flush=True)
+
             page.close()
         browser.close()
     e['browser']={"status":"passed","checks":checks,"note":"representative routes and two widths, not full visual or human quality evaluation"}

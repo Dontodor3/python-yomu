@@ -1,0 +1,110 @@
+[
+  {
+    "id": "truthiness",
+    "anchor": "<pre><code>items = []\nif items:\n    print('あり')\nelse:\n    print('なし')\nprint(bool(items), bool([0]))</code></pre>",
+    "html": "<p>角括弧 <code>[ ]</code> は複数の値を順番に保持するリストを作る記法です。中に何も書かない <code>[]</code> は空のリスト、<code>[0]</code> は整数0を一つ含むリストです。<code>bool(対象)</code> はifと同じ真偽判定を行い、その答えをTrueかFalseとして返します。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "truthiness",
+    "anchor": "<h3>空かどうかと文字列の意味は別</h3>",
+    "html": "<p>数が0である状態、文字がない状態、値を指定していない状態は異なる意味を持ち得ます。<code>None</code> はここでは未指定の値を表します。<code>quantity is None</code> はquantityがNoneそのものを指すか調べる記法です。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "number-model",
+    "anchor": "<pre><code>print(format(0.1, '.20f'))\nprint(format(0.1 + 0.2, '.20f'))\nprint(format(0.3, '.20f'))</code></pre>",
+    "html": "<p><code>format(値, \".20f\")</code> は元の数値を変えず、小数点以下20桁の表示用文字列を作ります。次の例では各printを比較すると、普段の短い表示に隠れている差を確認できます。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "convert",
+    "anchor": "<pre><code>try:\n    n = int('3.9')\nexcept ValueError:\n    print('整数として読めない')</code></pre>",
+    "html": "<p>次の <code>try:</code> は、その字下げされた処理を実行する部分です。途中でValueErrorが発生した場合、残りのtryの処理を飛ばし、同じ深さにある <code>except ValueError:</code> の本体を実行します。ここでは入力が整数として読めない場合に案内を出すための仕組みとして読みます。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "encoding",
+    "anchor": "<pre><code>s = 'Aあ'\ndata = s.encode('utf-8')\nprint(len(s))\nprint(len(data))\nprint(list(data))\nprint(data.decode('utf-8'))</code></pre>",
+    "html": "<p><code>s.encode(\"utf-8\")</code> はsが指す文字列をUTF-8で符号化してバイト列を返します。ドットの左が操作の対象、右が操作名で、括弧内は符号化方式の指定です。<code>len(s)</code> は文字列の長さ、<code>len(data)</code> はバイト列の長さです。<code>list(data)</code> で各バイトを0〜255の整数として一覧にし、<code>data.decode(\"utf-8\")</code> で文字列に戻します。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "encoding",
+    "anchor": "<pre><code>try:\n    print(bytes([255]).decode('utf-8'))\nexcept UnicodeDecodeError:\n    print('復号できない')</code></pre>",
+    "html": "<p><code>bytes([255])</code> は整数255を一つ含むバイト列を作ります。<code>try</code> の中で復号を試み、UnicodeDecodeErrorが起きればその種類に対応する <code>except</code> の本体へ移ります。括弧の中の復号に失敗すると、その値を表示するprintも始まりません。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "format",
+    "anchor": "<pre><code>n = 23.5\ntext = f'{n:.2f}℃'\nprint(text)\nprint(type(text))\nprint(n)</code></pre>",
+    "html": "<p><code>f'{n:.2f}℃'</code> の波括弧の左のnが埋め込む値です。コロンの右にある書式 <code>.2f</code> は小数点以下を2桁にする指定です。℃は括弧の外なので文字として付加されます。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "text-ops",
+    "anchor": "<pre><code>text = \" a,b \"\ncleaned = text.strip()\nprint(\"|\" + text + \"|\")\nprint(\"|\" + cleaned + \"|\")</code></pre>",
+    "html": "<p>対象に操作を頼む記法は <code>対象.操作名(引数)</code> と読みます。ここではtextが指す文字列に対してstripを呼び出します。括弧内には何も渡していません。操作の結果をcleanedに代入することで元のtextと加工後の値を区別できます。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "text-ops",
+    "anchor": "<pre><code>text = \" a,b \"\ncleaned = text.strip()\nparts = cleaned.split(\",\")\nprint(cleaned)\nprint(parts)\nprint(type(cleaned))\nprint(type(parts))</code></pre>",
+    "html": "<p>splitの結果はコンマで区切られた文字列の並びです。まだリストを詳しく学んでいなくても、結果の <code>[\"a\", \"b\"]</code> は角括弧内に二つの文字列を順に保持する一つの対象と読めば進めます。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "text-ops",
+    "anchor": "<pre><code>parts = [\"a\", \"b\", \"c\"]\njoined = \"-\".join(parts)\nprint(joined)\nprint(parts)</code></pre>",
+    "html": "<p>joinはリストに対する操作ではなく、間に挟む文字列に対する操作です。<code>\"-\".join(parts)</code> の左にあるハイフンは各項目の間へ一つずつ入ります。先頭・末尾には入りません。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "representation-check",
+    "anchor": "<h3>章末評価</h3>",
+    "html": "<p>次の評価では型変換に失敗する場面も扱います。<code>try:</code> の中の処理がValueErrorで失敗したら、該当する <code>except ValueError:</code> の本体へ移ります。引数の変換で止まったとき、その値を利用する予定だったprintは実行されません。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "dict-walk",
+    "anchor": "<h3>キーと値の組を順に取得する</h3>",
+    "html": "<p>ここからは同じ処理を複数の対象に対して行うfor文を短く使います。<code>for key in prices:</code> はpricesからキーを一つずつ取り出し、そのたびに字下げした本体を実行します。辞書のキーの取得と値の取得は区別して読みましょう。反復の詳しい規則は後続の反復の章で扱います。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "dict-walk",
+    "anchor": "<h3>各種類の件数を数える</h3>",
+    "html": "<p>集計に必要な空の辞書を最初に一度だけ作ります。反復中は辞書を作り直さず、現在のキーに対応する件数を調べてから新しい件数を登録します。各回の結果を次の回に残すのがこの処理の要点です。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "nested-data",
+    "anchor": "<h3>反復の一回で得る対象も辞書</h3>",
+    "html": "<p>forは外側のリストから一件ずつ要素を取り出します。この例では毎回取得する要素が辞書なので、辞書の中の点数をさらにキーで取得して合計に反映します。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "choose-structure",
+    "anchor": "<pre><code>deliveries = [\"A\", \"B\", \"A\"]\nfees = {\"A\": 100, \"B\": 200}\ntotal = 0\nfor dest in deliveries:\n    total += fees[dest]\nprint(len(deliveries))\nprint(total)\nprint(len(set(deliveries)))</code></pre>",
+    "html": "<p><code>total = 0</code> は加算前の初期値です。<code>for dest in deliveries:</code> は配送先を一件ずつdestで受け取り、<code>total += fees[dest]</code> は対応する送料を現在の合計へ足します。反復の外の三つのprintは件数・合計・異なる配送先数をそれぞれ一度ずつ出力します。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "structure-check",
+    "anchor": "\n<p>修正案ではforの対象をordersに変更します。価格表や元の注文記録は変更しません。</p>\n<pre><code>orders = [\"X\", \"Y\", \"X\"]\nprices = {\"X",
+    "html": "<p>1行目の注文は三件、2行目の辞書は単価表、3行目は合計0です。4行目で集合に変換されるとXとYだけになり、5行目では80円と120円が一度ずつ足されます。順序が変わっても合計は200円で、最後の6行目に表示されます。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "structure-check",
+    "anchor": "\n<p>同じ関数を、X=80円、Y=120円、F=0円の価格表で検査します。下の表は各入力の仕様から求めた期待値と実測値を示します。未登録ZはNone、登録済みFは0です。</p>\n<pre><cod",
+    "html": "<p>関数本体は呼び出し時に合計0から始めます。Xを受け取る回では未登録の条件が偽なので80を加え、Zの回では条件が真となりreturn Noneで関数を終了します。空の注文で呼び出すとforの本体を一度も実行せず、最後のreturn totalから0を返します。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  },
+  {
+    "id": "loop-check",
+    "anchor": "\n</details>\n<h3>例題2（任意・飛ばしてよい）：空入力にも対応する</h3>\n<p>同じ仕様で初期値を反復の外に置く関数を考えます。入力が空なら合計0を返す仕様です。三件と空の二つの入力",
+    "html": "<p>valuesから順に2、-1、4をnで受け取ります。各回の先頭でtotalを0にし、正ならその数を足します。各回終了時のtotalは2、0、4となります。forが終わるとreturn totalで4を返し、その値を外側のprintが表示します。</p>",
+    "reason": "初出の記法・前提・実行過程の補足"
+  }
+]

@@ -27,6 +27,18 @@ SEQUENTIAL=json.loads((HERE/"sequential-feedback.json").read_text())
 assert [(q["id"],q["index"]) for q in SEQUENTIAL]==[(k,i) for k,n in (("data-flow",6),("language",4),("run-modes",4),("expect",5)) for i in range(n)]
 PATCH["feedback"]+=SEQUENTIAL
 BATCH=json.loads((HERE/"batch-feedback.json").read_text())
+LATER=json.loads((HERE/"a05-a08-feedback.json").read_text())
+assert not BATCH.keys() & LATER.keys() and len(LATER)==37 and sum(map(len,LATER.values()))==176
+BATCH.update(LATER)
+LATER_REVIEW={
+    "control-check": ["if-else","boundary","short-circuit","compare","if-basic","if-else","boolean-logic","short-circuit","nested-if","boundary","if-else"],
+    "representation-check": ["format","number-model","rounding","convert","convert","encoding","format","convert","encoding"],
+    "sequence-check": ["slice","mutate","method","sequence","index","slice","mutate","mutate","method","method","text-ops"],
+    "structure-check": ["structure-check","structure-check","tuple","dictionary","dict-walk","dict-walk","sets","nested-data","choose-structure","sets","dict-walk","nested-data","dict-walk"],
+    "loop-check": ["loop-check","loop-check","for-items","range","accumulate","count-filter","while-loop","loop-control","nested-loop","accumulate","loop-control","count-filter"],
+}
+assert all(len(v)==len(LATER[k]) for k,v in LATER_REVIEW.items())
+PATCH["insertions"]+=json.loads((HERE/"a05-a08-body.json").read_text())
 # Expand once from fixed R7 feedback, preserving each original incorrect-answer explanation.
 
 def shared_cards(s):
@@ -191,7 +203,7 @@ def main():
                 for i,(q,why) in enumerate(zip(qs,BATCH[l["stable_id"]])):
                     PATCH["feedback"].append(dict(id=l["stable_id"],index=i,
                         replace=[why+("" if j==q["correct"] else "\n\n選んだ答えについて："+NOTES.get(l["stable_id"]+"/"+str(i)+"/"+str(j),fb.removeprefix("正解。"))) for j,fb in enumerate(q["feedback"])],
-                        review=[l["id"]],reason="実際のコードに対応した正答への導出を補う"))
+                        review=[next(t["id"] for t in base if t.get("stable_id")==LATER_REVIEW[l["stable_id"]][i])] if l["stable_id"] in LATER_REVIEW else [l["id"]],reason="実際のコードに対応した正答への導出を補う"))
             cand=expected(base,PATCH);selftest(base,cand)
             part1=set(json.loads((HERE/"part1-ids.json").read_text()))
             frozen=json.loads((HERE/"part2-frozen.json").read_text())
