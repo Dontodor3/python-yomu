@@ -17,7 +17,7 @@ assert all(x["id"] in ("run","deploy") for k in ("insertions","replacements","fe
 for k in ("insertions","replacements","feedback"):PATCH[k]+=REP[k]
 PATCH["reading_edits"]=json.loads((HERE/"reading-edits.json").read_text())
 SEQUENTIAL=json.loads((HERE/"sequential-feedback.json").read_text())
-assert [(q["id"],q["index"]) for q in SEQUENTIAL]==[(k,i) for k,n in (("data-flow",6),("language",4),("run-modes",4)) for i in range(n)]
+assert [(q["id"],q["index"]) for q in SEQUENTIAL]==[(k,i) for k,n in (("data-flow",6),("language",4),("run-modes",4),("expect",5)) for i in range(n)]
 PATCH["feedback"]+=SEQUENTIAL
 def shared_cards(s):
     cards=json.loads((HERE/"cards.json").read_text())

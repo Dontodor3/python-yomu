@@ -288,7 +288,7 @@ try:
             page.locator('#dict-close').click()
             assert page.locator("#h1bar").count()==0
             assert page.evaluate("lessons[index].id")=="R3-1.1"
-            for sid,count in [("R3-1.2",6),("R3-1.3",4),("R3-1.4",4)]:
+            for sid,count in [("R3-1.2",6),("R3-1.3",4),("R3-1.4",4),("R3-1.5",5)]:
                 page.locator('button[onclick="go(index+1)"]').first.click()
                 assert page.evaluate("lessons[index].id")==sid
                 for i in range(count):
