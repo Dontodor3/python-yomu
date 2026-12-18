@@ -9,15 +9,43 @@ permissions:
 jobs:
   preserve:
     runs-on: ubuntu-latest
+    outputs:
+      comparison_required: ${{ steps.scope.outputs.comparison_required }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           persist-credentials: false
       - run: python docs/education/r8/recovery/check_lock.py
+      - name: Determine whether the comparison needs rebuilding
+        id: scope
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          python - <<'PY'
+          import os, subprocess
+          metadata = {
+              b'AGENTS.md', b'HANDOFF.md',
+              b'docs/education/r8/WORKFLOW.md',
+              b'docs/education/r8/CONTINUITY.md',
+              b'docs/education/r8/PROGRESS.json',
+          }
+          required = True
+          before = os.environ.get('BEFORE_SHA', '')
+          if os.environ.get('GITHUB_EVENT_NAME') == 'push' and before:
+              result = subprocess.run(
+                  ['git', 'diff', '--name-only', '--no-renames', '-z', before, os.environ['GITHUB_SHA']],
+                  capture_output=True, check=False)
+              if result.returncode == 0:
+                  paths = set(result.stdout.split(b'\0')) - {b''}
+                  required = not paths or not paths <= metadata
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print('comparison_required=' + str(required).lower(), file=output)
+          print('Comparison required:' , required)
+          PY
 
   comparison:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && needs.preserve.outputs.comparison_required != 'false'
     needs: preserve
     runs-on: ubuntu-latest
     timeout-minutes: 25
