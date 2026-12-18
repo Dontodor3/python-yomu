@@ -3,6 +3,7 @@
           const explain=details[k];
           const explain_html='<p>'+explain.split('\x60').map((s,i)=>i%2?'<code>'+esc(s)+'</code>':esc(s)).join('')+'</p>';
           t={...t,explain:explain.replaceAll('\x60',''),explain_html};
+          if(k==='str_type')t.example='文字列の例は「東京」、三文字の「007」、文字を含まない空文字列。コードではそれぞれ "東京"、"007"、"" と書く。';
           if(k==='value')t.example='3 + 4 と 7 は異なる式だが、どちらからも整数7を得る。';
           if(k==='print')t.example='print(5) は通常、5を文字として出力して改行する。呼び出し元に返す値は None である。表示と戻り値の違いは4.2で扱う。';
         }

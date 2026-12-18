@@ -50,6 +50,43 @@ def data(s,k):
     return m,json.loads(m[2])
 def encode(v):return json.dumps(v,ensure_ascii=False).replace("</script","<\\/script")
 def sha(x):return hashlib.sha256(x.encode()).hexdigest()
+WALK=json.loads((HERE/"walkthrough.json").read_text())
+NOTES=json.loads((HERE/"choice-notes.json").read_text())
+def steps(code):
+    rows=[(i,s) for i,s in enumerate(code.splitlines(),1) if s.strip()]
+    notes=WALK[code]
+    assert len(notes)==len(rows)
+    return '<details class="line-guide"><summary>行ごとの働きを確認</summary>'+''.join(
+        f'<p><b>{i}行目</b> <code>{html.escape(s.strip())}</code><br>{html.escape(note)}。</p>'
+        for (i,s),note in zip(rows,notes))+'</details>'
+def guides(ls):
+    seen=set()
+    def append(m):
+        code=html.unescape(m[1])
+        if '\n' not in code:return m[0]
+        seen.add(code)
+        return m[0]+steps(code)
+    before={
+      'expr':'表は左から読みます。まず右側の記述が欠けていないかを調べ、式が成り立つ場合だけ、次にその型の組み合わせで計算できるかを考えます。',
+      'arith':'左の個数を「5個ずつの組」と「残り」に分けた表です。各行で真ん中の数を5倍し、右の数を足すと、元の個数に戻ります。',
+      'call':'括弧のすぐ左を見てください。関数の名前がある行では何を渡すのか、それ以外の行ではどこを一まとまりにするのかを読み分けます。',
+      'return-value':'代入した変数を調べるには中央の列を読みます。右端はその呼び出しだけで画面に出た内容です。あとで変数を表示した結果は含めません。',
+      'function-contract':'この表は実行前の予想です。左の数を渡したときに、計算に使える値が中央の列と合うか、余分な表示がないかを別々に確認します。',
+      'input-convert':'変換が失敗した行では、まず渡したものが文字列なのかを見ます。文字列なら、その中身を整数として読めるかが次の判断点です。'}
+    for l in ls:
+        b=l['body']
+        if l['stable_id'] in before:
+            b,count=re.subn(r'(?:<div class="edu-table">)?<table>',lambda m:'<p>'+before[l['stable_id']]+'</p>'+m[0],b,count=1)
+            assert count
+        l['body']=re.sub(r'<pre[^>]*><code>([^<]*)</code></pre>\s*(?:<details><summary>[^<]+</summary>)?<div class="edu-terminal"><span>[^<]*</span>\s*<pre>.*?</pre></div>',append,b,flags=re.S)
+    assert len(seen)==84,len(seen)
+def question_guides(ls):
+    result={}
+    for l in ls:
+        for i,q in enumerate([l]+l.get("extra_questions",[])):
+            trace=''.join(steps(a['code']) for a in q.get('question_code',[]) if '\n' in a['code'])
+            if trace:result[l['id']+'/'+str(i)]=trace
+    return result
 def expected(base,patch):
     out=copy.deepcopy(base)
     by={l.get("stable_id"):l for l in out if l.get("stable_id")}
@@ -108,6 +145,7 @@ def expected(base,patch):
             assert len(p["add"])==len(l["feedback"])
             assert all(x.strip() for x in p["add"])
             l["feedback"]=[a+" "+b for a,b in zip(l["feedback"],p["add"])]
+    guides(out[:27])
     return out
 def verify(base,candidate,patch):
     assert candidate==expected(base,patch),"Unauthorized deletion, rewrite, added/removed item or asset change"
@@ -152,7 +190,7 @@ def main():
                 assert len(qs)==len(BATCH[l["stable_id"]])
                 for i,(q,why) in enumerate(zip(qs,BATCH[l["stable_id"]])):
                     PATCH["feedback"].append(dict(id=l["stable_id"],index=i,
-                        replace=[why+("" if j==q["correct"] else "\n\n選んだ答えについて："+fb.removeprefix("正解。")) for j,fb in enumerate(q["feedback"])],
+                        replace=[why+("" if j==q["correct"] else "\n\n選んだ答えについて："+NOTES.get(l["stable_id"]+"/"+str(i)+"/"+str(j),fb.removeprefix("正解。"))) for j,fb in enumerate(q["feedback"])],
                         review=[l["id"]],reason="実際のコードに対応した正答への導出を補う"))
             cand=expected(base,PATCH);selftest(base,cand)
             part1=set(json.loads((HERE/"part1-ids.json").read_text()))
@@ -172,7 +210,7 @@ def main():
             review={next(l["id"] for l in base if l.get("stable_id")==p["id"])+"/"+str(p["index"]):p["review"] for p in PATCH["feedback"]}
             addon="""<script>
 (()=>{
-const targets=REVIEW, stack=[];
+const traces=TRACES, targets=REVIEW, stack=[];
 const feedbackAt=i=>document.getElementById(i===0?'feedback':'extra-'+(i-1));
 const cardAt=i=>feedbackAt(i)?.closest('.exercise');
 const rec=(id,i)=>JSON.stringify(records[id+'/'+i]??null);
@@ -217,6 +255,12 @@ function back(){
 function draw(){
  const l=lessons[index],prose=document.getElementById('lesson-prose');
  if(!l||!prose)return;
+ [l,...(l.extra_questions||[])].forEach((q,i)=>{
+  const f=feedbackAt(i), trace=traces[l.id+'/'+i];
+  if(trace&&f?.textContent.trim()&&!f.parentElement.querySelector('[data-lines="'+i+'"]')){
+   const box=document.createElement('div');box.dataset.lines=i;box.innerHTML=trace;f.after(box);
+  }
+ });
  for(const [k,ids] of Object.entries(targets)){
   if(!k.startsWith(l.id+'/'))continue;
   const i=Number(k.split('/')[1]),f=feedbackAt(i);
@@ -243,7 +287,7 @@ function draw(){
 }
 new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:true,subtree:true,characterData:true});draw();
 })();
-</script>""".replace("REVIEW",encode(review))
+</script>""".replace("REVIEW",encode(review)).replace("TRACES",encode(question_guides(cand[:27])))
             assert result.count("</body>")==1
             result=result.replace("</body>",addon+"</body>")
             # Different storage namespace for candidate; don't share with original or public copy.
@@ -251,7 +295,7 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
                 assert key in result,key
                 result=result.replace(key,key+"-recovery-example")
             # Compact mobile menu without removing any controls; label this representative truthfully.
-            result=result.replace("</head>",'<style>.feedback{white-space:pre-line;overflow-wrap:anywhere;line-height:1.7}@media(max-width:600px){.course-switch{display:flex!important;flex-wrap:wrap!important;gap:4px!important;align-items:center!important}.course-switch button{flex:0 0 auto!important;width:auto!important;min-width:0!important;white-space:nowrap!important;font-size:12px!important;padding:5px 8px!important;line-height:1.45!important}}</style></head>',1)
+            result=result.replace("</head>",'<style>.line-guide{margin:.6em 0;min-width:0;max-width:100%;overflow-wrap:anywhere}.line-guide summary{cursor:pointer;color:inherit}.line-guide code{white-space:pre;display:block;overflow-x:auto;max-width:100%}.line-guide br{display:none}.feedback{white-space:pre-line;overflow-wrap:anywhere;line-height:1.7}@media(max-width:600px){.course-switch{display:flex!important;flex-wrap:wrap!important;gap:4px!important;align-items:center!important}.course-switch button{flex:0 0 auto!important;width:auto!important;min-width:0!important;white-space:nowrap!important;font-size:12px!important;padding:5px 8px!important;line-height:1.45!important}}</style></head>',1)
             assert '<span class="brand">Pythonを読む ｜ R6・第1〜28章 改訂候補（R7-pilot1）</span' in result
             result=result.replace('<span class="brand">Pythonを読む ｜ R6・第1〜28章 改訂候補（R7-pilot1）</span','<span class="brand">Pythonを読む ｜ 回復試読版</span',1)
             (out/"r7.html").write_text(original)
