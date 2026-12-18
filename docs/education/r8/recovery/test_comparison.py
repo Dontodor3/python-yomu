@@ -286,20 +286,21 @@ try:
             b.locator('[data-dict-face="brief"]').click()
             assert '二つの数と計算の指示' in b.inner_text()
             page.locator('#dict-close').click()
-            for i,sid in enumerate(["1.1","1.1","1.1","3.4","26.4"]):
-                page.wait_for_timeout(180)
-                assert page.evaluate("lessons[index].id")=="R3-"+sid
-                assert page.locator("#h1next").is_visible()
-                if i==2:page.locator('.exercise .answer-option').first.click()
-                if i==3:page.locator('#pilot-next').click()
-                if i==4:
-                    page.locator("#h1prev").click()
-                    assert page.evaluate("lessons[index].id")=="R3-3.4"
-                    page.locator("#h1next").click()
-                page.screenshot(path=str(out/f"trial-{w}-{i}.png"))
-                page.locator("#h1next").click()
-            assert not errors,errors
             assert page.locator("#h1bar").count()==0
+            assert page.evaluate("lessons[index].id")=="R3-1.1"
+            for sid,count in [("R3-1.2",6),("R3-1.3",4)]:
+                page.locator('button[onclick="go(index+1)"]').first.click()
+                assert page.evaluate("lessons[index].id")==sid
+                for i in range(count):
+                    f=page.locator('#feedback' if i==0 else f'#extra-{i-1}')
+                    opts=f.locator('xpath=ancestor::section[contains(@class,"exercise")][1]').locator('.answer-option')
+                    for j in range(3):
+                        opts.nth(j).click()
+                        assert '正解：' in f.text_content()
+                        assert page.locator(f'#recovery-links-{i} button').count()==1
+            page.evaluate("go(lessons.findIndex(l=>l.id==='R3-3.4'))")
+            assert page.locator('svg[aria-label="名前aとbが同じ整数3を参照"]').first.is_visible()
+            assert not errors,errors
             page.close()
             print("PASS H1 trial",w,flush=True)
         browser.close()

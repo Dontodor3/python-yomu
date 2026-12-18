@@ -16,6 +16,9 @@ assert REP["source"]==SOURCE and REP["mode"]=="local-edit"
 assert all(x["id"] in ("run","deploy") for k in ("insertions","replacements","feedback") for x in REP[k])
 for k in ("insertions","replacements","feedback"):PATCH[k]+=REP[k]
 PATCH["reading_edits"]=json.loads((HERE/"reading-edits.json").read_text())
+SEQUENTIAL=json.loads((HERE/"sequential-feedback.json").read_text())
+assert [(q["id"],q["index"]) for q in SEQUENTIAL]==[(k,i) for k,n in (("data-flow",6),("language",4)) for i in range(n)]
+PATCH["feedback"]+=SEQUENTIAL
 def shared_cards(s):
     cards=json.loads((HERE/"cards.json").read_text())
     terms=data(s,"term-data")[1]
@@ -64,6 +67,15 @@ def expected(base,patch):
     for p in patch.get("reading_edits",[]):
         assert p["id"] in ("run","deploy","rebind")
         replace_body(p)
+    # Reuse the actual preceding diagram without copying a second authored version.
+    fig=re.findall(r'<figure[^>]*>.*?</figure>',by["object-min"]["body"],re.S)
+    shared,=[f for f in fig if '名前aとbが同じ整数3を参照' in f]
+    assert ' id="' not in shared
+    mark='<p>次の <code>a = 8</code> で'
+    page=by['rebind']
+    assert page['body'].count(mark)==1 and shared not in page['body']
+    guide='<p>ここでいったん、<code>b = a</code> まで実行した直後の状態を図で確かめましょう。左の a と b は名前、右の枠はその名前が指す対象です。矢印を左から右へたどると、どちらも同じ整数 3 に行き着きます。枠の中の int は整数の型を表します。</p>'
+    page['body']=page['body'].replace(mark,guide+shared+mark)
     for p in patch["feedback"]:
         assert set(p) in ({"id","index","add","review"},{"id","index","replace","review","reason"})
         l=by[p["id"]];i=p["index"]

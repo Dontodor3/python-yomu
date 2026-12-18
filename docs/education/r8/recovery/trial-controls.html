@@ -1,34 +1,4 @@
-<style>
-body{padding-bottom:140px!important}
-#h1bar{position:fixed;bottom:0;left:0;right:0;background:#103e3b;color:white;z-index:50;padding:9px 10px calc(9px + env(safe-area-inset-bottom));font:14px/1.5 system-ui;text-align:center;box-shadow:0 -2px 10px #1233}
-#h1bar button{font:inherit;padding:7px 12px;margin:5px 4px 0;border:1px solid #b9dbd5;border-radius:6px;background:#103e3b;color:white;width:auto;min-height:36px}
-#h1bar #h1next{background:#fff;color:#103e3b;font-weight:bold}
-</style>
-<aside id="h1bar" aria-label="試読の案内"><div aria-live="polite" id="h1note"></div><button id="h1prev">戻る</button><button id="h1next"></button><button id="h1close">案内を閉じる</button></aside>
 <script>
-(()=>{
-const steps=[
-['1.1','h1','① 導入・1分　写真を並べ替える例まで読みます。','計算と表示へ'],
-['1.1','[data-example-id="run-add"]','② 1.1・1分　print にはどんな役割がありますか。','1問試す'],
-['1.1','.exercise','③ 1.1・1分　答えを選び、理由を確かめます。','第3章へ'],
-['3.4','pre.prediction','④ 3.4・2分　a を 8 にすると b は？　下の表で「次の段階」を押して追います。','配備の例へ'],
-['26.4','table','⑤ 26.4・2分　配備とはアプリなどを使う環境に置くことです。どちらも応答が 200 なら、新版が届いたと言えますか。','試読を終える']
-];
-let n=0;
-const bar=document.getElementById('h1bar'),prev=document.getElementById('h1prev'),next=document.getElementById('h1next');
-function show(i){
- if(i===steps.length){bar.remove();return}
- n=i;
- const [id,selector,note,label]=steps[i];
- const j=lessons.findIndex(x=>x.id==='R3-'+id);
- if(index!==j||!document.getElementById('lesson-prose'))go(j);
- prev.hidden=!i;next.textContent=label;document.getElementById('h1note').textContent=note;
- let el=document.querySelector('#lesson '+selector);
- if(i===1||i===4)el=[...document.querySelectorAll('#lesson-prose h3')].find(h=>h.textContent.includes(i===1?'足すことと':'置いたファイル'));
- if(i===3)el=document.querySelector('#lesson-prose pre.prediction').previousElementSibling;
- requestAnimationFrame(()=>{if(el)scrollTo(0,Math.max(0,scrollY+el.getBoundingClientRect().top-86))})
-}
-prev.onclick=()=>show(Math.max(0,n-1));next.onclick=()=>show(n+1);document.getElementById('h1close').onclick=()=>bar.remove();
-show(0);
-})();
+// Start the trial at the first lesson. Use the standard lesson navigation throughout.
+go(0);
 </script>
