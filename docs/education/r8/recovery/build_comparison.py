@@ -197,6 +197,8 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
             result=result.replace('<span class="brand">Pythonを読む ｜ R6・第1〜28章 改訂候補（R7-pilot1）</span','<span class="brand">Pythonを読む ｜ 回復試読版</span',1)
             (out/"r7.html").write_text(original)
             (out/"recovery.html").write_text(result)
+            trial=result.replace("-recovery-example","-recovery-h1").replace("</body>",(HERE/"trial-controls.html").read_text()+"</body>")
+            (out/"trial.html").write_text(trial)
             frozen=(ROOT/"docs/education/r8/prototype/integrated-v7-headings.html").read_text()
             (out/"r8.html").write_text(frozen)
             run_build(public,"scripts/build.py")
@@ -205,7 +207,7 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
             old_public=re.sub(r"<script>if\('serviceWorker'.*?</script>","",old_public,flags=re.S)
             old_public=re.sub(r'<link rel="manifest"[^>]*>','',old_public)
             (out/"public.html").write_text(old_public)
-            evidence={"source":SOURCE,"public_source":PUBLIC,"r7_lessons":len(src),"all_lessons_including_archive_math":len(base),"modified_bodies":[a["stable_id"] for a,b in zip(base,cand) if a["body"]!=b["body"]],"removed_bodies":0,"replacements":len(PATCH["replacements"]),"feedback_edits":len(PATCH["feedback"]),"question_count":sum(1+len(l.get("extra_questions",[])) for l in src),"original_data_assets_exact":True,"candidate_gate":"passed","browser":"pending","files":{x:sha((out/x).read_text()) for x in ("r7.html","recovery.html","r8.html","public.html")}}
+            evidence={"source":SOURCE,"public_source":PUBLIC,"r7_lessons":len(src),"all_lessons_including_archive_math":len(base),"modified_bodies":[a["stable_id"] for a,b in zip(base,cand) if a["body"]!=b["body"]],"removed_bodies":0,"replacements":len(PATCH["replacements"]),"feedback_edits":len(PATCH["feedback"]),"question_count":sum(1+len(l.get("extra_questions",[])) for l in src),"original_data_assets_exact":True,"candidate_gate":"passed","browser":"pending","files":{x:sha((out/x).read_text()) for x in ("r7.html","recovery.html","r8.html","public.html","trial.html")}}
             (out/"evidence.json").write_text(json.dumps(evidence,ensure_ascii=False,indent=2))
             shutil.copy(HERE/"comparison.html",out/"index.html")
             print("PASS source 202 sections, authorized local revisions, unchanged assets, six destructive mutations rejected",flush=True)

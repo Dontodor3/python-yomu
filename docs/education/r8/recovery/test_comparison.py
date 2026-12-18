@@ -259,6 +259,26 @@ try:
             finally:fixture.shutdown();fixture.server_close();th.join()
         e["controlled_representatives"]={"screens":visual,"public_deploy":"no corresponding section in pinned public source","local_http_observation":observed}
         print("PASS controlled representative captures",len(visual),"and isolated static HTTP observations",observed,flush=True)
+        for w in (393,1280):
+            page=browser.new_page(viewport={"width":w,"height":900})
+            errors=[];page.on("pageerror",lambda x:errors.append(str(x)))
+            page.goto(base+"trial.html")
+            for i,sid in enumerate(["1.1","1.1","1.1","3.4","26.4"]):
+                page.wait_for_timeout(180)
+                assert page.evaluate("lessons[index].id")=="R3-"+sid
+                assert page.locator("#h1next").is_visible()
+                if i==2:page.locator('.exercise .answer-option').first.click()
+                if i==3:page.locator('#pilot-next').click()
+                if i==4:
+                    page.locator("#h1prev").click()
+                    assert page.evaluate("lessons[index].id")=="R3-3.4"
+                    page.locator("#h1next").click()
+                page.screenshot(path=str(out/f"trial-{w}-{i}.png"))
+                page.locator("#h1next").click()
+            assert not errors,errors
+            assert page.locator("#h1bar").count()==0
+            page.close()
+            print("PASS H1 trial",w,flush=True)
         browser.close()
     e['browser']={"status":"passed","checks":checks,"note":"representative routes and two widths, not full visual or human quality evaluation"}
     (out/'evidence.json').write_text(json.dumps(e,ensure_ascii=False,indent=2))
