@@ -120,9 +120,9 @@ try:
                                 for i in range(details.count()):
                                     d=details.nth(i)
                                     assert d.get_attribute('open') is None
-                                    d.locator('summary').click()
+                                    d.locator(':scope > summary').click()
                                     assert d.get_attribute('open') is not None
-                                    d.locator('summary').click()
+                                    d.locator(':scope > summary').click()
                         assert (n_questions,n_choices)==(36,108)
                         print("PASS 36 questions / 108 choices /",n_routes,"review links and exact answer/record restoration",width,flush=True)
                         # Nested review: chapter-end -> target -> same section -> target -> original.
@@ -325,6 +325,37 @@ try:
             print("PASS H1 trial",w,flush=True)
         batch=json.loads(Path(__file__).with_name('batch-feedback.json').read_text())
         for width in (393,1280):
+            page=browser.new_page(viewport={"width":width,"height":900})
+            page.goto(base+"trial.html")
+            counts=page.evaluate("""async()=>{
+              let body=0,questions=0,examples=0;
+              function check(g){
+                let button=g.querySelector(':scope > summary');
+                if(!button||!g.querySelector('p'))throw Error('missing line explanation');
+                let old=g.open;button.click();if(g.open===old)throw Error('open');button.click();
+                if(g.open!==old)throw Error('restore');
+              }
+              for(let j=0;j<27;j++){
+                go(j);
+                const l=lessons[j], qs=[l,...l.extra_questions];
+                for(const g of document.querySelectorAll('#lesson-prose details.line-guide')){check(g);body++}
+                if(document.querySelector('[data-lines]'))throw Error('premature explanation');
+                for(const [i,q] of qs.entries()){
+                  let n=(q.question_code||[]).filter(a=>a.code.includes(String.fromCharCode(10))).length;
+                  if(!n)continue;
+                  document.getElementById(i?'extra-'+(i-1):'feedback').closest('.exercise').querySelector('.answer-option').click();
+                  await new Promise(r=>setTimeout(r,0));
+                  const guides=document.querySelectorAll('[data-lines="'+i+'"] details.line-guide');
+                  if(guides.length!==n)throw Error('line guides '+j+' '+i+' '+guides.length);
+                  for(const g of guides)check(g);
+                  questions++;examples+=n;
+                }
+              }
+              return [body,questions,examples];
+            }""")
+            assert counts==[84,48,49],counts
+            print("PASS line guide controls",width,counts,flush=True)
+            page.close()
             page=browser.new_page(viewport={"width":width,"height":900})
             page.goto(base+"trial.html")
             count=0
