@@ -10,7 +10,14 @@ PATCH=json.loads((HERE/"chapter3-revision.json").read_text())
 assert PATCH["source"]==SOURCE and PATCH["mode"]=="local-edit"
 # Preserve the prior representative additions outside chapter 3.
 PATCH["insertions"]=[x for x in PREVIOUS["insertions"] if x["id"] in ("run","deploy")]+PATCH["insertions"]
-PATCH["feedback"]=[x for x in PREVIOUS["feedback"] if x["id"]=="entry-check"]+PATCH["feedback"]
+# Store each rationale once. Verify the unannotated choice against fixed R7 at build time.
+ENTRY=json.loads((HERE/"entry-feedback.json").read_text())
+assert len(ENTRY)==15
+for i,(refs,why,*notes) in enumerate(ENTRY):
+    assert len(notes)==3 and notes.count(None)==1 and all(n is None or n.strip() for n in notes)
+    PATCH["feedback"].append(dict(id="entry-check",index=i,review=["R3-1."+n for n in refs],
+        replace=[why+("\n\n選んだ答えについて："+n if n else "") for n in notes],
+        reason="設問の具体物から正答を導き、選んだ誤答の理由を区別"))
 REP=json.loads((HERE/"entry-deploy-revision.json").read_text())
 assert REP["source"]==SOURCE and REP["mode"]=="local-edit"
 assert all(x["id"] in ("run","deploy") for k in ("insertions","replacements","feedback") for x in REP[k])
@@ -65,7 +72,7 @@ def expected(base,patch):
         l["body"]=l["body"].replace(a,p["html"]+a,1)
     # Reader edits use the complete previous reading as the anchor.
     for p in patch.get("reading_edits",[]):
-        assert p["id"] in ("run","deploy","rebind")
+        assert p["id"] in ("run","deploy","rebind","entry-check","expect","name-rules","object-min","unbound","state-check")
         replace_body(p)
     # Reuse the actual preceding diagram without copying a second authored version.
     fig=re.findall(r'<figure[^>]*>.*?</figure>',by["object-min"]["body"],re.S)
@@ -88,6 +95,7 @@ def expected(base,patch):
             assert all(x.strip() for x in p["replace"])
             assert all(len(x)>=len(y) for x,y in zip(p["replace"],l["feedback"]))
             correct=l["correct"]
+            if p["id"]=="entry-check":assert ENTRY[i][2+correct] is None
             common=p["replace"][correct]
             assert all(common in x for x in p["replace"]), "All answers must include correct reasoning"
             l["feedback"]=["正解："+l["options"][correct]+"\n\n"+x for x in p["replace"]]

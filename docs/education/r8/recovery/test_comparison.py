@@ -288,7 +288,7 @@ try:
             page.locator('#dict-close').click()
             assert page.locator("#h1bar").count()==0
             assert page.evaluate("lessons[index].id")=="R3-1.1"
-            for sid,count in [("R3-1.2",6),("R3-1.3",4),("R3-1.4",4),("R3-1.5",5)]:
+            for sid,count in [("R3-1.2",6),("R3-1.3",4),("R3-1.4",4),("R3-1.5",5),("R3-1.6",15)]:
                 page.locator('button[onclick="go(index+1)"]').first.click()
                 assert page.evaluate("lessons[index].id")==sid
                 for i in range(count):
@@ -301,7 +301,16 @@ try:
                         assert q['feedback'][j] in f.text_content()
                         assert q['feedback'][q['correct']] in f.text_content()
                         assert ('選んだ答えについて：' in f.text_content())==(j!=q['correct'])
-                        assert page.locator(f'#recovery-links-{i} button').count()==1
+                        assert page.locator(f'#recovery-links-{i} button').count()==(2 if sid=='R3-1.6' and i==0 else 1)
+                    if sid in ('R3-1.4','R3-1.5','R3-1.6'):
+                        for link in page.locator(f'#recovery-links-{i} button').all():
+                            before=page.evaluate("JSON.stringify(records)")
+                            shown=f.text_content()
+                            link.click()
+                            page.locator('#recovery-back' if sid=='R3-1.6' else '#recovery-self-back').click()
+                            assert page.evaluate('lessons[index].id')==sid and f.text_content()==shown
+                            assert page.evaluate("JSON.stringify(records)")==before
+            print("PASS 1.4–1.6 review returns",w,flush=True)
             page.evaluate("go(lessons.findIndex(l=>l.id==='R3-3.4'))")
             assert page.locator('svg[aria-label="名前aとbが同じ整数3を参照"]').first.is_visible()
             assert not errors,errors
