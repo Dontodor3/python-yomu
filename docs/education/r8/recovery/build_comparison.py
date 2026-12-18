@@ -152,9 +152,16 @@ def main():
                 assert len(qs)==len(BATCH[l["stable_id"]])
                 for i,(q,why) in enumerate(zip(qs,BATCH[l["stable_id"]])):
                     PATCH["feedback"].append(dict(id=l["stable_id"],index=i,
-                        replace=[why+("" if j==q["correct"] else "\\n\\n選んだ答えについて："+fb.removeprefix("正解。")) for j,fb in enumerate(q["feedback"])],
+                        replace=[why+("" if j==q["correct"] else "\n\n選んだ答えについて："+fb.removeprefix("正解。")) for j,fb in enumerate(q["feedback"])],
                         review=[l["id"]],reason="実際のコードに対応した正答への導出を補う"))
             cand=expected(base,PATCH);selftest(base,cand)
+            part1=set(json.loads((HERE/"part1-ids.json").read_text()))
+            frozen=json.loads((HERE/"part2-frozen.json").read_text())
+            assert len(part1)==129
+            for l in cand:
+                if l.get("stable_id") not in part1:
+                    assert hashlib.sha256(json.dumps(l,ensure_ascii=False,sort_keys=True).encode()).hexdigest()==frozen[l["id"]]
+            print("PASS Part II and mathematics frozen at v7",flush=True)
             result=original[:m.start(2)]+encode(cand)+original[m.end(2):]
             # Keep the original UI/CSS/JS and all other embedded assets byte-identical.
             n,rendered=data(result,"data");verify(base,rendered,PATCH)
