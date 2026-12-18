@@ -15,6 +15,20 @@ REP=json.loads((HERE/"entry-deploy-revision.json").read_text())
 assert REP["source"]==SOURCE and REP["mode"]=="local-edit"
 assert all(x["id"] in ("run","deploy") for k in ("insertions","replacements","feedback") for x in REP[k])
 for k in ("insertions","replacements","feedback"):PATCH[k]+=REP[k]
+PATCH["reading_edits"]=json.loads((HERE/"reading-edits.json").read_text())
+def shared_cards(s):
+    cards=json.loads((HERE/"cards.json").read_text())
+    terms=data(s,"term-data")[1]
+    assert cards.keys() <= terms.keys()
+    assert all(t["definition"] and t["explain"] for t in terms.values())
+    start=s.index("        historyTerms.push({key:k")
+    end=s.index("\n",start)
+    s=s[:start]+"        historyTerms.push({key:k || '', face:'brief'});"+s[end:]
+    start=s.index("        const lesson=lessons.find(l=>l.id===entry.lessonId);")
+    end=s.index('        b.innerHTML = `<h2>${esc(t.name)}',start)
+    s=s[:start]+(HERE/"card-render.js").read_text().replace("__SUMMARY_DATA__",encode(cards))+s[end:]
+    assert "この節での意味" not in s and "この節での定義" not in s
+    return s
 def data(s,k):
     m=re.search(r'(<script type="application/json" id="'+k+r'">)(.*?)(</script>)',s,re.S)
     assert m,k
@@ -29,7 +43,7 @@ def expected(base,patch):
         return (re.findall(r'data-reviewed-term="([^"]+)"',s),
                 re.findall(r'<(?:pre|figure|svg|details)\b.*?</(?:pre|figure|svg|details)>',s,re.S),
                 re.findall(r'<div[^>]*\bid="[^"]+"[^>]*>',s))
-    for p in patch["replacements"]:
+    def replace_body(p):
         assert set(p)=={"id","old","html","reason","retained"}
         assert p["reason"].strip() and p["retained"].strip()
         l=by[p["id"]];a=p["old"];z=p["html"]
@@ -38,13 +52,18 @@ def expected(base,patch):
         assert assets(a)==assets(z),("changed educational asset or term",p["id"])
         assert not re.search(r'<(?:script|style|iframe|object|link)\b|\b(?:hidden|style|on\w+)\s*=',z,re.I)
         l["body"]=l["body"].replace(a,z,1)
-    # All other text edits must be exact anchored insertions.
+    for p in patch["replacements"]:
+        replace_body(p)
     for p in patch["insertions"]:
         assert set(p)=={"id","anchor","html","reason"} and p["reason"].strip()
         l=by[p["id"]];a=p["anchor"]
         assert a and l["body"].count(a)==1 and p["html"].strip()
         assert not re.search(r'<(?:script|style|iframe|object|link)\b|(?:hidden|display\s*:\s*none|data-reviewed-term\s*=|on\w+\s*=)',p["html"],re.I),p
         l["body"]=l["body"].replace(a,p["html"]+a,1)
+    # Reader edits use the complete previous reading as the anchor.
+    for p in patch.get("reading_edits",[]):
+        assert p["id"] in ("run","deploy","rebind")
+        replace_body(p)
     for p in patch["feedback"]:
         assert set(p) in ({"id","index","add","review"},{"id","index","replace","review","reason"})
         l=by[p["id"]];i=p["index"]
@@ -196,6 +215,7 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
             assert '<span class="brand">Pythonを読む ｜ R6・第1〜28章 改訂候補（R7-pilot1）</span' in result
             result=result.replace('<span class="brand">Pythonを読む ｜ R6・第1〜28章 改訂候補（R7-pilot1）</span','<span class="brand">Pythonを読む ｜ 回復試読版</span',1)
             (out/"r7.html").write_text(original)
+            result=shared_cards(result)
             (out/"recovery.html").write_text(result)
             trial=result.replace("-recovery-example","-recovery-h1").replace("</body>",(HERE/"trial-controls.html").read_text()+"</body>")
             (out/"trial.html").write_text(trial)
@@ -207,7 +227,7 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
             old_public=re.sub(r"<script>if\('serviceWorker'.*?</script>","",old_public,flags=re.S)
             old_public=re.sub(r'<link rel="manifest"[^>]*>','',old_public)
             (out/"public.html").write_text(old_public)
-            evidence={"source":SOURCE,"public_source":PUBLIC,"r7_lessons":len(src),"all_lessons_including_archive_math":len(base),"modified_bodies":[a["stable_id"] for a,b in zip(base,cand) if a["body"]!=b["body"]],"removed_bodies":0,"replacements":len(PATCH["replacements"]),"feedback_edits":len(PATCH["feedback"]),"question_count":sum(1+len(l.get("extra_questions",[])) for l in src),"original_data_assets_exact":True,"candidate_gate":"passed","browser":"pending","files":{x:sha((out/x).read_text()) for x in ("r7.html","recovery.html","r8.html","public.html","trial.html")}}
+            evidence={"source":SOURCE,"public_source":PUBLIC,"r7_lessons":len(src),"all_lessons_including_archive_math":len(base),"modified_bodies":[a["stable_id"] for a,b in zip(base,cand) if a["body"]!=b["body"]],"removed_bodies":0,"reading_edits":len(PATCH["reading_edits"]),"replacements":len(PATCH["replacements"]),"feedback_edits":len(PATCH["feedback"]),"question_count":sum(1+len(l.get("extra_questions",[])) for l in src),"original_data_assets_exact":True,"candidate_gate":"passed","browser":"pending","files":{x:sha((out/x).read_text()) for x in ("r7.html","recovery.html","r8.html","public.html","trial.html")}}
             (out/"evidence.json").write_text(json.dumps(evidence,ensure_ascii=False,indent=2))
             shutil.copy(HERE/"comparison.html",out/"index.html")
             print("PASS source 202 sections, authorized local revisions, unchanged assets, six destructive mutations rejected",flush=True)

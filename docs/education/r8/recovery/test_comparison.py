@@ -263,6 +263,29 @@ try:
             page=browser.new_page(viewport={"width":w,"height":900})
             errors=[];page.on("pageerror",lambda x:errors.append(str(x)))
             page.goto(base+"trial.html")
+            assert '計算に使う二つの数を電卓に伝えています' in page.locator('#lesson-prose').inner_text()
+            print('cards',w,page.evaluate("""()=>{
+              let keys=Object.keys(terms), body=document.querySelector('#dict-body');
+              for(let k of keys){
+                openDict(k,lessons[0].id);
+                let html=body.innerHTML;
+                if(!body.querySelector('.definition')?.textContent.trim())throw Error(k);
+                openDict(k,null);
+                if(html!==body.innerHTML)throw Error(k);
+              }
+              return keys.length;
+            }"""))
+            page.locator('#dict-close').click()
+            page.evaluate("openDict('input',lessons[index].id)")
+            b=page.locator('#dict-body')
+            assert '二つの数と計算の指示' in b.inner_text()
+            b.locator('[data-dict-face="full"]').click()
+            assert '分類・位置づけ' in b.inner_text()
+            b.locator('[data-term]').first.click()
+            page.locator('#dict-back').click()
+            b.locator('[data-dict-face="brief"]').click()
+            assert '二つの数と計算の指示' in b.inner_text()
+            page.locator('#dict-close').click()
             for i,sid in enumerate(["1.1","1.1","1.1","3.4","26.4"]):
                 page.wait_for_timeout(180)
                 assert page.evaluate("lessons[index].id")=="R3-"+sid
