@@ -59,6 +59,7 @@ assert all(len(v)==len(A13_16[k]) for k,v in LATER_REVIEW.items() if k in A13_16
 PATCH["insertions"]+=json.loads((HERE/"a05-a08-body.json").read_text())
 PATCH["insertions"]+=json.loads((HERE/"a09-a12-body.json").read_text())
 PATCH["insertions"]+=json.loads((HERE/"a13-a16-body.json").read_text())
+PATCH["insertions"]+=json.loads((HERE/"part1-cross-polish.json").read_text())
 # Expand once from fixed R7 feedback, preserving each original incorrect-answer explanation.
 
 def shared_cards(s):
