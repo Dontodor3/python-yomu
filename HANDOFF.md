@@ -11,9 +11,12 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 固定R7とv10から30節155問を改訂（5ed6196）。Linux CI 50425442812 両ジョブ成功（HTML 17283737434／ブラウザ証拠 17283339456）。v10（151233f）CI 50387290131成功。
 ## A13〜A16 v12 著者改訂（第Ⅰ部全129節一括改訂完了）
 固定R7とv11から35節154問を改訂（07b8398）。Linux CI 50426277313 両ジョブ成功（HTML 17284082720）。
-## 第Ⅰ部横断点検・補修 v13候補（教材固定コミット 328f84a）
-recovery/part1-cross-check-summary.mdとpart1-release-candidate-brief.mdに集約。全129/129節・658/658問・1,974択の欠落0、バッチ導出最短40文字、全30図に先行説明あり。辞典詳細220/387語（頻度3回以上の全用語を網羅・敬体混入0）。表ガイド3件（structure-check・assignment-symbol・instance）。build_comparison.py・check_lock.py・ローカルheadless Chromium（393/1280幅で詳細220語・表ガイド3件・file://単体動作）通過。v13（328f84a）のLinux CI 50427167557は確認時点でpreserve成功・comparison進行中（成果物HTML 17284460987アップロード済み、完了確認は次回）。
-H1暫定方針（試読後に確定）：①syntax2-check→A12末尾（章再編時） ②A05〜16行別折り畳み→現状維持＋試読の難所のみ ③A13〜16図解→試読後に必要2〜3図検討。
+## 2026-12-19 方針転換：リミックスUI＋代表5節実質改稿（v13の公開前審査移行は停止）
+利用者が旧trial.html（R6系UI残存・後半の説明不足）を差し戻したため、v13完成扱い・独立AI審査移行を停止。recovery/に隔離してリミックス候補を実装・検証。
+- 新規UI（recovery/remix_ui.css・remix_ui.js・build_remix.py）：左ナビ全体折りたたみ／スマホスライドドロワー、二部制（第Ⅰ部 Pythonとプログラミング129節／第Ⅱ部 ソフトウェア開発とAI協働73節）、部・章の独立開閉とlocalStorage保持、通常学習／短縮経路（56節）／用語辞典（220語）／リファレンス分離、章導入バナー、章末問題一覧＋任意表示、コード横スクロール保護、内部開発名（R6/R7/R8等）の非表示。syntax2-checkをA12末尾へ配置。第Ⅱ部・情報数学の本文は凍結ハッシュ一致で無変更。
+- 代表5節の実質改稿（recovery/remix-rep-revisions.json）：sharing（第3章再束縛接続・専用3段階SVG・GC平易化）、short-circuit（0除算エラー理由・操作順序・check()の役割）、defaults（申請書付箋のたとえ・共有vs None比較SVG・AI確認視点）、class-attributes（可変既定値との同原因接続・共有vs独立SVG）、json（保存/言語間受け渡しの必要性・str(data)との違い・dumps/loadsのs・タプル→リスト注意）。
+- 実検査：check_lock.py合格、build_remix.py合格（単独HTML python-yomu-remix.html 2,995,549文字、SHA256 4f7fcf30a097e19897feea57bb21abe590cf0bb94ebb770f0eceadf22421724d）。test_remix.py（file://、PC 1280px・スマホ393px）合格（詳細220語・復習往復・回答保持・内部名0・collapse幅・ブランド色・overflow 0）。目視点検で発見した崩れ3点・SVG矢印貫通・スマホ閉じドロワー残像を修正し再確認済み。
+- 未確認・制限：利用者の新リミックス試読、全129節への横展開（代表承認後）、Linux CI確認、人間試読、公開前独立審査。なおRECOVERY-LOCKの許可範囲外のため `.agents/skills/python-yomu/SKILL.md` は未作成（手順はrecovery/に保持）。
 ## 次工程
-まず利用者が5〜10分の実物試読（trial.html / index.html）を実施して感想・修正希望を共有する。試読結果の局所修正とv13 Linux CI最終確認を終えた後、別セッションで正式公開前の独立AI審査（part1-release-candidate-brief.md第4節の指示文）へ進む。第Ⅱ部・情報数学・正式公開・main統合は引き続き禁止。
-R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFと docs/education/r8/recovery/part1-release-candidate-brief.md を確認し、v13候補（328f84a）のLinux CI 50427167557 の完了結果を確認してください。利用者の5〜10分試読のフィードバックとH1判断を反映して必要な局所修正を行い、別セッションの公開前独立AI審査へ渡せる状態にしてください。制作中の独立AI審査の代行、第Ⅱ部・情報数学の制作、正式公開、main統合、追加課金は禁止です。終了時に次の操作・推奨思考レベル・続行指示全文を明記してください。
+利用者が単独試読HTML（python-yomu-remix.html）を確認し、UIと説明密度の方向性を判断する。承認後に同じ基準で残りの薄い後半節へ横展開する。第Ⅱ部・情報数学・正式公開・main統合・制作中独立AI審査は引き続き禁止。
+R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFに従い、リミックス試読版（recovery/build_remix.py・remix_ui.js・remix-rep-revisions.json）に対する利用者の試読感想（ここに記入：）を反映してください。UIや説明密度の方向性が確認できたら、同じ基準で説明が薄い第Ⅰ部後半の通常節（A06〜A16）を優先順にバッチ改稿し、build_remix.pyとtest_remix.pyでPC・スマホ実画面を確認してGitHubに保存してください。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。終了時に改善内容・試読ファイル場所・検査結果・未確認事項・推奨思考レベル・続行指示全文を明記してください。

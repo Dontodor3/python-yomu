@@ -1,0 +1,575 @@
+(() => {
+  const META = __REMIX_META__;
+  const UI_KEY = 'py-yomu-remix-ui-v1';
+
+  // Build stable_id -> lesson index map and chapter metadata
+  const idxBySid = new Map();
+  lessons.forEach((l, i) => {
+    if (l.stable_id) idxBySid.set(l.stable_id, i);
+  });
+
+  const fastSet = new Set(META.fastTrack || []);
+  const chapterBySid = new Map();
+  const partBySid = new Map();
+  const chapterOrder = [];
+  META.parts.forEach((part) => {
+    part.chapters.forEach((ch, chIdx) => {
+      const displayNum = chIdx + 1;
+      const resolved = ch.sections.map((sid) => idxBySid.get(sid)).filter((i) => i !== undefined);
+      const entry = {
+        ...ch,
+        partId: part.id,
+        partTitle: part.title,
+        displayNum,
+        displayTitle: `第${displayNum}章 ${ch.title}`,
+        indices: resolved,
+      };
+      chapterOrder.push(entry);
+      ch.sections.forEach((sid, sIdx) => {
+        chapterBySid.set(sid, { ch: entry, secNum: `${displayNum}.${sIdx + 1}`, isFirst: sIdx === 0 });
+        partBySid.set(sid, part);
+      });
+    });
+  });
+
+  // Load/save independent UI state (sidebar collapsed, mode, open parts, open chapters)
+  const defaultState = {
+    collapsed: false,
+    mode: 'normal', // 'normal' | 'fast'
+    openParts: { A: true, B: false },
+    openChapters: { A01: true },
+  };
+  let ui = { ...defaultState };
+  try {
+    const saved = JSON.parse(localStorage.getItem(UI_KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      ui.collapsed = Boolean(saved.collapsed);
+      ui.mode = saved.mode === 'fast' ? 'fast' : 'normal';
+      ui.openParts = { A: true, B: false, ...(saved.openParts || {}) };
+      ui.openChapters = { ...(saved.openChapters || {}) };
+    }
+  } catch (e) {}
+
+  function saveUI() {
+    try {
+      localStorage.setItem(UI_KEY, JSON.stringify(ui));
+    } catch (e) {}
+  }
+
+  function isMobile() {
+    return window.matchMedia('(max-width: 900px)').matches;
+  }
+
+  // Create backdrop & reference dialog
+  document.body.classList.add('remix-enabled');
+
+  const backdrop = document.createElement('div');
+  backdrop.id = 'remix-backdrop';
+  backdrop.addEventListener('click', () => closeDrawer());
+  document.body.append(backdrop);
+
+  // Header: add sidebar toggle button & clean learner-facing brand
+  const headerBar = document.querySelector('header .bar');
+  const brand = document.querySelector('header .brand');
+  if (brand) brand.textContent = 'Pythonを読む';
+  const toggleBtn = document.createElement('button');
+  toggleBtn.id = 'remix-toc-toggle';
+  toggleBtn.type = 'button';
+  toggleBtn.setAttribute('aria-controls', 'nav');
+  if (headerBar) headerBar.prepend(toggleBtn);
+
+  function syncToggleUI() {
+    const navEl = document.getElementById('nav');
+    if (isMobile()) {
+      const open = navEl.classList.contains('drawer-open');
+      toggleBtn.textContent = open ? '✕ 目次を閉じる' : '☰ 目次';
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      backdrop.classList.toggle('is-open', open);
+    } else {
+      document.body.classList.toggle('remix-nav-collapsed', ui.collapsed);
+      toggleBtn.textContent = ui.collapsed ? '☰ 目次を開く' : '◀ 目次を隠す';
+      toggleBtn.setAttribute('aria-expanded', String(!ui.collapsed));
+      backdrop.classList.remove('is-open');
+    }
+  }
+
+  function closeDrawer() {
+    const navEl = document.getElementById('nav');
+    navEl.classList.remove('drawer-open');
+    syncToggleUI();
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    const navEl = document.getElementById('nav');
+    if (isMobile()) {
+      navEl.classList.toggle('drawer-open');
+    } else {
+      ui.collapsed = !ui.collapsed;
+      saveUI();
+    }
+    syncToggleUI();
+  });
+
+  window.addEventListener('resize', () => {
+    if (!isMobile()) {
+      document.getElementById('nav').classList.remove('drawer-open');
+    }
+    syncToggleUI();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const navEl = document.getElementById('nav');
+      if (isMobile() && navEl.classList.contains('drawer-open')) {
+        closeDrawer();
+        toggleBtn.focus();
+      }
+    }
+  });
+
+  // Build Reference Dialog (構文・演算子・組込み関数・メソッド・ファイルモード)
+  const refDialog = document.createElement('dialog');
+  refDialog.id = 'remix-ref-dialog';
+  refDialog.setAttribute('aria-label', 'リファレンス（構文・演算子・関数・メソッド）');
+  refDialog.innerHTML = `
+    <div class="dialog-head">
+      <strong>リファレンス（構文・演算子・関数）</strong>
+      <button id="remix-ref-close" type="button">閉じる</button>
+    </div>
+    <div class="dialog-body" id="remix-ref-body"></div>
+  `;
+  document.body.append(refDialog);
+  refDialog.querySelector('#remix-ref-close').addEventListener('click', () => refDialog.close());
+
+  function renderReference() {
+    const body = refDialog.querySelector('#remix-ref-body');
+    body.innerHTML = '';
+    const intro = document.createElement('p');
+    intro.textContent = 'よく使うPythonの構文・演算子・組込み関数・メソッド・ファイルモードの早見表です。「節へ」を押すと詳しい説明へ移動します。';
+    body.append(intro);
+    META.reference.forEach((sec) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'ref-section';
+      const h = document.createElement('h3');
+      h.textContent = sec.title;
+      wrap.append(h);
+      const tbl = document.createElement('table');
+      tbl.innerHTML = '<thead><tr><th>記述・名前</th><th>働き・注意点</th><th>解説</th></tr></thead><tbody></tbody>';
+      const tb = tbl.querySelector('tbody');
+      sec.items.forEach(([sym, desc, sid]) => {
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td');
+        td1.innerHTML = `<code>${esc(sym)}</code>`;
+        const td2 = document.createElement('td');
+        td2.textContent = desc;
+        const td3 = document.createElement('td');
+        const targetIdx = idxBySid.get(sid);
+        if (targetIdx !== undefined) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ref-jump';
+          const info = chapterBySid.get(sid);
+          b.textContent = info ? info.secNum : '節へ';
+          b.addEventListener('click', () => {
+            refDialog.close();
+            go(targetIdx);
+          });
+          td3.append(b);
+        }
+        tr.append(td1, td2, td3);
+        tb.append(tr);
+      });
+      wrap.append(tbl);
+      body.append(wrap);
+    });
+  }
+
+  // Rebuild clean mode/tool toolbar (separating 通常学習 / 短縮経路 / 用語辞典 / リファレンス / 検索 / 記録 / 実験室)
+  const toolbar = document.querySelector('.course-switch');
+  if (toolbar) {
+    const guideBtn = document.getElementById('guide-open');
+    const searchBtn = document.getElementById('section-search-open');
+    const recBtn = document.getElementById('records-open');
+    const labBtn = document.getElementById('lab-open');
+    const archBtn = toolbar.querySelector('[data-track="archive"]');
+    const mathBtn = toolbar.querySelector('[data-track="math"]');
+    const pyBtn = toolbar.querySelector('[data-track="python"]');
+    if (archBtn) archBtn.textContent = '旧資料（参照用）';
+    if (mathBtn) mathBtn.textContent = '情報数学（独立コース）';
+
+    const normalBtn = document.createElement('button');
+    normalBtn.id = 'remix-mode-normal';
+    normalBtn.type = 'button';
+    normalBtn.textContent = '通常学習';
+    normalBtn.addEventListener('click', () => {
+      ui.mode = 'normal';
+      saveUI();
+      if (lessons[index].track !== 'python') switchTrack('python');
+      else {
+        remixNav();
+        syncModeButtons();
+      }
+    });
+
+    const fastBtn = document.createElement('button');
+    fastBtn.id = 'remix-mode-fast';
+    fastBtn.type = 'button';
+    fastBtn.textContent = `短縮経路（${fastSet.size}節）`;
+    fastBtn.addEventListener('click', () => {
+      ui.mode = 'fast';
+      saveUI();
+      if (lessons[index].track !== 'python' || !fastSet.has(lessons[index].stable_id)) {
+        const firstFast = META.fastTrack.map((s) => idxBySid.get(s)).find((i) => i !== undefined);
+        if (firstFast !== undefined) go(firstFast);
+        else {
+          remixNav();
+          syncModeButtons();
+        }
+      } else {
+        remixNav();
+        syncModeButtons();
+      }
+    });
+
+    const refBtn = document.createElement('button');
+    refBtn.id = 'remix-ref-open';
+    refBtn.type = 'button';
+    refBtn.textContent = 'リファレンス';
+    refBtn.addEventListener('click', () => {
+      renderReference();
+      refDialog.showModal();
+    });
+
+    const sep = document.createElement('span');
+    sep.className = 'remix-toolbar-sep';
+
+    const extra = document.createElement('details');
+    extra.className = 'remix-extra-menu';
+    const extraSum = document.createElement('summary');
+    extraSum.textContent = 'その他のコース・案内 ▾';
+    const extraPanel = document.createElement('div');
+    extraPanel.className = 'remix-extra-panel';
+    if (guideBtn) { guideBtn.textContent = 'はじめに・使い方'; extraPanel.append(guideBtn); }
+    if (mathBtn) extraPanel.append(mathBtn);
+    if (archBtn) extraPanel.append(archBtn);
+    extra.append(extraSum, extraPanel);
+
+    toolbar.innerHTML = '';
+    if (pyBtn) pyBtn.remove();
+    toolbar.append(normalBtn, fastBtn, refBtn, sep);
+    if (searchBtn) toolbar.append(searchBtn);
+    if (recBtn) toolbar.append(recBtn);
+    if (labBtn) toolbar.append(labBtn);
+    toolbar.append(extra);
+  }
+
+  function syncModeButtons() {
+    const curTrack = lessons[index]?.track;
+    const nBtn = document.getElementById('remix-mode-normal');
+    const fBtn = document.getElementById('remix-mode-fast');
+    if (nBtn) {
+      const active = curTrack === 'python' && ui.mode === 'normal';
+      nBtn.setAttribute('aria-pressed', String(active));
+      nBtn.classList.toggle('remix-mode-active', active);
+    }
+    if (fBtn) {
+      const active = curTrack === 'python' && ui.mode === 'fast';
+      fBtn.setAttribute('aria-pressed', String(active));
+      fBtn.classList.toggle('remix-mode-active', active);
+    }
+  }
+
+  // Track-aware hierarchical sidebar renderer
+  let renderingNav = false;
+  function remixNav() {
+    if (renderingNav) return;
+    renderingNav = true;
+    try {
+      const navEl = document.getElementById('nav');
+      const cur = lessons[index];
+      const track = cur.track;
+      const curSid = cur.stable_id;
+      const curInfo = curSid ? chapterBySid.get(curSid) : null;
+
+      // Ensure active Part & Chapter stay open when navigating to a lesson
+      if (track === 'python' && curInfo) {
+        ui.openParts[curInfo.ch.partId] = true;
+        ui.openChapters[curInfo.ch.id] = true;
+      }
+
+      navEl.innerHTML = '';
+      const head = document.createElement('div');
+      head.className = 'remix-nav-head';
+      const headRow = document.createElement('div');
+      headRow.className = 'remix-nav-head-row';
+      const title = document.createElement('p');
+      title.className = 'remix-nav-title';
+      title.textContent =
+        track === 'math'
+          ? '情報数学（独立コース）'
+          : track === 'archive'
+          ? '旧資料（参照用）'
+          : '目次（二部制）';
+      headRow.append(title);
+
+      if (isMobile()) {
+        const xBtn = document.createElement('button');
+        xBtn.type = 'button';
+        xBtn.textContent = '閉じる';
+        xBtn.style.cssText = 'font-size:12px;padding:3px 8px;border:1px solid #d9e1e8;border-radius:5px;background:#fff;cursor:pointer;';
+        xBtn.addEventListener('click', closeDrawer);
+        headRow.append(xBtn);
+      }
+      head.append(headRow);
+
+      if (track === 'python') {
+        const actions = document.createElement('div');
+        actions.className = 'remix-nav-actions';
+        const expandAll = document.createElement('button');
+        expandAll.type = 'button';
+        expandAll.textContent = 'すべて展開';
+        expandAll.addEventListener('click', () => {
+          ui.openParts = { A: true, B: true };
+          chapterOrder.forEach((c) => (ui.openChapters[c.id] = true));
+          saveUI();
+          remixNav();
+        });
+        const curOnly = document.createElement('button');
+        curOnly.type = 'button';
+        curOnly.textContent = '現在章のみ';
+        curOnly.addEventListener('click', () => {
+          const info = curSid ? chapterBySid.get(curSid) : null;
+          ui.openParts = { A: info ? info.ch.partId === 'A' : true, B: info ? info.ch.partId === 'B' : false };
+          ui.openChapters = info ? { [info.ch.id]: true } : { A01: true };
+          saveUI();
+          remixNav();
+        });
+        actions.append(expandAll, curOnly);
+        head.append(actions);
+
+        if (ui.mode === 'fast') {
+          const badge = document.createElement('div');
+          badge.className = 'remix-nav-badge';
+          badge.textContent = `短縮経路で表示中（重要${fastSet.size}節）。必須説明は通常学習と同一です。`;
+          head.append(badge);
+        }
+      }
+      navEl.append(head);
+
+      if (track === 'python') {
+        META.parts.forEach((part) => {
+          const pDetails = document.createElement('details');
+          pDetails.className = 'remix-part';
+          pDetails.dataset.part = part.id;
+          pDetails.open = Boolean(ui.openParts[part.id]);
+          pDetails.addEventListener('toggle', () => {
+            ui.openParts[part.id] = pDetails.open;
+            saveUI();
+          });
+
+          const pSum = document.createElement('summary');
+          const pLabel = document.createElement('span');
+          pLabel.textContent = part.title;
+          const pChapters = chapterOrder.filter((c) => c.partId === part.id);
+          const totalSecs = pChapters.reduce(
+            (acc, c) =>
+              acc +
+              c.sections.filter((sid) => ui.mode !== 'fast' || fastSet.has(sid)).length,
+            0
+          );
+          const pCount = document.createElement('span');
+          pCount.className = 'remix-part-count';
+          pCount.textContent = `${totalSecs}節`;
+          pSum.append(pLabel, pCount);
+          pDetails.append(pSum);
+
+          const pBody = document.createElement('div');
+          pBody.className = 'remix-part-body';
+          if (part.note) {
+            const note = document.createElement('p');
+            note.className = 'remix-part-note';
+            note.textContent = part.note;
+            pBody.append(note);
+          }
+
+          pChapters.forEach((ch) => {
+            const shownSids = ch.sections.filter((sid) => ui.mode !== 'fast' || fastSet.has(sid));
+            if (shownSids.length === 0) return;
+            const cDetails = document.createElement('details');
+            cDetails.className = 'remix-chapter';
+            cDetails.dataset.chapter = ch.id;
+            const hasCur = curInfo && curInfo.ch.id === ch.id;
+            if (hasCur) cDetails.classList.add('has-current');
+            cDetails.open = Boolean(ui.openChapters[ch.id]);
+            cDetails.addEventListener('toggle', () => {
+              ui.openChapters[ch.id] = cDetails.open;
+              saveUI();
+            });
+
+            const cSum = document.createElement('summary');
+            cSum.textContent = ch.displayTitle;
+            cDetails.append(cSum);
+
+            const list = document.createElement('div');
+            list.className = 'remix-chapter-list';
+            ch.sections.forEach((sid, sIdx) => {
+              if (ui.mode === 'fast' && !fastSet.has(sid)) return;
+              const li = idxBySid.get(sid);
+              if (li === undefined) return;
+              const item = lessons[li];
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'remix-lesson-btn';
+              if (li === index) b.setAttribute('aria-current', 'page');
+
+              const num = document.createElement('span');
+              num.className = 'remix-sec-num';
+              num.textContent = `${ch.displayNum}.${sIdx + 1}`;
+              const txt = document.createElement('span');
+              txt.textContent = item.title;
+              b.append(num, txt);
+
+              if (ui.mode === 'normal' && fastSet.has(sid)) {
+                const dot = document.createElement('span');
+                dot.className = 'remix-ft-dot';
+                dot.title = '短縮経路の対象節';
+                dot.textContent = '★';
+                b.append(dot);
+              }
+              const st = states[item.id];
+              if (st) {
+                const mk = document.createElement('span');
+                mk.className = 'remix-sec-mark';
+                mk.textContent = st === 'done' ? '✓' : '・';
+                b.append(mk);
+              }
+              b.addEventListener('click', () => {
+                go(li);
+                if (isMobile()) closeDrawer();
+              });
+              list.append(b);
+            });
+            cDetails.append(list);
+            pBody.append(cDetails);
+          });
+
+          pDetails.append(pBody);
+          navEl.append(pDetails);
+        });
+      } else {
+        const backBtn = document.createElement('button');
+        backBtn.type = 'button';
+        backBtn.className = 'remix-lesson-btn';
+        backBtn.textContent = '← 本編（第Ⅰ部・第Ⅱ部）へ戻る';
+        backBtn.addEventListener('click', () => switchTrack('python'));
+        navEl.append(backBtn);
+
+        lessons.forEach((item, i) => {
+          if (item.track !== track) return;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'remix-lesson-btn';
+          if (i === index) b.setAttribute('aria-current', 'page');
+          b.textContent = `${learningLabel(item)} ${item.title}`;
+          b.addEventListener('click', () => {
+            go(i);
+            if (isMobile()) closeDrawer();
+          });
+          navEl.append(b);
+        });
+      }
+
+      syncModeButtons();
+      syncToggleUI();
+    } finally {
+      renderingNav = false;
+    }
+  }
+
+  // Enhance lesson header breadcrumb, chapter intro banner, and chapter-end question list
+  function enhanceLesson() {
+    const cur = lessons[index];
+    const main = document.getElementById('lesson');
+    if (!cur || !main) return;
+
+    // 1. Clean learner-facing breadcrumb matching the two-part hierarchy
+    const eyebrow = main.querySelector('.eyebrow');
+    if (eyebrow && cur.track === 'python' && cur.stable_id) {
+      const info = chapterBySid.get(cur.stable_id);
+      if (info) {
+        eyebrow.textContent = `${info.ch.partTitle} ／ ${info.ch.displayTitle} ／ ${info.secNum}`;
+      }
+    }
+
+    // 2. Chapter Intro Banner on first section of each chapter (non-collapsed)
+    if (cur.track === 'python' && cur.stable_id && !main.querySelector('.remix-chapter-intro')) {
+      const info = chapterBySid.get(cur.stable_id);
+      const introText = info && META.chapterIntros[info.ch.id];
+      if (info && info.isFirst && introText) {
+        const box = document.createElement('section');
+        box.className = 'remix-chapter-intro';
+        box.setAttribute('aria-label', `${info.ch.displayTitle}の導入`);
+        box.innerHTML = `<h2>${esc(info.ch.displayTitle)}の導入</h2><p>${esc(introText)}</p>`;
+        const h1 = main.querySelector('h1');
+        if (h1) h1.before(box);
+      }
+    }
+
+    // 3. Chapter-end / multi-question list & clear optional markers
+    const exercises = [...main.querySelectorAll('section.exercise')];
+    exercises.forEach((ex, i) => {
+      const qData = i === 0 ? cur : (cur.extra_questions || [])[i - 1];
+      if (!qData) return;
+      ex.id = ex.id || `remix-q-${i}`;
+      const h2 = ex.querySelector('h2');
+      if (h2 && qData.required === false && !h2.querySelector('.remix-optional-pill')) {
+        const pill = document.createElement('span');
+        pill.className = 'remix-optional-pill';
+        pill.textContent = '任意・飛ばしてよい';
+        h2.append(pill);
+      }
+    });
+
+    if (exercises.length >= 2 && !main.querySelector('.remix-q-nav') && (cur.practice_count || exercises.length >= 5)) {
+      const navBox = document.createElement('div');
+      navBox.className = 'remix-q-nav';
+      navBox.setAttribute('aria-label', '問題一覧');
+      const nt = document.createElement('p');
+      nt.className = 'remix-q-nav-title';
+      const reqCount = [cur, ...(cur.extra_questions || [])].filter((q) => q.required !== false).length;
+      const optCount = exercises.length - reqCount;
+      nt.textContent = `このページの問題一覧（全${exercises.length}問：必須${reqCount}・任意${optCount}）`;
+      const chips = document.createElement('div');
+      chips.className = 'remix-q-chips';
+      exercises.forEach((ex, i) => {
+        const qData = i === 0 ? cur : (cur.extra_questions || [])[i - 1];
+        const isOpt = qData && qData.required === false;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = `問${i + 1}${isOpt ? '（任意）' : ''}`;
+        if (isOpt) b.classList.add('is-optional');
+        b.addEventListener('click', () => ex.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        chips.append(b);
+      });
+      navBox.append(nt, chips);
+      exercises[0].before(navBox);
+    }
+
+    // 4. Clean internal labels inside any prose footer if present
+    main.querySelectorAll('.eyebrow').forEach((el) => {
+      el.textContent = el.textContent.replaceAll('再設計R6', 'Pythonを読む').replaceAll('R7-pilot1', '');
+    });
+  }
+
+  // Wrap existing nav() and render() cleanly
+  window.nav = remixNav;
+  const origRender = window.render;
+  window.render = function () {
+    origRender();
+    enhanceLesson();
+  };
+
+  // Run immediately for initial load
+  remixNav();
+  enhanceLesson();
+})();

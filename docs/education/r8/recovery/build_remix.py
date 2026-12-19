@@ -1,0 +1,360 @@
+"""Build isolated Remix HTML (two-part collapsible UI + representative substantive revisions).
+
+Reuses pinned R7 source + v13 recovery edits via build_comparison.py helpers without touching
+frozen prototypes, Part II/math content, or production files.
+"""
+from pathlib import Path
+import copy, hashlib, html, json, re, shutil, subprocess, sys, tempfile
+
+ROOT = Path(__file__).resolve().parents[4]
+HERE = Path(__file__).resolve().parent
+SOURCE = "cbfe88b3b37b0dec5281a5292a8288455d9d1ab6"
+
+# Import build_comparison helpers (read-only reuse)
+sys.path.insert(0, str(HERE))
+import build_comparison as bc  # noqa: E402
+
+PART_TITLES = {
+    "A": ("第Ⅰ部 Pythonとプログラミング", "基本の実行・データ・制御・関数・クラス・ファイルまでを順読で理解します。"),
+    "B": ("第Ⅱ部 ソフトウェア開発とAI協働", "環境・Git・通信・SQL・安全性・運用・AI協働の読み方（本文は固定資産をそのまま収録）。"),
+}
+
+CHAPTER_INTROS = {
+    "A01": "ここではプログラムを「入力・処理・出力」の仕組みとして捉え、短いPythonコードの実行結果を目で追えるようにします。未経験でも大丈夫です。",
+    "A02": "数と文字列、式と演算子、優先順位を区別し、「画面に出た見た目」ではなくPythonが扱う値の型を正確に読めるようにします。",
+    "A03": "名前に値を結び付ける代入と再束縛を学びます。第9章で扱う「共有されたリストの変更」の土台になる大切な章です。",
+    "A04": "用意された関数を呼ぶことと、自分で関数を定義すること（引数・戻り値・局所名）を区別します。",
+    "A05": "条件の真偽に応じて実行経路を分ける仕組みを学びます。境界の誤りや短絡評価（右側が評価されない条件）もここで扱います。",
+    "A06": "小数表現の限界、文字コード（UTF-8）、書式指定など、データをコンピュータ内部で扱うときの注意点を整理します。",
+    "A07": "リスト・タプル・辞書・集合の特徴と使い分けを学び、複数のデータを整理して扱えるようにします。",
+    "A08": "forとwhileで同じ処理を繰り返し、合計・件数・絞り込みなどの途中状態を追えるようにします。",
+    "A09": "第3章の再束縛から一歩進み、複数の名前が同じ可変オブジェクトを共有すると何が起きるか、コピーの深さや辞書キーの条件まで整理します。",
+    "A10": "処理の分割、名前が見える範囲（スコープ）、可変な既定値の共有、副作用、再帰、関数を値として渡す書き方を読み解きます。",
+    "A11": "文字・トークン・構文・論理行・式と文・優先順位と評価順を体系化し、AIが書いた簡潔な記法も通常の文へ展開して読めるようにします。",
+    "A12": "反復を進める仕組み（イテレータ）と必要時に値を作る遅延評価（yield・ジェネレータ）、そして簡潔記法の総仕上げをまとめて確認します。",
+    "A13": "構文エラー・実行時例外・論理誤りを見分け、トレースバックの読み方・例外処理・入力検証・テスト（境界値とassert）で正しさを確かめます。",
+    "A14": "関連するデータと処理をまとめるクラス、インスタンス属性とクラス属性の共有、継承・dataclass・型注釈の契約の読み方を学びます。",
+    "A15": "複数ファイル（module/import）、標準ライブラリ、CSV/JSONファイルの読み書きと、上書き・失敗時のデータ保全を扱います。",
+    "A16": "これまで学んだ読解力と検証力を合わせ、複数ファイル構成や小さなデータ処理の仕様適合を総合的に判断します。",
+}
+
+REFERENCE_DATA = [
+    {
+        "title": "よく使う構文",
+        "items": [
+            ("if / elif / else", "条件の真偽に応じて実行する本体を切り替える。コロンと字下げで所属を示す。", "if-else"),
+            ("for x in 対象:", "反復可能な対象から要素を順に一つずつ取り出して繰り返す。", "for-items"),
+            ("while 条件:", "条件が真の間だけ本体を繰り返す。終了に近づく更新を確認する。", "while-loop"),
+            ("def 名前(引数):", "関数を定義する。既定値はdef文の実行時に一度だけ評価される。", "defaults"),
+            ("return 値", "関数を終了し、呼び出し側へ値を返す。省略時はNoneを返す。", "return-value"),
+            ("class 名前:", "状態（属性）と処理（メソッド）をまとめるクラスを定義する。", "class-attributes"),
+            ("try / except / else / finally", "例外の捕捉、正常時処理、成否を問わない後始末を書き分ける。", "raise-cleanup"),
+            ("with open(...) as f:", "ブロック終了時（例外時含む）にファイルを自動で閉じる。", "with-file"),
+            ("yield 値", "値を一つ返して一時停止し、次のnext()で再開するジェネレータを作る。", "lazy"),
+            ("if (n := 式) > 0:", "代入式。値を名前に結び付けながら式の結果としても返す。", "assign-advanced"),
+        ],
+    },
+    {
+        "title": "主な演算子・記号",
+        "items": [
+            ("= と ==", "=は名前への代入、==は値が等しいかの比較。混同に注意。", "compare"),
+            ("is と is not", "同じ一つのオブジェクト（同一性）を指すかの判定。None判定にも使う。", "identity"),
+            ("+= と +", "リストの+=は共有対象を書き換える場合がある。+は新しいリストを作る。", "sharing"),
+            ("and / or / not", "論理演算。andは左が偽、orは左が真なら右側を評価しない（短絡評価）。", "short-circuit"),
+            ("in / not in", "要素・キー・部分文字列が含まれているかを調べる。", "dictionary"),
+            ("// と %", "床除算（小さい側の整数へ丸める）と剰余（余り）。", "arith"),
+        ],
+    },
+    {
+        "title": "主な組込み関数・メソッド",
+        "items": [
+            ("print(値)", "画面へ表示する。print全体の戻り値はNone。", "run"),
+            ("len(対象)", "文字列・リスト・辞書・バイト列などの要素数（長さ）を返す。", "call"),
+            ("type(対象) / isinstance(対象, 型)", "型そのものを取得／サブクラスを含めて型判定する。", "object-model"),
+            ("int() / float() / str() / bool()", "型変換。int('abc')のように解釈できない値はValueError。", "convert"),
+            ("list.append(x)", "末尾に1要素を追加して元のリストを変更する。戻り値はNone。", "sharing"),
+            ("list.copy() / a[:]", "外側だけを新しく作る浅いコピー。内側リストは共有される。", "copy"),
+            ("dict.get(k, 既定値)", "キーがないときにKeyErrorを起こさず既定値を返す。", "dictionary"),
+            ("iter(対象) / next(it, 既定値)", "進行状態を扱うイテレータを取得し、要素を一つずつ進める。", "iteration"),
+            ("json.dumps() / json.loads()", "Python値⇄JSON文字列を変換する（s=string）。", "json"),
+            ("re.fullmatch(型, 文字列)", "文字列全体がパターンに一致するか調べ、合わなければNone。", "regex"),
+        ],
+    },
+    {
+        "title": "ファイルモード（open）",
+        "items": [
+            ("'r'", "読取り専用。存在しないとFileNotFoundError。", "file-io"),
+            ("'w'", "書込み用。既存ファイルを開いた時点で内容を消去（切詰め）する。", "file-errors"),
+            ("'x'", "新規作成専用。既存ファイルがあれば失敗して上書きを防ぐ。", "file-io"),
+            ("'a'", "追記用。既存内容の末尾へ書き足す。", "file-io"),
+        ],
+    },
+]
+
+
+def apply_remix_edits(cand):
+    """Apply representative substantive revisions with strict non-compression & asset preservation checks."""
+    rev = json.loads((HERE / "remix-rep-revisions.json").read_text(encoding="utf-8"))
+    out = copy.deepcopy(cand)
+    by = {l["stable_id"]: l for l in out if l.get("stable_id")}
+
+    def plain(s):
+        return re.sub(r"\s+", "", html.unescape(re.sub(r"<[^>]+>", "", s)))
+
+    def assets(s):
+        return (
+            re.findall(r'data-reviewed-term="([^"]+)"', s),
+            re.findall(r"<(?:pre|svg)\b.*?</(?:pre|svg)>", s, re.S),
+            re.findall(r'<div[^>]*\bid="[^"]+"[^>]*>', s),
+        )
+
+    for r in rev.get("replacements", []):
+        l = by[r["id"]]
+        old, new = r["old"], r["html"]
+        assert old and l["body"].count(old) == 1, ("replacement anchor", r["id"])
+        assert len(plain(new)) >= len(plain(old)), ("compression", r["id"])
+        assert assets(old) == assets(new), ("asset changed", r["id"])
+        assert not re.search(r"<(?:script|style|iframe|object|link)\b|\bon\w+\s*=", new, re.I)
+        l["body"] = l["body"].replace(old, new, 1)
+
+    for ins in rev.get("insertions", []):
+        l = by[ins["id"]]
+        anc, add = ins["anchor"], ins["html"]
+        assert anc and l["body"].count(anc) == 1, ("insertion anchor", ins["id"], l["body"].count(anc))
+        assert not re.search(r"<(?:script|style|iframe|object|link)\b|\bon\w+\s*=", add, re.I)
+        l["body"] = l["body"].replace(anc, add + anc, 1)
+
+    return out
+
+
+def build_meta():
+    mig = json.loads((ROOT / "docs/education/r8/MIGRATION.json").read_text(encoding="utf-8"))
+    parts = []
+    for pid, (ptitle, pnote) in PART_TITLES.items():
+        chs = []
+        for c in mig["chapters"]:
+            if c["part"] != pid:
+                continue
+            secs = [s["stable_id"] for s in c["sections"]]
+            # Apply H1 decision 1A: place syntax2-check at the end of A12 (after iteration & lazy)
+            if c["id"] == "A11":
+                secs = [x for x in secs if x != "syntax2-check"]
+            elif c["id"] == "A12":
+                secs = secs + ["syntax2-check"]
+            chs.append({"id": c["id"], "title": c["title"], "sections": secs})
+        parts.append({"id": pid, "title": ptitle, "note": pnote, "chapters": chs})
+    return {
+        "parts": parts,
+        "fastTrack": mig["fast_track"]["candidate"],
+        "chapterIntros": CHAPTER_INTROS,
+        "reference": REFERENCE_DATA,
+    }
+
+
+def main():
+    out = Path(sys.argv[1]).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        old = Path(tmp) / "r7"
+        subprocess.run(["git", "worktree", "add", "--detach", str(old), SOURCE], cwd=ROOT, check=True)
+        try:
+            bc.run_build(old, "scripts/build_redesign_r3.py")
+            original = (old / "r3-build/index.html").read_text(encoding="utf-8")
+            m, base = bc.data(original, "data")
+
+            # Apply existing verified R8 recovery patches (v9–v13) via build_comparison.py
+            for l in base:
+                if l.get("stable_id") not in bc.BATCH:
+                    continue
+                qs = [l] + l.get("extra_questions", [])
+                assert len(qs) == len(bc.BATCH[l["stable_id"]])
+                for i, (q, why) in enumerate(zip(qs, bc.BATCH[l["stable_id"]])):
+                    bc.PATCH["feedback"].append(
+                        dict(
+                            id=l["stable_id"],
+                            index=i,
+                            replace=[
+                                why
+                                + (
+                                    ""
+                                    if j == q["correct"]
+                                    else "\n\n選んだ答えについて："
+                                    + bc.NOTES.get(
+                                        l["stable_id"] + "/" + str(i) + "/" + str(j),
+                                        fb.removeprefix("正解。"),
+                                    )
+                                )
+                                for j, fb in enumerate(q["feedback"])
+                            ],
+                            review=[
+                                next(
+                                    t["id"]
+                                    for t in base
+                                    if t.get("stable_id") == bc.LATER_REVIEW[l["stable_id"]][i]
+                                )
+                            ]
+                            if l["stable_id"] in bc.LATER_REVIEW
+                            else [l["id"]],
+                            reason="実際のコードに対応した正答への導出を補う",
+                        )
+                    )
+            cand_v13 = bc.expected(base, bc.PATCH)
+
+            # Verify Part II and math remain frozen BEFORE applying Part I remix revisions
+            part1 = set(json.loads((HERE / "part1-ids.json").read_text(encoding="utf-8")))
+            frozen = json.loads((HERE / "part2-frozen.json").read_text(encoding="utf-8"))
+            cand = apply_remix_edits(cand_v13)
+            for l in cand:
+                if l.get("stable_id") not in part1:
+                    h = hashlib.sha256(json.dumps(l, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+                    assert h == frozen[l["id"]], ("frozen content modified!", l["id"])
+            print("PASS Part II and mathematics strictly frozen at v7", flush=True)
+
+            # Verify remix revisions only touched intended Part I representative sections
+            changed_sids = [a["stable_id"] for a, b in zip(cand_v13, cand) if a["body"] != b["body"]]
+            assert set(changed_sids) == {"sharing", "short-circuit", "defaults", "class-attributes", "json"}, changed_sids
+            print("PASS representative substantive revisions applied:", changed_sids, flush=True)
+
+            # Embed data & existing review-link addon
+            result = original[: m.start(2)] + bc.encode(cand) + original[m.end(2) :]
+            review = {
+                next(l["id"] for l in base if l.get("stable_id") == p["id"]) + "/" + str(p["index"]): p["review"]
+                for p in bc.PATCH["feedback"]
+            }
+            addon = """<script>
+(()=>{
+const traces=TRACES, targets=REVIEW, stack=[];
+const feedbackAt=i=>document.getElementById(i===0?'feedback':'extra-'+(i-1));
+const cardAt=i=>feedbackAt(i)?.closest('.exercise');
+const rec=(id,i)=>JSON.stringify(records[id+'/'+i]??null);
+function snapshot(id){
+ return [...document.querySelectorAll('main .exercise')].map((card,i)=>{
+  const f=feedbackAt(i);
+  return {i,text:f?.textContent||'',pressed:[...card.querySelectorAll('.answer-option')].map(b=>b.getAttribute('aria-pressed')),record:rec(id,i),label:card.querySelector('.previous-answer')?.textContent||''};
+ }).filter(x=>x.text.trim());
+}
+function restore(frame){
+ for(const a of frame.answers){
+  const f=feedbackAt(a.i), card=cardAt(a.i);
+  if(!f||!card||f.textContent.trim()||rec(frame.id,a.i)!==a.record)continue;
+  [...card.querySelectorAll('.answer-option')].forEach((b,j)=>b.setAttribute('aria-pressed',a.pressed[j]||'false'));
+  f.textContent=a.text;
+  const label=card.querySelector('.previous-answer');
+  if(label&&a.label)label.textContent=a.label;
+ }
+}
+function navigate(id,i){
+ const l=lessons[index];
+ stack.push({id:l.id,i,answers:snapshot(l.id)});
+ if(id!==l.id)go(lessons.findIndex(x=>x.id===id));
+ draw();
+ const ret=document.getElementById(id===l.id?'recovery-self-back':'recovery-back');
+ if(ret){ret.focus({preventScroll:true});ret.scrollIntoView({block:'start'});}
+}
+function back(){
+ const frame=stack.pop();
+ if(!frame)return;
+ if(lessons[index].id!==frame.id)go(lessons.findIndex(x=>x.id===frame.id));
+ restore(frame);
+ draw();
+ const card=cardAt(frame.i);
+ if(card){
+  const focus=card.querySelector('.answer-option[aria-pressed="true"]')||card.querySelector('.answer-option');
+  focus?.focus({preventScroll:true});
+  card.scrollIntoView({block:'start'});
+ }
+}
+function draw(){
+ const l=lessons[index],prose=document.getElementById('lesson-prose');
+ if(!l||!prose)return;
+ [l,...(l.extra_questions||[])].forEach((q,i)=>{
+  const f=feedbackAt(i), trace=traces[l.id+'/'+i];
+  if(trace&&f?.textContent.trim()&&!f.parentElement.querySelector('[data-lines="'+i+'"]')){
+   const box=document.createElement('div');box.dataset.lines=i;box.innerHTML=trace;f.after(box);
+  }
+ });
+ for(const [k,ids] of Object.entries(targets)){
+  if(!k.startsWith(l.id+'/'))continue;
+  const i=Number(k.split('/')[1]),f=feedbackAt(i);
+  if(!f||!f.textContent.trim()||document.getElementById('recovery-links-'+i))continue;
+  const d=document.createElement('div');d.id='recovery-links-'+i;d.className='actions';
+  const p=document.createElement('p');p.textContent='復習する節（本文の説明に戻る）';d.append(p);
+  for(const id of ids){
+   const t=lessons.find(x=>x.id===id),b=document.createElement('button');
+   b.type='button';b.textContent=id.replace('R3-','')+' '+t.title;
+   b.onclick=()=>navigate(id,i);
+   d.append(b);
+  }
+  f.after(d);
+ }
+ const frame=stack.at(-1), wanted=frame?(frame.id===l.id?'recovery-self-back':'recovery-back'):null;
+ for(const id of ['recovery-back','recovery-self-back']){
+  if(id!==wanted)document.getElementById(id)?.remove();
+ }
+ if(frame&&!document.getElementById(wanted)){
+  const b=document.createElement('button');b.id=wanted;b.type='button';
+  b.textContent='元の問題に戻る（'+frame.id.replace('R3-','')+'）';
+  b.onclick=back;prose.before(b);
+ }
+}
+new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:true,subtree:true,characterData:true});draw();
+})();
+</script>""".replace("REVIEW", bc.encode(review)).replace("TRACES", bc.encode(bc.question_guides(cand[:27])))
+
+            # Use isolated storage namespace for remix
+            for key in (
+                "py-r6-candidate-v1-progress",
+                "py-r6-candidate-v1-records",
+                "python-yomu-progress-r6-candidate-v1",
+                "python-progress-r6-candidate-v1.json",
+            ):
+                assert key in result, key
+                result = result.replace(key, key + "-remix-v1")
+
+            # Clean learner-facing document title and header brand
+            result = result.replace(
+                '<span class="brand">Pythonを読む ｜ R6・第1〜28章 改訂候補（R7-pilot1）</span',
+                '<span class="brand">Pythonを読む</span',
+                1,
+            )
+            result = re.sub(r"<title>.*?</title>", "<title>Pythonを読む</title>", result, count=1, flags=re.S)
+
+            # Reuse unified dictionary cards (220 detailed entries)
+            result = bc.shared_cards(result)
+
+            # Inject Remix CSS & JS
+            remix_css = (HERE / "remix_ui.css").read_text(encoding="utf-8")
+            remix_js = (HERE / "remix_ui.js").read_text(encoding="utf-8").replace(
+                "__REMIX_META__", bc.encode(build_meta())
+            )
+            result = result.replace("</head>", f"<style>{remix_css}</style></head>", 1)
+            result = result.replace("</body>", f"{addon}<script>{remix_js}</script></body>", 1)
+
+            target_html = out / "python-yomu-remix.html"
+            target_html.write_text(result, encoding="utf-8", newline="\n")
+
+            # Also copy comparison target baseline if available
+            sha = hashlib.sha256(result.encode("utf-8")).hexdigest()
+            print(f"BUILT {target_html} ({len(result)} chars, sha256={sha})", flush=True)
+            (out / "remix-evidence.json").write_text(
+                json.dumps(
+                    {
+                        "source": SOURCE,
+                        "changed_sections": changed_sids,
+                        "part2_math_frozen": True,
+                        "html_bytes": target_html.stat().st_size,
+                        "sha256": sha,
+                        "browser": "pending",
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                encoding="utf-8",
+                newline="\n",
+            )
+        finally:
+            subprocess.run(["git", "worktree", "remove", "--force", str(old)], cwd=ROOT, check=False)
+
+
+if __name__ == "__main__":
+    main()

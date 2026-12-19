@@ -1,0 +1,99 @@
+{
+  "schema": "r8-remix-rep-revisions-v1",
+  "purpose": "代表範囲（入門外・名前/代入/共有・条件分岐・可変既定値・クラス属性・JSON）の実質改稿。既存資産を保持し、説明不足・唐突な導入・概念接続・図解・具体例を補う。",
+  "insertions": [
+    {
+      "id": "sharing",
+      "anchor": "<p>元の在庫記録をaで管理しています。",
+      "html": "<p>第3章では、<code>a = 3</code> のように名前に数値を結び付け、別の値を代入すると名前が新しい対象を指し直す（再束縛）ことを学びました。ここでは、リストのように<strong>作ったあとで中身を書き換えられるデータ</strong>を二つの名前から扱うと何が起きるかを追いかけます。</p>",
+      "reason": "第3章の再束縛から可変オブジェクトの共有参照への接続を先に明示"
+    },
+    {
+      "id": "sharing",
+      "anchor": "<p>表は各文の実行直後の参照先を示します。",
+      "html": "<p>次の図では、上の段で <code>b = a</code> の直後、真ん中の段で <code>a.append(2)</code> の直後、下の段で <code>a = [9]</code> の直後を比べています。左の白い枠が名前（<code>a</code>・<code>b</code>）、右の枠がメモリ上のリスト（ラベルA・B）、矢印が「どの名前がどのリストを指しているか」です。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 600 264\" width=\"600\" height=\"264\" role=\"img\" aria-label=\"参照共有と再束縛の3段階の図\"><text x=\"12\" y=\"20\" font-size=\"13\" font-weight=\"700\" fill=\"#14364a\">① b = a の直後</text><rect x=\"24\" y=\"28\" width=\"52\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"50\" y=\"45\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e2933\">a</text><rect x=\"24\" y=\"58\" width=\"52\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"50\" y=\"75\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e2933\">b</text><rect x=\"220\" y=\"36\" width=\"130\" height=\"38\" rx=\"6\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"285\" y=\"60\" text-anchor=\"middle\" font-size=\"13\" fill=\"#14364a\">A: [1]</text><line x1=\"76\" y1=\"40\" x2=\"218\" y2=\"49\" stroke=\"#1d5d82\" stroke-width=\"1.6\"/><polygon points=\"218,49 210,44 210,52\" fill=\"#1d5d82\"/><line x1=\"76\" y1=\"70\" x2=\"218\" y2=\"61\" stroke=\"#4b7f9e\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><polygon points=\"218,61 210,58 210,66\" fill=\"#4b7f9e\"/><text x=\"370\" y=\"60\" font-size=\"12\" fill=\"#526271\">同じ箱Aを共有</text><text x=\"12\" y=\"106\" font-size=\"13\" font-weight=\"700\" fill=\"#14364a\">② a.append(2) の直後</text><rect x=\"24\" y=\"114\" width=\"52\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"50\" y=\"131\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e2933\">a</text><rect x=\"24\" y=\"144\" width=\"52\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"50\" y=\"161\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e2933\">b</text><rect x=\"220\" y=\"122\" width=\"130\" height=\"38\" rx=\"6\" fill=\"#fdf6e7\" stroke=\"#b87c19\" stroke-width=\"2\"/><text x=\"285\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#5c4310\">A: [1, 2]</text><line x1=\"76\" y1=\"126\" x2=\"218\" y2=\"135\" stroke=\"#1d5d82\" stroke-width=\"1.6\"/><polygon points=\"218,135 210,130 210,138\" fill=\"#1d5d82\"/><line x1=\"76\" y1=\"156\" x2=\"218\" y2=\"147\" stroke=\"#4b7f9e\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><polygon points=\"218,147 210,144 210,152\" fill=\"#4b7f9e\"/><text x=\"370\" y=\"146\" font-size=\"12\" fill=\"#8a5b10\">矢印は同じ・中身が変化</text><text x=\"12\" y=\"192\" font-size=\"13\" font-weight=\"700\" fill=\"#14364a\">③ a = [9] の直後</text><rect x=\"24\" y=\"200\" width=\"52\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"50\" y=\"217\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e2933\">a</text><rect x=\"24\" y=\"230\" width=\"52\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"50\" y=\"247\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e2933\">b</text><rect x=\"220\" y=\"196\" width=\"130\" height=\"26\" rx=\"6\" fill=\"#edf7ed\" stroke=\"#2f6f3e\" stroke-width=\"1.6\"/><text x=\"285\" y=\"214\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#1f4d2b\">B: [9]</text><rect x=\"220\" y=\"229\" width=\"130\" height=\"26\" rx=\"6\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"285\" y=\"247\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#14364a\">A: [1, 2]</text><line x1=\"76\" y1=\"212\" x2=\"218\" y2=\"209\" stroke=\"#2f6f3e\" stroke-width=\"1.6\"/><polygon points=\"218,209 210,205 210,213\" fill=\"#2f6f3e\"/><line x1=\"76\" y1=\"242\" x2=\"218\" y2=\"242\" stroke=\"#4b7f9e\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><polygon points=\"218,242 210,238 210,246\" fill=\"#4b7f9e\"/><text x=\"370\" y=\"230\" font-size=\"12\" fill=\"#1f4d2b\">aの矢印だけ新箱Bへ移動</text></svg><figcaption>appendは箱の中身を変え、代入（=）は名前の矢印を付け替える。bの矢印は②でも③でも動かない。</figcaption></figure>",
+      "reason": "内容変更と再束縛を視覚的に区別する専用図解と先行説明を追加"
+    },
+    {
+      "id": "sharing",
+      "anchor": "<h3>整数とリストの複合代入</h3>",
+      "html": "<p><code>a += [1]</code> と <code>a = a + [1]</code> は見た目がよく似ていますが、共有している他の名前（ここでは <code>b</code>）から見える結果が変わることがあります。この差がAI生成コードの見落としやすい落とし穴です。</p>",
+      "reason": "複合代入の節に入る前に学ぶ必要性と類似記法の注意を示す"
+    },
+    {
+      "id": "short-circuit",
+      "anchor": "<p>people &gt; 0 と 1200 / people &lt;= 500 の二つの",
+      "html": "<p>まず、もし順番に気にせず <code>1200 / 0</code> をそのまま計算すると、Pythonは「0では割れない」と判断して <code>ZeroDivisionError</code> で処理を停止します。そのため、割り算を行う<strong>前に</strong>「人数が0より大きいか」を確かめる仕組みが必要になります。</p>",
+      "reason": "短絡評価の必要性を具体的なエラー原因から導く"
+    },
+    {
+      "id": "short-circuit",
+      "anchor": "<div id=\"r7-choice-model\" class=\"demo\"></div>",
+      "html": "<p>下の操作欄では、まず <strong>0</strong> を選んで「右が未評価」になることを確かめてから、<strong>2</strong>（左True・右False）と <strong>3</strong>（左True・右True）へ切り替えて結果を比べてみてください。</p>",
+      "reason": "対話デモを見る順序と観察ポイントを先行提示"
+    },
+    {
+      "id": "short-circuit",
+      "anchor": "<pre><code>def check():\n    print(\"確認\")\n    return True",
+      "html": "<p>次の <code>check()</code> は、実行されたこと自体が目で見えるように <code>print(\"確認\")</code> を入れた観察用の関数です。画面に「確認」が出なければ、その関数は呼び出されていないと分かります。</p>",
+      "reason": "突然現れるcheck()関数の役割と観察方法を先に説明"
+    },
+    {
+      "id": "defaults",
+      "anchor": "<p>既定値の式（ここでは <code>[]</code>）は、関数を呼ぶたびではなく、",
+      "html": "<p>イメージとして、<code>def</code> 文は「申請書のひな形を1枚印刷する作業」、関数呼び出しは「そのひな形を使うたびの記入」にあたります。既定値に <code>[]</code> を書くのは、<strong>ひな形の角に同じ付箋を1枚だけ貼り付けて全員で使い回す</strong>のと同じです。</p>",
+      "reason": "定義時評価と共有を日常のたとえで直感的に理解させる"
+    },
+    {
+      "id": "defaults",
+      "anchor": "<h3>省略時に新しい対象を作る</h3>",
+      "html": "<p>次の図は、上段が <code>items=[]</code>（定義時に1回だけ箱を作る）、下段が <code>items=None</code> と関数内の <code>if</code>（呼ぶたびに新しい箱を作る）の比較です。矢印が同じ箱へ向かうか、別々の箱へ向かうかに注目してください。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 600 180\" width=\"600\" height=\"180\" role=\"img\" aria-label=\"可変既定値の共有とNoneパターンの比較図\"><text x=\"12\" y=\"22\" font-size=\"13\" font-weight=\"700\" fill=\"#8a2c17\">悪い例：def collect(x, items=[])</text><rect x=\"20\" y=\"32\" width=\"130\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"85\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">1回目 a = collect(4)</text><rect x=\"20\" y=\"64\" width=\"130\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"85\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">2回目 b = collect(7)</text><rect x=\"250\" y=\"40\" width=\"145\" height=\"42\" rx=\"6\" fill=\"#fcebe8\" stroke=\"#a33a24\" stroke-width=\"1.8\"/><text x=\"322\" y=\"58\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8a2c17\">def時の箱L: [4, 7]</text><text x=\"322\" y=\"74\" text-anchor=\"middle\" font-size=\"11\" fill=\"#8a2c17\">同じリストを使い回す</text><line x1=\"150\" y1=\"45\" x2=\"248\" y2=\"55\" stroke=\"#a33a24\" stroke-width=\"1.5\"/><polygon points=\"248,55 240,51 241,59\" fill=\"#a33a24\"/><line x1=\"150\" y1=\"77\" x2=\"248\" y2=\"67\" stroke=\"#a33a24\" stroke-width=\"1.5\"/><polygon points=\"248,67 241,63 240,71\" fill=\"#a33a24\"/><text x=\"415\" y=\"65\" font-size=\"12\" fill=\"#8a2c17\">a is b → True</text><text x=\"12\" y=\"118\" font-size=\"13\" font-weight=\"700\" fill=\"#1f4d2b\">安全な例：items=None ＋ 本体の if</text><rect x=\"20\" y=\"128\" width=\"130\" height=\"22\" rx=\"4\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"85\" y=\"143\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e2933\">1回目 a = collect(4)</text><rect x=\"20\" y=\"154\" width=\"130\" height=\"22\" rx=\"4\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"85\" y=\"169\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e2933\">2回目 b = collect(7)</text><rect x=\"250\" y=\"126\" width=\"145\" height=\"24\" rx=\"6\" fill=\"#edf7ed\" stroke=\"#2f6f3e\" stroke-width=\"1.5\"/><text x=\"322\" y=\"142\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f4d2b\">新しい箱L1: [4]</text><rect x=\"250\" y=\"153\" width=\"145\" height=\"24\" rx=\"6\" fill=\"#edf7ed\" stroke=\"#2f6f3e\" stroke-width=\"1.5\"/><text x=\"322\" y=\"169\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f4d2b\">新しい箱L2: [7]</text><line x1=\"150\" y1=\"139\" x2=\"248\" y2=\"138\" stroke=\"#2f6f3e\" stroke-width=\"1.5\"/><polygon points=\"248,138 240,134 240,142\" fill=\"#2f6f3e\"/><line x1=\"150\" y1=\"165\" x2=\"248\" y2=\"165\" stroke=\"#2f6f3e\" stroke-width=\"1.5\"/><polygon points=\"248,165 240,161 240,169\" fill=\"#2f6f3e\"/><text x=\"415\" y=\"156\" font-size=\"12\" fill=\"#1f4d2b\">a is b → False</text></svg><figcaption>リストをいつ作るか（def時か呼び出し時か）の違いで、戻り値が共有されるか独立するかが決まる。</figcaption></figure>",
+      "reason": "可変既定値とNoneパターンの違いを専用図解で明示"
+    },
+    {
+      "id": "defaults",
+      "anchor": "<h3>操作して実行経路を比較</h3>",
+      "html": "<p>AIが「引数が省略されたら空のリストを返す」ような関数を書いたときは、関数の見出しに <code>items=[]</code> や <code>tags=[]</code> が残っていないかを必ず確認する習慣を付けておきましょう。</p>",
+      "reason": "AI生成コード検証の観点へ接続"
+    },
+    {
+      "id": "class-attributes",
+      "anchor": "<p><code>class</code> の直下に書いた <code>items = []</code> は、",
+      "html": "<p>この仕組みは、第12章（関数）で見た「可変な既定値 <code>items=[]</code> が使い回される現象」と<strong>まったく同じ原因</strong>です。関数では <code>def</code> の実行時、クラスでは <code>class</code> 文の実行時に、それぞれ一度だけリストが作られます。</p>",
+      "reason": "既習の可変既定値と根本原因が同じであることを接続"
+    },
+    {
+      "id": "class-attributes",
+      "anchor": "<div class=\"edu-table\"><table><thead><tr><th>比較項目</th><th>クラスに一つ設定したリスト</th>",
+      "html": "<p>下の図の左は <code>class</code> 直下に <code>items = []</code> を置いた場合（クラス <code>Bag</code> の箱Lを <code>a</code> と <code>b</code> が一緒に見る）、右は <code>__init__</code> 内で <code>self.items = []</code> を置いた場合（<code>a</code> と <code>b</code> が別々の箱L1・L2を持つ）です。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 600 175\" width=\"600\" height=\"175\" role=\"img\" aria-label=\"クラス属性共有とインスタンス属性独立の図\"><rect x=\"10\" y=\"8\" width=\"280\" height=\"158\" rx=\"8\" fill=\"#fff8f6\" stroke=\"#d4a398\"/><text x=\"150\" y=\"28\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8a2c17\">クラス属性 items = []（共有）</text><rect x=\"88\" y=\"38\" width=\"124\" height=\"28\" rx=\"5\" fill=\"#fcebe8\" stroke=\"#a33a24\"/><text x=\"150\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" fill=\"#8a2c17\">Bag.items → ['pen']</text><rect x=\"30\" y=\"108\" width=\"90\" height=\"32\" rx=\"5\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"75\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">a (Bag)</text><rect x=\"180\" y=\"108\" width=\"90\" height=\"32\" rx=\"5\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"225\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">b (Bag)</text><line x1=\"75\" y1=\"108\" x2=\"128\" y2=\"67\" stroke=\"#a33a24\" stroke-width=\"1.5\"/><polygon points=\"128,67 120,69 125,75\" fill=\"#a33a24\"/><line x1=\"225\" y1=\"108\" x2=\"172\" y2=\"67\" stroke=\"#a33a24\" stroke-width=\"1.5\"/><polygon points=\"172,67 175,75 180,69\" fill=\"#a33a24\"/><text x=\"150\" y=\"156\" text-anchor=\"middle\" font-size=\"11\" fill=\"#8a2c17\">どちらから見ても同じリスト</text><rect x=\"310\" y=\"8\" width=\"280\" height=\"158\" rx=\"8\" fill=\"#f4faf5\" stroke=\"#9ec5a5\"/><text x=\"450\" y=\"28\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1f4d2b\">__init__ で self.items = []（独立）</text><rect x=\"330\" y=\"42\" width=\"92\" height=\"32\" rx=\"5\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"376\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">a (Bag)</text><rect x=\"478\" y=\"42\" width=\"92\" height=\"32\" rx=\"5\" fill=\"#fff\" stroke=\"#526271\"/><text x=\"524\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">b (Bag)</text><rect x=\"326\" y=\"106\" width=\"100\" height=\"30\" rx=\"5\" fill=\"#edf7ed\" stroke=\"#2f6f3e\"/><text x=\"376\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f4d2b\">L1: ['pen']</text><rect x=\"474\" y=\"106\" width=\"100\" height=\"30\" rx=\"5\" fill=\"#edf7ed\" stroke=\"#2f6f3e\"/><text x=\"524\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f4d2b\">L2: []</text><line x1=\"376\" y1=\"74\" x2=\"376\" y2=\"104\" stroke=\"#2f6f3e\" stroke-width=\"1.5\"/><polygon points=\"376,104 372,96 380,96\" fill=\"#2f6f3e\"/><line x1=\"524\" y1=\"74\" x2=\"524\" y2=\"104\" stroke=\"#2f6f3e\" stroke-width=\"1.5\"/><polygon points=\"524,104 520,96 528,96\" fill=\"#2f6f3e\"/><text x=\"450\" y=\"156\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f4d2b\">インスタンスごとに別の箱</text></svg><figcaption>左はBagクラス上のリスト1個を共有し、右は初期化のたびに別々のリストを作る。</figcaption></figure>",
+      "reason": "クラス属性の共有とインスタンス属性の独立を専用図解で比較"
+    },
+    {
+      "id": "json",
+      "anchor": "<p>実行中の対象を保存・伝達できる表現へ変換する",
+      "html": "<p>Pythonの辞書やリストはプログラムが動いている間のメモリ上にしか存在しないため、そのままファイルへ保存したり、JavaScriptなど別の言語で作られた画面へ送ったりはできません。そこで、いったん決まった書き方の<strong>文字列</strong>へ直して受け渡します。また、<code>str(data)</code> のようなPython独自の表示文字列は単引用符や <code>True</code>・<code>None</code> を使うため、そのままでは他の言語からJSONとして読めません。</p>",
+      "reason": "JSONが必要な具体的理由とstr(data)との違いを先行説明"
+    },
+    {
+      "id": "json",
+      "anchor": "<div class=\"edu-table\"><table><thead><tr><th>JSONでの表現</th><th>通常のPythonの復元先</th></tr></thead>",
+      "html": "<p>次の表では、JSON側の表記とPythonへ読み戻したときの型の対応を左右に並べています。<code>dumps</code>／<code>loads</code> の末尾の <code>s</code> は string（文字列）を指す、と覚えるとファイル用の <code>dump</code>／<code>load</code> と混同しにくくなります。</p>",
+      "reason": "dumps/loadsのsの意味と表の読み方を先に補足"
+    },
+    {
+      "id": "json",
+      "anchor": "<h3>変換前後で何が保たれるか</h3>",
+      "html": "<p>注意点として、Pythonのタプル <code>(1, 2)</code> をJSONへ直すと配列 <code>[1, 2]</code> になり、読み戻すと<strong>リスト</strong>になります。元の型をそのまま保ちたい場合や、整数と文字列の <code>\"3\"</code> が混ざっていないかを確かめたい場合は、読み戻した直後に型をチェックします。</p>",
+      "reason": "タプル→リストの変化など典型的な変換上の注意を具体例で追加"
+    }
+  ],
+  "replacements": [
+    {
+      "id": "sharing",
+      "old": "<p>利用されなくなった対象は処理系によって回収され得ます。ただし回収時期はPython一般では保証されません。CPythonは対象への参照数を追跡する参照カウントを利用しますが循環参照の回収などもあり、参照数を単純に数えれば必ず直ちに消えるわけではありません。</p>",
+      "html": "<p>どの名前からもリストからも参照されなくなった古い対象は、不要になったデータとしてPythonの処理系が自動で片付け（メモリ回収）ます。ただし、「いつ正確に片付けられるか」は実行する処理系によって異なるため、プログラムの正しさを回収のタイミングに頼って設計しないのが基本です。なお、CPythonという代表的な処理系では「今いくつから参照されているか（参照カウント）」を手がかりにしつつ、互いに参照し合う輪のような構造（循環参照）をまとめて回収する仕組みも備えています。</p>",
+      "reason": "唐突で密だったGC・参照カウント説明を、未説明語を避けた段階的説明へ局所改稿",
+      "retained": "利用されなくなった対象が回収され得ること、回収時期がPython一般では保証されないこと、CPythonが参照カウントと循環参照回収を使うこと"
+    }
+  ]
+}
