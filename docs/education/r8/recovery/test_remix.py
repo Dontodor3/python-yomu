@@ -89,6 +89,9 @@ def main():
         # Verify Fast Track vs Normal mode separation
         page.locator("#remix-mode-fast").click()
         assert "短縮経路で表示中" in page.locator("#nav").inner_text()
+        assert page.locator(".remix-fast-banner").is_visible()
+        assert "一部の章・節は省略" in page.locator(".remix-fast-banner").inner_text()
+        page.screenshot(path=str(out / "pending3-fast-banner.png"))
         ft_count = page.locator("#nav button.remix-lesson-btn").count()
         assert 40 <= ft_count <= 70, ft_count
         page.locator("#remix-mode-normal").click()
@@ -198,6 +201,7 @@ def main():
             ("dict-walk", "3つの状態", 1),
             ("statement", "物理行・論理行・文の数", 0),
             ("method", "3ステップを追っています", 1),
+            ("arith", "-4 から +4 までの数直線全体", 1),
         ]:
             page.evaluate("(s)=>go(lessons.findIndex(l=>l.stable_id===s))", sid)
             prose = page.locator("#lesson-prose").inner_text()
@@ -205,20 +209,8 @@ def main():
             if expect_svg:
                 assert page.locator("#lesson-prose figure.remix-figure svg").count() >= expect_svg, sid
             shot_map = {
-                "effects": "v10-effects.png",
-                "rounding": "v10-rounding.png",
-                "debug": "v10-debug.png",
-                "return-value": "v10-return.png",
-                "encoding": "v10-encoding.png",
-                "assign-advanced": "v10-assign.png",
-                "number-model": "v10-number.png",
-                "text-ops": "v10-textops.png",
-                "if-else": "v10-ifelse.png",
-                "function-contract": "v10-contract.png",
-                "decompose": "v10-decompose.png",
-                "unbound": "v10-unbound.png",
-                "dict-walk": "v10-dictwalk.png",
-                "method": "v10-method.png",
+                "arith": "pending3-arith-svg.png",
+                "rounding": "pending3-rounding-svg.png",
             }
             if sid in shot_map:
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
@@ -263,7 +255,7 @@ def main():
 
         assert not errors, ("1280 errors", errors)
         ctx.close()
-        print(f"PASS desktop 1280px (two-part, independent fold/persist, collapse, fast-track={ft_count}, ref, 84 enhanced sections, 55 SVGs, page-terms, q-list/roundtrip, {len(details)} cards)", flush=True)
+        print(f"PASS desktop 1280px (two-part, independent fold/persist, collapse, fast-track={ft_count}, ref, 85 enhanced sections, 56 SVGs, page-terms, q-list/roundtrip, {len(details)} cards)", flush=True)
 
         # --- Mobile 393px ---
         ctx = browser.new_context(viewport={"width": 393, "height": 844})

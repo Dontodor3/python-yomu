@@ -208,6 +208,7 @@
       else {
         remixNav();
         syncModeButtons();
+        enhanceLesson();
       }
     });
 
@@ -228,6 +229,7 @@
       } else {
         remixNav();
         syncModeButtons();
+        enhanceLesson();
       }
     });
 
@@ -350,7 +352,20 @@
         if (ui.mode === 'fast') {
           const badge = document.createElement('div');
           badge.className = 'remix-nav-badge';
-          badge.textContent = `短縮経路で表示中（重要${fastSet.size}節）。必須説明は通常学習と同一です。`;
+          const msg = document.createElement('span');
+          msg.textContent = `短縮経路で表示中（重要${fastSet.size}節のみ）。一部の章・節を省略しています。`;
+          const back = document.createElement('button');
+          back.type = 'button';
+          back.className = 'remix-fast-reset';
+          back.textContent = '通常学習へ戻す';
+          back.addEventListener('click', () => {
+            ui.mode = 'normal';
+            saveUI();
+            remixNav();
+            syncModeButtons();
+            enhanceLesson();
+          });
+          badge.append(msg, back);
           head.append(badge);
         }
       }
@@ -513,6 +528,30 @@
         const h1 = main.querySelector('h1');
         if (h1) h1.before(box);
       }
+    }
+
+    // 0. Clear banner when viewing Fast Track (so skipped chapters/sections are never mistaken as missing)
+    const oldFastBanner = main.querySelector('.remix-fast-banner');
+    if (oldFastBanner) oldFastBanner.remove();
+    if (cur.track === 'python' && ui.mode === 'fast') {
+      const fb = document.createElement('div');
+      fb.className = 'remix-fast-banner';
+      fb.setAttribute('role', 'status');
+      const ft = document.createElement('span');
+      ft.textContent = `いま「短縮経路（重要${fastSet.size}節）」を表示中です。一部の章・節は省略されています。`;
+      const fbtn = document.createElement('button');
+      fbtn.type = 'button';
+      fbtn.className = 'remix-fast-reset';
+      fbtn.textContent = '通常学習へ戻す';
+      fbtn.addEventListener('click', () => {
+        ui.mode = 'normal';
+        saveUI();
+        remixNav();
+        syncModeButtons();
+        enhanceLesson();
+      });
+      fb.append(ft, fbtn);
+      main.prepend(fb);
     }
 
     // 3. Chapter-end / multi-question list & clear optional markers

@@ -11,12 +11,11 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 固定R7とv10から30節155問を改訂（5ed6196）。Linux CI 50425442812 両ジョブ成功（HTML 17283737434／ブラウザ証拠 17283339456）。v10（151233f）CI 50387290131成功。
 ## A13〜A16 v12 著者改訂（第Ⅰ部全129節一括改訂完了）
 固定R7とv11から35節154問を改訂（07b8398）。Linux CI 50426277313 両ジョブ成功（HTML 17284082720）。
-## 2026-12-19 案A-②完了：全110通常節の突然スタート候補 0件 達成
-- **仕組み**：`PYTHON_YOMU_EDITORIAL_GUIDE.md` §9 と `recovery/check_openings.py` を運用。
-- **改稿累計（`recovery/remix-rep-revisions.json`：replacements 51件／insertions 104件、対象95節・専用SVG 55点）**：
-  - 案A-①＋第6章（7fe3875・c68bad1）：`boundary`・`nested-if`・`short-circuit`（テスト平均点例追加）・`define`・`if-basic`・`boolean-logic`・`index`・`number-model`・`rounding`
-  - 案A-②前半（416190f・20節）：`data-flow`〜`nested-data`
-  - 案A-②後半（今回21節）：`choose-structure`・`object-model`・`hashable`・`token`・`assignment-symbol`・`failure-kinds`・`traceback`・`handle`・`validate`・`recursion`・`partition`・`assign-advanced`・`conditional-expression`・`comprehension`・`function-values`・`convert`・`format`・`class-purpose`・`instance`・`class-attributes`・`inheritance`（すべて「目的・接続 → 自然な具体例」2〜4文・全 `data-reviewed-term` 順序保全・非圧縮）
-- **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（95節適用・第Ⅱ部・数学凍結一致、3,150,139文字、SHA256 `732aa53308326a06227aa6c48968663d99e7ff8b68c3d3dd1d74fdfa14ff3141`）、`test_remix.py`（PC 1280px/スマホ393px）合格、`check_openings.py --max-flagged 0` で **0 / 110節** 達成。`preview/index.html` 更新済み。
-- **次工程（選択肢）**：①利用者の学習・試読で気になる箇所のまとめ修正（保留中：`arith`/`rounding`数直線・`#`コメント方針・短縮経路表示案内） ②公開前独立AI審査に渡す固定候補ブリーフ整理。
+## 2026-12-19 保留3点の修正完了（数直線2図＋短縮経路バナー）
+- **対象**：
+  1. `arith`（床除算）：`-4〜0〜+4` の全体数直線SVG（`+3.5` は `//` も `int` も `+3`、`-3.5` は `// → -4` と `int → -3`）を既存拡大図の前に追加。
+  2. `rounding`：右パネルを `-4〜0〜+4` の正負両側比較SVG（`+3.8`/`-3.8` で `round` は `±4`、`int` は0側 `±3`）へ更新。
+  3. 短縮経路UI（`remix_ui.js`/`remix_ui.css`）：本文最上部に常時見える `remix-fast-banner`（「一部の章・節は省略されています」＋「通常学習へ戻す」ボタン）とサイドバー側復帰ボタンを追加。切替直後のバナー更新漏れも修正。
+- **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（96節適用・第Ⅱ部・数学凍結一致、3,156,471文字、SHA256 `3ef212c6b7e95c502e2ca1beea894e403f6c24ab190e0e3c1aef8f4284a7a604`）、`check_openings.py --max-flagged 0` 合格（**0 / 110節**）、`test_remix.py`（PC 1280px/スマホ393px）合格。新スクショ3枚（`pending3-fast-banner.png`・`pending3-arith-svg.png`・`pending3-rounding-svg.png`）を目視点検し崩れ・重なりなし。`preview/index.html` 更新済み。
+- **次工程（選択肢）**：①試読で見つかった箇所のまとめ修正（`#` コメント方針は引き続き保留） ②公開前独立AI審査に渡す固定候補ブリーフ整理。
 - 第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は引き続き禁止。
