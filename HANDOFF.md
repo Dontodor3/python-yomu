@@ -18,6 +18,7 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 - **4節改稿**（`recovery/remix-rep-revisions.json`：replacements 8件／insertions 104件）：
   - `short-circuit`：不自然な「会場費」導入を **テストの平均点（合計点÷問題数）** の自然な例へ差し替え＋既存デモへの橋渡しを追記。
   - `if-basic`・`boolean-logic`・`index`：前節との接続・目的 → 自然な場面例（お店在庫・会員制イベント受付・荷物記録）の順に改稿。
-- **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（第Ⅱ部・数学凍結一致、3,145,552文字、SHA256 `60279e4e1ed0e1477c55fc7e4124d786e4b693b9c913953023f9f00873d2a498`）、`test_remix.py`（PC 1280px/スマホ393px）合格、`check_openings.py` で **残り 40/110節** を検出。
-- **次工程（案A-②）**：残り40節を2回（20節＋20節）に分けて、同じ基準で導入と不自然な題材をまとめて改稿する。
-R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFに従い、案A-②として check_openings.py が検出した残り40節の前半20節（data-flow〜nested-data）の冒頭導入と不自然な題材を「目的・接続 → 自然な具体例（2〜4文）」の基準で一括改稿し、build_remix.py・test_remix.py・check_openings.py で確認後にGitHubへ保存してください。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。
+- **追加改稿（第6章）**：`number-model`（`0.1 + 0.2 == 0.3` が `False` になる理由という動機から「たとえば」で導入）・`rounding`（前節の小数誤差からの接続＋気温/端数処理の例へ改稿）。`check_openings.py` に `表せます`/`場合と`/`違います` を追加し、`convert` を含む **残り 41/110節** を検出。
+- **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（第Ⅱ部・数学凍結一致、3,145,839文字、SHA256 `0149f2d5c6b1c15f6a38f7419abc79094d154d1c93d8e366a4cdda2fe85ed6a9`）、`test_remix.py`（PC 1280px/スマホ393px）合格。
+- **次工程（案A-②）**：残り41節を2回（20節＋21節）に分けて、同じ基準で導入と不自然な題材をまとめて改稿する。
+R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFに従い、案A-②として check_openings.py が検出した残り41節の前半20節（data-flow〜nested-data）の冒頭導入と不自然な題材を「目的・接続 → 自然な具体例（2〜4文）」の基準で一括改稿し、build_remix.py・test_remix.py・check_openings.py で確認後にGitHubへ保存してください。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。
