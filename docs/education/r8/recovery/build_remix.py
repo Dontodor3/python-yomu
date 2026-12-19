@@ -218,6 +218,7 @@ def main():
                 "identity", "count-filter", "module", "accumulate", "class-method", "loop-control", "typing", "inheritance",
                 "docs-api", "args-object", "format", "convert", "for-items", "boolean-logic", "nested-if", "regex",
                 "scope", "recursion", "comprehension", "lazy", "raise-cleanup", "csv", "file-errors", "dataclass",
+                "if-basic", "index", "expression-statement", "dictionary", "hashable", "validate", "annotations", "composition",
             }
             assert set(changed_sids) == expected_changed, changed_sids
             print("PASS representative substantive revisions applied:", changed_sids, flush=True)
