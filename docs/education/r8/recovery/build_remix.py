@@ -212,7 +212,11 @@ def main():
 
             # Verify remix revisions only touched intended Part I representative sections
             changed_sids = [a["stable_id"] for a, b in zip(cand_v13, cand) if a["body"] != b["body"]]
-            assert set(changed_sids) == {"sharing", "short-circuit", "defaults", "class-attributes", "json"}, changed_sids
+            expected_changed = {
+                "sharing", "short-circuit", "defaults", "class-attributes", "json",
+                "symbols", "while-loop", "ai-test", "partition", "nested-loop", "import-execution",
+            }
+            assert set(changed_sids) == expected_changed, changed_sids
             print("PASS representative substantive revisions applied:", changed_sids, flush=True)
 
             # Embed data & existing review-link addon

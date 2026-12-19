@@ -112,19 +112,42 @@ def main():
         )
         assert "簡潔なコードを展開して読む" not in a11_txt
 
-        # Verify all 5 representative substantive revisions & bespoke diagrams
+        # Verify all 11 representative substantive revisions & bespoke diagrams
         for sid, expected_phrase, expect_svg in [
             ("sharing", "第3章では", 1),
             ("short-circuit", "観察用の関数", 0),
             ("defaults", "申請書のひな形", 1),
             ("class-attributes", "まったく同じ原因", 1),
             ("json", "Python独自の表示文字列", 0),
+            ("symbols", "数学で慣れた", 0),
+            ("while-loop", "処理の順番", 1),
+            ("ai-test", "修正後のコードの出力から写さない", 0),
+            ("partition", "3つの領域", 1),
+            ("nested-loop", "時計の長針", 1),
+            ("import-execution", "最初の1回だけ", 1),
         ]:
             page.evaluate("(s)=>go(lessons.findIndex(l=>l.stable_id===s))", sid)
             prose = page.locator("#lesson-prose").inner_text()
             assert expected_phrase in prose, (sid, expected_phrase)
             if expect_svg:
                 assert page.locator("#lesson-prose figure.remix-figure svg").count() >= expect_svg, sid
+            if sid == "partition":
+                page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
+                page.screenshot(path=str(out / "remix-1280-partition-svg.png"))
+            if sid == "while-loop":
+                page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
+                page.screenshot(path=str(out / "remix-1280-while-svg.png"))
+
+        # Verify collapsible end-of-page term list
+        page.evaluate("go(lessons.findIndex(l=>l.stable_id==='sharing'))")
+        pt = page.locator("details.remix-page-terms")
+        assert pt.is_visible()
+        assert pt.evaluate("el => el.open") is False
+        pt.locator("> summary").click()
+        assert pt.locator("li").count() >= 3
+        pt.locator("li button").first.click()
+        assert page.locator("#dictionary").is_visible()
+        page.locator("#dict-close").click()
 
         # Verify Chapter Intro Banner on first section of A09
         page.evaluate("go(lessons.findIndex(l=>l.stable_id==='object-model'))")

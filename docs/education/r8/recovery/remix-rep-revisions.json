@@ -85,6 +85,96 @@
       "anchor": "<h3>変換前後で何が保たれるか</h3>",
       "html": "<p>注意点として、Pythonのタプル <code>(1, 2)</code> をJSONへ直すと配列 <code>[1, 2]</code> になり、読み戻すと<strong>リスト</strong>になります。元の型をそのまま保ちたい場合や、整数と文字列の <code>\"3\"</code> が混ざっていないかを確かめたい場合は、読み戻した直後に型をチェックします。</p>",
       "reason": "タプル→リストの変化など典型的な変換上の注意を具体例で追加"
+    },
+    {
+      "id": "symbols",
+      "anchor": "<p>3と4を足す指示と、二つの数が等しいかを調べる指示は異なります。",
+      "html": "<p>Pythonのコードを読むとき、「ただの文字」なのか、「計算や比較を指示する記号」なのか、「文の構造を区切る記号」なのかを見分けられると、見慣れないコードでも慌てずに構造を追えます。この節では<strong>文字 → 記号（演算子・区切り記号）→ 記法（書き方の約束）</strong>という階層を具体例で整理します。</p>",
+      "reason": "文字・記号・記法の階層を学ぶ目的を先に提示"
+    },
+    {
+      "id": "symbols",
+      "anchor": "<h3>同じ記号の役割は文脈で決まる</h3>",
+      "html": "<p>数学で慣れた <code>=</code> は「左と右が等しい」という関係を表しますが、Pythonの通常の <code>=</code> は「右の計算結果を左の名前に結び付ける（代入）」指示です。等しいかを比べるには <code>==</code> を二つ並べて書きます。同じ記号の見た目でも、数学の約束とPythonの約束を分けて読むことが大切です。</p>",
+      "reason": "ガイド3.1に従い数学の=とPythonの代入・比較の違いを明示"
+    },
+    {
+      "id": "symbols",
+      "anchor": "<p>文字列の中の+は加算を指示する記号ではなく文字データです。",
+      "html": "<p>なお、AIや日本語入力からコードをコピーすると、見た目がそっくりな全角の <code>（</code>・<code>）</code>・<code>，</code>・<code>＝</code> が混ざって構文エラーになることがあります。コード上の「同じ記号かどうか」は見た目ではなく半角の正しい文字種かでも確認します。</p>",
+      "reason": "初学者とAIコード確認で頻発する全角記号の混入を補足"
+    },
+    {
+      "id": "while-loop",
+      "anchor": "<p>装置の残り処理件数が3件で、一回の処理で1件減るとします。",
+      "html": "<p>これまでに学んだ <code>for</code> 文は「リストや <code>range</code> の中身を先頭から一つずつ取り出す」繰り返しでした。一方、今回の <code>while</code> 文は「あらかじめ個数を並べるのではなく、<strong>ある条件が成り立つ間だけ繰り返す</strong>」ときに使います。たとえば「残りがなくなるまで」「正しい入力が得られるまで」といった処理です。</p>",
+      "reason": "既習のfor文との違い・使い分けを先に接続"
+    },
+    {
+      "id": "while-loop",
+      "anchor": "<p>表では各行の最初に条件を調べます。",
+      "html": "<p>下の図は <code>n = 3</code> から始まる <code>while</code> 文の<strong>処理の順番</strong>です。ひし形が条件の判定、白い枠が実行する文、矢印が次に進む向きを表します。条件が真なら本体の2行を実行してから再びひし形へ戻り、偽になったときに初めて下の <code>print(n)</code> へ抜けます。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 600 205\" width=\"600\" height=\"205\" role=\"img\" aria-label=\"while文の実行流れ図\"><rect x=\"20\" y=\"76\" width=\"76\" height=\"36\" rx=\"6\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"58\" y=\"99\" text-anchor=\"middle\" font-size=\"13\" fill=\"#14364a\">n = 3</text><polygon points=\"195,48 265,94 195,140 125,94\" fill=\"#fdf6e7\" stroke=\"#b87c19\" stroke-width=\"1.8\"/><text x=\"195\" y=\"98\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#5c4310\">n &gt; 0 ?</text><rect x=\"315\" y=\"72\" width=\"130\" height=\"44\" rx=\"6\" fill=\"#ffffff\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"380\" y=\"91\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">print(n)</text><text x=\"380\" y=\"107\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">n = n - 1</text><rect x=\"132\" y=\"164\" width=\"126\" height=\"32\" rx=\"6\" fill=\"#edf7ed\" stroke=\"#2f6f3e\" stroke-width=\"1.5\"/><text x=\"195\" y=\"185\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#1f4d2b\">print(n)（終了）</text><line x1=\"96\" y1=\"94\" x2=\"123\" y2=\"94\" stroke=\"#1d5d82\" stroke-width=\"1.6\"/><polygon points=\"123,94 116,90 116,98\" fill=\"#1d5d82\"/><line x1=\"265\" y1=\"94\" x2=\"313\" y2=\"94\" stroke=\"#b87c19\" stroke-width=\"1.6\"/><polygon points=\"313,94 306,90 306,98\" fill=\"#b87c19\"/><text x=\"289\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#8a5b10\">True</text><path d=\"M 380 72 L 380 26 L 195 26 L 195 46\" fill=\"none\" stroke=\"#1d5d82\" stroke-width=\"1.6\"/><polygon points=\"195,46 191,39 199,39\" fill=\"#1d5d82\"/><text x=\"288\" y=\"19\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1d5d82\">再び条件を確認</text><line x1=\"195\" y1=\"140\" x2=\"195\" y2=\"162\" stroke=\"#2f6f3e\" stroke-width=\"1.6\"/><polygon points=\"195,162 191,155 199,155\" fill=\"#2f6f3e\"/><text x=\"216\" y=\"154\" font-size=\"11\" fill=\"#1f4d2b\">False</text><text x=\"520\" y=\"99\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#526271\">3→2→1で実行し</text><text x=\"520\" y=\"116\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#526271\">0でFalseになり抜ける</text></svg><figcaption>矢印は処理が進む順番を示す（参照の矢印とは別）。条件を毎回先頭で調べ直すのが特徴。</figcaption></figure>",
+      "reason": "while文の条件再評価・戻る経路・終了経路を専用SVGで可視化"
+    },
+    {
+      "id": "while-loop",
+      "anchor": "<p>更新の位置・方向も確認します。",
+      "html": "<p>AIが書いた <code>while</code> 文を読むときは、次の3点を順に確かめると無限ループを見抜きやすくなります。①<strong>条件に使う名前が本体の中で変わるか</strong>、②<strong>変わる向きが終了条件へ近づいているか</strong>（減らすべきときに足していないか）、③<strong>最初から条件が偽のときにも仕様どおり動くか</strong>です。</p>",
+      "reason": "無限ループ防止とAIコード確認の3点チェックを具体化"
+    },
+    {
+      "id": "ai-test",
+      "anchor": "<p>商品の個数が4個以上なら送料0円、",
+      "html": "<p>生成AIは「直しました」「全テストに合格しました」と自信ありげに答えますが、修正によって別の正常ケースを壊したり、誤った実装に合わせてテストの期待値まで書き換えたりすることがあります。この節では、<strong>実装とは独立した基準</strong>でAIの修正を検証する手順を具体例で学びます。</p>",
+      "reason": "AIの修正を独立検証すべき具体的理由を冒頭で明示"
+    },
+    {
+      "id": "ai-test",
+      "anchor": "<h3>判定の根拠を保存する</h3>",
+      "html": "<p>ここで大切なのは、期待値（4個なら0円、3個なら200円）を<strong>修正後のコードの出力から写さない</strong>ことです。コードが <code>fee(4) == 200</code> を返したからといってテスト側も <code>assert fee(4) == 200</code> に直してしまうと、誤りをそのまま「合格」と認めることになります。期待値は常に<strong>元の仕様</strong>から独立に決めます。</p>",
+      "reason": "ガイド第4節の独立な期待値決定の原則を具体例で強化"
+    },
+    {
+      "id": "ai-test",
+      "anchor": "<p>AIの「修正済み」「すべて合格」という文章だけでは検証証拠になりません。",
+      "html": "<p>実務でAIの修正を受け入れる前は、①「直したい失敗入力」で直ったか、②「元から正しかった入力（特に境界の隣）」が壊れていないか、③「テストの期待値や条件が勝手に緩められていないか」の3点を差分と実行結果で確かめます。</p>",
+      "reason": "AI修正受入時の実務的な3点チェックリストを追加"
+    },
+    {
+      "id": "partition",
+      "anchor": "<pre><code>def allowed(n):",
+      "html": "<p>下の数直線では、今回の予約ルール（15分以上90分以下）を3つの領域に分けています。赤い区間が拒否（<code>False</code>）、緑の区間が受理（<code>True</code>）です。境界である <strong>15</strong> と <strong>90</strong> のすぐ内側・外側（14・15・16 と 89・90・91）を丸印で示しています。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 600 130\" width=\"600\" height=\"130\" role=\"img\" aria-label=\"同値分割と境界値の数直線\"><rect x=\"20\" y=\"52\" width=\"130\" height=\"18\" rx=\"3\" fill=\"#fcebe8\" stroke=\"#a33a24\"/><rect x=\"150\" y=\"52\" width=\"300\" height=\"18\" rx=\"3\" fill=\"#edf7ed\" stroke=\"#2f6f3e\"/><rect x=\"450\" y=\"52\" width=\"130\" height=\"18\" rx=\"3\" fill=\"#fcebe8\" stroke=\"#a33a24\"/><text x=\"85\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" fill=\"#8a2c17\">15未満 (False)</text><text x=\"300\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f4d2b\">15〜90 (True)</text><text x=\"515\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" fill=\"#8a2c17\">90超 (False)</text><circle cx=\"124\" cy=\"61\" r=\"5\" fill=\"#a33a24\"/><text x=\"124\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#8a2c17\">14</text><circle cx=\"150\" cy=\"61\" r=\"6\" fill=\"#2f6f3e\" stroke=\"#fff\" stroke-width=\"1.5\"/><text x=\"150\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f4d2b\">15</text><circle cx=\"176\" cy=\"61\" r=\"5\" fill=\"#2f6f3e\"/><text x=\"176\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f4d2b\">16</text><circle cx=\"300\" cy=\"61\" r=\"4\" fill=\"#4b8f5c\"/><text x=\"300\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#526271\">45（代表）</text><circle cx=\"424\" cy=\"61\" r=\"5\" fill=\"#2f6f3e\"/><text x=\"424\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f4d2b\">89</text><circle cx=\"450\" cy=\"61\" r=\"6\" fill=\"#2f6f3e\" stroke=\"#fff\" stroke-width=\"1.5\"/><text x=\"450\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f4d2b\">90</text><circle cx=\"476\" cy=\"61\" r=\"5\" fill=\"#a33a24\"/><text x=\"476\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#8a2c17\">91</text><text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#526271\">真ん中の45だけでは &lt; と &lt;= の取り違えを見つけられない。境界の15・90の前後で差が出る。</text></svg><figcaption>同値分割で領域を分け、境界値分析で各境界の直前・境界・直後を調べる。</figcaption></figure>",
+      "reason": "同値分割と境界値分析を数直線SVGで直感的に可視化"
+    },
+    {
+      "id": "partition",
+      "anchor": "<h3>入力の分類は仕様によって決まる</h3>",
+      "html": "<p>「14分を渡して <code>False</code> が返った」という結果を見ると、つい「失敗した」と感じやすいですが、仕様が「15分未満は拒否する」と決めているなら、期待どおりに拒否できたので<strong>テストとしては成功</strong>です。処理が入力を断ったことと、テストが失敗したことを区別してください。</p>",
+      "reason": "異常系テストの「拒否成功＝テスト成功」の誤解を防止"
+    },
+    {
+      "id": "nested-loop",
+      "anchor": "<p>下の表は出力順を表す表です。",
+      "html": "<p>下の図では、外側ループの1周（<code>day = 1</code>）のあいだに内側ループが3回（<code>hour = 9, 12, 15</code>）すべて回り切り、それが終わってから外側が <code>day = 2</code> に進む構造を示しています。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 600 150\" width=\"600\" height=\"150\" role=\"img\" aria-label=\"二重ループの実行構造と順番\"><rect x=\"12\" y=\"10\" width=\"280\" height=\"126\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"152\" y=\"30\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#14364a\">外側1周目：day = 1</text><rect x=\"30\" y=\"42\" width=\"244\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#4b7f9e\"/><text x=\"152\" y=\"58\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">① 内側 hour=9 → 1 9</text><rect x=\"30\" y=\"72\" width=\"244\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#4b7f9e\"/><text x=\"152\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">② 内側 hour=12 → 1 12</text><rect x=\"30\" y=\"102\" width=\"244\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#4b7f9e\"/><text x=\"152\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">③ 内側 hour=15 → 1 15</text><line x1=\"292\" y1=\"73\" x2=\"306\" y2=\"73\" stroke=\"#1d5d82\" stroke-width=\"2\"/><polygon points=\"308,73 301,69 301,77\" fill=\"#1d5d82\"/><rect x=\"308\" y=\"10\" width=\"280\" height=\"126\" rx=\"8\" fill=\"#edf7ed\" stroke=\"#2f6f3e\" stroke-width=\"1.5\"/><text x=\"448\" y=\"30\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1f4d2b\">外側2周目：day = 2</text><rect x=\"326\" y=\"42\" width=\"244\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#4b8f5c\"/><text x=\"448\" y=\"58\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">④ 内側 hour=9 → 2 9</text><rect x=\"326\" y=\"72\" width=\"244\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#4b8f5c\"/><text x=\"448\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">⑤ 内側 hour=12 → 2 12</text><rect x=\"326\" y=\"102\" width=\"244\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#4b8f5c\"/><text x=\"448\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e2933\">⑥ 内側 hour=15 → 2 15</text></svg><figcaption>外側の値1つに対して内側が最初から最後まで回り切る。時計の長針（内側）と短針（外側）の関係に近い。</figcaption></figure>",
+      "reason": "二重ループの実行順を時計のたとえと専用SVGで可視化"
+    },
+    {
+      "id": "nested-loop",
+      "anchor": "<p>breakはそれを囲む最も内側のforまたはwhileだけを終了します。",
+      "html": "<p>上の <code>break</code> 例を1行ずつ追うと、<code>row = 1</code> のときは <code>col = 1</code> で <code>1 1</code> を表示し、<code>col = 2</code> で <code>break</code> が動いて<strong>内側の <code>col</code> ループだけ</strong>を抜けます（<code>col = 3</code> は実行されません）。次に外側のループが <code>row = 2</code> へ進み、同じように <code>2 1</code> を表示してから内側を抜け、最後に外側の <code>print(\"終了\")</code> が実行されます。</p>",
+      "reason": "break時の実行順とスキップされるcol=3を具体的に追跡"
+    },
+    {
+      "id": "import-execution",
+      "anchor": "<p><span data-reviewed-term=\"c18_name\">__name__</span>は、",
+      "html": "<p>下の図では、同じ <code>calc.py</code> を「直接起動したとき（左）」と「<code>main.py</code> から <code>import</code> したとき（右）」で、<code>__name__</code> の値と実行される行がどう変わるかを比べています。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 600 175\" width=\"600\" height=\"175\" role=\"img\" aria-label=\"直接起動とimport時の実行比較図\"><rect x=\"12\" y=\"10\" width=\"280\" height=\"154\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"152\" y=\"30\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#14364a\">① 直接起動：python calc.py</text><rect x=\"28\" y=\"40\" width=\"248\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#4b7f9e\"/><text x=\"152\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" fill=\"#14364a\">__name__ は '__main__'</text><text x=\"34\" y=\"84\" font-size=\"12\" fill=\"#1e2933\">✓ print('読み込み') → 実行</text><text x=\"34\" y=\"106\" font-size=\"12\" fill=\"#1e2933\">✓ def fee(n): → 定義</text><text x=\"34\" y=\"128\" font-size=\"12\" font-weight=\"700\" fill=\"#1f4d2b\">✓ if内 print(fee(3)) → 300</text><text x=\"152\" y=\"152\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#526271\">出力：読み込み / 300</text><rect x=\"308\" y=\"10\" width=\"280\" height=\"154\" rx=\"8\" fill=\"#fdf6e7\" stroke=\"#b87c19\" stroke-width=\"1.5\"/><text x=\"448\" y=\"30\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#5c4310\">② 読込み：python main.py (import calc)</text><rect x=\"324\" y=\"40\" width=\"248\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#b87c19\"/><text x=\"448\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5c4310\">__name__ は 'calc'</text><text x=\"330\" y=\"84\" font-size=\"12\" fill=\"#1e2933\">✓ print('読み込み') → 初回実行</text><text x=\"330\" y=\"106\" font-size=\"12\" fill=\"#1e2933\">✓ def fee(n): → 定義（利用可）</text><text x=\"330\" y=\"128\" font-size=\"12\" font-weight=\"700\" fill=\"#8a2c17\">✕ if内 print(fee(3)) → 実行しない</text><text x=\"448\" y=\"152\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#526271\">出力：読み込み / 200（main側）</text></svg><figcaption>if __name__ == '__main__': は「このファイルが入口として直接起動されたか」を見分ける仕組み。</figcaption></figure>",
+      "reason": "直接起動とimport時の__name__と実行行の違いを専用SVGで比較"
+    },
+    {
+      "id": "import-execution",
+      "anchor": "<p>起動の入口を",
+      "html": "<p><code>main.py</code> に <code>import calc</code> が2行続けて書いてあっても、画面に「読み込み」が出るのは<strong>最初の1回だけ</strong>です。2行目はすでに読み込み済みの <code>calc</code> を再利用します。関数だけを他のファイルから安全に使わせたいときは、テスト表示や実行処理は必ず <code>if __name__ == '__main__':</code> の内側に置きます。</p>",
+      "reason": "2回importの挙動とif __name__ガードの実務的理由を明記"
     }
   ],
   "replacements": [

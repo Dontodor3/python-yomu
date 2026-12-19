@@ -11,12 +11,14 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 固定R7とv10から30節155問を改訂（5ed6196）。Linux CI 50425442812 両ジョブ成功（HTML 17283737434／ブラウザ証拠 17283339456）。v10（151233f）CI 50387290131成功。
 ## A13〜A16 v12 著者改訂（第Ⅰ部全129節一括改訂完了）
 固定R7とv11から35節154問を改訂（07b8398）。Linux CI 50426277313 両ジョブ成功（HTML 17284082720）。
-## 2026-12-19 方針転換：リミックスUI＋代表5節実質改稿（v13の公開前審査移行は停止）
-利用者が旧trial.html（R6系UI残存・後半の説明不足）を差し戻したため、v13完成扱い・独立AI審査移行を停止。recovery/に隔離してリミックス候補を実装・検証。
-- 新規UI（recovery/remix_ui.css・remix_ui.js・build_remix.py）：左ナビ全体折りたたみ／スマホスライドドロワー、二部制（第Ⅰ部 Pythonとプログラミング129節／第Ⅱ部 ソフトウェア開発とAI協働73節）、部・章の独立開閉とlocalStorage保持、通常学習／短縮経路（56節）／用語辞典（220語）／リファレンス分離、章導入バナー、章末問題一覧＋任意表示、コード横スクロール保護、内部開発名（R6/R7/R8等）の非表示。syntax2-checkをA12末尾へ配置。第Ⅱ部・情報数学の本文は凍結ハッシュ一致で無変更。
-- 代表5節の実質改稿（recovery/remix-rep-revisions.json）：sharing（第3章再束縛接続・専用3段階SVG・GC平易化）、short-circuit（0除算エラー理由・操作順序・check()の役割）、defaults（申請書付箋のたとえ・共有vs None比較SVG・AI確認視点）、class-attributes（可変既定値との同原因接続・共有vs独立SVG）、json（保存/言語間受け渡しの必要性・str(data)との違い・dumps/loadsのs・タプル→リスト注意）。
-- 実検査：check_lock.py合格、build_remix.py合格（単独HTML python-yomu-remix.html 2,995,549文字、SHA256 4f7fcf30a097e19897feea57bb21abe590cf0bb94ebb770f0eceadf22421724d）。test_remix.py（file://、PC 1280px・スマホ393px）合格（詳細220語・復習往復・回答保持・内部名0・collapse幅・ブランド色・overflow 0）。目視点検で発見した崩れ3点・SVG矢印貫通・スマホ閉じドロワー残像を修正し再確認済み。
-- 未確認・制限：利用者の新リミックス試読、全129節への横展開（代表承認後）、Linux CI確認、人間試読、公開前独立審査。なおRECOVERY-LOCKの許可範囲外のため `.agents/skills/python-yomu/SKILL.md` は未作成（手順はrecovery/に保持）。
+## 2026-12-19 強化版リミックス v2（ガイド保存＋最薄6節の実質強化＋末尾用語一覧UI）
+`docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md` を保存し、AGENTS.mdへ短い参照指示を追加（複製なし）。
+- 追加UI：ガイド第4節に従いページ末尾の開閉式「このページで登場した用語」一覧（unified定義＋詳細カード起動）を `remix_ui.js`/`remix_ui.css` へ追加。
+- 強化累計 **11節・専用SVG 7点**（`recovery/remix-rep-revisions.json`）：
+  - v1（3d13f7f）：`sharing`（3段階SVG）・`short-circuit`・`defaults`（比較SVG）・`class-attributes`（共有vs独立SVG）・`json`
+  - v2（今回・文字数調査の最薄層）：`symbols`（文字→記号→記法・数学`=`対比・全角混入注意）、`while-loop`（`for`比較・実行流れSVG・無限ループ3点確認）、`ai-test`（独立期待値・回帰バグ・AI受入3点確認）、`partition`（同値分割/境界値の数直線SVG・拒否成功の区別）、`nested-loop`（時計たとえSVG・`break`追跡）、`import-execution`（直接起動vs`import`比較SVG・2回import再利用）
+- 実検査：`check_lock.py` 合格、`build_remix.py` 合格（第Ⅱ部・数学凍結一致、単独HTML `python-yomu-remix.html` 3,008,869文字、SHA256 `6c8828a52ca31a3c9bf6cd92e90266ad5a976c091adfab0c7a83b30dc09352fd`）。`test_remix.py`（file://・PC 1280px/スマホ393px）合格（11節・7 SVG・末尾用語一覧・220語・復習往復・内部名0）。`while-loop` と `partition` のSVG実画面スクリーンショットも目視確認済み。
+- 制約上の配慮：`check_lock.py` の許可範囲を守るためガイドは `docs/education/r8/recovery/` に保存し、`.agents/skills/` は未作成。
 ## 次工程
-利用者が単独試読HTML（python-yomu-remix.html）を確認し、UIと説明密度の方向性を判断する。承認後に同じ基準で残りの薄い後半節へ横展開する。第Ⅱ部・情報数学・正式公開・main統合・制作中独立AI審査は引き続き禁止。
-R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFに従い、リミックス試読版（recovery/build_remix.py・remix_ui.js・remix-rep-revisions.json）に対する利用者の試読感想（ここに記入：）を反映してください。UIや説明密度の方向性が確認できたら、同じ基準で説明が薄い第Ⅰ部後半の通常節（A06〜A16）を優先順にバッチ改稿し、build_remix.pyとtest_remix.pyでPC・スマホ実画面を確認してGitHubに保存してください。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。終了時に改善内容・試読ファイル場所・検査結果・未確認事項・推奨思考レベル・続行指示全文を明記してください。
+利用者が最新試読HTML（`python-yomu-remix.html`）を確認しつつ、同じ基準で次の薄い第Ⅰ部節群（`regex`, `if-basic`, `identity`, `count-filter`, `module`, `accumulate`, `class-method`, `loop-control`, `typing`, `docs-api`, `inheritance`, `args-object` 等）を6〜8節ずつ優先強化する。第Ⅱ部・情報数学・正式公開・main統合・制作中独立AI審査は引き続き禁止。
+R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFと docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md（該当項目のみ）に従い、次の薄い第Ⅰ部節（identity、count-filter、module、accumulate、class-method、loop-control、typing、inheritance 等から優先6〜8節）を継承＋強化＋新規図解で実質改稿してください。build_remix.pyとtest_remix.pyでPC・スマホ実画面を確認し、目視で図解・レイアウト崩れがないことも確認してからGitHubに保存してください。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。終了時に改善内容・試読ファイル場所・検査結果・未確認事項・推奨思考レベル・続行指示全文を明記してください。

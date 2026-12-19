@@ -555,7 +555,35 @@
       exercises[0].before(navBox);
     }
 
-    // 4. Clean internal labels inside any prose footer if present
+    // 4. Collapsible end-of-page terms summary (editorial guide §4)
+    const prose = main.querySelector('#lesson-prose');
+    if (prose && Array.isArray(cur.terms) && cur.terms.length && !main.querySelector('.remix-page-terms')) {
+      const uniqueKeys = [...new Set(cur.terms)].filter((k) => typeof terms !== 'undefined' && terms[k]);
+      if (uniqueKeys.length) {
+        const d = document.createElement('details');
+        d.className = 'remix-page-terms';
+        const s = document.createElement('summary');
+        s.textContent = `このページで登場した用語（${uniqueKeys.length}語）`;
+        const ul = document.createElement('ul');
+        ul.className = 'remix-page-terms-list';
+        uniqueKeys.forEach((k) => {
+          const t = terms[k];
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = t.name;
+          btn.addEventListener('click', () => openDict(k, cur.id));
+          const def = document.createElement('span');
+          def.textContent = (t.definition || '').replace(/\s+/g, ' ').trim();
+          li.append(btn, def);
+          ul.append(li);
+        });
+        d.append(s, ul);
+        prose.after(d);
+      }
+    }
+
+    // 5. Clean internal labels inside any prose footer if present
     main.querySelectorAll('.eyebrow').forEach((el) => {
       el.textContent = el.textContent.replaceAll('再設計R6', 'Pythonを読む').replaceAll('R7-pilot1', '');
     });
