@@ -11,9 +11,9 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 固定R7とv10から30節155問を改訂（5ed6196）。Linux CI 50425442812 両ジョブ成功（HTML 17283737434／ブラウザ証拠 17283339456）。v10（151233f）CI 50387290131成功。
 ## A13〜A16 v12 著者改訂（第Ⅰ部全129節一括改訂完了）
 固定R7とv11から35節154問を改訂（07b8398）。Linux CI 50426277313 両ジョブ成功（HTML 17284082720）。
-## 第Ⅰ部横断点検・補修 v13候補
-recovery/part1-cross-check-summary.mdに詳細集約。全129/129節・658/658問・1,974択の欠落0、バッチ導出最短40文字、全30図に先行説明あり。高頻度用語22語を追加し辞典詳細220/387語（頻度3回以上の全用語を網羅・常体混入0）。表ガイド3件（structure-check・assignment-symbol・instance）をrecovery/part1-cross-polish.jsonに追加。build_comparison.py・check_lock.py・ローカルheadless Chromium（393/1280幅で詳細220語と表ガイド3件）通過。本コミットのLinux CI確認は次回。
-H1判断待ち（公開前・章再編前）：①syntax2-checkの配置（現R7順は既習、仮A11区分では前方参照→推奨：A12末尾へ）、②A05〜A16の4行以上252コードへの行別折り畳み（推奨：現状の先行補足維持＋試読の難所のみ）、③A13〜A16の図解追加（現在0個→推奨：試読後に必要2〜3図を検討）。
+## 第Ⅰ部横断点検・補修 v13候補（教材固定コミット 328f84a）
+recovery/part1-cross-check-summary.mdとpart1-release-candidate-brief.mdに集約。全129/129節・658/658問・1,974択の欠落0、バッチ導出最短40文字、全30図に先行説明あり。辞典詳細220/387語（頻度3回以上の全用語を網羅・敬体混入0）。表ガイド3件（structure-check・assignment-symbol・instance）。build_comparison.py・check_lock.py・ローカルheadless Chromium（393/1280幅で詳細220語・表ガイド3件・file://単体動作）通過。v13（328f84a）のLinux CI 50427167557は確認時点でpreserve成功・comparison進行中（成果物HTML 17284460987アップロード済み、完了確認は次回）。
+H1暫定方針（試読後に確定）：①syntax2-check→A12末尾（章再編時） ②A05〜16行別折り畳み→現状維持＋試読の難所のみ ③A13〜16図解→試読後に必要2〜3図検討。
 ## 次工程
-利用者が試読（5〜10分、part1-cross-check-summary.md第3節の経路）と上記H1の3判断を行うか、そのまま公開前の独立AI審査用固定候補の最終確認へ進む。第Ⅱ部・情報数学・正式公開・main統合は引き続き禁止。
-R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFと docs/education/r8/recovery/part1-cross-check-summary.md を確認し、v13候補のLinux CI成否と正式ハッシュを確認してください。利用者のH1判断（①syntax2-check配置 ②A05〜16行別折り畳み ③A13〜16図解）と5〜10分試読の結果を反映し、必要な局所修正を済ませた上で正式公開前の独立AI審査へ渡せる固定候補資料を整理してください。制作中の独立AI審査の代行、第Ⅱ部・情報数学の制作、正式公開、main統合、追加課金は禁止です。終了時に次の操作・推奨思考レベル・続行指示全文を明記してください。
+まず利用者が5〜10分の実物試読（trial.html / index.html）を実施して感想・修正希望を共有する。試読結果の局所修正とv13 Linux CI最終確認を終えた後、別セッションで正式公開前の独立AI審査（part1-release-candidate-brief.md第4節の指示文）へ進む。第Ⅱ部・情報数学・正式公開・main統合は引き続き禁止。
+R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFと docs/education/r8/recovery/part1-release-candidate-brief.md を確認し、v13候補（328f84a）のLinux CI 50427167557 の完了結果を確認してください。利用者の5〜10分試読のフィードバックとH1判断を反映して必要な局所修正を行い、別セッションの公開前独立AI審査へ渡せる状態にしてください。制作中の独立AI審査の代行、第Ⅱ部・情報数学の制作、正式公開、main統合、追加課金は禁止です。終了時に次の操作・推奨思考レベル・続行指示全文を明記してください。
