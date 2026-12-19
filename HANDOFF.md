@@ -11,11 +11,12 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 固定R7とv10から30節155問を改訂（5ed6196）。Linux CI 50425442812 両ジョブ成功（HTML 17283737434／ブラウザ証拠 17283339456）。v10（151233f）CI 50387290131成功。
 ## A13〜A16 v12 著者改訂（第Ⅰ部全129節一括改訂完了）
 固定R7とv11から35節154問を改訂（07b8398）。Linux CI 50426277313 両ジョブ成功（HTML 17284082720）。
-## 2026-12-19 案A-②前半完了：突然スタート冒頭20節を一括改稿（残り21節）
-- **仕組み**：`PYTHON_YOMU_EDITORIAL_GUIDE.md` §9 と `recovery/check_openings.py`（`表せます`/`場合と`/`違います` 含む）を運用中。
-- **改稿累計（`recovery/remix-rep-revisions.json`：replacements 30件／insertions 104件）**：
-  - 案A-①＋第6章（7fe3875・c68bad1）：`boundary`・`nested-if`・`short-circuit`（平均点例追加）・`define`・`if-basic`・`boolean-logic`・`index`・`number-model`・`rounding`
-  - 案A-②前半（今回20節）：`data-flow`・`language`・`expect`・`value`・`rebind`・`return-value`・`compare`・`if-else`・`sequence`・`slice`・`mutate`・`method`・`for-items`・`range`・`accumulate`・`count-filter`・`dictionary`・`dict-walk`・`sets`・`nested-data`（すべて「目的・接続 → 自然な具体例」2〜4文・全 `data-reviewed-term` 順序保全・非圧縮）
-- **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（94節適用・第Ⅱ部・数学凍結一致、3,147,858文字、SHA256 `92bd6e665bbf6dcb39adc6f82502a480284563095c411f7c8c8f474ea043d06c`）、`test_remix.py`（PC 1280px/スマホ393px）合格、`check_openings.py` で **41節 → 21/110節** に半減。`preview/index.html` 更新済み。
-- **次工程（案A-②後半）**：残り21節（`choose-structure`〜`inheritance`）を同じ基準で1回でまとめて仕上げ、`check_openings.py` を **0件** にする。
-R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFに従い、案A-②後半として check_openings.py が検出した残り21節（choose-structure〜inheritance）の冒頭導入と不自然な題材を「目的・接続 → 自然な具体例（2〜4文）」の基準で一括改稿し、build_remix.py・test_remix.py・check_openings.py（0件目標）で確認後にGitHubへ保存してください。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。
+## 2026-12-19 案A-②完了：全110通常節の突然スタート候補 0件 達成
+- **仕組み**：`PYTHON_YOMU_EDITORIAL_GUIDE.md` §9 と `recovery/check_openings.py` を運用。
+- **改稿累計（`recovery/remix-rep-revisions.json`：replacements 51件／insertions 104件、対象95節・専用SVG 55点）**：
+  - 案A-①＋第6章（7fe3875・c68bad1）：`boundary`・`nested-if`・`short-circuit`（テスト平均点例追加）・`define`・`if-basic`・`boolean-logic`・`index`・`number-model`・`rounding`
+  - 案A-②前半（416190f・20節）：`data-flow`〜`nested-data`
+  - 案A-②後半（今回21節）：`choose-structure`・`object-model`・`hashable`・`token`・`assignment-symbol`・`failure-kinds`・`traceback`・`handle`・`validate`・`recursion`・`partition`・`assign-advanced`・`conditional-expression`・`comprehension`・`function-values`・`convert`・`format`・`class-purpose`・`instance`・`class-attributes`・`inheritance`（すべて「目的・接続 → 自然な具体例」2〜4文・全 `data-reviewed-term` 順序保全・非圧縮）
+- **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（95節適用・第Ⅱ部・数学凍結一致、3,150,139文字、SHA256 `732aa53308326a06227aa6c48968663d99e7ff8b68c3d3dd1d74fdfa14ff3141`）、`test_remix.py`（PC 1280px/スマホ393px）合格、`check_openings.py --max-flagged 0` で **0 / 110節** 達成。`preview/index.html` 更新済み。
+- **次工程（選択肢）**：①利用者の学習・試読で気になる箇所のまとめ修正（保留中：`arith`/`rounding`数直線・`#`コメント方針・短縮経路表示案内） ②公開前独立AI審査に渡す固定候補ブリーフ整理。
+- 第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は引き続き禁止。
