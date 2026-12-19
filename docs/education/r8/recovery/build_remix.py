@@ -221,6 +221,7 @@ def main():
                 "if-basic", "index", "expression-statement", "dictionary", "hashable", "validate", "annotations", "composition",
                 "range", "assertion", "test-oracle", "arguments", "conditional-expression", "slice", "handle", "file-io",
                 "function-values", "tuple", "class-purpose", "object-model", "standard-tools", "failure-kinds", "automation-mini", "boundary",
+                "iteration", "with-file", "instance", "traceback", "truthiness", "compare", "assignment-symbol", "eval-order",
             }
             assert set(changed_sids) == expected_changed, changed_sids
             print("PASS representative substantive revisions applied:", changed_sids, flush=True)

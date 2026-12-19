@@ -173,27 +173,35 @@ def main():
             ("failure-kinds", "左から右へ並べています", 1),
             ("automation-mini", "5つの検査条件で照合", 0),
             ("boundary", "数直線上で並べています", 1),
+            ("iteration", "別々の読み位置", 1),
+            ("with-file", "手で並べる書き方", 0),
+            ("instance", "3つの段階を左から右へ", 1),
+            ("traceback", "下から上へ", 1),
+            ("truthiness", "誤解しやすい真扱い", 0),
+            ("compare", "どう分担しているか", 1),
+            ("assignment-symbol", "書く位置によって意味が", 0),
+            ("eval-order", "上下で分けて並べています", 1),
         ]:
             page.evaluate("(s)=>go(lessons.findIndex(l=>l.stable_id===s))", sid)
             prose = page.locator("#lesson-prose").inner_text()
             assert expected_phrase in prose, (sid, expected_phrase)
             if expect_svg:
                 assert page.locator("#lesson-prose figure.remix-figure svg").count() >= expect_svg, sid
-            if sid == "function-values":
+            if sid == "iteration":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-funcval-svg.png"))
-            if sid == "tuple":
+                page.screenshot(path=str(out / "remix-1280-iter-svg.png"))
+            if sid == "instance":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-tuple-svg.png"))
-            if sid == "object-model":
+                page.screenshot(path=str(out / "remix-1280-instance-svg.png"))
+            if sid == "traceback":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-objmodel-svg.png"))
-            if sid == "failure-kinds":
+                page.screenshot(path=str(out / "remix-1280-tb-svg.png"))
+            if sid == "compare":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-failkinds-svg.png"))
-            if sid == "boundary":
+                page.screenshot(path=str(out / "remix-1280-compare-svg.png"))
+            if sid == "eval-order":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-boundary-svg.png"))
+                page.screenshot(path=str(out / "remix-1280-evalorder-svg.png"))
 
         # Verify collapsible end-of-page term list
         page.evaluate("go(lessons.findIndex(l=>l.stable_id==='sharing'))")
@@ -234,7 +242,7 @@ def main():
 
         assert not errors, ("1280 errors", errors)
         ctx.close()
-        print(f"PASS desktop 1280px (two-part, independent fold/persist, collapse, fast-track={ft_count}, ref, 59 enhanced sections, 36 SVGs, page-terms, q-list/roundtrip, {len(details)} cards)", flush=True)
+        print(f"PASS desktop 1280px (two-part, independent fold/persist, collapse, fast-track={ft_count}, ref, 67 enhanced sections, 41 SVGs, page-terms, q-list/roundtrip, {len(details)} cards)", flush=True)
 
         # --- Mobile 393px ---
         ctx = browser.new_context(viewport={"width": 393, "height": 844})
