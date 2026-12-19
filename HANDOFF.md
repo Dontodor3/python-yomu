@@ -16,7 +16,8 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 - 強化累計 **84節・専用SVG 55点**（`recovery/remix-rep-revisions.json`、insertions 103件）：
   - v1〜v9（3d13f7f〜3a72095）：67節・SVG 41点
   - v10（今回・17節まとめて）：専用SVG 14点（`effects`・`rounding`・`debug`・`return-value`・`encoding`・`assign-advanced`・`number-model`・`text-ops`・`if-else`・`function-contract`・`decompose`・`unbound`・`dict-walk`・`method`）＋比較表 3点（`choose-structure`・`name-rules`・`statement`）
-- 実検査：`check_lock.py` 合格、`build_remix.py` 合格（第Ⅱ部・数学凍結一致、単独HTML `python-yomu-remix.html` 3,143,936文字、SHA256 `e4cf68463d2448c5c72af5e303a964f39142f0028f8e45baf54782a828c6a1c9`）。`test_remix.py`（file://・PC 1280px/スマホ393px）合格（84節・55 SVG・末尾用語一覧・220語・復習往復・内部名0）。新規SVG 14点すべてを目視点検し、3点（`text-ops`・`decompose`・`assign-advanced`）の余白・間隔を一括修正→再生成・再検査・再目視で解消確認。
+- 実検査：`check_lock.py` 合格、`build_remix.py` 合格（第Ⅱ部・数学凍結一致、単独HTML `python-yomu-remix.html` 3,144,562文字、SHA256 `fcae844d306f6aa4f046115b77903acecf8601fe7aaed6e7e6cac4c48e433c2e`）。`test_remix.py`（file://・PC 1280px/スマホ393px）合格（84節挿入＋`define`含む5件の局所置換・55 SVG・末尾用語一覧・220語・復習往復・内部名0）。
+- 冒頭導入の局所改稿（利用者指摘）：`boundary`・`nested-if`・`short-circuit`・`define` の4節を、唐突な題材スタートから「この節の目的・既習との接続 → 具体例」の自然な流れへ書き換え（過剰な水増しなし・既存用語リンク順序保全）。同型の「いきなり題材スタート」冒頭は第Ⅰ部でほかに **31節** 検出済み。
 - 残存（意図的に未強化のまま保持）：元々厚い入門図0件6節（`type`・`define`・`run-modes`・`input-convert`・`expect`・`run`）、既存図あり通常20節、演習主体の章末チェック節19節。
 - 未確認：利用者による最新HTMLの5〜10分試読、Linux CI結果、公開前独立AI審査（方針Bで制作中は未実施）。
 ## 次工程（選択肢）
