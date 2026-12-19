@@ -133,21 +133,29 @@ def main():
             ("loop-control", "赤い矢印が", 1),
             ("typing", "混同しやすい3つの分類軸", 0),
             ("inheritance", "継承しない共通契約", 1),
+            ("docs-api", "4ステップを順に確認", 0),
+            ("args-object", "add(stock)", 1),
+            ("format", "部品ごとに分解した見取り図", 1),
+            ("convert", "見た目は似た3つの", 1),
+            ("for-items", "counts から要素を1つずつ", 1),
+            ("boolean-logic", "特によく起きる間違い", 0),
+            ("nested-if", "いちばん平らな書き方", 0),
+            ("regex", "最低限押さえたい記号と関数", 0),
         ]:
             page.evaluate("(s)=>go(lessons.findIndex(l=>l.stable_id===s))", sid)
             prose = page.locator("#lesson-prose").inner_text()
             assert expected_phrase in prose, (sid, expected_phrase)
             if expect_svg:
                 assert page.locator("#lesson-prose figure.remix-figure svg").count() >= expect_svg, sid
-            if sid == "module":
+            if sid == "args-object":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-module-svg.png"))
-            if sid == "loop-control":
+                page.screenshot(path=str(out / "remix-1280-args-svg.png"))
+            if sid == "format":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-loopctrl-svg.png"))
-            if sid == "inheritance":
+                page.screenshot(path=str(out / "remix-1280-format-svg.png"))
+            if sid == "for-items":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-inherit-svg.png"))
+                page.screenshot(path=str(out / "remix-1280-for-svg.png"))
 
         # Verify collapsible end-of-page term list
         page.evaluate("go(lessons.findIndex(l=>l.stable_id==='sharing'))")
@@ -188,7 +196,7 @@ def main():
 
         assert not errors, ("1280 errors", errors)
         ctx.close()
-        print(f"PASS desktop 1280px (two-part, independent fold/persist, collapse, fast-track={ft_count}, ref, 19 enhanced sections, 12 SVGs, page-terms, q-list/roundtrip, {len(details)} cards)", flush=True)
+        print(f"PASS desktop 1280px (two-part, independent fold/persist, collapse, fast-track={ft_count}, ref, 27 enhanced sections, 16 SVGs, page-terms, q-list/roundtrip, {len(details)} cards)", flush=True)
 
         # --- Mobile 393px ---
         ctx = browser.new_context(viewport={"width": 393, "height": 844})
