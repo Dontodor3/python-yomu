@@ -112,7 +112,7 @@ def main():
         )
         assert "簡潔なコードを展開して読む" not in a11_txt
 
-        # Verify all 11 representative substantive revisions & bespoke diagrams
+        # Verify all 19 representative substantive revisions & bespoke diagrams
         for sid, expected_phrase, expect_svg in [
             ("sharing", "第3章では", 1),
             ("short-circuit", "観察用の関数", 0),
@@ -125,18 +125,29 @@ def main():
             ("partition", "3つの領域", 1),
             ("nested-loop", "時計の長針", 1),
             ("import-execution", "最初の1回だけ", 1),
+            ("identity", "迷ったら", 0),
+            ("count-filter", "3つの集計パターン", 0),
+            ("module", "名前の衝突防止", 1),
+            ("accumulate", "前の回までの累積が失われる", 1),
+            ("class-method", "x.increment() を呼んだ瞬間", 1),
+            ("loop-control", "赤い矢印が", 1),
+            ("typing", "混同しやすい3つの分類軸", 0),
+            ("inheritance", "継承しない共通契約", 1),
         ]:
             page.evaluate("(s)=>go(lessons.findIndex(l=>l.stable_id===s))", sid)
             prose = page.locator("#lesson-prose").inner_text()
             assert expected_phrase in prose, (sid, expected_phrase)
             if expect_svg:
                 assert page.locator("#lesson-prose figure.remix-figure svg").count() >= expect_svg, sid
-            if sid == "partition":
+            if sid == "module":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-partition-svg.png"))
-            if sid == "while-loop":
+                page.screenshot(path=str(out / "remix-1280-module-svg.png"))
+            if sid == "loop-control":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-while-svg.png"))
+                page.screenshot(path=str(out / "remix-1280-loopctrl-svg.png"))
+            if sid == "inheritance":
+                page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
+                page.screenshot(path=str(out / "remix-1280-inherit-svg.png"))
 
         # Verify collapsible end-of-page term list
         page.evaluate("go(lessons.findIndex(l=>l.stable_id==='sharing'))")
@@ -177,7 +188,7 @@ def main():
 
         assert not errors, ("1280 errors", errors)
         ctx.close()
-        print(f"PASS desktop 1280px (two-part, independent fold/persist, collapse, fast-track={ft_count}, ref, 5 rep edits, 3 SVGs, q-list/roundtrip, {len(details)} cards)", flush=True)
+        print(f"PASS desktop 1280px (two-part, independent fold/persist, collapse, fast-track={ft_count}, ref, 19 enhanced sections, 12 SVGs, page-terms, q-list/roundtrip, {len(details)} cards)", flush=True)
 
         # --- Mobile 393px ---
         ctx = browser.new_context(viewport={"width": 393, "height": 844})
