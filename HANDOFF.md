@@ -11,20 +11,17 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 固定R7とv10から30節155問を改訂（5ed6196）。Linux CI 50425442812 両ジョブ成功（HTML 17283737434／ブラウザ証拠 17283339456）。v10（151233f）CI 50387290131成功。
 ## A13〜A16 v12 著者改訂（第Ⅰ部全129節一括改訂完了）
 固定R7とv11から35節154問を改訂（07b8398）。Linux CI 50426277313 両ジョブ成功（HTML 17284082720）。
-## 2026-12-19 強化版リミックス v9（計67節・専用SVG 41点）
-`docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md`（参照はAGENTS.md）に従い、薄い・図0件の第Ⅰ部通常8節を実質強化。
-- 強化累計 **67節・専用SVG 41点**（`recovery/remix-rep-revisions.json`）：
-  - v1（3d13f7f）：`sharing`・`short-circuit`・`defaults`・`class-attributes`・`json`（SVG 3点）
-  - v2（17e2c2b）：`symbols`・`while-loop`・`ai-test`・`partition`・`nested-loop`・`import-execution`（SVG 4点＋末尾開閉式用語一覧UI）
-  - v3（720625f）：`identity`・`count-filter`・`module`・`accumulate`・`class-method`・`loop-control`・`typing`・`inheritance`（SVG 5点・比較表3点）
-  - v4（a089a0b）：`docs-api`・`args-object`・`format`・`convert`・`for-items`・`boolean-logic`・`nested-if`・`regex`（SVG 4点・比較表4点）
-  - v5（42041dd）：`scope`・`recursion`・`comprehension`・`lazy`・`raise-cleanup`・`csv`・`file-errors`・`dataclass`（SVG 5点・比較表3点）
-  - v6（31860ef）：`if-basic`・`index`・`expression-statement`・`dictionary`・`hashable`・`validate`・`annotations`・`composition`（SVG 5点・比較表3点）
-  - v7（31e88a5）：`range`・`assertion`・`test-oracle`・`arguments`・`conditional-expression`・`slice`・`handle`・`file-io`（SVG 5点・比較表3点）
-  - v8（7b09a71）：`function-values`・`tuple`・`class-purpose`・`object-model`・`standard-tools`・`failure-kinds`・`automation-mini`・`boundary`（SVG 5点・比較表3点）
-  - v9（今回）：`iteration`（1リスト×2イテレータ独立位置SVG）・`with-file`（手動`close`vs`with`比較表）・`instance`（生成→`__init__`→束縛3段階SVG）・`traceback`（下から上へ読む3ステップSVG）・`truthiness`（falsy値/誤解しやすいtruthy値表）・`compare`（`available = stock == 5`分担SVG）・`assignment-symbol`（`=`3文脈と`==`比較表）・`eval-order`（評価順序vs優先順位2軸SVG）
-- 実検査：`check_lock.py` 合格、`build_remix.py` 合格（第Ⅱ部・数学凍結一致、単独HTML `python-yomu-remix.html` 3,105,814文字、SHA256 `fc230dd0fa1f0f597db4301462418dcc59c0176d00e8430eb946deeeeb03bb11`）。`test_remix.py`（file://・PC 1280px/スマホ393px）合格（67節・41 SVG・末尾用語一覧・220語・復習往復・内部名0）。新規SVG 5点すべて一発で崩れ・重なりなし。
-- 未確認：利用者の最新試読、Linux CI結果、残りの未強化第Ⅰ部節（通常節43節＋章末チェック節等）への横展開、公開前独立AI審査（方針Bで制作中は未実施）。
-## 次工程
-残る薄い第Ⅰ部通常節（`effects`, `rounding` 等）から優先6〜8節を同じ基準で実質強化する。定型手順で安定運用中のため次回推奨思考レベルは **中**。第Ⅱ部・情報数学・正式公開・main統合・制作中独立AI審査は引き続き禁止。
-R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFと docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md（該当項目のみ）に従い、次の薄い第Ⅰ部通常節（章末チェック節を除く未強化節：effects、rounding 等から優先6〜8節）を継承＋強化＋新規図解／比較表で実質改稿してください。build_remix.pyとtest_remix.pyでPC・スマホ実画面を確認し、目視で図解・レイアウト崩れがないことも確認してからGitHubに保存してください。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。終了時に改善内容・試読ファイル場所・検査結果・未確認事項・容量節約を踏まえた推奨思考レベル・続行指示全文を明記してください。
+## 2026-12-19 強化版リミックス v10（案A完了：計84節・専用SVG 55点）
+`docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md`（参照はAGENTS.md）に従い、残っていた図0件かつ強化効果の高い第Ⅰ部通常17節を一括で実質強化（一区切り）。
+- 強化累計 **84節・専用SVG 55点**（`recovery/remix-rep-revisions.json`、insertions 103件）：
+  - v1〜v9（3d13f7f〜3a72095）：67節・SVG 41点
+  - v10（今回・17節まとめて）：専用SVG 14点（`effects`・`rounding`・`debug`・`return-value`・`encoding`・`assign-advanced`・`number-model`・`text-ops`・`if-else`・`function-contract`・`decompose`・`unbound`・`dict-walk`・`method`）＋比較表 3点（`choose-structure`・`name-rules`・`statement`）
+- 実検査：`check_lock.py` 合格、`build_remix.py` 合格（第Ⅱ部・数学凍結一致、単独HTML `python-yomu-remix.html` 3,143,936文字、SHA256 `e4cf68463d2448c5c72af5e303a964f39142f0028f8e45baf54782a828c6a1c9`）。`test_remix.py`（file://・PC 1280px/スマホ393px）合格（84節・55 SVG・末尾用語一覧・220語・復習往復・内部名0）。新規SVG 14点すべてを目視点検し、3点（`text-ops`・`decompose`・`assign-advanced`）の余白・間隔を一括修正→再生成・再検査・再目視で解消確認。
+- 残存（意図的に未強化のまま保持）：元々厚い入門図0件6節（`type`・`define`・`run-modes`・`input-convert`・`expect`・`run`）、既存図あり通常20節、演習主体の章末チェック節19節。
+- 未確認：利用者による最新HTMLの5〜10分試読、Linux CI結果、公開前独立AI審査（方針Bで制作中は未実施）。
+## 次工程（選択肢）
+A：利用者の5〜10分試読で気になる節だけ局所修正する（推奨・最短）。
+B：公開前独立AI審査に渡す固定候補（変更点・既知の制限・検査証跡）を整理する。
+C：残りの既存図あり通常20節のうち薄い節（`1,300〜1,600`字台）をピンポイントで補強する。
+第Ⅱ部・情報数学・正式公開・main統合・制作中独立AI審査は引き続き禁止。
+R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFを確認し、次のいずれかを実行してください（試読結果があればそれに合わせて調整）。［A：試読で見つかった箇所の局所修正／B：公開前独立AI審査に渡す固定候補ブリーフ整理／C：既存図ありの薄い第Ⅰ部通常節だけ追加補強］。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。
