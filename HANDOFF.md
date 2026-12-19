@@ -11,14 +11,11 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 固定R7とv10から30節155問を改訂（5ed6196）。Linux CI 50425442812 両ジョブ成功（HTML 17283737434／ブラウザ証拠 17283339456）。v10（151233f）CI 50387290131成功。
 ## A13〜A16 v12 著者改訂（第Ⅰ部全129節一括改訂完了）
 固定R7とv11から35節154問を改訂（07b8398）。Linux CI 50426277313 両ジョブ成功（HTML 17284082720）。
-## 2026-12-19 案A-①完了：再発防止の仕組み＋4節の導入・題材改稿
-- **仕組み**：
-  - `docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md` に「§9 冒頭導入・題材の自然さ・再発防止」を追加（`AGENTS.md` は短い参照1行のみ）。
-  - `docs/education/r8/recovery/check_openings.py` を新設（第Ⅰ部通常110節の突然スタート候補を1秒で検出）。
-- **4節改稿**（`recovery/remix-rep-revisions.json`：replacements 8件／insertions 104件）：
-  - `short-circuit`：不自然な「会場費」導入を **テストの平均点（合計点÷問題数）** の自然な例へ差し替え＋既存デモへの橋渡しを追記。
-  - `if-basic`・`boolean-logic`・`index`：前節との接続・目的 → 自然な場面例（お店在庫・会員制イベント受付・荷物記録）の順に改稿。
-- **追加改稿（第6章）**：`number-model`（`0.1 + 0.2 == 0.3` が `False` になる理由という動機から「たとえば」で導入）・`rounding`（前節の小数誤差からの接続＋気温/端数処理の例へ改稿）。`check_openings.py` に `表せます`/`場合と`/`違います` を追加し、`convert` を含む **残り 41/110節** を検出。
-- **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（第Ⅱ部・数学凍結一致、3,145,839文字、SHA256 `0149f2d5c6b1c15f6a38f7419abc79094d154d1c93d8e366a4cdda2fe85ed6a9`）、`test_remix.py`（PC 1280px/スマホ393px）合格。
-- **次工程（案A-②）**：残り41節を2回（20節＋21節）に分けて、同じ基準で導入と不自然な題材をまとめて改稿する。
-R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFに従い、案A-②として check_openings.py が検出した残り41節の前半20節（data-flow〜nested-data）の冒頭導入と不自然な題材を「目的・接続 → 自然な具体例（2〜4文）」の基準で一括改稿し、build_remix.py・test_remix.py・check_openings.py で確認後にGitHubへ保存してください。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。
+## 2026-12-19 案A-②前半完了：突然スタート冒頭20節を一括改稿（残り21節）
+- **仕組み**：`PYTHON_YOMU_EDITORIAL_GUIDE.md` §9 と `recovery/check_openings.py`（`表せます`/`場合と`/`違います` 含む）を運用中。
+- **改稿累計（`recovery/remix-rep-revisions.json`：replacements 30件／insertions 104件）**：
+  - 案A-①＋第6章（7fe3875・c68bad1）：`boundary`・`nested-if`・`short-circuit`（平均点例追加）・`define`・`if-basic`・`boolean-logic`・`index`・`number-model`・`rounding`
+  - 案A-②前半（今回20節）：`data-flow`・`language`・`expect`・`value`・`rebind`・`return-value`・`compare`・`if-else`・`sequence`・`slice`・`mutate`・`method`・`for-items`・`range`・`accumulate`・`count-filter`・`dictionary`・`dict-walk`・`sets`・`nested-data`（すべて「目的・接続 → 自然な具体例」2〜4文・全 `data-reviewed-term` 順序保全・非圧縮）
+- **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（94節適用・第Ⅱ部・数学凍結一致、3,147,858文字、SHA256 `92bd6e665bbf6dcb39adc6f82502a480284563095c411f7c8c8f474ea043d06c`）、`test_remix.py`（PC 1280px/スマホ393px）合格、`check_openings.py` で **41節 → 21/110節** に半減。`preview/index.html` 更新済み。
+- **次工程（案A-②後半）**：残り21節（`choose-structure`〜`inheritance`）を同じ基準で1回でまとめて仕上げ、`check_openings.py` を **0件** にする。
+R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFに従い、案A-②後半として check_openings.py が検出した残り21節（choose-structure〜inheritance）の冒頭導入と不自然な題材を「目的・接続 → 自然な具体例（2〜4文）」の基準で一括改稿し、build_remix.py・test_remix.py・check_openings.py（0件目標）で確認後にGitHubへ保存してください。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。

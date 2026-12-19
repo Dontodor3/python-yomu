@@ -697,6 +697,146 @@
       "html": "<p>前節で見たとおり、Pythonの小数は内部でわずかな誤差が出ることがあります。そのため、計算結果を「何桁までどう扱うか」を用途に合わせて決める必要があります。たとえば、気温の <code>23.6℃</code> を掲示板に整数で <code>24℃</code> と出したい場面もあれば、税金などの端数を決まった規則で処理したい場面もあります。このように、値を規則に従って近い数や決まった桁へ選び直すことを<span data-reviewed-term=\"rounding\">丸め</span>と呼びます。</p>",
       "reason": "意味不明だった『測定値を案内板に…』を前節（小数誤差）からの接続＋気温・端数処理の分かりやすい例へ改稿",
       "retained": "用途に応じた精度の選択、丸めの定義と既存用語リンク"
+    },
+    {
+      "id": "data-flow",
+      "old": "<p>朝8時の室温を温度計で測ると21℃、昼12時に測ると24℃でした。後から変化を調べるため、時刻と測定値を記録します。部屋の温度そのものをノートや<span data-reviewed-term=\"computer\">コンピュータ</span>の中に入れることはできません。しかし、時刻を文字や数で示し、温度を数と単位で示すことはできます。このように記録したり、伝えたり、比較・計算に使ったりできる形で表したものを<span data-reviewed-term=\"data\">データ</span>（data）と呼びます。</p>",
+      "html": "<p>前の節で、プログラムが「入力・処理・出力」の流れで動くことを見ました。この節では、その流れの中を行き交う「データ」とは何かを確かめます。たとえば、朝8時の室温が21℃、昼12時が24℃だったとして、後から変化を比べるには時刻と温度を記録しておく必要があります。部屋の温度そのものは<span data-reviewed-term=\"computer\">コンピュータ</span>に入れられませんが、文字や数にすれば記録・比較・計算に使えます。このように扱える形で表したものを<span data-reviewed-term=\"data\">データ</span>（data）と呼びます。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "language",
+      "old": "<p>人に「8と4を掛けて答えを教えて」と伝えると、相手は日本語を理解して計算します。「8の4倍は？」という言い方でも、同じ計算を頼んでいると判断できます。一方、普通の電卓にはこのような文章を直接<span data-reviewed-term=\"input\">入力</span>するのではなく、数字と掛け算のキーで仕事を指定します。人間同士で使う言葉と、装置が受け付ける指示の書き方が違うのはなぜでしょうか。</p>",
+      "html": "<p>ここまでは、簡単な計算をプログラムとして動かす体験をしてきました。では、なぜ私たちは普段の日本語ではなく、決まった書き方で指示を書く必要があるのでしょうか。たとえば人に「8と4を掛けて」と言っても「8の4倍は？」と言っても意味が通じますが、普通の電卓に文章をそのまま<span data-reviewed-term=\"input\">入力</span>することはできず、数字と記号のキーで指定します。この節では、人の言葉とプログラム言語、そして実行する仕組みの違いを整理します。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "expect",
+      "old": "<p>1個あたり120円の商品を4個購入する場合の合計金額を表示する道具がほしいとします。現在は<span data-reviewed-term=\"input\">入力</span>画面を作らず、まず<span data-reviewed-term=\"source\">コード</span>の中で価格と個数を指定する小さな試作を考えます。値引きや送料はなく、単価はそのまま支払う1個分の金額とします。表示するのは合計を円で表した数だけです。</p>",
+      "html": "<p>ここまでで、コードを書いて動かす流れが一通り見えてきました。ここからは、AIにコードを作ってもらったときに「何をもって正しいと判断するか」を学びます。たとえば、1個120円の商品を4個買ったときの合計金額を計算したいとしましょう。まずは<span data-reviewed-term=\"input\">入力</span>画面などは作らず、<span data-reviewed-term=\"source\">コード</span>の中に価格と個数を直接書いた小さな試作で、値引き・送料なし、合計金額だけを表示する前提で確認していきます。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "value",
+      "old": "<p>商品の在庫数を12個と記録する場合と、商品を識別するための番号を「0012」と記録する場合を考えます。在庫数は別の在庫数と足して合計を求めることができます。一方、商品番号の最初の0を取り除くと別の商品の番号になる場合があります。商品番号は<span data-reviewed-term=\"digit\">数字</span>が並んでいても、<span data-reviewed-term=\"number\">数</span>の大きさではなく文字の並び自体を記録したいことがあります。</p>",
+      "html": "<p>この章からは、プログラムの中で扱う「値」とその書き方を詳しく見ていきます。見た目は同じ数字でも、計算に使いたい数なのか、そのまま残したい文字の並びなのかで扱いが変わります。たとえば、在庫数の「12個」は足し算できますが、商品番号の「0012」は先頭の0を消すと別物になってしまいます。このように<span data-reviewed-term=\"digit\">数字</span>が並んでいても、<span data-reviewed-term=\"number\">数</span>の大きさではなく文字の並び自体を記録したい場面があります。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "rebind",
+      "old": "<p>二つの名前 a と b が、どちらも同じ整数 3 を指しているとします。ここで a に 8 を代入したら、b が指す数も 8 に変わるでしょうか。それとも、b は 3 を指したままでしょうか。</p>",
+      "html": "<p>ここまでの代入の仕組みを使って、1行ずつ動きを追う練習をしましょう。次の状況を想像してみてください。二つの名前 <code>a</code> と <code>b</code> が、どちらも同じ整数 <code>3</code> を指しています。ここで <code>a</code> に <code>8</code> を代入し直したら、<code>b</code> が指す数も <code>8</code> に変わるでしょうか。それとも <code>3</code> のままでしょうか。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "return-value",
+      "old": "<p><span data-reviewed-term=\"function\">関数</span>の<span data-reviewed-term=\"call\">呼び出し</span>では、呼び出し元へ渡す<span data-reviewed-term=\"value\">値</span>と、画面に表示する内容を別々に考えます。absは絶対値を求めますが、それだけでは通常の<span data-reviewed-term=\"script\">スクリプト</span>で画面に数を表示しません。<span data-reviewed-term=\"print\">print</span>は数を画面に表示します。この二つを<span data-reviewed-term=\"assignment_operation_r7\">代入</span>と組み合わせて比較します。</p>",
+      "html": "<p>前の節で、用意された関数を呼び出せるようになりました。次に気をつけたいのは、<strong>「計算した値を呼び出し元へ返すこと」と「画面へ文字を表示すること」は別</strong>だという点です。ここでは<span data-reviewed-term=\"function\">関数</span>の<span data-reviewed-term=\"call\">呼び出し</span>で、呼び出し元へ渡す<span data-reviewed-term=\"value\">値</span>と画面表示を区別します。たとえば <code>abs</code> は絶対値を求めますが通常の<span data-reviewed-term=\"script\">スクリプト</span>では画面に出さず、一方で<span data-reviewed-term=\"print\">print</span>は画面に表示する関数です。この二つを<span data-reviewed-term=\"assignment_operation_r7\">代入</span>と組み合わせて比べてみましょう。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "compare",
+      "old": "<p>冷蔵庫の温度が8℃を超えたら警告する仕組みを考えます。測定値が9℃なら、差の1℃を求める計算と、8℃を超えたかという判断は別です。判断の答えを後の<span data-reviewed-term=\"processing\">処理</span>で使えるようにします。<span data-reviewed-term=\"python\">Python</span>では真（成立）をTrue、偽（不成立）をFalseという<span data-reviewed-term=\"boolean\">真偽値</span>で表します。この二つの値を持つ<span data-reviewed-term=\"type\">型</span>が<span data-reviewed-term=\"bool_type\">bool</span>です。</p>",
+      "html": "<p>前の章までで、数を計算して名前に保存したり、関数で扱ったりできるようになりました。この節からは、条件によって動きを変える準備として、「比べた結果（はい・いいえ）」を値として取り出す方法を学びます。たとえば、冷蔵庫の温度が8℃を超えたら警告したい場面で、測定値が9℃なら「差が1℃」という計算と「8℃を超えたか」という判断は別です。この判断の答えを後の<span data-reviewed-term=\"processing\">処理</span>で使えるよう、<span data-reviewed-term=\"python\">Python</span>では真（成立）を <code>True</code>、偽（不成立）を <code>False</code> という<span data-reviewed-term=\"boolean\">真偽値</span>で表します。この二つの値を持つ<span data-reviewed-term=\"type\">型</span>が<span data-reviewed-term=\"bool_type\">bool</span>です。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "if-else",
+      "old": "<p>試験で60点以上なら「合格」、それ以外なら「不合格」と表示する仕組みを作ります。これはどちらか一方を表示するという<span data-reviewed-term=\"specification\">仕様</span>です。score &gt;= 60という<span data-reviewed-term=\"condition\">条件</span>がTrue（真）ならifの本体、False（偽）ならelseの本体を<span data-reviewed-term=\"execution\">実行</span>します。<span data-reviewed-term=\"else_clause\">else節</span>には別の条件を書きません。</p>",
+      "html": "<p>前の節では、条件が成り立つときだけ処理を行う <code>if</code> 文を学びました。ここでは一歩進めて、「成り立つならA、そうでなければB」や「A・B・Cのどれか1つ」のように複数の経路から選び分ける書き方を学びます。たとえば、試験で60点以上なら「合格」、それ以外なら「不合格」とどちらか一方を表示したい<span data-reviewed-term=\"specification\">仕様</span>を考えましょう。<code>score &gt;= 60</code> という<span data-reviewed-term=\"condition\">条件</span>が <code>True</code>（真）なら <code>if</code> の本体、<code>False</code>（偽）なら <code>else</code> の本体を<span data-reviewed-term=\"execution\">実行</span>します。<span data-reviewed-term=\"else_clause\">else節</span>には別の条件を書きません。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "sequence",
+      "old": "<p>三回の気温測定で21℃、23℃、22℃が得られました。合計や平均を求める場合、一件ずつ別の<span data-reviewed-term=\"name\">名前</span>を設定すると測定回数が変わるたびに名前や計算式も増やす必要があります。そこで測定値を順に保持する一つの<span data-reviewed-term=\"object\">オブジェクト</span>を作ります。</p>",
+      "html": "<p>ここまでは、1つの名前に1つの値だけを入れて扱ってきました。ただ、データが増えるたびに <code>temp1</code>、<code>temp2</code>、<code>temp3</code> と別々の名前を増やしていくと、計算や管理が大変になります。たとえば、三回の気温測定で <code>21℃</code>・<code>23℃</code>・<code>22℃</code> が得られたときも、別々の<span data-reviewed-term=\"name\">名前</span>を付けると回数が増えるたびに計算式まで書き直す必要があります。そこでこの節では、複数の値を順番どおりにまとめて持つ一つの<span data-reviewed-term=\"object\">オブジェクト</span>（リスト）を学びます。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "slice",
+      "old": "<p>測定記録から二日目と三日目だけを別のまとまりとして取り出したいとします。一つの位置から一つの<span data-reviewed-term=\"value\">値</span>を得るのでなく、指定範囲の値を順に含む<span data-reviewed-term=\"result\">結果</span>が必要です。<span data-reviewed-term=\"slice_concept\">スライス</span>は角括弧の内側に開始と終了の位置をコロンで区切って書きます。開始位置は含み終了位置は含みません。</p>",
+      "html": "<p>前の節では、位置番号を1つ指定してリストから1つの要素を取り出しました。ここでは「2番目から3番目まで」のように、連続した範囲をまとめて別のまとまりとして取り出す方法を学びます。たとえば、数日分の測定記録から「2日目と3日目だけ」を抜き出したいとき、一つの位置から一つの<span data-reviewed-term=\"value\">値</span>を得るのではなく、指定範囲を順に含む<span data-reviewed-term=\"result\">結果</span>が必要です。そのための<span data-reviewed-term=\"slice_concept\">スライス</span>は、角括弧の内側に開始と終了の位置をコロンで区切って書きます（開始は含み、終了は含みません）。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "mutate",
+      "old": "<p>店舗でりんご10個、みかん20個の在庫を一つの<span data-reviewed-term=\"list_type\">リスト</span>にまとめます。一つの記録を表示用と集計用の二つの<span data-reviewed-term=\"name\">名前</span>から利用したいとします。名前aを<span data-reviewed-term=\"evaluation\">評価</span>して得たリストをbにも結び付けるb = aは、二つの名前で同じ対象を利用する指示です。</p>",
+      "html": "<p>ここまでで、リストから要素を取り出せるようになりました。リストは後から中身を書き換えられる便利な型ですが、同じリストを2つの名前で使っていると、片方を変えたつもりでもう一方まで変わってしまう落とし穴があります。たとえば、りんごとみかんの在庫 <code>[10, 20]</code> を一つの<span data-reviewed-term=\"list_type\">リスト</span>にまとめ、表示用と集計用の二つの<span data-reviewed-term=\"name\">名前</span>から使う場面を考えてみましょう。名前 <code>a</code> を<span data-reviewed-term=\"evaluation\">評価</span>して得たリストを <code>b</code> にも結び付ける <code>b = a</code> は、二つの名前で同じ一つの対象を指す指示になります。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "method",
+      "old": "<p>作業順を「検査」「包装」と記録した<span data-reviewed-term=\"list_type\">リスト</span>の末尾に「発送」を追加します。リスト自身に対して操作を行う機能が用意されています。tasksという<span data-reviewed-term=\"name\">名前</span>からリストを得て直後にドット（.）と<span data-reviewed-term=\"append_r7\">append</span>を書きます。対象に関連付けられて利用できるものを<span data-reviewed-term=\"attribute_concept\">属性</span>、対象に結び付いた呼び出し可能な操作を<span data-reviewed-term=\"method_concept\">メソッド</span>と呼びます。ドット記法は対象と属性の名前を区別する書き方です。</p>",
+      "html": "<p>前の節では、リストの要素を直接書き換える操作を見ました。Pythonでは、こうした書き換えや追加・削除など、対象ごとに用意された便利な操作を「対象.操作名()」の形で呼び出せます。たとえば、作業順を「検査」「包装」と並べた<span data-reviewed-term=\"list_type\">リスト</span>の末尾に「発送」を追加したい場面を考えましょう。<code>tasks</code> という<span data-reviewed-term=\"name\">名前</span>の直後にドット（<code>.</code>）と<span data-reviewed-term=\"append_r7\">append</span>を書きます。対象に関連付けられて利用できるものを<span data-reviewed-term=\"attribute_concept\">属性</span>、対象に結び付いた呼び出し可能な操作を<span data-reviewed-term=\"method_concept\">メソッド</span>と呼びます。ドット記法は対象と属性の名前を区別する書き方です。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "for-items",
+      "old": "<p>倉庫で三種類の商品が入荷し、それぞれ2個、4個、6個でした。各商品の入荷数を一行ずつ表示したいとします。<span data-reviewed-term=\"list_type\">リスト</span>に件数をまとめれば一つの<span data-reviewed-term=\"name\">名前</span>から扱えますが、固定した三件に対してprintを三文書く方法では、商品の種類が四つに増えれば四文目が必要です。同じ指示を対象を替えながら何回も<span data-reviewed-term=\"execution\">実行</span>することを<span data-reviewed-term=\"loop_r7\">反復</span>と呼びます。反復を使えば、入荷数のリストの長さが増減しても同じ本体で全件を処理できます。</p>",
+      "html": "<p>リストにまとめたデータに対して「すべての要素に同じ処理をしたい」場面はよくあります。しかし、要素の数だけ <code>print</code> を手書きすると、データが増えるたびにコードを直すことになってしまいます。たとえば、倉庫に届いた3種類の商品の個数（2・4・6個）を<span data-reviewed-term=\"list_type\">リスト</span>で一つの<span data-reviewed-term=\"name\">名前</span>にまとめても、3行の <code>print</code> だと4種類目に増えたときに4行目が必要です。このように同じ指示を対象を替えながら何回も<span data-reviewed-term=\"execution\">実行</span>することを<span data-reviewed-term=\"loop_r7\">反復</span>と呼び、これを使えば件数が増減しても同じコードで全件を処理できます。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "range",
+      "old": "<p>0から2までの<span data-reviewed-term=\"integer_r3\">整数</span>を一行ずつ表示するプログラムを考えます。3個の要素を手で<span data-reviewed-term=\"list_type\">リスト</span>に書く代わりに、必要な回数に対応する整数の並びを用意できます。Pythonの<span data-reviewed-term=\"range_r7\">range</span>は、開始から一定の間隔で整数を取り出せる<span data-reviewed-term=\"immutable\">不変</span>な<span data-reviewed-term=\"sequence_concept\">シーケンス</span>型です。range(3)はこの型の一つのオブジェクトを作り、<span data-reviewed-term=\"for_r7\">for文</span>はそこから0、1、2を順に取得します。</p>",
+      "html": "<p>前の節では、すでに用意されたリストの中身を順に処理する <code>for</code> 文を学びました。では、「0から2までの<span data-reviewed-term=\"integer_r3\">整数</span>を順に出したい」「決まった回数だけ繰り返したい」ときはどうすればよいでしょうか。わざわざ<span data-reviewed-term=\"list_type\">リスト</span>を手で書く代わりに、必要な回数に応じた整数の並びを作れる仕組みがあります。Pythonの<span data-reviewed-term=\"range_r7\">range</span>は、開始から一定の間隔で整数を取り出せる<span data-reviewed-term=\"immutable\">不変</span>な<span data-reviewed-term=\"sequence_concept\">シーケンス</span>型です。<code>range(3)</code> はこの型のオブジェクトを作り、<span data-reviewed-term=\"for_r7\">for文</span>はそこから0、1、2を順に取得します。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "accumulate",
+      "old": "<p>三回の入荷で2個、4個、6個の商品が届きました。総入荷数を求めるには、最初は合計0個として、一件ずつ足せばよいことになります。このように途中までの結果へ次の対象を反映していく処理を<span data-reviewed-term=\"accumulate_r7\">累積</span>と呼びます。処理の開始前に設定する値が<span data-reviewed-term=\"initial_r7\">初期値</span>です。</p>",
+      "html": "<p>ここまでで、<code>for</code> 文を使ってデータを1件ずつ取り出せるようになりました。この節では、取り出しながら「合計」などを少しずつ積み上げていく定番の読み方を学びます。たとえば、三回の入荷で2個・4個・6個が届いたときに総数を求めたいなら、最初は合計0個として1件ずつ足していきます。このように途中までの結果へ次の対象を反映していく処理を<span data-reviewed-term=\"accumulate_r7\">累積</span>と呼び、処理の開始前に設定しておく値を<span data-reviewed-term=\"initial_r7\">初期値</span>と呼びます。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "count-filter",
+      "old": "<p>室温の異常判定用に、測定の目標値からの差が-2、3、0、5だったとします。正の差だけについて件数と実際の値を知りたいとします。<span data-reviewed-term=\"condition\">条件</span>を満たした対象の件数を数える処理を<span data-reviewed-term=\"count_r7\">カウント</span>、条件に合う対象を選び出す処理を<span data-reviewed-term=\"filter_r7\">フィルタリング</span>と呼びます。</p>",
+      "html": "<p>前の節では、反復しながら合計を積み上げるパターンを学びました。同じ <code>for</code> 文と <code>if</code> 文を組み合わせると、「条件に合うデータだけを数える」「条件に合うデータだけを集める」こともできます。たとえば、室温の目標値からの差が <code>-2, 3, 0, 5</code> だったとき、プラスの差だけ何件あるか・いくつだったかを知りたい場面です。<span data-reviewed-term=\"condition\">条件</span>を満たした件数を数える処理を<span data-reviewed-term=\"count_r7\">カウント</span>、条件に合う対象を選び出す処理を<span data-reviewed-term=\"filter_r7\">フィルタリング</span>と呼びます。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "dictionary",
+      "old": "<p>商品コードA12の商品は120円、B05の商品は250円とします。価格だけを順にリストへ入れると、どの位置がどの商品を表すかも管理しなければなりません。コードから対応する価格を直接取得したい場合は<span data-reviewed-term=\"dict_type\">辞書</span>（dict）が適しています。</p>",
+      "html": "<p>前の節までは、リストやタプルのように「0番目、1番目…」という位置番号で値を取り出す構造を学びました。ただ実際には、番号ではなく「商品コード」や「名前」から直接対応する値を引きたい場面がよくあります。たとえば、商品コードA12は120円、B05は250円という対応を価格だけのリストで持つと、どの位置がどの商品かまで手で管理しなければなりません。このように名前やコードから対応する値を直接引きたいときに適しているのが<span data-reviewed-term=\"dict_type\">辞書</span>（dict）です。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "dict-walk",
+      "old": "<p>商品Aは登録済みで在庫0個、商品Bは登録済みですが在庫数をまだ確認しておらず<span data-reviewed-term=\"none\">None</span>、商品Cは未登録とします。0個・未確認・未登録を別々に扱います。<span data-reviewed-term=\"dict_type\">辞書</span>の<span data-reviewed-term=\"dict_key\">キー</span>の存在と対応する<span data-reviewed-term=\"dict_value\">値</span>を区別する方法を学びます。</p>",
+      "html": "<p>前の節で、キーから値を引く辞書の基本を学びました。実際のプログラムでは、「キーが存在しないこと」と「登録済みだが値が0や<span data-reviewed-term=\"none\">None</span>であること」を見分けたり、全項目を順に調べたりする場面が出てきます。たとえば、商品Aは在庫0個、商品Bは登録済みだが在庫数は未確認（None）、商品Cは未登録という状況を考えましょう。この節では、<span data-reviewed-term=\"dict_type\">辞書</span>の<span data-reviewed-term=\"dict_key\">キー</span>の存在と対応する<span data-reviewed-term=\"dict_value\">値</span>を区別して調べ、数える方法を学びます。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "sets",
+      "old": "<p>受付記録が101、205、101、310の四件で、異なる参加者の人数を求めたいとします。同じ番号が二回記録されていても人数としては一人です。<span data-reviewed-term=\"set_type\">集合型</span>（set）は等しい<span data-reviewed-term=\"collection_element\">要素</span>を重複なく保持する型です。数学の<span data-reviewed-term=\"set\">集合</span>と同様、何が含まれるかを調べる<span data-reviewed-term=\"membership_test\">包含判定</span>などを扱い、位置や登場回数を区別しません。</p>",
+      "html": "<p>リストはデータの順番や重複をそのまま残しますが、用途によっては「重複を除いて何種類あるか」「特定の値が含まれているか」だけを知りたい場面があります。たとえば、受付記録が <code>101, 205, 101, 310</code> の4件あるとき、同じ番号が2回出ていても実際の参加者は3人です。こうした用途に適した<span data-reviewed-term=\"set_type\">集合型</span>（set）は、等しい<span data-reviewed-term=\"collection_element\">要素</span>を重複なく保持する型で、数学の<span data-reviewed-term=\"set\">集合</span>と同じく所属を調べる<span data-reviewed-term=\"membership_test\">包含判定</span>などを扱います（位置や回数は区別しません）。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
+    },
+    {
+      "id": "nested-data",
+      "old": "<p>二人の受講者について名前と点数を管理します。一件分の情報をまとめた記録を<span data-reviewed-term=\"record_r7\">レコード</span>と呼ぶことがあります。文字列nameを名前の項目の<span data-reviewed-term=\"dict_key\">キー</span>、文字列scoreを点数の項目のキーにした<span data-reviewed-term=\"dict_type\">辞書</span>を一件分の記録に使い、その辞書を<span data-reviewed-term=\"list_type\">リスト</span>へ並べます。このように一つの構造の中に別の構造を含む形を<span data-reviewed-term=\"nesting\">入れ子</span>と呼びます。</p>",
+      "html": "<p>これまで、リスト・辞書・集合をそれぞれ単独で使う方法を見てきました。しかし実際のデータは、「1人分の情報（辞書）を、人数分だけリストに並べる」のように、複数の構造を組み合わせて表すのが一般的です。たとえば、二人の受講者について名前と点数を管理するとき、一件分のまとまった記録を<span data-reviewed-term=\"record_r7\">レコード</span>と呼びます。ここでは <code>\"name\"</code> と <code>\"score\"</code> を<span data-reviewed-term=\"dict_key\">キー</span>にした<span data-reviewed-term=\"dict_type\">辞書</span>を一件分として、それを<span data-reviewed-term=\"list_type\">リスト</span>へ並べるように、一つの構造の中に別の構造を含む形（<span data-reviewed-term=\"nesting\">入れ子</span>）の読み方を学びます。</p>",
+      "reason": "案A-②前半20節：唐突な題材スタートを解消し『目的・接続 → 自然な具体例』へ改稿",
+      "retained": "元の具体例・定義・全data-reviewed-term順序・非圧縮を保全"
     }
   ]
 }

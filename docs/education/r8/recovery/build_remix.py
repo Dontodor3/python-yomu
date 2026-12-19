@@ -225,6 +225,7 @@ def main():
                 "effects", "rounding", "debug", "return-value", "encoding", "assign-advanced", "choose-structure",
                 "number-model", "text-ops", "if-else", "function-contract", "decompose", "name-rules",
                 "unbound", "dict-walk", "statement", "method", "define",
+                "data-flow", "language", "expect", "value", "rebind", "sequence", "mutate", "sets", "nested-data",
             }
             assert set(changed_sids) == expected_changed, changed_sids
             print("PASS representative substantive revisions applied:", changed_sids, flush=True)
