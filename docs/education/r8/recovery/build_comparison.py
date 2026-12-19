@@ -33,6 +33,9 @@ BATCH.update(LATER)
 A09_12=json.loads((HERE/"a09-a12-feedback.json").read_text())
 assert not BATCH.keys() & A09_12.keys() and len(A09_12)==30 and sum(map(len,A09_12.values()))==155
 BATCH.update(A09_12)
+A13_16=json.loads((HERE/"a13-a16-feedback.json").read_text())
+assert not BATCH.keys() & A13_16.keys() and len(A13_16)==35 and sum(map(len,A13_16.values()))==154
+BATCH.update(A13_16)
 LATER_REVIEW={
     "control-check": ["if-else","boundary","short-circuit","compare","if-basic","if-else","boolean-logic","short-circuit","nested-if","boundary","if-else"],
     "representation-check": ["format","number-model","rounding","convert","convert","encoding","format","convert","encoding"],
@@ -43,11 +46,19 @@ LATER_REVIEW={
     "design-check": ["decompose","decompose","scope","scope","arguments","defaults","args-object","effects","recursion","defaults","defaults","arguments","recursion"],
     "syntax-check": ["syntax-check","syntax-check","token","token","assignment-symbol","syntax","lines","expression-statement","lines","assignment-symbol","syntax","assignment-symbol","assignment-symbol"],
     "syntax2-check": ["conditional-expression","eval-order","truthiness","sharing","conditional-expression","comprehension","iteration","lazy","function-values","eval-order","assign-advanced"],
+    "debug-check": ["debug","failure-kinds","failure-kinds","traceback","debug","handle","raise-cleanup","raise-cleanup","validate","handle","traceback","handle","validate"],
+    "core-gate": ["test-oracle","failure-kinds","partition","assertion","debug","partition","ai-test","args-object","test-oracle","validate"],
+    "class-check": ["instance","identity","class-method","class-attributes","class-method","composition","inheritance","dataclass","class-purpose"],
+    "file-check": ["csv","csv","json","csv","validate","file-io","with-file","json","json"],
+    "multi-file-check": ["module","module","import-execution","docs-api","docs-api","standard-tools","assertion","annotations","docs-api","regex"],
+    "development-base-gate": ["test-oracle","partition","docs-api","debug-check","standard-tools","short-circuit","encoding","module","file-io","class-attributes","annotations"],
 }
 assert all(len(v)==len(LATER[k]) for k,v in LATER_REVIEW.items() if k in LATER)
 assert all(len(v)==len(A09_12[k]) for k,v in LATER_REVIEW.items() if k in A09_12)
+assert all(len(v)==len(A13_16[k]) for k,v in LATER_REVIEW.items() if k in A13_16)
 PATCH["insertions"]+=json.loads((HERE/"a05-a08-body.json").read_text())
 PATCH["insertions"]+=json.loads((HERE/"a09-a12-body.json").read_text())
+PATCH["insertions"]+=json.loads((HERE/"a13-a16-body.json").read_text())
 # Expand once from fixed R7 feedback, preserving each original incorrect-answer explanation.
 
 def shared_cards(s):

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "raise-cleanup",
+    "anchor": "<pre><code>def cost(count):\n    if count &lt; 0:\n        raise ValueError(\"個数は0以上\")\n    return count * 80\n\nprint(cost(3))\nprint(cost(-1))</code></pre>",
+    "html": "<p><code>raise 例外型(\"説明\")</code> は、通常の <code>return</code> の代わりに失敗を呼び出し側へ伝える文です。<code>cost(-1)</code> は <code>return count * 80</code> へ進まず、その場で <code>ValueError</code> を発生させます。</p>",
+    "reason": "raiseによる制御の離脱とreturnとの違いを先行補足"
+  },
+  {
+    "id": "assertion",
+    "anchor": "<pre><code>def cost(n):\n    return n * 180\n\nassert cost(2) == 360\nassert cost(5) == 900\nprint(\"検査完了\")</code></pre>",
+    "html": "<p><code>assert 条件</code> は、条件が真なら何も表示せずに次の行へ進み、偽なら <code>AssertionError</code> で停止します。次の例では二つの条件がどちらも真のため、最後の <code>print</code> まで進みます。</p>",
+    "reason": "assertの正常通過時・失敗時の挙動を先行補足"
+  },
+  {
+    "id": "instance",
+    "anchor": "<pre><code>class Meter:\n    def __init__(self, value):\n        self.value = value\n\na = Meter(3)\nb = Meter(8)\nprint(a.value, b.value)\nprint(a is b)</code></pre>",
+    "html": "<p><code>Meter(3)</code> を呼ぶと新しいインスタンスが作られ、そのインスタンスが <code>__init__</code> の第1引数 <code>self</code> として渡されます。<code>self.value = value</code> は個々の対象に属性を設定する処理です。</p>",
+    "reason": "インスタンス生成時のselfと__init__の役割を先行補足"
+  },
+  {
+    "id": "class-attributes",
+    "anchor": "<pre><code>class Bag:\n    items = []\n\na = Bag()\nb = Bag()\na.items.append('pen')\nprint(a.items, b.items)\nprint(a.items is b.items)</code></pre>",
+    "html": "<p><code>class</code> の直下に書いた <code>items = []</code> は、すべてのインスタンスから共有されるクラス属性になります。<code>a.items.append('pen')</code> が <code>b.items</code> にも見えるか、最後の <code>is</code> で確かめます。</p>",
+    "reason": "クラス属性のリストが全インスタンスで共有される仕組みを明示"
+  },
+  {
+    "id": "dataclass",
+    "anchor": "<pre><code>from dataclasses import dataclass\n\n@dataclass\nclass Record:\n    name: str\n    count: int\n\nitem = Record('A', 3)\nprint(item)\nprint(item.name, item.count)</code></pre>",
+    "html": "<p><code>@dataclass</code> は、クラス定義の直前に置いて <code>__init__</code> や表示用の処理などを自動生成する目印（デコレータ）です。ただし型注釈に沿った実行時検証までは自動生成されません。</p>",
+    "reason": "@dataclassの役割と自動生成されないものを先行補足"
+  },
+  {
+    "id": "annotations",
+    "anchor": "<pre><code>def label(n: int) -&gt; str:\n    return '番号:' + str(n)\nprint(label(4))\nprint(label('A'))</code></pre>",
+    "html": "<p><code>n: int</code> は引数、<code>-&gt; str</code> は戻り値に期待する型を示す注釈です。通常のPython実行では注釈を理由に入力を拒否しないため、<code>label('A')</code> もそのまま実行されます。</p>",
+    "reason": "型注釈が実行時強制ではないことをコード提示前に明示"
+  },
+  {
+    "id": "with-file",
+    "anchor": "<pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"note.txt\").write_text(\"青空\", encoding='utf-8')\n    with open(root / 'note.txt', 'r', encoding='utf-8') as f:\n        print(f.read())\n        print(f.closed)\n    print(f.closed)</code></pre>",
+    "html": "<p><code>with open(...) as f:</code> は、ブロック内の処理が終わったときにファイルを自動で閉じる記法です。内側の <code>f.closed</code>（<code>False</code>）と外側の <code>f.closed</code>（<code>True</code>）を比べて確認します。</p>",
+    "reason": "withブロック内外でのclosed状態の変化を先に示す"
+  },
+  {
+    "id": "csv",
+    "anchor": "<pre><code>import csv\nfrom io import StringIO\ntext = 'name,count\\n\"A, B\",3\\nC,2\\n'\nfor row in csv.DictReader(StringIO(text)):\n    print(row['name'], int(row['count']))</code></pre>",
+    "html": "<p><code>csv.DictReader</code> は先頭行を列名として読み込み、各行を「列名: 値（文字列）」の辞書として返します。数量を計算に使うには <code>int(row['count'])</code> のように数値へ変換します。</p>",
+    "reason": "csv.DictReaderが返す辞書と値の型を先行補足"
+  },
+  {
+    "id": "json",
+    "anchor": "<pre><code>import json\ndata = {'name': 'A', 'ok': True, 'note': None}\ntext = json.dumps(data, ensure_ascii=False)\nprint(text)\nrestored = json.loads(text)\nprint(restored)\nprint(type(text).__name__, type(restored).__name__)</code></pre>",
+    "html": "<p><code>json.dumps</code> はPythonの値をJSON形式の文字列へ変換し、<code>json.loads</code> はJSON文字列をPythonの値へ戻します。Pythonの <code>True</code>／<code>None</code> がJSONでは <code>true</code>／<code>null</code> になる点に注目します。</p>",
+    "reason": "dumps/loadsの方向と型対応を先に明示"
+  },
+  {
+    "id": "regex",
+    "anchor": "<pre><code>import re\nfor s in ['123', '12A', '', '１２']:\n    print(re.fullmatch('[0-9]+', s) is not None)</code></pre>",
+    "html": "<p><code>re.fullmatch(パターン, 文字列)</code> は文字列<strong>全体</strong>がパターンに合うか調べ、合わなければ <code>None</code> を返します。<code>[0-9]+</code> はASCII数字（半角の0〜9）の1文字以上の連続を意味します。</p>",
+    "reason": "fullmatchの戻り値と[0-9]+の意味を先に補足"
+  },
+  {
+    "id": "file-errors",
+    "anchor": "<pre><code>from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"out.txt\").write_text(\"以前の内容\", encoding='utf-8')\n    try:\n        with open(root / 'out.txt', 'w', encoding='utf-8') as f:\n            f.write('途中')\n            raise ValueError('停止')\n    except ValueError:\n        print((root / 'out.txt').read_text(encoding='utf-8'))</code></pre>",
+    "html": "<p>モード <code>'w'</code> はファイルを開いた時点で以前の内容を消去します。次の例では、書き込みの途中で例外が発生しても <code>with</code> が元の内容へ戻さない点を確認します。</p>",
+    "reason": "wモードの切詰めと例外発生時の非ロールバックを先に示す"
+  }
+]
