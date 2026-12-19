@@ -86,16 +86,80 @@ def main():
         page.locator("#remix-toc-toggle").click()
         assert page.locator("#nav").is_visible() is True
 
-        # Verify Fast Track vs Normal mode separation
+        # Verify Fast Track vs Normal mode separation (Part I only: 44 sections)
         page.locator("#remix-mode-fast").click()
-        assert "短縮経路で表示中" in page.locator("#nav").inner_text()
+        assert "第Ⅰ部の短縮経路を表示中" in page.locator("#nav").inner_text()
         assert page.locator(".remix-fast-banner").is_visible()
-        assert "一部の章・節は省略" in page.locator(".remix-fast-banner").inner_text()
+        assert "一部の章・節と第Ⅱ部は省略" in page.locator(".remix-fast-banner").inner_text()
+        assert page.locator('.remix-part[data-part="B"]').count() == 0
         page.screenshot(path=str(out / "pending3-fast-banner.png"))
         ft_count = page.locator("#nav button.remix-lesson-btn").count()
-        assert 40 <= ft_count <= 70, ft_count
+        assert ft_count == 44, f"Expected 44 Part I fast-track sections, got {ft_count}"
         page.locator("#remix-mode-normal").click()
-        assert "短縮経路で表示中" not in page.locator("#nav").inner_text()
+        assert "短縮経路を表示中" not in page.locator("#nav").inner_text()
+
+        # P0 Regression: TOC order == footer prev/next transition order (0% mismatch) in Normal & Fast modes
+        toc_part1 = page.evaluate("() => [...document.querySelectorAll('.remix-part[data-part=\"A\"] button.remix-lesson-btn')].map(b => b.querySelector('.remix-sec-num').textContent)")
+        assert len(toc_part1) == 129, len(toc_part1)
+        # Check key previously mismatched transitions: boundary -> truthiness -> ... -> development-base-gate
+        page.evaluate("go(lessons.findIndex(l=>l.stable_id==='boundary'))")
+        page.locator("#lesson footer button").last.click()
+        assert page.evaluate("lessons[index].stable_id") == "truthiness"
+        page.evaluate("go(lessons.findIndex(l=>l.stable_id==='control-check'))")
+        page.locator("#lesson footer button").last.click()
+        assert page.evaluate("lessons[index].stable_id") == "number-model"
+        page.evaluate("go(lessons.findIndex(l=>l.stable_id==='format'))")
+        page.locator("#lesson footer button").last.click()
+        assert page.evaluate("lessons[index].stable_id") == "text-ops"
+        page.evaluate("go(lessons.findIndex(l=>l.stable_id==='representation-check'))")
+        page.locator("#lesson footer button").last.click()
+        assert page.evaluate("lessons[index].stable_id") == "sequence"
+        page.evaluate("go(lessons.findIndex(l=>l.stable_id==='loop-check'))")
+        page.locator("#lesson footer button").last.click()
+        assert page.evaluate("lessons[index].stable_id") == "object-model"
+
+        # P0 Regression: Part I end completion banner & Part II unauthored notice
+        page.evaluate("go(lessons.findIndex(l=>l.stable_id==='development-base-gate'))")
+        assert page.locator(".remix-part-complete").is_visible()
+        assert page.locator("#lesson footer button").last.is_disabled()
+        assert "観測CSV" in page.locator("#lesson-prose").inner_text()
+        assert page.locator("#lesson-prose figure.remix-figure svg").count() >= 1
+        assert page.locator(".remix-opt-toggle").is_visible()
+        # Optional questions start collapsed on development-base-gate (11 Qs)
+        assert page.locator("section.exercise.is-optional-exercise:visible").count() == 0
+        page.locator(".remix-opt-toggle").click()
+        assert page.locator("section.exercise.is-optional-exercise:visible").count() == 4
+        page.screenshot(path=str(out / "p0-a16-complete.png"))
+
+        # Check Part II notice
+        page.locator(".remix-part-complete button", has_text="第Ⅱ部").click()
+        assert page.locator(".remix-part2-notice").is_visible()
+        assert "未制作のため凍結中" in page.locator(".remix-part2-notice").inner_text()
+        page.locator(".remix-part2-notice button", has_text="第Ⅰ部へ戻る").click()
+
+        # P0 Regression: First-occurrence body-prose glossary links on data-flow (no duplicates, no headings, no legacy double list)
+        page.evaluate("go(lessons.findIndex(l=>l.stable_id==='data-flow'))")
+        first_p_terms = page.evaluate("""() => {
+          const p = document.querySelector('#lesson-prose p');
+          return [...p.querySelectorAll('button[data-term]')].map(b => b.dataset.term);
+        }""")
+        assert "input" in first_p_terms and "processing" in first_p_terms and "output" in first_p_terms, first_p_terms
+        term_counts = page.evaluate("""() => {
+          const c = {};
+          document.querySelectorAll('#lesson-prose button[data-term]').forEach(b => {
+            c[b.dataset.term] = (c[b.dataset.term] || 0) + 1;
+          });
+          return c;
+        }""")
+        dups = {k: v for k, v in term_counts.items() if v > 1}
+        assert not dups, f"Duplicate term links on data-flow: {dups}"
+        assert page.locator("#lesson-prose h1 button[data-term], #lesson-prose h2 button[data-term], #lesson-prose h3 button[data-term]").count() == 0
+        assert page.locator("#lesson-glossary").is_visible() is False
+
+        # P0 Regression: rounding stale 第18章 removed
+        page.evaluate("go(lessons.findIndex(l=>l.stable_id==='rounding'))")
+        assert "第18章" not in page.locator("#lesson-prose").inner_text()
+        assert "第15章 モジュール・ファイル" in page.locator("#lesson-prose").inner_text()
 
         # Verify Reference dialog opens and jumps to a section
         page.locator("#remix-ref-open").click()
@@ -202,6 +266,7 @@ def main():
             ("statement", "物理行・論理行・文の数", 0),
             ("method", "3ステップを追っています", 1),
             ("arith", "-4 から +4 までの数直線全体", 1),
+            ("multi-file-check", "複数ファイル構成を読む4つの手順", 0),
         ]:
             page.evaluate("(s)=>go(lessons.findIndex(l=>l.stable_id===s))", sid)
             prose = page.locator("#lesson-prose").inner_text()
@@ -236,6 +301,8 @@ def main():
         page.evaluate("go(lessons.findIndex(l=>l.stable_id==='object-check'))")
         assert page.locator(".remix-q-nav").is_visible()
         assert "全14問" in page.locator(".remix-q-nav").inner_text()
+        if page.locator(".remix-opt-toggle").is_visible():
+            page.locator(".remix-opt-toggle").click()
         q0 = page.evaluate("()=>({correct:lessons[index].correct})")
         wrong = (q0["correct"] + 1) % 3
         page.locator(".exercise").first.locator(".answer-option").nth(wrong).click()
@@ -253,6 +320,14 @@ def main():
             assert page.locator("#dict-body .explain-text").text_content() == content.replace(chr(96), ""), k
             page.locator("#dict-close").click()
 
+        # Also verify fast-track transitions stay strictly inside Part I 44 sections
+        page.locator("#remix-mode-fast").click()
+        ft_last = page.evaluate("""() => {
+          const btns = [...document.querySelectorAll('.remix-part[data-part="A"] button.remix-lesson-btn')];
+          return btns.length;
+        }""")
+        assert ft_last == 44, ft_last
+        page.locator("#remix-mode-normal").click()
         assert not errors, ("1280 errors", errors)
         ctx.close()
         print(f"PASS desktop 1280px (two-part, independent fold/persist, collapse, fast-track={ft_count}, ref, 85 enhanced sections, 56 SVGs, page-terms, q-list/roundtrip, {len(details)} cards)", flush=True)

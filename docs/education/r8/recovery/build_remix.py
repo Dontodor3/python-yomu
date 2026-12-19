@@ -127,6 +127,14 @@ def apply_remix_edits(cand):
     return out
 
 
+OPTIONAL_OVERRIDES = {
+    # Move repetitive or Part-II-tool questions to optional (never deleting IDs or history)
+    "representation-check": [2, 5],
+    "multi-file-check": [3, 6],
+    "development-base-gate": [3, 4],
+}
+
+
 def build_meta():
     mig = json.loads((ROOT / "docs/education/r8/MIGRATION.json").read_text(encoding="utf-8"))
     parts = []
@@ -148,6 +156,7 @@ def build_meta():
         "fastTrack": mig["fast_track"]["candidate"],
         "chapterIntros": CHAPTER_INTROS,
         "reference": REFERENCE_DATA,
+        "optionalOverrides": OPTIONAL_OVERRIDES,
     }
 
 
@@ -226,6 +235,7 @@ def main():
                 "number-model", "text-ops", "if-else", "function-contract", "decompose", "name-rules",
                 "unbound", "dict-walk", "statement", "method", "define",
                 "data-flow", "language", "expect", "value", "rebind", "sequence", "mutate", "sets", "nested-data", "token", "arith",
+                "multi-file-check", "development-base-gate",
             }
             assert set(changed_sids) == expected_changed, changed_sids
             print("PASS representative substantive revisions applied:", changed_sids, flush=True)

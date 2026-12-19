@@ -8,7 +8,6 @@
     if (l.stable_id) idxBySid.set(l.stable_id, i);
   });
 
-  const fastSet = new Set(META.fastTrack || []);
   const chapterBySid = new Map();
   const partBySid = new Map();
   const chapterOrder = [];
@@ -31,6 +30,44 @@
       });
     });
   });
+
+  // Common routes strictly matching TOC order (Part I completion route separated from unauthored Part II)
+  const part1Route = [];
+  const part2Route = [];
+  chapterOrder.forEach((ch) => {
+    if (ch.partId === 'A') part1Route.push(...ch.indices);
+    else if (ch.partId === 'B') part2Route.push(...ch.indices);
+  });
+  const rawFastSet = new Set(META.fastTrack || []);
+  const fastRoute = part1Route.filter((i) => rawFastSet.has(lessons[i].stable_id));
+  const fastSet = new Set(fastRoute.map((i) => lessons[i].stable_id));
+  const optionalOverrides = META.optionalOverrides || {};
+
+  function getActiveRoute() {
+    const cur = lessons[index];
+    if (!cur) return [];
+    if (cur.track !== 'python') {
+      const r = [];
+      lessons.forEach((l, i) => {
+        if (l.track === cur.track) r.push(i);
+      });
+      return r;
+    }
+    const p = cur.stable_id ? partBySid.get(cur.stable_id) : null;
+    if (p && p.id === 'B') return part2Route;
+    if (ui.mode === 'fast') return fastRoute.includes(index) ? fastRoute : part1Route;
+    return part1Route;
+  }
+
+  function isQuestionOptional(cur, qIndex) {
+    if (!cur) return false;
+    const sid = cur.stable_id;
+    if (sid && Array.isArray(optionalOverrides[sid]) && optionalOverrides[sid].includes(qIndex)) {
+      return true;
+    }
+    const qData = qIndex === 0 ? cur : (cur.extra_questions || [])[qIndex - 1];
+    return Boolean(qData && qData.required === false);
+  }
 
   // Load/save independent UI state (sidebar collapsed, mode, open parts, open chapters)
   const defaultState = {
@@ -215,12 +252,12 @@
     const fastBtn = document.createElement('button');
     fastBtn.id = 'remix-mode-fast';
     fastBtn.type = 'button';
-    fastBtn.textContent = `短縮経路（${fastSet.size}節）`;
+    fastBtn.textContent = `短縮経路（第Ⅰ部 ${fastSet.size}節）`;
     fastBtn.addEventListener('click', () => {
       ui.mode = 'fast';
       saveUI();
       if (lessons[index].track !== 'python' || !fastSet.has(lessons[index].stable_id)) {
-        const firstFast = META.fastTrack.map((s) => idxBySid.get(s)).find((i) => i !== undefined);
+        const firstFast = fastRoute[0];
         if (firstFast !== undefined) go(firstFast);
         else {
           remixNav();
@@ -353,7 +390,7 @@
           const badge = document.createElement('div');
           badge.className = 'remix-nav-badge';
           const msg = document.createElement('span');
-          msg.textContent = `短縮経路で表示中（重要${fastSet.size}節のみ）。一部の章・節を省略しています。`;
+          msg.textContent = `第Ⅰ部の短縮経路を表示中（重要${fastSet.size}節のみ）。一部の章・節と第Ⅱ部を省略しています。`;
           const back = document.createElement('button');
           back.type = 'button';
           back.className = 'remix-fast-reset';
@@ -373,6 +410,7 @@
 
       if (track === 'python') {
         META.parts.forEach((part) => {
+          if (ui.mode === 'fast' && part.id === 'B') return;
           const pDetails = document.createElement('details');
           pDetails.className = 'remix-part';
           pDetails.dataset.part = part.id;
@@ -394,7 +432,12 @@
           );
           const pCount = document.createElement('span');
           pCount.className = 'remix-part-count';
-          pCount.textContent = `${totalSecs}節`;
+          if (part.id === 'B') {
+            pCount.textContent = `未制作・固定 / ${totalSecs}節`;
+            pCount.classList.add('is-frozen');
+          } else {
+            pCount.textContent = `${totalSecs}節`;
+          }
           pSum.append(pLabel, pCount);
           pDetails.append(pSum);
 
@@ -530,15 +573,36 @@
       }
     }
 
-    // 0. Clear banner when viewing Fast Track (so skipped chapters/sections are never mistaken as missing)
+    // 0. Clear banner when viewing Fast Track or unauthored Part II
     const oldFastBanner = main.querySelector('.remix-fast-banner');
     if (oldFastBanner) oldFastBanner.remove();
-    if (cur.track === 'python' && ui.mode === 'fast') {
+    const oldPart2Banner = main.querySelector('.remix-part2-notice');
+    if (oldPart2Banner) oldPart2Banner.remove();
+    const oldPartComplete = main.querySelector('.remix-part-complete');
+    if (oldPartComplete) oldPartComplete.remove();
+
+    const curPart = cur.track === 'python' && cur.stable_id ? partBySid.get(cur.stable_id) : null;
+    if (curPart && curPart.id === 'B') {
+      const p2 = document.createElement('div');
+      p2.className = 'remix-part2-notice';
+      p2.setAttribute('role', 'note');
+      const p2t = document.createElement('span');
+      p2t.textContent = '第Ⅱ部「ソフトウェア開発とAI協働」は未制作のため凍結中です（参照用の固定資産をそのまま表示しています）。';
+      const p2b = document.createElement('button');
+      p2b.type = 'button';
+      p2b.className = 'remix-fast-reset';
+      p2b.textContent = '第Ⅰ部へ戻る';
+      p2b.addEventListener('click', () => {
+        if (part1Route.length) go(part1Route[0]);
+      });
+      p2.append(p2t, p2b);
+      main.prepend(p2);
+    } else if (cur.track === 'python' && ui.mode === 'fast') {
       const fb = document.createElement('div');
       fb.className = 'remix-fast-banner';
       fb.setAttribute('role', 'status');
       const ft = document.createElement('span');
-      ft.textContent = `いま「短縮経路（重要${fastSet.size}節）」を表示中です。一部の章・節は省略されています。`;
+      ft.textContent = `いま「短縮経路（第Ⅰ部 重要${fastSet.size}節）」を表示中です。一部の章・節と第Ⅱ部は省略されています。`;
       const fbtn = document.createElement('button');
       fbtn.type = 'button';
       fbtn.className = 'remix-fast-reset';
@@ -554,48 +618,159 @@
       main.prepend(fb);
     }
 
-    // 3. Chapter-end / multi-question list & clear optional markers
+    // 3. Chapter-end / multi-question list, clear optional markers & collapse toggle
     const exercises = [...main.querySelectorAll('section.exercise')];
+    let reqCount = 0;
+    let optCount = 0;
     exercises.forEach((ex, i) => {
-      const qData = i === 0 ? cur : (cur.extra_questions || [])[i - 1];
-      if (!qData) return;
+      const isOpt = isQuestionOptional(cur, i);
       ex.id = ex.id || `remix-q-${i}`;
+      ex.dataset.remixOptional = isOpt ? '1' : '0';
+      if (isOpt) optCount += 1;
+      else reqCount += 1;
       const h2 = ex.querySelector('h2');
-      if (h2 && qData.required === false && !h2.querySelector('.remix-optional-pill')) {
+      if (h2 && isOpt && !h2.querySelector('.remix-optional-pill')) {
         const pill = document.createElement('span');
         pill.className = 'remix-optional-pill';
         pill.textContent = '任意・飛ばしてよい';
         h2.append(pill);
       }
+      if (isOpt) ex.classList.add('is-optional-exercise');
+      else ex.classList.remove('is-optional-exercise');
     });
 
-    if (exercises.length >= 2 && !main.querySelector('.remix-q-nav') && (cur.practice_count || exercises.length >= 5)) {
+    const oldQNav = main.querySelector('.remix-q-nav');
+    if (oldQNav) oldQNav.remove();
+    if (exercises.length >= 2 && (cur.practice_count || exercises.length >= 5 || optCount >= 1)) {
       const navBox = document.createElement('div');
       navBox.className = 'remix-q-nav';
       navBox.setAttribute('aria-label', '問題一覧');
+      const ntRow = document.createElement('div');
+      ntRow.className = 'remix-q-nav-head';
       const nt = document.createElement('p');
       nt.className = 'remix-q-nav-title';
-      const reqCount = [cur, ...(cur.extra_questions || [])].filter((q) => q.required !== false).length;
-      const optCount = exercises.length - reqCount;
       nt.textContent = `このページの問題一覧（全${exercises.length}問：必須${reqCount}・任意${optCount}）`;
+      ntRow.append(nt);
+
+      const defaultHideOpt = optCount >= 1 && exercises.length >= 5;
+      let optHidden = defaultHideOpt;
+      const setOptVisibility = (hide) => {
+        optHidden = hide;
+        exercises.forEach((ex) => {
+          if (ex.dataset.remixOptional === '1') {
+            ex.hidden = hide;
+          }
+        });
+        if (optToggle) {
+          optToggle.textContent = hide ? `任意問題（${optCount}問）を表示` : `任意問題（${optCount}問）を隠す`;
+          optToggle.setAttribute('aria-expanded', String(!hide));
+        }
+      };
+
+      let optToggle = null;
+      if (optCount >= 1) {
+        optToggle = document.createElement('button');
+        optToggle.type = 'button';
+        optToggle.className = 'remix-opt-toggle';
+        optToggle.addEventListener('click', () => setOptVisibility(!optHidden));
+        ntRow.append(optToggle);
+      }
+
       const chips = document.createElement('div');
       chips.className = 'remix-q-chips';
       exercises.forEach((ex, i) => {
-        const qData = i === 0 ? cur : (cur.extra_questions || [])[i - 1];
-        const isOpt = qData && qData.required === false;
+        const isOpt = ex.dataset.remixOptional === '1';
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = `問${i + 1}${isOpt ? '（任意）' : ''}`;
         if (isOpt) b.classList.add('is-optional');
-        b.addEventListener('click', () => ex.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        b.addEventListener('click', () => {
+          if (isOpt && optHidden) setOptVisibility(false);
+          ex.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
         chips.append(b);
       });
-      navBox.append(nt, chips);
+      navBox.append(ntRow, chips);
       exercises[0].before(navBox);
+      if (optToggle) setOptVisibility(defaultHideOpt);
     }
 
-    // 4. Collapsible end-of-page terms summary (editorial guide §4)
+    // 4. First-occurrence body-prose glossary linking (1x per displayed page, no headings/duplicates)
     const prose = main.querySelector('#lesson-prose');
+    if (prose && Array.isArray(cur.terms) && cur.terms.length && typeof terms !== 'undefined' && typeof makeTermLink === 'function') {
+      const forbidden = 'h1,h2,h3,h4,h5,h6,summary,pre,code,figure,table,svg,button,a,[data-no-term],.demo,.edu-terminal,.exercise,.remix-chapter-intro,.remix-fast-banner,.remix-part2-notice,.remix-part-complete,.remix-figure';
+      const ambiguous = new Set(['名前', '値', '型', '数', '行', '列', '文', '式', '音', '色', '図', '表', '例', '箱', '鍵', '端', '組', '次', '前', '差', '和', '積', '段', '層', '版', '欄']);
+      // Build safe lookup pairs sorted by longest label first
+      const candidates = [];
+      const seenLabels = new Set();
+      cur.terms.forEach((id) => {
+        const t = terms[id];
+        if (!t || !t.name) return;
+        const baseName = t.name.replace(/[（(][^）)]*[）)]/g, '').trim();
+        if (baseName.length >= 2 && !ambiguous.has(baseName) && !seenLabels.has(baseName)) {
+          candidates.push({ id, label: baseName });
+          seenLabels.add(baseName);
+        }
+      });
+      candidates.sort((a, b) => b.label.length - a.label.length);
+
+      // Remember existing buttons to avoid double-linking the same term id
+      const linked = new Map();
+      prose.querySelectorAll('button[data-term]').forEach((b) => {
+        const tid = b.dataset.term;
+        if (tid && !linked.has(tid)) linked.set(tid, b);
+      });
+
+      // Helper: find earliest text-node occurrence of label inside prose (p, li outside forbidden)
+      const findEarliest = (cand, stopBeforeEl) => {
+        const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (stopBeforeEl && (node.compareDocumentPosition(stopBeforeEl) & Node.DOCUMENT_POSITION_PRECEDING)) {
+            break;
+          }
+          const parent = node.parentElement;
+          if (!parent || parent.closest(forbidden) || !parent.closest('p,li')) continue;
+          const txt = node.nodeValue || '';
+          const idx = txt.indexOf(cand.label);
+          if (idx === -1) continue;
+          // Contextual guard for "テスト" (do not link school test scores)
+          if (cand.label === 'テスト' && /^(の点|点|の合計|平均)/.test(txt.slice(idx + cand.label.length))) continue;
+          // Contextual guard for ASCII terms (must not sit inside a larger identifier)
+          if (/^[A-Za-z0-9_]+$/.test(cand.label)) {
+            const before = idx > 0 ? txt[idx - 1] : '';
+            const after = txt[idx + cand.label.length] || '';
+            if (/[A-Za-z0-9_]/.test(before) || /[A-Za-z0-9_]/.test(after)) continue;
+          }
+          return { node, idx };
+        }
+        return null;
+      };
+
+      candidates.forEach((cand) => {
+        const existing = linked.get(cand.id);
+        const hit = findEarliest(cand, existing || null);
+        if (!hit) return;
+        // If an earlier prose occurrence exists before the existing button, unwrap the later button first
+        if (existing) {
+          existing.replaceWith(...existing.childNodes);
+        }
+        const before = hit.node.nodeValue.slice(0, hit.idx);
+        const match = hit.node.nodeValue.slice(hit.idx, hit.idx + cand.label.length);
+        const after = hit.node.nodeValue.slice(hit.idx + cand.label.length);
+        const frag = document.createDocumentFragment();
+        if (before) frag.append(document.createTextNode(before));
+        const btn = makeTermLink(cand.id, match);
+        btn.classList.remove('auto-term');
+        btn.classList.add('reviewed-term');
+        frag.append(btn);
+        if (after) frag.append(document.createTextNode(after));
+        hit.node.parentNode.replaceChild(frag, hit.node);
+        linked.set(cand.id, btn);
+      });
+    }
+
+    // 4b. Collapsible end-of-page terms summary (single place; legacy #lesson-glossary hidden via CSS)
     if (prose && Array.isArray(cur.terms) && cur.terms.length && !main.querySelector('.remix-page-terms')) {
       const uniqueKeys = [...new Set(cur.terms)].filter((k) => typeof terms !== 'undefined' && terms[k]);
       if (uniqueKeys.length) {
@@ -622,7 +797,95 @@
       }
     }
 
-    // 5. Clean internal labels inside any prose footer if present
+    // 5. Override footer prev/next strictly using common TOC route (0% mismatch)
+    const footer = main.querySelector('footer');
+    if (footer) {
+      const route = getActiveRoute();
+      const pos = route.indexOf(index);
+      const btns = footer.querySelectorAll('button');
+      if (btns.length >= 2) {
+        const prevBtn = btns[0];
+        const nextBtn = btns[btns.length - 1];
+        prevBtn.removeAttribute('onclick');
+        nextBtn.removeAttribute('onclick');
+        prevBtn.disabled = pos <= 0;
+        nextBtn.disabled = pos < 0 || pos >= route.length - 1;
+        prevBtn.onclick = () => {
+          if (pos > 0) go(route[pos - 1]);
+        };
+        nextBtn.onclick = () => {
+          if (pos >= 0 && pos < route.length - 1) go(route[pos + 1]);
+        };
+      }
+      let posLabel = footer.querySelector('.remix-route-pos');
+      if (!posLabel) {
+        posLabel = document.createElement('span');
+        posLabel.className = 'remix-route-pos';
+        const sel = footer.querySelector('select');
+        if (sel) sel.before(posLabel);
+        else footer.append(posLabel);
+      }
+      if (cur.track === 'python' && pos >= 0) {
+        const routeName =
+          curPart && curPart.id === 'B'
+            ? '第Ⅱ部（未制作・固定）'
+            : ui.mode === 'fast'
+            ? '第Ⅰ部 短縮経路'
+            : '第Ⅰ部';
+        posLabel.textContent = `${routeName} ${pos + 1} / ${route.length}`;
+      } else {
+        posLabel.textContent = '';
+      }
+
+      // Clear Part I completion banner at end of Part I or Fast Track
+      if (cur.track === 'python' && (!curPart || curPart.id === 'A') && pos === route.length - 1) {
+        const done = document.createElement('section');
+        done.className = 'remix-part-complete';
+        done.setAttribute('aria-label', '第Ⅰ部修了の案内');
+        const h = document.createElement('h2');
+        h.textContent =
+          ui.mode === 'fast'
+            ? '第Ⅰ部 短縮経路の最終節です'
+            : '第Ⅰ部「Pythonとプログラミング」はここまでで修了です';
+        const p = document.createElement('p');
+        p.textContent =
+          '第Ⅱ部「ソフトウェア開発とAI協働」は未制作のため凍結中です。復習したい場合は目次から各章へ戻るか、通常学習で未閲覧の節を確認できます。';
+        const acts = document.createElement('div');
+        acts.className = 'remix-part-complete-actions';
+        const bTop = document.createElement('button');
+        bTop.type = 'button';
+        bTop.textContent = '第Ⅰ部の最初へ';
+        bTop.addEventListener('click', () => {
+          if (route.length) go(route[0]);
+        });
+        acts.append(bTop);
+        if (ui.mode === 'fast') {
+          const bNorm = document.createElement('button');
+          bNorm.type = 'button';
+          bNorm.textContent = '通常学習へ切り替える';
+          bNorm.addEventListener('click', () => {
+            ui.mode = 'normal';
+            saveUI();
+            remixNav();
+            syncModeButtons();
+            enhanceLesson();
+          });
+          acts.append(bNorm);
+        }
+        if (part2Route.length) {
+          const bP2 = document.createElement('button');
+          bP2.type = 'button';
+          bP2.className = 'is-secondary';
+          bP2.textContent = '第Ⅱ部（未制作・固定参照資産）を開く';
+          bP2.addEventListener('click', () => go(part2Route[0]));
+          acts.append(bP2);
+        }
+        done.append(h, p, acts);
+        footer.before(done);
+      }
+    }
+
+    // 6. Clean internal labels inside any prose footer if present
     main.querySelectorAll('.eyebrow').forEach((el) => {
       el.textContent = el.textContent.replaceAll('再設計R6', 'Pythonを読む').replaceAll('R7-pilot1', '');
     });
