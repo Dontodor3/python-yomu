@@ -30,15 +30,24 @@ BATCH=json.loads((HERE/"batch-feedback.json").read_text())
 LATER=json.loads((HERE/"a05-a08-feedback.json").read_text())
 assert not BATCH.keys() & LATER.keys() and len(LATER)==37 and sum(map(len,LATER.values()))==176
 BATCH.update(LATER)
+A09_12=json.loads((HERE/"a09-a12-feedback.json").read_text())
+assert not BATCH.keys() & A09_12.keys() and len(A09_12)==30 and sum(map(len,A09_12.values()))==155
+BATCH.update(A09_12)
 LATER_REVIEW={
     "control-check": ["if-else","boundary","short-circuit","compare","if-basic","if-else","boolean-logic","short-circuit","nested-if","boundary","if-else"],
     "representation-check": ["format","number-model","rounding","convert","convert","encoding","format","convert","encoding"],
     "sequence-check": ["slice","mutate","method","sequence","index","slice","mutate","mutate","method","method","text-ops"],
     "structure-check": ["structure-check","structure-check","tuple","dictionary","dict-walk","dict-walk","sets","nested-data","choose-structure","sets","dict-walk","nested-data","dict-walk"],
     "loop-check": ["loop-check","loop-check","for-items","range","accumulate","count-filter","while-loop","loop-control","nested-loop","accumulate","loop-control","count-filter"],
+    "object-check": ["object-check","object-check","identity","sharing","copy","copy","args-object","typing","hashable","object-model","copy","hashable","copy","object-check"],
+    "design-check": ["decompose","decompose","scope","scope","arguments","defaults","args-object","effects","recursion","defaults","defaults","arguments","recursion"],
+    "syntax-check": ["syntax-check","syntax-check","token","token","assignment-symbol","syntax","lines","expression-statement","lines","assignment-symbol","syntax","assignment-symbol","assignment-symbol"],
+    "syntax2-check": ["conditional-expression","eval-order","truthiness","sharing","conditional-expression","comprehension","iteration","lazy","function-values","eval-order","assign-advanced"],
 }
-assert all(len(v)==len(LATER[k]) for k,v in LATER_REVIEW.items())
+assert all(len(v)==len(LATER[k]) for k,v in LATER_REVIEW.items() if k in LATER)
+assert all(len(v)==len(A09_12[k]) for k,v in LATER_REVIEW.items() if k in A09_12)
 PATCH["insertions"]+=json.loads((HERE/"a05-a08-body.json").read_text())
+PATCH["insertions"]+=json.loads((HERE/"a09-a12-body.json").read_text())
 # Expand once from fixed R7 feedback, preserving each original incorrect-answer explanation.
 
 def shared_cards(s):

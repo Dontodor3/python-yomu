@@ -1,0 +1,74 @@
+[
+  {
+    "id": "identity",
+    "anchor": "<pre><code>a = [10, 20]\nb = [10, 20]\nc = a\nprint(a == b, a is b)\nprint(a == c, a is c)</code></pre>",
+    "html": "<p><code>==</code> は中身（値）が等しいかを調べ、<code>is</code> は同じ一つの対象（同一のオブジェクト）を指すかを調べます。次の例では、別々に作ったリストと共有したリストの違いを並べて確認します。</p>",
+    "reason": "初出のisと==の対比をコード提示前に明示"
+  },
+  {
+    "id": "copy",
+    "anchor": "<pre><code>a = [[1, 2]]\nb = a.copy()\nb[0][0] = 9\nprint(a)\nprint(b)\nprint(a is b)\nprint(a[0] is b[0])</code></pre>",
+    "html": "<p><code>a.copy()</code>（や <code>a[:]</code>）は外側のリストだけを新しく作る浅いコピーです。外側は別でも、要素として入っている内側のリスト <code>a[0]</code> と <code>b[0]</code> は同じ対象を指す点に注目して読みます。</p>",
+    "reason": "浅いコピーにおける外側と内側の共有範囲を先に示す"
+  },
+  {
+    "id": "hashable",
+    "anchor": "<pre><code>print(hash(-1) == hash(-2))\nprint(-1 == -2)\nd = {-1: \"A\", -2: \"B\"}\nprint(len(d))</code></pre>",
+    "html": "<p>次の例では、異なるキーのハッシュ値が偶然同じになっても辞書が壊れないことを確かめます。ハッシュ値が同じならすぐ同じキーとみなすのではなく、次に <code>==</code> で値そのものも比べて区別します。</p>",
+    "reason": "ハッシュ衝突と等価比較の二段階を先に明示"
+  },
+  {
+    "id": "scope",
+    "anchor": "<pre><code>rate = 10\n\ndef outer():\n    rate = 30\n    def inner():\n        return rate\n    return inner()\n\nprint(outer())</code></pre>",
+    "html": "<p>関数の中で定義した <code>inner</code> は、呼び出した場所ではなく、<strong>定義が書かれている位置の外側</strong>から名前を探します。次の二つの例を比べると、定義位置でスコープが決まることが分かります。</p>",
+    "reason": "入れ子関数での名前解決規則を先行補足"
+  },
+  {
+    "id": "defaults",
+    "anchor": "<pre><code>def collect(x, items=[]):\n    items.append(x)\n    return items\n\nprint(collect(4))\nprint(collect(7))</code></pre>",
+    "html": "<p>既定値の式（ここでは <code>[]</code>）は、関数を呼ぶたびではなく、<strong>def文を実行したときに一度だけ</strong>評価されます。そのため引数を省略して二度呼ぶと、同じリストが使い回されます。</p>",
+    "reason": "可変な既定値が共有される原因（評価時点）を先に説明"
+  },
+  {
+    "id": "recursion",
+    "anchor": "<pre><code>def sum_to(n):\n    print(\"呼出し\", n)\n    if n == 0:\n        print(\"戻り\", 0)\n        return 0\n    result = n + sum_to(n - 1)\n    print(\"戻り\", result)\n    return result\n\nprint(\"合計\", sum_to(2))</code></pre>",
+    "html": "<p>再帰では、外側の呼び出しが内側の呼び出しの戻りを待っています。各呼び出しは自分だけの <code>n</code> を持つため、次の例では「呼出し」が下がっていく順と「戻り」が上がってくる順を追って読みます。</p>",
+    "reason": "再帰の呼び出し枠と戻り順の追い方を先行補足"
+  },
+  {
+    "id": "function-values",
+    "anchor": "<pre><code>names = ['BB', 'A', 'CCC']\nprint(sorted(names, key=lambda s: len(s)))</code></pre>",
+    "html": "<p><code>lambda s: len(s)</code> は「引数 <code>s</code> を受け取って <code>len(s)</code> の値を返す」小さな無名関数を作る式です。コロンの右には一つの式だけを書き、その評価結果が自動的に返されます。</p>",
+    "reason": "lambda記法の読み方と暗黙のreturnを先行補足"
+  },
+  {
+    "id": "assign-advanced",
+    "anchor": "<pre><code>if (n := len('apple')) &gt; 3:\n    print(n)</code></pre>",
+    "html": "<p><code>:=</code>（代入式）は、右辺の値を左の名前に結び付けながら、その値自体も式の結果として返します。通常の <code>=</code> と違って、<code>if</code> の条件式などの内側に書ける点が特徴です。</p>",
+    "reason": "代入式(:=)の働きと通常=との違いを先行補足"
+  },
+  {
+    "id": "conditional-expression",
+    "anchor": "<pre><code>def warn():\n    print('警告処理')\n    return '警告'\n\nprint('正常' if True else warn())</code></pre>",
+    "html": "<p>条件式 <code>真の式 if 条件 else 偽の式</code> は、条件を判定してから<strong>選ばれた側だけ</strong>を評価します。次の例では選ばれない関数 <code>warn()</code> が呼ばれない点に注目します。</p>",
+    "reason": "条件式の短絡的な評価規則を先行補足"
+  },
+  {
+    "id": "comprehension",
+    "anchor": "<pre><code>nums = [-2, 3, 0, 5]\nresult = [n * 2 for n in nums if n &gt; 0]\nprint(result)</code></pre>",
+    "html": "<p>リスト内包表記は、①真ん中の <code>for n in nums</code>（取り出す順）、②右の <code>if n &gt; 0</code>（絞り込み）、③左の <code>n * 2</code>（入れる値）の順で読むと、直前の通常の <code>for</code> 文と同じ流れに対応づけられます。</p>",
+    "reason": "内包表記の読む順序を直前のfor文と対応付け"
+  },
+  {
+    "id": "iteration",
+    "anchor": "<pre><code>it = iter([5])\nprint(next(it))\nprint(next(it, '終了'))</code></pre>",
+    "html": "<p><code>next(it, '終了')</code> の第2引数は、もう次の要素がないときに返す既定値です。第2引数を省略したまま最後まで読み進めると <code>StopIteration</code> 例外が発生します。</p>",
+    "reason": "nextの第2引数とStopIterationの関係を先行補足"
+  },
+  {
+    "id": "lazy",
+    "anchor": "<pre><code>def numbers():\n    print('開始')\n    yield 4\n    print('再開')\n    yield 7\n\nit = numbers()\nprint('作成済み')\nprint(next(it))\nprint(next(it))</code></pre>",
+    "html": "<p><code>yield</code> を含む関数は、呼んだ瞬間（<code>it = numbers()</code>）には本体を実行せず、進行状態を扱うジェネレータを返します。<code>next(it)</code> を呼ぶたびに次の <code>yield</code> まで進んで一時停止します。</p>",
+    "reason": "ジェネレータ作成時とnext呼出し時の実行タイミングを明示"
+  }
+]
