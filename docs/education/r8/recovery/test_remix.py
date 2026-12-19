@@ -157,27 +157,35 @@ def main():
             ("validate", "2段階の関門", 1),
             ("annotations", "4つの仕組みの役割と限界", 0),
             ("composition", "契約の境界", 1),
+            ("range", "半開区間", 1),
+            ("assertion", "最適化実行", 0),
+            ("test-oracle", "仕様から独立に決めた場合", 1),
+            ("arguments", "どの仮引数へ結び付くか", 1),
+            ("conditional-expression", "評価される順番", 1),
+            ("slice", "早見表で整理", 0),
+            ("handle", "捕捉する範囲", 0),
+            ("file-io", "3つの層を左から右へ", 1),
         ]:
             page.evaluate("(s)=>go(lessons.findIndex(l=>l.stable_id===s))", sid)
             prose = page.locator("#lesson-prose").inner_text()
             assert expected_phrase in prose, (sid, expected_phrase)
             if expect_svg:
                 assert page.locator("#lesson-prose figure.remix-figure svg").count() >= expect_svg, sid
-            if sid == "expression-statement":
+            if sid == "range":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-expr-svg.png"))
-            if sid == "dictionary":
+                page.screenshot(path=str(out / "remix-1280-range-svg.png"))
+            if sid == "test-oracle":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-dict-svg.png"))
-            if sid == "hashable":
+                page.screenshot(path=str(out / "remix-1280-oracle-svg.png"))
+            if sid == "arguments":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-hash-svg.png"))
-            if sid == "validate":
+                page.screenshot(path=str(out / "remix-1280-argbind-svg.png"))
+            if sid == "conditional-expression":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-validate-svg.png"))
-            if sid == "composition":
+                page.screenshot(path=str(out / "remix-1280-condexpr-svg.png"))
+            if sid == "file-io":
                 page.locator("#lesson-prose figure.remix-figure").scroll_into_view_if_needed()
-                page.screenshot(path=str(out / "remix-1280-compo-svg.png"))
+                page.screenshot(path=str(out / "remix-1280-fileio-svg.png"))
 
         # Verify collapsible end-of-page term list
         page.evaluate("go(lessons.findIndex(l=>l.stable_id==='sharing'))")
@@ -218,7 +226,7 @@ def main():
 
         assert not errors, ("1280 errors", errors)
         ctx.close()
-        print(f"PASS desktop 1280px (two-part, independent fold/persist, collapse, fast-track={ft_count}, ref, 43 enhanced sections, 26 SVGs, page-terms, q-list/roundtrip, {len(details)} cards)", flush=True)
+        print(f"PASS desktop 1280px (two-part, independent fold/persist, collapse, fast-track={ft_count}, ref, 51 enhanced sections, 31 SVGs, page-terms, q-list/roundtrip, {len(details)} cards)", flush=True)
 
         # --- Mobile 393px ---
         ctx = browser.new_context(viewport={"width": 393, "height": 844})

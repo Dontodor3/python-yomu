@@ -11,17 +11,18 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 固定R7とv10から30節155問を改訂（5ed6196）。Linux CI 50425442812 両ジョブ成功（HTML 17283737434／ブラウザ証拠 17283339456）。v10（151233f）CI 50387290131成功。
 ## A13〜A16 v12 著者改訂（第Ⅰ部全129節一括改訂完了）
 固定R7とv11から35節154問を改訂（07b8398）。Linux CI 50426277313 両ジョブ成功（HTML 17284082720）。
-## 2026-12-19 強化版リミックス v6（計43節・専用SVG 26点）
-`docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md`（参照はAGENTS.md）に従い、最薄・図0件の第Ⅰ部8節を実質強化。
-- 強化累計 **43節・専用SVG 26点**（`recovery/remix-rep-revisions.json`）：
+## 2026-12-19 強化版リミックス v7（計51節・専用SVG 31点）
+`docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md`（参照はAGENTS.md）に従い、薄い・図0件の第Ⅰ部通常8節を実質強化。
+- 強化累計 **51節・専用SVG 31点**（`recovery/remix-rep-revisions.json`）：
   - v1（3d13f7f）：`sharing`・`short-circuit`・`defaults`・`class-attributes`・`json`（SVG 3点）
   - v2（17e2c2b）：`symbols`・`while-loop`・`ai-test`・`partition`・`nested-loop`・`import-execution`（SVG 4点＋末尾開閉式用語一覧UI）
   - v3（720625f）：`identity`・`count-filter`・`module`・`accumulate`・`class-method`・`loop-control`・`typing`・`inheritance`（SVG 5点・比較表3点）
   - v4（a089a0b）：`docs-api`・`args-object`・`format`・`convert`・`for-items`・`boolean-logic`・`nested-if`・`regex`（SVG 4点・比較表4点）
   - v5（42041dd）：`scope`・`recursion`・`comprehension`・`lazy`・`raise-cleanup`・`csv`・`file-errors`・`dataclass`（SVG 5点・比較表3点）
-  - v6（今回）：`if-basic`（`==`/`=`・`False`範囲・字下げ戻り比較表）・`index`（長さ`n`の正負範囲・空リスト早見表）・`expression-statement`（複合文・式・式文・呼出し式・部分式の包含SVG）・`dictionary`（リスト`[0]`vs辞書`[0]`対比SVG）・`hashable`（不変キー正常vs可変キー破綻SVG）・`validate`（形式変換→範囲確認2段階関門SVG）・`annotations`（型注釈/静的解析/実行時検証/テスト役割表）・`composition`（`Order`が`Line`を保持する契約境界SVG）
-- 実検査：`check_lock.py` 合格、`build_remix.py` 合格（第Ⅱ部・数学凍結一致、単独HTML `python-yomu-remix.html` 3,066,404文字、SHA256 `b86a160ea3b7dbfdc8c07da8fc39db45bd8aff7926b6b35960ccfbb80b1eae22`）。`test_remix.py`（file://・PC 1280px/スマホ393px）合格（43節・26 SVG・末尾用語一覧・220語・復習往復・内部名0）。新規SVG 5点すべてを実画面目視点検し崩れ・重なりなし。
-- 未確認：利用者の最新試読、Linux CI結果、残りの薄い第Ⅰ部通常節（86節中、章末チェックを除く上位は `range`, `assertion`, `test-oracle`, `arguments`, `conditional-expression` 等）への横展開、公開前独立AI審査（方針Bで制作中は未実施）。
+  - v6（31860ef）：`if-basic`・`index`・`expression-statement`・`dictionary`・`hashable`・`validate`・`annotations`・`composition`（SVG 5点・比較表3点）
+  - v7（今回）：`range`（半開区間数直線SVG）・`assertion`（`assert`vs`if+raise`比較表）・`test-oracle`（期待値の流用vs独立計算SVG）・`arguments`（位置・キーワード引数結び付きSVG）・`conditional-expression`（①条件→②片方だけ評価SVG）・`slice`（スライス早見表）・`handle`（`except`範囲比較表）・`file-io`（メモリ値・`f`・保存先3層SVG）
+- 実検査：`check_lock.py` 合格、`build_remix.py` 合格（第Ⅱ部・数学凍結一致、単独HTML `python-yomu-remix.html` 3,079,803文字、SHA256 `9194266631b47cd7219be14cddf6b87babceff23535648d8dd3e0f6efe7dcc8c`）。`test_remix.py`（file://・PC 1280px/スマホ393px）合格（51節・31 SVG・末尾用語一覧・220語・復習往復・内部名0）。目視点検で `arguments` のラベル間隔と `file-io` の `\n` フォント表示（`¥n`見え）を検出・修正し、再生成・再検査・再目視で解消確認。
+- 未確認：利用者の最新試読、Linux CI結果、残りの未強化第Ⅰ部節（78節）への横展開、公開前独立AI審査（方針Bで制作中は未実施）。
 ## 次工程
-残る薄い第Ⅰ部通常節（`range`, `assertion`, `test-oracle`, `arguments`, `conditional-expression`, `slice`, `mutate`, `sets`, `handle`, `file-io` 等）から優先6〜8節を同じ基準で実質強化する。定型的な強化＋比較表・小図解中心のため次回推奨思考レベルは **中**。第Ⅱ部・情報数学・正式公開・main統合・制作中独立AI審査は引き続き禁止。
-R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFと docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md（該当項目のみ）に従い、次の薄い第Ⅰ部通常節（range、assertion、test-oracle、arguments、conditional-expression、slice、mutate、sets、handle、file-io 等から優先6〜8節）を継承＋強化＋新規図解／比較表で実質改稿してください。build_remix.pyとtest_remix.pyでPC・スマホ実画面を確認し、目視で図解・レイアウト崩れがないことも確認してからGitHubに保存してください。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。終了時に改善内容・試読ファイル場所・検査結果・未確認事項・容量節約を踏まえた推奨思考レベル・続行指示全文を明記してください。
+残る薄い第Ⅰ部通常節から優先6〜8節を同じ基準で実質強化する。手順と検証が確立済みのため次回推奨思考レベルは **中**。第Ⅱ部・情報数学・正式公開・main統合・制作中独立AI審査は引き続き禁止。
+R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFと docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md（該当項目のみ）に従い、次の薄い第Ⅰ部通常節（章末チェック節を除く未強化節から優先6〜8節）を継承＋強化＋新規図解／比較表で実質改稿してください。build_remix.pyとtest_remix.pyでPC・スマホ実画面を確認し、目視で図解・レイアウト崩れがないことも確認してからGitHubに保存してください。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。終了時に改善内容・試読ファイル場所・検査結果・未確認事項・容量節約を踏まえた推奨思考レベル・続行指示全文を明記してください。
