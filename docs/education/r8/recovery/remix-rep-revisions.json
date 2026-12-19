@@ -619,6 +619,12 @@
       "anchor": "<h3>操作の選び方</h3>",
       "html": "<p>下の図では、よくある誤り <code>a = a.append(3)</code> が実行されたときに、名前 <code>a</code> が <code>None</code> へ書き換わってしまう3ステップを追っています。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 600 132\" width=\"600\" height=\"132\" role=\"img\" aria-label=\"a = a.append(3)でaがNoneになる3ステップ図\"><rect x=\"14\" y=\"22\" width=\"172\" height=\"78\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.6\"/><text x=\"100\" y=\"44\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#14364a\">① a.append(3) 実行</text><text x=\"100\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" fill=\"#14364a\">元のリスト自体を変更</text><text x=\"100\" y=\"86\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"monospace\" fill=\"#1d5d82\">[1, 2, 3]</text><line x1=\"186\" y1=\"61\" x2=\"212\" y2=\"61\" stroke=\"#b87c19\" stroke-width=\"1.7\"/><polygon points=\"214,61 207,57 207,65\" fill=\"#b87c19\"/><rect x=\"216\" y=\"22\" width=\"168\" height=\"78\" rx=\"8\" fill=\"#fdf6e7\" stroke=\"#b87c19\" stroke-width=\"1.6\"/><text x=\"300\" y=\"44\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#5c4310\">② 戻り値を受け取る</text><text x=\"300\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" fill=\"#5c4310\">append が返す値は</text><text x=\"300\" y=\"86\" text-anchor=\"middle\" font-size=\"12\" font-family=\"monospace\" font-weight=\"700\" fill=\"#8a2c17\">None</text><line x1=\"384\" y1=\"61\" x2=\"410\" y2=\"61\" stroke=\"#a33a24\" stroke-width=\"1.7\"/><polygon points=\"412,61 405,57 405,65\" fill=\"#a33a24\"/><rect x=\"414\" y=\"22\" width=\"172\" height=\"78\" rx=\"8\" fill=\"#fcebe8\" stroke=\"#a33a24\" stroke-width=\"1.7\"/><text x=\"500\" y=\"44\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#8a2c17\">③ a に代入（上書き）</text><text x=\"500\" y=\"66\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"monospace\" font-weight=\"700\" fill=\"#8a2c17\">a → None</text><text x=\"500\" y=\"86\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#526271\">別名 b なら [1, 2, 3]</text><text x=\"300\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#526271\">正しく使うときは代入せず、a.append(3) だけを書く。</text></svg><figcaption>インプレース操作（append / sort 等）は戻り値が None なので再代入しない。</figcaption></figure>",
       "reason": "a = a.append(3)でaがNoneになる3ステップを専用SVGで可視化"
+    },
+    {
+      "id": "short-circuit",
+      "anchor": "<p>まず、もし順番に気にせず <code>1200 / 0</code>",
+      "html": "<p>まずはテストの平均点の例です。<code>count</code> が0のときは左側の <code>count &gt; 0</code> が<code>False</code> になるため、右側の割り算は実行されません。</p><pre><code>total = 240\ncount = 0\nprint(count &gt; 0 and total / count &gt;= 80)  # 左がFalseなので右の割り算をしない\ncount = 3\nprint(count &gt; 0 and total / count &gt;= 80)  # 240 / 3 = 80.0 なのでTrue</code></pre><p>同じ仕組みを、次の「割り勘（総額1200円を参加人数で割り、1人あたり500円以下におさまるか）」の例と下の操作欄でも確認します。</p>",
+      "reason": "short-circuitに自然なテスト平均点の具体例を追加し、既存デモへの橋渡しを補う"
     }
   ],
   "replacements": [
@@ -646,8 +652,8 @@
     {
       "id": "short-circuit",
       "old": "<p>会場費1200円を参加者で割り、一人当たり500円以下なら許可したいとします。人数は正の<span data-reviewed-term=\"integer_r3\">整数</span>でなければなりません。0人では割り算ができないため、人数が正かを先に調べ、必要な場合だけ金額を調べます。</p>",
-      "html": "<p><code>and</code> や <code>or</code> で複数の条件をつなぐと、Pythonは左から順に判定し、全体の答えが確定した時点で残りの右側を調べません。この節では、その仕組みがなぜ役に立ち、どこで注意が必要かを学びます。具体例として、「会場費1200円を参加者で割り、一人当たり500円以下なら許可する」という判定を考えましょう。人数は正の<span data-reviewed-term=\"integer_r3\">整数</span>が前提ですが、0人が渡されると割り算自体ができません。そこで、人数が正かどうかを先に調べ、問題ない場合だけ金額を調べるように書きます。</p>",
-      "reason": "唐突な題材スタートを解消し、左から確定次第止まる仕組みの目的から会場費例へ自然に接続",
+      "html": "<p><code>and</code> や <code>or</code> で複数の条件をつなぐと、Pythonは左から順に判定し、全体の答えが確定した時点で残りの右側を調べません。この節では、その仕組み（短絡評価）がなぜエラー防止や無駄な処理の省略に役立つのかを学びます。たとえば「テストの合計点を問題数で割って平均が80点以上か調べる」場合、問題数が0問のままだと割り算自体がエラーで止まってしまいます。そこで、問題数が正の<span data-reviewed-term=\"integer_r3\">整数</span>かを先に確認し、割れるときだけ平均点を計算する書き方から見ていきましょう。</p>",
+      "reason": "不自然な『会場費』導入をテスト平均点の自然な例へ変更し、目的→例の流れに整備",
       "retained": "会場費1200円、500円以下許可、正の整数、0人回避、既存用語リンク"
     },
     {
@@ -656,6 +662,27 @@
       "html": "<p>これまで使ってきた <code>print</code> や <code>abs</code> は、Pythonにあらかじめ用意されているものでした。しかし、自分のプログラムで使いたい<span data-reviewed-term=\"processing\">処理</span>がいつも用意されているとは限りません。同じ手順を何か所にも書き写すと、あとで直すときに修正漏れも起きやすくなります。そこでこの節では、必要な処理を自分の「新しい<span data-reviewed-term=\"function\">関数</span>」としてまとめる方法を学びます。まずは単純な例として、受け取った<span data-reviewed-term=\"integer_r3\">整数</span>を2倍して返す関数を作ってみましょう。3を渡せば6、5を渡せば10を返すように一度作っておけば、同じ手順を何度も書き直さずに呼び出せます。</p>",
       "reason": "唐突な抽象文から既習の組込み関数との接続・困りごと・具体例へ自然に導入",
       "retained": "同じ手順を何度も書かずに呼べること、整数3→6/5→10の例、既存用語リンク"
+    },
+    {
+      "id": "if-basic",
+      "old": "<p>商品の在庫が0個になったときだけ「補充」と表示し、在庫数は毎回表示したいとします。単にTrueまたはFalseを表示するのでなく、答えによって行う<span data-reviewed-term=\"processing\">処理</span>を選びます。成立するか調べる事柄が<span data-reviewed-term=\"condition\">条件</span>、答えはTrue（真）かFalse（偽）の<span data-reviewed-term=\"boolean\">真偽値</span>です。</p>",
+      "html": "<p>前節では、比較の結果が <code>True</code> か <code>False</code> という値になることを学びました。ここでは、その答えを使って「ある条件のときだけ処理を実行し、そうでなければ飛ばす」書き方を学びます。具体例として、お店の在庫チェックを考えましょう。残り個数 <code>stock</code> が0個になったときだけ「補充」と案内を出し、現在の在庫数は毎回表示する場面です。単に <code>True</code> / <code>False</code> を表示するのでなく、答えによって行う<span data-reviewed-term=\"processing\">処理</span>を選びます。成立するか調べる事柄が<span data-reviewed-term=\"condition\">条件</span>、答えは <code>True</code>（真）か <code>False</code>（偽）の<span data-reviewed-term=\"boolean\">真偽値</span>です。</p>",
+      "reason": "唐突な商品在庫スタートを解消し、前節との接続・目的→自然な場面例へ改稿",
+      "retained": "在庫0個だけ補充・在庫数は毎回表示、処理・条件・真偽値の定義と既存用語リンク"
+    },
+    {
+      "id": "boolean-logic",
+      "old": "<p>入館には年齢が18歳以上で会員であることも必要だとします。二つの判断がTrueまたはFalseという<span data-reviewed-term=\"boolean\">真偽値</span>で得られる場合、その組合せから最終的な判断を求めます。ここでは左右の値が真偽値になる場合だけを扱います。</p>",
+      "html": "<p>ここまでで、<code>if</code> 文を使って1つの条件で処理を切り替える方法を学びました。ただ実際には、「18歳以上 <strong>かつ</strong> 会員であること」のように、複数の条件を組み合わせて判断したい場面がよくあります。この節では、そうした組合せを表す <code>and</code>・<code>or</code>・<code>not</code> の読み方を学びます。たとえば会員制イベントの受付判定を思い浮かべてみてください。二つの判断が <code>True</code> または <code>False</code> という<span data-reviewed-term=\"boolean\">真偽値</span>で得られる場合、その組合せから最終的な判断を求めます。ここでは左右の値が真偽値になる場合だけを扱います。</p>",
+      "reason": "唐突な『入館』スタートを解消し、前節との接続・複数条件の組合せという目的→イベント受付例へ改稿",
+      "retained": "18歳以上かつ会員の具体例、真偽値の組合せ、既存用語リンク"
+    },
+    {
+      "id": "index",
+      "old": "<p>配送順に荷物の個数4、7、2、6を記録した<span data-reviewed-term=\"list_type\">リスト</span>から二番目の荷物数だけを取り出したいとします。<span data-reviewed-term=\"python\">Python</span>では順序付きのまとまりの最初の位置を0、次を1、その次を2と数えます。この位置番号を<span data-reviewed-term=\"index_concept\">インデックス</span>（添字）と呼びます。</p>",
+      "html": "<p>前節で、複数の値を順番どおりにまとめて持つ<span data-reviewed-term=\"list_type\">リスト</span>を作れるようになりました。次のステップとして、そのリストの中から「2番目の値だけ」「最後の値だけ」のように、特定の位置の値を取り出す方法を学びます。たとえば、順番に届いた荷物の個数を <code>[4, 7, 2, 6]</code> のようにメモした記録から、2番目の値を取り出す場面を考えましょう。<span data-reviewed-term=\"python\">Python</span>では、最初の位置を1ではなく <strong>0</strong> から数え、次を1、その次を2と数えます。この位置番号を<span data-reviewed-term=\"index_concept\">インデックス</span>（添字）と呼びます。</p>",
+      "reason": "唐突な『配送順に…』スタートを解消し、前節との接続・特定位置を取り出す目的→例へ改稿",
+      "retained": "荷物の個数4,7,2,6から2番目を取り出す例、0始まり、既存用語リンク"
     }
   ]
 }

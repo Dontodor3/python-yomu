@@ -11,18 +11,13 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 固定R7とv10から30節155問を改訂（5ed6196）。Linux CI 50425442812 両ジョブ成功（HTML 17283737434／ブラウザ証拠 17283339456）。v10（151233f）CI 50387290131成功。
 ## A13〜A16 v12 著者改訂（第Ⅰ部全129節一括改訂完了）
 固定R7とv11から35節154問を改訂（07b8398）。Linux CI 50426277313 両ジョブ成功（HTML 17284082720）。
-## 2026-12-19 強化版リミックス v10（案A完了：計84節・専用SVG 55点）
-`docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md`（参照はAGENTS.md）に従い、残っていた図0件かつ強化効果の高い第Ⅰ部通常17節を一括で実質強化（一区切り）。
-- 強化累計 **84節・専用SVG 55点**（`recovery/remix-rep-revisions.json`、insertions 103件）：
-  - v1〜v9（3d13f7f〜3a72095）：67節・SVG 41点
-  - v10（今回・17節まとめて）：専用SVG 14点（`effects`・`rounding`・`debug`・`return-value`・`encoding`・`assign-advanced`・`number-model`・`text-ops`・`if-else`・`function-contract`・`decompose`・`unbound`・`dict-walk`・`method`）＋比較表 3点（`choose-structure`・`name-rules`・`statement`）
-- 実検査：`check_lock.py` 合格、`build_remix.py` 合格（第Ⅱ部・数学凍結一致、単独HTML `python-yomu-remix.html` 3,144,562文字、SHA256 `fcae844d306f6aa4f046115b77903acecf8601fe7aaed6e7e6cac4c48e433c2e`）。`test_remix.py`（file://・PC 1280px/スマホ393px）合格（84節挿入＋`define`含む5件の局所置換・55 SVG・末尾用語一覧・220語・復習往復・内部名0）。
-- 冒頭導入の局所改稿（利用者指摘）：`boundary`・`nested-if`・`short-circuit`・`define` の4節を、唐突な題材スタートから「この節の目的・既習との接続 → 具体例」の自然な流れへ書き換え（過剰な水増しなし・既存用語リンク順序保全）。同型の「いきなり題材スタート」冒頭は第Ⅰ部でほかに **31節** 検出済み。
-- 残存（意図的に未強化のまま保持）：元々厚い入門図0件6節（`type`・`define`・`run-modes`・`input-convert`・`expect`・`run`）、既存図あり通常20節、演習主体の章末チェック節19節。
-- 未確認：利用者による最新HTMLの5〜10分試読、Linux CI結果、公開前独立AI審査（方針Bで制作中は未実施）。
-## 次工程（選択肢）
-A：利用者の5〜10分試読で気になる節だけ局所修正する（推奨・最短）。
-B：公開前独立AI審査に渡す固定候補（変更点・既知の制限・検査証跡）を整理する。
-C：残りの既存図あり通常20節のうち薄い節（`1,300〜1,600`字台）をピンポイントで補強する。
-第Ⅱ部・情報数学・正式公開・main統合・制作中独立AI審査は引き続き禁止。
-R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFを確認し、次のいずれかを実行してください（試読結果があればそれに合わせて調整）。［A：試読で見つかった箇所の局所修正／B：公開前独立AI審査に渡す固定候補ブリーフ整理／C：既存図ありの薄い第Ⅰ部通常節だけ追加補強］。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。
+## 2026-12-19 案A-①完了：再発防止の仕組み＋4節の導入・題材改稿
+- **仕組み**：
+  - `docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md` に「§9 冒頭導入・題材の自然さ・再発防止」を追加（`AGENTS.md` は短い参照1行のみ）。
+  - `docs/education/r8/recovery/check_openings.py` を新設（第Ⅰ部通常110節の突然スタート候補を1秒で検出）。
+- **4節改稿**（`recovery/remix-rep-revisions.json`：replacements 8件／insertions 104件）：
+  - `short-circuit`：不自然な「会場費」導入を **テストの平均点（合計点÷問題数）** の自然な例へ差し替え＋既存デモへの橋渡しを追記。
+  - `if-basic`・`boolean-logic`・`index`：前節との接続・目的 → 自然な場面例（お店在庫・会員制イベント受付・荷物記録）の順に改稿。
+- **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（第Ⅱ部・数学凍結一致、3,145,552文字、SHA256 `60279e4e1ed0e1477c55fc7e4124d786e4b693b9c913953023f9f00873d2a498`）、`test_remix.py`（PC 1280px/スマホ393px）合格、`check_openings.py` で **残り 40/110節** を検出。
+- **次工程（案A-②）**：残り40節を2回（20節＋20節）に分けて、同じ基準で導入と不自然な題材をまとめて改稿する。
+R8を再開してください。Dontodor3/python-yomu の rebuild/r8 最新HANDOFFに従い、案A-②として check_openings.py が検出した残り40節の前半20節（data-flow〜nested-data）の冒頭導入と不自然な題材を「目的・接続 → 自然な具体例（2〜4文）」の基準で一括改稿し、build_remix.py・test_remix.py・check_openings.py で確認後にGitHubへ保存してください。第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は禁止です。
