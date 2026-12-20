@@ -6,7 +6,16 @@
     "category": "文字コード",
     "definition": "英字・数字・基本記号と制御文字の計128種類を0〜127の番号で表す文字コード規格。",
     "explain": "英語圏の計算機通信を土台に広く普及し、UTF-8とも0〜127の範囲で完全に互換がある。",
-    "example": "'A'は65（0x41）、'0'は48（0x30）。ひらがなや漢字は含まれない。"
+    "example": "'A'は65（0x41）、'0'は48（0x30）。ひらがなや漢字は含まれない。",
+    "section": "R3-17.4",
+    "level": "概要",
+    "related": [
+      "unicode_concept",
+      "encoding",
+      "bytes_type"
+    ],
+    "source": "",
+    "explain_html": "<p>英語圏の計算機通信を土台に広く普及し、UTF-8とも0〜127の範囲で完全に互換がある。</p>"
   },
   "shift_jis": {
     "name": "Shift_JIS",
@@ -15,7 +24,16 @@
     "category": "文字コード",
     "definition": "日本語の漢字・ひらがな・カタカナなどを表すために日本で広く使われてきた文字コード方式。",
     "explain": "UTF-8とはバイト列の対応が異なるため、混同すると文字化けや復号エラーが起きる。",
-    "example": "古いCSVやWindowsの一部ツールが出力するファイルで使われることがある。"
+    "example": "古いCSVやWindowsの一部ツールが出力するファイルで使われることがある。",
+    "section": "R3-17.4",
+    "level": "概要",
+    "related": [
+      "encoding",
+      "c17_utf8",
+      "mojibake"
+    ],
+    "source": "",
+    "explain_html": "<p>UTF-8とはバイト列の対応が異なるため、混同すると文字化けや復号エラーが起きる。</p>"
   },
   "mojibake": {
     "name": "文字化け",
@@ -24,7 +42,16 @@
     "category": "文字コード",
     "definition": "保存・送信時と異なる文字コード方式でバイト列を復号し、本来と無関係な記号や文字として表示される現象。",
     "explain": "データ自体が壊れたのではなく、読み直す規則の不一致で起きる場合も多い。",
-    "example": "UTF-8で保存した日本語ファイルをShift_JISとして開くと意味不明な文字列になる。"
+    "example": "UTF-8で保存した日本語ファイルをShift_JISとして開くと意味不明な文字列になる。",
+    "section": "R3-17.4",
+    "level": "概要",
+    "related": [
+      "encoding",
+      "shift_jis",
+      "c17_decode_error"
+    ],
+    "source": "",
+    "explain_html": "<p>データ自体が壊れたのではなく、読み直す規則の不一致で起きる場合も多い。</p>"
   },
   "variable_length": {
     "name": "可変長",
@@ -33,7 +60,16 @@
     "category": "データ表現",
     "definition": "対象やデータの内容に応じて、表現に使うバイト数や桁数が一定ではなく変わること。",
     "explain": "UTF-8では文字によって1〜4バイトを使い分ける。",
-    "example": "UTF-8で 'A' は1バイト、'あ' は3バイト、多くの絵文字は4バイト。"
+    "example": "UTF-8で 'A' は1バイト、'あ' は3バイト、多くの絵文字は4バイト。",
+    "section": "R3-17.4",
+    "level": "概要",
+    "related": [
+      "encoding",
+      "c17_utf8",
+      "bytes_type"
+    ],
+    "source": "",
+    "explain_html": "<p>UTF-8では文字によって1〜4バイトを使い分ける。</p>"
   },
   "tolerance": {
     "name": "許容差",
@@ -42,7 +78,16 @@
     "category": "数値・検証",
     "definition": "計算結果や測定値について、期待値との差がこの範囲内なら一致・合格とみなすと決めた上限の誤差幅。",
     "explain": "浮動小数点の近似誤差を扱う際に、`==` の代わりに使う基準となる。",
-    "example": "差の絶対値が0.01未満なら合格、のように仕様から定める。"
+    "example": "差の絶対値が0.01未満なら合格、のように仕様から定める。",
+    "section": "R3-17.2",
+    "level": "必須",
+    "related": [
+      "relative_tolerance",
+      "absolute_tolerance",
+      "rounding_error"
+    ],
+    "source": "https://docs.python.org/3.12/tutorial/floatingpoint.html",
+    "explain_html": "<p>浮動小数点の近似誤差を扱う際に、`==` の代わりに使う基準となる。</p>"
   },
   "relative_tolerance": {
     "name": "相対許容差",
@@ -51,7 +96,16 @@
     "category": "数値・検証",
     "definition": "比較する数値そのものの大きさに対する割合で指定する許容差。",
     "explain": "値の桁が大きく変わっても同じ割合で誤差を許容したいときに使う。",
-    "example": "`math.isclose(a, b, rel_tol=1e-9)` の `rel_tol`。"
+    "example": "`math.isclose(a, b, rel_tol=1e-9)` の `rel_tol`。",
+    "section": "R3-17.2",
+    "level": "概要",
+    "related": [
+      "tolerance",
+      "absolute_tolerance",
+      "c17_close"
+    ],
+    "source": "",
+    "explain_html": "<p>値の桁が大きく変わっても同じ割合で誤差を許容したいときに使う。</p>"
   },
   "absolute_tolerance": {
     "name": "絶対許容差",
@@ -60,7 +114,16 @@
     "category": "数値・検証",
     "definition": "比較する数値の単位そのもので固定幅として指定する許容差。",
     "explain": "0付近の値どうしを比較するときに特に重要になる。",
-    "example": "`math.isclose(a, b, abs_tol=0.01)` の `abs_tol`。"
+    "example": "`math.isclose(a, b, abs_tol=0.01)` の `abs_tol`。",
+    "section": "R3-17.2",
+    "level": "概要",
+    "related": [
+      "tolerance",
+      "relative_tolerance",
+      "c17_close"
+    ],
+    "source": "",
+    "explain_html": "<p>0付近の値どうしを比較するときに特に重要になる。</p>"
   },
   "local_variable": {
     "name": "ローカル変数",
@@ -69,7 +132,16 @@
     "category": "関数・スコープ",
     "definition": "関数の局所スコープで結び付けられる名前。仮引数も含む。",
     "explain": "外側の同名の名前とは区別される。入れ子の関数が外側の局所名を参照し続ける場合もある。",
-    "example": "関数の中で `x = 3` と書いても、外側の `x = 10` は変わらない。"
+    "example": "関数の中で `x = 3` と書いても、外側の `x = 10` は変わらない。",
+    "section": "R3-12.2",
+    "level": "概要",
+    "related": [
+      "scope",
+      "name",
+      "c12_local"
+    ],
+    "source": "",
+    "explain_html": "<p>外側の同名の名前とは区別される。入れ子の関数が外側の局所名を参照し続ける場合もある。</p>"
   },
   "anonymous_function": {
     "name": "無名関数",
@@ -78,7 +150,16 @@
     "category": "関数",
     "definition": "関数名を付けずに、その場で生成して利用する小さな関数。",
     "explain": "Pythonでは主に `lambda` 式で作る。",
-    "example": "`lambda x: x * 2`"
+    "example": "`lambda x: x * 2`",
+    "section": "R3-16.8",
+    "level": "概要",
+    "related": [
+      "function",
+      "c16_lambda",
+      "c16_first_class"
+    ],
+    "source": "",
+    "explain_html": "<p>Pythonでは主に `lambda` 式で作る。</p>"
   },
   "top_level": {
     "name": "トップレベル",
@@ -87,7 +168,16 @@
     "category": "モジュール・実行",
     "definition": "モジュールのスコープで実行される文の位置。",
     "explain": "モジュール直下のifの本体は条件に応じて実行される。通常のimportでは初めて読み込む際にモジュールの初期化が行われる。",
-    "example": "`def` の外に書いた `print('読み込み')`。"
+    "example": "`def` の外に書いた `print('読み込み')`。",
+    "section": "R3-18.1",
+    "level": "概要",
+    "related": [
+      "c18_module",
+      "scope",
+      "c18_import"
+    ],
+    "source": "",
+    "explain_html": "<p>モジュール直下のifの本体は条件に応じて実行される。通常のimportでは初めて読み込む際にモジュールの初期化が行われる。</p>"
   },
   "base_class": {
     "name": "基底クラス",
@@ -96,7 +186,16 @@
     "category": "クラス・継承",
     "definition": "継承において、共通の属性やメソッドを受け渡す元（親）となるクラス。",
     "explain": "受け継いで拡張する側はサブクラス（派生クラス）と呼ぶ。",
-    "example": "`class Dog(Animal):` における `Animal`。"
+    "example": "`class Dog(Animal):` における `Animal`。",
+    "section": "R3-20.6",
+    "level": "概要",
+    "related": [
+      "c20_inheritance",
+      "subclass_concept",
+      "c20_override"
+    ],
+    "source": "",
+    "explain_html": "<p>受け継いで拡張する側はサブクラス（派生クラス）と呼ぶ。</p>"
   },
   "current_directory": {
     "name": "カレントディレクトリ",
@@ -105,6 +204,15 @@
     "category": "ファイル・実行環境",
     "definition": "プログラムが実行されている時点で、相対パスを解決する基準となっているフォルダ。",
     "explain": "どのフォルダからコマンドを実行したかによって、同じ相対パスでも指すファイルが変わる。",
-    "example": "`open('data.csv')` はカレントディレクトリ内の `data.csv` を探す。"
+    "example": "`open('data.csv')` はカレントディレクトリ内の `data.csv` を探す。",
+    "section": "R3-18.1",
+    "level": "概要",
+    "related": [
+      "c18_module",
+      "c18_import",
+      "top_level"
+    ],
+    "source": "",
+    "explain_html": "<p>どのフォルダからコマンドを実行したかによって、同じ相対パスでも指すファイルが変わる。</p>"
   }
 }

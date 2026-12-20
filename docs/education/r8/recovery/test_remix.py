@@ -176,7 +176,8 @@ def main():
         assert page.locator(".remix-part-complete").is_visible()
         assert page.locator("#lesson footer button").last.is_disabled()
         # Expand recap to verify CSV->JSON walkthrough SVG is present and valid
-        page.locator("details.remix-summary-review > summary").click()
+        recap = page.locator("details.remix-summary-review")
+        assert recap.evaluate("el => el.open"), "Section jump must open the chapter recap"
         assert "総合評価" in page.locator(".remix-recap-prose").inner_text()
         assert "観測CSV" not in page.locator(".remix-recap-prose").inner_text()
         assert page.locator(".remix-recap-prose details.line-guide").count() >= 1

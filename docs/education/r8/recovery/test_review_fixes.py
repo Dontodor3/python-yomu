@@ -46,6 +46,7 @@ def test_trace():
     assert '198' not in make_guide('n = 3\nwhile n > 0:\n    print(n)')
     assert observe('print([i for i in range(4)])')[2][1]==['[0, 1, 2, 3]\n']
     assert observe('print(hash("abc"))') is None
+    assert observe('for x in set(["X","Y"]):\n    print(x)') is None
     assert observe('print(1)\nprint(memoryview(b"x"))') is None
     assert '    print(n)' in make_guide('for n in [1,2]:\n    print(n)')
 
@@ -71,6 +72,9 @@ def test_html(candidate_path, baseline_path):
             n+=1
         assert not re.search(r'WindowsPath\(|<list_iterator object at|Field\(name=',l['body'])
     assert n==658
+    for l in new:
+        if l.get('stable_id') in ids:
+            assert not re.search(r'<pre class="prediction">(?:(?!</pre>).)*</pre>\s*<details class="line-guide">',l['body'],re.S), l['id']
     trace=next(l for l in new if l.get('stable_id')=='traceback')['body']
     assert re.search(r'<pre class="traceback-display".*?</pre>\s*<p>', trace, re.S), 'traceback is a diagnostic, not Python code'
 

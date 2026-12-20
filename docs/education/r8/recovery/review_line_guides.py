@@ -25,6 +25,9 @@ BLOCKED_ATTRS = {'open','read','write','read_text','write_text','unlink','mkdir'
 # List.remove is harmless, but skipping its example is preferable to a false observation.
 def _eligible(tree):
     for n in ast.walk(tree):
+        # Set iteration is not specified to have a stable order. Do not publish
+        # intermediate values from a particular hash seed as a canonical trace.
+        if isinstance(n,(ast.Set,ast.SetComp)) or (isinstance(n,ast.Name) and n.id in {'set','frozenset'}): return False
         if isinstance(n,(ast.Import,ast.ImportFrom)):
             mods=[a.name for a in n.names] if isinstance(n,ast.Import) else [n.module or '']
             if any(m not in MODULES for m in mods): return False
@@ -254,6 +257,23 @@ def repair(cand, part1, guides):
             code=html.unescape(re.sub(r'<[^>]+>','',m.group(1))).strip()
             if not code or 'traceback-display' in m.group(0).split('>',1)[0] or code.startswith('Traceback (most recent call last):'): continue
             end=m.end()
+            if 'class="prediction"' in m.group(0).split('>',1)[0]:
+                # The original answer may contain a repeat of this code after
+                # another prediction. That copy is already processed.
+                repeated=any(
+                    other.group(1)==m.group(1) and 'class="prediction"' not in other.group(0).split('>',1)[0]
+                    for other in block.finditer(body[end:])
+                )
+                if repeated: continue
+                answer=re.match(r'\s*<details (?=[^>]*(?:data-r7-answer|class="chapter3-layer"))[^>]*>\s*<summary>.*?</summary>',body[end:],re.S)
+                guide=used.setdefault(code,make_guide(code,body_map.get(code,'')))
+                if answer:
+                    start=end+answer.end()
+                    body=body[:start]+guide+body[start:]
+                else:
+                    body=body[:end]+'<details data-r7-answer><summary>考え方を確認</summary>'+guide+'</details>'+body[end:]
+                counts['body']+=1
+                continue
             h=holder.match(body,end)
             if h:end=h.end()
             old=re.match(r'\s*<details class="line-guide">.*?</details>',body[end:],re.S)

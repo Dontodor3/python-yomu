@@ -75,6 +75,7 @@ def shared_cards(s):
     assert details.keys() <= terms.keys() and all(s.strip() and s.count(chr(96))%2==0 for s in details.values())
     assert cards.keys() <= terms.keys()
     assert all(t["definition"] and t["explain"] for t in terms.values())
+    assert all(t["section"] and t["level"] and all(r in terms for r in t["related"]) for t in extra.values())
     start=s.index("        historyTerms.push({key:k")
     end=s.index("\n",start)
     s=s[:start]+"        historyTerms.push({key:k || '', face:'brief'});"+s[end:]
