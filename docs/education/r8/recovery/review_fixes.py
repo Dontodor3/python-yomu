@@ -108,7 +108,11 @@ def apply_content(cand, part1):
     ext = m.group()
     ext = ext.replace('第Ⅰ部総合ミニ課題：観測CSVを読み、不正行を除いて集計し、JSONに保存する','発展：不正な行だけ除外し、集計結果をJSON文字列で表示する')
     ext = ext.replace('観測CSVの検証・集計・JSON保存の流れ図','観測CSVの検証・集計・JSON表示の流れ図').replace('invalidへ記録して除外','errorsへ記録して除外').replace('正常件数と合計値','項目別の合計値').replace('集計値と除外件数','集計値とエラー一覧').replace('既存があれば上書き防止','文字列を画面に表示').replace('不正行を黙って0に置き換えず件数を残す','不正行を黙って0に置き換えず理由を残す')
-    ext = ext.replace('CSV文字列を読み、','CSV文字列（各データレコードが1物理行に収まるもの）を読み、')
+    ext = ext.replace('CSV文字列を読み、','CSV文字列（見出しと各データレコードがそれぞれ1物理行に収まるもの）を読み、')
+    ext = ext.replace('除外した行の番号と理由','除外した行の物理行番号（先頭行を1とする）と理由')
+    assert 'for line_no, row in enumerate(reader, start=2):' in ext
+    ext = ext.replace('for line_no, row in enumerate(reader, start=2):', 'for row in reader:\n        line_no = reader.line_num')
+    ext = ext.replace('</code></pre>', '</code></pre><p><code>reader.line_num</code>は読み取った物理行の累計です。この例では各レコードを1行に限定しているので、空白行が読み飛ばされても元の行番号を取得できます。例えば見出しの次が空白行で、その次の行が不正なら3と記録します。</p>', 1)
     ext = re.sub(r'<p class="remix-note">※ このページの総合評価.*?</p>','',ext,flags=re.S)
     l['body'] += '<details class="remix-extension"><summary>発展：別の仕様（不正行だけを除外する場合）</summary><p>上の仕様は一つでも不正な行があれば保存しません。次の仕様では、正常な行だけを集計するという別の判断を採用します。ファイル保存ではなく、JSON文字列の表示を目標とします。</p>'+ext+'</details>'
     gate['body'] = gate['body'][:m.start()]+gate['body'][m.end():]

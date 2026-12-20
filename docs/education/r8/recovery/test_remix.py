@@ -92,6 +92,18 @@ def main():
         sup.locator("summary").click()
         assert "-2 ** 2" in sup.inner_text()
         assert sup.locator('a[href*="docs.python.org"]').count() > 0
+        assert "公式言語リファレンス" in sup.inner_text()
+        assert "監査記録" not in sup.inner_text()
+        page.evaluate("() => window.__REMIX__.goToSid('run')")
+        run_sup = page.locator("#sec-run details.remix-supplement")
+        assert run_sup.count() == 1
+        run_sup.locator("summary").click()
+        assert "式文" in run_sup.inner_text() and "組み込み関数 print" in run_sup.inner_text()
+        run_sup.locator("summary").click()
+        page.evaluate("() => window.__REMIX__.goToSid('encoding')")
+        enc_sup = page.locator("#sec-encoding details.remix-supplement")
+        enc_sup.locator("summary").click()
+        assert enc_sup.locator('a[href*="howto/unicode"]').count() == 1
         page.evaluate("() => window.__REMIX__.goToSid('run')")
         page.screenshot(path=str(out / "master-1280-p1-1.png"))
 

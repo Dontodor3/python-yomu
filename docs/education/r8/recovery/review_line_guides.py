@@ -71,7 +71,7 @@ def observe(code):
                 targets[n.lineno].append(ts[0].id)
     targets={line:names[0] for line,names in targets.items() if len(names)==1}
     pending={}; updates=collections.defaultdict(list); prints=collections.defaultdict(list)
-    exceptions=collections.defaultdict(list); visits=0; status='normal'
+    exceptions=collections.defaultdict(list); reached=set(); visits=0; status='normal'
     filename='<r8-guide-example>'
     def finish(frame):
         x=pending.pop(frame,None)
@@ -89,6 +89,7 @@ def observe(code):
         if event=='line':
             finish(frame)
             line=frame.f_lineno
+            reached.add(line)
             # Comprehensions and generator expressions share the outer line
             # but not its assignment target or frame.
             if not frame.f_code.co_name.startswith('<') or frame.f_code.co_name=='<module>':
@@ -139,7 +140,7 @@ def observe(code):
     if status in {'NameError','ImportError','ModuleNotFoundError'} or any(
         {'NameError','ImportError','ModuleNotFoundError'} & set(names) for names in exceptions.values()
     ): return None
-    return status,dict(updates),dict(prints),dict(exceptions)
+    return status,dict(updates),dict(prints),dict(exceptions),frozenset(reached)
 
 def _strip_observation(note):
     note=html.unescape(note)
@@ -176,6 +177,43 @@ def _semantic(line, node):
     if s.startswith('else'): return '対応する条件や処理の結果に応じてこの本体へ進む。'
     return '前後の記述と合わせて、この行が属する処理のまとまりを読む。'
 
+def _control_headers(code, tree):
+    """Map clause headers to their owning AST node and first body statement.
+    else/finally have no AST header node; find the matching indentation only
+    between the previous suite and the following suite, including inline suites.
+    """
+    lines=code.splitlines()
+    headers={}
+    def locate(owner, keyword, previous, suite, message):
+        if not suite: return
+        first=suite[0].lineno
+        end=previous[-1].end_lineno
+        for i in range(first,end,-1):
+            line=lines[i-1]
+            if len(line)-len(line.lstrip())==owner.col_offset and re.match(keyword+r'\s*:',line.lstrip()):
+                headers[i]=(message,first)
+                break
+    for n in ast.walk(tree):
+        if isinstance(n,ast.If):
+            if re.match(r'elif\b',lines[n.lineno-1].lstrip()):
+                condition=ast.get_source_segment(code,n.test)
+                headers[n.lineno]=(f'先行条件がすべて偽なら「{condition}」を評価し、真ならこの本体へ進む。',n.body[0].lineno)
+            if n.orelse and not (isinstance(n.orelse[0],ast.If) and re.match(r'elif\b',lines[n.orelse[0].lineno-1].lstrip())):
+                locate(n,'else',n.body,n.orelse,'対応するif・elifの条件がすべて偽の場合に、この本体へ進む。')
+        elif isinstance(n,(ast.Try,ast.TryStar)):
+            prior=n.handlers or n.body
+            locate(n,'else',prior,n.orelse,'tryの本体から例外が伝わらず、return・break・continueで途中離脱せずに終わった場合に、この本体へ進む。')
+            locate(n,'finally',n.orelse or prior,n.finalbody,'正常終了でも例外でも、try文の処理から抜ける際にこの本体を実行する。')
+            for handler in n.handlers:
+                label=ast.get_source_segment(code,handler.type) if handler.type else ''
+                msg=f'tryの本体で「{label}」に該当する例外が発生し、このハンドラが選ばれた場合に本体へ進む。' if label else 'tryの本体で発生した例外が先行ハンドラで処理されない場合に本体へ進む。'
+                headers[handler.lineno]=(msg,handler.body[0].lineno)
+        elif isinstance(n,(ast.For,ast.AsyncFor,ast.While)):
+            locate(n,'else',n.body,n.orelse,'ループがbreakで中断されず、要素を取り尽くすか条件が偽になって終了した場合に、この本体へ進む。')
+        elif isinstance(n,(ast.Break,ast.Continue)):
+            headers[n.lineno]=('この行に到達すると、'+('最も内側のループを終了する。' if isinstance(n,ast.Break) else 'この回の残りを飛ばして次の反復へ進む。'),n.lineno)
+    return headers
+
 def _notes(guide):
     return {int(n): v for n,v in re.findall(r'<p><b>(\d+)行目</b>\s*<code>.*?</code><br\s*/?>(.*?)</p>',guide,re.S)}
 
@@ -194,11 +232,13 @@ def make_guide(code, prior=''):
     for n in ast.walk(tree):
         if isinstance(n,ast.stmt) and hasattr(n,'lineno'): nodes.setdefault(n.lineno,n)
     obs=observe(code)
+    headers=_control_headers(code,tree)
     old=_notes(prior); rows=[]
     for i,line in enumerate(code.splitlines(),1):
         if not line.strip(): continue
         node=nodes.get(i)
         msg=_strip_observation(old.get(i,'')) or _semantic(line,node)
+        if i in headers: msg=headers[i][0]
         if re.search(r'\b(?:iter\(|field\(default_factory=)',line): msg=_semantic(line,node)
         # Past generator output-count inference was based on repeated line events.
         direct_print=isinstance(node,ast.Expr) and isinstance(node.value,ast.Call) and isinstance(node.value.func,ast.Name) and node.value.func.id=='print'
@@ -206,7 +246,7 @@ def make_guide(code, prior=''):
             args=ast.get_source_segment(code,node.value) or line.strip()
             msg=f'{args} は引数の式を評価した後、その値を画面へ出力する。引数の評価に失敗すればprintは呼び出されない。'
         if obs:
-            status,updates,prints,errors=obs
+            status,updates,prints,errors,reached=obs
             if code=='n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(n)' and i==2:
                 msg+=' nが3、2、1のときは真、0のときは偽なので、条件評価は4回、本体実行は3回。'
             if status=='cutoff':
@@ -216,6 +256,13 @@ def make_guide(code, prior=''):
                     if i==2: msg='nは3のままなので条件は真のままになり、通常終了しない。教材の観測だけを途中で打ち切った。'
                     if i==3: msg='3を繰り返し表示する。有限回の出力結果ではない。'
             else:
+                if i in headers:
+                    _,first=headers[i]
+                    # No inferred count or universal outcome across invocations.
+                    # A distinct body line is positive evidence only; an absent
+                    # event does not prove nonexecution (e.g. optimized bytecode).
+                    if first!=i and first in reached:
+                        msg+=' この例では本体に進んだ回がある。'
                 # Only exact completed assignment observation, escaped at render.
                 if i in updates and isinstance(node,(ast.Assign,ast.AugAssign,ast.AnnAssign)):
                     vals=updates[i]

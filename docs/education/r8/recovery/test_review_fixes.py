@@ -51,6 +51,26 @@ def test_trace():
     assert '    print(n)' in make_guide('for n in [1,2]:\n    print(n)')
 
 
+def test_control_clauses():
+    normal='try:\n    n=int("15")\nexcept ValueError:\n    print("error")\nelse:\n    print(n)\nfinally:\n    print("done")'
+    prior='<p><b>5行目</b> <code>else:</code><br>上の条件に当てはまったため、この else の分岐は選ばれない。</p>'
+    g=make_guide(normal,prior)
+    assert 'tryの本体から例外が伝わらず' in g and '選ばれない' not in g
+    assert '本体に進んだ回がある' in g and '出力：15' in g
+    abnormal=normal.replace('"15"','"abc"')
+    assert 'except ValueError:</code><br>tryの本体で' in make_guide(abnormal)
+    assert '出力：error' in make_guide(abnormal)
+    mixed='def f(x):\n    try:\n        n=int(x)\n    except ValueError:\n        print("err")\n    else:\n        print(n)\nf("5")\nf("abc")'
+    assert make_guide(mixed).count('本体に進んだ回がある')==2
+    loop='for x in [1,2]:\n    if x==1:\n        continue\nelse:\n    print("done")'
+    assert 'ループがbreakで中断されず' in make_guide(loop)
+    assert '出力：done' in make_guide(loop)
+    assert '出力：done' not in make_guide(loop.replace('continue','break'))
+    assert '対応するif・elifの条件がすべて偽' in make_guide('if False:\n    print(0)\nelse:\n    print(1)')
+    static=normal.replace('int("15")','int(input())')
+    assert observe(static) is None
+    assert '本体に進んだ回がある' not in make_guide(static)
+
 def test_html(candidate_path, baseline_path):
     _,old=data(Path(baseline_path).read_text(),'data')
     _,new=data(Path(candidate_path).read_text(),'data')
@@ -75,6 +95,23 @@ def test_html(candidate_path, baseline_path):
     for l in new:
         if l.get('stable_id') in ids:
             assert not re.search(r'<pre class="prediction">(?:(?!</pre>).)*</pre>\s*<details class="line-guide">',l['body'],re.S), l['id']
+    # Check actual generated optional CSV, not a duplicated implementation.
+    import html
+    ext=next(l for l in new if l.get('stable_id')=='automation-mini')['body']
+    csv_code=next(html.unescape(c) for c in re.findall(r'<pre><code>(.*?)</code></pre>',ext,re.S) if 'def summarize_csv(' in c)
+    namespace={}
+    with contextlib.redirect_stdout(io.StringIO()): exec(csv_code,namespace)
+    summarize=namespace['summarize_csv']
+    assert summarize('item,count\nA,3\nB,abc\n')['errors']==[(3,'数値でない','abc')]
+    assert summarize('item,count\n\nA,abc\n')['errors']==[(3,'数値でない','abc')]
+    assert 'reader.line_num' in ext and '物理行番号' in ext
+    traces=json.loads(re.search(r'const traces=(.*?), targets=',Path(candidate_path).read_text()).group(1))
+    for key in ['R3-11.5/1','R3-11.6/0','R3-11.7/9']:
+        assert 'tryの本体から例外が伝わらず' in traces[key]
+        assert '本体に進んだ回がある' in traces[key]
+    assert all('この else の分岐は選ばれない' not in g for g in traces.values())
+    # Known false branch wording must not survive in actual generated Part I.
+    assert all('この else の分岐は選ばれない' not in l['body']+l.get('detail','') for l in new if l.get('stable_id') in ids)
     trace=next(l for l in new if l.get('stable_id')=='traceback')['body']
     assert re.search(r'<pre class="traceback-display".*?</pre>\s*<p>', trace, re.S), 'traceback is a diagnostic, not Python code'
 
@@ -86,7 +123,7 @@ def test_html(candidate_path, baseline_path):
     assert {'statement','unbound','method','hashable','token','encoding','handle','csv','json','automation-mini'}<=fast
 
 if __name__=='__main__':
-    test_capstone();test_trace()
+    test_capstone();test_trace();test_control_clauses()
     print('PASS capstone 8 boundary cases + demo, trace regression')
     if len(sys.argv)==3:
         test_html(*sys.argv[1:])

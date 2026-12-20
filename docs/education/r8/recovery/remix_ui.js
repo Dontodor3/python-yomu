@@ -1164,8 +1164,10 @@
 
   function appendSupplement(art, l) {
     const detail = l.detail || '';
-    const urls = [...new Set((l.source || '').match(/https?:\/\/[^\s、。 ）)<>"']+/g) || [])];
-    if (!detail.trim() && !urls.length) return;
+    // Source text is a teaching reference. Keep the useful descriptions,
+    // but not internal editorial audit notes or old-edition section indexes.
+    const source = (l.source || '').split(/。\s*(?:比較教材と執筆判断は|教育上の採否理由は|旧教材の対応節：)/)[0].trim();
+    if (!detail.trim() && !source) return;
     const box = document.createElement('details');
     box.className = 'remix-supplement';
     const summary = document.createElement('summary');
@@ -1188,15 +1190,22 @@
       });
       if (content.textContent.trim()) box.append(content);
     }
-    if (urls.length) {
+    if (source) {
       const h = document.createElement('p'); h.textContent = '公式資料・関連仕様';
-      const ul = document.createElement('ul');
-      urls.forEach(url => {
-        const a = document.createElement('a'); a.href = url;
-        a.textContent = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-        const li = document.createElement('li'); li.append(a); ul.append(li);
-      });
-      box.append(h,ul);
+      const refs = document.createElement('p');
+      refs.className = 'remix-source-description';
+      refs.style.overflowWrap = 'anywhere';
+      const urlPattern = /https?:\/\/[^\s、。 ）)<>"']+/g;
+      let offset = 0;
+      for (const m of source.matchAll(urlPattern)) {
+        refs.append(document.createTextNode(source.slice(offset, m.index)));
+        const a = document.createElement('a'); a.href = m[0];
+        a.textContent = m[0]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        refs.append(a);
+        offset = m.index + m[0].length;
+      }
+      refs.append(document.createTextNode(source.slice(offset)));
+      box.append(h, refs);
     }
     art.append(box);
   }
