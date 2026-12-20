@@ -52,6 +52,11 @@ def main():
         assert part1_count == 70, part1_count
         assert fast_count == 51, fast_count
         assert part2_count == 73, part2_count
+        assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 0/70"
+        page.locator("#lesson footer select").select_option("学習済")
+        assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 1/70"
+        page.locator("#lesson footer select").select_option("未学習")
+        assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 0/70"
 
         # Verify each chapter ends with EXACTLY ONE chapter-check page and none mid-chapter
         ch_checks = page.evaluate("""() => {
@@ -117,11 +122,15 @@ def main():
         page.locator("#remix-toc-toggle").click()
         assert page.locator('.remix-part[data-part="B"]').evaluate("el => el.open") is True
 
-        # 5. Fast-track route (42 Part I pages, Part II hidden) + reset
+        # 5. Fast-track route (51 Part I pages, Part II hidden) + reset
         page.locator("#remix-mode-fast").click()
         assert page.locator(".remix-fast-banner").is_visible()
         assert page.locator('.remix-part[data-part="B"]').count() == 0
         assert page.locator("#nav button.remix-lesson-btn").count() == 51
+        assert page.locator("#count").inner_text() == "短縮 学習済 0/51"
+        assert "必須108問" in page.locator(".remix-fast-banner").inner_text()
+        page.evaluate("() => window.__REMIX__.goToSid('development-base-gate')")
+        assert "0/108" in page.locator(".remix-route-summary").inner_text()
         page.locator(".remix-fast-banner button.remix-fast-reset").click()
         assert page.locator(".remix-fast-banner").count() == 0
 
@@ -148,6 +157,9 @@ def main():
         page.evaluate("() => window.__REMIX__.goToSid('syntax-check')")
         assert "第11章 章末問題" in page.locator("#lesson h1").inner_text()
         assert page.locator("section.exercise:not(.is-optional-exercise)").count() == 7
+        mandatory = page.locator("section.exercise:not(.is-optional-exercise)").all_inner_texts()
+        assert not any("公式字句文法上の分類" in t or "Trueの字句上の役割" in t for t in mandatory)
+        assert any("2行目について適切な説明" in t for t in mandatory)
         assert page.locator("details.remix-optional-bank").count() == 1
         # Answer a question, verify line-guide trace appears AFTER answering, review jump & return restores state
         card0 = page.locator("section.exercise").first
@@ -174,6 +186,13 @@ def main():
         # 8. Chapter 16 capstone (no Part II dependencies, Part I completion banner, CSV->JSON SVG + next disabled)
         page.evaluate("() => window.__REMIX__.goToSid('development-base-gate')")
         assert page.locator(".remix-part-complete").is_visible()
+        assert "/166" in page.locator(".remix-route-summary").inner_text()
+        final_card = page.locator("section.exercise:not(.is-optional-exercise)").first
+        final_correct = page.evaluate("() => lessons.find(l => l.stable_id === 'development-base-gate').correct")
+        final_card.locator(".answer-option").nth(final_correct).click()
+        assert "1/166" in page.locator(".remix-route-summary").inner_text()
+        final_card.locator(".answer-option").nth((final_correct + 1) % 3).click()
+        assert "0/166" in page.locator(".remix-route-summary").inner_text()
         assert page.locator("#lesson footer button").last.is_disabled()
         # Expand recap to verify CSV->JSON walkthrough SVG is present and valid
         recap = page.locator("details.remix-summary-review")

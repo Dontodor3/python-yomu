@@ -85,6 +85,11 @@ def apply_content(cand, part1):
            '<h3>二つのファイルで実行を追う</h3><p>同じディレクトリに次の二つのファイルがあるとき、端末で<code>python main.py</code>を実行します。最初の欄はprices.pyの内容です。関数amountは数量nを受け取り70倍した値を返します。</p>'+code_block('def amount(n):\n    return n * 70')+
            '<p>次はmain.pyです。最初の行でpricesモジュールを読み込み、その次の行でpricesのamountに3を渡します。関数の本体が210を返してから、その値がprintの引数になり210が表示されます。定義元のファイルが自動的に入口になるわけではありません。</p>'+code_block('import prices\nprint(prices.amount(3))')+
            '<div class="edu-terminal"><span>画面出力</span><pre>210</pre></div><p>必須問題ではこの種のファイルの読み込みと、実行入口による分岐を追います。その他の開発環境やツールの模擬問題は任意の参照です。</p>')
+    # The required exercise contains type annotations, while short-route
+    # learners may not have opened the optional annotations chapter.
+    change(l, '定義元のファイルが自動的に入口になるわけではありません。', '定義元のファイルが自動的に入口になるわけではありません。必須問題には<code>def amount(n: int) -&gt; int:</code>という形も出ます。<code>n: int</code>は引数に整数を想定すること、<code>-&gt; int</code>は整数を返すことを示す型注釈です。この注釈自体が値を変換・検査するわけではないため、呼出しと戻り値の追い方は上の例と同じです。')
+    # Do not reuse pre-reorganization question numbers.
+    l['body'] = re.sub(r'（問4・問7・問9）', '', l['body'])
     # 16.2: retain deliberately defective example, explicit specification and test table; repair follows.
     l = by['automation-mini']
     change(l, 'この節は選択実習（任意・飛ばしてよい）です。基本ルートの修了条件には影響しません。',
@@ -109,6 +114,16 @@ def apply_content(cand, part1):
     gate['body'] = gate['body'][:m.start()]+gate['body'][m.end():]
     change(gate,'必須問題は仕様、実行環境、変更管理、効率、評価順、表現、複数ファイル、入出力、クラスです。型注釈の追加問題は任意・飛ばしてよい問題です。',
            '必須問題は仕様と境界の検査、文字の表現、複数ファイル、入出力、クラスの共有状態を確認します。開発ツールなどの追加問題は任意です。')
+    change(gate, '空なら0という仕様です。', '空なら0という仕様です。<code>sum(row[\'count\'] for row in rows)</code>は、rowsの各辞書rowからcountの値を取り出して足す記法です。通常のfor文で合計を0から更新するのと同じ考え方で、空なら足す値がないので0を返します。ここではこの簡潔な記法の暗記を要求しません。')
+    # Preserve question identity, choices, and answer keys. Distinguish the
+    # intentionally optional lexical taxonomy from practical reading goals.
+    for i, reason in {
+        3: 'Pythonの字句分類を厳密に調べる発展問題。用語分類の暗記は必須ではない。',
+        4: '通常の代入文を式の位置に置く誤りを発見し、構文エラーと実行時の誤りを区別する。',
+        9: '比較では値が変化せず、複合代入では値が更新されることを実行順に読む。',
+        12: '公式字句文法の細分類を参照する発展問題。分類名の暗記は必須ではない。',
+    }.items():
+        by['syntax-check']['extra_questions'][i-1]['requirement_reason'] = reason
     # Question identity and choices remain untouched.
     q = by['object-check']['extra_questions'][11]
     q['question'] = q['question'].replace('整数だけを含む二行以上の記録','整数だけを含む二行以上のリストのリスト（二行目は空でない）')

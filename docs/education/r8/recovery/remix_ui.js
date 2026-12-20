@@ -369,6 +369,48 @@
     }
   }
 
+  // Learning state and question results are independent. Count current
+  // display pages, not the frozen R7 source-section denominator.
+  function part1RouteStats(pages) {
+    let done = 0, required = 0, correct = 0;
+    for (const pg of pages) {
+      const ls = pg.sections.map(sid => lessons[idxBySid.get(sid)]);
+      if (ls.every(l => ['学習済', 'done'].includes(states[l.id]))) done++;
+      for (const l of ls) {
+        [l, ...(l.extra_questions || [])].forEach((q, i) => {
+          if (q.required !== false) {
+            required++;
+            if (records[l.id + '/' + i]?.status === 'correct') correct++;
+          }
+        });
+      }
+    }
+    return {done, pages: pages.length, required, correct};
+  }
+  function updateRouteProgress() {
+    const el = document.getElementById('count');
+    if (!el) return;
+    const track = lessons[index].track;
+    if (track === 'python' && activePage?.partId === 'A') {
+      const r = part1RouteStats(ui.mode === 'fast' ? fastPages : part1Pages);
+      const label = ui.mode === 'fast' ? '短縮' : '第Ⅰ部';
+      el.textContent = label + ' 学習済 ' + r.done + '/' + r.pages;
+      el.title = '表示ページの自己申告学習状態。演習の正答数とは別です。';
+    } else if (track === 'python') {
+      el.textContent = '第Ⅱ部（固定参照）';
+      el.title = '';
+    } else {
+      const ls = lessons.filter(l => l.track === track);
+      el.textContent = (track === 'math' ? '数学' : '旧資料') + ' ' + ls.filter(l => states[l.id] === '学習済').length + '/' + ls.length;
+      el.title = '';
+    }
+    const end = document.querySelector('.remix-route-summary');
+    if (end) {
+      const r = part1RouteStats(ui.mode === 'fast' ? fastPages : part1Pages);
+      end.textContent = '学習済ページ ' + r.done + '/' + r.pages + '、必須問題の最新正答 ' + r.correct + '/' + r.required + '。自己申告の学習状態と最新の回答記録を別々に表示しています。';
+    }
+  }
+
   // Left hierarchical TOC renderer
   let renderingNav = false;
   function remixNav() {
@@ -439,7 +481,7 @@
           const badge = document.createElement('div');
           badge.className = 'remix-nav-badge';
           const msg = document.createElement('span');
-          msg.textContent = `第Ⅰ部の短縮経路を表示中（主要${fastPages.length}ページ）。発展単元と第Ⅱ部を省略しています。`;
+          msg.textContent = `第Ⅰ部の短縮経路を表示中（主要${fastPages.length}ページ）。通常経路の一部の単元・章末問題を省略し、第Ⅱ部も表示しません。必須問題は選択した経路内で数えます。`;
           const back = document.createElement('button');
           back.type = 'button';
           back.className = 'remix-fast-reset';
@@ -603,6 +645,7 @@
 
       syncModeButtons();
       syncToggleUI();
+      updateRouteProgress();
     } finally {
       renderingNav = false;
     }
@@ -968,6 +1011,7 @@
         } catch (e) {}
       }
       renderQuestionExtras(sec, lessonObj, qIndex, qObj, pageId);
+      updateRouteProgress();
     }
 
     (qObj.options || []).forEach((optText, j) => {
@@ -1108,11 +1152,14 @@
         bP2.addEventListener('click', () => goPage(part2Pages[0]));
         acts.append(bP2);
       }
-      done.append(h, p, acts);
+      const status = document.createElement('p');
+      status.className = 'remix-route-summary';
+      done.append(h, p, status, acts);
       main.append(done);
     }
 
     main.append(footer);
+    updateRouteProgress();
   }
 
   function appendSupplement(art, l) {
@@ -1175,7 +1222,7 @@
       fb.className = 'remix-fast-banner';
       fb.setAttribute('role', 'status');
       const ft = document.createElement('span');
-      ft.textContent = fastPages.includes(page) ? `短縮経路（第Ⅰ部 主要${fastPages.length}ページ）を表示中です。` : '短縮経路外の参照ページです。前へ・次へは通常経路の順序です。復習中は「元の問題に戻る」で短縮経路へ戻れます。';
+      ft.textContent = fastPages.includes(page) ? `短縮経路（第Ⅰ部 主要${fastPages.length}ページ・必須${part1RouteStats(fastPages).required}問）を表示中です。通常経路の必須問題をすべて解く経路ではありません。` : '短縮経路外の参照ページです。前へ・次へは通常経路の順序です。復習中は「元の問題に戻る」で短縮経路へ戻れます。';
       const fbtn = document.createElement('button');
       fbtn.type = 'button';
       fbtn.className = 'remix-fast-reset';
