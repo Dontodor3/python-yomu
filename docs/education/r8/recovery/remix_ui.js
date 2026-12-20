@@ -630,7 +630,7 @@
     'c20_composition', 'c20_dataclass', 'c20_subclass', 'c20_method',
     'c21_boundary', 'c21_partition', 'c21_assertion', 'c24_traceback',
     'c12_decompose', 'recursion', 'side_effect', 'scope',
-    'python', 'program', 'input', 'processing', 'output', 'data',
+    'ai', 'python', 'program', 'input', 'processing', 'output', 'data',
     'function', 'integer_r3', 'float_r3', 'string', 'tuple', 'dictionary',
     'slice', 'index_concept', 'evaluation', 'syntax_error',
   ];
@@ -659,88 +659,89 @@
     });
 
     const forbidden =
-      'h1,h2,h3,h4,h5,h6,summary,pre,code,figure,table,svg,button,a,[data-no-term],.demo,.edu-terminal,.exercise,.worked,.line-guide,.remix-chapter-intro,.remix-part-intro-box,.remix-fast-banner,.remix-part2-notice,.remix-part-complete,.remix-figure';
+      'h1,h2,h3,h4,h5,h6,summary,pre,code,figure,table,svg,button,a,[data-no-term],.demo,.edu-terminal,.exercise,.worked,.line-guide,.remix-supplement,.remix-fast-banner,.remix-part2-notice,.remix-part-complete,.remix-figure';
     const ambiguous = new Set(['名前', '値', '型', '数', '行', '列', '文', '式', '音', '色', '図', '表', '例', '箱', '鍵', '端', '組', '次', '前', '差', '和', '積', '段', '層', '版', '欄', '意味', '結果', '条件', '規則', '情報', '数字', '設定', 'ログ']);
     const globalOnlySet = new Set(GLOBAL_SAFE_TERM_IDS);
 
-    // Unwrap or track existing [data-reviewed-term] marks across merged sections
-    const linked = new Map();
-    proseRoot.querySelectorAll('[data-reviewed-term]').forEach((mark) => {
-      const tid = mark.dataset.reviewedTerm;
-      if (!tid || !terms[tid] || linked.has(tid) || mark.closest(forbidden) || !mark.closest('p,li')) {
-        mark.replaceWith(...mark.childNodes);
-        return;
+    // Traverse learner-visible prose in document order. Old reviewed marks are
+    // evidence of a technical use, not a reservation of a later link position.
+    const marks = [...proseRoot.querySelectorAll('[data-reviewed-term]')];
+    for (const mark of marks) {
+      const id = mark.dataset.reviewedTerm;
+      if (terms[id] && !seenTermList.has(id)) {
+        seenTermList.add(id);
+        termIds.push(id);
       }
-      const b = makeTermLink(tid, mark.textContent);
-      b.classList.remove('auto-term');
-      b.classList.add('reviewed-term');
-      b.replaceChildren(...mark.childNodes);
-      mark.replaceWith(b);
-      linked.set(tid, b);
-    });
-
-    const candidates = [];
-    const seenLabels = new Set();
-    // Skip labels that are exact duplicates of an already-linked id's name
-    linked.forEach((_, tid) => {
-      const bn = terms[tid]?.name?.replace(/[（(][^）)]*[）)]/g, '').trim();
-      if (bn) seenLabels.add(bn);
-    });
-    termIds.forEach((id) => {
-      const baseName = terms[id].name.replace(/[（(][^）)]*[）)]/g, '').trim();
-      const minLen = id === 'hex' || id === 'ascii' ? 2 : 2;
-      if (baseName.length >= minLen && !ambiguous.has(baseName) && !seenLabels.has(baseName)) {
-        candidates.push({ id, label: baseName, isGlobal: globalOnlySet.has(id) });
-        seenLabels.add(baseName);
-      }
-    });
-    candidates.sort((a, b) => b.label.length - a.label.length);
-
-    candidates.forEach((cand) => {
-      const existing = linked.get(cand.id);
-      const walker = document.createTreeWalker(proseRoot, NodeFilter.SHOW_TEXT);
-      let node;
-      let hit = null;
-      while ((node = walker.nextNode())) {
-        if (existing && (node.compareDocumentPosition(existing) & Node.DOCUMENT_POSITION_PRECEDING)) {
-          break;
+    }
+    const candidates = termIds.map(id => ({
+      id, label: terms[id].name.replace(/[（(][^）)]*[）)]/g, '').trim()
+    })).filter(c => c.label.length >= 2 && !ambiguous.has(c.label));
+    // Short words are eligible only in explicitly technical contexts.
+    const contextual = { '名前': /Python|代入|結び付|束縛|識別子|参照|変数|関数/,
+      '値': /式|評価|代入|戻り|整数|文字列|型|オブジェクト/,
+      '型': /Python|整数|文字列|変換|オブジェクト|データ/,
+      '式': /評価|演算|代入|構文|Python|文法/,
+      '文': /構文|式文|代入|実行|Python/ };
+    for (const id of termIds) {
+      const label = terms[id].name;
+      if (contextual[label]) candidates.push({id, label, context: contextual[label]});
+    }
+    candidates.sort((a,b) => b.label.length - a.label.length);
+    const linked = new Set();
+    const labels = new Set();
+    const walker = document.createTreeWalker(proseRoot, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    for (const n of nodes) {
+      const parent = n.parentElement;
+      if (!parent || parent.closest(forbidden) || !parent.closest('p,li')) continue;
+      const mark = parent.closest('[data-reviewed-term]');
+      if (mark) {
+        const id = mark.dataset.reviewedTerm;
+        if (terms[id] && !linked.has(id)) {
+          const label = terms[id].name.replace(/[（(][^）)]*[）)]/g, '').trim();
+          if (!labels.has(label)) {
+            const b = makeTermLink(id, mark.textContent);
+            b.classList.remove('auto-term');
+            b.classList.add('reviewed-term');
+            b.replaceChildren(...mark.childNodes);
+            mark.replaceWith(b);
+            linked.add(id); labels.add(label);
+          }
         }
-        const parent = node.parentElement;
-        if (!parent || parent.closest(forbidden) || !parent.closest('p,li')) continue;
-        // Avoid nesting a link inside another already-created term button
-        if (parent.closest('button[data-term]')) continue;
-        const txt = node.nodeValue || '';
-        const idx = txt.indexOf(cand.label);
-        if (idx === -1) continue;
-        if (cand.label === 'テスト' && /^(の点|点|の合計|平均)/.test(txt.slice(idx + cand.label.length))) continue;
-        // Context guard: "集合" as part of longer word like "集合内包表記" is already matched first by longest label;
-        // avoid ASCII-only partial identifier matches (e.g. 'is' inside 'list', 'data' inside 'database')
-        if (/^[A-Za-z0-9_]+$/.test(cand.label)) {
-          const before = idx > 0 ? txt[idx - 1] : '';
-          const after = txt[idx + cand.label.length] || '';
-          if (/[A-Za-z0-9_]/.test(before) || /[A-Za-z0-9_]/.test(after)) continue;
-        }
-        hit = { node, idx };
-        break;
+        continue;
       }
-      if (!hit) return;
-      if (existing) existing.replaceWith(...existing.childNodes);
-      const before = hit.node.nodeValue.slice(0, hit.idx);
-      const match = hit.node.nodeValue.slice(hit.idx, hit.idx + cand.label.length);
-      const after = hit.node.nodeValue.slice(hit.idx + cand.label.length);
+      const txt = n.nodeValue || '';
       const frag = document.createDocumentFragment();
-      if (before) frag.append(document.createTextNode(before));
-      const btn = makeTermLink(cand.id, match);
-      btn.classList.remove('auto-term');
-      btn.classList.add('reviewed-term');
-      frag.append(btn);
-      if (after) frag.append(document.createTextNode(after));
-      hit.node.parentNode.replaceChild(frag, hit.node);
-      linked.set(cand.id, btn);
-    });
-
-    // Return ONLY the terms actually linked on this Display Page (ordered by appearance)
-    return [...linked.keys()];
+      let cursor = 0;
+      while (cursor < txt.length) {
+        let best = null;
+        for (const c of candidates) {
+          if (linked.has(c.id) || labels.has(c.label)) continue;
+          let pos = txt.indexOf(c.label, cursor);
+          while (pos !== -1) {
+            const before = txt[pos-1] || '', after = txt[pos+c.label.length] || '';
+            const context = txt.slice(Math.max(0,pos-18),pos+c.label.length+18);
+            const bad = (c.context && (!c.context.test(context) || (c.label === '式' && /[数方形書形公定]/.test(before)) || (c.label === '値' && /[数初戻定評真偽]/.test(before)) || (c.label === '型' && /[文大型]/.test(before)))) ||
+              (c.label === 'テスト' && /^(の点|点|の合計|平均)/.test(txt.slice(pos+c.label.length))) ||
+              (/^[A-Za-z0-9_]+$/.test(c.label) && (/[A-Za-z0-9_]/.test(before) || /[A-Za-z0-9_]/.test(after)));
+            if (!bad) break;
+            pos = txt.indexOf(c.label,pos+c.label.length);
+          }
+          if (pos !== -1 && (!best || pos < best.pos)) best = {...c,pos};
+        }
+        if (!best) { frag.append(document.createTextNode(txt.slice(cursor))); break; }
+        if (best.pos > cursor) frag.append(document.createTextNode(txt.slice(cursor,best.pos)));
+        const btn = makeTermLink(best.id, best.label);
+        btn.classList.remove('auto-term'); btn.classList.add('reviewed-term');
+        frag.append(btn); linked.add(best.id); labels.add(best.label);
+        cursor = best.pos + best.label.length;
+      }
+      if (frag.childNodes.length) n.replaceWith(frag);
+    }
+    proseRoot.querySelectorAll('[data-reviewed-term]').forEach(mark => mark.replaceWith(...mark.childNodes));
+    return [...linked];
   }
 
   // Safely initialize legacy per-lesson interactive widgets inside a scoped sub-section container
@@ -792,11 +793,13 @@
       if (f && f.textContent.trim()) {
         answered[card.dataset.qKey] = {
           text: f.textContent,
+          label: card.querySelector('.previous-answer')?.textContent || '',
+          traceOpen: !!card.querySelector('.remix-q-trace details[open]'),
           pressed: [...card.querySelectorAll('.answer-option')].map((b) => b.getAttribute('aria-pressed')),
         };
       }
     });
-    reviewStack.push({ pageId: fromPageId, qKey: fromQKey, answered });
+    reviewStack.push({ pageId: fromPageId, qKey: fromQKey, answered, optionalOpen: !!document.querySelector('details.remix-optional-bank[open]') });
     const targetLessonIdx = idxById.has(targetIdOrSid)
       ? idxById.get(targetIdOrSid)
       : idxBySid.get(targetIdOrSid);
@@ -804,8 +807,7 @@
       const tSid = lessons[targetLessonIdx].stable_id;
       const tPage = tSid ? pageBySid.get(tSid) : null;
       if (tPage) {
-        pendingAnchorSid = tSid;
-        goPage(tPage);
+        goPage(tPage, tSid);
         return;
       }
     }
@@ -819,13 +821,20 @@
     if (!pg) return;
     goPage(pg);
     // Restore visual answer states & expand optional bank if needed
+    const optionalBank = document.querySelector('details.remix-optional-bank');
+    if (optionalBank && frame.optionalOpen) optionalBank.open = true;
     Object.entries(frame.answered).forEach(([qKey, snap]) => {
       const card = document.querySelector(`main .exercise[data-q-key="${CSS.escape(qKey)}"]`);
       if (!card) return;
       const l = lessons[idxById.get(qKey.split('/')[0])];
       const qi = Number(qKey.split('/')[1]);
       const q = qi === 0 ? l : l.extra_questions[qi - 1];
+      card.querySelector('.feedback').textContent = snap.text;
+      const label = card.querySelector('.previous-answer');
+      if (label && snap.label) label.textContent = snap.label;
       renderQuestionExtras(card, l, qi, q, frame.pageId);
+      const trace = card.querySelector('.remix-q-trace details');
+      if (trace && snap.traceOpen) trace.open = true;
       [...card.querySelectorAll('.answer-option')].forEach((b, j) =>
         b.setAttribute('aria-pressed', snap.pressed[j] || 'false')
       );
@@ -834,7 +843,8 @@
     if (targetCard) {
       const bank = targetCard.closest('details.remix-optional-bank');
       if (bank) bank.open = true;
-      targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      targetCard.querySelector('.answer-option[aria-pressed="true"]')?.focus({preventScroll: true});
+      targetCard.scrollIntoView({ block: 'start' });
     }
   }
 
@@ -1012,7 +1022,7 @@
         activePage && activePage.partId === 'B'
           ? '第Ⅱ部（未制作・固定）'
           : ui.mode === 'fast'
-          ? '第Ⅰ部 短縮経路'
+          ? (fastPages.includes(activePage) ? '第Ⅰ部 短縮経路' : '第Ⅰ部 通常経路（短縮経路外の参照）')
           : '第Ⅰ部';
       posLabel.textContent = `${routeName} ${pos + 1} / ${route.length}`;
     }
@@ -1066,10 +1076,10 @@
       h.textContent =
         ui.mode === 'fast'
           ? '第Ⅰ部 短縮経路の最終ページです'
-          : '第Ⅰ部「Pythonとプログラミング」はここまでで修了です';
+          : '第Ⅰ部「Pythonとプログラミング」の最終ページです';
       const p = document.createElement('p');
       p.textContent =
-        '第Ⅱ部「ソフトウェア開発とAI協働」は未制作のため凍結中です。復習したい場合は目次から各章へ戻るか、通常学習で未閲覧のページを確認できます。';
+        '最終ページへの到達だけでは理解や必須問題の達成を判定できません。学習状態と演習の記録を確認し、必要な箇所を復習してください。第Ⅱ部は未制作の固定参照資産です。';
       const acts = document.createElement('div');
       acts.className = 'remix-part-complete-actions';
       const bTop = document.createElement('button');
@@ -1105,6 +1115,45 @@
     main.append(footer);
   }
 
+  function appendSupplement(art, l) {
+    const detail = l.detail || '';
+    const urls = [...new Set((l.source || '').match(/https?:\/\/[^\s、。 ）)<>"']+/g) || [])];
+    if (!detail.trim() && !urls.length) return;
+    const box = document.createElement('details');
+    box.className = 'remix-supplement';
+    const summary = document.createElement('summary');
+    summary.textContent = '補足説明・参照資料（任意）';
+    box.append(summary);
+    if (detail.trim()) {
+      const content = document.createElement('div');
+      content.innerHTML = detail;
+      // Legacy-only numeric anchors do not identify a current lesson.
+      // Preserve the explanation, not obsolete links to a different edition.
+      content.querySelectorAll('a[href^="#lesson/"]').forEach(a => {
+        const id = a.getAttribute('href').slice(8);
+        if (idxById.has(id) || idxBySid.has(id)) {
+          a.addEventListener('click', e => { e.preventDefault(); go(id); });
+        } else {
+          const para = a.closest('p');
+          if (para && /関連する旧教材|旧教材の説明|参照用/.test(para.textContent)) para.remove();
+          else a.replaceWith(document.createTextNode(a.textContent));
+        }
+      });
+      if (content.textContent.trim()) box.append(content);
+    }
+    if (urls.length) {
+      const h = document.createElement('p'); h.textContent = '公式資料・関連仕様';
+      const ul = document.createElement('ul');
+      urls.forEach(url => {
+        const a = document.createElement('a'); a.href = url;
+        a.textContent = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        const li = document.createElement('li'); li.append(a); ul.append(li);
+      });
+      box.append(h,ul);
+    }
+    art.append(box);
+  }
+
   function renderPart1Page(page) {
     const main = document.getElementById('lesson');
     main.innerHTML = '';
@@ -1126,7 +1175,7 @@
       fb.className = 'remix-fast-banner';
       fb.setAttribute('role', 'status');
       const ft = document.createElement('span');
-      ft.textContent = `いま「短縮経路（第Ⅰ部 主要${fastPages.length}ページ）」を表示中です。発展単元と第Ⅱ部は省略されています。`;
+      ft.textContent = fastPages.includes(page) ? `短縮経路（第Ⅰ部 主要${fastPages.length}ページ）を表示中です。` : '短縮経路外の参照ページです。前へ・次へは通常経路の順序です。復習中は「元の問題に戻る」で短縮経路へ戻れます。';
       const fbtn = document.createElement('button');
       fbtn.type = 'button';
       fbtn.className = 'remix-fast-reset';
@@ -1214,6 +1263,7 @@
           aside.innerHTML = `<div class="label">例の整理</div><p>${l.example}</p>`;
           art.append(aside);
         }
+        appendSupplement(art, l);
         proseDiv.append(art);
       });
       main.append(proseDiv);
@@ -1246,6 +1296,7 @@
         art.id = `sec-${sid}`;
         art.innerHTML = `<div class="remix-subsec-body">${bodyWithDemo(l)}</div>` +
           (l.example ? `<aside class="worked"><div class="label">例の整理</div><p>${l.example}</p></aside>` : '');
+        appendSupplement(art, l);
         proseDiv.append(art);
       });
       recapDiv.append(proseDiv);
@@ -1258,7 +1309,7 @@
     }
 
     // Glossary links (1st contextual body prose occurrence across merged Display Page) + single collapsed list
-    const uniqueTermKeys = applyPageGlossaryLinks(page, proseDiv);
+    const uniqueTermKeys = applyPageGlossaryLinks(page, main);
     if (uniqueTermKeys.length) {
       const td = document.createElement('details');
       td.className = 'remix-page-terms';
@@ -1287,7 +1338,7 @@
 
     // Render Question Nav Chips (when >= 2 total questions)
     const totalQ = reqQs.length + optQs.length;
-    if (totalQ >= 2) {
+    if (totalQ >= 1) {
       const navBox = document.createElement('div');
       navBox.className = 'remix-q-nav';
       navBox.setAttribute('aria-label', '問題一覧');
@@ -1345,7 +1396,10 @@
     if (pendingAnchorSid) {
       const targetEl = document.getElementById(`sec-${pendingAnchorSid}`);
       pendingAnchorSid = null;
-      if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (targetEl) {
+        for (let el = targetEl.parentElement; el; el = el.parentElement) if (el.tagName === 'DETAILS') el.open = true;
+        targetEl.scrollIntoView({ block: 'start' });
+      }
     }
   }
 
@@ -1398,7 +1452,7 @@
       const hash = '#lesson/' + lessons[index].id;
       if (location.hash !== hash) history.pushState(null, '', hash);
     } catch {}
-    if (!pendingAnchorSid) window.scrollTo(0, 0);
+    if (!scrollSid) window.scrollTo(0, 0);
   }
 
   // Wrap navigation & render globally so search, review, reference, hash routes, and track switches stay unified

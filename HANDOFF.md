@@ -19,3 +19,7 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 - **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（`3,596,257`文字、SHA256 `ac12b628b44720a2cb0f804b2d337a5a8ddb97f67529cebadb836340d98b15ca`、第Ⅱ部・数学凍結一致）、`test_remix.py` 合格（PC 1280px・スマホ 393px、コンソールエラー0、**全54本文ページで重複リンク0・見出しリンク0**、`hex`・`ascii`・`shift_jis`・`mojibake`・`variable_length`・`bit`・`byte`・`tolerance`・`top_level`・`base_class`・`current_directory` のページ単位1件リンク確認）。`preview/index.html` 更新済み。
 - **未確認・残件**：固定候補資料 `docs/education/r8/recovery/part1-release-candidate-brief.md` を `440ffa5` 基準で更新済み。人間による通し試読（5〜10分）および正式公開前の独立AI審査（別セッション）は未実施。`#` コメント方針は引き続き保留。
 - 第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は引き続き禁止。
+
+## 2026-12-20 ChatGPTによる第2巡集約修正（著者作業）
+固定候補440ffa5の重大7群・重要16群への集約修正を開始。実装・検査・残件は `docs/education/r8/recovery/round2-author-fixes.md` が最新。70ページ・658問・必須166を保全、短縮51ページ。新候補SHA fe2635cac05623b614898041f43634c05af64bfc69733f7a02e1d9fc74ed4a72。既存の凍結検査・境界検査・トレース・採点保全・構文検査成功。独立審査・人間試読・実ブラウザは未確認。残存教育品質の著者点検と実画面が次工程。現行の禁止事項不変。
+

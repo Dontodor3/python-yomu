@@ -13,6 +13,7 @@ SOURCE = "cbfe88b3b37b0dec5281a5292a8288455d9d1ab6"
 # Import build_comparison helpers (read-only reuse)
 sys.path.insert(0, str(HERE))
 import build_comparison as bc  # noqa: E402
+from review_fixes import apply_content, align_required_reasons
 
 PART_TITLES = {
     "A": ("第Ⅰ部 Pythonとプログラミング", "基本の実行・データ・制御・関数・クラス・ファイルまでを順読で理解します。"),
@@ -178,29 +179,8 @@ def apply_line_guides(cand, part1):
     if not lg_path.is_file():
         return cand, {}
     guides = json.loads(lg_path.read_text(encoding="utf-8"))
-    body_map = guides.get("body", {})
-    q_map = guides.get("questions", {})
-    if not body_map and not q_map:
-        return cand, q_map
-    for l in cand:
-        if l.get("stable_id") not in part1:
-            continue
-        b = l["body"]
-        # Attach line-guide after <pre><code>...</code></pre> (and trailing .edu-terminal if immediately present)
-        def _inject(m):
-            full = m.group(0)
-            code = html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
-            if code in body_map and "class=\"line-guide\"" not in full and "class='line-guide'" not in full:
-                return full + body_map[code]
-            return full
-        b = re.sub(
-            r'(<pre[^>]*><code[^>]*>(.*?)</code></pre>(?:\s*<details[^>]*>\s*<summary>[^<]*</summary>\s*(?:<div class="edu-terminal">.*?</div>|<pre>.*?</pre>)\s*</details>|\s*<div class="edu-terminal">.*?</div>)?)(?!\s*<details class="line-guide">)',
-            _inject,
-            b,
-            flags=re.S,
-        )
-        l["body"] = b
-    return cand, q_map
+    from review_line_guides import repair
+    return repair(cand, part1, guides)
 
 
 def build_meta():
@@ -304,8 +284,10 @@ def main():
             }
             assert set(changed_sids) == expected_changed, changed_sids
 
+            cand = apply_content(cand, part1)
             cand = apply_extra_terms(cand, part1)
             cand = apply_required_map(cand, page_spec, part1)
+            align_required_reasons(cand, part1)
             cand, q_guide_htmls = apply_line_guides(cand, part1)
             for l in cand:
                 if l.get("stable_id") not in part1:

@@ -50,7 +50,7 @@ def main():
         fast_count = page.evaluate("() => window.__REMIX__.fastPages.length")
         part2_count = page.evaluate("() => window.__REMIX__.part2Pages.length")
         assert part1_count == 70, part1_count
-        assert fast_count == 42, fast_count
+        assert fast_count == 51, fast_count
         assert part2_count == 73, part2_count
 
         # Verify each chapter ends with EXACTLY ONE chapter-check page and none mid-chapter
@@ -71,13 +71,23 @@ def main():
         assert "第1章 プログラムを読む入口の導入" in page.locator(".remix-chapter-intro").inner_text()
         dups = page.evaluate("""() => {
           const c = {};
-          document.querySelectorAll('#lesson-prose button[data-term]').forEach(b => {
+          document.querySelectorAll('#lesson button[data-term]').forEach(b => {
             c[b.dataset.term] = (c[b.dataset.term] || 0) + 1;
           });
           return Object.entries(c).filter(([k,v]) => v > 1);
         }""")
         assert not dups, f"Duplicate glossary links on merged 1.1: {dups}"
         assert page.locator("#lesson-prose h1 button[data-term], #lesson-prose h2 button[data-term], #lesson-prose h3 button[data-term]").count() == 0
+        # Actual first appropriate occurrence, not only duplicate count.
+        for tid in ("ai", "program"):
+            assert page.locator(f'#lesson button[data-term="{tid}"]').count() == 1
+        page.evaluate("() => window.__REMIX__.goToSid('precedence')")
+        sup = page.locator("#sec-precedence details.remix-supplement")
+        assert sup.count() == 1
+        sup.locator("summary").click()
+        assert "-2 ** 2" in sup.inner_text()
+        assert sup.locator('a[href*="docs.python.org"]').count() > 0
+        page.evaluate("() => window.__REMIX__.goToSid('run')")
         page.screenshot(path=str(out / "master-1280-p1-1.png"))
 
         # 3. Verify total required vs optional questions in live data == 166 / 492 (658 total)
@@ -111,7 +121,7 @@ def main():
         page.locator("#remix-mode-fast").click()
         assert page.locator(".remix-fast-banner").is_visible()
         assert page.locator('.remix-part[data-part="B"]').count() == 0
-        assert page.locator("#nav button.remix-lesson-btn").count() == 42
+        assert page.locator("#nav button.remix-lesson-btn").count() == 51
         page.locator(".remix-fast-banner button.remix-fast-reset").click()
         assert page.locator(".remix-fast-banner").count() == 0
 
@@ -146,10 +156,19 @@ def main():
         page.screenshot(path=str(out / "master-1280-c11-check.png"))
         rev_btn = card0.locator(".remix-review-links button").first
         if rev_btn.count() > 0:
+            original_feedback = card0.locator(".feedback").inner_text()
+            original_key = card0.get_attribute("data-q-key")
+            original_trace = card0.locator(".remix-q-trace").count()
+            original_pressed = card0.locator(".answer-option").evaluate_all("els => els.map(e => e.getAttribute('aria-pressed'))")
             rev_btn.click()
             assert page.locator("#recovery-back").is_visible()
             page.locator("#recovery-back").click()
             assert "第11章 章末問題" in page.locator("#lesson h1").inner_text()
+            restored = page.locator(f'section.exercise[data-q-key="{original_key}"]')
+            assert restored.locator(".feedback").inner_text() == original_feedback
+            assert restored.locator(".remix-q-trace").count() == original_trace
+            assert restored.locator(".answer-option").evaluate_all("els => els.map(e => e.getAttribute('aria-pressed'))") == original_pressed
+            assert restored.locator(".remix-review-links button").count() > 0
 
         # 8. Chapter 16 capstone (no Part II dependencies, Part I completion banner, CSV->JSON SVG + next disabled)
         page.evaluate("() => window.__REMIX__.goToSid('development-base-gate')")
@@ -157,11 +176,16 @@ def main():
         assert page.locator("#lesson footer button").last.is_disabled()
         # Expand recap to verify CSV->JSON walkthrough SVG is present and valid
         page.locator("details.remix-summary-review > summary").click()
-        assert "観測CSV" in page.locator(".remix-recap-prose").inner_text()
-        assert page.locator(".remix-recap-prose figure.remix-figure svg").count() >= 1
+        assert "総合評価" in page.locator(".remix-recap-prose").inner_text()
+        assert "観測CSV" not in page.locator(".remix-recap-prose").inner_text()
         assert page.locator(".remix-recap-prose details.line-guide").count() >= 1
         page.screenshot(path=str(out / "master-1280-c16-complete.png"))
 
+        # Required capstone is visible on its own lesson; old alternative remains optional.
+        page.evaluate("() => window.__REMIX__.goToSid('automation-mini')")
+        assert page.locator("#sec-automation-mini").get_by_text("仕様を満たすように修正する").is_visible()
+        assert page.locator("#sec-automation-mini .remix-extension").count() == 1
+        page.evaluate("() => window.__REMIX__.goToSid('development-base-gate')")
         # Check Part II notice & back button
         page.locator(".remix-part-complete button", has_text="第Ⅱ部").click()
         assert page.locator(".remix-part2-notice").is_visible()
@@ -189,10 +213,10 @@ def main():
         page.evaluate("() => window.__REMIX__.goToSid('encoding')")
         enc_txt = page.locator("#lesson-prose").inner_text()
         assert "まずは土台から" in enc_txt and "0x41" in enc_txt and "0xE3" in enc_txt and "文字化け" in enc_txt
-        assert page.locator('#lesson-prose button[data-term="hex"]').count() == 1
+        assert page.locator('#lesson button[data-term="hex"]').count() == 1
         page.screenshot(path=str(out / "polish-1280-encoding.png"))
         # Verify 2-tier dictionary card for hex (independent brief vs full, zero raw backticks)
-        page.locator('#lesson-prose button[data-term="hex"]').click()
+        page.locator('#lesson button[data-term="hex"]').click()
         assert page.locator("#dictionary").is_visible()
         brief_txt = page.locator("#dict-body .definition").inner_text()
         assert "`" not in brief_txt and "0x41" in brief_txt
@@ -214,7 +238,7 @@ def main():
 
         # Verify module/import-execution/regex/recursion/traceback bridges
         for bsid, phrase in [
-            ("module", "同じ名前でも"),
+            ("module", "検索パス"),
             ("import-execution", "'__main__'"),
             ("regex", "re.fullmatch"),
             ("recursion", "基底条件"),
@@ -237,7 +261,7 @@ def main():
             if (pg.type !== 'lesson') continue;
             window.__REMIX__.goPage(pg);
             const counts = {};
-            document.querySelectorAll('#lesson-prose button[data-term]').forEach(b => {
+            document.querySelectorAll('#lesson button[data-term]').forEach(b => {
               const tid = b.dataset.term;
               counts[tid] = (counts[tid] || 0) + 1;
             });
@@ -260,7 +284,7 @@ def main():
         ]:
             page.evaluate("(s) => window.__REMIX__.goToSid(s)", tsid)
             for tid in tids:
-                cnt = page.locator(f'#lesson-prose button[data-term="{tid}"]').count()
+                cnt = page.locator(f'#lesson button[data-term="{tid}"]').count()
                 assert cnt == 1, (tsid, tid, cnt)
 
         # 12. Footer prev/next matches TOC across all 70 Part I pages (spot check boundaries + full index walk)
@@ -281,7 +305,7 @@ def main():
 
         assert not errors, ("1280 errors", errors)
         ctx.close()
-        print(f"PASS desktop 1280px (16ch/70p, 129/129 IDs reachable, 70/70 footer walk, fast=42, Q={q_stats['req']}/{q_stats['total']}, line-guides OK, glossary/review OK)", flush=True)
+        print(f"PASS desktop 1280px (16ch/70p, 129/129 IDs reachable, 70/70 footer walk, fast=51, Q={q_stats['req']}/{q_stats['total']}, line-guides OK, glossary/review OK)", flush=True)
 
         # --- Mobile 393px ---
         ctx = browser.new_context(viewport={"width": 393, "height": 844})
