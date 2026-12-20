@@ -135,6 +135,29 @@ OPTIONAL_OVERRIDES = {
 }
 
 
+EXTRA_TERMS = {
+    "encoding": ["hex", "bit", "byte", "binary", "encode_concept"],
+    "number-model": ["bit", "byte", "binary", "hex"],
+    "iteration": ["hex"],
+    "class-attributes": ["hex"],
+    "dataclass": ["c20_decorator"],
+}
+
+
+def apply_extra_terms(cand, part1):
+    """Ensure newly explained key terms (e.g. hex, bit, byte, decorator) are linked in Part I."""
+    for l in cand:
+        sid = l.get("stable_id")
+        if sid not in part1 or sid not in EXTRA_TERMS:
+            continue
+        cur_terms = list(l.get("terms") or [])
+        for k in EXTRA_TERMS[sid]:
+            if k not in cur_terms:
+                cur_terms.append(k)
+        l["terms"] = cur_terms
+    return cand
+
+
 def apply_required_map(cand, page_spec, part1):
     """Apply curated required/optional question flags uniformly to Part I (never altering IDs or Part II)."""
     req_map = page_spec.get("requiredMap", {})
@@ -281,6 +304,7 @@ def main():
             }
             assert set(changed_sids) == expected_changed, changed_sids
 
+            cand = apply_extra_terms(cand, part1)
             cand = apply_required_map(cand, page_spec, part1)
             cand, q_guide_htmls = apply_line_guides(cand, part1)
             for l in cand:

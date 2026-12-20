@@ -185,7 +185,45 @@ def main():
         page.locator("#remix-ref-body button.ref-jump").first.click()
         assert page.locator("#lesson h1").inner_text().strip() != ""
 
-        # 11. Stale chapter ref checks
+        # 11. Stale chapter ref checks + deep encoding & 2-tier hex term card verification
+        page.evaluate("() => window.__REMIX__.goToSid('encoding')")
+        enc_txt = page.locator("#lesson-prose").inner_text()
+        assert "まずは土台から" in enc_txt and "0x41" in enc_txt and "0xE3" in enc_txt and "文字化け" in enc_txt
+        assert page.locator('#lesson-prose button[data-term="hex"]').count() == 1
+        page.screenshot(path=str(out / "polish-1280-encoding.png"))
+        # Verify 2-tier dictionary card for hex (independent brief vs full, zero raw backticks)
+        page.locator('#lesson-prose button[data-term="hex"]').click()
+        assert page.locator("#dictionary").is_visible()
+        brief_txt = page.locator("#dict-body .definition").inner_text()
+        assert "`" not in brief_txt and "0x41" in brief_txt
+        assert "初出の理解（必要十分）" in page.locator("#dict-body .dict-faces").inner_text()
+        page.screenshot(path=str(out / "polish-1280-hex-card-brief.png"))
+        page.locator('#dict-body [data-dict-face="full"]').click()
+        full_txt = page.locator("#dict-body .explain-text").inner_text()
+        assert "`" not in full_txt and "ニブル" in full_txt and brief_txt != full_txt
+        assert brief_txt not in full_txt and full_txt not in brief_txt
+        page.screenshot(path=str(out / "polish-1280-hex-card-full.png"))
+        page.locator("#dict-close").click()
+
+        # Verify dataclass decorator bridge + line-guide polish
+        page.evaluate("() => window.__REMIX__.goToSid('dataclass')")
+        assert "dataclass(Record)" in page.locator("#lesson-prose").inner_text()
+        dc_lg = page.locator("#sec-dataclass details.line-guide").nth(1)
+        dc_lg.locator("> summary").click()
+        assert "デコレータを適用" in dc_lg.inner_text()
+
+        # Verify module/import-execution/regex/recursion/traceback bridges
+        for bsid, phrase in [
+            ("module", "同じ名前でも"),
+            ("import-execution", "'__main__'"),
+            ("regex", "re.fullmatch"),
+            ("recursion", "基底条件"),
+            ("traceback", "皿のように上へ積み重なり"),
+            ("number-model", "ビット・バイト・十六進法"),
+        ]:
+            page.evaluate("(s) => window.__REMIX__.goToSid(s)", bsid)
+            assert phrase in page.locator("#lesson-prose").inner_text(), (bsid, phrase)
+
         page.evaluate("() => window.__REMIX__.goToSid('rounding')")
         assert "第18章" not in page.locator("#lesson-prose").inner_text()
         assert "第15章" in page.locator("#lesson-prose").inner_text()
