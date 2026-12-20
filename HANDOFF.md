@@ -11,14 +11,11 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 固定R7とv10から30節155問を改訂（5ed6196）。Linux CI 50425442812 両ジョブ成功（HTML 17283737434／ブラウザ証拠 17283339456）。v10（151233f）CI 50387290131成功。
 ## A13〜A16 v12 著者改訂（第Ⅰ部全129節一括改訂完了）
 固定R7とv11から35節154問を改訂（07b8398）。Linux CI 50426277313 両ジョブ成功（HTML 17284082720）。
-## 2026-12-20 第Ⅰ部70ページ版の仕上げ＋文字コード全面補強＋2層独立用語カード（現行最新）
-- **対象**：利用者試読フィードバック（文字コードの説明不足・十六進法の用語カード・2層独立定義・選択肢カード見た目・行別解説の自然文）を反映し、同じ基準でC10〜C15の前提ギャップも横断補強。
-- **主な改善**：
-  1. **`12.3 文字コード（encoding）` の4段階全面補強**：ビット・バイト（8ビット＝0〜255）→ 十六進法（`0〜9`・`A〜F`・`0x`・対応表・`0x41=65` / `0xE3=227` の途中計算）→ Unicode番号とUTF-8可変長バイト列の役割分離 → `b'A\xe3\x81\x82'` の読み方と文字化けの仕組みを本文先頭に新設。
-  2. **2層独立の用語カード（`cards.json` 22→42語、`part1-details.json` 211→231語、`card-render.js`）**：**`hex`（十六進法）** を含む20語（`bit`・`byte`・`binary`・`unicode_concept`・`c17_codepoint`・`c17_utf8`・`bytes_type`・`encoding`・`encode_concept`・`c17_decode`・`c17_decode_error`・`c20_decorator`・`c16_iterable`・`c16_iterator`・`c16_generator`・`c16_yield`・`c16_lazy`・`c16_lambda`・`c16_first_class`）を新規追加。タブ1「**初出の理解（必要十分）**」（初見向け独立解説・抜粋ではない）とタブ2「**詳しい定義（厳密・関連）**」（基数・数学関係・例外・対比を含む別執筆）に分離し、インラインコード（`` `...` ``）の描画も対応。`build_remix.py` の `EXTRA_TERMS` で本文初出リンク化。
-  3. **他章の前提ギャップ補強（C10〜C15）**：`number-model`（ビット・バイト・十六進法の前提）、`iteration` / `class-attributes`（`0x...` 表記）、`dataclass`（`@dataclass` デコレータの適用タイミングと仕組み）、`symbols`（`total = 3 + 4` の3段階対比表）、`module`（検索順と名前衝突）、`import-execution`（`__name__` 比較表）、`regex`（`[0-9]+`・`fullmatch` 分解表）、`recursion`（基底条件・コールスタック）、`traceback`（スタックの積み重なり）。
-  4. **演習選択肢カードCSS微調整**：`.remix-part1-page .options .option` を枠線付きカード＋右揃え `[選ぶ]` ボタンへ改善。
-  5. **行別解説の自然文補強（`part1-line-guides.json`）**：`@dataclass`、`.append`/`.extend`/`.pop`/`.remove`/`.add`/`.discard`/`.update`/`.sort`/`.reverse`/`del`、エラーを起こす `print(...)` の説明を具体的な日本語へ改善。
-- **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（105節改訂・第Ⅱ部・数学凍結一致、`3,585,866`文字、SHA256 `2d4ca8185b8a125bd1bda8c178c95feaffc240a9188de556191d9de5ffcde95d`）、`check_openings.py --max-flagged 0` 合格（**0/110**）、`test_remix.py` 合格（PC 1280px・スマホ 393px、コンソールエラー0、`encoding`・`hex` 2層非重複・バッククォート漏れ0・`dataclass`・他章ブリッジ・70/70遷移・129/129元ID・必須166/658問）。スクショ4枚（`polish-1280-encoding.png`・`polish-1280-hex-card-brief.png`・`polish-1280-hex-card-full.png`・`master-1280-c11-check.png`）を目視確認済み。`preview/index.html` 更新済み。
+## 2026-12-20 用語集12語追加＋全54本文ページ「ページ単位初出のみリンク」統一（現行最新）
+- **対象**：本文中で使われているのに未登録だった技術用語の追加と、ページ跨ぎ初出リンク（同ページ2回目以降はリンクなし・見出し除外・誤判定除外）の徹底。
+- **主な変更**：
+  1. **新規12語を用語集＋2層独立カードへ追加**（`extra-term-data.json` / `cards.json` 42→54語 / `part1-details.json` 231→243語）：`ASCII`・`Shift_JIS`・`文字化け`・`可変長`・`許容差`・`相対許容差`・`絶対許容差`・`ローカル変数`・`無名関数`・`トップレベル`・`基底クラス`・`カレントディレクトリ`。すべて「初出の理解（必要十分）」と「詳しい定義（厳密・関連）」を互いに抜粋でない別執筆で追加。`build_remix.py` で `term-data` へ統合。
+  2. **ページ単位「初出1箇所のみリンク」を全体適用（`remix_ui.js`）**：`l.terms` に加え、厳選した曖昧さの少ない既登録専門語（`GLOBAL_SAFE_TERM_IDS`）も各表示ページの `#lesson-prose` 全体で初回登場箇所だけリンク化。タイトル・見出し・コード・図・表・演習・`.worked`・`.line-guide`・日常語は除外。前のページで既出でも**当該ページの初出ならリンク**し、**同一ページの2回目以降はリンクしない**。末尾「このページで登場した用語」一覧は実際にリンクされた語に一致させた。
+- **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（`3,596,257`文字、SHA256 `ac12b628b44720a2cb0f804b2d337a5a8ddb97f67529cebadb836340d98b15ca`、第Ⅱ部・数学凍結一致）、`test_remix.py` 合格（PC 1280px・スマホ 393px、コンソールエラー0、**全54本文ページで重複リンク0・見出しリンク0**、`hex`・`ascii`・`shift_jis`・`mojibake`・`variable_length`・`bit`・`byte`・`tolerance`・`top_level`・`base_class`・`current_directory` のページ単位1件リンク確認）。`preview/index.html` 更新済み。
 - **未確認・残件**：人間による通し試読（5〜10分）および正式公開前の独立AI審査は未実施。`#` コメント方針は引き続き保留。
 - 第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は引き続き禁止。

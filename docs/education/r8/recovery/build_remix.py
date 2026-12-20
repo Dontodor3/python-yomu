@@ -422,7 +422,15 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
             )
             result = re.sub(r"<title>.*?</title>", "<title>Pythonを読む</title>", result, count=1, flags=re.S)
 
-            # Reuse unified dictionary cards (220 detailed entries)
+            # Inject 12 newly authored glossary terms into term-data BEFORE shared_cards()
+            extra_terms_path = HERE / "extra-term-data.json"
+            if extra_terms_path.is_file():
+                tm, tdata = bc.data(result, "term-data")
+                extra_tdata = json.loads(extra_terms_path.read_text(encoding="utf-8"))
+                tdata.update(extra_tdata)
+                result = result[: tm.start(2)] + bc.encode(tdata) + result[tm.end(2) :]
+
+            # Reuse unified dictionary cards (2-tier independent summaries & detailed entries)
             result = bc.shared_cards(result)
 
             # Inject Remix CSS & JS

@@ -230,6 +230,39 @@ def main():
         page.evaluate("() => window.__REMIX__.goToSid('object-model')")
         assert "第20章" not in page.locator("#lesson-prose").inner_text()
 
+        # Verify cross-page first-occurrence linking & 0 duplicates across ALL 54 Part I lesson pages
+        all_dup_report = page.evaluate("""() => {
+          const bad = [];
+          for (const pg of window.__REMIX__.part1Pages) {
+            if (pg.type !== 'lesson') continue;
+            window.__REMIX__.goPage(pg);
+            const counts = {};
+            document.querySelectorAll('#lesson-prose button[data-term]').forEach(b => {
+              const tid = b.dataset.term;
+              counts[tid] = (counts[tid] || 0) + 1;
+            });
+            const dups = Object.entries(counts).filter(([, v]) => v > 1);
+            const hLinks = document.querySelectorAll('#lesson-prose h1 button[data-term], #lesson-prose h2 button[data-term], #lesson-prose h3 button[data-term], #lesson-prose h4 button[data-term]').length;
+            if (dups.length || hLinks) bad.push({ page: pg.num, dups, hLinks });
+          }
+          return bad;
+        }""")
+        assert not all_dup_report, f"Duplicate or heading term links found: {all_dup_report}"
+
+        # Verify newly added glossary terms link on their pages (1x each, cross-page allowed)
+        for tsid, tids in [
+            ("encoding", ["hex", "ascii", "shift_jis", "mojibake", "variable_length", "bit", "byte"]),
+            ("number-model", ["hex", "bit", "byte", "binary"]),
+            ("rounding", ["tolerance"]),
+            ("import-execution", ["top_level"]),
+            ("inheritance", ["base_class"]),
+            ("multi-file-check", ["current_directory"]),
+        ]:
+            page.evaluate("(s) => window.__REMIX__.goToSid(s)", tsid)
+            for tid in tids:
+                cnt = page.locator(f'#lesson-prose button[data-term="{tid}"]').count()
+                assert cnt == 1, (tsid, tid, cnt)
+
         # 12. Footer prev/next matches TOC across all 70 Part I pages (spot check boundaries + full index walk)
         walk_ok = page.evaluate("""() => {
           const pages = window.__REMIX__.part1Pages;

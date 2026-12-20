@@ -608,7 +608,33 @@
     }
   }
 
-  // First-occurrence body-prose glossary linking across the whole Display Page
+  // First-occurrence body-prose glossary linking across the whole Display Page:
+  // - Includes section-explicit terms + curated unambiguous global technical terms
+  // - Excludes titles, headings, code, figures, tables, exercises, worked examples, line guides
+  // - Links ONLY the FIRST contextual occurrence per term on this Display Page (even if seen on earlier pages)
+  // - NEVER links the 2nd or later occurrence on the same page
+  const GLOBAL_SAFE_TERM_IDS = [
+    // Newly added & 2-tier technical terms
+    'hex', 'bit', 'byte', 'binary', 'unicode_concept', 'c17_codepoint', 'c17_utf8',
+    'bytes_type', 'encoding', 'encode_concept', 'c17_decode', 'c17_decode_error',
+    'c20_decorator', 'c16_iterable', 'c16_iterator', 'c16_generator', 'c16_yield',
+    'c16_lazy', 'c16_lambda', 'c16_first_class',
+    'ascii', 'shift_jis', 'mojibake', 'variable_length', 'tolerance',
+    'relative_tolerance', 'absolute_tolerance', 'local_variable',
+    'anonymous_function', 'top_level', 'base_class', 'current_directory',
+    // Core unambiguous Python/CS terminology
+    'rebinding', 'aliasing', 'shallow_copy', 'deep_copy', 'hashable',
+    'c16_list_comp', 'c16_dict_comp', 'c16_set_comp', 'c16_multi_assign',
+    'c16_truthy', 'c16_falsy', 'c16_stop_iteration', 'c18_module',
+    'c18_import', 'c18_regex', 'c19_csv', 'c19_json', 'c20_inheritance',
+    'c20_composition', 'c20_dataclass', 'c20_subclass', 'c20_method',
+    'c21_boundary', 'c21_partition', 'c21_assertion', 'c24_traceback',
+    'c12_decompose', 'recursion', 'side_effect', 'scope',
+    'python', 'program', 'input', 'processing', 'output', 'data',
+    'function', 'integer_r3', 'float_r3', 'string', 'tuple', 'dictionary',
+    'slice', 'index_concept', 'evaluation', 'syntax_error',
+  ];
+
   function applyPageGlossaryLinks(page, proseRoot) {
     if (!proseRoot || typeof terms === 'undefined' || typeof makeTermLink !== 'function') return [];
     const termIds = [];
@@ -624,10 +650,18 @@
         });
       }
     });
+    // Also include curated unambiguous registered terms even if not manually tagged in l.terms
+    GLOBAL_SAFE_TERM_IDS.forEach((k) => {
+      if (terms[k] && !seenTermList.has(k)) {
+        seenTermList.add(k);
+        termIds.push(k);
+      }
+    });
 
     const forbidden =
       'h1,h2,h3,h4,h5,h6,summary,pre,code,figure,table,svg,button,a,[data-no-term],.demo,.edu-terminal,.exercise,.worked,.line-guide,.remix-chapter-intro,.remix-part-intro-box,.remix-fast-banner,.remix-part2-notice,.remix-part-complete,.remix-figure';
-    const ambiguous = new Set(['名前', '値', '型', '数', '行', '列', '文', '式', '音', '色', '図', '表', '例', '箱', '鍵', '端', '組', '次', '前', '差', '和', '積', '段', '層', '版', '欄']);
+    const ambiguous = new Set(['名前', '値', '型', '数', '行', '列', '文', '式', '音', '色', '図', '表', '例', '箱', '鍵', '端', '組', '次', '前', '差', '和', '積', '段', '層', '版', '欄', '意味', '結果', '条件', '規則', '情報', '数字', '設定', 'ログ']);
+    const globalOnlySet = new Set(GLOBAL_SAFE_TERM_IDS);
 
     // Unwrap or track existing [data-reviewed-term] marks across merged sections
     const linked = new Map();
@@ -647,10 +681,16 @@
 
     const candidates = [];
     const seenLabels = new Set();
+    // Skip labels that are exact duplicates of an already-linked id's name
+    linked.forEach((_, tid) => {
+      const bn = terms[tid]?.name?.replace(/[（(][^）)]*[）)]/g, '').trim();
+      if (bn) seenLabels.add(bn);
+    });
     termIds.forEach((id) => {
       const baseName = terms[id].name.replace(/[（(][^）)]*[）)]/g, '').trim();
-      if (baseName.length >= 2 && !ambiguous.has(baseName) && !seenLabels.has(baseName)) {
-        candidates.push({ id, label: baseName });
+      const minLen = id === 'hex' || id === 'ascii' ? 2 : 2;
+      if (baseName.length >= minLen && !ambiguous.has(baseName) && !seenLabels.has(baseName)) {
+        candidates.push({ id, label: baseName, isGlobal: globalOnlySet.has(id) });
         seenLabels.add(baseName);
       }
     });
@@ -667,10 +707,14 @@
         }
         const parent = node.parentElement;
         if (!parent || parent.closest(forbidden) || !parent.closest('p,li')) continue;
+        // Avoid nesting a link inside another already-created term button
+        if (parent.closest('button[data-term]')) continue;
         const txt = node.nodeValue || '';
         const idx = txt.indexOf(cand.label);
         if (idx === -1) continue;
         if (cand.label === 'テスト' && /^(の点|点|の合計|平均)/.test(txt.slice(idx + cand.label.length))) continue;
+        // Context guard: "集合" as part of longer word like "集合内包表記" is already matched first by longest label;
+        // avoid ASCII-only partial identifier matches (e.g. 'is' inside 'list', 'data' inside 'database')
         if (/^[A-Za-z0-9_]+$/.test(cand.label)) {
           const before = idx > 0 ? txt[idx - 1] : '';
           const after = txt[idx + cand.label.length] || '';
@@ -695,7 +739,8 @@
       linked.set(cand.id, btn);
     });
 
-    return termIds;
+    // Return ONLY the terms actually linked on this Display Page (ordered by appearance)
+    return [...linked.keys()];
   }
 
   // Safely initialize legacy per-lesson interactive widgets inside a scoped sub-section container
