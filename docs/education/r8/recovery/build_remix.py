@@ -135,8 +135,54 @@ OPTIONAL_OVERRIDES = {
 }
 
 
+def apply_required_map(cand, page_spec, part1):
+    """Apply curated required/optional question flags uniformly to Part I (never altering IDs or Part II)."""
+    req_map = page_spec.get("requiredMap", {})
+    for l in cand:
+        sid = l.get("stable_id")
+        if sid not in part1 or sid not in req_map:
+            continue
+        req_indices = set(req_map[sid])
+        l["required"] = 0 in req_indices
+        for qi, eq in enumerate(l.get("extra_questions", []), 1):
+            eq["required"] = qi in req_indices
+    return cand
+
+
+def apply_line_guides(cand, part1):
+    """Attach collapsible line-by-line code walkthroughs to Part I body Python blocks if available."""
+    lg_path = HERE / "part1-line-guides.json"
+    if not lg_path.is_file():
+        return cand, {}
+    guides = json.loads(lg_path.read_text(encoding="utf-8"))
+    body_map = guides.get("body", {})
+    q_map = guides.get("questions", {})
+    if not body_map and not q_map:
+        return cand, q_map
+    for l in cand:
+        if l.get("stable_id") not in part1:
+            continue
+        b = l["body"]
+        # Attach line-guide after <pre><code>...</code></pre> (and trailing .edu-terminal if immediately present)
+        def _inject(m):
+            full = m.group(0)
+            code = html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
+            if code in body_map and "class=\"line-guide\"" not in full and "class='line-guide'" not in full:
+                return full + body_map[code]
+            return full
+        b = re.sub(
+            r'(<pre[^>]*><code[^>]*>(.*?)</code></pre>(?:\s*<details[^>]*>\s*<summary>[^<]*</summary>\s*(?:<div class="edu-terminal">.*?</div>|<pre>.*?</pre>)\s*</details>|\s*<div class="edu-terminal">.*?</div>)?)(?!\s*<details class="line-guide">)',
+            _inject,
+            b,
+            flags=re.S,
+        )
+        l["body"] = b
+    return cand, q_map
+
+
 def build_meta():
     mig = json.loads((ROOT / "docs/education/r8/MIGRATION.json").read_text(encoding="utf-8"))
+    page_spec = json.loads((HERE / "part1-pages.json").read_text(encoding="utf-8"))
     parts = []
     for pid, (ptitle, pnote) in PART_TITLES.items():
         chs = []
@@ -144,7 +190,6 @@ def build_meta():
             if c["part"] != pid:
                 continue
             secs = [s["stable_id"] for s in c["sections"]]
-            # Apply H1 decision 1A: place syntax2-check at the end of A12 (after iteration & lazy)
             if c["id"] == "A11":
                 secs = [x for x in secs if x != "syntax2-check"]
             elif c["id"] == "A12":
@@ -153,10 +198,11 @@ def build_meta():
         parts.append({"id": pid, "title": ptitle, "note": pnote, "chapters": chs})
     return {
         "parts": parts,
+        "pageSpec": page_spec,
         "fastTrack": mig["fast_track"]["candidate"],
         "chapterIntros": CHAPTER_INTROS,
         "reference": REFERENCE_DATA,
-        "optionalOverrides": OPTIONAL_OVERRIDES,
+        "optionalOverrides": {},
     }
 
 
@@ -212,14 +258,9 @@ def main():
             # Verify Part II and math remain frozen BEFORE applying Part I remix revisions
             part1 = set(json.loads((HERE / "part1-ids.json").read_text(encoding="utf-8")))
             frozen = json.loads((HERE / "part2-frozen.json").read_text(encoding="utf-8"))
+            page_spec = json.loads((HERE / "part1-pages.json").read_text(encoding="utf-8"))
             cand = apply_remix_edits(cand_v13)
-            for l in cand:
-                if l.get("stable_id") not in part1:
-                    h = hashlib.sha256(json.dumps(l, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
-                    assert h == frozen[l["id"]], ("frozen content modified!", l["id"])
-            print("PASS Part II and mathematics strictly frozen at v7", flush=True)
-
-            # Verify remix revisions only touched intended Part I representative sections
+            # Verify remix revisions only touched intended Part I representative sections BEFORE line-guides
             changed_sids = [a["stable_id"] for a, b in zip(cand_v13, cand) if a["body"] != b["body"]]
             expected_changed = {
                 "sharing", "short-circuit", "defaults", "class-attributes", "json",
@@ -236,8 +277,17 @@ def main():
                 "unbound", "dict-walk", "statement", "method", "define",
                 "data-flow", "language", "expect", "value", "rebind", "sequence", "mutate", "sets", "nested-data", "token", "arith",
                 "multi-file-check", "development-base-gate",
+                "run-modes", "type", "operator", "precedence", "name", "call-frame", "copy",
             }
             assert set(changed_sids) == expected_changed, changed_sids
+
+            cand = apply_required_map(cand, page_spec, part1)
+            cand, q_guide_htmls = apply_line_guides(cand, part1)
+            for l in cand:
+                if l.get("stable_id") not in part1:
+                    h = hashlib.sha256(json.dumps(l, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+                    assert h == frozen[l["id"]], ("frozen content modified!", l["id"])
+            print("PASS Part II and mathematics strictly frozen at v7", flush=True)
             print("PASS representative substantive revisions applied:", changed_sids, flush=True)
 
             # Embed data & existing review-link addon
@@ -246,9 +296,12 @@ def main():
                 next(l["id"] for l in base if l.get("stable_id") == p["id"]) + "/" + str(p["index"]): p["review"]
                 for p in bc.PATCH["feedback"]
             }
+            merged_traces = dict(bc.question_guides(cand[:27]))
+            merged_traces.update(q_guide_htmls)
             addon = """<script>
 (()=>{
-const traces=TRACES, targets=REVIEW, stack=[];
+const traces=__PLACEHOLDER_TRACES__, targets=__PLACEHOLDER_REVIEW__, stack=[];
+window.__REMIX_TRACES__=traces;window.__REMIX_REVIEW__=targets;
 const feedbackAt=i=>document.getElementById(i===0?'feedback':'extra-'+(i-1));
 const cardAt=i=>feedbackAt(i)?.closest('.exercise');
 const rec=(id,i)=>JSON.stringify(records[id+'/'+i]??null);
@@ -290,6 +343,7 @@ function back(){
  }
 }
 function draw(){
+ if(document.querySelector('.remix-part1-page'))return;
  const l=lessons[index],prose=document.getElementById('lesson-prose');
  if(!l||!prose)return;
  [l,...(l.extra_questions||[])].forEach((q,i)=>{
@@ -324,7 +378,7 @@ function draw(){
 }
 new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:true,subtree:true,characterData:true});draw();
 })();
-</script>""".replace("REVIEW", bc.encode(review)).replace("TRACES", bc.encode(bc.question_guides(cand[:27])))
+</script>""".replace("__PLACEHOLDER_REVIEW__", bc.encode(review)).replace("__PLACEHOLDER_TRACES__", bc.encode(merged_traces))
 
             # Use isolated storage namespace for remix
             for key in (

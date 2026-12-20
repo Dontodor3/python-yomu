@@ -59,7 +59,7 @@
     {
       "id": "class-attributes",
       "anchor": "<p><code>class</code> の直下に書いた <code>items = []</code> は、",
-      "html": "<p>この仕組みは、第12章（関数）で見た「可変な既定値 <code>items=[]</code> が使い回される現象」と<strong>まったく同じ原因</strong>です。関数では <code>def</code> の実行時、クラスでは <code>class</code> 文の実行時に、それぞれ一度だけリストが作られます。</p>",
+      "html": "<p>この仕組みは、第10章（関数を組み合わせる設計）で見た「可変な既定値 <code>items=[]</code> が使い回される現象」と<strong>まったく同じ原因</strong>です。関数では <code>def</code> の実行時、クラスでは <code>class</code> 文の実行時に、それぞれ一度だけリストが作られます。</p>",
       "reason": "既習の可変既定値と根本原因が同じであることを接続"
     },
     {
@@ -640,7 +640,7 @@
     {
       "id": "development-base-gate",
       "anchor": "<h3>総合評価</h3>",
-      "html": "<section class=\"remix-callout\" aria-label=\"第Ⅰ部総合ミニ課題\">\n<h3>第Ⅰ部総合ミニ課題：観測CSVを読み、不正行を除いて集計し、JSONに保存する</h3>\n<p>ここでは第Ⅱ部のツール（Git・pytest・仮想環境など）を一切使わず、これまで第Ⅰ部で学んだ標準ライブラリと基本構文だけで完結する小さなデータ処理を通して読みます。AIがこのようなコードを提案したときに、仕様どおりか自分で確かめるための見本です。</p>\n<figure class=\"remix-figure\">\n<svg viewBox=\"0 0 680 128\" width=\"680\" height=\"128\" role=\"img\" aria-label=\"観測CSVの検証・集計・JSON保存の流れ図\">\n  <rect x=\"10\" y=\"24\" width=\"136\" height=\"68\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/>\n  <text x=\"78\" y=\"50\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#14364a\">1. 入力CSV</text>\n  <text x=\"78\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">文字列として1行ずつ</text>\n  <text x=\"78\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">元のファイルは不変</text>\n\n  <line x1=\"146\" y1=\"58\" x2=\"176\" y2=\"58\" stroke=\"#1d5d82\" stroke-width=\"2\"/>\n  <polygon points=\"176,58 168,53 168,63\" fill=\"#1d5d82\"/>\n\n  <rect x=\"178\" y=\"24\" width=\"148\" height=\"68\" rx=\"8\" fill=\"#fdf6e7\" stroke=\"#c8962e\" stroke-width=\"1.5\"/>\n  <text x=\"252\" y=\"50\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#5c4310\">2. 変換と検証</text>\n  <text x=\"252\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#5c4310\">int()失敗・負数は</text>\n  <text x=\"252\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#5c4310\">invalidへ記録して除外</text>\n\n  <line x1=\"326\" y1=\"58\" x2=\"356\" y2=\"58\" stroke=\"#1d5d82\" stroke-width=\"2\"/>\n  <polygon points=\"356,58 348,53 348,63\" fill=\"#1d5d82\"/>\n\n  <rect x=\"358\" y=\"24\" width=\"136\" height=\"68\" rx=\"8\" fill=\"#eef7f3\" stroke=\"#2f7a59\" stroke-width=\"1.5\"/>\n  <text x=\"426\" y=\"50\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#164e36\">3. 集計</text>\n  <text x=\"426\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#164e36\">項目ごとの合計</text>\n  <text x=\"426\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#164e36\">正常件数と合計値</text>\n\n  <line x1=\"494\" y1=\"58\" x2=\"524\" y2=\"58\" stroke=\"#1d5d82\" stroke-width=\"2\"/>\n  <polygon points=\"524,58 516,53 516,63\" fill=\"#1d5d82\"/>\n\n  <rect x=\"526\" y=\"24\" width=\"144\" height=\"68\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <text x=\"598\" y=\"50\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1e293b\">4. JSON出力</text>\n  <text x=\"598\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">集計値と除外件数</text>\n  <text x=\"598\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">既存があれば上書き防止</text>\n  <text x=\"340\" y=\"114\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#526271\">図の読み方：左から右へデータが進み、不正行を黙って0に置き換えず件数を残す点が仕様上のポイントです。</text>\n</svg>\n<figcaption>小さなデータ処理パイプライン（入力→検証→集計→出力）</figcaption>\n</figure>\n<p><strong>仕様（入力と期待結果）</strong>：<code>item,count</code>の2列を持つCSV文字列を読み、<code>count</code>が0以上の整数なら<code>item</code>ごとに合計します。数値に変換できない文字列や負の値は合計に入れず、除外した行の番号と理由を<code>errors</code>に記録します。元の入力データは変更せず、最後に合計とエラー一覧をJSON文字列として整えます。</p>\n<pre><code>import csv\nimport io\nimport json\n\ndef summarize_csv(text):\n    totals = {}\n    errors = []\n    reader = csv.DictReader(io.StringIO(text))\n    for line_no, row in enumerate(reader, start=2):\n        item = (row.get(\"item\") or \"\").strip()\n        raw = (row.get(\"count\") or \"\").strip()\n        try:\n            count = int(raw)\n        except ValueError:\n            errors.append((line_no, \"数値でない\", raw))\n            continue\n        if count &lt; 0:\n            errors.append((line_no, \"負数\", raw))\n            continue\n        totals[item] = totals.get(item, 0) + count\n    return {\"totals\": totals, \"errors\": errors}\n\nsample = \"item,count\nA,3\nB,abc\nA,5\nB,-2\n\"\nresult = summarize_csv(sample)\nprint(json.dumps(result, ensure_ascii=False, indent=2))</code></pre>\n<p><strong>実行過程の追い方</strong>：</p>\n<ol>\n<li><code>reader = csv.DictReader(io.StringIO(text))</code>：文字列をファイルのように1行ずつ辞書として読みます。1行目は見出しなのでデータ行は<code>start=2</code>（2行目）から数えます。</li>\n<li>2行目（<code>A,3</code>）：<code>int(\"3\")</code>は<code>3</code>、<code>0</code>以上なので<code>totals[\"A\"] = 3</code>。</li>\n<li>3行目（<code>B,abc</code>）：<code>int(\"abc\")</code>で<code>ValueError</code>が起きるため<code>except</code>へ移り、<code>errors</code>に<code>(3, \"数値でない\", \"abc\")</code>を追加して<code>continue</code>で次の行へ進みます。</li>\n<li>4行目（<code>A,5</code>）：<code>totals.get(\"A\", 0) + 5</code>で<code>totals[\"A\"] = 8</code>になります。</li>\n<li>5行目（<code>B,-2</code>）：<code>count &lt; 0</code>の条件に当たるため<code>errors</code>へ記録して除外します。</li>\n<li>出力JSON：<code>{\"totals\": {\"A\": 8}, \"errors\": [[3, \"数値でない\", \"abc\"], [5, \"負数\", \"-2\"]]}</code>。</li>\n</ol>\n<p><strong>よくある不具合と確かめ方</strong>：AIが書いたコードで「<code>except ValueError: continue</code>」のようにエラーを黙って捨てていたり、負数のチェックが抜けて<code>A: 8, B: -2</code>になったりする誤りはよくあります。正常な例1件だけでなく、<strong>不正な文字列・負数・空のデータ行</strong>を混ぜて期待結果と照合することで、見落としを防げます。</p>\n<p class=\"remix-note\">※ このページの総合評価のうち、Git・公開確認・検索効率を扱う問4・問5は第Ⅱ部で体系的に学ぶ内容のため、<strong>任意（飛ばしてよい）</strong>としています。</p>\n</section>"
+      "html": "<section class=\"remix-callout\" aria-label=\"第Ⅰ部総合ミニ課題\">\n<h3>第Ⅰ部総合ミニ課題：観測CSVを読み、不正行を除いて集計し、JSONに保存する</h3>\n<p>ここでは第Ⅱ部のツール（Git・pytest・仮想環境など）を一切使わず、これまで第Ⅰ部で学んだ標準ライブラリと基本構文だけで完結する小さなデータ処理を通して読みます。AIがこのようなコードを提案したときに、仕様どおりか自分で確かめるための見本です。</p>\n<figure class=\"remix-figure\">\n<svg viewBox=\"0 0 680 128\" width=\"680\" height=\"128\" role=\"img\" aria-label=\"観測CSVの検証・集計・JSON保存の流れ図\">\n  <rect x=\"10\" y=\"24\" width=\"136\" height=\"68\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/>\n  <text x=\"78\" y=\"50\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#14364a\">1. 入力CSV</text>\n  <text x=\"78\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">文字列として1行ずつ</text>\n  <text x=\"78\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">元のファイルは不変</text>\n\n  <line x1=\"146\" y1=\"58\" x2=\"176\" y2=\"58\" stroke=\"#1d5d82\" stroke-width=\"2\"/>\n  <polygon points=\"176,58 168,53 168,63\" fill=\"#1d5d82\"/>\n\n  <rect x=\"178\" y=\"24\" width=\"148\" height=\"68\" rx=\"8\" fill=\"#fdf6e7\" stroke=\"#c8962e\" stroke-width=\"1.5\"/>\n  <text x=\"252\" y=\"50\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#5c4310\">2. 変換と検証</text>\n  <text x=\"252\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#5c4310\">int()失敗・負数は</text>\n  <text x=\"252\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#5c4310\">invalidへ記録して除外</text>\n\n  <line x1=\"326\" y1=\"58\" x2=\"356\" y2=\"58\" stroke=\"#1d5d82\" stroke-width=\"2\"/>\n  <polygon points=\"356,58 348,53 348,63\" fill=\"#1d5d82\"/>\n\n  <rect x=\"358\" y=\"24\" width=\"136\" height=\"68\" rx=\"8\" fill=\"#eef7f3\" stroke=\"#2f7a59\" stroke-width=\"1.5\"/>\n  <text x=\"426\" y=\"50\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#164e36\">3. 集計</text>\n  <text x=\"426\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#164e36\">項目ごとの合計</text>\n  <text x=\"426\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#164e36\">正常件数と合計値</text>\n\n  <line x1=\"494\" y1=\"58\" x2=\"524\" y2=\"58\" stroke=\"#1d5d82\" stroke-width=\"2\"/>\n  <polygon points=\"524,58 516,53 516,63\" fill=\"#1d5d82\"/>\n\n  <rect x=\"526\" y=\"24\" width=\"144\" height=\"68\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <text x=\"598\" y=\"50\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1e293b\">4. JSON出力</text>\n  <text x=\"598\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">集計値と除外件数</text>\n  <text x=\"598\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">既存があれば上書き防止</text>\n  <text x=\"340\" y=\"114\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#526271\">図の読み方：左から右へデータが進み、不正行を黙って0に置き換えず件数を残す点が仕様上のポイントです。</text>\n</svg>\n<figcaption>小さなデータ処理パイプライン（入力→検証→集計→出力）</figcaption>\n</figure>\n<p><strong>仕様（入力と期待結果）</strong>：<code>item,count</code>の2列を持つCSV文字列を読み、<code>count</code>が0以上の整数なら<code>item</code>ごとに合計します。数値に変換できない文字列や負の値は合計に入れず、除外した行の番号と理由を<code>errors</code>に記録します。元の入力データは変更せず、最後に合計とエラー一覧をJSON文字列として整えます。</p>\n<pre><code>import csv\nimport io\nimport json\n\ndef summarize_csv(text):\n    totals = {}\n    errors = []\n    reader = csv.DictReader(io.StringIO(text))\n    for line_no, row in enumerate(reader, start=2):\n        item = (row.get(\"item\") or \"\").strip()\n        raw = (row.get(\"count\") or \"\").strip()\n        try:\n            count = int(raw)\n        except ValueError:\n            errors.append((line_no, \"数値でない\", raw))\n            continue\n        if count &lt; 0:\n            errors.append((line_no, \"負数\", raw))\n            continue\n        totals[item] = totals.get(item, 0) + count\n    return {\"totals\": totals, \"errors\": errors}\n\nsample = \"item,count\\nA,3\\nB,abc\\nA,5\\nB,-2\\n\"\nresult = summarize_csv(sample)\nprint(json.dumps(result, ensure_ascii=False, indent=2))</code></pre>\n<p><strong>実行過程の追い方</strong>：</p>\n<ol>\n<li><code>reader = csv.DictReader(io.StringIO(text))</code>：文字列をファイルのように1行ずつ辞書として読みます。1行目は見出しなのでデータ行は<code>start=2</code>（2行目）から数えます。</li>\n<li>2行目（<code>A,3</code>）：<code>int(\"3\")</code>は<code>3</code>、<code>0</code>以上なので<code>totals[\"A\"] = 3</code>。</li>\n<li>3行目（<code>B,abc</code>）：<code>int(\"abc\")</code>で<code>ValueError</code>が起きるため<code>except</code>へ移り、<code>errors</code>に<code>(3, \"数値でない\", \"abc\")</code>を追加して<code>continue</code>で次の行へ進みます。</li>\n<li>4行目（<code>A,5</code>）：<code>totals.get(\"A\", 0) + 5</code>で<code>totals[\"A\"] = 8</code>になります。</li>\n<li>5行目（<code>B,-2</code>）：<code>count &lt; 0</code>の条件に当たるため<code>errors</code>へ記録して除外します。</li>\n<li>出力JSON：<code>{\"totals\": {\"A\": 8}, \"errors\": [[3, \"数値でない\", \"abc\"], [5, \"負数\", \"-2\"]]}</code>。</li>\n</ol>\n<p><strong>よくある不具合と確かめ方</strong>：AIが書いたコードで「<code>except ValueError: continue</code>」のようにエラーを黙って捨てていたり、負数のチェックが抜けて<code>A: 8, B: -2</code>になったりする誤りはよくあります。正常な例1件だけでなく、<strong>不正な文字列・負数・空のデータ行</strong>を混ぜて期待結果と照合することで、見落としを防げます。</p>\n<p class=\"remix-note\">※ このページの総合評価のうち、Git・公開確認・検索効率を扱う問4・問5は第Ⅱ部で体系的に学ぶ内容のため、<strong>任意（飛ばしてよい）</strong>としています。</p>\n</section>"
     }
   ],
   "replacements": [
@@ -1010,6 +1010,71 @@
       "id": "rounding",
       "old": "構文の詳細は第18章で学びます。",
       "html": "構文の詳細は「第15章 モジュール・ファイル」で学びます。"
+    },
+    {
+      "id": "run-modes",
+      "old": "第14章でパソコンでの実行方法や実行環境の違いを詳しく学びます",
+      "html": "パソコン上での実行環境やファイル構成については第15章（モジュールとファイル）および第Ⅱ部でさらに詳しく扱います"
+    },
+    {
+      "id": "value",
+      "old": "リテラルのコード上の詳しい分類は第10章で整理します",
+      "html": "リテラルのコード上の詳しい分類は第11章（Pythonの文法と評価の体系）で整理します"
+    },
+    {
+      "id": "type",
+      "old": "その詳しい理由は第17章で学びます",
+      "html": "その詳しい理由は第12章（データの表現と精度）で学びます"
+    },
+    {
+      "id": "type",
+      "old": "型を変える具体的な方法は第4章で扱います",
+      "html": "入力を数へ変換する入口は第4章で触れ、型変換の使い分けは第6章で詳しく扱います"
+    },
+    {
+      "id": "operator",
+      "old": "第10章では記述のまとまりをより厳密に分類します",
+      "html": "第11章（Pythonの文法と評価の体系）では記述のまとまりをより厳密に分類します"
+    },
+    {
+      "id": "precedence",
+      "old": "関数などを学んでから第16章で扱います",
+      "html": "第11章（Pythonの文法と評価の体系）で評価順序とあわせて詳しく扱います"
+    },
+    {
+      "id": "name",
+      "old": "<h3>第3章の導入：計算結果を繰り返し利用する</h3>",
+      "html": "<h3>計算結果を繰り返し利用するための名前（代入の入り口）</h3>"
+    },
+    {
+      "id": "rebind",
+      "old": "エラーを処理して実行を続ける書き方は第11章で学びます",
+      "html": "エラーを処理して実行を続ける書き方は第13章（エラー・例外・検証）で学びます"
+    },
+    {
+      "id": "unbound",
+      "old": "詳しい読み方は第11章です",
+      "html": "詳しい読み方は第13章（エラー・例外・検証）です"
+    },
+    {
+      "id": "call-frame",
+      "old": "フレームの重なりは第12章で整理します",
+      "html": "フレームの重なりやスコープは第10章（関数を組み合わせる設計）で整理します"
+    },
+    {
+      "id": "object-model",
+      "old": "クラス定義の書き方は第20章に分けます",
+      "html": "クラス定義の書き方は第14章（クラス）に分けます"
+    },
+    {
+      "id": "copy",
+      "old": "標準ライブラリを学ぶ第18章で扱います",
+      "html": "標準ライブラリを学ぶ第15章（モジュールとファイル）で扱います"
+    },
+    {
+      "id": "decompose",
+      "old": "反復できる対象の詳しい仕組みは第16章で学びます",
+      "html": "反復できる対象の詳しい仕組みは第11章（Pythonの文法と評価の体系）の発展で学びます"
     }
   ]
 }

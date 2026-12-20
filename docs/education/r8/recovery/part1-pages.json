@@ -1,0 +1,1337 @@
+{
+  "schema": "r8-part1-pages-v1",
+  "partIntroHtml": "<div class=\"remix-part-intro-box\">\n  <h2>第Ⅰ部「Pythonとプログラミング」へようこそ</h2>\n  <p>いまは生成AIに「こういう処理をするPythonコードを書いて」と頼めば、数秒でプログラムが出てくる時代です。けれども、<strong>出てきたコードが本当にこちらの意図どおりに動くのか、入力が変わったときに壊れないか、どこを直せばよいか</strong>を確かめるのは、読む人自身の役割です。</p>\n  <p>そのため第Ⅰ部では、構文を丸暗記したり一から長大なコードを暗唱して手入力したりすることよりも、<strong>「1行ずつ何が起き、値や状態がどう変わり、出力と仕様が合っているか」を自分の言葉で説明できる読解力と検証力</strong>を最優先に学びます。</p>\n  <ul>\n    <li><strong>第Ⅰ部の到達点</strong>：プログラムの基本（値・式・名前・関数・条件・データ構造・反復・参照・構文・精度・例外とテスト・クラス・ファイル）をつなげて理解し、最後（第16章）には外部開発ツールに頼らず標準Pythonだけで「観測CSVの不正行を除いて集計しJSONで保存する」小規模プログラムを読み解いて検証できるようになります。</li>\n    <li><strong>第Ⅱ部との違い</strong>：Git、Web、SQL、pytestなどの実務開発ツールやAI協働の体系は<strong>第Ⅱ部「ソフトウェア開発とAI協働」</strong>の領域です（本版では第Ⅱ部は未制作・固定参照資産として切り分けています）。まずは第Ⅰ部だけでプログラミングの土台を完結させましょう。</li>\n  </ul>\n</div>",
+  "chapters": [
+    {
+      "id": "C01",
+      "title": "プログラムを読む入口",
+      "introHtml": "<p>初めてAIにPythonコードを作ってもらったとき、「動いたように見える」ことと「頼んだ仕事が正しく行われている」ことは別物です。手順を少し間違えたコードでも、エラーを出さずにそれらしい数字を画面へ表示してしまうからです。</p><p>この章では、プログラムを『入力・処理・出力』という仕事の流れとして捉え、Pythonという言語・コード・実行する仕組み（処理系）の役割を切り分けます。読み終えるころには、短いコードを見て『何が計算され、何が画面に出たか』を感覚ではなく根拠をもって確かめられるようになります。</p>",
+      "pages": [
+        {
+          "id": "P-1.1",
+          "num": "1.1",
+          "title": "実行と入出力",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "第1章の最初のページです。コードを『書く・動かす』ことと『入力→処理→出力』の流れとして読む見方を、身近な例と短いPythonコードでつなぎます。",
+          "sections": [
+            "run",
+            "data-flow"
+          ]
+        },
+        {
+          "id": "P-1.2",
+          "num": "1.2",
+          "title": "コード・言語・処理系",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "前のページで見たコードとデータの流れを土台に、日本語などの自然言語とPythonのようなプログラミング言語の違い、そして実際にコードを動かす処理系の役割を整理します。",
+          "sections": [
+            "language"
+          ]
+        },
+        {
+          "id": "P-1.3",
+          "num": "1.3",
+          "title": "実行方法と結果の検証",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "対話モードとスクリプト実行という動かし方の違いを押さえたうえで、動いた結果が「期待どおりに正しいか」をどう確かめるかを見ます。",
+          "sections": [
+            "run-modes",
+            "expect"
+          ]
+        },
+        {
+          "id": "P-1.4",
+          "num": "1.4",
+          "title": "第1章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": true,
+          "pageIntro": "第1章で学んだ『入力・処理・出力』『言語と処理系』『実行方法』『期待値による検証』の到達度を確認します。必須問題を中心に解き、任意問題は必要に応じて挑戦してください。",
+          "sections": [
+            "entry-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "値・型・式・演算",
+      "introHtml": "<p>画面に同じ <code>12</code> という文字が表示されていても、計算に使える数の <code>12</code> なのか、ただの文字の並び <code>\"12\"</code> なのかによって、その後の足し算や比較の結果はまったく変わります。見た目だけで判断すると、AIが書いた式のどこで型が食い違っているのか見抜けません。</p><p>ここでは、Pythonが扱う「値」と「型」、そしてそれらを組み合わせる「式・演算子・評価の優先順位」を整理します。また、負の数を含む切り捨て割り算（<code>//</code>）と通常の整数化の違いまで数直線で比べ、式がどの順番で一つの値へまとまるかを自力で追えるようになります。</p>",
+      "pages": [
+        {
+          "id": "P-2.1",
+          "num": "2.1",
+          "title": "値と型",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "画面に出る文字は同じでも、計算できる数とただの文字列は別物です。値そのものと表記、そしてPythonが振る舞いを決める「型」を区別します。",
+          "sections": [
+            "value",
+            "type"
+          ]
+        },
+        {
+          "id": "P-2.2",
+          "num": "2.2",
+          "title": "式の評価と演算子",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "数や文字列を記号（演算子）で組み合わせた「式」が、どのように評価されて1つの値になるかを確認します。",
+          "sections": [
+            "expr",
+            "operator"
+          ]
+        },
+        {
+          "id": "P-2.3",
+          "num": "2.3",
+          "title": "数の演算と計算の優先順位",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "切り捨て割り算（//）と余り（%）の性質を正負の数直線で確かめたあと、複数の演算子が並んだ式がどの順序でまとまるか（優先順位）を読みます。",
+          "sections": [
+            "arith",
+            "precedence"
+          ]
+        },
+        {
+          "id": "P-2.4",
+          "num": "2.4",
+          "title": "第2章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": true,
+          "pageIntro": "値と型の区別、式の評価、//・%を含む数の演算、優先順位の総合確認です。",
+          "sections": [
+            "value-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "名前・代入・状態",
+      "introHtml": "<p>第2章では式を書いてその場で答えを求める方法を見ましたが、計算結果を一度限りの使い捨てにしていては、同じ値を何度も使ったり、状況に応じて値を更新したりできません。</p><p>この章では、計算結果に「名前」を付けて後から取り出す代入と、名前の結び先を付け替える再代入の仕組みを学びます。「箱に値を入れる」という比喩だけで済ませず、名前が対象を指す関係・使える識別子の規則・未定義エラーが起きる理由まで押さえ、第9章で扱う共有や変更の土台を作ります。</p>",
+      "pages": [
+        {
+          "id": "P-3.1",
+          "num": "3.1",
+          "title": "再利用のための名前と命名規則",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "計算結果を後から使い回すための「名前（変数）」の仕組みと、Pythonで使える識別子のルール（予約語との衝突回避など）を確認します。",
+          "sections": [
+            "name",
+            "name-rules"
+          ]
+        },
+        {
+          "id": "P-3.2",
+          "num": "3.2",
+          "title": "名前と対象・再代入",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "名前がどのように対象を指し、再代入（x = x + 1 など）を実行した瞬間に参照先がどう切り替わるかを図とコードで追います。",
+          "sections": [
+            "object-min",
+            "rebind"
+          ]
+        },
+        {
+          "id": "P-3.3",
+          "num": "3.3",
+          "title": "文・式と名前のエラー",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "1つの「文」と右辺の「式」の役割の違い、そしてまだ定義されていない名前を参照したときに起きる NameError の原因を整理します。",
+          "sections": [
+            "statement",
+            "unbound"
+          ]
+        },
+        {
+          "id": "P-3.4",
+          "num": "3.4",
+          "title": "第3章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": true,
+          "pageIntro": "代入と再代入、識別子の規則、未定義エラーを含む第3章のまとめ確認です。",
+          "sections": [
+            "state-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "関数の基本",
+      "introHtml": "<p>同じ計算やチェックをコードのあちこちにコピーして貼り付けていると、規則を少し直したいだけでも何か所も探して書き換える羽目になります。</p><p>ここでは、まとまった手順に名前を付けて部品にする「関数」の仕組みを学びます。用意された関数を呼ぶことと自分で関数を定義すること（<code>def</code>）の区別、引数と仮引数の受け渡し、そして「画面に表示すること（<code>print</code>）」と「次の処理へ結果を返すこと（<code>return</code>）」の決定的な違いをつかみます。</p>",
+      "pages": [
+        {
+          "id": "P-4.1",
+          "num": "4.1",
+          "title": "関数の呼出しと戻り値・表示",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "すでにある関数を呼び出して結果を受け取る流れと、print() による画面表示が戻り値 None を返す理由を切り分けます。",
+          "sections": [
+            "call",
+            "return-value"
+          ]
+        },
+        {
+          "id": "P-4.2",
+          "num": "4.2",
+          "title": "関数の定義・引数・局所名",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "自分で関数を定義（def）するときの仮引数・字下げされた本体の実行タイミングと、呼び出しごとの局所的な名前の枠を確認します。",
+          "sections": [
+            "define",
+            "call-frame"
+          ]
+        },
+        {
+          "id": "P-4.3",
+          "num": "4.3",
+          "title": "関数の契約と入力変換",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "関数が受け取る条件・返す結果の「契約」と、利用者入力（文字列）を数値へ変換するときに起きやすい失敗例をまとめて学びます。",
+          "sections": [
+            "function-contract",
+            "input-convert"
+          ]
+        },
+        {
+          "id": "P-4.4",
+          "num": "4.4",
+          "title": "第4章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": true,
+          "pageIntro": "関数の定義と呼出し、戻り値と画面表示、局所名と型変換の総合問題です。",
+          "sections": [
+            "function-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "条件と分岐",
+      "introHtml": "<p>入力がいつも同じなら、プログラムは毎回上から下へ一本道で動けば足ります。しかし実際には「在庫が0個なら補充と出す」「3000円以上なら送料無料、未満なら500円」のように、条件に応じて実行する処理を切り替える必要があります。</p><p>この章では、比較演算と真偽値（<code>True</code> / <code>False</code>）から始め、<code>if</code>・<code>elif</code>・<code>else</code> と字下げ（インデント）がどの行をまとめるかを確認します。さらに <code>and</code> / <code>or</code> / <code>not</code> の短絡評価や、「100kg以下」を誤って <code>&lt; 100</code> と書いてしまう境界のバグを見抜く視点を身に付けます。</p>",
+      "pages": [
+        {
+          "id": "P-5.1",
+          "num": "5.1",
+          "title": "比較と真偽値",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "代入の = とは異なり、値の大小や等しさを比べて True / False の真偽値を得る比較演算の基本を確認します。",
+          "sections": [
+            "compare"
+          ]
+        },
+        {
+          "id": "P-5.2",
+          "num": "5.2",
+          "title": "if・elif・elseと入れ子",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "比較の結果に応じて実行する行を選ぶ if 文から、複数候補の分岐（elif / else）と条件の中にもう一つ条件を置く入れ子構造を一続きで読みます。",
+          "sections": [
+            "if-basic",
+            "if-else",
+            "nested-if"
+          ]
+        },
+        {
+          "id": "P-5.3",
+          "num": "5.3",
+          "title": "複合条件・短絡評価と境界",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "and / or / not で条件を組み合わせるルール、右側が評価されない短絡評価、さらに「以下」と「未満」の取り違えを防ぐ境界チェックを学びます。",
+          "sections": [
+            "boolean-logic",
+            "short-circuit",
+            "boundary"
+          ]
+        },
+        {
+          "id": "P-5.4",
+          "num": "5.4",
+          "title": "第5章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": true,
+          "pageIntro": "比較、if/elif/else、短絡評価、境界値テストを見抜く第5章の確認問題です。",
+          "sections": [
+            "control-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "文字列・リスト・型変換",
+      "introHtml": "<p>これまでの章では数や1つの文字列など単独の値を扱ってきましたが、実際のデータには「1週間の気温」「商品名の並び」「カンマ区切りの入力文字」のように複数の要素が順番に並んだものが多く登場します。</p><p>この章ではまず文字列とリストに共通する「並び・位置番号・スライス」を学び、続けてデータに付いた命令（メソッド）を使った文字列の加工・分割・結合や、<code>int()</code>・<code>str()</code> による型変換を整理します。最後に、元のリスト自体を書き換える操作と、空のリストや空文字を条件式に入れたときの真偽判定を確認し、次の反復（第7章）へ進みます。</p>",
+      "pages": [
+        {
+          "id": "P-6.1",
+          "num": "6.1",
+          "title": "順序のあるデータ（文字列とリスト）",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "1文字ずつの並びである文字列と、複数の値を1列にまとめるリストという「順序のあるデータ（シーケンス）」の基本をつかみます。",
+          "sections": [
+            "sequence"
+          ]
+        },
+        {
+          "id": "P-6.2",
+          "num": "6.2",
+          "title": "位置番号とスライス",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "0から始まる位置番号（負の番号を含む）で1要素を取り出す方法と、範囲を切り出すスライスの境界（開始を含み終了を含まない）を整理します。",
+          "sections": [
+            "index",
+            "slice"
+          ]
+        },
+        {
+          "id": "P-6.3",
+          "num": "6.3",
+          "title": "リストの変更とメソッド",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "既存のリストの中身を書き換える操作と、文字列・リストに付属する関数であるメソッドの呼び出し方・戻り値の違いを確認します。",
+          "sections": [
+            "mutate",
+            "method"
+          ]
+        },
+        {
+          "id": "P-6.4",
+          "num": "6.4",
+          "title": "文字列操作・型変換と空データの真偽",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "メソッドを使った文字列の分割（split）・結合（join）・表記を整える型変換を学び、最後に空のリストや空文字などが条件式でどう判定されるか（truthiness）を押さえます。",
+          "sections": [
+            "text-ops",
+            "convert",
+            "truthiness"
+          ]
+        },
+        {
+          "id": "P-6.5",
+          "num": "6.5",
+          "title": "第6章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": false,
+          "pageIntro": "位置・スライス・メソッド・リストの変更・型変換・空の真偽判定を問う第6章の確認問題です。",
+          "sections": [
+            "sequence-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "title": "反復と集計",
+      "introHtml": "<p>第6章でデータをリストにまとめられるようになっても、要素が100個あるときに1個ずつ番号を指定して処理を書くわけにはいきません。</p><p>ここでは <code>for</code> 文と <code>range</code> を使って要素を順に取り出す方法から始め、「合計・件数・絞り込み」という定番の集計パターンで変数が1回ごとにどう変化するかを追います。さらに回数ではなく条件で続ける <code>while</code> 文、<code>break</code>・<code>continue</code>、二重ループまで、途中で止まらなくなる無限ループの落とし穴と合わせて理解します。</p>",
+      "pages": [
+        {
+          "id": "P-7.1",
+          "num": "7.1",
+          "title": "for文とrange",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "リストなどの要素を1つずつ自動で取り出す for 文と、指定した回数や連番を生み出す range() の境界を確認します。",
+          "sections": [
+            "for-items",
+            "range"
+          ]
+        },
+        {
+          "id": "P-7.2",
+          "num": "7.2",
+          "title": "集計・計数・絞り込み",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "反復の途中で変数を更新していく「合計（累積）・件数（計数）・条件に合う要素集め（絞り込み）」の途中経過を追えるようにします。",
+          "sections": [
+            "accumulate",
+            "count-filter"
+          ]
+        },
+        {
+          "id": "P-7.3",
+          "num": "7.3",
+          "title": "while文と終了条件・制御",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "条件が成り立つ間だけ繰り返す while 文、途中で抜ける break と次へ進む continue、そして無限ループを防ぐ確認点を整理します。",
+          "sections": [
+            "while-loop",
+            "loop-control"
+          ]
+        },
+        {
+          "id": "P-7.4",
+          "num": "7.4",
+          "title": "二重ループ（入れ子の反復）",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "反復の中にもう一つの反復を置く二重ループで、外側1回に対して内側が何回動くかを具体的に追跡します。",
+          "sections": [
+            "nested-loop"
+          ]
+        },
+        {
+          "id": "P-7.5",
+          "num": "7.5",
+          "title": "第7章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": true,
+          "pageIntro": "for・range・累積・while・break/continue・入れ子の実行順を確かめる第7章の章末問題です。",
+          "sections": [
+            "loop-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "title": "データ構造の使い分け",
+      "introHtml": "<p>複数のデータを扱うとき、「何でもかんでもリストに入れればよい」とすると、商品コードから価格を探したい場面や重複を除きたい場面で、コードが複雑で間違いやすくなります。</p><p>この章では、順番付きで書き換えない「タプル」、名前（キー）で値を取り出す「辞書」、第7章の反復を使った辞書の走査と集計、重複を許さない「集合」、さらに辞書の中にリストが入った入れ子構造を比較します。目的に応じて『どのデータ構造を選ぶと自然か』を判断できるようになることが目標です。</p>",
+      "pages": [
+        {
+          "id": "P-8.1",
+          "num": "8.1",
+          "title": "タプルと辞書",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "変更しない組を表す「タプル」と、位置ではなく名前（キー）で値を取り出す「辞書」の仕組みを比較します。",
+          "sections": [
+            "tuple",
+            "dictionary"
+          ]
+        },
+        {
+          "id": "P-8.2",
+          "num": "8.2",
+          "title": "辞書の走査と集計",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "第7章の for 文を使い、辞書に登録されたキーや値を順に取り出して集計する安全なパターン（get() など）を学びます。",
+          "sections": [
+            "dict-walk"
+          ]
+        },
+        {
+          "id": "P-8.3",
+          "num": "8.3",
+          "title": "集合・入れ子データ・構造の選択",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "重複を除き集合演算ができる set、辞書の中にリストが入った入れ子データ、そして目的から適切な構造を選ぶ基準を整理します。",
+          "sections": [
+            "sets",
+            "nested-data",
+            "choose-structure"
+          ]
+        },
+        {
+          "id": "P-8.4",
+          "num": "8.4",
+          "title": "第8章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": false,
+          "pageIntro": "タプル・辞書・集合・入れ子データの読み解きと構造選択のまとめ問題です。",
+          "sections": [
+            "structure-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "オブジェクトと参照",
+      "introHtml": "<p>リストや辞書を使うようになると、「別の名前の変数を書き換えただけなのに、元のデータまで勝手に変わってしまった」という思いがけない事故が起きやすくなります。第3章の「名前が対象を指す」仕組みがここで効いてきます。</p><p>この章では、値が同じこと（<code>==</code>）とまったく同じ一つの対象を指していること（<code>is</code>）を明確に分け、共有と浅いコピー・深いコピーの違いを図で追います。さらに関数にリストを渡したときの変更の伝わり方や、辞書キーに使える条件（ハッシュ可能性）まで整理します。</p>",
+      "pages": [
+        {
+          "id": "P-9.1",
+          "num": "9.1",
+          "title": "値・型・同一性",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "オブジェクトが持つ「値・型・同一性（同じ1つの実体か）」という3側面を整理し、値比較（==）と同一性比較（is）の役割を分けます。",
+          "sections": [
+            "object-model",
+            "identity"
+          ]
+        },
+        {
+          "id": "P-9.2",
+          "num": "9.2",
+          "title": "共有と変更・コピー",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "第3章の再束縛と比べながら、複数変数が同じリストを共有したまま変更する現象と、浅いコピー／深いコピーの違いを図で追います。",
+          "sections": [
+            "sharing",
+            "copy"
+          ]
+        },
+        {
+          "id": "P-9.3",
+          "num": "9.3",
+          "title": "関数への引渡しとキーの条件",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "関数へリストを渡したとき呼び出し元の変更が起きる理由、動的型付けと型注釈の関係、辞書のキーにリストを使えない理由（ハッシュ可能性）を確認します。",
+          "sections": [
+            "args-object",
+            "typing",
+            "hashable"
+          ]
+        },
+        {
+          "id": "P-9.4",
+          "num": "9.4",
+          "title": "第9章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": true,
+          "pageIntro": "同一性・共有変更・コピー・引数渡し・ハッシュ可能性の第9章総点検です。",
+          "sections": [
+            "object-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "title": "関数を組み合わせる設計",
+      "introHtml": "<p>買い物の合計を表示するだけなら一か所に書いても困りませんが、割引・消費税・検証・出力と役割が増えるにつれ、1つの長い処理のままでは一部を直すだけで別の場所が壊れやすくなります。</p><p>この章では、第4章の基礎から一歩進み、大きな処理を「契約（何を受け取り何を返すか）」ごとに分割する設計と、名前が見える範囲（スコープ）、<code>[]</code> を既定値にすると呼び出し間で共有されてしまう有名な落とし穴、戻り値以外の変化（副作用）を学びます。章の後半では、再帰や関数を値として渡す書き方も発展として読み解けるようにします。</p>",
+      "pages": [
+        {
+          "id": "P-10.1",
+          "num": "10.1",
+          "title": "処理の分割と名前の範囲（スコープ）",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "大きい処理を役割ごとに関数へ分けるメリットと、関数の中（ローカル）と外（グローバル）で名前を探す規則を読み解きます。",
+          "sections": [
+            "decompose",
+            "scope"
+          ]
+        },
+        {
+          "id": "P-10.2",
+          "num": "10.2",
+          "title": "引数の指定と既定値の共有",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "キーワード引数などの渡し方と、def 実行時に1度だけ作られる「可変な既定値」が呼び出し間で共有されてしまう注意点を学びます。",
+          "sections": [
+            "arguments",
+            "defaults"
+          ]
+        },
+        {
+          "id": "P-10.3",
+          "num": "10.3",
+          "title": "戻り値と副作用",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "計算結果を return で返す関数と、渡されたリストや外部状態を変える「副作用」を持つ関数を見分け、予測できるコードの読み方を確かめます。",
+          "sections": [
+            "effects"
+          ]
+        },
+        {
+          "id": "P-10.4",
+          "num": "10.4",
+          "title": "再帰と関数を値として扱う読解（発展）",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "発展内容として、自分自身を呼び出す再帰（基底条件と呼び出しの積み重なり）と、sorted の key などのように関数そのものを渡す書き方を読みます。",
+          "sections": [
+            "recursion",
+            "function-values"
+          ]
+        },
+        {
+          "id": "P-10.5",
+          "num": "10.5",
+          "title": "第10章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": false,
+          "pageIntro": "関数分割・スコープ・可変既定値・副作用・再帰の理解を確認する第10章の章末問題です。",
+          "sections": [
+            "design-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "title": "Pythonの文法と評価の体系",
+      "introHtml": "<p>ここまで実際のプログラムを動かしながら多くの書き方に触れてきましたが、記号や構文が頭の中でバラバラのままだと、AIが書いた見慣れない1行（条件式や内包表記など）に出会ったときに手が止まります。</p><p>この章では一度立ち止まって、文字・トークン（字句）・構文・式と文・代入記号（<code>=</code>、<code>+=</code>、<code>:=</code>）・評価順というPythonのルールを一つの見取り図に体系化します。その上で、複数の代入、条件式、内包表記を、既習の普通の <code>if</code> や <code>for</code> 文へ頭の中で展開して読める力を養い、発展としてイテレータと遅延評価にも触れます。</p>",
+      "pages": [
+        {
+          "id": "P-11.1",
+          "num": "11.1",
+          "title": "文字・記号・字句・構文・意味の階層",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "これまで個別に書いてきたコードを「文字→トークン→構文→意味」という段階に分けて整理し、構文エラーの原因箇所を正確に言葉にできるようにします。",
+          "sections": [
+            "symbols",
+            "token",
+            "syntax"
+          ]
+        },
+        {
+          "id": "P-11.2",
+          "num": "11.2",
+          "title": "文・式・行・代入記号と評価順",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "物理行と論理行、式文と代入文、=・+=・:= の違い、さらに部分式が左からどの順に評価されるかという評価規則を一つの体系にまとめます。",
+          "sections": [
+            "lines",
+            "expression-statement",
+            "assignment-symbol",
+            "eval-order"
+          ]
+        },
+        {
+          "id": "P-11.3",
+          "num": "11.3",
+          "title": "複数代入・条件式・内包表記",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "アンパック代入や1行で書く条件式・内包表記を、既習の通常の if 文や for 文へ展開して意味を確かめる読解力を身に付けます。",
+          "sections": [
+            "assign-advanced",
+            "conditional-expression",
+            "comprehension"
+          ]
+        },
+        {
+          "id": "P-11.4",
+          "num": "11.4",
+          "title": "反復可能・イテレータと遅延評価（発展）",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "発展として、for 文の裏側にある iter() / next() の進行状態（イテレータ）と、必要時に1件ずつ値を生み出すジェネレータ（yield）の考え方を読みます。",
+          "sections": [
+            "iteration",
+            "lazy"
+          ]
+        },
+        {
+          "id": "P-11.5",
+          "num": "11.5",
+          "title": "第11章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": false,
+          "pageIntro": "文法体系・評価順・簡潔記法・遅延評価を一つにまとめた第11章の章末問題です。",
+          "sections": [
+            "syntax-check",
+            "syntax2-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "title": "データの表現と精度",
+      "introHtml": "<p><code>0.1 + 0.2 == 0.3</code> が <code>False</code> になるのはなぜでしょうか。また、料金の計算と画面への見やすい表示、日本語ファイルの文字化けでは、それぞれデータのどんな性質が関係しているのでしょうか。</p><p>文法と評価順を一通り整理したこの段階で、コンピュータ内部の「データの表現と精度」に踏み込みます。二進小数による近似の仕組みから、<code>floor</code>・<code>int</code>・<code>round</code> と許容差比較の使い分け、表示を整える書式指定、UnicodeとUTF-8バイト列の違いまで、実務で数字や文字を壊さない判断軸を作ります。</p>",
+      "pages": [
+        {
+          "id": "P-12.1",
+          "num": "12.1",
+          "title": "整数と浮動小数点（0.1+0.2の仕組み）",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "0/1 でデータを記録するコンピュータ内部の制約から始め、十進法と二進法の小数の違いによって 0.1 + 0.2 が厳密な 0.3 にならない仕組みをつかみます。",
+          "sections": [
+            "number-model"
+          ]
+        },
+        {
+          "id": "P-12.2",
+          "num": "12.2",
+          "title": "丸め・近似比較と表示書式",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "数値そのものの丸め（floor / int / round）、誤差を許容する近似比較、金額などの正確な表現、そして見た目だけを整える書式指定を役割で分けます。",
+          "sections": [
+            "rounding",
+            "format"
+          ]
+        },
+        {
+          "id": "P-12.3",
+          "num": "12.3",
+          "title": "文字コード（Unicode・UTF-8とバイト列）",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "文字列が文字番号（コードポイント）と UTF-8 バイト列へどう対応するかを確認し、len(str) と len(bytes) の違い・文字化けの原因を読みます。",
+          "sections": [
+            "encoding"
+          ]
+        },
+        {
+          "id": "P-12.4",
+          "num": "12.4",
+          "title": "第12章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": false,
+          "pageIntro": "浮動小数点・丸めと近似比較・型変換・文字コード・書式指定の第12章確認問題です。",
+          "sections": [
+            "representation-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "title": "エラー・例外・検証",
+      "introHtml": "<p>AIにコードを直してもらって「エラーが出なくなった」と安心しても、境界の値が抜けていたり、入力が文字だったときに途中で止まったりする不具合はよく残ります。</p><p>この章では、構文エラー・実行時例外・仕様不一致を切り分け、エラー表示（トレースバック）を下から上へ読む診断法と、<code>try</code> / <code>except</code> / <code>finally</code> による安全な受け止め方・入力検証を学びます。さらに期待値をコードから独立に決めるルール、境界値テスト、<code>assert</code>、そしてAIの「合格報告」を自分の目で疑って検証する手順を身に付けます。</p>",
+      "pages": [
+        {
+          "id": "P-13.1",
+          "num": "13.1",
+          "title": "失敗の種類とトレースバック・診断",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "構文エラー・実行時例外・仕様不一致の3つを区別し、トレースバックの読み方と最小再現・観察による原因の絞り込みを学びます。",
+          "sections": [
+            "failure-kinds",
+            "traceback",
+            "debug"
+          ]
+        },
+        {
+          "id": "P-13.2",
+          "num": "13.2",
+          "title": "例外処理と入力検証・後始末",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "try / except で想定内の失敗を受け止める構造、else / finally と raise、そして入り口で不正な値を弾く入力検証の型を整理します。",
+          "sections": [
+            "handle",
+            "raise-cleanup",
+            "validate"
+          ]
+        },
+        {
+          "id": "P-13.3",
+          "num": "13.3",
+          "title": "期待値・境界分割とassertによる検証",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "検証対象コードに頼らず仕様から独立に期待値を決める方法、同値分割と境界値テストの設計、assert の正しい使いどころを確認します。",
+          "sections": [
+            "test-oracle",
+            "partition",
+            "assertion"
+          ]
+        },
+        {
+          "id": "P-13.4",
+          "num": "13.4",
+          "title": "AI修正コードの検証",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "AIが提案した修正について「1例動いた」「エラーが消えた」で終わらせず、既存条件の退行も含めて自力で点検する手順を学びます。",
+          "sections": [
+            "ai-test"
+          ]
+        },
+        {
+          "id": "P-13.5",
+          "num": "13.5",
+          "title": "第13章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": false,
+          "pageIntro": "例外診断・入力検証・境界値テスト・AIコード検証の総合確認問題です。",
+          "sections": [
+            "debug-check",
+            "core-gate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "title": "クラス",
+      "introHtml": "<p>関数の引数に「残高・履歴・上限」のような関連データ一式を毎回手渡ししていると、組み合わせの間違いや状態管理のほころびが出やすくなります。</p><p>この章では、互いに関連する状態（属性）と操作（メソッド）を1つのまとまりにする「クラス」が、普通の関数や辞書と比べてどんな場面で役立つかを比較から導入します。<code>__init__</code> による個別データの初期化から、インスタンス属性とクラス属性の共有事故の回避までを土台とし、発展として合成・継承・型注釈・<code>dataclass</code> の読み方を整理します。</p>",
+      "pages": [
+        {
+          "id": "P-14.1",
+          "num": "14.1",
+          "title": "状態と処理のまとめ・インスタンス生成",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "辞書と関数でも書ける処理をクラスでまとめる理由を確認し、設計図である class と個別実体であるインスタンスの初期化（__init__）を追います。",
+          "sections": [
+            "class-purpose",
+            "instance"
+          ]
+        },
+        {
+          "id": "P-14.2",
+          "num": "14.2",
+          "title": "メソッドと属性の共有",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "メソッドの第1引数 self の意味と、すべてのインスタンスで共有されてしまうクラス属性（特にミュータブルな属性）の注意点を学びます。",
+          "sections": [
+            "class-method",
+            "class-attributes"
+          ]
+        },
+        {
+          "id": "P-14.3",
+          "num": "14.3",
+          "title": "構成・継承・型注釈とdataclass（発展）",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "発展として、部品を組み合わせるコンポジションと継承の違い、型注釈が実行時に強制しないこと、dataclass による簡潔なデータ定義を読みます。",
+          "sections": [
+            "composition",
+            "inheritance",
+            "annotations",
+            "dataclass"
+          ]
+        },
+        {
+          "id": "P-14.4",
+          "num": "14.4",
+          "title": "第14章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": false,
+          "pageIntro": "クラスとインスタンス、属性共有、設計と継承・dataclass の第14章章末問題です。",
+          "sections": [
+            "class-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "title": "モジュールとファイル",
+      "introHtml": "<p>第14章まで学んだ処理は、1つのファイルの中で完結していました。しかし実用的なプログラムでは、コードを複数ファイルに分けて整理したり、標準ライブラリの道具を借りたり、外にあるCSV・JSONファイルを読み書きしたりします。</p><p>ここでは <code>import</code> で別ファイルや標準ライブラリを使うときの実行の仕組みと公式資料の調べ方から入り、<code>open()</code> と <code>with</code> 文による安全なファイル操作、既存ファイルを誤って消さないモード選び（<code>'w'</code> と <code>'x'</code>）を学びます。最後によく使うCSV・JSONの変換と、任意の発展として正規表現での文字列チェックも扱います。</p>",
+      "pages": [
+        {
+          "id": "P-15.1",
+          "num": "15.1",
+          "title": "モジュール・importと複数ファイルの実行",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "別ファイルの機能を借りる import の働き、モジュール名の衝突防止、直接実行時と import 時を分ける if __name__ == '__main__' を理解します。",
+          "sections": [
+            "module",
+            "import-execution"
+          ]
+        },
+        {
+          "id": "P-15.2",
+          "num": "15.2",
+          "title": "標準ライブラリと公式資料の読み方",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "公式リファレンスで引数・戻り値・例外を確認してAIの思い込み（実在しない関数など）を見抜く手順と、代表的な標準ツールを学びます。",
+          "sections": [
+            "docs-api",
+            "standard-tools"
+          ]
+        },
+        {
+          "id": "P-15.3",
+          "num": "15.3",
+          "title": "ファイル入出力・withとエラーへの備え",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "ファイル読み書きのモード（'r'・'w'・'x'・'a'）、例外が起きても確実に閉じる with 文、失敗時に既存データを消さない方針を確認します。",
+          "sections": [
+            "file-io",
+            "with-file",
+            "file-errors"
+          ]
+        },
+        {
+          "id": "P-15.4",
+          "num": "15.4",
+          "title": "CSV・JSONデータの読み書き",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "カンマや引用符を含むCSVの安全な扱いと、Pythonの辞書・リストとJSON文字列を行き来する変換上の注意点（すべて文字列になる列のint変換など）を整理します。",
+          "sections": [
+            "csv",
+            "json"
+          ]
+        },
+        {
+          "id": "P-15.5",
+          "num": "15.5",
+          "title": "正規表現による文字列判定（発展・任意）",
+          "type": "lesson",
+          "fastTrack": false,
+          "pageIntro": "任意の発展単元として、文字の並びの規則（パターン）で形式チェックを行う re.fullmatch の基本的な見方を学びます。",
+          "sections": [
+            "regex"
+          ]
+        },
+        {
+          "id": "P-15.6",
+          "num": "15.6",
+          "title": "第15章 章末問題",
+          "type": "chapter-check",
+          "fastTrack": false,
+          "pageIntro": "モジュール、公式資料の確認、安全なファイル保存、CSV・JSONの第15章確認問題です。",
+          "sections": [
+            "file-check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "title": "総合実践",
+      "introHtml": "<p>第Ⅰ部の締めくくりとして、これまで学んだ値・分岐・コレクション・反復・関数・例外検証・モジュール・ファイル処理の知識をすべて結び付けます。</p><p>Gitやテスト専用フレームワークなど第Ⅱ部のツールはまだ使わず、標準のPythonコードだけを読み解いて「複数ファイルがどうつながっているか」「観測CSVから不正な行を除いて集計し、壊さずにJSONへ出力する処理が仕様を満たしているか」を最後まで検証します。ここを通り抜ければ、AIが生成した日常規模のPythonコードを自分の判断で読み・見抜き・直せる力が一通りそろいます。</p>",
+      "pages": [
+        {
+          "id": "P-16.1",
+          "num": "16.1",
+          "title": "複数ファイルプログラムの読解と確認",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "複数ファイルに分かれたプログラムを読み解く4つの手順（入口の特定・import先の整理・契約の確認・実行場所の確認）を整理します。",
+          "sections": [
+            "multi-file-check"
+          ]
+        },
+        {
+          "id": "P-16.2",
+          "num": "16.2",
+          "title": "小規模データ処理の設計と検証（CSV→JSON）",
+          "type": "lesson",
+          "fastTrack": true,
+          "pageIntro": "第Ⅰ部の知識だけを使って「観測CSVの不正行を弾き、集計結果を上書きせずにJSON保存する」実践例を仕様からコード・検証まで一気通貫で追います。",
+          "sections": [
+            "automation-mini"
+          ]
+        },
+        {
+          "id": "P-16.3",
+          "num": "16.3",
+          "title": "第16章 章末問題（第Ⅰ部総合）",
+          "type": "chapter-check",
+          "fastTrack": true,
+          "pageIntro": "第Ⅰ部全体の集大成となる総合確認問題です。第Ⅱ部ツール依存の問題は任意としていますので、まずは必須問題で第Ⅰ部の総仕上げを行いましょう。",
+          "sections": [
+            "development-base-gate"
+          ]
+        }
+      ]
+    }
+  ],
+  "requiredMap": {
+    "run": [
+      0
+    ],
+    "data-flow": [
+      0
+    ],
+    "language": [
+      1
+    ],
+    "run-modes": [],
+    "expect": [
+      1
+    ],
+    "value": [
+      1
+    ],
+    "type": [
+      3
+    ],
+    "expr": [
+      3
+    ],
+    "operator": [],
+    "arith": [
+      1
+    ],
+    "precedence": [
+      2
+    ],
+    "name": [
+      1
+    ],
+    "name-rules": [],
+    "object-min": [
+      0
+    ],
+    "rebind": [
+      1
+    ],
+    "statement": [],
+    "unbound": [
+      1
+    ],
+    "call": [
+      1
+    ],
+    "return-value": [],
+    "define": [
+      0
+    ],
+    "call-frame": [
+      0
+    ],
+    "function-contract": [
+      3
+    ],
+    "input-convert": [],
+    "compare": [
+      1,
+      3
+    ],
+    "if-basic": [
+      0
+    ],
+    "if-else": [],
+    "nested-if": [
+      0
+    ],
+    "boolean-logic": [],
+    "short-circuit": [
+      0
+    ],
+    "boundary": [
+      0
+    ],
+    "sequence": [
+      0,
+      1
+    ],
+    "index": [
+      2
+    ],
+    "slice": [],
+    "mutate": [
+      1
+    ],
+    "method": [],
+    "text-ops": [
+      1
+    ],
+    "convert": [],
+    "truthiness": [
+      1
+    ],
+    "for-items": [
+      0
+    ],
+    "range": [],
+    "accumulate": [
+      0
+    ],
+    "count-filter": [],
+    "while-loop": [
+      1
+    ],
+    "loop-control": [
+      2
+    ],
+    "nested-loop": [
+      0
+    ],
+    "tuple": [
+      4
+    ],
+    "dictionary": [],
+    "dict-walk": [
+      0,
+      2
+    ],
+    "sets": [],
+    "nested-data": [
+      2
+    ],
+    "choose-structure": [],
+    "object-model": [
+      2
+    ],
+    "identity": [],
+    "sharing": [
+      1
+    ],
+    "copy": [
+      0
+    ],
+    "args-object": [
+      0
+    ],
+    "typing": [],
+    "hashable": [],
+    "decompose": [
+      0
+    ],
+    "scope": [
+      2
+    ],
+    "arguments": [
+      2
+    ],
+    "defaults": [
+      0
+    ],
+    "effects": [
+      0
+    ],
+    "recursion": [
+      3
+    ],
+    "function-values": [],
+    "symbols": [
+      0
+    ],
+    "token": [],
+    "syntax": [
+      1
+    ],
+    "lines": [
+      0
+    ],
+    "expression-statement": [],
+    "assignment-symbol": [
+      2
+    ],
+    "eval-order": [],
+    "assign-advanced": [
+      0
+    ],
+    "conditional-expression": [],
+    "comprehension": [
+      0
+    ],
+    "iteration": [],
+    "lazy": [
+      2
+    ],
+    "number-model": [
+      1
+    ],
+    "rounding": [
+      0
+    ],
+    "format": [
+      0
+    ],
+    "encoding": [
+      1
+    ],
+    "failure-kinds": [
+      1
+    ],
+    "traceback": [
+      1
+    ],
+    "debug": [],
+    "handle": [
+      2
+    ],
+    "raise-cleanup": [],
+    "validate": [
+      1
+    ],
+    "test-oracle": [
+      1
+    ],
+    "partition": [],
+    "assertion": [
+      1
+    ],
+    "ai-test": [
+      2
+    ],
+    "class-purpose": [
+      2
+    ],
+    "instance": [
+      0
+    ],
+    "class-method": [
+      0
+    ],
+    "class-attributes": [
+      1
+    ],
+    "composition": [],
+    "inheritance": [],
+    "annotations": [
+      2
+    ],
+    "dataclass": [],
+    "module": [
+      1
+    ],
+    "import-execution": [],
+    "docs-api": [
+      2
+    ],
+    "standard-tools": [],
+    "file-io": [
+      1
+    ],
+    "with-file": [],
+    "file-errors": [
+      1
+    ],
+    "csv": [
+      1
+    ],
+    "json": [],
+    "regex": [],
+    "multi-file-check": [
+      0
+    ],
+    "automation-mini": [
+      0,
+      1
+    ],
+    "entry-check": [
+      7,
+      8,
+      9,
+      10,
+      12
+    ],
+    "value-check": [
+      7,
+      8,
+      9,
+      10,
+      13,
+      15
+    ],
+    "state-check": [
+      4,
+      6,
+      8,
+      9,
+      10
+    ],
+    "function-check": [
+      4,
+      5,
+      6,
+      9,
+      10
+    ],
+    "control-check": [
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "sequence-check": [
+      3,
+      5,
+      6,
+      9,
+      10
+    ],
+    "loop-check": [
+      2,
+      4,
+      6,
+      10,
+      11
+    ],
+    "structure-check": [
+      2,
+      4,
+      8,
+      11,
+      12
+    ],
+    "object-check": [
+      2,
+      5,
+      8,
+      12,
+      13
+    ],
+    "design-check": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      12
+    ],
+    "syntax-check": [
+      3,
+      6,
+      10,
+      12
+    ],
+    "syntax2-check": [
+      1,
+      4,
+      5
+    ],
+    "representation-check": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "debug-check": [
+      2,
+      3,
+      10
+    ],
+    "core-gate": [
+      2,
+      5,
+      6,
+      7
+    ],
+    "class-check": [
+      1,
+      3,
+      5,
+      6,
+      8
+    ],
+    "file-check": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "development-base-gate": [
+      1,
+      2,
+      6,
+      7,
+      8,
+      9
+    ]
+  }
+}

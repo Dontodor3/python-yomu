@@ -11,17 +11,15 @@ v8との照合で27節173問519択の問題文、選択肢、採点指定、コ�
 固定R7とv10から30節155問を改訂（5ed6196）。Linux CI 50425442812 両ジョブ成功（HTML 17283737434／ブラウザ証拠 17283339456）。v10（151233f）CI 50387290131成功。
 ## A13〜A16 v12 著者改訂（第Ⅰ部全129節一括改訂完了）
 固定R7とv11から35節154問を改訂（07b8398）。Linux CI 50426277313 両ジョブ成功（HTML 17284082720）。
-## 2026-12-19 第Ⅰ部P0共通設計修正＋A06/A16強化（現行最新）
-- **根拠**：`PYTHON_YOMU_PART_I_ENHANCEMENT_BRIEF.md` および `PYTHON_YOMU_EDITORIAL_GUIDE.md`。第Ⅰ部のみ対象、第Ⅱ部・数学は凍結維持。
-- **P0共通設計修正（`remix_ui.js` / `remix_ui.css` / `build_remix.py`）**：
-  1. **目次と「前へ／次へ」遷移の完全一致**：共通 `getActiveRoute()` を導入し、通常経路（第Ⅰ部129節／第Ⅱ部73節）と短縮経路（第Ⅰ部のみ44節）の両方でフッター遷移を目次順に統一。第Ⅰ部最終節（`development-base-gate`）で `次へ` を無効化し修了案内バナーを表示。
-  2. **第Ⅱ部（未制作・固定参照資産）の分離と明示**：目次見出しに「未制作・固定」バッジ、第Ⅱ部各ページ上部に凍結案内バナー（「第Ⅰ部へ戻る」付）を追加。短縮経路から第Ⅱ部12節を除外し第Ⅰ部44節で完結。
-  3. **本文初出の登録用語リンク＋重複一覧解消**：`#lesson-prose` 内の本文（見出し・コード・図・表・演習除外、`テストの点` 等の誤判定除外）で登録用語の初回登場箇所へリンクを付与（同一ページ重複なし）。旧 `#lesson-glossary` を非表示化し `.remix-page-terms` に一本化。
-  4. **必須／任意演習UX（ID・履歴保全）**：`OPTIONAL_OVERRIDES` により重複・第Ⅱ部ツール依存問（`representation-check` Q2・Q5、`multi-file-check` Q3・Q6、`development-base-gate` Q3・Q4）を任意化し、5問以上のページでは任意問題を初期折りたたみ・ワンクリック展開に改善。
-- **A06・A16実質強化（`remix-rep-revisions.json`）**：
-  - `rounding`：旧「第18章」参照2件を「第15章 モジュール・ファイル」へ修正。
-  - `multi-file-check`：「複数ファイル構成を読む4つの手順」と第Ⅱ部ツール問題の任意明記を追加。
-  - `development-base-gate`：第Ⅱ部ツール不要で完結する「観測CSV→不正行分離→集計→JSON出力」ミニ課題（コード・実行過程・よくある不具合・専用SVGパイプライン図）を新規追加。
-- **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（98節適用・第Ⅱ部・数学凍結一致、3,175,699文字、SHA256 `f3361921709abba83dfe504d150a2f0f160be36ab3874ef054ff011bd8f4ebad`）、`check_openings.py --max-flagged 0` 合格（**0 / 110節**）、`test_remix.py`（PC 1280px/スマホ393px＋P0回帰検査）合格。`p0-a16-complete.png` 目視確認済み。`preview/index.html` 更新済み。
-- **残課題（未完了）**：①A06各節（`number-model`・`convert`・`encoding`・`format`・`text-ops`）およびA07〜A15のさらなる実質補強・必須問の整理 ②本文の旧 `第N章` 参照残り約20節の名指し置換 ③人間試読（5〜10分）および正式公開前の独立AI審査（未実施）。`#` コメント方針は引き続き保留。
+## 2026-12-20 第Ⅰ部16章・70ページ再編＋全コード行別解説＋必須166問化（統合仕様実装・現行最新）
+- **根拠**：`PYTHON_YOMU_ANTIGRAVITY_MASTER_SPEC.md` および `PYTHON_YOMU_EDITORIAL_GUIDE.md`。第Ⅰ部のみ対象、第Ⅱ部・数学は凍結維持。
+- **主な構造変更（`part1-pages.json` / `part1-line-guides.json` / `build_remix.py` / `remix_ui.js` / `remix_ui.css`）**：
+  1. **129元節 → 16章・70表示ページへ再編**（本文54ページ＋各章末尾に「`第n章 章末問題`」1ページ×16＝計70ページ）。旧 `syntax-check` / `syntax2-check` は第11章末へ、`debug-check` / `core-gate` は第13章末へ、`class-check` は `annotations`/`dataclass` の後ろ（第14章末）へ、`truthiness`・`text-ops`・`convert`・`dict-walk` 等を前提解消順へ配置。**全129元 `stable_id` への到達性（`#sec-<sid>`）と復習往復を保全。**
+  2. **部導入＋全16章の動機ある導入**：`1.1` 冒頭にAI時代にPythonを読む意味・暗記不要・第Ⅱ部との違いを明示。全16章の1ページ目に「問題状況→既習の限界→視点→到達像」の章導入を配置。
+  3. **全コード例の開閉式行別解説（`details.line-guide`）**：AST解析＋`sys.settrace` 実測トレース（無限ループ防止ガード・出力行帰属修正済み）＋構文エラー反例専用解説で、**本文481/481件・演習459/459件（100%）**に実質的な行別解説を付与。演習コードの解説は回答後にのみ表示。
+  4. **必須演習の実質削減（ID・回答履歴・学習記録集計と連動）**：`requiredMap` を元データ層（第Ⅰ部のみ）へ反映し、**498問 → 166必須問（本文79・章末87）／任意492問**へ整理。任意問題は折りたたみバンク（`details.remix-optional-bank`）に格納し、第Ⅱ部ツール依存問は必須から除外。
+  5. **旧章番号参照とCSV→JSON修正**：`run-modes`・`value`・`type`・`operator`・`precedence`・`name`・`rebind`・`unbound`・`call-frame`・`object-model`・`copy`・`decompose`・`class-attributes` の旧章番号表記・見出し重複を修正。第16章 `development-base-gate` の `sample` 文字列改行エスケープも修正済み。
+  6. **安定化対策**：`build_all_line_guides.py` のステップ計測をローカルフレーム側へ修正して無限ループ停止を解消し、長時間コマンドへタイムアウト通知を徹底。
+- **実検査**：`check_lock.py` 合格、`build_remix.py` 合格（105節改訂・第Ⅱ部・数学凍結一致、`3,568,850`文字、SHA256 `bac91db9587dd447efad951bed3185f4f85e96835e44a74e3a8442bb3cdf7f22`）、`check_openings.py --max-flagged 0` 合格（**0/110**）、`test_remix.py` 合格（PC 1280px・スマホ 393px、コンソールエラー0、70/70フッター一致、129/129元ID到達、短縮経路42ページ、必須166/658問）。スクショ4枚（`master-1280-p1-1.png`・`master-1280-c10-defaults.png`・`master-1280-c11-check.png`・`master-393-c10.png`）を目視確認済み。`preview/index.html` 更新済み。
+- **未完了・残課題（誠実記載）**：①選択肢ボタン（`.remix-part1-page .options .option`）の枠デザイン微調整 ②後半章（C06・C10〜C15）の行別解説・本文のさらなる表現磨き込み（現在は全件実測トレースベースだが、一部複雑なメソッドや装飾子 `@dataclass` 行の自然文補強余地あり） ③人間試読（5〜10分）および正式公開前の独立AI審査は未実施。`#` コメント方針は引き続き保留。
 - 第Ⅱ部・情報数学の制作、正式公開、main統合、制作中独立AI審査、追加課金は引き続き禁止。
