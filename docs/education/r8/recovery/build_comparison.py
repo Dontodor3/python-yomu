@@ -64,7 +64,13 @@ PATCH["insertions"]+=json.loads((HERE/"part1-cross-polish.json").read_text())
 
 def shared_cards(s):
     cards=json.loads((HERE/"cards.json").read_text())
-    terms=data(s,"term-data")[1]
+    tm,terms=data(s,"term-data")
+    extra=json.loads((HERE/"extra-term-data.json").read_text())
+    # One shared path: both the comparison and the 70-page candidate use
+    # the same authored dictionary. The original R7 export remains untouched.
+    assert terms.keys() & extra.keys() <= {"tolerance"}
+    terms.update(extra)
+    s=s[:tm.start(2)]+encode(terms)+s[tm.end(2):]
     details=json.loads((HERE/"part1-details.json").read_text())
     assert details.keys() <= terms.keys() and all(s.strip() and s.count(chr(96))%2==0 for s in details.values())
     assert cards.keys() <= terms.keys()

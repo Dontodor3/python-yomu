@@ -30,7 +30,7 @@ def _eligible(tree):
             if any(m not in MODULES for m in mods): return False
         if isinstance(n,ast.Attribute) and (n.attr.startswith('__') or n.attr in BLOCKED_ATTRS):
             return False
-        if isinstance(n,ast.Name) and n.id in {'open','exec','eval','compile','input','__import__','globals','locals','getattr','setattr','delattr','vars','breakpoint'}:
+        if isinstance(n,ast.Name) and n.id in {'hash','id','open','exec','eval','compile','input','__import__','globals','locals','getattr','setattr','delattr','vars','breakpoint'}:
             return False
         if isinstance(n,ast.Constant):
             if isinstance(n.value,int) and abs(n.value)>1000000: return False
@@ -127,9 +127,15 @@ def observe(code):
         exec(compile(tree,filename,'exec'),mod.__dict__)
     except Cutoff: status='cutoff'
     except BaseException as e: status=type(e).__name__
+    # A restricted execution environment is not a learner's Python runtime.
+    # Name/import failures might reflect omitted builtins or external context.
+    # Keep static explanations instead of partial outputs in those cases.
     finally:
         sys.settrace(old)
         sys.modules.pop(mod.__name__,None)
+    if status in {'NameError','ImportError','ModuleNotFoundError'} or any(
+        {'NameError','ImportError','ModuleNotFoundError'} & set(names) for names in exceptions.values()
+    ): return None
     return status,dict(updates),dict(prints),dict(exceptions)
 
 def _strip_observation(note):
@@ -193,7 +199,9 @@ def make_guide(code, prior=''):
         if re.search(r'\b(?:iter\(|field\(default_factory=)',line): msg=_semantic(line,node)
         # Past generator output-count inference was based on repeated line events.
         direct_print=isinstance(node,ast.Expr) and isinstance(node.value,ast.Call) and isinstance(node.value.func,ast.Name) and node.value.func.id=='print'
-        if direct_print: msg='引数の式を評価し、その結果を画面へ出力する。引数の評価で例外が起きるとprintの呼出しには進まない。'
+        if direct_print:
+            args=ast.get_source_segment(code,node.value) or line.strip()
+            msg=f'{args} は引数の式を評価した後、その値を画面へ出力する。引数の評価に失敗すればprintは呼び出されない。'
         if obs:
             status,updates,prints,errors=obs
             if code=='n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(n)' and i==2:
@@ -222,7 +230,7 @@ def make_guide(code, prior=''):
 
 def _render(rows):
     return '<details class="line-guide"><summary>行ごとの働きを確認</summary>'+''.join(
-        f'<p><b>{i}行目</b> <code>{html.escape(line.strip())}</code><br>{html.escape(msg)}</p>' for i,line,msg in rows)+'</details>'
+        f'<p><b>{i}行目</b> <code>{html.escape(line)}</code><br>{html.escape(msg)}</p>' for i,line,msg in rows)+'</details>'
 
 def is_question_python(qc):
     if qc.get('kind')!='record': return True
@@ -244,7 +252,7 @@ def repair(cand, part1, guides):
         spans=list(block.finditer(body))
         for m in reversed(spans):
             code=html.unescape(re.sub(r'<[^>]+>','',m.group(1))).strip()
-            if not code: continue
+            if not code or 'traceback-display' in m.group(0).split('>',1)[0] or code.startswith('Traceback (most recent call last):'): continue
             end=m.end()
             h=holder.match(body,end)
             if h:end=h.end()

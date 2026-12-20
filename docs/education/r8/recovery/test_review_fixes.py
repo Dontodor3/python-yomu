@@ -45,6 +45,10 @@ def test_trace():
     assert '通常終了しない' in make_guide('n = 3\nwhile n > 0:\n    print(n)')
     assert '198' not in make_guide('n = 3\nwhile n > 0:\n    print(n)')
     assert observe('print([i for i in range(4)])')[2][1]==['[0, 1, 2, 3]\n']
+    assert observe('print(hash("abc"))') is None
+    assert observe('print(1)\nprint(memoryview(b"x"))') is None
+    assert '    print(n)' in make_guide('for n in [1,2]:\n    print(n)')
+
 
 def test_html(candidate_path, baseline_path):
     _,old=data(Path(baseline_path).read_text(),'data')
@@ -67,6 +71,9 @@ def test_html(candidate_path, baseline_path):
             n+=1
         assert not re.search(r'WindowsPath\(|<list_iterator object at|Field\(name=',l['body'])
     assert n==658
+    trace=next(l for l in new if l.get('stable_id')=='traceback')['body']
+    assert re.search(r'<pre class="traceback-display".*?</pre>\s*<p>', trace, re.S), 'traceback is a diagnostic, not Python code'
+
     # Route includes all explicit prerequisite pages from review.
     ps=json.loads(Path(__file__).with_name('part1-pages.json').read_text())
     pages=[p for c in ps['chapters'] for p in c['pages']]
@@ -76,5 +83,7 @@ def test_html(candidate_path, baseline_path):
 
 if __name__=='__main__':
     test_capstone();test_trace()
-    if len(sys.argv)==3:test_html(*sys.argv[1:])
-    print('PASS capstone 8 boundary cases + demo, trace regression, frozen data and question preservation')
+    print('PASS capstone 8 boundary cases + demo, trace regression')
+    if len(sys.argv)==3:
+        test_html(*sys.argv[1:])
+        print('PASS frozen data and question preservation, diagnostic separation and fast route')

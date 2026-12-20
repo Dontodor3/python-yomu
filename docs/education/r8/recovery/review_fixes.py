@@ -50,6 +50,16 @@ def apply_content(cand, part1):
     l = by['decompose']
     change(l, '<pre><code>def validate(prices):',
            '<p>ここからは、金額が不正なときに計算を中断する記法を使います。<code>raise ValueError</code> は「値が不適切」という例外を発生させます。<code>try</code> の本体がその例外を起こすと残りを飛ばして <code>except ValueError</code> の本体へ移り、例外なしなら <code>else</code> が実行されます。詳しい扱いは13.2で学びます。まずは検証・計算・表示のどの関数が担当するかを追ってください。</p><pre><code>def validate(prices):')
+    # Fast-route prerequisite bridges: do not depend on skipped chapters.
+    l = by['convert']
+    change(l, 'ここまでに、小数にはわずかな誤差が出ることや、目的に応じた丸めの考え方を見てきました。同じように、', '小数を扱うfloatでは、数を有限の精度で近似するため誤差が生じることがあります（第12章で詳しく扱います）。')
+    l = by['class-attributes']
+    change(l, 'この仕組みは、第10章（関数を組み合わせる設計）で見た「可変な既定値 <code>items=[]</code> が使い回される現象」と<strong>まったく同じ原因</strong>です。関数では <code>def</code> の実行時、クラスでは <code>class</code> 文の実行時に、それぞれ一度だけリストが作られます。',
+           'リストを作る処理が何回実行されるかに注目します。クラスの定義を一度実行して作ったリストは、複数のインスタンスから参照できます。一方、初期化の中でリストを作ると、インスタンスを作るたびに別のリストができます。関数の可変な既定値にも似た共有が生じます（発展10.2）。')
+    l = by['file-io']
+    change(l, 'ファイルの場所をパスで指定し、文字の符号化方式も合わせます。', 'ファイルの場所を表す記述をパスと呼びます。例えばdata/source.txtはdataというディレクトリの中のsource.txtを示します。文字の符号化方式も保存時と読み込み時で合わせます。')
+    l = by['hashable']
+    change(l, '前節までで、リストは辞書のキーにできないことを一度見ました。この節では、', '辞書では整数や文字列をキーにできますが、リストはキーにできません。この節では、')
     l = by['method']
     change(l, 'インプレース操作（append / sort 等）は戻り値が None なので再代入しない。',
            'append・sort はリストを変更し、Noneを返すため、変更後のリストを得ようとして再代入しない。popは取り出した要素を返す。', required=False)
@@ -108,6 +118,15 @@ def apply_content(cand, part1):
     # Existing derivations are preserved. Strengthen a representative group of
     # short misconception-specific notes where the reasoning was only a label.
     notes = {
+      ('development-base-gate',1,1): '1は仕様でも実装でも受理されます。0は仕様では拒否、実装のn >= 0では受理されるため、不一致を検出できます。',
+      ('development-base-gate',1,2): '2は仕様でも実装でも受理される通常例です。境界の0を渡すと初めて受理・拒否の違いが現れます。',
+      ('object-model',2,1): '整数8がint型のインスタンスです。intは型を表すクラスであり、整数8のインスタンスではありません。',
+      ('object-check',2,1): '内容の等しいリストでは==がTrueになります。別々に作ったリストのisはFalseですが、同じ対象を参照する名前同士ならisはTrueになります。',
+      ('representation-check',3,0): 'intで0008という文字列は整数8に変換できます。しかしstrで戻したとき、先頭のゼロは復元されず8になります。',
+      ('representation-check',3,1): 'intで得られるのは整数8です。値が増えるのではなく、先頭のゼロという表記が失われることが問題です。',
+      ('file-check',5,0): 'wは既存ファイルを開いた時点で内容を切り詰めるため、上書きしない仕様に反します。xなら既存時に例外となります。',
+      ('file-io',1,0): 'wは同名の既存ファイルがあれば内容を切り詰めます。既存の出力を守るには新規作成専用のxを使います。',
+
       ('mutate',1,2): 'aを新しいリストに結び直しただけです。bは最初のリスト[1, 2]を指したままなので[9, 2]には変わりません。',
       ('control-check',8,1): 'outerは真ですがinnerは偽なのでAではなく内側のelseからBが表示されます。Dは分岐の外で実行されます。',
       ('accumulate',0,0): '5は加算前の初期値です。3を足した回で8、2を足した回で10となり、forの外のprintが10を表示します。',

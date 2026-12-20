@@ -151,10 +151,11 @@ def main():
         assert page.locator("details.remix-optional-bank").count() == 1
         # Answer a question, verify line-guide trace appears AFTER answering, review jump & return restores state
         card0 = page.locator("section.exercise").first
-        card0.locator(".remix-reveal-btn").click()
+        card0.locator(".answer-option").first.click()
         assert card0.locator(".feedback").inner_text().strip() != ""
         page.screenshot(path=str(out / "master-1280-c11-check.png"))
         rev_btn = card0.locator(".remix-review-links button").first
+        assert rev_btn.count() > 0, "Missing review navigation after answering"
         if rev_btn.count() > 0:
             original_feedback = card0.locator(".feedback").inner_text()
             original_key = card0.get_attribute("data-q-key")
@@ -331,6 +332,19 @@ def main():
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1") is True
         page.screenshot(path=str(out / "master-393-c10.png"))
 
+        # Repeat answer/review/back on the mobile viewport, including restored feedback.
+        page.evaluate("() => window.__REMIX__.goToSid('syntax-check')")
+        card = page.locator("section.exercise").first
+        card.locator(".answer-option").first.click()
+        key = card.get_attribute("data-q-key")
+        feedback = card.locator(".feedback").inner_text()
+        assert feedback.strip()
+        page.screenshot(path=str(out / "master-393-answered.png"))
+        card.locator(".remix-review-links button").first.click()
+        page.locator("#recovery-back").click()
+        assert page.locator(f'section.exercise[data-q-key="{key}"] .feedback').inner_text() == feedback
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1") is True
+        page.screenshot(path=str(out / "master-393-review-return.png"))
         assert not errors, ("393 errors", errors)
         ctx.close()
         browser.close()

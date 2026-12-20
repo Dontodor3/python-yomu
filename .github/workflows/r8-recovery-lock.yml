@@ -58,14 +58,34 @@ jobs:
         with:
           python-version: '3.14'
       - run: pip install -r requirements-test.txt
-      - run: python docs/education/r8/recovery/build_comparison.py "$RUNNER_TEMP/comparison"
+      - name: Install browser once
+        id: browser
+        run: python -m playwright install --with-deps chromium
+      - name: Build and test current Part I candidate
+        run: |
+          python docs/education/r8/recovery/build_remix.py "$RUNNER_TEMP/remix"
+          python docs/education/r8/recovery/test_review_fixes.py
+          python docs/education/r8/recovery/check_openings.py "$RUNNER_TEMP/remix/python-yomu-remix.html" --max-flagged 0
+          python docs/education/r8/recovery/test_remix.py "$RUNNER_TEMP/remix"
       - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part1-remix-private-evidence
+          path: ${{ runner.temp }}/remix/
+          retention-days: 30
+      - name: Build legacy comparison
+        id: legacy
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: python docs/education/r8/recovery/build_comparison.py "$RUNNER_TEMP/comparison"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.legacy.outcome == 'success' }}
         with:
           name: recovery-comparison-html
           path: ${{ runner.temp }}/comparison/
           retention-days: 30
-      - run: python -m playwright install --with-deps chromium
-      - run: python docs/education/r8/recovery/test_comparison.py "$RUNNER_TEMP/comparison"
+      - name: Test legacy comparison
+        if: ${{ !cancelled() && steps.legacy.outcome == 'success' }}
+        run: python docs/education/r8/recovery/test_comparison.py "$RUNNER_TEMP/comparison"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
