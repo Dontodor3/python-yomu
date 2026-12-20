@@ -280,7 +280,7 @@ def main():
                 "unbound", "dict-walk", "statement", "method", "define",
                 "data-flow", "language", "expect", "value", "rebind", "sequence", "mutate", "sets", "nested-data", "token", "arith",
                 "multi-file-check", "development-base-gate",
-                "run-modes", "type", "operator", "precedence", "name", "call-frame", "copy",
+                "run-modes", "type", "operator", "precedence", "name", "call-frame", "copy", "lines",
             }
             assert set(changed_sids) == expected_changed, changed_sids
 
