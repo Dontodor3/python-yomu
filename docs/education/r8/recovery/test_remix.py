@@ -47,10 +47,10 @@ def main():
         assert "70ページ" in nav_txt and "未制作・固定 / 73節" in nav_txt
 
         part1_count = page.evaluate("() => window.__REMIX__.part1Pages.length")
-        fast_count = page.evaluate("() => window.__REMIX__.fastPages.length")
+        supp_count = page.evaluate("() => window.__REMIX__.supplementPages.length")
         part2_count = page.evaluate("() => window.__REMIX__.part2Pages.length")
         assert part1_count == 70, part1_count
-        assert fast_count == 51, fast_count
+        assert supp_count == 16, supp_count
         assert part2_count == 73, part2_count
         assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 0/70"
         page.locator("#lesson footer select").select_option("学習済")
@@ -137,17 +137,38 @@ def main():
         page.locator("#remix-toc-toggle").click()
         assert page.locator('.remix-part[data-part="B"]').evaluate("el => el.open") is True
 
-        # 5. Fast-track route (51 Part I pages, Part II hidden) + reset
-        page.locator("#remix-mode-fast").click()
-        assert page.locator(".remix-fast-banner").is_visible()
-        assert page.locator('.remix-part[data-part="B"]').count() == 0
-        assert page.locator("#nav button.remix-lesson-btn").count() == 51
-        assert page.locator("#count").inner_text() == "短縮 学習済 0/51"
-        assert "必須108問" in page.locator(".remix-fast-banner").inner_text()
+        # 5. Optional chapter supplements, header navigation, and interaction
+        assert page.locator("#remix-mode-fast").count() == 0
+        assert page.locator('.remix-part[data-part="B"]').count() == 1
+        page.evaluate("() => window.__REMIX__.goToSid('entry-check')")
+        page.get_by_role("button", name="補足学習を開く", exact=True).click()
+        assert page.locator(".r8-supplement-page h1").inner_text() == "第1章 補足学習（任意）"
+        assert "情報とデータ" in page.locator(".r8-supplement-page").inner_text()
+        assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 0/70"
+        assert page.locator("#lesson footer select").count() == 0
+        assert page.evaluate("() => location.hash") == "#supplement/C01"
+        page.reload()
+        assert page.locator(".r8-supplement-page").is_visible()
+        page.locator("#r8-header-prev").click()
+        assert page.evaluate("() => window.__REMIX__.activePage.type") == "chapter-check"
+        page.evaluate("() => window.__REMIX__.goToSid('recursion')")
+        trace = page.locator("#sec-recursion .r8-trace")
+        assert trace.is_visible()
+        old_state = trace.locator(".r8-trace-state").inner_text()
+        trace.get_by_role("button", name="次の段階", exact=True).click()
+        assert trace.locator(".r8-trace-state").inner_text() != old_state
+        page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
+        assert page.locator("#r8-header-next").is_visible()
+        assert page.locator("#r8-header-next").bounding_box()["y"] >= 0
+        page.locator("#r8-header-next").click()
+        assert page.evaluate("() => window.__REMIX__.activePage.type") == "chapter-check"
+        page.evaluate("() => window.__REMIX__.goToSid('value')")
+        old_case = page.locator("#sec-value .r8-old-case").first
+        old_case.locator("summary").click()
+        assert old_case.locator("select").is_visible()
+        old_case.locator("select").select_option(index=1)
         page.evaluate("() => window.__REMIX__.goToSid('development-base-gate')")
-        assert "0/108" in page.locator(".remix-route-summary").inner_text()
-        page.locator(".remix-fast-banner button.remix-fast-reset").click()
-        assert page.locator(".remix-fast-banner").count() == 0
+        assert "0/166" in page.locator(".remix-route-summary").inner_text()
 
         # 6. Check line-by-line code guides (`details.line-guide`) across C05, C07, C10, C11, C14, C16
         for sid, expected_lg_min in [
@@ -345,7 +366,7 @@ def main():
 
         assert not errors, ("1280 errors", errors)
         ctx.close()
-        print(f"PASS desktop 1280px (16ch/70p, 129/129 IDs reachable, 70/70 footer walk, fast=51, Q={q_stats['req']}/{q_stats['total']}, line-guides OK, glossary/review OK)", flush=True)
+        print(f"PASS desktop 1280px (16ch/70p, 129/129 IDs reachable, 70/70 footer walk, supplements=16, Q={q_stats['req']}/{q_stats['total']}, line-guides OK, glossary/review OK)", flush=True)
 
         # --- Mobile 393px ---
         ctx = browser.new_context(viewport={"width": 393, "height": 844})

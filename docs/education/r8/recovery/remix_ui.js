@@ -1,5 +1,6 @@
 (() => {
   const META = __REMIX_META__;
+  const ENRICH = __ENRICHMENT_DATA__;
   const PAGE_SPEC = META.pageSpec;
   const UI_KEY = 'py-yomu-remix-ui-v2';
 
@@ -16,7 +17,7 @@
   const displayChapters = [];
   const displayPages = [];
   const part1Pages = [];
-  const fastPages = [];
+  const supplementPages = [];
   const part2Pages = [];
   const pageById = new Map();
   const pageBySid = new Map();
@@ -52,14 +53,12 @@
         num: pg.num,
         title: pg.title,
         type: pg.type, // 'lesson' | 'chapter-check'
-        fastTrack: Boolean(pg.fastTrack),
         pageIntro: pg.pageIntro || '',
         sections: sids,
         primaryIdx: idxBySid.get(sids[0]),
       };
       displayPages.push(pageObj);
       part1Pages.push(pageObj);
-      if (pageObj.fastTrack) fastPages.push(pageObj);
       chEntry.pages.push(pageObj);
       pageById.set(pageObj.id, pageObj);
       sids.forEach((sid, subIdx) => {
@@ -67,6 +66,9 @@
         secInfoBySid.set(sid, { page: pageObj, chNum, secNum: sids.length > 1 ? `${pg.num}-${subIdx + 1}` : pg.num });
       });
     });
+    const check = chEntry.pages.at(-1);
+    const sup = {...check, id: 'SUP-'+ch.id, num: chNum+'.補', title:'補足学習（任意）', type:'chapter-supplement', sections:[], chapterCheck:check.id};
+    displayPages.push(sup); supplementPages.push(sup); chEntry.pages.push(sup); pageById.set(sup.id,sup);
     displayChapters.push(chEntry);
   });
 
@@ -100,7 +102,6 @@
           num: `${chNum}.${sIdx + 1}`,
           title: lessons[li].title,
           type: 'lesson',
-          fastTrack: false,
           sections: [sid],
           primaryIdx: li,
         };
@@ -122,7 +123,6 @@
   // UI persistence
   const defaultState = {
     collapsed: false,
-    mode: 'normal', // 'normal' | 'fast'
     openParts: { A: true, B: false },
     openChapters: { C01: true },
   };
@@ -131,7 +131,6 @@
     const saved = JSON.parse(localStorage.getItem(UI_KEY) || 'null');
     if (saved && typeof saved === 'object') {
       ui.collapsed = Boolean(saved.collapsed);
-      ui.mode = saved.mode === 'fast' ? 'fast' : 'normal';
       ui.openParts = { A: true, B: false, ...(saved.openParts || {}) };
       ui.openChapters = { ...(saved.openChapters || {}) };
     }
@@ -158,9 +157,6 @@
       return r;
     }
     if (activePage && activePage.partId === 'B') return part2Pages;
-    if (ui.mode === 'fast') {
-      return activePage && fastPages.includes(activePage) ? fastPages : part1Pages;
-    }
     return part1Pages;
   }
 
@@ -299,26 +295,11 @@
     const normalBtn = document.createElement('button');
     normalBtn.id = 'remix-mode-normal';
     normalBtn.type = 'button';
-    normalBtn.textContent = `通常学習（第Ⅰ部 ${part1Pages.length}ページ）`;
+    normalBtn.textContent = `第Ⅰ部（${part1Pages.length}ページ）`;
     normalBtn.addEventListener('click', () => {
-      ui.mode = 'normal';
       saveUI();
       if (lessons[index].track !== 'python') switchTrack('python');
       else render();
-    });
-
-    const fastBtn = document.createElement('button');
-    fastBtn.id = 'remix-mode-fast';
-    fastBtn.type = 'button';
-    fastBtn.textContent = `短縮経路（第Ⅰ部 ${fastPages.length}ページ）`;
-    fastBtn.addEventListener('click', () => {
-      ui.mode = 'fast';
-      saveUI();
-      if (lessons[index].track !== 'python' || !activePage || !activePage.fastTrack) {
-        if (fastPages.length) goPage(fastPages[0]);
-      } else {
-        render();
-      }
     });
 
     const refBtn = document.createElement('button');
@@ -346,7 +327,7 @@
 
     toolbar.innerHTML = '';
     if (pyBtn) pyBtn.remove();
-    toolbar.append(normalBtn, fastBtn, refBtn, sep);
+    toolbar.append(normalBtn, refBtn, sep);
     if (searchBtn) toolbar.append(searchBtn);
     if (recBtn) toolbar.append(recBtn);
     if (labBtn) toolbar.append(labBtn);
@@ -354,19 +335,8 @@
   }
 
   function syncModeButtons() {
-    const curTrack = lessons[index]?.track;
-    const nBtn = document.getElementById('remix-mode-normal');
-    const fBtn = document.getElementById('remix-mode-fast');
-    if (nBtn) {
-      const active = curTrack === 'python' && ui.mode === 'normal';
-      nBtn.setAttribute('aria-pressed', String(active));
-      nBtn.classList.toggle('remix-mode-active', active);
-    }
-    if (fBtn) {
-      const active = curTrack === 'python' && ui.mode === 'fast';
-      fBtn.setAttribute('aria-pressed', String(active));
-      fBtn.classList.toggle('remix-mode-active', active);
-    }
+    const nBtn=document.getElementById('remix-mode-normal');
+    if(nBtn){const active=lessons[index]?.track==='python';nBtn.setAttribute('aria-pressed',String(active));nBtn.classList.toggle('remix-mode-active',active);}
   }
 
   // Learning state and question results are independent. Count current
@@ -392,8 +362,8 @@
     if (!el) return;
     const track = lessons[index].track;
     if (track === 'python' && activePage?.partId === 'A') {
-      const r = part1RouteStats(ui.mode === 'fast' ? fastPages : part1Pages);
-      const label = ui.mode === 'fast' ? '短縮' : '第Ⅰ部';
+      const r = part1RouteStats(part1Pages);
+      const label = '第Ⅰ部';
       el.textContent = label + ' 学習済 ' + r.done + '/' + r.pages;
       el.title = '表示ページの自己申告学習状態。演習の正答数とは別です。';
     } else if (track === 'python') {
@@ -406,7 +376,7 @@
     }
     const end = document.querySelector('.remix-route-summary');
     if (end) {
-      const r = part1RouteStats(ui.mode === 'fast' ? fastPages : part1Pages);
+      const r = part1RouteStats(part1Pages);
       end.textContent = '学習済ページ ' + r.done + '/' + r.pages + '、必須問題の最新正答 ' + r.correct + '/' + r.required + '。自己申告の学習状態と最新の回答記録を別々に表示しています。';
     }
   }
@@ -477,23 +447,6 @@
         actions.append(expandAll, curOnly);
         head.append(actions);
 
-        if (ui.mode === 'fast') {
-          const badge = document.createElement('div');
-          badge.className = 'remix-nav-badge';
-          const msg = document.createElement('span');
-          msg.textContent = `第Ⅰ部の短縮経路を表示中（主要${fastPages.length}ページ）。通常経路の一部の単元・章末問題を省略し、第Ⅱ部も表示しません。必須問題は選択した経路内で数えます。`;
-          const back = document.createElement('button');
-          back.type = 'button';
-          back.className = 'remix-fast-reset';
-          back.textContent = '通常学習へ戻す';
-          back.addEventListener('click', () => {
-            ui.mode = 'normal';
-            saveUI();
-            render();
-          });
-          badge.append(msg, back);
-          head.append(badge);
-        }
       }
       navEl.append(head);
 
@@ -511,7 +464,6 @@
           },
         ];
         partDefs.forEach((part) => {
-          if (ui.mode === 'fast' && part.id === 'B') return;
           const pDetails = document.createElement('details');
           pDetails.className = 'remix-part';
           pDetails.dataset.part = part.id;
@@ -523,7 +475,7 @@
 
           const pChs = displayChapters.filter((c) => c.partId === part.id);
           const totalPages = pChs.reduce(
-            (acc, c) => acc + c.pages.filter((p) => ui.mode !== 'fast' || p.fastTrack).length,
+            (acc, c) => acc + c.pages.filter(p=>p.type!=='chapter-supplement').length,
             0
           );
           const pSum = document.createElement('summary');
@@ -535,7 +487,7 @@
             pCount.textContent = `未制作・固定 / ${totalPages}節`;
             pCount.classList.add('is-frozen');
           } else {
-            pCount.textContent = `${totalPages}ページ`;
+            pCount.textContent = `${totalPages}ページ＋補足16`;
           }
           pSum.append(pLabel, pCount);
           pDetails.append(pSum);
@@ -548,7 +500,7 @@
           pBody.append(note);
 
           pChs.forEach((ch) => {
-            const shownPages = ch.pages.filter((p) => ui.mode !== 'fast' || p.fastTrack);
+            const shownPages = ch.pages;
             if (!shownPages.length) return;
             const cDetails = document.createElement('details');
             cDetails.className = 'remix-chapter';
@@ -571,6 +523,7 @@
               const b = document.createElement('button');
               b.type = 'button';
               b.className = 'remix-lesson-btn';
+              if(pg.type==='chapter-supplement') b.classList.add('is-chapter-supplement');
               if (pg.type === 'chapter-check') b.classList.add('is-chapter-check');
               if (activePage && activePage.id === pg.id) b.setAttribute('aria-current', 'page');
 
@@ -581,14 +534,7 @@
               txt.textContent = pg.title;
               b.append(num, txt);
 
-              if (part.id === 'A' && ui.mode === 'normal' && pg.fastTrack) {
-                const dot = document.createElement('span');
-                dot.className = 'remix-ft-dot';
-                dot.title = '短縮経路の対象';
-                dot.textContent = '★';
-                b.append(dot);
-              }
-              const allDone = pg.sections.every((sid) => {
+              const allDone = pg.sections.length > 0 && pg.sections.every((sid) => {
                 const l = lessons[idxBySid.get(sid)];
                 const st = l && states[l.id];
                 return st === '学習済' || st === 'done';
@@ -779,7 +725,7 @@
   };
   function applyPageGlossaryLinks(page, proseRoot) {
     if (!proseRoot || typeof terms === 'undefined' || typeof makeTermLink !== 'function') return [];
-    const forbidden = 'h1,h2,h3,h4,h5,h6,summary,pre,svg,button,a,[data-no-term],.demo,.edu-terminal,.exercise,.remix-fast-banner,.remix-part2-notice,.remix-part-complete,.line-guide,.remix-page-terms';
+    const forbidden = 'h1,h2,h3,h4,h5,h6,summary,pre,svg,button,a,[data-no-term],.demo,.edu-terminal,.exercise,.remix-fast-banner,.remix-part2-notice,.remix-part-complete,.line-guide,.remix-page-terms,.r8-interactive' + (page.type==='chapter-supplement' ? '' : ',.r8-faq');
     // 本文を優先。部・章の案内で、実際の本文の初出を消費しない。
     const roots = [...proseRoot.querySelectorAll('#lesson-prose'), ...proseRoot.querySelectorAll('.remix-part-intro,.remix-chapter-intro,.goal')];
     const linked = new Set(), linkedLabels = new Set();
@@ -1132,8 +1078,6 @@
       const routeName =
         activePage && activePage.partId === 'B'
           ? '第Ⅱ部（未制作・固定）'
-          : ui.mode === 'fast'
-          ? (fastPages.includes(activePage) ? '第Ⅰ部 短縮経路' : '第Ⅰ部 通常経路（短縮経路外の参照）')
           : '第Ⅰ部';
       posLabel.textContent = `${routeName} ${pos + 1} / ${route.length}`;
     }
@@ -1177,6 +1121,7 @@
     });
 
     footer.append(prevBtn, posLabel, sel, nextBtn);
+    updateHeaderNavigation(route, pos, page);
 
     // Part I completion notice at end of Part I or Fast Track
     if (cur.track === 'python' && (!activePage || activePage.partId === 'A') && pos === route.length - 1) {
@@ -1184,10 +1129,7 @@
       done.className = 'remix-part-complete';
       done.setAttribute('aria-label', '第Ⅰ部修了の案内');
       const h = document.createElement('h2');
-      h.textContent =
-        ui.mode === 'fast'
-          ? '第Ⅰ部 短縮経路の最終ページです'
-          : '第Ⅰ部「Pythonとプログラミング」の最終ページです';
+      h.textContent = '第Ⅰ部「Pythonとプログラミング」の最終ページです';
       const p = document.createElement('p');
       p.textContent =
         '最終ページへの到達だけでは理解や必須問題の達成を判定できません。学習状態と演習の記録を確認し、必要な箇所を復習してください。第Ⅱ部は未制作の固定参照資産です。';
@@ -1200,17 +1142,6 @@
         if (route.length) goPage(route[0]);
       });
       acts.append(bTop);
-      if (ui.mode === 'fast') {
-        const bNorm = document.createElement('button');
-        bNorm.type = 'button';
-        bNorm.textContent = '通常学習へ切り替える';
-        bNorm.addEventListener('click', () => {
-          ui.mode = 'normal';
-          saveUI();
-          render();
-        });
-        acts.append(bNorm);
-      }
       if (part2Pages.length) {
         const bP2 = document.createElement('button');
         bP2.type = 'button';
@@ -1277,6 +1208,708 @@
     art.append(box);
   }
 
+
+  function r8el(tag, cls, str) {const el=document.createElement(tag); if(cls)el.className=cls;if(str!==undefined)el.textContent=str;return el;}
+  function r8button(text, onClick) {const b=r8el('button','',text);b.type='button';b.addEventListener('click',onClick);return b;}
+  function updateHeaderNavigation(route,pos,page) {
+    const bar=document.querySelector('body > header .bar');if(!bar)return;
+    let nav=document.getElementById('r8-header-nav');
+    if(!nav){nav=r8el('nav','r8-header-nav');nav.id='r8-header-nav';nav.setAttribute('aria-label','ページ移動');bar.append(nav);}
+    nav.replaceChildren();
+    function jump(p){if(typeof p==='number')go(p);else if(p)goPage(p);}
+    const sup=page?.type==='chapter-supplement';
+    const check=sup?pageById.get(page.chapterCheck):null;
+    const checkPos=sup?part1Pages.indexOf(check):-1;
+    const prev=sup?check:route[pos-1],next=sup?part1Pages[checkPos+1]:route[pos+1];
+    const back=r8button('‹ 前へ',()=>jump(prev));back.disabled=prev===undefined;
+    back.id='r8-header-prev';back.setAttribute('aria-label',sup?'章末問題へ戻る':'前のページ');
+    const label=r8el('span','r8-header-position',sup?'第'+page.chNum+'章 補足':page?page.num+' '+page.title:pos>=0?(pos+1)+' / '+route.length:'案内');label.title=label.textContent;
+    const forward=r8button('次へ ›',()=>jump(next));forward.disabled=next===undefined;forward.id='r8-header-next';forward.setAttribute('aria-label','次のページ');
+    nav.append(back,label,forward);
+  }
+  function appendQA(parent,pairs,expanded=false) {
+    if(!pairs?.length)return;
+    for(const [q,a] of pairs){
+      const box=r8el('details','r8-faq');box.open=expanded;
+      box.append(r8el('summary','','Q. '+q),r8el('p','',a));parent.append(box);
+    }
+  }
+  function renderSupplementPage(page){
+    const main=document.getElementById('lesson');main.replaceChildren();main.className='remix-part1-page r8-supplement-page';
+    main.append(r8el('div','eyebrow',page.partTitle+' ／ '+page.chDisplayTitle),r8el('h1','','第'+page.chNum+'章 補足学習（任意）'),
+      r8el('p','goal','本文で扱い切れなかった用語の区別・仕様・初学者が疑問に思いやすい点。ここは学習進捗・必須問題の対象外です。'));
+    const list=r8el('section','r8-supplement-questions');list.id='lesson-prose';appendQA(list,ENRICH.chapters[page.chId]||[],true);main.append(list);applyPageGlossaryLinks(page,main);
+    const ch=displayChapters.find(c=>c.id===page.chId&&c.partId==='A');
+    const links=r8el('section','r8-supplement-jumps');links.append(r8el('h2','','本文へ戻る'));
+    for(const p of ch.pages.filter(p=>p.type==='lesson'))links.append(r8button(p.num+' '+p.title,()=>goPage(p)));
+    main.append(links);
+    const check=pageById.get(page.chapterCheck),pos=part1Pages.indexOf(check);
+    const foot=r8el('footer');foot.append(r8button('章末問題へ戻る',()=>goPage(check)));
+    if(part1Pages[pos+1])foot.append(r8button('次の章へ',()=>goPage(part1Pages[pos+1])));main.append(foot);
+    updateHeaderNavigation(part1Pages,pos,page);updateRouteProgress();
+  }
+  function mountTrace(parent, spec){
+    const [title,prompt,label,lines,steps]=spec;const block=r8el('section','r8-interactive r8-trace');
+    block.append(r8el('h3','',title),r8el('p','',prompt),r8el('div','r8-trace-label',label));
+    const code=r8el('div','r8-trace-lines');const items=lines.map((line,i)=>{const el=r8el('div','r8-trace-line');el.append(r8el('span','r8-line-number',String(i+1)),r8el('code','',line));code.append(el);return el;});block.append(code);
+    const controls=r8el('div','r8-trace-controls');let i=0;
+    const independent = ['目的','表記','入力ケース','テスト入力','候補','入力パターン'].includes(label);
+    const caseButtons=[]; if(independent){block.classList.add('r8-trace-comparison');lines.forEach((line,j)=>{const b=r8button(line,()=>{i=j;redraw();});caseButtons.push(b);});}
+    const pos=r8el('span','r8-trace-pos'),state=r8el('div','r8-trace-state'),explanation=r8el('p','r8-trace-explanation');state.setAttribute('aria-live','polite');
+    function redraw(){const [line,result,desc]=steps[i];items.forEach((el,j)=>{el.classList.toggle('is-current',j===line);if(j===line)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});pos.textContent=(i+1)+' / '+steps.length;state.replaceChildren();for(const part of result.split('｜'))state.append(r8el('span','r8-state-item',part));explanation.textContent=desc;prev.disabled=i===0;next.disabled=i===steps.length-1;caseButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));}
+    const prev=r8button('戻る',()=>{i=Math.max(0,i-1);redraw();}),next=r8button('次の段階',()=>{i=Math.min(steps.length-1,i+1);redraw();}),reset=r8button('最初から',()=>{i=0;redraw();});
+    if(independent)controls.append(...caseButtons);else controls.append(prev,pos,next,reset);block.append(controls,state,explanation,r8el('p','r8-model-note','教材用の固定例を順に表示します。実際にPythonを実行する機能ではありません。'));parent.append(block);redraw();
+  }
+  function mountOldCase(parent, entry) {
+    const block=r8el('details','r8-interactive r8-old-case');block.append(r8el('summary','','例を切り替えて確かめる（'+entry.cases.length+'例）'));
+    const controls=r8el('label','','例を選ぶ '),select=r8el('select');entry.cases.forEach((c,i)=>{const op=r8el('option','',c.label);op.value=i;select.append(op);});controls.append(select);
+    const guide=r8el('p','r8-old-guide'),visual=r8el('div','r8-old-visual'),answer=r8el('p','r8-old-answer');
+    function redraw(){const c=entry.cases[Number(select.value)];guide.textContent=c.guide||'';visual.innerHTML=c.visual;answer.textContent=c.explanation||'';
+      // Prevent copied SVG IDs from colliding with other examples.
+      const prefix='r8-'+entry.key.replaceAll('.','-')+'-';
+      for(const e of visual.querySelectorAll('[id]')){const id=e.id;e.id=prefix+id;for(const el of visual.querySelectorAll('*'))for(const attr of [...el.attributes]){if(attr.value==='#'+id)el.setAttribute(attr.name,'#'+prefix+id);else if(attr.value.includes('url(#'+id+')'))el.setAttribute(attr.name,attr.value.replaceAll('url(#'+id+')','url(#'+prefix+id+')'));}}
+      if(typeof decorateEducationalVisuals==='function')decorateEducationalVisuals(visual);
+    }
+    select.addEventListener('change',redraw);block.append(controls,guide,visual,answer);parent.append(block);redraw();
+  }
+  function appendEnrichment(art,sid){
+    if(ENRICH.faqs[sid]?.length){const faq=r8el('div','r8-inline-faq');appendQA(faq,ENRICH.faqs[sid]);art.append(faq);}
+    if(ENRICH.widgets[sid])mountTrace(art,ENRICH.widgets[sid]);
+    for(const entry of ENRICH.legacy[sid]||[])mountOldCase(art,entry);
+    for(const kind of ENRICH.c2[sid]||[]){const box=r8el('details','r8-interactive r8-old-case');const content=r8el('div','r8-c2-content');box.append(r8el('summary','','操作図解を開く'),content);art.append(box);restoredChapter2Demo(kind,content);const title=content.querySelector('.label')?.textContent;if(title)box.querySelector('summary').textContent=title;}
+  }
+
+  function restoredChapter2Demo(kind,d) {
+        const e=esc, prefix='r8-'+kind+'-';
+        const code = s => `<pre><code>${e(s)}</code></pre>`;
+        const panel = (name, text) =>
+          `<div><b>${e(name)}</b><span>${e(text)}</span></div>`;
+        const tbl = (headers, rows) =>
+          `<table><thead><tr>${headers.map(x => `<th>${e(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${e(String(x))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        function init(title, desc, controls) {
+          d.innerHTML = `<div class="label">操作図解｜${title}</div><p>${desc}</p><div class="actions">${controls}</div><div id="${prefix}c2-visual"></div><output aria-live="polite"></output><p class="screen-note">教材用のシミュレーション。固定のコード例を用い、Pythonの実行や構文解析をこの画面で行うものではありません。</p>`;
+        }
+        const sel = (id, items) =>
+          `<label>${id === 'choice' ? '例を選ぶ' : id === 'qty' ? '個数' : '切り替え'} <select id="${prefix}${id}">${items.map((x, i) => `<option value="${i}">${e(x)}</option>`).join('')}</select></label>`;
+        const btn = (id, label) =>
+          `<button type="button" id="${prefix}${id}">${label}</button>`;
+        const $ = s => d.querySelector(s.startsWith('#') ? '#'+prefix+s.slice(1) : s),
+          vis = h => { $('#c2-visual').innerHTML = h; decorateEducationalVisuals(d); },
+          out = t => ($('output').textContent = t);
+        function choose(title, desc, items, render) {
+          init(
+            title,
+            desc,
+            sel(
+              'choice',
+              items.map(x => x[0])
+            )
+          );
+          function f() {
+            render(items[+$('#choice').value]);
+          }
+          $('#choice').onchange = f;
+          f();
+        }
+        function step(title, desc, items, render) {
+          let i = 0;
+          init(
+            title,
+            desc,
+            btn('prev-step', '戻る') +
+              btn('next-step', '次の段階') +
+              btn('reset-step', '最初に戻る')
+          );
+          function f() {
+            render(items[i], i);
+            $('#prev-step').disabled = i === 0;
+            $('#next-step').disabled = i === items.length - 1;
+          }
+          $('#prev-step').onclick = () => {
+            i = Math.max(0, i - 1);
+            f();
+          };
+          $('#next-step').onclick = () => {
+            i = Math.min(items.length - 1, i + 1);
+            f();
+          };
+          $('#reset-step').onclick = () => {
+            i = 0;
+            f();
+          };
+          f();
+        }
+        if (kind === 'c2grammar' || kind === 'c2errors') {
+          let cases =
+            kind === 'c2grammar'
+              ? [
+                  ['print(120 * 3)', '受理される', '360', '目的通り'],
+                  [
+                    'print(120 * )',
+                    '受理されない',
+                    'SyntaxError',
+                    '掛ける数がない',
+                  ],
+                  ['print(120 + 3)', '受理される', '123', '掛け算ではない'],
+                ]
+              : [
+                  [
+                    'print(120 * )',
+                    '受理されない',
+                    'SyntaxError',
+                    '構文の問題',
+                  ],
+                  [
+                    'print(120 / 0)',
+                    '受理される',
+                    'ZeroDivisionError',
+                    '実行時の問題',
+                  ],
+                  ['print(120 + 3)', '受理される', '123', '目的との不一致'],
+                  ['print(120 * 3)', '受理される', '360', '目的通り'],
+                ];
+          choose(
+            '書き方と動作の比較',
+            'コードを選び、構文として成立するか、どんな値を表示するかを比較します。この操作図では120と3を掛けて360を表示することが目的です。',
+            cases,
+            x => {
+              vis(
+                code(x[0]) +
+                  `<div class="two">${panel('構文', x[1])}${panel('出力またはエラー', x[2])}</div>`
+              );
+              out(x[3]);
+            }
+          );
+          return;
+        }
+        if (kind === 'c2tokens') {
+          const cases = [
+            [
+              'total = 360',
+              ['total', '=', '360'],
+              ['名前', '記号', '整数リテラル'],
+              true,
+              'total = 360\nprint(total)',
+              '360',
+            ],
+            [
+              'total=360',
+              ['total', '=', '360'],
+              ['名前', '記号', '整数リテラル'],
+              true,
+              'total=360\nprint(total)',
+              '360',
+            ],
+            [
+              'to tal = 360',
+              ['to', 'tal', '=', '360'],
+              ['名前', '名前', '記号', '整数リテラル'],
+              false,
+              'to tal = 360\nprint(total)',
+              'SyntaxError',
+            ],
+            [
+              'total == 120',
+              ['total', '==', '120'],
+              ['名前', '比較演算子', '整数リテラル'],
+              true,
+              'total = 120\nprint(total == 120)',
+              'True',
+            ],
+            [
+              'total = = 120',
+              ['total', '=', '=', '120'],
+              ['名前', '記号', '記号', '整数リテラル'],
+              false,
+              'total = 120\nprint(total = = 120)',
+              'SyntaxError',
+            ],
+          ];
+          choose(
+            '空白・トークン・構文・実行結果',
+            '例を選ぶと文字の区切り、構文上の成立可否、試験用コードの結果が対応して表示されます。',
+            cases,
+            x => {
+              vis(
+                code(x[0]) +
+                  `<div class="token-cards">${x[1].map((v, i) => `<div><code>${e(v)}</code><small>${e(x[2][i])}</small></div>`).join('')}</div><div class="two">${panel('主要トークン数', String(x[1].length))}${panel('構文', x[3] ? '成立' : '不成立')}</div><p class="small">実行するコード全体（下の実験欄でも確認可能）</p>` +
+                  code(x[4])
+              );
+              out(
+                '実行結果：' +
+                  x[5] +
+                  '。' +
+                  (!x[3]
+                    ? '名前や記号が別々のトークンとして読まれても、正しい構文になるとは限りません。'
+                    : '有効なコードです。')
+              );
+            }
+          );
+          return;
+        }
+        if (kind === 'c2word') {
+          choose(
+            '記述の分類',
+            'コード上の記述を一つ選び、何を指定しているか確かめます。',
+            [
+              ['price', '識別子', '名前の表記'],
+              ['if', 'キーワード', '条件による処理選択の記法'],
+              ['120', '整数リテラル', '整数120を直接指定'],
+              ['"120"', '文字列リテラル', '1・2・0という文字列を直接指定'],
+              ['"price"', '文字列リテラル', 'priceという文字列を直接指定'],
+              [
+                '3items',
+                '識別子として不適切',
+                '数字から始まるため一つの識別子にならない',
+              ],
+            ],
+            x => {
+              vis(
+                code(x[0]) +
+                  `<div class="two">${panel('分類', x[1])}${panel('役割', x[2])}</div>`
+              );
+              out(x[2]);
+            }
+          );
+          return;
+        }
+        if (kind === 'c2operator') {
+          choose(
+            '演算の対象と演算子',
+            '左右の数を120と3に固定し、演算子だけを変更します。',
+            [
+              ['+', '足し算', '123'],
+              ['*', '掛け算', '360'],
+              ['-', '引き算', '117'],
+              ['==', '等しいか比較', 'False'],
+            ],
+            x => {
+              vis(
+                `<div class="three">${panel('左の被演算子', '120')}${panel('演算子', x[0])}${panel('右の被演算子', '3')}</div>` +
+                  code('120 ' + x[0] + ' 3')
+              );
+              out(x[1] + ' → ' + x[2]);
+            }
+          );
+          return;
+        }
+        if (kind === 'c2eval' || kind === 'c2atoms') {
+          let a =
+            kind === 'c2eval'
+              ? [
+                  ['120 * 3 + 200', '360 + 200', '560'],
+                  ['360 + 200', '足し算', '560'],
+                  ['560', '数を直接指定', '560'],
+                  ['"560"', '文字列を直接指定', '文字列「560」'],
+                ]
+              : [
+                  ['120', '数を直接指定', '整数120'],
+                  ['price', '名前を調べる', '整数120'],
+                  ['"price"', '文字列を直接指定', '文字列「price」'],
+                  ['price == 120', '等しいか比較', 'True'],
+                  ['price == 80', '等しいか比較', 'False'],
+                ];
+          choose(
+            '式と評価結果',
+            '式を選ぶと、その記述、評価の内容、得られる値が別々に示されます。名前priceを使う例では、priceは120を指しているものとします。',
+            a,
+            x => {
+              vis(
+                `${code(x[0])}<p>評価：${e(x[1])}</p><p><strong>得られる値：${e(x[2])}</strong></p>`
+              );
+              out(
+                '評価結果：' +
+                  x[2] +
+                  '。通常のファイルではこの式だけで画面に出力されません。'
+              );
+            }
+          );
+          return;
+        }
+        if (kind === 'c2tree') {
+          let mode = 0,
+            i = 0;
+          init(
+            '式の階層と値の組み合わせ',
+            '最上段の記号が全体の演算です。二本の枝は、その演算に使う左側と右側の式を示します。さらに枝が分かれる場合は、その部分も二つの式からできています。枝は実行順を示しません。「次の段階」を押すと内側の計算の値、次に全体の値を表示します。',
+            sel('choice', ['2 + 3 * 4', '(2 + 3) * 4']) +
+              btn('next-step', '次の段階') +
+              btn('reset-step', '最初に戻る')
+          );
+          function f() {
+            const s = mode
+              ? ['(2 + 3) * 4', '*', '2 + 3', '+', '2', '3', '4', '5', '20']
+              : ['2 + 3 * 4', '+', '3 * 4', '*', '3', '4', '2', '12', '14'];
+            const tx=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="19" class="edu-mono">'+e(v)+'</text>';
+            const branch=(x,y,a,b)=>'<path class="edu-line" d="M'+x+' '+y+'L'+a+' '+b+'"/>';
+            const cx=mode?85:265;
+            const diagram='<div class="edu-canvas"><svg viewBox="0 0 350 160" width="350" height="160" role="img" aria-label="式の構文木">'+tx(175,22,s[1])+branch(165,29,85,67)+branch(185,29,265,67)+tx(85,85,mode?s[3]:s[6])+tx(265,85,mode?s[6]:s[3])+branch(cx-5,93,cx-45,130)+branch(cx+5,93,cx+45,130)+tx(cx-45,149,s[4])+tx(cx+45,149,s[5])+'</svg></div>';
+            vis(code(s[0])+diagram+(i>=1?'<p>部分式 '+e(s[2])+' の値：'+s[7]+'</p>':'')+(i===2?'<p><strong>全体の値：'+s[8]+'</strong></p>':''));
+            out(
+              [
+                `構造：${mode ? '足し算が掛け算の左側に含まれる。' : '掛け算が足し算の右側に含まれる。'}`,
+                `内側の式 ${s[2]} の値は${s[7]}。`,
+                `全体の値は${s[8]}。`,
+              ][i]
+            );
+            $('#next-step').disabled = i === 2;
+          }
+          $('#choice').onchange = () => {
+            mode = +$('#choice').value;
+            i = 0;
+            f();
+          };
+          $('#next-step').onclick = () => {
+            i = Math.min(i + 1, 2);
+            f();
+          };
+          $('#reset-step').onclick = () => {
+            i = 0;
+            f();
+          };
+          f();
+          return;
+        }
+        if (kind === 'c2call') {
+          let i = 0;
+          init(
+            '関数へ渡す値と戻り値',
+            '文字列を選びます。コードの下の区画は一つの文字を表します。最初は文字列を指定した状態です。次の段階でlenが数を返し、その次にprintが画面に表示します。',
+            sel('choice', ['apple', 'cat', 'banana']) +
+              btn('next-step', '次の段階') +
+              btn('reset-step', '最初に戻る')
+          );
+          function f() {
+            let s = ['apple', 'cat', 'banana'][+$('#choice').value],
+              n = s.length;
+            vis(
+              code(`print(len("${s}"))`) +
+                `<div class="edu-letters">${Array.from(s).map(ch=>'<span>'+e(ch)+'</span>').join('')}</div><p>${i>=1?'lenの戻り値：'+n:'文字列を指定した段階'}</p><div class="edu-terminal"><span>画面出力</span><pre>${i>=2?n:'（まだ表示なし）'}</pre></div>`
+            );
+            out(
+              [
+                `文字列${s}を指定しています。`,
+                `lenが${n}を返しました。`,
+                `printが${n}を表示しました。`,
+              ][i]
+            );
+            $('#next-step').disabled = i === 2;
+          }
+          $('#choice').onchange = () => {
+            i = 0;
+            f();
+          };
+          $('#next-step').onclick = () => {
+            i = Math.min(i + 1, 2);
+            f();
+          };
+          $('#reset-step').onclick = () => {
+            i = 0;
+            f();
+          };
+          f();
+          return;
+        }
+        if (kind === 'c2failure') {
+          choose(
+            '式の構造は同じでも結果は変わる',
+            '参加者数を選ぶとコードの1行目だけが変わります。左の枠は2行目の割り算の式の分類、右は評価で得られた値または例外の名前です。',
+            [
+              ['3人', '3', '400.0'],
+              ['4人', '4', '300.0'],
+              ['0人', '0', 'ZeroDivisionError'],
+            ],
+            x => {
+              vis(
+                code(`people = ${x[1]}\nprint(1200 / people)`) +
+                  `<div class="two">${panel('式の分類', '除算式')}${panel('結果', x[2])}</div>`
+              );
+              out(
+                x[1] === '0'
+                  ? '評価は失敗しますが、除算式であることは変わりません。'
+                  : '正常に評価されます。'
+              );
+            }
+          );
+          return;
+        }
+        if (
+          kind === 'c2statements' ||
+          kind === 'c2print' ||
+          kind === 'c2bind'
+        ) {
+          const cfg =
+            kind === 'c2statements'
+              ? {
+                  title: '4文を順に実行する',
+                  desc: '次の段階を押すと文を一つずつ実行します。強調された行は直前に実行した文です。左の枠の矢印は名前を使うと得られる値を示し、右の枠は画面出力を示します。',
+                  lines: [
+                    'price = 120',
+                    'quantity = 3',
+                    'total = price * quantity',
+                    'print(total)',
+                  ],
+                  states: [
+                    ['実行前', 'なし', 'まだ実行していない'],
+                    ['price → 120', 'なし', '価格に名前を付けた'],
+                    ['price → 120、quantity → 3', 'なし', '個数に名前を付けた'],
+                    [
+                      'price → 120、quantity → 3、total → 360',
+                      'なし',
+                      '合計の値をtotalに関連付けた',
+                    ],
+                    [
+                      'price → 120、quantity → 3、total → 360',
+                      '360',
+                      'totalが指す値を出力した',
+                    ],
+                  ],
+                }
+              : kind === 'c2print'
+                ? {
+                    title: '戻り値と出力を別々に見る',
+                    desc: '左の枠はresultから得られる値、右の枠は画面に表示された内容です。result → Noneの矢印は名前との対応を示します。',
+                    lines: ['result = print(360)', 'print(result)'],
+                    states: [
+                      ['resultと値の対応はまだない', 'なし', 'まだ実行していない'],
+                      [
+                        'result → None',
+                        '360',
+                        '360を出力し、printの戻り値Noneをresultに関連付けた',
+                      ],
+                      [
+                        'result → None',
+                        '360\nNone',
+                        'resultが指すNoneを出力した',
+                      ],
+                    ],
+                  }
+                : {
+                    title: '右辺の評価と再束縛',
+                    desc: '1行目の代入が終わった状態から始めます。左の枠のstock → 5は名前stockから整数5を得られることを表します。右辺の計算の後で名前との対応を変更し、最後に画面へ出力します。',
+                    lines: ['stock = 5', 'stock = stock - 1', 'print(stock)'],
+                    states: [
+                      ['stock → 5', 'なし', '準備：1行目は実行済み'],
+                      [
+                        'stock → 5（右辺の値は4）',
+                        'なし',
+                        'stock - 1を評価。まだstockは5を指す',
+                      ],
+                      ['stock → 4', 'なし', '右辺の値4に再束縛した'],
+                      ['stock → 4', '4', '4を出力した'],
+                    ],
+                  };
+          step(cfg.title, cfg.desc, cfg.states, (x, i) => {
+            let active =
+              kind === 'c2bind' ? (i === 0 ? 0 : i === 3 ? 2 : 1) : i - 1;
+            vis(
+              `<div class="code-steps">${cfg.lines.map((s, j) => `<div class="${j === active ? 'active-row' : ''}"><code>${e(s)}</code></div>`).join('')}</div><div class="two">${panel('名前と値の対応', x[0])}${panel('画面出力', x[1])}</div>`
+            );
+            out(x[2]);
+          });
+          return;
+        }
+        if (kind === 'c2if') {
+          choose(
+            '複合文の内側と外側',
+            '在庫数を変更します。青い行はifの条件に従う文です。実行されるかどうかは条件の結果で決まります。',
+            [
+              ['在庫3', '3', true],
+              ['在庫0', '0', false],
+            ],
+            x => {
+              vis(
+                '<div class="edu-code-scroll"><div class="edu-code-group">'+['stock = '+x[1],'if stock > 0:','    print("販売できます")','print("確認終了")'].map((s,i)=>'<div class="'+(i===2?'edu-controlled':'')+'"><span class="edu-lineno">'+(i+1)+'</span><code>'+e(s)+'</code></div>').join('')+'</div></div><p>条件：'+(x[2]?'True（3行目を実行）':'False（3行目を飛ばす）')+'</p>'
+              );
+              out('画面出力：\n' + (x[2] ? '販売できます\n' : '') + '確認終了');
+            }
+          );
+          return;
+        }
+        if (kind === 'c2layers') {
+          choose(
+            '同じコードを三つの観点から見る',
+            '字句・構文・実行を切り替えてください。字句では枠がトークンを表し、構文では枝がコードの構成を表します。実行では計算と名前との対応を確認します。',
+            [['字句'], ['構文'], ['実行']],
+            x => {
+              if (x[0] === '字句') {
+                vis(
+                  code('total = 120 * 3') +
+                    `<div class="token-cards">${['total', '=', '120', '*', '3'].map(v => `<div><code>${v}</code></div>`).join('')}</div>`
+                );
+                out('5個の主要トークン。枠は文字のまとまり。');
+              } else if (x[0] === '構文') {
+                vis(
+                  `<div class="edu-canvas"><svg viewBox="0 0 330 156" width="330" height="156" role="img" aria-label="代入文の構文木"><text x="165" y="22" text-anchor="middle">代入</text><path class="edu-line" d="M150 28L70 60 M180 28L250 60"/><text x="70" y="80" text-anchor="middle" class="edu-mono">total</text><text x="250" y="80" text-anchor="middle" class="edu-mono">*</text><path class="edu-line" d="M245 88L205 128 M255 88L295 128"/><text x="205" y="145" text-anchor="middle" class="edu-mono">120</text><text x="295" y="145" text-anchor="middle" class="edu-mono">3</text></svg></div>`
+                );
+                out('枝は構成関係を示します。totalは代入先、*の左右は掛け算の式です。');
+              } else {
+                vis(
+                  `<p>右辺を評価：120 × 3 = 360</p><p>名前totalを評価すると整数360を得られる状態になります。</p>`
+                );
+                out('代入文を実行するとtotalから360を得られます。この文だけでは画面に表示しません。');
+              }
+            }
+          );
+          return;
+        }
+        if (kind === 'c2lines') {
+          choose(
+            '行の数と文の数',
+            '左の枠は元の物理行の数、右の枠は文法上のまとまりです。最上位とは別の文の内部に含まれない文を指します。ifの例ではBの行頭の空白と出力を比べます。',
+            [
+              [
+                '括弧内の改行',
+                'total = (\n    120 * 3\n    + 200\n)',
+                '4行',
+                '1論理行・1代入文',
+                '出力なし',
+              ],
+              [
+                'セミコロン',
+                'price = 120; quantity = 3',
+                '1行',
+                '1論理行・2代入文',
+                '出力なし',
+              ],
+              [
+                'Bがifの外',
+                'if False:\n    print("A")\nprint("B")',
+                '3行',
+                '最上位にif文と式文',
+                'B',
+              ],
+              [
+                'Bがifの内',
+                'if False:\n    print("A")\n    print("B")',
+                '3行',
+                '最上位にif文のみ',
+                '出力なし',
+              ],
+            ],
+            x => {
+              vis(
+                code(x[1]) +
+                  `<div class="two">${panel('物理行', x[2])}${panel('構文のまとまり', x[3])}</div>`
+              );
+              out('実行結果：' + x[4]);
+            }
+          );
+          return;
+        }
+        if (kind === 'c2equals') {
+          choose(
+            '似ている記号・異なる役割',
+            '各例は独立しています。開始時にはstockが2を指します。',
+            [
+              ['stock = 5', '代入文', '該当なし', '5', 'なし'],
+              ['stock == 5', '比較式', 'False', '2', 'なし'],
+              ['(stock := 5)', '代入式', '5', '5', 'なし'],
+              [
+                'print(5, end="!")',
+                '呼び出し式',
+                'None',
+                '2',
+                '5!（改行なし）',
+              ],
+            ],
+            x => {
+              vis(
+                code(x[0]) +
+                  tbl(
+                    ['観点', '結果'],
+                    [
+                      ['構文上の分類', x[1]],
+                      ['式の評価結果', x[2]],
+                      ['stockの参照先', x[3]],
+                      ['画面出力', x[4]],
+                    ]
+                  )
+              );
+              out(x[1] + '。記号の役割は記述全体の文脈で判断します。');
+            }
+          );
+          return;
+        }
+        if (kind === 'c2paren' || kind === 'c2comments') {
+          let a =
+            kind === 'c2paren'
+              ? [
+                  ['(2 + 3)', 'グループ化', '5', 'なし'],
+                  ['len("abc")', '呼び出し式', '3', 'なし'],
+                  ['print(2 + 3)', '呼び出し式', 'None', '5'],
+                  ['(2, 3)', 'タプルの表記', '(2, 3)', 'なし'],
+                ]
+              : [
+                  ['# print(5)', 'コメント', '該当なし', 'なし'],
+                  ['"print(5)"', '文字列リテラル', '文字列print(5)', 'なし'],
+                  ['print("print(5)")', '呼び出し式', 'None', 'print(5)'],
+                  ['print(5)', '呼び出し式', 'None', '5'],
+                  ['print("# hello")', '呼び出し式', 'None', '# hello'],
+                ];
+          choose(
+            kind === 'c2paren' ? '括弧の役割' : '文字と実行されるコード',
+            '記述を選び、構文上の分類、評価結果、通常のファイルでの出力を確認します。',
+            a,
+            x => {
+              vis(
+                code(x[0]) +
+                  tbl(
+                    ['観点', '結果'],
+                    [
+                      ['構文・役割', x[1]],
+                      ['式の値', x[2]],
+                      ['画面出力', x[3]],
+                    ]
+                  )
+              );
+              out('表示と式の値は別々に確認します。');
+            }
+          );
+          return;
+        }
+        if (kind === 'c2review') {
+          init(
+            'AI生成コードを検証する',
+            '個数と版を選びます。期待する合計、名前totalの参照先、画面出力を比較します。',
+            sel('choice', ['旧版', '修正版']) +
+              sel('qty', ['3', '4']) +
+              btn('run-code', '確認する')
+          );
+          function f() {
+            let good = +$('#choice').value === 1,
+              n = [3, 4][+$('#qty').value],
+              v = n * 120;
+            vis(
+              code(
+                `price = 120\nquantity = ${n}\ntotal = ${good ? 'price * quantity' : 'print(price * quantity)'}\nprint(total)`
+              ) +
+                tbl(
+                  ['観点', '期待', '実際'],
+                  [
+                    ['totalの参照先', v, good ? v : 'None'],
+                    ['表示', String(v), good ? String(v) : v + ' と None'],
+                  ]
+                )
+            );
+            out(
+              good
+                ? '一致：名前と出力の両方が期待通り。'
+                : '不一致：表示の値を戻り値と混同している。'
+            );
+          }
+          $('#run-code').onclick = f;
+          $('#choice').onchange = () => {
+            vis('');
+            out('条件を変更しました。「確認する」を押してください。');
+          };
+          $('#qty').onchange = $('#choice').onchange;
+          f();
+          return;
+        }
+        throw new Error('Unknown Chapter 2 demo: ' + kind);
+      }
+
   function renderPart1Page(page) {
     const main = document.getElementById('lesson');
     main.innerHTML = '';
@@ -1291,25 +1924,6 @@
       retBtn.textContent = `← 元の問題に戻る（${retPage ? retPage.num + ' ' + retPage.title : top.pageId}）`;
       retBtn.addEventListener('click', returnFromReview);
       main.append(retBtn);
-    }
-
-    if (ui.mode === 'fast') {
-      const fb = document.createElement('div');
-      fb.className = 'remix-fast-banner';
-      fb.setAttribute('role', 'status');
-      const ft = document.createElement('span');
-      ft.textContent = fastPages.includes(page) ? `短縮経路（第Ⅰ部 主要${fastPages.length}ページ・必須${part1RouteStats(fastPages).required}問）を表示中です。通常経路の必須問題をすべて解く経路ではありません。` : '短縮経路外の参照ページです。前へ・次へは通常経路の順序です。復習中は「元の問題に戻る」で短縮経路へ戻れます。';
-      const fbtn = document.createElement('button');
-      fbtn.type = 'button';
-      fbtn.className = 'remix-fast-reset';
-      fbtn.textContent = '通常学習へ戻す';
-      fbtn.addEventListener('click', () => {
-        ui.mode = 'normal';
-        saveUI();
-        render();
-      });
-      fb.append(ft, fbtn);
-      main.append(fb);
     }
 
     const eb = document.createElement('div');
@@ -1386,6 +2000,7 @@
           aside.innerHTML = `<div class="label">例の整理</div><p>${l.example}</p>`;
           art.append(aside);
         }
+        appendEnrichment(art,sid);
         appendSupplement(art, l);
         proseDiv.append(art);
       });
@@ -1419,6 +2034,7 @@
         art.id = `sec-${sid}`;
         art.innerHTML = `<div class="remix-subsec-body">${bodyWithDemo(l)}</div>` +
           (l.example ? `<aside class="worked"><div class="label">例の整理</div><p>${l.example}</p></aside>` : '');
+        appendEnrichment(art,sid);
         appendSupplement(art, l);
         proseDiv.append(art);
       });
@@ -1514,6 +2130,7 @@
       main.querySelectorAll('summary').forEach(addDetailToggle);
     }
 
+    if(page.type==='chapter-check'){const box=document.createElement('aside');box.className='r8-chapter-supplement-link';box.innerHTML='<h2>章の補足学習（任意）</h2><p>本文で扱い切れなかった区別・例外・疑問を詳しく確認できます。先に進んでも構いません。</p>';const b=document.createElement('button');b.type='button';b.textContent='補足学習を開く';b.addEventListener('click',()=>goPage(pageById.get('SUP-'+page.chId)));box.append(b);main.append(box);}
     appendFooterAndGuards(main, page);
 
     if (pendingAnchorSid) {
@@ -1569,12 +2186,12 @@
     activePage = pg;
     pendingAnchorSid = scrollSid || null;
     index = pg.primaryIdx;
-    if (typeof last !== 'undefined') last[lessons[index].track] = index;
-    render();
+    if (pg.type !== 'chapter-supplement' && typeof last !== 'undefined') last[lessons[index].track] = index;
     try {
-      const hash = '#lesson/' + lessons[index].id;
+      const hash = pg.type==='chapter-supplement' ? '#supplement/'+pg.chId : '#lesson/' + lessons[index].id;
       if (location.hash !== hash) history.pushState(null, '', hash);
     } catch {}
+    render();
     if (!scrollSid) window.scrollTo(0, 0);
   }
 
@@ -1583,6 +2200,7 @@
   const origRender = window.render;
   window.render = function () {
     const cur = lessons[index];
+    if (activePage?.type==='chapter-supplement' && activePage.primaryIdx===index && location.hash.startsWith('#supplement/')) {remixNav(); renderSupplementPage(activePage);return;}
     if (cur && cur.track === 'python') {
       if (!activePage || !activePage.sections.includes(cur.stable_id)) {
         activePage = cur.stable_id ? pageBySid.get(cur.stable_id) || part1Pages[0] : part1Pages[0];
@@ -1618,7 +2236,7 @@
   window.__REMIX__ = {
     get pages() { return displayPages; },
     get part1Pages() { return part1Pages; },
-    get fastPages() { return fastPages; },
+    get supplementPages() { return supplementPages; },
     get part2Pages() { return part2Pages; },
     get activePage() { return activePage; },
     goPage,
@@ -1630,5 +2248,7 @@
   if (initCur && initCur.track === 'python' && initCur.stable_id && pageBySid.has(initCur.stable_id)) {
     activePage = pageBySid.get(initCur.stable_id);
   }
-  window.render();
+  function followSupplement(){const p=pageById.get('SUP-'+location.hash.slice(12));if(location.hash.startsWith('#supplement/') && p){activePage=p; index=p.primaryIdx; document.getElementById('guide-open')?.removeAttribute('aria-current');remixNav();renderSupplementPage(p);window.scrollTo(0,0);}else if(activePage?.type==='chapter-supplement'&&location.hash.startsWith('#lesson/'))window.go(location.hash.slice(8));}
+  window.addEventListener('hashchange', followSupplement);window.addEventListener('popstate', followSupplement);
+  if(location.hash.startsWith('#supplement/')) followSupplement(); else window.render();
 })();

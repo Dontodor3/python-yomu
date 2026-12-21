@@ -411,7 +411,7 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
             remix_css = (HERE / "remix_ui.css").read_text(encoding="utf-8")
             remix_js = (HERE / "remix_ui.js").read_text(encoding="utf-8").replace(
                 "__REMIX_META__", bc.encode(build_meta())
-            )
+            ).replace("__ENRICHMENT_DATA__", bc.encode(json.loads((HERE / "part1-enrichment.json").read_text(encoding="utf-8"))))
             result = result.replace("</head>", f"<style>{remix_css}</style></head>", 1)
             result = result.replace("</body>", f"{addon}<script>{remix_js}</script></body>", 1)
 
