@@ -651,139 +651,205 @@
     }
   }
 
-  // First-occurrence body-prose glossary linking across the whole Display Page:
-  // - Includes section-explicit terms + curated unambiguous global technical terms
-  // - Excludes titles, headings, code, figures, tables, exercises, worked examples, line guides
-  // - Links ONLY the FIRST contextual occurrence per term on this Display Page (even if seen on earlier pages)
-  // - NEVER links the 2nd or later occurrence on the same page
-  const GLOBAL_SAFE_TERM_IDS = [
-    // Newly added & 2-tier technical terms
-    'hex', 'bit', 'byte', 'binary', 'unicode_concept', 'c17_codepoint', 'c17_utf8',
-    'bytes_type', 'encoding', 'encode_concept', 'c17_decode', 'c17_decode_error',
-    'c20_decorator', 'c16_iterable', 'c16_iterator', 'c16_generator', 'c16_yield',
-    'c16_lazy', 'c16_lambda', 'c16_first_class',
-    'ascii', 'shift_jis', 'mojibake', 'variable_length', 'tolerance',
-    'relative_tolerance', 'absolute_tolerance', 'local_variable',
-    'anonymous_function', 'top_level', 'base_class', 'current_directory',
-    // Core unambiguous Python/CS terminology
-    'rebinding', 'aliasing', 'shallow_copy', 'deep_copy', 'hashable',
-    'c16_list_comp', 'c16_dict_comp', 'c16_set_comp', 'c16_multi_assign',
-    'c16_truthy', 'c16_falsy', 'c16_stop_iteration', 'c18_module',
-    'c18_import', 'c18_regex', 'c19_csv', 'c19_json', 'c20_inheritance',
-    'c20_composition', 'c20_dataclass', 'c20_subclass', 'c20_method',
-    'c21_boundary', 'c21_partition', 'c21_assertion', 'c24_traceback',
-    'c12_decompose', 'recursion', 'side_effect', 'scope',
-    'ai', 'python', 'program', 'input', 'processing', 'output', 'data',
-    'function', 'integer_r3', 'float_r3', 'string', 'tuple', 'dictionary',
-    'slice', 'index_concept', 'evaluation', 'syntax_error',
-  ];
-
+  // All dictionary cards are candidates, independently of section-specific term lists.
+  // Longest match wins; one card per display page; preserve original visible text.
+  const PAGE_TERM_ALIASES = {
+  "hex": [
+    "16進法",
+    "十六進数",
+    "16進数",
+    "16進表記",
+    "十六進表記"
+  ],
+  "binary": [
+    "二進法",
+    "2進法",
+    "二進数",
+    "2進数",
+    "二進表現",
+    "2進表現",
+    "二進"
+  ],
+  "decimal": [
+    "10進法",
+    "十進数",
+    "10進数"
+  ],
+  "index_concept": [
+    "添字",
+    "位置番号"
+  ],
+  "list_type": [
+    "リスト"
+  ],
+  "dict_type": [
+    "辞書"
+  ],
+  "bytes_type": [
+    "バイト列"
+  ],
+  "float_type": [
+    "浮動小数点数",
+    "浮動小数点型"
+  ],
+  "boolean": [
+    "真理値",
+    "ブール値"
+  ],
+  "argument": [
+    "引数"
+  ],
+  "loop_r7": [
+    "ループ",
+    "繰り返し",
+    "反復処理"
+  ],
+  "indentation": [
+    "字下げ"
+  ],
+  "unpacking": [
+    "アンパッキング"
+  ],
+  "aliasing": [
+    "参照共有",
+    "エイリアス"
+  ],
+  "mutable": [
+    "ミュータブル"
+  ],
+  "immutable": [
+    "イミュータブル"
+  ],
+  "c11_stack": [
+    "コールスタック",
+    "呼び出しスタック"
+  ],
+  "c14_path": [
+    "ファイルパス"
+  ],
+  "result": [
+    "実行結果"
+  ],
+  "type": [
+    "データ型"
+  ],
+  "c16_iterable": [
+    "反復可能",
+    "反復可能オブジェクト"
+  ],
+  "c12_global_var": [
+    "グローバル変数"
+  ],
+  "c20_dataclass": [
+    "dataclass"
+  ],
+  "c18_import": [
+    "インポート"
+  ],
+  "c19_serialization": [
+    "シリアライズ"
+  ],
+  "c19_deserialization": [
+    "デシリアライズ"
+  ],
+  "escape_sequence": [
+    "エスケープ"
+  ],
+  "short_circuit": [
+    "短絡"
+  ],
+  "filter_r7": [
+    "絞り込み"
+  ],
+  "expected": [
+    "期待値"
+  ],
+  "parentheses": [
+    "括弧",
+    "かっこ"
+  ],
+  "quote": [
+    "クォート"
+  ]
+};
+  const PAGE_TERM_EXCEPTIONS = {
+    // 明確に異なる日常語・他領域の意味だけを除く。曖昧な場合は利用者の指示によりリンクする。
+    c22_body: ['本文'], c26_4_3: ['設定'], c23_row: ['行'], c23_column: ['列'],
+    
+  };
   function applyPageGlossaryLinks(page, proseRoot) {
     if (!proseRoot || typeof terms === 'undefined' || typeof makeTermLink !== 'function') return [];
-    const termIds = [];
-    const seenTermList = new Set();
-    page.sections.forEach((sid) => {
-      const l = lessons[idxBySid.get(sid)];
-      if (l && Array.isArray(l.terms)) {
-        l.terms.forEach((k) => {
-          if (terms[k] && !seenTermList.has(k)) {
-            seenTermList.add(k);
-            termIds.push(k);
-          }
-        });
-      }
-    });
-    // Also include curated unambiguous registered terms even if not manually tagged in l.terms
-    GLOBAL_SAFE_TERM_IDS.forEach((k) => {
-      if (terms[k] && !seenTermList.has(k)) {
-        seenTermList.add(k);
-        termIds.push(k);
-      }
-    });
-
-    const forbidden =
-      'h1,h2,h3,h4,h5,h6,summary,pre,code,figure,table,svg,button,a,[data-no-term],.demo,.edu-terminal,.exercise,.worked,.line-guide,.remix-supplement,.remix-fast-banner,.remix-part2-notice,.remix-part-complete,.remix-figure';
-    const ambiguous = new Set(['名前', '値', '型', '数', '行', '列', '文', '式', '音', '色', '図', '表', '例', '箱', '鍵', '端', '組', '次', '前', '差', '和', '積', '段', '層', '版', '欄', '意味', '結果', '条件', '規則', '情報', '数字', '設定', 'ログ']);
-    const globalOnlySet = new Set(GLOBAL_SAFE_TERM_IDS);
-
-    // Traverse learner-visible prose in document order. Old reviewed marks are
-    // evidence of a technical use, not a reservation of a later link position.
-    const marks = [...proseRoot.querySelectorAll('[data-reviewed-term]')];
-    for (const mark of marks) {
-      const id = mark.dataset.reviewedTerm;
-      if (terms[id] && !seenTermList.has(id)) {
-        seenTermList.add(id);
-        termIds.push(id);
-      }
+    const forbidden = 'h1,h2,h3,h4,h5,h6,summary,pre,svg,button,a,[data-no-term],.demo,.edu-terminal,.exercise,.remix-fast-banner,.remix-part2-notice,.remix-part-complete,.line-guide,.remix-page-terms';
+    const roots = [...proseRoot.querySelectorAll('.remix-part-intro,.remix-chapter-intro,.goal,#lesson-prose')];
+    const linked = new Set(), linkedLabels = new Set();
+    const preferred = new Set(page.sections.flatMap(sid => lessons[idxBySid.get(sid)]?.terms || []));
+    const labelOf = name => name.replace(/[（(][^）)]*[）)]/g, '').trim();
+    const byLabel = new Map();
+    const add = (id,label) => {
+      if (!label || PAGE_TERM_EXCEPTIONS[id]?.includes(label)) return;
+      const old=byLabel.get(label);
+      if (!old || (preferred.has(id) && !preferred.has(old))) byLabel.set(label,id);
+    };
+    for (const [id,t] of Object.entries(terms)) {
+      const clean=labelOf(t.name);
+      add(id,clean);
+      if (clean!==t.name) add(id,t.name);
+      // Split alternative Japanese names, and recognize useful parenthesized abbreviations.
+      for (const label of clean.split('・')) if (clean.includes('・') && label.length>=2) add(id,label);
+      const m=t.name.match(/[（(]([^）)]+)[）)]$/);
+      if (m && /^[A-Za-z][A-Za-z0-9_ -]*$/.test(m[1])) add(id,m[1]);
+      for (const label of PAGE_TERM_ALIASES[id] || []) add(id,label);
     }
-    const candidates = termIds.map(id => ({
-      id, label: terms[id].name.replace(/[（(][^）)]*[）)]/g, '').trim()
-    })).filter(c => c.label.length >= 2 && !ambiguous.has(c.label));
-    // Short words are eligible only in explicitly technical contexts.
-    const contextual = { '名前': /Python|代入|結び付|束縛|識別子|参照|変数|関数/,
-      '値': /式|評価|代入|戻り|整数|文字列|型|オブジェクト/,
-      '型': /Python|整数|文字列|変換|オブジェクト|データ/,
-      '式': /評価|演算|代入|構文|Python|文法/,
-      '文': /構文|式文|代入|実行|Python/ };
-    for (const id of termIds) {
-      const label = terms[id].name;
-      if (contextual[label]) candidates.push({id, label, context: contextual[label]});
-    }
-    candidates.sort((a,b) => b.label.length - a.label.length);
-    const linked = new Set();
-    const labels = new Set();
-    const walker = document.createTreeWalker(proseRoot, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    let node;
-    while ((node = walker.nextNode())) nodes.push(node);
-    for (const n of nodes) {
-      const parent = n.parentElement;
-      if (!parent || parent.closest(forbidden) || !parent.closest('p,li')) continue;
-      const mark = parent.closest('[data-reviewed-term]');
-      if (mark) {
-        const id = mark.dataset.reviewedTerm;
-        if (terms[id] && !linked.has(id)) {
-          const label = terms[id].name.replace(/[（(][^）)]*[）)]/g, '').trim();
-          if (!labels.has(label)) {
-            const b = makeTermLink(id, mark.textContent);
-            b.classList.remove('auto-term');
-            b.classList.add('reviewed-term');
-            b.replaceChildren(...mark.childNodes);
-            mark.replaceWith(b);
-            linked.add(id); labels.add(label);
-          }
+    const canonical = id => byLabel.get(labelOf(terms[id].name)) || id;
+    // Reviewed source markers have priority over generic substring matching at the same position.
+    const reEscape = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const matcher=new RegExp([...byLabel.keys()].sort((a,b)=>b.length-a.length).map(reEscape).join('|'),'g');
+    const known = (id,label) => linked.has(canonical(id)) || linkedLabels.has(labelOf(terms[id].name)) || linkedLabels.has(label);
+    const link = (id,label) => {
+      const b=makeTermLink(id,label);
+      b.classList.remove('auto-term'); b.classList.add('reviewed-term');
+      linked.add(canonical(id)); linkedLabels.add(labelOf(terms[id].name)); linkedLabels.add(label);
+      return b;
+    };
+    for (const root of roots) {
+      // Remove any legacy term buttons before a fresh page-wide pass, without touching other controls.
+      root.querySelectorAll('button[data-term]').forEach(b=>b.replaceWith(...b.childNodes));
+      const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+      const nodes=[]; let n;
+      while ((n=walker.nextNode())) nodes.push(n);
+      for (const node of nodes) {
+        const parent=node.parentElement;
+        if (!parent || !root.contains(node) || parent.closest(forbidden)) continue;
+        if (!parent.closest('p,li,dt,dd,figcaption,td,th,.goal')) continue;
+        const mark=parent.closest('[data-reviewed-term]');
+        if (mark && terms[mark.dataset.reviewedTerm]) {
+          const id=mark.dataset.reviewedTerm, label=mark.textContent;
+          if (!known(id,label)) {
+            const button=link(id,label); button.replaceChildren(...mark.childNodes); mark.replaceWith(button);
+          } else mark.replaceWith(...mark.childNodes);
+          continue;
         }
-        continue;
-      }
-      const txt = n.nodeValue || '';
-      const frag = document.createDocumentFragment();
-      let cursor = 0;
-      while (cursor < txt.length) {
-        let best = null;
-        for (const c of candidates) {
-          if (linked.has(c.id) || labels.has(c.label)) continue;
-          let pos = txt.indexOf(c.label, cursor);
-          while (pos !== -1) {
-            const before = txt[pos-1] || '', after = txt[pos+c.label.length] || '';
-            const context = txt.slice(Math.max(0,pos-18),pos+c.label.length+18);
-            const bad = (c.context && (!c.context.test(context) || (c.label === '式' && /[数方形書形公定]/.test(before)) || (c.label === '値' && /[数初戻定評真偽]/.test(before)) || (c.label === '型' && /[文大型]/.test(before)))) ||
-              (c.label === 'テスト' && /^(の点|点|の合計|平均)/.test(txt.slice(pos+c.label.length))) ||
-              (/^[A-Za-z0-9_]+$/.test(c.label) && (/[A-Za-z0-9_]/.test(before) || /[A-Za-z0-9_]/.test(after)));
-            if (!bad) break;
-            pos = txt.indexOf(c.label,pos+c.label.length);
-          }
-          if (pos !== -1 && (!best || pos < best.pos)) best = {...c,pos};
+        const txt=node.nodeValue || '';
+        const inlineCode=parent.closest('code');
+        // Code blocks are protected; inline code may link only when the entire token names a card.
+        if (inlineCode && (inlineCode.textContent!==txt || !byLabel.has(txt))) continue;
+        const frag=document.createDocumentFragment(); let cursor=0;
+        matcher.lastIndex=0;
+        for (const m of txt.matchAll(matcher)) {
+          const label=m[0], pos=m.index, id=byLabel.get(label);
+          const before=txt[pos-1]||'', after=txt[pos+label.length]||'';
+          if (/^[A-Za-z0-9_]+$/.test(label) && (/[A-Za-z0-9_]/.test(before)||/[A-Za-z0-9_]/.test(after))) continue;
+          if (label.length===1 && /[一-龯]/.test(label) && (/[一-龯]/.test(before)||/[一-龯]/.test(after))) continue;
+          if (label==='テスト' && /^(の点|点|の合計|平均)/.test(txt.slice(pos+label.length))) continue;
+          if (inlineCode && label!==txt) continue;
+          if (known(id,label)) continue;
+          frag.append(document.createTextNode(txt.slice(cursor,pos)),link(id,label));
+          cursor=pos+label.length;
         }
-        if (!best) { frag.append(document.createTextNode(txt.slice(cursor))); break; }
-        if (best.pos > cursor) frag.append(document.createTextNode(txt.slice(cursor,best.pos)));
-        const btn = makeTermLink(best.id, best.label);
-        btn.classList.remove('auto-term'); btn.classList.add('reviewed-term');
-        frag.append(btn); linked.add(best.id); labels.add(best.label);
-        cursor = best.pos + best.label.length;
+        if (cursor) { frag.append(document.createTextNode(txt.slice(cursor))); node.replaceWith(frag); }
       }
-      if (frag.childNodes.length) n.replaceWith(frag);
+      root.querySelectorAll('[data-reviewed-term]').forEach(mark=>mark.replaceWith(...mark.childNodes));
     }
-    proseRoot.querySelectorAll('[data-reviewed-term]').forEach(mark => mark.replaceWith(...mark.childNodes));
     return [...linked];
   }
 

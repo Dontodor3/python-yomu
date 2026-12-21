@@ -84,7 +84,7 @@ def main():
         assert not dups, f"Duplicate glossary links on merged 1.1: {dups}"
         assert page.locator("#lesson-prose h1 button[data-term], #lesson-prose h2 button[data-term], #lesson-prose h3 button[data-term]").count() == 0
         # Actual first appropriate occurrence, not only duplicate count.
-        for tid in ("ai", "program"):
+        for tid in ("ai", "program", "data", "processing"):
             assert page.locator(f'#lesson button[data-term="{tid}"]').count() == 1
         page.evaluate("() => window.__REMIX__.goToSid('precedence')")
         sup = page.locator("#sec-precedence details.remix-supplement")
@@ -287,11 +287,10 @@ def main():
         page.evaluate("() => window.__REMIX__.goToSid('object-model')")
         assert "第20章" not in page.locator("#lesson-prose").inner_text()
 
-        # Verify cross-page first-occurrence linking & 0 duplicates across ALL 54 Part I lesson pages
+        # Verify page-wide first-occurrence linking and no duplicates across ALL 70 Part I pages
         all_dup_report = page.evaluate("""() => {
           const bad = [];
           for (const pg of window.__REMIX__.part1Pages) {
-            if (pg.type !== 'lesson') continue;
             window.__REMIX__.goPage(pg);
             const counts = {};
             document.querySelectorAll('#lesson button[data-term]').forEach(b => {
@@ -314,6 +313,11 @@ def main():
             ("import-execution", ["top_level"]),
             ("inheritance", ["base_class"]),
             ("multi-file-check", ["current_directory"]),
+            ("compare", ["comparison_operator"]),
+            ("range", ["half_open_interval"]),
+            ("operator", ["integer_literal"]),
+            ("dataclass", ["dataclass_field"]),
+            ("with-file", ["buffering"]),
         ]:
             page.evaluate("(s) => window.__REMIX__.goToSid(s)", tsid)
             for tid in tids:

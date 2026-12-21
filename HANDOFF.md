@@ -9,3 +9,6 @@
 - **正式公開ブランチ配備済み（`main` 未統合・従来版保全）**：最新HTML（SHA256 `0f4d25aa9b680d758f4feab06867af36347f5876961a5a960b45bef1eb225e00`）を **`origin/gh-pages`** の `/r8-part1/index.html` へ配備し、ルート `/` には従来の公開版（`index.html`＋`site/` 資産）をそのまま保全。
 - **公開予定URL（PC・スマホ共通）**：`https://dontodor3.github.io/python-yomu/r8-part1/`（従来版：`https://dontodor3.github.io/python-yomu/`）
 - **残りの1操作（GitHub Web設定）**：現在 Pages の配信元が GitHub Actions（`main` の `pages.yml`）のままのため、GitHub の `Settings → Pages → Build and deployment` で Source を `Deploy from a branch`、Branch を `gh-pages` / `/ (root)` に切り替えて保存すると反映される（本環境からGitHub設定APIは操作不可）。第Ⅰ部教材本文・第Ⅱ部・情報数学・`main`・`RECOVERY-LOCK.json` は未変更。
+
+## 用語辞典・ページ初出リンク一括改訂（2026-12-21）
+利用者承認により第Ⅰ部の本文理解を補う28語を追加（既存734→762カード、全体共通辞典）。十六進法は既存カードを保持し、十六進数・16進数・16進法等の表記も接続。辞典全登録語を候補とし、各表示ページで初出のみリンク、見出し・コードブロック・操作UIを除外。曖昧な語は原則機械照合し、明らかに別の意味のみ除外。既存原稿・演習・ID・第Ⅱ部/数学・ロック・main変更なし。ソースは recovery/remix_ui.js、extra-term-data.json、回帰検査 test_remix.py。公開用固定HTMLと同じ変更をgh-pagesの/r8-part1/index.htmlに反映する（従来版保全、Pages設定は変更しない）。JS構文検査は成功。ローカルChromium本体不在のため実ブラウザ検査はCIに委ねる。CI未確認。独立教育審査なし。次は試読、具体的な誤リンク等の修正のみ（推奨思考レベル低）。
