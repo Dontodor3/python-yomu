@@ -770,7 +770,9 @@
         if (!parent.closest('p,li,dt,dd,figcaption,td,th,.goal')) continue;
         const mark=parent.closest('[data-reviewed-term]');
         if (mark && terms[mark.dataset.reviewedTerm]) {
-          const id=mark.dataset.reviewedTerm, label=mark.textContent;
+          const label=mark.textContent;
+          // A reviewed generic marker must not hide an exact specialist term.
+          const id=label==='比較演算子' && terms.comparison_operator ? 'comparison_operator' : mark.dataset.reviewedTerm;
           if (!known(id,label)) {
             const button=link(id,label); button.replaceChildren(...mark.childNodes); mark.replaceWith(button);
           } else mark.replaceWith(...mark.childNodes);
@@ -1272,7 +1274,97 @@
     }
     select.addEventListener('change',redraw);block.append(controls,guide,visual,answer);parent.append(block);redraw();
   }
+function restoredFirstDemo(kind,d) {
+        let out = s => (d.querySelector('output').textContent = s);
+        if (kind === 'flow') {
+          d.innerHTML =
+            '<div class="label">操作図解｜個数を変える</div><p>単価120円のまま個数を変えます。</p><label>個数 <select id="r8-first-qty"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label><output></output>';
+          let f = () => {
+            let q = Number(d.querySelector('select').value);
+            out(`入力：120円・${q}個
+処理：120 × ${q}
+出力：${120 * q}円`);
+          };
+          d.querySelector('select').onchange = f;
+          f();
+        }
+        if (kind === 'code' || kind === 'modes' || kind === 'test') {
+          let items =
+            kind === 'code'
+              ? [
+                  ['print(120 * 3)', '360'],
+                  ['print(120 * 4)', '480'],
+                ]
+              : kind === 'modes'
+                ? [
+                    ['2 + 3', '（画面出力なし）'],
+                    ['print(2 + 3)', '5'],
+                  ]
+                : [
+                    ['print(120 + 3)', '123（期待結果360と不一致）'],
+                    ['print(120 * 3)', '360（期待結果360と一致）'],
+                  ];
+          d.innerHTML =
+            '<div class="label">確認済みの実行結果</div><p class="screen-note">あらかじめPythonで検証した結果を再現する表示です。この画面で実際にPythonを実行しているわけではありません。</p><div class="actions">' +
+            items
+              .map((x, i) => `<button data-i="${i}">${esc(x[0])}</button>`)
+              .join('') +
+            '</div><output>コードを選ぶと結果が表示されます。</output>';
+          d.querySelectorAll('button').forEach(
+            b => (b.onclick = () => out(items[Number(b.dataset.i)][1]))
+          );
+        }
+        if (kind === 'photo') {
+          let state=0;
+          const thumb=(edited,label)=>'<figure class="edu-photo"><svg viewBox="0 0 100 60" width="100" height="60" role="img" aria-label="'+label+'"><rect width="100" height="60" fill="'+(edited?'#c9e7fa':'#70899f')+'"/><circle cx="77" cy="17" r="8" fill="'+(edited?'#ffdf82':'#b7ad79')+'"/><path d="M0 55L28 17L49 42L66 25L100 60H0Z" fill="'+(edited?'#629475':'#385849')+'"/></svg><figcaption>'+label+'</figcaption></figure>';
+          d.innerHTML='<div class="label">写真を開く・加工する・保存する</div><p>画像の絵は写真データの目印です。保存済みファイルと作業中の画像を比べてください。</p><div class="edu-photo-areas"><section><h4>ストレージ（保存済み）</h4><div id="r8-first-disk"></div></section><section><h4>メモリ（作業中）</h4><div id="r8-first-ram"></div></section></div><div class="actions"><button id="r8-first-photo-next"></button><button id="r8-first-photo-reset">最初に戻る</button></div><output aria-live="polite"></output>';
+          const f=()=>{
+            d.querySelector('#r8-first-disk').innerHTML=thumb(false,'元画像')+(state===3?thumb(true,'加工後の画像'):'');
+            d.querySelector('#r8-first-ram').innerHTML=state===0?'<p>まだ開いていない</p>':thumb(state>=2,state>=2?'加工後の画像':'元画像');
+            const next=d.querySelector('#r8-first-photo-next');next.textContent=['開く','加工する','別名で保存','完了'][state];next.disabled=state===3;
+            out(['元画像はストレージに保存されています。','元画像を作業用のメモリに読み出しました。','メモリにある画像の明るさを変えました。元の保存ファイルは変わりません。','加工後の画像を別のファイルとしてストレージに保存しました。'][state]);
+          };
+          d.querySelector('#r8-first-photo-next').onclick=()=>{state=Math.min(3,state+1);f()};
+          d.querySelector('#r8-first-photo-reset').onclick=()=>{state=0;f()};f();
+        }
+        if (kind === 'bits') {
+          let bits = [0, 0];
+          d.innerHTML =
+            '<div class="label">操作図解｜2ビットの記録</div><p>二つの記録欄を押すと0と1が入れ替わります。電灯の規則と色の規則を比較します。</p><div class="bitrow"><button aria-label="左のビット" id="r8-first-b0"></button><button aria-label="右のビット" id="r8-first-b1"></button></div><div class="two"><div><b>電灯の規則</b><span id="r8-first-lamps"></span></div><div><b>色の規則</b><span id="r8-first-color"></span> <span class="swatch" id="r8-first-swatch"></span></div></div><output></output>';
+          let f = () => {
+            bits.forEach((v, i) => {
+              let b = d.querySelector('#r8-first-b' + i);
+              b.textContent = v;
+              b.setAttribute('aria-pressed', String(!!v));
+            });
+            let n = bits[0] * 2 + bits[1];
+            d.querySelector('#r8-first-lamps').textContent = bits
+              .map(v => (v ? '点灯' : '消灯'))
+              .join('・');
+            d.querySelector('#r8-first-color').textContent = ['白', '赤', '青', '黒'][n];
+            d.querySelector('#r8-first-swatch').style.background = [
+              'white',
+              '#d95a50',
+              '#3a75c9',
+              '#222',
+            ][n];
+            out(`記録：${bits.join('')}（2ビット）`);
+          };
+          bits.forEach(
+            (_, i) =>
+              (d.querySelector('#r8-first-b' + i).onclick = () => {
+                bits[i] = 1 - bits[i];
+                f();
+              })
+          );
+          f();
+        }
+      }
+
+
   function appendEnrichment(art,sid){
+    const firstKinds={run:['photo'], 'data-flow':['flow'], 'number-model':['bits']}[sid] || [];
+    for(const kind of firstKinds){const box=r8el('details','r8-interactive r8-old-case');const content=r8el('div','r8-c2-content');box.append(r8el('summary','','操作図解を開く'),content);art.append(box);restoredFirstDemo(kind,content);box.querySelector('summary').textContent=content.querySelector('.label')?.textContent||'操作図解';}
     if(ENRICH.faqs[sid]?.length){const faq=r8el('div','r8-inline-faq');appendQA(faq,ENRICH.faqs[sid]);art.append(faq);}
     if(ENRICH.widgets[sid])mountTrace(art,ENRICH.widgets[sid]);
     for(const entry of ENRICH.legacy[sid]||[])mountOldCase(art,entry);
