@@ -289,6 +289,17 @@
     const searchBtn = document.getElementById('section-search-open');
     const recBtn = document.getElementById('records-open');
     const labBtn = document.getElementById('lab-open');
+    if (labBtn) {
+      const originalLab = labBtn.onclick;
+      labBtn.onclick = () => {
+        if (document.getElementById('live-python')) {
+          document.getElementById('live-python').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (activePage?.type === 'chapter-supplement') {
+          go(lessons[activePage.primaryIdx].id);
+          document.getElementById('live-python')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (originalLab) originalLab.call(labBtn);
+      };
+    }
     const archBtn = toolbar.querySelector('[data-track="archive"]');
     const mathBtn = toolbar.querySelector('[data-track="math"]');
     const pyBtn = toolbar.querySelector('[data-track="python"]');
@@ -1307,6 +1318,7 @@
     }
   }
   function renderSupplementPage(page){
+    if (running) stopPython();
     const main=document.getElementById('lesson');main.replaceChildren();main.className='remix-part1-page r8-supplement-page';
     main.append(r8el('div','eyebrow',page.partTitle+' ／ '+page.chDisplayTitle),r8el('h1','','第'+page.chNum+'章 補足学習（任意）'),
       r8el('p','goal','本文で扱い切れなかった用語の区別・仕様・初学者が疑問に思いやすい点。ここは学習進捗・必須問題の対象外です。'));
@@ -2148,6 +2160,37 @@ function restoredFirstDemo(kind,d) {
     art.append(aside);
   }
 
+  // A merged display page has one real Python runner, with the original lesson examples.
+  const mergedRunnerChoice = new Map();
+  function mountMergedRunner(page, main) {
+    const eligible = page.sections.filter(sid => examples[lessons[idxBySid.get(sid)]?.id]?.length);
+    if (!eligible.length) return;
+    const host = r8el('div', 'r8-merged-runner');
+    const label = r8el('label', '', '実験する小節');
+    label.htmlFor = 'live-section';
+    const select = document.createElement('select');
+    select.id = 'live-section';
+    for (const sid of eligible) {
+      const l = lessons[idxBySid.get(sid)];
+      select.add(new Option(secInfoBySid.get(sid).secNum + ' ' + l.title, sid));
+    }
+    const selected = pendingAnchorSid && eligible.includes(pendingAnchorSid) ? pendingAnchorSid :
+      (eligible.includes(mergedRunnerChoice.get(page.id)) ? mergedRunnerChoice.get(page.id) : eligible[0]);
+    select.value = selected;
+    const anchor = document.createElement('div');
+    anchor.hidden = true;
+    host.append(label, select, anchor);
+    main.append(host);
+    function show() {
+      if (running) stopPython();
+      host.querySelector('#live-python')?.remove();
+      mergedRunnerChoice.set(page.id, select.value);
+      mountRunner(idxBySid.get(select.value), anchor);
+    }
+    select.addEventListener('change', show);
+    show();
+  }
+
   function renderPart1Page(page) {
     const main = document.getElementById('lesson');
     main.innerHTML = '';
@@ -2302,6 +2345,9 @@ function restoredFirstDemo(kind,d) {
       else main.append(td);
     }
 
+    // Keep the existing real Python facility below the prose and above exercises.
+    mountMergedRunner(page, main);
+
     // Render Question Nav Chips (when >= 2 total questions)
     const totalQ = reqQs.length + optQs.length;
     if (totalQ >= 1) {
@@ -2428,6 +2474,7 @@ function restoredFirstDemo(kind,d) {
   window.nav = remixNav;
   const origRender = window.render;
   window.render = function () {
+    if (running) stopPython();
     const cur = lessons[index];
     if (activePage?.type==='chapter-supplement' && activePage.primaryIdx===index && location.hash.startsWith('#supplement/')) {remixNav(); renderSupplementPage(activePage);return;}
     if (cur && cur.track === 'python') {

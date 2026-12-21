@@ -424,21 +424,66 @@ def main():
                 cnt = page.locator(f'#lesson button[data-term="{tid}"]').count()
                 assert cnt == 1, (tsid, tid, cnt)
 
-        # 12. Footer prev/next matches TOC across all 70 Part I pages (spot check boundaries + full index walk)
-        walk_ok = page.evaluate("""() => {
+        # Real runner wiring: preserve every original example, one panel per merged page.
+        coverage = page.evaluate("""() => {
           const pages = window.__REMIX__.part1Pages;
+          let sections = 0, count = 0;
           window.__REMIX__.goPage(pages[0]);
-          for (let i = 0; i < pages.length - 1; i++) {
-            const nextBtn = document.querySelector('#lesson footer button.primary');
-            if (nextBtn.disabled) return { ok: false, at: i, reason: 'disabled early' };
-            nextBtn.click();
-            if (window.__REMIX__.activePage.id !== pages[i + 1].id) {
-              return { ok: false, at: i, got: window.__REMIX__.activePage.id, want: pages[i + 1].id };
+          for (const [i, pg] of pages.entries()) {
+            if (window.__REMIX__.activePage.id !== pg.id) return {bad: pg.id, reason:'footer route'};
+            const selector = document.getElementById('live-section');
+            const panels = document.querySelectorAll('#live-python');
+            if (!selector || panels.length !== 1 ||
+                JSON.stringify([...selector.options].map(o => o.value)) !== JSON.stringify(pg.sections))
+              return {bad: pg.id};
+            for (const option of selector.options) {
+              selector.value = option.value;
+              selector.dispatchEvent(new Event('change'));
+              const l = lessons.find(l => l.stable_id === option.value);
+              const list = document.getElementById('live-example');
+              if (list.options.length !== examples[l.id].length) return {bad: option.value};
+              sections++;
+              count += list.options.length;
+            }
+            if (i < pages.length - 1) {
+              const next = document.querySelector('#lesson footer button.primary');
+              if (!next || next.disabled) return {bad: pg.id, reason:'footer disabled'};
+              next.click();
             }
           }
-          return { ok: true, count: pages.length };
+          return {sections, count};
         }""")
-        assert walk_ok["ok"], walk_ok
+        assert coverage == {"sections": 129, "count": 444}, coverage
+        page.evaluate("() => window.__REMIX__.goToSid('run')")
+        page.locator("#live-section").select_option("run")
+        page.locator("#live-code").fill("print(123456)")
+        page.locator("#live-section").select_option("data-flow")
+        assert page.locator("#live-code").input_value() != "print(123456)"
+        page.locator("#live-section").select_option("run")
+        assert page.locator("#live-code").input_value() == "print(123456)"
+        # Test transport + output wiring without depending on the external Pyodide CDN.
+        # The stub is NOT a test of the Python runtime.
+        page.evaluate("""() => {
+          window.__nativeWorker = window.Worker;
+          window.Worker = class {
+            terminate() {}
+            postMessage({id, code}) {
+              if (code !== 'print(123456)') throw Error('wrong runner code');
+              this.onmessage({data:{id, kind:'result', result:{version:'test',
+                stdout:'123456', stderr:'', error:null}}});
+            }
+          };
+        }""")
+        page.locator("#live-run").click()
+        assert page.locator("#live-output").inner_text() == "123456"
+        page.locator("#live-restart").click()
+        page.evaluate("() => { window.Worker = window.__nativeWorker; delete window.__nativeWorker; }")
+        page.locator("#live-reset").click()
+        assert page.locator("#live-code").input_value() != "print(123456)"
+        page.evaluate("() => window.__REMIX__.goToSid('automation-mini')")
+        assert page.locator("#live-section").input_value() == "automation-mini"
+        assert "TemporaryDirectory" in page.locator("#live-code").input_value()
+        print("PASS runner coverage 129 sections / 444 examples, draft switch and mocked transport", flush=True)
 
         assert not errors, ("1280 errors", errors)
         ctx.close()
@@ -467,6 +512,11 @@ def main():
         ws = page.locator("#lesson-prose pre code").first.evaluate("el => getComputedStyle(el).whiteSpace")
         assert ws == "pre", ws
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1") is True
+        assert page.locator("#live-python").count() == 1
+        assert page.locator("#live-section").input_value() == "defaults"
+        page.locator("#live-section").select_option("arguments")
+        assert page.locator("#live-code").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
         page.screenshot(path=str(out / "master-393-c10.png"))
 
         page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")

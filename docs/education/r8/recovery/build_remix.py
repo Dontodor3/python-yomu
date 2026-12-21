@@ -296,6 +296,12 @@ def main():
             cand = apply_stage2a(cand, part1, stage2b)
             stage2c = json.loads((HERE / "part1-stage2c.json").read_text(encoding="utf-8"))
             cand = apply_stage2a(cand, part1, stage2c)
+            by_sid = {l["stable_id"]: l for l in cand if l.get("stable_id") in part1}
+            for fix in json.loads((HERE / "part1-context-fixes.json").read_text(encoding="utf-8")):
+                body = by_sid[fix["sid"]]["body"]
+                assert body.count(fix["old"]) == 1, ("context anchor", fix["sid"])
+                assert re.findall(r'data-reviewed-term="[^"]+"', fix["old"]) == re.findall(r'data-reviewed-term="[^"]+"', fix["new"])
+                by_sid[fix["sid"]]["body"] = body.replace(fix["old"], fix["new"], 1)
             for l in cand:
                 if l.get("stable_id") not in part1:
                     h = hashlib.sha256(json.dumps(l, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
@@ -305,6 +311,20 @@ def main():
 
             # Embed data & existing review-link addon
             result = original[: m.start(2)] + bc.encode(cand) + original[m.end(2) :]
+            # Preserve the existing runner and permit an explicit lesson and destination.
+            old_signature = "function mountRunner() {\n        const l = lessons[index],"
+            old_target = "const target = document.querySelector('main .exercise');"
+            assert result.count(old_signature) == result.count(old_target) == 1
+            result = result.replace(old_signature, "function mountRunner(lessonIndex = index, anchor = null) {\n        const l = lessons[lessonIndex],", 1)
+            result = result.replace(old_target, "const target = anchor || document.querySelector('main .exercise');", 1)
+            runner_match = re.search(r'(<script[^>]*id="runner-data"[^>]*>)(.*?)(</script>)', result, re.S)
+            assert runner_match
+            runner_data = json.loads(runner_match[2])
+            for sid, entries in json.loads((HERE / "part1-runner-additions.json").read_text(encoding="utf-8")).items():
+                lesson_id = by_sid[sid]["id"]
+                assert not runner_data.get(lesson_id), ("existing runner would be overwritten", sid)
+                runner_data[lesson_id] = entries
+            result = result[:runner_match.start(2)] + bc.encode(runner_data) + result[runner_match.end(2):]
             review = {
                 next(l["id"] for l in base if l.get("stable_id") == p["id"]) + "/" + str(p["index"]): p["review"]
                 for p in bc.PATCH["feedback"]

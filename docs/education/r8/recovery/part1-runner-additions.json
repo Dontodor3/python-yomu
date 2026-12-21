@@ -1,0 +1,52 @@
+{
+  "import-execution": [
+    {
+      "title": "読み込み時と直接実行時の違い",
+      "task": "本文のcalc.pyに相当するファイルを一時フォルダに作ります。同じモジュールを2回読み込んでも「読み込み」は1回だけか、最後の計算結果はいくつかを確認してください。前後のコードは一時ファイルの準備と片付けです。",
+      "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nimport sys\n\nwith TemporaryDirectory() as folder:\n    name = \"_yomu_calc_demo\"\n    Path(folder, name + \".py\").write_text(\n        \"print('読み込み')\\ndef fee(n):\\n    return n * 100\\n\"\n        \"if __name__ == '__main__':\\n    print(fee(3))\\n\",\n        encoding=\"utf-8\",\n    )\n    sys.path.insert(0, folder)\n    try:\n        sys.modules.pop(name, None)\n        import _yomu_calc_demo as calc\n        import _yomu_calc_demo as calc\n        print(calc.fee(2))\n    finally:\n        sys.modules.pop(name, None)\n        sys.path.remove(folder)"
+    }
+  ],
+  "file-io": [
+    {
+      "title": "文字列として読み込んで計算",
+      "task": "一時ファイルの文字列を読み、改行を含む表記と整数に変換した計算結果を比べます。",
+      "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"source.txt\").write_text(\"120\\n\", encoding='utf-8')\n    f = open(root / 'source.txt', 'r', encoding='utf-8')\n    text = f.read()\n    f.close()\n    print(repr(text))\n    print(int(text) * 2)"
+    },
+    {
+      "title": "新規ファイルを書き込む",
+      "task": "元のファイルと新しいファイルを別々に表示します。元の内容が変わらないか確認します。",
+      "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"source.txt\").write_text(\"旧データ\", encoding='utf-8')\n    f = open(root / 'result.txt', 'x', encoding='utf-8')\n    f.write('結果: 240')\n    f.close()\n    print((root / 'result.txt').read_text(encoding='utf-8'))\n    print((root / 'source.txt').read_text(encoding='utf-8'))"
+    }
+  ],
+  "with-file": [
+    {
+      "title": "withの内側と外側で閉鎖状態を見る",
+      "task": "本文と同じ一時ファイルで、withの内側と外側のf.closedを比べます。",
+      "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"note.txt\").write_text(\"青空\", encoding='utf-8')\n    with open(root / 'note.txt', 'r', encoding='utf-8') as f:\n        print(f.read())\n        print(f.closed)\n    print(f.closed)"
+    },
+    {
+      "title": "例外が起きても閉じる",
+      "task": "例外を意図的に発生させ、ファイルが閉じられたか確認します。",
+      "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"data.txt\").write_text(\"値\", encoding='utf-8')\n    try:\n        with open(root / 'data.txt', 'r', encoding='utf-8') as f:\n            raise ValueError('検査')\n    except ValueError:\n        print(f.closed)"
+    }
+  ],
+  "file-errors": [
+    {
+      "title": "存在しないファイルを読む",
+      "task": "ファイルが存在しない場合にどの経路が選ばれるか確かめます。",
+      "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    try:\n        with open(root / 'missing.txt', encoding='utf-8') as f:\n            print(f.read())\n    except FileNotFoundError:\n        print('入力なし')"
+    },
+    {
+      "title": "書き込み途中に例外が起きる",
+      "task": "一時ファイルだけを使います。例外後に以前の内容が残っているかを予測して確かめます。",
+      "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"out.txt\").write_text(\"以前の内容\", encoding='utf-8')\n    try:\n        with open(root / 'out.txt', 'w', encoding='utf-8') as f:\n            f.write('途中')\n            raise ValueError('停止')\n    except ValueError:\n        print((root / 'out.txt').read_text(encoding='utf-8'))"
+    }
+  ],
+  "automation-mini": [
+    {
+      "title": "総合実践：最初のAI案を試す",
+      "task": "本文の不完全な案です。4と7を合計した出力を確認し、入力の4を-4に変えたとき、仕様どおり拒否するか調べます。一時ファイルだけを使います。",
+      "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    (root / \"sales.csv\").write_text(\"amount\\n4\\n7\\n\", encoding='utf-8')\n    import csv, json\n    with open(root / 'sales.csv', encoding='utf-8', newline='') as f:\n        total = sum(int(row['amount']) for row in csv.DictReader(f))\n    with open(root / 'summary.json', 'x', encoding='utf-8') as f:\n        json.dump({'total': total}, f)\n    print((root / 'summary.json').read_text(encoding='utf-8'))\n    print((root / 'sales.csv').read_text(encoding='utf-8').strip())"
+    }
+  ]
+}
