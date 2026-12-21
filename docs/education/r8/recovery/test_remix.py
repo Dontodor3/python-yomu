@@ -110,6 +110,25 @@ def main():
         page.evaluate("() => window.__REMIX__.goToSid('run')")
         page.screenshot(path=str(out / "master-1280-p1-1.png"))
 
+        assert page.locator("#r8-header-nav").count() == 0
+        assert page.locator("#sec-run .remix-subsec-num").inner_text() == "1.1.1"
+        assert page.locator("#sec-data-flow .remix-subsec-num").inner_text() == "1.1.2"
+        assert page.locator("#sec-run .r8-subsec-goal").count() == 1
+        assert page.locator("#sec-run .worked .label", has_text="例の整理").count() == 0
+        disclosure = page.locator('.r8-page-disclosure[data-page="P-1.1"]')
+        if not disclosure.evaluate("el => el.open"):
+            disclosure.locator("summary").click()
+        page.locator('.r8-subsec-link[data-sid="data-flow"]').click()
+        assert page.evaluate("location.hash") == "#section/data-flow" 
+        assert page.locator("#sec-data-flow").bounding_box()["y"] >= 0
+        page.reload()
+        assert page.locator("#sec-data-flow").bounding_box()["y"] >= 0
+        page.locator("#section-search-open").click()
+        page.locator("#section-query").fill("1.1.2")
+        page.locator("#section-results button", has_text="1.1.2").first.click()
+        assert page.locator("#sec-data-flow").bounding_box()["y"] >= 0
+        page.evaluate("() => window.__REMIX__.goToSid('run')")
+
         # 3. Verify total required vs optional questions in live data == 166 / 492 (658 total)
         q_stats = page.evaluate("""() => {
           const p1 = new Set(window.__REMIX__.part1Pages.flatMap(p => p.sections));
@@ -149,7 +168,7 @@ def main():
         assert page.evaluate("() => location.hash") == "#supplement/C01"
         page.reload()
         assert page.locator(".r8-supplement-page").is_visible()
-        page.locator("#r8-header-prev").click()
+        page.get_by_role("button", name="章末問題へ戻る", exact=True).click()
         assert page.evaluate("() => window.__REMIX__.activePage.type") == "chapter-check"
         page.evaluate("() => window.__REMIX__.goToSid('recursion')")
         trace = page.locator("#sec-recursion .r8-trace")
@@ -158,9 +177,11 @@ def main():
         trace.get_by_role("button", name="次の段階", exact=True).click()
         assert trace.locator(".r8-trace-state").inner_text() != old_state
         page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
-        assert page.locator("#r8-header-next").is_visible()
-        assert page.locator("#r8-header-next").bounding_box()["y"] >= 0
-        page.locator("#r8-header-next").click()
+        assert page.locator("#r8-header-nav").count() == 0
+        for tool in ("#section-search-open", "#remix-ref-open", "#glossary-open"):
+            assert page.locator(tool).is_visible()
+            assert 0 <= page.locator(tool).bounding_box()["y"] < 100
+        page.locator("#lesson footer button.primary").click()
         assert page.evaluate("() => window.__REMIX__.activePage.type") == "chapter-check"
         page.evaluate("() => window.__REMIX__.goToSid('value')")
         old_case = page.locator("#sec-value .r8-old-case").first
@@ -384,13 +405,23 @@ def main():
         page.locator("#remix-toc-toggle").click()
         assert page.locator("#nav").evaluate("el => el.classList.contains('drawer-open')") is True
         page.locator('.remix-chapter[data-chapter="C10"] > summary').click()
-        page.locator('.remix-chapter[data-chapter="C10"] button.remix-lesson-btn', has_text="引数の指定と既定値の共有").click()
+        page.locator('.remix-chapter[data-chapter="C10"] .r8-page-disclosure > summary[aria-label*="引数の指定と既定値の共有"]').click()
+        page.locator('.remix-chapter[data-chapter="C10"] .r8-subsec-link[data-sid="defaults"]').click()
         assert page.locator("#nav").evaluate("el => el.classList.contains('drawer-open')") is False
         page.wait_for_timeout(200)
         ws = page.locator("#lesson-prose pre code").first.evaluate("el => getComputedStyle(el).whiteSpace")
         assert ws == "pre", ws
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1") is True
         page.screenshot(path=str(out / "master-393-c10.png"))
+
+        page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
+        for tool in ("#remix-toc-toggle", "#section-search-open", "#remix-ref-open", "#glossary-open"):
+            assert page.locator(tool).is_visible()
+            assert 0 <= page.locator(tool).bounding_box()["y"] < 100
+        assert page.locator("#r8-header-nav").count() == 0
+        page.locator("#remix-ref-open").click()
+        assert page.locator("#remix-ref-dialog").is_visible()
+        page.locator("#remix-ref-close").click()
 
         # Repeat answer/review/back on the mobile viewport, including restored feedback.
         page.evaluate("() => window.__REMIX__.goToSid('syntax-check')")
@@ -413,3 +444,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

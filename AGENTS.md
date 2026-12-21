@@ -1,3 +1,8 @@
+# 最優先の最新指示（2026-12-21）
+- 第Ⅰ部の再改善を開始。最新の HANDOFF.md、docs/education/r8/recovery/part1-improvement-plan.md、WORKFLOW.md 冒頭を優先。後続の旧指示と矛盾した場合は最新指示を適用。
+- 独立AI審査・限定再審査・最終審査・正式公開前の独立審査をすべて禁止。著者点検と必要最小限の自動検査のみ。実原稿・旧版の有用な情報を保全し、形式・数量達成で教育品質を判定しない。
+- 第Ⅱ部・独立情報数学コース・main・gh-pages・ロックを変更しない。正式公開禁止。
+
 # Pythonを読む｜R8 運用 B・H1・M2・P2（2026-12-18）
 正本 rebuild/r8。最新HEAD、HANDOFF.mdと docs/education/r8/ の WORKFLOW.md 冒頭、CONTINUITY.md、PROGRESS.json 冒頭の current_operation を確認。RECOVERY-LOCK.json、RECOVERY-POLICY.md、recovery/QUALITY-OPERATING-MODE.md を適用。既読で版が変わらない規約・履歴・検査ログは再投入しない。R7の教育資産を保持し、旧運用に優先。
 ## B　制作中の独立AI審査はゼロ

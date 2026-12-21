@@ -63,7 +63,7 @@
       pageById.set(pageObj.id, pageObj);
       sids.forEach((sid, subIdx) => {
         pageBySid.set(sid, pageObj);
-        secInfoBySid.set(sid, { page: pageObj, chNum, secNum: sids.length > 1 ? `${pg.num}-${subIdx + 1}` : pg.num });
+        secInfoBySid.set(sid, { page: pageObj, chNum, secNum: `${pg.num}.${subIdx + 1}` });
       });
     });
     const check = chEntry.pages.at(-1);
@@ -125,6 +125,7 @@
     collapsed: false,
     openParts: { A: true, B: false },
     openChapters: { C01: true },
+    openPages: {},
   };
   let ui = { ...defaultState };
   try {
@@ -133,6 +134,7 @@
       ui.collapsed = Boolean(saved.collapsed);
       ui.openParts = { A: true, B: false, ...(saved.openParts || {}) };
       ui.openChapters = { ...(saved.openChapters || {}) };
+      ui.openPages = { ...(saved.openPages || {}) };
     }
   } catch (e) {}
 
@@ -180,7 +182,8 @@
     const navEl = document.getElementById('nav');
     if (isMobile()) {
       const open = navEl.classList.contains('drawer-open');
-      toggleBtn.textContent = open ? '✕ 目次を閉じる' : '☰ 目次';
+      toggleBtn.textContent = '目次';
+      toggleBtn.setAttribute('aria-label', open ? '目次を閉じる' : '目次を開く');
       toggleBtn.setAttribute('aria-expanded', String(open));
       backdrop.classList.toggle('is-open', open);
     } else {
@@ -267,7 +270,7 @@
           b.textContent = info ? info.secNum : '節へ';
           b.addEventListener('click', () => {
             refDialog.close();
-            go(targetIdx);
+            if(info?.page?.partId==='A') goPage(info.page,sid); else go(targetIdx);
           });
           td3.append(b);
         }
@@ -327,11 +330,69 @@
 
     toolbar.innerHTML = '';
     if (pyBtn) pyBtn.remove();
-    toolbar.append(normalBtn, refBtn, sep);
-    if (searchBtn) toolbar.append(searchBtn);
-    if (recBtn) toolbar.append(recBtn);
-    if (labBtn) toolbar.append(labBtn);
-    toolbar.append(extra);
+    toolbar.append(normalBtn, extra);
+    // Keep the already-wired original buttons; do not duplicate dialog IDs or handlers.
+    const glossaryBtn = document.getElementById('glossary-open');
+    if (searchBtn) searchBtn.textContent = '節検索';
+    const tools = document.createElement('div');
+    tools.className = 'r8-sticky-tools';
+    if (searchBtn) tools.append(searchBtn);
+    if (glossaryBtn) tools.append(glossaryBtn);
+    tools.append(refBtn);
+    const more = document.createElement('details');
+    more.className = 'r8-tool-more';
+    const moreSummary = document.createElement('summary');
+    moreSummary.textContent = 'その他';
+    const morePanel = document.createElement('div');
+    morePanel.className = 'r8-tool-panel';
+    for (const b of [recBtn, labBtn]) if (b) {
+      morePanel.append(b);
+      b.addEventListener('click', () => { more.open = false; });
+    }
+    more.append(moreSummary, morePanel);
+    tools.append(more);
+    if (headerBar) headerBar.append(tools);
+    document.addEventListener('click', e => { if (!more.contains(e.target)) more.open = false; });
+    document.addEventListener('keydown', e => { if(e.key==='Escape' && more.open) { more.open=false; moreSummary.focus(); } });
+    const header = headerBar?.closest('header');
+    if (header && typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => document.documentElement.style.setProperty('--rmx-header-h', header.offsetHeight+'px')).observe(header);
+    }
+    if (searchBtn) installNumberedSearch(searchBtn);
+  }
+
+  function installNumberedSearch(button) {
+    const dialog = document.getElementById('section-search');
+    const query = document.getElementById('section-query');
+    const results = document.getElementById('section-results');
+    const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase();
+    let cachedCatalog;
+    function find() {
+      const words = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
+      cachedCatalog ||= lessons.map((l, i) => {
+        const info = secInfoBySid.get(l.stable_id);
+        const number = info?.secNum || l.id;
+        const title = normalize(number+' '+l.id+' '+l.title);
+        const keys = normalize((l.terms || []).map(k => (terms[k]?.name || '')+' '+(terms[k]?.en || '')).join(' '));
+        const template = document.createElement('template'); template.innerHTML=l.body || '';
+        const body = normalize(l.goal+' '+template.content.textContent);
+        return {l,i,info,number,title,keys,body};
+      });
+      const catalog=cachedCatalog.map(a=>({...a,score:words.reduce((n,w) => n+(a.title.includes(w)?10:a.keys.includes(w)?4:a.body.includes(w)?1:-1000),0)})).filter(a=>a.score>=0).sort((a,b)=>b.score-a.score || a.i-b.i);
+      results.replaceChildren();
+      document.getElementById('section-count').textContent = catalog.length+' 件';
+      for (const {l,i,info,number} of catalog) {
+        const b = document.createElement('button'); b.type='button';
+        const title = document.createElement('span'); title.textContent=number+' '+l.title;
+        const meta = document.createElement('small'); meta.textContent=(info?.page?.partTitle || (l.track==='math'?'情報数学':'旧資料'))+'｜'+l.goal;
+        b.append(title,meta);
+        b.onclick=()=>{dialog.close(); if(info?.page?.partId==='A') goPage(info.page,l.stable_id); else go(i);};
+        results.append(b);
+      }
+    }
+    // Replace the legacy search binding, retaining the existing dialog and search corpus.
+    query.oninput=find;
+    button.onclick=()=>{query.value='';find();dialog.showModal();query.focus();};
   }
 
   function syncModeButtons() {
@@ -430,6 +491,7 @@
         expandAll.addEventListener('click', () => {
           ui.openParts = { A: true, B: true };
           displayChapters.forEach((c) => (ui.openChapters[c.id] = true));
+          displayPages.forEach(p => ui.openPages[p.id] = true);
           saveUI();
           remixNav();
         });
@@ -440,6 +502,7 @@
           if (activePage) {
             ui.openParts = { A: activePage.partId === 'A', B: activePage.partId === 'B' };
             ui.openChapters = { [activePage.chId]: true };
+            ui.openPages = { [activePage.id]: true };
           }
           saveUI();
           remixNav();
@@ -558,7 +621,29 @@
                 goPage(pg);
                 if (isMobile()) closeDrawer();
               });
-              list.append(b);
+              if (pg.partId === 'A' && pg.sections.length) {
+                const disclosure = document.createElement('details');
+                disclosure.className = 'r8-page-disclosure';
+                disclosure.dataset.page = pg.id;
+                disclosure.open = Boolean(ui.openPages[pg.id] ?? (activePage?.id === pg.id));
+                disclosure.addEventListener('toggle', () => {
+                  ui.openPages[pg.id] = disclosure.open; saveUI();
+                });
+                const summary = document.createElement('summary');
+                summary.setAttribute('aria-label', pg.num+' '+pg.title+' の小節を表示');
+                summary.textContent = '小節を表示';
+                if(activePage?.id===pg.id) summary.classList.add('is-current');
+                disclosure.append(summary);
+                for (const sid of pg.sections) {
+                  const sub = document.createElement('button'); sub.type='button';
+                  sub.className='r8-subsec-link'; sub.dataset.sid=sid;
+                  const info = secInfoBySid.get(sid);
+                  sub.textContent=info.secNum+' '+lessons[idxBySid.get(sid)].title;
+                  sub.addEventListener('click',()=>{goPage(pg,sid);if(isMobile())closeDrawer();});
+                  disclosure.append(sub);
+                }
+                const group = r8el('div','r8-page-group'); group.append(b,disclosure); list.append(group);
+              } else list.append(b);
             });
             cDetails.append(list);
             pBody.append(cDetails);
@@ -727,7 +812,7 @@
     if (!proseRoot || typeof terms === 'undefined' || typeof makeTermLink !== 'function') return [];
     const forbidden = 'h1,h2,h3,h4,h5,h6,summary,pre,svg,button,a,[data-no-term],.demo,.edu-terminal,.exercise,.remix-fast-banner,.remix-part2-notice,.remix-part-complete,.line-guide,.remix-page-terms,.r8-interactive' + (page.type==='chapter-supplement' ? '' : ',.r8-faq');
     // 本文を優先。部・章の案内で、実際の本文の初出を消費しない。
-    const roots = [...proseRoot.querySelectorAll('#lesson-prose'), ...proseRoot.querySelectorAll('.remix-part-intro,.remix-chapter-intro,.goal')];
+    const roots = [...proseRoot.querySelectorAll('#lesson-prose'), ...proseRoot.querySelectorAll('.remix-part-intro,.remix-chapter-intro,.goal,.r8-subsec-goal')];
     const linked = new Set(), linkedLabels = new Set();
     const preferred = new Set(page.sections.flatMap(sid => lessons[idxBySid.get(sid)]?.terms || []));
     const labelOf = name => name.replace(/[（(][^）)]*[）)]/g, '').trim();
@@ -767,6 +852,7 @@
       for (const node of nodes) {
         const parent=node.parentElement;
         if (!parent || !root.contains(node) || parent.closest(forbidden)) continue;
+        if(root.id==='lesson-prose' && parent.closest('.r8-subsec-goal')) continue;
         if (!parent.closest('p,li,dt,dd,figcaption,td,th,.goal')) continue;
         const mark=parent.closest('[data-reviewed-term]');
         if (mark && terms[mark.dataset.reviewedTerm]) {
@@ -1123,7 +1209,7 @@
     });
 
     footer.append(prevBtn, posLabel, sel, nextBtn);
-    updateHeaderNavigation(route, pos, page);
+
 
     // Part I completion notice at end of Part I or Fast Track
     if (cur.track === 'python' && (!activePage || activePage.partId === 'A') && pos === route.length - 1) {
@@ -1213,22 +1299,6 @@
 
   function r8el(tag, cls, str) {const el=document.createElement(tag); if(cls)el.className=cls;if(str!==undefined)el.textContent=str;return el;}
   function r8button(text, onClick) {const b=r8el('button','',text);b.type='button';b.addEventListener('click',onClick);return b;}
-  function updateHeaderNavigation(route,pos,page) {
-    const bar=document.querySelector('body > header .bar');if(!bar)return;
-    let nav=document.getElementById('r8-header-nav');
-    if(!nav){nav=r8el('nav','r8-header-nav');nav.id='r8-header-nav';nav.setAttribute('aria-label','ページ移動');bar.append(nav);}
-    nav.replaceChildren();
-    function jump(p){if(typeof p==='number')go(p);else if(p)goPage(p);}
-    const sup=page?.type==='chapter-supplement';
-    const check=sup?pageById.get(page.chapterCheck):null;
-    const checkPos=sup?part1Pages.indexOf(check):-1;
-    const prev=sup?check:route[pos-1],next=sup?part1Pages[checkPos+1]:route[pos+1];
-    const back=r8button('‹ 前へ',()=>jump(prev));back.disabled=prev===undefined;
-    back.id='r8-header-prev';back.setAttribute('aria-label',sup?'章末問題へ戻る':'前のページ');
-    const label=r8el('span','r8-header-position',sup?'第'+page.chNum+'章 補足':page?page.num+' '+page.title:pos>=0?(pos+1)+' / '+route.length:'案内');label.title=label.textContent;
-    const forward=r8button('次へ ›',()=>jump(next));forward.disabled=next===undefined;forward.id='r8-header-next';forward.setAttribute('aria-label','次のページ');
-    nav.append(back,label,forward);
-  }
   function appendQA(parent,pairs,expanded=false) {
     if(!pairs?.length)return;
     for(const [q,a] of pairs){
@@ -1248,7 +1318,7 @@
     const check=pageById.get(page.chapterCheck),pos=part1Pages.indexOf(check);
     const foot=r8el('footer');foot.append(r8button('章末問題へ戻る',()=>goPage(check)));
     if(part1Pages[pos+1])foot.append(r8button('次の章へ',()=>goPage(part1Pages[pos+1])));main.append(foot);
-    updateHeaderNavigation(part1Pages,pos,page);updateRouteProgress();
+    updateRouteProgress();
   }
   function mountTrace(parent, spec){
     const [title,prompt,label,lines,steps]=spec;const block=r8el('section','r8-interactive r8-trace');
@@ -2002,6 +2072,22 @@ function restoredFirstDemo(kind,d) {
         throw new Error('Unknown Chapter 2 demo: ' + kind);
       }
 
+  function appendSubsectionHeading(art,l,sid) {
+    const h = r8el('h2','remix-subsec-heading');
+    h.append(r8el('span','remix-subsec-num',secInfoBySid.get(sid).secNum),document.createTextNode(' '+l.title));
+    art.append(h);
+    if(l.goal) art.append(r8el('p','r8-subsec-goal','到達目標：'+l.goal));
+  }
+  function appendRealExample(art,l) {
+    if (!l.example) return;
+    const redundant = l.example.startsWith('この節の到達目標：') &&
+      l.example.slice('この節の到達目標：'.length).trim() === (l.goal || '').trim();
+    if(redundant) return;
+    const aside = r8el('aside','worked');
+    aside.innerHTML='<div class="label">例の整理</div><p>'+l.example+'</p>';
+    art.append(aside);
+  }
+
   function renderPart1Page(page) {
     const main = document.getElementById('lesson');
     main.innerHTML = '';
@@ -2044,7 +2130,7 @@ function restoredFirstDemo(kind,d) {
 
     if (page.pageIntro) {
       const g = document.createElement('div');
-      g.className = 'goal';
+      g.className = 'goal r8-page-intro';
       g.textContent = page.pageIntro;
       main.append(g);
     }
@@ -2072,26 +2158,12 @@ function restoredFirstDemo(kind,d) {
         art.className = 'remix-subsec';
         art.id = `sec-${sid}`;
         art.dataset.sid = sid;
-        if (page.sections.length > 1) {
-          const sh = document.createElement('h2');
-          sh.className = 'remix-subsec-heading';
-          const snum = document.createElement('span');
-          snum.className = 'remix-subsec-num';
-          snum.textContent = `${page.num}-${subIdx + 1}`;
-          sh.append(snum, document.createTextNode(' ' + l.title));
-          art.append(sh);
-        }
+        appendSubsectionHeading(art, l, sid);
         const bodyWrap = document.createElement('div');
         bodyWrap.className = 'remix-subsec-body';
         bodyWrap.innerHTML = bodyWithDemo(l);
         art.append(bodyWrap);
-
-        if (l.example) {
-          const aside = document.createElement('aside');
-          aside.className = 'worked';
-          aside.innerHTML = `<div class="label">例の整理</div><p>${l.example}</p>`;
-          art.append(aside);
-        }
+        appendRealExample(art,l);
         appendEnrichment(art,sid);
         appendSupplement(art, l);
         proseDiv.append(art);
@@ -2124,8 +2196,11 @@ function restoredFirstDemo(kind,d) {
         const art = document.createElement('article');
         art.className = 'remix-subsec';
         art.id = `sec-${sid}`;
-        art.innerHTML = `<div class="remix-subsec-body">${bodyWithDemo(l)}</div>` +
-          (l.example ? `<aside class="worked"><div class="label">例の整理</div><p>${l.example}</p></aside>` : '');
+        art.dataset.sid = sid;
+        appendSubsectionHeading(art,l,sid);
+        const bodyWrap = r8el('div','remix-subsec-body');
+        bodyWrap.innerHTML=bodyWithDemo(l); art.append(bodyWrap);
+        appendRealExample(art,l);
         appendEnrichment(art,sid);
         appendSupplement(art, l);
         proseDiv.append(art);
@@ -2277,11 +2352,13 @@ function restoredFirstDemo(kind,d) {
     if (!pg) return;
     activePage = pg;
     pendingAnchorSid = scrollSid || null;
+    ui.openPages[pg.id] = true; saveUI();
     index = pg.primaryIdx;
+    document.getElementById('guide-open')?.removeAttribute('aria-current');
     if (pg.type !== 'chapter-supplement' && typeof last !== 'undefined') last[lessons[index].track] = index;
     try {
-      const hash = pg.type==='chapter-supplement' ? '#supplement/'+pg.chId : '#lesson/' + lessons[index].id;
-      if (location.hash !== hash) history.pushState(null, '', hash);
+      const hash = pg.type==='chapter-supplement' ? '#supplement/'+pg.chId : (scrollSid && pg.partId==='A' ? '#section/'+scrollSid : '#lesson/'+lessons[index].id);
+      if (location.hash !== hash && !(scrollSid && location.hash==='#lesson/'+lessons[idxBySid.get(scrollSid)]?.id)) history.pushState(null, '', hash);
     } catch {}
     render();
     if (!scrollSid) window.scrollTo(0, 0);
@@ -2340,7 +2417,16 @@ function restoredFirstDemo(kind,d) {
   if (initCur && initCur.track === 'python' && initCur.stable_id && pageBySid.has(initCur.stable_id)) {
     activePage = pageBySid.get(initCur.stable_id);
   }
+  function followSubsection(){
+    const explicit=location.hash.startsWith('#section/');
+    if(!explicit && !location.hash.startsWith('#lesson/'))return false;
+    const target=lessons[explicit?idxBySid.get(location.hash.slice(9)):idxById.get(location.hash.slice(8))];
+    const pg=target && pageBySid.get(target.stable_id);
+    if(pg?.partId!=='A')return false;
+    goPage(pg,explicit || target.stable_id!==pg.sections[0] ? target.stable_id : undefined);return true;
+  }
   function followSupplement(){const p=pageById.get('SUP-'+location.hash.slice(12));if(location.hash.startsWith('#supplement/') && p){activePage=p; index=p.primaryIdx; document.getElementById('guide-open')?.removeAttribute('aria-current');remixNav();renderSupplementPage(p);window.scrollTo(0,0);}else if(activePage?.type==='chapter-supplement'&&location.hash.startsWith('#lesson/'))window.go(location.hash.slice(8));}
-  window.addEventListener('hashchange', followSupplement);window.addEventListener('popstate', followSupplement);
-  if(location.hash.startsWith('#supplement/')) followSupplement(); else window.render();
+  window.addEventListener('hashchange', () => {if(!followSubsection())followSupplement();});
+  if(location.hash.startsWith('#supplement/')) followSupplement(); else if(!followSubsection()) window.render();
 })();
+

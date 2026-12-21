@@ -1013,10 +1013,6 @@ body.remix-enabled .line-guide br {
 
 /* Chapter supplements and interactive examples, R8 Part I. */
 body.remix-enabled > header .bar {min-height:54px;box-sizing:border-box;}
-.r8-header-nav {display:flex;align-items:center;gap:6px;min-width:0;flex:0 1 390px;}
-.r8-header-nav button {background:#fff;color:#14364a;border:1px solid #c3d6e0;border-radius:6px;padding:5px 10px;min-height:36px;white-space:nowrap;flex:none;cursor:pointer;font-weight:650;font-size:13px;}
-.r8-header-nav button:disabled {opacity:.38;cursor:default;}
-.r8-header-position {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;font-size:12px;text-align:center;color:#fff;}
 .r8-chapter-supplement-link,.r8-supplement-jumps {border:1px solid #cadbe5;background:#f4f9fc;padding:14px;border-radius:8px;margin:18px 0;}
 .r8-chapter-supplement-link h2,.r8-supplement-jumps h2 {font-size:17px;margin:0 0 8px;}
 .r8-chapter-supplement-link button,.r8-supplement-jumps button,.r8-trace-controls button {border:1px solid #8aacbe;background:#fff;color:#164b68;padding:7px 12px;border-radius:6px;cursor:pointer;font-weight:600;}
@@ -1049,19 +1045,59 @@ body.remix-enabled > header .bar {min-height:54px;box-sizing:border-box;}
 .r8-c2-content td,.r8-c2-content th,.r8-old-visual td,.r8-old-visual th {border:1px solid #bfcfd9;padding:5px 8px;}
 body.remix-enabled main#lesson [id] {scroll-margin-top:calc(var(--rmx-header-h) + 12px);}
 @media(max-width:700px){
-  :root {--rmx-header-h:100px;}
   body.remix-enabled > header .bar {flex-wrap:wrap;padding:6px 10px;gap:4px;}
-  .r8-header-nav {flex:1 0 100%;gap:6px;min-width:0;}
-  .r8-header-nav button {min-height:39px;padding:5px 12px;}
-  .r8-header-position {font-size:12px;}
   .r8-interactive {padding:9px;}
 }
 
 .r8-trace-comparison .r8-trace-controls button[aria-pressed="true"] {background:#1d5d82;color:#fff;border-color:#1d5d82;}
-body:has(#course-guide) #r8-header-nav {display:none;}
 
-@media(min-width:701px){:root{--rmx-header-h:64px;}}
 .r8-c2-content .edu-photo-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
 .r8-c2-content .edu-photo-areas section{min-width:0;padding:6px;border:1px solid #bfcfd9;border-radius:6px;}
 .r8-c2-content .edu-photo{display:inline-block;margin:5px;}
 .r8-c2-content .edu-photo svg{display:block;max-width:100%;height:auto;}
+
+
+/* Stage 1: permanent reading tools, compact touch bar, and nested section TOC. */
+.r8-sticky-tools {display:flex;align-items:center;gap:6px;min-width:0;}
+.r8-sticky-tools button,.r8-tool-more>summary {
+  border:1px solid #9ab4c3;border-radius:6px;background:rgba(255,255,255,.12);
+  color:#fff;font:600 13px/1.3 system-ui,sans-serif;padding:8px 10px;cursor:pointer;white-space:nowrap;
+}
+.r8-sticky-tools button:hover,.r8-tool-more>summary:hover {background:#365a70;}
+.r8-sticky-tools button:focus-visible,.r8-tool-more>summary:focus-visible {outline:2px solid #9bd1f2;outline-offset:2px;}
+.r8-tool-more {position:relative;margin:0;padding:0;border:0;background:transparent;}
+.r8-tool-more>summary {display:block;list-style:none;}
+.r8-tool-more>summary::-webkit-details-marker {display:none;}
+.r8-tool-panel {position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #cadbe5;box-shadow:0 5px 18px #142c4730;border-radius:8px;padding:6px;min-width:160px;display:grid;gap:4px;}
+.r8-tool-panel button {background:#fff;color:#14364a;text-align:left;}
+.r8-tool-panel button:hover {background:#e7f2f8;}
+.r8-page-disclosure {margin:0;border:0;padding:0;background:transparent;min-width:0;}
+.r8-page-disclosure>summary {list-style:none;cursor:pointer;font-size:13px;line-height:1.5;padding:6px 4px;border-radius:5px;overflow-wrap:anywhere;}
+.r8-page-disclosure>summary::-webkit-details-marker {display:none;}
+.r8-page-disclosure>summary::before {content:'▸';margin-right:5px;color:var(--rmx-muted);}
+.r8-page-disclosure[open]>summary::before {content:'▾';}
+.r8-page-disclosure>summary.is-current {background:var(--rmx-accent-soft);color:#124664;font-weight:700;}
+body.remix-enabled #nav .r8-page-disclosure>button {margin-left:9px;width:calc(100% - 9px);border-left:2px solid #cadbe5;background:transparent;color:var(--rmx-ink);text-align:left;white-space:normal;overflow-wrap:anywhere;}
+body.remix-enabled #nav .r8-subsec-link {display:block;border:0;padding:6px 8px;font:inherit;font-size:12px;line-height:1.45;cursor:pointer;}
+body.remix-enabled #nav .r8-subsec-link:hover {background:var(--rmx-accent-soft);}
+.r8-subsec-goal {margin:0 0 16px;padding:7px 10px;border-left:3px solid #b6d0df;color:#415865;font-size:14px;}
+.remix-subsec-num {background:transparent;border-radius:0;padding:0;color:var(--rmx-accent);font-size:inherit;}
+@media(max-width:900px) {
+  body.remix-enabled > header .bar {flex-wrap:nowrap;gap:4px;padding:5px 8px;min-height:54px;}
+  body.remix-enabled > header .brand {display:none;}
+  #remix-toc-toggle {font-size:12px;padding:8px 5px;min-height:42px;}
+  .r8-sticky-tools {flex:1;gap:4px;justify-content:space-between;}
+  .r8-sticky-tools button,.r8-tool-more>summary,body.remix-enabled .r8-sticky-tools .glossary-top {font-size:12px;padding:7px 5px;min-height:42px;display:flex;align-items:center;justify-content:center;}
+  .r8-tool-panel button {width:100%;justify-content:flex-start;}
+  body.remix-enabled #nav .r8-page-disclosure>summary,body.remix-enabled #nav .r8-subsec-link {min-height:44px;font-size:14px;padding:10px 6px;}
+  body.remix-enabled #nav .r8-page-disclosure>button.remix-lesson-btn {min-height:40px;}
+}
+@media(max-width:350px) {
+  body.remix-enabled > header .bar {padding:5px 3px;gap:3px;}
+  .r8-sticky-tools {gap:3px;}
+  .r8-sticky-tools button,.r8-tool-more>summary,body.remix-enabled .r8-sticky-tools .glossary-top {padding:5px 3px;font-size:11px;}
+}
+.r8-page-group {min-width:0;border-bottom:1px solid #edf1f4;padding-bottom:3px;}
+.r8-page-group>.r8-page-disclosure>summary {margin-left:12px;font-size:11px;padding:4px 6px;color:var(--rmx-muted);}
+.r8-page-group>.r8-page-disclosure[open]>summary {color:var(--rmx-accent);}
+@media(max-width:900px){.r8-page-group>.r8-page-disclosure>summary{min-height:38px;padding:8px;font-size:12px;}}
