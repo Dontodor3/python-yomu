@@ -86,6 +86,9 @@ def main():
         # Actual first appropriate occurrence, not only duplicate count.
         for tid in ("ai", "program", "data", "processing"):
             assert page.locator(f'#lesson button[data-term="{tid}"]').count() == 1
+        # Part/chapter introductory notices must not consume the first link in lesson prose.
+        for tid in ("data", "processing"):
+            assert page.locator(f'#lesson-prose button[data-term="{tid}"]').count() == 1
         page.evaluate("() => window.__REMIX__.goToSid('precedence')")
         sup = page.locator("#sec-precedence details.remix-supplement")
         assert sup.count() == 1
