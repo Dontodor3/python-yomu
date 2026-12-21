@@ -1310,7 +1310,23 @@
     const main=document.getElementById('lesson');main.replaceChildren();main.className='remix-part1-page r8-supplement-page';
     main.append(r8el('div','eyebrow',page.partTitle+' ／ '+page.chDisplayTitle),r8el('h1','','第'+page.chNum+'章 補足学習（任意）'),
       r8el('p','goal','本文で扱い切れなかった用語の区別・仕様・初学者が疑問に思いやすい点。ここは学習進捗・必須問題の対象外です。'));
-    const list=r8el('section','r8-supplement-questions');list.id='lesson-prose';appendQA(list,ENRICH.chapters[page.chId]||[],true);main.append(list);applyPageGlossaryLinks(page,main);
+    const list=r8el('section','r8-supplement-questions');list.id='lesson-prose';
+    const topics=ENRICH.details?.[page.chId]||[];
+    if(topics.length){
+      const toc=r8el('nav','r8-detail-toc');toc.setAttribute('aria-label','詳細補足の目次');
+      toc.append(r8el('h2','','詳細補足の目次'));
+      for(const t of topics)toc.append(r8button(t.title,()=>goSupplementTopic(page.chId,t.id)));
+      list.append(toc);
+      for(const t of topics){
+        const article=r8el('article','r8-detail-topic');article.id='supp-'+t.id;
+        article.append(r8el('h2','',t.title));
+        const content=r8el('div','r8-detail-content');content.innerHTML=t.html;article.append(content);
+        const links=r8el('div','r8-detail-links');
+        for(const sid of t.sids){const info=secInfoBySid.get(sid);if(info)links.append(r8button('本文 '+info.secNum+' '+lessons[idxBySid.get(sid)].title,()=>goPage(info.page,sid)));}
+        article.append(links);list.append(article);
+      }
+    }else appendQA(list,ENRICH.chapters[page.chId]||[],true);
+    main.append(list);applyPageGlossaryLinks(page,main);
     const ch=displayChapters.find(c=>c.id===page.chId&&c.partId==='A');
     const links=r8el('section','r8-supplement-jumps');links.append(r8el('h2','','本文へ戻る'));
     for(const p of ch.pages.filter(p=>p.type==='lesson'))links.append(r8button(p.num+' '+p.title,()=>goPage(p)));
@@ -1319,6 +1335,14 @@
     const foot=r8el('footer');foot.append(r8button('章末問題へ戻る',()=>goPage(check)));
     if(part1Pages[pos+1])foot.append(r8button('次の章へ',()=>goPage(part1Pages[pos+1])));main.append(foot);
     updateRouteProgress();
+    const topicId=location.hash.split('/')[2];
+    if(topicId&&topics.some(t=>t.id===topicId))document.getElementById('supp-'+topicId)?.scrollIntoView({block:'start'});
+  }
+  function goSupplementTopic(chId,topicId){
+    const p=pageById.get('SUP-'+chId);
+    if(!p||!(ENRICH.details?.[chId]||[]).some(t=>t.id===topicId))return;
+    history.pushState(null,'','#supplement/'+chId+'/'+topicId);
+    followSupplement();
   }
   function mountTrace(parent, spec){
     const [title,prompt,label,lines,steps]=spec;const block=r8el('section','r8-interactive r8-trace');
@@ -1435,6 +1459,13 @@ function restoredFirstDemo(kind,d) {
   function appendEnrichment(art,sid){
     const firstKinds={run:['photo'], 'data-flow':['flow'], 'number-model':['bits']}[sid] || [];
     for(const kind of firstKinds){const box=r8el('details','r8-interactive r8-old-case');const content=r8el('div','r8-c2-content');box.append(r8el('summary','','操作図解を開く'),content);art.append(box);restoredFirstDemo(kind,content);box.querySelector('summary').textContent=content.querySelector('.label')?.textContent||'操作図解';}
+    const chId=pageBySid.get(sid)?.chId;
+    const topics=(ENRICH.details?.[chId]||[]).filter(t=>t.sids.includes(sid));
+    if(topics.length){
+      const box=r8el('div','r8-detail-links');box.append(r8el('strong','','さらに詳しく（任意）'));
+      for(const t of topics)box.append(r8button(t.title,()=>goSupplementTopic(chId,t.id)));
+      art.append(box);
+    }
     if(ENRICH.faqs[sid]?.length){const faq=r8el('div','r8-inline-faq');appendQA(faq,ENRICH.faqs[sid]);art.append(faq);}
     if(ENRICH.widgets[sid])mountTrace(art,ENRICH.widgets[sid]);
     for(const entry of ENRICH.legacy[sid]||[])mountOldCase(art,entry);
@@ -2425,7 +2456,7 @@ function restoredFirstDemo(kind,d) {
     if(pg?.partId!=='A')return false;
     goPage(pg,explicit || target.stable_id!==pg.sections[0] ? target.stable_id : undefined);return true;
   }
-  function followSupplement(){const p=pageById.get('SUP-'+location.hash.slice(12));if(location.hash.startsWith('#supplement/') && p){activePage=p; index=p.primaryIdx; document.getElementById('guide-open')?.removeAttribute('aria-current');remixNav();renderSupplementPage(p);window.scrollTo(0,0);}else if(activePage?.type==='chapter-supplement'&&location.hash.startsWith('#lesson/'))window.go(location.hash.slice(8));}
+  function followSupplement(){const [chId,topicId]=location.hash.slice(12).split('/');const p=pageById.get('SUP-'+chId);if(location.hash.startsWith('#supplement/') && p){activePage=p; pendingAnchorSid=null; index=p.primaryIdx; document.getElementById('guide-open')?.removeAttribute('aria-current');remixNav();renderSupplementPage(p);if(!topicId||!(ENRICH.details?.[chId]||[]).some(t=>t.id===topicId))window.scrollTo(0,0);}else if(activePage?.type==='chapter-supplement'&&location.hash.startsWith('#lesson/'))window.go(location.hash.slice(8));}
   window.addEventListener('hashchange', () => {if(!followSubsection())followSupplement();});
   if(location.hash.startsWith('#supplement/')) followSupplement(); else if(!followSubsection()) window.render();
 })();

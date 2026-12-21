@@ -170,6 +170,21 @@ def main():
         assert page.locator(".r8-supplement-page").is_visible()
         page.get_by_role("button", name="章末問題へ戻る", exact=True).click()
         assert page.evaluate("() => window.__REMIX__.activePage.type") == "chapter-check"
+        # Stage 2A: exact topic route, reload, and return to the source subsection.
+        page.evaluate("() => window.__REMIX__.goToSid('data-flow')")
+        page.locator("#sec-data-flow .r8-detail-links").get_by_role("button", name="情報とデータ：同じ記録から何を読み取るか", exact=True).click()
+        assert page.evaluate("() => location.hash") == "#supplement/C01/information"
+        assert page.locator("#supp-information").is_visible()
+        page.reload()
+        assert page.locator("#supp-information").is_visible()
+        assert page.locator(".r8-detail-topic").count() == 5
+        page.locator("#supp-information .r8-detail-links button").first.click()
+        assert page.evaluate("() => location.hash") == "#section/data-flow"
+        page.evaluate("() => window.__REMIX__.goToSid('arith')")
+        diagnosis = page.locator("#sec-arith .r8-error-diagnosis").first
+        assert diagnosis.is_visible()
+        assert "実際のエラーメッセージ" in diagnosis.inner_text()
+        assert "修正コード" in diagnosis.inner_text() and "修正後の結果" in diagnosis.inner_text()
         page.evaluate("() => window.__REMIX__.goToSid('recursion')")
         trace = page.locator("#sec-recursion .r8-trace")
         assert trace.is_visible()

@@ -14,6 +14,7 @@ SOURCE = "cbfe88b3b37b0dec5281a5292a8288455d9d1ab6"
 sys.path.insert(0, str(HERE))
 import build_comparison as bc  # noqa: E402
 from review_fixes import apply_content, align_required_reasons
+from apply_stage2a import apply_stage2a
 
 PART_TITLES = {
     "A": ("第Ⅰ部 Pythonとプログラミング", "基本の実行・データ・制御・関数・クラス・ファイルまでを順読で理解します。"),
@@ -289,6 +290,8 @@ def main():
             cand = apply_required_map(cand, page_spec, part1)
             align_required_reasons(cand, part1)
             cand, q_guide_htmls = apply_line_guides(cand, part1)
+            stage2a = json.loads((HERE / "part1-stage2a.json").read_text(encoding="utf-8"))
+            cand = apply_stage2a(cand, part1, stage2a)
             for l in cand:
                 if l.get("stable_id") not in part1:
                     h = hashlib.sha256(json.dumps(l, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
@@ -409,9 +412,11 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
 
             # Inject Remix CSS & JS
             remix_css = (HERE / "remix_ui.css").read_text(encoding="utf-8")
+            enrichment = json.loads((HERE / "part1-enrichment.json").read_text(encoding="utf-8"))
+            enrichment["details"] = stage2a["details"]
             remix_js = (HERE / "remix_ui.js").read_text(encoding="utf-8").replace(
                 "__REMIX_META__", bc.encode(build_meta())
-            ).replace("__ENRICHMENT_DATA__", bc.encode(json.loads((HERE / "part1-enrichment.json").read_text(encoding="utf-8"))))
+            ).replace("__ENRICHMENT_DATA__", bc.encode(enrichment))
             result = result.replace("</head>", f"<style>{remix_css}</style></head>", 1)
             result = result.replace("</body>", f"{addon}<script>{remix_js}</script></body>", 1)
 
@@ -443,3 +448,4 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
 
 if __name__ == "__main__":
     main()
+
