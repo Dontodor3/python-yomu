@@ -12,8 +12,10 @@ def diagnosis(e, version, include_source=False):
     prefix = ""
     if include_source:
         prefix = '<h3>'+esc(e["title"])+'</h3><p>次は意図的な誤例です。</p><pre><code>'+esc(e["code"])+'</code></pre>'
+    prior = e.get("original_stdout", "")
+    partial = ('<p><strong>停止前の出力：</strong></p><pre><code>'+esc(prior.rstrip("\n"))+'</code></pre>') if prior else ""
     return (prefix +
-        '<div class="r8-error-diagnosis"><p class="r3-error"><strong>'
+        '<div class="r8-error-diagnosis">'+partial+'<p class="r3-error"><strong>'
         '実際のエラーメッセージ</strong>（Python '+esc(version)+'・最終行）</p>'
         '<pre><code>'+esc(e["actual_message"])+'</code></pre>'
         '<p><strong>原因：</strong>実行例の'+str(e["line"])+'行目。'+esc(e["cause"])+'</p>'

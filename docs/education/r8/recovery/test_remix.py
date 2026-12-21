@@ -177,7 +177,7 @@ def main():
         assert page.locator("#supp-information").is_visible()
         page.reload()
         assert page.locator("#supp-information").is_visible()
-        assert page.locator(".r8-detail-topic").count() == 5
+        assert page.locator(".r8-detail-topic").count() == 6
         page.locator("#supp-information .r8-detail-links button").first.click()
         assert page.evaluate("() => location.hash") == "#section/data-flow"
         page.evaluate("() => window.__REMIX__.goToSid('arith')")
@@ -198,6 +198,33 @@ def main():
         assert page.locator("#supp-nested-path").is_visible()
         page.locator("#supp-nested-path .r8-detail-links button").first.click()
         assert page.evaluate("() => location.hash") == "#section/nested-data"
+        # Combined Stage 2C: executable errors, direct detail links and restored early operation.
+        page.evaluate("() => window.__REMIX__.goToSid('hashable')")
+        assert page.locator("#sec-hashable .r8-error-diagnosis").count() == 3
+        assert "TypeError: unhashable type: 'list'" in page.locator("#sec-hashable .r8-error-diagnosis").first.inner_text()
+        page.locator("#sec-hashable .r8-detail-links").get_by_role("button", name="等価性・ハッシュ可能性とキーの選択", exact=True).click()
+        assert page.evaluate("() => location.hash") == "#supplement/C09/hash-conditions"
+        assert page.locator("#supp-hash-conditions svg").count() >= 1
+        page.reload()
+        assert page.locator("#supp-hash-conditions").is_visible()
+        page.locator("#supp-hash-conditions .r8-detail-links button").first.click()
+        assert page.evaluate("() => location.hash") == "#section/hashable"
+        page.evaluate("() => window.__REMIX__.goToSid('expect')")
+        fixed = page.locator("#sec-expect .r8-old-case").filter(has=page.locator(".r8-fixed-qty"))
+        fixed.locator("summary").click()
+        fixed.locator(".r8-fixed-qty").select_option("5")
+        assert fixed.locator(".r8-fixed-total").inner_text() == "—"
+        fixed.locator(".r8-fixed-next").click()
+        assert "600" in fixed.locator("output").inner_text()
+        assert fixed.locator(".r8-fixed-total").inner_text() == "—"
+        fixed.locator(".r8-fixed-next").click()
+        assert fixed.locator(".r8-fixed-total").inner_text() == "600 円"
+        page.evaluate("() => window.__REMIX__.goToSid('number-model')")
+        radix = page.locator("#sec-number-model .r8-old-case").filter(has=page.locator(".r8-radix-row"))
+        radix.locator("summary").click()
+        assert "81" in radix.locator("output").inner_text()
+        radix.get_by_role("button", name="重み 64 のビット", exact=True).click()
+        assert "C1" in radix.locator("output").inner_text() and "193" in radix.locator("output").inner_text()
         page.evaluate("() => window.__REMIX__.goToSid('recursion')")
         trace = page.locator("#sec-recursion .r8-trace")
         assert trace.is_visible()

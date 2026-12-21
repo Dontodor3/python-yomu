@@ -1370,6 +1370,35 @@
   }
 function restoredFirstDemo(kind,d) {
         let out = s => (d.querySelector('output').textContent = s);
+        if (kind === 'fixedflow') {
+          let stage=0;
+          d.innerHTML='<div class="label">操作図解｜120円専用の会計道具</div><p>単価120円は道具に設定済みです。本数を選び、次の段階で内部の計算と表示を順に確認します。「—」はまだ表示していない状態です。</p><label>本数 <select class="r8-fixed-qty"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><div class="edu-checkout"><div class="edu-device-title">飲み物の会計</div><p>設定済みの単価：120円</p><div class="edu-receipt"><span>注文本数</span><strong class="r8-fixed-count"></strong><span>合計金額</span><strong class="r8-fixed-total"></strong></div></div><div class="actions"><button type="button" class="r8-fixed-next">次の段階</button><button type="button" class="r8-fixed-reset">最初に戻る</button></div><output aria-live="polite"></output><p class="screen-note">会計処理の模型です。Pythonを実際に実行するものではありません。</p>';
+          const qty=d.querySelector('.r8-fixed-qty'), next=d.querySelector('.r8-fixed-next');
+          function redraw(){
+            const q=Number(qty.value);
+            d.querySelector('.r8-fixed-count').textContent=q+' 本';
+            d.querySelector('.r8-fixed-total').textContent=stage===2?String(120*q)+' 円':'—';
+            out(['入力：本数 '+q+' を受け取った。','処理：120 × '+q+' = '+120*q+'。まだ合計金額は表示していない。','出力：計算結果 '+120*q+' 円が表示された。'][stage]);
+            next.disabled=stage===2;
+          }
+          qty.onchange=()=>{stage=0;redraw();};
+          next.onclick=()=>{stage=Math.min(2,stage+1);redraw();};
+          d.querySelector('.r8-fixed-reset').onclick=()=>{stage=0;redraw();};redraw();
+        }
+        if (kind === 'radix') {
+          const bits=Array(8).fill(0);bits[0]=1;bits[7]=1;
+          d.innerHTML='<div class="label">操作図解｜8ビットと十六進数</div><p>上段は各桁の重みです。下段の0・1を押すとその桁が変わります。左4桁と右4桁をそれぞれ十六進数1桁として読み、十進数の値と比べてください。</p><div class="r8-radix-row" style="display:flex;gap:.25rem;flex-wrap:wrap"></div><output aria-live="polite"></output><p class="screen-note">符号なし8ビットの位取りの模型です。Pythonの整数型の容量を8ビットに限定するものではありません。</p>';
+          const row=d.querySelector('.r8-radix-row'), buttons=[];
+          for(let i=0;i<8;i++){
+            const cell=r8el('div');cell.append(r8el('div','',String(2**(7-i))));
+            const b=r8button('0',()=>{bits[i]=1-bits[i];redraw();});b.setAttribute('aria-label','重み '+2**(7-i)+' のビット');cell.append(b);row.append(cell);buttons.push(b);
+          }
+          function redraw(){
+            buttons.forEach((b,i)=>{b.textContent=bits[i];b.setAttribute('aria-pressed',String(!!bits[i]));});
+            const n=bits.reduce((v,b)=>2*v+b,0), h=n.toString(16).toUpperCase().padStart(2,'0');
+            out('二進数：'+bits.slice(0,4).join('')+' '+bits.slice(4).join('')+' ／ 十六進数：'+h+' ／ 十進数：'+n+'（'+bits.map((b,i)=>b?2**(7-i):0).filter(Boolean).join(' + ').replace(/^$/,'0')+'）');
+          }redraw();
+        }
         if (kind === 'flow') {
           d.innerHTML =
             '<div class="label">操作図解｜個数を変える</div><p>単価120円のまま個数を変えます。</p><label>個数 <select id="r8-first-qty"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label><output></output>';
@@ -1457,7 +1486,7 @@ function restoredFirstDemo(kind,d) {
 
 
   function appendEnrichment(art,sid){
-    const firstKinds={run:['photo'], 'data-flow':['flow'], 'number-model':['bits']}[sid] || [];
+    const firstKinds={run:['photo'], 'data-flow':['flow'], expect:['fixedflow'], 'number-model':['bits','radix']}[sid] || [];
     for(const kind of firstKinds){const box=r8el('details','r8-interactive r8-old-case');const content=r8el('div','r8-c2-content');box.append(r8el('summary','','操作図解を開く'),content);art.append(box);restoredFirstDemo(kind,content);box.querySelector('summary').textContent=content.querySelector('.label')?.textContent||'操作図解';}
     const chId=pageBySid.get(sid)?.chId;
     const topics=(ENRICH.details?.[chId]||[]).filter(t=>t.sids.includes(sid));
