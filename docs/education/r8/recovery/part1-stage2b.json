@@ -1,0 +1,556 @@
+{
+  "python": "3.12.16",
+  "body": [
+    {
+      "sid": "compare",
+      "before": null,
+      "html": "<h3>比較する対象と判定の規則</h3>\n<p>例えば商品番号が文字列「007」と「7」の二つなら、番号を識別する目的では別物です。しかし購入数量が7個かを調べる場合、入力された文字列を整数に変換してから比較できます。値が等しいかどうかだけでなく、仕様がどの対象をどの規則で比べることを求めているかを先に決めます。</p><p><code>18 &lt;= temp &lt;= 26</code> は中央の値を両端の境目と比べます。18と26は温度として許可する範囲の端であり、比較結果をさらに26と比べるわけではありません。境目を二つとも含めるので、17は偽、18・26は真、27は偽です。</p>"
+    },
+    {
+      "sid": "if-basic",
+      "before": null,
+      "html": "<h3>字下げを一段戻す意味</h3>\n<p>条件を満たすときにだけ二つの作業を行うこともできます。以下では在庫が0のときだけ補充と連絡の両方を表示し、最後に毎回確認終了を表示します。二つのprintは同じ深さの字下げなので両方ともifの本体です。三つ目は左端に戻るので本体には含まれません。</p><pre><code>stock = 5\nif stock == 0:\n    print(&quot;補充&quot;)\n    print(&quot;担当者へ連絡&quot;)\nprint(&quot;確認終了&quot;)</code></pre><p>出力は「確認終了」の一行だけです。条件は本体に入る時点で一度調べられます。本体の途中で条件に関連する名前を変更しても、そのifの本体は自動で中断されません。</p>"
+    },
+    {
+      "sid": "if-else",
+      "before": null,
+      "html": "<h3>その他の候補がない場合にも進める</h3>\n<p>if-elif-elseのelseは常に必要というわけではありません。例えば注文の状態が「発送済」なら追跡処理、「取消」なら取消処理を行い、その他では何もしない仕様ならelseを省けます。反対に想定外の状態を検出する必要があればelseで明示的に知らせます。elseの意味は「すべての先行条件が偽」であって、エラー処理という意味に限定されません。</p>"
+    },
+    {
+      "sid": "nested-if",
+      "before": null,
+      "html": "<h3>どこまで条件が成り立つ必要があるか</h3>\n<p>内側の処理へ到達するためには、その処理を囲む外側の条件も通過している必要があります。配送の例では「地域外」なら金額がいくらであっても金額判定に進みません。一方、地域内の金額条件が偽でも外側の地域判定が偽になったわけではありません。外側・内側のelseをそれぞれどのifと同じ深さに書くか確認すると、意図しない経路が見つけやすくなります。</p>"
+    },
+    {
+      "sid": "boolean-logic",
+      "before": null,
+      "html": "<h3>「どちらか一方」と「少なくとも一方」</h3>\n<p>日常語の「または」には二つとも満たしてよい場合と、片方だけに限定する場合があります。Pythonのorは前者です。例えば二種類の割引を同時利用できず、どちらか一方だけを選んだ場合に申込可能とする仕様では、両方がTrueの場合は拒否する必要があります。</p><pre><code>student = True\nmember = True\nprint(student or member)\nprint((student or member) and not (student and member))</code></pre><p>最初はTrue、次はFalseが出力されます。後者は「一つ以上を満たす」かつ「両方は満たさない」を表します。どちらの条件が必要かはPythonの記号より前に日本語で明確にします。</p>"
+    },
+    {
+      "sid": "short-circuit",
+      "before": null,
+      "html": "<h3>右辺が実行される場合を別々に検査する</h3>\n<p>左側の条件が偽なら割り算をしない形でも、人数が正のときの判定規則まで正しいとは限りません。例えば一人当たり500円以下という条件なら、合計1200円・人数0、2、3を別々に試すとよいでしょう。0人では右辺を評価せずFalse、2人では600円なのでFalse、3人では400円なのでTrueです。</p><p>0人でFalseを返すことは算術的に平均が0であるという意味ではありません。0人を無効な入力としてどう扱うかは仕様の一部です。「例外が起きない」「正しい判定になる」の二つは別に検証します。</p>"
+    },
+    {
+      "sid": "boundary",
+      "before": null,
+      "html": "<h3>複数の境目を持つ条件を検査する</h3>\n<p>例えば施設が9時から17時の直前まで利用可能で、入力が0〜23の整数なら境界が二箇所あります。8・9・10と16・17・18を選ぶと、開く側を含めるか、閉まる側を含めるかの両方を確認できます。入力範囲が0〜23であること自体を検証するなら-1・0・23・24も別に扱います。</p><table><thead><tr><th>時刻</th><th>期待結果</th><th>理由</th></tr></thead><tbody><tr><td>8</td><td>False</td><td>開く前</td></tr><tr><td>9</td><td>True</td><td>開始時刻を含む</td></tr><tr><td>16</td><td>True</td><td>終了時刻の直前</td></tr><tr><td>17</td><td>False</td><td>終了時刻は含まない</td></tr></tbody></table>"
+    },
+    {
+      "sid": "sequence",
+      "before": null,
+      "html": "<h3>一件の記録と複数件を見分ける</h3>\n<p>リストの長さは中に直接保持する要素の数です。例えば一件の記録を商品番号と個数の組 <code>[\"A07\", 3]</code> で表し、二件を <code>[[\"A07\", 3], [\"B09\", 2]]</code> とまとめると、外側の長さは2です。文字数の合計や中にある整数の合計ではありません。何を一件と数えるかをデータの構造に合わせます。入れ子の記録の取得は第8章で詳しく学びます。</p>"
+    },
+    {
+      "sid": "index",
+      "before": null,
+      "html": "<h3>位置を決める式と取得される値</h3>\n<p>角括弧には位置を直接書くだけでなく、その位置を計算する式も書けます。例えば配送の人間向けの順番が3番目なら、Pythonでの位置は3から1を引いた2です。</p><pre><code>counts = [4, 7, 2, 6]\nposition = 3\nprint(counts[position - 1])</code></pre><p>出力は2です。<code>position - 1</code> の評価結果も2ですが、位置2にある要素が偶然2だっただけです。例えば3番目の個数が9なら出力は9になります。人間向けの番号が0以下の場合まで受け付けると-1などに変換されるため、変換前の番号が1以上かも検査する必要があります。</p>"
+    },
+    {
+      "sid": "slice",
+      "before": null,
+      "html": "<h3>境界としてのインデックス</h3>\n<p>スライスでは要素の位置を選ぶというより、要素と要素の間にある境目を二つ選ぶと考えると分かりやすくなります。例えば <code>[\"A\", \"B\", \"C\", \"D\"]</code> では境目0はAの前、境目2はBとCの間、境目4はDの後です。</p><table><thead><tr><th>境目の指定</th><th>得られるリスト</th><th>意味</th></tr></thead><tbody><tr><td>0:2</td><td>[&#x27;A&#x27;, &#x27;B&#x27;]</td><td>左半分</td></tr><tr><td>2:4</td><td>[&#x27;C&#x27;, &#x27;D&#x27;]</td><td>右半分</td></tr><tr><td>2:2</td><td>[]</td><td>両境目が同じ</td></tr><tr><td>4:4</td><td>[]</td><td>末尾より後に要素はない</td></tr></tbody></table><p>このように長さ4の列で位置4への単独アクセスは失敗しますが、スライスの終端4は自然な指定です。間隔1の正方向スライスなら、範囲内の開始・終了の差が取得する個数になります。</p>"
+    },
+    {
+      "sid": "method",
+      "before": null,
+      "html": "<h3>操作対象・引数・戻り値の役割を分ける</h3>\n<p>例えばリストから不要な番号を除くとき、<code>remove(20)</code> は値20を検索し、<code>pop(1)</code> は位置1を指定してそこにある値を取り出します。同じリスト <code>[10, 20, 30]</code> にそれぞれ独立に実行すると、残りはどちらも[10, 30]ですが、removeの戻り値はNone、popの戻り値は20です。要求するのが単に削除なのか、取り出した対象を次の処理へ渡すことなのかで選びます。</p><p>何を探しているのか、戻り値が必要か、変更前の記録を残すかの三点を分けてメソッドを選択してください。存在しない値を探したときのエラー例も章末補足で確認できます。</p>"
+    },
+    {
+      "sid": "text-ops",
+      "before": null,
+      "html": "<h3>文字列の見た目と実際の文字を区別する</h3>\n<p>文字列の前後をstripで整えても、文字列の途中の空白までは自動で消えません。商品コードの仕様で途中の空白にも意味があるなら、すべての空白を削除すると別のコードになる危険があります。また、画面上で空白に見える文字にはタブや改行などもあります。</p><pre><code>raw = &quot; A B &quot;\nclean = raw.strip()\nprint(len(raw), len(clean))\nprint(clean)</code></pre><p>長さは5から3になり、結果はAとBの間に空白が一つ残った文字列です。文字列の整形は「どの文字を取り除いてよいか」を仕様で決めてから行います。</p>"
+    },
+    {
+      "sid": "convert",
+      "before": null,
+      "html": "<h3>変換可能か、許される値か</h3>\n<p>入力された整数が必要な場合、<code>int(\"-2\")</code> は正常に-2を返します。しかし在庫の個数を表すなら負数は不適切かもしれません。一方 <code>int(\"2.5\")</code> は整数の文字列表記として認められず失敗します。前者は変換後の値の許容範囲の問題、後者は文字列を整数へ変換できるかという問題です。入力を検証するときはこの二段階を区別します。</p>"
+    },
+    {
+      "sid": "truthiness",
+      "before": null,
+      "html": "<h3>真偽判定は入力の意味を推測しない</h3>\n<p>文字列が空かどうかを条件にすると、<code>\"False\"</code> も <code>\"0\"</code> も空ではないので真として扱われます。例えば登録画面で利用者が「いいえ」を入力したか判定するなら、単に空でないかを調べてはいけません。入力として認める文字列を定め、その内容が一致するかを比較します。</p><pre><code>answer = &quot;False&quot;\nprint(bool(answer))\nprint(answer == &quot;True&quot;)</code></pre><p>最初はTrue、次はFalseです。最初の結果は空でないこと、次の結果は指定した文字の並びと一致しないことを表します。</p>"
+    },
+    {
+      "sid": "for-items",
+      "before": null,
+      "html": "<h3>反復対象の要素と回数を混同しない</h3>\n<p>反復対象の名前から得られるリストに同じ値が2回含まれていれば、同じ値に出会う回も二回あります。例えば <code>for n in [10, 10, 20]:</code> の本体は3回実行されます。nは回数を自動で数える名前ではなく、その回の要素に結び付く名前です。</p><pre><code>items = [10, 10, 20]\ncount = 0\nfor n in items:\n    count = count + 1\n    print(count, n)</code></pre><p>出力は順に「1 10」「2 10」「3 20」です。回の番号と処理対象を別々の名前で持つと、同じ値が繰り返し登場する場合にも実行過程を区別できます。</p>"
+    },
+    {
+      "sid": "range",
+      "before": null,
+      "html": "<h3>終了値と反復の最後の値</h3>\n<p>rangeの終了値は本体が何度も使う値ではなく、生成する数の範囲を区切る境目です。間隔が負なら小さい方向へ進むので、例えば<code>range(5, 0, -2)</code> は5、3、1を順に与えます。0には到達せず、次の-1も範囲外です。開始値と終了値の大小が間隔の向きと合わない場合、反復する要素はありません。終了値から1を引けば必ず最後の値になるのは間隔1の場合に限られます。</p>"
+    },
+    {
+      "sid": "accumulate",
+      "before": null,
+      "html": "<h3>途中の変数が表していること</h3>\n<p>合計を蓄積する変数には「これまでに処理した項目の合計」という意味を与えます。例えば[4, 7, 2]をすべて足すとき、最初は0、最初の回の後は4、二回目の後は11、最後は13です。次の各回を実行する直前にこの意味を保っているか考えると、毎回0で上書きする誤りに気付けます。</p><table><thead><tr><th>済んだ項目</th><th>変数total</th><th>未処理</th></tr></thead><tbody><tr><td>なし</td><td>0</td><td>4, 7, 2</td></tr><tr><td>4</td><td>4</td><td>7, 2</td></tr><tr><td>4, 7</td><td>11</td><td>2</td></tr><tr><td>4, 7, 2</td><td>13</td><td>なし</td></tr></tbody></table><p>空の記録で合計0を返す仕様なら、反復が始まる前に0を設定するだけでその場合にも対応できます。最大値など別の目的では空の記録に対して何を返すべきかは別の判断です。</p>"
+    },
+    {
+      "sid": "count-filter",
+      "before": null,
+      "html": "<h3>件数・合計・抽出は異なる結果を保存する</h3>\n<p>測定値[2, -3, 5, 5]から正の値だけ扱うとき、件数は3、合計は12、抽出結果は[2, 5, 5]です。件数と合計が同じになるデータでテストすると、更新方法を取り違えたコードを見逃すことがあります。重複する5も二件として残す必要がある場合、抽出先を後から集合に変換するのは別の処理です。</p>"
+    },
+    {
+      "sid": "while-loop",
+      "before": null,
+      "html": "<h3>終了条件を成立させる更新を考える</h3>\n<p>条件が残り件数&gt;0なら、次の反復までに残り件数が減るかを確認します。例えば残り3件から毎回1件を減らすなら3→2→1→0と進みます。一方で3から毎回2件を減らして <code>n != 0</code> を条件にすると3→1→-1→-3と進み、0には到達しません。停止したい範囲（0以下で停止）と、実際に比較する条件（0に等しくなるまで）を混同しないことが重要です。この誤った反復は実行せず、数回の状態を紙上で追って確認します。</p>"
+    },
+    {
+      "sid": "loop-control",
+      "before": null,
+      "html": "<h3>continueの前後で何が飛ばされるか</h3>\n<p>continueが実行された位置より後ろにある、同じ反復本体の文は今回実行されません。例えばwhileで件数を減らす行より前にcontinueがある場合、飛ばす回だけ件数が変わらず、次の条件が同じままになる可能性があります。反復の更新を続行判定より先に行うか、continueに至る経路でも更新が行われるかを確かめます。breakの場合は次の回に進まず、該当する反復の外側へ移ります。</p>"
+    },
+    {
+      "sid": "nested-loop",
+      "before": null,
+      "html": "<h3>内側の件数が毎回同じとは限らない</h3>\n<p>外側に複数の記録があり、各記録が異なる個数の要素を持つ場合、内側の回数は外側の回によって変わります。次の例では一日目に2回、二日目には測定なし、三日目に1回の測定があったとします。</p><pre><code>days = [[21, 23], [], [22]]\ncount = 0\nfor readings in days:\n    for value in readings:\n        count += 1\nprint(count)</code></pre><p>出力は3です。外側は3回ですが内側は2+0+1回です。「外側の回数×内側の回数」が使えるのは、内側の回数が毎回一定の場合です。</p>"
+    },
+    {
+      "sid": "tuple",
+      "before": null,
+      "html": "<h3>固定するのは参照の並び</h3>\n<p>例えば住所の組を<code>(\"東京\", 101)</code>として扱うと、位置0と位置1に何を保持するかは記録を使う人の約束です。タプル自体は長さや各位置の結び付きを変更できませんが、住所の形式が正しいことまで保証する型ではありません。1要素のタプルは<code>(\"東京\",)</code>であり、<code>(\"東京\")</code>は括弧で囲んだ一つの文字列です。括弧だけで型が決まると覚えないようにします。</p>"
+    },
+    {
+      "sid": "dictionary",
+      "before": null,
+      "html": "<h3>キーの同一性と表の設計</h3>\n<p>例えば商品コードが店ごとに異なる体系なら、整数の101と文字列の\"101\"を同じ商品とみなすかは仕様で決めます。辞書は二つを別のキーとして保持できますが、入力を一律に整数へ変換すると\"001\"と\"1\"を同じ値にしてしまいます。キーは単に検索のための短い名前ではなく、どの記録を同一とみなすかを決めるための識別情報です。</p>"
+    },
+    {
+      "sid": "dict-walk",
+      "before": null,
+      "html": "<h3>登録の有無と値の種類を別々に調べる</h3>\n<p>辞書を使い注文価格を集計するとき、未登録の商品には無料を意味する0を割り当てるのか、それとも価格表の不備として扱うのかを定めます。<code>prices.get(code, 0)</code> と書くと未登録も結果0になるため、無料の商品との区別を失います。料金の仕様で未登録を拒否するなら、先にキーの有無を調べる必要があります。値を取得できることと正しく価格を設定できることは別です。</p>"
+    },
+    {
+      "sid": "sets",
+      "before": null,
+      "html": "<h3>集合の「数」と記録の「数」</h3>\n<p>数学で集合は対象が含まれるかどうかを基準にします。例えばA={1,2}とB={2,3}なら、2は両方に所属します。所属の有無だけを並べると、どの集合に入るかによって和集合・共通部分・差集合の各結果を確認できます。</p><table><thead><tr><th>対象</th><th>Aに所属</th><th>Bに所属</th><th>Aのみに所属</th><th>両方に所属</th></tr></thead><tbody><tr><td>1</td><td>はい</td><td>いいえ</td><td>はい</td><td>いいえ</td></tr><tr><td>2</td><td>はい</td><td>はい</td><td>いいえ</td><td>はい</td></tr><tr><td>3</td><td>いいえ</td><td>はい</td><td>いいえ</td><td>いいえ</td></tr></tbody></table><p>記録が[1,2,2]でも集合にすると2の複数回の登場を区別しません。集合に変換した後の長さは異なる対象の種類数であり、元の件数とは限りません。</p>"
+    },
+    {
+      "sid": "nested-data",
+      "before": null,
+      "html": "<h3>取得経路のどこで失敗したか</h3>\n<p><code>records[1][\"score\"]</code> はまず外側の位置1を探し、そこから得た対象についてキー\"score\"を探す二段階の式です。外側の位置が存在しない場合には二段目へ到達しません。位置があっても二段目の辞書に必要なキーがないことがあります。エラーが発生したときには式の外側から順に対象と型を確認し、どの前提が破れているかを分けて調べます。二段階の実際の失敗例は補足でも確認できます。</p>"
+    },
+    {
+      "sid": "choose-structure",
+      "before": null,
+      "html": "<h3>同じデータでも保存する情報は目的によって異なる</h3>\n<p>例えば来店者の番号を順番に記録した[17, 8, 17]から、延べ来店数を求めるなら3件、異なる来店者数なら2人です。番号別の来店頻度が必要なら{17: 2, 8: 1}という辞書を作れます。頻度の辞書は順番を復元できず、集合は頻度も復元できません。どの構造が便利かだけではなく、後の処理で必要になる情報を捨てていないか確認します。</p>"
+    }
+  ],
+  "errors": [
+    {
+      "sid": "compare",
+      "code": "print(3 < \"3\")",
+      "original_stdout": "",
+      "actual_message": "TypeError: '<' not supported between instances of 'int' and 'str'",
+      "line": 1,
+      "fix": "print(3 < int(\"3\"))",
+      "cause": "整数と文字列の大小を直接比較できない。両方を数量として比較する仕様なら文字列を整数へ変換する。等しい値同士なので「より小さい」は偽。",
+      "output": "False\n"
+    },
+    {
+      "sid": "if-else",
+      "code": "member = False\nif member:\n    fee = 0\nprint(fee)",
+      "original_stdout": "",
+      "actual_message": "NameError: name 'fee' is not defined",
+      "line": 4,
+      "fix": "member = False\nif member:\n    fee = 0\nelse:\n    fee = 500\nprint(fee)",
+      "cause": "memberが偽でfeeの代入文を通らず、名前feeが未設定のまま表示しようとした。非会員の送料500円をelseで設定する。",
+      "output": "500\n"
+    },
+    {
+      "sid": "short-circuit",
+      "code": "people = 0\nprint(1200 / people <= 500 and people > 0)",
+      "original_stdout": "",
+      "actual_message": "ZeroDivisionError: division by zero",
+      "line": 2,
+      "fix": "people = 0\nprint(people > 0 and 1200 / people <= 500)",
+      "cause": "左側の割り算で0を除数にしている。人数が正であるかを左側で先に調べれば、0人では右側を評価しない。",
+      "output": "False\n"
+    },
+    {
+      "sid": "index",
+      "code": "counts = [4, 7, 2, 6]\nprint(counts[4])",
+      "original_stdout": "",
+      "actual_message": "IndexError: list index out of range",
+      "line": 2,
+      "fix": "counts = [4, 7, 2, 6]\nprint(counts[3])",
+      "cause": "長さ4のリストの正のインデックスは0〜3。最後の値を取り出す目的なら位置3を指定する。",
+      "output": "6\n"
+    },
+    {
+      "sid": "mutate",
+      "code": "text = \"ABC\"\ntext[0] = \"X\"",
+      "original_stdout": "",
+      "actual_message": "TypeError: 'str' object does not support item assignment",
+      "line": 2,
+      "fix": "text = \"ABC\"\ntext = \"X\" + text[1:]\nprint(text)",
+      "cause": "文字列は個々の位置の参照を置き換えられない。先頭をXにした新しい文字列を作って名前textを結び直す。",
+      "output": "XBC\n"
+    },
+    {
+      "sid": "dictionary",
+      "code": "prices = {\"A12\": 120}\nprint(prices[\"C31\"])",
+      "original_stdout": "",
+      "actual_message": "KeyError: 'C31'",
+      "line": 2,
+      "fix": "prices = {\"A12\": 120}\nif \"C31\" in prices:\n    print(prices[\"C31\"])\nelse:\n    print(\"未登録\")",
+      "cause": "有効な辞書だがキーC31が登録されていない。価格を0とみなさず、キーの有無を確認して未登録を知らせる。",
+      "output": "未登録\n"
+    }
+  ],
+  "new_errors": [
+    {
+      "sid": "if-basic",
+      "code": "stock = 0\nif stock == 0:\nprint(\"補充\")",
+      "original_stdout": "",
+      "actual_message": "IndentationError: expected an indented block after 'if' statement on line 2",
+      "line": 3,
+      "fix": "stock = 0\nif stock == 0:\n    print(\"補充\")",
+      "cause": "ifのコロンに続く本体が字下げされていない。printを一段字下げして本体に含める。コードは実行前に構文の問題で止まる。",
+      "output": "補充\n",
+      "title": "字下げがない場合のエラー"
+    },
+    {
+      "sid": "method",
+      "code": "a = [10, 20]\na.remove(30)\nprint(a)",
+      "original_stdout": "",
+      "actual_message": "ValueError: list.remove(x): x not in list",
+      "line": 2,
+      "fix": "a = [10, 20]\nif 30 in a:\n    a.remove(30)\nprint(a)",
+      "cause": "removeは等しい要素を検索するが30がない。存在する場合だけ削除する仕様ならinで確認する。",
+      "output": "[10, 20]\n",
+      "title": "存在しない値を削除しようとした場合"
+    },
+    {
+      "sid": "convert",
+      "code": "print(int(\"2.5\"))",
+      "original_stdout": "",
+      "actual_message": "ValueError: invalid literal for int() with base 10: '2.5'",
+      "line": 1,
+      "fix": "print(float(\"2.5\"))",
+      "cause": "文字列2.5は整数の表記ではない。小数を許容する仕様ならfloatで数に変換する。整数限定の仕様なら入力を拒否する。",
+      "output": "2.5\n",
+      "title": "文字列の変換に失敗する場合"
+    },
+    {
+      "sid": "text-ops",
+      "code": "print(\",\".join([\"A\", 12]))",
+      "original_stdout": "",
+      "actual_message": "TypeError: sequence item 1: expected str instance, int found",
+      "line": 1,
+      "fix": "print(\",\".join([\"A\", str(12)]))",
+      "cause": "joinは各要素が文字列である必要がある。表示用に数値12を文字列に変換する。",
+      "output": "A,12\n",
+      "title": "数値が混ざった文字列の結合",
+      "topic": "text-cleaning"
+    },
+    {
+      "sid": "for-items",
+      "code": "for n in []:\n    print(n)\nprint(n)",
+      "original_stdout": "",
+      "actual_message": "NameError: name 'n' is not defined",
+      "line": 3,
+      "fix": "values = []\nif values:\n    for n in values:\n        print(n)\n    print(n)\nelse:\n    print(\"記録なし\")",
+      "cause": "空のリストでは本体もnへの結び付けも一度も行われず、最後のprintでnを取得できない。空の場合の処理を分ける。",
+      "output": "記録なし\n",
+      "title": "空の反復後に名前を使う場合"
+    },
+    {
+      "sid": "range",
+      "code": "for n in range(1, 5, 0):\n    print(n)",
+      "original_stdout": "",
+      "actual_message": "ValueError: range() arg 3 must not be zero",
+      "line": 1,
+      "fix": "for n in range(1, 5, 2):\n    print(n)",
+      "cause": "rangeの間隔は0以外の整数が必要。2ずつ進む仕様なら2を指定する。本体に入る前のrange生成に失敗している。",
+      "output": "1\n3\n",
+      "title": "間隔0は使えない"
+    },
+    {
+      "sid": "tuple",
+      "code": "point = (3, 5)\npoint[0] = 7\nprint(point)",
+      "original_stdout": "",
+      "actual_message": "TypeError: 'tuple' object does not support item assignment",
+      "line": 2,
+      "fix": "point = (3, 5)\npoint = (7, point[1])\nprint(point)",
+      "cause": "タプル自体の要素への代入はできない。横の値だけ異なる新しいタプルを作って、名前pointを結び直す。",
+      "output": "(7, 5)\n",
+      "title": "タプルの位置を置き換える場合"
+    },
+    {
+      "sid": "dict-walk",
+      "code": "stock = {\"A\": 3}\nfor key in stock:\n    stock[\"B\"] = 5\nprint(stock)",
+      "original_stdout": "",
+      "actual_message": "RuntimeError: dictionary changed size during iteration",
+      "line": 2,
+      "fix": "stock = {\"A\": 3}\nfor key in list(stock):\n    stock[\"B\"] = 5\nprint(stock)",
+      "cause": "辞書をそのまま反復している間にキーを追加し、次の要素の取得時に辞書の大きさが変わったことを検出した。最初にキーのリストを作れば別の対象を反復できる。",
+      "output": "{'A': 3, 'B': 5}\n",
+      "title": "反復中にキーを追加する場合",
+      "topic": "dict-presence"
+    },
+    {
+      "sid": "sets",
+      "code": "s = {7, 3}\nprint(s[0])",
+      "original_stdout": "",
+      "actual_message": "TypeError: 'set' object is not subscriptable",
+      "line": 2,
+      "fix": "s = {7, 3}\nprint(sorted(s)[0])",
+      "cause": "集合はシーケンスではなく位置で取得できない。最小値を先頭として欲しい仕様なら明示的に並べ替えたリストを得てから位置0を取得する。",
+      "output": "3\n",
+      "title": "集合に位置番号を指定した場合",
+      "topic": "set-membership"
+    },
+    {
+      "sid": "nested-data",
+      "code": "records = [{\"score\": 72}]\nprint(records[1][\"score\"])",
+      "original_stdout": "",
+      "actual_message": "IndexError: list index out of range",
+      "line": 2,
+      "fix": "records = [{\"score\": 72}]\nif len(records) > 1:\n    print(records[1][\"score\"])\nelse:\n    print(\"記録なし\")",
+      "cause": "外側のリストに位置1がなく、辞書のscoreを調べる段階にも到達しない。対象の位置が存在するかを先に検証する。",
+      "output": "記録なし\n",
+      "title": "外側の位置が存在しない場合",
+      "topic": "nested-path"
+    },
+    {
+      "sid": "nested-data",
+      "code": "records = [{\"name\": \"A\"}]\nprint(records[0][\"score\"])",
+      "original_stdout": "",
+      "actual_message": "KeyError: 'score'",
+      "line": 2,
+      "fix": "records = [{\"name\": \"A\"}]\nrecord = records[0]\nif \"score\" in record:\n    print(record[\"score\"])\nelse:\n    print(\"点数未登録\")",
+      "cause": "位置0の辞書は得られたがscoreキーがない。キーの存在を調べ、点数未登録を明示する。",
+      "output": "点数未登録\n",
+      "title": "内側の辞書に必要なキーがない場合",
+      "topic": "nested-path"
+    }
+  ],
+  "details": {
+    "C05": [
+      {
+        "id": "comparison-domain",
+        "title": "比較の意味・比較の連鎖・値の範囲",
+        "sids": [
+          "compare",
+          "boundary"
+        ],
+        "html": "<p>比較は二つの値について、ある関係が成立するかを調べる操作です。温度が18以上26以下という条件では、下限と上限を別々に確認します。比較の結果は差の大きさではなく、成立の真偽です。</p><table><thead><tr><th>温度</th><th>18以上</th><th>26以下</th><th>範囲内</th></tr></thead><tbody><tr><td>17</td><td>False</td><td>True</td><td>False</td></tr><tr><td>18</td><td>True</td><td>True</td><td>True</td></tr><tr><td>26</td><td>True</td><td>True</td><td>True</td></tr><tr><td>27</td><td>True</td><td>False</td><td>False</td></tr></tbody></table><p>Pythonでは <code>18 &lt;= t &lt;= 26</code> と書くと、中央の式を一度だけ評価し、二つの比較がどちらも成立するかを調べます。数学と似た記法ですが、<code>(18 &lt;= t) &lt;= 26</code> は最初の比較結果を数26と比較する別の式になり、目的に合いません。</p><p>文字列の大小比較は数値の大小ではありません。文字列\"10\"と\"2\"では最初に異なる文字1と2を比べるため、\"10\"の方が小さいと判定されます。順序付けたい対象が数字として表現された数量なのか、記号の並びなのかによって変換の要否を判断します。</p><pre><code>print(&quot;10&quot; &lt; &quot;2&quot;)\nprint(int(&quot;10&quot;) &lt; int(&quot;2&quot;))</code></pre><p>出力はTrue、Falseです。変換してよいデータの条件も仕様として持つ必要があります。空文字列や数量ではない商品コードの変換まで無条件に行えるわけではありません。</p>"
+      },
+      {
+        "id": "logic-sets",
+        "title": "真理値表・論理の否定と条件の言い換え",
+        "sids": [
+          "boolean-logic",
+          "short-circuit"
+        ],
+        "html": "<p>判断Aを「在庫がある」、Bを「販売停止中ではない」とし、両方が成り立つときだけ販売可能とします。Tは真(True)、Fは偽(False)を略したものです。</p><table><thead><tr><th>A</th><th>B</th><th>A and B</th><th>not (A and B)</th><th>(not A) or (not B)</th></tr></thead><tbody><tr><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td></tr><tr><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr></tbody></table><p>三列目は販売可能か、四列目はその否定を表します。五列目は「在庫がない、または販売停止中」と言い換えた結果です。四列目と五列目がすべて一致するので、この二つの条件は真偽値の組合せに関して同じ意味です。</p><p>この関係をド・モルガンの法則と呼びます。他方で <code>not (A or B)</code> は <code>(not A) and (not B)</code> と同じ真偽を表します。「両方が成り立つ」の否定は「両方が成り立たない」とは限らず、一方だけ不成立でもよいことが重要です。</p><p>ただしPythonのandとorは左右が真偽値でない場合に対象そのものを返し、右側の評価を省略する場合もあります。入力やファイル書き込みなどを含む式に単純な論理式としての変形を施すと、実行される処理や返る型が変わることがあります。真偽値についての法則と、プログラムが実際に何を評価するかを区別します。</p>"
+      },
+      {
+        "id": "branches",
+        "title": "独立したif・排他的な選択・入れ子",
+        "sids": [
+          "if-basic",
+          "if-else",
+          "nested-if"
+        ],
+        "html": "<p>温度警告と圧力警告はそれぞれ独立した判断です。一方、試験成績A・B・Cの分類は、各点数に一つの結果を割り当てる仕様です。同じifという語を使っていても、判断の構造は異なります。</p><pre><code>score = 85\nif score &gt;= 80:\n    print(&quot;A&quot;)\nif score &gt;= 60:\n    print(&quot;B&quot;)</code></pre><p>このコードはAとBの両方を表示します。85が80以上であり、また60以上でもあるためです。二つ目をelifに変えると一つ目が真なので二つ目の条件を調べずAだけを表示します。反対に、両方の警告が必要な仕様でelifを使うと警告を消してしまいます。</p><p>入れ子では外側の判断が内側の判断の前提になります。例えば利用資格を確認した人だけ料金を調べ、資格なしなら「利用不可」と表示する場合は、資格のifの中に料金のifを置けます。判定する事柄の依存関係を、コードの字下げと対応させて読み取ります。</p><p>複数条件に当てはまる入力、どれにも当てはまらない入力、前提条件が偽の入力を試すと、経路の選び方の違いが見つかります。Falseは有効な判断結果であり、Pythonの失敗とは別です。</p>"
+      },
+      {
+        "id": "branch-state",
+        "title": "どの経路でも後から使う値が存在するか",
+        "sids": [
+          "if-else",
+          "nested-if",
+          "boundary"
+        ],
+        "html": "<p>値を分岐の中で名前に対応させ、分岐の後にその名前を使う場合、すべての到達可能な経路で値が設定されるかが重要です。次は登録状況に応じて送料を決める例です。</p><pre><code>member = False\nfee = 500\nif member:\n    fee = 0\nprint(fee)</code></pre><p>出力は500です。2行目を先に実行して既定値を設定するため、分岐に入らなくてもfeeは存在します。ただし500が妥当な既定値であることが必要です。既定値がない仕様では、未対応の経路を明示的なelseで扱う方が安全です。</p><table><thead><tr><th>member</th><th>先に500を設定</th><th>ifの中の設定</th><th>最終fee</th></tr></thead><tbody><tr><td>True</td><td>500</td><td>0</td><td>0</td></tr><tr><td>False</td><td>500</td><td>実行しない</td><td>500</td></tr></tbody></table><p>値がまだ設定されていない状態と、値としてNoneが設定された状態は異なります。Noneという値を利用する場合でも、後続処理がNoneを受け取ってよいかを設計します。存在する名前が必ず計算に使える数を指すとは限りません。</p>"
+      },
+      {
+        "id": "test-cases",
+        "title": "境界と実行経路の検査を使い分ける",
+        "sids": [
+          "boundary",
+          "control-check"
+        ],
+        "html": "<p>テストケースは、ある入力条件と、そのとき期待する結果の組です。プログラムの結果を先に見てその値を期待結果にしてしまうと、実装の誤りを検出できません。仕様「0から100までの点数で、80点以上をA、60点以上80点未満をB、それ以外をC」から期待を先に決めます。</p><table><thead><tr><th>入力</th><th>期待</th><th>確認したい点</th></tr></thead><tbody><tr><td>0</td><td>C</td><td>有効範囲の下端</td></tr><tr><td>59</td><td>C</td><td>60の直前</td></tr><tr><td>60</td><td>B</td><td>60を含む</td></tr><tr><td>79</td><td>B</td><td>80の直前</td></tr><tr><td>80</td><td>A</td><td>80を含む</td></tr><tr><td>100</td><td>A</td><td>有効範囲の上端</td></tr></tbody></table><p>各分類の中から50、70、90だけを検査すると各経路は通りますが、境界の誤りには気づけない場合があります。-1、101、小数、文字列への対応が必要なら、それらの期待結果も別に定めます。それを定めていなければ、勝手にどれかに分類するのではなく仕様の不足として扱います。</p><p>一度のテスト成功は、その入力で結果が一致したことを示します。すべての入力が正しいことを直ちに示すものではありません。境目、複数条件が重なる場合、空のデータなど、誤りが表れやすい条件を優先して検査します。</p>"
+      }
+    ],
+    "C06": [
+      {
+        "id": "sequence-structure",
+        "title": "列と要素・位置・値―データの組織化",
+        "sids": [
+          "sequence",
+          "index"
+        ],
+        "html": "<p>列（シーケンス）は順序を持ち、位置から要素を取り出せる種類のデータです。文字列とリストはどちらも列ですが、文字列の要素は長さ1の文字列であり、リストの要素はさまざまな型の対象になれます。例えば [7, 3, 7] は長さ3で、値7は二つの位置にあります。</p><table><thead><tr><th>位置（0から）</th><th>値</th><th>人間向け順番</th></tr></thead><tbody><tr><td>0</td><td>7</td><td>1番目</td></tr><tr><td>1</td><td>3</td><td>2番目</td></tr><tr><td>2</td><td>7</td><td>3番目</td></tr></tbody></table><p>位置は先頭から通り過ぎた要素の数に相当すると考えられるので、最初が0になります。すべての言語がこの規則を採用するわけではありません。Pythonでは負の位置-1が末尾、-3が先頭です。長さ3のとき、3や-4は範囲外です。</p><p>空のリストは有効なリストで、長さゼロを表します。未設定の名前ではなく、取得できる対象は存在するものの要素がない状態です。空の文字列も同様に長さ0です。空の列から最初の要素を取得する処理には別の扱いが必要です。</p>"
+      },
+      {
+        "id": "slice-interval",
+        "title": "スライスの境目・間隔・新しい列",
+        "sids": [
+          "slice",
+          "index"
+        ],
+        "html": "<p>スライスは列の一部を順番付きで取り出す指定です。例えば商品コード\"AB12345\"の先頭2文字と残り5文字を分けるなら、始端0、境目2、終端7を使います。これらは文字そのものではなく、取得を始める位置と停止する境目です。</p><pre><code>code = &quot;AB12345&quot;\nprint(code[:2])\nprint(code[2:])\nprint(code[::2])\nprint(code[::-1])</code></pre><p>出力はAB、12345、A135、54321BAの順です。三つ目は位置0,2,4,6を選び、四つ目は末尾から先頭へ一つずつ進みます。間隔の符号が変わると省略した開始・終了位置の意味も変わります。</p><p>リストのスライスは新しい外側のリストを作るので、外側の位置を置き換えても元のリストの対応は変わりません。ただし各要素が別の可変対象なら、そこへの参照は共有されます。たとえば <code>vals = [[1], [2]]; part = vals[:1]; part[0].append(3)</code> では vals[0] も[1,3]になります。外側のコピーと内側のコピーは別々に確認します。詳しい参照共有は第9章で学びます。</p>"
+      },
+      {
+        "id": "list-method-result",
+        "title": "値で探す操作・位置で扱う操作・戻り値",
+        "sids": [
+          "method",
+          "mutate"
+        ],
+        "html": "<p>リスト[10,20,10]から値10を見つける場合と、位置1の項目を取り除く場合は異なる操作です。下の各行は毎回新しい同じリストを作って実行するものとします。</p><table><thead><tr><th>操作</th><th>戻り値</th><th>実行後のリスト</th></tr></thead><tbody><tr><td>a.index(10)</td><td>0</td><td>[10,20,10]</td></tr><tr><td>a.count(10)</td><td>2</td><td>[10,20,10]</td></tr><tr><td>a.remove(10)</td><td>None</td><td>[20,10]</td></tr><tr><td>a.pop(1)</td><td>20</td><td>[10,10]</td></tr><tr><td>a.append(40)</td><td>None</td><td>[10,20,10,40]</td></tr></tbody></table><p>indexは最初に等しい要素の位置、countは等しい要素の個数です。removeは最初に等しい要素を削除し、popは指定位置を削除して、その対象を返します。appendは自身へ一つの要素を追加するだけで、新しいリストを返しません。</p><p>例えば <code>a = [10]; saved = a; a = a.append(20)</code> の後で a はNone、saved は[10,20]を指します。appendで元のリストが消えたのではなく、その後の代入でaの結び付きが変わったのです。<code>a.append(20)</code> とだけ書けばaは元のリストを指し続けます。</p><p>検索対象が見つからない場合の戻り値は操作によって異なります。inはFalse、countは0、indexやremoveはValueErrorです。本文の具体的な失敗例で確かめます。</p>"
+      },
+      {
+        "id": "text-cleaning",
+        "title": "文字列の整形・分割・結合で変わる情報",
+        "sids": [
+          "text-ops",
+          "convert"
+        ],
+        "html": "<p>一行の記録を「項目のリスト」として扱うために分割し、逆にリストにある複数の文字列を書式に合わせて連結することがあります。明示的な区切り文字で分割する場合と、空白のまとまりで分割する場合は結果が違います。</p><pre><code>print(&quot;A,,B,&quot;.split(&quot;,&quot;))\nprint(&quot; A   B &quot;.split())\nprint(&quot;,&quot;.join([&quot;A&quot;, &quot;&quot;, &quot;B&quot;, &quot;&quot;]))</code></pre><p>一つ目は['A', '', 'B', '']、二つ目は['A','B']、三つ目はA,,B,です。一つ目の空の項目には「値なし」として意味があるかもしれません。区切りを省略したsplitは空白のまとまりを区切りとして扱い、前後の空白も分割結果に残しません。</p><p>joinの対象は区切り文字列で、引数は結合する文字列たちです。数値を含む場合にはそのままでは結合できません。単純なカンマ区切りは引用符内のカンマを特別扱いしないので、CSVファイルの一般的な読取りは第15章で学ぶ専用機能を選びます。</p>"
+      },
+      {
+        "id": "conversion-truth",
+        "title": "形式・型変換・真偽判定・入力の許容範囲",
+        "sids": [
+          "convert",
+          "truthiness"
+        ],
+        "html": "<p>数値データとその表記を区別する必要がある例として、識別番号\"003\"を考えます。数量として扱うならintで3に変換できますが、識別番号として読むなら先頭の0は意味を持つ可能性があります。</p><table><thead><tr><th>記録</th><th>intによる変換</th><th>boolによる判定</th></tr></thead><tbody><tr><td>&quot;003&quot;</td><td>3</td><td>True</td></tr><tr><td>&quot;0&quot;</td><td>0</td><td>True</td></tr><tr><td>&quot;&quot;</td><td>変換失敗</td><td>False</td></tr><tr><td>&quot;False&quot;</td><td>変換失敗</td><td>True</td></tr><tr><td>&quot; 12 &quot;</td><td>12</td><td>True</td></tr></tbody></table><p>真偽判定では空の文字列だけが偽で、数字や英単語の意味は調べません。整数変換では前後の空白や符号が認められますが、文字列\"3.9\"はそのまま整数に変換できません。floatの3.9からintへ変換した場合は3になります。入力として小数を受け付けるかは用途と仕様によります。</p><p>さらに値が正である、上限以下であるなど、変換後の条件は別です。例えば在庫の個数なら\" -2 \"の変換には成功しますが負の数を認めない仕様なら拒否します。Pythonが解釈できる値と業務上妥当な値を混同しないことが大切です。</p>"
+      }
+    ],
+    "C07": [
+      {
+        "id": "iteration-names",
+        "title": "反復対象・要素・回数・反復後の名前",
+        "sids": [
+          "for-items",
+          "range"
+        ],
+        "html": "<p>for文は指定した対象から順に値を得て、各回の代入先に対応させ、本体を実行する文です。値そのものが回数を表すとは限りません。次の例は同じ名前nの結び付きがどう変わるかを確認します。</p><pre><code>n = 99\nfor n in [6, 6, 2]:\n    print(n)\nprint(n)</code></pre><p>出力は6、6、2、2です。反復後にも同じ有効範囲（この例ではファイルの最上位）に最後の結び付きが残ります。各回に新しい局所的な名前の範囲が作られるわけではありません。</p><p>反対に <code>n = 99</code> のあと空のリストを反復すれば本体は0回で、nの結び付きも99のままです。最初のnの定義がなければ空の反復の後でnを読むと失敗します。第7章本文のエラー例を参照してください。反復が一度は行われることを前提に後続処理を書かないようにします。</p>"
+      },
+      {
+        "id": "ranges",
+        "title": "範囲・間隔・空のrange",
+        "sids": [
+          "range"
+        ],
+        "html": "<p>rangeは整数を順に利用するための対象で、全整数を持つリストそのものではありません。開始、終了、間隔の三つの指定で、どんな整数の並びを取り出せるかが決まります。</p><table><thead><tr><th>式</th><th>順に得る整数</th><th>要素数</th></tr></thead><tbody><tr><td>range(4)</td><td>0,1,2,3</td><td>4</td></tr><tr><td>range(2,7,2)</td><td>2,4,6</td><td>3</td></tr><tr><td>range(5,1,-2)</td><td>5,3</td><td>2</td></tr><tr><td>range(5,1)</td><td>なし</td><td>0</td></tr><tr><td>range(2,2)</td><td>なし</td><td>0</td></tr></tbody></table><p>初めの値は開始、続いて間隔を加えた値を得ます。間隔が正の場合は終了未満、負の場合は終了より大きい値だけです。間隔0では前に進めないため、rangeを作る時点でValueErrorが発生します。範囲を調べる段階と、forの本体を実行する段階は別です。</p><p>例えば0〜9の位置から一つおきに調べるならrange(0,10,2)で0,2,4,6,8を得ます。10は位置として含まれません。最終値ではなく範囲を区切る境目を指定すると考えます。</p>"
+      },
+      {
+        "id": "accumulator-invariant",
+        "title": "累計の途中状態・平均・空の記録",
+        "sids": [
+          "accumulate",
+          "count-filter",
+          "loop-check"
+        ],
+        "html": "<p>反復で一部の測定値だけを合計する場合、合計用の名前と対象件数用の名前を別々に保持します。例えば有効な値が0以上と決め、測定記録[3,-1,5]について有効値の平均を求めるとします。</p><pre><code>total = 0\ncount = 0\nfor n in [3, -1, 5]:\n    if n &gt;= 0:\n        total += n\n        count += 1\nif count &gt; 0:\n    print(total / count)</code></pre><table><thead><tr><th>処理直後</th><th>total</th><th>count</th></tr></thead><tbody><tr><td>まだ処理なし</td><td>0</td><td>0</td></tr><tr><td>3</td><td>3</td><td>1</td></tr><tr><td>-1</td><td>3</td><td>1</td></tr><tr><td>5</td><td>8</td><td>2</td></tr></tbody></table><p>出力は4.0です。負の値を除外しても全体の件数3で割ると、平均の母数が異なります。この例のtotalは「処理済みの有効値の合計」、countは「処理済みの有効値の件数」という意味を保ちます。0を初期値とし、条件を通った回だけ更新することで意味が保たれます。</p><p>有効値が一つもない場合、countは0なので割れません。仕様によって結果なしを表すNone、エラーの通知などを選びます。この例は表示を行わないだけなので、利用者への説明が必要な場面では追加の処理を設計します。</p>"
+      },
+      {
+        "id": "while-termination",
+        "title": "条件・状態の更新・終了の理由",
+        "sids": [
+          "while-loop",
+          "loop-control"
+        ],
+        "html": "<p>whileは本体を実行する前に条件を調べ、真であれば本体を実行して再び条件の位置へ戻ります。残数が減るのはwhile自体の働きではなく、本体に減算と代入が書かれているからです。</p><table><thead><tr><th>条件判定前の残数</th><th>残数 &gt; 0</th><th>本体実行後</th></tr></thead><tbody><tr><td>3</td><td>True</td><td>2</td></tr><tr><td>2</td><td>True</td><td>1</td></tr><tr><td>1</td><td>True</td><td>0</td></tr><tr><td>0</td><td>False</td><td>本体を実行しない</td></tr></tbody></table><p>初めに0なら一回も実行されません。3から一つずつ減らす例で終了できるのは、残数が正の整数で毎回減り、いずれ0になるからです。更新しない経路がある場合や、終了条件に達しない更新なら反復は終了しない可能性があります。</p><p>例えば奇数3から2ずつ減らす処理が「0と等しくなるまで」という条件なら1、-1、-3となり0になりません。これはエラーメッセージが必ず出るという問題ではなく、終了できない制御の問題です。実行を始める前に数回の状態を表にして、継続条件を見直します。</p>"
+      },
+      {
+        "id": "loop-exits",
+        "title": "break・continue・内側の反復の終了",
+        "sids": [
+          "loop-control",
+          "nested-loop"
+        ],
+        "html": "<p>二重の反復では、外側の一回の中で内側が何回か動きます。最初に3が見つかったところで一つの記録の探索を打ち切り、次の記録も調べる例を考えます。</p><pre><code>for row in [[1, 3, 4], [3, 7]]:\n    for n in row:\n        print(n)\n        if n == 3:\n            break\n    print(&quot;次の記録&quot;)</code></pre><p>出力は1、3、次の記録、3、次の記録の順です。最初の記録で3が見つかると内側の反復だけが終了し、4を調べません。外側の本体にある表示へ進み、さらに次の記録で内側を再開します。</p><p>continueは実行された位置より後の同じ反復本体を飛ばします。breakは次の回へ進まずその反復から出ます。どちらも字下げ上で囲んでいる最も内側の反復に対する指示です。外側まで終了するには条件を別に設けるか、関数からreturnするなど、目的に合う制御の構造を設計します。</p>"
+      }
+    ],
+    "C08": [
+      {
+        "id": "tuple-record",
+        "title": "タプルのカンマ・要素の対応・不変性",
+        "sids": [
+          "tuple"
+        ],
+        "html": "<p>タプルは位置で取得でき、各位置の結び付きを後から置き換えられない列です。座標(3,5)の位置0が横、位置1が縦であるのは利用者が決めた規則で、Pythonが自動で座標の意味を認識するわけではありません。</p><pre><code>point = (3, 5)\nx, y = point\nprint(x, y)\nprint(type((3)), type((3,)))</code></pre><p>最初は3 5、次は &lt;class 'int'&gt; &lt;class 'tuple'&gt; です。1要素ではカンマがタプルを作る手がかりで、括弧だけなら式をまとめる働きです。空のタプルは()です。</p><p>タプルにリストが入っている場合、タプルの位置から同じリストを得る限り、そのリスト自身は変更できます。<code>t = ([1],); t[0].append(2)</code> の後、tの表示は([1,2],)となります。タプルの位置0が指す対象を変更したのではなく、指しているリストの内容を変えたのです。内部のすべての情報を凍結したい場合には内側の型にも注意します。</p>"
+      },
+      {
+        "id": "mapping-keys",
+        "title": "辞書のキー・値と検索規則",
+        "sids": [
+          "dictionary",
+          "dict-walk"
+        ],
+        "html": "<p>辞書は各キーから一つの値に対応する記録を保持します。例えば商品コード\"A\"と\"B\"の価格がいずれも120円なら、二つのキーが同じ値に対応します。価格120円から商品コードが一つに特定できるとは限りません。</p><pre><code>prices = {&quot;A&quot;: 120, &quot;B&quot;: 120}\nprices[&quot;A&quot;] = 150\nprint(list(prices))\nprint(prices[&quot;A&quot;], prices[&quot;B&quot;])</code></pre><p>出力は['A','B']、150 120です。既存のキーの値を変更しても現在のPythonでは挿入順の位置は変わりません。削除して再追加すれば末尾になります。順番が維持されることと、位置番号をキーの代わりに使えることは別です。</p><p>整数1と浮動小数点数1.0は等しく辞書では同じキーになります。一方文字列\"1\"は整数1とは等しくありません。通常の辞書検索はキーの等しさと、検索先の候補を絞る整数であるハッシュ値を利用します。ハッシュ値が等しいだけで同じキーになるわけではありません。キーに使える対象の条件は第9章で詳しく扱います。</p>"
+      },
+      {
+        "id": "dict-presence",
+        "title": "登録の有無・None・0・ビュー",
+        "sids": [
+          "dictionary",
+          "dict-walk"
+        ],
+        "html": "<p>在庫表で登録されていない商品と、登録されているが未計測の商品、在庫0個の商品は別の状態です。stock = {\"A\": 0, \"B\": None} として次の表を読みます。</p><table><thead><tr><th>キー</th><th>in stock</th><th>stock.get(キー)</th><th>stock.get(キー, -1)</th></tr></thead><tbody><tr><td>&quot;A&quot;</td><td>True</td><td>0</td><td>0</td></tr><tr><td>&quot;B&quot;</td><td>True</td><td>None</td><td>None</td></tr><tr><td>&quot;C&quot;</td><td>False</td><td>None</td><td>-1</td></tr></tbody></table><p>getの第2引数は未登録のときだけ使用される既定値です。登録されているNoneを置き換えません。また、getは辞書に新しい項目を追加しません。-1を既定値にしても在庫として-1を認めるなら区別できないので、存在を知るにはinを用います。</p><p>辞書のkeys、values、itemsの結果は現在の辞書の内容を利用するビューです。<code>view = stock.keys()</code> の後でstockに\"C\"を追加すると、list(view)にCが含まれます。先にlist(view)で保存したリストにはCが追加されません。辞書を反復しながら項目を増減すると失敗することがあるため、別の辞書や保存したキーのリストを利用することを検討します。</p>"
+      },
+      {
+        "id": "set-membership",
+        "title": "集合の数学的意味・包含・演算と順序",
+        "sids": [
+          "sets",
+          "choose-structure"
+        ],
+        "html": "<p>数学の集合は対象が所属するかどうかを基準にします。例えば講習Aの参加者が1,2,4、講習Bが2,3,4なら、対象2と4は両者に所属します。どの参加者を選ぶかによって集合演算を使い分けます。</p><table><thead><tr><th>求めたい対象</th><th>記法</th><th>結果（順不同）</th></tr></thead><tbody><tr><td>少なくとも一方</td><td>A | B</td><td>{1,2,3,4}</td></tr><tr><td>両方</td><td>A &amp; B</td><td>{2,4}</td></tr><tr><td>Aにのみ所属</td><td>A - B</td><td>{1}</td></tr><tr><td>Bにのみ所属</td><td>B - A</td><td>{3}</td></tr><tr><td>どちらか片方だけ</td><td>A ^ B</td><td>{1,3}</td></tr></tbody></table><p>差集合の左右を入れ替えると答えが変わることが表から分かります。部分集合は左のすべての対象が右にも所属するという関係です。{2,4}はAの部分集合であるため、Pythonの<code>{2,4} &lt;= A</code>はTrueです（Aと等しい集合も部分集合です）。数の大小比較と同じ記号でも操作の意味は型によって異なります。</p><p>集合型には位置番号の規則がなく、表示順を記録の順番として利用できません。例えば全来場者の履歴はリストで残し、参加者の種類数を求める必要があるときだけ集合に変換します。元の順序や重複を捨てる操作を永久に取り消せるとは限りません。</p>"
+      },
+      {
+        "id": "nested-path",
+        "title": "入れ子の取得経路・記録の一貫性・共有",
+        "sids": [
+          "nested-data",
+          "choose-structure"
+        ],
+        "html": "<p>一行の記録に氏名と点数を保持し、複数行の記録を外側のリストでまとめる場合を考えます。records[1][\"score\"]は外側のリストから位置1の辞書を取得し、その辞書からscoreの値を取得する二段階の操作です。</p><table><thead><tr><th>取得段階</th><th>対象と操作</th><th>前提</th></tr></thead><tbody><tr><td>1</td><td>records[1]</td><td>位置1が存在する</td></tr><tr><td>2</td><td>得た辞書[&quot;score&quot;]</td><td>キーscoreが存在する</td></tr><tr><td>3</td><td>点数を数として処理</td><td>値が期待した型・範囲を満たす</td></tr></tbody></table><p>位置がない場合にはIndexError、キーがない場合にはKeyErrorとなります。点数が文字列の場合は、取得自体が成功しても数の加算に使えるとは限りません。取得の成功と内容の妥当性を区別します。</p><p>例えばrecords[0]をrowという名前で使用する場合、rowは辞書のコピーではありません。row[\"score\"] = 90 は元のリストからも90が見える更新です。外側だけをスライスしても中の辞書は共有される場合があります。履歴を保全したいなら、どの階層を独立させるか決めます（第9章参照）。</p>"
+      },
+      {
+        "id": "structure-choice",
+        "title": "記録・集計表・集合・取出し順の設計",
+        "sids": [
+          "choose-structure",
+          "structure-check"
+        ],
+        "html": "<p>同じ注文記録[\"X\",\"Y\",\"X\"]を保存する目的から型を選びます。順番付きの履歴が必要ならリスト、品目の価格を引くには辞書、購入した品目の種類を数えるには集合が適しています。最初に集合に変換すると同じ商品の注文を一件消してしまうため、売上計算に使えません。</p><table><thead><tr><th>表現</th><th>保持される情報</th><th>保持されない情報</th></tr></thead><tbody><tr><td>[&quot;X&quot;,&quot;Y&quot;,&quot;X&quot;]</td><td>各回の順序・重複</td><td>価格の対応は別途必要</td></tr><tr><td>{&quot;X&quot;:2,&quot;Y&quot;:1}</td><td>品目ごとの回数</td><td>元の並び</td></tr><tr><td>{&quot;X&quot;,&quot;Y&quot;}</td><td>所属する品目</td><td>回数と元の順序</td></tr></tbody></table><p>データ構造と、それに対して必要な操作を分けて考える例として、最後に追加した記録から取り出すスタックと、先に追加した記録から取り出すキューがあります。前者は取り消し履歴、後者は受付順の処理待ちなどに適します。ここで重要なのは特定のメソッドを覚えることではなく、どの順にデータを出すかという約束です。</p><p>AIに処理を生成させる場合も、重複、順序、識別、更新の要否と空データ・未登録の扱いを仕様に明記します。適切な型を選ぶことは、情報が失われないようにする設計の一部です。</p>"
+      }
+    ]
+  },
+  "references": [
+    [
+      "compare",
+      "detail",
+      "同一性と包含判定は第6章へ",
+      "同一性は第9章、包含判定は第8章へ"
+    ],
+    [
+      "nested-if",
+      "detail",
+      "字下げの細則は第10章で整理します",
+      "字下げの細則は第11章で整理します"
+    ],
+    [
+      "text-ops",
+      "detail",
+      "第17章で体系化します",
+      "第12章で体系化します"
+    ],
+    [
+      "dict-walk",
+      "body",
+      "反復の詳しい規則は後続の反復の章で扱います。",
+      "反復の基本は第7章で扱いました。さらに詳しい規則は第11章で扱います。"
+    ]
+  ]
+}

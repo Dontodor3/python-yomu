@@ -185,6 +185,19 @@ def main():
         assert diagnosis.is_visible()
         assert "実際のエラーメッセージ" in diagnosis.inner_text()
         assert "修正コード" in diagnosis.inner_text() and "修正後の結果" in diagnosis.inner_text()
+        # Stage 2B: an actual dictionary failure and a linked detailed error.
+        page.evaluate("() => window.__REMIX__.goToSid('dictionary')")
+        assert "KeyError: 'C31'" in page.locator("#sec-dictionary .r8-error-diagnosis").inner_text()
+        page.evaluate("() => window.__REMIX__.goToSid('nested-data')")
+        page.locator("#sec-nested-data .r8-detail-links").get_by_role("button", name="入れ子の取得経路・記録の一貫性・共有", exact=True).click()
+        assert page.evaluate("() => location.hash") == "#supplement/C08/nested-path"
+        diag = page.locator("#supp-nested-path .r8-error-diagnosis")
+        assert diag.count() == 2
+        assert "KeyError: 'score'" in diag.last.inner_text()
+        page.reload()
+        assert page.locator("#supp-nested-path").is_visible()
+        page.locator("#supp-nested-path .r8-detail-links button").first.click()
+        assert page.evaluate("() => location.hash") == "#section/nested-data"
         page.evaluate("() => window.__REMIX__.goToSid('recursion')")
         trace = page.locator("#sec-recursion .r8-trace")
         assert trace.is_visible()

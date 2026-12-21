@@ -292,6 +292,8 @@ def main():
             cand, q_guide_htmls = apply_line_guides(cand, part1)
             stage2a = json.loads((HERE / "part1-stage2a.json").read_text(encoding="utf-8"))
             cand = apply_stage2a(cand, part1, stage2a)
+            stage2b = json.loads((HERE / "part1-stage2b.json").read_text(encoding="utf-8"))
+            cand = apply_stage2a(cand, part1, stage2b)
             for l in cand:
                 if l.get("stable_id") not in part1:
                     h = hashlib.sha256(json.dumps(l, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
@@ -413,7 +415,7 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
             # Inject Remix CSS & JS
             remix_css = (HERE / "remix_ui.css").read_text(encoding="utf-8")
             enrichment = json.loads((HERE / "part1-enrichment.json").read_text(encoding="utf-8"))
-            enrichment["details"] = stage2a["details"]
+            enrichment["details"] = {**stage2a["details"], **stage2b["details"]}
             remix_js = (HERE / "remix_ui.js").read_text(encoding="utf-8").replace(
                 "__REMIX_META__", bc.encode(build_meta())
             ).replace("__ENRICHMENT_DATA__", bc.encode(enrichment))
