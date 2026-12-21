@@ -4673,7 +4673,8 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
   function applyPageGlossaryLinks(page, proseRoot) {
     if (!proseRoot || typeof terms === 'undefined' || typeof makeTermLink !== 'function') return [];
     const forbidden = 'h1,h2,h3,h4,h5,h6,summary,pre,svg,button,a,[data-no-term],.demo,.edu-terminal,.exercise,.remix-fast-banner,.remix-part2-notice,.remix-part-complete,.line-guide,.remix-page-terms';
-    const roots = [...proseRoot.querySelectorAll('.remix-part-intro,.remix-chapter-intro,.goal,#lesson-prose')];
+    // 本文を優先。部・章の案内で、実際の本文の初出を消費しない。
+    const roots = [...proseRoot.querySelectorAll('#lesson-prose'), ...proseRoot.querySelectorAll('.remix-part-intro,.remix-chapter-intro,.goal')];
     const linked = new Set(), linkedLabels = new Set();
     const preferred = new Set(page.sections.flatMap(sid => lessons[idxBySid.get(sid)]?.terms || []));
     const labelOf = name => name.replace(/[（(][^）)]*[）)]/g, '').trim();
