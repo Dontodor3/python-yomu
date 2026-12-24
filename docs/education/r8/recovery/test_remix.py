@@ -178,6 +178,7 @@ def main():
         page.reload()
         assert page.locator("#supp-information").is_visible()
         assert page.locator(".r8-detail-topic").count() == 6
+        assert page.locator("nav.r8-detail-toc").evaluate("el => getComputedStyle(el).position") == "static"
         page.locator("#supp-information .r8-detail-links button").first.click()
         assert page.evaluate("() => location.hash") == "#section/data-flow"
         page.evaluate("() => window.__REMIX__.goToSid('arith')")
