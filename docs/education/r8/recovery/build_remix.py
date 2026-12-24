@@ -279,7 +279,7 @@ def main():
                 "effects", "rounding", "debug", "return-value", "encoding", "assign-advanced", "choose-structure",
                 "number-model", "text-ops", "if-else", "function-contract", "decompose", "name-rules",
                 "unbound", "dict-walk", "statement", "method", "define",
-                "data-flow", "language", "expect", "value", "rebind", "sequence", "mutate", "sets", "nested-data", "token", "arith",
+                "data-flow", "run", "language", "expect", "value", "rebind", "sequence", "mutate", "sets", "nested-data", "token", "arith",
                 "multi-file-check", "development-base-gate",
                 "run-modes", "type", "operator", "precedence", "name", "call-frame", "copy", "lines",
             }
@@ -311,12 +311,85 @@ def main():
 
             # Embed data & existing review-link addon
             result = original[: m.start(2)] + bc.encode(cand) + original[m.end(2) :]
-            # Preserve the existing runner and permit an explicit lesson and destination.
+            # Upgrade embedded Pyodide worker harness (pre-filled input(), isolated virtual dir, traceback excerpt).
+            worker_match = re.search(r'(<script[^>]*id="worker-source"[^>]*>)(.*?)(</script>)', result, re.S)
+            assert worker_match, "worker-source script tag missing"
+            upgraded_worker = (HERE / "worker_upgrade.js").read_text(encoding="utf-8")
+            result = result[:worker_match.start(2)] + upgraded_worker + result[worker_match.end(2):]
+            # Preserve the existing runner and permit an explicit lesson, destination, stdin, and virtual file display.
             old_signature = "function mountRunner() {\n        const l = lessons[index],"
             old_target = "const target = document.querySelector('main .exercise');"
             assert result.count(old_signature) == result.count(old_target) == 1
             result = result.replace(old_signature, "function mountRunner(lessonIndex = index, anchor = null) {\n        const l = lessons[lessonIndex],", 1)
             result = result.replace(old_target, "const target = anchor || document.querySelector('main .exercise');", 1)
+            old_env_note = "input()による対話入力や外部パッケージの自動追加は未対応です。"
+            assert result.count(old_env_note) == 1
+            result = result.replace(
+                old_env_note,
+                "input()は「事前入力」欄の行を上から1行ずつ読み込みます（実行途中で止まって入力を待つ逐次対話待ちは未対応）。ファイル読み書きは実行ごとの一時仮想フォルダ内だけで行われ、端末の実ファイルには触れません。自作モジュールは実行後にsys.modulesから掃除されます。外部パッケージの自動追加は未対応です。",
+                1,
+            )
+            old_code_label = '<label for="live-code">Pythonコード（編集可）</label><textarea id="live-code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6"></textarea>'
+            assert result.count(old_code_label) == 1
+            result = result.replace(
+                old_code_label,
+                old_code_label + '<details id="live-stdin-wrap"><summary>事前入力（input()を使うとき）</summary><p class="r8-stdin-note">1行が1回の <code>input()</code> に順番に渡されます（実行中に止まって待つ逐次対話ではありません）。空行は空文字 <code>\'\'</code>、行が足りないと <code>EOFError</code> になります。</p><textarea id="live-stdin" spellcheck="false" autocapitalize="off" autocomplete="off" rows="2" placeholder="例: 4"></textarea></details>',
+                1,
+            )
+            old_res_box = '<h3>エラー・標準エラー出力</h3><pre id="live-error"></pre></div>'
+            assert result.count(old_res_box) == 1
+            result = result.replace(
+                old_res_box,
+                '<h3>エラー・標準エラー出力</h3><pre id="live-error"></pre><div id="live-files" hidden></div></div>',
+                1,
+            )
+            old_paint_head = "        function paint(reset = false) {\n          const x = xs[+select.value];\n          code.value = reset ? x.code : (saved?.code ?? x.code);\n          task.textContent = x.task;\n          box.querySelector('.live-result').hidden = true;\n          status.textContent = '実行前。予想してから実行してください。';\n          sessionCode.set(l.id, { choice: +select.value, code: code.value });\n        }"
+            assert result.count(old_paint_head) == 1
+            result = result.replace(
+                old_paint_head,
+                "        const stdinEl = box.querySelector('#live-stdin'), stdinWrap = box.querySelector('#live-stdin-wrap'), filesEl = box.querySelector('#live-files');\n"
+                "        function syncStdinVisibility() { if (code.value.includes('input(') || stdinEl.value.length > 0) stdinWrap.open = true; }\n"
+                "        function paint(reset = false) {\n"
+                "          const x = xs[+select.value];\n"
+                "          code.value = reset ? x.code : (saved?.code ?? x.code);\n"
+                "          stdinEl.value = reset ? (x.stdin ?? '') : (saved?.stdin ?? x.stdin ?? '');\n"
+                "          task.textContent = x.task;\n"
+                "          box.querySelector('.live-result').hidden = true;\n"
+                "          filesEl.hidden = true; filesEl.innerHTML = '';\n"
+                "          status.textContent = '実行前。予想してから実行してください。';\n"
+                "          sessionCode.set(l.id, { choice: +select.value, code: code.value, stdin: stdinEl.value });\n"
+                "          syncStdinVisibility();\n"
+                "        }",
+                1,
+            )
+            old_oninput = "        code.oninput = () =>\n          sessionCode.set(l.id, { choice: +select.value, code: code.value });"
+            assert result.count(old_oninput) == 1
+            result = result.replace(
+                old_oninput,
+                "        const saveDraft = () => { sessionCode.set(l.id, { choice: +select.value, code: code.value, stdin: stdinEl.value }); syncStdinVisibility(); };\n        code.oninput = saveDraft; stdinEl.oninput = saveDraft;",
+                1,
+            )
+            old_post = "runWorker.postMessage({ id, code: code.value });"
+            assert result.count(old_post) == 1
+            result = result.replace(old_post, "runWorker.postMessage({ id, code: code.value, stdin: stdinEl.value });", 1)
+            old_err_fmt = "? `${r.error.type}${r.error.line ? '（' + r.error.line + '行目）' : ''}\\n${r.error.message}`"
+            assert result.count(old_err_fmt) == 1
+            result = result.replace(
+                old_err_fmt,
+                "? `${r.error.type}${r.error.line ? '（' + r.error.line + '行目）' : ''}${r.error.source_line ? '\\n該当行: ' + r.error.source_line : ''}\\n${r.error.message}`",
+                1,
+            )
+            old_show_res = "box.querySelector('.live-result').hidden = false;"
+            assert result.count(old_show_res) == 1
+            result = result.replace(
+                old_show_res,
+                "if (Array.isArray(r.files) && r.files.length) {\n"
+                "                filesEl.innerHTML = '<h4>仮想フォルダに残ったファイル（端末の実ファイルではありません）</h4><ul>' + r.files.map(f => '<li><code>' + esc(f.path) + '</code>（' + f.bytes + 'バイト）<pre>' + esc(f.preview) + '</pre></li>').join('') + '</ul>';\n"
+                "                filesEl.hidden = false;\n"
+                "              } else { filesEl.hidden = true; filesEl.innerHTML = ''; }\n"
+                "              box.querySelector('.live-result').hidden = false;",
+                1,
+            )
             runner_match = re.search(r'(<script[^>]*id="runner-data"[^>]*>)(.*?)(</script>)', result, re.S)
             assert runner_match
             runner_data = json.loads(runner_match[2])
@@ -324,6 +397,17 @@ def main():
                 lesson_id = by_sid[sid]["id"]
                 assert not runner_data.get(lesson_id), ("existing runner would be overwritten", sid)
                 runner_data[lesson_id] = entries
+            upgrades_path = HERE / "part1-runner-upgrades.json"
+            if upgrades_path.is_file():
+                upgrades = json.loads(upgrades_path.read_text(encoding="utf-8"))
+                for sid, entries in upgrades.get("append", {}).items():
+                    lesson_id = by_sid[sid]["id"]
+                    cur = list(runner_data.get(lesson_id, []))
+                    titles = {x["title"] for x in cur}
+                    for entry in entries:
+                        if entry["title"] not in titles:
+                            cur.append(entry)
+                    runner_data[lesson_id] = cur
             result = result[:runner_match.start(2)] + bc.encode(runner_data) + result[runner_match.end(2):]
             review = {
                 next(l["id"] for l in base if l.get("stable_id") == p["id"]) + "/" + str(p["index"]): p["review"]

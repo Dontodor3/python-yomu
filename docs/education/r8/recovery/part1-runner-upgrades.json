@@ -1,0 +1,25 @@
+{
+  "append": {
+    "input-convert": [
+      {
+        "title": "input()を事前入力で試す（文字列と整数変換）",
+        "task": "下の「事前入力」に 4 が入っています。input() は文字列 '4' を返すため、int() で整数に変換してから 120 倍します。事前入力を abc や空欄に変えると、ValueError や EOFError が起きることを確認できます。",
+        "stdin": "4\n",
+        "code": "raw = input('個数: ')\nprint('受け取った値:', repr(raw))\nqty = int(raw)\nprint('合計:', 120 * qty)"
+      },
+      {
+        "title": "複数のinput()と空行・不足入力の区別",
+        "task": "事前入力は1行ずつ順番に読まれます。2行目に空行だけを入れると空文字 ''、行数が足りないと EOFError になります。最初の print が1回だけ実行されることも確かめましょう。",
+        "stdin": "120\n3\n",
+        "code": "print('開始（1回だけ表示）')\nprice = int(input('単価: '))\nqty_text = input('個数: ')\nprint('単価=', price, '個数文字列=', repr(qty_text))\nprint('合計=', price * int(qty_text))"
+      }
+    ],
+    "file-io": [
+      {
+        "title": "仮想作業フォルダへ直接書き込む・読み直す",
+        "task": "実行ごとに用意される一時フォルダ内で 'memo.txt' を新規作成（'x'モード）し、読み直します。端末の実ファイルには一切触れません。",
+        "code": "with open('memo.txt', 'x', encoding='utf-8') as f:\n    f.write('120円 x 4個 = 480円\\n')\nwith open('memo.txt', 'r', encoding='utf-8') as f:\n    print(f.read().strip())"
+      }
+    ]
+  }
+}

@@ -1499,7 +1499,7 @@ function restoredFirstDemo(kind,d) {
 
   function appendEnrichment(art,sid){
     const firstKinds={run:['photo'], 'data-flow':['flow'], expect:['fixedflow'], 'number-model':['bits','radix']}[sid] || [];
-    for(const kind of firstKinds){const box=r8el('details','r8-interactive r8-old-case');const content=r8el('div','r8-c2-content');box.append(r8el('summary','','操作図解を開く'),content);art.append(box);restoredFirstDemo(kind,content);box.querySelector('summary').textContent=content.querySelector('.label')?.textContent||'操作図解';}
+    for(const kind of firstKinds){const box=r8el('details','r8-interactive r8-old-case');box.open=true;const content=r8el('div','r8-c2-content');box.append(r8el('summary','','操作図解を開く'),content);art.append(box);restoredFirstDemo(kind,content);box.querySelector('summary').textContent=content.querySelector('.label')?.textContent||'操作図解';}
     const chId=pageBySid.get(sid)?.chId;
     const topics=(ENRICH.details?.[chId]||[]).filter(t=>t.sids.includes(sid));
     if(topics.length){

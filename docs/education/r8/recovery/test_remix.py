@@ -211,7 +211,7 @@ def main():
         assert page.evaluate("() => location.hash") == "#section/hashable"
         page.evaluate("() => window.__REMIX__.goToSid('expect')")
         fixed = page.locator("#sec-expect .r8-old-case").filter(has=page.locator(".r8-fixed-qty"))
-        fixed.locator("summary").click()
+        assert fixed.evaluate("el => el.open") is True
         fixed.locator(".r8-fixed-qty").select_option("5")
         assert fixed.locator(".r8-fixed-total").inner_text() == "—"
         fixed.locator(".r8-fixed-next").click()
@@ -221,7 +221,7 @@ def main():
         assert fixed.locator(".r8-fixed-total").inner_text() == "600 円"
         page.evaluate("() => window.__REMIX__.goToSid('number-model')")
         radix = page.locator("#sec-number-model .r8-old-case").filter(has=page.locator(".r8-radix-row"))
-        radix.locator("summary").click()
+        assert radix.evaluate("el => el.open") is True
         assert "81" in radix.locator("output").inner_text()
         radix.get_by_role("button", name="重み 64 のビット", exact=True).click()
         assert "C1" in radix.locator("output").inner_text() and "193" in radix.locator("output").inner_text()
@@ -453,7 +453,7 @@ def main():
           }
           return {sections, count};
         }""")
-        assert coverage == {"sections": 129, "count": 444}, coverage
+        assert coverage == {"sections": 129, "count": 447}, coverage
         page.evaluate("() => window.__REMIX__.goToSid('run')")
         page.locator("#live-section").select_option("run")
         page.locator("#live-code").fill("print(123456)")
@@ -483,7 +483,25 @@ def main():
         page.evaluate("() => window.__REMIX__.goToSid('automation-mini')")
         assert page.locator("#live-section").input_value() == "automation-mini"
         assert "TemporaryDirectory" in page.locator("#live-code").input_value()
-        print("PASS runner coverage 129 sections / 444 examples, draft switch and mocked transport", flush=True)
+        # Verify Stage A: input-convert runner example exposes pre-filled stdin UI
+        page.evaluate("() => window.__REMIX__.goToSid('input-convert')")
+        assert page.locator("#live-section").input_value() == "input-convert"
+        ex_opts = page.locator("#live-example option").all_inner_texts()
+        idx_input = next(i for i, t in enumerate(ex_opts) if "事前入力" in t)
+        page.locator("#live-example").select_option(str(idx_input))
+        assert page.locator("#live-stdin-wrap").evaluate("el => el.open") is True
+        assert page.locator("#live-stdin").input_value().strip() == "4"
+        # Verify Stage A/B: deepened Stage 2C supplements render bespoke SVGs
+        for ch_id, topic_id in [("C09", "reference-path"), ("C09", "copy-boundary"), ("C12", "unicode-bytes"), ("C15", "module-namespace")]:
+            page.evaluate(f"() => {{ location.hash = '#supplement/{ch_id}/{topic_id}'; }}")
+            page.wait_for_selector(f"#supp-{topic_id}")
+            assert page.locator(f"#supp-{topic_id} svg").count() >= 1, (ch_id, topic_id)
+        # Verify Stage A: Ch1 inline SVGs in run, data-flow, expect
+        for sid in ("run", "data-flow", "expect"):
+            page.evaluate("(s) => window.__REMIX__.goToSid(s)", sid)
+            assert page.locator(f"#sec-{sid} figure.remix-figure svg").count() >= 1, sid
+        print("PASS Stage A/B checks (Ch1 SVGs open, input() stdin UI, deepened Stage 2C SVGs)", flush=True)
+        print("PASS runner coverage 129 sections / 444+ examples, draft switch and mocked transport", flush=True)
 
         assert not errors, ("1280 errors", errors)
         ctx.close()
