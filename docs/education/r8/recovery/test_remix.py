@@ -491,8 +491,18 @@ def main():
         page.locator("#live-example").select_option(str(idx_input))
         assert page.locator("#live-stdin-wrap").evaluate("el => el.open") is True
         assert page.locator("#live-stdin").input_value().strip() == "4"
-        # Verify Stage A/B: deepened Stage 2C supplements render bespoke SVGs
-        for ch_id, topic_id in [("C09", "reference-path"), ("C09", "copy-boundary"), ("C12", "unicode-bytes"), ("C15", "module-namespace")]:
+        # Verify Stage A/B: deepened Stage 2B/2C supplements render bespoke SVGs
+        for ch_id, topic_id in [
+            ("C06", "slice-interval"),
+            ("C09", "reference-path"),
+            ("C09", "copy-boundary"),
+            ("C10", "recursive-boundary"),
+            ("C11", "iterator-state"),
+            ("C12", "unicode-bytes"),
+            ("C14", "self-and-state"),
+            ("C15", "module-namespace"),
+            ("C16", "integration-spec"),
+        ]:
             page.evaluate(f"() => {{ location.hash = '#supplement/{ch_id}/{topic_id}'; }}")
             page.wait_for_selector(f"#supp-{topic_id}")
             assert page.locator(f"#supp-{topic_id} svg").count() >= 1, (ch_id, topic_id)

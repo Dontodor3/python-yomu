@@ -397,7 +397,7 @@
           "type",
           "arith"
         ],
-        "html": "<p>整数型intはPythonでは固定されたビット幅に制限された整数型とは異なり、利用可能な記憶などの範囲で大きな整数も扱えます。floatは典型的なPython環境では、有限個のビットで二進の数を近似して表します。</p>\n<p>十進法の0.5は1/2なので、二進法でも有限桁で表せます。一方、十進法の0.1は1/10です。二進法ではこれを有限桁で正確に表せません。こうした数をfloatで扱うと近い表現へ丸められ、演算でも丸めが生じ得ます。</p>\n<pre><code>print(0.5 + 0.5)\nprint(0.1 + 0.2)</code></pre>\n<p>一般的なCPython環境での出力：</p><pre>1.0\n0.30000000000000004</pre>\n<p>1行目の結果と2行目の結果を比べてください。後者も数学では0.3を求める計算ですが、機械的な近似結果は厳密な十進表記と一致しません。数値の表示の丸めだけを変えることと、計算で使う型や表現方法を変えることは別です。誤差が許される測定結果と、端数まで厳密に扱いたい金額などでは、適した設計が異なる場合があります。具体的な方法は後続章で学びます。</p>"
+        "html": "<p>数学では同じ「数」でも、Pythonの整数型 <code>int</code> と浮動小数点数型 <code>float</code> はコンピュータ内部での表現方法がまったく異なります。ここを知らないと、<code>0.1 + 0.2 == 0.3</code> が <code>False</code> になる理由を説明できません。</p>\n<table><thead><tr><th>型・例</th><th>内部表現の性質</th><th>二進法での正確さ</th><th>向いている用途</th></tr></thead><tbody>\n<tr><td><code>int</code>（例：<code>120</code>）</td><td>可変長（メモリが許す限り桁数上限なし）</td><td>常に正確</td><td>個数・金額（円単位）・添字</td></tr>\n<tr><td><code>float</code>（例：<code>0.5</code>）</td><td>有限ビットの二進小数（<code>1/2</code>）</td><td>2のべき乗の分数は正確</td><td>科学計算・近似比較（<code>math.isclose</code>）</td></tr>\n<tr><td><code>float</code>（例：<code>0.1</code>）</td><td>有限ビットの二進小数（<code>1/10</code>）</td><td><strong>無限循環小数になり近似丸め</strong></td><td>そのまま金額の厳密比較には不向き</td></tr>\n</tbody></table>\n<pre><code>print(0.5 + 0.5)\nprint(0.1 + 0.2)</code></pre>\n<p>一般的なCPython環境での出力：</p><pre>1.0\n0.30000000000000004</pre>\n<p>表示だけ丸めても（例：<code>f\"{x:.1f}\"</code>）内部の値は変わりません。誤差を許す測定値なら近似比較、端数まで厳密な金額なら整数（円単位）や <code>decimal.Decimal</code> を選びます。</p>"
       },
       {
         "id": "token-grammar",
@@ -462,7 +462,7 @@
         "sids": [
           "statement"
         ],
-        "html": "<p>ファイルに記録された改行で区切る行が物理行です。Pythonが行を継続する規則に従って一行として扱うまとまりが論理行です。この違いは狭い画面でコードを見るときにも重要です。画面が文字を折り返しただけなら、コードファイルに改行が増えたわけではありません。</p>\n<pre><code>total = (\n    12 + 8\n)\nprint(total)</code></pre>\n<p>出力は20です。物理行は4行、論理行は2行、文は代入文と式文の2文です。丸括弧内の改行を使って一つの式を複数行に分けているためです。</p>\n<pre><code>x = 12; y = 8\nprint(x + y)</code></pre>\n<p>出力はやはり20です。今度は1行目にセミコロンで二つの単純文を書いているので、物理行と論理行は2、文は3。一般的なコードでは1行に一つの文を書く方が読みやすくなります。</p>\n<p>式は値を得る記述、文は処理や定義を指定するまとまりです。行の数や括弧の数ではなく、文の構造と、その中でどの式がどの値を得るために書かれているかに注目します。次章では本体を複数の文で構成する関数定義を学びます。</p>"
+        "html": "<p>Pythonのコードを読むとき、「<strong>エディタの改行で数えた行数（物理行）</strong>」「<strong>Pythonが一つの指示として解釈するまとまり（論理行）</strong>」「<strong>実行される文の数</strong>」の3つは一致しないことがあります。</p>\n<table><thead><tr><th>コード例</th><th>物理行</th><th>論理行</th><th>文の数</th><th>理由</th></tr></thead><tbody>\n<tr><td><code>total = (<br>&nbsp;&nbsp;12 + 8<br>)<br>print(total)</code></td><td>4</td><td>2</td><td>2</td><td>丸括弧内の改行は継続行として1論理行にまとまる</td></tr>\n<tr><td><code>x = 12; y = 8<br>print(x + y)</code></td><td>2</td><td>2</td><td>3</td><td>セミコロン <code>;</code> が1行内に2つの単純文を区切る</td></tr>\n</tbody></table>\n<pre><code>total = (\n    12 + 8\n)\nprint(total)</code></pre><p>出力は <code>20</code> です。</p>\n<pre><code>x = 12; y = 8\nprint(x + y)</code></pre><p>出力はやはり <code>20</code> です。また、スマホなどの狭い画面で表示が折り返されても、ファイル中の物理行や論理行は増えません。通常は読みやすさのため、1行に1文ずつ書きます。</p>"
       },
       {
         "id": "rename",
@@ -471,7 +471,7 @@
           "name-rules",
           "rebind"
         ],
-        "html": "<p>同じ対象を使うための名前を変更しても、関連する箇所をすべて適切に変更すれば通常は計算結果が変わりません。例えば次の二つは、二つの名前から同じように長さを得て合計を表示します。</p>\n<pre><code>width = 8\nheight = 5\nprint(width + height)</code></pre>\n<pre><code>w = 8\nh = 5\nprint(w + h)</code></pre>\n<p>どちらも13を表示します。後者は短くても、wとhが何を表すのか初見の人には分かりにくい場合があります。片方の設定だけ変更して <code>w = 8</code> とし、その後に <code>print(width + height)</code> と書けば、新しい環境ではwidthが見つからず失敗します。</p>\n<p>コード内の名前と文字列は同じものではありません。例えば印刷する文章の中に「width」と書いてある場合、それを機械的に全部wへ置き換える必要があるとは限りません。外部から使われる名前は変更すると利用側へ影響することもあります。今は、設定した名前と読み取る名前の対応を確かめながら編集することが重要です。</p>"
+        "html": "<p>変数名（識別子）を分かりやすい名前へ付け替えるとき、「<strong>コード内の名前</strong>」と「<strong>文字列リテラルの中の文字</strong>」は別物です。機械的に一括置換すると、表示メッセージまで壊してしまうことがあります。</p>\n<table><thead><tr><th>箇所</th><th><code>width</code> → <code>w</code> の置換結果</th><th>注意点</th></tr></thead><tbody>\n<tr><td>代入と参照（<code>width = 8; print(width)</code>）</td><td><code>w = 8; print(w)</code></td><td>片方だけ変えると <code>NameError</code></td></tr>\n<tr><td>文字列内（<code>print(\"width:\", width)</code>）</td><td><code>\"width:\"</code> は変える必要なし</td><td>利用者への表示や辞書キーの意味を壊す恐れ</td></tr>\n<tr><td>関数の仮引数・外部契約</td><td>呼び出し側のキーワード引数にも波及</td><td>外部と共有する名前は慎重に変更</td></tr>\n</tbody></table>\n<pre><code>width = 8\nheight = 5\nprint(width + height)</code></pre>\n<pre><code>w = 8\nh = 5\nprint(w + h)</code></pre>\n<p>どちらも <code>13</code> を表示しますが、短い <code>w</code>・<code>h</code> より <code>width</code>・<code>height</code> の方が初見の読者には意図が伝わりやすくなります。変更後は「設定した名前」と「参照する名前」が一致しているか確認します。</p>"
       }
     ],
     "C04": [
@@ -482,7 +482,7 @@
           "call",
           "define"
         ],
-        "html": "<p>関数の定義は、呼び出されたときに行う処理と受け取るものを準備します。呼び出しはその処理を実際に利用する記述です。次の例のa、bは仮引数、呼び出しの際に渡す12、3は実引数です。</p>\n<pre><code>def difference(a, b):\n    return a - b\n\nprint(difference(12, 3))\nprint(difference(3, 12))</code></pre>\n<p>出力：</p><pre>9\n-9</pre>\n<p>一回目はaに12、bに3が対応するので12から3を引きます。二回目はaに3、bに12が対応するので3から12を引きます。このように位置で引数を渡す場合、その順序に意味があります。カンマの数や式の数から、何が各仮引数に対応するか考えましょう。</p>\n<p>仮引数は関数の呼び出しのときに渡した対象を利用するための名前です。実引数と呼ぶ値自体が関数の定義に固定されるわけではありません。引数を指定する式が先に評価され、その対象が仮引数に対応します。名前を指定して渡す書き方や既定値は後続の章で扱います。</p>"
+        "html": "<p>関数を読むときは、「<strong>関数定義側の受け皿（仮引数）</strong>」と「<strong>呼び出し側で渡す式（実引数）</strong>」を分けて追い、どの値がどの名前へ入るかを確かめます。位置で渡すときは<strong>並べる順番そのものが意味</strong>になります。</p>\n<table><thead><tr><th>呼び出し</th><th>1番目 <code>a</code> に入る値</th><th>2番目 <code>b</code> に入る値</th><th>計算 <code>a - b</code></th></tr></thead><tbody>\n<tr><td><code>difference(12, 3)</code></td><td><code>12</code></td><td><code>3</code></td><td><code>9</code></td></tr>\n<tr><td><code>difference(3, 12)</code></td><td><code>3</code></td><td><code>12</code></td><td><code>-9</code></td></tr>\n</tbody></table>\n<pre><code>def difference(a, b):\n    return a - b\n\nprint(difference(12, 3))\nprint(difference(3, 12))</code></pre><p>出力：</p><pre>9\n-9</pre>\n<p><strong>よくある誤解</strong>：「呼び出し側にも <code>a</code> という変数があるから自動で仮引数 <code>a</code> に対応する」わけではありません。渡す順序やキーワード指定（第10章で学習）だけが結び付きを決めます。また、仮引数は定義時に固定値を持つのではなく、呼ばれるたびに評価済みの実引数と対応付きます。</p>"
       },
       {
         "id": "returns",
