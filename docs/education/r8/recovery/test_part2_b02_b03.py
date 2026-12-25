@@ -50,21 +50,48 @@ def main():
         assert page.locator(".r8-detail-topic").count() == 4
         assert page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1")
 
-        # --- B03 ---
+        # --- B03 (3.1 Command Lab & 3.2 Live Graph + Conflict Resolution Lab) ---
         page.evaluate("() => { location.hash = '#p2/B03/git-basics'; }")
         page.wait_for_selector("#sec-git-basics figure.remix-figure svg")
+        assert page.locator("#sec-git-basics figure.remix-figure svg").count() == 2
         assert "B03（3段構成）" in page.locator("#count").inner_text()
-        page.get_by_role("button", name="① 編集して保存 (count=5)", exact=True).click()
-        page.get_by_role("button", name="② git add", exact=True).click()
-        page.get_by_role("button", name="③ git commit", exact=True).click()
-        assert "ローカル履歴" in page.locator(".r8-b01-grid").inner_text()
-        page.screenshot(path=str(out / "b03-1280-git.png"))
+        page.screenshot(path=str(out / "b03-1280-basics-svg.png"))
+
+        # Test typed command + buttons + both missions in 4-Area Command Lab
+        page.get_by_role("button", name="作成: .env (秘密キー)", exact=True).click()
+        page.get_by_role("button", name=".gitignore に .env を登録", exact=True).click()
+        page.get_by_role("button", name="編集: price_calc.py を120円に", exact=True).click()
+        page.locator(".r8-git-cmd-input").fill("git add price_calc.py")
+        page.get_by_role("button", name="実行", exact=True).click()
+        page.get_by_role("button", name="編集: price_calc.py を150円に", exact=True).click()
+        page.get_by_role("button", name="git diff --staged", exact=True).click()
+        page.get_by_role("button", name='git commit -m "単価更新"', exact=True).click()
+        page.get_by_role("button", name="git push", exact=True).click()
+        assert page.locator(".r8-git-mission.is-done").count() == 2, "Expected both Git lab missions completed"
+        assert "漏洩" not in page.locator(".r8-b01-grid").inner_text()
+        page.locator(".r8-b01-widget").scroll_into_view_if_needed()
+        page.screenshot(path=str(out / "b03-1280-stage-lab.png"))
 
         page.evaluate("() => { location.hash = '#p2/B03/git-branch'; }")
         page.wait_for_selector("#sec-git-branch figure.remix-figure svg")
-        page.get_by_role("button", name="trial へ切替", exact=True).click()
-        page.get_by_role("button", name="コミット C を追加", exact=True).click()
+        assert page.locator("#sec-git-branch figure.remix-figure svg").count() == 2
+        # Trigger real 3-way merge conflict!
+        page.get_by_role("button", name="git switch -c trial", exact=True).click()
+        page.get_by_role("button", name="commit（現在ブランチ）", exact=True).click()
         assert "無傷" in page.locator(".r8-b01-output").inner_text()
+        page.get_by_role("button", name="git switch main", exact=True).click()
+        page.get_by_role("button", name="commit（現在ブランチ）", exact=True).click()
+        page.get_by_role("button", name="git merge trial", exact=True).click()
+        assert page.locator(".r8-git-conflict-box").is_visible(), "Conflict editor must appear"
+        page.locator(".r8-git-conflict-box").scroll_into_view_if_needed()
+        page.screenshot(path=str(out / "b03-1280-branch-conflict.png"))
+        # Try leaving markers -> SyntaxError warning!
+        page.get_by_role("button", name="印を残したまま commit を試す（失敗例）", exact=True).click()
+        assert "SyntaxError" in page.locator(".r8-b01-output").inner_text()
+        # Resolve cleanly -> MC commit!
+        page.get_by_role("button", name="印を削除し仕様どおり >= 1000 で解消", exact=True).click()
+        assert not page.locator(".r8-git-conflict-box").is_visible()
+        assert "MC" in page.locator(".r8-git-graph-wrap svg").inner_html()
 
         page.evaluate("() => { location.hash = '#p2-check/B03'; }")
         page.wait_for_selector("#B03-Q6")
@@ -89,7 +116,8 @@ def main():
         for h, shot in [
             ("#p2/B02/env", "b02-393-env.png"),
             ("#p2-supp/B02", None),
-            ("#p2/B03/git-basics", "b03-393-git.png"),
+            ("#p2/B03/git-basics", "b03-393-basics.png"),
+            ("#p2/B03/git-branch", "b03-393-branch.png"),
             ("#p2-supp/B03", "b03-393-supp.png"),
         ]:
             page.evaluate("(hh) => { location.hash = hh; }", h)

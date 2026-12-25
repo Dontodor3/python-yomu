@@ -937,6 +937,7 @@
           if (/^[A-Za-z0-9_]+$/.test(label) && (/[A-Za-z0-9_]/.test(before)||/[A-Za-z0-9_]/.test(after))) continue;
           if (label.length===1 && /[一-龯]/.test(label) && (/[一-龯]/.test(before)||/[一-龯]/.test(after))) continue;
           if (label==='テスト' && /^(の点|点|の合計|平均)/.test(txt.slice(pos+label.length))) continue;
+          if (id==='clause' && label==='節' && (page.partId==='B' || /(?:前の|次の|この|各|本|同じ|第\d+|後続|先頭|後半|前半|その|\d+つの)$/.test(txt.slice(0,pos)))) continue;
           if (inlineCode && label!==txt) continue;
           if (known(id,label)) continue;
           frag.append(document.createTextNode(txt.slice(cursor,pos)),link(id,label));
@@ -2607,56 +2608,326 @@ function restoredFirstDemo(kind,d) {
       pick('global');
       box.append(controls, out);
     } else if (widget.kind === 'git-stage-sim') {
-      const st = { work: 'count = 4', stage: '（なし）', local: 'count = 4', remote: 'count = 4' };
-      const controls = r8el('div', 'r8-b01-controls');
+      const initState = () => ({
+        work: { 'price_calc.py': 'price = 100', 'README.md': '# 料金計算' },
+        stage: { 'price_calc.py': 'price = 100', 'README.md': '# 料金計算' },
+        local: { 'price_calc.py': 'price = 100', 'README.md': '# 料金計算' },
+        remote: { 'price_calc.py': 'price = 100', 'README.md': '# 料金計算' },
+        commits: ['a1b2c3d 初回登録: price_calc.py'],
+        gitignore: false,
+        log: ['$ # 模擬Git端末：ボタンまたは入力欄で実際のGitコマンドを試せます', '$ git status', 'On branch main\nnothing to commit, working tree clean'],
+        missions: { safeCommit: false, twoStageDiff: false },
+        leaked: false,
+      });
+      let st = initState();
+      const wrap = r8el('div', 'r8-git-lab');
+      const missionsEl = r8el('div', 'r8-git-missions');
+      const editRow = r8el('div', 'r8-b01-controls');
+      const cmdRow = r8el('div', 'r8-git-cmd-row');
+      const cmdInput = document.createElement('input');
+      cmdInput.type = 'text';
+      cmdInput.className = 'r8-git-cmd-input';
+      cmdInput.placeholder = '例: git status / git add price_calc.py / git diff --staged';
+      cmdInput.setAttribute('aria-label', 'Gitコマンド入力欄');
+      const runBtn = r8button('実行', () => { runCmd(cmdInput.value); cmdInput.value = ''; });
+      runBtn.className = 'r8-git-cmd-run';
+      cmdRow.append(cmdInput, runBtn);
+      cmdInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runCmd(cmdInput.value); cmdInput.value = ''; } });
+      const quickRow = r8el('div', 'r8-b01-controls');
       const grid = r8el('div', 'r8-b01-grid');
+      const term = r8el('pre', 'r8-git-term');
       const out = r8el('div', 'r8-b01-output');
-      function draw(msg) {
+
+      function fileBadge(name) {
+        const w = st.work[name], s = st.stage[name], l = st.local[name];
+        if (name === '.env' && st.gitignore && !(name in st.local)) return ['ignored', '除外済'];
+        if (!(name in st.local) && !(name in st.stage)) return ['untracked', '未追跡'];
+        if (w !== s && s !== l) return ['modified', 'add後に再編集'];
+        if (s !== l) return ['staged', 'ステージ済'];
+        if (w !== l) return ['modified', '変更済(未add)'];
+        return ['clean', '記録済'];
+      }
+      function ignored(name) { return name === '.env' && st.gitignore && !(name in st.local) && !(name in st.stage); }
+      function render(msg, cls) {
+        missionsEl.innerHTML =
+          `<div class="r8-git-mission ${st.missions.safeCommit ? 'is-done' : ''}">${st.missions.safeCommit ? '✅' : '☐'} 課題1: .envを漏らさず price_calc.py を commit → push</div>` +
+          `<div class="r8-git-mission ${st.missions.twoStageDiff ? 'is-done' : ''}">${st.missions.twoStageDiff ? '✅' : '☐'} 課題2: add後に再編集し git diff と --staged の差を確認</div>`;
+        const wList = Object.keys(st.work).map((k) => {
+          const [c, lbl] = fileBadge(k);
+          return `<div><code>${esc(k)}</code><span class="r8-git-badge is-${c}">${lbl}</span></div>`;
+        }).join('') || '（なし）';
+        const sDiff = Object.keys({ ...st.stage, ...st.local }).filter((k) => st.stage[k] !== st.local[k]);
+        const sList = sDiff.length ? sDiff.map((k) => `<div><code>${esc(k)}</code>: ${esc(st.stage[k] || '(削除)')}</div>`).join('') : '（直前コミットと同じ）';
+        const lLine = esc(st.local['price_calc.py']) + ('.env' in st.local ? ' ＋ <span class="r8-git-badge is-modified">.env混入!</span>' : '');
+        const rLine = esc(st.remote['price_calc.py']) + ('.env' in st.remote ? ' ＋ <span class="r8-git-badge is-modified">.env漏洩!</span>' : '');
         grid.innerHTML =
-          `<div class="r8-b01-card"><strong>1. 作業ツリー</strong><code>${esc(st.work)}</code></div>` +
-          `<div class="r8-b01-card"><strong>2. ステージング</strong><code>${esc(st.stage)}</code></div>` +
-          `<div class="r8-b01-card"><strong>3. ローカル履歴</strong><code>${esc(st.local)}</code></div>` +
-          `<div class="r8-b01-card"><strong>4. GitHub</strong><code>${esc(st.remote)}</code></div>`;
+          `<div class="r8-b01-card"><strong>1. 作業ツリー</strong>${wList}</div>` +
+          `<div class="r8-b01-card"><strong>2. ステージング</strong>${sList}</div>` +
+          `<div class="r8-b01-card"><strong>3. ローカル履歴 (HEAD)</strong><code>${lLine}</code><div style="font-size:11.5px;color:#475569;margin-top:4px;">${st.commits.length}コミット</div></div>` +
+          `<div class="r8-b01-card"><strong>4. GitHub (origin/main)</strong><code>${rLine}</code></div>`;
+        term.textContent = st.log.slice(-14).join('\n');
+        term.scrollTop = term.scrollHeight;
+        out.className = 'r8-b01-output ' + (cls || (st.leaked ? 'is-err' : ''));
         out.textContent = msg;
       }
-      controls.append(
-        r8button('① 編集して保存 (count=5)', () => { st.work = 'count = 5 (未add)'; draw('保存しただけでは作業ツリーが変わっただけです。まだ履歴には記録されていません。'); }),
-        r8button('② git add', () => { if (st.work.includes('5')) { st.stage = 'count = 5'; st.work = 'count = 5 (add済)'; draw('ステージング領域へ候補として載せました。まだ commit 前です。'); } else draw('先に「編集して保存」を押してください。'); }),
-        r8button('③ git commit', () => { if (st.stage === 'count = 5') { st.local = 'count = 5'; st.stage = '（空）'; draw('自分のPC内の履歴にセーブポイントを記録しました。GitHubにはまだ未送信です。'); } else draw('先に「git add」でステージへ載せてください。'); }),
-        r8button('④ git push', () => { if (st.local === 'count = 5') { st.remote = 'count = 5'; draw('GitHub のリモート履歴へ送信しました。'); } else draw('先に「git commit」でローカル履歴に記録してください。'); }),
-        r8button('リセット', () => { st.work = 'count = 4'; st.stage = '（なし）'; st.local = 'count = 4'; st.remote = 'count = 4'; draw('初期状態（すべて count = 4 で同期済み）に戻しました。'); }),
+      function runCmd(raw) {
+        const cmd = raw.trim().replace(/\s+/g, ' ');
+        if (!cmd) return;
+        st.log.push(`$ ${cmd}`);
+        if (cmd === 'git status') {
+          const untracked = Object.keys(st.work).filter((k) => !(k in st.local) && !(k in st.stage) && !ignored(k));
+          const staged = Object.keys({ ...st.stage, ...st.local }).filter((k) => st.stage[k] !== st.local[k]);
+          const mod = Object.keys(st.work).filter((k) => (k in st.stage) && st.work[k] !== st.stage[k]);
+          const lines = ['On branch main'];
+          if (staged.length) lines.push('Changes to be committed:\n  ' + staged.map((k) => `${k in st.local ? 'modified' : 'new file'}: ${k}`).join('\n  '));
+          if (mod.length) lines.push('Changes not staged for commit:\n  ' + mod.map((k) => `modified: ${k}`).join('\n  '));
+          if (untracked.length) lines.push('Untracked files:\n  ' + untracked.join('\n  '));
+          if (!staged.length && !mod.length && !untracked.length) lines.push('nothing to commit, working tree clean');
+          st.log.push(lines.join('\n'));
+          render('git status はファイルの状態を安全に確認する読み取り専用コマンドです。', 'is-ok');
+        } else if (cmd === 'git diff') {
+          const mod = Object.keys(st.work).filter((k) => (k in st.stage) && st.work[k] !== st.stage[k]);
+          if (!mod.length) { st.log.push('（作業ツリーとステージングの間に差分はありません）'); render('差分なし。まだ add していない変更があるときに表示されます。'); return; }
+          st.log.push(mod.map((k) => `--- a/${k}\n+++ b/${k}\n- ${st.stage[k]}\n+ ${st.work[k]}`).join('\n'));
+          if (st.stage['price_calc.py'] !== st.local['price_calc.py']) st.missions.twoStageDiff = true;
+          render('git diff は「ステージング済みの内容」と「今の作業ファイル」の差を表示します。', 'is-ok');
+        } else if (cmd === 'git diff --staged' || cmd === 'git diff --cached') {
+          const staged = Object.keys({ ...st.stage, ...st.local }).filter((k) => st.stage[k] !== st.local[k]);
+          if (!staged.length) { st.log.push('（次のコミットに入る予定の差分はありません）'); render('ステージ済みの差分はありません。'); return; }
+          st.log.push(staged.map((k) => `--- a/${k}\n+++ b/${k}\n- ${st.local[k] || '(新規)'}\n+ ${st.stage[k]}`).join('\n'));
+          if (st.work['price_calc.py'] !== st.stage['price_calc.py']) st.missions.twoStageDiff = true;
+          render('git diff --staged は「次のコミットに実際に入る内容」です。commit前の最終確認に使います。', 'is-ok');
+        } else if (cmd.startsWith('git add ')) {
+          const arg = cmd.slice(8).trim();
+          if (arg === '.' || arg === '-A') {
+            const added = [];
+            Object.keys(st.work).forEach((k) => { if (!ignored(k) && st.stage[k] !== st.work[k]) { st.stage[k] = st.work[k]; added.push(k); } });
+            st.log.push(added.length ? `ステージングに追加: ${added.join(', ')}` : '（追加対象なし）');
+            if (added.includes('.env')) render('注意！.gitignore が未設定のまま git add . をしたため、秘密情報 .env がステージに入りました！git rm --cached .env で外しましょう。', 'is-err');
+            else render(added.length ? `${added.join(', ')} をステージしました。` : '新しくステージする変更はありません。', 'is-ok');
+          } else if (arg in st.work) {
+            if (ignored(arg)) { st.log.push(`The following paths are ignored by one of your .gitignore files:\n${arg}`); render(`${arg} は .gitignore で除外されているため追加されませんでした（安全）。`, 'is-ok'); return; }
+            st.stage[arg] = st.work[arg];
+            st.log.push(`ステージングに追加: ${arg}`);
+            if (arg === '.env') render('注意：秘密情報 .env を手動でステージしました。通常はコミットしません。', 'is-err');
+            else render(`${arg} をステージしました。まだローカル履歴には記録されていません。`, 'is-ok');
+          } else {
+            st.log.push(`fatal: pathspec '${arg}' did not match any files`);
+            render(`ファイル '${arg}' が見つかりません。先に上の編集ボタンでファイルを作成してください。`, 'is-err');
+          }
+        } else if (cmd === 'git rm --cached .env') {
+          if ('.env' in st.stage) { delete st.stage['.env']; st.log.push("rm '.env'"); render('.env をステージングから外しました（手元のファイルは消えていません）。', 'is-ok'); }
+          else { st.log.push("fatal: pathspec '.env' did not match any files"); render('.env は現在ステージに入っていません。'); }
+        } else if (cmd.startsWith('git commit')) {
+          const staged = Object.keys({ ...st.stage, ...st.local }).filter((k) => st.stage[k] !== st.local[k]);
+          if (!staged.length) { st.log.push('nothing to commit, working tree clean'); render('ステージに新しい変更がないためコミットできません。先に git add を実行してください。', 'is-err'); return; }
+          const m = cmd.match(/-m\s+["']?(.+?)["']?$/);
+          const msg = m ? m[1] : '変更を記録';
+          st.local = { ...st.stage };
+          const hash = (0xb000000 + st.commits.length * 13791).toString(16).slice(0, 7);
+          st.commits.push(`${hash} ${msg}`);
+          st.log.push(`[main ${hash}] ${msg}\n ${staged.length} file(s) changed`);
+          if ('.env' in st.local) render('警告：.env がローカル履歴に入ってしまいました！push前に気づけて良かった場面です。', 'is-err');
+          else render(`ローカル履歴にスナップショット ${hash} を記録しました。GitHubへはまだ未送信です。`, 'is-ok');
+        } else if (cmd === 'git push' || cmd === 'git push origin main') {
+          if (JSON.stringify(st.local) === JSON.stringify(st.remote)) { st.log.push('Everything up-to-date'); render('すでに GitHub と同じ状態です。'); return; }
+          st.remote = { ...st.local };
+          if ('.env' in st.remote) { st.leaked = true; st.log.push('To github.com:demo/app.git\n   (push完了 — ただし .env が公開されました!)'); render('事故！秘密情報 .env が GitHub 履歴に記録されました。実務では直ちにキーを無効化・再発行してください。', 'is-err'); }
+          else {
+            st.leaked = false;
+            if (st.remote['price_calc.py'] !== 'price = 100') st.missions.safeCommit = true;
+            st.log.push('To github.com:demo/app.git\n   main -> main (push完了)');
+            render('GitHub のリモート履歴へ安全に送信できました。', 'is-ok');
+          }
+        } else if (cmd === 'git log --oneline' || cmd === 'git log') {
+          st.log.push([...st.commits].reverse().join('\n'));
+          render('新しい順にコミット履歴を表示しました。');
+        } else if (cmd === 'git fetch') {
+          st.log.push('origin/main の最新情報を確認しました（作業ファイルとローカルブランチは未変更）');
+          render('fetch は取得だけを行い、現在の作業には自動で混ぜません。', 'is-ok');
+        } else {
+          st.log.push(`模擬端末が未対応のコマンド: ${cmd}`);
+          render('例：git status / git add price_calc.py / git diff / git diff --staged / git commit -m "更新" / git push / git log --oneline', 'is-err');
+        }
+      }
+      editRow.append(
+        r8button('編集: price_calc.py を120円に', () => { st.work['price_calc.py'] = 'price = 120'; st.log.push('# (エディタで price_calc.py を price = 120 にして保存)'); render('作業ツリーで price = 120 に保存しました。git status で確認しましょう。'); }),
+        r8button('編集: price_calc.py を150円に', () => { st.work['price_calc.py'] = 'price = 150'; st.log.push('# (エディタで price_calc.py を price = 150 にして保存)'); render('作業ツリーを price = 150 に再編集しました。add後に編集した場合は git diff と git diff --staged を見比べましょう。'); }),
+        r8button('作成: .env (秘密キー)', () => { st.work['.env'] = 'API_KEY=secret'; st.log.push('# (秘密情報ファイル .env を作成)'); render('.env を作成しました。このまま git add . をすると危険です！'); }),
+        r8button('.gitignore に .env を登録', () => { st.gitignore = true; st.log.push('# (.gitignore に .env を追記)'); render('.gitignore に .env を登録しました。git status で除外されたことを確認しましょう。', 'is-ok'); }),
       );
-      draw('初期状態：すべての領域が count = 4 で一致しています。');
-      box.append(controls, grid, out);
+      ['git status', 'git add price_calc.py', 'git add .', 'git diff', 'git diff --staged', 'git commit -m "単価更新"', 'git push', 'git log --oneline', 'git rm --cached .env'].forEach((c) => {
+        quickRow.append(r8button(c, () => runCmd(c)));
+      });
+      quickRow.append(r8button('リセット', () => { st = initState(); render('初期状態に戻しました。'); }));
+      wrap.append(missionsEl, editRow, quickRow, cmdRow, grid, term, out);
+      render('初期状態：すべての領域が price = 100 で一致しています。上の編集ボタン → gitコマンドを試してください。');
+      box.append(wrap);
     } else if (widget.kind === 'git-branch-sim') {
-      const st = { branch: 'main', mainAt: 'B', trialAt: 'B', merged: false };
+      const initBr = () => ({
+        branch: 'main',
+        hasTrial: false,
+        mainCommits: ['A', 'B'],
+        trialCommits: [],
+        merged: false,
+        mergeKind: '',
+        conflict: false,
+        stashed: false,
+        reverted: false,
+        dirty: false,
+        log: ['$ # 初期状態: main が A → B を指し、HEAD は main を向いています'],
+      });
+      let st = initBr();
+      const wrap = r8el('div', 'r8-git-lab');
+      const graphWrap = r8el('div', 'r8-git-graph-wrap');
       const controls = r8el('div', 'r8-b01-controls');
-      const grid = r8el('div', 'r8-b01-grid');
+      const conflictBox = r8el('div', 'r8-git-conflict-box');
+      conflictBox.hidden = true;
+      const term = r8el('pre', 'r8-git-term');
       const out = r8el('div', 'r8-b01-output');
-      function draw(msg, cls) {
-        grid.innerHTML =
-          `<div class="r8-b01-card"><strong>現在のブランチ</strong><code>${esc(st.branch)}</code></div>` +
-          `<div class="r8-b01-card"><strong>main の先端</strong><code>${esc(st.mainAt)}</code></div>` +
-          `<div class="r8-b01-card"><strong>trial の先端</strong><code>${esc(st.trialAt)}</code></div>`;
+
+      function drawGraph() {
+        const nodes = [];
+        const lines = [];
+        // base A, B
+        const pts = { A: [55, 58], B: [135, 58] };
+        lines.push('<line x1="55" y1="58" x2="135" y2="58" stroke="#1d5d82" stroke-width="3"/>');
+        nodes.push({ id: 'A', x: 55, y: 58, fill: '#e7f2f8', stroke: '#1d5d82', txt: '#14364a' });
+        nodes.push({ id: 'B', x: 135, y: 58, fill: '#e7f2f8', stroke: '#1d5d82', txt: '#14364a' });
+        let mainTip = 'B';
+        if (st.mainCommits.includes('M')) {
+          pts.M = [235, 58];
+          lines.push('<line x1="135" y1="58" x2="235" y2="58" stroke="#1d5d82" stroke-width="3"/>');
+          nodes.push({ id: 'M', x: 235, y: 58, fill: '#dbeafe', stroke: '#1d5d82', txt: '#1e3a8a' });
+          mainTip = 'M';
+        }
+        let trialTip = 'B';
+        if (st.trialCommits.length) {
+          pts.C = [235, 126];
+          lines.push('<path d="M 135 58 C 175 58, 175 126, 235 126" fill="none" stroke="#b7791f" stroke-width="3"/>');
+          nodes.push({ id: 'C', x: 235, y: 126, fill: '#fff6e0', stroke: '#b7791f', txt: '#5c3d06' });
+          trialTip = 'C';
+        }
+        if (st.merged && st.mergeKind === 'fast-forward') {
+          mainTip = 'C';
+        } else if (st.merged && st.mergeKind === '3-way') {
+          pts.MC = [340, 58];
+          lines.push('<line x1="235" y1="58" x2="340" y2="58" stroke="#1d5d82" stroke-width="3"/>');
+          lines.push('<path d="M 235 126 C 285 126, 295 58, 340 58" fill="none" stroke="#237043" stroke-width="3"/>');
+          nodes.push({ id: 'MC', x: 340, y: 58, fill: '#dcfce7', stroke: '#237043', txt: '#14532d' });
+          mainTip = 'MC';
+        }
+        if (st.reverted) {
+          const rx = st.merged && st.mergeKind === '3-way' ? 430 : (mainTip === 'C' ? 330 : 330);
+          const from = pts[mainTip];
+          pts.R = [rx, from[1]];
+          lines.push(`<line x1="${from[0]}" y1="${from[1]}" x2="${rx}" y2="${from[1]}" stroke="#64748b" stroke-width="3" stroke-dasharray="5,3"/>`);
+          nodes.push({ id: 'Rev', x: rx, y: from[1], fill: '#f1f5f9', stroke: '#475569', txt: '#0f172a' });
+          mainTip = 'R';
+        }
+        const mPt = pts[mainTip];
+        const labels = [];
+        const headSuffix = st.branch === 'main' ? ' ★HEAD' : '';
+        labels.push(`<rect x="${mPt[0]-38}" y="${mPt[1]-44}" width="${headSuffix?94:50}" height="19" rx="4" fill="#1d5d82"/><text x="${mPt[0]-38+(headSuffix?47:25)}" y="${mPt[1]-31}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">main${headSuffix}</text>`);
+        if (st.hasTrial) {
+          const tPt = pts[trialTip];
+          const tHead = st.branch === 'trial' ? ' ★HEAD' : '';
+          const ly = trialTip === 'B' ? tPt[1] + 28 : tPt[1] + 26;
+          labels.push(`<rect x="${tPt[0]-34}" y="${ly}" width="${tHead?94:50}" height="19" rx="4" fill="#b7791f"/><text x="${tPt[0]-34+(tHead?47:25)}" y="${ly+13}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">trial${tHead}</text>`);
+        }
+        const nodeSvg = nodes.map((n) => `<circle cx="${n.x}" cy="${n.y}" r="18" fill="${n.fill}" stroke="${n.stroke}" stroke-width="2.2"/><text x="${n.x}" y="${n.y+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${n.txt}">${n.id}</text>`).join('');
+        graphWrap.innerHTML = `<svg viewBox="0 0 510 185" width="510" height="185" role="img" aria-label="ライブGitブランチ・コミットグラフ">${lines.join('')}${nodeSvg}${labels.join('')}</svg>`;
+      }
+
+      function render(msg, cls) {
+        drawGraph();
+        conflictBox.hidden = !st.conflict;
+        term.textContent = st.log.slice(-10).join('\n');
+        term.scrollTop = term.scrollHeight;
         out.className = 'r8-b01-output ' + (cls || '');
         out.textContent = msg;
       }
-      controls.append(
-        r8button('trial へ切替', () => { st.branch = 'trial'; draw('trial ブランチへ切り替えました。'); }),
-        r8button('コミット C を追加', () => {
-          if (st.branch === 'trial') { st.trialAt = 'C (新機能)'; draw('trial の先端だけ C へ進みました。main は B のまま無傷です。', 'is-ok'); }
-          else { st.mainAt = 'M (別修正)'; draw('main にコミット M を積みました。このまま merge すると変更の確認・衝突解消が必要になる場合があります。', 'is-err'); }
+
+      conflictBox.innerHTML = '<h4>⚠ コンフリクト発生（discount.py）：マーカーを解消してください</h4><pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (main)\nif price &gt;= 1200:\n=======\nif price &gt;= 800:\n&gt;&gt;&gt;&gt;&gt;&gt;&gt; trial</pre>';
+      const cfBtns = r8el('div', 'r8-b01-controls');
+      cfBtns.append(
+        r8button('印を削除し仕様どおり >= 1000 で解消', () => {
+          st.conflict = false; st.merged = true; st.mergeKind = '3-way';
+          st.log.push('# discount.py のマーカーを削除し if price >= 1000: に統一', '$ git add discount.py && git commit -m "衝突解消: 1000円に統一"', '[main MC] Merge branch \'trial\'');
+          render('コンフリクトを正しく解消し、3-way マージコミット MC を作成しました！', 'is-ok');
         }),
-        r8button('main へマージ', () => {
-          if (st.trialAt === 'B') { draw('trial に新しいコミットがありません。'); return; }
-          if (st.mainAt.startsWith('M')) { st.mainAt = 'M+C (統合・衝突確認要)'; st.merged = true; draw('両方のブランチが進んでいたため、差分確認（場合により衝突解消）付きで統合されました。', 'is-err'); }
-          else { st.mainAt = 'C (統合済)'; st.merged = true; draw('trial のコミット C が main へ無事マージされました。', 'is-ok'); }
+        r8button('HEAD側 (>= 1200) を採用', () => {
+          st.conflict = false; st.merged = true; st.mergeKind = '3-way';
+          st.log.push('$ git add discount.py && git commit -m "衝突解消: main側採用"', '[main MC] Merge branch \'trial\'');
+          render('main 側（>= 1200）を採用してマージコミット MC を作成しました。実務では仕様と一致するか必ずテストで確認します。', 'is-ok');
         }),
-        r8button('main へ切替', () => { st.branch = 'main'; draw('main ブランチへ戻りました。'); }),
-        r8button('リセット', () => { st.branch = 'main'; st.mainAt = 'B'; st.trialAt = 'B'; st.merged = false; draw('初期状態（main と trial が共に B）に戻しました。'); }),
+        r8button('印を残したまま commit を試す（失敗例）', () => {
+          st.log.push('$ python discount.py\nSyntaxError: invalid syntax  (<<<<<<< HEAD)');
+          render('失敗！<<<<<<< や ======= の行はPythonの文法ではないため、消し忘れると SyntaxError で起動不能になります。', 'is-err');
+        }),
+        r8button('git merge --abort（中断）', () => {
+          st.conflict = false;
+          st.log.push('$ git merge --abort\n（マージ開始前の安全な状態へ戻しました）');
+          render('マージを中止して、衝突前の main (M) と trial (C) に戻しました。', 'is-ok');
+        }),
       );
-      draw('初期状態：コミット B から trial を分岐する直前です。');
-      box.append(controls, grid, out);
+      conflictBox.append(cfBtns);
+
+      controls.append(
+        r8button('git switch -c trial', () => {
+          if (st.conflict) return render('先にコンフリクトを解消するか git merge --abort してください。', 'is-err');
+          st.hasTrial = true; st.branch = 'trial';
+          st.log.push("$ git switch -c trial\nSwitched to a new branch 'trial'");
+          render('trial ブランチを作成し、HEAD が trial を指しました。', 'is-ok');
+        }),
+        r8button('git switch main', () => {
+          if (st.conflict) return render('先にコンフリクトを解消するか git merge --abort してください。', 'is-err');
+          if (st.dirty) return render('未コミットの変更があります。先に git stash で退避すると安全に切り替えられます。', 'is-err');
+          st.branch = 'main'; st.log.push("$ git switch main\nSwitched to branch 'main'");
+          render('HEAD が main を指しました。', 'is-ok');
+        }),
+        r8button('commit（現在ブランチ）', () => {
+          if (st.conflict) return render('コンフリクト解消が先です。', 'is-err');
+          if (st.branch === 'trial') {
+            if (!st.trialCommits.length) { st.trialCommits.push('C'); st.log.push('[trial C] discount.py を >= 800 に変更'); render('trial だけ C へ進みました。main は無傷です！', 'is-ok'); }
+            else render('このラボでは trial のコミット C は追加済みです。main へ戻って merge してみましょう。');
+          } else {
+            if (!st.mainCommits.includes('M')) { st.mainCommits.push('M'); st.log.push('[main M] discount.py を >= 1200 に変更'); render('main も M へ進みました。このあと trial を merge すると「3-way マージ＋コンフリクト」が起きます！', 'is-err'); }
+            else render('main のコミット M は追加済みです。git merge trial を試してください。');
+          }
+        }),
+        r8button('git merge trial', () => {
+          if (st.conflict) return render('すでにコンフリクト解消待ちです。下のパネルで操作してください。', 'is-err');
+          if (st.branch !== 'main') return render('取り込み先の main へ先に移動してください（git switch main）。', 'is-err');
+          if (!st.trialCommits.length) return render('trial にまだ新しいコミットがありません。');
+          if (st.merged) return render('すでにマージ済みです。');
+          if (!st.mainCommits.includes('M')) {
+            st.merged = true; st.mergeKind = 'fast-forward';
+            st.log.push('$ git merge trial\nUpdating B..C\nFast-forward');
+            render('ファストフォワード（早送り）マージ成功！main が進まず一直線だったため、ラベルだけ C へ進みました。', 'is-ok');
+          } else {
+            st.conflict = true;
+            st.log.push('$ git merge trial\nAuto-merging discount.py\nCONFLICT (content): Merge conflict in discount.py\nAutomatic merge failed; fix conflicts and then commit the result.');
+            render('両ブランチが discount.py の同じ行を変えたため、コンフリクトが発生しました！下の解消パネルで対応してください。', 'is-err');
+          }
+        }),
+        r8button('編集を未保存にする / stash', () => {
+          if (!st.dirty && !st.stashed) { st.dirty = true; st.log.push('# (作業途中で未コミットの変更が発生)'); render('作業ツリーに未コミット変更ができました。もう一度押すと git stash で退避します。'); }
+          else if (st.dirty) { st.dirty = false; st.stashed = true; st.log.push('$ git stash\nSaved working directory and index state'); render('変更を一時退避（stash）し、安全に別ブランチへ切り替えられるようになりました。', 'is-ok'); }
+          else { st.stashed = false; st.log.push('$ git stash pop\n（退避した変更を復元しました）'); render('退避していた変更を取り出して作業を再開しました。', 'is-ok'); }
+        }),
+        r8button('git revert（安全に打消し）', () => {
+          if (st.conflict) return render('コンフリクト解消が先です。', 'is-err');
+          if (st.mainCommits.length < 3 && !st.merged) return render('取り消す新しいコミットがありません。');
+          st.reverted = true;
+          st.log.push('$ git revert HEAD\n[main Rev] Revert commit（過去履歴を消さずに打消しコミットを追加）');
+          render('過去の履歴を消さずに「打ち消す新しいコミット Rev」を追加しました。共有ブランチでも安全です。', 'is-ok');
+        }),
+        r8button('リセット', () => { st = initBr(); render('初期状態（main が B を指す状態）に戻しました。'); }),
+      );
+      wrap.append(controls, graphWrap, conflictBox, term, out);
+      render('初期状態：git switch -c trial → commit で試作し、①mainが進まないままmerge（早送り）と ②mainもcommitしてからmerge（コンフリクト解消）の両方を体験してください。');
+      box.append(wrap);
     } else if (widget.kind === 'tradeoff-sim') {
       const cases = {
         flat: { label: '平らな売上表（Excelで開きたい）', rec: 'CSV', why: '行と列だけの構造で、人間が表計算ソフトでそのまま開けるため保守負担が最小です。', warn: '数値の型情報は失われるため、読み込み時に int() 変換と検証が必須です。' },

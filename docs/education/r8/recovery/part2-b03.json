@@ -4,35 +4,57 @@
   "chNum": 3,
   "title": "Git・GitHub・変更履歴",
   "partIntroHtml": "",
-  "chapterIntroHtml": "<p>第1〜2章で、コードと環境を安全に扱う仕組みを整えました。けれど実際にAIへ「この機能を足して」と頼むと、思いがけない別のファイルまで書き換えられてしまい、「動く前の状態へ戻したいのに上書きして消してしまった」という事故が起きます。</p><p>この章では、変更履歴を安全なセーブポイントとして残す <strong>Git</strong> と、共有・バックアップ先になる <strong>GitHub</strong> について、<strong>①基本の保存領域</strong> → <strong>②ブランチと統合</strong> → <strong>③環境と履歴の診断</strong> → <strong>④差分の読み解きとレビュー</strong>を一体で身に付けます。</p>",
+  "chapterIntroHtml": "<p>第1章でファイルとパス、第2章で端末と仮想環境を安全に扱う土台を整えました。けれど実際にAIへ「この修正を足して」と頼むと、思いがけない別のファイルまで同時に書き換えられ、「昨日動いていた状態へ戻したいのに、Ctrl+Sで上書きしてしまって元に戻せない」という事故が頻繁に起こります。</p><p>この章では、変更履歴を確かなセーブポイントとして残す <strong>Git</strong> と、クラウド上の共有・保管先になる <strong>GitHub</strong> を、完全初心者が<strong>自分のパソコンで一通り操作できるレベル</strong>まで引き上げます。流れは <strong>①4領域と基本操作の実践</strong> → <strong>②ブランチ・マージ・コンフリクト解消と安全な取り消し</strong> → <strong>③環境と履歴の診断</strong> → <strong>④差分の読み解きとAI変更の監査</strong> の4段階です。</p>",
   "sections": {
     "git-basics": {
       "num": "3.1",
-      "pageIntro": "「保存しただけ」と「ステージに上げた」「コミットした」「GitHubへ送った」の4つの段階を明確に分け、なぜ途中で戻せるのかを理解します。",
-      "bridgeHtml": "<p>これまでの章では、ファイルの上書きや環境衝突を防ぐ考え方を見ました。さらにAIと協働するときは、<strong>「前の動く状態へいつでも戻せる保険」</strong>が欠かせません。その仕組みがバージョン管理（Git）です。</p><p>日常でたとえるなら、<strong>①作業机（作業ツリー）</strong>で原稿を書き換え、<strong>②提出トレイ（ステージング）</strong>に「今回の提出分だけ」を載せ、<strong>③金庫の日付付き記録（ローカルコミット）</strong>に封をして、最後に<strong>④クラウドの共有金庫（GitHub）</strong>へ写しを送る流れです。</p>",
-      "diagramHtml": "<p>下の図は、編集したファイルが Git の4つの場所を左から右へ進んでいく流れです。「保存（Ctrl+S）」だけでは1つ目の枠から動かない点に注目してください。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 156\" width=\"640\" height=\"156\" role=\"img\" aria-label=\"Gitの作業ツリー・ステージング・ローカルリポジトリ・リモートGitHubの流れ図\"><rect x=\"10\" y=\"20\" width=\"136\" height=\"108\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"78\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">作業ツリー</text><text x=\"78\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1f2933\">今エディタで</text><text x=\"78\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1f2933\">編集中のファイル</text><line x1=\"146\" y1=\"74\" x2=\"176\" y2=\"74\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b3g-a)\"/><text x=\"161\" y=\"62\" text-anchor=\"middle\" font-size=\"9\" font-family=\"monospace\" fill=\"#1d5d82\">add</text><rect x=\"178\" y=\"20\" width=\"136\" height=\"108\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"246\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#5c3d06\">ステージング</text><text x=\"246\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">次のコミットに</text><text x=\"246\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">入れる候補だけ</text><line x1=\"314\" y1=\"74\" x2=\"344\" y2=\"74\" stroke=\"#b7791f\" stroke-width=\"2\" marker-end=\"url(#b3g-a)\"/><text x=\"329\" y=\"62\" text-anchor=\"middle\" font-size=\"9\" font-family=\"monospace\" fill=\"#7c5308\">commit</text><rect x=\"346\" y=\"20\" width=\"136\" height=\"108\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"414\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#164b2c\">ローカル履歴</text><text x=\"414\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">自分のPC内の</text><text x=\"414\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">セーブポイント</text><line x1=\"482\" y1=\"74\" x2=\"512\" y2=\"74\" stroke=\"#237043\" stroke-width=\"2\" marker-end=\"url(#b3g-a)\"/><text x=\"497\" y=\"62\" text-anchor=\"middle\" font-size=\"9\" font-family=\"monospace\" fill=\"#164b2c\">push</text><rect x=\"514\" y=\"20\" width=\"116\" height=\"108\" rx=\"8\" fill=\"#f7fafc\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"572\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">GitHub</text><text x=\"572\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">リモートの</text><text x=\"572\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">共有・保管先</text><defs><marker id=\"b3g-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs></svg><figcaption>編集→add→commit→push で各領域の状態が段階的に確定していく</figcaption></figure>",
-      "afterHtml": "<h3>よくある誤解・反例</h3><ul><li><strong>「Git と GitHub は同じもの」は誤り</strong>：Git は手元のPCで動く履歴管理ツール、GitHub はその履歴をネット上で保管・共有するサービスです。</li><li><strong>「<code>git add .</code> を毎回無確認で実行してよい」は危険</strong>：APIキーやパスワードが入った <code>.env</code>、一時ログ <code>debug.log</code> までまとめて記録してしまいます。先に <code>git status</code> と <code>.gitignore</code> を確認します。</li></ul><div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B03:git-four-areas\">Gitの4領域と安全な状態確認</button><button type=\"button\" data-unit-supp=\"B03:gitignore-secrets\">.gitignoreと秘密情報漏洩の防止</button></div>",
+      "terms": [
+        "p2_git_snapshot",
+        "p2_git_untracked",
+        "p2_gitignore",
+        "p2_git_head",
+        "p2_git_clone",
+        "p2_git_pull"
+      ],
+      "pageIntro": "「エディタで保存しただけ」と「ステージに載せた」「コミットした」「GitHubへ送った」の4段階を、実際のコマンドと出力・OS差・失敗例まで追いながら自分の手で動かせるようにします。",
+      "bridgeHtml": "<p>これまでは1つのファイルを上書き保存して作業していました。しかしプログラムが大きくなり、さらにAIにも編集を任せ始めると、<code>price_calc_final.py</code> や <code>price_calc_final2_本当の最終.py</code> のようにコピーが増殖し、「いつ・誰が・なぜその行を変えたか」が分からなくなります。この問題を根本から解決する仕組みが <strong>Git</strong> です。</p><p>Gitは、ゲーム機のように「この時点のプロジェクト全体の写真（<strong>スナップショット</strong>）」へ短いメモを付けて記録する道具です。しかも1つずつ段階を区切るため、作業を途中で確認しながら安全に確定できます。日常の提出作業にたとえると、<strong>①作業机（作業ツリー）</strong>で原稿を書き換え、<strong>②提出トレイ（ステージング）</strong>に「今回の提出分だけ」を選別して載せ、<strong>③手元の金庫（ローカル履歴）</strong>に日付・番号付きで封をして、最後に<strong>④ネット上の共有金庫（GitHubなどのリモート）</strong>へ写しを送る流れです。</p><p>この先、同じフォルダ内の <strong><code>price_calc.py</code>（料金計算）</strong>・<strong><code>README.md</code>（説明書）</strong>・<strong><code>.env</code>（秘密のAPIキー）</strong>・<strong><code>debug.log</code>（一時ログ）</strong> という4つのファイルを使って、最初の設定からGitHub送信・よくある失敗の復旧まで順番に追っていきます。</p>",
+      "diagramHtml": "<p>まずは<strong>図1（4つの領域と行き来のコマンド）</strong>を見てください。左から右へ進む矢印は自分の変更を確定・共有する方向、右から左へ戻る矢印はGitHub上の最新情報を受け取る方向です。Ctrl+S（上書き保存）だけでは1つ目の枠から一歩も動かない点に注目してください。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 680 198\" width=\"680\" height=\"198\" role=\"img\" aria-label=\"Gitの作業ツリー・ステージング・ローカル履歴・GitHubリモートの4領域とadd/commit/push/fetch/pull/cloneの流れ図\"><defs><marker id=\"b3a-ar\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker><marker id=\"b3a-ab\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#64748b\"/></marker></defs><rect x=\"10\" y=\"24\" width=\"140\" height=\"110\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.8\"/><text x=\"80\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">1. 作業ツリー</text><text x=\"80\" y=\"70\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1f2933\">エディタで編集中</text><text x=\"80\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">Ctrl+S はここだけ</text><text x=\"80\" y=\"108\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#1d5d82\">price_calc.py</text><line x1=\"150\" y1=\"76\" x2=\"184\" y2=\"76\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b3a-ar)\"/><text x=\"167\" y=\"64\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#1d5d82\">add</text><rect x=\"186\" y=\"24\" width=\"140\" height=\"110\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.8\"/><text x=\"256\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#5c3d06\">2. ステージング</text><text x=\"256\" y=\"70\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#7c5308\">次のコミットに入れる</text><text x=\"256\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">候補だけを選別</text><text x=\"256\" y=\"108\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#7c5308\">git diff --staged</text><line x1=\"326\" y1=\"76\" x2=\"360\" y2=\"76\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b3a-ar)\"/><text x=\"343\" y=\"64\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#1d5d82\">commit</text><rect x=\"362\" y=\"24\" width=\"140\" height=\"110\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.8\"/><text x=\"432\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#164b2c\">3. ローカル履歴</text><text x=\"432\" y=\"70\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#164b2c\">PC内のスナップショット</text><text x=\"432\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">.git フォルダに保存</text><text x=\"432\" y=\"108\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#164b2c\">HEAD / git log</text><line x1=\"502\" y1=\"76\" x2=\"536\" y2=\"76\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b3a-ar)\"/><text x=\"519\" y=\"64\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#1d5d82\">push</text><rect x=\"538\" y=\"24\" width=\"132\" height=\"110\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"604\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">4. GitHub</text><text x=\"604\" y=\"70\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">リモート(origin)</text><text x=\"604\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">保管・共有・PR</text><text x=\"604\" y=\"108\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#475569\">クラウド上</text><path d=\"M 604 134 L 604 156 L 432 156 L 432 138\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.8\" stroke-dasharray=\"5,3\" marker-end=\"url(#b3a-ab)\"/><text x=\"518\" y=\"171\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#334155\">git fetch（取得のみ）</text><path d=\"M 580 134 L 580 182 L 80 182 L 80 138\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.6\" marker-end=\"url(#b3a-ab)\"/><text x=\"330\" y=\"194\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#334155\">git pull（fetch＋現在ブランチへ統合） / 初回の複製は git clone</text></svg><figcaption>図1：編集→add→commit→pushで段階的に記録を確定し、fetch/pull/cloneでリモートから受け取る</figcaption></figure><p>次に<strong>図2（ファイルの4つの状態・Pro Git準拠）</strong>です。<code>git status</code> を打つたびに表示される英語の意味は、この4つの箱のどれにファイルがいるかを表しています。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 660 156\" width=\"660\" height=\"156\" role=\"img\" aria-label=\"Gitのファイルライフサイクル：未追跡・変更なし・変更済み・ステージ済みの状態遷移図\"><defs><marker id=\"b3l-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs><rect x=\"12\" y=\"38\" width=\"136\" height=\"66\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#b7791f\" stroke-width=\"1.6\"/><text x=\"80\" y=\"65\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#7c5308\">未追跡</text><text x=\"80\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#92400e\">Untracked</text><rect x=\"180\" y=\"38\" width=\"136\" height=\"66\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"248\" y=\"65\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#166534\">変更なし</text><text x=\"248\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#166534\">Unmodified</text><rect x=\"348\" y=\"38\" width=\"136\" height=\"66\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-width=\"1.6\"/><text x=\"416\" y=\"65\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#991b1b\">変更済み</text><text x=\"416\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#991b1b\">Modified</text><rect x=\"516\" y=\"38\" width=\"132\" height=\"66\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#1d5d82\" stroke-width=\"1.6\"/><text x=\"582\" y=\"65\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e3a8a\">ステージ済み</text><text x=\"582\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#1e3a8a\">Staged</text><path d=\"M 80 38 L 80 18 L 582 18 L 582 34\" fill=\"none\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b3l-a)\"/><text x=\"330\" y=\"13\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#1d5d82\">git add（追跡を開始してステージへ）</text><line x1=\"316\" y1=\"71\" x2=\"344\" y2=\"71\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b3l-a)\"/><text x=\"330\" y=\"63\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1f2933\">編集</text><line x1=\"484\" y1=\"71\" x2=\"512\" y2=\"71\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b3l-a)\"/><text x=\"498\" y=\"63\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#1d5d82\">add</text><path d=\"M 582 104 L 582 132 L 248 132 L 248 108\" fill=\"none\" stroke=\"#237043\" stroke-width=\"1.8\" marker-end=\"url(#b3l-a)\"/><text x=\"415\" y=\"147\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#166534\">git commit（履歴に確定すると「変更なし」に戻る）</text></svg><figcaption>図2：新規ファイルは必ず「未追跡」から始まる。addでステージへ、commitで「変更なし」へ戻る</figcaption></figure>",
+      "afterHtml": "<h3>手を動かして覚える：最初の設定からGitHub送信までの完全実況</h3><p>まずは自分のPCにGitが入っているか確かめ、<strong>最初の1回だけ</strong>「誰が記録したか」の名札を登録します。なお、コマンドの説明に出てくる行頭の <code>$</code>（Mac/Linux）や <code>PS C:\\...&gt;</code>（Windows）は端末が自動で出す印なので、自分で打ち込みません。</p><div class=\"r8-os-tabs\"><div class=\"r8-os-card\"><strong>Windows（PowerShell）での見た目</strong><pre><code>PS C:\\Users\\me\\price-app&gt; git --version\ngit version 2.47.1.windows.1\nPS C:\\Users\\me\\price-app&gt; git status</code></pre><p style=\"margin:6px 0 0;font-size:12.5px;\">※改行コードの違いによる無関係な差分を防ぐため、Windowsでは <code>git config --global core.autocrlf true</code> を推奨します。</p></div><div class=\"r8-os-card\"><strong>macOS / Linux（ターミナル）での見た目</strong><pre><code>$ git --version\ngit version 2.47.1\n$ git status</code></pre><p style=\"margin:6px 0 0;font-size:12.5px;\">※Mac/Linuxでは改行変換の既定設定として <code>git config --global core.autocrlf input</code> がよく使われます。</p></div></div><p><strong>ステップ0：初回だけ行う名札設定</strong>（1回設定すればPC全体で有効です）</p><pre class=\"r8-cmd-walkthrough\"><code>git config --global user.name \"Taro Yamada\"\ngit config --global user.email \"taro@example.com\"\ngit config --global init.defaultBranch main\ngit config --list   # 設定できた内容を一覧で確認</code></pre><p><strong>ステップ1：プロジェクトを始める（<code>init</code> と <code>clone</code> の違い）</strong></p><pre class=\"r8-cmd-walkthrough\"><code># パターンA：手元の空フォルダから新しく管理を始める\nmkdir price-app\ncd price-app\ngit init\n# → Initialized empty Git repository in .../price-app/.git/\n\n# パターンB：GitHub上にすでにあるプロジェクトを履歴ごと複製する\ngit clone https://github.com/example/price-app.git\ncd price-app</code></pre><p><strong>ステップ2：<code>.gitignore</code> を先に置き、<code>git status</code> で確かめる</strong></p><p>秘密情報入りの <code>.env</code> や再生成できる仮想環境 <code>.venv/</code>、一時ログ <code>debug.log</code> は、最初に除外メモ（<strong>.gitignore</strong>）へ登録しておきます。</p><pre class=\"r8-cmd-walkthrough\"><code># .gitignore ファイルの中身（1行1パターン、#はコメント）\n.env\n.venv/\n__pycache__/\ndebug.log</code></pre><pre class=\"r8-cmd-walkthrough\"><code>git status\n# 実際の出力例：\nOn branch main\nNo commits yet\n\nUntracked files:\n  .gitignore\n  README.md\n  price_calc.py\n# (.env と debug.log は .gitignore のおかげでここに現れない!)</code></pre><p><strong>ステップ3：ファイルを選んで <code>add</code> → <code>commit</code> → <code>log</code></strong></p><pre class=\"r8-cmd-walkthrough\"><code>git add .gitignore README.md price_calc.py\ngit status\n# Changes to be committed:\n#   new file:   .gitignore\n#   new file:   README.md\n#   new file:   price_calc.py\n\ngit commit -m \"料金計算の初回版を追加\"\n# [main (root-commit) a1b2c3d] 料金計算の初回版を追加\n#  3 files changed, 18 insertions(+)\n\ngit log --oneline\n# a1b2c3d (HEAD -&gt; main) 料金計算の初回版を追加</code></pre><p>コミット番号の横にある <code>(HEAD -&gt; main)</code> は「今自分が立っているしおり（<strong>HEAD</strong>）が <code>main</code> ブランチを指している」というサインです。</p><p><strong>ステップ4：GitHubへ送る（<code>push</code>）・最新を受け取る（<code>fetch</code> / <code>pull</code>）</strong></p><pre class=\"r8-cmd-walkthrough\"><code># 初回だけGitHubのリポジトリURLに origin というあだ名を付けて送信\ngit remote add origin https://github.com/example/price-app.git\ngit push -u origin main\n# 2回目以降は git push だけで OK\n\n# 別のPCやGitHub上で更新された内容を確認してから取り込む安全な手順\ngit fetch origin\ngit diff HEAD origin/main   # 先に中身の違いを読む\ngit merge origin/main      # 問題なければ統合（一括で行うなら git pull）</code></pre><h3>迷いやすい操作・概念の比較表</h3><table><thead><tr><th>比較ペア</th><th>左の働き</th><th>右の働き</th><th>使い分けの基準</th></tr></thead><tbody><tr><td><code>Git</code> vs <code>GitHub</code></td><td>手元のPCで動く履歴管理ツール</td><td>Gitの履歴をネット保管・共有するサービス</td><td>ネットが無くてもGit単体で履歴・ブランチは動く</td></tr><tr><td><code>git init</code> vs <code>git clone</code></td><td>空の新しい履歴を今いるフォルダに作る</td><td>GitHub上の既存リポジトリを履歴ごと複製</td><td>参加・別PC移行は<code>clone</code>、ゼロからは<code>init</code></td></tr><tr><td><code>git add ファイル</code> vs <code>git add .</code></td><td>指定ファイルだけステージへ載せる</td><td>除外外の変更をすべてまとめてステージへ</td><td>慣れるまでは個別指定か直前に<code>git status</code>必須</td></tr><tr><td><code>git diff</code> vs <code>git diff --staged</code></td><td>作業ツリーとステージングの差</td><td>ステージングと直前コミットの差（次回記録分）</td><td>コミット直前の最終点検は<code>--staged</code></td></tr><tr><td><code>git fetch</code> vs <code>git pull</code></td><td>リモート更新を「取得するだけ」（作業は不変）</td><td><code>fetch</code>＋現在ブランチへの自動マージ</td><td>AIや他者の変更を先に読みたいときは<code>fetch</code></td></tr></tbody></table><h3>初心者が最初に出会う4つのエラーと復旧手順</h3><div class=\"r8-err-card\"><strong>エラー①：名札未設定で commit が止まる</strong><pre>fatal: unable to auto-detect email address / Author identity unknown</pre><p><strong>原因と直し方</strong>：ステップ0の <code>user.name</code> / <code>user.email</code> が未設定です。2つの <code>git config --global</code> を実行してもう一度 <code>git commit</code> します。</p></div><div class=\"r8-err-card\"><strong>エラー②：Git管理フォルダの外で実行した</strong><pre>fatal: not a git repository (or any of the parent directories): .git</pre><p><strong>原因と直し方</strong>：<code>cd</code> の現在地がプロジェクトフォルダとズレています。<code>pwd</code> と <code>ls -la</code>（Windowsは <code>dir -Force</code>）で <code>.git</code> のある階層へ移動します。</p></div><div class=\"r8-err-card\"><strong>エラー③：リモートが先に進んでいて push を拒否された</strong><pre>error: failed to push some refs to 'origin' (fetch first)</pre><p><strong>原因と直し方</strong>：GitHub側に手元にない新しいコミットがあります。<code>git push --force</code> は絶対にせず、<code>git fetch origin</code> で中身を確認して <code>git pull</code> で統合してから再び <code>push</code> します。</p></div><div class=\"r8-err-card\"><strong>エラー④：<code>.gitignore</code> に書いたのに <code>.env</code> がまだ追跡されている</strong><p><strong>原因と直し方</strong>：一度でも <code>git add</code> 済みのファイルには <code>.gitignore</code> が効きません。<code>git rm --cached .env</code> で「追跡だけ外して手元のファイルは残す」操作を行い、コミットします（既にpush済みならサービス側でAPIキーを必ず再発行！）。</p></div><p>下の<strong>操作ラボ</strong>では、実際にボタンまたは入力欄からコマンドを打てます。まずは<strong>①課題1（<code>.env</code> を漏らさず <code>price_calc.py</code> だけ commit → push）</strong>と、<strong>②課題2（<code>add</code> したあと再編集して <code>git diff</code> と <code>git diff --staged</code> の違いを確認）</strong>の2つをクリアしてみてください。</p><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B03:git-four-areas\">Gitの4領域と安全な状態確認</button><button type=\"button\" data-unit-supp=\"B03:gitignore-secrets\">.gitignoreと秘密情報漏洩の防止</button></div>",
       "widget": {
         "kind": "git-stage-sim",
-        "title": "操作図解｜Gitの4領域ステップシミュレータ",
-        "desc": "ボタンを押して main.py の変更が 作業ツリー → ステージング → ローカル履歴 → GitHub へどう反映されるか確かめてください。"
+        "title": "実践ラボ｜Gitの4領域コマンド実行＆秘密情報ガード体験",
+        "desc": "上の編集ボタンでファイルを変更してから、ボタンまたは入力欄で実際のGitコマンドを実行してください。課題1・課題2の両方を達成してみましょう。"
       },
       "runnerExamples": [],
-      "reviewAnchors": ["git-four-areas", "gitignore-secrets"]
+      "reviewAnchors": [
+        "git-four-areas",
+        "gitignore-secrets"
+      ]
     },
     "git-branch": {
       "num": "3.2",
-      "pageIntro": "いま動いている本番コードを壊さずに試作や修正を進めるための「ブランチ」と、統合（マージ）・衝突（コンフリクト）の仕組みを読み解きます。",
-      "bridgeHtml": "<p>前の節でセーブポイント（コミット）を一直線に残せることを見ました。しかし「いま正しく動いている版を残したまま、AIに大きめの実験的変更を試させたい」ときはどうすればよいでしょうか。そのために履歴を枝分かれさせるのが<strong>ブランチ</strong>です。</p><p>ブランチは「フォルダ丸ごとの重いコピー」ではなく、<strong>履歴上の特定のコミットを指す軽量な付箋（ラベル）</strong>です。別ブランチでどれだけ試作して失敗しても、元の <code>main</code> ブランチが指すコミットは無傷のまま残ります。</p>",
-      "diagramHtml": "<p>下の図は、コミット <code>B</code> で枝分かれし、<code>trial</code> に新しいコミット <code>C</code> が追加された状態です。<code>main</code> はまだ <code>B</code> を指しているため、<code>trial</code> の変更は自動では <code>main</code> に入りません。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 600 148\" width=\"600\" height=\"148\" role=\"img\" aria-label=\"mainブランチとtrialブランチの分岐図\"><line x1=\"90\" y1=\"50\" x2=\"220\" y2=\"50\" stroke=\"#1d5d82\" stroke-width=\"2.5\"/><path d=\"M 220 50 Q 280 50 320 104 L 400 104\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"2.5\"/><circle cx=\"90\" cy=\"50\" r=\"20\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"2\"/><text x=\"90\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#14364a\">A</text><circle cx=\"220\" cy=\"50\" r=\"20\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"2\"/><text x=\"220\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#14364a\">B</text><rect x=\"190\" y=\"8\" width=\"60\" height=\"20\" rx=\"4\" fill=\"#1d5d82\"/><text x=\"220\" y=\"22\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\">main</text><circle cx=\"380\" cy=\"104\" r=\"20\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"2\"/><text x=\"380\" y=\"109\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#5c3d06\">C</text><rect x=\"410\" y=\"94\" width=\"62\" height=\"20\" rx=\"4\" fill=\"#b7791f\"/><text x=\"441\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\">trial</text><text x=\"390\" y=\"54\" font-size=\"11\" fill=\"#475569\">mainはBのまま無傷（マージするまで混ざらない）</text></svg><figcaption>ブランチは履歴の先端を指す付箋。試作ブランチのコミットは main に自動混入しない</figcaption></figure>",
-      "afterHtml": "<h3>安全な戻し方（<code>revert</code> と <code>reset --hard</code> の違い）</h3><table><thead><tr><th>コマンド</th><th>何が起きるか</th><th>共有済み履歴での安全性</th></tr></thead><tbody><tr><td><code>git revert コミット</code></td><td>「変更を取り消す新しいコミット」を追加</td><td><strong>安全</strong>（過去の履歴を消さない）</td></tr><tr><td><code>git reset --hard</code></td><td>未コミットの作業変更ごと破棄して巻き戻す</td><td><strong>危険</strong>（保存前の変更が消える・AI提案時は要確認）</td></tr></tbody></table><div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B03:safe-undo\">安全な戻し方（revert vs reset --hard）</button></div>",
+      "terms": [
+        "p2_git_head",
+        "p2_git_switch",
+        "p2_git_fast_forward",
+        "p2_git_conflict",
+        "p2_git_rebase",
+        "p2_git_stash",
+        "p2_git_reset"
+      ],
+      "pageIntro": "動いている main を無傷に保ったまま実験するためのブランチ（HEADポインタ）、早送りと3-wayマージ、コンフリクト（衝突）の自力解消、そして安全な取り消しコマンドの使い分けを実践で習得します。",
+      "bridgeHtml": "<p>前のページで、1本の一直線な履歴にセーブポイント（コミット）を積めるようになりました。では、いま正しく動いているプログラムに対して、AIに「割引ルールをまるごと書き換えて」と大きめの試作を頼むときはどうすべきでしょうか。もし <code>main</code> の上でそのまま書き換えて途中で失敗すると、動く版と試作が混ざり合って復旧が大変になります。</p><p>そこで使うのが <strong>ブランチ</strong> です。多くの初心者が「フォルダ丸ごとの重いコピーを作る仕組み」と誤解していますが、Pro Git で強調されているとおり、ブランチの正体は<strong>「特定のコミット1つを指す、たった数十バイトの軽い付箋（ポインタ）」</strong>です。そして「いま自分がどのブランチの上に立っているか」を指す特別な付箋が <strong>HEAD</strong> です。</p><p>ここでは割引判定ファイル <strong><code>discount.py</code></strong>（元は <code>if price &gt;= 1000:</code>）を題材に、<code>trial</code> ブランチを切って試作し、①<code>main</code> が進んでいないときの<strong>ファストフォワード</strong>と、②<code>main</code> も進んだときに起きる<strong>3-wayマージとコンフリクト解消</strong>、さらに③安全にやり直す手順まで全部通して追います。</p>",
+      "diagramHtml": "<p>まず<strong>図1（早送りマージ vs 3-wayマージ）</strong>を左右で見比べてください。青の <code>main</code> と橙の <code>trial</code> の分岐後に、<code>main</code> 自身が動いたかどうかが分かれ目です。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 680 185\" width=\"680\" height=\"185\" role=\"img\" aria-label=\"ファストフォワードマージと3-wayマージの違いを比較する図\"><rect x=\"8\" y=\"8\" width=\"324\" height=\"169\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><text x=\"170\" y=\"29\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">① ファストフォワード（早送り）</text><text x=\"170\" y=\"46\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">main が B のまま停止していた場合</text><line x1=\"56\" y1=\"96\" x2=\"136\" y2=\"96\" stroke=\"#1d5d82\" stroke-width=\"2.5\"/><line x1=\"136\" y1=\"96\" x2=\"236\" y2=\"96\" stroke=\"#b7791f\" stroke-width=\"2.5\"/><circle cx=\"56\" cy=\"96\" r=\"16\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"2\"/><text x=\"56\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">A</text><circle cx=\"136\" cy=\"96\" r=\"16\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"2\"/><text x=\"136\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">B</text><circle cx=\"236\" cy=\"96\" r=\"16\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"2\"/><text x=\"236\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#5c3d06\">C</text><rect x=\"198\" y=\"56\" width=\"76\" height=\"18\" rx=\"4\" fill=\"#1d5d82\"/><text x=\"236\" y=\"69\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\">main ★HEAD</text><rect x=\"208\" y=\"120\" width=\"56\" height=\"18\" rx=\"4\" fill=\"#b7791f\"/><text x=\"236\" y=\"133\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\">trial</text><text x=\"170\" y=\"160\" text-anchor=\"middle\" font-size=\"10\" fill=\"#166534\">ラベルが B → C へ進むだけ（新コミットなし）</text><rect x=\"348\" y=\"8\" width=\"324\" height=\"169\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><text x=\"510\" y=\"29\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">② 3-way マージ（分岐が両方進んだ）</text><text x=\"510\" y=\"46\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">共通の祖先 B と M・C の3点を比較</text><line x1=\"388\" y1=\"86\" x2=\"448\" y2=\"86\" stroke=\"#1d5d82\" stroke-width=\"2.5\"/><line x1=\"448\" y1=\"86\" x2=\"528\" y2=\"86\" stroke=\"#1d5d82\" stroke-width=\"2.5\"/><path d=\"M 448 86 C 474 86, 474 134, 528 134\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"2.5\"/><line x1=\"528\" y1=\"86\" x2=\"618\" y2=\"86\" stroke=\"#237043\" stroke-width=\"2.5\"/><path d=\"M 528 134 C 570 134, 578 86, 618 86\" fill=\"none\" stroke=\"#237043\" stroke-width=\"2.5\"/><circle cx=\"388\" cy=\"86\" r=\"15\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"2\"/><text x=\"388\" y=\"90\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#14364a\">A</text><circle cx=\"448\" cy=\"86\" r=\"15\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"2\"/><text x=\"448\" y=\"90\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#14364a\">B</text><circle cx=\"528\" cy=\"86\" r=\"15\" fill=\"#dbeafe\" stroke=\"#1d5d82\" stroke-width=\"2\"/><text x=\"528\" y=\"90\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e3a8a\">M</text><circle cx=\"528\" cy=\"134\" r=\"15\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"2\"/><text x=\"528\" y=\"138\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5c3d06\">C</text><circle cx=\"618\" cy=\"86\" r=\"16\" fill=\"#dcfce7\" stroke=\"#237043\" stroke-width=\"2\"/><text x=\"618\" y=\"90\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#14532d\">MC</text><text x=\"510\" y=\"165\" text-anchor=\"middle\" font-size=\"10\" fill=\"#166534\">統合コミット MC を作成（同一行ならコンフリクト）</text></svg><figcaption>図1：mainが進んでいなければ早送り（左）、両方進んでいれば3-wayマージ（右）</figcaption></figure><p>次に<strong>図2（コンフリクトマーカーの構造）</strong>です。同じ行を別々に書き換えたとき、Gitは勝手に片方を捨てず、エディタで直せるよう次の3つの印をファイルに差し込みます。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 132\" width=\"640\" height=\"132\" role=\"img\" aria-label=\"コンフリクトマーカーの構造図\"><rect x=\"10\" y=\"10\" width=\"390\" height=\"112\" rx=\"8\" fill=\"#1e293b\"/><text x=\"24\" y=\"34\" font-size=\"12\" font-family=\"monospace\" fill=\"#fca5a5\">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</text><text x=\"24\" y=\"54\" font-size=\"12\" font-family=\"monospace\" fill=\"#93c5fd\">if price &gt;= 1200:</text><text x=\"24\" y=\"74\" font-size=\"12\" font-family=\"monospace\" fill=\"#fcd34d\">=======</text><text x=\"24\" y=\"94\" font-size=\"12\" font-family=\"monospace\" fill=\"#fdba74\">if price &gt;= 800:</text><text x=\"24\" y=\"114\" font-size=\"12\" font-family=\"monospace\" fill=\"#fca5a5\">&gt;&gt;&gt;&gt;&gt;&gt;&gt; trial</text><text x=\"418\" y=\"34\" font-size=\"11\" fill=\"#991b1b\" font-weight=\"700\">← 今いるブランチ側の開始印</text><text x=\"418\" y=\"54\" font-size=\"11\" fill=\"#1e3a8a\">← main で書いた内容</text><text x=\"418\" y=\"74\" font-size=\"11\" fill=\"#7c5308\" font-weight=\"700\">← 2つの内容の区切り線</text><text x=\"418\" y=\"94\" font-size=\"11\" fill=\"#9a3412\">← trial で書いた内容</text><text x=\"418\" y=\"114\" font-size=\"11\" fill=\"#991b1b\" font-weight=\"700\">← 取り込むブランチ側の終了印</text></svg><figcaption>図2：印の3行（&lt;&lt;&lt; / === / &gt;&gt;&gt;）はPythonコードではない。必ず全部消して正しい行だけ残す</figcaption></figure>",
+      "afterHtml": "<h3>手を動かして覚える：ブランチ作成からコンフリクト解消までの完全実況</h3><p><strong>ステップ1：新しいブランチを作って移動する（<code>git switch</code>）</strong></p><p>昔の解説やAIの回答には <code>git checkout -b trial</code> も出てきますが、誤ってファイルを上書きする事故を防ぐため、現在の公式推奨はブランチ専用の <strong><code>git switch</code></strong> と、ファイル復元専用の <code>git restore</code> の使い分けです。</p><pre class=\"r8-cmd-walkthrough\"><code># 新しいブランチ trial を作成しつつ切り替え\ngit switch -c trial\n# → Switched to a new branch 'trial'\n\n# ブランチ一覧と現在地（* が HEAD）を確認\ngit branch -a\n#   main\n# * trial\n\n# 履歴グラフを確認\ngit log --oneline --graph --all\n# * c3d4e5f (HEAD -&gt; trial) 割引条件を800円以上で試作\n# * a1b2c3d (main) 初回登録</code></pre><p><strong>ステップ2：<code>main</code> へ戻ってマージする（コンフリクトが起きた場合の実出力）</strong></p><pre class=\"r8-cmd-walkthrough\"><code>git switch main\ngit merge trial\n# 実際の出力例（同じ行を両方変更していた場合）：\nAuto-merging discount.py\nCONFLICT (content): Merge conflict in discount.py\nAutomatic merge failed; fix conflicts and then commit the result.</code></pre><p>このメッセージが出ても<strong>壊れたわけではありません</strong>。落ち着いて次の4手順で解消します（途中でやめたくなったら <code>git merge --abort</code> 1発でマージ前へ戻せます）。</p><ol><li><code>git status</code> を打ち、<code>both modified: discount.py</code> のように衝突ファイルを特定する。</li><li>エディタで開き、<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>・<code>=======</code>・<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> の3行を削除し、仕様に合致する正しいコード（例：<code>if price &gt;= 1000:</code>）へ直して保存する。</li><li>テストを実行して実際に期待どおり動くか確認する（<strong>印が残っていると <code>SyntaxError</code> になります</strong>）。</li><li><code>git add discount.py</code> → <code>git commit</code> でマージコミットを確定する。</li></ol><h3>統合方法の比較（Fast-forward / 3-way / リベース）</h3><table><thead><tr><th>統合方式</th><th>履歴の形</th><th>新しいコミット</th><th>共有済み履歴での安全性</th></tr></thead><tbody><tr><td><strong>ファストフォワード</strong>（<code>merge</code>）</td><td>一直線のまま</td><td>増えない（ポインタ移動のみ）</td><td>安全</td></tr><tr><td><strong>3-way マージ</strong>（<code>merge</code>）</td><td>分岐と合流の記録が残る</td><td>マージコミットが1個増える</td><td><strong>安全（迷ったらこれ）</strong></td></tr><tr><td><strong>リベース</strong>（<code>rebase</code>）</td><td>一直線に付け替わる</td><td>別のIDでコミットが作り直される</td><td><strong>公開済みには絶対禁止</strong></td></tr></tbody></table><h3>安全な「やり直し」コマンド早見表（AI提案の監査基準）</h3><p>AIに「さっきの変更を戻したい」と聞くと、いきなり危険な <code>git reset --hard</code> を提案してくることがあります。次の表で「どこまで消えるか」を必ず確認してから実行してください。</p><table><thead><tr><th>コマンド</th><th>作業ツリー（未保存編集）</th><th>ステージング</th><th>過去履歴</th><th>おすすめ度・用途</th></tr></thead><tbody><tr><td><code>git stash</code></td><td>一時退避してクリーンに</td><td>一時退避</td><td>そのまま</td><td><strong>安全</strong>：急なブランチ切替前</td></tr><tr><td><code>git restore --staged ファイル</code></td><td>そのまま残る</td><td><code>add</code> を解除</td><td>そのまま</td><td><strong>安全</strong>：うっかり<code>add</code>の取消</td></tr><tr><td><code>git revert コミットID</code></td><td>打消し分を反映</td><td>打消しコミット作成</td><td><strong>残る</strong></td><td><strong>最も安全</strong>：push済み履歴の取消</td></tr><tr><td><code>git reset --soft HEAD~1</code></td><td>そのまま残る</td><td>そのまま残る</td><td>1つ戻す</td><td>未pushコミットのまとめ直し</td></tr><tr><td><code>git reset --mixed HEAD~1</code></td><td>そのまま残る</td><td>解除される</td><td>1つ戻す</td><td>未push時の既定の巻き戻し</td></tr><tr><td><code>git reset --hard HEAD~1</code></td><td><strong>警告なしに完全消去</strong></td><td><strong>消去</strong></td><td>1つ戻す</td><td><strong>危険</strong>：未保存変更があれば実行禁止</td></tr></tbody></table><div class=\"r8-err-card\"><strong>よくある失敗：detached HEAD で作業してしまう</strong><pre>You are in 'detached HEAD' state.</pre><p>過去のコミットIDを直接開いた状態です。閲覧・確認だけなら安全ですが、修正を始めるなら必ず先に <code>git switch -c fix-trial</code> でブランチを作ってください。</p></div><p>下の<strong>実践ラボ</strong>では、ボタンを押すたびにライブSVGのコミットグラフと <code>HEAD</code> が動きます。<strong>①ファストフォワード</strong> と <strong>②mainもcommitしてからmergeしてコンフリクト解消パネルで直す（印を残したままcommitの失敗も試す）</strong>の両方をぜひ体験してください。</p><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B03:safe-undo\">安全な戻し方（revert vs reset --hard）</button></div>",
       "widget": {
         "kind": "git-branch-sim",
-        "title": "操作図解｜ブランチの切り替えとマージ／衝突の体験",
-        "desc": "ブランチを切り替えてコミットを積み、マージしたとき main の先端がどう動くか確認してください。"
+        "title": "実践ラボ｜ブランチ・ライブグラフ＆コンフリクト解消体験",
+        "desc": "git switch -c trial → commit で枝分かれを作り、早送りマージ・3-wayマージ・コンフリクト解消・stash・revert を操作してグラフとHEADの動きを確かめてください。"
       },
       "runnerExamples": [],
-      "reviewAnchors": ["safe-undo"]
+      "reviewAnchors": [
+        "safe-undo"
+      ]
     },
     "env-check": {
       "num": "3.3",
@@ -42,7 +64,9 @@
       "afterHtml": "<h3>切り分けの順番（最短で原因にたどり着く4ステップ）</h3><ol><li><strong>どこで動かしたか</strong>（<code>pwd</code> / <code>cwd</code> と相対パスの確認）</li><li><strong>どの環境で動かしたか</strong>（<code>python --version</code> と <code>sys.executable</code>）</li><li><strong>直前に何が変わったか</strong>（<code>git status</code> と <code>git diff</code>）</li><li><strong>最小の再現とエラー全文</strong>（推測で直さず実メッセージを読む）</li></ol>",
       "widget": null,
       "runnerExamples": [],
-      "reviewAnchors": ["git-four-areas"]
+      "reviewAnchors": [
+        "git-four-areas"
+      ]
     },
     "review-diff": {
       "num": "3.4",
@@ -52,7 +76,9 @@
       "afterHtml": "<h3>差分で必ず見るべき3つのポイント</h3><table><thead><tr><th>確認ポイント</th><th>見逃しやすい例</th><th>チェック方法</th></tr></thead><tbody><tr><td>境界条件のすり替え</td><td><code>- if price &gt;= 1000:</code> → <code>+ if price &gt; 1000:</code></td><td>仕様の「以上／未満」と境界値（1000円）で必ず確認</td></tr><tr><td>依頼外の削除・変更</td><td>別の関数の検証チェックやエラー処理が消えている</td><td><code>-</code> 行をすべて目視し、依頼範囲外なら差し戻す</td></tr><tr><td>秘密情報・一時ファイルの混入</td><td><code>+ API_KEY = \"sk-...\"</code> や <code>debug.log</code></td><td>コミット前に <code>git diff --staged</code> を確認</td></tr></tbody></table><div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B03:diff-review\">差分レビューとPR（プルリクエスト）の読み方</button></div>",
       "widget": null,
       "runnerExamples": [],
-      "reviewAnchors": ["diff-review"]
+      "reviewAnchors": [
+        "diff-review"
+      ]
     }
   },
   "chapterCheck": {
@@ -78,7 +104,9 @@
           "正解です。git add は「次のコミットに含める候補」をステージング領域へ載せる操作です。履歴確定には git commit、GitHub共有には git push が必要です。",
           "正解は2番目です。ファイルは作業ツリーに残っており、削除されていません。"
         ],
-        "reviewTargets": ["git-basics"]
+        "reviewTargets": [
+          "git-basics"
+        ]
       },
       {
         "id": "B03-Q2",
@@ -96,7 +124,9 @@
           "正解です。trial ブランチを進めても main は B を指したまま無傷です。C を取り込むには明示的にマージを行います。",
           "正解は2番目です。別ブランチのコミットは自動では main に反映されません。"
         ],
-        "reviewTargets": ["git-branch"]
+        "reviewTargets": [
+          "git-branch"
+        ]
       },
       {
         "id": "B03-Q3",
@@ -114,7 +144,9 @@
           "正解です。仕様は「1000円以上」なので >= が必要です。差分では境界条件のすり替えを必ず点検します。",
           "正解は2番目です。行頭の - と + は統一差分の記号（削除／追加）であり、Pythonの演算子ではありません。"
         ],
-        "reviewTargets": ["review-diff"]
+        "reviewTargets": [
+          "review-diff"
+        ]
       },
       {
         "id": "B03-Q4",
@@ -132,7 +164,9 @@
           "正解です。一度 push した秘密情報は最新コミットから消しても過去履歴に残るため、必ず .gitignore 登録とコミット前の git status 確認を行い、万一漏洩したら直ちにキーを無効化・再発行します。",
           "正解は2番目です。.env も普通のファイルなので git add . の対象に含まれます。"
         ],
-        "reviewTargets": ["git-basics"]
+        "reviewTargets": [
+          "git-basics"
+        ]
       },
       {
         "id": "B03-Q5",
@@ -150,7 +184,9 @@
           "正解です。環境・場所・変更差分・実エラー全文の4点を揃えれば、コードの誤りか環境のズレかを素早く切り分けられます。",
           "正解は2番目です。原因調査をせずに初期化するのは最後の手段であり、問題を再発させます。"
         ],
-        "reviewTargets": ["env-check"]
+        "reviewTargets": [
+          "env-check"
+        ]
       },
       {
         "id": "B03-Q6",
@@ -168,7 +204,9 @@
           "正解です。破壊的なGitコマンドは実行前に必ず内容を確認します。まず作業を退避/保存し、過去コミットの打ち消しなら履歴を残す git revert を使うのが安全です。",
           "正解は2番目です。reset --hard に自動バックアップ機能はありません。"
         ],
-        "reviewTargets": ["git-branch"]
+        "reviewTargets": [
+          "git-branch"
+        ]
       }
     ]
   },
@@ -181,27 +219,72 @@
       {
         "id": "git-four-areas",
         "title": "Gitの4領域と安全な状態確認",
-        "sids": ["git-basics", "env-check"],
+        "sids": [
+          "git-basics",
+          "env-check"
+        ],
         "html": "<p>Gitで迷子になったときに一番効くのは、<strong>いま4領域のどこに差があるかを確認する3つの読み取り専用コマンド</strong>です。これらはファイルを一切壊しません。</p><table><thead><tr><th>確認したいこと</th><th>安全な確認コマンド</th><th>何が分かるか</th></tr></thead><tbody><tr><td>全体の状況</td><td><code>git status</code></td><td>未追跡・変更済み・ステージ済みのファイル一覧</td></tr><tr><td>まだ <code>add</code> していない差分</td><td><code>git diff</code></td><td>作業ツリーとステージングの差</td></tr><tr><td>すでに <code>add</code> した差分</td><td><code>git diff --staged</code></td><td>次のコミットに実際に入る差（コミット前最終点検）</td></tr></tbody></table>"
       },
       {
         "id": "safe-undo",
         "title": "安全な戻し方（revert vs reset --hard）",
-        "sids": ["git-branch"],
+        "sids": [
+          "git-branch"
+        ],
         "html": "<p>「元に戻す」操作には、<strong>履歴を残して安全に取り消す方法</strong>と、<strong>変更や履歴を消し去る破壊的な方法</strong>があります。</p><table><thead><tr><th>やりたいこと</th><th>安全な手段</th><th>注意点</th></tr></thead><tbody><tr><td>push済みのコミットを取り消したい</td><td><code>git revert コミットID</code></td><td>打消しコミットが積まれるため他人の履歴を壊さない</td></tr><tr><td>作業中の変更を一時避難したい</td><td><code>git stash</code></td><td>消さずに別ポケットへ預けて戻せる</td></tr><tr><td>AIが <code>reset --hard</code> / <code>push --force</code> を提案した</td><td>まず止まって <code>git status</code> 確認</td><td>未保存変更の消失や共有履歴の破壊リスクがある</td></tr></tbody></table>"
       },
       {
         "id": "gitignore-secrets",
         "title": ".gitignoreと秘密情報漏洩の防止",
-        "sids": ["git-basics"],
+        "sids": [
+          "git-basics"
+        ],
         "html": "<p>GitHubへ上げてはいけない代表的なものは、<strong>①秘密情報（APIキー・パスワード・<code>.env</code>） ②再生成できる重い環境（<code>.venv/</code>・<code>node_modules/</code>） ③一時ログ（<code>debug.log</code>）</strong>の3つです。</p><p><strong>重要な反例</strong>：一度 <code>git commit</code> → <code>git push</code> してしまった秘密情報は、次のコミットでファイルを消しても<strong>過去の履歴の中に残り続けます</strong>。漏洩に気づいたら、ファイルを消すだけでなく、必ずサービス側で古いキーを<strong>無効化・再発行</strong>してください。</p>"
       },
       {
         "id": "diff-review",
         "title": "差分レビューとPR（プルリクエスト）の読み方",
-        "sids": ["review-diff"],
+        "sids": [
+          "review-diff"
+        ],
         "html": "<p>差分を読む目的は「全部の行を暗記すること」ではなく、<strong>要求された変更と実際の変更が一致し、副作用や破壊が紛れ込んでいないかを確かめること</strong>です。</p><ol><li><strong>変更されたファイル一覧</strong>を先に見る（無関係なロックファイルや設定ファイルが混ざっていないか）。</li><li><strong><code>-</code>（削除）行</strong>に注目し、既存のバリデーションやテストが勝手に消されていないか確認する。</li><li><strong>境界・例外・テスト結果</strong>が揃っているかを確認する（動いた1例だけで判断しない）。</li></ol>"
       }
     ]
-  }
+  },
+  "references": [
+    {
+      "title": "Pro Git Book 日本語版（第2版）第2章 Gitの基本",
+      "url": "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E5%9F%BA%E6%9C%AC-%E5%A4%89%E6%9B%B4%E5%86%85%E5%AE%B9%E3%81%AE%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%B8%E3%81%AE%E8%A8%98%E9%8C%B2",
+      "role": "スナップショット・ファイルの4状態（未追跡/変更済/ステージ済/変更なし）・git status/add/commit/diff の正本"
+    },
+    {
+      "title": "Pro Git Book 日本語版（第2版）第3章 Gitのブランチ機能",
+      "url": "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E6%A9%9F%E8%83%BD-%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E3%81%A8%E3%83%9E%E3%83%BC%E3%82%B8%E3%81%AE%E5%9F%BA%E6%9C%AC",
+      "role": "ブランチとHEADポインタ・Fast-forward/3-wayマージ・コンフリクト解消・リベースの正本"
+    },
+    {
+      "title": "Learn Git Branching（日本語版）",
+      "url": "https://pcottle.github.io/learnGitBranching/?locale=ja",
+      "role": "コミットグラフとポインタ移動を視覚的に操作して学ぶ構成の参照元"
+    },
+    {
+      "title": "Software Carpentry: Version Control with Git",
+      "url": "https://swcarpentry.github.io/git-novice/",
+      "role": "完全初心者向けに追跡・差分・リモート・コンフリクトを段階実践で教える構成の参照元"
+    }
+  ],
+  "newTerms": [
+    "p2_git_conflict",
+    "p2_gitignore",
+    "p2_git_head",
+    "p2_git_clone",
+    "p2_git_pull",
+    "p2_git_rebase",
+    "p2_git_stash",
+    "p2_git_switch",
+    "p2_git_reset",
+    "p2_git_fast_forward",
+    "p2_git_untracked",
+    "p2_git_snapshot"
+  ]
 }
