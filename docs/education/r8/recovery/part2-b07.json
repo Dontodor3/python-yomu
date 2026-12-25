@@ -1,0 +1,419 @@
+{
+  "schema": "r8-part2-unit-v1",
+  "chapterId": "B07",
+  "chNum": 7,
+  "title": "アルゴリズム・計算量・性能",
+  "partIntroHtml": "",
+  "chapterIntroHtml": "<p>第6章までで「正しく動くコード」を安全に作って検証する力が整いました。しかし現場では、テストの10件データでは一瞬で終わるのに、<strong>本番の10万件データを渡した瞬間に数分間フリーズする</strong>プログラムや、<strong>未整列のリストへ二分探索を使って静かに誤答する</strong>プログラムが頻出します。</p><p>この章（8節）では、<strong>①アルゴリズムの5層分離</strong> → <strong>②ループ不変条件と停止性</strong> → <strong>③線形・二分・ハッシュ探索</strong> → <strong>④Timsortと安定ソート</strong> → <strong>⑤Big-Oと隠れた O(n²)</strong> → <strong>⑥実測と損益分岐点</strong> → <strong>⑦AIコード監査</strong> → <strong>⑧cProfileとアムダールの法則</strong> を、SVG9図・操作ラボ2種・Python 3.12 実測出力・4択6問・独立補足4テーマまで体系的に学びます。</p>",
+  "references": [
+    {
+      "title": "Python公式ドキュメント — Sorting techniques（Timsortと安定性）",
+      "url": "https://docs.python.org/3/howto/sorting.html",
+      "role": "sorted()/list.sort()、安定ソート、Timsort、部分ソートの公式仕様"
+    },
+    {
+      "title": "Python公式ドキュメント — bisect（配列二分法アルゴリズム）",
+      "url": "https://docs.python.org/3/library/bisect.html",
+      "role": "bisect_left/right、範囲検索、insortがO(n)になる性能注記の一次根拠"
+    },
+    {
+      "title": "Python公式ドキュメント — timeit（小片コードの実行時間計測）",
+      "url": "https://docs.python.org/3/library/timeit.html",
+      "role": "ノイズを避けた反復計測の公式手順"
+    },
+    {
+      "title": "Python公式ドキュメント — time（perf_counter と monotonic）",
+      "url": "https://docs.python.org/3/library/time.html",
+      "role": "単調時計・perf_counter・process_timeの使い分けの一次根拠"
+    },
+    {
+      "title": "Python公式ドキュメント — profile / cProfile（決定論的プロファイリング）",
+      "url": "https://docs.python.org/3/library/profile.html",
+      "role": "tottime/cumtime・cProfile・Python 3.15以降のprofiling.tracing方針"
+    },
+    {
+      "title": "PEP 418 — Add monotonic time, performance counter, and process time",
+      "url": "https://peps.python.org/pep-0418/",
+      "role": "time.time()が計測に不適である理由と単調時計導入の設計根拠"
+    }
+  ],
+  "newTerms": [
+    "p2_timsort",
+    "p2_amortized",
+    "p2_monotonic_clock",
+    "p2_profiling",
+    "p2_amdahls_law",
+    "p2_tail_latency",
+    "p2_breakeven",
+    "p2_premature_opt",
+    "p2_worst_case",
+    "p2_bisect"
+  ],
+  "sections": {
+    "algorithm": {
+      "num": "7.1",
+      "terms": [
+        "algorithm",
+        "specification",
+        "c15_pseudocode",
+        "c13_implementation"
+      ],
+      "pageIntro": "同じ「最大値を求める」問題でも、仕様・手順（アルゴリズム）・擬似コード・Python実装・実行中の状態を分けて考えることで、言語やAIが変わっても壊れない解法設計の土台を作ります。",
+      "bridgeHtml": "<p>第6章までで、コードを書いてテストして守る流れが身に付きました。ここからは視線を少し上げて、<strong>「そのプログラムは10万件のデータでも正しく・速く終わるか？」</strong>というコンピュータサイエンスの中核に入ります。</p><p>日常の料理でたとえるなら、「4人分のカレーを辛さ中辛で焦がさず作る」のが<strong>仕様（ゴールと制約）</strong>、「玉ねぎを切って炒めて煮込む」という手順そのものが<strong>アルゴリズム</strong>、日本語で箇条書きにしたメモが<strong>擬似コード</strong>、実際のガスコンロで調理した動きが<strong>Python実装と実行状態</strong>です。手順が同じなら、Pythonでも別の言語でも同じ問題を解けますし、同じ仕様に対して複数の異なるアルゴリズムを選べます。</p><p>この節では、<strong>「問題・仕様・アルゴリズム・実装・実行状態」の5層</strong>を切り分ける習慣を固めます。ここを混同すると、たとえば「遅いからコードを短く書き直した」つもりが、根本の手順（計算量）はまったく変わっていない失敗が起きます。</p>",
+      "diagramHtml": "<p>下の<strong>図1（問題解決の5層分離）</strong>を見てください。左の青い層ほど「何を実現したいか」に近く、右へ進むほど「具体的にどう計算するか」へ落ちていきます。改善したい対象が「仕様のズレ」なのか「手順の非効率」なのか「Pythonの書き方のミス」なのかを切り分ける地図です。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 156\" width=\"650\" height=\"156\" role=\"img\" aria-label=\"問題・仕様・アルゴリズム・実装・実行状態の5層分離図\"><defs><marker id=\"b7a-a\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><polygon points=\"0 0,6 3,0 6\" fill=\"#1d5d82\"/></marker></defs><rect x=\"8\" y=\"24\" width=\"112\" height=\"92\" rx=\"7\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"64\" y=\"48\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">1. 問題</text><text x=\"64\" y=\"72\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1d5d82\">解きたい課題</text><text x=\"64\" y=\"92\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#334155\">最大温度を知る</text><line x1=\"120\" y1=\"70\" x2=\"136\" y2=\"70\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b7a-a)\"/><rect x=\"138\" y=\"24\" width=\"114\" height=\"92\" rx=\"7\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"195\" y=\"48\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#5c3d06\">2. 仕様</text><text x=\"195\" y=\"72\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7c5308\">入力/出力/制約</text><text x=\"195\" y=\"92\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7c5308\">空は例外・不変</text><line x1=\"252\" y1=\"70\" x2=\"268\" y2=\"70\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b7a-a)\"/><rect x=\"270\" y=\"24\" width=\"120\" height=\"92\" rx=\"7\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"330\" y=\"48\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#164b2c\">3. アルゴリズム</text><text x=\"330\" y=\"72\" text-anchor=\"middle\" font-size=\"9\" fill=\"#166534\">計算手順（言語独立）</text><text x=\"330\" y=\"92\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#166534\">先頭を候補にし更新</text><line x1=\"390\" y1=\"70\" x2=\"406\" y2=\"70\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b7a-a)\"/><rect x=\"408\" y=\"24\" width=\"112\" height=\"92\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"464\" y=\"48\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">4. Python実装</text><text x=\"464\" y=\"72\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">具体コード・型</text><text x=\"464\" y=\"92\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#475569\">def max_temp():</text><line x1=\"520\" y1=\"70\" x2=\"536\" y2=\"70\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b7a-a)\"/><rect x=\"538\" y=\"24\" width=\"104\" height=\"92\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"590\" y=\"48\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#7a1c14\">5. 実行状態</text><text x=\"590\" y=\"72\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7a1c14\">途中の変数値</text><text x=\"590\" y=\"92\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7a1c14\">best=7, x=4</text><text x=\"325\" y=\"140\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">※ 1つの「仕様」に対して、速さ・記憶量・前提が異なる複数の「アルゴリズム」が存在する</text></svg><figcaption>図1：問題・仕様・アルゴリズム・実装・実行状態を分けて捉えると、性能問題や前提ミスを切り分けやすい</figcaption></figure>",
+      "afterHtml": "<h3>1. 同じ「最大値」を2つのアルゴリズムで見比べる</h3><p>同じ仕様に対して、①1回ずつ順に見て更新するアルゴリズム（元リスト不変・O(n)）と、②全体を整列して末尾を取る方法（余分な処理 O(n log n)）では、結果が同じでも手間と前提が大きく変わります。</p><pre class=\"r8-cmd-walkthrough\"><code># 方法A：線形走査で最大値を求める（O(n)・追加メモリ O(1)・元リスト不変）\ndef max_linear(nums):\n    if not nums:\n        raise ValueError('空リストは最大値を定義できません')\n    best = nums[0]\n    for x in nums[1:]:\n        if x &gt; best:\n            best = x\n    return best\n\n# 方法B：整列して末尾を取る（O(n log n)・最大値1個だけ欲しいならやりすぎ）\ndef max_by_sort(nums):\n    if not nums:\n        raise ValueError('空リストは最大値を定義できません')\n    return sorted(nums)[-1]</code></pre><h3>2. 混同しやすい5層の比較表</h3><table><thead><tr><th>層</th><th>例</th><th>よくある誤解・失敗</th></tr></thead><tbody><tr><td>仕様</td><td>空なら例外・元リスト不変</td><td>アルゴリズム選びと混ざり、制約を忘れる</td></tr><tr><td>アルゴリズム</td><td>先頭を候補にし全要素と比較更新</td><td>Pythonの文法だけ直せば速くなると思い込む</td></tr><tr><td>擬似コード</td><td>自然言語と簡易記法による手順メモ</td><td>これだけで動くと思い境界条件を詰めない</td></tr><tr><td>実装</td><td><code>for</code> 文と <code>if</code> 文のPythonコード</td><td>組み込み関数（<code>max()</code> 等）の存在を見落とす</td></tr><tr><td>実行状態</td><td>3回目ループ終了時点の <code>best = 7</code></td><td>静的なコードと動的な途中値を混同する</td></tr></tbody></table><div class=\"r8-err-card\"><strong>よくある失敗：「候補 best を 0 で初期化してしまう」</strong><p>温度リストが <code>[-5, -2, -8]</code>（全部マイナス）のとき、<code>best = 0</code> から始めると<strong>存在しない <code>0</code> が最大値として返ります</strong>。仕様上の初期候補は「0」ではなく「最初の要素 <code>nums[0]</code>」でなければなりません。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B07:data-structure-complexity\">データ構造×操作の計算量早見表（list/dict/set/deque）</button></div>",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": [
+        "data-structure-complexity"
+      ]
+    },
+    "correctness": {
+      "num": "7.2",
+      "terms": [
+        "c15_correctness",
+        "c15_invariant",
+        "c15_termination"
+      ],
+      "pageIntro": "「テストが3件通った」だけでは全ての有限入力に対する正しさは保証できません。ループ不変条件（初期・維持・終了）と停止性を使って、手順が必ず目的を達成する理由を説明します。",
+      "bridgeHtml": "<p>第6章ではテストを書いて動作確認する方法を学びました。しかしテストで確認できるのは有限個の入力だけです。では「どんな長さのリストが来ても、この関数は絶対に正しく終わる」とどう納得すればよいのでしょうか。</p><p>ここで使う道具が、<strong>①ループ不変条件（loop invariant）</strong>と<strong>②停止性（termination）</strong>の2つです。ループ不変条件とは、反復の1回ごとに<strong>「ここまでは必ずこの性質が成り立っている」と保ち続けられる約束事</strong>のことです。そして停止性とは、反復のたびに「残りの未処理件数や探索範囲が確実に減っていき、無限ループに陥らず必ず終わる」という保証です。</p><p>日常のたとえなら、レジの合計計算で「<strong>今読み込んだ商品までの合計金額が、必ず画面の数字と一致している</strong>」のがループ不変条件、「カゴの未スキャン商品が1回ごとに1個減って最後には0個になる」のが停止性です。</p>",
+      "diagramHtml": "<p>下の<strong>図2（ループ不変条件の3ステップと停止性）</strong>を見てください。①開始前、②各反復のあと、③終了直後の3か所すべてで同じ性質が成り立てば、どんな長さの入力でも「結果が正しい」と論理的に言えます。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 154\" width=\"650\" height=\"154\" role=\"img\" aria-label=\"ループ不変条件の3段階（初期化・維持・終了）と停止性の保証図\"><defs><marker id=\"b7c-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#237043\"/></marker></defs><rect x=\"14\" y=\"18\" width=\"184\" height=\"96\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"106\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">1. 初期化（開始前）</text><text x=\"106\" y=\"66\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1d5d82\">best = nums[0]</text><text x=\"106\" y=\"86\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">処理済み1個の中の</text><text x=\"106\" y=\"100\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">最大値が best で成立✓</text><line x1=\"198\" y1=\"66\" x2=\"228\" y2=\"66\" stroke=\"#237043\" stroke-width=\"2\" marker-end=\"url(#b7c-a)\"/><rect x=\"230\" y=\"18\" width=\"190\" height=\"96\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"325\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#5c3d06\">2. 維持（各反復の後）</text><text x=\"325\" y=\"66\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7c5308\">if x &gt; best: best = x</text><text x=\"325\" y=\"86\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7c5308\">処理済み i 個の中の最大が</text><text x=\"325\" y=\"100\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7c5308\">更新後もずっと成立✓</text><line x1=\"420\" y1=\"66\" x2=\"450\" y2=\"66\" stroke=\"#237043\" stroke-width=\"2\" marker-end=\"url(#b7c-a)\"/><rect x=\"452\" y=\"18\" width=\"184\" height=\"96\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"544\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#164b2c\">3. 終了（全件完了後）</text><text x=\"544\" y=\"66\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#166534\">未処理が 0 個で停止</text><text x=\"544\" y=\"86\" text-anchor=\"middle\" font-size=\"9\" fill=\"#166534\">全 n 個の中の最大値が</text><text x=\"544\" y=\"100\" text-anchor=\"middle\" font-size=\"9\" fill=\"#166534\">best に入っている✓</text><text x=\"325\" y=\"136\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">停止性：反復ごとに「残りの未処理件数（または探索幅 hi - lo）」が必ず1以上減り、有限回で終わる</text></svg><figcaption>図2：テストの代表例確認に加えて、不変条件と停止性を見れば「どんな有限入力でも壊れない理由」を説明できる</figcaption></figure>",
+      "afterHtml": "<h3>1. 不変条件をそのまま <code>assert</code> で追う（失敗も即検出）</h3><p>実はループ不変条件は難しい数学ではなく、コードの中で「本当に保たれているか」を確かめる強力なチェックにもなります。</p><pre class=\"r8-cmd-walkthrough\"><code>def sum_with_invariant(nums):\n    total = 0\n    # 開始前: 処理済み 0 件の合計は 0（成立）\n    for i, x in enumerate(nums, start=1):\n        total += x\n        # 維持: 処理済み nums[:i] の合計が total と一致（成立）\n        assert total == sum(nums[:i])\n    # 終了: i == len(nums) で全要素の合計に一致\n    return total</code></pre><h3>2. 停止性を壊すよくある無限ループの反例</h3><pre class=\"r8-cmd-walkthrough\"><code># 危険：二分探索で hi - lo が減らなくなる典型バグ\nlo, hi = 0, len(nums) - 1\nwhile lo &lt;= hi:\n    mid = (lo + hi) // 2\n    if nums[mid] &lt; target:\n        lo = mid      # ← バグ！本当は mid + 1（lo==hi==midで永久ループ!）\n    else:\n        hi = mid      # ← バグ！本当は mid - 1</code></pre><div class=\"r8-err-card\"><strong>注意：初期化が壊れると維持が正しくても失敗する</strong><p>前の節の <code>best = 0</code> 問題のように、維持の <code>if x &gt; best: best = x</code> がどれだけ完璧でも、<strong>初期化の段階で不変条件が破れていれば</strong>最終結果も必ず誤ります。必ず「初期・維持・終了・停止性」の4点セットで確認してください。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B07:sort-and-bisect-guide\">整列・二分探索の境界更新と無限ループ回避ガイド</button></div>",
+      "widget": null,
+      "runnerExamples": [
+        {
+          "title": "実験① ループ不変条件と停止性の残件数をステップ表示で追う",
+          "task": "負数が混ざったリストで max_linear() を動かし、各ステップで「処理済みの最大値＝best」が維持され、未処理件数が必ず1ずつ減って0で終わることを確かめます。",
+          "code": "nums = [-5, -2, -8, -1, -4]\nbest = nums[0]\nprint(f'開始前: best={best}, 処理済み={nums[:1]}, 未処理={len(nums)-1}件')\nfor i in range(1, len(nums)):\n    x = nums[i]\n    if x > best:\n        best = x\n    done = nums[:i+1]\n    assert best == max(done), '不変条件違反!'\n    print(f'step {i}: x={x}, best={best}, 処理済み={done}, 未処理={len(nums)-i-1}件')\nprint('終了: 最終結果 =', best, '（best=0 初期化の罠を回避！）')"
+        }
+      ],
+      "reviewAnchors": [
+        "sort-and-bisect-guide"
+      ]
+    },
+    "search": {
+      "num": "7.3",
+      "terms": [
+        "p2_bisect",
+        "c15_linear",
+        "c15_binary",
+        "c15_search_space",
+        "hash_table_r7"
+      ],
+      "pageIntro": "線形探索 O(n)・二分探索 O(log n)・ハッシュ表（set/dict）探索 O(1) の3方式を、前提条件・向く用途（完全一致 vs 範囲検索）・標準ライブラリ bisect とともに比較します。",
+      "bridgeHtml": "<p>プログラムの中で最も頻繁に行う処理の1つが「この値は含まれるか？」「どこにあるか？」を探す<strong>探索</strong>です。100万件の顧客名簿から1人を探すとき、先頭から1枚ずつめくる方法（<strong>線形探索</strong>）と、あいうえお順の名簿を毎回半分に開く方法（<strong>二分探索</strong>）、さらに名札番号から引き出しを直接開く方法（<strong>ハッシュ表 / <code>set</code>・<code>dict</code></strong>）では、速度が何千倍〜何万倍も変わります。</p><p>ただし、速い方式には必ず<strong>「使ってよい前提条件」</strong>があります。二分探索は<strong>データが昇順に整列済みであること</strong>が絶対条件です。もし未整列リストへ二分探索をかけると、エラーも出さずに「確かに存在する値なのに <code>False</code>」と静かに誤答します。</p><p>また、二分探索を自前で書くと添字の1つずれで無限ループになりやすいため、Pythonでは標準モジュールの <strong><code>bisect</code></strong> を使うのが安全です。</p>",
+      "diagramHtml": "<p>下の<strong>図3（3つの探索方式の比較：n=100,000 の最悪ケース）</strong>を見てください。右側の実測値は本VM（Python 3.12）で実際に計測した1回あたりの検索時間です。左から右へ劇的に短くなりますが、それぞれ前提と得意分野が異なります。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 186\" width=\"650\" height=\"186\" role=\"img\" aria-label=\"線形探索・二分探索・ハッシュ探索の仕組みと実測速度・前提条件比較図\"><rect x=\"12\" y=\"16\" width=\"198\" height=\"154\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"111\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#5c3d06\">線形探索 O(n)</text><text x=\"111\" y=\"56\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7c5308\">x in list（先頭から順）</text><rect x=\"26\" y=\"68\" width=\"170\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#b7791f\"/><text x=\"111\" y=\"84\" text-anchor=\"middle\" font-size=\"9\" font-family=\"monospace\" fill=\"#5c3d06\">最大 100,000 回比較</text><text x=\"111\" y=\"114\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#92400e\">実測：1.7855 ms</text><text x=\"111\" y=\"136\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">前提：不要（無整列OK）</text><text x=\"111\" y=\"152\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">向き：少数データ・1回だけ</text><rect x=\"226\" y=\"16\" width=\"198\" height=\"154\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"325\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">二分探索 O(log n)</text><text x=\"325\" y=\"56\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1d5d82\">bisect_left（毎回半分）</text><rect x=\"240\" y=\"68\" width=\"170\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#1d5d82\"/><text x=\"325\" y=\"84\" text-anchor=\"middle\" font-size=\"9\" font-family=\"monospace\" fill=\"#14364a\">最大 17 回比較</text><text x=\"325\" y=\"114\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#1d5d82\">実測：0.00033 ms</text><text x=\"325\" y=\"136\" text-anchor=\"middle\" font-size=\"9\" fill=\"#991b1b\">前提：昇順整列済み必須！</text><text x=\"325\" y=\"152\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">向き：範囲検索・境界判定</text><rect x=\"440\" y=\"16\" width=\"198\" height=\"154\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"539\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#164b2c\">ハッシュ表 O(1)</text><text x=\"539\" y=\"56\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#166534\">x in set / dict（直接引く）</text><rect x=\"454\" y=\"68\" width=\"170\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"539\" y=\"84\" text-anchor=\"middle\" font-size=\"9\" font-family=\"monospace\" fill=\"#164b2c\">平均 約 1 回で到達</text><text x=\"539\" y=\"114\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#166534\">実測：0.00009 ms</text><text x=\"539\" y=\"136\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">前提：ハッシュ可能＆追加メモリ</text><text x=\"539\" y=\"152\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">向き：完全一致の高速判定</text></svg><figcaption>図3：n=100,000 の実測では、線形と二分探索で約5,400倍、線形とハッシュ探索で約19,800倍の差が出た</figcaption></figure>",
+      "afterHtml": "<h3>1. 標準ライブラリ <code>bisect</code> の安全な使い方（境界ガード必須）</h3><p><code>bisect_left(nums, target)</code> は「<code>target</code> を挿入する位置」を返します。<strong>必ず <code>i &lt; len(nums) and nums[i] == target</code></strong> で「範囲外でないか・値が本当に一致するか」を確認します。</p><pre class=\"r8-cmd-walkthrough\"><code>import bisect\n\ndef contains_sorted(sorted_nums, target):\n    i = bisect.bisect_left(sorted_nums, target)\n    return i &lt; len(sorted_nums) and sorted_nums[i] == target\n\nprices = [100, 300, 500, 500, 800, 1200]\nprint(contains_sorted(prices, 500))   # True\nprint(contains_sorted(prices, 9999))  # False（i == len(prices) を安全に処理）\n\n# bisect の真価：500円以上 900円未満 の件数を O(log n) で数える！\ncount_range = bisect.bisect_left(prices, 900) - bisect.bisect_left(prices, 500)\nprint('500〜899円の件数:', count_range)  # 3件（500, 500, 800）</code></pre><div class=\"r8-err-card\"><strong>最悪の落とし穴：未整列リストへ二分探索をかける</strong><p><code>bisect_left([9, 2, 7, 4], 9)</code> を呼んでも、Python は「未整列ですよ」と例外を出しません。真ん中を見て右側へ進むうちに <code>9</code> を見落とし、<strong>平然と <code>False</code>（不在）を返します</strong>。高速な道具を使うときほど前提条件（整列済み）の確認が必須です。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B07:sort-and-bisect-guide\">bisect の範囲検索・insort の O(n) 注意点</button></div>",
+      "widget": null,
+      "runnerExamples": [
+        {
+          "title": "実験② 未整列リストで二分探索が静かに誤答するのを体験する",
+          "task": "同じ値 9 が入っているのに、未整列のリストへ bisect_left をかけると False が返ってしまう前提違反バグと、整列後に正しく True が返る様子を確認します。",
+          "code": "import bisect\n\ndef contains_bisect(nums, target):\n    i = bisect.bisect_left(nums, target)\n    return i < len(nums) and nums[i] == target\n\nunsorted = [9, 2, 7, 4]\nprint('未整列で 9 を探索（バグ!）:', contains_bisect(unsorted, 9))\nprint('線形探索（前提不要）:', 9 in unsorted)\nordered = sorted(unsorted)\nprint('整列済みで 9 を探索（正解）:', contains_bisect(ordered, 9))\nprint('範囲外 99 の探索（安全）:', contains_bisect(ordered, 99))"
+        }
+      ],
+      "reviewAnchors": [
+        "sort-and-bisect-guide"
+      ]
+    },
+    "sort": {
+      "num": "7.4",
+      "terms": [
+        "p2_timsort",
+        "c15_selection_sort",
+        "c15_stable"
+      ],
+      "pageIntro": "選択ソート O(n²) と Python 標準の Timsort O(n log n) の圧倒的な差、sorted() と list.sort() の破壊性・戻り値の違い、同値要素の順序を守る安定ソートの活用法を学びます。",
+      "bridgeHtml": "<p>整列（ソート）は、データを人間が見やすい順に並べるだけでなく、前の節の二分探索や重複検出の前処理としても使われます。学習用に出てくる<strong>選択ソート</strong>は仕組みが単純ですが、二重ループのため <strong><code>O(n²)</code></strong> かかり、件数が2倍になると時間が4倍に膨らみます。</p><p>一方、Python の組み込み関数 <code>sorted()</code> とリストの <code>.sort()</code> は、<strong>Timsort</strong> という実用最強クラスのハイブリッド整列を採用しています。本VM（Python 3.12）で実際に測ったところ、<code>n = 2,000</code> 件で選択ソートは <strong><code>123.6 ms</code></strong>、Timsort はわずか <strong><code>0.285 ms</code>（約433倍速！）</strong>でした。</p><p>さらに Python の整列には<strong>安定性（stability）</strong>が保証されています。同じ点数や同じ日付のレコードが複数あるとき、<strong>元の入力での並び順が勝手に崩れない</strong>という大切な性質です。</p>",
+      "diagramHtml": "<p>下の<strong>図4（安定ソートが同値レコードの順序を守る仕組みと、Timsort の実測差）</strong>を見てください。<code>('A', 80)</code> と <code>('B', 80)</code> がどちらもキー値 <code>80</code> のとき、安定ソートなら元の「A→B」の順が必ず保たれます。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 172\" width=\"650\" height=\"172\" role=\"img\" aria-label=\"安定ソートによる同値順序の維持と選択ソート対Timsort実測速度比較図\"><defs><marker id=\"b7s-a\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><polygon points=\"0 0,6 3,0 6\" fill=\"#237043\"/></marker></defs><rect x=\"12\" y=\"16\" width=\"322\" height=\"140\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"173\" y=\"38\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#164b2c\">安定ソートの保証（同値キーの順序を保持）</text><rect x=\"26\" y=\"54\" width=\"122\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"87\" y=\"72\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#164b2c\">1. ('A', 80)</text><rect x=\"26\" y=\"88\" width=\"122\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#64748b\"/><text x=\"87\" y=\"106\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#334155\">2. ('C', 70)</text><rect x=\"26\" y=\"122\" width=\"122\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"87\" y=\"140\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#164b2c\">3. ('B', 80)</text><line x1=\"150\" y1=\"100\" x2=\"188\" y2=\"100\" stroke=\"#237043\" stroke-width=\"2\" marker-end=\"url(#b7s-a)\"/><rect x=\"192\" y=\"54\" width=\"128\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#64748b\"/><text x=\"256\" y=\"72\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#334155\">1. ('C', 70)</text><rect x=\"192\" y=\"88\" width=\"128\" height=\"28\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#237043\"/><text x=\"256\" y=\"106\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"monospace\" fill=\"#164b2c\">2. ('A', 80) 先!</text><rect x=\"192\" y=\"122\" width=\"128\" height=\"28\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#237043\"/><text x=\"256\" y=\"140\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"monospace\" fill=\"#164b2c\">3. ('B', 80) 後!</text><rect x=\"348\" y=\"16\" width=\"290\" height=\"140\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"493\" y=\"38\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#5c3d06\">Python 3.12 実測（整列の速さ）</text><text x=\"364\" y=\"68\" font-size=\"9.5\" fill=\"#5c3d06\">n = 1,000件</text><text x=\"460\" y=\"68\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#b83227\">選択: 30.55 ms</text><text x=\"460\" y=\"84\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#166534\">Tim :  0.12 ms</text><text x=\"364\" y=\"114\" font-size=\"9.5\" fill=\"#5c3d06\">n = 2,000件</text><text x=\"460\" y=\"114\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#b83227\">選択: 123.61 ms (4倍!)</text><text x=\"460\" y=\"130\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#166534\">Tim :   0.29 ms (2.4倍)</text></svg><figcaption>図4：実務では手書きの選択ソートではなく、O(n log n) かつ安定な Timsort（sorted / .sort）を使う</figcaption></figure>",
+      "afterHtml": "<h3>1. <code>sorted()</code> と <code>list.sort()</code> の決定的な違い表</h3><table><thead><tr><th>比較項目</th><th><code>sorted(iterable)</code></th><th><code>lst.sort()</code></th></tr></thead><tbody><tr><td>元のリスト</td><td><strong>変えない</strong>（非破壊）</td><td><strong>直接書き換える</strong>（破壊的）</td></tr><tr><td>戻り値</td><td>新しいソート済み <code>list</code></td><td><strong><code>None</code></strong>（間違えて代入すると壊れる！）</td></tr><tr><td>受け取れる型</td><td>あらゆるイテラブル（タプル・<code>set</code> 等）</td><td><code>list</code> のみ</td></tr><tr><td>アルゴリズム・安定性</td><td>Timsort・安定</td><td>Timsort・安定</td></tr></tbody></table><div class=\"r8-err-card\"><strong>よくあるバグ：<code>nums = nums.sort()</code></strong><p><code>list.sort()</code> は元リストを書き換えたあと <code>None</code> を返すため、戻り値を <code>nums</code> へ代入すると<strong>リスト全体が <code>None</code> に置き換わって消えます</strong>。新しい変数へ受けたいときは必ず <code>sorted()</code> を使います。</p></div><h3>2. <code>key=</code> 関数と複数条件ソートのコツ</h3><p>辞書やタプルのリストを特定の項目で並べるときは、<code>key=</code> 引数に「比較する基準の値だけを返す関数」を渡します。Python の Timsort は <code>key</code> 関数を各要素につき1回だけ呼び出して結果を記憶してから並べるため、複雑な計算でも高速です。また<strong>「安定ソート」の保証</strong>により、最初に副キー（例：名前昇順）で並べ、次に主キー（例：点数降順）で並べれば、<code>reverse=True</code> を付けても同点同士の並び順は崩れません。</p><pre class=\"r8-cmd-walkthrough\"><code># 1) key= で取り出す項目を指定（各要素に1回だけ評価）\nby_score = sorted(records, key=lambda r: r[\"score\"], reverse=True)\n# 2) 上位5件だけ欲しいなら heapq.nlargest() で全体整列より省メモリ\nimport heapq\ntop5 = heapq.nlargest(5, records, key=lambda r: r[\"score\"])</code></pre><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B07:sort-and-bisect-guide\">安定ソートの2段階整列・部分ソート（heapq）の活用</button></div>",
+      "widget": null,
+      "runnerExamples": [
+        {
+          "title": "実験③ 安定ソートで「第1キー点数降順・第2キー名前昇順」を並べる",
+          "task": "安定ソートの性質を利用して、まず第2キー（名前）で並べてから第1キー（点数降順）で並べても同点の順序が保たれることを確認します。reverse=True でも安定性が保たれます。",
+          "code": "rows = [('C', 70), ('B', 80), ('A', 80), ('D', 90)]\n# 第2キー: 名前の昇順\nby_name = sorted(rows, key=lambda r: r[0])\n# 第1キー: 点数の降順（安定なので同点 80 は A → B のまま！）\nfinal = sorted(by_name, key=lambda r: r[1], reverse=True)\nprint('多段安定ソート結果:', final)\n# ちなみに元リスト rows は不変！\nprint('元リスト rows:', rows)"
+        }
+      ],
+      "reviewAnchors": [
+        "sort-and-bisect-guide"
+      ]
+    },
+    "complexity": {
+      "num": "7.5",
+      "terms": [
+        "p2_amortized",
+        "p2_worst_case",
+        "c15_big_o",
+        "c15_time",
+        "c15_space"
+      ],
+      "pageIntro": "入力規模 n が10倍・100倍になったとき、操作回数とメモリ使用量がどう増えるかを Big-O 記法で比べ、最悪ケース・償却計算量・隠れた O(n²) を操作ラボで体感します。",
+      "bridgeHtml": "<p>10件のテストデータで「一瞬で動く！」と喜んでいたコードが、本番で10万件を渡した瞬間に終わらなくなるのは、プログラムの<strong>計算量（増加傾向）</strong>が悪いからです。Big-O 記法は「何ミリ秒かかるか」ではなく、<strong>「入力件数 <code>n</code> が増えたときに、手間がどれくらいの傾きで爆発するか」</strong>を表す共通言語です。</p><p>特に注意したいのが、<strong>時間計算量と空間計算量（追加メモリ）のトレードオフ</strong>です。たとえば <code>set</code> を使えば検索は <code>O(1)</code> になりますが、代わりに元のリストと同じ程度の追加メモリ <code>O(n)</code> を消費します。また、<code>list.append()</code> はたまに配列の引っ越しが起きますが、多数回平均では1回あたり <code>O(1)</code>（<strong>償却計算量</strong>）になります。</p><p>そして初心者が気づかず書きやすい最悪のワナが、<strong>「一見1重の <code>for</code> 文なのに、中で <code>x in seen_list</code> を呼んでしまう隠れた <code>O(n²)</code>」</strong>です。</p>",
+      "diagramHtml": "<p>下の<strong>図5（Big-O 増加率カーブの比較）</strong>を見てください。<code>n</code> が小さいうちはどの曲線も低く見えますが、右へ進むと赤い <code>O(n²)</code> だけが壁のように急上昇し、緑や青の曲線と桁違いの差になります。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 190\" width=\"650\" height=\"190\" role=\"img\" aria-label=\"Big-O記法（O(1), O(log n), O(n), O(n log n), O(n^2)）の増加傾向カーブ比較図\"><rect x=\"46\" y=\"16\" width=\"440\" height=\"142\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"46\" y1=\"158\" x2=\"486\" y2=\"158\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"46\" y1=\"16\" x2=\"46\" y2=\"158\" stroke=\"#334155\" stroke-width=\"1.5\"/><path d=\"M 46 154 L 486 154\" fill=\"none\" stroke=\"#237043\" stroke-width=\"2.4\"/><path d=\"M 46 154 Q 140 140, 486 132\" fill=\"none\" stroke=\"#1d5d82\" stroke-width=\"2.4\"/><path d=\"M 46 154 L 486 86\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"2.4\"/><path d=\"M 46 154 Q 260 112, 486 38\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><path d=\"M 46 154 Q 145 144, 215 16\" fill=\"none\" stroke=\"#b83227\" stroke-width=\"2.8\"/><text x=\"266\" y=\"176\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">入力規模 n →（大きくなるほど差が拡大）</text><text x=\"22\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\" transform=\"rotate(-90 22 90)\">操作回数</text><text x=\"500\" y=\"28\" font-size=\"10.5\" font-weight=\"700\" fill=\"#b83227\">O(n²) 急爆発（危険）</text><text x=\"500\" y=\"48\" font-size=\"10.5\" font-weight=\"700\" fill=\"#c2410c\">O(n log n) 実用高速</text><text x=\"500\" y=\"90\" font-size=\"10.5\" font-weight=\"700\" fill=\"#b7791f\">O(n) 比例</text><text x=\"500\" y=\"135\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d5d82\">O(log n) 極緩</text><text x=\"500\" y=\"157\" font-size=\"10.5\" font-weight=\"700\" fill=\"#237043\">O(1) 一定</text></svg><figcaption>図5：小さな入力では全部速く見えるが、Big-O の傾きが違うと大規模入力で実用可否が劇的に分かれる</figcaption></figure>",
+      "afterHtml": "<h3>1. 一見1重ループでも起きる「隠れた <code>O(n²)</code>」実コード</h3><pre class=\"r8-cmd-walkthrough\"><code># 危険（隠れた O(n²)）：seen がリストなので「x in seen」が毎回 O(n) 走る！\ndef count_dups_slow(items):\n    seen = []\n    dups = 0\n    for x in items:\n        if x in seen:      # ← 内側に見えない線形探索が隠れている\n            dups += 1\n        else:\n            seen.append(x)\n    return dups\n\n# 安全（O(n)）：seen を set に変えるだけで「x in seen」が平均 O(1) になる\ndef count_dups_fast(items):\n    seen = set()\n    dups = 0\n    for x in items:\n        if x in seen:\n            dups += 1\n        else:\n            seen.add(x)\n    return dups</code></pre><p>本VMで <code>n = 8,000</code> 件で実測したところ、上は <strong><code>0.576秒</code></strong>、下はわずか <strong><code>0.002秒</code>（約288倍速！）</strong>でした。また「最悪ケース」は Big-O の評価対象であり、悪意ある入力で固まらないか考える指針になります。</p><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B07:data-structure-complexity\">データ構造×操作の計算量早見表（償却計算量・最悪ケース含む）</button></div>",
+      "widget": {
+        "kind": "algo-complexity-sim",
+        "title": "操作ラボ｜入力規模 n の増加比較（Big-O） ＆ 探索方式・損益分岐点ミニ判定",
+        "desc": "上段で入力規模 n を 10〜100,000 まで切り替えて操作回数と目安時間の差を体感し、下段で3つの実務シナリオに合う探索方式を選んでください。"
+      },
+      "runnerExamples": [],
+      "reviewAnchors": [
+        "data-structure-complexity"
+      ]
+    },
+    "measure": {
+      "num": "7.6",
+      "terms": [
+        "p2_monotonic_clock",
+        "p2_breakeven",
+        "c15_benchmark"
+      ],
+      "pageIntro": "Big-O だけでは分からない「定数倍」や「前処理コスト」を正しく測るため、time.perf_counter()（単調時計）と timeit の使い方、そして整列＋二分探索の損益分岐点を実測値で確認します。",
+      "bridgeHtml": "<p>Big-O 記法は入力規模 <code>n</code> が大きいときの傾きを見る強力な定規ですが、現実には<strong>「1回だけしか探さないなら、整列して二分探索するより線形探索の方が速い」</strong>といった<strong>損益分岐点</strong>や、C言語で実装された組み込み関数（<code>sorted()</code> 等）の速さ（定数倍）が存在します。</p><p>だからこそ、最終判断には<strong>正しい計測</strong>が必要です。ここでよくあるミスが、現在時刻を返す <code>time.time()</code> で経過時間を引いてしまうことです。OSの時刻合わせ（NTP）が走ると時間が逆戻りしてマイナスになり得ます。経過時間の計測には必ず<strong>単調時計</strong>である <strong><code>time.perf_counter()</code></strong>（小片コードなら <code>timeit</code>）を使います。</p>",
+      "diagramHtml": "<p>下の<strong>図6（探索回数 k による損益分岐点：実測モデル n=100,000）</strong>を見てください。1回だけ探すならオレンジの線形探索が最速ですが、整列の初期コスト（2.37ms）を払った青い線（整列＋二分探索）は、わずか2回目から圧倒的に安くなります。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 168\" width=\"650\" height=\"168\" role=\"img\" aria-label=\"探索回数kが増えるときの線形探索と整列＋二分探索の損益分岐点図\"><rect x=\"52\" y=\"16\" width=\"440\" height=\"122\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"52\" y1=\"138\" x2=\"492\" y2=\"138\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"52\" y1=\"16\" x2=\"52\" y2=\"138\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"52\" y1=\"138\" x2=\"440\" y2=\"18\" stroke=\"#b7791f\" stroke-width=\"2.6\"/><line x1=\"52\" y1=\"108\" x2=\"492\" y2=\"105\" stroke=\"#1d5d82\" stroke-width=\"2.6\"/><circle cx=\"148\" cy=\"108\" r=\"5\" fill=\"#b83227\"/><text x=\"158\" y=\"96\" font-size=\"9.5\" font-weight=\"700\" fill=\"#b83227\">損益分岐点（k=2回〜）</text><text x=\"272\" y=\"158\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">同じリストに対する検索回数 k →</text><text x=\"504\" y=\"42\" font-size=\"10\" font-weight=\"700\" fill=\"#b7791f\">毎回線形探索</text><text x=\"504\" y=\"57\" font-size=\"9\" fill=\"#7c5308\">1.77ms × k</text><text x=\"504\" y=\"106\" font-size=\"10\" font-weight=\"700\" fill=\"#1d5d82\">整列＋bisect</text><text x=\"504\" y=\"121\" font-size=\"9\" fill=\"#1d5d82\">2.37ms + 0.0003ms×k</text></svg><figcaption>図6：前処理コストがあっても、繰り返し検索して損益分岐点を超えればトータル時間は劇的に逆転する</figcaption></figure>",
+      "afterHtml": "<h3>1. 本VM（Python 3.12）での <code>timeit</code>・<code>perf_counter</code> 実コマンド出力</h3><pre class=\"r8-cmd-walkthrough\"><code>$ python3 -m timeit -s \"nums = list(range(100_000))\" \"99999 in nums\"\n# 結果（n=100,000 最悪位置の比較実測）:\n  linear (in list) : 1.7855 ms/call\n  binary (bisect)  : 0.00033 ms/call\n  hash   (in set)  : 0.00009 ms/call\n  sort(100,000 reversed) cost: 2.369 ms (linear 1x worst: 1.767 ms)</code></pre><p><code>time.perf_counter()</code> と <code>timeit</code> を使う際は、<strong>①同じ入力規模・同じ入力分布で比べる</strong>、<strong>②1回だけの数字を信じず複数回の中央値・最小値を見る</strong>、<strong>③表示（<code>print</code>）の時間を計測区間へ混ぜない</strong>の3点を守ります。</p><div class=\"r8-err-card\"><strong>よくある計測ミス：「整列済み入力でテストして、ランダム入力でも速いと思い込む」</strong><p>Timsort は既に並んでいる入力に対して <code>O(n)</code> 近くまで速くなるため、整列済みデータだけでベンチマークすると現実より極端に良い数字が出てしまいます。必ず実際の分布に近いデータで比較しましょう。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B07:measurement-pitfalls\">time.time()NG理由・timeit・正しいベンチマーク手順</button></div>",
+      "widget": null,
+      "runnerExamples": [
+        {
+          "title": "実験④ perf_counter で O(n²) と O(n) の実測差を確かめる",
+          "task": "同じ件数 n=3,000 に対して「seen = []」と「seen = set()」の重複件数カウントを単調時計 time.perf_counter() で測り、実際の経過時間差を比較します。",
+          "code": "import time\n\ndef dups_list(items):\n    seen, d = [], 0\n    for x in items:\n        if x in seen: d += 1\n        else: seen.append(x)\n    return d\n\ndef dups_set(items):\n    seen, d = set(), 0\n    for x in items:\n        if x in seen: d += 1\n        else: seen.add(x)\n    return d\n\ndata = list(range(3000))\nt0 = time.perf_counter()\nr1 = dups_list(data)\nt_list = (time.perf_counter() - t0) * 1000\nt0 = time.perf_counter()\nr2 = dups_set(data)\nt_set = (time.perf_counter() - t0) * 1000\nassert r1 == r2\nprint(f'list版: {t_list:.2f} ms / set版: {t_set:.3f} ms')"
+        }
+      ],
+      "reviewAnchors": [
+        "measurement-pitfalls"
+      ]
+    },
+    "algo-check": {
+      "num": "7.7",
+      "terms": [
+        "c15_big_o",
+        "c15_correctness",
+        "c15_time",
+        "c15_space"
+      ],
+      "pageIntro": "AIや他人が書いたコード・アルゴリズム案を「速そうだから」で選ばず、前提・正しさ・時間計算量・空間計算量・保守性の5軸で総合評価するチェック手順をまとめます。",
+      "bridgeHtml": "<p>ここまでの7.1〜7.6をつなげて、<strong>実際のコードレビューで方式を比較・監査する視点</strong>を統合します。AIはしばしば「10件のテストでは一瞬で合格するけれど、10万件で止まる <code>O(n²)</code> コード」や「未整列が来るのに二分探索を呼ぶ前提違反コード」を悪気なく提案してきます。</p><p>1つの指標（速さだけ）に飛びつかず、<strong>①前提条件 → ②正しさ・境界 → ③時間計算量（最悪ケース） → ④空間計算量 → ⑤読みやすさ・標準ライブラリの活用</strong> の5軸を毎回同じ順で点検するのが安全なレビューです。</p>",
+      "diagramHtml": "<p>下の<strong>図7（アルゴリズム・データ構造を選ぶ5軸監査ゲート）</strong>を見てください。速さを比べる前に、まず左側の「前提条件」と「正しさ」を通らなければどれだけ高速でも採用してはいけません。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 132\" width=\"650\" height=\"132\" role=\"img\" aria-label=\"方式評価の5軸ゲート（前提条件・正しさ・時間計算量・空間計算量・保守性）の図\"><defs><marker id=\"b7g-a\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><polygon points=\"0 0,6 3,0 6\" fill=\"#1d5d82\"/></marker></defs><rect x=\"10\" y=\"22\" width=\"112\" height=\"76\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"66\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#7a1c14\">1. 前提条件</text><text x=\"66\" y=\"72\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7a1c14\">整列済み？空は？</text><line x1=\"122\" y1=\"60\" x2=\"138\" y2=\"60\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b7g-a)\"/><rect x=\"140\" y=\"22\" width=\"112\" height=\"76\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"196\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#7a1c14\">2. 正しさ</text><text x=\"196\" y=\"72\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7a1c14\">不変条件・停止性</text><line x1=\"252\" y1=\"60\" x2=\"268\" y2=\"60\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b7g-a)\"/><rect x=\"270\" y=\"22\" width=\"114\" height=\"76\" rx=\"7\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"327\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5c3d06\">3. 時間計算量</text><text x=\"327\" y=\"72\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7c5308\">隠れた O(n²) なし？</text><line x1=\"384\" y1=\"60\" x2=\"400\" y2=\"60\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b7g-a)\"/><rect x=\"402\" y=\"22\" width=\"112\" height=\"76\" rx=\"7\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"458\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#14364a\">4. 空間計算量</text><text x=\"458\" y=\"72\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#1d5d82\">追加メモリ妥当？</text><line x1=\"514\" y1=\"60\" x2=\"530\" y2=\"60\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b7g-a)\"/><rect x=\"532\" y=\"22\" width=\"108\" height=\"76\" rx=\"7\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"586\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#164b2c\">5. 保守性</text><text x=\"586\" y=\"72\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#166534\">標準機能を利用？</text><text x=\"325\" y=\"118\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">※ 「速いが誤答するアルゴリズム」は常に失格。1→2 を通してから 3→5 を比べる</text></svg><figcaption>図7：AI提案コードをレビューするときの5軸ゲート（左の2つ＝前提・正しさが最優先）</figcaption></figure>",
+      "afterHtml": "<h3>1. 同一仕様（重複を除去して元順を保つ）に対する3方式の比較表</h3><table><thead><tr><th>実装案</th><th>元順保持</th><th>時間計算量</th><th>評価</th></tr></thead><tbody><tr><td><code>out = []; for x in xs: if x not in out: out.append(x)</code></td><td>○</td><td><strong>O(n²)</strong></td><td>小規模のみ可。大規模で激遅</td></tr><tr><td><code>list(set(xs))</code></td><td><strong>×（崩壊！）</strong></td><td>O(n)</td><td>速いが仕様（元順保持）違反</td></tr><tr><td><code>list(dict.fromkeys(xs))</code></td><td><strong>○</strong></td><td><strong>O(n)</strong></td><td>最適解（簡潔・標準・高速）</td></tr></tbody></table><div class=\"r8-err-card\"><strong>レビューの合言葉：「速さのために仕様（安定性・元順・元データ不変）を壊していないか？」</strong><p>上の <code>list(set(xs))</code> は典型的な「速いが誤った最適化」です。Python 3.7以降の <code>dict</code> は挿入順を保持するため、<code>list(dict.fromkeys(xs))</code> なら仕様を守りつつ <code>O(n)</code> の高速処理が1行で書けます。</p></div><h3>2. AI提案コードの5軸レビュー手順（そのまま使える確認例）</h3><p>AIが生成した集計・検索コードを採用する前に、次の順番で30秒だけ点検すると「小さなテストは通るのに本番で壊れる／固まる」事故を大幅に減らせます。</p><ol><li><strong>前提条件の明記</strong>：二分探索なら「入力が昇順整列済みか」、最大値なら「空リスト時にどうするか」がコード先頭や契約に書かれているか。</li><li><strong>正しさと不変条件</strong>：初期値が <code>best = 0</code> のような誤りでないか、<code>while</code> ループのたびに残り範囲が確実に狭まるか。</li><li><strong>隠れた <code>O(n²)</code> の有無</strong>：ループの中に <code>x in list</code>・<code>list.pop(0)</code>・<code>list.remove()</code>・<code>s += chunk</code> の大量反復が潜んでいないか。</li><li><strong>追加メモリと副作用</strong>：元リストを <code>.sort()</code> で勝手に壊していないか、巨大入力で不要なコピーを何重にも作っていないか。</li><li><strong>標準ツールの活用</strong>：手書きのソート・二分探索の代わりに <code>sorted()</code>・<code>bisect</code>・<code>dict.fromkeys()</code>・<code>collections.deque</code> を使っているか。</li></ol><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B07:data-structure-complexity\">データ構造×操作の計算量早見表</button></div>",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": [
+        "data-structure-complexity"
+      ]
+    },
+    "performance": {
+      "num": "7.8",
+      "terms": [
+        "p2_profiling",
+        "p2_amdahls_law",
+        "p2_tail_latency",
+        "p2_premature_opt",
+        "c25_5_1",
+        "c25_5_2",
+        "c15_bottleneck"
+      ],
+      "pageIntro": "レイテンシ・スループット・テールレイテンシ（p95/p99）の見方、アムダールの法則、cProfile による本丸特定、キャッシュ無効化の注意点、早期最適化を避ける改善手順を学びます。",
+      "bridgeHtml": "<p>アプリが「重い・遅い」と感じたとき、勘でいきなり並列化や複雑なキャッシュを足すのは<strong>早期最適化</strong>という典型的な失敗です。まず最初に押さえる指標は、1件の待ち時間である<strong>レイテンシ</strong>、単位時間に捌ける件数の<strong>スループット</strong>、そして平均値に隠れる遅い上位の<strong>テールレイテンシ（p95 / p99）</strong>です。</p><p>次に必ず行うのが<strong>プロファイリング</strong>（<code>cProfile</code> 等）です。全体の何%の時間がどの関数に費やされているかを数字で出せば、<strong>アムダールの法則</strong>にしたがって「最も大きい本丸（ボトルネック）」だけを狙い撃ちできます。</p>",
+      "diagramHtml": "<p>下の<strong>図8（測ってから改善する4ステップ＋プロファイリングによる本丸特定）</strong>を見てください。全体の98.8%を占める本丸を直さずに、0.3%の小さな処理やキャッシュをいじっても全体はほぼ速くなりません。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 156\" width=\"650\" height=\"156\" role=\"img\" aria-label=\"測ってから改善する性能改善サイクルとcProfile本丸特定の図\"><defs><marker id=\"b7p-a\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><polygon points=\"0 0,6 3,0 6\" fill=\"#1d5d82\"/></marker></defs><rect x=\"12\" y=\"18\" width=\"142\" height=\"92\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"83\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">1. 目標と計測</text><text x=\"83\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1d5d82\">p50/p95/p99 を記録</text><text x=\"83\" y=\"84\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">現状の再現データ固定</text><line x1=\"154\" y1=\"64\" x2=\"174\" y2=\"64\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b7p-a)\"/><rect x=\"176\" y=\"18\" width=\"144\" height=\"92\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"248\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#5c3d06\">2. プロファイル</text><text x=\"248\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7c5308\">cProfile で実測集計</text><text x=\"248\" y=\"84\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7c5308\">98.8% の本丸を特定</text><line x1=\"320\" y1=\"64\" x2=\"340\" y2=\"64\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b7p-a)\"/><rect x=\"342\" y=\"18\" width=\"144\" height=\"92\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"414\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#7a1c14\">3. 本丸1点だけ改善</text><text x=\"414\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7a1c14\">計算量・データ構造</text><text x=\"414\" y=\"84\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7a1c14\">（例: [] → set()）</text><line x1=\"486\" y1=\"64\" x2=\"506\" y2=\"64\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b7p-a)\"/><rect x=\"508\" y=\"18\" width=\"130\" height=\"92\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"573\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#164b2c\">4. 再計測＋回帰確認</text><text x=\"573\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#166534\">テスト全件合格 ✓</text><text x=\"573\" y=\"84\" text-anchor=\"middle\" font-size=\"9\" fill=\"#166534\">改善倍率を数字で証明</text><text x=\"325\" y=\"136\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">※ キャッシュは「古いデータを返すバグ（無効化問題）」を生むため、計算量改善で足りないときだけ最後に検討</text></svg><figcaption>図8：勘による最適化をやめ、「計測→特定→1点改善→再計測と回帰テスト」のサイクルで確実に速くする</figcaption></figure>",
+      "afterHtml": "<h3>1. 本物の <code>cProfile</code> 実出力（Python 3.12・n=8,000）</h3><pre class=\"r8-cmd-walkthrough\"><code>$ python3 -m cProfile -s tottime check_dups.py\n         16003 function calls in 0.583 seconds\n\n   Ordered by: internal time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.576    0.576    0.579    0.579 check_dups.py:45(has_dup_slow)\n     8000    0.003    0.000    0.003    0.000 {method 'append' of 'list' objects}\n     8000    0.002    0.000    0.002    0.000 {method 'add' of 'set' objects}\n        1    0.002    0.002    0.004    0.004 check_dups.py:55(has_dup_fast)\n# 注目: has_dup_slow が 0.576s / 0.583s = 98.8%！ set() 版は 0.002s（約288倍速）</code></pre><p>なお Python 3.15 以降は従来の純Python製 <code>profile</code> が非推奨になり、C実装の <code>profiling.tracing</code> が推奨名称になりました（<code>cProfile</code> は互換別名として引き続きそのまま利用できます）。</p><div class=\"r8-err-card\"><strong>キャッシュを足す前に確認すること（古いデータの罠）</strong><p>結果を使い回すキャッシュは強力ですが、「元データが更新されたのに古いキャッシュを返し続けて金額が食い違う（キャッシュの無効化ミス）」という非常に見つけにくいバグを生みます。まずアルゴリズム改善（<code>O(n²)</code>→<code>O(n)</code>）で十分でないか確かめてから検討します。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B07:profiling-and-caching\">アムダールの法則（図解）・cProfile読解・キャッシュ無効化</button></div>",
+      "widget": {
+        "kind": "profile-bottleneck-sim",
+        "title": "操作ラボ｜cProfile の上位3行から、最初に直すべき本丸を選ぶ",
+        "desc": "実測された cProfile 出力を見て、アムダールの法則に基づき「最も改善効果の大きい1手」を判定してください。"
+      },
+      "runnerExamples": [],
+      "reviewAnchors": [
+        "profiling-and-caching"
+      ]
+    }
+  },
+  "chapterCheck": {
+    "id": "B07-check",
+    "num": "7.9",
+    "title": "第7章 章末演習（統合6問）",
+    "pageIntro": "不変条件と初期化バグ、二分探索の前提違反、sorted()/.sort()と安定性、隠れたO(n²)の発見、損益分岐点と単調時計、アムダールの法則とプロファイリングを4択6問で確認します。",
+    "summaryHtml": "<ul><li><strong>速さより先に前提と正しさ</strong>：二分探索には整列済み必須、最大値探索は <code>nums[0]</code> 初期化＋不変条件で確認。</li><li><strong>Python組み込みを活かす</strong>：Timsort（<code>sorted()</code> / <code>.sort()</code>）は <code>O(n log n)</code> かつ安定。重複排除で順序保持なら <code>dict.fromkeys()</code>。</li><li><strong>隠れた <code>O(n²)</code> に気づく</strong>：<code>for</code> の中の <code>x in list</code> は <code>set</code> へ替えるだけで劇的に改善する。</li><li><strong>測ってから改善する</strong>：<code>time.perf_counter()</code> と <code>cProfile</code> で本丸を特定し、アムダールの法則で効果の大きい1点だけ直す。</li></ul>",
+    "questions": [
+      {
+        "id": "B07-Q1",
+        "kind": "正しさ・不変条件",
+        "required": true,
+        "question": "整数のリストから最大値を返す関数で、ループ前に best = 0 と初期化してしまいました。このコードのループ不変条件が破れる入力はどれですか？",
+        "options": [
+          "[3, 1, 7, 2] のように正の整数だけが含まれるリスト",
+          "[-5, -2, -8] のようにすべての要素が負の整数であるリスト",
+          "[0, 5, 10] のように先頭要素が 0 であるリスト",
+          "[100] のように要素が1個だけで正の整数であるリスト"
+        ],
+        "correct": 1,
+        "feedback": [
+          "不正解です。正の整数が含まれていれば 0 より大きい値で best が更新されるため、この入力では偶然正しい 7 が返ってしまいます。",
+          "正解です。全要素が負のとき best=0 が最後まで更新されず、リストに存在しない 0 を返すため、開始前の不変条件から破綻しています。",
+          "不正解です。先頭が 0 なら best=0 はたまたま先頭要素と一致し、後の 5, 10 で更新されて正しく 10 が返ります。",
+          "不正解です。100 は 0 より大きいため更新されて正しく 100 が返ります。正の値だけでは初期化バグを見逃します。"
+        ],
+        "reviewTargets": [
+          "algorithm",
+          "correctness"
+        ]
+      },
+      {
+        "id": "B07-Q2",
+        "kind": "前提条件・二分探索",
+        "required": true,
+        "question": "未整列のリスト [9, 2, 7, 4] に対して、そのまま bisect.bisect_left() を使って 9 を探索すると何が起きますか？",
+        "options": [
+          "Python が自動で未整列を検知して ValueError を送出して止まってくれる",
+          "エラーを出さずに誤った位置を調べ、存在する 9 を見落として False（不在）と静かに誤答し得る",
+          "bisect_left() が内部で自動的にリストを昇順へ並べ替えてから探索する",
+          "未整列の場合は自動的に線形探索 O(n) へ切り替わって正しく True を返す"
+        ],
+        "correct": 1,
+        "feedback": [
+          "不正解です。bisect モジュールは高速化のため毎回の整列チェックを行わないため、未整列でも例外を出さずに動きます。",
+          "正解です。二分探索は整列済みが絶対前提です。未整列だとサイレントに誤答するため、事前整列か線形探索・set 化を選びます。",
+          "不正解です。bisect_left() は元リストを並べ替えません。整列するなら呼び出し側で明示的に sorted() 等を行います。",
+          "不正解です。自動で線形探索へ切り替わる仕組みはなく、常に二分法の比較だけを実行して誤った位置を返します。"
+        ],
+        "reviewTargets": [
+          "search"
+        ]
+      },
+      {
+        "id": "B07-Q3",
+        "kind": "整列・破壊性と安定性",
+        "required": true,
+        "question": "元のリスト rows = [('C', 70), ('A', 80), ('B', 80)] を壊さずに、点数の降順・同点は元の順（A→B）を保って新しいリストへ得る書き方はどれですか？",
+        "options": [
+          "result = rows.sort(key=lambda r: r[1], reverse=True)",
+          "result = sorted(rows, key=lambda r: r[1], reverse=True)",
+          "result = list(set(rows))",
+          "rows.sort() を呼んだ後に rows.reverse() を呼ぶ"
+        ],
+        "correct": 1,
+        "feedback": [
+          "不正解です。list.sort() は元リスト rows を直接書き換えたうえで None を返すため、result には None が入ってしまいます。",
+          "正解です。sorted() は元リストを変えず新しいリストを返し、Timsort の安定性によって reverse=True でも同点 80 の順序 A→B が保たれます。",
+          "不正解です。set に変換すると元の順序も並べ替えの意味も完全に失われるため、整列の仕様を満たしません。",
+          "不正解です。引数なしの sort() はタプル先頭（文字 'A', 'B', 'C'）で並べてしまい、点数での降順になりません。"
+        ],
+        "reviewTargets": [
+          "sort"
+        ]
+      },
+      {
+        "id": "B07-Q4",
+        "kind": "計算量・隠れたO(n²)",
+        "required": true,
+        "question": "10件のテストでは一瞬で終わるのに、10万件で極端に遅くなるコード `seen = []; for x in items: if x in seen: ... else: seen.append(x)` の最も効く改善はどれですか？",
+        "options": [
+          "for 文を while 文とインデックス変数 i に書き換えてループを速くする",
+          "seen = [] を seen = set() に変えて「x in seen」を O(n) から平均 O(1) へ変更する",
+          "items の中身を毎回 random.shuffle() してから探索する",
+          "seen.append(x) のたびに print(len(seen)) を出して進捗を表示する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "不正解です。for を while に変えても、中の `x in seen`（リスト線形探索）が毎回 O(n) かかるため全体は O(n²) のままです。",
+          "正解です。隠れた O(n²) の原因を set（ハッシュ表）へ差し替えるだけで全体が O(n) になり、実測でも約288倍（n=8,000）速くなります。",
+          "不正解です。シャッフルしてもリスト探索が O(n) である事実は変わらず、余計な O(n) 処理が増えるだけです。",
+          "不正解です。標準出力への print はむしろ非常に重いI/O処理であり、処理時間を大幅に悪化させます。"
+        ],
+        "reviewTargets": [
+          "complexity",
+          "algo-check"
+        ]
+      },
+      {
+        "id": "B07-Q5",
+        "kind": "計測・損益分岐点",
+        "required": true,
+        "question": "Pythonで「1回だけの処理時間」や「線形探索 vs 整列＋二分探索の比較」を正確に計測する方法として、もっとも適切なものはどれですか？",
+        "options": [
+          "time.time() の差を1回だけ測り、そのまま結論とする",
+          "単調時計 time.perf_counter()（または timeit）で同じ入力規模・分布を複数回計測し、前処理コストも含めて比較する",
+          "print() で各行の実行前後を画面表示しながら人間のストップウォッチで測る",
+          "10件の整列済みデータだけで測った結果から、10万件ランダムデータの速度を断言する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "不正解です。time.time() は時刻同期で逆戻りする可能性があり、1回だけの計測はバックグラウンド負荷のノイズを受けやすいです。",
+          "正解です。perf_counter()/timeit で単調かつ高分解能に複数回測り、整列等の前処理費用も含めて損益分岐点を判断します。",
+          "不正解です。print() の画面描画コストが計算時間より大きくなり、測定したい対象ではなくI/O時間を測ってしまいます。",
+          "不正解です。Timsort は整列済みで極端に速くなり、10件では O(n²) と O(n log n) の差もほとんど見えません。"
+        ],
+        "reviewTargets": [
+          "measure"
+        ]
+      },
+      {
+        "id": "B07-Q6",
+        "kind": "性能改善・アムダールの法則",
+        "required": true,
+        "question": "cProfile の結果、全体 0.583秒のうち関数Aが 0.576秒（98.8%）、関数Bが 0.002秒（0.3%）でした。アムダールの法則に基づく正しい判断はどれですか？",
+        "options": [
+          "関数Bを徹底的に最適化して 0.0001秒にすれば、アプリ全体が約20倍速くなる",
+          "全体の98.8%を占める関数Aのアルゴリズム・データ構造を最優先で改善し、再計測と回帰テストで確認する",
+          "関数AとBの両方に複雑なキャッシュを同時に追加して、計測は省略する",
+          "コードを短く見せるために、関数Aの中身をそのまま別ファイルへコピーする"
+        ],
+        "correct": 1,
+        "feedback": [
+          "不正解です。0.3% しかない関数Bを仮に0秒にしても、全体は 0.583秒 → 0.581秒（1.003倍）しか縮まりません。",
+          "正解です。全体の大部分を占める本丸（関数A）を直すことが最大の効果を生み、改善後は再計測と回帰テストで確かめます。",
+          "不正解です。計測なしに複雑なキャッシュを入れると、無効化ミスによる古いデータ返却バグだけが増える早期最適化になります。",
+          "不正解です。ファイルを分けてもアルゴリズムと実行回数は変わらないため、性能改善にはなりません。"
+        ],
+        "reviewTargets": [
+          "performance"
+        ]
+      }
+    ]
+  },
+  "supplement": {
+    "id": "SUP-B07",
+    "num": "7.補",
+    "title": "第7章 補足学習（任意）",
+    "intro": "データ構造ごとの計算量早見表、整列・bisect・heapqの使い分け、time.time()NG理由とtimeit計測手順、アムダールの法則（図解）とキャッシュ無効化を独立に深掘りします。",
+    "topics": [
+      {
+        "id": "data-structure-complexity",
+        "title": "データ構造×操作の計算量早見表（償却計算量・最悪ケース含む）",
+        "sids": [
+          "algorithm",
+          "complexity",
+          "algo-check"
+        ],
+        "html": "<p>Python の性能トラブルの多くは、<strong>「使っているデータ構造の計算量を勘違いした」</strong>ことから起きます。次の表は CPython における代表的な操作の計算量（平均・償却・最悪の要点）です。迷ったときは毎回この表へ戻ってください。</p><table><thead><tr><th>データ構造</th><th>操作</th><th>計算量</th><th>実務での注意点</th></tr></thead><tbody><tr><td style=\"white-space:nowrap\"><code>list</code></td><td>添字アクセス <code>a[i]</code> / 末尾 <code>append()</code></td><td>O(1)（appendは償却）</td><td>末尾の出し入れは高速</td></tr><tr><td style=\"white-space:nowrap\"><code>list</code></td><td>検索 <code>x in a</code> / 先頭 <code>insert(0, x)</code> / <code>pop(0)</code></td><td><strong>O(n)</strong></td><td>ループ内で呼ぶと隠れた O(n²) に爆発！</td></tr><tr><td style=\"white-space:nowrap\"><code>deque</code></td><td>両端 <code>appendleft()</code> / <code>popleft()</code></td><td><strong>O(1)</strong></td><td>待ち行列（キュー）は <code>list</code> でなくこちら</td></tr><tr><td style=\"white-space:nowrap\"><code>set</code> / <code>dict</code></td><td>存在確認 <code>x in s</code> / キー参照 <code>d[k]</code> / 追加</td><td>平均 <strong>O(1)</strong></td><td>追加メモリ O(n)・順序範囲検索は不可</td></tr><tr><td style=\"white-space:nowrap\"><code>dict</code></td><td>重複排除＋元順保持 <code>dict.fromkeys(xs)</code></td><td><strong>O(n)</strong></td><td>Python 3.7+ は挿入順保持が言語仕様</td></tr><tr><td style=\"white-space:nowrap\"><code>sorted()</code></td><td>全体整列（Timsort・安定）</td><td>最悪 <strong>O(n log n)</strong></td><td>ほぼ整列済み入力なら O(n) 近くまで高速</td></tr></tbody></table><p>たとえば「先頭から順番に取り出す待ち行列」を作るとき、<code>queue = []; queue.pop(0)</code> と書くと毎回残りの全要素を左へ1つずつ詰めるため、10万件の処理で全体が <strong>O(n²)</strong> になって停止級に遅くなります。標準ライブラリ <code>collections.deque</code> の <code>popleft()</code> へ替えるだけで <strong>O(n)</strong> に劇的改善します。</p><pre><code>from collections import deque\nq = deque(['job1', 'job2', 'job3'])\nfirst = q.popleft()   # O(1) で先頭を取り出せる！</code></pre><p>また、文字列の連結をループの中で <code>s += chunk</code> と大量に繰り返す処理も、場合によっては再コピーが発生しやすいため、<code>chunks.append(chunk)</code> してから最後に <code>''.join(chunks)</code> で1回にまとめるのが安全で読みやすい定石です。</p>"
+      },
+      {
+        "id": "sort-and-bisect-guide",
+        "title": "整列・二分探索の境界更新と heapq 部分ソート",
+        "sids": [
+          "correctness",
+          "search",
+          "sort"
+        ],
+        "html": "<p>整列・二分探索・ランキング上位抽出は、自分で一から書くと「添字1つずれ」や「無限ループ」を作りやすい分野です。Python 公式ドキュメントが推奨する標準ツールの使い分けをまとめました。</p><table><thead><tr><th>やりたいこと</th><th>推奨ツール</th><th>計算量</th><th>よくある落とし穴</th></tr></thead><tbody><tr><td>最大値・最小値1個だけ</td><td><code>max()</code> / <code>min()</code></td><td>O(n)</td><td>無駄に <code>sorted()[-1]</code> すると O(n log n)</td></tr><tr><td>上位 k 個だけ（k が小さい）</td><td><code>heapq.nlargest(k, xs)</code></td><td>O(n log k)</td><td>10万件から上位5件なら全整列より省メモリ</td></tr><tr><td>整列済みの完全一致・範囲件数</td><td><code>bisect_left</code> / <code>bisect_right</code></td><td>O(log n)</td><td>未整列でもエラーにならない・<code>i &lt; len(a)</code> 確認必須</td></tr><tr><td>整列状態を保った要素挿入</td><td><code>bisect.insort()</code></td><td><strong>O(n)</strong></td><td>探索は O(log n) でも配列移動に O(n) かかる</td></tr><tr><td>全件の安定・多段整列</td><td><code>sorted(..., key=...)</code></td><td>O(n log n)</td><td><code>.sort()</code> の戻り値は <code>None</code></td></tr></tbody></table><pre><code># 範囲の境界を間違えないための bisect_left / bisect_right 確認例\nimport bisect\na = [10, 20, 20, 30]\nprint(bisect.bisect_left(a, 20))   # 1（最初の 20 の位置）\nprint(bisect.bisect_right(a, 20))  # 3（最後の 20 の直後の位置）\n# 20 の個数は 3 - 1 = 2 個と O(log n) で即座に分かる！</code></pre><p>もし学習や特殊要件で二分探索を手書きするときは、<strong>不変条件</strong>をコメントに明示します。「半開区間 <code>[lo, hi)</code> を使い、答え候補が常に <code>lo</code> 以上 <code>hi</code> 未満にある」「<code>while lo &lt; hi:</code> で <code>lo = mid + 1</code> または <code>hi = mid</code> と更新すれば、区間長 <code>hi - lo</code> が毎ステップ必ず狭まって有限回で停止する」と決めておけば、無限ループを根絶できます。</p>"
+      },
+      {
+        "id": "measurement-pitfalls",
+        "title": "time.time()NG理由・timeit・正しいベンチマーク手順",
+        "sids": [
+          "measure"
+        ],
+        "html": "<p>性能比較は「測り方が雑」だと、間違った結論を数字で裏付けてしまう危険な作業です。Python 公式ドキュメント（PEP 418・<code>time</code>・<code>timeit</code>）に基づく必須ルールを整理します。</p><table><thead><tr><th>計測ツール</th><th>特性</th><th>正しい用途</th></tr></thead><tbody><tr><td><code>time.time()</code></td><td>壁時計（NTP補正で逆行し得る）</td><td>「今何時か」の表示のみ。<strong>経過時間計測には使わない</strong></td></tr><tr><td><code>time.perf_counter()</code></td><td>単調増加・最高分解能（スリープ含む）</td><td>関数や処理全体の経過時間計測・損益分岐点調査</td></tr><tr><td><code>time.process_time()</code></td><td>CPU実行時間のみ（待ち時間除く）</td><td>I/O待ちを切り離して純粋なCPU負荷を見たいとき</td></tr><tr><td><code>timeit</code></td><td>自動反復・ノイズ軽減・CLI対応</td><td>小さなコード片・関数同士の公平な比較</td></tr></tbody></table><pre><code># コマンドラインから直接 timeit で比較する実例\npython3 -m timeit -s \"xs = list(range(10000)); s = set(xs)\" \"9999 in xs\"\npython3 -m timeit -s \"xs = list(range(10000)); s = set(xs)\" \"9999 in s\"\n\n# 小片計測で守る4条件\n# 1. セットアップ（リストや set 作成）は -s 側へ分けて測定対象から分離する\n#    （ただし損益分岐点の検証では「1回分の構築コスト」を別途足し合わせて公平に比べる）\n# 2. print() やファイル書込みを混ぜない\n# 3. 入力規模を最低2〜3段階（例: 100 / 1,000 / 10,000）で測って傾きを見る\n# 4. 整列済みだけでなく、ランダム・逆順・不在値（最悪ケース）でも試す</code></pre><p>また、平均値だけを見ると他のアプリの割り込みによる1回のスパイクに引きずられます。<code>timeit.repeat()</code> で複数回計測したときは、公式ドキュメントでも勧められているとおり最小値や中央値（加えて運用応答なら p95/p99）を確認し、「本当に速くなったか」と「元の結果が1つも変わっていないか（回帰テスト）」を必ずセットで記録します。</p>"
+      },
+      {
+        "id": "profiling-and-caching",
+        "title": "アムダールの法則（図解）・cProfile読解・キャッシュ無効化",
+        "sids": [
+          "performance"
+        ],
+        "html": "<p>性能改善でいちばん大切な原則が<strong>アムダールの法則</strong>です。式で書くと「全体の改善倍率 = <code>1 / ((1 - p) + p / s)</code>」（<code>p</code> は改善対象が全体に占める割合、<code>s</code> はその部分の高速化倍率）となります。下の<strong>図9</strong>のように、全体の10%しか占めない部分をいくら極限まで速くしても、全体は最大1.11倍にしかなりません。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 130\" width=\"640\" height=\"130\" role=\"img\" aria-label=\"アムダールの法則による全体98.8%改善と0.3%改善の効果比較図\"><rect x=\"20\" y=\"20\" width=\"598\" height=\"32\" rx=\"5\" fill=\"#e2e8f0\"/><rect x=\"20\" y=\"20\" width=\"590\" height=\"32\" rx=\"5\" fill=\"#b83227\"/><text x=\"315\" y=\"40\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#fff\">has_dup_slow（98.8%＝0.576s）← 本丸を直せば全体が劇的に縮む!</text><rect x=\"610\" y=\"20\" width=\"8\" height=\"32\" fill=\"#1d5d82\"/><text x=\"20\" y=\"72\" font-size=\"9.5\" fill=\"#334155\">① 本丸（98.8%）を 288倍速くした場合（seen = set()）→ 全体：0.583s → 約 0.009s（約 65倍速！）</text><rect x=\"20\" y=\"82\" width=\"10\" height=\"22\" rx=\"4\" fill=\"#237043\"/><text x=\"20\" y=\"120\" font-size=\"9.5\" fill=\"#334155\">② 0.3%の部分を無限倍速（0秒）にしても → 全体：0.583s → 0.581s（わずか 1.003倍＝体感ゼロ）</text></svg><figcaption>図9：アムダールの法則。cProfile で割合の大きい本丸を見つけない限り、どれだけ頑張っても全体は速くならない</figcaption></figure><table><thead><tr><th>cProfile の列</th><th>意味</th><th>見るべきポイント</th></tr></thead><tbody><tr><td><code>ncalls</code></td><td>その関数が呼ばれた回数</td><td>想定外の大量呼び出し（ループ内の重複計算等）を探す</td></tr><tr><td><code>tottime</code></td><td>関数自身だけで消費した時間</td><td>この行が大きい関数が計算負荷の直接犯人</td></tr><tr><td><code>cumtime</code></td><td>呼び出し先を含めた合計時間</td><td>上位の設計・アルゴリズム選択のミスを探す</td></tr></tbody></table><p>最後に、改善の切り札としてよく持ち出される<strong>キャッシュ</strong>の注意点を押さえます。計算結果やDB応答を一時保存して再利用する手法は強力ですが、有名な格言どおり「キャッシュの無効化（元データが変わったときに古い値を正しく破棄・更新すること）」は非常にバグを生みやすい難問です。まずは<strong>①計算量とデータ構造の改善 → ②不要な重複呼び出しの除去</strong>を先に行い、それでも目標レイテンシ（p95/p99）に届かないときだけ、有効期限と更新契約を明記してキャッシュを導入します。</p><h3>実務で守るべき「キャッシュ導入前の3つの質問」</h3><ol><li><strong>本当にアルゴリズム改善の余地はゼロか？</strong>：<code>O(n²)</code> を <code>O(n)</code> に直せばキャッシュなしで100倍速くなる場面が多く、その方がバグも少なく単純です。</li><li><strong>元データが更新されたとき、誰がどうやって古いキャッシュを消すか？</strong>：有効期限（TTL）やキー設計（更新日時・バージョン込み）を決められないまま導入すると、「金額や設定を変えたのに古い結果が返り続ける」深刻な整合性事故を起こします。</li><li><strong>メモリ上限（サイズ制限）はあるか？</strong>：無制限の辞書キャッシュや <code>@lru_cache(maxsize=None)</code> を長時間動くサーバーへ入れると、メモリが際限なく膨らんで強制終了（OOM）につながります。</li></ol><p>これらをすべてクリアして初めてキャッシュを採用し、導入前後で必ず <code>p50 / p95 / p99</code> とメモリ使用量・回帰テストの両方を記録します。</p>"
+      }
+    ]
+  }
+}

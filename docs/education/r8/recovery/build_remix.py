@@ -420,7 +420,7 @@ def main():
             # Validate and append Part II 3-tier units (B01–B03; B04–B14 remain frozen at v7).
             part2_units = []
             all_by_sid = {l["stable_id"]: l for l in cand if l.get("stable_id")}
-            for unit_file in ("part2-b01.json", "part2-b02.json", "part2-b03.json", "part2-b04.json", "part2-b05.json", "part2-b06.json"):
+            for unit_file in ("part2-b01.json", "part2-b02.json", "part2-b03.json", "part2-b04.json", "part2-b05.json", "part2-b06.json", "part2-b07.json"):
                 unit = json.loads((HERE / unit_file).read_text(encoding="utf-8"))
                 ch_id = unit["chapterId"]
                 supp_topic_ids = {t["id"] for t in unit["supplement"]["topics"]}

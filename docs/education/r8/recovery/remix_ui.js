@@ -584,7 +584,7 @@
           {
             id: 'B',
             title: '第Ⅱ部 ソフトウェア開発とAI協働',
-            note: '第1〜6章（B01〜B06）は3段構成で制作済み。第7〜14章（B07〜B14）は順次制作前の固定参照資産です。',
+            note: '第1〜7章（B01〜B07）は3段構成で制作済み。第8〜14章（B08〜B14）は順次制作前の固定参照資産です。',
           },
         ];
         partDefs.forEach((part) => {
@@ -608,7 +608,7 @@
           const pCount = document.createElement('span');
           pCount.className = 'remix-part-count';
           if (part.id === 'B') {
-            pCount.textContent = `B01〜06制作済 / B07〜14固定`;
+            pCount.textContent = `B01〜07制作済 / B08〜14固定`;
             pCount.classList.add('is-frozen');
           } else {
             pCount.textContent = `${totalPages}ページ＋補足16`;
@@ -3346,6 +3346,138 @@ function restoredFirstDemo(kind,d) {
       });
       loadTCase(0);
       box.append(controls, out, auditHead, tCaseRow, tCode, tActRow, tOut);
+    } else if (widget.kind === 'algo-complexity-sim') {
+      const sizes = [10, 100, 1000, 10000, 100000];
+      const fns = [
+        { name: 'O(1) 辞書/set', calc: (n) => 1, color: '#237043', note: '入力サイズに関係なく一定' },
+        { name: 'O(log n) 二分探索', calc: (n) => Math.max(1, Math.ceil(Math.log2(n))), color: '#1d5d82', note: '要素数が10倍でも数回増えるだけ' },
+        { name: 'O(n) 線形探索', calc: (n) => n, color: '#b7791f', note: '入力規模に比例して増加' },
+        { name: 'O(n log n) Timsort', calc: (n) => Math.round(n * Math.log2(n)), color: '#c2410c', note: '10万件でも実用的に高速' },
+        { name: 'O(n²) 二重ループ', calc: (n) => n * n, color: '#b83227', note: '10倍で100倍！大入力で急激に停止級' },
+      ];
+      const controls = r8el('div', 'r8-b01-controls');
+      const barsWrap = r8el('div', '');
+      barsWrap.style.cssText = 'display:grid;gap:8px;margin:10px 0;';
+      const out = r8el('div', 'r8-b01-output is-ok');
+      const btns = [];
+      const fmtOps = (v) => v >= 1e8 ? (v / 1e8).toFixed(1) + '億回' : v >= 1e4 ? (v / 1e4).toFixed(1) + '万回' : v.toLocaleString() + '回';
+      const fmtTime = (v) => {
+        const sec = v / 1e6;
+        if (sec < 0.001) return '約' + Math.max(1, Math.round(sec * 1e6)) + 'µs';
+        if (sec < 1) return '約' + (sec * 1000).toFixed(1) + 'ms';
+        return '約' + sec.toFixed(1) + '秒';
+      };
+      function showN(n) {
+        btns.forEach(([bn, b]) => b.setAttribute('aria-pressed', String(bn === n)));
+        const maxLog = Math.log10(n * n + 1);
+        barsWrap.innerHTML = '';
+        fns.forEach((f) => {
+          const ops = f.calc(n);
+          const pct = Math.max(4, Math.min(100, (Math.log10(ops + 1) / maxLog) * 100));
+          const row = document.createElement('div');
+          row.style.cssText = 'font-size:0.86rem;';
+          row.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:2px;"><strong>${esc(f.name)}</strong><span>${esc(fmtOps(ops))}（目安 ${esc(fmtTime(ops))}）</span></div><div style="background:#e2e8f0;border-radius:4px;height:12px;overflow:hidden;"><div style="height:100%;width:${pct.toFixed(1)}%;background:${f.color};border-radius:4px;"></div></div><div style="color:#475569;font-size:0.78rem;">${esc(f.note)}</div>`;
+          barsWrap.append(row);
+        });
+        const warn = n >= 10000 ? '⚠️ n が 1万以上では O(n²) と O(n log n) の差が桁違いに開きます。' : '小さい入力（n≤100）では差がほぼ見えません。だからこそ大きい入力で比較します。';
+        out.className = 'r8-b01-output ' + (n >= 10000 ? 'is-err' : 'is-ok');
+        out.innerHTML = `<strong>入力規模 n = ${n.toLocaleString()}（対数スケール比較・100万回/秒換算）</strong><br>${esc(warn)}`;
+      }
+      sizes.forEach((n) => {
+        const b = r8button('n = ' + n.toLocaleString(), () => showN(n));
+        btns.push([n, b]); controls.append(b);
+      });
+      showN(1000);
+
+      // Part 2 inside algo-complexity-sim: Break-even & choice mini-lab
+      const bHead = r8el('div', 'r8-b01-subhead', 'ミニ判定｜この状況、どの探索・構造を選ぶ？');
+      bHead.style.cssText = 'margin:14px 0 6px;font-weight:700;font-size:0.92rem;';
+      const bCases = [
+        {
+          label: '事例A 未整列・1回だけ',
+          code: 'n = 100,000 件（未整列）に対して、目標値を「1回だけ」調べる。',
+          options: ['そのまま線形探索 O(n)', '先に整列してから二分探索', '無整列のまま二分探索'],
+          correct: 0,
+          why: [
+            '正解です。1回しか探さないなら、整列コスト（O(n log n)）を払うより線形探索1回の方が速く単純です。',
+            '整列コストが線形探索1回分を上回るため、1回だけの検索ではかえって遅くなります（実測2.37ms > 1.77ms）。',
+            '二分探索は整列済みが絶対前提です。未整列だと正しい位置に存在する値でも見逃して誤答します。',
+          ],
+        },
+        {
+          label: '事例B 未整列・100回検索',
+          code: 'n = 100,000 件（未整列）に対して、別々の目標値を「100回」調べる。',
+          options: ['毎回線形探索 O(100n)', '1回だけ set 化または整列+bisect', '毎回 sorted() し直す'],
+          correct: 1,
+          why: [
+            '100回走査すると約179ms かかります。前処理して1回あたり数µsにした方が圧倒的に高速です。',
+            '正解です。損益分岐点（数回の検索）を超えるため、1回だけ set 化（O(1)検索）か整列＋bisect が最適です。',
+            '検索のたびに整列し直すと O(100 · n log n) になり、線形探索よりさらに遅くなります。',
+          ],
+        },
+        {
+          label: '事例C 範囲検索（500〜900円）',
+          code: '昇順に並んだ価格リストから「500円以上 900円未満」の件数を繰り返し数える。',
+          options: ['set（ハッシュ表）で引く', 'bisect_left で両端の添字を引く', '二重ループで比較する'],
+          correct: 1,
+          why: [
+            'set は「完全一致」には最強の O(1) ですが、順序を持たないため範囲検索には向きません。',
+            '正解です。bisect_left(prices, 900) - bisect_left(prices, 500) で O(log n) で範囲件数を求められます。',
+            '二重ループは不要に O(n²) となり、件数が増えると極端に遅くなります。',
+          ],
+        },
+      ];
+      const bcRow = r8el('div', 'r8-b01-controls');
+      const bcCode = r8el('pre', '');
+      bcCode.style.cssText = 'margin:6px 0;padding:10px 12px;border-radius:6px;background:#0f172a;color:#f1f5f9;white-space:pre-wrap;font-size:0.84rem;line-height:1.55;';
+      const bcAct = r8el('div', 'r8-b01-controls');
+      const bcOut = r8el('div', 'r8-b01-output');
+      const bcBtns = [];
+      function loadBCase(idx) {
+        const c = bCases[idx];
+        bcBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+        bcCode.textContent = c.code;
+        bcAct.innerHTML = '';
+        c.options.forEach((opt, oi) => {
+          const ob = r8button(opt, () => {
+            Array.from(bcAct.querySelectorAll('button')).forEach((b, bi) => b.setAttribute('aria-pressed', String(bi === oi)));
+            bcOut.className = 'r8-b01-output ' + (oi === c.correct ? 'is-ok' : 'is-err');
+            bcOut.innerHTML = `<strong>${oi === c.correct ? '判定OK：' : '見直し：'}</strong>${esc(c.why[oi])}`;
+          });
+          bcAct.append(ob);
+        });
+        bcOut.className = 'r8-b01-output';
+        bcOut.textContent = '損益分岐点とデータ構造の性質を考えて選んでください。';
+      }
+      bCases.forEach((c, i) => {
+        const b = r8button(c.label, () => loadBCase(i));
+        bcBtns.push(b); bcRow.append(b);
+      });
+      loadBCase(0);
+      box.append(controls, barsWrap, out, bHead, bcRow, bcCode, bcAct, bcOut);
+    } else if (widget.kind === 'profile-bottleneck-sim') {
+      const pre = r8el('pre', '');
+      pre.style.cssText = 'margin:6px 0 10px;padding:10px 12px;border-radius:6px;background:#0f172a;color:#f1f5f9;white-space:pre;overflow-x:auto;font-size:0.82rem;line-height:1.5;';
+      pre.textContent = 'cProfile 上位3関数（全体 0.583s）\n  1. has_dup_slow : tottime = 0.576s (98.8%)  ← seen = [] に x in seen\n  2. list.append  : tottime = 0.003s ( 0.5%)\n  3. set.add      : tottime = 0.002s ( 0.3%)';
+      const choices = [
+        { label: 'has_dup_slow を seen=set() へ変更', ok: true, msg: '正解！全体の 98.8% を占める本丸を O(n²)→O(n) にすると、0.583s → 約0.006s（約97倍速）へ劇的に改善します。' },
+        { label: 'set.add を micro 最適化する（0.3%）', ok: false, msg: 'アムダールの法則より、0.3% の部分を仮に0秒（無限倍速）にしても全体は 0.583s → 0.581s（1.003倍）しか速くなりません。' },
+        { label: '全体を勘で並列化・キャッシュ追加する', ok: false, msg: '計測した本丸は単純な O(n²) 探索です。並列化やキャッシュは複雑さと無効化バグだけを増やす典型的な早期最適化です。' },
+      ];
+      const controls = r8el('div', 'r8-b01-controls');
+      const out = r8el('div', 'r8-b01-output');
+      const btns = [];
+      choices.forEach((c, i) => {
+        const b = r8button(c.label, () => {
+          btns.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i)));
+          out.className = 'r8-b01-output ' + (c.ok ? 'is-ok' : 'is-err');
+          out.innerHTML = `<strong>${c.ok ? '判定OK：' : '効果薄・見直し：'}</strong>${esc(c.msg)}`;
+        });
+        btns.push(b); controls.append(b);
+      });
+      btns[0].setAttribute('aria-pressed', 'false');
+      out.textContent = 'アムダールの法則を意識して、最初に手をつけるべき改善先を1つ選んでください。';
+      box.append(pre, controls, out);
     } else if (widget.kind === 'env-diag-sim') {
       const cases = [
         {
