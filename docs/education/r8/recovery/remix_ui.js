@@ -2983,6 +2983,219 @@ function restoredFirstDemo(kind,d) {
       controls.append(b1, b2);
       b1.click();
       box.append(controls, out);
+    } else if (widget.kind === 'env-diag-sim') {
+      const cases = [
+        {
+          id: 'mod',
+          label: '事例① ModuleNotFoundError',
+          symptom: '昨日まで動いていた python report.py が、今朝いきなり ModuleNotFoundError: No module named \'requests\' で停止しました。',
+          cmds: {
+            pwd: { label: 'pwd（現在地）', out: '/home/me/sales-app  （正しいフォルダ）' },
+            exec: { label: 'sys.executable（Python実体）', out: '/usr/bin/python3  ← .venv/bin/python ではない！' },
+            status: { label: 'git status', out: 'nothing to commit, working tree clean  （コードは変更なし）' },
+            diff: { label: 'git diff HEAD~1', out: '（直前の変更なし）' },
+          },
+          choices: [
+            { label: 'グローバルPythonへ pip install requests し直す', ok: false, msg: '案件ごとに版が衝突しやすくなります。コードも無変更で、実体が .venv 以外を指していただけです。' },
+            { label: '仮想環境 (.venv) を有効化し、.venv 内の python で実行する', ok: true, msg: '正解！sys.executable がシステム側を指しており、git status もクリーンだったため「コードではなく環境の切替忘れ」と特定できました。' },
+            { label: 'report.py の import requests を消して書き直す', ok: false, msg: '原因が環境ズレなのに動作中のコードを壊してしまいます。' },
+          ],
+        },
+        {
+          id: 'csv',
+          label: '事例② FileNotFoundError',
+          symptom: 'python src/report.py を実行すると FileNotFoundError: sales.csv が発生します。ファイル自体は確かに存在します。',
+          cmds: {
+            pwd: { label: 'pwd（現在地）', out: '/home/me  ← プロジェクト直下(/sales-app)の1つ上にいる！' },
+            exec: { label: 'sys.executable（Python実体）', out: '/home/me/sales-app/.venv/bin/python  （正常）' },
+            status: { label: 'git status', out: 'fatal: not a git repository (or any of the parent directories): .git' },
+            diff: { label: 'git diff HEAD~1', out: '（.git が見つからないため実行不可）' },
+          },
+          choices: [
+            { label: 'sales.csv を複製してあちこちのフォルダへ配る', ok: false, msg: 'コピーが増えるとどのCSVが最新か分からなくなり、データの食い違い事故を招きます。' },
+            { label: 'cd sales-app でプロジェクト直下へ移動し、必要なら Path(__file__).parent 基準で参照する', ok: true, msg: '正解！pwd と git status のエラーの両方が「現在地（cwd）が1階層ズレている」ことを明確に示していました。' },
+            { label: 'Git をアンインストールして再インストールする', ok: false, msg: 'Gitの故障ではなく、今いるフォルダ（cwd）の問題です。' },
+          ],
+        },
+        {
+          id: 'bug',
+          label: '事例③ 計算結果が突然ズレた',
+          symptom: 'エラーは出ないのに、昨日まで「1000円→割引100円」だった結果が今日は「0円」と表示されます。',
+          cmds: {
+            pwd: { label: 'pwd（現在地）', out: '/home/me/sales-app  （正常）' },
+            exec: { label: 'sys.executable（Python実体）', out: '/home/me/sales-app/.venv/bin/python  （正常）' },
+            status: { label: 'git status', out: 'modified: discount.py  （未コミットの変更が1件ある）' },
+            diff: { label: 'git diff', out: '--- a/discount.py\n+++ b/discount.py\n- if price >= 1000:\n+ if price > 1000:' },
+          },
+          choices: [
+            { label: 'pip install --upgrade して最新ライブラリにする', ok: false, msg: '環境は正常で、原因は未コミットの discount.py の境界条件ミスです。' },
+            { label: 'discount.py の > を仕様どおり >= に戻す（または確認して git restore）', ok: true, msg: '正解！git status と git diff で「直近の変更1行が境界条件 >= を > にすり替えた」と即座に特定できました。' },
+            { label: 'venv を作り直す', ok: false, msg: '環境を再構築しても discount.py のコードバグは直りません。' },
+          ],
+        },
+      ];
+      let curIdx = 0;
+      let revealed = new Set();
+      const wrap = r8el('div', 'r8-git-lab');
+      const caseRow = r8el('div', 'r8-b01-controls');
+      const symEl = r8el('div', 'r8-b01-output');
+      const cmdRow = r8el('div', 'r8-b01-controls');
+      const cluesEl = r8el('div', 'r8-diag-clues');
+      const ansTitle = r8el('strong', '', '集めた証拠から原因と正しい対処を選ぶ：');
+      const ansRow = r8el('div', 'r8-b01-controls');
+      const verdictEl = r8el('div', 'r8-b01-output');
+      const caseBtns = [];
+
+      function renderCase() {
+        const c = cases[curIdx];
+        caseBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === curIdx)));
+        symEl.className = 'r8-b01-output is-err';
+        symEl.innerHTML = `<strong>症状：</strong>${esc(c.symptom)}`;
+        cmdRow.replaceChildren();
+        Object.entries(c.cmds).forEach(([k, info]) => {
+          const btn = r8button(info.label, () => {
+            revealed.add(k);
+            btn.setAttribute('aria-pressed', 'true');
+            renderClues();
+          });
+          btn.setAttribute('aria-pressed', String(revealed.has(k)));
+          cmdRow.append(btn);
+        });
+        renderClues();
+        ansRow.replaceChildren();
+        c.choices.forEach((ch) => {
+          ansRow.append(r8button(ch.label, () => {
+            verdictEl.className = 'r8-b01-output ' + (ch.ok ? 'is-ok' : 'is-err');
+            verdictEl.textContent = ch.msg;
+          }));
+        });
+        verdictEl.className = 'r8-b01-output';
+        verdictEl.textContent = '上の読み取り専用コマンドで証拠を集めてから、原因を選んでください。';
+      }
+      function renderClues() {
+        const c = cases[curIdx];
+        cluesEl.replaceChildren();
+        if (!revealed.size) {
+          cluesEl.innerHTML = '<div class="r8-diag-clue">（まだ診断コマンドを実行していません）</div>';
+          return;
+        }
+        revealed.forEach((k) => {
+          const boxClue = r8el('div', 'r8-diag-clue');
+          boxClue.innerHTML = `<strong>$ ${esc(c.cmds[k].label)}</strong><pre>${esc(c.cmds[k].out)}</pre>`;
+          cluesEl.append(boxClue);
+        });
+      }
+      cases.forEach((c, i) => {
+        const b = r8button(c.label, () => { curIdx = i; revealed = new Set(); renderCase(); });
+        caseBtns.push(b); caseRow.append(b);
+      });
+      wrap.append(caseRow, symEl, cmdRow, cluesEl, ansTitle, ansRow, verdictEl);
+      renderCase();
+      box.append(wrap);
+    } else if (widget.kind === 'diff-audit-sim') {
+      const hunks = [
+        {
+          id: 'h1',
+          label: '差分① discount.py（境界条件）',
+          spec: '仕様：購入金額 1000円以上 を割引対象（100円引き）にする。',
+          lines: [
+            ['meta', '--- a/discount.py'],
+            ['meta', '+++ b/discount.py'],
+            ['hunk', '@@ -10,4 +10,4 @@ def calc_discount(price):'],
+            ['ctx', ' def calc_discount(price):'],
+            ['del', '-    if price >= 1000:'],
+            ['add', '+    if price > 1000:'],
+            ['ctx', '         return 100'],
+          ],
+          correct: 'boundary',
+          why: {
+            ok: 'NG！1000円ちょうどのとき >= は割引(100)、> は割引なし(0)に変わっています。境界値テストを通り抜ける典型的なバグです。',
+            boundary: '正解！仕様は「1000円以上」なので >= が必要です。- 行と + 行の比較演算子1文字の違いを必ず確認します。',
+            deleted: '今回は行の削除（ガード消滅）ではなく、>= から > への境界条件のすり替えです。',
+            secret: '今回は秘密情報や一時ログの混入はありません。比較演算子の境界変化に注目しましょう。',
+          },
+        },
+        {
+          id: 'h2',
+          label: '差分② payment.py（検証削除）',
+          spec: '仕様：負の金額は受け付けず ValueError にする。AIへの依頼は「エラー文言の言い回し改善のみ」。',
+          lines: [
+            ['meta', '--- a/payment.py'],
+            ['meta', '+++ b/payment.py'],
+            ['hunk', '@@ -4,5 +4,3 @@ def charge(amount):'],
+            ['ctx', ' def charge(amount):'],
+            ['del', '-    if amount < 0:'],
+            ['del', '-        raise ValueError("金額が負です")'],
+            ['ctx', '     return int(amount * 1.1)'],
+          ],
+          correct: 'deleted',
+          why: {
+            ok: 'NG！依頼外の入力検証（負の金額ガード）が丸ごと削除されています。- 行をすべて読まないと見逃す重大な不具合です。',
+            boundary: '境界演算子の変更ではなく、バリデーション処理そのものが削除されています。',
+            deleted: '正解！AIが依頼範囲外で既存の安全チェック（raise ValueError）を消した典型例です。差し戻して復元させます。',
+            secret: '秘密情報は混入していません。赤い - 行で何のチェックが消えたかを確認します。',
+          },
+        },
+        {
+          id: 'h3',
+          label: '差分③ config.py（秘密情報）',
+          spec: '仕様：APIキーは環境変数 os.environ から読み、コードに直書きしない。',
+          lines: [
+            ['meta', '--- a/config.py'],
+            ['meta', '+++ b/config.py'],
+            ['hunk', '@@ -1,2 +1,2 @@'],
+            ['del', '-API_KEY = os.environ["API_KEY"]'],
+            ['add', '+API_KEY = "sk-live-9f8a7b6c5d4e3f"'],
+          ],
+          correct: 'secret',
+          why: {
+            ok: 'NG！本物のAPIキーらしき文字列が + 行に追加されています。commit→push すると履歴から永続的に漏洩します。',
+            boundary: '数値の境界バグではなく、秘密情報のハードコード混入です。',
+            deleted: '環境変数読み込みから直書きへの差し替えであり、最大のリスクは「秘密情報の履歴混入・漏洩」です。',
+            secret: '正解！git diff --staged で + 行を点検し、コミット前に必ず差し戻して .env / 環境変数へ戻します。',
+          },
+        },
+      ];
+      let cur = 0;
+      const done = new Set();
+      const wrap = r8el('div', 'r8-git-lab');
+      const tabs = r8el('div', 'r8-b01-controls');
+      const specEl = r8el('p', '', '');
+      const diffEl = r8el('div', 'r8-diff-view');
+      const judgeRow = r8el('div', 'r8-b01-controls');
+      const out = r8el('div', 'r8-b01-output');
+      const tabBtns = [];
+      const choices = [
+        ['ok', '採用 OK（問題なし）'],
+        ['boundary', '差し戻し：境界バグ'],
+        ['deleted', '差し戻し：例外/検証の削除'],
+        ['secret', '差し戻し：秘密情報の混入'],
+      ];
+      function draw() {
+        const h = hunks[cur];
+        tabBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur)));
+        specEl.innerHTML = `<strong>${esc(h.spec)}</strong>（監査完了 ${done.size}/${hunks.length}件）`;
+        diffEl.innerHTML = h.lines.map(([k, txt]) => `<span class="r8-diff-line r8-diff-${k}">${esc(txt)}</span>`).join('');
+        out.className = 'r8-b01-output';
+        out.textContent = '赤い -（削除）行と緑の +（追加）行を仕様と見比べて、採用か差し戻し理由を選んでください。';
+      }
+      hunks.forEach((h, i) => {
+        const b = r8button(h.label, () => { cur = i; draw(); });
+        tabBtns.push(b); tabs.append(b);
+      });
+      choices.forEach(([k, lbl]) => {
+        judgeRow.append(r8button(lbl, () => {
+          const h = hunks[cur];
+          const ok = k === h.correct;
+          if (ok) done.add(h.id);
+          out.className = 'r8-b01-output ' + (ok ? 'is-ok' : 'is-err');
+          out.textContent = h.why[k];
+          specEl.innerHTML = `<strong>${esc(h.spec)}</strong>（監査完了 ${done.size}/${hunks.length}件）`;
+        }));
+      });
+      wrap.append(tabs, specEl, diffEl, judgeRow, out);
+      draw();
+      box.append(wrap);
     }
     container.append(box);
   }

@@ -93,15 +93,49 @@ def main():
         assert not page.locator(".r8-git-conflict-box").is_visible()
         assert "MC" in page.locator(".r8-git-graph-wrap svg").inner_html()
 
+        # --- B03 3.3 env-diag-sim ---
+        page.evaluate("() => { location.hash = '#p2/B03/env-check'; }")
+        page.wait_for_selector("#sec-env-check figure.remix-figure svg")
+        page.get_by_role("button", name="sys.executable（Python実体）", exact=True).click()
+        page.get_by_role("button", name="git status", exact=True).click()
+        page.get_by_role("button", name="仮想環境 (.venv) を有効化し、.venv 内の python で実行する", exact=True).click()
+        assert "正解" in page.locator(".r8-b01-output").last.inner_text()
+        page.locator(".r8-b01-widget").scroll_into_view_if_needed()
+        page.screenshot(path=str(out / "b03-1280-diag-lab.png"))
+
+        # --- B03 3.4 diff-audit-sim ---
+        page.evaluate("() => { location.hash = '#p2/B03/review-diff'; }")
+        page.wait_for_selector("#sec-review-diff figure.remix-figure svg")
+        page.get_by_role("button", name="差し戻し：境界バグ", exact=True).click()
+        assert "正解" in page.locator(".r8-b01-output").last.inner_text()
+        page.get_by_role("button", name="差分② payment.py（検証削除）", exact=True).click()
+        page.get_by_role("button", name="差し戻し：例外/検証の削除", exact=True).click()
+        page.get_by_role("button", name="差分③ config.py（秘密情報）", exact=True).click()
+        page.get_by_role("button", name="差し戻し：秘密情報の混入", exact=True).click()
+        assert "3/3件" in page.locator(".r8-b01-widget").inner_text()
+        page.locator(".r8-b01-widget").scroll_into_view_if_needed()
+        page.screenshot(path=str(out / "b03-1280-diff-lab.png"))
+
         page.evaluate("() => { location.hash = '#p2-check/B03'; }")
         page.wait_for_selector("#B03-Q6")
         assert page.locator("#lesson-prose section.exercise").count() == 6
+        for qi in range(1, 7):
+            assert page.locator(f"#B03-Q{qi} .option").count() == 4, f"B03-Q{qi} must have 4 options"
+        page.locator("#B03-Q5 .answer-option").nth(1).click()
+        assert "正解" in page.locator("#B03-Q5 .feedback").inner_text()
+        page.locator("#B03-Q5 .remix-review-links button").first.click()
+        page.wait_for_selector("#recovery-back")
+        page.locator("#recovery-back").click()
+        page.wait_for_selector("#B03-Q5")
+        assert "正解" in page.locator("#B03-Q5 .feedback").inner_text()
         page.screenshot(path=str(out / "b03-1280-check.png"))
 
         page.evaluate("() => { location.hash = '#p2-supp/B03'; }")
         page.wait_for_selector("nav.r8-detail-toc")
         assert page.locator("nav.r8-detail-toc").evaluate("el => getComputedStyle(el).position") == "static"
         assert page.locator(".r8-detail-topic").count() == 4
+        assert page.locator("#supp-diff-review svg").count() == 1
+        page.screenshot(path=str(out / "b03-1280-supp.png"))
         assert not errors, ("B02/B03 1280 errors", errors)
         ctx.close()
         print("PASS B02 & B03 desktop 1280px (widgets, 6-Q checks, round-trip, static TOC)")
@@ -118,6 +152,8 @@ def main():
             ("#p2-supp/B02", None),
             ("#p2/B03/git-basics", "b03-393-basics.png"),
             ("#p2/B03/git-branch", "b03-393-branch.png"),
+            ("#p2/B03/env-check", "b03-393-diag.png"),
+            ("#p2/B03/review-diff", "b03-393-diff.png"),
             ("#p2-supp/B03", "b03-393-supp.png"),
         ]:
             page.evaluate("(hh) => { location.hash = hh; }", h)
