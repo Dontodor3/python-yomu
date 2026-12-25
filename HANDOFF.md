@@ -1,17 +1,20 @@
-# R8 第Ⅱ部 B01・B02・B03（基盤3章すべて100点PASS）完成／案B運用（2026-12-25）
-正本 `rebuild/r8`（前コミット `42c8779`）。最優先方針：[part1-improvement-plan.md](docs/education/r8/recovery/part1-improvement-plan.md)。
+# R8 第Ⅱ部 B01・B02・B03・B05（4章すべて100点PASS）完成／案B運用（2026-12-25）
+正本 `rebuild/r8`（前コミット `f3661b3`）。最優先方針：[part1-improvement-plan.md](docs/education/r8/recovery/part1-improvement-plan.md)。
 4スキル正本：[docs/education/r8/recovery/antigravity-skills/](docs/education/r8/recovery/antigravity-skills/)。
 **運用ペース**：**案B（1回＝1章まるごと、`audit_part2_depth.py` 赤点0件必須）**。
 **許可範囲（ロック不変）**：第Ⅰ部Python本編＋第Ⅱ部 `B01〜B06` のみ。
 **禁止維持**：第Ⅱ部 `B07〜B14` 本文改訂（明示承認前）・独立情報数学・`main`統合・`gh-pages`更新・正式公開・独立AI審査。
 
-## 1. 今回の実施内容（`B01` 完成 → `PASS 100点`）
-- **一次資料確認・記録**（`part2-b01.json` `references` 3件）：Python公式 `pathlib`、`os`/UTF-8モード、Operating Systems: Three Easy Pieces (OSTEP)。
-- **2層用語辞典拡充**（`part2-terms.json` 新8語追加 → 計**29語**・辞書総数**791語**）：`p2_virtual_memory`, `p2_kernel`, `p2_filesystem`, `p2_pathlib`, `p2_line_ending`, `p2_path_traversal`, `p2_permission`, `p2_process_id`。
-- **`1.1 computer-system`**：独自SVG2図（ストレージ/RAM/OSカーネル分離図＋RAM揮発 vs SSD永続比較図）、PRIMM実行例（`write_text` との対比）、4概念比較表、誤解/反例、**実践ラボ `process-sim`**（PID 1042/2088・`data.txt` 永続化・再起動比較）。
-- **`1.2 paths`**：独自SVG2図（`cwd` と相対パス解決図＋`open()` 依存 vs `Path(__file__).resolve().parent` 比較図）、`pathlib.Path`＋`is_relative_to()` 実コード、Windows/Mac比較表5行、3事故と対処、**実践ラボ `path-sim`**（`cwd` vs `__file__` 切替＆`../../secret.txt` パストラバーサル警告体験）。
-- **`B01-check`**：現実的4択6問（ボケ選択肢ゼロ・全誤答固有解説・回答保持付き復習往復確認済み）。
-- **`SUP-B01`（独立補足4テーマ・3,669字）**：`memory-hierarchy`（スラッシング含む）, `process-isolation`（一時ファイル→`replace()`・`'x'`モード）, `os-paths-encoding`（cp932/UTF-8・CRLF/LF・ロック）, `ai-path-audit`（5関所SVG・`is_relative_to()`・境界テスト表）。
+## 1. 今回の実施内容（`B05` 完成 → `PASS 100点`）
+- **一次資料確認・記録**（`part2-b05.json` `references` 5件）：Martin Fowler（Two Hats・Code Smell・Workflows of Refactoring）、Refactoring.com（Guard Clauses）、PEP 8 公式規約。
+- **2層用語辞典拡充**（`part2-terms.json` 新9語追加 → 計**38語**・辞書総数**800語**、既存791語と重複ゼロ）：`p2_srp`, `p2_dry`, `p2_over_abstraction`, `p2_guard_clause`, `p2_characterization_test`, `p2_extract_function`, `p2_magic_number`, `p2_two_hats`, `p2_pep8`。
+- **`5.1 refactor`（1節集中深掘り・追加本文 `3,534` 字）**：
+  - 料理の味とキッチン整理のたとえ・2つの帽子（Two Hats）のコミット分離・独自SVG2図（外部契約不変図＋深いネスト vs ガード節比較図）。
+  - 実Python比較4例（`with_tax()` 関数抽出＆マジックナンバー定数化、`round(p*1.1)` の1円ズレ注意、ガード節トレース、過剰抽象化の反例）、機能変更/バグ修正/リファクタ比較表、誤解/失敗パターン。
+  - **操作ラボ `refactor-sim` 強化**：4段階ステップ比較（既存セレクタ維持＋Git安全度追加）＋**ミニ監査4事例**（税計算重複・送料と会員割引の過剰抽象化回避・深い`if`・AI混在差分）。目視で発見したミニ監査`<pre>`背景コントラスト欠陥を `#0f172a`/`#f1f5f9` へ修正済み。
+  - 実Python実験2本（`with_tax` 境界 `[0,100,105,1000]` 一致＋ガード節5ケース等価検証）。
+- **`B05-check`**：現実的4択6問（`B05-Q1..Q6` すべて4択・ボケ選択肢ゼロ・全誤答固有解説）。
+- **`SUP-B05`（独立補足4テーマ・`4,648` 字）**：`safe-refactor-steps`（特性テスト・`git restore`復旧）、`over-abstraction`（3回の法則・フラグ引数反例・解体手順）、`code-smells`（6種対応表・AI差分点検リスト）、`cohesion-coupling`（高凝集・疎結合SVG図解＋`global`依存vs純粋関数パイプライン＋PEP 8優先順位）。
 
 ## 2. 第Ⅱ部 B01〜B06 進捗スコアカード（`audit_part2_depth.py` 実測）
 | 章 | 判定 | 点 | サイズ | 節 | 追加字数 | SVG | 操作 | コード | 新語 | 出典 | 4択問 | 補足字数 | web比 |
@@ -20,22 +23,25 @@
 | **B02** | **PASS** | **100** | **68,569B** | **4** | **6,331** | **6**（+補足1） | **7** | **5** | **9** | **3** | **6/6** | **3,954** | **50.5%** |
 | **B03** | **PASS** | **100** | **80,820B** | **4** | **9,407** | **6**（+補足1） | **4** | **14** | **12** | **4** | **6/6** | **4,360** | **59.5%** |
 | B04 | FAIL（未引き上げ） | 12 | 21,015B | 6 | 842 | 1 | 1 | 0 | 0 | 0 | 0/6 | 747 | 11.0% |
-| B05 | FAIL（未引き上げ） | 29 | 18,648B | 1 | 490 | 1 | 2 | 0 | 0 | 0 | 0/6 | 725 | 35.0% |
+| **B05** | **PASS** | **100** | **50,167B** | **1** | **3,534** | **2**（+補足1） | **3** | **4** | **9** | **5** | **6/6** | **4,648** | **94.2%** |
 | B06 | FAIL（未引き上げ） | 20 | 18,105B | 3 | 480 | 1 | 2 | 0 | 0 | 0 | 0/6 | 821 | 16.7% |
 
 ## 3. 完了状態の4区分（混同禁止）
-1. **制作保存**：`rebuild/r8` に保存（コミットIDは直後の `git push` 出力参照）。
-2. **ビルド**：`build_remix.py` 成功（`4,370,169` 文字、SHA256 `2315d5f4c923be94388026504de6780108a427560ebf1ad9dc35030766b74d8c`）。`audit_part2_depth.py --chapters B01 B02 B03` **3章すべて PASS 100点（exit 0）**。
+1. **制作保存**：`rebuild/r8` に保存（`part2-b05.json`, `part2-terms.json`, `remix_ui.js`, `test_part2_b04_b06.py`, `HANDOFF.md`）。
+2. **ビルド**：`build_remix.py` 成功（`remix-v17`、`4,403,738` 文字、SHA256 `16ba3ea493792a5761f56650bb692cfe48b9bb8c2ad5765702f31f1998d90c1f`）。`audit_part2_depth.py --chapters B01 B02 B03 B05` **4章すべて PASS 100点（exit 0）**。
 3. **学習体験・検査**：
-   - `test_part2_glossary.py`：合格（`B01 1.1`: 39リンク、`B02`・`B03` 非退行）
-   - `test_part2_b01.py` / `test_part2_b02_b03.py`：合格（`B01`・`B02`・`B03` 全ラボ、4択6問×3章、復習往復、PC 1280px・スマホ 393px 横はみ出しゼロ、補足目次 `position: static`）
+   - `check_lock.py`：合格
+   - `check_openings.py --max-flagged 0`：合格（`0/110`）
+   - `test_part2_glossary.py`：合格（`B05 5.1`: 50リンク、他章非退行）
+   - `test_part2_b04_b06.py`：合格（`B05` 2 SVG・ミニ監査ラボ・4択6問・`SUP-B05` SVG1図・PC 1280px・スマホ 393px 横はみ出しゼロ・`nav.r8-detail-toc` `position: static`）
    - `test_remix.py`：合格（第Ⅰ部16章70ページ・129ID・658問非退行）
-   - 目視確認：`b01-1280-lesson.png`, `b01-1280-check.png`, `b01-1280-supp.png`, `b01-393-paths.png`, `b01-393-supp.png` 確認済み。
+   - 目視確認：`b05-1280-svgs.png`, `b05-1280-refactor.png`（修正後）, `b05-1280-check.png`, `b05-1280-supp-svg.png`, `b05-393-refactor.png`, `b05-393-supp.png` 確認済み。
+   - **既知の軽微な残件**：`SUP-B05` の PEP 8 英語引用 `(A Foolish Consistency is the Hobgoblin of Little Minds)` 内の英単語 `is` がPythonの同一性演算子 `is` に自動リンクされている（次回ビルド時に `remix_ui.js` または引用表記で調整）。
    - **未検証**：外部CDN（Pyodide 0.27.7）経由の実ブラウザ生Python実行、利用者ご自身による試読。
 4. **利用者に届く版**：
-   - 私的試読HTML（最新版）：会話アーティファクト内 `scratch/preview/index.html`（SHA256 `2315d5f4...`）。
+   - 私的試読HTML（最新版）：会話アーティファクト内 `scratch/preview/index.html`（SHA256 `16ba3ea4...`）。
    - `gh-pages`（`https://dontodor3.github.io/python-yomu/r8-part1/`）は**未更新（旧版のまま）**。
 
-## 4. 次工程（案B：残り3章 `B05` → `B06` → `B04`）
-- 次は **`B05`（ソフトウェア構造と保守：1節集中深掘り章）を1回で `PASS 100点` へ引き上げる**（変更容易性・凝集度/結合度・技術的負債・安全リファクタリング手順の実コード＋ライブ比較ラボ＋新2層用語6語以上＋4択6問＋補足3,500字超）。
-- **推奨思考レベル**：高（1節深掘り `>=2,400字`＋新2層用語＋4択6問＋補足3,500字超を1回で100点に仕上げるため）。
+## 4. 次工程（案B：残り2章 `B06` → `B04`）
+- 次は **`B06`（テスト・デバッグ・品質：3節＋pytest実コマンド）を1回で `PASS 100点` へ引き上げる**（pytest公式・MIT Missing Semester Debugging等を事前確認し、既存800語と重複しない新2層用語6語以上・独自SVG3図以上・実コマンド/実出力・デバッグ/オラクル操作ラボ強化・4択6問・補足3,500字超）。あわせて `SUP-B05` 英語引用内の `is` 誤リンクも解消する。
+- **推奨思考レベル**：高（3節＋pytest実出力＋操作ラボ＋新2層用語＋4択6問＋補足3,500字超を1回で100点に仕上げるため）。

@@ -39,18 +39,37 @@ def main():
         page.evaluate("() => { location.hash = '#p2/B05/refactor'; }")
         page.wait_for_selector("#sec-refactor figure.remix-figure svg")
         assert "B05（3段構成）" in page.locator("#count").inner_text()
+        assert page.locator("#sec-refactor figure.remix-figure svg").count() == 2, "B05 should have 2 inline SVGs"
         page.get_by_role("button", name="③ 共通関数へ抽出", exact=True).click()
-        assert "with_tax" in page.locator(".r8-b01-output").inner_text()
+        assert "with_tax" in page.locator(".r8-b01-output").first.inner_text()
+        page.get_by_role("button", name="事例B 送料と会員割引", exact=True).click()
+        page.get_by_role("button", name="別々の関数のまま残す", exact=True).click()
+        assert "過剰抽象化" in page.locator(".r8-b01-output").nth(1).inner_text() or "判定OK" in page.locator(".r8-b01-output").nth(1).inner_text()
+        # Verify at least 3 glossary links rendered on B05 lesson page
+        glinks = page.locator("#lesson-prose button.term[data-term]")
+        assert glinks.count() >= 3, f"expected >=3 glossary links on B05, got {glinks.count()}"
+        page.locator("#sec-refactor figure.remix-figure").first.scroll_into_view_if_needed()
+        page.screenshot(path=str(out / "b05-1280-svgs.png"))
+        page.locator(".r8-b01-widget").scroll_into_view_if_needed()
         page.screenshot(path=str(out / "b05-1280-refactor.png"))
 
         page.evaluate("() => { location.hash = '#p2-check/B05'; }")
         page.wait_for_selector("#B05-Q6")
         assert page.locator("#lesson-prose section.exercise").count() == 6
+        for qi in range(1, 7):
+            assert page.locator(f"#B05-Q{qi} .answer-option").count() == 4, f"B05-Q{qi} must have 4 options"
+        page.locator("#B05-Q4 .answer-option").nth(1).click()
+        fb4 = page.locator("#B05-Q4 .feedback").inner_text()
+        assert "正解" in fb4
+        page.screenshot(path=str(out / "b05-1280-check.png"))
 
         page.evaluate("() => { location.hash = '#p2-supp/B05'; }")
         page.wait_for_selector("nav.r8-detail-toc")
         assert page.locator("nav.r8-detail-toc").evaluate("el => getComputedStyle(el).position") == "static"
         assert page.locator(".r8-detail-topic").count() == 4
+        assert page.locator(".r8-detail-topic figure.remix-figure svg").count() == 1, "SUP-B05 should have 1 SVG"
+        page.locator(".r8-detail-topic figure.remix-figure").first.scroll_into_view_if_needed()
+        page.screenshot(path=str(out / "b05-1280-supp-svg.png"))
 
         # B06
         page.evaluate("() => { location.hash = '#p2/B06/test-quality'; }")
@@ -88,7 +107,7 @@ def main():
         page.wait_for_selector("#remix-toc-toggle")
         for h, shot in [
             ("#p2/B05/refactor", "b05-393-refactor.png"),
-            ("#p2-supp/B05", None),
+            ("#p2-supp/B05", "b05-393-supp.png"),
             ("#p2/B06/test-quality", "b06-393-test-quality.png"),
             ("#p2-supp/B06", "b06-393-supp.png"),
         ]:

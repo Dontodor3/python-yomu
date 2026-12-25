@@ -3102,10 +3102,10 @@ function restoredFirstDemo(kind,d) {
       box.append(controls, out);
     } else if (widget.kind === 'refactor-sim') {
       const steps = [
-        { label: '① 整理前', code: 'def a(p): return p + p // 10\ndef b(p): return p + p // 10', res: 'テスト: 未整備（税率変更のたびに2か所直す必要あり）', cls: 'is-err' },
-        { label: '② テスト固定', code: 'assert a(100)==110 and a(0)==0\nassert b(100)==110 and b(0)==0', res: 'テスト: 合格（整理前の外部動作を安全網として固定）', cls: 'is-ok' },
-        { label: '③ 共通関数へ抽出', code: 'def with_tax(p): return p + p // 10\ndef a(p): return with_tax(p)\ndef b(p): return with_tax(p)', res: 'テスト: 全件一致（外部動作不変のまま重複を解消）', cls: 'is-ok' },
-        { label: '④ 差分確認・保存', code: 'git diff で「外部契約・テスト期待値が変わっていないか」点検', res: '安全な単独コミットとして記録完了（機能変更とは分離）', cls: 'is-ok' },
+        { label: '① 整理前', code: 'def a(p): return p + p // 10\ndef b(p): return p + p // 10', res: 'テスト: 未整備（税率変更のたびに2か所直す必要あり）', meta: 'Git安全度: 低（壊れても気づけない状態）', cls: 'is-err' },
+        { label: '② テスト固定', code: 'assert a(0)==0 and a(100)==110 and a(105)==115\nassert b(0)==0 and b(100)==110 and b(105)==115', res: 'テスト: 合格（整理前の外部動作を特性テストとして固定）', meta: 'Git安全度: 中（まずは現状をセーブしてから着手）', cls: 'is-ok' },
+        { label: '③ 共通関数へ抽出', code: 'TAX_DIVISOR = 10\ndef with_tax(p): return p + p // TAX_DIVISOR\ndef a(p): return with_tax(p)\ndef b(p): return with_tax(p)', res: 'テスト: 全件一致（外部動作不変のまま重複を解消）', meta: 'Git安全度: 高（price=105 の切り捨て挙動も完全維持）', cls: 'is-ok' },
+        { label: '④ 差分確認・保存', code: 'git diff で「外部契約・テスト期待値・依頼範囲」を点検\ngit commit -m "refactor: extract with_tax"', res: '安全な単独コミットとして記録完了（機能変更とは分離）', meta: 'Git安全度: 最高（問題時もこの1コミットだけ安全に戻せる）', cls: 'is-ok' },
       ];
       const controls = r8el('div', 'r8-b01-controls');
       const out = r8el('div', 'r8-b01-output');
@@ -3114,11 +3114,92 @@ function restoredFirstDemo(kind,d) {
         const s = steps[idx];
         btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
         out.className = 'r8-b01-output ' + s.cls;
-        out.innerHTML = `<pre style="margin:0 0 6px;white-space:pre;overflow-x:auto;">${esc(s.code)}</pre><strong>${esc(s.res)}</strong>`;
+        out.innerHTML = `<pre style="margin:0 0 6px;white-space:pre;overflow-x:auto;">${esc(s.code)}</pre><strong>${esc(s.res)}</strong><br><small>${esc(s.meta)}</small>`;
       }
       steps.forEach((s, i) => { const b = r8button(s.label, () => show(i)); btns.push(b); controls.append(b); });
       show(0);
-      box.append(controls, out);
+
+      // Part 2 inside refactor-sim: Code Smell / Over-Abstraction Audit mini-lab
+      const auditTitle = r8el('div', 'r8-b01-subhead', 'ミニ監査｜このコード、整理すべき？それとも分けたまま？');
+      auditTitle.style.cssText = 'margin:14px 0 6px;font-weight:700;font-size:0.92rem;';
+      const auditCases = [
+        {
+          label: '事例A 税計算の重複',
+          code: 'def cart(p): return p + p // 10\ndef quote(p): return p + p // 10',
+          options: ['関数抽出でまとめる', '分けたまま残す', 'round(p*1.1)に変える'],
+          correct: 0,
+          why: [
+            '正解です。どちらも「同じ消費税規則」で同時に変わる知識なので、with_tax() と定数 TAX_DIVISOR へ抽出するのが適切です。',
+            '同じ税率規則が2か所に散らばると、税率変更時に1か所だけ直し忘れる典型バグの原因になります。',
+            'price=105 のとき 115→116 へ結果が変わってしまうため、リファクタリングではなく仕様変更（バグ）になります。',
+          ],
+        },
+        {
+          label: '事例B 送料と会員割引',
+          code: 'shipping: 0 if (local and amt >= 1000) else 500\ndiscount: 100 if (member and amt >= 1000) else 0',
+          options: ['calc_rule(mode)で統合', '別々の関数のまま残す', 'check_1000()を作る'],
+          correct: 1,
+          why: [
+            '変更理由が異なる2つのルールをフラグ引数でまとめると、片方の変更でもう片方を壊す「過剰抽象化」になります。',
+            '正解です。偶然どちらも 1000 を使っているだけでも、変更の理由が独立しているなら分けたままの方が安全です。',
+            '数値そのものの関数名にすると、送料だけ 1500円に変わったときに破綻します。',
+          ],
+        },
+        {
+          label: '事例C 3段の深いif',
+          code: 'if items is not None:\n  if len(items) > 0:\n    if qty > 0:\n      return sum(items) * qty\nreturn 0',
+          options: ['ガード節で平らにする', 'そのまま1行に圧縮', 'try/exceptで囲む'],
+          correct: 0,
+          why: [
+            '正解です。if not items: return 0 / if qty <= 0: return 0 を先頭に置けば、主処理が左端に揃い一目で読めます。',
+            '条件を1行へ詰め込むと可読性が落ち、どこで 0 が返ったのかデバッグしづらくなります。',
+            '通常の空リストや0以下の判定に try/except を使うと、本来の予期しないバグまで握りつぶしやすくなります。',
+          ],
+        },
+        {
+          label: '事例D AIの混在提案',
+          code: '差分に「関数抽出」＋「送料無料 3000→2500」＋「テスト期待値の書き換え」が混在',
+          options: ['緑なので一括採用', '整理と仕様変更を分離し差し戻す', 'テストだけ削除'],
+          correct: 1,
+          why: [
+            'テスト期待値が書き換えられていると、壊れた出力を合格扱いしてしまいます。緑でも安全ではありません。',
+            '正解です。「2つの帽子」を守って整理コミットと仕様変更コミットを分け、テスト期待値の無断変更を差し戻します。',
+            'テストを削除すると、その後の変更で不具合を検出する安全網そのものを失います。',
+          ],
+        },
+      ];
+      let curAudit = 0;
+      const caseBtnsRow = r8el('div', 'r8-b01-controls');
+      const codeBox = r8el('pre', '');
+      codeBox.style.cssText = 'margin:6px 0;padding:10px 12px;border-radius:6px;background:#0f172a;color:#f1f5f9;white-space:pre;overflow-x:auto;font-size:0.84rem;line-height:1.55;';
+      const actRow = r8el('div', 'r8-b01-controls');
+      const auditOut = r8el('div', 'r8-b01-output');
+      const caseBtns = [];
+      function loadAudit(idx) {
+        curAudit = idx;
+        const c = auditCases[idx];
+        caseBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+        codeBox.textContent = c.code;
+        actRow.innerHTML = '';
+        c.options.forEach((opt, oi) => {
+          const ob = r8button(opt, () => {
+            Array.from(actRow.querySelectorAll('button')).forEach((b, bi) => b.setAttribute('aria-pressed', String(bi === oi)));
+            auditOut.className = 'r8-b01-output ' + (oi === c.correct ? 'is-ok' : 'is-err');
+            auditOut.innerHTML = `<strong>${oi === c.correct ? '判定OK：' : '見直し：'}</strong>${esc(c.why[oi])}`;
+          });
+          actRow.append(ob);
+        });
+        auditOut.className = 'r8-b01-output';
+        auditOut.textContent = '上のコードを見て、いちばん安全な判断を1つ選んでください。';
+      }
+      auditCases.forEach((c, i) => {
+        const b = r8button(c.label, () => loadAudit(i));
+        caseBtns.push(b);
+        caseBtnsRow.append(b);
+      });
+      loadAudit(0);
+
+      box.append(controls, out, auditTitle, caseBtnsRow, codeBox, actRow, auditOut);
     } else if (widget.kind === 'test-oracle-sim') {
       const controls = r8el('div', 'r8-b01-controls');
       const out = r8el('div', 'r8-b01-output');

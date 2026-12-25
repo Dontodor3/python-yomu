@@ -4,143 +4,215 @@
   "chNum": 5,
   "title": "ソフトウェア構造と保守",
   "partIntroHtml": "",
-  "chapterIntroHtml": "<p>第4章で「何を作るか」と「どう分けるか」を決め、コードが動くようになりました。けれど実際に運用して変更を重ねると、同じ計算が3か所にコピペされていたり、1つの関数が長すぎて触るのが怖くなったりします。</p><p>この章（1節集中＋深掘り）では、<strong>外部の振る舞いを一切変えずに内部だけを整理する「リファクタリング」</strong>を、機能変更との違い・安全に進める手順・前後比較シミュレータ・章末演習6問・詳細補足4テーマまで徹底して学びます。</p>",
+  "chapterIntroHtml": "<p>第4章で「何を作るか」と「どう分けるか」を整理し、プログラムが一通り動くようになりました。しかし実際に使い続けて機能を増やしていくと、同じ計算が3か所にコピーされていたり、<code>if</code> が何段も深く入れ子になって触るのが怖くなったりします。</p><p>この章（1節集中＋深掘り）では、<strong>外から見える動作を一切変えずに内部の構造だけを整える「リファクタリング」</strong>を、機能変更との区別・2つの帽子のワークフロー・SVG2図・実Python比較4例・操作判定ラボ・章末4択6問・詳細補足4テーマまで体系的に学びます。</p>",
+  "references": [
+    {
+      "title": "Martin Fowler — Refactoring with Two Hats（2つの帽子と準備的リファクタリング）",
+      "url": "https://martinfowler.com/bliki/RefactoringWithTwoHats.html",
+      "role": "機能追加とリファクタリングを同時に行わない作業分離原則の一次根拠"
+    },
+    {
+      "title": "Martin Fowler — Code Smell（コードスメル解説）",
+      "url": "https://martinfowler.com/bliki/CodeSmell.html",
+      "role": "構造見直しの兆候としてのコードスメルの定義と限界"
+    },
+    {
+      "title": "Refactoring.com — Replace Nested Conditional with Guard Clauses",
+      "url": "https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html",
+      "role": "深いネストをガード節（早期リターン）へ整理する公式カタログ定義"
+    },
+    {
+      "title": "Martin Fowler — Workflows of Refactoring",
+      "url": "https://martinfowler.com/articles/workflowsOfRefactoring/",
+      "role": "テストで動作を固定して小さな変更単位で進めるワークフローの根拠"
+    },
+    {
+      "title": "PEP 8 — Style Guide for Python Code",
+      "url": "https://peps.python.org/pep-0008/",
+      "role": "命名・字下げ・一貫性の優先順位（愚かな一貫性の回避）の公式基準"
+    }
+  ],
+  "newTerms": [
+    "p2_srp",
+    "p2_dry",
+    "p2_over_abstraction",
+    "p2_guard_clause",
+    "p2_characterization_test",
+    "p2_extract_function",
+    "p2_magic_number",
+    "p2_two_hats",
+    "p2_pep8"
+  ],
   "sections": {
     "refactor": {
       "num": "5.1",
-      "pageIntro": "新しい仕様を足す「機能変更」と、外から見える動きを保ったまま読みやすく保守しやすく整える「リファクタリング」の違いと安全な手順を学びます。",
-      "bridgeHtml": "<p>第4章では設計と作業分解を見ました。しかしいざ運用を始めると、「同じ割引ルールが3か所に書かれていて、1か所だけ直し忘れた」という保守の痛みが起きます。ここで活躍するのが<strong>リファクタリング</strong>です。</p><p>日常でたとえるなら、お店の<strong>メニューや料理の味（外部の動作）は1ミリも変えず</strong>、散らかっていたキッチンの中でよく使う調味料を1か所にまとめて動線を整える作業です。このとき「ついでに新メニューも足す（機能変更）」と同時にやると、味が変わった原因が分からなくなります。</p>",
-      "diagramHtml": "<p>下の図は、リファクタリングの鉄則「<strong>外側の契約（入力→出力・例外・副作用）を固定したまま、中身だけを整理する</strong>」様子を表しています。左の「整理前」と右の「整理後」で、境界の箱が同じであることに注目してください。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 165\" width=\"640\" height=\"165\" role=\"img\" aria-label=\"リファクタリング前後で外部契約を固定して内部構造を整理する図\"><rect x=\"16\" y=\"18\" width=\"246\" height=\"126\" rx=\"8\" fill=\"#fff5f5\" stroke=\"#b83227\" stroke-width=\"1.6\"/><text x=\"139\" y=\"40\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#7a1c14\">整理前（重複・長大な関数）</text><rect x=\"34\" y=\"52\" width=\"210\" height=\"32\" rx=\"5\" fill=\"#fff\" stroke=\"#b83227\"/><text x=\"139\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#7a1c14\">price * 1.1（関数Aに直書き）</text><rect x=\"34\" y=\"92\" width=\"210\" height=\"32\" rx=\"5\" fill=\"#fff\" stroke=\"#b83227\"/><text x=\"139\" y=\"112\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#7a1c14\">price * 1.1（関数Bに直書き）</text><line x1=\"262\" y1=\"81\" x2=\"376\" y2=\"81\" stroke=\"#1d5d82\" stroke-width=\"2.2\" marker-end=\"url(#b5r-a)\"/><text x=\"319\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#1d5d82\">テストで動作を固定</text><text x=\"319\" y=\"100\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">入出力は不変</text><rect x=\"378\" y=\"18\" width=\"246\" height=\"126\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"501\" y=\"40\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#164b2c\">整理後（共通部品へ抽出）</text><rect x=\"396\" y=\"52\" width=\"210\" height=\"32\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"501\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#164b2c\">with_tax(price) に1か所集約</text><rect x=\"396\" y=\"92\" width=\"210\" height=\"32\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"501\" y=\"112\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#164b2c\">関数A・Bがどちらも呼び出す</text><defs><marker id=\"b5r-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs></svg><figcaption>同じテスト（外部の契約）が整理前も整理後も通ることが、リファクタリングの成立条件</figcaption></figure>",
-      "afterHtml": "<h3>機能変更とリファクタリングの比較</h3><table><thead><tr><th>比較項目</th><th>リファクタリング</th><th>機能変更・バグ修正</th></tr></thead><tbody><tr><td>外から見える動作（出力・例外・副作用）</td><td><strong>変えない</strong></td><td>意図的に変える</td></tr><tr><td>主な目的</td><td>読みやすさ・重複削減・変更しやすさ</td><td>要求追加・不具合解消</td></tr><tr><td>Gitのコミット</td><td><strong>原則分ける</strong>（差分を読みやすくする）</td><td><strong>原則分ける</strong>（問題時の切り戻しが容易）</td></tr><tr><td>AIへの依頼時の注意</td><td>「動作を変えずに重複を整理」と範囲を限定</td><td>「新しい受入基準」を先に渡す</td></tr></tbody></table><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B05:safe-refactor-steps\">安全にリファクタリングする4手順</button><button type=\"button\" data-unit-supp=\"B05:over-abstraction\">やりすぎた共通化（過剰抽象化）の反例</button></div>",
+      "pageIntro": "新しい仕様を足す「機能変更」と、外から見える動きを保ったまま読みやすく保守しやすく整える「リファクタリング」の違い・安全な手順・よくあるやりすぎ（過剰抽象化）を学びます。",
+      "bridgeHtml": "<p>プログラムは「1回動いたら終わり」ではなく、後からルール変更や機能追加が必ずやってきます。第4章では設計と判断の分け方を学びましたが、運用を続けると<strong>「同じ消費税計算が3か所にコピペされていて1か所だけ直し忘れた」</strong><strong>「1つの関数が長すぎてAIに直させたら別の機能まで壊れた」</strong>という保守の痛みが現れます。ここで使う技術が<strong>リファクタリング</strong>です。</p><p>日常でたとえるなら、飲食店の<strong>メニューや料理の味（外から見える結果）は1ミリも変えず</strong>、散らかっていたキッチンの中でよく使う調味料を1か所へまとめて動線を整える作業です。もし「キッチン整理のついでに新メニューも足して味も変えよう」と同時にやると、お客様から「味がおかしい」と言われたときに、配置換えのミスなのか新レシピのミスなのか切り分けられなくなります。</p><p>このように開発には<strong>2つの帽子（Two Hats）</strong>があります。「機能追加・仕様変更の帽子」と「リファクタリング（内部整理）の帽子」です。作業中は一度にどちらか一方だけをかぶり、<strong>Gitのコミットも必ず別々に分ける</strong>ことが、人間にもAI協働にも最も安全な保守の基本になります。</p>",
+      "diagramHtml": "<p>下の<strong>図1</strong>は、リファクタリングの鉄則である「<strong>外側の契約（入力→出力・例外・副作用）を固定したまま、中身だけを整理する</strong>」様子です。左の赤い枠（整理前）と右の緑の枠（整理後）で、外側の箱が表す約束事がまったく同じである点に注目してください。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 175\" width=\"640\" height=\"175\" role=\"img\" aria-label=\"リファクタリング前後で外部契約を固定して内部構造を整理する図\"><rect x=\"14\" y=\"16\" width=\"248\" height=\"138\" rx=\"8\" fill=\"#fff5f5\" stroke=\"#b83227\" stroke-width=\"1.6\"/><text x=\"138\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#7a1c14\">整理前（重複・マジックナンバー）</text><rect x=\"30\" y=\"50\" width=\"216\" height=\"36\" rx=\"5\" fill=\"#fff\" stroke=\"#b83227\"/><text x=\"138\" y=\"72\" text-anchor=\"middle\" font-size=\"10.5\" font-family=\"monospace\" fill=\"#7a1c14\">price + price // 10（関数A）</text><rect x=\"30\" y=\"96\" width=\"216\" height=\"36\" rx=\"5\" fill=\"#fff\" stroke=\"#b83227\"/><text x=\"138\" y=\"118\" text-anchor=\"middle\" font-size=\"10.5\" font-family=\"monospace\" fill=\"#7a1c14\">price + price // 10（関数B）</text><line x1=\"262\" y1=\"85\" x2=\"376\" y2=\"85\" stroke=\"#1d5d82\" stroke-width=\"2.2\" marker-end=\"url(#b5r-a)\"/><text x=\"319\" y=\"62\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#1d5d82\">特性テストで固定</text><text x=\"319\" y=\"76\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">入出力・例外・副作用</text><text x=\"319\" y=\"104\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#1d5d82\">すべて不変</text><rect x=\"378\" y=\"16\" width=\"248\" height=\"138\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"502\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#164b2c\">整理後（関数抽出で1か所集約）</text><rect x=\"394\" y=\"50\" width=\"216\" height=\"36\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"502\" y=\"72\" text-anchor=\"middle\" font-size=\"10.5\" font-family=\"monospace\" fill=\"#164b2c\">def with_tax(price): ...</text><rect x=\"394\" y=\"96\" width=\"216\" height=\"36\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"502\" y=\"118\" text-anchor=\"middle\" font-size=\"10.5\" font-family=\"monospace\" fill=\"#164b2c\">関数A・Bは呼び出すだけ</text><defs><marker id=\"b5r-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs></svg><figcaption>図1：整理前も整理後も同じテスト（外部の契約）が通ることが、リファクタリング成立の絶対条件</figcaption></figure><p>続いて<strong>図2</strong>は、読みにくさの定番である「何段も深い <code>if</code> の入れ子（矢じりコード）」を、<strong>ガード節（早期リターン）</strong>で平らに整える比較です。異常条件を先頭で弾き切るだけで、主処理が左端にすっきり揃い、頭の中で覚える条件が減る様子を確認してください。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 190\" width=\"640\" height=\"190\" role=\"img\" aria-label=\"深いネストのif文とガード節による早期リターン構造の比較図\"><rect x=\"14\" y=\"14\" width=\"292\" height=\"162\" rx=\"8\" fill=\"#fff7ed\" stroke=\"#b45309\" stroke-width=\"1.5\"/><text x=\"160\" y=\"36\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#92400e\">整理前：深いネスト（矢じりコード）</text><rect x=\"28\" y=\"48\" width=\"264\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#d97706\"/><text x=\"36\" y=\"64\" font-size=\"10\" font-family=\"monospace\" fill=\"#78350f\">if items is not None:</text><rect x=\"48\" y=\"76\" width=\"244\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#d97706\"/><text x=\"56\" y=\"92\" font-size=\"10\" font-family=\"monospace\" fill=\"#78350f\">if len(items) &gt; 0:</text><rect x=\"68\" y=\"104\" width=\"224\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#d97706\"/><text x=\"76\" y=\"120\" font-size=\"10\" font-family=\"monospace\" fill=\"#78350f\">if qty &gt; 0: return calc(...)</text><rect x=\"48\" y=\"136\" width=\"244\" height=\"28\" rx=\"4\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-dasharray=\"3 2\"/><text x=\"170\" y=\"154\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#92400e\">else が下に離れて対応が追いにくい</text><line x1=\"308\" y1=\"95\" x2=\"332\" y2=\"95\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b5g-a)\"/><rect x=\"334\" y=\"14\" width=\"292\" height=\"162\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"480\" y=\"36\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e3a5f\">整理後：ガード節（早期リターン）</text><rect x=\"348\" y=\"48\" width=\"264\" height=\"24\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#b83227\"/><text x=\"356\" y=\"64\" font-size=\"10\" font-family=\"monospace\" fill=\"#7a1c14\">if not items: return 0  # 例外を先に返す</text><rect x=\"348\" y=\"76\" width=\"264\" height=\"24\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#b83227\"/><text x=\"356\" y=\"92\" font-size=\"10\" font-family=\"monospace\" fill=\"#7a1c14\">if qty &lt;= 0: return 0   # 例外を先に返す</text><rect x=\"348\" y=\"108\" width=\"264\" height=\"42\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"480\" y=\"127\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" font-family=\"monospace\" fill=\"#164b2c\">return calc(items, qty)</text><text x=\"480\" y=\"142\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#164b2c\">主処理が左端に揃い一目で読める</text><defs><marker id=\"b5g-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs></svg><figcaption>図2：例外・境界条件を先頭で弾くことで、メイン計算の字下げが1段に収まり見通しが劇的に良くなる</figcaption></figure>",
+      "afterHtml": "<h3>1. 実コードで追う「関数抽出」とマジックナンバーの定数化</h3><p>まず、同じ税込み計算と謎の数字（マジックナンバー）が混ざったコードを見てみましょう。読む人は <code>price // 10</code> と <code>3000</code> が何を意味するのか、前後の文脈から推測するしかありません。</p><pre><code># 整理前：計算の意味と数値の根拠が読み取りにくい\ndef cart_total(price):\n    taxed = price + price // 10\n    return taxed + (0 if price &gt;= 3000 else 500)\n\ndef quote_total(price):\n    taxed = price + price // 10\n    return taxed\n\n# 整理後：定数名と関数抽出（Extract Function）で意図を明示\nTAX_DIVISOR = 10            # 10%を整数切り捨てで求める定数\nFREE_SHIPPING_MIN = 3000    # 送料無料の境界額（円）\nSHIPPING_FEE = 500          # 通常送料（円）\n\ndef with_tax(price):\n    return price + price // TAX_DIVISOR\n\ndef cart_total(price):\n    shipping = 0 if price &gt;= FREE_SHIPPING_MIN else SHIPPING_FEE\n    return with_tax(price) + shipping\n\ndef quote_total(price):\n    return with_tax(price)</code></pre><p>ここで大事な注意点があります。もし AI が気を利かせて <code>price + price // 10</code> を <code>round(price * 1.1)</code> に勝手に書き換えたとします。すると <code>price = 105</code> のとき、整理前は <code>105 + 10 = 115</code> だったのに、整理後は <code>116</code>（浮動小数点と丸め）に変わってしまいます。<strong>1円でも出力が変わったら、それはリファクタリングではなく「意図しない仕様変更（バグ）」</strong>です。</p><h3>2. 深いネストを平らにする「ガード節」の実行過程</h3><p>次は図2のコード版です。空リストや個数 0 以下の注文を先に弾き切ることで、正常な合計計算が読みやすくなります。</p><pre><code># 整理後：ガード節で例外ケースを冒頭にまとめる\ndef order_subtotal(prices, qty):\n    if not prices:            # ① None または空リスト [] なら即 0\n        return 0\n    if qty &lt;= 0:              # ② 0個や負数なら即 0\n        return 0\n    return sum(prices) * qty  # ③ ここへ届くのは正常データだけ</code></pre><p>呼び出し例を追ってみましょう。<code>order_subtotal([], 3)</code> は①で止まって <code>0</code>、<code>order_subtotal([100, 200], 0)</code> は②で止まって <code>0</code>、<code>order_subtotal([100, 200], 2)</code> は①も②もすり抜けて③へ届き <code>600</code> を返します。どの行まで読んでも「まだ覚えておく条件」がゼロに近くなるのがガード節の強みです。</p><h3>3. 「2つの帽子」を分けた良いGitコミットと悪いGitコミット</h3><p>AIに「送料も無料にしてコードもきれいにして」と一度に頼むと、次の左のような混在コミットが返りがちです。レビュー時は必ず<strong>コミットを2つに分けて</strong>差分（<code>git diff</code>）を点検します。</p><pre><code># 悪い例：1つのコミットにリファクタリングと仕様変更が混在\ngit commit -m &quot;cleanup and change shipping rule&quot;\n  - 定数名変更 / 関数抽出 / 改行整理   (本来は動作不変)\n  - FREE_SHIPPING_MIN: 3000 -&gt; 2500    (動作を変える仕様変更!)\n\n# 良い例：2つの帽子でコミットを明確に分離\ngit commit -m &quot;refactor: extract with_tax and naming constants&quot;\ngit commit -m &quot;feat: lower free shipping threshold to 2500&quot;</code></pre><h3>4. やりすぎ注意：「似た形だから統合」が招く過剰抽象化</h3><p>DRY原則を「同じ見た目のコードは絶対NG」と誤解すると、次のような壊れやすい関数が生まれます。これは「変更の理由がまったく違う2つのルール」を無理に1つへ押し込んだ典型的な<strong>過剰抽象化</strong>です。</p><pre><code># 反例：送料判定と会員割引を「1000円以上」が似ているだけで無理やり統合\ndef calc_rule(amount, mode, is_member=False, region='local'):\n    if mode == 'shipping':\n        return 0 if (region == 'local' and amount &gt;= 1000) else 500\n    elif mode == 'discount':\n        return 100 if (is_member and amount &gt;= 1000) else 0\n\n# 良い形：将来別々に変わる規則は、素直に2つの関数に分けたままにする\ndef shipping_fee(amount, region):\n    return 0 if (region == 'local' and amount &gt;= 1000) else 500\n\ndef member_discount(amount, is_member):\n    return 100 if (is_member and amount &gt;= 1000) else 0</code></pre><h3>5. 機能変更・バグ修正・リファクタリングの比較表</h3><table><thead><tr><th>比較項目</th><th>リファクタリング</th><th>機能変更</th><th>バグ修正</th></tr></thead><tbody><tr><td>外から見える動作<br>（戻り値・例外・副作用）</td><td><strong>変えない</strong></td><td>意図的に変える・足す</td><td>壊れた動作を正しい仕様へ戻す</td></tr><tr><td>先に用意するテスト</td><td><strong>特性テスト</strong>（現状固定）</td><td>新しい受入テスト</td><td>不具合を再現する失敗テスト</td></tr><tr><td>Gitコミット</td><td>単独コミットで記録</td><td>リファクタとは別コミット</td><td>再現テストと修正をセットで記録</td></tr><tr><td>AIへ渡す指示</td><td>「外部動作・テスト期待値は不変、対象ファイル限定」</td><td>「変更後の入出力条件・境界値」</td><td>「再現入力・期待結果・実際のエラー」</td></tr></tbody></table><h3>6. よくある誤解・失敗パターン</h3><ul><li><strong>「短い関数＝良い関数」と誤解する</strong>：1行だけの無意味な中継関数を量産すると、処理を追うためにファイル内を何往復もする羽目になります。名前で役割が明確に言える単位で分けましょう。</li><li><strong>「直接変更（副作用）を戻り値返却に変えても整理の内」と思う</strong>：渡されたリストを書き換えていた関数を「新しいリストを返す」ように変えるのは<strong>契約変更（仕様変更）</strong>です。呼び出し元が壊れるため、別作業として扱います。</li><li><strong>「PEP 8 の警告を消すために無関係なファイルまで一括整形する」</strong>：本当に必要な差分が整形行に埋もれ、レビュー精度が激減します。</li></ul><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B05:safe-refactor-steps\">安全な4手順・特性テスト・失敗からの復旧</button><button type=\"button\" data-unit-supp=\"B05:over-abstraction\">過剰抽象化の反例と解体手順（3回の法則）</button><button type=\"button\" data-unit-supp=\"B05:code-smells\">代表的コードスメル6種と対処対応表</button><button type=\"button\" data-unit-supp=\"B05:cohesion-coupling\">凝集度と結合度（図解）・SRP・PEP 8優先順位</button></div>",
       "widget": {
         "kind": "refactor-sim",
-        "title": "操作図解｜リファクタリングの4段階ステップ（前後比較）",
-        "desc": "各段階をクリックして、コードの内部構造・外部のテスト結果・Gitの安全性を比べてみてください。"
+        "title": "操作ラボ｜リファクタリング4段階比較 ＆ コードの臭い/過剰抽象化 判定ラボ",
+        "desc": "上段では「テスト固定→関数抽出→差分確認」の4段階を比べ、下段では4つの実コードを見て「整理すべきか・分けたままにすべきか」を判定して理由を確かめます。"
       },
       "runnerExamples": [
         {
-          "title": "整理前後で同じ境界テストが通ることを確認する",
-          "task": "整理前の重複した税込み計算と、with_tax() にまとめた整理後を同じ入力セット（0, 100, 1000）で比べます。",
-          "code": "def before_a(price): return price + price // 10\ndef before_b(price): return price + price // 10\n\ndef with_tax(price): return price + price // 10\ndef after_a(price): return with_tax(price)\ndef after_b(price): return with_tax(price)\n\nfor p in [0, 100, 1000, 105]:\n    assert before_a(p) == after_a(p)\n    assert before_b(p) == after_b(p)\nprint('全境界ケースで外部動作が一致')"
+          "title": "実験① 整理前後で同じ境界テストが一致するか確認する",
+          "task": "整理前の重複した税込み計算と、with_tax() に抽出した整理後を境界入力 [0, 100, 105, 1000] で比べます。",
+          "code": "def before_a(price): return price + price // 10\ndef before_b(price): return price + price // 10\n\nTAX_DIVISOR = 10\ndef with_tax(price): return price + price // TAX_DIVISOR\ndef after_a(price): return with_tax(price)\ndef after_b(price): return with_tax(price)\n\nfor p in [0, 100, 105, 1000]:\n    assert before_a(p) == after_a(p), f'diff at {p}'\n    assert before_b(p) == after_b(p), f'diff at {p}'\nprint('全境界ケースで外部動作が一致（ただし round(p*1.1) へ変えると 105 で不一致！）')"
+        },
+        {
+          "title": "実験② 深いネスト版とガード節版の等価テスト",
+          "task": "空リスト・0以下・正常入力の全パターンで、整理前（ネスト版）と整理後（ガード節版）の結果が一致することを検証します。",
+          "code": "def nested_subtotal(prices, qty):\n    if prices is not None:\n        if len(prices) > 0:\n            if qty > 0:\n                return sum(prices) * qty\n    return 0\n\ndef guard_subtotal(prices, qty):\n    if not prices:\n        return 0\n    if qty <= 0:\n        return 0\n    return sum(prices) * qty\n\ncases = [(None, 2), ([], 3), ([100], 0), ([100], -1), ([100, 250], 2)]\nfor ps, q in cases:\n    assert nested_subtotal(ps, q) == guard_subtotal(ps, q)\nprint('ガード節への整理前後で全5ケース一致！')"
         }
       ],
-      "reviewAnchors": ["safe-refactor-steps", "over-abstraction"]
+      "reviewAnchors": [
+        "safe-refactor-steps",
+        "over-abstraction",
+        "code-smells",
+        "cohesion-coupling"
+      ]
     }
   },
   "chapterCheck": {
     "id": "B05-check",
     "num": "5.2",
     "title": "第5章 章末演習（統合6問）",
-    "pageIntro": "リファクタリングと機能変更の区別、安全手順、コードスメルの見極め、過剰抽象化の回避、AIの一括整理コード監査を6問で確認します。",
-    "summaryHtml": "<ul><li><strong>リファクタリング＝外部動作不変の内部整理</strong>：機能変更と同じコミットに混ぜない。</li><li><strong>先にテスト、次に小さな整理</strong>：テストなしで整理を始めると壊れたことに気づけない。</li><li><strong>「似た見た目」だけで無理に共通化しない</strong>：変更理由が別なら分けたままが安全な場合もある。</li></ul>",
+    "pageIntro": "リファクタリングと機能変更の区別、特性テスト、副作用の維持、過剰抽象化の回避、2つの帽子のコミット分離、AI生成差分の監査を4択6問で確認します。",
+    "summaryHtml": "<ul><li><strong>リファクタリング＝外部動作不変の内部整理</strong>：機能変更やバグ修正と同じコミットに混ぜない（2つの帽子）。</li><li><strong>先に特性テスト、次に1種類ずつの小さな整理</strong>：<code>round(price * 1.1)</code> のような微小な動作変化も見逃さない。</li><li><strong>見た目が似ただけの別ルールは無理に統合しない</strong>：過剰抽象化（Wrong Abstraction）より素直な重複の方が保守しやすい。</li></ul>",
     "questions": [
       {
         "id": "B05-Q1",
         "kind": "比較・定義",
         "required": true,
-        "question": "次の作業のうち、「リファクタリング」に該当するものはどれですか？",
+        "question": "次の作業のうち、「リファクタリング」に正しく当てはまるものはどれですか？",
         "options": [
-          "5000円以上で送料無料だった条件を3000円以上に変更する",
-          "入力に対する戻り値・例外・副作用は一切変えず、3か所に重複していた税計算を1つの関数へまとめる",
-          "新しいCSV出力機能を追加しながら変数名も同時に全部変える"
+          "送料無料の境界額を 3000円から 2500円に変更し、合わせて変数名も分かりやすく整える",
+          "すべての入力に対する戻り値・例外・副作用を一切変えず、2か所に重複していた税計算を関数 with_tax() に抽出する",
+          "整数切り捨ての計算 price + price // 10 を、見やすいからと round(price * 1.1) に置き換える",
+          "新しいCSV出力機能を追加しながら、既存の関数を3ファイルへ分割する"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。送料無料の境界を変えるのは仕様変更（機能変更）です。",
-          "正解です。外部から観察できる振る舞いを保ったまま内部構造だけを整理するのがリファクタリングです。",
-          "正解は2番目です。機能追加と内部整理を混ぜると、不具合が起きたときどちらが原因か分からなくなります。"
+          "惜しいですが不正解です。送料無料の境界額変更は「機能変更（仕様変更）」にあたるため、変数名の整理と混ぜるとリファクタリングになりません。",
+          "正解です。外から観察できる振る舞い（戻り値・例外・副作用）を完全に保ったまま内部構造だけを改善する作業がリファクタリングです。",
+          "不正解です。price = 105 のとき整理前は 115 ですが round(105 * 1.1) は 116 になり、外部の出力が1円変わるため仕様変更（バグ）が混入します。",
+          "不正解です。新機能の追加とファイル分割の内部整理を1回で同時に行うと、「2つの帽子」違反となりレビューや切り戻しが困難になります。"
         ],
-        "reviewTargets": ["refactor"]
+        "reviewTargets": [
+          "refactor"
+        ]
       },
       {
         "id": "B05-Q2",
         "kind": "手順・安全性",
         "required": true,
-        "question": "少し大きな関数をリファクタリングする前に、最初に行うべきもっとも安全な準備はどれですか？",
+        "question": "テストが1本も無い古い関数をリファクタリングするとき、最初に取るべきもっとも安全な手順はどれですか？",
         "options": [
-          "とにかくすぐ全部消してゼロから書き直す",
-          "現在の外部動作（正常値・境界値・例外）を確認するテストを用意して合格させておく",
-          "テストは全部終わってから思いついたときに書く"
+          "読みにくいままではテストも書けないため、先に関数を小さく分割してから後でテストを書く",
+          "現在の実際の出力・例外・境界値をそのまま検証する「特性テスト」を書き、すべて合格させてから小さな整理を始める",
+          "まず新しい仕様も含めて関数をゼロから書き直し、以前と同じように動くか目で確認する",
+          "PEP 8の自動整形ツールをリポジトリ全体へ一括適用してから関数の挙動を調べる"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。退避もテストもないまま書き直すと、元の仕様を取りこぼしても気づけません。",
-          "正解です。整理前と同じ動作が保たれているか機械的に確かめる「安全網」を先に張ります。",
-          "正解は2番目です。後から書くと「整理後のバグ」を仕様だと思い込んでしまいます。"
+          "不正解です。テストが無い状態で先に分割すると、整理中に混入させたバグに気づけないまま「壊れた後の動き」を正しいテストとして書いてしまいます。",
+          "正解です。特性テスト（Characterization Test）で現状の動作を安全網として先に固定すれば、1ステップごとに動作不変を機械的に確認できます。",
+          "不正解です。安全網なしでゼロから書き直すと、既存の特殊な境界条件や例外動作を取りこぼすリスクが非常に高くなります。",
+          "不正解です。無関係なファイル全体への一括整形は差分（git diff）を大量に汚し、肝心の関数整理やバグ混入の発見を妨げます。"
         ],
-        "reviewTargets": ["refactor"]
+        "reviewTargets": [
+          "refactor"
+        ]
       },
       {
         "id": "B05-Q3",
         "kind": "予測・副作用維持",
         "required": true,
-        "question": "リファクタリング前、関数 <code>add_item(xs, v)</code> は渡された <code>xs</code> を直接変更して <code>None</code> を返していました。AIが整理して「元の <code>xs</code> は変えず新しいリストを返す」ように変えた場合、どう評価すべきですか？",
+        "question": "整理前の関数 <code>add_item(xs, v)</code> は、引数で渡されたリスト <code>xs</code> を直接変更して <code>None</code> を返していました。AIが「より綺麗だから」と <code>xs</code> を変更せず新しいリストを返すコードへ書き換えた場合、どう判断すべきですか？",
         "options": [
-          "戻り値が見やすくなったので無条件にOK",
-          "外部から見える副作用と戻り値が変わっているため「リファクタリングではなく仕様変更」であり、呼び出し元が壊れる恐れがある",
-          "Pythonでは同じ操作なので問題ない"
+          "新しいリストを返す方が現代的で安全なので、そのままリファクタリングとして採用してよい",
+          "戻り値も副作用も変わっているため「リファクタリングではなく仕様変更」であり、呼び出し元が壊れる恐れがあるため差し戻す",
+          "Pythonではリストの直接変更と新規返却は同じ結果になるので、テストは変更しなくてよい",
+          "呼び出し元がエラーを出したら、その時だけ戻り値を受け取るように直せば十分である"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。呼び出し元が xs の直接変更に頼っていたら、データが増えないバグに変わります。",
-          "正解です。外部動作には戻り値だけでなく、副作用・例外・ファイル変更も含まれます。",
-          "正解は2番目です。直接変更（in-place）と新規返却はまったく違う振る舞いです。"
+          "不正解です。たとえ一般的に好ましい設計であっても、既存関数が暗黙に約束していた動作（直接変更と戻り値None）を勝手に変えるのは危険です。",
+          "正解です。外部動作には戻り値だけでなく引数・外部状態の書き換え（副作用）や例外も含まれます。変更するなら別タスクの仕様変更として扱います。",
+          "不正解です。直接変更（in-place）と新規リスト返却は呼び出し元での見え方が全く異なり、元の xs を参照し続けるコードがデータ欠落を起こします。",
+          "不正解です。エラーが出ず静かに「リストが空のまま」進むサイレントバグになることが多く、後から気付きにくいため採用前の差し戻しが必須です。"
         ],
-        "reviewTargets": ["refactor"]
+        "reviewTargets": [
+          "refactor"
+        ]
       },
       {
         "id": "B05-Q4",
         "kind": "判断・過剰抽象化",
         "required": true,
-        "question": "「会員割引（会員ランクで決まる）」と「送料計算（地域で決まる）」がどちらも『1000円以上か判定する <code>if</code>』を含んでいるからと、1つの複雑な共通関数に統合すべきでしょうか？",
+        "question": "「送料計算（地域と金額で決まる）」と「会員割引（会員ランクと金額で決まる）」がどちらも <code>amount &gt;= 1000</code> を含んでいます。この2つをどう設計するのが適切ですか？",
         "options": [
-          "if が同じ形なら必ず1つの関数にまとめるべき",
-          "今は似ていても将来まったく別の理由で変更される規則なので、無理に統合せず分けたままの方が変更に強い",
-          "すべてグローバル変数にすれば解決する"
+          "DRY原則に従い、mode やフラグ引数を追加して必ず1つの共通関数 calc_rule() に統合する",
+          "同じ 1000円判定でも将来まったく別の理由で変わる独立した規則なので、無理に統合せず2つの関数に分けたままにする",
+          "グローバル変数 RULE_MODE を用意し、1つの関数がモードに応じて結果を切り替えるようにする",
+          "条件式だけを切り出して check_1000(amount) という1行関数を作り、全ルールから強制的に呼び出す"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。見た目の一致だけで統合すると、片方のルール変更がもう片方を壊す「過剰抽象化」になります。",
-          "正解です。共通化すべきなのは「偶然同じ形のコード」ではなく「同じ理由で一緒に変わる知識・規則」です。",
-          "正解は2番目です。グローバル変数を増やすと変更影響がさらに追いにくくなります。"
+          "不正解です。変更理由が異なる規則をフラグ引数で無理に統合すると、片方のルール変更がもう片方を壊す「過剰抽象化」に陥ります。",
+          "正解です。共通化すべきは「偶然同じ形の行」ではなく「同じ理由で必ず一緒に変わる知識」です。独立した規則は分離しておく方が変更に強くなります。",
+          "不正解です。グローバル変数で動作を切り替えると実行順や状態によって結果が変わり、予測とテストが一気に難しくなります。",
+          "不正解です。check_1000() は意味ではなく数値そのものの名前であり、将来送料だけ 1500円に変わると結局解体することになります。"
         ],
-        "reviewTargets": ["refactor"]
+        "reviewTargets": [
+          "refactor"
+        ]
       },
       {
         "id": "B05-Q5",
-        "kind": "バグ発見・保守性",
+        "kind": "保守性・コミット分離",
         "required": true,
-        "question": "機能変更とリファクタリングを1つの巨大なGitコミットにまとめてしまったとき、実務で起きる最大の困りごとはどれですか？",
+        "question": "「機能追加」と「リファクタリング」を1つの巨大なGitコミットにまとめてしまったとき、開発現場で起きるもっとも重大な問題はどれですか？",
         "options": [
-          "GitHubの容量制限で文字が消える",
-          "差分（diff）に本質的な仕様変更と単なる整形・移動が混ざり、レビューも不具合時の切り戻しも難しくなる",
-          "Pythonが実行速度を自動で半分にする"
+          "GitHubがリファクタリング行を検知して、自動的にブランチの結合を拒否してしまう",
+          "差分（git diff）に仕様変更と整理・改名・移動が混ざり、コードレビューでの見落としや不具合時の切り戻し（revert）が難しくなる",
+          "Pythonインタープリタが複数の変更履歴を読み込むため、実行速度が著しく低下する",
+          "古いコミットから新しい関数名が消去され、以前の状態に戻せなくなってしまう"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。通常のテキスト差分で容量が消えることはありません。",
-          "正解です。コミットを「リファクタリング」と「機能変更」に分けると、レビューで変更意図が一目で分かります。",
-          "正解は2番目です。Gitの履歴構成はPythonの実行速度には影響しません。"
+          "不正解です。GitやGitHubは変更の意味（整理か仕様変更か）を区別せずコミットを受け入れるため、混在の検知と防止は人間が意識して行います。",
+          "正解です。コミットを分ければ「整理のコミットは動作不変か」「機能追加のコミットは要件どおりか」と焦点を絞ってレビューでき、問題時も片方だけ安全に戻せます。",
+          "不正解です。Gitの履歴やコミット分けの粒度は、Pythonプログラムの実行速度には一切影響しません。",
+          "不正解です。コミットを混ぜても過去履歴が消えるわけではありませんが、混ざった変更のうち仕様変更だけを切り出して戻す手間が増大します。"
         ],
-        "reviewTargets": ["refactor"]
+        "reviewTargets": [
+          "refactor"
+        ]
       },
       {
         "id": "B05-Q6",
         "kind": "AI生成コード監査",
         "required": true,
-        "question": "AIに「この30行の関数を読みやすくリファクタリングして」と頼んだら、無関係な別ファイルの関数名・エラーメッセージ・テストの期待値まで書き換えた差分が返ってきました。もっとも適切な対応はどれですか？",
+        "question": "AIに「order.py の 30行の関数を読みやすくリファクタリングして」と頼んだら、無関係な別ファイルの改名と、既存テストの期待値の書き換えを含む差分が返ってきました。どう対応しますか？",
         "options": [
-          "きれいになった気がするので全部そのまま採用する",
-          "依頼範囲外の変更とテスト期待値の書き換えを差し戻し、「外部動作不変・対象ファイル限定・既存テスト維持」を徹底させる",
-          "既存テストだけ削除すれば全部通る"
+          "AIが全体を見て最適化してくれた可能性が高いので、テストが緑ならそのまま全部採用する",
+          "依頼範囲外の変更とテスト期待値の書き換えを差し戻し、「外部動作不変・テスト期待値維持・対象ファイル限定」を守って再実行させる",
+          "テストが失敗した原因だけを消すために、期待値が変わったテスト関数を削除してマージする",
+          "まずそのまま main へマージして、あとから別ブランチで差分が正しかったかゆっくり確認する"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。テスト期待値まで書き換えられていると、バグが隠蔽されたことに気づけません。",
-          "正解です。リファクタリング時のAI監査では「差分が依頼範囲内か」「テスト期待値が勝手に変えられていないか」を最優先で確認します。",
-          "正解は2番目です。テストを消すと検証の安全網そのものを失います。"
+          "不正解です。テストの期待値そのものをAIが書き換えていると、壊れた出力を合格扱いしてしまい「緑＝安全」という前提が完全に崩れます。",
+          "正解です。AIリファクタリング監査では「①テスト期待値が変わっていないか ②依頼範囲外のファイルに触っていないか ③外部動作が一致するか」を最優先で確認します。",
+          "不正解です。失敗するテストを削除すると不具合検出の安全網そのものを失い、後からの変更でも事故に気づけなくなります。",
+          "不正解です。問題が疑われる差分を先に main へ入れると、他メンバーや後続作業へ不具合が波及し、原因切り分けも難しくなります。"
         ],
-        "reviewTargets": ["refactor"]
+        "reviewTargets": [
+          "refactor"
+        ]
       }
     ]
   },
@@ -148,31 +220,39 @@
     "id": "SUP-B05",
     "num": "5.補",
     "title": "第5章 補足学習（任意）",
-    "intro": "安全なリファクタリング手順・コードスメル・過剰抽象化の反例・凝集度と結合度をまとめた独立教材です。",
+    "intro": "安全なリファクタリングの4手順と特性テスト、過剰抽象化と3回の法則、代表的なコードスメル6種、凝集度・結合度とPEP 8の優先順位を独立に深掘りします。",
     "topics": [
       {
         "id": "safe-refactor-steps",
-        "title": "安全にリファクタリングする4手順",
-        "sids": ["refactor"],
-        "html": "<p>リファクタリングは「大きく一気に直さない」のが成功の鍵です。次の4段階を小さなサイクルで回します。</p><ol><li><strong>現在の動作をGitでセーブ</strong>し、いつでも戻せる状態にする。</li><li><strong>既存テストを通す</strong>（なければ正常・境界・例外の最小テストを先に用意）。</li><li><strong>1種類ずつ小さな整理</strong>（変数名の明確化、重複式の関数抽出など）だけを行う。</li><li><strong>テスト再実行と <code>git diff</code> 点検</strong>で、外部動作が変わっていないことを確認する。</li></ol>"
+        "title": "安全な4手順・特性テスト・失敗からの復旧",
+        "sids": [
+          "refactor"
+        ],
+        "html": "<p>リファクタリングの失敗の大半は「大きく一気に直そうとして、途中でどこが壊れたか分からなくなる」ことから起きます。次の4ステップを、5〜10分で終わる小さな単位で回すのが実務の王道です。</p><ol><li><strong>Gitでセーブポイントを作る</strong>：着手前に <code>git status</code> がクリーンか確認し、途中の別作業があればコミットまたは退避します。</li><li><strong>特性テストで現状動作を固定する</strong>：既存テストが無いときは、正常値・境界値（<code>0</code>, <code>1</code>, 空）・例外・副作用の現在値をそのまま <code>assert</code> で記録します。</li><li><strong>1種類ずつ小さな整理だけ行う</strong>：「マジックナンバーに定数名を付ける」→テスト、「重複式を関数抽出する」→テスト、のように毎回動かします。</li><li><strong><code>git diff</code> 点検と単独コミット</strong>：テスト期待値や依頼範囲外のファイルが変わっていないことを目視して保存します。</li></ol><pre><code># 特性テストの例：整理前の「今の動き」を丸ごと固定する\ndef test_before_refactor_behavior():\n    assert calc_price(0) == 0\n    assert calc_price(100) == 110\n    assert calc_price(105) == 115  # 切り捨てのクセも仕様として固定\n    assert calc_price(1000) == 1100</code></pre><table><thead><tr><th>トラブルの症状</th><th>やってはいけない対処</th><th>安全な復旧手順</th></tr></thead><tbody><tr><td>整理後にテストが1件落ちた</td><td>テストの期待値を新しい出力へ書き換える</td><td><code>git diff</code> で変化行を見て直すか、<code>git restore ファイル</code> で1歩戻す</td></tr><tr><td>整理中に「既存のバグ」を見つけた</td><td>その場でついでにバグも直してしまう</td><td>先に整理コミットを完了させ、別コミットで再現テスト＋修正を行う</td></tr><tr><td>push前に混在コミットを作った</td><td>そのまま巨大な1コミットで提出する</td><td>必要に応じて変更を分け、レビュー可能な単位に整理する</td></tr></tbody></table><p>特に <code>price * 0.1</code>（浮動小数点）と <code>price // 10</code>（整数切り捨て）のような微妙な違いは、目視では見逃しやすいため機械テストが必須です。</p><pre><code># 整理の1ステップでテストが失敗したときの基本コマンド例\npython -m pytest             # 1) 変更直後に実行 → 1件 FAIL を検知\ngit diff                     # 2) どの行で外部動作が変わったか確認\ngit restore order.py         # 3) 直前の動く状態へ即座に戻す\n# 原因が分からないまま次々に上書きしないのが安全運用の鉄則です</code></pre><p>小さな歩幅で進めれば、失敗しても「直前2分間の変更」だけを見れば原因がすぐ見つかります。逆に10ファイルを同時に書き換えてからテストを走らせると、原因の特定に何倍もの時間がかかってしまいます。</p>"
       },
       {
         "id": "over-abstraction",
-        "title": "やりすぎた共通化（過剰抽象化）の反例",
-        "sids": ["refactor"],
-        "html": "<p>「重複を減らそう」と頑張りすぎると、かえって読みにくく壊れやすいコードになります。</p><table><thead><tr><th>判断基準</th><th>共通化してよい重複</th><th>分けたままが良い「偶然の一致」</th></tr></thead><tbody><tr><td>変更の理由</td><td>消費税率のように<strong>常に一緒に変わる規則</strong></td><td>送料と割引のように<strong>別々に変わる規則</strong></td></tr><tr><td>引数の増え方</td><td>少ない引数で素直に呼べる</td><td><code>mode</code> やフラグ引数が5個以上増える</td></tr><tr><td>読んだときの分かりやすさ</td><td>名前だけで役割が伝わる</td><td>あちこちジャンプしないと意味が追えない</td></tr></tbody></table>"
+        "title": "過剰抽象化の反例と解体手順（3回の法則）",
+        "sids": [
+          "refactor"
+        ],
+        "html": "<p>プログラミング初心者がもっとも陥りやすい罠の1つが、<strong>DRY原則のやりすぎによる過剰抽象化（Wrong Abstraction）</strong>です。設計の現場では「<strong>間違った抽象を作るくらいなら、少々の重複を残しておく方が変更コストは低い</strong>」と知られています。</p><p>判断の目安として有名なのが<strong>3回の法則（Rule of Three）</strong>です。1回目はそのまま素直に書き、2回目に似た処理が出てもまだ「本当に同じ知識か」を観察し、3回目で変更理由が本当に一致すると確信したときに初めて共通化を検討します。</p><table><thead><tr><th>チェック観点</th><th>共通化してよい重複</th><th>分けたままが良い「偶然の一致」</th></tr></thead><tbody><tr><td>変更される理由</td><td>消費税率のように<strong>必ず同時に変わる規則</strong></td><td>送料と会員割引のように<strong>別々に変わる規則</strong></td></tr><tr><td>引数の増え方</td><td>1〜2個の自然な引数で意味が通る</td><td><code>mode</code> や <code>is_special</code> のフラグが増殖する</td></tr><tr><td>読解コスト</td><td>関数名を読むだけで意図が伝わる</td><td>複数の <code>if</code> 分岐を頭の中で辿らないと分からない</td></tr><tr><td>変更時の影響範囲</td><td>1か所直せば全利用箇所が正しく更新される</td><td>Aを変えたら無関係なBのテストが落ちる</td></tr></tbody></table><pre><code># 間違った抽象を見つけたときの「安全な解体手順」\n# 1) まず元の共通関数の中身を、各呼び出し元へいったん展開（インライン化）する\n# 2) 各呼び出し元で「自分に関係ない if 分岐やフラグ」を削ってテストを通す\n# 3) それぞれのコードが単純になった状態で、本当に共通な小処理だけを再抽出する</code></pre><p>「せっかく共通関数にまとめたのにもったいない」と感じてフラグを足し続けることが、保守不能コードの始まりです。勇気をもって一度元へ戻し、変更理由の境界を引き直すスキルは、AIが過剰設計したコードを監査する場面でも非常に役に立ちます。</p><pre><code># やりすぎた共通化（悪いフラグ引数）の例\ndef apply_rule(amount, kind, flag=False, region='local'):\n    if kind == 'ship':\n        return 0 if (region == 'local' and amount &gt;= 1000) else 500\n    if kind == 'point':\n        return amount // 10 if (flag and amount &gt;= 1000) else 0\n    if kind == 'gift':\n        return 0 if (flag and region == 'local') else 300\n\n# AIに「共通化して」と頼むとこのような万能関数が生まれやすい\n# 対策：kind ごとに別々の単純な関数へ戻し、変更理由ごとに分離する</code></pre><p>さらに、1回しか呼ばれていない処理を「将来再利用するかも」という想像だけで別ファイルや抽象クラスへ切り出すのも典型的な過剰抽象化です。本当に必要になった時点で切り出す（後回しにできる設計判断は遅らせる）方が、コード全体が素直で追いやすくなります。</p>"
       },
       {
         "id": "code-smells",
-        "title": "代表的なコードスメル（見直し検討の合図）",
-        "sids": ["refactor"],
-        "html": "<p>コードスメルは「必ず間違い」ではなく「将来変更しにくくなるかもしれないサイン」です。</p><ul><li><strong>長すぎる関数</strong>：1画面に収まらず、複数の役割（読込・検証・計算・保存）が混ざっている。</li><li><strong>意味不明な名前・マジックナンバー</strong>：<code>0.1</code> や <code>3000</code> が理由なく直書きされ、何の規則か分からない。</li><li><strong>コピペされた計算ロジック</strong>：1か所直しても他を直し忘れる温床。</li></ul>"
+        "title": "代表的コードスメル6種と対処対応表",
+        "sids": [
+          "refactor"
+        ],
+        "html": "<p>Martin Fowler の言う<strong>コードスメル（Code Smell）</strong>とは、「今すぐバグとは限らないが、将来の変更を困難にする可能性が高い兆候」のことです。AI生成コードは「ひとまず動く」ものの、同じパターンのコードスメルを含みやすいため、次の表を点検チェックリストとして使えます。</p><table><thead><tr><th>コードスメル</th><th>見つけ方のサイン</th><th>主な対処リファクタリング</th><th>やりすぎ注意</th></tr></thead><tbody><tr><td>長大な関数</td><td>1画面に収まらず、読込・検証・計算・保存が混在</td><td>関数抽出（Extract Function）で役割ごとに分割</td><td>1行中継関数を量産しない</td></tr><tr><td>重複コード</td><td>同じ計算式や検証規則が複数箇所にコピペ</td><td>共通関数・定数へ集約（変更理由が同じ時のみ）</td><td>別ルールの統合は過剰抽象化</td></tr><tr><td>マジックナンバー</td><td><code>0.1</code>・<code>3000</code>・<code>86400</code> が無説明で直書き</td><td>意味と単位付きの定数（<code>SECONDS_PER_DAY</code>）</td><td>自明な <code>0</code> や <code>1</code> はそのまま</td></tr><tr><td>深いネスト（矢じり）</td><td><code>if</code> や <code>for</code> が3〜4段以上右へずれる</td><td>ガード節（早期リターン）または関数抽出</td><td>複雑な条件式を1行に詰め込まない</td></tr><tr><td>曖昧な名前</td><td><code>data</code>, <code>tmp</code>, <code>handle()</code> が乱立</td><td>役割と単位が分かる名前へ改名（Rename）</td><td>長すぎる文のような名前を避ける</td></tr><tr><td>変更の散らばり</td><td>1つのルール変更で5〜6ファイルを修正する羽目</td><td>同じ知識を1つのモジュール・クラスへ寄せる</td><td>無関係な責務まで1ファイルに詰めない</td></tr></tbody></table><p>スメルを見つけたら「即すべて書き直せ」ではなく、<strong>「今これから機能追加や修正で触る周辺だけ」を先に小さく整える</strong>（準備的リファクタリング）のが、変更範囲を膨らませずに品質を積み上げる実践的なコツです。</p><pre><code># AIが書きがちな「コードスメル集合」の読み取り例\ndef handle(d):                         # 曖昧な名前 (handle / d)\n    if d is not None:\n        if len(d) &gt; 0:                 # 深いネスト（ガード節の候補）\n            if d['p'] &gt;= 3000:         # マジックナンバー 3000\n                return d['p'] + d['p'] // 10   # 税計算の直書き\n            else:\n                return d['p'] + d['p'] // 10 + 500\n    return 0</code></pre><h3>AI差分レビュー用のミニ点検リスト</h3><ul><li>関数名と引数名だけを読んで、中身を見ずに入力・出力の意味が言えるか。</li><li>同じ変更理由の式が複数行へコピーされたまま放置されていないか。</li><li>根拠の分からない数値（<code>0.1</code> や <code>3000</code>）が突然現れていないか。</li><li>修正依頼の範囲外にある無関係なファイルまで巻き込んで書き換えていないか。</li></ul>"
       },
       {
         "id": "cohesion-coupling",
-        "title": "凝集度（まとまり）と結合度（依存の強さ）",
-        "sids": ["refactor"],
-        "html": "<p>保守しやすいコードを一言で表すと、<strong>「高凝集・疎結合」</strong>です。</p><table><thead><tr><th>概念</th><th>意味（日常語）</th><th>目指す方向</th></tr></thead><tbody><tr><td>凝集度</td><td>1つの関数・モジュールの中が「1つの目的」にまとまっているか</td><td><strong>高くする</strong>（役割をはっきりさせる）</td></tr><tr><td>結合度</td><td>別の関数やファイルを直したとき、こちらまで壊れやすいか</td><td><strong>低くする</strong>（必要な引数・戻り値だけでつなぐ）</td></tr></tbody></table>"
+        "title": "凝集度と結合度（図解）・SRP・PEP 8優先順位",
+        "sids": [
+          "refactor"
+        ],
+        "html": "<p>保守しやすいソフトウェア構造は、一言で言うと<strong>「高凝集・疎結合」</strong>です。<strong>凝集度</strong>は「1つの関数やモジュールの中身が1つの目的（単一責任の原則：SRP）にどれだけまとまっているか」、<strong>結合度</strong>は「別のファイルや関数を変更したとき、こちらまでどれだけ壊れやすいか」を表します。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 160\" width=\"640\" height=\"160\" role=\"img\" aria-label=\"低凝集・密結合の構造と高凝集・疎結合の構造の比較図\"><rect x=\"14\" y=\"14\" width=\"286\" height=\"132\" rx=\"8\" fill=\"#fff5f5\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"157\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#7a1c14\">避けたい：低凝集・密結合</text><rect x=\"30\" y=\"48\" width=\"112\" height=\"82\" rx=\"5\" fill=\"#fff\" stroke=\"#b83227\"/><text x=\"86\" y=\"68\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7a1c14\">関数A（全部入り）</text><text x=\"86\" y=\"86\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7a1c14\">読込＋税＋表示</text><text x=\"86\" y=\"104\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7a1c14\">共有グローバル変更</text><rect x=\"172\" y=\"48\" width=\"112\" height=\"82\" rx=\"5\" fill=\"#fff\" stroke=\"#b83227\"/><text x=\"228\" y=\"68\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7a1c14\">関数B（内部依存）</text><text x=\"228\" y=\"86\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7a1c14\">Aの内部変数を参照</text><text x=\"228\" y=\"104\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7a1c14\">片方修正で両方崩壊</text><line x1=\"142\" y1=\"68\" x2=\"172\" y2=\"68\" stroke=\"#b83227\" stroke-width=\"1.8\"/><line x1=\"142\" y1=\"88\" x2=\"172\" y2=\"108\" stroke=\"#b83227\" stroke-width=\"1.8\"/><line x1=\"142\" y1=\"108\" x2=\"172\" y2=\"88\" stroke=\"#b83227\" stroke-width=\"1.8\"/><rect x=\"340\" y=\"14\" width=\"286\" height=\"132\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"483\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#164b2c\">目指す：高凝集・疎結合</text><rect x=\"354\" y=\"52\" width=\"76\" height=\"66\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"392\" y=\"80\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#164b2c\">読込</text><text x=\"392\" y=\"96\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#164b2c\">データ返却</text><rect x=\"445\" y=\"52\" width=\"76\" height=\"66\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"483\" y=\"80\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#164b2c\">計算</text><text x=\"483\" y=\"96\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#164b2c\">純粋関数</text><rect x=\"536\" y=\"52\" width=\"76\" height=\"66\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"574\" y=\"80\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#164b2c\">表示</text><text x=\"574\" y=\"96\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#164b2c\">整形出力</text><line x1=\"430\" y1=\"85\" x2=\"445\" y2=\"85\" stroke=\"#237043\" stroke-width=\"1.8\" marker-end=\"url(#b5c-a)\"/><line x1=\"521\" y1=\"85\" x2=\"536\" y2=\"85\" stroke=\"#237043\" stroke-width=\"1.8\" marker-end=\"url(#b5c-a)\"/><text x=\"483\" y=\"135\" text-anchor=\"middle\" font-size=\"9\" fill=\"#164b2c\">必要な引数・戻り値だけで一方向につなぐ</text><defs><marker id=\"b5c-a\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><polygon points=\"0 0,6 3,0 6\" fill=\"#237043\"/></marker></defs></svg><figcaption>図3：グローバル変数や内部詳細で網の目につながった密結合を解き、単一責任の部品を一方向へ並べる</figcaption></figure><p>最後にスタイル規約 <strong>PEP 8</strong> の扱い方を押さえておきましょう。PEP 8 は公式のスタイル指針ですが、冒頭で「愚かな一貫性は小さな心の鬼（A Foolish Consistency is the Hobgoblin of Little Minds）」と明記されています。迷ったときは、次の優先順位で判断します。</p><table><thead><tr><th>優先順位</th><th>揃える対象</th><th>判断の理由</th></tr></thead><tbody><tr><td>1（最優先）</td><td>同じ関数の中の一貫性</td><td>数行おきに流儀が変わると最悪に読みにくいため</td></tr><tr><td>2</td><td>同じモジュール・ファイル内</td><td>1ファイルを通読する際の認知負荷を下げるため</td></tr><tr><td>3</td><td>プロジェクト全体の既存規約</td><td>チームやリポジトリ全体の差分ノイズを防ぐため</td></tr><tr><td>4</td><td>PEP 8（公式デフォルト）</td><td>新規コードや規約が未定のときに頼る標準基準</td></tr></tbody></table><pre><code># 低凝集・密結合：グローバル変数を介して全役割が混在\nlast_total = 0\ndef process_order(path):\n    global last_total\n    price = int(open(path, encoding='utf-8').read())\n    last_total = price + price // 10\n    print(f'合計: {last_total}円')\n\n# 高凝集・疎結合：役割ごとに純粋な引数と戻り値で一方向につなぐ\ndef read_price(path):\n    return int(Path(path).read_text(encoding='utf-8'))\n\ndef with_tax(price):\n    return price + price // 10\n\ndef format_total(total):\n    return f'合計: {total}円'</code></pre><p>このように分けておけば、ファイルを作らなくても <code>assert with_tax(100) == 110</code> や <code>assert format_total(110) == '合計: 110円'</code> を一瞬で単体テストできます。また PEP 8 では、関数・変数は <code>snake_case</code>、定数は <code>UPPER_SNAKE_CASE</code>、インデントは半角スペース4個を基本としますが、既存ファイルの書き方と大きく衝突する場合には無理な一括整形を避けて差分ノイズを抑えます。</p>"
       }
     ]
   }
