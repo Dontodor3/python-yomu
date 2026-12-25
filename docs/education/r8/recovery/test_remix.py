@@ -170,9 +170,11 @@ def main():
         assert page.locator(".r8-supplement-page").is_visible()
         page.get_by_role("button", name="章末問題へ戻る", exact=True).click()
         assert page.evaluate("() => window.__REMIX__.activePage.type") == "chapter-check"
-        # Stage 2A: exact topic route, reload, and return to the source subsection.
+        # Stage 2A: zero mid-prose punt boxes, direct supplement topic route, reload, and return to source subsection.
         page.evaluate("() => window.__REMIX__.goToSid('data-flow')")
-        page.locator("#sec-data-flow .r8-detail-links").get_by_role("button", name="情報とデータ：同じ記録から何を読み取るか", exact=True).click()
+        assert page.locator("#sec-data-flow .r8-detail-links").count() == 0
+        page.evaluate("() => { location.hash = '#supplement/C01/information'; }")
+        page.wait_for_selector("#supp-information")
         assert page.evaluate("() => location.hash") == "#supplement/C01/information"
         assert page.locator("#supp-information").is_visible()
         page.reload()
@@ -186,11 +188,13 @@ def main():
         assert diagnosis.is_visible()
         assert "実際のエラーメッセージ" in diagnosis.inner_text()
         assert "修正コード" in diagnosis.inner_text() and "修正後の結果" in diagnosis.inner_text()
-        # Stage 2B: an actual dictionary failure and a linked detailed error.
+        # Stage 2B: an actual dictionary failure and standalone detailed error.
         page.evaluate("() => window.__REMIX__.goToSid('dictionary')")
         assert "KeyError: 'C31'" in page.locator("#sec-dictionary .r8-error-diagnosis").inner_text()
         page.evaluate("() => window.__REMIX__.goToSid('nested-data')")
-        page.locator("#sec-nested-data .r8-detail-links").get_by_role("button", name="入れ子の取得経路・記録の一貫性・共有", exact=True).click()
+        assert page.locator("#sec-nested-data .r8-detail-links").count() == 0
+        page.evaluate("() => { location.hash = '#supplement/C08/nested-path'; }")
+        page.wait_for_selector("#supp-nested-path")
         assert page.evaluate("() => location.hash") == "#supplement/C08/nested-path"
         diag = page.locator("#supp-nested-path .r8-error-diagnosis")
         assert diag.count() == 2
@@ -199,11 +203,13 @@ def main():
         assert page.locator("#supp-nested-path").is_visible()
         page.locator("#supp-nested-path .r8-detail-links button").first.click()
         assert page.evaluate("() => location.hash") == "#section/nested-data"
-        # Combined Stage 2C: executable errors, direct detail links and restored early operation.
+        # Combined Stage 2C: executable errors, standalone SVG supplement, and restored early operation.
         page.evaluate("() => window.__REMIX__.goToSid('hashable')")
         assert page.locator("#sec-hashable .r8-error-diagnosis").count() == 3
         assert "TypeError: unhashable type: 'list'" in page.locator("#sec-hashable .r8-error-diagnosis").first.inner_text()
-        page.locator("#sec-hashable .r8-detail-links").get_by_role("button", name="等価性・ハッシュ可能性とキーの選択", exact=True).click()
+        assert page.locator("#sec-hashable .r8-detail-links").count() == 0
+        page.evaluate("() => { location.hash = '#supplement/C09/hash-conditions'; }")
+        page.wait_for_selector("#supp-hash-conditions")
         assert page.evaluate("() => location.hash") == "#supplement/C09/hash-conditions"
         assert page.locator("#supp-hash-conditions svg").count() >= 1
         page.reload()

@@ -577,10 +577,43 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
             for stage in (stage2a, stage2b, stage2c):
                 for chapter, topics in stage["details"].items():
                     enrichment["details"].setdefault(chapter, []).extend(topics)
+            p1_supp_v2_path = HERE / "part1-supplements-v2.json"
+            if p1_supp_v2_path.exists():
+                p1_supp_v2 = json.loads(p1_supp_v2_path.read_text(encoding="utf-8"))
+                applied_v2 = 0
+                for chapter, topics in enrichment["details"].items():
+                    for t in topics:
+                        k = f"{chapter}:{t['id']}"
+                        if k not in p1_supp_v2:
+                            continue
+                        orig_html = t["html"]
+                        orig_svg_n = len(re.findall(r"<svg\b", orig_html, re.I))
+                        new_html = p1_supp_v2[k]
+                        # Strictly preserve any original <figure> SVG if missing
+                        if orig_svg_n and len(re.findall(r"<svg\b", new_html, re.I)) < orig_svg_n:
+                            orig_figs = re.findall(r"<figure\b[^>]*>.*?</figure>", orig_html, re.S)
+                            new_html = "\n".join(orig_figs) + "\n" + new_html
+                        # Strictly preserve any original .r8-error-diagnosis blocks (with heading + example code)
+                        orig_diag_n = orig_html.count('class="r8-error-diagnosis"')
+                        if orig_diag_n and new_html.count('class="r8-error-diagnosis"') < orig_diag_n:
+                            orig_diags = re.findall(
+                                r'(?:<h3>[^<]*</h3>\s*<p>次は意図的な誤例です。</p>\s*<pre><code>.*?</code></pre>\s*)?<div class="r8-error-diagnosis">.*?</div>',
+                                orig_html,
+                                re.S,
+                            )
+                            new_html = new_html + "\n" + "\n".join(orig_diags)
+                        assert len(re.findall(r"<svg\b", new_html, re.I)) >= orig_svg_n, (k, "SVG regression!")
+                        assert new_html.count('class="r8-error-diagnosis"') >= orig_diag_n, (k, "error-diagnosis regression!", orig_diag_n, new_html.count('class="r8-error-diagnosis"'))
+                        t["html"] = new_html
+                        applied_v2 += 1
+                print(f"PASS Part I standalone supplements v2 merged: {applied_v2} topics (SVGs & error-diagnosis preserved)", flush=True)
+            opt_keep = json.loads((HERE / "part1-optional-keep.json").read_text(encoding="utf-8"))["pages"]
             remix_js = (HERE / "remix_ui.js").read_text(encoding="utf-8").replace(
                 "__REMIX_META__", bc.encode(build_meta())
             ).replace("__ENRICHMENT_DATA__", bc.encode(enrichment)).replace(
                 "__PART2_UNITS__", bc.encode(part2_units)
+            ).replace(
+                "__PART1_OPT_KEEP__", bc.encode(opt_keep)
             )
             result = result.replace("</head>", f"<style>{remix_css}</style></head>", 1)
             result = result.replace("</body>", f"{addon}<script>{remix_js}</script></body>", 1)

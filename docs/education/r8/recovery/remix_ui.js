@@ -74,6 +74,7 @@
 
   // Part II Display Pages (B01–B03 unlocked in 3-tier format; B04–B14 strictly frozen at v7)
   const PART2_UNITS = __PART2_UNITS__;
+  const PART1_OPT_KEEP = __PART1_OPT_KEEP__;
   const unitByChId = new Map(PART2_UNITS.map((u) => [u.chapterId, u]));
   const B01_REC_KEY = 'py-r8-p2-records-v1';
   let b01Records = {};
@@ -1367,34 +1368,55 @@
     updateRouteProgress();
   }
 
+  function stripLegacyRefsHtml(root) {
+    if (!root) return;
+    // Remove entire paragraphs that only index old-edition sections
+    root.querySelectorAll('p').forEach((p) => {
+      const txt = (p.textContent || '').trim();
+      if (/^(?:関連する?旧教材|旧教材の)/.test(txt)) {
+        p.remove();
+        return;
+      }
+      if (/旧教材/.test(p.innerHTML)) {
+        // Strip only sentences referencing 旧教材 while preserving real Python explanation
+        const cleaned = p.innerHTML
+          .replace(/関連する?旧教材[^。]*。?/g, '')
+          .replace(/[^。<>]*(?:<a[^>]*>[^<]*旧教材[^<]*<\/a>|旧教材の[^。]*)[^。]*。/g, '')
+          .replace(/<a[^>]*>[^<]*旧教材[^<]*<\/a>/g, '')
+          .trim();
+        if (!cleaned || !cleaned.replace(/<[^>]+>/g, '').trim()) p.remove();
+        else p.innerHTML = cleaned;
+      }
+    });
+  }
+
   function appendSupplement(art, l) {
     const detail = l.detail || '';
-    // Source text is a teaching reference. Keep the useful descriptions,
-    // but not internal editorial audit notes or old-edition section indexes.
     const source = (l.source || '').split(/。\s*(?:比較教材と執筆判断は|教育上の採否理由は|旧教材の対応節：)/)[0].trim();
     if (!detail.trim() && !source) return;
+    const content = document.createElement('div');
+    if (detail.trim()) {
+      content.innerHTML = detail;
+      content.querySelectorAll('a[href^="#lesson/"]').forEach(a => {
+        const id = a.getAttribute('href').slice(8);
+        if (/旧教材/.test(a.textContent || '')) {
+          a.remove();
+        } else if (idxById.has(id) || idxBySid.has(id)) {
+          a.addEventListener('click', e => { e.preventDefault(); go(id); });
+        } else {
+          a.replaceWith(document.createTextNode(a.textContent));
+        }
+      });
+      stripLegacyRefsHtml(content);
+    }
+    const hasDetail = content.textContent.trim().length > 0;
+    if (!hasDetail && !source) return;
     const box = document.createElement('details');
     box.className = 'remix-supplement';
     const summary = document.createElement('summary');
-    summary.textContent = '補足説明・参照資料（任意）';
+    summary.textContent = '補足メモ・公式資料（任意）';
     box.append(summary);
-    if (detail.trim()) {
-      const content = document.createElement('div');
-      content.innerHTML = detail;
-      // Legacy-only numeric anchors do not identify a current lesson.
-      // Preserve the explanation, not obsolete links to a different edition.
-      content.querySelectorAll('a[href^="#lesson/"]').forEach(a => {
-        const id = a.getAttribute('href').slice(8);
-        if (idxById.has(id) || idxBySid.has(id)) {
-          a.addEventListener('click', e => { e.preventDefault(); go(id); });
-        } else {
-          const para = a.closest('p');
-          if (para && /関連する旧教材|旧教材の説明|参照用/.test(para.textContent)) para.remove();
-          else a.replaceWith(document.createTextNode(a.textContent));
-        }
-      });
-      if (content.textContent.trim()) box.append(content);
-    }
+    if (hasDetail) box.append(content);
     if (source) {
       const h = document.createElement('p'); h.textContent = '公式資料・関連仕様';
       const refs = document.createElement('p');
@@ -1429,7 +1451,7 @@
     if (running) stopPython();
     const main=document.getElementById('lesson');main.replaceChildren();main.className='remix-part1-page r8-supplement-page';
     main.append(r8el('div','eyebrow',page.partTitle+' ／ '+page.chDisplayTitle),r8el('h1','','第'+page.chNum+'章 補足学習（任意）'),
-      r8el('p','goal','本文で扱い切れなかった用語の区別・仕様・初学者が疑問に思いやすい点。ここは学習進捗・必須問題の対象外です。'));
+      r8el('p','goal','このページは、第'+page.chNum+'章の内容をもっと詳しく・基礎から確認したい方のための独立した読み物です。初めて出てくる言葉も順番に説明していますので、気になる項目だけ選んで読んでも、上から順に読んでも構いません（学習進捗・必須問題の対象外）。'));
     const list=r8el('section','r8-supplement-questions');list.id='lesson-prose';
     const topics=ENRICH.details?.[page.chId]||[];
     if(topics.length){
@@ -1446,7 +1468,31 @@
         article.append(links);list.append(article);
       }
     }else appendQA(list,ENRICH.chapters[page.chId]||[],true);
-    main.append(list);applyPageGlossaryLinks(page,main);
+    main.append(list);
+    const uniqueTermKeys = applyPageGlossaryLinks(page,main);
+    if (uniqueTermKeys.length) {
+      const td = document.createElement('details');
+      td.className = 'remix-page-terms';
+      const ts = document.createElement('summary');
+      ts.textContent = `このページで登場した用語（${uniqueTermKeys.length}語）`;
+      const ul = document.createElement('ul');
+      ul.className = 'remix-page-terms-list';
+      uniqueTermKeys.forEach((k) => {
+        const t = terms[k];
+        if (!t) return;
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = t.name;
+        btn.addEventListener('click', () => openDict(k, lessons[page.primaryIdx].id));
+        const def = document.createElement('span');
+        def.textContent = (t.definition || '').replace(/\s+/g, ' ').trim();
+        li.append(btn, def);
+        ul.append(li);
+      });
+      td.append(ts, ul);
+      list.after(td);
+    }
     const ch=displayChapters.find(c=>c.id===page.chId&&c.partId==='A');
     const links=r8el('section','r8-supplement-jumps');links.append(r8el('h2','','本文へ戻る'));
     for(const p of ch.pages.filter(p=>p.type==='lesson'))links.append(r8button(p.num+' '+p.title,()=>goPage(p)));
@@ -1608,13 +1654,6 @@ function restoredFirstDemo(kind,d) {
   function appendEnrichment(art,sid){
     const firstKinds={run:['photo'], 'data-flow':['flow'], expect:['fixedflow'], 'number-model':['bits','radix']}[sid] || [];
     for(const kind of firstKinds){const box=r8el('details','r8-interactive r8-old-case');box.open=true;const content=r8el('div','r8-c2-content');box.append(r8el('summary','','操作図解を開く'),content);art.append(box);restoredFirstDemo(kind,content);box.querySelector('summary').textContent=content.querySelector('.label')?.textContent||'操作図解';}
-    const chId=pageBySid.get(sid)?.chId;
-    const topics=(ENRICH.details?.[chId]||[]).filter(t=>t.sids.includes(sid));
-    if(topics.length){
-      const box=r8el('div','r8-detail-links');box.append(r8el('strong','','さらに詳しく（任意）'));
-      for(const t of topics)box.append(r8button(t.title,()=>goSupplementTopic(chId,t.id)));
-      art.append(box);
-    }
     if(ENRICH.faqs[sid]?.length){const faq=r8el('div','r8-inline-faq');appendQA(faq,ENRICH.faqs[sid]);art.append(faq);}
     if(ENRICH.widgets[sid])mountTrace(art,ENRICH.widgets[sid]);
     for(const entry of ENRICH.legacy[sid]||[])mountOldCase(art,entry);
@@ -2349,12 +2388,14 @@ function restoredFirstDemo(kind,d) {
     // Collect questions across all constituent sections of this Display Page
     const reqQs = [];
     const optQs = [];
+    const optKeepMap = (typeof PART1_OPT_KEEP !== 'undefined' && PART1_OPT_KEEP) ? PART1_OPT_KEEP : null;
+    const allowOpt = optKeepMap && Array.isArray(optKeepMap[page.id]) ? new Set(optKeepMap[page.id]) : null;
     page.sections.forEach((sid) => {
       const l = lessons[idxBySid.get(sid)];
       if (!l) return;
       [l, ...(l.extra_questions || [])].forEach((q, qi) => {
         if (q.required !== false) reqQs.push({ l, qi, q });
-        else optQs.push({ l, qi, q });
+        else if (!allowOpt || allowOpt.has(`${l.id}/${qi}`)) optQs.push({ l, qi, q });
       });
     });
 
@@ -2373,6 +2414,7 @@ function restoredFirstDemo(kind,d) {
         const bodyWrap = document.createElement('div');
         bodyWrap.className = 'remix-subsec-body';
         bodyWrap.innerHTML = bodyWithDemo(l);
+        stripLegacyRefsHtml(bodyWrap);
         art.append(bodyWrap);
         appendRealExample(art,l);
         appendEnrichment(art,sid);
@@ -2410,7 +2452,7 @@ function restoredFirstDemo(kind,d) {
         art.dataset.sid = sid;
         appendSubsectionHeading(art,l,sid);
         const bodyWrap = r8el('div','remix-subsec-body');
-        bodyWrap.innerHTML=bodyWithDemo(l); art.append(bodyWrap);
+        bodyWrap.innerHTML=bodyWithDemo(l); stripLegacyRefsHtml(bodyWrap); art.append(bodyWrap);
         appendRealExample(art,l);
         appendEnrichment(art,sid);
         appendSupplement(art, l);
@@ -2535,7 +2577,7 @@ function restoredFirstDemo(kind,d) {
       p2.className = 'remix-part2-notice';
       p2.setAttribute('role', 'note');
       const p2t = document.createElement('span');
-      p2t.textContent = '第Ⅱ部「ソフトウェア開発とAI協働」は未制作のため凍結中です（参照用の固定資産をそのまま表示しています）。';
+      p2t.textContent = '第Ⅱ部のこの章は現在、初学者向けに順次改訂中です。';
       const p2b = document.createElement('button');
       p2b.type = 'button';
       p2b.className = 'remix-fast-reset';
