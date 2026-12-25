@@ -18,19 +18,35 @@ def main():
         page.goto(url)
         page.wait_for_selector("#remix-toc-toggle")
 
-        # --- B02 ---
+        # --- B02 (2.1 Shell Lab & 2.2 PATH/venv Collision Lab) ---
         page.evaluate("() => { location.hash = '#p2/B02/terminal'; }")
         page.wait_for_selector("#sec-terminal figure.remix-figure svg")
+        assert page.locator("#sec-terminal figure.remix-figure svg").count() == 2
         assert "B02（3段構成）" in page.locator("#count").inner_text()
-        page.get_by_role("button", name="cd shop", exact=True).click()
-        page.get_by_role("button", name="python main.py", exact=True).click()
-        assert "集計結果: 480円" in page.locator(".r8-b01-output").inner_text()
-        page.screenshot(path=str(out / "b02-1280-terminal.png"))
+        page.locator(".r8-git-cmd-input").fill("cd shop")
+        page.get_by_role("button", name="実行", exact=True).click()
+        page.get_by_role("button", name="python sales.py > out.txt", exact=True).click()
+        page.get_by_role("button", name="python sales.py --bad 2> err.log", exact=True).click()
+        page.get_by_role("button", name="echo $?", exact=True).click()
+        assert page.locator(".r8-git-mission.is-done").count() == 2, "Expected both Shell lab missions completed"
+        page.locator(".r8-b01-widget").scroll_into_view_if_needed()
+        page.screenshot(path=str(out / "b02-1280-shell-lab.png"))
 
         page.evaluate("() => { location.hash = '#p2/B02/env'; }")
         page.wait_for_selector("#sec-env figure.remix-figure svg")
-        page.get_by_role("button", name="案件B / .venv", exact=True).click()
-        assert "requests == 2.28.1" in page.locator(".r8-b01-output").inner_text()
+        assert page.locator("#sec-env figure.remix-figure svg").count() == 2
+        page.get_by_role("button", name="案件A / .venv を有効化", exact=True).click()
+        page.get_by_role("button", name="素の pip install requests==2.32（ズレ罠）", exact=True).click()
+        assert "罠！" in page.locator(".r8-b01-output").inner_text()
+        page.get_by_role("button", name="python -m pip install requests==2.32", exact=True).click()
+        page.get_by_role("button", name="実行: 案件A（2.32必要）", exact=True).click()
+        assert "成功！" in page.locator(".r8-b01-output").inner_text()
+        page.get_by_role("button", name="案件B / .venv を有効化", exact=True).click()
+        page.get_by_role("button", name="python -m pip install requests==2.28", exact=True).click()
+        page.get_by_role("button", name="実行: 案件B（2.28必要）", exact=True).click()
+        assert "成功！" in page.locator(".r8-b01-output").inner_text()
+        page.locator(".r8-b01-widget").scroll_into_view_if_needed()
+        page.screenshot(path=str(out / "b02-1280-venv-lab.png"))
 
         page.evaluate("() => { location.hash = '#p2-check/B02'; }")
         page.wait_for_selector("#B02-Q6")

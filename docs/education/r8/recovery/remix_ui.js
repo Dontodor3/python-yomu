@@ -2565,48 +2565,186 @@ function restoredFirstDemo(kind,d) {
       update();
       box.append(controls, out);
     } else if (widget.kind === 'shell-sim') {
-      const state = { cwd: '/work', code: 0, log: ['（模擬端末：ボタンを押してコマンドを送れます）'] };
-      const controls = r8el('div', 'r8-b01-controls');
+      const initShell = () => ({
+        cwd: '/work',
+        code: 0,
+        files: { '/work/README.md': '売上プロジェクト', '/work/shop/sales.py': 'print("合計売上: 480円")' },
+        log: ['$ # 模擬シェル：ボタンまたは入力欄でコマンドを実行できます（実PCには触れません）'],
+        missions: { redirectOut: false, redirectErr: false },
+      });
+      let st = initShell();
+      const wrap = r8el('div', 'r8-git-lab');
+      const missionsEl = r8el('div', 'r8-git-missions');
+      const quickRow = r8el('div', 'r8-b01-controls');
+      const cmdRow = r8el('div', 'r8-git-cmd-row');
+      const cmdInput = document.createElement('input');
+      cmdInput.type = 'text';
+      cmdInput.className = 'r8-git-cmd-input';
+      cmdInput.placeholder = '例: cd shop / python sales.py > out.txt / echo $?';
+      cmdInput.setAttribute('aria-label', '模擬シェルコマンド入力欄');
+      const runBtn = r8button('実行', () => { runCmd(cmdInput.value); cmdInput.value = ''; });
+      runBtn.className = 'r8-git-cmd-run';
+      cmdInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runCmd(cmdInput.value); cmdInput.value = ''; } });
+      cmdRow.append(cmdInput, runBtn);
+      const grid = r8el('div', 'r8-b01-grid');
+      const term = r8el('pre', 'r8-git-term');
       const out = r8el('div', 'r8-b01-output');
-      function renderLog(isErr) {
-        out.className = 'r8-b01-output ' + (isErr ? 'is-err' : 'is-ok');
-        out.innerHTML = `<strong>現在の作業ディレクトリ：</strong><code>${esc(state.cwd)}</code> ／ <strong>直前の終了コード：</strong><code>${state.code}</code><pre style="margin:6px 0 0;white-space:pre;overflow-x:auto;">${esc(state.log.slice(-4).join('\n'))}</pre>`;
+
+      function render(msg, cls) {
+        missionsEl.innerHTML =
+          `<div class="r8-git-mission ${st.missions.redirectOut ? 'is-done' : ''}">${st.missions.redirectOut ? '✅' : '☐'} 課題1: shop で python sales.py &gt; out.txt を実行</div>` +
+          `<div class="r8-git-mission ${st.missions.redirectErr ? 'is-done' : ''}">${st.missions.redirectErr ? '✅' : '☐'} 課題2: --bad のエラーを 2&gt; err.log で分離し echo $? を確認</div>`;
+        const fileList = Object.keys(st.files).filter((k) => k.startsWith(st.cwd + '/')).map((k) => k.slice(st.cwd.length + 1)).filter((n) => !n.includes('/')).join(', ') || '（ファイルなし）';
+        const codeBadge = st.code === 0 ? `<span class="r8-git-badge is-clean">0 (成功)</span>` : `<span class="r8-git-badge is-modified">${st.code} (失敗)</span>`;
+        grid.innerHTML =
+          `<div class="r8-b01-card"><strong>現在の場所 (cwd)</strong><code>${esc(st.cwd)}</code></div>` +
+          `<div class="r8-b01-card"><strong>直前の終了コード</strong>${codeBadge}</div>` +
+          `<div class="r8-b01-card"><strong>現在地のファイル</strong><code>${esc(fileList)}</code></div>`;
+        term.textContent = st.log.slice(-12).join('\n');
+        term.scrollTop = term.scrollHeight;
+        out.className = 'r8-b01-output ' + (cls || (st.code === 0 ? 'is-ok' : 'is-err'));
+        out.textContent = msg;
       }
-      controls.append(
-        r8button('pwd', () => { state.code = 0; state.log.push(`$ pwd\n${state.cwd}`); renderLog(false); }),
-        r8button('cd shop', () => {
-          if (state.cwd === '/work') { state.cwd = '/work/shop'; state.code = 0; state.log.push('$ cd shop  (移動完了)'); renderLog(false); }
-          else { state.code = 1; state.log.push('$ cd shop\nエラー: shop が見つかりません'); renderLog(true); }
-        }),
-        r8button('python main.py', () => {
-          if (state.cwd === '/work/shop') { state.code = 0; state.log.push('$ python main.py\n集計結果: 480円'); renderLog(false); }
-          else { state.code = 1; state.log.push('$ python main.py\nFileNotFoundError: main.py がありません'); renderLog(true); }
-        }),
-        r8button('リセット', () => { state.cwd = '/work'; state.code = 0; state.log = ['（初期位置 /work に戻しました）']; renderLog(false); }),
-      );
-      renderLog(false);
-      box.append(controls, out);
+      function runCmd(raw) {
+        const cmd = raw.trim().replace(/\s+/g, ' ');
+        if (!cmd) return;
+        st.log.push(`$ ${cmd}`);
+        if (cmd === 'pwd') {
+          st.code = 0; st.log.push(st.cwd); render('現在の作業ディレクトリ（cwd）を表示しました。', 'is-ok');
+        } else if (cmd === 'ls' || cmd === 'dir') {
+          st.code = 0;
+          const entries = new Set();
+          Object.keys(st.files).forEach((k) => {
+            if (k.startsWith(st.cwd + '/')) entries.add(k.slice(st.cwd.length + 1).split('/')[0]);
+          });
+          st.log.push([...entries].join('  ') || '(空)');
+          render('現在フォルダ内の一覧を表示しました。', 'is-ok');
+        } else if (cmd === 'cd shop') {
+          if (st.cwd === '/work') { st.cwd = '/work/shop'; st.code = 0; render('/work/shop へ移動しました。', 'is-ok'); }
+          else { st.code = 1; st.log.push('cd: shop: No such file or directory'); render('すでに shop 内にいるため shop/shop は見つかりません。', 'is-err'); }
+        } else if (cmd === 'cd ..') {
+          if (st.cwd === '/work/shop') { st.cwd = '/work'; st.code = 0; render('1つ上の /work へ戻りました。', 'is-ok'); }
+          else { st.code = 0; render('この模擬環境の上限は /work です。'); }
+        } else if (cmd === 'echo $PATH' || cmd === 'where python') {
+          st.code = 0;
+          st.log.push('/work/shop/.venv/bin:/usr/local/bin:/usr/bin:/bin');
+          render('PATH は左（上）から順に探索されます。最初に見つかった python が起動します。', 'is-ok');
+        } else if (cmd === 'echo $?' || cmd === '$LASTEXITCODE') {
+          st.log.push(String(st.code));
+          if (st.files['/work/shop/err.log']) st.missions.redirectErr = true;
+          render(`直前のコマンドの終了コードは ${st.code} です（0＝成功、0以外＝失敗）。`, st.code === 0 ? 'is-ok' : 'is-err');
+        } else if (cmd.startsWith('python sales.py')) {
+          if (st.cwd !== '/work/shop') {
+            st.code = 2; st.log.push("python: can't open file 'sales.py': [Errno 2] No such file or directory");
+            render('現在地が /work なので sales.py が見つかりません。先に cd shop を実行してください。', 'is-err'); return;
+          }
+          if (cmd.includes('--bad')) {
+            st.code = 1;
+            const errMsg = "ValueError: --bad は未対応のオプションです";
+            if (cmd.includes('2> err.log')) {
+              st.files['/work/shop/err.log'] = errMsg;
+              st.log.push('（標準エラー出力を err.log へ保存しました。画面は静かですが終了コードは 1!）');
+              render('stderr(2番)を err.log へ分離できました！echo $? で終了コード 1 を確認しましょう。', 'is-err');
+            } else {
+              st.log.push(errMsg);
+              render('標準エラー出力にメッセージが出ました。2> err.log を付けるとファイルへ分離できます。', 'is-err');
+            }
+          } else {
+            st.code = 0;
+            const outMsg = '合計売上: 480円';
+            if (cmd.includes('> out.txt')) {
+              st.files['/work/shop/out.txt'] = outMsg;
+              st.missions.redirectOut = true;
+              st.log.push('（標準出力を out.txt へ上書き保存しました）');
+              render('課題1クリア！stdout(1番)が out.txt へ保存されました。cat out.txt で中身を読めます。', 'is-ok');
+            } else {
+              st.log.push(outMsg);
+              render('正常終了（終了コード 0）。> out.txt を付けるとファイルへ保存できます。', 'is-ok');
+            }
+          }
+        } else if (cmd === 'cat out.txt' || cmd === 'cat err.log') {
+          const fname = cmd.slice(4);
+          const full = `${st.cwd}/${fname}`;
+          if (full in st.files) { st.code = 0; st.log.push(st.files[full]); render(`${fname} の中身を表示しました。`, 'is-ok'); }
+          else { st.code = 1; st.log.push(`cat: ${fname}: No such file or directory`); render(`${fname} は現在地にまだ存在しません。`, 'is-err'); }
+        } else {
+          st.code = 127; st.log.push(`command not found: ${cmd}`);
+          render('対応コマンド例：pwd / ls / cd shop / cd .. / where python / python sales.py / python sales.py > out.txt / python sales.py --bad 2> err.log / cat out.txt / echo $?', 'is-err');
+        }
+      }
+      ['pwd', 'ls', 'cd shop', 'python sales.py', 'python sales.py > out.txt', 'python sales.py --bad 2> err.log', 'echo $?', 'cat out.txt', 'cat err.log', 'where python'].forEach((c) => {
+        quickRow.append(r8button(c, () => runCmd(c)));
+      });
+      quickRow.append(r8button('リセット', () => { st = initShell(); render('初期状態（/work）に戻しました。'); }));
+      wrap.append(missionsEl, quickRow, cmdRow, grid, term, out);
+      render('初期状態：/work にいます。まずは課題1・課題2に挑戦してみてください。');
+      box.append(wrap);
     } else if (widget.kind === 'venv-sim') {
-      const envs = {
-        global: { label: 'グローバル環境', py: 'Python 3.12 (システム全体)', pkg: 'requests: 未インストール', note: '案件A・Bで別版が必要になると衝突しやすくなります。', ok: false },
-        a: { label: '案件A / .venv', py: 'Python 3.12 (案件A/.venv)', pkg: 'requests == 2.32.3', note: '案件A専用の独立した箱です。案件Bに影響しません。', ok: true },
-        b: { label: '案件B / .venv', py: 'Python 3.12 (案件B/.venv)', pkg: 'requests == 2.28.1', note: '案件B専用の古い版を衝突せずに保持できます。', ok: true },
-      };
-      const controls = r8el('div', 'r8-b01-controls');
+      const initVenv = () => ({
+        active: 'global',
+        pkgs: { global: '（未導入）', a: '（未導入）', b: '（未導入）' },
+        exec: { global: 'C:\\Python312\\python.exe', a: '案件A/.venv/Scripts/python.exe', b: '案件B/.venv/Scripts/python.exe' },
+        msg: '現在グローバル環境を選択中。まず「素の pip」のズレ事故か、「.venv＋python -m pip」での安全な分離を試してください。',
+        cls: '',
+      });
+      let st = initVenv();
+      const wrap = r8el('div', 'r8-git-lab');
+      const envRow = r8el('div', 'r8-b01-controls');
+      const actRow = r8el('div', 'r8-b01-controls');
+      const grid = r8el('div', 'r8-b01-grid');
       const out = r8el('div', 'r8-b01-output');
-      const btns = [];
-      function pick(k) {
-        const e = envs[k];
-        btns.forEach(([bk, b]) => b.setAttribute('aria-pressed', String(bk === k)));
-        out.className = 'r8-b01-output ' + (e.ok ? 'is-ok' : 'is-err');
-        out.innerHTML = `<strong>選択中：${esc(e.label)}</strong><br><code>sys.executable</code>：${esc(e.py)}<br>パッケージ状態：<code>${esc(e.pkg)}</code><br>${esc(e.note)}`;
+      const envBtns = {};
+
+      function draw() {
+        Object.entries(envBtns).forEach(([k, b]) => b.setAttribute('aria-pressed', String(k === st.active)));
+        grid.innerHTML =
+          `<div class="r8-b01-card"><strong>グローバル site-packages</strong><code>requests: ${esc(st.pkgs.global)}</code></div>` +
+          `<div class="r8-b01-card"><strong>案件A / .venv site-packages</strong><code>requests: ${esc(st.pkgs.a)}</code><div style="font-size:11.5px;color:#475569;margin-top:3px;">必要版: 2.32</div></div>` +
+          `<div class="r8-b01-card"><strong>案件B / .venv site-packages</strong><code>requests: ${esc(st.pkgs.b)}</code><div style="font-size:11.5px;color:#475569;margin-top:3px;">必要版: 2.28</div></div>`;
+        out.className = 'r8-b01-output ' + st.cls;
+        out.innerHTML = `<strong>選択中 sys.executable：</strong><code>${esc(st.exec[st.active])}</code><br>${esc(st.msg)}`;
       }
-      for (const k of ['global', 'a', 'b']) {
-        const b = r8button(envs[k].label, () => pick(k));
-        btns.push([k, b]); controls.append(b);
-      }
-      pick('global');
-      box.append(controls, out);
+      [['global', 'グローバル環境'], ['a', '案件A / .venv を有効化'], ['b', '案件B / .venv を有効化']].forEach(([k, lbl]) => {
+        const b = r8button(lbl, () => { st.active = k; st.msg = `${lbl} に切り替えました。PATH先頭がこの環境を指します。`; st.cls = ''; draw(); });
+        envBtns[k] = b; envRow.append(b);
+      });
+      actRow.append(
+        r8button('素の pip install requests==2.32（ズレ罠）', () => {
+          st.pkgs.global = '2.32';
+          st.msg = st.active === 'global'
+            ? 'グローバル環境へ requests 2.32 を入れました。あとで案件Bが 2.28 を要求すると衝突します。'
+            : `罠！素の pip がグローバル側へ 2.32 を入れてしまい、今の ${st.active === 'a' ? '案件A' : '案件B'}/.venv は空のままです。python -m pip を使いましょう。`;
+          st.cls = 'is-err'; draw();
+        }),
+        r8button('python -m pip install requests==2.32', () => {
+          st.pkgs[st.active] = '2.32';
+          st.msg = `現在の ${st.active === 'global' ? 'グローバル' : st.active === 'a' ? '案件A/.venv' : '案件B/.venv'} へ requests==2.32 を確実に入れました！`;
+          st.cls = st.active === 'a' ? 'is-ok' : ''; draw();
+        }),
+        r8button('python -m pip install requests==2.28', () => {
+          st.pkgs[st.active] = '2.28';
+          st.msg = `現在の ${st.active === 'global' ? 'グローバル' : st.active === 'a' ? '案件A/.venv' : '案件B/.venv'} へ requests==2.28 を確実に入れました！`;
+          st.cls = st.active === 'b' ? 'is-ok' : ''; draw();
+        }),
+        r8button('実行: 案件A（2.32必要）', () => {
+          const v = st.pkgs[st.active];
+          if (v === '2.32') { st.msg = '成功！案件Aが requests 2.32 を読み込んで正常に動きました。'; st.cls = 'is-ok'; }
+          else if (v === '（未導入）') { st.msg = '失敗！ModuleNotFoundError: No module named \'requests\'（この環境の site-packages が空です）'; st.cls = 'is-err'; }
+          else { st.msg = `失敗！版不一致（現在の環境は ${v} ですが、案件Aは 2.32 が必要です）`; st.cls = 'is-err'; }
+          draw();
+        }),
+        r8button('実行: 案件B（2.28必要）', () => {
+          const v = st.pkgs[st.active];
+          if (v === '2.28') { st.msg = '成功！案件Bが requests 2.28 を読み込んで正常に動きました。'; st.cls = 'is-ok'; }
+          else if (v === '（未導入）') { st.msg = '失敗！ModuleNotFoundError: No module named \'requests\'（この環境の site-packages が空です）'; st.cls = 'is-err'; }
+          else { st.msg = `失敗！版不一致（現在の環境は ${v} ですが、案件Bは 2.28 が必要です）`; st.cls = 'is-err'; }
+          draw();
+        }),
+        r8button('リセット', () => { st = initVenv(); draw(); }),
+      );
+      wrap.append(envRow, actRow, grid, out);
+      draw();
+      box.append(wrap);
     } else if (widget.kind === 'git-stage-sim') {
       const initState = () => ({
         work: { 'price_calc.py': 'price = 100', 'README.md': '# 料金計算' },

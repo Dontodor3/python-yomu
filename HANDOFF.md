@@ -1,37 +1,37 @@
-# R8 第Ⅱ部 B03（Git・GitHub）お手本章 完成・audit 100点 PASS（2026-12-25）
-正本 `rebuild/r8`（前コミット `b39c052`）。最優先方針：[part1-improvement-plan.md](docs/education/r8/recovery/part1-improvement-plan.md)。
+# R8 第Ⅱ部 B03完成(100点)＋B02前半(2.1・2.2)お手本水準再制作済（2026-12-25）
+正本 `rebuild/r8`（前コミット `e1c8822`）。最優先方針：[part1-improvement-plan.md](docs/education/r8/recovery/part1-improvement-plan.md)。
 4スキル正本：[docs/education/r8/recovery/antigravity-skills/](docs/education/r8/recovery/antigravity-skills/)。
 **許可範囲（ロック不変）**：第Ⅰ部Python本編＋第Ⅱ部 `B01〜B06` のみ。
 **禁止維持**：第Ⅱ部 `B07〜B14` 本文改訂（明示承認前）・独立情報数学・`main`統合・`gh-pages`更新・正式公開・独立AI審査。
 
-## 1. 今回の実施内容（`B03` 完成：`3.3`・`3.4`・4択6問・補足4,360字）
-- **`3.3 env-check`（環境と履歴の診断）**：独自SVG（4段階トラブル切り分けフロー）、Windows/Mac健康診断コマンド集（実出力付き）、症状別早見表5行、**実践ラボ `env-diag-sim`（3事例の読み取り専用コマンド証拠収集＋原因選択）**。
-- **`3.4 review-diff`（差分の読み解き・AI変更の監査）**：独自SVG（統一差分の解剖図：`---`/`+++`/`@@`/`-`/`+`/文脈行）、`git diff` 4種比較表、AI変更4つの罠、**実践ラボ `diff-audit-sim`（色分け統一差分3件の採用/差し戻し判定）**。
-- **`B03-check`（章末演習・現実的4択6問）**：ボケ選択肢完全削除（`B03-Q5`含む全6問を4択化）、全誤答に具体的な誤解と固有解説（25字超）、回答保持付き復習往復確認済み。
-- **`SUP-B03`（独立詳細補足4テーマ・合計4,360字）**：`git-four-areas`（`git status -s` `MM`/`??` 実例）、`safe-undo`（`restore`/`stash`/`revert`/`reset`/`reflog` 救出手順）、`gitignore-secrets`（定番パターン・`check-ignore`・push済キー再発行）、`diff-review`（`@@` ヘッダSVG・PRレビュー手順表）。
+## 1. 今回の実施内容（`B02` 前半：`2.1 terminal` / `2.2 env` 徹底再制作）
+- **一次資料確認・記録**（`part2-b02.json` `references` 3件）：MIT Missing Semester（The Shell）、Python Packaging User Guide (PyPA)、Python公式 `venv` ドキュメント。
+- **2層用語辞典拡充**（`part2-terms.json` 新9語追加 → 計**21語**・辞書総数**783語**）：`p2_env_path`, `p2_stderr`, `p2_redirect`, `p2_pipe`, `p2_pyproject`, `p2_pypi`, `p2_wheel`, `p2_global_env`, `p2_site_packages`。
+- **`2.1 terminal`**：独自SVG2図（端末→シェル→PATH→OS→終了コード＋stdin/stdout/stderr・リダイレクト・パイプ）、Windows PowerShell 5.1 / Bash 比較表7行、リダイレクト・パイプ実出力例、初心者の4誤解（`.py`内に`cd`・`&&`エラー・`>`空化罠・無言=失敗誤解）、**実践ラボ `shell-sim`**（コマンド手入力可・2課題・`cwd`/終了コード/ファイル一覧）。
+- **`2.2 env`**：独自SVG2図（グローバル vs 案件A/B `.venv` の `site-packages` 分離＋素の `pip` 不一致 vs `python -m pip` 一致）、Windows/Mac `.venv` 実コマンド、PowerShell実行ポリシーエラー時の安全回避法、**実践ラボ `venv-sim`**（素の`pip`ズレ罠・案件A/B独立動作体験）。
 
-## 2. `B03` 完成スコアカード（`audit_part2_depth.py --chapters B03` → **exit 0**）
+## 2. 監査スコアカード（`audit_part2_depth.py --chapters B02 B03`）
 | 章 | 判定 | 点 | サイズ | 節 | 追加字数 | SVG | 操作 | コード | 新語 | 出典 | 4択問 | 補足字数 | web比 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| B03（改修前） | FAIL | 32 | 26,898B | 4 | 1,685 | 2 | 2 | 0 | 0 | 0 | 0/6 | 939 | 19.8% |
-| **B03（今回）** | **PASS** | **100** | **80,820B** | **4** | **9,407** | **6**（+補足1） | **4** | **14** | **12** | **4** | **6/6** | **4,360** | **59.5%** |
+| B02（改修前） | FAIL | 41 | 30,808B | 4 | 2,128 | 2 | 5 | 0 | 0 | 0 | 0/6 | 1,385 | 22.7% |
+| **B02（今回）** | FAIL（後半待ち） | **72** | **45,682B** | 4 | **4,805** | **4** | **5** | **3** | **9** | **3** | 0/6 | 1,385 | 33.6% |
+| **B03（完成維持）** | **PASS** | **100** | **80,820B** | 4 | **9,407** | **6** | **4** | **14** | **12** | **4** | **6/6** | **4,360** | **59.5%** |
 
-※ 残り5章（`B01`・`B02`・`B04`・`B05`・`B06`）は未引き上げのため FAIL のまま（次工程で1章ずつ `B03` 水準へ引き上げる）。
+※ `B02` の `2.1`・`2.2` は個別赤点0件。残る赤点9件は次回予定の後半（`2.3 packages`・`2.4 install`・4択6問・補足3,500字超）のみ。
 
 ## 3. 完了状態の4区分（混同禁止）
 1. **制作保存**：`rebuild/r8` に保存（コミットIDは直後の `git push` 出力参照）。
-2. **ビルド**：`build_remix.py` 成功（`4,297,823` 文字、SHA256 `0fb24ffd9cd45ecd92078a617194a6220390308a6102e21411550e4e726c7f40`）。`audit_part2_depth.py --chapters B03` **PASS 100点（exit 0）**。
+2. **ビルド**：`build_remix.py` 成功（`4,326,971` 文字、SHA256 `995d42769266c053814efe79ac5b07a9b902e65e6ea88aa6684cabd674f4f14e`）。2層用語21語マージ・全アンカー・SVGエスケープ合格。
 3. **学習体験・検査**：
-   - `test_part2_glossary.py`：合格（`B03 3.1`: 39、`3.2`: 36、`SUP-B03`: 45リンク、`.gitignore` 2層タブ切替確認、`節(clause)` 誤リンク解消済み）
-   - `test_part2_b02_b03.py`：合格（4実践ラボ全動作、4択6問・`B03-Q5` 復習往復、PC 1280px・スマホ 393px 横はみ出しゼロ、`nav.r8-detail-toc` `position: static`）
-   - `test_remix.py`：合格（第Ⅰ部16章70ページ・129ID・658問非退行）
-   - 目視確認：`b03-1280-diag-lab.png`, `b03-1280-diff-lab.png`, `b03-1280-check.png`, `b03-1280-supp.png`, `b03-393-diag.png`, `b03-393-diff.png` 確認済み。
-   - **未検証**：外部CDN（Pyodide 0.27.7）経由の実ブラウザ生Python実行、利用者ご自身による試読。
+   - `test_part2_glossary.py`：合格（`B02 2.1`: 37リンク、`B03`: 非退行、`節(clause)` 誤リンクなし）
+   - `test_part2_b02_b03.py`：合格（模擬シェル2課題・`venv`ズレ罠＆案件A/B独立動作・`B03` 4ラボ・PC 1280px・スマホ 393px 横はみ出しゼロ）
+   - `test_remix.py`：合格（第Ⅰ部非退行）
+   - 目視確認：`b02-1280-shell-lab.png`, `b02-1280-venv-lab.png`, `b02-393-env.png` 確認済み。
+   - **未検証**：外部CDN（Pyodide 0.27.7）経由の実ブラウザ生Python実行、利用者試読、`B02` 後半。
 4. **利用者に届く版**：
-   - 私的試読HTML（最新版）：会話アーティファクト内 `scratch/preview/index.html`（SHA256 `0fb24ffd...`）。
+   - 私的試読HTML（最新版）：会話アーティファクト内 `scratch/preview/index.html`（SHA256 `995d4276...`）。
    - `gh-pages`（`https://dontodor3.github.io/python-yomu/r8-part1/`）は**未更新（旧版のまま）**。
 
-## 4. 次工程（推奨：`B02` 端末・仮想環境・パッケージを `B03` 水準へ引き上げ）
-- 現在のスコア：B01(55) / **B02(41)** / **B03(100 PASS)** / B04(12) / B05(29) / B06(20)。
-- 次は MIT Missing Semester・PyPA 公式に基づき **`B02` 前半（`2.1 terminal`・`2.2 env`＋新2層用語＋実践ラボ強化）** → 後半（`2.3 packages`・`2.4 install`・4択6問・補足3,500字超）の2回で `PASS 100点` へ引き上げる。
-- **推奨思考レベル**：高（OS差・PATH・仮想環境の実コマンド実況と操作ラボ、2層用語辞典を丁寧に設計するため）。
+## 4. 次工程（`B02` 後半：完成させて `PASS 100点` にする）
+- **`2.3 packages`・`2.4 install`** の徹底本文・独自SVG・実践ラボ（`import`探索順序／安全な`pip install`監査ラボ）＋**章末4択6問**＋**独立補足4テーマ3,500〜4,500字超**を制作し、`audit_part2_depth.py --chapters B02 B03` を **exit 0（2章とも100点PASS）** にする。
+- **推奨思考レベル**：高（パッケージ/配布名差・PyPI安全性・4択問題・3,500字超の補足を一貫品質で仕上げるため）。
