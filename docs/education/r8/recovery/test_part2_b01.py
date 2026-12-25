@@ -23,7 +23,7 @@ def main():
         # 1. Sidebar Part II B01 badge & navigation
         page.locator('.remix-part[data-part="B"] > summary').click()
         part_b_text = page.locator('.remix-part[data-part="B"] > summary').inner_text()
-        assert "B01制作済" in part_b_text, part_b_text
+        assert "B01" in part_b_text and "制作済" in part_b_text, part_b_text
 
         # 2. Tier 1: B01 1.1 computer-system
         page.evaluate("() => { location.hash = '#b01/computer-system'; }")

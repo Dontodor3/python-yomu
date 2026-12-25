@@ -409,40 +409,45 @@ def main():
                             cur.append(entry)
                     runner_data[lesson_id] = cur
             result = result[:runner_match.start(2)] + bc.encode(runner_data) + result[runner_match.end(2):]
-            # Validate and append Part II B01 runner examples & verify all B01 anchors / SVG escaping.
-            b01_data = json.loads((HERE / "part2-b01.json").read_text(encoding="utf-8"))
+            # Validate and append Part II 3-tier units (B01–B03; B04–B14 remain frozen at v7).
+            part2_units = []
             all_by_sid = {l["stable_id"]: l for l in cand if l.get("stable_id")}
-            supp_topic_ids = {t["id"] for t in b01_data["supplement"]["topics"]}
-            b01_sec_ids = set(b01_data["sections"].keys())
-            for sid, sec in b01_data["sections"].items():
-                assert sid in all_by_sid, ("B01 section missing in R7", sid)
-                for anc in sec.get("reviewAnchors", []):
-                    assert anc in supp_topic_ids, ("B01 broken supplement anchor", sid, anc)
-                for ref in re.findall(r'data-b01-supp="([^"]+)"', sec.get("afterHtml", "")):
-                    assert ref in supp_topic_ids, ("B01 broken data-b01-supp", sid, ref)
-                for svg_txt in re.findall(r"<text\b[^>]*>(.*?)</text>", sec.get("diagramHtml", ""), re.S):
-                    assert "<" not in svg_txt and ">" not in svg_txt, ("Unescaped angle bracket in SVG text", sid, svg_txt)
-                # Append runnable examples to runner_data safely
-                lid = all_by_sid[sid]["id"]
-                cur_exs = list(runner_data.get(lid, []))
-                titles = {x["title"] for x in cur_exs}
-                for ex in sec.get("runnerExamples", []):
-                    if ex["title"] not in titles:
-                        cur_exs.append(ex)
-                runner_data[lid] = cur_exs
-            for q in b01_data["chapterCheck"]["questions"]:
-                assert len(q["options"]) == len(q["feedback"]), ("B01 option/feedback mismatch", q["id"])
-                for rt in q.get("reviewTargets", []):
-                    assert rt in b01_sec_ids, ("B01 broken reviewTarget", q["id"], rt)
-            for t in b01_data["supplement"]["topics"]:
-                for rs in t.get("sids", []):
-                    assert rs in b01_sec_ids, ("B01 broken supplement sid", t["id"], rs)
-                for svg_txt in re.findall(r"<text\b[^>]*>(.*?)</text>", t.get("html", ""), re.S):
-                    assert "<" not in svg_txt and ">" not in svg_txt, ("Unescaped angle bracket in SVG text", t["id"], svg_txt)
-            # Re-encode runner_data with B01 examples included
+            for unit_file in ("part2-b01.json", "part2-b02.json", "part2-b03.json"):
+                unit = json.loads((HERE / unit_file).read_text(encoding="utf-8"))
+                ch_id = unit["chapterId"]
+                supp_topic_ids = {t["id"] for t in unit["supplement"]["topics"]}
+                sec_ids = set(unit["sections"].keys())
+                for sid, sec in unit["sections"].items():
+                    assert sid in all_by_sid, (ch_id, "section missing in R7", sid)
+                    for anc in sec.get("reviewAnchors", []):
+                        assert anc in supp_topic_ids, (ch_id, "broken supplement anchor", sid, anc)
+                    for ref in re.findall(r'data-b01-supp="([^"]+)"', sec.get("afterHtml", "")):
+                        assert ref in supp_topic_ids, (ch_id, "broken data-b01-supp", sid, ref)
+                    for ref in re.findall(r'data-unit-supp="([^"]+)"', sec.get("afterHtml", "")):
+                        r_ch, r_tid = ref.split(":", 1)
+                        assert r_ch == ch_id and r_tid in supp_topic_ids, (ch_id, "broken data-unit-supp", sid, ref)
+                    for svg_txt in re.findall(r"<text\b[^>]*>(.*?)</text>", sec.get("diagramHtml", ""), re.S):
+                        assert "<" not in svg_txt and ">" not in svg_txt, (ch_id, "unescaped SVG text", sid, svg_txt)
+                    lid = all_by_sid[sid]["id"]
+                    cur_exs = list(runner_data.get(lid, []))
+                    titles = {x["title"] for x in cur_exs}
+                    for ex in sec.get("runnerExamples", []):
+                        if ex["title"] not in titles:
+                            cur_exs.append(ex)
+                    runner_data[lid] = cur_exs
+                for q in unit["chapterCheck"]["questions"]:
+                    assert len(q["options"]) == len(q["feedback"]), (ch_id, "option/feedback mismatch", q["id"])
+                    for rt in q.get("reviewTargets", []):
+                        assert rt in sec_ids, (ch_id, "broken reviewTarget", q["id"], rt)
+                for t in unit["supplement"]["topics"]:
+                    for rs in t.get("sids", []):
+                        assert rs in sec_ids, (ch_id, "broken supplement sid", t["id"], rs)
+                    for svg_txt in re.findall(r"<text\b[^>]*>(.*?)</text>", t.get("html", ""), re.S):
+                        assert "<" not in svg_txt and ">" not in svg_txt, (ch_id, "unescaped SVG text", t["id"], svg_txt)
+                part2_units.append(unit)
             runner_match2 = re.search(r'(<script[^>]*id="runner-data"[^>]*>)(.*?)(</script>)', result, re.S)
             result = result[:runner_match2.start(2)] + bc.encode(runner_data) + result[runner_match2.end(2):]
-            print("PASS Part II B01 validation (anchors, SVG escaping, 6 check Qs, 4 supplement topics, runner examples)", flush=True)
+            print(f"PASS Part II units validation: {[u['chapterId'] for u in part2_units]} (anchors, SVG escaping, 6-Q checks, 4-topic supplements)", flush=True)
             review = {
                 next(l["id"] for l in base if l.get("stable_id") == p["id"]) + "/" + str(p["index"]): p["review"]
                 for p in bc.PATCH["feedback"]
@@ -562,7 +567,7 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
             remix_js = (HERE / "remix_ui.js").read_text(encoding="utf-8").replace(
                 "__REMIX_META__", bc.encode(build_meta())
             ).replace("__ENRICHMENT_DATA__", bc.encode(enrichment)).replace(
-                "__PART2_B01__", bc.encode(b01_data)
+                "__PART2_UNITS__", bc.encode(part2_units)
             )
             result = result.replace("</head>", f"<style>{remix_css}</style></head>", 1)
             result = result.replace("</body>", f"{addon}<script>{remix_js}</script></body>", 1)

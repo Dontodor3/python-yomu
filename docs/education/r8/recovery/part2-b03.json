@@ -1,0 +1,207 @@
+{
+  "schema": "r8-part2-unit-v1",
+  "chapterId": "B03",
+  "chNum": 3,
+  "title": "Git・GitHub・変更履歴",
+  "partIntroHtml": "",
+  "chapterIntroHtml": "<p>第1〜2章で、コードと環境を安全に扱う仕組みを整えました。けれど実際にAIへ「この機能を足して」と頼むと、思いがけない別のファイルまで書き換えられてしまい、「動く前の状態へ戻したいのに上書きして消してしまった」という事故が起きます。</p><p>この章では、変更履歴を安全なセーブポイントとして残す <strong>Git</strong> と、共有・バックアップ先になる <strong>GitHub</strong> について、<strong>①基本の保存領域</strong> → <strong>②ブランチと統合</strong> → <strong>③環境と履歴の診断</strong> → <strong>④差分の読み解きとレビュー</strong>を一体で身に付けます。</p>",
+  "sections": {
+    "git-basics": {
+      "num": "3.1",
+      "pageIntro": "「保存しただけ」と「ステージに上げた」「コミットした」「GitHubへ送った」の4つの段階を明確に分け、なぜ途中で戻せるのかを理解します。",
+      "bridgeHtml": "<p>これまでの章では、ファイルの上書きや環境衝突を防ぐ考え方を見ました。さらにAIと協働するときは、<strong>「前の動く状態へいつでも戻せる保険」</strong>が欠かせません。その仕組みがバージョン管理（Git）です。</p><p>日常でたとえるなら、<strong>①作業机（作業ツリー）</strong>で原稿を書き換え、<strong>②提出トレイ（ステージング）</strong>に「今回の提出分だけ」を載せ、<strong>③金庫の日付付き記録（ローカルコミット）</strong>に封をして、最後に<strong>④クラウドの共有金庫（GitHub）</strong>へ写しを送る流れです。</p>",
+      "diagramHtml": "<p>下の図は、編集したファイルが Git の4つの場所を左から右へ進んでいく流れです。「保存（Ctrl+S）」だけでは1つ目の枠から動かない点に注目してください。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 156\" width=\"640\" height=\"156\" role=\"img\" aria-label=\"Gitの作業ツリー・ステージング・ローカルリポジトリ・リモートGitHubの流れ図\"><rect x=\"10\" y=\"20\" width=\"136\" height=\"108\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"78\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">作業ツリー</text><text x=\"78\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1f2933\">今エディタで</text><text x=\"78\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1f2933\">編集中のファイル</text><line x1=\"146\" y1=\"74\" x2=\"176\" y2=\"74\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b3g-a)\"/><text x=\"161\" y=\"62\" text-anchor=\"middle\" font-size=\"9\" font-family=\"monospace\" fill=\"#1d5d82\">add</text><rect x=\"178\" y=\"20\" width=\"136\" height=\"108\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"246\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#5c3d06\">ステージング</text><text x=\"246\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">次のコミットに</text><text x=\"246\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">入れる候補だけ</text><line x1=\"314\" y1=\"74\" x2=\"344\" y2=\"74\" stroke=\"#b7791f\" stroke-width=\"2\" marker-end=\"url(#b3g-a)\"/><text x=\"329\" y=\"62\" text-anchor=\"middle\" font-size=\"9\" font-family=\"monospace\" fill=\"#7c5308\">commit</text><rect x=\"346\" y=\"20\" width=\"136\" height=\"108\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"414\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#164b2c\">ローカル履歴</text><text x=\"414\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">自分のPC内の</text><text x=\"414\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">セーブポイント</text><line x1=\"482\" y1=\"74\" x2=\"512\" y2=\"74\" stroke=\"#237043\" stroke-width=\"2\" marker-end=\"url(#b3g-a)\"/><text x=\"497\" y=\"62\" text-anchor=\"middle\" font-size=\"9\" font-family=\"monospace\" fill=\"#164b2c\">push</text><rect x=\"514\" y=\"20\" width=\"116\" height=\"108\" rx=\"8\" fill=\"#f7fafc\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"572\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">GitHub</text><text x=\"572\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">リモートの</text><text x=\"572\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">共有・保管先</text><defs><marker id=\"b3g-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs></svg><figcaption>編集→add→commit→push で各領域の状態が段階的に確定していく</figcaption></figure>",
+      "afterHtml": "<h3>よくある誤解・反例</h3><ul><li><strong>「Git と GitHub は同じもの」は誤り</strong>：Git は手元のPCで動く履歴管理ツール、GitHub はその履歴をネット上で保管・共有するサービスです。</li><li><strong>「<code>git add .</code> を毎回無確認で実行してよい」は危険</strong>：APIキーやパスワードが入った <code>.env</code>、一時ログ <code>debug.log</code> までまとめて記録してしまいます。先に <code>git status</code> と <code>.gitignore</code> を確認します。</li></ul><div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B03:git-four-areas\">Gitの4領域と安全な状態確認</button><button type=\"button\" data-unit-supp=\"B03:gitignore-secrets\">.gitignoreと秘密情報漏洩の防止</button></div>",
+      "widget": {
+        "kind": "git-stage-sim",
+        "title": "操作図解｜Gitの4領域ステップシミュレータ",
+        "desc": "ボタンを押して main.py の変更が 作業ツリー → ステージング → ローカル履歴 → GitHub へどう反映されるか確かめてください。"
+      },
+      "runnerExamples": [],
+      "reviewAnchors": ["git-four-areas", "gitignore-secrets"]
+    },
+    "git-branch": {
+      "num": "3.2",
+      "pageIntro": "いま動いている本番コードを壊さずに試作や修正を進めるための「ブランチ」と、統合（マージ）・衝突（コンフリクト）の仕組みを読み解きます。",
+      "bridgeHtml": "<p>前の節でセーブポイント（コミット）を一直線に残せることを見ました。しかし「いま正しく動いている版を残したまま、AIに大きめの実験的変更を試させたい」ときはどうすればよいでしょうか。そのために履歴を枝分かれさせるのが<strong>ブランチ</strong>です。</p><p>ブランチは「フォルダ丸ごとの重いコピー」ではなく、<strong>履歴上の特定のコミットを指す軽量な付箋（ラベル）</strong>です。別ブランチでどれだけ試作して失敗しても、元の <code>main</code> ブランチが指すコミットは無傷のまま残ります。</p>",
+      "diagramHtml": "<p>下の図は、コミット <code>B</code> で枝分かれし、<code>trial</code> に新しいコミット <code>C</code> が追加された状態です。<code>main</code> はまだ <code>B</code> を指しているため、<code>trial</code> の変更は自動では <code>main</code> に入りません。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 600 148\" width=\"600\" height=\"148\" role=\"img\" aria-label=\"mainブランチとtrialブランチの分岐図\"><line x1=\"90\" y1=\"50\" x2=\"220\" y2=\"50\" stroke=\"#1d5d82\" stroke-width=\"2.5\"/><path d=\"M 220 50 Q 280 50 320 104 L 400 104\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"2.5\"/><circle cx=\"90\" cy=\"50\" r=\"20\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"2\"/><text x=\"90\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#14364a\">A</text><circle cx=\"220\" cy=\"50\" r=\"20\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"2\"/><text x=\"220\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#14364a\">B</text><rect x=\"190\" y=\"8\" width=\"60\" height=\"20\" rx=\"4\" fill=\"#1d5d82\"/><text x=\"220\" y=\"22\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\">main</text><circle cx=\"380\" cy=\"104\" r=\"20\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"2\"/><text x=\"380\" y=\"109\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#5c3d06\">C</text><rect x=\"410\" y=\"94\" width=\"62\" height=\"20\" rx=\"4\" fill=\"#b7791f\"/><text x=\"441\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\">trial</text><text x=\"390\" y=\"54\" font-size=\"11\" fill=\"#475569\">mainはBのまま無傷（マージするまで混ざらない）</text></svg><figcaption>ブランチは履歴の先端を指す付箋。試作ブランチのコミットは main に自動混入しない</figcaption></figure>",
+      "afterHtml": "<h3>安全な戻し方（<code>revert</code> と <code>reset --hard</code> の違い）</h3><table><thead><tr><th>コマンド</th><th>何が起きるか</th><th>共有済み履歴での安全性</th></tr></thead><tbody><tr><td><code>git revert コミット</code></td><td>「変更を取り消す新しいコミット」を追加</td><td><strong>安全</strong>（過去の履歴を消さない）</td></tr><tr><td><code>git reset --hard</code></td><td>未コミットの作業変更ごと破棄して巻き戻す</td><td><strong>危険</strong>（保存前の変更が消える・AI提案時は要確認）</td></tr></tbody></table><div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B03:safe-undo\">安全な戻し方（revert vs reset --hard）</button></div>",
+      "widget": {
+        "kind": "git-branch-sim",
+        "title": "操作図解｜ブランチの切り替えとマージ／衝突の体験",
+        "desc": "ブランチを切り替えてコミットを積み、マージしたとき main の先端がどう動くか確認してください。"
+      },
+      "runnerExamples": [],
+      "reviewAnchors": ["safe-undo"]
+    },
+    "env-check": {
+      "num": "3.3",
+      "pageIntro": "不具合や失敗が起きたとき、コードだけを眺め続けるのではなく「作業場所・Pythonの版・変更履歴（git status / diff）」の3方向から原因を切り分けます。",
+      "bridgeHtml": "<p>ここまでで、第1章（OS・パス）、第2章（端末・仮想環境・パッケージ）、そして本章前半（Gitの保存とブランチ）が一通りそろいました。実際の開発でトラブルに遭遇したときは、この3つをセットで確認する習慣が最強の武器になります。</p>",
+      "diagramHtml": "",
+      "afterHtml": "<h3>切り分けの順番（最短で原因にたどり着く4ステップ）</h3><ol><li><strong>どこで動かしたか</strong>（<code>pwd</code> / <code>cwd</code> と相対パスの確認）</li><li><strong>どの環境で動かしたか</strong>（<code>python --version</code> と <code>sys.executable</code>）</li><li><strong>直前に何が変わったか</strong>（<code>git status</code> と <code>git diff</code>）</li><li><strong>最小の再現とエラー全文</strong>（推測で直さず実メッセージを読む）</li></ol>",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": ["git-four-areas"]
+    },
+    "review-diff": {
+      "num": "3.4",
+      "pageIntro": "AIや他の人の変更を受け入れる前に、変更前後の「差分（diff）」を読んで、要求通りの修正か・意図しない変更や境界バグが混ざっていないかを監査します。",
+      "bridgeHtml": "<p>前の節までで、変更を履歴に残し、ブランチで安全に分けられるようになりました。では、AIが修正案を出してくれたとき、何を見て「OK（採用）」か「NG（差し戻し）」を判断すればよいでしょうか。その決め手が<strong>差分（diff）</strong>です。</p><p>統一差分では、行頭の <strong><code>-</code> が削除された旧行</strong>、<strong><code>+</code> が追加された新行</strong>、空白が前後そのままの行です。記号自体はPythonコードではないので、見間違えないように読み分けます。</p>",
+      "diagramHtml": "",
+      "afterHtml": "<h3>差分で必ず見るべき3つのポイント</h3><table><thead><tr><th>確認ポイント</th><th>見逃しやすい例</th><th>チェック方法</th></tr></thead><tbody><tr><td>境界条件のすり替え</td><td><code>- if price &gt;= 1000:</code> → <code>+ if price &gt; 1000:</code></td><td>仕様の「以上／未満」と境界値（1000円）で必ず確認</td></tr><tr><td>依頼外の削除・変更</td><td>別の関数の検証チェックやエラー処理が消えている</td><td><code>-</code> 行をすべて目視し、依頼範囲外なら差し戻す</td></tr><tr><td>秘密情報・一時ファイルの混入</td><td><code>+ API_KEY = \"sk-...\"</code> や <code>debug.log</code></td><td>コミット前に <code>git diff --staged</code> を確認</td></tr></tbody></table><div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B03:diff-review\">差分レビューとPR（プルリクエスト）の読み方</button></div>",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": ["diff-review"]
+    }
+  },
+  "chapterCheck": {
+    "id": "B03-check",
+    "num": "3.5",
+    "title": "第3章 章末演習（統合6問）",
+    "pageIntro": "Gitの4領域、ブランチとマージ、環境と履歴の切り分け、差分の境界バグ、そしてAIが提案する危険なGit操作の監査を6問で確認します。",
+    "summaryHtml": "<ul><li><strong>4領域を分ける</strong>：保存（作業ツリー）→ <code>git add</code>（ステージ）→ <code>git commit</code>（ローカル履歴）→ <code>git push</code>（GitHub）。</li><li><strong>ブランチは付箋</strong>：<code>trial</code> を進めても <code>main</code> は自動では動かない。</li><li><strong>安全な取り消し</strong>：共有済み履歴や未保存変更があるときに安易に <code>git reset --hard</code> を使わない。</li><li><strong><code>git diff</code> の <code>-</code> / <code>+</code></strong> で境界バグ・依頼外変更・秘密情報混入を監査する。</li></ul>",
+    "questions": [
+      {
+        "id": "B03-Q1",
+        "kind": "横断・4領域モデル",
+        "required": true,
+        "question": "<code>main.py</code> を編集してエディタで保存（Ctrl+S）し、<code>git add main.py</code> だけ実行した状態です（まだ <code>commit</code> も <code>push</code> もしていません）。正しい説明はどれですか？",
+        "options": [
+          "すでに GitHub 上のチーム全員にも変更が公開されている",
+          "変更はステージング領域に載っただけで、ローカル履歴（コミット）やGitHubにはまだ記録されていない",
+          "元の編集内容は自動で削除されている"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。GitHub へ反映するには commit でローカル履歴へ確定させ、さらに push でリモートへ送る必要があります。",
+          "正解です。git add は「次のコミットに含める候補」をステージング領域へ載せる操作です。履歴確定には git commit、GitHub共有には git push が必要です。",
+          "正解は2番目です。ファイルは作業ツリーに残っており、削除されていません。"
+        ],
+        "reviewTargets": ["git-basics"]
+      },
+      {
+        "id": "B03-Q2",
+        "kind": "予測・ブランチ",
+        "required": true,
+        "question": "コミット <code>B</code> から <code>trial</code> ブランチを作り、<code>trial</code> 上で新しくコミット <code>C</code> を作りました（マージはしていません）。このとき <code>main</code> ブランチが指しているコミットはどれですか？",
+        "options": [
+          "A（最初に戻る）",
+          "B（branchした元のコミットのまま）",
+          "C（自動で trial と同じ先端へ進む）"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。main が勝手に過去の A へ戻ることはありません。",
+          "正解です。trial ブランチを進めても main は B を指したまま無傷です。C を取り込むには明示的にマージを行います。",
+          "正解は2番目です。別ブランチのコミットは自動では main に反映されません。"
+        ],
+        "reviewTargets": ["git-branch"]
+      },
+      {
+        "id": "B03-Q3",
+        "kind": "比較・差分読解",
+        "required": true,
+        "question": "「1000円以上を割引対象」という仕様に対して、AIの修正差分に次の2行がありました。<br><code>- if price &gt;= 1000:</code><br><code>+ if price &gt; 1000:</code><br>正しい判定はどれですか？",
+        "options": [
+          "問題なし。意味はまったく同じ",
+          "バグ混入：ちょうど 1000円のとき割引対象から外れてしまうため差し戻すべき",
+          "記号の - と + は Python の引き算と足し算なので SyntaxError になる"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。>= は 1000 を含みますが、> は 1000 を含みません。境界の動作が変わっています。",
+          "正解です。仕様は「1000円以上」なので >= が必要です。差分では境界条件のすり替えを必ず点検します。",
+          "正解は2番目です。行頭の - と + は統一差分の記号（削除／追加）であり、Pythonの演算子ではありません。"
+        ],
+        "reviewTargets": ["review-diff"]
+      },
+      {
+        "id": "B03-Q4",
+        "kind": "バグ発見・秘密情報",
+        "required": true,
+        "question": "作業フォルダに API キーを書いた <code>.env</code> と一時ファイル <code>debug.log</code> が新しく置かれました。<code>.gitignore</code> を設定せずに <code>git add .</code> → <code>git commit</code> → <code>git push</code> するとどうなりますか？",
+        "options": [
+          "Git が自動で API キーを見つけて隠してくれる",
+          "API キーと一時ファイルが履歴に残り、GitHub へ公開されて漏洩する恐れがある",
+          "拡張子が .env のファイルは OS が絶対に読ませない"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。Git は通常のテキストファイルとしてそのまま記録してしまいます。",
+          "正解です。一度 push した秘密情報は最新コミットから消しても過去履歴に残るため、必ず .gitignore 登録とコミット前の git status 確認を行い、万一漏洩したら直ちにキーを無効化・再発行します。",
+          "正解は2番目です。.env も普通のファイルなので git add . の対象に含まれます。"
+        ],
+        "reviewTargets": ["git-basics"]
+      },
+      {
+        "id": "B03-Q5",
+        "kind": "境界・環境切り分け",
+        "required": true,
+        "question": "昨日まで動いていたプログラムが今日は動きません。最初に確認する情報として<strong>優先度がもっとも高い組み合わせ</strong>はどれですか？",
+        "options": [
+          "コードの行番号を変えながら当てずっぽうで書き直す",
+          "作業ディレクトリ（cwd）・Pythonの版/実行先・git status/diff（直近の変更）・実際のエラー全文",
+          "PCをすぐ初期化して最初から入れ直す"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。根拠のない書き直しは別の不具合を混ぜる原因になります。",
+          "正解です。環境・場所・変更差分・実エラー全文の4点を揃えれば、コードの誤りか環境のズレかを素早く切り分けられます。",
+          "正解は2番目です。原因調査をせずに初期化するのは最後の手段であり、問題を再発させます。"
+        ],
+        "reviewTargets": ["env-check"]
+      },
+      {
+        "id": "B03-Q6",
+        "kind": "AI生成コード監査",
+        "required": true,
+        "question": "AIに「さっきの変更を元に戻したい」と相談したところ、<code>git reset --hard HEAD~1</code> を提案されました。まだコミットしていない大切な修正が作業ツリーにある場合、もっとも適切な判断はどれですか？",
+        "options": [
+          "AIの提案なので確認せずすぐ実行する",
+          "未コミットの作業変更が警告なしに完全消去される危険なコマンドなので、実行せず git status/diff を確認し、共有済み変更なら git revert や退避（stash）を選ぶ",
+          "reset --hard はファイルを自動でクラウドへバックアップしてくれるので安全"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。reset --hard は未コミットの変更を元に戻せない形で破棄します。",
+          "正解です。破壊的なGitコマンドは実行前に必ず内容を確認します。まず作業を退避/保存し、過去コミットの打ち消しなら履歴を残す git revert を使うのが安全です。",
+          "正解は2番目です。reset --hard に自動バックアップ機能はありません。"
+        ],
+        "reviewTargets": ["git-branch"]
+      }
+    ]
+  },
+  "supplement": {
+    "id": "SUP-B03",
+    "num": "3.補",
+    "title": "第3章 補足学習（任意）",
+    "intro": "Gitの4領域・安全な取り消し・秘密情報漏洩の防止・PR差分レビューの読み方をまとめた独立教材です。",
+    "topics": [
+      {
+        "id": "git-four-areas",
+        "title": "Gitの4領域と安全な状態確認",
+        "sids": ["git-basics", "env-check"],
+        "html": "<p>Gitで迷子になったときに一番効くのは、<strong>いま4領域のどこに差があるかを確認する3つの読み取り専用コマンド</strong>です。これらはファイルを一切壊しません。</p><table><thead><tr><th>確認したいこと</th><th>安全な確認コマンド</th><th>何が分かるか</th></tr></thead><tbody><tr><td>全体の状況</td><td><code>git status</code></td><td>未追跡・変更済み・ステージ済みのファイル一覧</td></tr><tr><td>まだ <code>add</code> していない差分</td><td><code>git diff</code></td><td>作業ツリーとステージングの差</td></tr><tr><td>すでに <code>add</code> した差分</td><td><code>git diff --staged</code></td><td>次のコミットに実際に入る差（コミット前最終点検）</td></tr></tbody></table>"
+      },
+      {
+        "id": "safe-undo",
+        "title": "安全な戻し方（revert vs reset --hard）",
+        "sids": ["git-branch"],
+        "html": "<p>「元に戻す」操作には、<strong>履歴を残して安全に取り消す方法</strong>と、<strong>変更や履歴を消し去る破壊的な方法</strong>があります。</p><table><thead><tr><th>やりたいこと</th><th>安全な手段</th><th>注意点</th></tr></thead><tbody><tr><td>push済みのコミットを取り消したい</td><td><code>git revert コミットID</code></td><td>打消しコミットが積まれるため他人の履歴を壊さない</td></tr><tr><td>作業中の変更を一時避難したい</td><td><code>git stash</code></td><td>消さずに別ポケットへ預けて戻せる</td></tr><tr><td>AIが <code>reset --hard</code> / <code>push --force</code> を提案した</td><td>まず止まって <code>git status</code> 確認</td><td>未保存変更の消失や共有履歴の破壊リスクがある</td></tr></tbody></table>"
+      },
+      {
+        "id": "gitignore-secrets",
+        "title": ".gitignoreと秘密情報漏洩の防止",
+        "sids": ["git-basics"],
+        "html": "<p>GitHubへ上げてはいけない代表的なものは、<strong>①秘密情報（APIキー・パスワード・<code>.env</code>） ②再生成できる重い環境（<code>.venv/</code>・<code>node_modules/</code>） ③一時ログ（<code>debug.log</code>）</strong>の3つです。</p><p><strong>重要な反例</strong>：一度 <code>git commit</code> → <code>git push</code> してしまった秘密情報は、次のコミットでファイルを消しても<strong>過去の履歴の中に残り続けます</strong>。漏洩に気づいたら、ファイルを消すだけでなく、必ずサービス側で古いキーを<strong>無効化・再発行</strong>してください。</p>"
+      },
+      {
+        "id": "diff-review",
+        "title": "差分レビューとPR（プルリクエスト）の読み方",
+        "sids": ["review-diff"],
+        "html": "<p>差分を読む目的は「全部の行を暗記すること」ではなく、<strong>要求された変更と実際の変更が一致し、副作用や破壊が紛れ込んでいないかを確かめること</strong>です。</p><ol><li><strong>変更されたファイル一覧</strong>を先に見る（無関係なロックファイルや設定ファイルが混ざっていないか）。</li><li><strong><code>-</code>（削除）行</strong>に注目し、既存のバリデーションやテストが勝手に消されていないか確認する。</li><li><strong>境界・例外・テスト結果</strong>が揃っているかを確認する（動いた1例だけで判断しない）。</li></ol>"
+      }
+    ]
+  }
+}

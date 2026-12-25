@@ -1,0 +1,225 @@
+{
+  "schema": "r8-part2-unit-v1",
+  "chapterId": "B02",
+  "chNum": 2,
+  "title": "端末・実行環境・パッケージ",
+  "partIntroHtml": "",
+  "chapterIntroHtml": "<p>第1章（B01）では、パソコンの中で「保存されたコード」「実行中のプロセス」「OS」「パス」がどう分担しているかを見ました。けれど実際の開発では、AIが提示した <code>python main.py</code> や <code>pip install ...</code> をそのまま端末に貼って動かしたとき、「<code>ModuleNotFoundError</code> が出た」「自分のPCでは動いたのに別のPCでは動かない」という環境トラブルによく出会います。</p><p>この章では、<strong>①端末とシェル</strong> → <strong>②Pythonの版と仮想環境（venv）</strong> → <strong>③パッケージとモジュール</strong> → <strong>④依存関係を安全に揃える手順</strong>を、図解・模擬操作・実Python例でつなげて理解します。</p>",
+  "sections": {
+    "terminal": {
+      "num": "2.1",
+      "pageIntro": "画面のボタンではなく文字の指示でプログラムを動かす「端末（ターミナル）」と「シェル」の違い、そしてコマンド・引数・終了コードの読み方を整理します。",
+      "bridgeHtml": "<p>第1章では、アプリやPythonコードがOSの機能を通して動くことを見ました。では、人間やAIはOSに対してどのように「このPythonファイルを実行して」と伝えるのでしょうか。その窓口になるのが<strong>端末（ターミナル）とシェル</strong>です。</p><p>日常でたとえるなら、端末は「注文を書き込むメモ帳付きのカウンター（入出力の画面）」、シェルは「注文文を読んで厨房（OS・Python）へ指示を伝える店員」です。Counterの見た目（Windows Terminal / VS Code内蔵端末）が同じでも、中で動く店員（PowerShell / Bash）が違うと、注文の書き方が少しずつ変わります。</p>",
+      "diagramHtml": "<p>下の図は、<code>python main.py --dry-run</code> と入力したときに誰が何を担当するかの流れです。左から右へ、文字入力がシェルに解釈され、OS経由でPython処理系が起動し、結果と終了コードが戻る様子を追ってください。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 165\" width=\"640\" height=\"165\" role=\"img\" aria-label=\"端末・シェル・OS・Python処理系・終了コードの流れ図\"><rect x=\"12\" y=\"24\" width=\"130\" height=\"104\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"77\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">端末（画面）</text><text x=\"77\" y=\"76\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#1f2933\">python main.py</text><text x=\"77\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"#3a4c5a\">文字の表示と入力</text><line x1=\"142\" y1=\"76\" x2=\"174\" y2=\"76\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b2t-a)\"/><rect x=\"176\" y=\"24\" width=\"138\" height=\"104\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"245\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#5c3d06\">シェル</text><text x=\"245\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">PowerShell / Bash</text><text x=\"245\" y=\"94\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">コマンドと引数を分割</text><line x1=\"314\" y1=\"76\" x2=\"346\" y2=\"76\" stroke=\"#b7791f\" stroke-width=\"2\" marker-end=\"url(#b2t-a)\"/><rect x=\"348\" y=\"24\" width=\"132\" height=\"104\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"414\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#164b2c\">OS → Python</text><text x=\"414\" y=\"74\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">PATHから実行体を探し</text><text x=\"414\" y=\"94\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">プロセスとして起動</text><line x1=\"480\" y1=\"76\" x2=\"510\" y2=\"76\" stroke=\"#237043\" stroke-width=\"2\" marker-end=\"url(#b2t-a)\"/><rect x=\"512\" y=\"24\" width=\"116\" height=\"104\" rx=\"8\" fill=\"#f7fafc\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"570\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">終了コード</text><text x=\"570\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" font-family=\"monospace\" fill=\"#164b2c\">0 = 成功</text><text x=\"570\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" font-family=\"monospace\" fill=\"#7a1c14\">0以外 = 失敗</text><defs><marker id=\"b2t-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs></svg><figcaption>入力した1行が解釈されて実行され、成功/失敗の番号（終了コード）が戻る流れ</figcaption></figure>",
+      "afterHtml": "<h3>よくある誤解・反例</h3><table><thead><tr><th>つまずき例</th><th>なぜ起きるか</th><th>正しい見方・対処</th></tr></thead><tbody><tr><td><code>main.py</code> に「<code>ls</code>」や「<code>cd shop</code>」と書いてしまう</td><td>Pythonとシェルの言葉が混ざっている</td><td><code>cd</code> や <code>ls</code> はシェルへのコマンド、<code>import</code> や <code>print</code> はPythonコード</td></tr><tr><td>「エラー文が出なければ全部成功」と思う</td><td>自動化やCIは画面の文字ではなく<strong>終了コード</strong>で判定する</td><td>終了コード <code>0</code> が正常、<code>1</code> など0以外が異常終了</td></tr><tr><td>Bash用の <code>cmd1 &amp;&amp; cmd2</code> を古いPowerShell 5.1で実行して失敗</td><td>シェルの種類によって繋ぎ方の文法が違う</td><td>PowerShell 5.1 では <code>;</code> と <code>$LASTEXITCODE</code> の確認を使う</td></tr></tbody></table><div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B02:path-and-shell\">PATHの仕組み・シェル差・終了コード</button></div>",
+      "widget": {
+        "kind": "shell-sim",
+        "title": "操作図解｜安全な模擬ターミナル（cwdとコマンド結果）",
+        "desc": "ボタンを押してコマンドを順番に送り、作業ディレクトリ（cwd）や終了コードがどう変わるか観察してください（実際のPCには触れません）。"
+      },
+      "runnerExamples": [
+        {
+          "title": "Pythonから見たコマンド引数（sys.argv）とバージョン",
+          "task": "シェルから渡される引数リスト sys.argv のイメージを確認します。先頭の要素が起動スクリプト名になる点に注目してください。",
+          "code": "import sys\nprint('Pythonの版:', sys.version.split()[0])\nprint('sys.argv の中身:', sys.argv)"
+        }
+      ],
+      "reviewAnchors": ["path-and-shell"]
+    },
+    "env": {
+      "num": "2.2",
+      "pageIntro": "同じパソコンに複数のPythonや異なるバージョンのライブラリがあると起きる衝突を、「仮想環境（venv）」でどう隔離するかを整理します。",
+      "bridgeHtml": "<p>前の節で、シェルが <code>PATH</code> をたどって <code>python</code> を起動することを見ました。しかし開発を続けると、「古いアプリはライブラリAのv1が必要、新しいアプリはv2が必要」といった衝突が必ず起きます。</p><p>日常のたとえで言えば、すべての道具を<strong>1つの大きな引き出し（グローバル環境）</strong>に入れるとサイズが混ざって壊れるので、<strong>案件ごとに専用の道具箱（仮想環境）</strong>を用意して使い分けるイメージです。</p>",
+      "diagramHtml": "<p>下の図では、OS上の1つのベースPythonから、プロジェクトA専用の <code>.venv</code> とプロジェクトB専用の <code>.venv</code> が分かれ、互いに違うバージョンのライブラリを衝突せずに持っている様子を表します。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 175\" width=\"640\" height=\"175\" role=\"img\" aria-label=\"グローバル環境とプロジェクト別仮想環境venvの分離図\"><rect x=\"14\" y=\"14\" width=\"170\" height=\"145\" rx=\"8\" fill=\"#f7fafc\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"99\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">グローバル環境</text><text x=\"99\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">Python 3.12（本体）</text><text x=\"99\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7a1c14\">ここへ案件の部品を</text><text x=\"99\" y=\"108\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7a1c14\">直接入れると衝突しやすい</text><line x1=\"184\" y1=\"58\" x2=\"226\" y2=\"58\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b2e-a)\"/><line x1=\"184\" y1=\"114\" x2=\"226\" y2=\"114\" stroke=\"#237043\" stroke-width=\"1.8\" marker-end=\"url(#b2e-a)\"/><rect x=\"228\" y=\"14\" width=\"396\" height=\"68\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"246\" y=\"38\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">案件A / .venv（隔離された仮想環境）</text><text x=\"246\" y=\"62\" font-size=\"11\" font-family=\"monospace\" fill=\"#14364a\">lib-x == 2.0  |  python はこの箱の中を使う</text><rect x=\"228\" y=\"92\" width=\"396\" height=\"68\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"246\" y=\"116\" font-size=\"12\" font-weight=\"700\" fill=\"#164b2c\">案件B / .venv（隔離された仮想環境）</text><text x=\"246\" y=\"140\" font-size=\"11\" font-family=\"monospace\" fill=\"#164b2c\">lib-x == 1.4  |  案件Aとは一切混ざらない</text><defs><marker id=\"b2e-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs></svg><figcaption>仮想環境ごとにパッケージ領域が独立するため、バージョン違いが同時に共存できる</figcaption></figure>",
+      "afterHtml": "<h3>診断の3チェック（動かないときに最初に確認すること）</h3><ol><li><strong>どの Python を使っているか</strong>：<code>sys.executable</code> や <code>where python</code> / <code>which python</code> で場所を確認する。</li><li><strong>どのバージョンか</strong>：<code>python --version</code> で 3.12 など想定どおりか確かめる。</li><li><strong>同じ環境に <code>pip</code> を入れたか</strong>：<code>pip install</code> ではなく <strong><code>python -m pip install</code></strong> と書けば、いま動かしている Python と必ず一致する箱へ入る。</li></ol><div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B02:venv-internals\">仮想環境の中身と「入ったはずなのに無い」原因</button></div>",
+      "widget": {
+        "kind": "venv-sim",
+        "title": "操作図解｜仮想環境の切替とライブラリ衝突の防止",
+        "desc": "実行する環境を切り替えて、どの Python とどの版のライブラリが選ばれるかを確認してください。"
+      },
+      "runnerExamples": [
+        {
+          "title": "実行中Pythonの検索パス（sys.path）を確認する",
+          "task": "Pythonが import 時にどのフォルダを順番に探すかを出力します。仮想環境ではこのリストに .venv 配下の site-packages が含まれます。",
+          "code": "import sys\nprint('実行ファイル:', sys.executable)\nprint('探索先(先頭5件):')\nfor p in sys.path[:5]:\n    print(' -', p)"
+        }
+      ],
+      "reviewAnchors": ["venv-internals"]
+    },
+    "packages": {
+      "num": "2.3",
+      "pageIntro": "1つのファイル（モジュール）から、関連ファイルを束ねた「パッケージ」、さらに外部から借りる「配布ライブラリ」までの関係と階層を区別します。",
+      "bridgeHtml": "<p>第Ⅰ部第15章では、自分の書いた別の <code>.py</code> ファイルを <code>import</code> する基本を見ました。アプリが大きくなると、機能ごとにフォルダを分けて整理する「パッケージ」や、世界中の開発者が公開している「外部ライブラリ」を組み合わせて使います。</p><p>ここで迷いやすいのが、<strong>①<code>import shop.calc</code> のようにフォルダ構造で呼ぶ名前</strong>と、<strong>②<code>pip install</code> で取得する配布パッケージ名</strong>が別物になり得る点です（例：配布名は <code>Pillow</code> なのに <code>import PIL</code>）。</p>",
+      "diagramHtml": "",
+      "afterHtml": "<h3>4つの似た言葉の整理</h3><table><thead><tr><th>言葉</th><th>単位・実体</th><th>具体例</th><th>よくある混同</th></tr></thead><tbody><tr><td>モジュール</td><td>原則1つの <code>.py</code> ファイル</td><td><code>shop/calc.py</code></td><td>自作ファイル名を標準名（<code>json.py</code>等）にすると衝突する</td></tr><tr><td>パッケージ</td><td>モジュールをまとめるフォルダ</td><td><code>shop/</code>（通常 <code>__init__.py</code> あり）</td><td>ディレクトリ名と配布名は一致しないことがある</td></tr><tr><td>標準ライブラリ</td><td>Pythonに最初から同梱</td><td><code>pathlib</code>, <code>csv</code>, <code>json</code></td><td><code>pip install</code> する必要はない</td></tr><tr><td>外部配布物（PyPI等）</td><td>追加インストールする部品</td><td><code>pytest</code>, <code>requests</code></td><td>誰が保守しているか・不要な依存がないか要確認</td></tr></tbody></table>",
+      "widget": null,
+      "runnerExamples": [
+        {
+          "title": "仮想フォルダで shop/calc.py パッケージを import する",
+          "task": "一時フォルダ内にパッケージ shop とモジュール calc.py を作り、from shop.calc import unit_cost を試します。",
+          "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nimport sys\n\nwith TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    (root / '_yomu_shop').mkdir()\n    (root / '_yomu_shop' / '__init__.py').write_text('', encoding='utf-8')\n    (root / '_yomu_shop' / 'calc.py').write_text('def unit_cost(n): return n * 80\\n', encoding='utf-8')\n    sys.path.insert(0, str(root))\n    try:\n        from _yomu_shop.calc import unit_cost\n        print('合計:', unit_cost(4))\n    finally:\n        sys.path.remove(str(root))\n        for k in [m for m in list(sys.modules) if m.startswith('_yomu_shop')]:\n            sys.modules.pop(k, None)"
+        }
+      ],
+      "reviewAnchors": ["reproducibility"]
+    },
+    "install": {
+      "num": "2.4",
+      "pageIntro": "他の人や未来の自分が同じ環境を安全に再現できるよう、依存パッケージの指定（requirements.txt等）と、AI提案のインストール手順の安全な点検法を学びます。",
+      "bridgeHtml": "<p>前の節で外部ライブラリを使うと便利になることを見ましたが、ただ「手元で <code>pip install</code> した」だけでは、数か月後や別のPCで同じ結果にならないことがあります。ライブラリ側の更新で振る舞いが変わったり、どの版を入れたか忘れたりするからです。</p><p>この節では、<strong>依存関係を一覧で固定する考え方</strong>と、<strong>AIが出してきたインストール手順をそのまま貼らずに確かめる視点</strong>を身に付けます。</p>",
+      "diagramHtml": "",
+      "afterHtml": "<h3>安全な確認手順（コピペする前に見る3点）</h3><table><thead><tr><th>確認項目</th><th>危険な例</th><th>安全な例・考え方</th></tr></thead><tbody><tr><td>実行先</td><td>素の <code>pip install pkg</code></td><td><code>python -m pip install pkg</code>（仮想環境を有効化した上で実行）</td></tr><tr><td>バージョン指定</td><td>版なしの羅列（更新で壊れる恐れ）</td><td><code>requirements.txt</code> やロックファイルで動作確認済みの版を記録</td></tr><tr><td>配布元の正しさ</td><td>AIの作った似た名前の架空パッケージ（タイポスクワッティングの危険）</td><td>公式ドキュメント・PyPIで実在と配布名・保守状況を確認</td></tr></tbody></table><div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B02:reproducibility\">再現性とバージョン固定・ロックファイル</button><button type=\"button\" data-unit-supp=\"B02:ai-install-audit\">AIが提案した pip 手順の監査チェック</button></div>",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": ["reproducibility", "ai-install-audit"]
+    }
+  },
+  "chapterCheck": {
+    "id": "B02-check",
+    "num": "2.5",
+    "title": "第2章 章末演習（統合6問）",
+    "pageIntro": "端末とシェル、仮想環境と python -m pip、パッケージ構造、依存再現性、AI提案コマンド監査の6問で理解を確かめます。",
+    "summaryHtml": "<ul><li><strong>端末は画面、シェルは解釈役</strong>：終了コード <code>0</code> が正常終了、<code>0以外</code> が異常。</li><li><strong>仮想環境（.venv）は案件ごとの道具箱</strong>：グローバル環境を汚さずバージョン衝突を防ぐ。</li><li><strong><code>python -m pip</code></strong> で、いま動かしているPythonと一致する環境へ確実に入れる。</li><li><strong>配布名と import 名は別物になり得る</strong>：標準ライブラリはインストール不要。</li></ul>",
+    "questions": [
+      {
+        "id": "B02-Q1",
+        "kind": "横断・役割分担",
+        "required": true,
+        "question": "端末に <code>python main.py</code> と入力してEnterを押したとき、最初にこの文字列を解釈してOSへ起動を依頼するのはどれですか？",
+        "options": [
+          "シェル（PowerShell や Bash など）",
+          "main.py の中にある print 関数",
+          "SSD（ストレージ）"
+        ],
+        "correct": 0,
+        "feedback": [
+          "正解です。端末は入出力の画面、シェルは入力されたコマンドと引数を解釈してOS経由でPythonなどの実行体を起動するプログラムです。",
+          "正解は1番目です。main.py の print は、Python処理系が起動してファイルを実行し始めた後に動きます。",
+          "正解は1番目です。ストレージはファイルを保存する装置であり、コマンド文字列を解釈する働きはありません。"
+        ],
+        "reviewTargets": ["terminal"]
+      },
+      {
+        "id": "B02-Q2",
+        "kind": "予測・環境診断",
+        "required": true,
+        "question": "端末で <code>pip install requests</code> は成功したのに、<code>python main.py</code> を動かすと <code>ModuleNotFoundError: No module named 'requests'</code> が出ました。真っ先に疑う原因はどれですか？",
+        "options": [
+          "pip と python が別々のPython環境（例：グローバルと .venv）を指している",
+          "requests は Python 3 では廃止された",
+          "画面の文字色が原因である"
+        ],
+        "correct": 0,
+        "feedback": [
+          "正解です。端末上に複数のPythonがあると、素の pip と python が別々の環境を指すことがあります。python -m pip install requests のように実行したい python から pip を呼べば一致させられます。",
+          "正解は1番目です。実務でも広く使われている外部ライブラリであり、まず導入先と実行先の不一致を疑います。",
+          "正解は1番目です。端末の配色は実行環境や import 探索結果に影響しません。"
+        ],
+        "reviewTargets": ["env", "install"]
+      },
+      {
+        "id": "B02-Q3",
+        "kind": "比較・標準と外部",
+        "required": true,
+        "question": "次のうち、通常 <code>pip install</code> せずにそのまま <code>import</code> できる標準ライブラリの組み合わせはどれですか？",
+        "options": [
+          "pathlib, csv, json",
+          "pytest, requests, numpy",
+          "shop.calc, my_helper"
+        ],
+        "correct": 0,
+        "feedback": [
+          "正解です。pathlib・csv・json はPythonに標準で同梱されているため、追加インストール不要でそのまま import できます。",
+          "正解は1番目です。これらは外部の配布パッケージであり、通常は仮想環境へインストールして使います。",
+          "正解は1番目です。これらは自作モジュールの例であり、標準ライブラリではありません。"
+        ],
+        "reviewTargets": ["packages"]
+      },
+      {
+        "id": "B02-Q4",
+        "kind": "バグ発見・コマンド",
+        "required": true,
+        "question": "Windows PowerShell 5.1 で <code>cd work &amp;&amp; python main.py</code> と実行したところ構文エラーが出ました。適切な説明はどれですか？",
+        "options": [
+          "Pythonファイル名に main.py は使えないため",
+          "&& による連結は Bash や新しい PowerShell 7+ の記法で、Windows PowerShell 5.1 では非対応のため",
+          "cd コマンドは Windows に存在しないため"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。main.py という名前はまったく問題ありません。",
+          "正解です。シェルごとにコマンド連結の書き方が異なります。Windows PowerShell 5.1 では ; で区切り、必要なら $LASTEXITCODE を確認して次のコマンドを実行します。",
+          "正解は2番目です。PowerShell にも cd（Set-Location の別名）はあります。"
+        ],
+        "reviewTargets": ["terminal"]
+      },
+      {
+        "id": "B02-Q5",
+        "kind": "境界・終了コード",
+        "required": true,
+        "question": "自動化スクリプト（CIなど）が <code>python check.py</code> の成功／失敗を判定するとき、一般的に基準にするものはどれですか？",
+        "options": [
+          "画面に表示された文字が英語か日本語か",
+          "プロセスが返した終了コード（0 なら成功、0 以外は失敗）",
+          "ファイルの作成日時"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。表示言語に関係なく、終了コードの規約で成功と失敗を機械的に判定します。",
+          "正解です。プログラムは終了時にOSへ整数の終了コード（0が正常終了、1など0以外が異常）を返します。",
+          "正解は2番目です。作成日時は実行結果の成否を示しません。"
+        ],
+        "reviewTargets": ["terminal"]
+      },
+      {
+        "id": "B02-Q6",
+        "kind": "AI生成コード監査",
+        "required": true,
+        "question": "AIがセットアップ手順として次の案を出しました。<br><code>pip install json pathlib fast-ai-helper-2026</code><br>そのまま実行する前に指摘すべき問題として<strong>もっとも適切</strong>なのはどれですか？",
+        "options": [
+          "問題なし。全部まとめてインストールすれば確実に動く",
+          "json/pathlib は標準ライブラリで不要・仮想環境が未確認・python -m pip を使っていない・実在不明の外部パッケージ名が混ざっている恐れがある",
+          "pip install は1度に1個までしか書けないため構文エラーになる"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。AIは実在しないパッケージ名や標準ライブラリの誤インストール手順を出すことがあります。そのまま実行すると別物の悪意あるパッケージを入れてしまう危険もあります。",
+          "正解です。①標準ライブラリは不要 ②仮想環境を有効化して python -m pip を使う ③見慣れないパッケージ名は公式/PyPIで実在と保守元を必ず確認する――の3点を監査します。",
+          "正解は2番目です。pip install は複数パッケージを並べて指定できます。問題は中身の妥当性と安全性です。"
+        ],
+        "reviewTargets": ["install", "packages", "env"]
+      }
+    ]
+  },
+  "supplement": {
+    "id": "SUP-B02",
+    "num": "2.補",
+    "title": "第2章 補足学習（任意）",
+    "intro": "端末・PATH・仮想環境の内部構造・再現性・AI提案コマンドの監査観点を深掘りする独立教材です。",
+    "topics": [
+      {
+        "id": "path-and-shell",
+        "title": "PATHの仕組み・シェル差・終了コード",
+        "sids": ["terminal"],
+        "html": "<p><code>python</code> と打つだけでフルパス（例：<code>C:\\Users\\...\\python.exe</code>）を書かずに起動できるのは、OSが環境変数 <strong><code>PATH</code></strong> に登録されたフォルダを上から順に探してくれるからです。</p><table><thead><tr><th>項目</th><th>Windows PowerShell 5.1</th><th>Bash / macOS・Linux</th></tr></thead><tbody><tr><td>実行体の場所を調べる</td><td><code>where.exe python</code></td><td><code>which python3</code></td></tr><tr><td>前のコマンドが成功したか</td><td><code>$LASTEXITCODE</code>（0が成功）</td><td><code>$?</code>（0が成功）</td></tr><tr><td>成功時だけ次に進む</td><td><code>cmd1; if ($LASTEXITCODE -eq 0) { cmd2 }</code></td><td><code>cmd1 &amp;&amp; cmd2</code></td></tr></tbody></table><p><strong>反例</strong>：同じPCにPythonを2回入れたとき、<code>PATH</code> の上側にある古い版が優先されてしまい、「新しい版を入れたはずなのにエラーが出る」ことがよくあります。まず場所を調べるコマンドで正体を特定してください。</p>"
+      },
+      {
+        "id": "venv-internals",
+        "title": "仮想環境の中身と「入ったはずなのに無い」原因",
+        "sids": ["env"],
+        "html": "<p>仮想環境（<code>.venv</code>）は魔法のコンテナや別OSではなく、実は<strong>「その案件用の <code>python</code> 起動入口と、専用の <code>site-packages</code> フォルダを持つ小さなディレクトリ」</strong>です。</p><table><thead><tr><th>よくある現象</th><th>本当の原因</th><th>直し方</th></tr></thead><tbody><tr><td>エディタ上で赤い波線が出る</td><td>VS Code等が別のPythonインタプリタを見ている</td><td>エディタ右下のインタプリタ選択を <code>.venv</code> に合わせる</td></tr><tr><td><code>pip list</code> に出ているのに <code>ModuleNotFoundError</code></td><td><code>pip</code> と <code>python</code> が別環境を指している</td><td>常に <code>python -m pip</code> を使う</td></tr><tr><td>GitHubに <code>.venv</code> ごと上げて巨大化</td><td><code>.gitignore</code> 未設定</td><td><code>.venv/</code> は共有せず <code>requirements.txt</code> だけ共有する</td></tr></tbody></table>"
+      },
+      {
+        "id": "reproducibility",
+        "title": "再現性とバージョン固定・ロックファイル",
+        "sids": ["packages", "install"],
+        "html": "<p>「自分のPCでは動いたのに、チームメンバーや1年後の自分では動かない」を防ぐには、<strong>利用するPythonの版と外部パッケージの版を記録して揃える</strong>ことが欠かせません。</p><table><thead><tr><th>書き方</th><th>再現性</th><th>用途・特徴</th></tr></thead><tbody><tr><td><code>requests</code>（版指定なし）</td><td>低い</td><td>再インストール時に破壊的変更を取り込み得る</td></tr><tr><td><code>requests&gt;=2.31,&lt;3</code></td><td>中程度</td><td>ライブラリ作成時の許容範囲の記述</td></tr><tr><td><code>requests==2.32.3</code>（ロック）</td><td>高い</td><td>アプリ・教材の動作確認済み状態をそのまま再現</td></tr></tbody></table><p>なお、<strong>直接使うライブラリ</strong>と、その裏で自動で入る<strong>間接的な依存ライブラリ</strong>は区別して管理すると保守しやすくなります。</p>"
+      },
+      {
+        "id": "ai-install-audit",
+        "title": "AIが提案した pip 手順の監査チェック",
+        "sids": ["install"],
+        "html": "<p>外部パッケージの追加は「他人が書いたコードを自分のPCで動かす行為」です。AIが <code>pip install ...</code> を提示したら、実行前に次の4点を必ず確認します。</p><ol><li><strong>本当に外部パッケージが必要か</strong>：標準ライブラリ（<code>pathlib</code>, <code>csv</code>, <code>json</code>, <code>re</code>, <code>sqlite3</code>, <code>unittest</code>）だけで足りませんか。</li><li><strong>実在し、名前が正確か</strong>：AIが存在しない名前や似た偽名を混ぜる（ハルシネーション）リスクを避けるため、公式サイトやPyPIで確認する。</li><li><strong>仮想環境の中へ入れているか</strong>：<code>python -m pip</code> を使い、システム全体のPythonを壊さない。</li><li><strong>管理者権限（<code>sudo</code>等）や怪しいスクリプト実行を含まないか</strong>：通常の学習・開発でむやみに管理者権限での <code>pip install</code> は行わない。</li></ol>"
+      }
+    ]
+  }
+}
