@@ -383,6 +383,153 @@
         "c18_package"
       ],
       "source": "https://docs.python.org/ja/3/library/venv.html"
+    },
+    "p2_virtual_memory": {
+      "name": "仮想記憶",
+      "en": "virtual memory",
+      "kind": "OS機構",
+      "category": "実行環境・Git",
+      "definition": "OSとハードウェアが連携し、実行中の各プロセスに対して実際の物理RAMとは独立した連続なアドレス空間を提供するメモリ管理機構。",
+      "explain": "異なるプロセスが同じ仮想番地を使っても物理メモリの別領域へ割り当てられるため、互いの変数を壊さずに済む。また物理RAMが不足した際は一部を一時的にストレージへ退避する。",
+      "example": "同じ app.py を2つ同時起動しても、プロセス①の変数 x とプロセス②の変数 x が別の領域で安全に動作する。",
+      "section": "B01",
+      "level": "基礎",
+      "related": [
+        "memory",
+        "ram",
+        "process",
+        "storage",
+        "os"
+      ],
+      "source": "http://ostep.org/"
+    },
+    "p2_kernel": {
+      "name": "カーネル",
+      "en": "OS kernel",
+      "kind": "ソフトウェア",
+      "category": "実行環境・Git",
+      "definition": "OSの中核を担うプログラムであり、CPU時間の配分・メモリ保護・ストレージ入出力・周辺機器制御などの特権処理を直接管理する部分。",
+      "explain": "通常のPythonプロセスは直接ハードウェアを触れず、カーネルへ依頼（システムコール）を出してファイルを開いたりメモリを確保したりする。",
+      "example": "Pythonで `open('sales.csv')` を呼ぶと、裏側でOSカーネルがファイル権限と実位置を確認して中身を渡す。",
+      "section": "B01",
+      "level": "基礎",
+      "related": [
+        "os",
+        "process",
+        "cpu",
+        "memory",
+        "p2_virtual_memory"
+      ],
+      "source": "http://ostep.org/"
+    },
+    "p2_filesystem": {
+      "name": "ファイルシステム",
+      "en": "filesystem",
+      "kind": "機構",
+      "category": "実行環境・Git",
+      "definition": "SSDやHDDなどのストレージ上に並んだ0と1のデータ列を、ファイル名・ディレクトリ階層・サイズ・更新日時・権限を持つ「ファイルとフォルダ」として構造化し永続化する仕組み。",
+      "explain": "電源を切ってもデータが消えずに名前で取り出せるのは、ファイルシステムが物理的な記録位置と階層管理を肩代わりしているためである。",
+      "example": "Windowsの NTFS や macOS の APFS、Linux の ext4 などが代表的なファイルシステムである。",
+      "section": "B01",
+      "level": "基礎",
+      "related": [
+        "storage",
+        "ssd",
+        "c14_directory",
+        "c14_path",
+        "p2_permission"
+      ],
+      "source": "http://ostep.org/"
+    },
+    "p2_pathlib": {
+      "name": "pathlib.Path",
+      "en": "pathlib.Path",
+      "kind": "標準モジュール",
+      "category": "Python・標準ライブラリ",
+      "definition": "ファイルシステムのパスを単なる文字列ではなく専用オブジェクトとして扱い、OS差（区切り文字 `\\` と `/`）を吸収して結合・正規化・読み書きを行えるPython標準ライブラリのクラス。",
+      "explain": "演算子 `/` で階層を結合でき、`resolve()` で `..` を解決した絶対パスを得られ、`is_relative_to()` で基準フォルダ外への脱出を検査できる。",
+      "example": "`base = Path(__file__).resolve().parent; csv_path = base / 'data' / 'sales.csv'`",
+      "section": "B01",
+      "level": "基礎",
+      "related": [
+        "c14_path",
+        "c14_absolute",
+        "c14_relative",
+        "c14_cwd",
+        "p2_path_traversal"
+      ],
+      "source": "https://docs.python.org/ja/3/library/pathlib.html"
+    },
+    "p2_line_ending": {
+      "name": "改行コード",
+      "en": "newline / line ending (CRLF vs LF)",
+      "kind": "データ表現",
+      "category": "文字コード",
+      "definition": "テキストデータにおいて行の終わりを示す制御文字の組み合わせ。主にWindows系で使われる CRLF（`\\r\\n`）と、macOS・Linux系で標準の LF（`\\n`）がある。",
+      "explain": "見た目上は同じ改行でもバイト列としては異なるため、Gitの差分で「全行変更」と誤認されたり、シェルで不要な `\\r` が悪さをしたりすることがある。",
+      "example": "Pythonでファイルを書き出す際、`open(..., newline='\\n', encoding='utf-8')` のように改行規則を揃えられる。",
+      "section": "B01",
+      "level": "基礎",
+      "related": [
+        "encoding",
+        "c17_utf8",
+        "c14_diff"
+      ],
+      "source": "https://docs.python.org/ja/3/library/functions.html#open"
+    },
+    "p2_path_traversal": {
+      "name": "パストラバーサル",
+      "en": "path traversal",
+      "kind": "脆弱性",
+      "category": "セキュリティ",
+      "definition": "外部からの入力に含まれる `..` や絶対パスを検証せずに結合することで、本来許可されたディレクトリの上位や別の重要ファイルへ読み書きが到達してしまう設計上の欠陥。",
+      "explain": "たとえば利用者入力 `name` に `../../secret.txt` を渡されると想定外のファイルを破壊・漏洩する。`resolve()` で正規化した後に `is_relative_to(基準ディレクトリ)` で境界外を拒否して防ぐ。",
+      "example": "`target = (base / name).resolve(); if not target.is_relative_to(base): raise ValueError(...)`",
+      "section": "B01",
+      "level": "基礎",
+      "related": [
+        "p2_pathlib",
+        "c14_relative",
+        "c14_absolute",
+        "c25_2_1"
+      ],
+      "source": "https://docs.python.org/ja/3/library/pathlib.html"
+    },
+    "p2_permission": {
+      "name": "パーミッション",
+      "en": "file permissions",
+      "kind": "OS機能",
+      "category": "セキュリティ",
+      "definition": "ファイルやディレクトリに対して、誰が読み取り（read）・書き込み（write）・実行（execute）を行えるかを定めるOSのアクセス権限設定。",
+      "explain": "存在しないパスへのアクセス（`FileNotFoundError`）とは異なり、ファイルは存在するが操作権限がない場合は Python で `PermissionError` が発生する。",
+      "example": "読み取り専用ファイルや他ユーザーの保護領域へ `'w'` で書こうとすると `PermissionError` になる。",
+      "section": "B01",
+      "level": "基礎",
+      "related": [
+        "p2_filesystem",
+        "p2_kernel",
+        "c25_2_1",
+        "exception"
+      ],
+      "source": "http://ostep.org/"
+    },
+    "p2_process_id": {
+      "name": "プロセスID（PID）",
+      "en": "process ID (PID)",
+      "kind": "識別子",
+      "category": "実行環境・Git",
+      "definition": "OSが起動中の各プロセスを区別するために一時的に割り当てる正の整数番号。",
+      "explain": "同じPythonファイルを同時に2回起動してもそれぞれ別のPIDが振られ、別のメモリ領域を持つ。プログラムが終了するとそのPIDの割り当ても終わる。",
+      "example": "Pythonでは `import os; os.getpid()` で自分自身のプロセスIDを確認できる。",
+      "section": "B01",
+      "level": "基礎",
+      "related": [
+        "process",
+        "os",
+        "p2_kernel",
+        "p2_virtual_memory"
+      ],
+      "source": "https://docs.python.org/ja/3/library/os.html"
     }
   },
   "brief": {
@@ -406,7 +553,15 @@
     "p2_pypi": "世界中の開発者がPython用の便利部品（外部パッケージ）を公開している公式の倉庫サイトです。`pip install` は普段ここから部品を取ってきますが、偽物や誤字名を入れないよう確認が大切です。",
     "p2_wheel": "あらかじめ組み立て済みの状態で配布されるPythonパッケージの完成品パック（`.whl`）です。利用者のPCで組み立て直す手間が省けるため、速くてエラーが起きにくいのが特徴です。",
     "p2_global_env": "案件ごとに分けず、パソコン全体で共用する「1つの大きな道具箱」状態のPython環境です。ここへ直接ライブラリをどんどん入れると、案件Aと案件Bのバージョン要求がぶつかって壊れやすくなります。",
-    "p2_site_packages": "`pip install` した外部ライブラリが実際に保存される専用フォルダです。仮想環境（`.venv`）を使うと案件ごとに別の `site-packages` が作られるため、部品同士が混ざりません。"
+    "p2_site_packages": "`pip install` した外部ライブラリが実際に保存される専用フォルダです。仮想環境（`.venv`）を使うと案件ごとに別の `site-packages` が作られるため、部品同士が混ざりません。",
+    "p2_virtual_memory": "起動している各アプリ（プロセス）に「自分専用のメモリ空間」を見せるOSの仕組みです。おかげで2つのアプリがぶつかって変数を壊すことがなく、メモリが足りないときは一部を一時的にSSDへ逃がせます。",
+    "p2_kernel": "OSの中で一番中心にいて、CPU・メモリ・ファイルの読み書きを取り仕切る「司令塔」です。Pythonがファイルを開くときも、裏でカーネルにお願いして安全に中身をもらっています。",
+    "p2_filesystem": "SSDの中の膨大な0と1のデータを、「フォルダ階層・ファイル名・サイズ」という人間が分かる形に整理して保存する仕組みです。電源を切ってもファイルを探し出せるのはこのおかげです。",
+    "p2_pathlib": "ファイルの道順（パス）を文字の足し算ではなく安全な専用部品として扱うPython標準の道具です。`/` でつなぐだけで Windows の `\\` と Mac/Linux の `/` の違いを自動で吸収してくれます。",
+    "p2_line_ending": "1行の終わりを表す見えない目印のルールです。Windowsでは `CRLF`、MacやLinuxでは `LF` が標準なので、OSをまたいでテキストを扱うと文字数やGit差分のズレの原因になります。",
+    "p2_path_traversal": "ファイル名に `../`（1つ上のフォルダ）などを紛れ込ませて、本来触らせてはいけない別フォルダの重要ファイルまで読んだり書き換えたりされてしまう危険なバグです。`resolve()` と `is_relative_to()` で防ぎます。",
+    "p2_permission": "「このファイルを読んでいいか／書き換えていいか／実行していいか」をOSが決める通行証のルールです。権限が足りないファイルを開こうとすると `PermissionError` が出ます。",
+    "p2_process_id": "今パソコンの中で動いている1つ1つのプログラム実行（プロセス）に、OSが管理用に付けた番号（例：`1042`）です。同じプログラムを2回起動すると別々のPIDになります。"
   },
   "details": {
     "p2_git_conflict": "コンフリクトは「同じファイルの同じ行（または隣接行）」を2つのブランチで別々に変更したときに起きる。Gitは安全な方に勝手に上書きしてデータを失わせないため、あえてマージ処理を中断し、対象ファイルに `<<<<<<< HEAD`（今いるブランチ側）・`=======`（区切り）・`>>>>>>> ブランチ名`（取り込む側）という印を書き込む。解消時は印の3行を残さないように注意し、修正後に必ずテストを実行してから `git add` → `git commit` で完了させる。なお、そもそも作業を中断してマージ前へ戻したい場合は `git merge --abort` が使える。",
@@ -429,6 +584,14 @@
     "p2_pypi": "`PyPI`（https://pypi.org/）には数十万件のパッケージが公開されているが、登録のハードルが低いため「有名ライブラリに1文字だけ似た悪意ある名前（タイポスクワッティング）」や、AIのハルシネーション（存在しない名前）を狙った偽パッケージが問題になる。`pip install` の前には、①標準ライブラリで代替できないか ②PyPIページに十分な利用実績・更新履歴・ソースURLがあるか ③配布名と `import` 名が一致しているか（例：`Pillow` → `PIL`）を確かめる。",
     "p2_wheel": "Pythonの配布物には主に `.whl`（wheel＝ビルド済み）と `.tar.gz`（sdist＝ソースコード配布）の2形式がある。数値計算ライブラリのように内部でC/C++/Rustを使うパッケージでは、利用者の環境向けの wheel がPyPIに用意されていると数秒で導入できるが、適合する wheel が無いと手元でのビルドが必要になりコンパイラ不足エラーが起きやすい。これが「古い／最新すぎるPython版でインストール失敗する」典型原因である。",
     "p2_global_env": "たとえば案件Aが `requests==2.32.3` を必要とし、案件Bが古い仕様上 `requests==2.28.1` を必要とする場合、グローバル環境だけでは同時に1つの版しか置けないため片方が必ず壊れる。さらにOS自体が内部スクリプトでグローバルPythonに依存しているLinux環境などでは、管理者権限で `pip` を実行するとOS機能を損なう危険もある（近年のPEP 668環境では直接インストールが既定で拒否される）。",
-    "p2_site_packages": "Pythonの `import 名前` は `sys.path` のリストを先頭から検索し、その中に `site-packages` が含まれることで外部パッケージを見つけられる。自分の環境にどんな外部パッケージが入っているか・実体がどこにあるかは、`python -m pip list` と `python -m pip show パッケージ名`（`Location:` 行）で正確に確認できる。"
+    "p2_site_packages": "Pythonの `import 名前` は `sys.path` のリストを先頭から検索し、その中に `site-packages` が含まれることで外部パッケージを見つけられる。自分の環境にどんな外部パッケージが入っているか・実体がどこにあるかは、`python -m pip list` と `python -m pip show パッケージ名`（`Location:` 行）で正確に確認できる。",
+    "p2_virtual_memory": "プログラム自身が物理RAMの何番地に配置されているかを直接意識する必要がないのは、OSとMMU（メモリ管理ユニット）が仮想アドレスから物理アドレスへ翻訳する仮想記憶を提供しているためである。各プロセスは独立したアドレス空間を持つため、同じ `app.py` を2つ同時起動しても変数 `count` が干渉しない。物理メモリ容量を超える領域が要求されると、使用頻度の低いページを一時的にSSD等のスワップ領域へ退避（ページアウト）して動作を継続する。",
+    "p2_kernel": "OSは大きくカーネル空間とユーザー空間に分かれる。私たちが書くPythonプログラムやターミナルはユーザー空間で動き、ファイルを開く・ネットワーク通信する・新しいプロセスを起動するといった特権的操作は、すべてシステムコールを通じてOSカーネルへ依頼する。もし1つのPythonスクリプトがバグで異常終了してもOS全体や他アプリが道連れにならないのは、カーネルが空間境界を保護しているためである。",
+    "p2_filesystem": "ファイルシステムは、ストレージのブロック上に「メタデータ（名前・所有者・サイズ・権限・更新日時・記録ブロック位置の一覧）」と「実データ」を分けて管理する。ファイルを開いた瞬間に `'w'` モードでゼロから上書きすると、処理途中で強制終了・停電が起きた際にメタデータと中身の整合が壊れたり空ファイルになったりしやすいため、重要データは別名の一時ファイルに書いてから置換（アトミックリネーム）するのが定石である。",
+    "p2_pathlib": "`pathlib` にはファイルシステムへ実際にアクセスしない `PurePath`（文字列計算用）と、実際の存在確認や読み書き（`exists()`, `read_text()`, `write_text()`, `mkdir()`）まで行える `Path`（具象パス）がある。スクリプト自身の場所基準で隣のファイルを読む定番イディオムは `Path(__file__).resolve().parent / 'data' / 'sales.csv'` であり、`resolve()` が `..` やシンボリックリンクも解決した絶対パスを返す。",
+    "p2_line_ending": "歴史的経緯により、Windowsでは復帰（CR=`\\r`, `0x0D`）と改行（LF=`\\n`, `0x0A`）の2バイト、macOS/LinuxではLFの1バイトを行末に使う。Pythonで通常テキストとして `open(..., newline=None)` で読むとOS差を自動で `\\n` に統一してくれるが、CSVの `csv` モジュール利用時は二重改行を防ぐため `newline=''` が必須となり、Gitでも `core.autocrlf` の設定で無関係な差分を防ぐ。",
+    "p2_path_traversal": "AIに保存関数を作らせると `Path('data') / user_name` のように外部入力をそのまま連結しがちである。しかし `user_name = '../../.env'` や `user_name = '/etc/passwd'` が渡ると（`Path` でも右辺が絶対パスなら左辺が捨てられる仕様がある！）、完全に外部へ脱出する。これを防ぐには `base = Path('data').resolve()`、`target = (base / user_name).resolve()` の両方を用意し、`target.is_relative_to(base)` が `True` であることを必ず検証する（Python 3.9+）。",
+    "p2_permission": "POSIX系では所有者（Owner）・グループ（Group）・その他（Others）の3者に対して読み取り(`r`)・書き込み(`w`)・実行(`x`)を管理し、WindowsのNTFSでもユーザー/役割ごとのアクセス制御リスト（ACL）で保護される。Windowsでよくある `PermissionError` には「そもそも権限がない」だけでなく「別アプリ（Excel等）がCSVを開いたままロックしている」ケースもある。",
+    "p2_process_id": "OSはプロセス管理テーブル上でPIDごとにメモリ地図・開いているファイル一覧（ファイル記述子）・作業ディレクトリ（cwd）・終了コードを管理する。親プロセス（例：ターミナル上のシェル）から `python main.py` を起動すると、新しい子プロセスが別PIDで生まれ、終わると終了コードを親へ返して消滅する。そのため子プロセスで `os.chdir()` しても親シェルの `cwd` は変わらない。"
   }
 }

@@ -3,19 +3,27 @@
   "chapterId": "B01",
   "chNum": 1,
   "title": "コンピュータ・OS・ファイル",
-  "partIntroHtml": "<div class=\"remix-part-intro-box\"><h2>第Ⅱ部「ソフトウェア開発とAI協働」へようこそ</h2><p>第Ⅰ部では、Pythonのコードが1行ずつどう動き、値・関数・クラス・ファイル処理がどう組み立てられるかを読み解きました。しかし実際の開発では、「コード自体は合っているのに自分のPCや別の環境で動かない」「相対パスで別ファイルを開いたら見つからない」「AIが提案した変更を安全に試して戻したい」といった、<strong>コードの外側の仕組み</strong>でつまずくことが多くあります。</p><p>第Ⅱ部では、OS・ファイル位置・端末・Git・設計・テスト・Web通信・SQL・セキュリティ・運用・AI協働までを、1章ごとに<strong>①本文・図解・実験・小確認 → ②独立した章末演習ページ（6問） → ③独立した詳細補足ページ</strong>の3段構成で順に学びます。</p><ul><li><strong>この版の範囲</strong>：まずは代表章 <strong>第1章「コンピュータ・OS・ファイル」</strong> を先行して3段構成で制作しています。第2章以降（B02〜B14）は順次展開前の固定参照資産として保全しています。</li></ul></div>",
+  "partIntroHtml": "<div class=\"remix-part-intro-box\"><h2>第Ⅱ部「ソフトウェア開発とAI協働」へようこそ</h2><p>第Ⅰ部では、Pythonのコードが1行ずつどう動き、値・関数・クラス・ファイル処理がどう組み立てられるかを読み解きました。しかし実際の開発では、「コード自体は合っているのに自分のPCや別の環境で動かない」「相対パスで別ファイルを開いたら見つからない」「AIが提案した変更を安全に試して戻したい」といった、<strong>コードの外側の仕組み</strong>でつまずくことが多くあります。</p><p>第Ⅱ部では、OS・ファイル位置・端末・Git・設計・テスト・Web通信・SQL・セキュリティ・運用・AI協働までを、1章ごとに<strong>①本文・図解・実践ラボ・実Python・小確認 → ②独立した章末演習ページ（現実的4択6問） → ③独立した詳細補足ページ</strong>の3段構成で学びます。</p><ul><li><strong>制作状況</strong>：第1〜3章（B01〜B03）をお手本水準で完成させ、第4〜6章以降も1章ずつ同じ品質基準へ引き上げています。</li></ul></div>",
   "chapterIntroHtml": "<p>第Ⅰ部の最後では、CSVを読み込んでJSONへ保存する小さなPythonプログラムを検証しました。けれど実際に自分のPCで動かすと、「<code>sales.csv</code> を開いたはずなのに <code>FileNotFoundError</code> になる」「プログラムの中で値を書き換えたのに、元のファイルが勝手に変わらない」といった戸惑いが起きます。</p><p>この章では、その土台にある2つの仕組み――<strong>①保存されたコード・実行中のプロセス・OSとハードウェアの分担</strong>と、<strong>②フォルダ階層・絶対パス/相対パス・作業ディレクトリ</strong>――を、図解・操作シミュレータ・実Python実験でつなげて理解します。</p>",
   "sections": {
     "computer-system": {
       "num": "1.1",
-      "pageIntro": "第Ⅰ部で読んだPythonコードが、実際のパソコンの中でどのように「実行中のプロセス」として立ち上がり、CPU・メモリ（RAM）・ストレージ・OSと役割を分担するかを確かめます。",
-      "bridgeHtml": "<p>第Ⅰ部では、Pythonのコードを「書かれた手順どおりに値を変化させるもの」として追いました。では、そのコードを保存したファイルを実行した瞬間、パソコンの中では何が起き、なぜ「保存したコード自体」は書き換わらないのでしょうか。この節では、<strong>保存されたコード・実行中の状態（プロセス）・OS・ハードウェア</strong>の役割を切り分けます。</p><p>身近なたとえとして、料理の<strong>レシピ本（ストレージ上のファイル）</strong>と、キッチンで材料を広げて調理する<strong>調理作業（RAM上のプロセス）</strong>を思い浮かべてみてください。レシピを見ながらカレーを作って鍋の量が変わっても、本に印刷された文字は書き換わりませんし、同じレシピで2つの鍋を同時に作れば、それぞれの鍋は別々の中身を持ちます。</p>",
-      "diagramHtml": "<p>下の図は、<code>app.py</code> という1つのファイルを2回起動したときの関係です。緑の箱が電源を切っても残る「ストレージ」、水色の枠がOSが別々に隔離する「実行中のプロセス（RAM上）」、矢印がデータの読込み・CPU実行・資源仲介を表します。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 210\" width=\"640\" height=\"210\" role=\"img\" aria-label=\"ストレージの保存コードとRAM上の独立プロセス、OS、CPUの関係図\"><rect x=\"16\" y=\"14\" width=\"172\" height=\"96\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"102\" y=\"36\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#164b2c\">ストレージ（SSD）</text><rect x=\"30\" y=\"48\" width=\"144\" height=\"48\" rx=\"6\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"102\" y=\"69\" text-anchor=\"middle\" font-size=\"11\" font-family=\"monospace\" fill=\"#164b2c\">app.py</text><text x=\"102\" y=\"86\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">count = 4（不変）</text><line x1=\"188\" y1=\"48\" x2=\"226\" y2=\"48\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b1-arr)\"/><line x1=\"188\" y1=\"82\" x2=\"226\" y2=\"82\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b1-arr)\"/><rect x=\"228\" y=\"14\" width=\"190\" height=\"44\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"323\" y=\"33\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">プロセス①（RAM上・独立）</text><text x=\"323\" y=\"49\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#14364a\">count = 4 → 5</text><rect x=\"228\" y=\"66\" width=\"190\" height=\"44\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"323\" y=\"85\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">プロセス②（RAM上・独立）</text><text x=\"323\" y=\"101\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#14364a\">count = 4（別領域）</text><rect x=\"446\" y=\"14\" width=\"178\" height=\"96\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"535\" y=\"38\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#5c3d06\">CPU（命令を実行）</text><text x=\"535\" y=\"62\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">1コアなら時分割で切替</text><text x=\"535\" y=\"80\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">複数コアなら同時実行も可</text><line x1=\"418\" y1=\"36\" x2=\"444\" y2=\"48\" stroke=\"#b7791f\" stroke-width=\"1.6\" marker-end=\"url(#b1-arr)\"/><line x1=\"418\" y1=\"88\" x2=\"444\" y2=\"74\" stroke=\"#b7791f\" stroke-width=\"1.6\" marker-end=\"url(#b1-arr)\"/><rect x=\"16\" y=\"130\" width=\"608\" height=\"62\" rx=\"8\" fill=\"#f7fafc\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"320\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">OS（Windows / macOS / Linux）</text><text x=\"320\" y=\"175\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">プロセスごとのメモリ保護・CPU時間の配分・ファイル読み書きの仲介</text><defs><marker id=\"b1-arr\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs></svg><figcaption>保存ファイル（SSD）と2つの独立プロセス（RAM）とOS・CPUの分担</figcaption></figure>",
-      "afterHtml": "<h3>PRIMMで確かめる：実行前の予測と1行ずつの確認</h3><p>下のコードは <code>count = 4</code> のファイルを実行する短い例です。実行前に「①画面には何が出るか ②同じファイルをすぐにもう一度実行すると何から始まるか」を予測してください。</p><pre><code>count = 4        # 1行目: このプロセスのRAM上で名前 count を 4 に結び付ける\ncount += 1       # 2行目: 4 に 1 を足した 5 へ付け替える（保存ファイルは不変）\nprint(count)     # 3行目: 標準出力へ 5 を渡す</code></pre><table><thead><tr><th>似た言葉・対立する概念</th><th>どこにあるか</th><th>電源を切ると？</th><th>誤解しやすい点（反例）</th></tr></thead><tbody><tr><td>保存したプログラム（<code>app.py</code>）</td><td>ストレージ（SSD）</td><td>残る</td><td>変数を再代入しても自動では書き換わらない</td></tr><tr><td>プロセス（実行中の実体）</td><td>RAM（OSが割り当て）</td><td>消える</td><td>同じファイルを2回起動すると別々のメモリを持つ</td></tr><tr><td>Python処理系（CPython）</td><td>SSD（実行時にRAMへ）</td><td>残る</td><td>Pythonという言語仕様そのものではなく動かすソフト</td></tr><tr><td>OS（基本ソフト）</td><td>SSD（起動時にRAMへ）</td><td>残る</td><td>アプリの内容や計算式を自動で正しくするわけではない</td></tr></tbody></table><p><strong>よくある誤解・反例</strong>：「<code>print(count)</code> で <code>5</code> が出たから、次に <code>app.py</code> を開いたとき <code>count = 5</code> になっているはずだ」と考えるのは誤りです。状態を次回も残したいときは、第Ⅰ部第15章で学んだように<strong>ファイルへ明示的に書き込む処理</strong>が必要です。また「変数が増えたからファイルサイズが増えた」というのも誤りです。</p><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-b01-supp=\"memory-hierarchy\">メモリ階層と仮想メモリ（なぜRAMは速くSSDは残るか）</button><button type=\"button\" data-b01-supp=\"process-isolation\">プロセス分離・強制終了とデータ保全</button></div>",
+      "terms": [
+        "p2_process_id",
+        "p2_kernel",
+        "p2_virtual_memory",
+        "p2_filesystem",
+        "process",
+        "os"
+      ],
+      "pageIntro": "Pythonのコードを書いた「保存ファイル」と、実行した瞬間に立ち上がる「プロセス」の決定的な違いを、CPU・RAM（仮想記憶）・ストレージ（ファイルシステム）・OSカーネルの分担から解き明かします。",
+      "bridgeHtml": "<p>第Ⅰ部では、Pythonコードを「上から順に値を計算して表示する手順」として追ってきました。しかし自分のパソコンの中で実際に <code>app.py</code> を動かすと、初心者が必ず引っかかる不思議な現象に出会います。それは<strong>「プログラムの中で <code>count += 1</code> と変数を増やして画面に <code>5</code> を表示したのに、もう1回動かすとまた <code>4</code> から始まる」</strong>という現象です。</p><p>なぜ保存されたファイル自体は書き換わらないのでしょうか。そしてなぜ同じ <code>app.py</code> を2つの画面で同時に動かしても、互いの変数が混ざらないのでしょうか。それを理解するカギが、<strong>①ストレージ上の保存コード</strong>、<strong>②RAM上の実行中プロセス</strong>、<strong>③OSカーネルによる資源保護</strong> の切り分けです。</p><p>日常のキッチンでたとえるなら、<strong>ストレージ（SSD）</strong>は本棚にしまった印刷済みの<strong>レシピ本</strong>、<strong>プロセス（RAM）</strong>はレシピを見ながらキッチンに広げた<strong>調理中の鍋と材料</strong>、そして <strong>OSカーネル</strong>は調理場ごとの場所と火加減を安全に取り仕切る<strong>厨房長</strong>です。鍋の中身をどれだけかき混ぜても（RAM上で変数を変えても）、本棚のレシピ本の文字（SSDの <code>app.py</code>）は1文字も変わりませんし、2つ目の鍋を出せば別の料理が独立して進みます。</p>",
+      "diagramHtml": "<p>まず<strong>図1（1つのファイルから2つのプロセスが動く仕組み）</strong>を見てください。緑の箱が電源を切っても残る永続的なストレージ、水色がプロセスID（PID）ごとに隔離されたRAM上のメモリ空間です。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 660 212\" width=\"660\" height=\"212\" role=\"img\" aria-label=\"ストレージの保存コードとRAM上の独立プロセス・OS・CPUの関係図\"><defs><marker id=\"b1-arr\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs><rect x=\"12\" y=\"14\" width=\"184\" height=\"100\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"104\" y=\"36\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#164b2c\">ストレージ（SSD・永続）</text><rect x=\"24\" y=\"48\" width=\"160\" height=\"54\" rx=\"6\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"104\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" font-family=\"monospace\" fill=\"#164b2c\">app.py (ファイル)</text><text x=\"104\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">count = 4（自動では不変）</text><line x1=\"196\" y1=\"48\" x2=\"232\" y2=\"40\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b1-arr)\"/><line x1=\"196\" y1=\"84\" x2=\"232\" y2=\"90\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b1-arr)\"/><rect x=\"234\" y=\"14\" width=\"212\" height=\"46\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.6\"/><text x=\"340\" y=\"33\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">プロセス①（RAM・PID 1042）</text><text x=\"340\" y=\"50\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#14364a\">count = 4 → 5（別空間）</text><rect x=\"234\" y=\"68\" width=\"212\" height=\"46\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.6\"/><text x=\"340\" y=\"87\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">プロセス②（RAM・PID 2088）</text><text x=\"340\" y=\"104\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#14364a\">count = 4（独立・不干渉）</text><rect x=\"472\" y=\"14\" width=\"176\" height=\"100\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.6\"/><text x=\"560\" y=\"38\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#5c3d06\">CPU（計算実行）</text><text x=\"560\" y=\"62\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">1コアでも高速切替</text><text x=\"560\" y=\"82\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">複数コアなら並列動作</text><line x1=\"446\" y1=\"37\" x2=\"470\" y2=\"48\" stroke=\"#b7791f\" stroke-width=\"1.6\" marker-end=\"url(#b1-arr)\"/><line x1=\"446\" y1=\"91\" x2=\"470\" y2=\"76\" stroke=\"#b7791f\" stroke-width=\"1.6\" marker-end=\"url(#b1-arr)\"/><rect x=\"12\" y=\"130\" width=\"636\" height=\"68\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.6\"/><text x=\"330\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">OSカーネル（Windows / macOS / Linux）</text><text x=\"330\" y=\"176\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">仮想記憶によるメモリ隔離 ・ CPU時間の配分 ・ ファイルシステム経由の永続保存仲介</text></svg><figcaption>図1：ファイルシステム上のソースコード（SSD）と、OSカーネルが隔離する独立プロセス（RAM）</figcaption></figure><p>次に<strong>図2（なぜ「電源を切っても残す」には明示的な書き込みが要るか）</strong>です。変数の変更はRAM上で消えますが、OSへファイル書き込みを依頼すればSSD上に永続化されます。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 124\" width=\"640\" height=\"124\" role=\"img\" aria-label=\"RAM上の揮発データとSSDファイル永続化の違い図\"><defs><marker id=\"b1p-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#237043\"/></marker></defs><rect x=\"10\" y=\"16\" width=\"246\" height=\"92\" rx=\"8\" fill=\"#fff5f5\" stroke=\"#b83227\" stroke-width=\"1.6\"/><text x=\"133\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#991b1b\">RAM上の変数だけ（count += 1）</text><text x=\"133\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7a1c14\">読み書きは高速だが揮発性</text><text x=\"133\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#991b1b\">終了・停電すると完全に消滅</text><line x1=\"256\" y1=\"62\" x2=\"366\" y2=\"62\" stroke=\"#237043\" stroke-width=\"2\" marker-end=\"url(#b1p-a)\"/><text x=\"311\" y=\"48\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#166534\">write_text()</text><text x=\"311\" y=\"80\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">OSカーネル経由</text><rect x=\"368\" y=\"16\" width=\"262\" height=\"92\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"499\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#164b2c\">ストレージ上のファイル（data.txt）</text><text x=\"499\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" fill=\"#166534\">ファイルシステムが整理して保管</text><text x=\"499\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#166534\">再起動後もそのまま残る（永続）</text></svg><figcaption>図2：プロセス終了後も結果を残したいときだけ、ファイルシステムへ明示的に書き出して永続化する</figcaption></figure>",
+      "afterHtml": "<h3>PRIMMで確かめる：実行前の予測と1行ずつの確認</h3><p>下の2つのコードを見比べて、「次回実行時に何が起きるか」を予想してから実コードで確認してください。</p><pre class=\"r8-cmd-walkthrough\"><code># 例A：RAM上の状態だけが変わる（次回も count=4 から始まる）\ncount = 4\ncount += 1\nprint(count)     # 画面には 5 と出るが、app.py 自体は変わらない\n\n# 例B：ファイルシステムへ明示的に書き出す（次回も 5 を読み出せる）\nfrom pathlib import Path\nPath(\"saved.txt\").write_text(str(count), encoding=\"utf-8\")</code></pre><h3>概念の整理（似た言葉の役割とよくある誤解）</h3><table><thead><tr><th>似た言葉・概念</th><th>どこにあるか</th><th>電源を切ると？</th><th>初心者がやりがちな誤解</th></tr></thead><tbody><tr><td>保存したプログラム（<code>app.py</code>）</td><td>ストレージ（ファイルシステム）</td><td>残る（永続）</td><td>変数を書き換えるとソースも変わると思い込む</td></tr><tr><td>プロセス（PID付きの実行実体）</td><td>RAM（仮想記憶で隔離）</td><td>消える（揮発）</td><td>同じプログラムを2回起動すると同じ変数を使うと思う</td></tr><tr><td>Python処理系（CPython等）</td><td>ストレージ（実行時にRAMへ）</td><td>残る</td><td>Python言語仕様そのものではなく実行用ソフト</td></tr><tr><td>OSカーネル</td><td>OSの中核（起動中常駐）</td><td>本体はSSDに残る</td><td>コードの計算ミスや仕様バグを自動で直してくれるわけではない</td></tr></tbody></table><div class=\"r8-err-card\"><strong>よくある誤解・反例：「<code>print</code> で出たから保存された」「再起動したら変数が残っている」</strong><p><code>print(count)</code> は文字を画面（標準出力）へ流しただけで保存ではありません。また「エラーで強制終了したとき、<code>open(..., 'w')</code> で書き込み途中だったファイルが空になって消える」のも、書き込みが途中だったためです。重要データは <code>'x'</code> モードや一時ファイル経由で守ります。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-b01-supp=\"memory-hierarchy\">メモリ階層と仮想メモリ（なぜRAMは速くSSDは残るか）</button><button type=\"button\" data-b01-supp=\"process-isolation\">プロセス分離・強制終了とデータ保全</button></div>",
       "widget": {
         "kind": "process-sim",
-        "title": "操作図解｜同じファイルから2つのプロセスを動かす",
-        "desc": "ボタンを押して、プロセス①とプロセス②それぞれの RAM 状態と、ストレージ上の app.py の中身を比べてみてください。"
+        "title": "操作図解｜同じファイルから2つのプロセスを動かす＆永続化体験",
+        "desc": "プロセス①と②を別々に進めたあと、「data.txtへ保存」と「再起動」を押して、RAMの揮発性とSSDの永続性の違いを比べてみてください。"
       },
       "runnerExamples": [
         {
@@ -24,18 +32,29 @@
           "code": "import os, sys\nprint('プロセスID (PID):', os.getpid())\nprint('実行中の処理系:', sys.executable)\ncount = 4\ncount += 1\nprint('RAM上のcount:', count)"
         }
       ],
-      "reviewAnchors": ["memory-hierarchy", "process-isolation"]
+      "reviewAnchors": [
+        "memory-hierarchy",
+        "process-isolation"
+      ]
     },
     "paths": {
       "num": "1.2",
-      "pageIntro": "前の節の「プロセス」がファイルを開くとき、同じ名前のファイルが複数あるとどう見分けるのか。絶対パス・相対パス・作業ディレクトリ（cwd）の規則とOS差を整理します。",
-      "bridgeHtml": "<p>前の節で、保存されたファイルはストレージ（SSD）にあり、実行中のプロセスがOSを通して読み書きすることを見ました。しかしパソコンの中には <code>sales.csv</code> や <code>config.json</code> のような<strong>同じ名前のファイルがいくつも存在</strong>します。</p><p>この節では、住所のようにファイルの位置をただ一つに指す<strong>パス（絶対パス・相対パス）</strong>と、相対パスの出発点になる<strong>作業ディレクトリ（cwd）</strong>を読み解きます。日常で言えば、「東京都千代田区…（どこにいても同じ場所を指す＝絶対パス）」と「ここから右に2本目の角（今どこにいるかで指す場所が変わる＝相対パス）」の違いです。</p>",
-      "diagramHtml": "<p>下の図は、<code>/work/shop</code> と <code>/work/trial</code> の両方に <code>data/sales.csv</code> がある仮想配置です。青の矢印は <code>cwd = /work/shop</code> のときの相対パス <code>data/sales.csv</code>、橙の点線矢印は <code>..</code> で親（<code>/work</code>）へ戻ってから進む <code>../trial/data/sales.csv</code> を示します。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 215\" width=\"640\" height=\"215\" role=\"img\" aria-label=\"作業ディレクトリによる相対パスの解決先の違い図\"><rect x=\"16\" y=\"14\" width=\"608\" height=\"186\" rx=\"8\" fill=\"#f7fafc\" stroke=\"#94a3b8\"/><text x=\"32\" y=\"36\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">/ （ルートディレクトリ）</text><rect x=\"48\" y=\"48\" width=\"552\" height=\"138\" rx=\"8\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"64\" y=\"68\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">work/</text><rect x=\"74\" y=\"82\" width=\"232\" height=\"90\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.6\"/><text x=\"90\" y=\"103\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">shop/ （例: cwd はここ）</text><text x=\"90\" y=\"124\" font-size=\"11\" font-family=\"monospace\" fill=\"#1f2933\">├ main.py</text><text x=\"90\" y=\"144\" font-size=\"11\" font-family=\"monospace\" fill=\"#1d5d82\" font-weight=\"700\">└ data/sales.csv  ← ① shop側</text><text x=\"90\" y=\"162\" font-size=\"10\" fill=\"#1d5d82\">data/sales.csv の解決先</text><rect x=\"344\" y=\"82\" width=\"236\" height=\"90\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.6\"/><text x=\"360\" y=\"103\" font-size=\"11\" font-weight=\"700\" fill=\"#5c3d06\">trial/</text><text x=\"360\" y=\"124\" font-size=\"11\" font-family=\"monospace\" fill=\"#5c3d06\">└ data/sales.csv  ← ② trial側</text><text x=\"360\" y=\"146\" font-size=\"10\" fill=\"#7c5308\">../trial/data/sales.csv の解決先</text><text x=\"360\" y=\"162\" font-size=\"10\" fill=\"#7c5308\">（.. で /work へ1段戻る）</text><path d=\"M 210 82 Q 325 46 420 82\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"2\" stroke-dasharray=\"5 3\" marker-end=\"url(#p2-arr)\"/><defs><marker id=\"p2-arr\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#b7791f\"/></marker></defs></svg><figcaption>同じ文字列 data/sales.csv でも、作業ディレクトリ（cwd）が変わると指すファイルが変わる</figcaption></figure>",
-      "afterHtml": "<h3>OSごとのパス形式とよくあるバグ</h3><table><thead><tr><th>項目</th><th>Windows</th><th>macOS / Linux（POSIX）</th></tr></thead><tbody><tr><td>区切り文字</td><td><code>\\</code>（バックスラッシュ。<code>/</code> も多くは可）</td><td><code>/</code>（スラッシュのみ）</td></tr><tr><td>絶対パスの先頭</td><td><code>C:\\work\\shop</code> などドライブ文字＋<code>:\\</code></td><td><code>/work/shop</code> のように <code>/</code></td></tr><tr><td>現在地／1つ上</td><td><code>.</code> ／ <code>..</code></td><td><code>.</code> ／ <code>..</code></td></tr><tr><td>Pythonでの安全な扱い</td><td colspan=\"2\">文字列を手でつなぐ代わりに <strong><code>pathlib.Path</code></strong> を使う</td></tr></tbody></table><p><strong>よくある誤解・反例（AI生成コードで多発）</strong></p><ul><li><code>path = \"C:\\work\\new\\sales.csv\"</code> と普通の文字列で書くと、<code>\\n</code> が改行文字として解釈されてパスが壊れます（対策：<code>Path(...)</code> を使うか raw文字列 <code>r\"...\"</code>）。</li><li>「<code>main.py</code> の隣にある <code>data/sales.csv</code> はいつでも <code>open(\"data/sales.csv\")</code> で開ける」と思い込むのは危険です。端末の作業ディレクトリが <code>/work</code> にある状態から <code>python shop/main.py</code> を実行すると、<code>/work/data/sales.csv</code> を探して <code>FileNotFoundError</code> になります。スクリプト基準で探したいときは <code>Path(__file__).resolve().parent / \"data\" / \"sales.csv\"</code> のように書きます。</li></ul><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-b01-supp=\"os-paths-encoding\">OS別パス規則・空白・日本語・権限エラー</button><button type=\"button\" data-b01-supp=\"ai-path-audit\">AIが書いたパス処理の点検チェックリスト</button></div>",
+      "terms": [
+        "p2_pathlib",
+        "p2_path_traversal",
+        "p2_permission",
+        "p2_line_ending",
+        "c14_path",
+        "c14_cwd"
+      ],
+      "pageIntro": "同じ名前のファイルが複数あるときに迷わず指定するための「絶対パス」と「相対パス」、出発点となる「作業ディレクトリ（cwd）」、そしてOS差やパストラバーサル脆弱性を防ぐ pathlib.Path の正しい使い方を学びます。",
+      "bridgeHtml": "<p>前の節で、保存ファイルはストレージ（ファイルシステム）上に置かれ、プロセスがOSカーネルを通して読み書きすることを見ました。しかし実際の開発フォルダには <code>sales.csv</code> や <code>config.json</code> のような<strong>同じ名前のファイルがいくつも存在</strong>します。</p><p>このとき初心者が最も多く遭遇するのが、<strong>「自分のファイルのすぐ隣に <code>data/sales.csv</code> があるのに <code>FileNotFoundError</code> になる」</strong>という謎の現象です。なぜそれが起きるのか――原因は、相対パスの出発点が「スクリプトの場所」ではなく<strong>「いま端末が開いている作業ディレクトリ（cwd）」</strong>だからです。</p><p>日常でたとえるなら、<strong>絶対パス</strong>は「東京都千代田区…（どこから見ても同じ1か所）」、<strong>相対パス</strong>は「ここから右に2本目の角（<strong>今自分がどこに立っているか＝cwd</strong> によって辿り着く先が変わる）」という違いです。</p>",
+      "diagramHtml": "<p>まず<strong>図1（作業ディレクトリ <code>cwd</code> の違いによる解決先の変化）</strong>を見てください。同じ <code>data/sales.csv</code> という文字列でも、出発点が変わると別ファイルへ行き着くか見つからなくなります。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 215\" width=\"640\" height=\"215\" role=\"img\" aria-label=\"作業ディレクトリによる相対パスの解決先の違い図\"><defs><marker id=\"p2-arr\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#b7791f\"/></marker></defs><rect x=\"16\" y=\"14\" width=\"608\" height=\"186\" rx=\"8\" fill=\"#f7fafc\" stroke=\"#94a3b8\"/><text x=\"32\" y=\"36\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">/ （ルートディレクトリ）</text><rect x=\"48\" y=\"48\" width=\"552\" height=\"138\" rx=\"8\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"64\" y=\"68\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">work/</text><rect x=\"74\" y=\"82\" width=\"232\" height=\"90\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.6\"/><text x=\"90\" y=\"103\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">shop/ （例: cwd はここ）</text><text x=\"90\" y=\"124\" font-size=\"11\" font-family=\"monospace\" fill=\"#1f2933\">├ main.py</text><text x=\"90\" y=\"144\" font-size=\"11\" font-family=\"monospace\" fill=\"#1d5d82\" font-weight=\"700\">└ data/sales.csv ← ① shop側</text><text x=\"90\" y=\"162\" font-size=\"10\" fill=\"#1d5d82\">data/sales.csv の解決先</text><rect x=\"344\" y=\"82\" width=\"236\" height=\"90\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.6\"/><text x=\"360\" y=\"103\" font-size=\"11\" font-weight=\"700\" fill=\"#5c3d06\">trial/</text><text x=\"360\" y=\"124\" font-size=\"11\" font-family=\"monospace\" fill=\"#5c3d06\">└ data/sales.csv ← ② trial側</text><text x=\"360\" y=\"146\" font-size=\"10\" fill=\"#7c5308\">../trial/data/sales.csv の解決先</text><text x=\"360\" y=\"162\" font-size=\"10\" fill=\"#7c5308\">（.. で /work へ1段戻る）</text><path d=\"M 210 82 Q 325 46 420 82\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"2\" stroke-dasharray=\"5 3\" marker-end=\"url(#p2-arr)\"/></svg><figcaption>図1：同じ文字列 data/sales.csv でも、作業ディレクトリ（cwd）が変わると指すファイルが変わる</figcaption></figure><p>次に<strong>図2（<code>open(\"data/sales.csv\")</code> と <code>Path(__file__).resolve().parent</code> の決定的な違い）</strong>です。<code>/work</code> から <code>python shop/main.py</code> を実行したときの挙動を比べてください。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 660 132\" width=\"660\" height=\"132\" role=\"img\" aria-label=\"cwd基準のopenとPath(__file__)基準の比較図\"><rect x=\"10\" y=\"12\" width=\"310\" height=\"108\" rx=\"8\" fill=\"#fff5f5\" stroke=\"#b83227\" stroke-width=\"1.6\"/><text x=\"165\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#991b1b\">× cwd依存：open(\"data/sales.csv\")</text><text x=\"24\" y=\"58\" font-size=\"10\" font-family=\"monospace\" fill=\"#7a1c14\">cwd=/work から python shop/main.py</text><text x=\"24\" y=\"80\" font-size=\"10.5\" font-family=\"monospace\" fill=\"#991b1b\">探索 → /work/data/sales.csv</text><text x=\"165\" y=\"104\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#991b1b\">FileNotFoundError!</text><rect x=\"340\" y=\"12\" width=\"310\" height=\"108\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"495\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#166534\">○ 場所基準：Path(__file__).resolve().parent</text><text x=\"354\" y=\"58\" font-size=\"10\" font-family=\"monospace\" fill=\"#166534\">どこから呼んでも __file__ は /work/shop/main.py</text><text x=\"354\" y=\"80\" font-size=\"10.5\" font-family=\"monospace\" fill=\"#166534\">探索 → /work/shop/data/sales.csv</text><text x=\"495\" y=\"104\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#14532d\">実行場所に関係なく確実に開ける!</text></svg><figcaption>図2：設定や固定データを読むときは、cwd任せにせずスクリプト自身の位置（__file__）を基準にする</figcaption></figure>",
+      "afterHtml": "<h3>手を動かして覚える：<code>pathlib.Path</code> の安全な定石（公式準拠）</h3><p>Python公式ドキュメントの <code>pathlib</code> には、単なるパス文字列計算だけの <code>PurePath</code> と、実際にファイルを読み書きする <code>Path</code> があります。通常は後者の <strong><code>Path</code></strong> を使い、次のように書きます。</p><pre class=\"r8-cmd-walkthrough\"><code>from pathlib import Path\n\n# 1. いま実行中の .py ファイル自身の親フォルダを安全に取得する\nBASE_DIR = Path(__file__).resolve().parent\n\n# 2. スラッシュ / 演算子でOS差（\\ と /）を吸収して結合・読込\ncsv_path = BASE_DIR / \"data\" / \"sales.csv\"\ntext = csv_path.read_text(encoding=\"utf-8\")\n\n# 3. パストラバーサル対策：外部入力のファイル名が BASE_DIR の中に収まるか検証\nuser_name = \"../../secret.txt\"\ntarget = (BASE_DIR / user_name).resolve()\nif not target.is_relative_to(BASE_DIR):\n    raise ValueError(\"基準フォルダの外へのアクセスは禁止されています\")</code></pre><h3>OSごとのパス形式・文字・改行の違い比較表</h3><table><thead><tr><th>項目</th><th>Windows</th><th>macOS / Linux（POSIX）</th></tr></thead><tbody><tr><td>区切り文字</td><td><code>\\</code>（バックスラッシュ。<code>/</code> も多くは可）</td><td><code>/</code>（スラッシュのみ）</td></tr><tr><td>絶対パスの先頭</td><td><code>C:\\work\\shop</code>（ドライブ文字＋<code>:\\</code>）</td><td><code>/work/shop</code>（先頭が <code>/</code>）</td></tr><tr><td>標準の文字コード（注意）</td><td>古い環境や設定により <code>cp932</code> が既定の場合あり</td><td>原則 <code>UTF-8</code></td></tr><tr><td>標準の改行コード</td><td><code>CRLF (\\r\\n)</code></td><td><code>LF (\\n)</code></td></tr><tr><td>Pythonでの安全な扱い</td><td colspan=\"2\"><code>Path(...)</code> を使い、テキスト入出力時は必ず <strong><code>encoding=\"utf-8\"</code></strong> を明示する</td></tr></tbody></table><h3>初心者が必ず踏み抜く3つのパス事故</h3><div class=\"r8-err-card\"><strong>事故①：<code>\"C:\\work\\new\\sales.csv\"</code> のエスケープ崩壊</strong><pre>OSError: [Errno 22] Invalid argument: 'C:\\work\\x07ew\\sales.csv'  (や \\n で改行)</pre><p><strong>原因と直し方</strong>：Python文字列の中で <code>\\n</code> は改行、<code>\\t</code> はタブと解釈されます。<code>Path(\"C:/work/new/sales.csv\")</code> か raw文字列 <code>r\"C:\\work\\new\\sales.csv\"</code> を使います。</p></div><div class=\"r8-err-card\"><strong>事故②：ファイルは実在するのに <code>PermissionError</code></strong><p><strong>原因と直し方</strong>：<code>FileNotFoundError</code>（場所ズレ）とは違い、読み取り専用や別アプリ（Excel等）でロック中、またはOS保護フォルダへ書こうとしたときに出る<strong>パーミッション</strong>エラーです。</p></div><div class=\"r8-err-card\"><strong>事故③：<code>\"data/\" + user_name</code> によるパストラバーサル</strong><p>利用者が <code>\"../../secret.txt\"</code> を入力すると、許可外のファイルを読まれる危険があります（しかも <code>Path(\"data\") / \"/etc/passwd\"</code> のように右辺が絶対パスだと左辺 <code>data</code> が捨てられます！）。上の例3の <code>resolve().is_relative_to()</code> で必ず検査します。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-b01-supp=\"os-paths-encoding\">OS別パス規則・空白・日本語・権限エラー</button><button type=\"button\" data-b01-supp=\"ai-path-audit\">AIが書いたパス処理の点検チェックリスト</button></div>",
       "widget": {
         "kind": "path-sim",
-        "title": "操作図解｜作業ディレクトリ（cwd）と相対パスの解決シミュレータ",
-        "desc": "「いまいる場所（cwd）」と「指定したパス」を切り替えて、実際にどのファイルへ届くか（または見つからずエラーになるか）を確認してください。"
+        "title": "操作図解｜作業ディレクトリ(cwd) vs __file__基準 & パストラバーサル体験",
+        "desc": "「作業ディレクトリ」「指定パス」「基準（open(p) vs __file__）」を切り替えて解決結果の変化と ../../secret.txt の危険性を確認してください。"
       },
       "runnerExamples": [
         {
@@ -44,15 +63,18 @@
           "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    shop = root / 'work' / 'shop'\n    trial = root / 'work' / 'trial'\n    (shop / 'data').mkdir(parents=True)\n    (trial / 'data').mkdir(parents=True)\n    (shop / 'data' / 'sales.csv').write_text('shop側: 100', encoding='utf-8')\n    (trial / 'data' / 'sales.csv').write_text('trial側: 999', encoding='utf-8')\n    target = (shop / '../trial/data/sales.csv').resolve()\n    print('解決したパス末尾:', target.parts[-3:])\n    print('中身:', target.read_text(encoding='utf-8'))"
         }
       ],
-      "reviewAnchors": ["os-paths-encoding", "ai-path-audit"]
+      "reviewAnchors": [
+        "os-paths-encoding",
+        "ai-path-audit"
+      ]
     }
   },
   "chapterCheck": {
     "id": "B01-check",
     "num": "1.3",
-    "title": "第1章 章末演習（統合6問）",
-    "pageIntro": "保存ファイルとプロセス・OS・相対パス・絶対パス・作業ディレクトリを横断して確認します。予測・比較・バグ発見・境界条件・AI生成コード監査の6問に挑戦してください。",
-    "summaryHtml": "<ul><li><strong>コード（SSD）と状態（RAM）は別物</strong>：実行中に変数を変えても、通常は元のソースファイルは書き換わらない。</li><li><strong>プロセスごとに独立</strong>：同じプログラムを2回起動すると、OSが別々のメモリ領域を割り当てる。</li><li><strong>相対パスの意味は cwd 次第</strong>：<code>main.py</code> の保存場所と作業ディレクトリは一致するとは限らない。</li><li><strong>文字列結合より <code>pathlib.Path</code></strong>：区切り文字のOS差と <code>\\n</code> エスケープ事故を防げる。</li></ul>",
+    "title": "第1章 章末演習（統合6問・4択）",
+    "pageIntro": "保存ファイルとプロセス（PID・仮想記憶）・OSカーネル・絶対パス/相対パス・cwd vs __file__・Windowsの文字列エスケープと文字コード・AIパス処理監査を、現実的誤解に基づいた4択6問で確認します。",
+    "summaryHtml": "<ul><li><strong>コード（SSD）と状態（RAM）は別物</strong>：実行中に変数を変えても元のソースファイルは書き換わらず、残したい結果だけ明示的に書き出す。</li><li><strong>プロセスごとに独立</strong>：同じプログラムを2回起動すると別々のPIDと仮想記憶空間が割り当てられる。</li><li><strong>相対パスの基準は <code>cwd</code></strong>：固定ファイルを読むなら <code>Path(__file__).resolve().parent</code> を起点にする。</li><li><strong>安全対策</strong>：<code>pathlib.Path</code>・<code>encoding=\"utf-8\"</code>・<code>resolve().is_relative_to()</code> でOS差・文字化け・パストラバーサルを防ぐ。</li></ul>",
     "questions": [
       {
         "id": "B01-Q1",
@@ -60,107 +82,132 @@
         "required": true,
         "question": "<code>count = 4; count += 1; print(count)</code> を書いた <code>counter.py</code> を、端末Aと端末Bから別々に1回ずつ実行しました。実行後の状態として正しいものはどれですか？",
         "options": [
-          "端末Aの実行でファイル内の count が 5 に書き換わるため、端末Bは 6 を表示する",
-          "端末Aと端末Bは別々のプロセスとして RAM 上で状態を持つため、どちらも 5 を表示し、counter.py の中身は count = 4 のまま",
-          "OSが同じファイルを2回実行することを禁止するため、端末Bはエラーになる"
+          "端末Aの実行でファイル内の count が 5 に自動保存されるため、端末Bは 6 を表示する",
+          "端末Aと端末Bは別PIDのプロセスとして RAM（仮想記憶）上で状態を持つため、どちらも 5 を表示し counter.py の中身は count = 4 のまま",
+          "OSカーネルが同一ファイルの2重起動を禁止するため、端末Bの起動は PermissionError になる",
+          "print(count) は画面だけでなく自動で saved.txt も同時に生成するため、次は 5 から始まる"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。Pythonの変数への再代入は実行中プロセス（RAM）の状態を変えるだけで、ストレージ上の counter.py 自体は通常書き換わりません。したがって端末Bも count = 4 から始まり 5 を表示します。",
-          "正解です。保存ファイル（ストレージ）と実行中のプロセス（RAM）は別物です。同じファイルを2回起動するとOSが独立したメモリ領域を割り当てるため、どちらも 4 から計算して 5 を表示し、元の counter.py は変わりません。",
-          "正解は2番目です。OSは同じプログラムファイルを複数プロセスとして同時に動かすことを許可し、それぞれのメモリ領域を分離して管理します。エラーにはなりません。"
+          "変数の再代入はRAM上の作業領域を変えるだけで、ストレージ上の counter.py 自体は通常書き換わりません。",
+          "正解です！保存ファイル（ストレージ）とプロセス（RAM）は別物で、同じファイルを2回起動しても別々の空間で 4→5 を計算し、元のソースコードは不変です。",
+          "OSは同じプログラムファイルを複数プロセスとして同時起動でき、各プロセスに別PIDと独立メモリを割り当てます。",
+          "print() は標準出力へ文字を送るだけであり、ファイルへの保存には Path.write_text() 等の明示的な書き込み処理が必要です。"
         ],
-        "reviewTargets": ["computer-system"]
+        "reviewTargets": [
+          "computer-system"
+        ]
       },
       {
         "id": "B01-Q2",
         "kind": "予測・パス解決",
         "required": true,
-        "question": "<code>/work/shop/data/sales.csv</code> と <code>/work/trial/data/sales.csv</code> の両方があるとき、作業ディレクトリ（cwd）を <code>/work/shop/data</code> にした状態で <code>../../trial/data/sales.csv</code> を開くと、どのファイルを指しますか？",
+        "question": "<code>/work/shop/data/sales.csv</code> と <code>/work/trial/data/sales.csv</code> の両方があるとき、作業ディレクトリ（cwd）を <code>/work/shop/data</code> にした状態で <code>../../trial/data/sales.csv</code> を開くと、どれが選ばれますか？",
         "options": [
-          "/work/shop/data/sales.csv（元の位置のまま）",
-          "/work/trial/data/sales.csv（.. を2回たどって /work から進む）",
-          "/trial/data/sales.csv（ルート直下まで戻る）"
+          "/work/shop/data/sales.csv（元の現在地が優先される）",
+          "/work/trial/data/sales.csv（.. を2回たどり /work へ上がってから trial 側へ進む）",
+          "/trial/data/sales.csv（ルート / まで戻ってから進む）",
+          "現在のフォルダより上の階層には戻れないため、必ず SyntaxError になる"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。.. は1つ親のディレクトリを指します。/work/shop/data から1回目の .. で /work/shop、2回目の .. で /work へ上がり、そこから trial/data/sales.csv へ進みます。",
-          "正解です。基準が /work/shop/data のとき、1つ目の .. が /work/shop、2つ目の .. が /work を指すため、../../trial/data/sales.csv は /work/trial/data/sales.csv に解決されます。",
-          "正解は2番目です。ルート（/）まで戻るには .. が3回必要です。2回だと /work までしか戻りません。"
+          ".. は1つ親のディレクトリへ上がる記号なので、元の /work/shop/data には留まりません。",
+          "正解です！/work/shop/data → 1つ目の .. で /work/shop → 2つ目の .. で /work へ上がり、そこから trial/data/sales.csv に解決されます。",
+          "ルート（/）まで戻るには .. が3回必要です。2回なら /work まで戻ります。",
+          ".. で親階層へ上がるのは標準の相対パス仕様であり、SyntaxError にはなりません（ただし外部入力に含む場合はパストラバーサル対策が必須です）。"
         ],
-        "reviewTargets": ["paths"]
+        "reviewTargets": [
+          "paths"
+        ]
       },
       {
         "id": "B01-Q3",
         "kind": "比較・役割分担",
         "required": true,
-        "question": "プログラム・Python処理系・プロセス・OS の役割の組み合わせとして、もっとも正確な説明はどれですか？",
+        "question": "プログラム・Python処理系・プロセス・OSカーネルの役割分担として、最も正確な説明はどれですか？",
         "options": [
-          "OSが計算式の誤りを見つけて自動で直し、Python処理系がSSDの物理故障を修理する",
-          "Python処理系は言語の規則に沿ってコードを実行し、OSはCPU時間・メモリ保護・ファイル操作を仲介する",
-          "プロセスは電源を切っても残るソースファイルそのものの別名である"
+          "Python処理系が物理RAMやSSDの権限保護を行い、OSカーネルは Python の文法エラーを自動修正する",
+          "Python処理系がコードの規則に従って実行し、OSカーネルがCPU時間・仮想記憶の保護・ファイルシステム入出力を仲介する",
+          "プロセスとは SSD 上に置かれた Python ファイルの別名で、PCの電源を切っても同じPIDのまま残る",
+          "PurePath を使えば OSカーネルを介さずに直接ファイルの読み書きが完了する"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。OSは資源管理や入出力を仲介しますが、プログラムの意味や計算式の誤りを直してはくれません。またハードウェア故障の修理もソフトウェアの役割ではありません。",
-          "正解です。Pythonコードは手順を書いたファイル、処理系はそれを解釈・実行するソフトウェア、OSはCPU・RAM・ファイル操作などの資源を管理・仲介する基本ソフト、プロセスはOS上で動いている実行単位です。",
-          "正解は2番目です。電源を切っても残るのはストレージ上のファイルです。プロセスは実行中の状態を持つ単位であり、終了したり電源を切ったりするとRAM上の作業状態は消えます。"
+          "メモリ保護やファイル権限を管理するのは OSカーネルであり、プログラムの意味や文法誤りを自動修正する機能はありません。",
+          "正解です！ソースコードは手順書、処理系は解釈・実行役、OSカーネルは資源配分・保護・入出力の仲介役、プロセスはPID付きの実行単位です。",
+          "電源を切っても残るのは SSD 上のファイルです。プロセスとPIDは実行終了や電源断で消滅する揮発的な実行単位です。",
+          "PurePath はファイルシステムへアクセスしない純粋なパス文字列計算クラスです。実際の読み書きには Path と OSカーネルの仲介が必要です。"
         ],
-        "reviewTargets": ["computer-system"]
+        "reviewTargets": [
+          "computer-system"
+        ]
       },
       {
         "id": "B01-Q4",
-        "kind": "バグ発見",
+        "kind": "バグ発見・OS差",
         "required": true,
-        "question": "Windows向けに書いた <code>path = \"C:\\work\\new\\sales.csv\"</code> がエラーになる主な原因はどれですか？",
+        "question": "Windows向けに書いた <code>path = \"C:\\work\\new\\sales.csv\"</code> が予期しないパス文字列になって失敗しました。主な原因と最も現代的な修正はどれですか？",
         "options": [
-          "Windowsでは csv 拡張子のファイルは開けないため",
-          "\\n が「改行文字」として解釈され、実際のパス文字列が途中で壊れるため",
-          "ドライブ文字は小文字の c: でしか書けないため"
+          "Windowsでは .csv 拡張子を open() で読めないため、.txt に変える",
+          "\\n が「改行文字」として解釈されてパスが壊れたため、Path(\"C:/work/new/sales.csv\") または raw文字列 r\"...\" に直す",
+          "ドライブ文字を小文字の c: に変えて先頭に / を付ければ解決する",
+          "UTF-8 ではなく Shift_JIS で保存すれば \\n の解釈が無効になる"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。CSVファイルはWindowsでも問題なく扱えます。原因は文字列リテラル内のバックスラッシュ \\n です。",
-          "正解です。Pythonの通常の文字列では \\n は改行、\\t はタブなどのエスケープ記号として解釈されます。pathlib.Path を使うか、raw文字列 r\"C:\\work\\new\\sales.csv\" を使うことで防げます。",
-          "正解は2番目です。Windowsのドライブ文字は大文字 C: で書くのが一般的であり、原因は \\n のエスケープ解釈です。"
+          "CSVは通常のテキストファイルなので Windows でもそのまま open() できます。問題は文字列内の \\n です。",
+          "正解です！通常文字列リテラルでは \\n は改行、\\t はタブになります。pathlib.Path を使うか、先頭に r を付けた raw文字列で回避します。",
+          "ドライブ文字の大小は原因ではなく、直前の \\ が Python の文字列エスケープとして解釈されたことが原因です。",
+          "文字コードを変えても Python ソースコード上の文字列リテラルの \\n エスケープ規則は変わりません。"
         ],
-        "reviewTargets": ["paths"]
+        "reviewTargets": [
+          "paths"
+        ]
       },
       {
         "id": "B01-Q5",
-        "kind": "境界・例外",
+        "kind": "境界・cwdと__file__",
         "required": true,
-        "question": "<code>main.py</code> は <code>/work/shop/</code> に置かれており、隣の <code>data/sales.csv</code> を相対パス <code>\"data/sales.csv\"</code> で開くコードです。このとき <code>/work</code> を作業ディレクトリにして <code>python shop/main.py</code> と実行するとどうなりますか？",
+        "question": "<code>main.py</code> は <code>/work/shop/</code> に置かれており、同じフォルダ内の <code>data/sales.csv</code> を相対パス <code>\"data/sales.csv\"</code> で開くコードです。<code>/work</code> を作業ディレクトリにして <code>python shop/main.py</code> と実行したときの挙動はどれですか？",
         "options": [
-          "main.py の隣にある /work/shop/data/sales.csv が自動で開かれる",
-          "/work/data/sales.csv を探すため、そこにファイルがなければ FileNotFoundError になる",
-          "main.py が勝手に /work/shop へ移動して実行される"
+          "Pythonが実行時に自動で作業ディレクトリを /work/shop へ移動し、正常に開ける",
+          "cwd が /work のままのため /work/data/sales.csv を探しに行き FileNotFoundError になる。Path(__file__).resolve().parent 起点にするのが確実",
+          "相対パスではなく自動的に絶対パスとみなされ、ルート直下の /data/sales.csv を探す",
+          "ファイルは存在するが別フォルダから呼んだため必ず PermissionError になる"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。相対パスの基準は「スクリプトのある場所」ではなく「プロセスの作業ディレクトリ（cwd）」です。/work から実行したなら /work/data/sales.csv を探しに行きます。",
-          "正解です。作業ディレクトリが /work のままなので、\"data/sales.csv\" は /work/data/sales.csv と解釈されます。スクリプト基準で確実に開くには Path(__file__).resolve().parent を起点にします。",
-          "正解は2番目です。Pythonは実行時に作業ディレクトリをスクリプトの親フォルダへ自動変更しません。"
+          "Pythonは実行するスクリプトの場所へ cwd を自動で移しません。呼び出した側の作業ディレクトリがそのまま基準になります。",
+          "正解です！相対パスの基準は「スクリプトのある場所」ではなく「プロセスの cwd」です。同梱データを読むには Path(__file__).resolve().parent を基準にします。",
+          "先頭に / が付いていない文字列は相対パスとして cwd 基準で解決されます。",
+          "PermissionError はアクセス権限不足のエラーであり、探索パスにファイルが存在しない場合は FileNotFoundError になります。"
         ],
-        "reviewTargets": ["paths"]
+        "reviewTargets": [
+          "paths"
+        ]
       },
       {
         "id": "B01-Q6",
-        "kind": "AI生成コード監査",
+        "kind": "AI生成コード監査・防御",
         "required": true,
-        "question": "AIに「結果を保存する関数」を作らせたところ、次のコードが出ました。<br><code>def save(name, text):<br>&nbsp;&nbsp;with open(\"data/\" + name, \"w\") as f:<br>&nbsp;&nbsp;&nbsp;&nbsp;f.write(text)</code><br>実運用や他人のPCへ渡す前に指摘すべき改善点として<strong>もっとも適切</strong>なのはどれですか？",
+        "question": "AIに「結果を保存する関数」を作らせたところ、次のコードが出ました。<br><code>def save(name, text):<br>&nbsp;&nbsp;with open(\"data/\" + name, \"w\") as f:<br>&nbsp;&nbsp;&nbsp;&nbsp;f.write(text)</code><br>実運用や他人のPCへ渡す前に指摘すべき問題点として<strong>最も包括的かつ適切</strong>なのはどれですか？",
         "options": [
-          "1行ずつ動くので問題なし。そのまま使ってよい",
-          "cwd依存・OS依存の文字列結合・既存ファイルを消去する 'w' モード・encoding未指定・name に '..' が混ざる危険（パストラバーサル）を点検して直す必要がある",
-          "関数名が save なので必ずエラーになる"
+          "手元で1回エラーなく動いているなら問題ないためそのまま公開してよい",
+          "cwd依存・OS依存の文字列結合・既存内容を消す 'w'・encoding未指定・name に '..' や '/' が混ざるパストラバーサルの危険をすべて直す必要がある",
+          "関数名 save が Python の予約語と衝突して実行時に必ずエラーになるため改名する",
+          "with 構文を使わずに close() を省略するほうが安全に永続化できる"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。一見短く動きますが、作業ディレクトリが違うと別場所へ書き、既存データを黙って消去し（'w'）、文字コード差で文字化けし、name に '../重要ファイル' のような値が渡ると想定外の場所を上書きする危険があります。",
-          "正解です。AIコードは「手元で1回動く」だけで安全とは限りません。Pathで結合＋基準ディレクトリの明示、新規保存なら 'x' モード、encoding='utf-8' の指定、入力 name に '..' や区切り文字を含まないかの検証をセットで点検します。",
-          "正解は2番目です。save はPythonの予約語ではないため、名前自体はエラーの原因ではありません。"
+          "手元で1回動いても、cwdが違えば失敗し、既存データを 'w' で消し、encoding未指定でWindows/Mac間に差が出たり、'../../重要ファイル' で上書きされるパストラバーサルが残っています。",
+          "正解です！Path結合・基準ディレクトリの明示（resolve().is_relative_to() によるパストラバーサル防止）・encoding='utf-8'・必要なら 'x' モードの点検をセットで行います。",
+          "save は Python の予約語ではありません。問題はファイル操作の安全性・可搬性・入力検証の欠如です。",
+          "close() を忘れるとバッファに溜まったデータが SSD へ書き込まれない恐れがあり、with 構文は必ず維持すべき良い書き方です。"
         ],
-        "reviewTargets": ["paths", "computer-system"]
+        "reviewTargets": [
+          "paths",
+          "computer-system"
+        ]
       }
     ]
   },
@@ -168,32 +215,68 @@
     "id": "SUP-B01",
     "num": "1.補",
     "title": "第1章 補足学習（任意）",
-    "intro": "本文の土台をさらに深く理解するための独立教材です。仕組み・例外・OS差・AIコードの監査観点をまとめています。",
+    "intro": "メモリ階層と仮想記憶、プロセス隔離と安全な保存手順、Windows/MacのOS差と文字コード・改行コード、AI生成パス処理の防御チェックリストをまとめた独立教材です。",
     "topics": [
       {
         "id": "memory-hierarchy",
-        "title": "メモリ階層と仮想メモリ（なぜRAMは速くSSDは残るか）",
-        "sids": ["computer-system"],
-        "html": "<p>「全部SSDに入れれば電源を切っても消えないのに、なぜパソコンはわざわざRAM（メモリ）を積んでいるのか？」――その答えは<strong>読み書きの速さと仕組みのトレードオフ</strong>にあります。</p><table><thead><tr><th>記憶の階層</th><th>読み書きの目安（相対比較）</th><th>電源を切ると？</th><th>典型的な役割</th></tr></thead><tbody><tr><td>CPUレジスタ・キャッシュ</td><td>最速（CPUに直結）</td><td>消える</td><td>いま計算している数個のデータ</td></tr><tr><td>RAM（メインメモリ）</td><td>とても速い</td><td>消える（揮発性）</td><td>実行中のプロセス・変数・開いたデータ</td></tr><tr><td>ストレージ（SSD / HDD）</td><td>RAMよりずっと遅い</td><td>残る（不揮発性）</td><td>ソースファイル・写真・OS本体</td></tr></tbody></table><p><strong>仮想メモリとは</strong>：RAMが足りなくなったり、複数プロセスが「同じアドレス番号」を使おうとしたりしたときに、OSがプロセスごとに<strong>独立した見かけ上のメモリ地図</strong>を見せ、必要に応じて一部をSSDへ一時退避させる仕組みです。これにより、別々のアプリが互いの変数を勝手に壊さない安全性を保っています。</p><p><strong>反例（注意）</strong>：「RAMは電源を切ると消えるから、アプリを閉じれば作業内容は必ず消える」と断定してはいけません。自動保存機能を持つエディタは、裏側で定期的にSSDの一時ファイルへ書き出しているため復元できることがあります。</p>"
+        "title": "メモリ階層と仮想記憶（なぜRAMは速くSSDは残るか）",
+        "sids": [
+          "computer-system"
+        ],
+        "html": "<p>「全部SSDに入れれば電源を切っても消えないのに、なぜパソコンはわざわざ高価なRAM（メインメモリ）を積んでいるのか？」――その最大の理由は<strong>読み書きの速度差（桁違いの速さ）とデータの耐久性</strong>を両立させるためです。</p><table><thead><tr><th>記憶の階層</th><th>速さの目安（相対比較）</th><th>電源を切ると？</th><th>主な役割と例</th></tr></thead><tbody><tr><td>CPUレジスタ・キャッシュ</td><td>超高速（CPU内部に直結）</td><td>消える</td><td>いまこの瞬間に計算する数個〜数MBの値</td></tr><tr><td>RAM（メインメモリ）</td><td>とても高速</td><td>消える（揮発性）</td><td>起動中のプロセス・変数・開いたデータ一覧</td></tr><tr><td>ストレージ（SSD / HDD）</td><td>RAMよりずっと低速</td><td><strong>残る（不揮発性）</strong></td><td>プログラム本体・CSV/JSON・OSファイルシステム</td></tr></tbody></table><p>さらに重要なOSの仕組みが<strong>仮想記憶（バーチャルメモリ）</strong>です。もし物理RAMの番地をアプリが直接触れたら、アプリAのバグがアプリBやOS自身のメモリを上書きしてPC全体が即座に停止してしまいます。そこでOSカーネルは、プロセスごとに「自分専用に見える見かけ上のメモリ地図」を用意し、裏で物理RAMの空き領域へ翻訳して割り当てます。もしアプリを増やしすぎて物理RAMが足りなくなっても、今使っていない領域を一時的にSSDへ退避（スワップ）して動き続けられるのも仮想記憶のおかげです。</p><pre><code># RAM上のオブジェクトが「どのプロセスに閉じているか」を確かめる例\nimport os\nx = [1, 2, 3]\nprint('PID:', os.getpid(), 'Python側のオブジェクトID:', id(x))\n# 別の端末でもう一度実行すると別PIDになり、メモリ空間は交わらない</code></pre><p><strong>反例（注意）</strong>：「RAMは電源を切ると消えるから、アプリが落ちたら作業中の編集内容は何も残らない」と決めつけないでください。最近のテキストエディタやOfficeソフトは、裏側で数秒おきにSSDの一時ファイルへ自動保存しているため、そこから復元できることがあります。</p><p>メモリ不足でSSDへの退避（スワップ）が連続すると、PC全体が急に重くなる現象（スラッシング）が起きます。巨大CSVを丸ごとリストへ読み込む代わりに、1行ずつ処理する書き方（第Ⅰ部第16章）が速くて安全な理由もこのメモリ階層の差にあります。</p>"
       },
       {
         "id": "process-isolation",
-        "title": "プロセス分離・強制終了とデータ保全",
-        "sids": ["computer-system"],
-        "html": "<p>1つのアプリがフリーズしても、パソコン全体や別の音楽アプリが巻き添えで落ちないのは、OSが<strong>プロセス単位でメモリ空間と資源を分離</strong>しているためです。</p><table><thead><tr><th>状況</th><th>RAM上の作業状態</th><th>SSDに保存済みのファイル</th><th>書き込み途中のファイル</th></tr></thead><tbody><tr><td>正常終了</td><td>OSが回収して解放</td><td>変更なし（残る）</td><td>すべて確定して閉じる</td></tr><tr><td>強制終了・停電</td><td><strong>すべて失われる</strong></td><td>直前に確定した内容が残る</td><td><strong>途中まで・空になる恐れ</strong></td></tr></tbody></table><p>第Ⅰ部第15章で学んだ <code>'w'</code> モード（開いた瞬間に既存内容を消す）が怖い理由はまさにここです。書き込みの途中でプロセスが止まったり例外が出たりすると、元のデータまで失われるため、実務では「検証を先に済ませる → 別名・<code>'x'</code> モードや一時ファイル経由で保存する」という手順が基本になります。</p>"
+        "title": "プロセス分離・強制終了と壊れないファイル保存の原則",
+        "sids": [
+          "computer-system"
+        ],
+        "html": "<p>1つのアプリが固まって強制終了しても、ブラウザや別のPython作業まで巻き添えで消えないのは、OSカーネルが<strong>プロセスID（PID）ごとにメモリ空間・開いているファイル・実行権限を厳密に隔離</strong>しているためです。</p><table><thead><tr><th>終了のしかた</th><th>RAM上の変数・作業状態</th><th>既存の保存ファイル（SSD）</th><th><code>'w'</code> モードで書き込み途中のファイル</th></tr></thead><tbody><tr><td>正常終了</td><td>OSが回収して解放</td><td>変更前の内容が残る</td><td>バッファ内容まで確定して閉じる</td></tr><tr><td>例外終了・強制終了</td><td><strong>すべて消失</strong></td><td>無傷のまま残る</td><td><strong>空になる／途中切れで破損する危険</strong></td></tr></tbody></table><p>第Ⅰ部第15章で見た <code>open(path, 'w')</code> が本番データに対して怖い本当の理由がここにあります。<code>'w'</code> はファイルを開いた<strong>最初の瞬間</strong>に既存の中身を長さ0に消去するため、その直後にメモリ不足や停電・入力変換エラーでプログラムが止まると、新しいデータだけでなく<strong>元々入っていた大切なデータまで消えてしまいます</strong>。</p><pre><code># 安全な保存の基本パターン（検証 → 一時ファイル書込 → 置換）\nfrom pathlib import Path\n\ndef safe_write(target: Path, content: str) -&gt; None:\n    tmp = target.with_suffix(target.suffix + '.tmp')\n    tmp.write_text(content, encoding='utf-8')  # ここで失敗しても本物は無傷\n    tmp.replace(target)                        # 成功後に一気に差し替える</code></pre><p>このように一時ファイルに書き切ってから <code>replace()</code> すれば、もし保存途中でエラーが起きても元の <code>target</code> ファイルは壊れずに守られます。また新規出力が前提なら <code>'x'</code> モード（既存ファイルがあればエラーで止める）を選ぶことも有効な安全網です。</p><p>新規ファイルだけを作り、既存ファイルを上書きしたくない場面では <code>open(target, 'x', encoding='utf-8')</code> が有効です。既に同名ファイルがあれば <code>FileExistsError</code> で安全に停止し、誤消去を未然に防げます。</p>"
       },
       {
         "id": "os-paths-encoding",
-        "title": "OS別パス規則・空白・日本語・権限エラー",
-        "sids": ["paths"],
-        "html": "<p>手元のPCで動いたパス処理が、別のOSやチームメンバーの環境で壊れる原因の大半は、次の4つに集約されます。</p><table><thead><tr><th>落とし穴</th><th>問題が起きる例</th><th>安全な対処法</th></tr></thead><tbody><tr><td>区切り文字の違い</td><td><code>\"dir\\\\file.txt\"</code> をLinuxで実行</td><td><code>Path(\"dir\") / \"file.txt\"</code> を使う</td></tr><tr><td>大文字・小文字の区別</td><td>Linuxは <code>Data.csv</code> と <code>data.csv</code> を別物と扱う</td><td>ファイル名の大文字・小文字をコードと完全一致させる</td></tr><tr><td>空白・日本語を含むパス</td><td><code>C:\\Users\\山田 太郎\\a.txt</code> を端末で引用符なし指定</td><td>端末では <code>\"...\"</code> で囲み、Pythonでは <code>Path</code> を使う</td></tr><tr><td>権限エラーと不在エラー</td><td>読取り不可フォルダや書込み禁止場所への保存</td><td><code>FileNotFoundError</code> と <code>PermissionError</code> を分けて原因を読む</td></tr></tbody></table><p><strong>エスケープ事故の実例</strong>：普通の文字列 <code>\"C:\\\\temp\\\\new\"</code> ではなく <code>\"C:\\temp\\new\"</code> と書いてしまうと、<code>\\t</code> はタブ、<code>\\n</code> は改行になってしまいます。パスを扱うときは <code>pathlib.Path</code> を第一選択にしてください。</p>"
+        "title": "OS別パス規則・文字コード・改行コード・権限エラーの正体",
+        "sids": [
+          "paths"
+        ],
+        "html": "<p>自分のPCで完璧に動いていたファイル処理が、別の人のPCやクラウドサーバーへ移した瞬間に壊れる原因の大半は、「パス文字列」「文字コード」「改行コード」「権限（パーミッション）」の4つに集約されます。</p><table><thead><tr><th>落とし穴の種類</th><th>壊れる典型例</th><th>OS差の実態と安全な対策</th></tr></thead><tbody><tr><td>① パス区切りとエスケープ</td><td><code>\"C:\\temp\\new.txt\"</code> の <code>\\t</code>・<code>\\n</code> 誤解釈</td><td><code>pathlib.Path</code> を使い <code>/</code> 演算子で結合する</td></tr><tr><td>② 大文字・小文字の区別</td><td>コードは <code>Data.csv</code>、実ファイルは <code>data.csv</code></td><td>Windowsは同一扱いだがLinuxサーバーは別物でエラー。必ず完全一致させる</td></tr><tr><td>③ 文字コード既定値の違い</td><td><code>open('memo.txt')</code>（<code>encoding</code> 省略）</td><td>日本語Windowsの一部環境は既定が <code>cp932</code>。常に <code>encoding='utf-8'</code> を書く</td></tr><tr><td>④ 改行コード（CRLF vs LF）</td><td>CSV生成時の余分な空行・Git全行差分</td><td>Windowsは <code>\\r\\n</code>、Mac/Linuxは <code>\\n</code>。CSVは <code>newline=''</code> を明示</td></tr><tr><td>⑤ 権限とファイルロック</td><td>Excelで開いたままのCSVへ Python が書込</td><td>存在しないエラーではなく <code>PermissionError</code> が出る。ロック解除と保存先確認</td></tr></tbody></table><pre><code># 異なるOS・将来の環境でも同じ動作を保証するテキスト読込・書込\nfrom pathlib import Path\np = Path(__file__).resolve().parent / 'data' / '日本語 ファイル.csv'\ncontent = p.read_text(encoding='utf-8')   # 空白・日本語・OS差にすべて強い</code></pre><p>また「ファイルを指定したのに見つからない」と「権限がない」では意味がまったく異なります。<code>FileNotFoundError</code> なら <code>pwd</code> と実際のパス綴りを疑い、<code>PermissionError</code> なら「読み取り専用」「管理者領域」「Excelなど他プログラムによる使用中ロック」を疑うのが最短の切り分けです。</p>"
       },
       {
         "id": "ai-path-audit",
-        "title": "AIが書いたパス処理の点検チェックリスト",
-        "sids": ["paths", "computer-system"],
-        "html": "<p>AIにファイル処理やパス操作を生成させたときは、「手元で1回エラーなく動いた」で安心せず、次の5項目を順番に点検してください。</p><ol><li><strong>基準ディレクトリは明確か</strong>：<code>cwd</code> に依存せず、スクリプト基準なら <code>Path(__file__).resolve().parent</code> を起点にしているか。</li><li><strong>文字列の足し算をしていないか</strong>：<code>dir + \"/\" + name</code> ではなく <code>Path(dir) / name</code> を使っているか。</li><li><strong>上書き事故を防いでいるか</strong>：新規出力に <code>'w'</code> ではなく <code>'x'</code>（または事前確認）を使っているか。</li><li><strong>文字コードを指定しているか</strong>：テキストの読み書きで <code>encoding=\"utf-8\"</code> を明示しているか。</li><li><strong>外部入力に <code>..</code> や絶対パスが混ざらないか</strong>：利用者入力やCSVの値をそのままファイル名に連結していないか（意図しない場所を読み書きされる危険＝パストラバーサルの防止）。</li></ol><p><strong>境界テストの最小セット</strong>：①通常のファイル名 ②存在しないファイル ③別の作業ディレクトリからの実行 ④<code>..</code> を含む不正な名前 ⑤既存出力ファイルがある状態――この5通りを試すだけで、AI生成のパス処理バグの大半を見抜けます。</p>"
+        "title": "AIが書いたパス処理の5関所チェックとパストラバーサル防御",
+        "sids": [
+          "paths",
+          "computer-system"
+        ],
+        "html": "<p>AIにファイルの保存や読み込みをお願いすると、短くて読みやすいコードをすぐ出してくれます。しかしAI生成コードは「あなたのPCの特定の作業ディレクトリで1回動く」だけを前提にしやすく、実務や他環境で事故を起こす穴をそのまま残すことが珍しくありません。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 94\" width=\"640\" height=\"94\" role=\"img\" aria-label=\"AIのパス処理コードを点検する5つの関所図\"><rect x=\"6\" y=\"14\" width=\"116\" height=\"62\" rx=\"7\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"64\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">① 基準明示</text><text x=\"64\" y=\"59\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">__file__起点か</text><rect x=\"134\" y=\"14\" width=\"116\" height=\"62\" rx=\"7\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"192\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#5c3d06\">② Path結合</text><text x=\"192\" y=\"59\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7c5308\">+ ではなく /</text><rect x=\"262\" y=\"14\" width=\"116\" height=\"62\" rx=\"7\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"320\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#164b2c\">③ UTF-8明記</text><text x=\"320\" y=\"59\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#166534\">文字化け防止</text><rect x=\"390\" y=\"14\" width=\"116\" height=\"62\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"1.5\"/><text x=\"448\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">④ 破壊防止</text><text x=\"448\" y=\"59\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">安易な w 回避</text><rect x=\"518\" y=\"14\" width=\"116\" height=\"62\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"576\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#991b1b\">⑤ 境界検証</text><text x=\"576\" y=\"59\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#991b1b\">is_relative_to</text></svg><figcaption>図：AI生成のパスコードは、動かす前にこの5項目を順番に点検する</figcaption></figure><p>特に見落とされやすい罠が<strong>5番目のパストラバーサル（<code>is_relative_to</code> 検証の欠如）</strong>です。なんと <code>pathlib.Path</code> であっても、<code>Path(\"data\") / \"/etc/passwd\"</code> のように右辺に先頭 <code>/</code> やドライブ文字が来ると、左辺の <code>data</code> を捨てて右辺を採用します。そのため外部入力をファイル名に含めるときは、必ず次のように <code>resolve()</code> 後の包含チェックを行います。</p><pre><code>from pathlib import Path\n\nBASE = (Path(__file__).resolve().parent / 'data').resolve()\ndef safe_path(user_name: str) -&gt; Path:\n    target = (BASE / user_name).resolve()\n    if not target.is_relative_to(BASE):\n        raise ValueError(f'許可範囲外のパス: {user_name}')\n    return target</code></pre><p>最後に<strong>境界テストの最小5ケース</strong>（①通常の名前 ②存在しないファイル ③1階層上のcwdからの起動 ④<code>../</code> や先頭 <code>/</code> を含む不正入力 ⑤既に同名ファイルが存在する状態）で試せば、AI生成パス処理の重大な事故を防げます。</p><table><thead><tr><th>境界テストケース</th><th>確認できるバグ</th></tr></thead><tbody><tr><td>1階層上の <code>cwd</code> から起動</td><td><code>__file__</code> 未使用のパス失敗を検出</td></tr><tr><td><code>../../secret.txt</code> を入力</td><td><code>is_relative_to()</code> 欠如による脱出を検出</td></tr><tr><td>空白や日本語を含むパス</td><td>引用符漏れや <code>encoding='utf-8'</code> 省略を検出</td></tr><tr><td>既存出力ファイルがある状態</td><td><code>'w'</code> による無言上書き消去を検出</td></tr></tbody></table>"
       }
     ]
-  }
+  },
+  "references": [
+    {
+      "title": "Python 公式ドキュメント — pathlib（オブジェクト指向のファイルシステムパス）",
+      "url": "https://docs.python.org/ja/3/library/pathlib.html",
+      "role": "PurePath vs Path、Path(__file__).resolve()、is_relative_to()、encoding='utf-8' の正本"
+    },
+    {
+      "title": "Python 公式ドキュメント — os / open() / UTF-8 モード",
+      "url": "https://docs.python.org/ja/3/library/os.html",
+      "role": "os.getpid()、プロセスID、cwd、ファイルの読み書きモードとエンコーディング規定の正本"
+    },
+    {
+      "title": "Operating Systems: Three Easy Pieces (OSTEP) — Virtualization & Persistence",
+      "url": "http://ostep.org/",
+      "role": "プロセス隔離・仮想記憶・カーネル・ファイルシステム永続化の大学標準基礎教材"
+    }
+  ],
+  "newTerms": [
+    "p2_virtual_memory",
+    "p2_kernel",
+    "p2_filesystem",
+    "p2_pathlib",
+    "p2_line_ending",
+    "p2_path_traversal",
+    "p2_permission",
+    "p2_process_id"
+  ]
 }

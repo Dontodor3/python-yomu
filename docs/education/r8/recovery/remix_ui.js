@@ -2510,27 +2510,30 @@ function restoredFirstDemo(kind,d) {
     const box = r8el('section', 'r8-b01-widget');
     box.append(r8el('h3', '', widget.title), r8el('p', '', widget.desc));
     if (widget.kind === 'process-sim') {
-      const state = { p1: 4, p2: 4 };
+      const state = { p1: 4, p2: 4, saved: 4 };
       const controls = r8el('div', 'r8-b01-controls');
       const grid = r8el('div', 'r8-b01-grid');
       const out = r8el('div', 'r8-b01-output');
-      const b1 = r8button('プロセス①を +1 実行', () => { state.p1 += 1; draw('プロセス①の RAM だけが増えました。ストレージの app.py とプロセス②は不変です。'); });
-      const b2 = r8button('プロセス②を +1 実行', () => { state.p2 += 1; draw('プロセス②の RAM だけが増えました。ストレージの app.py とプロセス①は不変です。'); });
-      const br = r8button('両プロセスを終了して再起動', () => { state.p1 = 4; state.p2 = 4; draw('再起動しました。ストレージに保存された app.py（count = 4）から再び始まります。'); });
-      controls.append(b1, b2, br);
-      function draw(msg) {
+      const b1 = r8button('プロセス①を +1 実行', () => { state.p1 += 1; draw('プロセス①の RAM（PID 1042）だけが増えました。ストレージの app.py とプロセス②は不変です。', 'is-ok'); });
+      const b2 = r8button('プロセス②を +1 実行', () => { state.p2 += 1; draw('プロセス②の RAM（PID 2088）だけが増えました。同じファイルからでもメモリは分離されます。', 'is-ok'); });
+      const bw = r8button('①の結果を data.txt へ保存', () => { state.saved = state.p1; draw(`ストレージ上の data.txt へ count = ${state.saved} を永続化しました（電源を切っても残ります）。`, 'is-ok'); });
+      const br = r8button('両プロセスを終了して再起動', () => { state.p1 = 4; state.p2 = 4; draw('再起動しました。RAM上の変化は消え app.py（count = 4）から始まりますが、保存した data.txt は残っています。', ''); });
+      controls.append(b1, b2, bw, br);
+      function draw(msg, cls) {
         grid.innerHTML =
-          `<div class="r8-b01-card"><strong>ストレージ（app.py）</strong><code>count = 4</code><br><small>電源を切っても残る（不変）</small></div>` +
-          `<div class="r8-b01-card"><strong>プロセス①（RAM上）</strong><code>count = ${state.p1}</code><br><small>OSが隔離した実行領域</small></div>` +
-          `<div class="r8-b01-card"><strong>プロセス②（RAM上）</strong><code>count = ${state.p2}</code><br><small>プロセス①とは別の実行領域</small></div>`;
+          `<div class="r8-b01-card"><strong>ストレージ（SSD・永続）</strong><code>app.py: count = 4</code><br><code>data.txt: saved = ${state.saved}</code></div>` +
+          `<div class="r8-b01-card"><strong>プロセス①（RAM・PID 1042）</strong><code>count = ${state.p1}</code><br><small>OSが割り当てた仮想記憶領域</small></div>` +
+          `<div class="r8-b01-card"><strong>プロセス②（RAM・PID 2088）</strong><code>count = ${state.p2}</code><br><small>①とは完全に隔離された別領域</small></div>`;
+        out.className = 'r8-b01-output ' + (cls || '');
         out.textContent = msg;
       }
       draw('初期状態：どちらのプロセスもストレージの app.py から count = 4 を読み込んでいます。');
       box.append(controls, grid, out);
     } else if (widget.kind === 'path-sim') {
       const files = new Set(['/work/shop/main.py', '/work/shop/data/sales.csv', '/work/trial/data/sales.csv']);
+      const secretFiles = new Set(['/work/secret.txt', '/secret.txt']);
       const cwds = ['/work/shop', '/work/shop/data', '/work/trial', '/work', '/'];
-      const inputs = ['data/sales.csv', '../trial/data/sales.csv', '../../trial/data/sales.csv', '/work/shop/data/sales.csv', './sales.csv'];
+      const inputs = ['data/sales.csv', '../trial/data/sales.csv', '../../trial/data/sales.csv', '/work/shop/data/sales.csv', './sales.csv', '../../secret.txt'];
       const controls = r8el('div', 'r8-b01-controls');
       const l1 = r8el('label', '', '作業ディレクトリ (cwd): ');
       const selCwd = document.createElement('select'); selCwd.id = 'b01-cwd-select';
@@ -2540,7 +2543,12 @@ function restoredFirstDemo(kind,d) {
       const selPath = document.createElement('select'); selPath.id = 'b01-path-select';
       inputs.forEach((p) => selPath.add(new Option(p, p)));
       l2.append(selPath);
-      controls.append(l1, l2);
+      const l3 = r8el('label', '', '基準: ');
+      const selMode = document.createElement('select'); selMode.id = 'b01-base-select';
+      selMode.add(new Option('作業ディレクトリ (open(p))', 'cwd'));
+      selMode.add(new Option('main.py基準 (Path(__file__).parent / p)', 'file'));
+      l3.append(selMode);
+      controls.append(l1, l2, l3);
       const out = r8el('div', 'r8-b01-output');
       function resolvePosix(cwd, rel) {
         const parts = (rel.startsWith('/') ? rel : (cwd.replace(/\/+$/, '') + '/' + rel)).split('/');
@@ -2553,15 +2561,21 @@ function restoredFirstDemo(kind,d) {
         return '/' + stack.join('/');
       }
       function update() {
-        const cwd = selCwd.value, raw = selPath.value;
-        const abs = resolvePosix(cwd, raw);
+        const base = selMode.value === 'file' ? '/work/shop' : selCwd.value;
+        const raw = selPath.value;
+        const abs = resolvePosix(base, raw);
         const ok = files.has(abs);
+        const leaked = secretFiles.has(abs);
         out.className = 'r8-b01-output ' + (ok ? 'is-ok' : 'is-err');
-        const mode = raw.startsWith('/') ? '絶対パス（cwd の影響を受けない）' : '相対パス（cwd 基準で解決）';
-        out.innerHTML = `<strong>${esc(mode)}</strong><br>解決結果：<code>${esc(abs)}</code><br>${ok ? '存在するファイルに到達します。' : 'FileNotFoundError：この位置には sales.csv が存在しません。'}`;
+        const mode = raw.startsWith('/') ? '絶対パス（基準に依存しない）' : (selMode.value === 'file' ? '相対パス（main.py がある /work/shop 基準）' : '相対パス（cwd 基準で解決）');
+        const tail = leaked
+          ? '⚠ パストラバーサル警告！.. により許可領域 (/work/shop) の外にある /work/secret.txt へ脱出しました。resolve().is_relative_to() で拒否すべきです。'
+          : (ok ? '存在する目標ファイルに到達します。' : 'FileNotFoundError：この位置には sales.csv が存在しません。');
+        out.innerHTML = `<strong>${esc(mode)}</strong><br>解決結果：<code>${esc(abs)}</code><br>${esc(tail)}`;
       }
       selCwd.addEventListener('change', update);
       selPath.addEventListener('change', update);
+      selMode.addEventListener('change', update);
       update();
       box.append(controls, out);
     } else if (widget.kind === 'shell-sim') {

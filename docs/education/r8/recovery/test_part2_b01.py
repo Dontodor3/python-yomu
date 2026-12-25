@@ -29,11 +29,14 @@ def main():
         page.evaluate("() => { location.hash = '#b01/computer-system'; }")
         page.wait_for_selector("#sec-computer-system figure.remix-figure svg")
         assert page.locator(".r8-b01-widget").is_visible()
-        # Click process-sim buttons and verify RAM isolation & SSD immutability
+        # Click process-sim buttons and verify RAM isolation & SSD immutability + persistence
         page.get_by_role("button", name="プロセス①を +1 実行", exact=True).click()
         grid_txt = page.locator(".r8-b01-grid").inner_text()
         assert "count = 5" in grid_txt and "count = 4" in grid_txt, grid_txt
+        page.get_by_role("button", name="①の結果を data.txt へ保存", exact=True).click()
+        assert "saved = 5" in page.locator(".r8-b01-grid").inner_text()
         page.get_by_role("button", name="両プロセスを終了して再起動", exact=True).click()
+        assert page.locator("#sec-computer-system figure.remix-figure svg").count() == 2
         assert page.locator("#live-python").is_visible()
         assert "os.getpid()" in page.locator("#live-code").input_value() or "実行状態" in page.locator("#live-example").inner_text()
         assert page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1")
@@ -49,17 +52,26 @@ def main():
         page.locator("#b01-cwd-select").select_option("/work/shop")
         page.locator("#b01-path-select").select_option("../trial/data/sales.csv")
         assert "/work/trial/data/sales.csv" in page.locator(".r8-b01-output").inner_text()
+        page.locator("#b01-cwd-select").select_option("/work")
+        page.locator("#b01-base-select").select_option("file")
+        page.locator("#b01-path-select").select_option("data/sales.csv")
+        assert "/work/shop/data/sales.csv" in page.locator(".r8-b01-output").inner_text()
+        page.locator("#b01-path-select").select_option("../../secret.txt")
+        assert "パストラバーサル" in page.locator(".r8-b01-output").inner_text()
+        assert page.locator("#sec-paths figure.remix-figure svg").count() == 2
         assert page.locator("#live-python").is_visible()
         assert page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1")
 
-        # 4. Tier 2: B01-check (6 integrated questions + review round-trip with answer preservation)
+        # 4. Tier 2: B01-check (6 integrated 4-option questions + review round-trip with answer preservation)
         page.evaluate("() => { location.hash = '#b01-check'; }")
         page.wait_for_selector("#B01-Q6")
         assert page.locator("#lesson-prose section.exercise").count() == 6
+        for qi in range(1, 7):
+            assert page.locator(f"#B01-Q{qi} .option").count() == 4, f"B01-Q{qi} must have 4 options"
         q6 = page.locator("#B01-Q6")
         q6.locator(".answer-option").nth(0).click()  # choose wrong answer intentionally
         fb_before = q6.locator(".feedback").inner_text()
-        assert "パストラバーサル" in fb_before or "正解は2番目" in fb_before, fb_before
+        assert "パストラバーサル" in fb_before, fb_before
         assert page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1")
         page.screenshot(path=str(out / "b01-1280-check.png"))
         # Jump to review section and return
@@ -75,6 +87,7 @@ def main():
         toc_pos = page.locator("nav.r8-detail-toc").evaluate("el => getComputedStyle(el).position")
         assert toc_pos == "static", f"Expected static TOC, got {toc_pos}"
         assert page.locator(".r8-detail-topic").count() == 4
+        assert page.locator("#supp-ai-path-audit svg").count() == 1
         assert page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1")
         page.screenshot(path=str(out / "b01-1280-supp.png"))
         page.locator("#supp-os-paths-encoding .r8-detail-links button").first.click()
