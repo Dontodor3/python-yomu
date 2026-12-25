@@ -67,11 +67,22 @@
     },
     "packages": {
       "num": "2.3",
-      "pageIntro": "1つのファイル（モジュール）から、関連ファイルを束ねた「パッケージ」、さらに外部から借りる「配布ライブラリ」までの関係と階層を区別します。",
-      "bridgeHtml": "<p>第Ⅰ部第15章では、自分の書いた別の <code>.py</code> ファイルを <code>import</code> する基本を見ました。アプリが大きくなると、機能ごとにフォルダを分けて整理する「パッケージ」や、世界中の開発者が公開している「外部ライブラリ」を組み合わせて使います。</p><p>ここで迷いやすいのが、<strong>①<code>import shop.calc</code> のようにフォルダ構造で呼ぶ名前</strong>と、<strong>②<code>pip install</code> で取得する配布パッケージ名</strong>が別物になり得る点です（例：配布名は <code>Pillow</code> なのに <code>import PIL</code>）。</p>",
-      "diagramHtml": "",
-      "afterHtml": "<h3>4つの似た言葉の整理</h3><table><thead><tr><th>言葉</th><th>単位・実体</th><th>具体例</th><th>よくある混同</th></tr></thead><tbody><tr><td>モジュール</td><td>原則1つの <code>.py</code> ファイル</td><td><code>shop/calc.py</code></td><td>自作ファイル名を標準名（<code>json.py</code>等）にすると衝突する</td></tr><tr><td>パッケージ</td><td>モジュールをまとめるフォルダ</td><td><code>shop/</code>（通常 <code>__init__.py</code> あり）</td><td>ディレクトリ名と配布名は一致しないことがある</td></tr><tr><td>標準ライブラリ</td><td>Pythonに最初から同梱</td><td><code>pathlib</code>, <code>csv</code>, <code>json</code></td><td><code>pip install</code> する必要はない</td></tr><tr><td>外部配布物（PyPI等）</td><td>追加インストールする部品</td><td><code>pytest</code>, <code>requests</code></td><td>誰が保守しているか・不要な依存がないか要確認</td></tr></tbody></table>",
-      "widget": null,
+      "terms": [
+        "c18_package",
+        "c18_distribution",
+        "p2_pypi",
+        "p2_site_packages",
+        "p2_env_path"
+      ],
+      "pageIntro": "1つの .py ファイル（モジュール）、フォルダで束ねたパッケージ、最初から同梱の標準ライブラリ、PyPIから入れる外部配布物の4つを区別し、import の探索順序（sys.path）と同名衝突（json.py の罠）を防ぎます。",
+      "bridgeHtml": "<p>第Ⅰ部第15章で、別の <code>.py</code> ファイルを <code>import</code> する基本を見ました。けれど実際のプロジェクトでは、①自分のコードを整理する <strong>モジュール／パッケージ</strong>、②Python本体に最初から入っている <strong>標準ライブラリ</strong>、③世界中の開発者が <strong>PyPI</strong> で公開している <strong>外部配布パッケージ</strong> の3種類が混在します。</p><p>ここで初心者が最もハマるのが、<strong>「<code>pip install</code> する配布名と、コードに書く <code>import</code> 名が別物になり得る」</strong>ことと、<strong>「自分のファイルに <code>json.py</code> や <code>requests.py</code> と名前を付けると、本物のライブラリを隠してクラッシュする」</strong>ことです。このページでは、Pythonが <code>import</code> のたびにどこをどんな順で探すのか（<code>sys.path</code>）を図と実コマンドと体験ラボで解き明かします。</p>",
+      "diagramHtml": "<p>下の<strong>図（<code>import</code> 探索順序とシャドーイング衝突）</strong>を左から右へ読んでください。Pythonは <code>sys.path</code> の先頭にある「今いる作業フォルダ」を<strong>標準ライブラリより先に</strong>調べます。だから作業フォルダに <code>json.py</code> を置くと、本物の <code>json</code> に辿り着けなくなります。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 680 164\" width=\"680\" height=\"164\" role=\"img\" aria-label=\"Pythonのimport探索順序sys.pathとjson.py同名衝突の図\"><defs><marker id=\"b2p-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs><rect x=\"10\" y=\"22\" width=\"144\" height=\"96\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#b7791f\" stroke-width=\"1.8\"/><text x=\"82\" y=\"47\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#7c5308\">① 作業フォルダ</text><text x=\"82\" y=\"69\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#92400e\">shop/calc.py</text><text x=\"82\" y=\"92\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#991b1b\">× json.py があると横取り!</text><line x1=\"154\" y1=\"70\" x2=\"180\" y2=\"70\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b2p-a)\"/><rect x=\"182\" y=\"22\" width=\"150\" height=\"96\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.8\"/><text x=\"257\" y=\"47\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#14364a\">② 標準ライブラリ</text><text x=\"257\" y=\"69\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#1e3a8a\">pathlib, csv, json</text><text x=\"257\" y=\"92\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">pip install 不要（同梱）</text><line x1=\"332\" y1=\"70\" x2=\"358\" y2=\"70\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b2p-a)\"/><rect x=\"360\" y=\"22\" width=\"174\" height=\"96\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.8\"/><text x=\"447\" y=\"47\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#164b2c\">③ site-packages</text><text x=\"447\" y=\"69\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#166534\">requests, PIL, pytest</text><text x=\"447\" y=\"92\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#166534\">.venv ごとに独立</text><line x1=\"534\" y1=\"70\" x2=\"558\" y2=\"70\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b2p-a)\"/><rect x=\"560\" y=\"22\" width=\"110\" height=\"96\" rx=\"8\" fill=\"#fff5f5\" stroke=\"#b83227\" stroke-width=\"1.6\"/><text x=\"615\" y=\"55\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#991b1b\">未発見なら</text><text x=\"615\" y=\"76\" text-anchor=\"middle\" font-size=\"9\" font-family=\"monospace\" fill=\"#991b1b\">ModuleNotFound</text><text x=\"615\" y=\"92\" text-anchor=\"middle\" font-size=\"9\" font-family=\"monospace\" fill=\"#991b1b\">Error</text><text x=\"340\" y=\"146\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">Pythonは sys.path の先頭から順に探し、最初に見つかった1件を読み込んで停止する。</text></svg><figcaption>図：import 時の探索順序。①自作ファイル名と②③の有名名が被ると、標準や外部が隠される（シャドーイング）</figcaption></figure>",
+      "afterHtml": "<h3>4つの似た言葉と、配布名≠import名の代表例</h3><table><thead><tr><th>言葉・分類</th><th>実体・単位</th><th>代表例</th><th>つまずき・注意点</th></tr></thead><tbody><tr><td>モジュール</td><td>原則1つの <code>.py</code> ファイル</td><td><code>shop/calc.py</code></td><td>自作ファイル名を <code>json.py</code> 等にしない</td></tr><tr><td>パッケージ（import）</td><td>モジュールを束ねるフォルダ</td><td><code>shop/</code>（通常 <code>__init__.py</code> あり）</td><td><code>from shop.calc import unit_cost</code> で呼ぶ</td></tr><tr><td>標準ライブラリ</td><td>Python本体に最初から同梱</td><td><code>pathlib</code>, <code>csv</code>, <code>json</code>, <code>unittest</code></td><td><code>pip install</code> 不要（AIが混ぜたら除外）</td></tr><tr><td>外部配布パッケージ</td><td>PyPI等から追加導入する部品</td><td><code>Pillow</code>→<code>import PIL</code> / <code>scikit-learn</code>→<code>import sklearn</code> / <code>PyYAML</code>→<code>import yaml</code></td><td><strong>配布名と import 名が違う</strong>ことがある</td></tr></tbody></table><h3>実際に確認できるコマンド（パッケージの正体を調べる）</h3><pre class=\"r8-cmd-walkthrough\"><code># 1. 入っているパッケージの版・実体フォルダを調べる\n$ python -m pip show requests\nName: requests\nVersion: 2.32.3\nLocation: /home/me/app/.venv/lib/python3.12/site-packages\n\n# 2. 実際に import されたファイル場所を確認する（同名衝突の犯人探しに最強!）\n$ python -c \"import json; print(json.__file__)\"\n/usr/lib/python3.12/json/__init__.py   # ← もし ./json.py と出たら衝突している!</code></pre><div class=\"r8-err-card\"><strong>定番エラー：自作 <code>json.py</code> が標準ライブラリを隠した</strong><pre>AttributeError: partially initialized module 'json' has no attribute 'loads'</pre><p><strong>原因と直し方</strong>：<code>json.py</code> の中で <code>import json</code> を書いた結果、自分自身を呼んでいます。ファイル名を <code>json_practice.py</code> 等に変更し、念のため自動生成された <code>__pycache__</code> 内の古いキャッシュを確認します。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B02:reproducibility\">再現性とバージョン固定・ロックファイル</button></div>",
+      "widget": {
+        "kind": "import-sim",
+        "title": "実践ラボ｜import 探索順序（sys.path）＆同名衝突シミュレーション",
+        "desc": "各 import 文を切り替えて、Pythonが ①作業フォルダ → ②標準ライブラリ → ③site-packages のどこで停止するか観察してください。"
+      },
       "runnerExamples": [
         {
           "title": "仮想フォルダで shop/calc.py パッケージを import する",
@@ -85,11 +96,22 @@
     },
     "install": {
       "num": "2.4",
-      "pageIntro": "他の人や未来の自分が同じ環境を安全に再現できるよう、依存パッケージの指定（requirements.txt等）と、AI提案のインストール手順の安全な点検法を学びます。",
-      "bridgeHtml": "<p>前の節で外部ライブラリを使うと便利になることを見ましたが、ただ「手元で <code>pip install</code> した」だけでは、数か月後や別のPCで同じ結果にならないことがあります。ライブラリ側の更新で振る舞いが変わったり、どの版を入れたか忘れたりするからです。</p><p>この節では、<strong>依存関係を一覧で固定する考え方</strong>と、<strong>AIが出してきたインストール手順をそのまま貼らずに確かめる視点</strong>を身に付けます。</p>",
-      "diagramHtml": "",
-      "afterHtml": "<h3>安全な確認手順（コピペする前に見る3点）</h3><table><thead><tr><th>確認項目</th><th>危険な例</th><th>安全な例・考え方</th></tr></thead><tbody><tr><td>実行先</td><td>素の <code>pip install pkg</code></td><td><code>python -m pip install pkg</code>（仮想環境を有効化した上で実行）</td></tr><tr><td>バージョン指定</td><td>版なしの羅列（更新で壊れる恐れ）</td><td><code>requirements.txt</code> やロックファイルで動作確認済みの版を記録</td></tr><tr><td>配布元の正しさ</td><td>AIの作った似た名前の架空パッケージ（タイポスクワッティングの危険）</td><td>公式ドキュメント・PyPIで実在と配布名・保守状況を確認</td></tr></tbody></table><div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B02:reproducibility\">再現性とバージョン固定・ロックファイル</button><button type=\"button\" data-unit-supp=\"B02:ai-install-audit\">AIが提案した pip 手順の監査チェック</button></div>",
-      "widget": null,
+      "terms": [
+        "p2_pyproject",
+        "p2_pypi",
+        "p2_wheel",
+        "c18_requirements",
+        "c18_dependency"
+      ],
+      "pageIntro": "別のPCや数か月後でも同じ環境を安全に再現するため、pyproject.toml・requirements.txt・wheelの役割と、AIが提案した pip install コマンドを安全に監査する手順を学びます。",
+      "bridgeHtml": "<p>前のページで、外部パッケージは <strong>PyPI</strong> から仮想環境の <strong>site-packages</strong> へ導入することを確認しました。けれど「手元で <code>pip install requests</code> したからOK」で終わらせてしまうと、数か月後や別のPCで動かしたとき、「ライブラリの最新版で仕様が変わって動かなくなった」「そもそも何を入れたか忘れた」という問題が必ず起きます。</p><p>そこで使うのが、プロジェクトの設計書 <strong><code>pyproject.toml</code></strong> と、動作確認済みの版を一覧固定した <strong><code>requirements.txt</code></strong> です。さらに近年は、AIが存在しないパッケージ名や危険な権限付きコマンドを提案してくる事故も増えているため、「貼って実行する前に見抜く監査眼」を身に付けます。</p>",
+      "diagramHtml": "<p>下の<strong>図（再現できる環境づくりの流れ）</strong>は、自分のPCの <code>.venv</code> フォルダ自体はGitHubへ上げず、「設定・一覧テキスト」だけを共有して別PCで同じ <code>.venv</code> を組み立て直す仕組みです。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 680 156\" width=\"680\" height=\"156\" role=\"img\" aria-label=\"pyproject.tomlとrequirements.txt・PyPIのwheelを使った環境再現の図\"><defs><marker id=\"b2i-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs><rect x=\"10\" y=\"20\" width=\"160\" height=\"102\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.8\"/><text x=\"90\" y=\"45\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#14364a\">開発PC (.venv)</text><text x=\"90\" y=\"68\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#1e3a8a\">pip freeze &gt;</text><text x=\"90\" y=\"84\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#1e3a8a\">requirements.txt</text><text x=\"90\" y=\"106\" text-anchor=\"middle\" font-size=\"9\" fill=\"#991b1b\">.venv/ はGit除外!</text><line x1=\"170\" y1=\"71\" x2=\"206\" y2=\"71\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b2i-a)\"/><rect x=\"208\" y=\"20\" width=\"214\" height=\"102\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.8\"/><text x=\"315\" y=\"45\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#5c3d06\">GitHub で共有するもの</text><text x=\"315\" y=\"68\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#7c5308\">pyproject.toml（設計図）</text><text x=\"315\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" font-family=\"monospace\" fill=\"#7c5308\">requirements.txt（版固定）</text><text x=\"315\" y=\"108\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7c5308\">テキストなので軽量・差分確認OK</text><line x1=\"422\" y1=\"71\" x2=\"458\" y2=\"71\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b2i-a)\"/><rect x=\"460\" y=\"20\" width=\"210\" height=\"102\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.8\"/><text x=\"565\" y=\"45\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#164b2c\">別PCで再現 (.venv)</text><text x=\"565\" y=\"68\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#166534\">PyPI から .whl 取得</text><text x=\"565\" y=\"88\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#166534\">python -m pip install</text><text x=\"565\" y=\"106\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#166534\">-r requirements.txt</text><text x=\"340\" y=\"144\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">設計図（pyproject.toml）と固定一覧（requirements.txt）で、同じ版を安全に復元できる。</text></svg><figcaption>図：重い .venv を送るのではなく、軽量な設定テキスト経由で同じ版を別PCに再現する</figcaption></figure>",
+      "afterHtml": "<h3>手を動かして覚える：環境一覧の保存と再現コマンド</h3><pre class=\"r8-cmd-walkthrough\"><code># 1. 動いている .venv の全パッケージと版を保存（リダイレクト &gt; を活用!）\npython -m pip freeze &gt; requirements.txt\n\n# 2. 別PCや再構築時は、新しい .venv を作って有効化した後に一括復元\npython -m venv .venv\n# Windows: .venv\\Scripts\\Activate.ps1  /  Mac・Linux: source .venv/bin/activate\npython -m pip install -r requirements.txt\n\n# 3. 現代的な標準設定ファイル（pyproject.toml）の最小例\n[project]\nname = \"sales-app\"\nversion = \"0.1.0\"\nrequires-python = \"&gt;=3.12\"\ndependencies = [\"requests&gt;=2.31,&lt;3\"]</code></pre><h3><code>pip install</code> をコピペ実行する前の4項目安全監査</h3><table><thead><tr><th>確認ポイント</th><th>危険・誤りの例</th><th>安全な判断・対処</th></tr></thead><tbody><tr><td>① 標準ライブラリか</td><td><code>pip install json pathlib</code></td><td>Python同梱なので不要。外部依存だけを厳選</td></tr><tr><td>② 実行先と仮想環境</td><td>素の <code>pip install pkg</code></td><td><code>.venv</code> 有効化後に <code>python -m pip install</code></td></tr><tr><td>③ 名前と配布元の実在</td><td>AI作成の見慣れない名・偽綴り</td><td>PyPI公式ページで実在・更新状況・利用実績を確認</td></tr><tr><td>④ 管理者権限の有無</td><td><code>sudo pip install --break-system-packages</code></td><td>OSのPythonを壊すため使わず、必ず <code>.venv</code> で隔離</td></tr></tbody></table><p>下の<strong>監査ラボ</strong>で、AIが出してきた想定セットアップ案3件をチェックして危険な点を見抜く練習をしましょう。</p><div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B02:reproducibility\">再現性とバージョン固定・ロックファイル</button><button type=\"button\" data-unit-supp=\"B02:ai-install-audit\">AIが提案した pip 手順の監査チェック</button></div>",
+      "widget": {
+        "kind": "pip-audit-sim",
+        "title": "実践ラボ｜AI提案の pip install 安全監査ラボ（3事例）",
+        "desc": "各タブの提案コマンドを読み、そのまま実行してよいか・どの危険や誤りがあるかを判定してください。"
+      },
       "runnerExamples": [],
       "reviewAnchors": [
         "reproducibility",
@@ -100,25 +122,27 @@
   "chapterCheck": {
     "id": "B02-check",
     "num": "2.5",
-    "title": "第2章 章末演習（統合6問）",
-    "pageIntro": "端末とシェル、仮想環境と python -m pip、パッケージ構造、依存再現性、AI提案コマンド監査の6問で理解を確かめます。",
-    "summaryHtml": "<ul><li><strong>端末は画面、シェルは解釈役</strong>：終了コード <code>0</code> が正常終了、<code>0以外</code> が異常。</li><li><strong>仮想環境（.venv）は案件ごとの道具箱</strong>：グローバル環境を汚さずバージョン衝突を防ぐ。</li><li><strong><code>python -m pip</code></strong> で、いま動かしているPythonと一致する環境へ確実に入れる。</li><li><strong>配布名と import 名は別物になり得る</strong>：標準ライブラリはインストール不要。</li></ul>",
+    "title": "第2章 章末演習（統合6問・4択）",
+    "pageIntro": "シェルと終了コード、ストリーム分離、仮想環境と python -m pip、import 探索順序・同名衝突、依存再現性とAI提案コマンド監査を、現実の誤解に基づく4択6問で確認します。",
+    "summaryHtml": "<ul><li><strong>端末は画面、シェルは解釈役</strong>：<code>&gt;</code>・<code>2&gt;</code>・<code>|</code> はシェルが実行前に処理し、成否は終了コード（<code>0</code>＝成功）で判定。</li><li><strong>仮想環境（.venv）＋ <code>python -m pip</code></strong>：案件ごとに <code>site-packages</code> を分け、<code>pip</code> と <code>python</code> の環境ズレを防ぐ。</li><li><strong><code>import</code> は作業フォルダが最優先</strong>：<code>json.py</code> 等の同名衝突に注意。配布名（<code>Pillow</code>）と import 名（<code>PIL</code>）は別になり得る。</li><li><strong>再現性と安全監査</strong>：<code>.venv/</code> はGit除外し <code>pyproject.toml</code> / <code>requirements.txt</code> を共有。AIの <code>pip</code> 提案は必ず4項目監査。</li></ul>",
     "questions": [
       {
         "id": "B02-Q1",
-        "kind": "横断・役割分担",
+        "kind": "横断・ストリームと終了コード",
         "required": true,
-        "question": "端末に <code>python main.py</code> と入力してEnterを押したとき、最初にこの文字列を解釈してOSへ起動を依頼するのはどれですか？",
+        "question": "<code>python sales.py --bad 2&gt; err.log</code> を実行したところ、画面には何も表示されませんでした。この結果の正しい解釈はどれですか？",
         "options": [
-          "シェル（PowerShell や Bash など）",
-          "main.py の中にある print 関数",
-          "SSD（ストレージ）"
+          "画面に何も出なかったため、プログラムは必ず成功（終了コード 0）している",
+          "標準エラー出力だけが err.log へ保存されて静かに見えているだけなので、終了コード（$LASTEXITCODE / $?）を確認する必要がある",
+          "2> は2回目の実行結果を上書きするという意味であり、1回目の実行は無視されている",
+          "Pythonファイルが自動的に削除されたためエラー文が出なくなった"
         ],
-        "correct": 0,
+        "correct": 1,
         "feedback": [
-          "正解です。端末は入出力の画面、シェルは入力されたコマンドと引数を解釈してOS経由でPythonなどの実行体を起動するプログラムです。",
-          "正解は1番目です。main.py の print は、Python処理系が起動してファイルを実行し始めた後に動きます。",
-          "正解は1番目です。ストレージはファイルを保存する装置であり、コマンド文字列を解釈する働きはありません。"
+          "エラー文を 2> err.log でファイルへ切り替えたときは、失敗していても画面には文字が出ません。画面の静かさと成功はイコールではありません。",
+          "正解です！2> は標準エラー出力（識別番号2）の行き先をファイルへ切り替える記号です。成否は終了コード（0なら成功、0以外なら失敗）と err.log で確かめます。",
+          "2> の「2」は実行回数ではなく標準エラー出力（stderr）のストリーム番号です。",
+          "リダイレクト（2>）は出力先の切り替えだけであり、実行した Python ファイル自体を削除することはありません。"
         ],
         "reviewTargets": [
           "terminal"
@@ -126,40 +150,43 @@
       },
       {
         "id": "B02-Q2",
-        "kind": "予測・環境診断",
+        "kind": "予測・環境不一致",
         "required": true,
-        "question": "端末で <code>pip install requests</code> は成功したのに、<code>python main.py</code> を動かすと <code>ModuleNotFoundError: No module named 'requests'</code> が出ました。真っ先に疑う原因はどれですか？",
+        "question": "<code>pip install requests</code> は成功と表示されたのに、同じ端末で <code>python main.py</code> を動かすと <code>ModuleNotFoundError: No module named 'requests'</code> が出ました。最も適切な原因と確認方法はどれですか？",
         "options": [
-          "pip と python が別々のPython環境（例：グローバルと .venv）を指している",
-          "requests は Python 3 では廃止された",
-          "画面の文字色が原因である"
+          "requests は標準ライブラリではないため、Python本体を管理者権限で再インストールする必要がある",
+          "pip と python が別々の環境（グローバルと .venv 等）を指しているため、sys.executable と python -m pip show requests で場所を一致確認する",
+          "pip install の後に PC を再起動しないと、新しいパッケージは読み込まれない",
+          "main.py の先頭で import pip と書いてから import requests と書く必要がある"
         ],
-        "correct": 0,
+        "correct": 1,
         "feedback": [
-          "正解です。端末上に複数のPythonがあると、素の pip と python が別々の環境を指すことがあります。python -m pip install requests のように実行したい python から pip を呼べば一致させられます。",
-          "正解は1番目です。実務でも広く使われている外部ライブラリであり、まず導入先と実行先の不一致を疑います。",
-          "正解は1番目です。端末の配色は実行環境や import 探索結果に影響しません。"
+          "管理者権限でグローバル環境を再構築する必要はありません。複数Pythonの混在を疑い、まず現在の環境を確認します。",
+          "正解です！PATH の順序などで素の pip と python が別々の site-packages を指すのが典型原因です。常に python -m pip を使えば確実に一致させられます。",
+          "Pythonパッケージの導入にPC再起動は不要です。現在実行している Python と導入先フォルダが一致しているかを確認します。",
+          "import pip は不要ですし、導入先環境がズレている状態では意味がありません。"
         ],
         "reviewTargets": [
-          "env",
-          "install"
+          "env"
         ]
       },
       {
         "id": "B02-Q3",
-        "kind": "比較・標準と外部",
+        "kind": "バグ発見・import衝突",
         "required": true,
-        "question": "次のうち、通常 <code>pip install</code> せずにそのまま <code>import</code> できる標準ライブラリの組み合わせはどれですか？",
+        "question": "JSON読み込みの練習用に <code>json.py</code> というファイルを作り、中で <code>import json; print(json.loads(\"{}\"))</code> を実行したところ <code>AttributeError: module 'json' has no attribute 'loads'</code> が出ました。原因はどれですか？",
         "options": [
-          "pathlib, csv, json",
-          "pytest, requests, numpy",
-          "shop.calc, my_helper"
+          "Python 3.12 では json.loads が削除されて別の名前に変わった",
+          "sys.path の先頭にある作業フォルダの自作 json.py が先に読み込まれ、標準ライブラリの json を隠してしまった",
+          "標準ライブラリの json は pip install json を実行しないと使えない",
+          "ダブルクォートではなくシングルクォートで囲まないといけないため"
         ],
-        "correct": 0,
+        "correct": 1,
         "feedback": [
-          "正解です。pathlib・csv・json はPythonに標準で同梱されているため、追加インストール不要でそのまま import できます。",
-          "正解は1番目です。これらは外部の配布パッケージであり、通常は仮想環境へインストールして使います。",
-          "正解は1番目です。これらは自作モジュールの例であり、標準ライブラリではありません。"
+          "json.loads は標準ライブラリの基本関数であり、Python 3.12 でもそのまま使えます。",
+          "正解です！Pythonは作業フォルダを標準ライブラリより先に探索するため、同名衝突（シャドーイング）が起きます。ファイル名を json_demo.py 等へ変更します。",
+          "json はPythonに標準同梱されているため、pip install は不要です。",
+          "引用符の種類は今回の AttributeError（module 'json' has no attribute 'loads'）の原因ではありません。"
         ],
         "reviewTargets": [
           "packages"
@@ -167,19 +194,21 @@
       },
       {
         "id": "B02-Q4",
-        "kind": "バグ発見・コマンド",
+        "kind": "比較・シェル差",
         "required": true,
-        "question": "Windows PowerShell 5.1 で <code>cd work &amp;&amp; python main.py</code> と実行したところ構文エラーが出ました。適切な説明はどれですか？",
+        "question": "AIが示したコマンド <code>cd shop &amp;&amp; python sales.py</code> を Windows PowerShell 5.1 で実行したところ構文エラーが出ました。正しい説明と対処はどれですか？",
         "options": [
-          "Pythonファイル名に main.py は使えないため",
-          "&& による連結は Bash や新しい PowerShell 7+ の記法で、Windows PowerShell 5.1 では非対応のため",
-          "cd コマンドは Windows に存在しないため"
+          "&& は Bash や PowerShell 7+ の記法で Windows PowerShell 5.1 非対応のため、; で区切って $LASTEXITCODE を確認する",
+          "Windows ではフォルダ名に shop のような英小文字は使えないため大文字に変える",
+          "PowerShell では cd コマンドが廃止されているため必ず絶対パスで python を呼ぶ",
+          "python の後に && を書くのが正しい順番である"
         ],
-        "correct": 1,
+        "correct": 0,
         "feedback": [
-          "正解は2番目です。main.py という名前はまったく問題ありません。",
-          "正解です。シェルごとにコマンド連結の書き方が異なります。Windows PowerShell 5.1 では ; で区切り、必要なら $LASTEXITCODE を確認して次のコマンドを実行します。",
-          "正解は2番目です。PowerShell にも cd（Set-Location の別名）はあります。"
+          "正解です！Windows標準の PowerShell 5.1 では && が使えないため、cmd1; if ($LASTEXITCODE -eq 0) { cmd2 } のように書き換えるか、Git Bash / PowerShell 7+ を使います。",
+          "フォルダ名の大文字・小文字の制限が構文エラーの原因ではありません。",
+          "PowerShell でも cd（Set-Location の別名）はそのまま使えます。",
+          "&& の位置の問題ではなく、シェル自身がその演算子に対応しているかの違いです。"
         ],
         "reviewTargets": [
           "terminal"
@@ -187,39 +216,44 @@
       },
       {
         "id": "B02-Q5",
-        "kind": "境界・終了コード",
+        "kind": "比較・再現性と共有",
         "required": true,
-        "question": "自動化スクリプト（CIなど）が <code>python check.py</code> の成功／失敗を判定するとき、一般的に基準にするものはどれですか？",
+        "question": "チームメイトの別PCでも自分のPython環境を同じパッケージ版で再現したいとき、GitHubで共有する内容として<strong>最も適切</strong>なのはどれですか？",
         "options": [
-          "画面に表示された文字が英語か日本語か",
-          "プロセスが返した終了コード（0 なら成功、0 以外は失敗）",
-          "ファイルの作成日時"
+          ".venv/ フォルダを丸ごと Git にコミットして push する",
+          ".venv/ は .gitignore で除外し、pyproject.toml や python -m pip freeze &gt; requirements.txt を共有する",
+          "パッケージ名は共有せず、各自が最新版を pip install してもらう",
+          "グローバル環境の site-packages フォルダをZIPに固めて送る"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。表示言語に関係なく、終了コードの規約で成功と失敗を機械的に判定します。",
-          "正解です。プログラムは終了時にOSへ整数の終了コード（0が正常終了、1など0以外が異常）を返します。",
-          "正解は2番目です。作成日時は実行結果の成否を示しません。"
+          ".venv/ は容量が大きくOSやPython本体の絶対パスに依存するため、別PCにコピーしても正常に動かずリポジトリを肥大化させます。",
+          "正解です！軽量なテキストファイル（pyproject.toml・requirements.txt）だけを共有し、受け取る側のPCで新しい .venv を作って python -m pip install -r で再現します。",
+          "版を固定しないと将来のアップデートによる破壊的変更で「手元では動くのに相手で壊れる」事故が起きます。",
+          "グローバル環境のフォルダを直接配布するのはOS差・版差で壊れやすく、セキュリティ面でも危険です。"
         ],
         "reviewTargets": [
-          "terminal"
+          "install",
+          "env"
         ]
       },
       {
         "id": "B02-Q6",
-        "kind": "AI生成コード監査",
+        "kind": "AI提案監査・安全性",
         "required": true,
-        "question": "AIがセットアップ手順として次の案を出しました。<br><code>pip install json pathlib fast-ai-helper-2026</code><br>そのまま実行する前に指摘すべき問題として<strong>もっとも適切</strong>なのはどれですか？",
+        "question": "AIがセットアップ手順として次の案を出しました。<br><code>sudo pip install --break-system-packages json fast-ai-csv-2026</code><br>実行前に指摘すべき問題として<strong>最も包括的かつ適切</strong>なのはどれですか？",
         "options": [
-          "問題なし。全部まとめてインストールすれば確実に動く",
-          "json/pathlib は標準ライブラリで不要・仮想環境が未確認・python -m pip を使っていない・実在不明の外部パッケージ名が混ざっている恐れがある",
-          "pip install は1度に1個までしか書けないため構文エラーになる"
+          "sudo は Linux 専用なので、Windows なら管理者権限の PowerShell でそのまま実行すれば安全",
+          "json は標準同梱で不要・管理者権限＋全体環境破壊オプションが危険・.venv と python -m pip 未使用・見慣れない外部名の実在確認が必須",
+          "pip install は1度に2つ以上指定できないため、別々の行に分割して管理者権限で実行すべき",
+          "問題点はなく、高速な wheel 形式が自動で選ばれるので安全にインストールできる"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。AIは実在しないパッケージ名や標準ライブラリの誤インストール手順を出すことがあります。そのまま実行すると別物の悪意あるパッケージを入れてしまう危険もあります。",
-          "正解です。①標準ライブラリは不要 ②仮想環境を有効化して python -m pip を使う ③見慣れないパッケージ名は公式/PyPIで実在と保守元を必ず確認する――の3点を監査します。",
-          "正解は2番目です。pip install は複数パッケージを並べて指定できます。問題は中身の妥当性と安全性です。"
+          "Windowsでも管理者権限でグローバル環境を書き換えるべきではありません。仮想環境（.venv）へ隔離するのがどのOSでも基本です。",
+          "正解です！①標準ライブラリの除去 ②.venv＋python -m pip ③sudo/--break-system-packages 回避 ④PyPIでの実在・配布元確認の4点をすべて満たして安全に導入します。",
+          "pip install は複数のパッケージ名を並べて渡せます。問題は構文ではなく安全性・権限・環境分離・名前監査です。",
+          "wheel 形式が速いかどうか以前に、不要な標準名・権限濫用・架空/偽パッケージの危険が残っています。"
         ],
         "reviewTargets": [
           "install",
@@ -233,40 +267,40 @@
     "id": "SUP-B02",
     "num": "2.補",
     "title": "第2章 補足学習（任意）",
-    "intro": "端末・PATH・仮想環境の内部構造・再現性・AI提案コマンドの監査観点を深掘りする独立教材です。",
+    "intro": "PATH探索とストリームの詳細、仮想環境の内部構造とトラブル復旧、依存関係管理（pyproject.toml/requirements.txt/wheel）、AI提案pipコマンドの安全監査を深掘りする独立教材です。",
     "topics": [
       {
         "id": "path-and-shell",
-        "title": "PATHの仕組み・シェル差・終了コード",
+        "title": "環境変数PATHの探索優先順・ストリーム・終了コード詳細",
         "sids": [
           "terminal"
         ],
-        "html": "<p><code>python</code> と打つだけでフルパス（例：<code>C:\\Users\\...\\python.exe</code>）を書かずに起動できるのは、OSが環境変数 <strong><code>PATH</code></strong> に登録されたフォルダを上から順に探してくれるからです。</p><table><thead><tr><th>項目</th><th>Windows PowerShell 5.1</th><th>Bash / macOS・Linux</th></tr></thead><tbody><tr><td>実行体の場所を調べる</td><td><code>where.exe python</code></td><td><code>which python3</code></td></tr><tr><td>前のコマンドが成功したか</td><td><code>$LASTEXITCODE</code>（0が成功）</td><td><code>$?</code>（0が成功）</td></tr><tr><td>成功時だけ次に進む</td><td><code>cmd1; if ($LASTEXITCODE -eq 0) { cmd2 }</code></td><td><code>cmd1 &amp;&amp; cmd2</code></td></tr></tbody></table><p><strong>反例</strong>：同じPCにPythonを2回入れたとき、<code>PATH</code> の上側にある古い版が優先されてしまい、「新しい版を入れたはずなのにエラーが出る」ことがよくあります。まず場所を調べるコマンドで正体を特定してください。</p>"
+        "html": "<p>本文2.1で見たとおり、端末に <code>python</code> や <code>git</code> と短い名前だけを打っても起動できるのは、OSが環境変数 <strong><code>PATH</code></strong> に並んだフォルダを先頭から順に探索しているからです。ここで最も起きやすい事故が、<strong>「新しいPythonを入れたはずなのに、古いPythonやWindows Storeのダミー案内が先に起動してしまう」</strong>現象です。</p><table><thead><tr><th>確認したいこと</th><th>Windows PowerShell 5.1</th><th>macOS / Linux (Bash/Zsh)</th></tr></thead><tbody><tr><td>最初に見つかる実行体</td><td><code>where.exe python</code>（複数候補も全表示）</td><td><code>which -a python3</code>（複数候補も全表示）</td></tr><tr><td><code>PATH</code> の全エントリ</td><td><code>$env:PATH -split ';'</code></td><td><code>echo \"$PATH\" | tr ':' '\\n'</code></td></tr><tr><td>標準出力だけ上書き/追記</td><td><code>&gt; out.txt</code> / <code>&gt;&gt; out.txt</code></td><td><code>&gt; out.txt</code> / <code>&gt;&gt; out.txt</code></td></tr><tr><td>標準エラーだけ保存</td><td><code>2&gt; err.log</code></td><td><code>2&gt; err.log</code></td></tr><tr><td>エラーも含めて1ファイルへ</td><td><code>&gt; all.log 2&gt;&amp;1</code></td><td><code>&gt; all.log 2&gt;&amp;1</code></td></tr><tr><td>直前の終了コード</td><td><code>$LASTEXITCODE</code>（0成功・非0失敗）</td><td><code>echo $?</code>（0成功・非0失敗）</td></tr></tbody></table><pre><code># 実行体が複数見つかったときの例（上から順に優先される）\n$ where.exe python\nC:\\Users\\me\\app\\.venv\\Scripts\\python.exe   # ← 有効化中ならこれが1番目!\nC:\\Python312\\python.exe\nC:\\Users\\me\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe</code></pre><p>また MIT Missing Semester で強調されているとおり、リダイレクト（<code>&gt;</code>）やパイプ（<code>|</code>）を処理するのはコマンド本体ではなく<strong>シェル自身</strong>です。たとえば <code>sort data.txt &gt; data.txt</code> のように入力と出力に同じファイル名を書くと、コマンド起動前にシェルが <code>data.txt</code> を空にしてしまい、<strong>元データが消滅します</strong>。必ず別ファイル（例：<code>sorted_data.txt</code>）へ書き出してから確認・置換してください。</p><p>終了コードは、シェルスクリプトや GitHub Actions（CI）が「次の処理に進むか止めるか」を判定するための世界共通ルールです。<code>0</code> が正常終了、<code>1</code> が一般的エラー、<code>2</code> が引数やファイル指定ミス、<code>127</code> がコマンド未発見（Linux/Bash）など、画面の言語に依存せず機械的に判定されます。</p>"
       },
       {
         "id": "venv-internals",
-        "title": "仮想環境の中身と「入ったはずなのに無い」原因",
+        "title": "仮想環境（.venv）の内部構造とトラブル完全復旧ガイド",
         "sids": [
           "env"
         ],
-        "html": "<p>仮想環境（<code>.venv</code>）は魔法のコンテナや別OSではなく、実は<strong>「その案件用の <code>python</code> 起動入口と、専用の <code>site-packages</code> フォルダを持つ小さなディレクトリ」</strong>です。</p><table><thead><tr><th>よくある現象</th><th>本当の原因</th><th>直し方</th></tr></thead><tbody><tr><td>エディタ上で赤い波線が出る</td><td>VS Code等が別のPythonインタプリタを見ている</td><td>エディタ右下のインタプリタ選択を <code>.venv</code> に合わせる</td></tr><tr><td><code>pip list</code> に出ているのに <code>ModuleNotFoundError</code></td><td><code>pip</code> と <code>python</code> が別環境を指している</td><td>常に <code>python -m pip</code> を使う</td></tr><tr><td>GitHubに <code>.venv</code> ごと上げて巨大化</td><td><code>.gitignore</code> 未設定</td><td><code>.venv/</code> は共有せず <code>requirements.txt</code> だけ共有する</td></tr></tbody></table>"
+        "html": "<p>仮想環境は「重い仮想マシン」や「Python本体の丸ごとコピー」ではありません。中身は驚くほどシンプルで、<strong>①<code>pyvenv.cfg</code>（元のベースPythonの場所メモ）</strong>、<strong>②<code>Scripts/</code>（Mac/Linuxは <code>bin/</code>：有効化スクリプトと <code>python</code> 入口）</strong>、<strong>③<code>Lib/site-packages/</code>（この案件専用の外部パッケージ置き場）</strong> の3点セットだけです。</p><pre><code># .venv フォルダの中身イメージ（Windows）\n.venv/\n  pyvenv.cfg          ← 元の Python 3.12 の場所を記録\n  Scripts/\n    Activate.ps1      ← PATHの先頭へ .venv/Scripts を差し込む\n    python.exe        ← この箱の site-packages を読む入口\n  Lib/site-packages/  ← requests や pytest の実体が入る場所</code></pre><table><thead><tr><th>よくあるトラブル</th><th>本当の原因</th><th>安全な直し方</th></tr></thead><tbody><tr><td>Windowsで <code>Activate.ps1</code> が実行禁止エラー</td><td>PowerShellの既定セキュリティ制限</td><td>制限を緩めず <code>.venv\\Scripts\\python.exe</code> を直接呼ぶ</td></tr><tr><td>VS Code上だけ赤い波線（未解決）</td><td>エディタが別のインタプリタを見ている</td><td>右下のPython表示をクリックし <code>.venv</code> 内を選択</td></tr><tr><td><code>pip list</code> にあるのに <code>import</code> 失敗</td><td>素の <code>pip</code> と <code>python</code> が別環境</td><td>毎回 <code>python -m pip</code> を使い <code>sys.executable</code> 確認</td></tr><tr><td>PCを移したら <code>.venv</code> が動かなくなった</td><td><code>pyvenv.cfg</code> に旧PCの絶対パスが残っている</td><td><code>.venv</code> を削除し、<code>requirements.txt</code> から作り直す</td></tr></tbody></table><p>仮想環境が壊れたとしても恐れる必要はありません。<strong><code>.venv/</code> はいつでも削除して数十秒で作り直せる消耗品</strong>です。守るべき正本はソースコードと <code>pyproject.toml</code>・<code>requirements.txt</code> だけであり、だからこそ <code>.venv/</code> は必ず <code>.gitignore</code> に登録してGit管理から外します。</p>"
       },
       {
         "id": "reproducibility",
-        "title": "再現性とバージョン固定・ロックファイル",
+        "title": "再現性・pyproject.toml・requirements.txt・wheel の使い分け",
         "sids": [
           "packages",
           "install"
         ],
-        "html": "<p>「自分のPCでは動いたのに、チームメンバーや1年後の自分では動かない」を防ぐには、<strong>利用するPythonの版と外部パッケージの版を記録して揃える</strong>ことが欠かせません。</p><table><thead><tr><th>書き方</th><th>再現性</th><th>用途・特徴</th></tr></thead><tbody><tr><td><code>requests</code>（版指定なし）</td><td>低い</td><td>再インストール時に破壊的変更を取り込み得る</td></tr><tr><td><code>requests&gt;=2.31,&lt;3</code></td><td>中程度</td><td>ライブラリ作成時の許容範囲の記述</td></tr><tr><td><code>requests==2.32.3</code>（ロック）</td><td>高い</td><td>アプリ・教材の動作確認済み状態をそのまま再現</td></tr></tbody></table><p>なお、<strong>直接使うライブラリ</strong>と、その裏で自動で入る<strong>間接的な依存ライブラリ</strong>は区別して管理すると保守しやすくなります。</p>"
+        "html": "<p>Pythonのパッケージ管理で混乱しやすいのは、<strong>「開発するライブラリが何に依存するか（緩い範囲）」</strong>と、<strong>「今まさに動作確認が通った環境の完全再現（厳密な固定）」</strong>を同じファイルで扱おうとするからです。</p><table><thead><tr><th>ファイル・形式</th><th>書かれる内容</th><th>固定の強さ</th><th>主な用途</th></tr></thead><tbody><tr><td><code>pyproject.toml</code></td><td>プロジェクト名・対応Python版・直接依存・ツール設定</td><td>範囲指定（例：<code>&gt;=2.31,&lt;3</code>）</td><td>現代Python（PEP 621）のプロジェクト設計図</td></tr><tr><td><code>requirements.txt</code></td><td><code>pip freeze</code> が出す直接＋間接の完全一覧</td><td>完全固定（例：<code>==2.32.3</code>）</td><td>アプリ・授業環境・CIでの同じ版再現</td></tr><tr><td><code>wheel</code>（<code>.whl</code>）</td><td>事前ビルド済みの配布バイナリパック</td><td>OS/CPU/Python版に適合</td><td>高速・コンパイラ不要の安定インストール</td></tr><tr><td><code>sdist</code>（<code>.tar.gz</code>）</td><td>ソースコード配布物</td><td>手元でビルドが必要</td><td>wheel未提供環境でのビルド（失敗しやすい）</td></tr></tbody></table><pre><code># 直接入れたパッケージと、裏で自動で入った間接依存を区別する確認コマンド\n$ python -m pip list\nPackage            Version\n------------------ ---------\ncertifi            2024.8.30   # ← requests が内部で使う間接依存\ncharset-normalizer 3.4.0       # ← 同上\nidna               3.10        # ← 同上\nrequests           2.32.3      # ← 自分が直接 pip install したもの\nurllib3            2.2.3       # ← 間接依存</code></pre><p><strong>wheel が無いときの典型失敗</strong>：新しく公開されたばかりの Python（例：3.13リリース直後）や古い環境で、数値計算系パッケージを入れようとすると、適合する <code>.whl</code> が PyPI に無いためソースからビルドを試み、Cコンパイラ不足のエラーで止まります。まずは <code>requires-python</code> や公式の対応バージョン表を確認し、安定した標準Python版を選ぶのが最も確実な回避策です。</p>"
       },
       {
         "id": "ai-install-audit",
-        "title": "AIが提案した pip 手順の監査チェック",
+        "title": "AIが提案した pip install コマンドの5項目安全監査",
         "sids": [
           "install"
         ],
-        "html": "<p>外部パッケージの追加は「他人が書いたコードを自分のPCで動かす行為」です。AIが <code>pip install ...</code> を提示したら、実行前に次の4点を必ず確認します。</p><ol><li><strong>本当に外部パッケージが必要か</strong>：標準ライブラリ（<code>pathlib</code>, <code>csv</code>, <code>json</code>, <code>re</code>, <code>sqlite3</code>, <code>unittest</code>）だけで足りませんか。</li><li><strong>実在し、名前が正確か</strong>：AIが存在しない名前や似た偽名を混ぜる（ハルシネーション）リスクを避けるため、公式サイトやPyPIで確認する。</li><li><strong>仮想環境の中へ入れているか</strong>：<code>python -m pip</code> を使い、システム全体のPythonを壊さない。</li><li><strong>管理者権限（<code>sudo</code>等）や怪しいスクリプト実行を含まないか</strong>：通常の学習・開発でむやみに管理者権限での <code>pip install</code> は行わない。</li></ol>"
+        "html": "<p>外部パッケージのインストールは、<strong>「知らない誰かが書いたコードを自分のパソコン上で実行・常駐させる操作」</strong>です。AIは便利ですが、実在しないパッケージ名（ハルシネーション）を出したり、古い慣習の危険なオプションを混ぜたりすることがあります。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 94\" width=\"640\" height=\"94\" role=\"img\" aria-label=\"AI提案pipコマンドを実行前に確認する5段階チェック図\"><rect x=\"6\" y=\"14\" width=\"116\" height=\"62\" rx=\"7\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"64\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">① 標準で可?</text><text x=\"64\" y=\"59\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">json/pathlib不要</text><rect x=\"134\" y=\"14\" width=\"116\" height=\"62\" rx=\"7\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"192\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#5c3d06\">② 実在・綴り</text><text x=\"192\" y=\"59\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7c5308\">PyPI公式で確認</text><rect x=\"262\" y=\"14\" width=\"116\" height=\"62\" rx=\"7\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"320\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#164b2c\">③ .venv隔離</text><text x=\"320\" y=\"59\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#166534\">python -m pip</text><rect x=\"390\" y=\"14\" width=\"116\" height=\"62\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"448\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#991b1b\">④ 権限確認</text><text x=\"448\" y=\"59\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#991b1b\">sudo無しで可</text><rect x=\"518\" y=\"14\" width=\"116\" height=\"62\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"1.5\"/><text x=\"576\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">⑤ 版を記録</text><text x=\"576\" y=\"59\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">requirements等</text></svg><figcaption>図：AIが出したインストール案は、貼る前にこの5つの関所を通す</figcaption></figure><ol><li><strong>標準ライブラリで足りないか</strong>：<code>pathlib</code>・<code>csv</code>・<code>json</code>・<code>re</code>・<code>sqlite3</code>・<code>urllib</code>・<code>unittest</code>・<code>datetime</code> で済む処理に外部依存を増やさない。</li><li><strong>PyPI上で実在し、綴りが1文字も違わないか</strong>：悪意ある作者が有名パッケージの綴り違いやAIがよく出す架空名を先取りする攻撃（タイポスクワッティング／スロップスクワッティング）がある。公式URLと更新履歴・利用実績を確認する。</li><li><strong><code>.venv</code> 有効化後に <code>python -m pip</code> を使っているか</strong>：素の <code>pip</code> によるグローバル汚染・環境ズレを防ぐ。</li><li><strong><code>sudo</code> や <code>--break-system-packages</code> が紛れ込んでいないか</strong>：学習や通常アプリ開発でこれらが必要になることはほぼない。</li><li><strong>導入後に版と用途を記録したか</strong>：不要になったら消せるよう <code>requirements.txt</code> や <code>pyproject.toml</code> とGitのコミットメッセージに導入理由を残す。</li></ol><p>なお、配布名と <code>import</code> 名が違う場合（<code>Pillow</code> → <code>PIL</code>、<code>PyYAML</code> → <code>yaml</code>、<code>python-dotenv</code> → <code>dotenv</code> 等）は、必ず公式READMEで両方を確認してからコードと設定ファイルに書きます。</p><table><thead><tr><th>配布名（<code>pip install</code>）</th><th>コードの <code>import</code> 名</th><th>注意・よくある誤り</th></tr></thead><tbody><tr><td><code>Pillow</code></td><td><code>PIL</code></td><td><code>import Pillow</code> と書くとエラー。古い <code>PIL</code> ではなく <code>Pillow</code> を入れる</td></tr><tr><td><code>PyYAML</code></td><td><code>yaml</code></td><td><code>pip install yaml</code> は別物／失敗の原因</td></tr><tr><td><code>python-dotenv</code></td><td><code>dotenv</code></td><td>似た名前の <code>dotenv</code> と混同しやすい</td></tr><tr><td><code>scikit-learn</code></td><td><code>sklearn</code></td><td><code>pip install sklearn</code> は旧ダミーパッケージ（非推奨）</td></tr></tbody></table><pre><code># 導入後に実体と配布元を1行で点検する\npython -m pip show Pillow\n# Home-page / Author / Location（.venv 内か）を必ず確認</code></pre>"
       }
     ]
   },

@@ -3334,6 +3334,144 @@ function restoredFirstDemo(kind,d) {
       wrap.append(tabs, specEl, diffEl, judgeRow, out);
       draw();
       box.append(wrap);
+    } else if (widget.kind === 'import-sim') {
+      const cases = {
+        stdlib: {
+          label: 'import pathlib（標準）',
+          code: 'import pathlib',
+          shadow: false,
+          hit: '② 標準ライブラリ（Python本体に同梱）',
+          note: 'pip install 不要でどこからでも使えます。',
+          ok: true,
+        },
+        shadow: {
+          label: 'import json（同名json.py衝突）',
+          code: 'import json\njson.loads("{}")',
+          shadow: true,
+          hit: '① 作業フォルダ内の自作 json.py（横取り発生！）',
+          note: '失敗！AttributeError: module \'json\' has no attribute \'loads\'。作業フォルダが sys.path の先頭にあるため、自作ファイルが標準の json を隠してしまいました。ファイル名を my_json_demo.py 等に変えます。',
+          ok: false,
+        },
+        pillow: {
+          label: 'import PIL（配布名は Pillow）',
+          code: 'from PIL import Image',
+          shadow: false,
+          hit: '③ .venv/site-packages/PIL/（pip install Pillow で導入）',
+          note: '配布名（PyPI名：Pillow）と import 名（PIL）が異なる代表例です。import Pillow と書くと ModuleNotFoundError になります。',
+          ok: true,
+        },
+        pkg: {
+          label: 'from shop.calc import unit_cost',
+          code: 'from shop.calc import unit_cost',
+          shadow: false,
+          hit: '① 作業フォルダ内の shop/calc.py（自作パッケージ）',
+          note: 'shop/ フォルダの中の calc.py モジュールから unit_cost 関数を読み込みます。現在地(cwd)が shop/ の親フォルダである必要があります。',
+          ok: true,
+        },
+      };
+      const wrap = r8el('div', 'r8-git-lab');
+      const btnsEl = r8el('div', 'r8-b01-controls');
+      const codeEl = r8el('pre', 'r8-git-term');
+      const grid = r8el('div', 'r8-b01-grid');
+      const out = r8el('div', 'r8-b01-output');
+      const btns = {};
+      function show(k) {
+        const c = cases[k];
+        Object.entries(btns).forEach(([bk, b]) => b.setAttribute('aria-pressed', String(bk === k)));
+        codeEl.textContent = c.code;
+        grid.innerHTML =
+          `<div class="r8-b01-card"><strong>① 実行フォルダ (cwd)</strong>${c.shadow ? '<span class="r8-git-badge is-modified">json.py 衝突!</span>' : (k === 'pkg' ? '<span class="r8-git-badge is-clean">HIT: shop/calc.py</span>' : '該当なし')}</div>` +
+          `<div class="r8-b01-card"><strong>② 標準ライブラリ</strong>${k === 'stdlib' ? '<span class="r8-git-badge is-clean">HIT: pathlib</span>' : (c.shadow ? '探索前に①で停止' : '該当なし')}</div>` +
+          `<div class="r8-b01-card"><strong>③ .venv/site-packages</strong>${k === 'pillow' ? '<span class="r8-git-badge is-clean">HIT: PIL</span>' : '該当なし'}</div>`;
+        out.className = 'r8-b01-output ' + (c.ok ? 'is-ok' : 'is-err');
+        out.innerHTML = `<strong>参照先：</strong>${esc(c.hit)}<br>${esc(c.note)}`;
+      }
+      Object.entries(cases).forEach(([k, c]) => {
+        const b = r8button(c.label, () => show(k));
+        btns[k] = b; btnsEl.append(b);
+      });
+      wrap.append(btnsEl, codeEl, grid, out);
+      show('stdlib');
+      box.append(wrap);
+    } else if (widget.kind === 'pip-audit-sim') {
+      const items = [
+        {
+          id: 'p1',
+          label: '提案① 標準ライブラリ混入',
+          cmd: 'pip install json pathlib requests',
+          correct: 'std',
+          why: {
+            ok: 'NG！json と pathlib は標準ライブラリなのでインストール不要です。しかも素の pip で版指定もありません。',
+            std: '正解！json/pathlib はPython標準同梱のため削除し、.venv を有効化して python -m pip install requests==2.32.3 のように実行します。',
+            fake: 'requests 自体は実在する定番ライブラリです。主な誤りは標準ライブラリの混入と素の pip 使用です。',
+            sudo: 'ここには sudo は含まれていません。標準ライブラリの混入と環境ズレに注意します。',
+          },
+        },
+        {
+          id: 'p2',
+          label: '提案② 怪しいパッケージ名',
+          cmd: 'python -m pip install fast-excel-ai-helper-2026',
+          correct: 'fake',
+          why: {
+            ok: 'NG！AIが作り出した架空名や、似た名前の悪意ある偽パッケージ（タイポスクワッティング）の危険があります。',
+            std: 'Excel処理は標準ライブラリだけでは足りないため、問題は「見慣れない外部パッケージ名の真偽未確認」です。',
+            fake: '正解！PyPI や公式ドキュメントで実在・開発元・保守状況を確認するまで絶対にインストールしません（定番は openpyxl 等）。',
+            sudo: '管理者権限は使っていませんが、未確認パッケージの実行はそれ自体が危険です。',
+          },
+        },
+        {
+          id: 'p3',
+          label: '提案③ 管理者権限＋全体破壊',
+          cmd: 'sudo pip install --break-system-packages numpy',
+          correct: 'sudo',
+          why: {
+            ok: 'NG！OS管理下のPythonに管理者権限で上書きすると、システムツールが壊れる危険があります。',
+            std: 'numpy は外部パッケージなので標準ではありません。問題は --break-system-packages と sudo の濫用です。',
+            fake: 'numpy は実在する超定番ライブラリです。危険なのは「導入先と権限の選び方」です。',
+            sudo: '正解！PEP 668 の保護を強制解除せず、.venv を作って python -m pip install numpy で安全に隔離します。',
+          },
+        },
+      ];
+      let cur = 0;
+      const done = new Set();
+      const wrap = r8el('div', 'r8-git-lab');
+      const tabs = r8el('div', 'r8-b01-controls');
+      const cmdEl = r8el('pre', 'r8-git-term');
+      const statusEl = r8el('div', '');
+      const judgeRow = r8el('div', 'r8-b01-controls');
+      const out = r8el('div', 'r8-b01-output');
+      const tabBtns = [];
+      const choices = [
+        ['ok', 'そのまま実行 OK'],
+        ['std', '差し戻し：標準混入／素のpip'],
+        ['fake', '差し戻し：実在・配布元の未確認'],
+        ['sudo', '差し戻し：sudo／全体環境破壊'],
+      ];
+      function draw() {
+        const it = items[cur];
+        tabBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur)));
+        statusEl.innerHTML = `<strong>AIの提案コマンドを確認してください</strong>（監査完了 ${done.size}/${items.length}件）`;
+        cmdEl.textContent = `$ ${it.cmd}`;
+        out.className = 'r8-b01-output';
+        out.textContent = 'コピペ実行する前に、危険な点・無駄な点を見抜いて判定してください。';
+      }
+      items.forEach((it, i) => {
+        const b = r8button(it.label, () => { cur = i; draw(); });
+        tabBtns.push(b); tabs.append(b);
+      });
+      choices.forEach(([k, lbl]) => {
+        judgeRow.append(r8button(lbl, () => {
+          const it = items[cur];
+          const ok = k === it.correct;
+          if (ok) done.add(it.id);
+          out.className = 'r8-b01-output ' + (ok ? 'is-ok' : 'is-err');
+          out.textContent = it.why[k];
+          statusEl.innerHTML = `<strong>AIの提案コマンドを確認してください</strong>（監査完了 ${done.size}/${items.length}件）`;
+        }));
+      });
+      wrap.append(tabs, statusEl, cmdEl, judgeRow, out);
+      draw();
+      box.append(wrap);
     }
     container.append(box);
   }

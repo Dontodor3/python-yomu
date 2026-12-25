@@ -48,12 +48,34 @@ def main():
         page.locator(".r8-b01-widget").scroll_into_view_if_needed()
         page.screenshot(path=str(out / "b02-1280-venv-lab.png"))
 
+        # --- B02 2.3 import-sim & 2.4 pip-audit-sim ---
+        page.evaluate("() => { location.hash = '#p2/B02/packages'; }")
+        page.wait_for_selector("#sec-packages figure.remix-figure svg")
+        page.get_by_role("button", name="import json（同名json.py衝突）", exact=True).click()
+        assert "AttributeError" in page.locator(".r8-b01-output").inner_text()
+        page.locator(".r8-b01-widget").scroll_into_view_if_needed()
+        page.screenshot(path=str(out / "b02-1280-import-lab.png"))
+
+        page.evaluate("() => { location.hash = '#p2/B02/install'; }")
+        page.wait_for_selector("#sec-install figure.remix-figure svg")
+        page.get_by_role("button", name="差し戻し：標準混入／素のpip", exact=True).click()
+        assert "正解" in page.locator(".r8-b01-output").inner_text()
+        page.get_by_role("button", name="提案② 怪しいパッケージ名", exact=True).click()
+        page.get_by_role("button", name="差し戻し：実在・配布元の未確認", exact=True).click()
+        page.get_by_role("button", name="提案③ 管理者権限＋全体破壊", exact=True).click()
+        page.get_by_role("button", name="差し戻し：sudo／全体環境破壊", exact=True).click()
+        assert "3/3件" in page.locator(".r8-b01-widget").inner_text()
+        page.locator(".r8-b01-widget").scroll_into_view_if_needed()
+        page.screenshot(path=str(out / "b02-1280-pip-audit.png"))
+
         page.evaluate("() => { location.hash = '#p2-check/B02'; }")
         page.wait_for_selector("#B02-Q6")
         assert page.locator("#lesson-prose section.exercise").count() == 6
-        page.locator("#B02-Q6 .answer-option").first.click()
+        for qi in range(1, 7):
+            assert page.locator(f"#B02-Q{qi} .option").count() == 4, f"B02-Q{qi} must have 4 options"
+        page.locator("#B02-Q6 .answer-option").nth(1).click()
         fb2 = page.locator("#B02-Q6 .feedback").inner_text()
-        assert "標準ライブラリ" in fb2
+        assert "正解" in fb2 and "標準ライブラリ" in fb2
         page.locator("#B02-Q6 .remix-review-links button").first.click()
         page.wait_for_selector("#recovery-back")
         page.locator("#recovery-back").click()
@@ -64,6 +86,7 @@ def main():
         page.wait_for_selector("nav.r8-detail-toc")
         assert page.locator("nav.r8-detail-toc").evaluate("el => getComputedStyle(el).position") == "static"
         assert page.locator(".r8-detail-topic").count() == 4
+        assert page.locator("#supp-ai-install-audit svg").count() == 1
         assert page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1")
 
         # --- B03 (3.1 Command Lab & 3.2 Live Graph + Conflict Resolution Lab) ---
@@ -165,7 +188,8 @@ def main():
         page.wait_for_selector("#remix-toc-toggle")
         for h, shot in [
             ("#p2/B02/env", "b02-393-env.png"),
-            ("#p2-supp/B02", None),
+            ("#p2/B02/packages", "b02-393-packages.png"),
+            ("#p2-supp/B02", "b02-393-supp.png"),
             ("#p2/B03/git-basics", "b03-393-basics.png"),
             ("#p2/B03/git-branch", "b03-393-branch.png"),
             ("#p2/B03/env-check", "b03-393-diag.png"),
