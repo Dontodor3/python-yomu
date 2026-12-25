@@ -72,11 +72,19 @@
     displayChapters.push(chEntry);
   });
 
-  // Part II Display Pages (strictly frozen 73 reference sections)
+  // Part II Display Pages (B01 unlocked in 3-tier format; B02–B14 strictly frozen at v7)
+  const PART2_B01 = __PART2_B01__;
+  const B01_REC_KEY = 'py-r8-b01-records-v1';
+  let b01Records = {};
+  try { b01Records = JSON.parse(localStorage.getItem(B01_REC_KEY) || '{}') || {}; } catch { b01Records = {}; }
+  const saveB01Records = () => { try { localStorage.setItem(B01_REC_KEY, JSON.stringify(b01Records)); } catch {} };
+  const b01ReviewStack = [];
+
   const part2Meta = META.parts.find((p) => p.id === 'B');
   if (part2Meta) {
     part2Meta.chapters.forEach((ch, chIdx) => {
       const chNum = chIdx + 1;
+      const isB01 = ch.id === 'B01' && PART2_B01 && PART2_B01.chapterId === 'B01';
       const chEntry = {
         id: ch.id,
         partId: 'B',
@@ -84,14 +92,14 @@
         chNum,
         title: ch.title,
         displayTitle: `第${chNum}章 ${ch.title}`,
-        introHtml: '',
+        introHtml: isB01 ? PART2_B01.chapterIntroHtml : '',
         pages: [],
       };
       ch.sections.forEach((sid, sIdx) => {
         const li = idxBySid.get(sid);
         if (li === undefined) return;
         const pageObj = {
-          kind: 'part2',
+          kind: isB01 ? 'part2-unit' : 'part2',
           partId: 'B',
           partTitle: part2Meta.title,
           chId: ch.id,
@@ -112,6 +120,45 @@
         pageBySid.set(sid, pageObj);
         secInfoBySid.set(sid, { page: pageObj, chNum, secNum: pageObj.num });
       });
+      if (isB01) {
+        const firstLi = chEntry.pages[0]?.primaryIdx ?? 0;
+        const chkPage = {
+          kind: 'part2-check',
+          partId: 'B',
+          partTitle: part2Meta.title,
+          chId: ch.id,
+          chNum,
+          chTitle: ch.title,
+          chDisplayTitle: chEntry.displayTitle,
+          id: PART2_B01.chapterCheck.id,
+          num: PART2_B01.chapterCheck.num,
+          title: PART2_B01.chapterCheck.title,
+          type: 'chapter-check',
+          sections: [],
+          primaryIdx: firstLi,
+        };
+        const supPage = {
+          kind: 'part2-supp',
+          partId: 'B',
+          partTitle: part2Meta.title,
+          chId: ch.id,
+          chNum,
+          chTitle: ch.title,
+          chDisplayTitle: chEntry.displayTitle,
+          id: PART2_B01.supplement.id,
+          num: PART2_B01.supplement.num,
+          title: '補足学習（任意）',
+          type: 'chapter-supplement',
+          sections: [],
+          chapterCheck: chkPage.id,
+          primaryIdx: firstLi,
+        };
+        displayPages.push(chkPage, supPage);
+        part2Pages.push(chkPage, supPage);
+        chEntry.pages.push(chkPage, supPage);
+        pageById.set(chkPage.id, chkPage);
+        pageById.set(supPage.id, supPage);
+      }
       displayChapters.push(chEntry);
     });
   }
@@ -439,7 +486,7 @@
       el.textContent = label + ' 学習済 ' + r.done + '/' + r.pages;
       el.title = '表示ページの自己申告学習状態。演習の正答数とは別です。';
     } else if (track === 'python') {
-      el.textContent = '第Ⅱ部（固定参照）';
+      el.textContent = activePage.chId === 'B01' ? '第Ⅱ部 B01（3段構成）' : '第Ⅱ部（固定参照）';
       el.title = '';
     } else {
       const ls = lessons.filter(l => l.track === track);
@@ -534,7 +581,7 @@
           {
             id: 'B',
             title: '第Ⅱ部 ソフトウェア開発とAI協働',
-            note: '環境・Git・Web・SQL・安全性・運用・AI協働（未制作のため固定参照資産）。',
+            note: '第1章（B01）は3段構成で試作済み。第2〜14章（B02〜B14）は順次制作前の固定参照資産です。',
           },
         ];
         partDefs.forEach((part) => {
@@ -558,7 +605,7 @@
           const pCount = document.createElement('span');
           pCount.className = 'remix-part-count';
           if (part.id === 'B') {
-            pCount.textContent = `未制作・固定 / ${totalPages}節`;
+            pCount.textContent = `B01制作済 / B02〜14固定`;
             pCount.classList.add('is-frozen');
           } else {
             pCount.textContent = `${totalPages}ページ＋補足16`;
@@ -2454,6 +2501,268 @@ function restoredFirstDemo(kind,d) {
     }
   }
 
+  function mountB01Widget(container, widget) {
+    if (!widget) return;
+    const box = r8el('section', 'r8-b01-widget');
+    box.append(r8el('h3', '', widget.title), r8el('p', '', widget.desc));
+    if (widget.kind === 'process-sim') {
+      const state = { p1: 4, p2: 4 };
+      const controls = r8el('div', 'r8-b01-controls');
+      const grid = r8el('div', 'r8-b01-grid');
+      const out = r8el('div', 'r8-b01-output');
+      const b1 = r8button('プロセス①を +1 実行', () => { state.p1 += 1; draw('プロセス①の RAM だけが増えました。ストレージの app.py とプロセス②は不変です。'); });
+      const b2 = r8button('プロセス②を +1 実行', () => { state.p2 += 1; draw('プロセス②の RAM だけが増えました。ストレージの app.py とプロセス①は不変です。'); });
+      const br = r8button('両プロセスを終了して再起動', () => { state.p1 = 4; state.p2 = 4; draw('再起動しました。ストレージに保存された app.py（count = 4）から再び始まります。'); });
+      controls.append(b1, b2, br);
+      function draw(msg) {
+        grid.innerHTML =
+          `<div class="r8-b01-card"><strong>ストレージ（app.py）</strong><code>count = 4</code><br><small>電源を切っても残る（不変）</small></div>` +
+          `<div class="r8-b01-card"><strong>プロセス①（RAM上）</strong><code>count = ${state.p1}</code><br><small>OSが隔離した実行領域</small></div>` +
+          `<div class="r8-b01-card"><strong>プロセス②（RAM上）</strong><code>count = ${state.p2}</code><br><small>プロセス①とは別の実行領域</small></div>`;
+        out.textContent = msg;
+      }
+      draw('初期状態：どちらのプロセスもストレージの app.py から count = 4 を読み込んでいます。');
+      box.append(controls, grid, out);
+    } else if (widget.kind === 'path-sim') {
+      const files = new Set(['/work/shop/main.py', '/work/shop/data/sales.csv', '/work/trial/data/sales.csv']);
+      const cwds = ['/work/shop', '/work/shop/data', '/work/trial', '/work', '/'];
+      const inputs = ['data/sales.csv', '../trial/data/sales.csv', '../../trial/data/sales.csv', '/work/shop/data/sales.csv', './sales.csv'];
+      const controls = r8el('div', 'r8-b01-controls');
+      const l1 = r8el('label', '', '作業ディレクトリ (cwd): ');
+      const selCwd = document.createElement('select'); selCwd.id = 'b01-cwd-select';
+      cwds.forEach((c) => selCwd.add(new Option(c, c)));
+      l1.append(selCwd);
+      const l2 = r8el('label', '', '指定したパス: ');
+      const selPath = document.createElement('select'); selPath.id = 'b01-path-select';
+      inputs.forEach((p) => selPath.add(new Option(p, p)));
+      l2.append(selPath);
+      controls.append(l1, l2);
+      const out = r8el('div', 'r8-b01-output');
+      function resolvePosix(cwd, rel) {
+        const parts = (rel.startsWith('/') ? rel : (cwd.replace(/\/+$/, '') + '/' + rel)).split('/');
+        const stack = [];
+        for (const seg of parts) {
+          if (!seg || seg === '.') continue;
+          if (seg === '..') { if (stack.length) stack.pop(); }
+          else stack.push(seg);
+        }
+        return '/' + stack.join('/');
+      }
+      function update() {
+        const cwd = selCwd.value, raw = selPath.value;
+        const abs = resolvePosix(cwd, raw);
+        const ok = files.has(abs);
+        out.className = 'r8-b01-output ' + (ok ? 'is-ok' : 'is-err');
+        const mode = raw.startsWith('/') ? '絶対パス（cwd の影響を受けない）' : '相対パス（cwd 基準で解決）';
+        out.innerHTML = `<strong>${esc(mode)}</strong><br>解決結果：<code>${esc(abs)}</code><br>${ok ? '存在するファイルに到達します。' : 'FileNotFoundError：この位置には sales.csv が存在しません。'}`;
+      }
+      selCwd.addEventListener('change', update);
+      selPath.addEventListener('change', update);
+      update();
+      box.append(controls, out);
+    }
+    container.append(box);
+  }
+
+  function renderB01LessonPage(page) {
+    if (running) stopPython();
+    const sid = page.sections[0];
+    const l = lessons[page.primaryIdx];
+    const spec = PART2_B01.sections[sid];
+    const main = document.getElementById('lesson');
+    main.replaceChildren();
+    main.className = 'remix-part1-page r8-b01-page';
+
+    if (b01ReviewStack.length) {
+      const top = b01ReviewStack[b01ReviewStack.length - 1];
+      const backBtn = r8button(`← 元の問題に戻る（${PART2_B01.chapterCheck.num} ${PART2_B01.chapterCheck.title}）`, () => {
+        const frame = b01ReviewStack.pop();
+        const chk = pageById.get(frame.pageId);
+        if (chk) goPage(chk);
+        setTimeout(() => document.getElementById(frame.qId)?.scrollIntoView({ block: 'start' }), 30);
+      });
+      backBtn.id = 'recovery-back';
+      main.append(backBtn);
+    }
+
+    main.append(r8el('div', 'eyebrow', `${page.partTitle} ／ ${page.chDisplayTitle} ／ ${page.num}`));
+    const h1 = r8el('h1', '', `${page.num} ${l.title}`);
+    h1.append(r8el('span', 'r8-b01-badge', '3段構成'));
+    main.append(h1);
+
+    if (sid === 'computer-system') {
+      const pWrap = r8el('section', 'remix-part-intro'); pWrap.innerHTML = PART2_B01.partIntroHtml; main.append(pWrap);
+      const chBox = r8el('section', 'remix-chapter-intro'); chBox.innerHTML = `<h2>${esc(page.chDisplayTitle)}の導入</h2>${PART2_B01.chapterIntroHtml}`; main.append(chBox);
+    }
+    main.append(r8el('div', 'goal r8-page-intro', spec.pageIntro));
+
+    const prose = r8el('article', 'remix-subsec');
+    prose.id = 'lesson-prose';
+    const secWrap = r8el('div', '');
+    secWrap.id = 'sec-' + sid;
+    secWrap.innerHTML = spec.bridgeHtml + spec.diagramHtml;
+    const origWrap = r8el('div', 'r8-b01-r7-base');
+    origWrap.innerHTML = l.body;
+    const afterWrap = r8el('div', '');
+    afterWrap.innerHTML = spec.afterHtml;
+    secWrap.append(origWrap, afterWrap);
+    prose.append(secWrap);
+    main.append(prose);
+
+    prose.querySelectorAll('[data-b01-supp]').forEach((btn) => {
+      btn.addEventListener('click', () => goB01Supplement(btn.getAttribute('data-b01-supp')));
+    });
+
+    mountB01Widget(main, spec.widget);
+
+    // Mount real Python runner for this B01 section
+    const runnerHost = r8el('div', 'r8-merged-runner');
+    const anchor = document.createElement('div'); anchor.hidden = true;
+    runnerHost.append(anchor);
+    main.append(runnerHost);
+    if (examples[l.id]?.length) mountRunner(page.primaryIdx, anchor);
+
+    // Preserve original R7 section check questions (read & answer with isolated B01 records)
+    const qs = [l, ...(l.extra_questions || [])];
+    const qHead = r8el('h2', '', 'この節の確認問題（元のR7確認問題）');
+    main.append(qHead);
+    qs.forEach((q, qi) => {
+      const qKey = `${sid}-r7-${qi}`;
+      const card = r8el('section', 'exercise'); card.dataset.qKey = qKey;
+      card.append(r8el('h3', '', `確認 ${qi + 1}`));
+      const p = r8el('p', '', q.question); card.append(p);
+      const opts = r8el('div', 'options');
+      const fb = r8el('p', 'feedback');
+      function showChoice(j) {
+        opts.querySelectorAll('.answer-option').forEach((b, k) => b.setAttribute('aria-pressed', String(k === j)));
+        fb.textContent = (j === q.correct ? '【正解】' : '【不正解】') + (q.feedback[j] || '').replace(/^正解。/, '');
+        b01Records[qKey] = { choice: j, correct: j === q.correct };
+        saveB01Records();
+      }
+      q.options.forEach((opt, j) => {
+        const row = r8el('div', 'option');
+        const sp = r8el('span', '', opt);
+        const btn = r8el('button', 'answer-option', '選ぶ');
+        btn.type = 'button'; btn.setAttribute('aria-pressed', String(b01Records[qKey]?.choice === j));
+        btn.onclick = () => showChoice(j);
+        row.append(sp, btn); opts.append(row);
+      });
+      if (b01Records[qKey]) showChoice(b01Records[qKey].choice);
+      card.append(opts, fb); main.append(card);
+    });
+
+    const supJump = r8el('section', 'r8-chapter-supplement-link');
+    supJump.append(r8el('h2', '', '補足学習（任意）'), r8button('第1章 補足学習ページを開く', () => goB01Supplement()));
+    main.append(supJump);
+    appendFooterAndGuards(main, page);
+  }
+
+  function renderB01CheckPage(page) {
+    if (running) stopPython();
+    const spec = PART2_B01.chapterCheck;
+    const main = document.getElementById('lesson');
+    main.replaceChildren();
+    main.className = 'remix-part1-page r8-b01-check-page';
+    main.append(
+      r8el('div', 'eyebrow', `${page.partTitle} ／ ${page.chDisplayTitle} ／ 章末演習`),
+      r8el('h1', '', `${spec.num} ${spec.title}`),
+      r8el('div', 'goal r8-page-intro', spec.pageIntro),
+    );
+    const sum = r8el('section', 'r8-b01-summary');
+    sum.innerHTML = `<h2>第1章の要点まとめ</h2>${spec.summaryHtml}`;
+    main.append(sum);
+
+    const prose = r8el('div', ''); prose.id = 'lesson-prose';
+    spec.questions.forEach((q, qi) => {
+      const card = r8el('section', 'exercise');
+      card.id = q.id;
+      card.dataset.qKey = q.id;
+      const h = r8el('h2', '', `問${qi + 1}`);
+      h.append(r8el('span', 'r8-q-kind-pill', q.kind));
+      card.append(h);
+      const qp = document.createElement('p'); qp.innerHTML = q.question; card.append(qp);
+      const opts = r8el('div', 'options');
+      const fb = r8el('p', 'feedback');
+      const revBox = r8el('div', 'remix-review-links');
+      revBox.hidden = true;
+      revBox.append(r8el('p', '', '復習する節（回答は保持されます）'));
+      (q.reviewTargets || []).forEach((tsid) => {
+        const tp = pageBySid.get(tsid);
+        if (!tp) return;
+        revBox.append(r8button(`${tp.num} ${tp.title}`, () => {
+          b01ReviewStack.push({ pageId: page.id, qId: q.id });
+          goPage(tp);
+        }));
+      });
+      function showChoice(j) {
+        opts.querySelectorAll('.answer-option').forEach((b, k) => b.setAttribute('aria-pressed', String(k === j)));
+        fb.textContent = q.feedback[j] || '';
+        revBox.hidden = false;
+        b01Records[q.id] = { choice: j, correct: j === q.correct };
+        saveB01Records();
+      }
+      q.options.forEach((opt, j) => {
+        const row = r8el('div', 'option');
+        const sp = document.createElement('span'); sp.textContent = opt;
+        const btn = r8el('button', 'answer-option', '選ぶ');
+        btn.type = 'button'; btn.setAttribute('aria-pressed', String(b01Records[q.id]?.choice === j));
+        btn.onclick = () => showChoice(j);
+        row.append(sp, btn); opts.append(row);
+      });
+      if (b01Records[q.id] && Number.isInteger(b01Records[q.id].choice)) showChoice(b01Records[q.id].choice);
+      card.append(opts, fb, revBox);
+      prose.append(card);
+    });
+    main.append(prose);
+    const supJump = r8el('section', 'r8-chapter-supplement-link');
+    supJump.append(r8el('h2', '', '補足学習（任意）'), r8button('第1章 補足学習を開く', () => goB01Supplement()));
+    main.append(supJump);
+    appendFooterAndGuards(main, page);
+  }
+
+  function renderB01SupplementPage(page, topicId) {
+    if (running) stopPython();
+    const spec = PART2_B01.supplement;
+    const main = document.getElementById('lesson');
+    main.replaceChildren();
+    main.className = 'remix-part1-page r8-supplement-page r8-b01-supp-page';
+    main.append(
+      r8el('div', 'eyebrow', `${page.partTitle} ／ ${page.chDisplayTitle}`),
+      r8el('h1', '', spec.title),
+      r8el('p', 'goal', spec.intro),
+    );
+    const list = r8el('section', 'r8-supplement-questions'); list.id = 'lesson-prose';
+    const toc = r8el('nav', 'r8-detail-toc'); toc.setAttribute('aria-label', '詳細補足の目次');
+    toc.append(r8el('h2', '', '詳細補足の目次'));
+    spec.topics.forEach((t) => toc.append(r8button(t.title, () => goB01Supplement(t.id))));
+    list.append(toc);
+    spec.topics.forEach((t) => {
+      const art = r8el('article', 'r8-detail-topic'); art.id = 'supp-' + t.id;
+      art.append(r8el('h2', '', t.title));
+      const c = r8el('div', 'r8-detail-content'); c.innerHTML = t.html; art.append(c);
+      const links = r8el('div', 'r8-detail-links');
+      t.sids.forEach((rsid) => {
+        const tp = pageBySid.get(rsid);
+        if (tp) links.append(r8button(`本文 ${tp.num} ${tp.title}`, () => goPage(tp)));
+      });
+      art.append(links); list.append(art);
+    });
+    main.append(list);
+    appendFooterAndGuards(main, page);
+    if (topicId && spec.topics.some((t) => t.id === topicId)) {
+      document.getElementById('supp-' + topicId)?.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  function goB01Supplement(topicId) {
+    const sup = pageById.get('SUP-B01');
+    if (!sup) return;
+    activePage = sup; pendingAnchorSid = null; index = sup.primaryIdx;
+    try { history.pushState(null, '', topicId ? `#b01-supp/${topicId}` : '#b01-supp'); } catch {}
+    remixNav(); renderB01SupplementPage(sup, topicId);
+    if (!topicId) window.scrollTo(0, 0);
+  }
+
   function goPage(pg, scrollSid) {
     if (!pg) return;
     activePage = pg;
@@ -2463,8 +2772,13 @@ function restoredFirstDemo(kind,d) {
     document.getElementById('guide-open')?.removeAttribute('aria-current');
     if (pg.type !== 'chapter-supplement' && typeof last !== 'undefined') last[lessons[index].track] = index;
     try {
-      const hash = pg.type==='chapter-supplement' ? '#supplement/'+pg.chId : (scrollSid && pg.partId==='A' ? '#section/'+scrollSid : '#lesson/'+lessons[index].id);
-      if (location.hash !== hash && !(scrollSid && location.hash==='#lesson/'+lessons[idxBySid.get(scrollSid)]?.id)) history.pushState(null, '', hash);
+      let hash;
+      if (pg.kind === 'part2-check') hash = '#b01-check';
+      else if (pg.kind === 'part2-supp') hash = '#b01-supp';
+      else if (pg.kind === 'part2-unit') hash = '#b01/' + pg.sections[0];
+      else if (pg.type === 'chapter-supplement') hash = '#supplement/' + pg.chId;
+      else hash = (scrollSid && pg.partId === 'A' ? '#section/' + scrollSid : '#lesson/' + lessons[index].id);
+      if (location.hash !== hash && !(scrollSid && location.hash === '#lesson/' + lessons[idxBySid.get(scrollSid)]?.id)) history.pushState(null, '', hash);
     } catch {}
     render();
     if (!scrollSid) window.scrollTo(0, 0);
@@ -2476,7 +2790,10 @@ function restoredFirstDemo(kind,d) {
   window.render = function () {
     if (running) stopPython();
     const cur = lessons[index];
-    if (activePage?.type==='chapter-supplement' && activePage.primaryIdx===index && location.hash.startsWith('#supplement/')) {remixNav(); renderSupplementPage(activePage);return;}
+    if (activePage?.kind === 'part2-check') { remixNav(); renderB01CheckPage(activePage); return; }
+    if (activePage?.kind === 'part2-supp') { remixNav(); renderB01SupplementPage(activePage, location.hash.split('/')[1]); return; }
+    if (activePage?.kind === 'part2-unit') { remixNav(); renderB01LessonPage(activePage); return; }
+    if (activePage?.type === 'chapter-supplement' && activePage.primaryIdx === index && location.hash.startsWith('#supplement/')) { remixNav(); renderSupplementPage(activePage); return; }
     if (cur && cur.track === 'python') {
       if (!activePage || !activePage.sections.includes(cur.stable_id)) {
         activePage = cur.stable_id ? pageBySid.get(cur.stable_id) || part1Pages[0] : part1Pages[0];
@@ -2484,6 +2801,11 @@ function restoredFirstDemo(kind,d) {
       if (activePage && activePage.kind === 'part1') {
         remixNav();
         renderPart1Page(activePage);
+        return;
+      }
+      if (activePage && activePage.kind === 'part2-unit') {
+        remixNav();
+        renderB01LessonPage(activePage);
         return;
       }
     }
@@ -2532,8 +2854,15 @@ function restoredFirstDemo(kind,d) {
     if(pg?.partId!=='A')return false;
     goPage(pg,explicit || target.stable_id!==pg.sections[0] ? target.stable_id : undefined);return true;
   }
+  function followB01Hash() {
+    const h = location.hash;
+    if (h === '#b01-check') { const p = pageById.get('B01-check'); if (p) { activePage = p; index = p.primaryIdx; remixNav(); renderB01CheckPage(p); return true; } }
+    if (h === '#b01-supp' || h.startsWith('#b01-supp/')) { const tid = h.split('/')[1]; goB01Supplement(tid); return true; }
+    if (h.startsWith('#b01/')) { const sid = h.slice(5); const p = pageBySid.get(sid); if (p?.kind === 'part2-unit') { activePage = p; index = p.primaryIdx; remixNav(); renderB01LessonPage(p); return true; } }
+    return false;
+  }
   function followSupplement(){const [chId,topicId]=location.hash.slice(12).split('/');const p=pageById.get('SUP-'+chId);if(location.hash.startsWith('#supplement/') && p){activePage=p; pendingAnchorSid=null; index=p.primaryIdx; document.getElementById('guide-open')?.removeAttribute('aria-current');remixNav();renderSupplementPage(p);if(!topicId||!(ENRICH.details?.[chId]||[]).some(t=>t.id===topicId))window.scrollTo(0,0);}else if(activePage?.type==='chapter-supplement'&&location.hash.startsWith('#lesson/'))window.go(location.hash.slice(8));}
-  window.addEventListener('hashchange', () => {if(!followSubsection())followSupplement();});
-  if(location.hash.startsWith('#supplement/')) followSupplement(); else if(!followSubsection()) window.render();
+  window.addEventListener('hashchange', () => {if(!followB01Hash() && !followSubsection())followSupplement();});
+  if(followB01Hash()) {} else if(location.hash.startsWith('#supplement/')) followSupplement(); else if(!followSubsection()) window.render();
 })();
 

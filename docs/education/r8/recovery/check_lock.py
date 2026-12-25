@@ -20,11 +20,11 @@ def selftest():
     print('PASS lock negative/positive path cases')
 if __name__=='__main__':
     selftest()
-    lock=json.loads(POL.read_text())
-    assert lock['status']=='PART_I_AUTHORIZED'
-    assert lock['authorization']['candidate']=='a2ea22677e7fd717d53819540e6a4bde48a59830'
-    assert lock['authorization']['scope'].startswith('第Ⅰ部Python本編のみ')
-    assert set(lock['authorization']['excludes'])=={'第Ⅱ部','情報数学','正式公開','main統合'}
+    lock=json.loads(POL.read_text(encoding='utf-8'))
+    assert lock['status']=='PART_I_AND_PART_II_B01_AUTHORIZED'
+    assert lock['authorization']['candidate']=='6fb6832b4101e3953d82c26a1c3f9948cd530f6e'
+    assert lock['authorization']['scope'].startswith('第Ⅰ部Python本編および第Ⅱ部代表章B01')
+    assert set(lock['authorization']['excludes'])=={'第Ⅱ部B02〜B14本文改訂','情報数学','正式公開','main統合','gh-pages更新'}
     for path,blob in FROZEN.items():
         assert git('hash-object',path)==blob, f'Frozen prototype modified: {path}'
     paths=git('diff','--name-only',BASE,'HEAD').splitlines()
