@@ -1143,6 +1143,158 @@
         "p2_breakeven"
       ],
       "source": "https://docs.python.org/3/library/bisect.html"
+    },
+    "p2_localhost": {
+      "name": "ループバック（localhost / 127.0.0.1）",
+      "en": "loopback address",
+      "kind": "ネットワーク概念",
+      "category": "通信・Web・API",
+      "definition": "外部のネットワーク機器へ通信を出さず、自分自身のコンピュータ内部だけでプログラム同士を接続するための特別な宛先（IPv4 では 127.0.0.1、別名 localhost）。",
+      "explain": "開発中のWebアプリやテスト用HTTPサーバーを安全に動かすときに使う。同じPC上のブラウザや curl からはアクセスできるが、他のPCからは届かない。ポート番号（例：8000）を組み合わせることで、自分のPC内で複数サーバーを共存させられる。",
+      "example": "`http://127.0.0.1:8000/items` へ接続すると、同じPCで待ち受けるテストサーバーへ通信が折り返される。",
+      "section": "B08",
+      "level": "基礎",
+      "related": [
+        "c22_ip",
+        "c22_port",
+        "c22_server"
+      ],
+      "source": "https://datatracker.ietf.org/doc/html/rfc9110"
+    },
+    "p2_content_type": {
+      "name": "Content-Type（メディアタイプ）",
+      "en": "Content-Type header",
+      "kind": "HTTPヘッダー",
+      "category": "通信・Web・API",
+      "definition": "HTTPリクエストやレスポンスの本文（ボディ）がどのような形式のデータか（JSON・HTML・プレーンテキスト等）と文字コードを伝えるヘッダー。",
+      "explain": "HTTPの本文自体は単なるバイト列である。`Content-Type: application/json; charset=utf-8` があることで、受け取る側がJSONとして解釈し、エラー画面のHTMLを誤って `json.loads()` に渡す事故を防げる。",
+      "example": "送信時は `headers={'Content-Type': 'application/json'}` を付け、受信時もヘッダーを確認してからJSON解析する。",
+      "section": "B08",
+      "level": "基礎",
+      "related": [
+        "c22_header",
+        "c22_body",
+        "c19_json"
+      ],
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+    },
+    "p2_percent_encoding": {
+      "name": "URLエンコード（パーセント符号化）",
+      "en": "percent-encoding",
+      "kind": "符号化方式",
+      "category": "通信・Web・API",
+      "definition": "URLの中で特別な意味を持つ記号（`&`, `=`, `?`, `/` 等）や空白・日本語文字を、`%20` のような `%XX` 形式や `+` へ安全に変換する規則。",
+      "explain": "文字列連結（f文字列）でそのままクエリURLを組み立てると、検索語に `&` や空白が混ざったときに別のパラメータとして誤解釈されたり不正なURLになったりする。Pythonでは必ず `urllib.parse.urlencode()` やライブラリの `params=` 引数を使う。",
+      "example": "`urllib.parse.urlencode({'name': 'blue pen', 'limit': 2})` は `'name=blue+pen&limit=2'` を返す。",
+      "section": "B08",
+      "level": "基礎",
+      "related": [
+        "c22_query",
+        "c22_url",
+        "encode_concept"
+      ],
+      "source": "https://docs.python.org/3/library/urllib.parse.html"
+    },
+    "p2_safe_method": {
+      "name": "安全なメソッド（safe method）",
+      "en": "safe method",
+      "kind": "HTTP仕様概念",
+      "category": "通信・Web・API",
+      "definition": "RFC 9110 で「サーバー上のデータや状態を変更しない（読み取り専用である）」と定義されている HTTP メソッド（GET・HEAD・OPTIONS・TRACE）。",
+      "explain": "安全なメソッドは副作用がない前提なので、通常は自動再試行やキャッシュの対象にできる。ただしサーバー側が規約違反して GET で削除や注文確定を行う設計は危険である。また「安全」と「冪等（PUT/DELETEも含む）」は区別する。",
+      "example": "`GET /stock/A` は何度呼んでも在庫を減らさない安全なメソッドであり、`POST /orders` は安全でも冪等でもない。",
+      "section": "B08",
+      "level": "基礎",
+      "related": [
+        "c22_method",
+        "c22_idempotency"
+      ],
+      "source": "https://datatracker.ietf.org/doc/html/rfc9110"
+    },
+    "p2_idempotency_key": {
+      "name": "冪等性キー（Idempotency-Key）",
+      "en": "idempotency key",
+      "kind": "API設計パターン",
+      "category": "通信・Web・API",
+      "definition": "本来は冪等でない POST（決済・注文作成等）に対して、再送されても1回分しか実行されないようクライアントが操作ごとに1つ発行してヘッダー等で渡す一意の識別子。",
+      "explain": "タイムアウト後に同じキーで再送すると、サーバーは「すでに処理済みのキーだ」と認識して二重処理せず最初の応答を返す。決済系APIで広く使われており、IETFでも草案として整理された実務パターン（ただしRFC確定標準ではない）。なおボタンを押すたびに毎回新しいキーを作ると保護にならない。",
+      "example": "注文ボタン押下時に1回だけ UUID を発行し、`Idempotency-Key: <uuid>` を付けてタイムアウト時も同じキーで再照合する。",
+      "section": "B08",
+      "level": "応用",
+      "related": [
+        "c22_idempotency",
+        "c22_retry",
+        "c22_timeout"
+      ],
+      "source": "https://datatracker.ietf.org/doc/html/rfc9110"
+    },
+    "p2_jitter": {
+      "name": "ジッター（jitter）",
+      "en": "jitter",
+      "kind": "再試行技法",
+      "category": "通信・Web・API",
+      "definition": "指数バックオフで決めた待機時間に小さなランダムのゆらぎを加え、多数のクライアントが一斉に同じタイミングで再試行してしまう集中負荷を防ぐ工夫。",
+      "explain": "サーバーが1秒だけ落ちたとき、1000台のクライアント全員が「1秒後→2秒後→4秒後」にぴったり揃って再送すると、回復した瞬間に再び過負荷で倒れてしまう（サンダリングハード現象）。待機時間に乱数を散らすだけでピーク負荷を平準化できる。",
+      "example": "基準待機 `base * 2**attempt` 秒に `random.uniform(0, 0.5)` を足して、クライアントごとの再送時刻を分散する。",
+      "section": "B08",
+      "level": "応用",
+      "related": [
+        "c22_backoff",
+        "c22_retry",
+        "c22_rate_limit"
+      ],
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+    },
+    "p2_retry_after": {
+      "name": "Retry-After",
+      "en": "Retry-After header",
+      "kind": "HTTPヘッダー",
+      "category": "通信・Web・API",
+      "definition": "429（要求過多）や 503（一時利用不可）のレスポンスで、サーバーがクライアントに対して「最低何秒（またはどの日時まで）待ってから再試行してほしいか」を伝える応答ヘッダー。",
+      "explain": "秒数（例：`Retry-After: 2`）または HTTP 日時の形式で返る。クライアント側は自前の短い待機時間よりサーバー指定の `Retry-After` を優先して守ることで、レート制限解除の遅れやアカウント停止を防げる。",
+      "example": "429 応答で `e.headers.get('Retry-After')` が `'2'` なら、2秒以上待ってから上限回数内で再試行する。",
+      "section": "B08",
+      "level": "基礎",
+      "related": [
+        "c22_rate_limit",
+        "c22_retry",
+        "c22_header"
+      ],
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+    },
+    "p2_pagination": {
+      "name": "ページネーション（pagination）",
+      "en": "pagination",
+      "kind": "API設計パターン",
+      "category": "通信・Web・API",
+      "definition": "一覧APIで数万件のデータを1回に全部返さず、1ページ数十件〜数百件ずつに分割して順番に取得させる仕組み。",
+      "explain": "主な方式は `limit`＋`offset`（先頭から何件飛ばして何件取るか）と、`cursor`（直前ページの末尾ID等のしおりを渡す方式）である。全件取得ループでは「ページ上限（無限ループ防止）」と「`next` が空になったら終了」を必ず設ける。",
+      "example": "`GET /items?limit=100&cursor=abc` の応答に含まれる `next_cursor` を使って次ページを安全に辿る。",
+      "section": "B08",
+      "level": "基礎",
+      "related": [
+        "c22_http_api",
+        "c22_query",
+        "c22_rate_limit"
+      ],
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+    },
+    "p2_curl": {
+      "name": "curl",
+      "en": "curl",
+      "kind": "CLIツール",
+      "category": "通信・Web・API",
+      "definition": "ブラウザを使わず端末から直接 HTTP/HTTPS などのリクエストを送り、応答ヘッダー・ステータスコード・本文を生のまま確認できるコマンドラインツール。",
+      "explain": "Pythonコードの不具合なのか、サーバーやネットワーク側の不具合なのかを切り分ける最初の道具として非常に便利。`curl -sS -i URL` ならステータス行・ヘッダー・本文をすべて表示でき、`-X` でメソッド、`-H` でヘッダー、`-d` で送信本文を指定できる。",
+      "example": "`curl -sS -i \"http://127.0.0.1:8000/items?limit=2\"` で `HTTP/1.0 200 OK` と JSON 本文をそのまま観察する。",
+      "section": "B08",
+      "level": "基礎",
+      "related": [
+        "c22_http",
+        "c22_header",
+        "c22_http_client"
+      ],
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
     }
   },
   "brief": {
@@ -1210,7 +1362,16 @@
     "p2_breakeven": "最初に並べ替えなどの準備時間を払ってでも、あとから繰り返し検索したときにトータルで得に逆転する「何回・何件から得か」の境目です。",
     "p2_premature_opt": "まだ遅い証拠も計測もないのに、思い込みだけで難しい高速化やキャッシュを入れてコードを読みにくく・壊れやすくしてしまう失敗です。",
     "p2_worst_case": "同じデータ件数 n の中でも「いちばん運が悪く、最も時間がかかる」入力パターン（例：探している値が一番最後にある、または見つからない）のことです。",
-    "p2_bisect": "整列済みリストの二分探索を自分で書いて無限ループを起こす代わりに、Pythonが標準で用意してくれている安全・高速な二分探索ツールです。"
+    "p2_bisect": "整列済みリストの二分探索を自分で書いて無限ループを起こす代わりに、Pythonが標準で用意してくれている安全・高速な二分探索ツールです。",
+    "p2_localhost": "外のインターネットへ出ず、自分のPCの中だけでアプリとサーバーを通信させるときの特別な住所（`127.0.0.1` や `localhost`）です。",
+    "p2_content_type": "HTTPで送られてきた中身（ボディ）が「JSONなのか、HTMLなのか、文字コードは何か」を相手に伝えるラベル（ヘッダー）です。",
+    "p2_percent_encoding": "URLの中で特別な意味を持つ記号（`&` や `=` や空白・日本語）を、`%20` などの安全な表記に置き換えてURL崩れを防ぐ変換です。",
+    "p2_safe_method": "GET や HEAD のように「サーバーのデータを変えず読むだけ」と約束されているHTTPメソッドです。副作用がない前提なので再試行しやすくなります。",
+    "p2_idempotency_key": "注文作成（POST）などがタイムアウトして再送されても、二重注文にならないよう「この操作の通し番号」を付けて送る設計の仕組みです。",
+    "p2_jitter": "失敗後にみんなで一斉に同じ秒数で再送してサーバーを再び倒さないよう、待ち時間に少しだけランダムなバラつきを混ぜる工夫です。",
+    "p2_retry_after": "「要求が多すぎます（429）」などのときに、サーバーが「あと最低○秒待ってから送り直して」と教えてくれる応答ヘッダーです。",
+    "p2_pagination": "1万件の一覧を1回で全部送らず、100件ずつ小分けにして「次のページ」を順に受け取るAPIの仕組みです。",
+    "p2_curl": "Pythonコードを書く前に、端末から1行でURLへアクセスしてステータスコード・ヘッダー・JSONの中身を生で確認できる定番コマンドです。"
   },
   "details": {
     "p2_git_conflict": "コンフリクトは「同じファイルの同じ行（または隣接行）」を2つのブランチで別々に変更したときに起きる。Gitは安全な方に勝手に上書きしてデータを失わせないため、あえてマージ処理を中断し、対象ファイルに `<<<<<<< HEAD`（今いるブランチ側）・`=======`（区切り）・`>>>>>>> ブランチ名`（取り込む側）という印を書き込む。解消時は印の3行を残さないように注意し、修正後に必ずテストを実行してから `git add` → `git commit` で完了させる。なお、そもそも作業を中断してマージ前へ戻したい場合は `git merge --abort` が使える。",
@@ -1277,6 +1438,15 @@
     "p2_breakeven": "探索回数を k、データ件数を n とすると、毎回線形探索は O(k · n)、1回整列＋k 回二分探索は O(n log n + k log n)、1回 set 構築＋k 回探索は O(n + k) である。本VMの Python 3.12 実測（n=100,000）では整列 2.37ms に対して最悪線形探索1回が 1.77ms だったため、わずか k = 2 回以上から整列＋二分探索（または set 構築）の方がトータルで有利になった。",
     "p2_premature_opt": "Donald Knuth は「小さな効率の97%の場面で早期最適化は万悪の根源である。ただし本当に重要な3%の機会は逃してはならない」と述べた。実務での正しい順序は①正しく読みやすく書く（明らかな O(n²) は避ける）→②計測して数値上の問題とボトルネックを特定する→③効果の大きい1か所だけを改善する→④回帰テストと再計測で「正しさ不変かつ本当に速くなった」と確認する、である。",
     "p2_worst_case": "平均ケースでは高速でも、特定パターンで最悪ケースが爆発するアルゴリズム（例：素朴なピボット選択のクイックソートにおける整列済み入力の O(n²)、ハッシュ衝突攻撃）は運用事故に直結する。Python の Timsort は最悪でも O(n log n) を保ち、辞書・集合も衝突耐性のためのハッシュランダム化を備えている。",
-    "p2_bisect": "bisect_left(a, x) は x を挿入できる最も左のインデックス、bisect_right(a, x) は最も右のインデックスを返す。含まれるかの判定は i = bisect_left(a, x); return i < len(a) and a[i] == x のように境界チェック i < len(a) を必ず入れる（x が最大値より大きいと i == len(a) になり IndexError の原因になる）。また Python 公式ドキュメントが注記するとおり、完全一致検索だけなら dict / set がより速く、bisect は範囲検索や区間判定に真価を発揮する。"
+    "p2_bisect": "bisect_left(a, x) は x を挿入できる最も左のインデックス、bisect_right(a, x) は最も右のインデックスを返す。含まれるかの判定は i = bisect_left(a, x); return i < len(a) and a[i] == x のように境界チェック i < len(a) を必ず入れる（x が最大値より大きいと i == len(a) になり IndexError の原因になる）。また Python 公式ドキュメントが注記するとおり、完全一致検索だけなら dict / set がより速く、bisect は範囲検索や区間判定に真価を発揮する。",
+    "p2_localhost": "ループバックインターフェースはOSカーネル内部で折り返される仮想ネットワークであり、物理LANやインターネットにはパケットを出さない。IPv4では `127.0.0.1`（`127.0.0.0/8` 全体）、IPv6では `::1` が予約されている。開発サーバーを起動する際、`127.0.0.1` にバインドすれば同一PCからのみ接続可能で安全だが、`0.0.0.0` にバインドすると周囲ネットワークから接続可能になり得るため注意が必要である。",
+    "p2_content_type": "RFC 9110 で規定される表現ヘッダー（例：`application/json; charset=utf-8`、`text/html; charset=utf-8`、`application/x-www-form-urlencoded`）。実務ではサーバーがメンテナンスやプロキシ障害時に「ステータスは200または502なのに本文がHTMLエラーページ」という応答を返すことがあるため、受信後に `Content-Type` を確認せず `json.loads()` すると `JSONDecodeError` で落ちる。送信側・受信側の双方で契約どおりのメディアタイプを確認する。",
+    "p2_percent_encoding": "RFC 3986 / WHATWG URL Standard に基づき、非予約文字以外をUTF-8バイト列ごとの `%XX`（16進大文字）へ符号化する。HTMLフォーム形式（`application/x-www-form-urlencoded`）では空白が `+` に符号化されるため、`urllib.parse.urlencode({'name': 'blue pen'})` は `name=blue+pen` を返す（`quote_via=urllib.parse.quote` を指定すれば `%20` になる）。手動で `f'?name={val}'` と組むと `&admin=1` のようなパラメータ注入バグも引き起こす。",
+    "p2_safe_method": "RFC 9110 Section 9.2.1 による定義では、`GET`・`HEAD`・`OPTIONS`・`TRACE` が安全なメソッドである。なお「安全（状態変更なし）」であれば必ず「冪等（複数回でも同じ結果）」だが、逆は成り立たない。`PUT` と `DELETE` は状態を変えるため安全ではないが、同じ要求を複数回送っても最終状態が同じになるため冪等である。`POST` は原則として安全でも冪等でもない。",
+    "p2_idempotency_key": "ネットワーク越しに `POST /orders` を送ってタイムアウトしたとき、クライアントは「届いていない」のか「確定済みで応答だけ失われた」のか区別できない。そこでクライアントが操作の開始時に1回だけランダムUUIDなどを生成し、`Idempotency-Key` ヘッダーで送る。サーバーはキーと最初の応答を一時保存して重複実行を防ぐ。なお IETF 草案 `draft-ietf-httpapi-idempotency-key-header` はRFC未確定のドラフトだが、Stripe等の決済APIでデファクトの慣習として定着している。",
+    "p2_jitter": "指数バックオフだけ（例：1秒→2秒→4秒）だと、同一時刻にエラーを受けた多数のクライアントが次の再試行時刻も完全に同期し、過負荷の波を繰り返す（Thundering Herd 問題）。AWS Builders' Library 等で推奨される Full Jitter（`random.uniform(0, min(cap, base * 2**attempt))`）や Equal Jitter のようにランダム幅を混ぜることで、サーバーへの再送トラフィックを滑らかに分散できる。",
+    "p2_retry_after": "RFC 9110 Section 10.2.3 で定義されるヘッダーで、`429 Too Many Requests`・`503 Service Unavailable`・`3xx` 等とともに返る。値は非負整数の秒数（delta-seconds、例：`2`）または HTTP-date（例：`Fri, 25 Dec 2026 13:35:00 GMT`）の2形式があるため、堅牢なクライアントでは両方のパースまたは安全なフォールバック（上限付き待機）を用意する。",
+    "p2_pagination": "offset ベース（`limit=100&offset=200`）は単純で任意ページへ飛べる反面、途中で新規行が挿入・削除されると重複や取りこぼしが起きやすい。cursor ベース（`next_cursor` トークン）は変動データでも重複・欠落に強く大規模APIで好まれる。Pythonで全件収集するときは、①`seen_cursors` で同じカーソルのループを検出する、②最大ページ数の安全上限を設ける、の2点を守る。",
+    "p2_curl": "HTTP APIの疎通や契約を調査する際、Pythonコードと切り分けて原因を見るのに最適である。よく使うオプションは `-i`（応答ヘッダーも表示）、`-sS`（進捗バーを消しつつエラーは表示）、`-X POST`（メソッド指定）、`-H \"Content-Type: application/json\"`（ヘッダー追加）、`-d '{...}'`（送信本文）。なおシェル履歴や画面共有ログに残るため、本番APIキーをコマンドへ直接ベタ書きする際は十分に注意する。"
   }
 }

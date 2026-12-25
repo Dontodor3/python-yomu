@@ -1,0 +1,387 @@
+{
+  "schema": "r8-part2-unit-v1",
+  "chapterId": "B08",
+  "chNum": 8,
+  "title": "通信・Web・API",
+  "partIntroHtml": "",
+  "chapterIntroHtml": "<p>第7章までは、自分のPCの中にあるデータや処理を正しく・速く動かす仕組みを学びました。ここからは一歩外に出て、<strong>別のコンピュータや外部のWeb APIとデータをやり取りするときに必ず起きる問題</strong>――住所解決、HTTPメッセージ構造、API契約、タイムアウト、二重注文事故――を体系的に扱います。</p><p>この章（6節）では、<strong>①クライアントとサーバー・DNS・ポート</strong> → <strong>②URL分解・<code>curl</code> 実出力・ステータスコード操作ラボ</strong> → <strong>③HTTPメソッドの安全性/冪等性とJSON契約</strong> → <strong>④<code>urllib</code> 実コード・<code>HTTPError</code>/<code>URLError</code></strong> → <strong>⑤タイムアウト・指数バックオフ＋ジッター・冪等性キー</strong> → <strong>⑥APIコードの5関門検証</strong> を、SVG7図・操作ラボ2種・実コマンド出力・4択6問・独立補足4テーマまで一貫して学びます。</p>",
+  "references": [
+    {
+      "title": "RFC 9110 — HTTP Semantics（安全なメソッド・冪等性・Retry-After）",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9110",
+      "role": "GET/PUT/DELETE/POSTの安全性・冪等性、自動再試行制限、Retry-Afterの一次標準"
+    },
+    {
+      "title": "MDN Web Docs — HTTP response status codes",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+      "role": "1xx〜5xxステータスコード分類と200/201/400/429/500/503の意味"
+    },
+    {
+      "title": "MDN Web Docs — HTTP request methods",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+      "role": "GET/POST/PUT/PATCH/DELETE等リクエストメソッドの役割と違い"
+    },
+    {
+      "title": "Python公式ドキュメント — urllib.parse（URL解析と符号化）",
+      "url": "https://docs.python.org/3/library/urllib.parse.html",
+      "role": "urlparse・urlencode・パーセント符号化（+と%20）の公式仕様"
+    },
+    {
+      "title": "Python公式ドキュメント — urllib.request（HTTPクライアント）",
+      "url": "https://docs.python.org/3/library/urllib.request.html",
+      "role": "Requestオブジェクト・timeout引数・ヘッダー指定・urlopenの仕様"
+    },
+    {
+      "title": "Python公式ドキュメント — urllib.error（HTTPErrorとURLError）",
+      "url": "https://docs.python.org/3/library/urllib.error.html",
+      "role": "HTTPErrorがURLErrorのサブクラスである継承関係とヘッダー/本文読取"
+    }
+  ],
+  "newTerms": [
+    "p2_localhost",
+    "p2_content_type",
+    "p2_percent_encoding",
+    "p2_safe_method",
+    "p2_idempotency_key",
+    "p2_jitter",
+    "p2_retry_after",
+    "p2_pagination",
+    "p2_curl"
+  ],
+  "sections": {
+    "network": {
+      "num": "8.1",
+      "terms": [
+        "p2_localhost",
+        "c22_client",
+        "c22_server",
+        "c22_dns",
+        "c22_ip",
+        "c22_port",
+        "c22_tls"
+      ],
+      "pageIntro": "自分のPC内のファイル処理と、別のコンピュータと通信する処理の決定的な違い（相手の停止・遅延・住所解決・ポート・ループバック）を整理します。",
+      "bridgeHtml": "<p>第7章までのプログラムは、自分のPCの中にあるリストやファイルだけを読み書きしていました。自分のPCの中なら、変数が突然消えたり関数呼び出しが途中で行方不明になったりすることはほとんどありません。</p><p>ところがインターネット越しに別のコンピュータとデータを交換する<strong>ネットワーク通信</strong>では、<strong>「相手が落ちている」「回線が途中で切れる」「同じPCへ届いてほしいのに外の機器へつながってしまう」</strong>といった、ローカル処理にはなかった故障が当たり前に起きます。</p><p>日常の郵送でたとえるなら、<strong>クライアント</strong>は注文ハガキを出すあなた、<strong>サーバー</strong>は注文を受け付けて返事を送るお店、<strong>DNS</strong>はお店の名前（ドメイン）から番地（IPアドレス）を引く電話帳、<strong>ポート番号</strong>は大きな建物の中の窓口番号（例：HTTPSは<code>443</code>、開発用サーバーは<code>8000</code>）です。そして自分のPCの中だけでテストするときに使う特別な宛先が<strong>ループバック（<code>localhost</code> / <code>127.0.0.1</code>）</strong>です。</p>",
+      "diagramHtml": "<p>下の<strong>図1（クライアントからサーバーへ届く4ステップとポートの役割）</strong>を見てください。最初に名前からIPアドレスを引き（DNS）、次にその番地の特定窓口（ポート）へ接続して、HTTPの要求と応答を往復させます。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 170\" width=\"650\" height=\"170\" role=\"img\" aria-label=\"クライアント・DNS・IPアドレス・ポート・サーバーの通信経路図\"><defs><marker id=\"b8n-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker><marker id=\"b8n-g\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#237043\"/></marker></defs><rect x=\"14\" y=\"54\" width=\"144\" height=\"72\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.6\"/><text x=\"86\" y=\"82\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#14364a\">クライアント</text><text x=\"86\" y=\"102\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1d5d82\">ブラウザ / Python / curl</text><rect x=\"234\" y=\"10\" width=\"166\" height=\"44\" rx=\"7\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"317\" y=\"29\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5c3d06\">① DNS（名前→番地）</text><text x=\"317\" y=\"45\" text-anchor=\"middle\" font-size=\"8.5\" font-family=\"monospace\" fill=\"#7c5308\">example → IPアドレス</text><path d=\"M 110 54 L 110 32 L 232 32\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"1.6\" stroke-dasharray=\"4 2\" marker-end=\"url(#b8n-a)\"/><line x1=\"158\" y1=\"84\" x2=\"430\" y2=\"84\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b8n-a)\"/><text x=\"294\" y=\"76\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1d5d82\">② 要求（HTTPS / TLS暗号化）</text><line x1=\"432\" y1=\"106\" x2=\"160\" y2=\"106\" stroke=\"#237043\" stroke-width=\"2\" marker-end=\"url(#b8n-g)\"/><text x=\"294\" y=\"122\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#166534\">③ 応答（ステータス＋ヘッダー＋本文）</text><rect x=\"434\" y=\"54\" width=\"202\" height=\"72\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"535\" y=\"78\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#164b2c\">サーバー（宛先IP）</text><text x=\"535\" y=\"98\" text-anchor=\"middle\" font-size=\"9\" font-family=\"monospace\" fill=\"#166534\">窓口ポート: 443(HTTPS) / 80(HTTP)</text><text x=\"535\" y=\"114\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#166534\">開発テスト: 127.0.0.1:8000</text><text x=\"325\" y=\"154\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">※ ローカルテスト（localhost / 127.0.0.1）は外部ネットワークに出ず、自分のPC内部だけで折り返される</text></svg><figcaption>図1：通信は「名前をIPへ引く→ポートの窓口へ届く→暗号化経路で要求と応答が往復する」の分担で動く</figcaption></figure>",
+      "afterHtml": "<h3>1. ローカル処理とネットワーク通信の違い比較表</h3><table><thead><tr><th>観点</th><th>PC内のローカル処理</th><th>ネットワーク越しのAPI通信</th></tr></thead><tbody><tr><td>遅延（レイテンシ）</td><td>ナノ秒〜数ミリ秒</td><td>数十ミリ秒〜数秒（回線次第）</td></tr><tr><td>相手が壊れる？</td><td>原則同じプロセス内で完結</td><td>停止・切断・過負荷が日常的に起きる</td></tr><tr><td>結果不明の状態</td><td>通常起きない（例外か成功）</td><td><strong>送信後に応答だけ失われ得る</strong></td></tr><tr><td>盗聴・改ざん対策</td><td>OS権限が中心</td><td>HTTPS（TLS暗号化）が必須</td></tr></tbody></table><div class=\"r8-err-card\"><strong>よくある勘違い：「<code>localhost</code> は他のPCからも見られるURL」</strong><p><code>http://127.0.0.1:8000</code>（<code>localhost</code>）は<strong>アクセスした人自身のPC</strong>を指します。自分のPCで動いていても、そのURLを他人へ送れば相手自身のPCを探しに行って失敗します。</p><p>開発サーバーを立ち上げると <code>127.0.0.1:8000</code>（自分専用）や <code>0.0.0.0:8000</code>（すべてのネットワーク口で待ち受け）といった表記を見かけます。手元の確認ならループバックに留め、チーム共有する際は適切な認証・TLS・公開URL設計を別途用意します。通信失敗を調べるときは「名前解決（DNS）→接続確立（TCP/TLS）→HTTP応答→本文検証」の4段で切り分けると迷いません。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B08:url-and-curl-guide\">URL構成要素・DNS・curl実践ガイド</button></div>",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": [
+        "url-and-curl-guide"
+      ]
+    },
+    "http": {
+      "num": "8.2",
+      "terms": [
+        "p2_content_type",
+        "p2_curl",
+        "c22_http",
+        "c22_url",
+        "c22_https",
+        "c22_request",
+        "c22_response",
+        "c22_status",
+        "c22_header",
+        "c22_body"
+      ],
+      "pageIntro": "URLの分解・HTTPリクエストとレスポンスの3層構造（開始行・ヘッダー・本文）・Content-Typeの役割を、実際の curl -i 出力とステータスコード操作ラボで体験します。",
+      "bridgeHtml": "<p>HTTP は、クライアントとサーバーが会話するための共通の書式ルールです。手紙と同じように、<strong>①開始行（何をお願いするか／結果は何番か）</strong>、<strong>②ヘッダー（形式・長さ・認証などの付帯情報）</strong>、<strong>③空行を挟んだ本文（JSONやHTMLの中身）</strong>の3段構成になっています。</p><p>ここで実務上とても大事なのが <strong><code>Content-Type</code> ヘッダー</strong>です。本文そのものはただの文字（バイト列）なので、<code>Content-Type: application/json; charset=utf-8</code> というラベルを確認せずに「きっとJSONだろう」と決めつけると、障害時のHTMLエラーページでクラッシュします。</p><p>そして Python コードでうまく動かないときは、まず端末から <strong><code>curl -sS -i</code></strong> を打って生のHTTP応答を直接見るのが原因切り分けの王道です。</p>",
+      "diagramHtml": "<p>下の<strong>図2（HTTPリクエストとレスポンスの3段構造）</strong>を見てください。上段の「URLの部品」がそのまま下段の「リクエスト開始行とHostヘッダー」へ分解されて届く流れに注目してください。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 182\" width=\"650\" height=\"182\" role=\"img\" aria-label=\"URLの分解とHTTPリクエスト・レスポンスの3段構造図\"><rect x=\"14\" y=\"12\" width=\"622\" height=\"38\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.4\"/><text x=\"325\" y=\"36\" text-anchor=\"middle\" font-size=\"11\" font-family=\"monospace\" fill=\"#14364a\">https://example.invalid:443/items?name=blue+pen&amp;limit=2</text><rect x=\"14\" y=\"64\" width=\"298\" height=\"106\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"163\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#14364a\">リクエスト（送信）</text><rect x=\"28\" y=\"92\" width=\"270\" height=\"22\" rx=\"3\" fill=\"#fff\" stroke=\"#1d5d82\"/><text x=\"36\" y=\"107\" font-size=\"9\" font-family=\"monospace\" fill=\"#14364a\">GET /items?name=blue+pen&amp;limit=2 HTTP/1.1</text><rect x=\"28\" y=\"118\" width=\"270\" height=\"22\" rx=\"3\" fill=\"#fff\" stroke=\"#1d5d82\"/><text x=\"36\" y=\"133\" font-size=\"8.0\" font-family=\"monospace\" fill=\"#1d5d82\">Host: example.invalid / Accept: application/json</text><rect x=\"28\" y=\"144\" width=\"270\" height=\"18\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d5d82\"/><text x=\"163\" y=\"156\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#14364a\">（空行）＋ 本文（GETは通常空・POSTはJSON等）</text><rect x=\"338\" y=\"64\" width=\"298\" height=\"106\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"487\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#164b2c\">レスポンス（応答）</text><rect x=\"352\" y=\"92\" width=\"270\" height=\"22\" rx=\"3\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"360\" y=\"107\" font-size=\"9\" font-family=\"monospace\" fill=\"#164b2c\">HTTP/1.1 200 OK   ← ステータスコード</text><rect x=\"352\" y=\"118\" width=\"270\" height=\"22\" rx=\"3\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"360\" y=\"133\" font-size=\"9\" font-family=\"monospace\" fill=\"#166534\">Content-Type: application/json; charset=utf-8</text><rect x=\"352\" y=\"144\" width=\"270\" height=\"18\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#237043\"/><text x=\"487\" y=\"156\" text-anchor=\"middle\" font-size=\"8.5\" font-family=\"monospace\" fill=\"#164b2c\">{\"items\": [{\"id\": \"A\", \"stock\": 5}]}</text></svg><figcaption>図2：HTTPは「開始行・ヘッダー・空行・本文」の単純なテキスト規約（HTTPSはこれをTLSで暗号化）</figcaption></figure>",
+      "afterHtml": "<h3>1. 実コマンド出力：ローカルテストサーバーへ <code>curl -sS -i</code> を送る</h3><p>実際に本VM（Linux / Python 3.12）のループバック（<code>127.0.0.1</code>）上で簡易サーバーを動かし、<code>curl -sS -i</code> で受け取った<strong>実出力</strong>です（Windows PowerShell では <code>curl</code> が別名になっていることがあるため <code>curl.exe -sS -i</code> と打ちます）。</p><pre class=\"r8-cmd-walkthrough\"><code>$ curl -sS -i \"http://127.0.0.1:41234/items?name=blue+pen&amp;limit=2\"\nHTTP/1.0 200 OK\nServer: BaseHTTP/0.6 Python/3.12.16\nDate: Fri, 25 Dec 2026 13:31:33 GMT\nContent-Type: application/json; charset=utf-8\nContent-Length: 85\n\n{\"query\": {\"name\": [\"blue pen\"], \"limit\": [\"2\"]}, \"items\": [{\"id\": \"A\", \"stock\": 5}]}</code></pre><p>1行目がステータス（<code>200 OK</code>）、空行までの4行がヘッダー、空行の後ろが本文（JSON）です。このように <code>curl</code> で生応答を見られると、AIが作ったHTTPコードの不具合を瞬時に切り分けられます。</p><h3>2. 主要 HTTP メソッドの安全・冪等比較表（RFC 9110）</h3><table><thead><tr><th>メソッド</th><th>主な用途</th><th>安全（副作用なし）</th><th>冪等（同要求の繰返OK）</th><th>障害時の再試行</th></tr></thead><tbody><tr><td><code>GET</code> / <code data-no-term>HEAD</code></td><td>データ取得・存在確認</td><td>はい</td><td>はい</td><td>上限・待機付きで可</td></tr><tr><td><code>PUT</code></td><td>指定URLの丸ごと置換</td><td>いいえ</td><td>はい</td><td>仕様確認の上で可</td></tr><tr><td><code>DELETE</code></td><td>指定リソースの削除</td><td>いいえ</td><td>はい</td><td>404許容など設計次第</td></tr><tr><td><code>POST</code></td><td>新規作成・決済・送信</td><td>いいえ</td><td><strong>いいえ</strong></td><td>原則自動再送しない（冪等性キー検討）</td></tr></tbody></table><div class=\"r8-err-card\"><strong>落とし穴：GET で状態を変えてしまう設計</strong><p>検索エンジンやリンク先読み、自動再試行ライブラリは「GETは安全」と仮定して勝手に再アクセスすることがあります。削除・注文確定のような副作用のある処理は必ず <code>POST</code> や <code>DELETE</code> に分けましょう。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B08:status-and-methods\">HTTPステータスコード（2xx/4xx/5xx）とメソッド早見表</button></div>",
+      "widget": {
+        "kind": "http-status-sim",
+        "title": "操作ラボ｜HTTPステータスコード診断（200〜503 の意味と再試行可否）",
+        "desc": "各コードをクリックして、クライアント起因かサーバー起因か・自動再試行して安全か・Pythonでどう扱うかを確認してください。"
+      },
+      "runnerExamples": [],
+      "reviewAnchors": [
+        "status-and-methods"
+      ]
+    },
+    "api-contract": {
+      "num": "8.3",
+      "terms": [
+        "p2_safe_method",
+        "p2_pagination",
+        "c22_http_api",
+        "c22_method",
+        "c22_idempotency",
+        "c22_rest",
+        "c22_openapi"
+      ],
+      "pageIntro": "HTTP API の契約（エンドポイント・メソッドの安全性/冪等性・入出力JSONの形・ページネーション・OpenAPI仕様）を読み解き、勝手に推測して実装しない姿勢を身に付けます。",
+      "bridgeHtml": "<p>HTTP API を使うときは、URLだけ分かっても正しく呼べません。<strong>「どのメソッドで、どんな入力（クエリ・JSON）を送り、どんな状態コードとJSONが返るか」という約束事（API契約）</strong>を仕様書（OpenAPI等）から読み取る必要があります。</p><p>特に重要なのが、RFC 9110 が定める HTTP メソッドの2つの性質――<strong>安全なメソッド（状態を変えない）</strong>と<strong>冪等性（複数回送っても結果が1回分と同じ）</strong>――です。<code>GET</code> は安全かつ冪等、<code>PUT</code> と <code>DELETE</code> は状態を変えるけれど冪等、そして<strong><code>POST</code> は安全でも冪等でもない</strong>ため、不用意に再試行すると二重注文になります。</p><p>また一覧APIでは、何万件ものデータを1回で返さず小分けにする<strong>ページネーション</strong>の契約（<code>limit</code>/<code>offset</code> や <code>cursor</code>）も必ず確認します。</p>",
+      "diagramHtml": "<p>下の<strong>図3（RFC 9110 による主要HTTPメソッドの「安全性」と「冪等性」の分類）</strong>を見てください。右端の赤い枠（<code>POST</code>）だけが「状態も変え、何度送るかで結果も変わる」ため、再試行で最も事故を起こしやすい操作です。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 162\" width=\"650\" height=\"162\" role=\"img\" aria-label=\"RFC 9110に基づくHTTPメソッドの安全性と冪等性の分類図\"><rect x=\"14\" y=\"16\" width=\"200\" height=\"130\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"114\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#164b2c\">安全 ＆ 冪等</text><text x=\"114\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-family=\"monospace\" font-weight=\"700\" fill=\"#164b2c\">GET / HEAD</text><text x=\"114\" y=\"88\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#166534\">読み取り専用・副作用なし</text><text x=\"114\" y=\"108\" text-anchor=\"middle\" font-size=\"9\" fill=\"#166534\">→ 上限付き自動再試行 OK</text><text x=\"114\" y=\"128\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#14364a\">例：在庫参照・一覧取得</text><rect x=\"226\" y=\"16\" width=\"200\" height=\"130\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.6\"/><text x=\"326\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#5c3d06\">非安全 だが 冪等</text><text x=\"326\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-family=\"monospace\" font-weight=\"700\" fill=\"#5c3d06\">PUT / DELETE</text><text x=\"326\" y=\"88\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7c5308\">状態は変えるが、同要求の</text><text x=\"326\" y=\"106\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7c5308\">繰り返しでも最終状態は同じ</text><text x=\"326\" y=\"128\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#5c3d06\">例：全体上書き・ID指定削除</text><rect x=\"438\" y=\"16\" width=\"198\" height=\"130\" rx=\"8\" fill=\"#fff5f5\" stroke=\"#b83227\" stroke-width=\"1.6\"/><text x=\"537\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#7a1c14\">非安全 ＆ 非冪等（要注意）</text><text x=\"537\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-family=\"monospace\" font-weight=\"700\" fill=\"#7a1c14\">POST（多くのPATCH）</text><text x=\"537\" y=\"88\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#991b1b\">2回送ると2件作成・二重課金！</text><text x=\"537\" y=\"108\" text-anchor=\"middle\" font-size=\"9\" fill=\"#991b1b\">→ 無条件の自動再試行は禁止</text><text x=\"537\" y=\"128\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7a1c14\">例：新規注文・決済確定</text></svg><figcaption>図3：RFC 9110 の定義。GET・PUT・DELETE と POST では「失敗時に再送してよいか」が根本的に違う</figcaption></figure>",
+      "afterHtml": "<h3>1. OpenAPI 的なAPI契約の読み取り例（在庫取得・一覧・ページネーション）</h3><pre class=\"r8-cmd-walkthrough\"><code>GET /items?limit=100&amp;cursor=...\n- 応答 200 OK (application/json):\n  {\n    \"items\": [{\"id\": \"A\", \"stock\": 5}],   # stock は 0 以上の整数（負数は契約違反）\n    \"next_cursor\": \"cur_0100\"             # 次がなければ null（終了条件！）\n  }\n- 応答 400 Bad Request: limit が 1〜100 の範囲外\n- 応答 429 Too Many Requests: Retry-After ヘッダーの秒数以上待機</code></pre><p>なお、全件をページネーションで辿るときは<strong>①<code>next_cursor</code> が <code>None</code> になったら止める</strong>、<strong>②すでに見たカーソルが再び来たら無限ループ防止で止める</strong>、<strong>③最大ページ上限（安全弁）を入れる</strong>の3点を必ず実装します。</p><div class=\"r8-err-card\"><strong>よくある設計ミス：<code>GET</code> でデータを削除・注文確定するAPI</strong><p>ブラウザの先読みやプロキシ、自動再試行機構は「<code>GET</code> は安全なメソッドだから何度呼んでも平気」と信じます。状態を変更する処理は必ず <code>POST</code> / <code>PUT</code> / <code>DELETE</code> に割り当てます。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B08:status-and-methods\">HTTPメソッドの安全性・冪等性・契約項目チェック表</button></div>",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": [
+        "status-and-methods"
+      ]
+    },
+    "http-code": {
+      "num": "8.4",
+      "terms": [
+        "p2_percent_encoding",
+        "c22_http_client",
+        "c22_query",
+        "c22_timeout"
+      ],
+      "pageIntro": "Python 標準ライブラリ（urllib.parse / urllib.request / urllib.error）を使って、URLエンコード・timeout指定・HTTPErrorとURLErrorの正しい分離・JSON契約検証を実装する読み方を学びます。",
+      "bridgeHtml": "<p>Python から HTTP API を呼ぶときは、サードパーティの <code>requests</code> や <code>httpx</code> が広く使われますが、標準ライブラリの <code>urllib</code> でも仕組みは同じです。絶対に外せない基本ルールが3つあります。</p><ol><li><strong>URLクエリは文字列連結しない</strong>：空白・日本語・<code>&amp;</code> が混ざるとURLが壊れるため、必ず <code>urllib.parse.urlencode()</code>（<strong>URLエンコード</strong>）で組み立てる。</li><li><strong><code>timeout</code> を必ず指定する</strong>：既定で待ち続けられる実装だと、相手サーバーが固まった瞬間にこちらのプログラムも永遠に停止する。</li><li><strong><code>HTTPError</code> を <code>URLError</code> より先に捕捉する</strong>：Pythonの <code>HTTPError</code> は <code>URLError</code> のサブクラス（図4）なので、順番を逆にするとステータスコード別の分岐が死ぬ。</li></ol>",
+      "diagramHtml": "<p>下の<strong>図4（<code>urllib.error</code> の例外継承関係）</strong>を見てください。<code>HTTPError</code> は「相手から404や429の返事が届いた状態」、親の <code>URLError</code> は「DNS失敗や回線切断など応答すら届いていない状態」を表します。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 144\" width=\"650\" height=\"144\" role=\"img\" aria-label=\"Python urllib.error の例外階層（OSError・URLError・HTTPError）の図\"><defs><marker id=\"b8e-a\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><polygon points=\"0 0,6 3,0 6\" fill=\"#1d5d82\"/></marker></defs><rect x=\"20\" y=\"34\" width=\"144\" height=\"62\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"92\" y=\"60\" text-anchor=\"middle\" font-size=\"11\" font-family=\"monospace\" font-weight=\"700\" fill=\"#14364a\">OSError</text><text x=\"92\" y=\"80\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">OS・通信・TimeoutError</text><line x1=\"202\" y1=\"65\" x2=\"166\" y2=\"65\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b8e-a)\"/><rect x=\"204\" y=\"34\" width=\"194\" height=\"62\" rx=\"7\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"301\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" font-family=\"monospace\" font-weight=\"700\" fill=\"#5c3d06\">URLError（継承元）</text><text x=\"301\" y=\"78\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7c5308\">接続失敗・DNS解決不可など</text><line x1=\"436\" y1=\"65\" x2=\"400\" y2=\"65\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b8e-a)\"/><rect x=\"438\" y=\"34\" width=\"198\" height=\"62\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-width=\"1.6\"/><text x=\"537\" y=\"58\" text-anchor=\"middle\" font-size=\"11\" font-family=\"monospace\" font-weight=\"700\" fill=\"#7a1c14\">HTTPError（先にcatch!）</text><text x=\"537\" y=\"78\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7a1c14\">.code (404/429/500) と .headers</text><text x=\"325\" y=\"124\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">※ except URLError: を上に書くと、サブクラスの HTTPError まで全部そこに吸い込まれるので順番に注意！</text></svg><figcaption>図4：応答が返ってきたエラー（HTTPError）と、そもそも通信が成立しないエラー（URLError）を切り分ける</figcaption></figure>",
+      "afterHtml": "<h3>1. 実出力：<code>urllib.request</code> で <code>429 Too Many Requests</code> を捕捉した例</h3><pre class=\"r8-cmd-walkthrough\"><code># 実測（ローカルHTTPサーバーから 429 + Retry-After: 2 を返させた出力）\ncaught HTTPError: 429 Too Many Requests Retry-After: 2\nis subclass of URLError: True\nerror body: {\"error\": \"too many requests\"}\n\n# クエリ構築の実出力（urllib.parse.urlencode）\nname=blue+pen&amp;limit=2</code></pre><p>注目してほしいのは、<code>HTTPError</code> でも <code>e.headers.get('Retry-After')</code> と <code>e.read()</code> で応答ヘッダーやエラー本文を読み出せる点です。</p><h3>2. 標準ライブラリ <code>urllib.error</code> の例外比較表</h3><table><thead><tr><th>例外型</th><th>起きる状況</th><th>ステータスコード</th><th>捕捉と対処</th></tr></thead><tbody><tr><td><code>HTTPError</code></td><td>サーバーから4xx/5xx応答が返った</td><td>あり（<code>e.code</code>）</td><td><code>URLError</code> の<strong>前</strong>に書く。<code>e.headers</code> と <code>e.read()</code> を確認</td></tr><tr><td><code>URLError</code></td><td>DNS解決失敗・接続拒否・TLS失敗</td><td>なし（<code>e.reason</code>）</td><td>到達前の失敗として記録し、ホスト名・回線・証明書を確認</td></tr><tr><td><code>TimeoutError</code></td><td>接続または応答読み取りが時間切れ</td><td>なし</td><td>非冪等な要求では<strong>結果不明</strong>として扱い、安易に自動再送しない</td></tr></tbody></table><p><code>HTTPError</code> は <code>URLError</code> のサブクラスなので、<code>except URLError:</code> を先に書いてしまうとすべてのHTTPエラーがそちらに吸い込まれ、<code>429</code> や <code>404</code> の切り分けができなくなります。</p><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B08:url-and-curl-guide\">URLエンコード（+と%20）と標準urllib/curl実践例</button></div>",
+      "widget": null,
+      "runnerExamples": [
+        {
+          "title": "実験① クエリの安全なURLエンコードとf文字列連結の事故比較",
+          "task": "検索語に空白と記号 '&' が混ざったとき、f文字列連結だと余分なパラメータ注入になるのに対し、urlencode() なら安全に符号化されることを確認します。",
+          "code": "from urllib.parse import urlencode, urlparse, parse_qs\n\nuser_input = 'blue pen&admin=1'\nunsafe_url = f'https://example.invalid/items?name={user_input}&limit=2'\nsafe_url = 'https://example.invalid/items?' + urlencode({'name': user_input, 'limit': 2})\nprint('危険な連結:', parse_qs(urlparse(unsafe_url).query))\nprint('安全な符号化:', parse_qs(urlparse(safe_url).query))\nprint('生成URL:', safe_url)"
+        },
+        {
+          "title": "実験② ステータス200でも中身が契約違反（負数や型違い）なら止める",
+          "task": "status=200 が返ってきた JSON を無条件に信用せず、必須キー・型（int かつ bool でない）・値域（非負）を検証するコードを実行します。",
+          "code": "import json\n\ndef parse_stock(status, text):\n    if not (200 <= status < 300):\n        raise RuntimeError(f'HTTPエラー: {status}')\n    obj = json.loads(text)\n    qty = obj.get('quantity')\n    if type(qty) is not int or qty < 0:\n        raise ValueError(f'契約違反の quantity: {qty!r}')\n    return qty\n\nfor status, body in [(200, '{\"quantity\": 5}'), (200, '{\"quantity\": -2}'), (200, '{\"quantity\": true}')]:\n    try:\n        print('OK:', parse_stock(status, body))\n    except (RuntimeError, ValueError) as e:\n        print('検出して停止:', e)"
+        }
+      ],
+      "reviewAnchors": [
+        "url-and-curl-guide"
+      ]
+    },
+    "remote-failure": {
+      "num": "8.5",
+      "terms": [
+        "p2_idempotency_key",
+        "p2_jitter",
+        "p2_retry_after",
+        "c22_retry",
+        "c22_backoff",
+        "c22_rate_limit"
+      ],
+      "pageIntro": "外部サービスの障害・タイムアウト・429レート制限に直面したとき、再試行してよい操作とダメな操作、指数バックオフ＋ジッター、Retry-After、冪等性キーの設計を判断できるようになります。",
+      "bridgeHtml": "<p>外部APIが失敗したとき、初心者が最もやりがちな事故が<strong>「とりあえず <code>for _ in range(3):</code> で無条件にやり直す」</strong>ことです。もしそれが <code>POST /orders</code>（注文確定）のタイムアウトだったら、サーバー側では1回目の注文が既に確定していて、<strong>再送で二重注文・二重課金</strong>が起きます。</p><p>もう1つの失敗が「待ち時間なしの即連打」です。混雑して <code>503</code> や <code>429</code> を返しているサーバーへ全クライアントが即座に再送すると、障害が悪化して復旧しなくなります。</p><p>そこで実務では、<strong>①上限回数</strong>、<strong>②指数バックオフ（1秒→2秒→4秒…）＋ジッター（ランダムゆらぎ）</strong>、<strong>③<code>Retry-After</code> ヘッダー尊重</strong>、そして非冪等なPOSTへの<strong>冪等性キー（<code>Idempotency-Key</code>）</strong>を組み合わせて安全に制御します。</p>",
+      "diagramHtml": "<p>下の<strong>図5（タイムアウト＝結果不明 と 安全な再試行フロー）</strong>を見てください。400/401/403は即停止、GET等の503/429は待機＋ジッターで上限付き再試行、非冪等なPOSTのタイムアウトは「結果不明」として二重実行を防ぎます。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 170\" width=\"650\" height=\"170\" role=\"img\" aria-label=\"外部API失敗時の再試行判断フロー（4xx・429/503・POSTタイムアウト）の図\"><defs><marker id=\"b8r-a\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><polygon points=\"0 0,6 3,0 6\" fill=\"#1d5d82\"/></marker></defs><rect x=\"14\" y=\"60\" width=\"128\" height=\"52\" rx=\"7\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"78\" y=\"83\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5c3d06\">通信失敗発生</text><text x=\"78\" y=\"100\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7c5308\">4xx / 429 / 5xx / 切断</text><line x1=\"142\" y1=\"74\" x2=\"188\" y2=\"38\" stroke=\"#1d5d82\" stroke-width=\"1.6\" marker-end=\"url(#b8r-a)\"/><line x1=\"142\" y1=\"86\" x2=\"188\" y2=\"86\" stroke=\"#1d5d82\" stroke-width=\"1.6\" marker-end=\"url(#b8r-a)\"/><line x1=\"142\" y1=\"98\" x2=\"188\" y2=\"136\" stroke=\"#1d5d82\" stroke-width=\"1.6\" marker-end=\"url(#b8r-a)\"/><rect x=\"190\" y=\"14\" width=\"446\" height=\"40\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-width=\"1.4\"/><text x=\"206\" y=\"39\" font-size=\"10\" font-weight=\"700\" fill=\"#7a1c14\">400 / 401 / 403 / 404 → 再試行禁止！</text><text x=\"456\" y=\"39\" font-size=\"9\" fill=\"#7a1c14\">入力・認証・権限・URLを直す</text><rect x=\"190\" y=\"64\" width=\"446\" height=\"44\" rx=\"6\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.4\"/><text x=\"206\" y=\"84\" font-size=\"10\" font-weight=\"700\" fill=\"#164b2c\">GET等（冪等）の 429 / 503 / 切断 →</text><text x=\"206\" y=\"100\" font-size=\"9\" fill=\"#166534\">上限回数・Retry-After優先・指数バックオフ＋ジッターで再試行</text><rect x=\"190\" y=\"118\" width=\"446\" height=\"42\" rx=\"6\" fill=\"#fff6e0\" stroke=\"#b45309\" stroke-width=\"1.4\"/><text x=\"206\" y=\"137\" font-size=\"10\" font-weight=\"700\" fill=\"#92400e\">POST（非冪等）のタイムアウト/5xx →</text><text x=\"206\" y=\"152\" font-size=\"9\" fill=\"#92400e\">「結果不明」！無条件再送せず照会または Idempotency-Key を利用</text></svg><figcaption>図5：再試行の可否は「失敗の種別」と「操作の冪等性」の掛け算で決める</figcaption></figure>",
+      "afterHtml": "<h3>1. 指数バックオフ＋ジッターの考え方</h3><p>試行回数 <code>attempt = 0, 1, 2</code> に対して <code>min(cap, base * 2**attempt)</code> 秒をベースにし、さらにランダムなゆらぎ（ジッター）を加えて全クライアントの再送時刻をばらけさせます。</p><h3>2. 失敗パターン別の再試行判断表</h3><table><thead><tr><th>状況</th><th>自動再試行</th><th>待機・安全策</th></tr></thead><tbody><tr><td><code>400</code> / <code>401</code> / <code>403</code> / <code>404</code></td><td>しない</td><td>入力値・認証情報・権限・URLを修正するまで同じ失敗になる</td></tr><tr><td><code>429 Too Many Requests</code></td><td>可（上限付き）</td><td>応答ヘッダー <code>Retry-After</code> の秒数を優先して待機する</td></tr><tr><td><code>503 Service Unavailable</code>（GET）</td><td>可（上限付き）</td><td>指数バックオフ＋ジッターで集中負荷（再帰的な障害）を避ける</td></tr><tr><td><code>POST /orders</code> のタイムアウト</td><td><strong>原則しない</strong></td><td>サーバー側で確定済みの可能性がある。照会または冪等性キーで重複防止</td></tr></tbody></table><div class=\"r8-err-card\"><strong>落とし穴：再送のたびに新しい冪等性キーを発行する</strong><p><code>Idempotency-Key</code>（決済・注文APIで広く使われるIETF草案ベースの設計慣習）は、「同じ操作かどうか」をサーバーが識別するための鍵です。再試行のたびに UUID を作り直すと毎回「別の新規注文」として扱われ、二重課金を防げません。必ずボタン押下などの1操作につき1回だけ発行し、再照会・再送時は同じキーを使い回します。あわせて「最大試行回数」「合計経過時間の上限（deadline）」も設けて無限待機を防ぎましょう。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B08:retry-and-idempotency\">指数バックオフ・ジッター・冪等性キーとRetry-Afterの実装例</button></div>",
+      "widget": {
+        "kind": "retry-safety-sim",
+        "title": "操作ラボ｜外部失敗4シナリオの安全な再試行判断",
+        "desc": "メソッド（GET/POST）と失敗内容（503/タイムアウト/400/429）を見て、二重注文や負荷増大を防ぐ正しい対応を選んでください。"
+      },
+      "runnerExamples": [
+        {
+          "title": "実験③ 指数バックオフ＋ジッターの待機秒数をシミュレーションする",
+          "task": "ベース1秒・上限10秒で4回試行したときの待機秒数を固定シード乱数で計算し、単調増加＋上限クリップ＋ゆらぎ（ジッター）の動きを確認します。",
+          "code": "import random\n\ndef backoff_delay(attempt, base=1.0, cap=10.0, rng=None):\n    rng = rng or random.Random(42)\n    ceiling = min(cap, base * (2 ** attempt))\n    return rng.uniform(0, ceiling)  # Full Jitter\n\nrng = random.Random(42)\nfor a in range(5):\n    ceil = min(10.0, 1.0 * (2 ** a))\n    wait = backoff_delay(a, rng=rng)\n    print(f'attempt={a}: 上限 {ceil:4.1f}s -> 実際の待機 {wait:.2f}s')"
+        }
+      ],
+      "reviewAnchors": [
+        "retry-and-idempotency"
+      ]
+    },
+    "api-check": {
+      "num": "8.6",
+      "terms": [
+        "c22_authentication",
+        "c22_authorization",
+        "c22_api_key",
+        "c22_token"
+      ],
+      "pageIntro": "AIや自分が書いたAPI利用コードを、到達・ステータス・データ契約・認証/認可と秘密保護・再試行安全性の5関門で総合監査する仕上げを行います。",
+      "bridgeHtml": "<p>ここまでの8.1〜8.5をつなげて、<strong>API連携コードを本番へ出す前の最終監査</strong>を行います。HTTP API のバグは「通信できなかった」だけでなく、<strong>「200が返ったのに中身が負数やHTMLだった」「401と403を混同した」「APIキーをソースコードやエラーログへ書いてGitHubに上げてしまった」</strong>という形で起きます。</p><p>なお、<strong>認証（401：あなたは誰か）</strong>と<strong>認可（403：その操作をする権限があるか）</strong>の区別、そして秘密情報（APIキー・トークン）をソースへ直書きせず環境変数等で管理する点は、第11章（安全性・権限・信頼性）にもそのままつながる重要な土台です。</p>",
+      "diagramHtml": "<p>下の<strong>図6（API利用コード検証の5関門）</strong>を見てください。1つ目の関門（到達できたか）から5つ目（秘密漏れ・再試行事故がないか）までを順に確認すれば、見落としやすい外部連携バグを体系的に潰せます。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 132\" width=\"650\" height=\"132\" role=\"img\" aria-label=\"API利用コードの5関門検証（到達・ステータス・JSON契約・認証認可と秘密・再試行）の図\"><defs><marker id=\"b8g-a\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><polygon points=\"0 0,6 3,0 6\" fill=\"#1d5d82\"/></marker></defs><rect x=\"10\" y=\"22\" width=\"112\" height=\"76\" rx=\"7\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"66\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#14364a\">1. 到達・時間</text><text x=\"66\" y=\"72\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#1d5d82\">timeout指定・URLError</text><line x1=\"122\" y1=\"60\" x2=\"138\" y2=\"60\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b8g-a)\"/><rect x=\"140\" y=\"22\" width=\"112\" height=\"76\" rx=\"7\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"196\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5c3d06\">2. ステータス</text><text x=\"196\" y=\"72\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7c5308\">2xx/4xx/429/5xx分岐</text><line x1=\"252\" y1=\"60\" x2=\"268\" y2=\"60\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b8g-a)\"/><rect x=\"270\" y=\"22\" width=\"112\" height=\"76\" rx=\"7\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"326\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#164b2c\">3. データ契約</text><text x=\"326\" y=\"72\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#166534\">Content-Type・型・値域</text><line x1=\"382\" y1=\"60\" x2=\"398\" y2=\"60\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b8g-a)\"/><rect x=\"400\" y=\"22\" width=\"116\" height=\"76\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"458\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#7a1c14\">4. 認証/認可/秘密</text><text x=\"458\" y=\"72\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7a1c14\">鍵直書き・ログ漏えい× </text><line x1=\"516\" y1=\"60\" x2=\"532\" y2=\"60\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b8g-a)\"/><rect x=\"534\" y=\"22\" width=\"106\" height=\"76\" rx=\"7\" fill=\"#fff6e0\" stroke=\"#b45309\" stroke-width=\"1.5\"/><text x=\"587\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#92400e\">5. 再試行安全</text><text x=\"587\" y=\"72\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#92400e\">冪等性・上限・待機</text><text x=\"325\" y=\"118\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">※ 「通信が通って200が返った」は最初の2関門に過ぎない。契約・秘密・再試行まで確認して初めて安全</text></svg><figcaption>図6：API利用コードの5関門監査。特に「秘密のログ漏えい」と「非冪等POSTの自動再送」に要注意</figcaption></figure>",
+      "afterHtml": "<h3>1. AIが書きがちな「危険なAPIコード」監査チェック表</h3><table><thead><tr><th>よく出る危険コード</th><th>起きる事故</th><th>安全な修正</th></tr></thead><tbody><tr><td><code>urlopen(url)</code>（timeout省略）</td><td>相手障害時に永遠に停止</td><td><code>urlopen(req, timeout=5)</code> のように上限必須</td></tr><tr><td><code>f'?q={word}'</code>（文字列連結）</td><td><code>&amp;</code> や空白でURL破損・注入</td><td><code>urllib.parse.urlencode({'q': word})</code></td></tr><tr><td><code>API_KEY = 'sk-...'</code> 直書き</td><td>Git流出・不正利用・高額課金</td><td>環境変数 <code>os.environ['API_KEY']</code> で注入</td></tr><tr><td><code>print(f'failed headers={req.headers}')</code></td><td>ログへ認証トークンが流出</td><td>Authorization ヘッダーはマスクして記録</td></tr><tr><td>POSTタイムアウトを3回自動再送</td><td>二重注文・二重課金</td><td>照会・結果不明扱い・Idempotency-Key 利用</td></tr></tbody></table><div class=\"r8-err-card\"><strong>認証（401）と認可（403）の切り分けメモ</strong><p><code>401 Unauthorized</code> は「本人確認できていない（鍵なし・期限切れ）」、<code>403 Forbidden</code> は「本人確認できたが、その操作の権限が足りない」です。名称に <code>Unauthorized</code> が入っているため混同されやすいですが、原因と対処がまったく異なります。</p></div><h3>2. PR・レビュー前に30秒で確認する4項目</h3><ul><li>外部URLへ渡す検索語やIDは <code>urlencode</code> や <code>params=</code> 経由か（f文字列で直接つないでいないか）。</li><li>通信呼び出しすべてに <code>timeout</code> が明示され、回数上限と待機時間が定義されているか。</li><li><code>200 OK</code> であってもJSONの必須キー・型・値域（負数や真偽値混入）を検証してから次処理へ渡しているか。</li><li>エラーメッセージやログに <code>Authorization</code>・APIキー・個人情報がそのまま残っていないか。</li></ul><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B08:api-security-and-testing\">認証/認可/秘密保護とオフラインAPIテストの型</button></div>",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": [
+        "api-security-and-testing"
+      ]
+    }
+  },
+  "chapterCheck": {
+    "id": "B08-check",
+    "num": "8.7",
+    "title": "第8章 章末演習（統合6問）",
+    "pageIntro": "localhostの意味、ステータスコード200でも契約検証、URLエンコード、HTTPError/URLErrorの捕捉順、POSTタイムアウトの再試行判断、認証(401)と認可(403)・秘密保護を4択6問で確認します。",
+    "summaryHtml": "<ul><li><strong>ネットワーク通信は故障が前提</strong>：<code>localhost</code> は自分PC専用、外部通信には必ず <code>timeout</code> を付ける。</li><li><strong>URLと例外を安全に扱う</strong>：クエリは <code>urlencode()</code>、<code>HTTPError</code> は親の <code>URLError</code> より先に捕捉する。</li><li><strong>再試行は「失敗種別 × 冪等性」</strong>：400/401/403は再試行しない。429/503のGETは <code>Retry-After</code>＋指数バックオフ＋ジッター。POSTタイムアウトは結果不明扱い！</li><li><strong>200でも契約検証・秘密はログへ出さない</strong>：<code>Content-Type</code>・型・値域を確認し、APIキーは環境変数で渡す。</li></ul>",
+    "questions": [
+      {
+        "id": "B08-Q1",
+        "kind": "基礎・宛先とローカル",
+        "required": true,
+        "question": "自分のPCでテストサーバーを起動し、`http://127.0.0.1:8000/items` で正常に表示されました。このURLをそのまま別のPCにいる同僚へ送るとどうなりますか？",
+        "options": [
+          "自分のPCのサーバーへインターネット越しに自動で転送されて表示される",
+          "同僚のPC自身（ループバック）へ接続しようとするため、同じサーバーがない限り接続に失敗する",
+          "DNSが自動的にあなたのPCのグローバルIPアドレスへ書き換えて接続する",
+          "HTTPSに自動変換されるため、証明書エラーだけが出る"
+        ],
+        "correct": 1,
+        "feedback": [
+          "不正解です。127.0.0.1（localhost）は外部ネットワークへ出ていかない特別な宛先なので、他のPCからは到達できません。",
+          "正解です。ループバックは常に「アクセスを実行したコンピュータ自身」を指します。他人へ共有するにはサーバー配備や公開URLが必要です。",
+          "不正解です。127.0.0.1 はIPアドレス直接指定であり、DNSによる名前解決で他人のPCへ変換されることはありません。",
+          "不正解です。HTTPが自動でHTTPSになることはなく、そもそも宛先が同僚自身のPCになっているため接続自体が失敗します。"
+        ],
+        "reviewTargets": [
+          "network"
+        ]
+      },
+      {
+        "id": "B08-Q2",
+        "kind": "契約・ステータスコード",
+        "required": true,
+        "question": "在庫API（仕様：quantityは0以上の整数、application/json）から HTTP 200 OK が返りましたが、本文が `{\"quantity\": -2}` でした。最も適切な判定はどれですか？",
+        "options": [
+          "200 OK なので通信も業務データも完全に正常としてそのまま保存する",
+          "429 Too Many Requests と同じなので、2秒待って同じGETを3回再試行する",
+          "通信とステータスは成功したが、データ契約違反（負数）として検知・停止し、そのまま利用しない",
+          "abs(-2) で勝手に正の数 2 へ直して警告も出さずに続行する"
+        ],
+        "correct": 2,
+        "feedback": [
+          "不正解です。HTTP 200 はあくまでプロトコル上の成功であり、本文の値や型がAPI仕様を満たす保証はありません。",
+          "不正解です。200 OK で不正な業務値が返った場合、一時過負荷（429）ではないため再試行しても契約違反が直るとは限りません。",
+          "正解です。通信到達・ステータス・データ契約（Content-Type/型/値域）を分けて検証し、契約違反は明示エラーとして扱います。",
+          "不正解です。黙って abs() で書き換えるのは典型的なサイレント失敗であり、在庫不整合の原因を見逃す最悪の対処です。"
+        ],
+        "reviewTargets": [
+          "http",
+          "api-check"
+        ]
+      },
+      {
+        "id": "B08-Q3",
+        "kind": "URLエンコード・実装",
+        "required": true,
+        "question": "利用者の入力 `word = 'blue pen&admin=1'` をクエリパラメータ `name` としてAPIへ安全に渡す方法はどれですか？",
+        "options": [
+          "urllib.parse.urlencode({'name': word, 'limit': 2}) でパーセント符号化して組み立てる",
+          "f'https://example.invalid/items?name={word}&limit=2' のように文字列連結する",
+          "word.replace(' ', '') で空白だけ消せば記号 '&' はそのままでよい",
+          "URLをそのまま print() して目視できれいなら送信してよい"
+        ],
+        "correct": 0,
+        "feedback": [
+          "正解です。urlencode() を使うことで空白や '&' が安全に符号化され、1つの name 値としてサーバーへ正しく届きます。",
+          "不正解です。そのまま連結すると '&admin=1' が別パラメータとして解釈され、意図しないパラメータ注入が起きます。",
+          "不正解です。空白を消しても '&' や '=' が残っているため、別のクエリパラメータへ分割される問題が解消しません。",
+          "不正解です。目視で読めるかどうかではなく、RFCのURL構文として安全に符号化されているかが重要です。"
+        ],
+        "reviewTargets": [
+          "http-code"
+        ]
+      },
+      {
+        "id": "B08-Q4",
+        "kind": "例外設計・urllib",
+        "required": true,
+        "question": "urllib.request.urlopen() で 404 や 429 のステータスコード（HTTPError）と、DNS失敗などの接続エラー（URLError）を別々に処理したいとき、正しい except の順番はどれですか？",
+        "options": [
+          "except urllib.error.URLError: を上に書き、except urllib.error.HTTPError: を下に書く",
+          "HTTPError は例外にならないため、try/except を書かずに戻り値の status だけ見る",
+          "except Exception: pass だけで両方まとめて握りつぶす",
+          "except urllib.error.HTTPError: を上に書き、except urllib.error.URLError: を下に書く"
+        ],
+        "correct": 3,
+        "feedback": [
+          "不正解です。HTTPError は URLError のサブクラスなので、親の URLError を上に書くと HTTPError も全部上の節へ吸収されてしまいます。",
+          "不正解です。urllib.request.urlopen() は 4xx / 5xx を受け取ると HTTPError 例外を送出します（requests とは挙動が異なります）。",
+          "不正解です。すべて握りつぶすと原因もステータスも消え、復旧や原因調査が一切できなくなります。",
+          "正解です。サブクラスの HTTPError を先に捕捉して .code や Retry-After を見て処理し、その後に親の URLError を捕捉します。"
+        ],
+        "reviewTargets": [
+          "http-code"
+        ]
+      },
+      {
+        "id": "B08-Q5",
+        "kind": "再試行・冪等性",
+        "required": true,
+        "question": "冪等性キー（Idempotency-Key）に非対応の注文作成API `POST /orders` を呼んだところ、タイムアウトしました。RFC 9110 の考え方に合う安全な対応はどれですか？",
+        "options": [
+          "サーバーに届いていないと決めつけて、同じ POST /orders を3回自動再送する",
+          "POST は安全なメソッドなので、指数バックオフなしですぐに10回まで再送してよい",
+          "タイムアウトは「結果不明」なので無条件の自動再送は行わず、注文一覧の照会や利用者への確認を行う",
+          "timeout 引数を削除して永遠に待てば、二重注文もタイムアウトも絶対に起きない"
+        ],
+        "correct": 2,
+        "feedback": [
+          "不正解です。タイムアウトは「処理は完了したのに応答だけ届かなかった」可能性もあるため、自動再送すると二重注文・二重課金になります。",
+          "不正解です。POST は安全でも冪等でもないメソッドです。連打すると重複作成とサーバー過負荷の両方を引き起こします。",
+          "正解です。非冪等な POST のタイムアウトは結果不明として扱い、GETでの状態照会や将来の冪等性キー対応で安全を確保します。",
+          "不正解です。timeout を外すと相手障害時にプログラムが永久に固まるうえ、途中のネットワーク切断は防げません。"
+        ],
+        "reviewTargets": [
+          "api-contract",
+          "remote-failure"
+        ]
+      },
+      {
+        "id": "B08-Q6",
+        "kind": "認証・認可・秘密保護",
+        "required": true,
+        "question": "API呼び出しで `401 Unauthorized` が返った場合と、`403 Forbidden` が返った場合の違いとして正しいものはどれですか？",
+        "options": [
+          "401は「認証失敗（誰か確認できない）」、403は「認可失敗（本人確認済みだが操作権限が足りない）」を表す",
+          "401はサーバー故障、403はレート制限超過なのでどちらも自動再試行してよい",
+          "401はURLの打ち間違い、403はJSONの文法ミスを表す",
+          "どちらも同じ意味なので、ログに送信したAPIキー全文を出力して原因を探すべき"
+        ],
+        "correct": 0,
+        "feedback": [
+          "正解です。401はキー未設定や期限切れ等の認証エラー、403は権限範囲不足等の認可エラーです。対処先が異なります。",
+          "不正解です。401/403 はどちらもクライアント側の資格情報・権限の問題であり、サーバー故障(5xx)やレート制限(429)とは異なります。",
+          "不正解です。URL不存在は 404 Not Found、構文ミスは 400 Bad Request が一般的です。",
+          "不正解です。APIキーや認証トークン全文をログへ出すと深刻な秘密情報漏えいになるため絶対に禁止です。"
+        ],
+        "reviewTargets": [
+          "http",
+          "api-check"
+        ]
+      }
+    ]
+  },
+  "supplement": {
+    "id": "SUP-B08",
+    "num": "8.補",
+    "title": "第8章 補足学習（任意）",
+    "intro": "HTTPステータスコードとメソッド早見表、URLエンコード（+と%20）とcurl実践ガイド、指数バックオフ＋ジッターと冪等性キーの実装、認証/認可/秘密保護とオフラインAPIテストを独立に深掘りします。",
+    "topics": [
+      {
+        "id": "status-and-methods",
+        "title": "HTTPステータスコード（2xx/4xx/5xx）とメソッド早見表",
+        "sids": [
+          "http",
+          "api-contract"
+        ],
+        "html": "<p>HTTPのステータスコードは先頭の1桁で5分類（<code>1xx</code> 情報、<code>2xx</code> 成功、<code>3xx</code> リダイレクト、<code>4xx</code> クライアントエラー、<code>5xx</code> サーバーエラー）に分かれます。API開発で特によく出会う代表コードと再試行可否を整理します。</p><table><thead><tr><th>コード</th><th>代表名</th><th>意味</th><th>再試行可否</th></tr></thead><tbody><tr><td><code>200</code> / <code>201</code> / <code>204</code></td><td>OK / Created / No Content</td><td>取得成功・作成成功・本文なし成功</td><td>不要（契約検証は必須）</td></tr><tr><td><code>400</code> / <code>422</code></td><td>Bad Request / Unprocessable</td><td>構文不正・必須項目抜け・値域違反</td><td><strong>不可</strong>（要求内容を直す）</td></tr><tr><td><code>401</code> / <code>403</code></td><td>Unauthorized / Forbidden</td><td>認証失敗（未確認）／認可失敗（権限不足）</td><td><strong>不可</strong>（鍵・権限確認）</td></tr><tr><td><code>404</code></td><td>Not Found</td><td>対象URLやIDが存在しない</td><td>原則不可</td></tr><tr><td><code>429</code></td><td>Too Many Requests</td><td>レート制限超過（<code>Retry-After</code> 確認）</td><td><strong>可</strong>（待機＋上限必須）</td></tr><tr><td><code>500</code> / <code>502</code> / <code>503</code> / <code>504</code></td><td>Server Error系</td><td>内部障害・中継失敗・一時過負荷・ゲートウェイ時間切れ</td><td>冪等操作のみ可（POSTは要注意）</td></tr></tbody></table><p>あわせて主要HTTPメソッドの「安全」「冪等」を一覧にすると、再試行設計で迷わなくなります。</p><table><thead><tr><th>メソッド</th><th>主な役割</th><th>安全（状態不変）</th><th>冪等（複数回同じ）</th></tr></thead><tbody><tr><td><code>GET</code> / <code data-no-term>HEAD</code></td><td>データ取得・ヘッダーのみ確認</td><td>○</td><td>○</td></tr><tr><td><code>PUT</code></td><td>指定リソースの全体置換</td><td>×</td><td>○</td></tr><tr><td><code>DELETE</code></td><td>指定リソースの削除</td><td>×</td><td>○</td></tr><tr><td><code>POST</code></td><td>新規作成・処理実行（決済等）</td><td>×</td><td><strong>×</strong>（非冪等）</td></tr><tr><td><code>PATCH</code></td><td>部分更新</td><td>×</td><td>×（仕様次第）</td></tr></tbody></table><p>※ 実装上は「<code>DELETE</code> で存在しなければ <code>404</code> が返っても、結果として対象が存在しない最終状態は同じなので仕様上は冪等」と捉えます。</p>"
+      },
+      {
+        "id": "url-and-curl-guide",
+        "title": "URL構成要素・エンコード（+と%20）・curl実践ガイド",
+        "sids": [
+          "network",
+          "http",
+          "http-code"
+        ],
+        "html": "<p>URLを扱うときは、Python標準の <code>urllib.parse</code> で構成要素へ分解してから検査・組み立てを行うと安全です。また、<code>urllib.parse.urlencode()</code> は既定（フォーム形式）では空白を <code>+</code> に符号化しますが、パス部分や厳密なRFC 3986形式では <code>%20</code> を使いたい場合があります。</p><pre><code>from urllib.parse import urlparse, urlencode, quote\n\nu = urlparse('https://example.invalid:8443/v1/items?limit=2#top')\n# scheme='https', hostname='example.invalid', port=8443, path='/v1/items', query='limit=2'\n\nprint(urlencode({'name': 'blue pen'}))                      # name=blue+pen\nprint(urlencode({'name': 'blue pen'}, quote_via=quote))     # name=blue%20pen</code></pre><h3>実務でそのまま使える <code>curl</code> 確認コマンド</h3><table><thead><tr><th>目的</th><th>コマンド例（Linux / macOS）</th><th>注意点</th></tr></thead><tbody><tr><td>ヘッダーと本文を生確認</td><td><code>curl -sS -i \"http://127.0.0.1:8000/items\"</code></td><td>Windows PowerShell は <code>curl.exe</code> を明示</td></tr><tr><td>JSONをPOST送信</td><td><code>curl -sS -i -X POST -H \"Content-Type: application/json\" -d '{\"qty\":1}' URL</code></td><td>秘密トークンを履歴に残さない</td></tr><tr><td>応答時間とコードだけ確認</td><td><code>curl -sS -o /dev/null -w \"%{http_code} %{time_total}s\n\" URL</code></td><td>疎通・レイテンシ切り分けに便利</td></tr></tbody></table><p>なお <code>urllib.request</code> の例外階層を下図7にまとめました。<code>HTTPError</code> を <code>URLError</code> より先に書くこと、そして <code>e.code</code>・<code>e.headers</code>・<code>e.read()</code> で応答詳細を読めることがポイントです。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 112\" width=\"640\" height=\"112\" role=\"img\" aria-label=\"urllibの通信失敗をDNS・タイムアウト・HTTPエラーに分類する図\"><rect x=\"16\" y=\"20\" width=\"188\" height=\"72\" rx=\"7\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"110\" y=\"46\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5c3d06\">URLError（未到達）</text><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7c5308\">DNS解決不可・接続拒否</text><text x=\"110\" y=\"82\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7c5308\">応答コードなし</text><rect x=\"226\" y=\"20\" width=\"188\" height=\"72\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"320\" y=\"46\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#7a1c14\">TimeoutError（時間切れ）</text><text x=\"320\" y=\"68\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7a1c14\">POSTなら「結果不明」!</text><text x=\"320\" y=\"82\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#7a1c14\">二重送信に最大限注意</text><rect x=\"436\" y=\"20\" width=\"188\" height=\"72\" rx=\"7\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"530\" y=\"46\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#14364a\">HTTPError（応答あり）</text><text x=\"530\" y=\"68\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1d5d82\">400/401/403/404/429/5xx</text><text x=\"530\" y=\"82\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#1d5d82\">先に捕捉して e.code 判定</text></svg><figcaption>図7：通信例外を3種類に分けると、再試行してよいか・ユーザーへ何を伝えるかが明確になる</figcaption></figure>"
+      },
+      {
+        "id": "retry-and-idempotency",
+        "title": "指数バックオフ・ジッター・冪等性キー・Retry-After の実装",
+        "sids": [
+          "remote-failure"
+        ],
+        "html": "<p>安全なリトライ関数は、<strong>①対象は冪等な操作（GET等）に限定</strong>、<strong>②再試行してよいコードは <code>429</code> / <code>503</code> 等のみ</strong>、<strong>③回数上限を設ける</strong>、<strong>④<code>Retry-After</code> を優先しつつ指数バックオフ＋ジッターで待つ</strong>の4原則で構成します。</p><pre><code>import random, time, urllib.error, urllib.request\n\nRETRYABLE_STATUS = {429, 502, 503, 504}\n\ndef fetch_json_safe(url, max_retries=3, timeout=5.0):\n    for attempt in range(max_retries + 1):\n        try:\n            req = urllib.request.Request(url, method='GET', headers={'Accept': 'application/json'})\n            with urllib.request.urlopen(req, timeout=timeout) as resp:\n                return resp.status, resp.headers.get('Content-Type', ''), resp.read().decode('utf-8')\n        except urllib.error.HTTPError as e:\n            if e.code not in RETRYABLE_STATUS or attempt == max_retries:\n                raise\n            ra = e.headers.get('Retry-After')\n            base = float(ra) if (ra and ra.isdigit()) else min(10.0, 0.5 * (2 ** attempt))\n            time.sleep(base + random.uniform(0, 0.3))  # Retry-After + 小さなジッター</code></pre><p>一方、<code>POST /orders</code> のような非冪等操作では、クライアント側が<strong>操作ボタンを押した瞬間に1回だけ UUID を発行</strong>して <code>Idempotency-Key</code> ヘッダーに添えるのが定番パターンです（注意点：リトライのたびに新しいUUIDを作り直すとまったく意味がなくなり二重課金が起きます）。また、サーバー側の保持期限（例：24時間）を過ぎたキーは新規操作扱いになる点と、データベース側のユニーク制約（1カート1注文等）と併用して二重防御する点も重要です。なお <code>Idempotency-Key</code> ヘッダー自体は IETF の草案（draft）であり、RFC確定標準ではない点も正確に押さえておきましょう。</p>"
+      },
+      {
+        "id": "api-security-and-testing",
+        "title": "認証/認可/秘密保護とオフラインAPIテストの型",
+        "sids": [
+          "api-check"
+        ],
+        "html": "<p>APIクライアントを単体テストするとき、<strong>本物の外部サービスへ毎回リクエストを投げるのは厳禁</strong>です。①ネットワーク障害やレート制限でテストがフレーキーになる、②課金やデータ変更の副作用が出る、③CIが外部に依存する、といった問題が起きるためです。</p><table><thead><tr><th>テストの層</th><th>やり方</th><th>確認できること</th></tr></thead><tbody><tr><td>単体テスト</td><td>通信関数をテストダブルに差し替え（モック/スタブ）</td><td>404/429/503時の分岐、負数JSON拒否、Retry-After待機</td></tr><tr><td>ローカル結合テスト</td><td><code>127.0.0.1:0</code>（空きポート自動割当）の一時 <code>HTTPServer</code></td><td>実際のHTTPヘッダー・<code>urlencode</code>・<code>HTTPError</code> 処理</td></tr><tr><td>契約・手動疎通</td><td><code>curl -sS -i</code> や検証用（非本番）エンドポイント</td><td>本物APIとのフィールド名・型・文字コード一致</td></tr></tbody></table><h3>秘密情報（APIキー・トークン）を守る4原則</h3><ol><li><strong>コードへ直書きしない</strong>：<code>os.environ['MY_API_KEY']</code> 等の環境変数や安全なシークレット管理から読み込む（<code>.env</code> は必ず <code>.gitignore</code> へ）。</li><li><strong>URLクエリに秘密を入れない</strong>：URLはプロキシやサーバーのアクセスログにそのまま記録されるため、原則として <code>Authorization</code> ヘッダー等で送る。</li><li><strong>ログ・例外メッセージへ丸ごと出さない</strong>：デバッグ時に <code>req.headers</code> や生の認証エラー本文を無加工で出力しない。</li><li><strong>最小権限の鍵を使う</strong>：読み取り専用タスクには読み取り専用スコープのキーを割り当て、不要な書き込み・削除権限を持たせない。</li></ol><p>このように「テストで安全に検証できる構造」と「秘密を外に漏らさない設計」をセットで作ると、第11章のセキュリティ設計や第12章のCI/CDへスムーズに接続できます。</p>"
+      }
+    ]
+  }
+}

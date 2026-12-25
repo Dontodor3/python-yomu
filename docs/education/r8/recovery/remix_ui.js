@@ -584,7 +584,7 @@
           {
             id: 'B',
             title: '第Ⅱ部 ソフトウェア開発とAI協働',
-            note: '第1〜7章（B01〜B07）は3段構成で制作済み。第8〜14章（B08〜B14）は順次制作前の固定参照資産です。',
+            note: '第1〜8章（B01〜B08）は3段構成で制作済み。第9〜14章（B09〜B14）は順次制作前の固定参照資産です。',
           },
         ];
         partDefs.forEach((part) => {
@@ -608,7 +608,7 @@
           const pCount = document.createElement('span');
           pCount.className = 'remix-part-count';
           if (part.id === 'B') {
-            pCount.textContent = `B01〜07制作済 / B08〜14固定`;
+            pCount.textContent = `B01〜08制作済 / B09〜14固定`;
             pCount.classList.add('is-frozen');
           } else {
             pCount.textContent = `${totalPages}ページ＋補足16`;
@@ -3478,6 +3478,108 @@ function restoredFirstDemo(kind,d) {
       btns[0].setAttribute('aria-pressed', 'false');
       out.textContent = 'アムダールの法則を意識して、最初に手をつけるべき改善先を1つ選んでください。';
       box.append(pre, controls, out);
+    } else if (widget.kind === 'http-status-sim') {
+      const codes = [
+        { code: '200 OK', cls: 'is-ok', side: '成功（2xx）', retry: '不要', meaning: '要求が正常に完了し、本文（JSON等）に結果が返りました。ただし「200でも中身のスキーマや値（負数など）が仕様違反」のことはあります。', py: 'status == 200 でも json.loads() 後に型と範囲を検証する。' },
+        { code: '201 Created', cls: 'is-ok', side: '成功（2xx）', retry: '不要', meaning: 'POST などで新しいリソースの作成が成功しました。多くのAPIで Location ヘッダーや作成済みIDが返ります。', py: '200 だけでなく 201 も成功として扱う（例: 200 <= status < 300）。' },
+        { code: '400 Bad Request', cls: 'is-err', side: 'クライアント起因（4xx）', retry: '不可（同じ要求では直らない）', meaning: '必須項目抜け・JSON構文ミス・不正な値など、送った要求の形に問題があります。', py: '即座に停止し、リクエスト本文とAPI仕様書（必須項目・型）を照合する。' },
+        { code: '401 Unauthorized', cls: 'is-err', side: 'クライアント起因（4xx）', retry: '不可（資格情報を直すまで）', meaning: '「あなたは誰か」を確認できていません（認証エラー）。APIキー未設定・トークン期限切れが典型です。', py: '認証ヘッダーや有効期限を確認する。秘密鍵をコードやログへ直書きしない。' },
+        { code: '403 Forbidden', cls: 'is-err', side: 'クライアント起因（4xx）', retry: '不可（権限変更まで）', meaning: '本人確認はできましたが、その操作を実行する権限がありません（認可エラー）。401と混同しないこと。', py: '権限範囲（スコープ）や対象リソースの所有権を仕様で確認する。' },
+        { code: '404 Not Found', cls: 'is-err', side: 'クライアント起因（4xx）', retry: '原則不可', meaning: '指定されたURLやIDの対象が存在しません。URLのタイプミスや削除済みIDを確認します。', py: 'urllib.error.HTTPError(code=404) として捕捉し、対象不存在を明確に扱う。' },
+        { code: '429 Too Many Requests', cls: 'is-err', side: 'レート制限（4xx）', retry: '可（Retry-After を守る）', meaning: '短時間に要求を送りすぎて制限に達しました。応答ヘッダー Retry-After があれば必ずその秒数以上待ちます。', py: 'Retry-After 秒待機＋回数上限付きで再試行する（連打すると悪化）。' },
+        { code: '500 Internal Server Error', cls: 'is-err', side: 'サーバー起因（5xx）', retry: '条件付き（冪等な操作のみ）', meaning: 'サーバー内部で予期しない障害が発生しました。ただし「処理が途中で完了していた」可能性も否定できません。', py: 'GETなど冪等なら指数バックオフ+ジッターで少数回再試行。POSTは結果不明扱い！' },
+        { code: '503 Service Unavailable', cls: 'is-err', side: 'サーバー起因（5xx）', retry: '可（冪等＋上限＋待機）', meaning: '一時的な過負荷やメンテナンスで応答できない状態です。Retry-After が付くこともあります。', py: '回数上限・指数バックオフ・ジッター付きで再試行し、失敗時は利用者へ明示報告。' },
+      ];
+      const controls = r8el('div', 'r8-b01-controls');
+      const out = r8el('div', 'r8-b01-output');
+      const btns = [];
+      function pick(idx) {
+        const c = codes[idx];
+        btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+        out.className = 'r8-b01-output ' + c.cls;
+        out.innerHTML = `<strong>${esc(c.code)}</strong> ／ 分類：${esc(c.side)} ／ 自動再試行：<strong>${esc(c.retry)}</strong><br>${esc(c.meaning)}<br><small>Python側の扱い：${esc(c.py)}</small>`;
+      }
+      codes.forEach((c, i) => {
+        const b = r8button(c.code, () => pick(i));
+        btns.push(b); controls.append(b);
+      });
+      pick(0);
+      box.append(controls, out);
+    } else if (widget.kind === 'retry-safety-sim') {
+      const scenarios = [
+        {
+          label: '① GET /stock/A が 503',
+          detail: '在庫の参照（読み取り専用・安全なメソッド）が一時過負荷で 503 Service Unavailable を返しました。',
+          correct: 1,
+          options: ['即座に無限ループで連打する', '上限付き・指数バックオフ＋ジッターで再試行する', '入力ミスなので絶対に再試行しない'],
+          why: [
+            '待機なし・上限なしで連打すると、混雑中のサーバーを完全に落とす原因になります。',
+            '正解です。GETは安全・冪等なため、回数上限（例：3回）と待機時間＋ジッターを付けて再試行できます。',
+            '503は一時的なサーバー過負荷であり入力ミス（400）とは異なります。適切な待機で回復する見込みがあります。',
+          ],
+        },
+        {
+          label: '② POST /orders がタイムアウト',
+          detail: '注文作成 POST（非冪等・Idempotency-Key なし）を送ったところ、応答が届かずタイムアウトしました。サーバー側で注文が確定済みかは分かりません。',
+          correct: 2,
+          options: ['失敗と断定して即座に同じPOSTを再送する', '成功したと思い込んで完了画面を出す', '結果不明として扱い自動再送しない（照会またはIdempotency-Key対応）'],
+          why: [
+            'タイムアウトは「未処理」ではなく「結果不明」です。そのまま再送すると二重注文・二重課金事故を起こします。',
+            '処理がサーバーに届いていなかった場合、注文が消えたまま利用者へ嘘の完了を伝えてしまいます。',
+            '正解です。非冪等なPOSTは自動再送せず、注文一覧の照会や冪等性キー（Idempotency-Key）の仕組みで安全を確保します。',
+          ],
+        },
+        {
+          label: '③ POST /orders が 400',
+          detail: 'quantity に文字列 "abc" を送ってしまい、400 Bad Request が返りました。',
+          correct: 0,
+          options: ['再試行せず止めて、入力データとAPI契約を修正する', '3回まで指数バックオフで同じ要求を再送する', 'timeout秒数を60秒へ延ばして再実行する'],
+          why: [
+            '正解です。400はリクエスト内容の誤りなので、何度送っても同じ失敗になります。送信前に検証を直します。',
+            '不正な入力は何回再試行しても正しくなりません。無駄な通信負荷を増やすだけです。',
+            '応答は既に400で返っているため、タイムアウトを延ばしても解決しません。',
+          ],
+        },
+        {
+          label: '④ GET /items が 429',
+          detail: '429 Too Many Requests とヘッダー Retry-After: 2 が返りました。',
+          correct: 1,
+          options: ['Retry-Afterを無視して0.1秒ごとに送り直す', 'Retry-After（2秒以上）待ってから上限付きで再試行する', 'URLを変えて制限を回避しようと連打する'],
+          why: [
+            '制限を無視して連打すると、IP遮断やAPIキー停止につながります。',
+            '正解です。サーバーが指定した Retry-After の秒数を尊重し、回数上限付きで穏やかに再試行します。',
+            '制限回避の連打は利用規約違反・障害拡大の原因になるため厳禁です。',
+          ],
+        },
+      ];
+      const sRow = r8el('div', 'r8-b01-controls');
+      const sDesc = r8el('pre', '');
+      sDesc.style.cssText = 'margin:6px 0;padding:10px 12px;border-radius:6px;background:#0f172a;color:#f1f5f9;white-space:pre-wrap;font-size:0.85rem;line-height:1.55;';
+      const sAct = r8el('div', 'r8-b01-controls');
+      const sOut = r8el('div', 'r8-b01-output');
+      const sBtns = [];
+      function loadS(idx) {
+        const sc = scenarios[idx];
+        sBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+        sDesc.textContent = sc.detail;
+        sAct.innerHTML = '';
+        sc.options.forEach((opt, oi) => {
+          const ob = r8button(opt, () => {
+            Array.from(sAct.querySelectorAll('button')).forEach((b, bi) => b.setAttribute('aria-pressed', String(bi === oi)));
+            sOut.className = 'r8-b01-output ' + (oi === sc.correct ? 'is-ok' : 'is-err');
+            sOut.innerHTML = `<strong>${oi === sc.correct ? '判定OK：' : '見直し：'}</strong>${esc(sc.why[oi])}`;
+          });
+          sAct.append(ob);
+        });
+        sOut.className = 'r8-b01-output';
+        sOut.textContent = 'RFC 9110 の冪等性とステータスコードの意味を踏まえて、最も安全な対応を選んでください。';
+      }
+      scenarios.forEach((sc, i) => {
+        const b = r8button(sc.label, () => loadS(i));
+        sBtns.push(b); sRow.append(b);
+      });
+      loadS(0);
+      box.append(sRow, sDesc, sAct, sOut);
     } else if (widget.kind === 'env-diag-sim') {
       const cases = [
         {

@@ -44,14 +44,14 @@ def main():
         nav_txt = page.locator("#nav").inner_text()
         assert "第Ⅰ部 Pythonとプログラミング" in nav_txt
         assert "第Ⅱ部 ソフトウェア開発とAI協働" in nav_txt
-        assert "70ページ" in nav_txt and "B01〜07制作済 / B08〜14固定" in nav_txt
+        assert "70ページ" in nav_txt and "B01〜08制作済 / B09〜14固定" in nav_txt
 
         part1_count = page.evaluate("() => window.__REMIX__.part1Pages.length")
         supp_count = page.evaluate("() => window.__REMIX__.supplementPages.length")
         part2_count = page.evaluate("() => window.__REMIX__.part2Pages.length")
         assert part1_count == 70, part1_count
         assert supp_count == 16, supp_count
-        assert part2_count == 87, part2_count  # 73 sections + B01–B07 check+supp (14 pages)
+        assert part2_count == 89, part2_count  # 73 sections + B01–B08 check+supp (16 pages)
         assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 0/70"
         page.locator("#lesson footer select").select_option("学習済")
         assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 1/70"
@@ -320,10 +320,10 @@ def main():
         assert page.locator("#sec-automation-mini").get_by_text("仕様を満たすように修正する").is_visible()
         assert page.locator("#sec-automation-mini .remix-extension").count() == 1
         page.evaluate("() => window.__REMIX__.goToSid('development-base-gate')")
-        # Check Part II B01 unlocked + Part II B08+ frozen notice & back button
+        # Check Part II B01 unlocked + Part II B09+ frozen notice & back button
         page.locator(".remix-part-complete button", has_text="第Ⅱ部").click()
         assert page.locator("#sec-computer-system").is_visible()
-        page.evaluate("() => window.__REMIX__.goToSid('network')")
+        page.evaluate("() => window.__REMIX__.goToSid('db')")
         assert page.locator(".remix-part2-notice").is_visible()
         page.locator(".remix-part2-notice button", has_text="第Ⅰ部へ戻る").click()
         assert "1.1" in page.locator("#lesson h1").inner_text()
