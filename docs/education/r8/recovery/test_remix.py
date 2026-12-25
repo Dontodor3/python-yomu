@@ -44,14 +44,14 @@ def main():
         nav_txt = page.locator("#nav").inner_text()
         assert "第Ⅰ部 Pythonとプログラミング" in nav_txt
         assert "第Ⅱ部 ソフトウェア開発とAI協働" in nav_txt
-        assert "70ページ" in nav_txt and "B01〜08制作済 / B09〜14固定" in nav_txt
+        assert "70ページ" in nav_txt and "第1〜2章 改訂済 / 第3〜8章 閲覧可" in nav_txt
 
         part1_count = page.evaluate("() => window.__REMIX__.part1Pages.length")
         supp_count = page.evaluate("() => window.__REMIX__.supplementPages.length")
         part2_count = page.evaluate("() => window.__REMIX__.part2Pages.length")
         assert part1_count == 70, part1_count
         assert supp_count == 16, supp_count
-        assert part2_count == 89, part2_count  # 73 sections + B01–B08 check+supp (16 pages)
+        assert part2_count == 86, part2_count  # B01(1)+B02(2)+remaining sections(67)+B01–B08 check+supp(16)
         assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 0/70"
         page.locator("#lesson footer select").select_option("学習済")
         assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 1/70"

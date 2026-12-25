@@ -96,34 +96,75 @@
         introHtml: unit ? unit.chapterIntroHtml : '',
         pages: [],
       };
-      ch.sections.forEach((sid, sIdx) => {
-        const li = idxBySid.get(sid);
-        if (li === undefined) return;
-        const pageObj = {
-          kind: unit ? 'part2-unit' : 'part2',
-          partId: 'B',
-          partTitle: part2Meta.title,
-          chId: ch.id,
-          chNum,
-          chTitle: ch.title,
-          chDisplayTitle: chEntry.displayTitle,
-          id: `B-${sid}`,
-          num: `${chNum}.${sIdx + 1}`,
-          title: lessons[li].title,
-          type: 'lesson',
-          sections: [sid],
-          primaryIdx: li,
-          preferredTerms: [...(unit?.newTerms || []), ...(unit?.sections?.[sid]?.terms || [])],
-        };
-        displayPages.push(pageObj);
-        part2Pages.push(pageObj);
-        chEntry.pages.push(pageObj);
-        pageById.set(pageObj.id, pageObj);
-        pageBySid.set(sid, pageObj);
-        secInfoBySid.set(sid, { page: pageObj, chNum, secNum: pageObj.num });
-      });
+      if (unit && Array.isArray(unit.pages) && unit.pages.length) {
+        unit.pages.forEach((pSpec, pIdx) => {
+          const validSids = (pSpec.sections || []).filter((sid) => idxBySid.has(sid));
+          if (!validSids.length) return;
+          const firstLi = idxBySid.get(validSids[0]);
+          const pNum = pSpec.num || `${chNum}.${pIdx + 1}`;
+          const pageObj = {
+            kind: 'part2-unit',
+            partId: 'B',
+            partTitle: part2Meta.title,
+            chId: ch.id,
+            chNum,
+            chTitle: ch.title,
+            chDisplayTitle: chEntry.displayTitle,
+            id: pSpec.id || `B-${ch.id}-${pIdx + 1}`,
+            num: pNum,
+            title: pSpec.title || lessons[firstLi].title,
+            pageIntro: pSpec.pageIntro || '',
+            type: 'lesson',
+            sections: validSids,
+            primaryIdx: firstLi,
+            preferredTerms: [
+              ...(unit.newTerms || []),
+              ...validSids.flatMap((sid) => unit.sections?.[sid]?.terms || []),
+            ],
+          };
+          displayPages.push(pageObj);
+          part2Pages.push(pageObj);
+          chEntry.pages.push(pageObj);
+          pageById.set(pageObj.id, pageObj);
+          validSids.forEach((sid, subIdx) => {
+            pageBySid.set(sid, pageObj);
+            const secNum = validSids.length > 1 ? `${pNum}.${subIdx + 1}` : pNum;
+            secInfoBySid.set(sid, { page: pageObj, chNum, secNum });
+          });
+        });
+      } else {
+        ch.sections.forEach((sid, sIdx) => {
+          const li = idxBySid.get(sid);
+          if (li === undefined) return;
+          const pageObj = {
+            kind: unit ? 'part2-unit' : 'part2',
+            partId: 'B',
+            partTitle: part2Meta.title,
+            chId: ch.id,
+            chNum,
+            chTitle: ch.title,
+            chDisplayTitle: chEntry.displayTitle,
+            id: `B-${sid}`,
+            num: `${chNum}.${sIdx + 1}`,
+            title: lessons[li].title,
+            type: 'lesson',
+            sections: [sid],
+            primaryIdx: li,
+            preferredTerms: [...(unit?.newTerms || []), ...(unit?.sections?.[sid]?.terms || [])],
+          };
+          displayPages.push(pageObj);
+          part2Pages.push(pageObj);
+          chEntry.pages.push(pageObj);
+          pageById.set(pageObj.id, pageObj);
+          pageBySid.set(sid, pageObj);
+          secInfoBySid.set(sid, { page: pageObj, chNum, secNum: pageObj.num });
+        });
+      }
       if (unit) {
         const firstLi = chEntry.pages[0]?.primaryIdx ?? 0;
+        const chkNum = (Array.isArray(unit.pages) && unit.pages.length)
+          ? `${chNum}.${chEntry.pages.length + 1}`
+          : unit.chapterCheck.num;
         const chkPage = {
           kind: 'part2-check',
           partId: 'B',
@@ -133,7 +174,7 @@
           chTitle: ch.title,
           chDisplayTitle: chEntry.displayTitle,
           id: unit.chapterCheck.id,
-          num: unit.chapterCheck.num,
+          num: chkNum,
           title: unit.chapterCheck.title,
           type: 'chapter-check',
           sections: [],
@@ -148,7 +189,7 @@
           chTitle: ch.title,
           chDisplayTitle: chEntry.displayTitle,
           id: unit.supplement.id,
-          num: unit.supplement.num,
+          num: `${chNum}.補`,
           title: '補足学習（任意）',
           type: 'chapter-supplement',
           sections: [],
@@ -353,7 +394,7 @@
     const archBtn = toolbar.querySelector('[data-track="archive"]');
     const mathBtn = toolbar.querySelector('[data-track="math"]');
     const pyBtn = toolbar.querySelector('[data-track="python"]');
-    if (archBtn) archBtn.textContent = '旧資料（参照用）';
+    if (archBtn) archBtn.remove();
     if (mathBtn) mathBtn.textContent = '情報数学（独立コース）';
 
     const normalBtn = document.createElement('button');
@@ -386,7 +427,6 @@
     extraPanel.className = 'remix-extra-panel';
     if (guideBtn) { guideBtn.textContent = 'はじめに・使い方'; extraPanel.append(guideBtn); }
     if (mathBtn) extraPanel.append(mathBtn);
-    if (archBtn) extraPanel.append(archBtn);
     extra.append(extraSum, extraPanel);
 
     toolbar.innerHTML = '';
@@ -489,7 +529,7 @@
       el.textContent = label + ' 学習済 ' + r.done + '/' + r.pages;
       el.title = '表示ページの自己申告学習状態。演習の正答数とは別です。';
     } else if (track === 'python') {
-      el.textContent = unitByChId.has(activePage.chId) ? `第Ⅱ部 ${activePage.chId}（3段構成）` : '第Ⅱ部（固定参照）';
+      el.textContent = unitByChId.has(activePage.chId) ? `第Ⅱ部 第${activePage.chNum}章` : '第Ⅱ部（準備中）';
       el.title = '';
     } else {
       const ls = lessons.filter(l => l.track === track);
@@ -584,7 +624,7 @@
           {
             id: 'B',
             title: '第Ⅱ部 ソフトウェア開発とAI協働',
-            note: '第1〜8章（B01〜B08）は3段構成で制作済み。第9〜14章（B09〜B14）は順次制作前の固定参照資産です。',
+            note: '第1〜2章は初学者向けに丁寧改訂済み。第3〜8章はまとめ構成で閲覧できます。第9〜14章は順次作成中です。',
           },
         ];
         partDefs.forEach((part) => {
@@ -608,7 +648,7 @@
           const pCount = document.createElement('span');
           pCount.className = 'remix-part-count';
           if (part.id === 'B') {
-            pCount.textContent = `B01〜08制作済 / B09〜14固定`;
+            pCount.textContent = `第1〜2章 改訂済 / 第3〜8章 閲覧可`;
             pCount.classList.add('is-frozen');
           } else {
             pCount.textContent = `${totalPages}ページ＋補足16`;
@@ -682,7 +722,7 @@
                 goPage(pg);
                 if (isMobile()) closeDrawer();
               });
-              if (pg.partId === 'A' && pg.sections.length) {
+              if ((pg.partId === 'A' || pg.kind === 'part2-unit') && pg.sections.length) {
                 const disclosure = document.createElement('details');
                 disclosure.className = 'r8-page-disclosure';
                 disclosure.dataset.page = pg.id;
@@ -1032,13 +1072,18 @@
     Object.entries(frame.answered).forEach(([qKey, snap]) => {
       const card = document.querySelector(`main .exercise[data-q-key="${CSS.escape(qKey)}"]`);
       if (!card) return;
-      const l = lessons[idxById.get(qKey.split('/')[0])];
-      const qi = Number(qKey.split('/')[1]);
-      const q = qi === 0 ? l : l.extra_questions[qi - 1];
+      const parts = qKey.split('/');
+      const l = lessons[idxById.get(parts[0])];
+      const qi = Number(parts[1]);
       card.querySelector('.feedback').textContent = snap.text;
       const label = card.querySelector('.previous-answer');
       if (label && snap.label) label.textContent = snap.label;
-      renderQuestionExtras(card, l, qi, q, frame.pageId);
+      if (l) {
+        const q = qi === 0 ? l : (l.extra_questions || [])[qi - 1];
+        if (q) renderQuestionExtras(card, l, qi, q, frame.pageId);
+      } else if (card._r8LessonObj && card._r8QObj) {
+        renderQuestionExtras(card, card._r8LessonObj, qi, card._r8QObj, frame.pageId);
+      }
       const trace = card.querySelector('.remix-q-trace details');
       if (trace && snap.traceOpen) trace.open = true;
       [...card.querySelectorAll('.answer-option')].forEach((b, j) =>
@@ -1068,17 +1113,20 @@
       fbEl.after(box);
     }
 
-    // Show review links after answering
+    // Show review links after answering (supports both Part I id map and Part II reviewTargets sids)
     const reviewMap = window.__REMIX_REVIEW__ || {};
-    const targetIds = reviewMap[qKey];
-    if (Array.isArray(targetIds) && targetIds.length && !card.querySelector('.remix-review-links')) {
+    const targetIds = Array.isArray(reviewMap[qKey]) && reviewMap[qKey].length
+      ? reviewMap[qKey]
+      : (Array.isArray(qObj?.reviewTargets) ? qObj.reviewTargets : []);
+    if (targetIds.length && !card.querySelector('.remix-review-links')) {
       const d = document.createElement('div');
       d.className = 'actions remix-review-links';
       const p = document.createElement('p');
       p.textContent = '復習する節（本文の説明に戻る）';
       d.append(p);
       targetIds.forEach((tid) => {
-        const tl = lessons[idxById.get(tid)];
+        const lIdx = idxById.has(tid) ? idxById.get(tid) : idxBySid.get(tid);
+        const tl = lIdx !== undefined ? lessons[lIdx] : null;
         if (!tl) return;
         const info = tl.stable_id ? secInfoBySid.get(tl.stable_id) : null;
         const b = document.createElement('button');
@@ -1087,8 +1135,10 @@
         b.addEventListener('click', () => openReviewTarget(tid, pageId, qKey));
         d.append(b);
       });
-      const anchorEl = card.querySelector('.remix-q-trace') || fbEl;
-      anchorEl.after(d);
+      if (d.querySelector('button')) {
+        const anchorEl = card.querySelector('.remix-q-trace') || fbEl;
+        anchorEl.after(d);
+      }
     }
   }
 
@@ -1119,7 +1169,11 @@
 
     const qP = document.createElement('p');
     qP.className = 'question-text';
-    qP.textContent = qObj.question || '';
+    if (lessonObj.id && (lessonObj.id.endsWith('-check') || lessonObj.id.startsWith('P2-'))) {
+      qP.innerHTML = qObj.question || '';
+    } else {
+      qP.textContent = qObj.question || '';
+    }
     sec.append(qP);
 
     (qObj.question_code || []).forEach((qc) => {
@@ -1147,7 +1201,7 @@
       optsDiv.querySelectorAll('.answer-option').forEach((b, j) => {
         b.setAttribute('aria-pressed', String(!revealed && j === choiceIdx));
       });
-      const fbText = (qObj.feedback[choiceIdx] || '').replace(/^正解。/, '');
+      const fbText = (qObj.feedback[choiceIdx] || '').replace(/^正解(?:です[。！!]?|。)\s*/, '');
       if (revealed) {
         fbDiv.textContent = '解答・解説：' + fbText;
       } else {
@@ -1193,6 +1247,9 @@
       wrap.append(span, btn);
       optsDiv.append(wrap);
     });
+
+    sec._r8LessonObj = lessonObj;
+    sec._r8QObj = qObj;
 
     const revBtn = document.createElement('button');
     revBtn.type = 'button';
@@ -1282,7 +1339,7 @@
       h.textContent = '第Ⅰ部「Pythonとプログラミング」の最終ページです';
       const p = document.createElement('p');
       p.textContent =
-        '最終ページへの到達だけでは理解や必須問題の達成を判定できません。学習状態と演習の記録を確認し、必要な箇所を復習してください。第Ⅱ部は未制作の固定参照資産です。';
+        '最終ページへの到達だけでは理解や必須問題の達成を判定できません。学習状態と演習の記録を確認し、必要な箇所を復習してください。続けて第Ⅱ部「ソフトウェア開発とAI協働」へ進めます。';
       const acts = document.createElement('div');
       acts.className = 'remix-part-complete-actions';
       const bTop = document.createElement('button');
@@ -1296,7 +1353,7 @@
         const bP2 = document.createElement('button');
         bP2.type = 'button';
         bP2.className = 'is-secondary';
-        bP2.textContent = '第Ⅱ部（未制作・固定参照資産）を開く';
+        bP2.textContent = '第Ⅱ部を開く';
         bP2.addEventListener('click', () => goPage(part2Pages[0]));
         acts.append(bP2);
       }
@@ -3939,106 +3996,184 @@ function restoredFirstDemo(kind,d) {
     if (running) stopPython();
     const unit = unitByChId.get(page.chId);
     if (!unit) return;
-    const sid = page.sections[0];
-    const l = lessons[page.primaryIdx];
-    const spec = unit.sections[sid];
     const main = document.getElementById('lesson');
     main.replaceChildren();
-    main.className = 'remix-part1-page r8-b01-page';
+    main.className = 'remix-part1-page r8-p2-page';
 
-    if (b01ReviewStack.length) {
-      const top = b01ReviewStack[b01ReviewStack.length - 1];
-      const topUnit = unitByChId.get(top.chId) || unit;
-      const backBtn = r8button(`← 元の問題に戻る（${topUnit.chapterCheck.num} ${topUnit.chapterCheck.title}）`, () => {
-        const frame = b01ReviewStack.pop();
-        const chk = pageById.get(frame.pageId);
-        if (chk) goPage(chk);
-        setTimeout(() => document.getElementById(frame.qId)?.scrollIntoView({ block: 'start' }), 30);
-      });
-      backBtn.id = 'recovery-back';
-      main.append(backBtn);
+    if (reviewStack.length) {
+      const retBtn = document.createElement('button');
+      retBtn.id = 'recovery-back';
+      retBtn.type = 'button';
+      const top = reviewStack[reviewStack.length - 1];
+      const retPage = pageById.get(top.pageId);
+      retBtn.textContent = `← 元の問題に戻る（${retPage ? retPage.num + ' ' + retPage.title : top.pageId}）`;
+      retBtn.addEventListener('click', returnFromReview);
+      main.append(retBtn);
     }
 
     main.append(r8el('div', 'eyebrow', `${page.partTitle} ／ ${page.chDisplayTitle} ／ ${page.num}`));
-    const h1 = r8el('h1', '', `${page.num} ${l.title}`);
-    h1.append(r8el('span', 'r8-b01-badge', '3段構成'));
-    main.append(h1);
+    main.append(r8el('h1', '', `${page.num} ${page.title}`));
 
-    const isFirstSecOfCh = page.num.endsWith('.1');
-    if (page.chId === 'B01' && sid === 'computer-system' && unit.partIntroHtml) {
-      const pWrap = r8el('section', 'remix-part-intro'); pWrap.innerHTML = unit.partIntroHtml; main.append(pWrap);
+    const isFirstPageOfCh = page.num.endsWith('.1');
+    if (page.chId === 'B01' && isFirstPageOfCh && unit.partIntroHtml) {
+      const pWrap = r8el('section', 'remix-part-intro');
+      pWrap.innerHTML = unit.partIntroHtml;
+      main.append(pWrap);
     }
-    if (isFirstSecOfCh && unit.chapterIntroHtml) {
-      const chBox = r8el('section', 'remix-chapter-intro'); chBox.innerHTML = `<h2>${esc(page.chDisplayTitle)}の導入</h2>${unit.chapterIntroHtml}`; main.append(chBox);
+    if (isFirstPageOfCh && unit.chapterIntroHtml) {
+      const chBox = r8el('section', 'remix-chapter-intro');
+      chBox.setAttribute('aria-label', `${page.chDisplayTitle}の導入`);
+      chBox.innerHTML = `<h2>${esc(page.chDisplayTitle)}の導入</h2>${unit.chapterIntroHtml}`;
+      main.append(chBox);
     }
-    main.append(r8el('div', 'goal r8-page-intro', spec.pageIntro));
 
-    const prose = r8el('article', 'remix-subsec');
-    prose.id = 'lesson-prose';
-    const secWrap = r8el('div', '');
-    secWrap.id = 'sec-' + sid;
-    secWrap.innerHTML = spec.bridgeHtml + spec.diagramHtml;
-    const origWrap = r8el('div', 'r8-b01-r7-base');
-    origWrap.innerHTML = l.body;
-    const afterWrap = r8el('div', '');
-    afterWrap.innerHTML = spec.afterHtml;
-    secWrap.append(origWrap, afterWrap);
-    prose.append(secWrap);
-    main.append(prose);
+    const firstSpec = unit.sections[page.sections[0]];
+    const pageIntroText = page.pageIntro || firstSpec?.pageIntro || '';
+    if (pageIntroText) {
+      main.append(r8el('div', 'goal r8-page-intro', pageIntroText));
+    }
 
-    prose.querySelectorAll('[data-b01-supp]').forEach((btn) => {
+    const proseDiv = r8el('div', '');
+    proseDiv.id = 'lesson-prose';
+    const reqQs = [];
+    const optQs = [];
+
+    page.sections.forEach((sid) => {
+      const l = lessons[idxBySid.get(sid)];
+      const spec = unit.sections[sid];
+      if (!l || !spec) return;
+
+      const art = r8el('article', 'remix-subsec');
+      art.id = `sec-${sid}`;
+      art.dataset.sid = sid;
+      appendSubsectionHeading(art, l, sid);
+
+      const bodyWrap = r8el('div', 'remix-subsec-body');
+      if (spec.fullHtml) {
+        bodyWrap.innerHTML = spec.fullHtml;
+      } else {
+        bodyWrap.innerHTML = (spec.bridgeHtml || '') + (spec.diagramHtml || '')
+          + `<div class="r8-b01-r7-base">${l.body || ''}</div>` + (spec.afterHtml || '');
+      }
+      art.append(bodyWrap);
+
+      if (spec.widget) mountB01Widget(art, spec.widget);
+      proseDiv.append(art);
+
+      if (Array.isArray(spec.questions) && spec.questions.length) {
+        const synLesson = { id: `P2-${sid}` };
+        spec.questions.forEach((q, qi) => {
+          const item = { l: synLesson, qi, q };
+          if (q.required !== false) reqQs.push(item);
+          else optQs.push(item);
+        });
+      } else {
+        [l, ...(l.extra_questions || [])].forEach((q, qi) => {
+          const item = { l, qi, q };
+          if (q.required !== false) reqQs.push(item);
+          else optQs.push(item);
+        });
+      }
+    });
+    main.append(proseDiv);
+
+    proseDiv.querySelectorAll('[data-b01-supp]').forEach((btn) => {
       btn.addEventListener('click', () => goUnitSupplement(page.chId, btn.getAttribute('data-b01-supp')));
     });
-    prose.querySelectorAll('[data-unit-supp]').forEach((btn) => {
+    proseDiv.querySelectorAll('[data-unit-supp]').forEach((btn) => {
       const [cId, tid] = (btn.getAttribute('data-unit-supp') || '').split(':');
       btn.addEventListener('click', () => goUnitSupplement(cId || page.chId, tid));
     });
-    applyPageGlossaryLinks(page, main);
 
-    mountB01Widget(main, spec.widget);
-
-    // Mount real Python runner for this section if examples exist
-    if (examples[l.id]?.length) {
-      const runnerHost = r8el('div', 'r8-merged-runner');
-      const anchor = document.createElement('div'); anchor.hidden = true;
-      runnerHost.append(anchor);
-      main.append(runnerHost);
-      mountRunner(page.primaryIdx, anchor);
+    const uniqueTermKeys = applyPageGlossaryLinks(page, main);
+    if (uniqueTermKeys.length) {
+      const td = document.createElement('details');
+      td.className = 'remix-page-terms';
+      const ts = document.createElement('summary');
+      ts.textContent = `このページで登場した用語（${uniqueTermKeys.length}語）`;
+      const ul = document.createElement('ul');
+      ul.className = 'remix-page-terms-list';
+      uniqueTermKeys.forEach((k) => {
+        const t = terms[k];
+        if (!t) return;
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = t.name;
+        btn.addEventListener('click', () => openDict(k, lessons[page.primaryIdx].id));
+        const def = document.createElement('span');
+        def.textContent = (t.definition || '').replace(/\s+/g, ' ').trim();
+        li.append(btn, def);
+        ul.append(li);
+      });
+      td.append(ts, ul);
+      proseDiv.after(td);
     }
 
-    // Preserve original R7 section check questions (read & answer with isolated records)
-    const qs = [l, ...(l.extra_questions || [])];
-    const qHead = r8el('h2', '', 'この節の確認問題（元のR7確認問題）');
-    main.append(qHead);
-    qs.forEach((q, qi) => {
-      const qKey = `${sid}-r7-${qi}`;
-      const card = r8el('section', 'exercise'); card.dataset.qKey = qKey;
-      card.append(r8el('h3', '', `確認 ${qi + 1}`));
-      const p = r8el('p', '', q.question); card.append(p);
-      const opts = r8el('div', 'options');
-      const fb = r8el('p', 'feedback');
-      function showChoice(j) {
-        opts.querySelectorAll('.answer-option').forEach((b, k) => b.setAttribute('aria-pressed', String(k === j)));
-        fb.textContent = (j === q.correct ? '【正解】' : '【不正解】') + (q.feedback[j] || '').replace(/^正解。/, '');
-        b01Records[qKey] = { choice: j, correct: j === q.correct };
-        saveB01Records();
-      }
-      q.options.forEach((opt, j) => {
-        const row = r8el('div', 'option');
-        const sp = r8el('span', '', opt);
-        const btn = r8el('button', 'answer-option', '選ぶ');
-        btn.type = 'button'; btn.setAttribute('aria-pressed', String(b01Records[qKey]?.choice === j));
-        btn.onclick = () => showChoice(j);
-        row.append(sp, btn); opts.append(row);
+    mountMergedRunner(page, main);
+
+    const totalQ = reqQs.length + optQs.length;
+    if (totalQ >= 1) {
+      const navBox = document.createElement('div');
+      navBox.className = 'remix-q-nav';
+      navBox.setAttribute('aria-label', '問題一覧');
+      const nt = document.createElement('p');
+      nt.className = 'remix-q-nav-title';
+      nt.textContent = `このページの問題（全${totalQ}問：必須${reqQs.length}・任意${optQs.length}）`;
+      const chips = document.createElement('div');
+      chips.className = 'remix-q-chips';
+      navBox.append(nt, chips);
+      main.append(navBox);
+
+      reqQs.forEach((item, idx) => {
+        const card = buildExerciseCard(item.l, item.qi, item.q, `理解確認 ${idx + 1}`, page.id);
+        main.append(card);
+        const cb = document.createElement('button');
+        cb.type = 'button';
+        cb.textContent = `問${idx + 1}`;
+        cb.addEventListener('click', () => card.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        chips.append(cb);
       });
-      if (b01Records[qKey]) showChoice(b01Records[qKey].choice);
-      card.append(opts, fb); main.append(card);
-    });
+
+      if (optQs.length) {
+        const bank = document.createElement('details');
+        bank.className = 'remix-optional-bank';
+        const bSum = document.createElement('summary');
+        bSum.textContent = `追加の練習・発展問題（任意・${optQs.length}問：飛ばして先へ進めます）`;
+        bank.append(bSum);
+        optQs.forEach((item, idx) => {
+          const card = buildExerciseCard(item.l, item.qi, item.q, `任意問題 ${idx + 1}`, page.id);
+          bank.append(card);
+          const cb = document.createElement('button');
+          cb.type = 'button';
+          cb.className = 'is-optional';
+          cb.textContent = `任意${idx + 1}`;
+          cb.addEventListener('click', () => {
+            bank.open = true;
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          chips.append(cb);
+        });
+        main.append(bank);
+      }
+    }
 
     const supJump = r8el('section', 'r8-chapter-supplement-link');
-    supJump.append(r8el('h2', '', '補足学習（任意）'), r8button(`第${page.chNum}章 補足学習ページを開く`, () => goUnitSupplement(page.chId)));
+    supJump.append(
+      r8el('h2', '', '補足学習（任意）'),
+      r8button(`第${page.chNum}章 補足学習ページを開く`, () => goUnitSupplement(page.chId)),
+    );
     main.append(supJump);
     appendFooterAndGuards(main, page);
+
+    if (pendingAnchorSid) {
+      const targetEl = document.getElementById(`sec-${pendingAnchorSid}`);
+      pendingAnchorSid = null;
+      if (targetEl) {
+        for (let el = targetEl.parentElement; el; el = el.parentElement) if (el.tagName === 'DETAILS') el.open = true;
+        targetEl.scrollIntoView({ block: 'start' });
+      }
+    }
   }
 
   function renderB01CheckPage(page) {
@@ -4048,60 +4183,91 @@ function restoredFirstDemo(kind,d) {
     const spec = unit.chapterCheck;
     const main = document.getElementById('lesson');
     main.replaceChildren();
-    main.className = 'remix-part1-page r8-b01-check-page';
+    main.className = 'remix-part1-page r8-p2-check-page';
     main.append(
-      r8el('div', 'eyebrow', `${page.partTitle} ／ ${page.chDisplayTitle} ／ 章末演習`),
-      r8el('h1', '', `${spec.num} ${spec.title}`),
+      r8el('div', 'eyebrow', `${page.partTitle} ／ ${page.chDisplayTitle} ／ 章末問題`),
+      r8el('h1', '', `${page.num} ${spec.title}`),
       r8el('div', 'goal r8-page-intro', spec.pageIntro),
     );
-    const sum = r8el('section', 'r8-b01-summary');
-    sum.innerHTML = `<h2>第${page.chNum}章の要点まとめ</h2>${spec.summaryHtml}`;
-    main.append(sum);
 
-    const prose = r8el('div', ''); prose.id = 'lesson-prose';
-    spec.questions.forEach((q, qi) => {
-      const card = r8el('section', 'exercise');
-      card.id = q.id;
-      card.dataset.qKey = q.id;
-      const h = r8el('h2', '', `問${qi + 1}`);
-      h.append(r8el('span', 'r8-q-kind-pill', q.kind));
-      card.append(h);
-      const qp = document.createElement('p'); qp.innerHTML = q.question; card.append(qp);
-      const opts = r8el('div', 'options');
-      const fb = r8el('p', 'feedback');
-      const revBox = r8el('div', 'remix-review-links');
-      revBox.hidden = true;
-      revBox.append(r8el('p', '', '復習する節（回答は保持されます）'));
-      (q.reviewTargets || []).forEach((tsid) => {
-        const tp = pageBySid.get(tsid);
-        if (!tp) return;
-        revBox.append(r8button(`${tp.num} ${tp.title}`, () => {
-          b01ReviewStack.push({ chId: page.chId, pageId: page.id, qId: q.id });
-          goPage(tp);
-        }));
-      });
-      function showChoice(j) {
-        opts.querySelectorAll('.answer-option').forEach((b, k) => b.setAttribute('aria-pressed', String(k === j)));
-        fb.textContent = q.feedback[j] || '';
-        revBox.hidden = false;
-        b01Records[q.id] = { choice: j, correct: j === q.correct };
-        saveB01Records();
-      }
-      q.options.forEach((opt, j) => {
-        const row = r8el('div', 'option');
-        const sp = document.createElement('span'); sp.textContent = opt;
-        const btn = r8el('button', 'answer-option', '選ぶ');
-        btn.type = 'button'; btn.setAttribute('aria-pressed', String(b01Records[q.id]?.choice === j));
-        btn.onclick = () => showChoice(j);
-        row.append(sp, btn); opts.append(row);
-      });
-      if (b01Records[q.id] && Number.isInteger(b01Records[q.id].choice)) showChoice(b01Records[q.id].choice);
-      card.append(opts, fb, revBox);
-      prose.append(card);
+    const reqQs = [];
+    const optQs = [];
+    const synLesson = { id: `${page.chId}-check` };
+    (spec.questions || []).forEach((q, qi) => {
+      const item = { l: synLesson, qi, q };
+      if (q.required !== false) reqQs.push(item);
+      else optQs.push(item);
     });
-    main.append(prose);
-    const supJump = r8el('section', 'r8-chapter-supplement-link');
-    supJump.append(r8el('h2', '', '補足学習（任意）'), r8button(`第${page.chNum}章 補足学習を開く`, () => goUnitSupplement(page.chId)));
+
+    const guideBox = document.createElement('aside');
+    guideBox.className = 'worked chapter-assessment-guide';
+    guideBox.innerHTML = `<strong>${esc(spec.title)}（必須 ${reqQs.length}問 ／ 任意 ${optQs.length}問）</strong>
+      <p>この章で身に付けた考え方をまとめて確認します。まずは必須問題を順番に解き、任意問題は必要に応じて下から開いてください。答えを見る前に「自分ならどう判断するか」を先に考えてみるのが効果的です。</p>`;
+    main.append(guideBox);
+
+    if (spec.summaryHtml) {
+      const recapDiv = document.createElement('details');
+      recapDiv.className = 'remix-summary-review';
+      const recapSum = document.createElement('summary');
+      recapSum.textContent = `第${page.chNum}章の要点まとめを開く（問題とは別に見直したいとき）`;
+      recapDiv.append(recapSum);
+      const wrap = r8el('div', 'remix-recap-prose r8-b01-summary');
+      wrap.innerHTML = spec.summaryHtml;
+      recapDiv.append(wrap);
+      main.append(recapDiv);
+    }
+
+    const totalQ = reqQs.length + optQs.length;
+    if (totalQ >= 1) {
+      const navBox = document.createElement('div');
+      navBox.className = 'remix-q-nav';
+      navBox.setAttribute('aria-label', '問題一覧');
+      const nt = document.createElement('p');
+      nt.className = 'remix-q-nav-title';
+      nt.textContent = `このページの問題（全${totalQ}問：必須${reqQs.length}・任意${optQs.length}）`;
+      const chips = document.createElement('div');
+      chips.className = 'remix-q-chips';
+      navBox.append(nt, chips);
+      main.append(navBox);
+
+      reqQs.forEach((item, idx) => {
+        const card = buildExerciseCard(item.l, item.qi, item.q, `問題 ${idx + 1}`, page.id);
+        if (item.q.id) card.id = item.q.id;
+        main.append(card);
+        const cb = document.createElement('button');
+        cb.type = 'button';
+        cb.textContent = `問${idx + 1}`;
+        cb.addEventListener('click', () => card.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        chips.append(cb);
+      });
+
+      if (optQs.length) {
+        const bank = document.createElement('details');
+        bank.className = 'remix-optional-bank';
+        const bSum = document.createElement('summary');
+        bSum.textContent = `追加の練習・発展問題（任意・${optQs.length}問：飛ばして先へ進めます）`;
+        bank.append(bSum);
+        optQs.forEach((item, idx) => {
+          const card = buildExerciseCard(item.l, item.qi, item.q, `任意問題 ${idx + 1}`, page.id);
+          if (item.q.id) card.id = item.q.id;
+          bank.append(card);
+          const cb = document.createElement('button');
+          cb.type = 'button';
+          cb.className = 'is-optional';
+          cb.textContent = `任意${idx + 1}`;
+          cb.addEventListener('click', () => {
+            bank.open = true;
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          chips.append(cb);
+        });
+        main.append(bank);
+      }
+    }
+
+    const supJump = r8el('aside', 'r8-chapter-supplement-link');
+    supJump.innerHTML = '<h2>章の補足学習（任意）</h2><p>本文で扱い切れなかった区別・例外・疑問を詳しく確認できます。先に進んでも構いません。</p>';
+    supJump.append(r8button('補足学習を開く', () => goUnitSupplement(page.chId)));
     main.append(supJump);
     appendFooterAndGuards(main, page);
   }
@@ -4131,12 +4297,37 @@ function restoredFirstDemo(kind,d) {
       const links = r8el('div', 'r8-detail-links');
       t.sids.forEach((rsid) => {
         const tp = pageBySid.get(rsid);
-        if (tp) links.append(r8button(`本文 ${tp.num} ${tp.title}`, () => goPage(tp)));
+        const sInfo = secInfoBySid.get(rsid);
+        const lObj = lessons[idxBySid.get(rsid)];
+        if (tp) links.append(r8button(`本文 ${sInfo ? sInfo.secNum : tp.num} ${lObj ? lObj.title : tp.title}`, () => goPage(tp, rsid)));
       });
       art.append(links); list.append(art);
     });
     main.append(list);
-    applyPageGlossaryLinks(page, main);
+    const uniqueTermKeys = applyPageGlossaryLinks(page, main);
+    if (uniqueTermKeys.length) {
+      const td = document.createElement('details');
+      td.className = 'remix-page-terms';
+      const ts = document.createElement('summary');
+      ts.textContent = `このページで登場した用語（${uniqueTermKeys.length}語）`;
+      const ul = document.createElement('ul');
+      ul.className = 'remix-page-terms-list';
+      uniqueTermKeys.forEach((k) => {
+        const t = terms[k];
+        if (!t) return;
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = t.name;
+        btn.addEventListener('click', () => openDict(k, lessons[page.primaryIdx].id));
+        const def = document.createElement('span');
+        def.textContent = (t.definition || '').replace(/\s+/g, ' ').trim();
+        li.append(btn, def);
+        ul.append(li);
+      });
+      td.append(ts, ul);
+      list.after(td);
+    }
     appendFooterAndGuards(main, page);
     if (topicId && spec.topics.some((t) => t.id === topicId)) {
       document.getElementById('supp-' + topicId)?.scrollIntoView({ block: 'start' });

@@ -434,8 +434,9 @@ def main():
                     for ref in re.findall(r'data-unit-supp="([^"]+)"', sec.get("afterHtml", "")):
                         r_ch, r_tid = ref.split(":", 1)
                         assert r_ch == ch_id and r_tid in supp_topic_ids, (ch_id, "broken data-unit-supp", sid, ref)
-                    for svg_txt in re.findall(r"<text\b[^>]*>(.*?)</text>", sec.get("diagramHtml", ""), re.S):
-                        assert "<" not in svg_txt and ">" not in svg_txt, (ch_id, "unescaped SVG text", sid, svg_txt)
+                    for svg_field in ("diagramHtml", "fullHtml"):
+                        for svg_txt in re.findall(r"<text\b[^>]*>(.*?)</text>", sec.get(svg_field, ""), re.S):
+                            assert "<" not in svg_txt and ">" not in svg_txt, (ch_id, "unescaped SVG text", sid, svg_field, svg_txt)
                     lid = all_by_sid[sid]["id"]
                     cur_exs = list(runner_data.get(lid, []))
                     titles = {x["title"] for x in cur_exs}

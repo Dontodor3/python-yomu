@@ -123,17 +123,21 @@ def audit_unit(unit_path: Path, all_terms: dict, term_labels: list[tuple[str, st
     total_added_chars = 0
 
     for sid, spec in secs.items():
+        full_html = spec.get("fullHtml", "")
         bridge_html = spec.get("bridgeHtml", "")
         diag_html = spec.get("diagramHtml", "")
         after_html = spec.get("afterHtml", "")
-        combined_html = bridge_html + diag_html + after_html
+        combined_html = full_html if full_html else (bridge_html + diag_html + after_html)
 
-        bridge_chars = len(plain_text(bridge_html))
-        after_chars = len(plain_text(after_html))
-        added_chars = bridge_chars + after_chars
+        if full_html:
+            added_chars = len(plain_text(full_html))
+        else:
+            bridge_chars = len(plain_text(bridge_html))
+            after_chars = len(plain_text(after_html))
+            added_chars = bridge_chars + after_chars
         total_added_chars += added_chars
 
-        n_svg = len(re.findall(r"<svg\b", diag_html, re.I))
+        n_svg = len(re.findall(r"<svg\b", combined_html, re.I))
         has_widget = bool(spec.get("widget"))
         n_runner = len(spec.get("runnerExamples", []))
         n_code = len(re.findall(r"<pre\b[^>]*>\s*<code\b", combined_html, re.I))
