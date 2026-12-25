@@ -1,14 +1,14 @@
-# R8 引き継ぎ資料（現在地・クラウド Remote Agents 移行手順含む・2026-12-25）
-正本ブランチ：`rebuild/r8`（直近プッシュ済みコミット `d25c8cc`）。
+# R8 引き継ぎ資料（第Ⅱ部 B01〜B06 全6章 100点PASS達成・2026-12-25）
+正本ブランチ：`rebuild/r8`。
 最優先方針：[part1-improvement-plan.md](docs/education/r8/recovery/part1-improvement-plan.md) ／ 4スキル正本：[docs/education/r8/recovery/antigravity-skills/](docs/education/r8/recovery/antigravity-skills/)。
-**運用ペース**：**案B（通常1回＝1章まるごと、`audit_part2_depth.py` 赤点0件必須）**。
-**許可範囲（ロック不変）**：第Ⅰ部Python本編＋第Ⅱ部 `B01〜B06` のみ。
+**運用ペース**：**案B（通常1回＝1章まるごと、`audit_part2_depth.py` 赤点0件必須）**（※今回は利用者の明示承認により特例で `B06`→`B04` を連続完了）。
+**許可範囲（ロック不変）**：第Ⅰ部Python本編＋第Ⅱ部 `B01〜B06` のみ（**全章100点PASS完了**）。
 **禁止維持**：第Ⅱ部 `B07〜B14` 本文改訂（明示承認前）・独立情報数学・`main` 統合・`gh-pages` 更新・正式公開・独立AI審査。
 
 ---
 
-## 1. 現在の進捗（第Ⅰ部 完成維持 ／ 第Ⅱ部 B01・B02・B03・B05 が100点PASS）
-- **第Ⅰ部（16章・70ページ・129節・658問）**：構築・非退行テスト通過済み。
+## 1. 現在の進捗（第Ⅰ部 完成維持 ／ 第Ⅱ部 B01〜B06 全6章が100点PASS）
+- **第Ⅰ部（16章・70ページ・129節・658問）**：構築・非退行テスト通過済み（`check_openings.py`: 0/110）。
 - **第Ⅱ部 許可6章（`B01〜B06`）の最新スコアカード（`audit_part2_depth.py` 実測）**：
 
 | 章 | 判定 | 点 | サイズ | 節 | 追加字数 | SVG | 操作 | コード | 新語 | 出典 | 4択問 | 補足字数 | web比 |
@@ -16,70 +16,57 @@
 | **B01** | **PASS** | **100** | **51,871B** | **2** | **3,302** | **4**（+補足1） | **4** | **2** | **8** | **3** | **6/6** | **3,669** | **64.2%** |
 | **B02** | **PASS** | **100** | **68,569B** | **4** | **6,331** | **6**（+補足1） | **7** | **5** | **9** | **3** | **6/6** | **3,954** | **50.5%** |
 | **B03** | **PASS** | **100** | **80,820B** | **4** | **9,407** | **6**（+補足1） | **4** | **14** | **12** | **4** | **6/6** | **4,360** | **59.5%** |
-| B04 | FAIL（残作業） | 12 | 21,015B | 6 | 842 | 1 | 1 | 0 | 0 | 0 | 0/6 | 747 | 11.0% |
-| **B05** | **PASS** | **100** | **50,167B** | **1** | **3,534** | **2**（+補足1） | **3** | **4** | **9** | **5** | **6/6** | **4,648** | **94.2%** |
-| B06 | FAIL（残作業） | 20 | 18,105B | 3 | 480 | 1 | 2 | 0 | 0 | 0 | 0/6 | 821 | 16.7% |
+| **B04** | **PASS** | **100** | **76,928B** | **6** | **7,146** | **6**（+補足1） | **4** | **6** | **9** | **5** | **6/6** | **3,555** | **40.3%** |
+| **B05** | **PASS** | **100** | **49,935B** | **1** | **3,534** | **2**（+補足1） | **3** | **4** | **9** | **5** | **6/6** | **4,650** | **93.8%** |
+| **B06** | **PASS** | **100** | **66,236B** | **3** | **6,862** | **3**（+補足1） | **4** | **5** | **8** | **6** | **6/6** | **4,167** | **61.2%** |
 
-- **辞書総数**：**800語**（固定R7 762語 ＋ 第Ⅱ部新規2層登録 **38語**）。
-
----
-
-## 2. 重要な設計判断・残作業・既知課題
-- **品質判断基準**：第Ⅱ部の各章は「一次資料確認（`unit.references >= 2`）→ 独自SVG・操作ラボ・実コマンド比較 → 新2層用語6語以上 → 現実的4択6問（ボケ選択肢禁止）→ 独立補足4テーマ 3,500字超 → `audit_part2_depth.py` 赤点0件」で完成判定する。
-- **残作業（許可範囲 `B01〜B06` の完了まで）**：
-  1. **`B06`（テスト・デバッグ・品質：3節＋pytest実コマンド）** の100点引き上げ
-  2. **`B04`（要求・仕様・設計判断：6節）** の100点引き上げ
-  3. **`SUP-B05` 軽微修正**：PEP 8 英語引用 `(A Foolish Consistency is the Hobgoblin of Little Minds)` 内の英単語 `is` がPythonの `is` 演算子に自動リンクされる点を次回ビルド時に修正
-  4. **未実施確認**：外部CDN（Pyodide 0.27.7）経由の実ブラウザ生Python実行、利用者ご自身による試読（`B05`・今後の章）
-- **進行方針に関する補足**：利用者より「次は2章まとめて（`B06`＋`B04`）やりたい」との希望あり。`AGENTS.md` の上限「案B（1回＝1章）」を維持して順に進めるか、次回指示で明示的に特例解除（`B06` 完成後に連続して `B04` 制作・思考レベル「高」）するかを再開時の最初の指示で確定する。
+- **辞書総数**：**817語**（固定R7 762語 ＋ 第Ⅱ部新規2層登録 **55語**。今回 `B06` +8語・`B04` +9語を追加）。
+- **今回の主な実施内容**：
+  1. **`B06`（テスト・デバッグ・品質：3節）**：`pytest 9.2.0` / Python 3.12 の実出力（`test_discount.py` 失敗、`@pytest.mark.parametrize` 合格、`EXIT=5` 0件収集罠）、SVG 3図＋補足1図（AAA＋Teardown）、操作ラボ `test-oracle-sim` 拡張（AIテスト監査ミニ判定3事例）、実Python実験3本、新2層用語8語、4択6問、独立補足4テーマ（4,167字）、一次資料6件。`6.1` の「パイプライン」誤リンク回避（`p2_pipe` 解消）、`6.3` の `p2_parametrize` リンク化、図2・図4の本文色名一致修正。
+  2. **`B04`（要求・仕様・設計判断：6節）**：固有SVG 6図＋補足1図（ADR遷移図）、操作ラボ `tradeoff-sim` 拡張（AI設計案の過剰/不足ミニ判定3事例）、実Python実験3本、新2層用語9語、4択6問、独立補足4テーマ（3,555字）、一次資料5件。図1の破線枠幅拡大、図6の本文表現調整、`SUP-B04` 表の `SQLite` 改行防止。
+  3. **`SUP-B05` 誤リンク修正**：PEP 8 英語引用を `<span data-no-term>A Foolish Consistency is the Hobgoblin of Little Minds</span>` で保護し、英単語 `is` が Python の `is` 演算子へ自動リンクされる不具合を解消（実ブラウザ検証済み）。
 
 ---
 
-## 3. Antigravity Remote Agents（クラウド環境）での再現・作業再開手順
-ローカルPC（Windows）とクラウド環境（Linux サンドボックス）では次の違いがあるため、クラウド起動時は必ず確認する。
+## 2. 残作業・未実施確認・次工程の判断事項
+- **許可範囲 `B01〜B06` の機械監査・制作**：**完了（6/6章 PASS 100、赤点0件）**。
+- **未実施確認（混同禁止）**：
+  1. 外部CDN（Pyodide 0.27.7）経由の実ブラウザ生Python実行（今回、Python実験コード自体はローカル CPython 3.12 上で実行確認済み）。
+  2. 利用者ご自身による実画面の試読・通し確認（`B04`・`B05`・`B06` を含む第Ⅰ部＋第Ⅱ部 `B01〜B06`）。
+- **次に必要な判断（明示承認なしに進めない）**：
+  - `B07〜B14`（Web通信・SQL・セキュリティ・運用・AI協働など）の本文改訂は現行ロックで未承認・凍結中。解禁する場合は `RECOVERY-LOCK.json` 範囲拡張の明示承認が必要。
+  - `gh-pages`（プレビュー公開）・`main` 統合・正式公開も引き続き明示承認まで禁止。
 
-### A. ローカル環境固有の設定とクラウドでの再現方法
-1. **リポジトリと対象ブランチ**：GitHub `Dontodor3/python-yomu` の **`rebuild/r8`** をアタッチして開く（`main`・`gh-pages` には触らない）。
-2. **Git履歴（浅いクローン／単一ブランチ対策）**：
-   - `check_lock.py` は凍結基準コミット `b979de39bee7a3f4ac1e85701dacf6288e5c549b` との差分を見る。
-   - `build_remix.py` / `build_comparison.py` は固定R7基準 **`cbfe88b3b37b0dec5281a5292a8288455d9d1ab6`**（別ブランチ `origin/archive/r8-r7-preview-source-00e94a2` 上）から `git worktree` を作る。
-   - `.agents/environment.json` に初回自動セットアップ（`git fetch --unshallow`・`archive/r8-r7-preview-source-00e94a2` 取得・`playwright`+Chromium 導入・`setup_local_skills.py` 登録）を設定済み。手動で実行する場合のみ次を使う：
-     ```bash
-     git fetch --unshallow 2>/dev/null || true
-     git fetch origin archive/r8-r7-preview-source-00e94a2
-     ```
-     （※ `build_remix.py` / `build_comparison.py` 側にも `cbfe88b` 未取得時の自動 `fetch` を組み込み済み。）
-3. **4スキルの有効化**（Windows では `~\.gemini\config\skills.json` がローカル登録していたため、クラウド側で再登録が必要）：
-   ```bash
-   python docs/education/r8/recovery/antigravity-skills/setup_local_skills.py
-   ```
-   - `AGENTS.md` はルートにあるためクラウドでも自動読込される。
-4. **ブラウザ検査用依存の導入（Chromium + Playwright）**：
-   - ビルド（`build_remix.py`）・深さ監査（`audit_part2_depth.py`）・ロック検査（`check_lock.py`）は Python 標準ライブラリのみで動作する。
-   - 実ブラウザテスト（`test_remix.py`, `test_part2_*.py`）を実行するには次を導入する：
-     ```bash
-     pip install -r requirements-test.txt
-     python -m playwright install --with-deps chromium
-     ```
-5. **出力先と不要ファイルの誤コミット防止**：
-   - ローカルの `scratch/preview/index.html` や姉妹リポジトリ `web-yomu` はクラウドに存在しない（`python-yomu` のビルド・検査は自己完結しており `web-yomu` への直接参照は不要）。
-   - クラウドでのビルド先・スクショ出力先は **`/tmp/r8-build`**（リポジトリ外）を指定し、作業ツリーに `debug.log` や `*.png`、一時HTMLを残さない。
+---
 
-### B. クラウドでの一連の検証コマンド（すべてLinux上で逐次または一括実行可）
+## 3. Antigravity Remote Agents（クラウド環境）での検証コマンド
 ```bash
-python docs/education/r8/recovery/check_lock.py
-python docs/education/r8/recovery/build_remix.py /tmp/r8-build
-python docs/education/r8/recovery/audit_part2_depth.py /tmp/r8-build/python-yomu-remix.html --chapters B01 B02 B03 B05
-python docs/education/r8/recovery/check_openings.py --max-flagged 0 /tmp/r8-build/python-yomu-remix.html
-python docs/education/r8/recovery/test_part2_glossary.py /tmp/r8-build
-python docs/education/r8/recovery/test_part2_b04_b06.py /tmp/r8-build
-python docs/education/r8/recovery/test_remix.py /tmp/r8-build
+python3 docs/education/r8/recovery/check_lock.py
+python3 docs/education/r8/recovery/build_remix.py /tmp/r8-build
+python3 docs/education/r8/recovery/audit_part2_depth.py /tmp/r8-build/python-yomu-remix.html --chapters B01 B02 B03 B04 B05 B06
+python3 docs/education/r8/recovery/check_openings.py --max-flagged 0 /tmp/r8-build/python-yomu-remix.html
+python3 docs/education/r8/recovery/test_part2_glossary.py /tmp/r8-build
+python3 docs/education/r8/recovery/test_part2_b04_b06.py /tmp/r8-build
+python3 docs/education/r8/recovery/test_remix.py /tmp/r8-build
 ```
 
 ---
 
-## 4. 完了状態の4区分（`d25c8cc` 時点）
-1. **制作保存**：`rebuild/r8` コミット `d25c8cc`（現在のローカル準備差分は送信前確認待ち）。
-2. **ビルド**：`remix-v17`（`4,403,738` 文字、SHA256 `16ba3ea493792a5761f56650bb692cfe48b9bb8c2ad5765702f31f1998d90c1f`）。`B01`・`B02`・`B03`・`B05` すべて `PASS 100`。
-3. **学習体験・検査**：`check_lock.py`, `check_openings.py`, `test_part2_glossary.py`, `test_part2_b04_b06.py`, `test_remix.py` 合格、`B05` 実画面目視済み。外部CDN Pyodide実実行・人間試読は未実施。
-4. **利用者に届く版**：ローカル私的試読HTML `scratch/preview/index.html`（SHA256 `16ba3ea4...`）。`gh-pages`（`https://dontodor3.github.io/python-yomu/r8-part1/`）は**未更新**。
+## 4. 完了状態の4区分（本コミット時点）
+1. **制作保存**：`rebuild/r8`（`B06`・`B04` 100点化＋`SUP-B05` 誤リンク修正＋`test_part2_b04_b06.py` 強化＋`HANDOFF.md` 更新をコミット・プッシュ。正確なコミットIDは本コミット直後の終了報告と `git log -1` を参照）。
+2. **ビルド**：`/tmp/r8-build/python-yomu-remix.html`（`4,497,291` 文字、SHA256 `c919d685ddc040b00c370fae1126140310368a9cadff09f1e6bfcd39a6489033`）。`audit_part2_depth.py --chapters B01 B02 B03 B04 B05 B06` **全6章 PASS 100点**。辞書817語（新規55語）。
+3. **学習体験・検査**：
+   - 実施済み：`check_lock.py` PASS、`check_openings.py` 0/110、`test_part2_glossary.py` PASS、`test_part2_b04_b06.py` PASS（PC 1280px・スマホ 393px、4択6問・ミニラボ・往復復帰・補足静的TOC・`SUP-B05` `is` 誤リンク0件）、`test_remix.py` PASS（16章/70p・129/129 ID・444+例・393px横スクロールなし）、B04/B06 全節393px横スクロール0件・2層モーダル（`p2_parametrize` / `p2_adr`）・SVG・操作ラボの実画面スクショ目視確認（5点の細部調整を反映後に再ビルド・再確認済み）、B04/B06 実験コード CPython 3.12 実行確認、B06 `pytest 9.2.0` 実出力採取。
+   - 未実施：外部CDN（Pyodide 0.27.7）経由の実ブラウザ生Python実行、利用者ご自身による試読評価。
+4. **利用者に届く版**：クラウドVM内の `/tmp/r8-build/python-yomu-remix.html`（私的確認用ビルド。ローカルPCの `scratch/preview/index.html` はクラウド外のため未更新）。**`gh-pages`・`main` は未更新**。
+
+---
+
+## 5. 推奨思考レベルと状況別の続行指示全文
+- **推奨思考レベル**：
+  - 試読後の軽微修正や管理更新だけなら **中**。
+  - 明示承認後に `B07〜B14` を1章ずつ（案B）再開する場合は **高**（一次資料・固有SVG・操作ラボ・実コマンド・新2層用語・4択6問・補足3,500字超を一貫設計するため）。
+- **状況別A（`B01〜B06` の試読フィードバックを反映する場合）**：
+  > R8を再開してください。`rebuild/r8` の `HANDOFF.md` を確認し、試読で見つかった次の箇所だけを修正してください（`B07〜B14`・`main`・`gh-pages` には触らないこと）：［ここに修正したい箇所を記入］。修正後は `/tmp/r8-build` へ再ビルドし、`check_lock.py`・`audit_part2_depth.py --chapters B01 B02 B03 B04 B05 B06`・関連ブラウザテスト・目視確認を通して `rebuild/r8` へ保存し、`HANDOFF.md` を更新してください。
+- **状況別B（`B07` の凍結解除を明示承認して第Ⅱ部後半を開始する場合）**：
+  > R8を再開してください。私の明示承認として `RECOVERY-LOCK.json` の許可範囲に第Ⅱ部 `B07` を追加し、案B（1回＝1章）で `B07` を `audit_part2_depth.py` 赤点0件（100点水準）まで仕上げてください。一次資料確認→固有SVG・操作ラボ・実コマンド・新2層用語6語以上・現実的4択6問・独立補足3,500字超を一体制作し、`/tmp/r8-build` で全検査と目視確認を通して `rebuild/r8` へ保存し、`HANDOFF.md` を更新してください（`B08〜B14`・`main`・`gh-pages` には触らないこと）。

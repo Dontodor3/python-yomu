@@ -3099,7 +3099,72 @@ function restoredFirstDemo(kind,d) {
         btns.push([k, b]); controls.append(b);
       }
       pick('flat');
-      box.append(controls, out);
+      // Part 2 inside tradeoff-sim: AI design proposal audit mini-lab
+      const dHead = r8el('div', 'r8-b01-subhead', 'ミニ監査｜このAI設計案、そのまま実装に進んで大丈夫？');
+      dHead.style.cssText = 'margin:14px 0 6px;font-weight:700;font-size:0.92rem;';
+      const dCases = [
+        {
+          label: '案A 同名の上書き',
+          code: '要件: 「点検」が午前・午後の2件あり得る\nAI案: tasks = {row["name"]: row["done"] for row in rows}',
+          options: ['そのまま実装OK', 'サロゲートキーIDへ修正', '名前を全部英字にする'],
+          correct: 1,
+          why: [
+            '作業名（自然キー）を辞書のキーにすると、2件目の「点検」で1件目が警告なく上書き消滅します。',
+            '正解です。固有ID（R-01, R-02）をキーにし、name と done(bool) を値として持たせます。',
+            '英字にしても同じ作業名が2件来ればまったく同じく上書き衝突します。',
+          ],
+        },
+        {
+          label: '案B サイレント0円',
+          code: '要件: 売上CSVを合計（異常入力の方針は未確認）\nAI案: except ValueError: total += 0  # 黙って0円扱い',
+          options: ['親切なので採用', '止めて仕様を確認する', 'ログを消して続行'],
+          correct: 1,
+          why: [
+            '赤いエラーが出ないまま売上が静かに狂う「サイレント失敗」は、気づけない最も危険なバグです。',
+            '正解です。未確定事項をAIに推測させず、「エラー停止か除外か」を着手前に利用者と確定します。',
+            '異常の痕跡まで消すと、金額が合わなくなった原因を二度と追えなくなります。',
+          ],
+        },
+        {
+          label: '案C 過剰インフラ',
+          code: '要件: 1日50行の売上を毎夕Excelで開くだけ\nAI案: 分散クラウドDB＋独自バイナリ形式で構築',
+          options: ['将来安心なので採用', 'CSV＋型検証とADRへ簡素化', 'Excelを禁止してSQL化'],
+          correct: 1,
+          why: [
+            '規模に対して複雑さと保守コストが過剰なうえ、毎夕Excelで直接開く要件に反しています。',
+            '正解です。要件に釣り合うCSVを選び、弱点（型情報消失）への対策（int()検証）をADRに記録します。',
+            '実装手段（SQL）のために利用者の本来の業務要件を歪めるのは本末転倒です。',
+          ],
+        },
+      ];
+      const dCaseRow = r8el('div', 'r8-b01-controls');
+      const dCode = r8el('pre', '');
+      dCode.style.cssText = 'margin:6px 0;padding:10px 12px;border-radius:6px;background:#0f172a;color:#f1f5f9;white-space:pre;overflow-x:auto;font-size:0.84rem;line-height:1.55;';
+      const dActRow = r8el('div', 'r8-b01-controls');
+      const dOut = r8el('div', 'r8-b01-output');
+      const dBtns = [];
+      function loadDCase(idx) {
+        const c = dCases[idx];
+        dBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+        dCode.textContent = c.code;
+        dActRow.innerHTML = '';
+        c.options.forEach((opt, oi) => {
+          const ob = r8button(opt, () => {
+            Array.from(dActRow.querySelectorAll('button')).forEach((b, bi) => b.setAttribute('aria-pressed', String(bi === oi)));
+            dOut.className = 'r8-b01-output ' + (oi === c.correct ? 'is-ok' : 'is-err');
+            dOut.innerHTML = `<strong>${oi === c.correct ? '判定OK：' : '見直し：'}</strong>${esc(c.why[oi])}`;
+          });
+          dActRow.append(ob);
+        });
+        dOut.className = 'r8-b01-output';
+        dOut.textContent = '上のAI設計案を見て、コード生成前の最も安全な判断を選んでください。';
+      }
+      dCases.forEach((c, i) => {
+        const b = r8button(c.label, () => loadDCase(i));
+        dBtns.push(b); dCaseRow.append(b);
+      });
+      loadDCase(0);
+      box.append(controls, out, dHead, dCaseRow, dCode, dActRow, dOut);
     } else if (widget.kind === 'refactor-sim') {
       const steps = [
         { label: '① 整理前', code: 'def a(p): return p + p // 10\ndef b(p): return p + p // 10', res: 'テスト: 未整備（税率変更のたびに2か所直す必要あり）', meta: 'Git安全度: 低（壊れても気づけない状態）', cls: 'is-err' },
@@ -3215,7 +3280,72 @@ function restoredFirstDemo(kind,d) {
       });
       controls.append(b1, b2);
       b1.click();
-      box.append(controls, out);
+      // Part 2 inside test-oracle-sim: AI test audit mini-lab
+      const auditHead = r8el('div', 'r8-b01-subhead', 'ミニ監査｜この「合格報告」、そのまま信じて大丈夫？');
+      auditHead.style.cssText = 'margin:14px 0 6px;font-weight:700;font-size:0.92rem;';
+      const tCases = [
+        {
+          label: '報告A カバレッジ100%',
+          code: '行カバレッジ: 100%\ndef test_run():\n    discount(6000)\n    discount(1000)\n# assert文が1つも書かれていない！',
+          options: ['100%なので採用', 'assert不在で差し戻し', 'printを追加すればOK'],
+          correct: 1,
+          why: [
+            '行を通過しただけで期待値比較（assert）が1つもないため、どんな誤答を返しても緑になってしまいます。',
+            '正解です。カバレッジは「通った行の割合」に過ぎず、assert なしでは正しさを一切検査できません。',
+            'print は目視補助にはなりますが、自動回帰テストの合否判定にはなりません。',
+          ],
+        },
+        {
+          label: '報告B 0件収集（EXIT=5）',
+          code: '$ pytest sample_checks.py\ncollected 0 items\nno tests ran in 0.01s  (EXIT=5)',
+          options: ['失敗0件なので合格', 'test_命名漏れで差し戻し', '高速化できたので採用'],
+          correct: 1,
+          why: [
+            'EXIT=5 は「1件も収集されず実行されなかった」という意味で、合格（EXIT=0）とはまったく別物です。',
+            '正解です。ファイル名 test_*.py と関数名 test_*() の規約漏れを直し、collected 件数を確認します。',
+            '0.01秒なのはテストが1本も動かなかったからです。実行件数（collected）を必ず点検します。',
+          ],
+        },
+        {
+          label: '報告C 循環確認（誤期待値）',
+          code: '# 仕様: 3000円未満は送料500円\n# AI実装: return 0\n# AIテスト: assert shipping(2999) == 0  → PASS',
+          options: ['仕様書を0円に書き換える', '仕様から期待値500円へ直す', 'モック化して緑を保つ'],
+          correct: 1,
+          why: [
+            '壊れた実装やテストを根拠に仕様を書き換えると、バグを永久に正当化してしまいます。',
+            '正解です。実装の誤りをテストにも写す「循環確認」です。元の仕様から独立に期待値を決め直します。',
+            'shipping() 自体をモックにすると、本来の送料計算の誤りを検査できなくなります。',
+          ],
+        },
+      ];
+      const tCaseRow = r8el('div', 'r8-b01-controls');
+      const tCode = r8el('pre', '');
+      tCode.style.cssText = 'margin:6px 0;padding:10px 12px;border-radius:6px;background:#0f172a;color:#f1f5f9;white-space:pre;overflow-x:auto;font-size:0.84rem;line-height:1.55;';
+      const tActRow = r8el('div', 'r8-b01-controls');
+      const tOut = r8el('div', 'r8-b01-output');
+      const tBtns = [];
+      function loadTCase(idx) {
+        const c = tCases[idx];
+        tBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+        tCode.textContent = c.code;
+        tActRow.innerHTML = '';
+        c.options.forEach((opt, oi) => {
+          const ob = r8button(opt, () => {
+            Array.from(tActRow.querySelectorAll('button')).forEach((b, bi) => b.setAttribute('aria-pressed', String(bi === oi)));
+            tOut.className = 'r8-b01-output ' + (oi === c.correct ? 'is-ok' : 'is-err');
+            tOut.innerHTML = `<strong>${oi === c.correct ? '判定OK：' : '見直し：'}</strong>${esc(c.why[oi])}`;
+          });
+          tActRow.append(ob);
+        });
+        tOut.className = 'r8-b01-output';
+        tOut.textContent = '上の報告ログを見て、いちばん安全な判断を1つ選んでください。';
+      }
+      tCases.forEach((c, i) => {
+        const b = r8button(c.label, () => loadTCase(i));
+        tBtns.push(b); tCaseRow.append(b);
+      });
+      loadTCase(0);
+      box.append(controls, out, auditHead, tCaseRow, tCode, tActRow, tOut);
     } else if (widget.kind === 'env-diag-sim') {
       const cases = [
         {

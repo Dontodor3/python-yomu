@@ -4,187 +4,321 @@
   "chNum": 4,
   "title": "要求・仕様・設計判断",
   "partIntroHtml": "",
-  "chapterIntroHtml": "<p>第1〜3章で、OS・環境・Gitという「安全に動かして戻せる土台」が整いました。けれどAIへいきなり「売上を便利に集計するアプリを作って」と頼むと、動くけれど<strong>本当に欲しかった条件（返品の扱い・空データ・元ファイル保護）が抜けたコード</strong>が出てきます。</p><p>この章では、コードを書かせる前に決めるべき <strong>①誰のどんな問題か（要件） → ②完了の判定基準（受入基準） → ③データモデルと境界 → ④設計案の比較 → ⑤検証可能な作業分解 → ⑥生成前レビュー</strong> を順に身に付けます。</p>",
+  "chapterIntroHtml": "<p>第1〜3章で、OS・仮想環境・Gitという「安全に動かして戻せる土台」が整いました。けれどAIへいきなり「売上を便利に集計するアプリを作って」と頼むと、一応動くのに<strong>本当に欲しかった条件（返品の扱い・0件データ・元CSV保護・エラー時の停止）が抜けたコード</strong>が出てきます。</p><p>この章では、コードを書かせる前に決めるべき <strong>①目的・要件・スコープ外宣言</strong> → <strong>②受入基準・決定表・エッジケース</strong> → <strong>③データモデルとサロゲートキー</strong> → <strong>④保存形式トレードオフとADR</strong> → <strong>⑤垂直スライス分解</strong> → <strong>⑥サイレント失敗を防ぐ生成前レビュー</strong> を、SVG7図・操作ラボ・実Python3例・4択6問・詳細補足4テーマまで体系的に学びます。</p>",
+  "references": [
+    {
+      "title": "Architectural Decision Records (ADR) — Home",
+      "url": "https://adr.github.io/",
+      "role": "重要な設計判断とその理由を軽量文書として残すADRの一次定義"
+    },
+    {
+      "title": "ADR Templates — MADR / Nygard Template",
+      "url": "https://adr.github.io/adr-templates/",
+      "role": "ADRの基本5項目（Title / Status / Context / Decision / Consequences）の根拠"
+    },
+    {
+      "title": "SQLite公式ドキュメント — Appropriate Uses For SQLite",
+      "url": "https://www.sqlite.org/whentouse.html",
+      "role": "SQLiteが適する場面とクライアント/サーバーDBや単一ファイル形式との境界"
+    },
+    {
+      "title": "Martin Fowler — Given When Then",
+      "url": "https://martinfowler.com/bliki/GivenWhenThen.html",
+      "role": "受入基準を具体例で記述するGiven-When-Then（AAAパターンとの対応）の根拠"
+    },
+    {
+      "title": "Python公式ドキュメント — json (Standard Compliance)",
+      "url": "https://docs.python.org/3/library/json.html",
+      "role": "JSON形式の型・キー文字列制約・NaN等トレードオフの公式根拠"
+    }
+  ],
+  "newTerms": [
+    "p2_scope_creep",
+    "p2_open_question",
+    "p2_decision_table",
+    "p2_edge_case",
+    "p2_surrogate_key",
+    "p2_natural_key",
+    "p2_adr",
+    "p2_vertical_slice",
+    "p2_silent_failure"
+  ],
   "sections": {
     "requirements": {
       "num": "4.1",
-      "pageIntro": "AIへ「便利な道具を作って」と曖昧に頼むと失敗する理由を整理し、利用者の目的・要件・実装手段・未確定条件を切り分けます。",
-      "bridgeHtml": "<p>第1〜3章では環境と履歴を安全に管理する仕組みを見ました。しかし、土台が完璧でも<strong>「そもそも何を作るか」が曖昧なまま</strong>では、AIは推測で仕様を勝手に決めてしまいます。この節では、設計の一番上流にある「要件」の整理を学びます。</p><p>日常でたとえるなら、大工さんに「いい家を作って」とだけ頼むのではなく、「家族4人が住む」「冬に暖かくしたい」「予算はいくらまで」といった<strong>満たすべき条件（要件）</strong>を先に決めるのと同じです。木造か鉄骨かは「手段」であり、最初から混同しません。</p>",
-      "diagramHtml": "<p>下の図は、ぼんやりした相談からコード実装へ進む4段階です。左から右へ具体化され、各段階のあいだに確認が入る流れを追ってください。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 142\" width=\"640\" height=\"142\" role=\"img\" aria-label=\"目的から要件・受入基準・設計・実装へ具体化する流れ図\"><rect x=\"10\" y=\"24\" width=\"136\" height=\"92\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"78\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">1. 目的・課題</text><text x=\"78\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1f2933\">誰が何に困っているか</text><text x=\"78\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"#3a4c5a\">例: 毎日の手計算</text><line x1=\"146\" y1=\"70\" x2=\"174\" y2=\"70\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b4r-a)\"/><rect x=\"176\" y=\"24\" width=\"138\" height=\"92\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"245\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#5c3d06\">2. 要件・制約</text><text x=\"245\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">入力・出力・禁止事項</text><text x=\"245\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">例: 元CSVを保護</text><line x1=\"314\" y1=\"70\" x2=\"342\" y2=\"70\" stroke=\"#b7791f\" stroke-width=\"2\" marker-end=\"url(#b4r-a)\"/><rect x=\"344\" y=\"24\" width=\"138\" height=\"92\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"413\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#164b2c\">3. 受入基準・設計</text><text x=\"413\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">正常/境界の期待結果</text><text x=\"413\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">データ形と分割</text><line x1=\"482\" y1=\"70\" x2=\"510\" y2=\"70\" stroke=\"#237043\" stroke-width=\"2\" marker-end=\"url(#b4r-a)\"/><rect x=\"512\" y=\"24\" width=\"118\" height=\"92\" rx=\"8\" fill=\"#f7fafc\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"571\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">4. 実装・確認</text><text x=\"571\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">小さく作って検証</text><text x=\"571\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">Gitで差分管理</text><defs><marker id=\"b4r-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs></svg><figcaption>上流で曖昧さを潰すほど、後工程の手直しやAIの誤生成を減らせる</figcaption></figure>",
-      "afterHtml": "<div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B04:req-vs-solution\">要件（何を）と実装手段（どう作るか）の分離</button></div>",
+      "terms": [
+        "p2_scope_creep",
+        "p2_open_question",
+        "c21_requirement",
+        "c21_functional",
+        "c21_nonfunctional",
+        "c21_constraint"
+      ],
+      "pageIntro": "AIへ「便利な道具を作って」と曖昧に頼むと失敗する理由を整理し、利用者の目的・機能要件・非機能要件・実装手段・スコープ外宣言・未確定事項をはっきり切り分けます。",
+      "bridgeHtml": "<p>第1〜3章ではOS・仮想環境・Gitを使って、コードを安全に動かして戻せる土台を整えました。しかし、土台が完璧でも<strong>「そもそも何を作るのか」が曖昧なまま</strong>では、AIは不足している部分を勝手に推測で埋め、見た目だけ立派なのに肝心の条件がズレたプログラムを返してきます。</p><p>日常でたとえるなら、大工さんに「いい家を作って」とだけ頼むのではなく、「家族4人が住める（機能要件）」「冬でも暖かく光熱費を抑えたい（非機能要件）」「予算はいくらまで・既存の木は切らない（制約）」といった<strong>満たすべき条件（要件）</strong>を先に決めるのと同じです。木造にするか鉄骨にするかは「実装手段」なので、目的と混同して最初から固定しません。</p><p>さらにAI協働で起きやすいのが、作っている途中に「グラフも」「メール送信も」と足し続けて制御不能になる<strong>スコープクリープ</strong>と、決まっていないルールをAIが黙って推測してしまう問題です。着手前に<strong>「今回やらないこと（Out of Scope）」</strong>と<strong>「未確定事項（open question）」</strong>を書き出すだけで、手戻りの大半を防げます。</p>",
+      "diagramHtml": "<p>下の<strong>図1（ぼんやりした相談から実装まで4段階で具体化する流れ）</strong>を見てください。左の青い枠から右へ進むにつれ曖昧さが減っていきます。各矢印のあいだにある「未確定事項を埋める確認」を飛ばして1→4へ直行すると、AIの推測ミスによる大規模な手直しが起きます。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 166\" width=\"650\" height=\"166\" role=\"img\" aria-label=\"目的から要件・受入基準・設計・実装へ具体化する4段階フローとスコープ外境界の図\"><defs><marker id=\"b4r-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs><rect x=\"10\" y=\"18\" width=\"138\" height=\"96\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"79\" y=\"44\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#14364a\">1. 目的・課題</text><text x=\"79\" y=\"68\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1f2933\">誰が何に困っているか</text><text x=\"79\" y=\"86\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#3a4c5a\">例: 毎日の手計算ミス</text><text x=\"79\" y=\"102\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1d5d82\">（価値の出発点）</text><line x1=\"148\" y1=\"66\" x2=\"174\" y2=\"66\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b4r-a)\"/><rect x=\"176\" y=\"18\" width=\"142\" height=\"96\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"247\" y=\"44\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#5c3d06\">2. 要件・制約</text><text x=\"247\" y=\"68\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7c5308\">機能/非機能・禁止事項</text><text x=\"247\" y=\"86\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7c5308\">元CSV保護・外部送信禁止</text><text x=\"247\" y=\"102\" text-anchor=\"middle\" font-size=\"9\" fill=\"#b45309\">（何を満たすか）</text><line x1=\"318\" y1=\"66\" x2=\"344\" y2=\"66\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b4r-a)\"/><rect x=\"346\" y=\"18\" width=\"142\" height=\"96\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"417\" y=\"44\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#164b2c\">3. 受入基準・設計</text><text x=\"417\" y=\"68\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#164b2c\">正常/境界の期待結果</text><text x=\"417\" y=\"86\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#164b2c\">データ形・保存形式選定</text><text x=\"417\" y=\"102\" text-anchor=\"middle\" font-size=\"9\" fill=\"#166534\">（どう判定・構成するか）</text><line x1=\"488\" y1=\"66\" x2=\"514\" y2=\"66\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b4r-a)\"/><rect x=\"516\" y=\"18\" width=\"124\" height=\"96\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"578\" y=\"44\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#14364a\">4. 実装・確認</text><text x=\"578\" y=\"68\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">垂直スライスで生成</text><text x=\"578\" y=\"86\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">テスト・Git差分確認</text><text x=\"578\" y=\"102\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">（コード化する手段）</text><rect x=\"110\" y=\"126\" width=\"430\" height=\"30\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-dasharray=\"4 2\"/><text x=\"325\" y=\"145\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7a1c14\">範囲外の線引き：Out of Scope（今回やらないこと）＆ 未確定事項リスト</text></svg><figcaption>図1：上流で「要件・制約・やらないこと・未確定事項」を分離するほど、AIの推測ミスとスコープクリープを抑えられる</figcaption></figure>",
+      "afterHtml": "<h3>1. 「曖昧な依頼」を要件・制約・未確定事項へ分解する実例</h3><p>たとえば「売上CSVをいい感じに集計して」という依頼を、そのままAIへ投げる代わりに下のミニ仕様書へ整理してから渡します。たった10行で、AIが誤解しやすい箇所をすべて塞げます。</p><pre class=\"r8-cmd-walkthrough\"><code># 売上日次集計ツール ミニ要件定義\n- 目的: 毎夕の手計算と転記ミスをなくす\n- 機能要件: UTF-8 の sales.csv を読み、amount 列の合計金額を画面表示する\n- 非機能要件・制約: 外部ネットワークへ送信しない / 元の sales.csv を絶対に変更しない\n- Out of Scope（今回やらない）: グラフ生成・メール自動送信・複数PC同時編集\n- 未確定事項（着手前に確認）:\n  1) 負数の amount は返金として引くか、エラーとして止めるか？\n  2) データ行が0件（見出し行のみ）のとき、合計 0 かエラーか？\n  3) amount が空文字や 'abc' のとき、行を無視するか全体停止するか？</code></pre><h3>2. 混同しやすい4種類の言葉の比較表</h3><table><thead><tr><th>分類</th><th>例</th><th>混同すると起きる失敗</th></tr></thead><tbody><tr><td>機能要件（何をするか）</td><td>入金と返金を合算して1日分の売上合計を出す</td><td>画面の色やライブラリ名ばかり議論して肝心の計算が抜ける</td></tr><tr><td>非機能要件（どうあるべきか）</td><td>外部送信禁止・1万行を2秒以内・元ファイル不変</td><td>動くけれど個人情報を外部へ送ったり元データを壊したりする</td></tr><tr><td>実装手段（どう作るか）</td><td>Python + 標準 csv モジュール / CLI / SQLite</td><td>手段を先に決め打ちし、要件に対して過剰・複雑な構成になる</td></tr><tr><td>未確定事項（要確認）</td><td>負数や空データの扱いがまだ決まっていない</td><td>AIが黙って推測し、完成後に「そうじゃない」と全部作り直す</td></tr></tbody></table><div class=\"r8-err-card\"><strong>よくある失敗：「ついでに全部入り」によるスコープクリープ</strong><p>最初の要件は「1ファイルの合計表示」だけだったのに、AIに頼みやすいからと「Web画面も」「PDF出力も」「ログイン機能も」と足し続けると、テストも確認も追いつかず元の合計すら信用できなくなります。追加アイデアは別メモへ逃がし、今のスコープをまず完走させましょう。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B04:req-vs-solution\">要件（何を）と実装手段（どう作るか）の分離・非機能要件表</button></div>",
       "widget": null,
       "runnerExamples": [],
-      "reviewAnchors": ["req-vs-solution"]
+      "reviewAnchors": [
+        "req-vs-solution"
+      ]
     },
     "acceptance": {
       "num": "4.2",
-      "pageIntro": "「できたら教えて」という曖昧な完了ではなく、コードを実行する前に仕様から期待結果を決める「受入基準」の作り方を確かめます。",
-      "bridgeHtml": "<p>前の節で要件を書き出しましたが、要件だけでは「0件のときはどうする？」「数字以外が入ったら止める？」といった境界で意見が割れます。そこで、<strong>完成したかどうかを誰でも同じ基準で判定できるチェックリスト（受入基準）</strong>を先に決めます。</p>",
-      "diagramHtml": "",
-      "afterHtml": "<div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B04:acceptance-table\">受入基準をテスト表へ落とす型</button></div>",
+      "terms": [
+        "p2_decision_table",
+        "p2_edge_case",
+        "c21_acceptance",
+        "c13_boundary",
+        "c13_normal",
+        "c13_abnormal"
+      ],
+      "pageIntro": "「できたら教えて」という曖昧な完了ではなく、コードを実行する前に仕様から期待結果を決める「受入基準」を、Given-When-Then・決定表・エッジケースの3つの道具で作ります。",
+      "bridgeHtml": "<p>前の節で要件と制約を書き出しました。けれど「合計金額を表示する」という一文だけでは、いざテストすると「0件ならどうする？」「数字以外が混ざったら止める？」といった境目で解釈が割れます。そこで必要なのが、<strong>「これがすべて通れば完成！」と誰でも同じ答えで判定できるチェック表＝受入基準（acceptance criteria）</strong>です。</p><p>ここで絶対に守るべき順番があります。それは<strong>「コードを実行して出た値を期待値に写す」のではなく、「コードを書く前・実行する前に、元の仕様から期待結果を決める」</strong>ことです。実行結果から期待値を逆算してしまうと、コードにバグがあっても永久に合格してしまいます（第6章の循環確認と直結する原則です）。</p><p>実務では、①文章を構造化する <strong>Given-When-Then（前提・操作・期待結果）</strong>、②条件の組み合わせ漏れを潰す<strong>決定表</strong>、③0件・空文字・不正値などの端を洗い出す<strong>エッジケース</strong> の3つを使うと、仕様書がそのままテストケース一覧になります。</p>",
+      "diagramHtml": "<p>下の<strong>図2（仕様から実行前に期待結果を決める正しい流れと、循環確認の罠）</strong>を見てください。上段の緑の流れでは仕様と実行結果を独立に突き合わせてバグを検出できますが、下段の赤い流れでは壊れた出力をそのまま「正解」と写してしまうため、誤りを永久に見抜けません。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 176\" width=\"650\" height=\"176\" role=\"img\" aria-label=\"実行前に仕様から受入基準を決める正しい流れと実行結果から逆算する誤りの比較図\"><defs><marker id=\"b4a-g\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#237043\"/></marker><marker id=\"b4a-r\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#b83227\"/></marker></defs><rect x=\"12\" y=\"14\" width=\"626\" height=\"72\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"26\" y=\"34\" font-size=\"11\" font-weight=\"700\" fill=\"#164b2c\">正しい手順（独立した受入基準）</text><rect x=\"26\" y=\"42\" width=\"160\" height=\"34\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"106\" y=\"63\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">元の仕様・決定表</text><line x1=\"186\" y1=\"59\" x2=\"218\" y2=\"59\" stroke=\"#237043\" stroke-width=\"1.8\" marker-end=\"url(#b4a-g)\"/><rect x=\"220\" y=\"42\" width=\"174\" height=\"34\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"307\" y=\"63\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">期待結果（実行前に決定）</text><line x1=\"394\" y1=\"59\" x2=\"426\" y2=\"59\" stroke=\"#237043\" stroke-width=\"1.8\" marker-end=\"url(#b4a-g)\"/><rect x=\"428\" y=\"42\" width=\"194\" height=\"34\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#237043\"/><text x=\"525\" y=\"63\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#164b2c\">実行結果と突き合わせ判定</text><rect x=\"12\" y=\"98\" width=\"626\" height=\"66\" rx=\"8\" fill=\"#fff5f5\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"26\" y=\"118\" font-size=\"11\" font-weight=\"700\" fill=\"#7a1c14\">危険な誤り（結果の後付け・循環確認）</text><rect x=\"26\" y=\"126\" width=\"180\" height=\"28\" rx=\"5\" fill=\"#fff\" stroke=\"#b83227\"/><text x=\"116\" y=\"144\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7a1c14\">バグ入りのコードを実行</text><line x1=\"206\" y1=\"140\" x2=\"246\" y2=\"140\" stroke=\"#b83227\" stroke-width=\"1.8\" marker-end=\"url(#b4a-r)\"/><rect x=\"248\" y=\"126\" width=\"186\" height=\"28\" rx=\"5\" fill=\"#fff\" stroke=\"#b83227\"/><text x=\"341\" y=\"144\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7a1c14\">出た値を期待値へコピー</text><line x1=\"434\" y1=\"140\" x2=\"474\" y2=\"140\" stroke=\"#b83227\" stroke-width=\"1.8\" marker-end=\"url(#b4a-r)\"/><rect x=\"476\" y=\"126\" width=\"146\" height=\"28\" rx=\"5\" fill=\"#fee2e2\" stroke=\"#b83227\"/><text x=\"549\" y=\"144\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7a1c14\">バグのまま永久合格</text></svg><figcaption>図2：受入基準はコードの実行前に元の仕様から独立して決める。実行後の値を写すと検証の意味が消える</figcaption></figure>",
+      "afterHtml": "<h3>1. Given-When-Then と決定表で「誰でも同じ答え」にする</h3><p>文章仕様の曖昧さを消す基本フォーマットが、<strong>Given（前提）→ When（操作）→ Then（期待結果）</strong> です。これを条件の組み合わせごとに並べたものが<strong>決定表</strong>になります。</p><pre class=\"r8-cmd-walkthrough\"><code># 受入基準（Given-When-Then）の例\nGiven: 入金 500 円と返金 -200 円の行を含む sales.csv がある\nWhen : 集計処理を実行する\nThen : 合計 300 円を返し、元の sales.csv の内容は1バイトも変わらない\n\nGiven: amount に 'abc' を含む sales.csv がある\nWhen : 集計処理を実行する\nThen : 合計結果を出さず、ValueError で明示的に停止する</code></pre><table><thead><tr><th>ケースID</th><th>条件（入力データ）</th><th>区分</th><th>期待結果（実行前に決定）</th></tr></thead><tbody><tr><td>AC-1</td><td><code>500, -200</code></td><td>正常系</td><td><code>300</code> を返す</td></tr><tr><td>AC-2</td><td>データ行0件（見出し行のみ）</td><td>エッジケース</td><td><code>0</code> を返す</td></tr><tr><td>AC-3</td><td><code>'abc'</code> または空文字 <code>''</code></td><td>異常系</td><td>合計を出さず <code>ValueError</code> 停止</td></tr><tr><td>AC-4</td><td>処理後の元CSVファイル</td><td>制約（不変）</td><td>処理前と内容が完全一致</td></tr></tbody></table><div class=\"r8-err-card\"><strong>よくある失敗：「正常系が1件通ったからOK」とエッジケースを省く</strong><p>正の整数が並んだ幸せなデータだけでテストしても、空CSV・全角数字・マイナス金額・既存出力ファイルの上書き衝突といった実際の現場エラーは1つも防げません。受入基準には最低限「正常・境界・0件・不正入力・元データ保護」の5分類を含めましょう。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B04:acceptance-table\">受入基準をテスト表へ落とす型とGiven-When-Then決定表</button></div>",
       "widget": null,
-      "runnerExamples": [],
-      "reviewAnchors": ["acceptance-table"]
+      "runnerExamples": [
+        {
+          "title": "実験① 決定表の受入基準をそのまま自動チェックする",
+          "task": "コードを書く前に決めた4つの受入基準（AC-1〜AC-4相当：正負混在・0件・不正文字・元データ不変）を、そのままリストへ入れて検証する流れを体験します。",
+          "code": "def sum_amounts(rows):\n    total = 0\n    for r in rows:\n        if not r.lstrip('-').isdigit() or r == '' or r == '-':\n            raise ValueError(f'不正な金額: {r!r}')\n        total += int(r)\n    return total\n\n# 実行前に仕様から決めた受入基準表\nraw_sample = ['500', '-200']\nbefore = list(raw_sample)\nassert sum_amounts(raw_sample) == 300\nassert raw_sample == before  # 元データ不変\nassert sum_amounts([]) == 0  # エッジケース: 0件\ntry:\n    sum_amounts(['500', 'abc'])\n    assert False, 'エラー停止すべき'\nexcept ValueError as e:\n    print('AC-3 PASS (明示エラー停止):', e)\nprint('AC-1/AC-2/AC-4 PASS: 受入基準すべて一致！')"
+        }
+      ],
+      "reviewAnchors": [
+        "acceptance-table"
+      ]
     },
     "design-model": {
       "num": "4.3",
-      "pageIntro": "同じ名前のデータでも混ざらないよう、ID・必須項目・状態・制約を先に決める「データモデル」と処理の境界設計を学びます。",
-      "bridgeHtml": "<p>受入基準が固まったら、いきなり関数を書き並べる前に「<strong>どんな項目をどんな制約で持つか</strong>」を決めます。データ構造が整理されていれば、処理コードはずっと短くバグの少ない形になります。</p>",
-      "diagramHtml": "",
-      "afterHtml": "<div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B04:data-model-keys\">ID・一意性・状態制約の設計パターン</button></div>",
+      "terms": [
+        "p2_surrogate_key",
+        "p2_natural_key",
+        "c21_data_model",
+        "c23_primary_key",
+        "c23_schema"
+      ],
+      "pageIntro": "同じ名前のデータでも絶対に混ざらないよう、表示用の名前と識別用のID（サロゲートキー）を分け、必須項目や状態値の制約を先に決めるデータモデル設計を学びます。",
+      "bridgeHtml": "<p>受入基準が固まったら、いきなり <code>def</code> を並べ始める前に「<strong>どんな形のデータを、どんな制約で持つか（データモデル）</strong>」を決めます。データ構造が整理されていれば、処理コードは驚くほど短く安全になりますが、逆にデータ構造が歪んでいると、後から何重もの <code>if</code> 文でつじつま合わせをする羽目になります。</p><p>初心者が最もよく踏む設計ミスが、<strong>「名前（<code>name</code>）をそのままキーにしてしまう」</strong>ことです。たとえば点検リストで「点検」という作業が午前と午後に2回あるとします。これを自然キー（<code>{'点検': False}</code>）で持つと、2件目を登録した瞬間に1件目が<strong>警告もなく上書きされて消滅</strong>します。</p><p>これを防ぐ鉄則が、<strong>人間が読む表示用の名前（<code>name</code>）</strong>と、<strong>機械が一意に区別するサロゲートキー（<code>id</code>：<code>R-01</code>, <code>R-02</code>）</strong>を分けることです。さらに完了状態などの値も「'done' / '完了' / 1 / True」と揺れないよう、型と取り得る値（<code>bool</code> 等）を明確に制約します。</p>",
+      "diagramHtml": "<p>下の<strong>図3（自然キーの上書き事故 vs サロゲートキーによる安全な分離）</strong>を見てください。左の赤枠では同じ <code>'点検'</code> が1つの箱を奪い合って1件目が消えますが、右の緑枠では不変のID（<code>R-01</code> / <code>R-02</code>）を鍵にしているため、同名の2件がどちらも無傷で共存できます。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 164\" width=\"650\" height=\"164\" role=\"img\" aria-label=\"自然キー（作業名）による上書き事故とサロゲートキー（ID）による安全なデータモデルの比較図\"><rect x=\"12\" y=\"16\" width=\"298\" height=\"132\" rx=\"8\" fill=\"#fff5f5\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"161\" y=\"38\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#7a1c14\">危険：自然キー（name を辞書のキーに）</text><rect x=\"28\" y=\"50\" width=\"266\" height=\"32\" rx=\"5\" fill=\"#fff\" stroke=\"#b83227\"/><text x=\"161\" y=\"70\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#7a1c14\">tasks['点検'] = True   # 1件目（午前）</text><rect x=\"28\" y=\"88\" width=\"266\" height=\"32\" rx=\"5\" fill=\"#fee2e2\" stroke=\"#b83227\"/><text x=\"161\" y=\"108\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#7a1c14\">tasks['点検'] = False  # 1件目を上書き消去!</text><text x=\"161\" y=\"138\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7a1c14\">結果：1件しか残らない（サイレント消失）</text><rect x=\"334\" y=\"16\" width=\"304\" height=\"132\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"486\" y=\"38\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#164b2c\">安全：サロゲートキー（固有IDで識別）</text><rect x=\"350\" y=\"50\" width=\"272\" height=\"32\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"486\" y=\"70\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#164b2c\">'R-01': {'name': '点検', 'done': True}</text><rect x=\"350\" y=\"88\" width=\"272\" height=\"32\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"486\" y=\"108\" text-anchor=\"middle\" font-size=\"9.5\" font-family=\"monospace\" fill=\"#164b2c\">'R-02': {'name': '点検', 'done': False}</text><text x=\"486\" y=\"138\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#166534\">結果：同名でも2件とも安全に共存</text></svg><figcaption>図3：重複や改名の可能性がある表示名（自然キー）を識別に使わず、不変の固有ID（サロゲートキー）へ分離する</figcaption></figure>",
+      "afterHtml": "<h3>1. データモデルで最低限決める4項目</h3><p>小さなツールでも、保存・受け渡しをするデータの形（スキーマ）は次の4項目で先に固めます。</p><pre class=\"r8-cmd-walkthrough\"><code># 良いデータモデル（識別用ID・表示用名前・明確な型の状態）\nrecord = {\n    'id': 'R-01',         # 一意・不変のサロゲートキー（必須）\n    'name': '点検',        # 人間が読む表示名（重複してもOK）\n    'done': False,        # 状態は bool に制約（'未完'/'FALSE'/0 の混在を防ぐ）\n    'amount': 500,        # 整数円（文字列 '500' や小数 500.0 の混在を防ぐ）\n}</code></pre><h3>2. 自然キー vs サロゲートキーの使い分け表</h3><table><thead><tr><th>判断観点</th><th>自然キー（名前・メール等）</th><th>サロゲートキー（R-01・連番ID等）</th></tr></thead><tbody><tr><td>同値・重複の可能性</td><td>1つでも重複の余地があれば破綻する</td><td>絶対に重複しないため安全</td></tr><tr><td>後から改名されたら？</td><td>参照先や履歴との結び付きが切れる</td><td><code>name</code> だけ変えても関係は壊れない</td></tr><tr><td>人間が読んで分かるか</td><td>直感的で読みやすい</td><td>ID自体は記号なので <code>name</code> を併記して表示</td></tr></tbody></table><div class=\"r8-err-card\"><strong>よくある失敗：状態を曖昧な自由記述文字列にしてしまう</strong><p>完了状態を <code>status = '完了'</code> / <code>'done'</code> / <code>'OK'</code> のように自由に書かせると、集計時に <code>status == '完了'</code> しか数えず漏れます。2択なら <code>bool</code>、3種類以上なら決まった候補リスト（定数・Enum）で値を限定します。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B04:data-model-keys\">ID・一意性・状態制約の設計パターン</button></div>",
       "widget": null,
-      "runnerExamples": [],
-      "reviewAnchors": ["data-model-keys"]
+      "runnerExamples": [
+        {
+          "title": "実験② 自然キーの上書き事故とサロゲートキーの共存を確かめる",
+          "task": "同じ「点検」を2件登録したとき、名前をキーにした辞書では1件目が消えてしまう一方、ID（R-01 / R-02）をキーにした設計では両方の状態が保たれることを確認します。",
+          "code": "# 危険：作業名（自然キー）を辞書のキーにする\nby_name = {}\nby_name['点検'] = True   # 午前の点検（完了）\nby_name['点検'] = False  # 午後の点検（未完）→ 午前を上書き！\nprint('自然キーの件数:', len(by_name), '内容:', by_name)\n\n# 安全：固有ID（サロゲートキー）を辞書のキーにする\nby_id = {}\nby_id['R-01'] = {'name': '点検', 'done': True}\nby_id['R-02'] = {'name': '点検', 'done': False}\nprint('サロゲートキーの件数:', len(by_id), '内容:', by_id)"
+        }
+      ],
+      "reviewAnchors": [
+        "data-model-keys"
+      ]
     },
     "tradeoffs": {
       "num": "4.4",
-      "pageIntro": "「いつも最強の技術を使えばよい」ではなく、規模・データの形・変更のしやすさ・保守負担から設計案を比べるトレードオフ判断を学びます。",
-      "bridgeHtml": "<p>設計には「すべての場面で100点になる唯一の正解」はありません。CSVで十分な小さな集計に巨大なデータベースを持ち込むと保守が大変になり、逆に複雑な入れ子データをCSVだけで無理に表すとバグが増えます。</p>",
-      "diagramHtml": "",
-      "afterHtml": "<div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B04:tradeoff-matrix\">CSV・JSON・SQLiteの選び方と境界</button></div>",
+      "terms": [
+        "p2_adr",
+        "c21_tradeoff",
+        "c19_csv",
+        "c19_json",
+        "c23_sqlite"
+      ],
+      "pageIntro": "「いつも最強の技術を使えばよい」ではなく、データの形・読む人・同時更新の必要性から CSV / JSON / SQLite を比較するトレードオフ判断と、判断理由を残す ADR の書き方を学びます。",
+      "bridgeHtml": "<p>ソフトウェア設計には<strong>「あらゆる場面で100点になる唯一の正解」</strong>はありません。ある強み（たとえば表計算ソフトで開ける手軽さ）を選ぶと、別の弱み（入れ子構造や型の情報が消えること）を必ず引き受けます。この「得失のバランス」を比べて選ぶのが<strong>トレードオフ判断</strong>です。</p><p>たとえば毎日1回、人間が Excel で開いて確認する単純な売上表に、複数台のデータベースサーバーを持ち込むのは明らかに過剰設計です。逆に、複数の表が関係し合い途中失敗したときに巻き戻したい（トランザクションが必要な）予約管理を CSV だけで組むと、ファイル破損や整合性崩壊が起きます。</p><p>そして大切なのは、選んだ結論だけでなく<strong>「なぜそれを選び、どの代替案を見送ったか」を1枚の短いメモ＝設計決定記録（ADR）</strong>として Git に残すことです。数か月後の自分やAIが、理由を知らないまま良かれと思って設計をひっくり返す事故を防げます。</p>",
+      "diagramHtml": "<p>下の<strong>図4（データの形・利用目的から保存形式を選ぶトレードオフ地図）</strong>を見てください。上段ほどデータ構造が単純で「人間が直接開く用途」に向き、下段ほど複雑な関連や安全な更新（トランザクション）に強い代わりに、テキストエディタでは直接読みにくくなります。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 182\" width=\"650\" height=\"182\" role=\"img\" aria-label=\"CSV・JSON・SQLiteの得意領域と弱点のトレードオフ比較図\"><rect x=\"12\" y=\"16\" width=\"198\" height=\"148\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"111\" y=\"40\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#164b2c\">CSV</text><text x=\"111\" y=\"60\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#166534\">平らな行×列の表</text><text x=\"111\" y=\"84\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#14364a\">○ Excel等で直接開ける</text><text x=\"111\" y=\"102\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#14364a\">○ 運用負担が最小</text><text x=\"111\" y=\"128\" text-anchor=\"middle\" font-size=\"9\" fill=\"#991b1b\">△ 型情報が消える（全てstr）</text><text x=\"111\" y=\"144\" text-anchor=\"middle\" font-size=\"9\" fill=\"#991b1b\">△ 入れ子・複数表が苦手</text><rect x=\"226\" y=\"16\" width=\"198\" height=\"148\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.6\"/><text x=\"325\" y=\"40\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#14364a\">JSON</text><text x=\"325\" y=\"60\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1d5d82\">設定・入れ子の木構造</text><text x=\"325\" y=\"84\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#14364a\">○ リスト/辞書をそのまま保持</text><text x=\"325\" y=\"102\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#14364a\">○ API・Webと相性抜群</text><text x=\"325\" y=\"128\" text-anchor=\"middle\" font-size=\"9\" fill=\"#991b1b\">△ 辞書キーが文字列に限定</text><text x=\"325\" y=\"144\" text-anchor=\"middle\" font-size=\"9\" fill=\"#991b1b\">△ 同時書き込み・部分更新注意</text><rect x=\"440\" y=\"16\" width=\"198\" height=\"148\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.6\"/><text x=\"539\" y=\"40\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#5c3d06\">SQLite（DB）</text><text x=\"539\" y=\"60\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c5308\">複数表の関連・検索・更新</text><text x=\"539\" y=\"84\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#14364a\">○ 主キー制約・高速検索</text><text x=\"539\" y=\"102\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#14364a\">○ 失敗時の巻戻しが安全</text><text x=\"539\" y=\"128\" text-anchor=\"middle\" font-size=\"9\" fill=\"#991b1b\">△ テキストで直接読めない</text><text x=\"539\" y=\"144\" text-anchor=\"middle\" font-size=\"9\" fill=\"#991b1b\">△ 初期のSQL設計が必要</text></svg><figcaption>図4：規模・構造・読む人・更新頻度で釣り合う形式を選ぶ。「強い技術＝常に正解」ではない</figcaption></figure>",
+      "afterHtml": "<h3>1. 判断理由を残す1枚メモ：ADR（設計決定記録）の実例</h3><p>保存形式や構造を決めたら、下の5項目だけで <code>docs/adr/0001-daily-format.md</code> のように保存しておきます。数分で作れるのに、将来のAIへの指示精度が劇的に上がります。</p><pre class=\"r8-cmd-walkthrough\"><code># ADR-0001: 日次売上集計の入出力に CSV を採用する\n- Status: Accepted（採用中）\n- Context: 1日50行ほどの平らな売上表。担当者が毎夕 Excel で直接開いて確認する。\n- Decision: CSV（UTF-8）を採用する。JSON や SQLite は見送る。\n- Consequences:\n  + 表計算ソフトでそのまま開けて保守負担が小さい。\n  - 数値がすべて文字列になるため、読込時に int() 変換と不正値検証を必須にする。</code></pre><div class=\"r8-err-card\"><strong>注意：Python標準 <code>json</code> の意外な制約</strong><p>Pythonの辞書では <code>{1: 'a'}</code> のように整数キーが使えますが、JSON仕様ではキーは<strong>必ず文字列</strong>になります（<code>json.loads(json.dumps({1: 'a'}))</code> は <code>{'1': 'a'}</code> に変わる）。「保存して読み戻したら型が違っていた」という事故を防ぐため、仕様決定の時点で形式の制約を知っておきましょう。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B04:tradeoff-matrix\">CSV・JSON・SQLiteの選び方境界とADRの運用手順</button></div>",
       "widget": {
         "kind": "tradeoff-sim",
-        "title": "操作図解｜要件の性質から保存形式を比較する",
-        "desc": "扱いたいデータの性質を選ぶと、CSV・JSON・SQLite の向き不向きとトレードオフを確認できます。"
+        "title": "操作ラボ｜要件から保存形式を比較する ＆ AI設計案の過剰/不足ミニ判定",
+        "desc": "上段でデータの性質を切り替えて CSV・JSON・SQLite の向き不向きを確認し、下段で3つのAI設計提案が「要件に合っているか・過剰/危険か」を判定してください。"
       },
       "runnerExamples": [],
-      "reviewAnchors": ["tradeoff-matrix"]
+      "reviewAnchors": [
+        "tradeoff-matrix"
+      ]
     },
     "plan": {
       "num": "4.5",
-      "pageIntro": "大きな仕事をAIへ丸投げせず、依存関係と完了条件が明確な「検証可能な小さなタスク」へ分解する計画法を学びます。",
-      "bridgeHtml": "<p>設計の方向性が決まっても、最初から10ファイル分を一気にAIへ生成させると、どこか1か所で失敗したときに原因を探せなくなります。<strong>1段ずつ動作とテストを確かめられる大きさへ分解する</strong>のが安全です。</p>",
-      "diagramHtml": "",
-      "afterHtml": "",
+      "terms": [
+        "p2_vertical_slice",
+        "c21_task_split",
+        "c21_task_dependency"
+      ],
+      "pageIntro": "大きな仕事をAIへ丸投げせず、依存関係の順（入力契約→核ロジック→保存I/O）に「検証可能な垂直スライス」へ分解して進める計画法を学びます。",
+      "bridgeHtml": "<p>設計の方向性が決まっても、最初から10ファイル分を一気にAIへ生成させると、どこか1か所で失敗したときに「入力のせい？ 計算のせい？ 保存のせい？」と原因を切り分けられなくなります。</p><p>ここで陥りやすいのが、「読込処理を完璧に全部 → 検証処理を全部 → 集計を全部 → 保存を全部」と層ごとに横割りで進めてしまうやり方です。これだと<strong>最後の最後になるまで1回も全体が動かず</strong>、終盤に「入力の列名が足りなかった！」という大きな手戻りが発覚します。</p><p>代わりに使うのが<strong>垂直スライス（vertical slice）</strong>です。最初は「最小の1機能だけ入口から出口まで縦に通して動かす」ところまでを1段目にし、テストとGitコミットで固定してから、次のスライス（返品対応、不正値拒否、保存出力）を1枚ずつ積み上げます。</p>",
+      "diagramHtml": "<p>下の<strong>図5（横割り作業 vs 垂直スライスによる段階検証）</strong>を見てください。上の横割りは終盤まで「動く確認」ができませんが、下の垂直スライスはスライス1の時点から入力→計算→出力が動き、受入基準を1つずつ安全に満たしていけます。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 184\" width=\"650\" height=\"184\" role=\"img\" aria-label=\"横割りの段階作業と垂直スライスによる一気通貫の段階検証の比較図\"><defs><marker id=\"b4v-a\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><polygon points=\"0 0,6 3,0 6\" fill=\"#237043\"/></marker></defs><rect x=\"12\" y=\"14\" width=\"626\" height=\"68\" rx=\"8\" fill=\"#fff5f5\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"26\" y=\"34\" font-size=\"11\" font-weight=\"700\" fill=\"#7a1c14\">手戻りが大きい：横割り（層ごとに全部作ってから最後に結合）</text><rect x=\"26\" y=\"44\" width=\"136\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#b83227\"/><text x=\"94\" y=\"62\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7a1c14\">読込を100%実装</text><rect x=\"172\" y=\"44\" width=\"136\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#b83227\"/><text x=\"240\" y=\"62\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7a1c14\">検証を100%実装</text><rect x=\"318\" y=\"44\" width=\"136\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#b83227\"/><text x=\"386\" y=\"62\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7a1c14\">保存を100%実装</text><rect x=\"464\" y=\"44\" width=\"156\" height=\"28\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#b83227\"/><text x=\"542\" y=\"62\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7a1c14\">最後で初めて統合・失敗</text><rect x=\"12\" y=\"96\" width=\"626\" height=\"76\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"26\" y=\"116\" font-size=\"11\" font-weight=\"700\" fill=\"#164b2c\">安全で速い：垂直スライス（最小の1本を毎回最後まで通して確認）</text><rect x=\"26\" y=\"126\" width=\"178\" height=\"36\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"115\" y=\"142\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#164b2c\">Slice 1：正常1列の合計表示</text><text x=\"115\" y=\"155\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#166534\">読込→計算→出力＋テスト✓</text><line x1=\"204\" y1=\"144\" x2=\"226\" y2=\"144\" stroke=\"#237043\" stroke-width=\"1.8\" marker-end=\"url(#b4v-a)\"/><rect x=\"228\" y=\"126\" width=\"184\" height=\"36\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"320\" y=\"142\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#164b2c\">Slice 2：0件・不正値の停止</text><text x=\"320\" y=\"155\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#166534\">境界検証＋回帰テスト✓</text><line x1=\"412\" y1=\"144\" x2=\"434\" y2=\"144\" stroke=\"#237043\" stroke-width=\"1.8\" marker-end=\"url(#b4v-a)\"/><rect x=\"436\" y=\"126\" width=\"184\" height=\"36\" rx=\"5\" fill=\"#fff\" stroke=\"#237043\"/><text x=\"528\" y=\"142\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#164b2c\">Slice 3：JSON別名保存</text><text x=\"528\" y=\"155\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#166534\">元ファイル不変確認✓</text></svg><figcaption>図5：1スライスごとに「入力→処理→出力→テスト→Gitコミット」が完結するため、AI協働の差分レビューが圧倒的に楽になる</figcaption></figure>",
+      "afterHtml": "<h3>1. AIへ渡す「検証可能なタスク計画」のテンプレート</h3><p>依存関係を壊さないよう、各タスクには必ず<strong>①前段の依存（先に終わっているべきこと）</strong>と<strong>②完了条件（何のテストが通れば次へ進めるか）</strong>を1行ずつ書きます。</p><pre class=\"r8-cmd-walkthrough\"><code>Slice 1（最小の貫通）:\n  依存: 入力CSVの列名（amount）とUTF-8仕様の確定\n  完了条件: ['500', '-200'] で 300 を返し、元CSVが変わらないテストが合格 → commit\n\nSlice 2（異常系・境界）:\n  依存: Slice 1 の合計関数\n  完了条件: 0件→0、'abc'/空文字→ValueError 停止のテストが合格 → commit\n\nSlice 3（保存処理）:\n  依存: Slice 2 までの核ロジック\n  完了条件: 既存出力ファイルがある時に勝手に上書きしないテストが合格 → commit</code></pre><h3>2. 分割粒度チェック表</h3><table><thead><tr><th>タスクの大きさ</th><th>状態</th><th>理由・対処</th></tr></thead><tbody><tr><td>大きすぎ（10ファイル一括生成）</td><td>危険</td><td>失敗箇所が特定できず、レビューも形骸化する → スライスに割る</td></tr><tr><td>ちょうどよい（1スライス・1テスト群）</td><td>推奨</td><td>1回の <code>git diff</code> が1画面〜数画面に収まり、失敗時も即戻せる</td></tr><tr><td>細かすぎ（1行ごとにコミット相談）</td><td>非効率</td><td>段取りの負担が増えすぎる → 意味ある1検証単位でまとめる</td></tr></tbody></table><div class=\"r8-err-card\"><strong>よくある失敗：保存処理やUI画面から先に作ってしまう</strong><p>入力データの列名やエラー仕様が未確定のまま画面デザインやDBスキーマから作り始めると、中盤で仕様変更が出た瞬間にすべての層を書き直すことになります。依存の向きは常に「<strong>契約・計算の核 → 入出力・画面</strong>」が鉄則です。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B04:req-vs-solution\">要件・手段の分離と安全な作業範囲管理</button></div>",
       "widget": null,
       "runnerExamples": [],
-      "reviewAnchors": ["req-vs-solution"]
+      "reviewAnchors": [
+        "req-vs-solution"
+      ]
     },
     "design-review": {
       "num": "4.6",
-      "pageIntro": "コードを書く前に「不足要件・未確定条件・設計の矛盾・検証可能性」を点検する設計レビューの視点を総合確認します。",
-      "bridgeHtml": "<p>ここまでの4.1〜4.5をつなげて、<strong>コード生成を始める前の最終チェック</strong>を行います。実装後に設計ミスに気づくより、この段階で1つ見つけるほうが手戻りははるかに小さく済みます。</p>",
-      "diagramHtml": "",
-      "afterHtml": "",
+      "terms": [
+        "p2_silent_failure",
+        "c21_operation_contract",
+        "c11_failure_contract",
+        "c26_1_1"
+      ],
+      "pageIntro": "コード生成を始める前に「不足要件・未確定事項・サイレント失敗・既存データ上書き・検証可能性」を点検する、設計レビューの最終ゲートを総合確認します。",
+      "bridgeHtml": "<p>ここまでの4.1〜4.5で、要件・受入基準・データモデル・トレードオフ・垂直スライスが出揃いました。いよいよAIへ実装を依頼する直前ですが、ここで<strong>5分だけ「設計レビューの最終関門」</strong>を通すと、実装後の手戻りを劇的に減らせます。</p><p>特に見逃すと致命的なのが、<strong>サイレント失敗（silent failure）</strong>です。たとえばAIが親切心で「空文字や <code>'abc'</code> を黙って <code>0</code> 円に読み替え、同名ファイルがあれば自動で上書きする」設計を出してきたとします。エラーは1つも出ませんが、実際には<strong>売上の数字が静かに歪み、昨日のバックアップが音もなく消える</strong>最悪の事故になります。</p><p>実装後に見直すより、まだ1行もコードを書いていない今この場で「それ、仕様として本当に合意してる？」と止めるほうが何倍も安く安全です。</p>",
+      "diagramHtml": "<p>下の<strong>図6（AIへ実装を依頼する前の4つの設計レビュー関門）</strong>を見てください。4つの関門チェックをすべて通って緑の「実装着手OK」へ進めるかを、生成前のたった5分で点検します。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 650 148\" width=\"650\" height=\"148\" role=\"img\" aria-label=\"コード生成前の4つの設計レビュー関門（未確定事項・サイレント失敗・上書き保護・検証可能性）の図\"><defs><marker id=\"b4g-a\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><polygon points=\"0 0,6 3,0 6\" fill=\"#1d5d82\"/></marker></defs><rect x=\"10\" y=\"22\" width=\"118\" height=\"96\" rx=\"7\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"69\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#5c3d06\">関門① 要件</text><text x=\"69\" y=\"72\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7c5308\">未確定事項が</text><text x=\"69\" y=\"88\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7c5308\">ゼロか？</text><line x1=\"128\" y1=\"70\" x2=\"146\" y2=\"70\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b4g-a)\"/><rect x=\"148\" y=\"22\" width=\"122\" height=\"96\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"209\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#7a1c14\">関門② 失敗時</text><text x=\"209\" y=\"72\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7a1c14\">サイレント失敗</text><text x=\"209\" y=\"88\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7a1c14\">（0円丸め等）無いか</text><line x1=\"270\" y1=\"70\" x2=\"288\" y2=\"70\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b4g-a)\"/><rect x=\"290\" y=\"22\" width=\"122\" height=\"96\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#b83227\" stroke-width=\"1.5\"/><text x=\"351\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#7a1c14\">関門③ 安全</text><text x=\"351\" y=\"72\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7a1c14\">元データ不変・</text><text x=\"351\" y=\"88\" text-anchor=\"middle\" font-size=\"9\" fill=\"#7a1c14\">無断上書き無いか</text><line x1=\"412\" y1=\"70\" x2=\"430\" y2=\"70\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b4g-a)\"/><rect x=\"432\" y=\"22\" width=\"118\" height=\"96\" rx=\"7\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"491\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#14364a\">関門④ 検証</text><text x=\"491\" y=\"72\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1d5d82\">決定表とテストで</text><text x=\"491\" y=\"88\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1d5d82\">判定可能か？</text><line x1=\"550\" y1=\"70\" x2=\"568\" y2=\"70\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b4g-a)\"/><rect x=\"570\" y=\"34\" width=\"70\" height=\"72\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"2\"/><text x=\"605\" y=\"66\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#164b2c\">実装</text><text x=\"605\" y=\"84\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#164b2c\">着手OK</text><text x=\"325\" y=\"138\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">※ 1つでも「？」が残っていたら、コード生成の前に止めて利用者と確定する</text></svg><figcaption>図6：1行もコードを書く前に、未確定・サイレント失敗・データ消失・検証不能の4点を止めて確認する</figcaption></figure>",
+      "afterHtml": "<h3>1. サイレント失敗（危険） vs 明示エラー停止（安全）</h3><p>同じ「不正データ <code>'abc'</code> が混ざったCSV」に対して、設計判断が1つ違うだけで安全性がどう変わるかをコードで比べます。</p><pre class=\"r8-cmd-walkthrough\"><code># 危険な設計（サイレント失敗）：'abc' を黙って 0 円に握りつぶす\ndef unsafe_sum(rows):\n    total = 0\n    for r in rows:\n        try:\n            total += int(r)\n        except ValueError:\n            total += 0     # ← 警告もエラーも出ず、売上が静かに狂う!\n    return total\n\n# 安全な設計（フェイルファスト）：合意がない限り明示的に止めて知らせる\ndef safe_sum(rows):\n    total = 0\n    for i, r in enumerate(rows, start=1):\n        try:\n            total += int(r)\n        except ValueError as e:\n            raise ValueError(f'{i}行目が整数ではありません: {r!r}') from e\n    return total</code></pre><h3>2. コード生成前5分レビューのチェックリスト</h3><table><thead><tr><th>点検項目</th><th>チェックする質問</th><th>NGだったら取る行動</th></tr></thead><tbody><tr><td>未確定事項</td><td>負数・0件・不正文字・文字コードの扱いが決まっているか</td><td>AIに推測させず利用者へ確認</td></tr><tr><td>サイレント失敗</td><td>例外を握りつぶしたり勝手に0円丸めしたりしないか</td><td>明示エラー停止へ仕様変更</td></tr><tr><td>元データ・上書き</td><td>入力ファイル不変・既存出力ファイルの上書き方針が明記か</td><td>別名保存または停止（<code>'x'</code>）を指定</td></tr><tr><td>検証可能性</td><td>「使いやすく」ではなく入出力の期待結果が書かれているか</td><td>Given-When-Then / 決定表に書き直す</td></tr></tbody></table><div class=\"r8-err-card\"><strong>この章のまとめ：設計判断は AI に丸投げできない</strong><p>AI はコードや案を高速に出してくれますが、「空データを0円にしていいか」「過去ファイルを消していいか」という<strong>業務の責任と判断</strong>は人間側にしか持てません。要件→受入基準→データモデル→トレードオフ（ADR）→垂直スライス→生成前レビューの6ステップが、第5章のリファクタリングと第6章のテストを機能させる土台です。</p></div><div class=\"r8-detail-links\"><strong>さらに詳しく（任意・章末後の補足ページ）</strong><button type=\"button\" data-unit-supp=\"B04:acceptance-table\">受入基準テスト表の型と境界条件チェック</button></div>",
       "widget": null,
-      "runnerExamples": [],
-      "reviewAnchors": ["acceptance-table"]
+      "runnerExamples": [
+        {
+          "title": "実験③ サイレント失敗（黙って0円）と明示停止（fail fast）の違いを比べる",
+          "task": "金額リストに不正な文字 'abc' が1件混ざったとき、握りつぶす設計と明示エラーで止める設計の結果を比較し、どちらがデータ事故を防げるか確かめます。",
+          "code": "def unsafe_sum(rows):\n    total = 0\n    for r in rows:\n        try:\n            total += int(r)\n        except ValueError:\n            total += 0\n    return total\n\ndef safe_sum(rows):\n    total = 0\n    for i, r in enumerate(rows, start=1):\n        try:\n            total += int(r)\n        except ValueError as e:\n            raise ValueError(f'{i}行目が整数ではありません: {r!r}') from e\n    return total\n\nsample = ['500', 'abc', '200']\nprint('unsafe_sum の結果（エラーなしで誤値!）:', unsafe_sum(sample))\ntry:\n    print(safe_sum(sample))\nexcept ValueError as e:\n    print('safe_sum で異常を検知して停止:', e)"
+        }
+      ],
+      "reviewAnchors": [
+        "acceptance-table"
+      ]
     }
   },
   "chapterCheck": {
     "id": "B04-check",
     "num": "4.7",
     "title": "第4章 章末演習（統合6問）",
-    "pageIntro": "要件と手段の分離、受入基準、データモデル、トレードオフ比較、作業分解、AI提案設計の監査を6問で確認します。",
-    "summaryHtml": "<ul><li><strong>要件（何を）と手段（どう作るか）を分ける</strong>：未確定条件をAIに推測させない。</li><li><strong>受入基準は実行前に仕様から決める</strong>：0件・不正値・元データ保護も必ず含める。</li><li><strong>同名の区別はIDで</strong>：名前ではなく重複しない識別子を使う。</li><li><strong>設計に絶対の正解はない</strong>：規模とデータ構造に釣り合った方式を選ぶ。</li></ul>",
+    "pageIntro": "要件と手段の分離、受入基準（循環確認回避）、サロゲートキー設計、保存形式トレードオフ、垂直スライス、サイレント失敗の生成前監査を4択6問で確認します。",
+    "summaryHtml": "<ul><li><strong>要件（何を）と手段（どう作るか）を分ける</strong>：スコープ外宣言と未確定事項を先に明記し、AIに推測させない。</li><li><strong>受入基準は実行前に仕様から決める</strong>：決定表・Given-When-Then・エッジケースで誰でも同じ判定にする。</li><li><strong>同名の区別はサロゲートキー（ID）で</strong>：表示用の自然キーを識別に兼用しない。</li><li><strong>サイレント失敗を止める</strong>：黙って0円扱い・自動上書きする設計は、コード生成前に必ず差し戻す。</li></ul>",
     "questions": [
       {
         "id": "B04-Q1",
         "kind": "横断・要件分離",
         "required": true,
-        "question": "次の文のうち、「実装手段」ではなく「利用者の要件（満たすべき条件）」に当たるものはどれですか？",
+        "question": "次の文のうち、「実装手段」ではなく「利用者の要件・制約（満たすべき条件）」に当たるものはどれですか？",
         "options": [
-          "必ず最新の外部クラウドDBを契約して使う",
+          "必ず複数台の外部クラウドデータベースを新規契約して構成する",
           "記録を外部へ送信せず、元のCSVファイルを変更しないまま1日分の売上合計を確認できる",
-          "プログラム全体を1つの巨大なクラスで書く"
+          "プログラム全体を1つの巨大なクラスにまとめて関数を減らす",
+          "すべての内部変数を JSON 文字列に変換してから次の関数へ渡す"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。クラウドDBの契約は実装手段の一つであり、外部送信禁止などの目的と矛盾する場合もあります。",
-          "正解です。何を満たし、何を禁止するかという利用者の価値・制約が要件です。",
-          "正解は2番目です。クラス設計は実装の内部構造（手段）です。"
+          "不正解です。外部クラウドDBの契約は実装手段の一つであり、コスト増や「外部送信禁止」などの目的と矛盾する可能性があります。",
+          "正解です。何ができなければならず、何を禁止するかという利用者の価値と制約こそが要件です。",
+          "不正解です。クラスでまとめるかどうかはコードの内部構造（実装手段）であり、利用者要件ではありません。",
+          "不正解です。関数間のデータ受け渡し形式は内部の実装設計であって、利用者が求める要件とは別の層です。"
         ],
-        "reviewTargets": ["requirements"]
+        "reviewTargets": [
+          "requirements"
+        ]
       },
       {
         "id": "B04-Q2",
         "kind": "予測・受入基準",
         "required": true,
-        "question": "「入金は正、返金は負の整数円で合計。データ行0件なら0、数字でない行があれば結果を出さずエラー」という仕様の受入基準として、<strong>不十分な例</strong>はどれですか？",
+        "question": "「入金は正、返金は負の整数円で合計。データ行0件なら0、数字でない行があれば結果を出さずエラー」という仕様の受入基準として、不十分なものはどれですか？",
         "options": [
-          "入金500円と返金200円 → 合計300円",
-          "データ行0件 → 合計0円、'abc' を含む → エラー終了",
-          "コードを実行して出た値をそのまま期待値として書き写す"
+          "Given: 入金500円と返金-200円 → Then: 合計300円を返し元CSVは変わらない",
+          "Given: データ行0件（見出し行のみ） → Then: 合計0円を返す",
+          "Given: amount に 'abc' を含む → Then: 合計を出さず ValueError で停止する",
+          "ひとまずコードを実行して、画面に出た数値をそのまま期待値としてテスト表に書き写す"
         ],
-        "correct": 2,
+        "correct": 3,
         "feedback": [
-          "正解は3番目です。これは正負混在の妥当な受入基準です。",
-          "正解は3番目です。空データと不正入力の両方を仕様どおりに確認しています。",
-          "正解です。コードの出力をそのまま期待値にすると、コードの誤りを永久に見抜けません。期待値は必ずコード実行前に仕様から決めます。"
+          "不正解です（これは正しい受入基準です）。正負混在の計算結果と元データ保護の両方を明確に検証しています。",
+          "不正解です（これは正しい受入基準です）。0件というエッジケースの振る舞いを仕様どおりに固定しています。",
+          "不正解です（これは正しい受入基準です）。不正入力時のエラー停止契約を明確に検証しています。",
+          "正解です。実行結果から期待値を逆算すると、バグのある出力まで「正解」として固定してしまいます。期待値は必ず実行前に元の仕様から決めます。"
         ],
-        "reviewTargets": ["acceptance"]
+        "reviewTargets": [
+          "acceptance"
+        ]
       },
       {
         "id": "B04-Q3",
         "kind": "比較・データモデル",
         "required": true,
-        "question": "同じ「点検」という作業名が2件登録される可能性があるとき、それぞれの完了状態（True/False）を正しく区別するための設計はどれですか？",
+        "question": "同じ「点検」という作業名が午前と午後の2件登録される可能性があるとき、それぞれの完了状態（True / False）を安全に区別するための設計はどれですか？",
         "options": [
-          "作業名（name）だけを辞書のキーにする",
-          "重複しない固有ID（例: R-01, R-02）をキーにして、作業名と完了状態を記録する",
-          "完了した作業は名前を毎回書き換える"
+          "作業名（name）をそのまま辞書のキー（自然キー）にする",
+          "重複しない不変の固有ID（サロゲートキー：R-01, R-02）をキーにして、name と done(bool) を保持する",
+          "完了した作業は毎回作業名の先頭に「済_」と書き換えて別名にする",
+          "2件目を登録するたびに、1件目が完了済みだったかを標準出力に表示するだけにする"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。作業名をキーにすると2件目が1件目を上書きしてしまいます。",
-          "正解です。同じ名前でも別対象を確実に区別できるよう、一意な識別子（ID）を持たせます。",
-          "正解は2番目です。名前を変えると表示や集計の一貫性が崩れます。"
+          "不正解です。作業名をキーにすると2件目の登録で1件目が警告なく上書きされ、データ消失（サイレント消失）が起きます。",
+          "正解です。識別用のサロゲートキーと表示用の名前を分ければ、同名作業や将来の改名にも壊れないデータモデルになります。",
+          "不正解です。状態によって名前を書き換えると表示・検索・集計が複雑化し、同じ作業の改名履歴も追えなくなります。",
+          "不正解です。表示するだけではデータ構造上の衝突が解消されず、後続の自動集計や保存処理で必ず壊れます。"
         ],
-        "reviewTargets": ["design-model"]
+        "reviewTargets": [
+          "design-model"
+        ]
       },
       {
         "id": "B04-Q4",
         "kind": "トレードオフ判断",
         "required": true,
-        "question": "「1日1回、表計算ソフトで開いて確認したい平らな品名・個数の記録」を保存するとき、もっとも釣り合いの取れた選択はどれですか？",
+        "question": "「1日50行ほどの平らな品名・個数の記録を、担当者が毎夕 Excel で直接開いて確認したい」という要件で、もっとも釣り合いの取れた保存形式とADRの記録はどれですか？",
         "options": [
-          "CSV（表計算ソフトでそのまま開けて扱いやすい）",
-          "複数台の分散データベースを新規構築する",
-          "独自の暗号化バイナリ形式を一から発明する"
+          "CSV を採用し、「Excelで直接開ける利点と引き換えに、読込時の型変換検証を必須とする」と ADR に残す",
+          "複数台の分散データベースを構築し、担当者が確認するときだけ専用SQLを実行してもらう",
+          "独自のバイナリ暗号化形式を一から開発し、ファイルサイズだけを最小化する",
+          "Python の辞書文字列（str(dict)）をそのままテキストファイルへ書き出して eval() で読み戻す"
         ],
         "correct": 0,
         "feedback": [
-          "正解です。単純な行と列で表計算ソフトとも相性がよいなら、CSVは運用負担が小さく合理的です。",
-          "正解は1番目です。規模に対して複雑さと保守コストが過剰になります。",
-          "正解は1番目です。表計算ソフトで開けなくなり要件に反し、バグのリスクも増えます。"
+          "正解です。単純な行×列で表計算ソフトと相性がよいなら CSV が最も保守負担が小さく、弱点（型情報消失）への対策も ADR に残せます。",
+          "不正解です。規模に対して複雑さと運用コストが過剰なうえ、毎夕 Excel で直接開く要件にも合っていません。",
+          "不正解です。独自形式は表計算ソフトで開けなくなり、読み込み・書き込みバグの保守負担が跳ね上がります。",
+          "不正解です。eval() によるデータ読込は任意コード実行の深刻なセキュリティ脆弱性を生むうえ、Excelでも開けません。"
         ],
-        "reviewTargets": ["tradeoffs"]
+        "reviewTargets": [
+          "tradeoffs"
+        ]
       },
       {
         "id": "B04-Q5",
         "kind": "作業分解",
         "required": true,
-        "question": "「CSV読込み → 検証 → 集計 → JSON保存」の道具をAIと作るとき、手戻りと原因調査を最も楽にする進め方はどれですか？",
+        "question": "「CSV読込み → 検証 → 集計 → JSON保存」のツールをAIと作るとき、手戻りを減らし各段階で動作確認しやすい進め方はどれですか？",
         "options": [
-          "全部まとめて1回の指示で完成させ、最後の結果だけ見る",
-          "A:入力契約 → B:検証と集計（単体テスト） → C:保存処理 のように検証可能な小単位に分けて進める",
-          "保存処理から先に作って、入力の列名は最後に考える"
+          "全部まとめて1回の指示で10ファイル一気に生成させ、最後の総合結果だけ目視確認する",
+          "Slice1:最小1列の読込〜合計表示 → Slice2:0件と不正値の停止 → Slice3:別名JSON保存 の垂直スライスで順に進める",
+          "保存処理と画面デザインから先に作り、入力CSVの列名やデータ型は最後に決める",
+          "読込・検証・保存を別ブランチで同時にAIへ作らせ、完成後に初めて1回だけ結合する"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。一気に生成すると、失敗したときにどの段階の問題か切り分けにくくなります。",
-          "正解です。依存関係の順（契約→核となるロジック→I/O）に小さく作って都度検証すると安全です。",
-          "正解は2番目です。入力契約が決まらないまま保存を作ると手戻りが増えます。"
+          "不正解です。一気に生成させると1か所壊れたときに原因の切り分けが困難になり、差分レビューも形骸化します。",
+          "正解です。垂直スライスで毎回「入力→処理→出力→テスト→commit」を完結させれば、早い段階で設計ミスに気づけ安全に積み上げられます。",
+          "不正解です。入力契約が未確定のまま保存やUIを先に作ると、列名変更のたびに全層を書き直す大きな手戻りが起きます。",
+          "不正解です。横割りの並列作成はつなぎ目（型・列名・エラー契約）の食い違いを生みやすく、最終結合時に大幅な修正が発生します。"
         ],
-        "reviewTargets": ["plan"]
+        "reviewTargets": [
+          "plan"
+        ]
       },
       {
         "id": "B04-Q6",
         "kind": "AI設計レビュー監査",
         "required": true,
-        "question": "AIが設計案として「1件ごとに空文字を黙って0円に直し、同名ファイルがあれば自動で上書きする集計ツール」を提案しました。コード生成前に指摘すべき最重要点はどれですか？",
+        "question": "AIが設計案として「amount が空文字や 'abc' なら黙って0円に直し、同名の出力ファイルがあれば自動上書きする」と提案しました。コード生成前に取るべき判断はどれですか？",
         "options": [
-          "問題なし。エラーが出ないので親切な設計",
-          "空文字を0円扱いすると入力ミスを見逃し、自動上書きすると過去データを消すため、仕様に明示的な合意がない限り止めて確認すべき",
-          "ツール名が短すぎるので変更すべき"
+          "赤いエラーが出て作業が止まらないため、利用者にとって親切で理想的な設計として採用する",
+          "サイレント失敗と無断データ消失のリスクがあるため、仕様で明示的に合意がない限り止めて利用者へ確認する",
+          "ツール名が短いので分かりやすい名前へ変更だけすれば、そのまま実装へ進んでよい",
+          "エラーの握りつぶしはそのままにし、出力結果の末尾に小さな文字で「完了」と表示する"
         ],
         "correct": 1,
         "feedback": [
-          "正解は2番目です。「エラーを出さずに動く」ことが仕様と合っているとは限りません。サイレントにデータを歪めたり消したりする設計は最も危険です。",
-          "正解です。異常データの扱い（拒否か除外か）と既存出力の扱い（上書き禁止か別名保存か）は、コード生成前に利用者と確定させる必須条件です。",
-          "正解は2番目です。重要なのはデータの正しさと安全性です。"
+          "不正解です。エラーを出さずに動き続けることが正しさではありません。誤った合計額に気づけないサイレント失敗は最も危険な設計です。",
+          "正解です。異常データの扱い（停止か除外か）と既存ファイルの保護方針（上書き禁止か別名保存か）は、コード生成前に人間と確定させる必須事項です。",
+          "不正解です。命名を整えても、不正値による金額歪みと過去ファイルの消失リスクは一切解消されません。",
+          "不正解です。「完了」と出せば異常が隠れるだけで、利用者が誤った集計値を正しいと信じてしまう危険がむしろ高まります。"
         ],
-        "reviewTargets": ["design-review", "acceptance"]
+        "reviewTargets": [
+          "design-review",
+          "acceptance"
+        ]
       }
     ]
   },
@@ -192,31 +326,41 @@
     "id": "SUP-B04",
     "num": "4.補",
     "title": "第4章 補足学習（任意）",
-    "intro": "要件と手段の切り分け・受入基準テスト表・ID設計・保存形式トレードオフを深掘りします。",
+    "intro": "要件と手段の分離・スコープ外宣言、Given-When-Then決定表とエッジケース、サロゲートキーと状態制約、CSV/JSON/SQLite境界とADR運用を独立に深掘りします。",
     "topics": [
       {
         "id": "req-vs-solution",
-        "title": "要件（何を）と実装手段（どう作るか）の分離",
-        "sids": ["requirements", "plan"],
-        "html": "<p>AIへ依頼するときに起きやすい失敗は、<strong>目的がまだ曖昧なのに特定の技術や画面構成だけ先に指定してしまう</strong>ことです。</p><table><thead><tr><th>分類</th><th>例</th><th>確認ポイント</th></tr></thead><tbody><tr><td>目的・課題</td><td>毎日の集計作業と転記ミスを減らしたい</td><td>誰のどんな負担を解くか</td></tr><tr><td>要件・制約</td><td>外部送信禁止・元CSV不変・負数はエラー</td><td>合格/不合格を判定できる言葉か</td></tr><tr><td>実装手段</td><td>Python + CSV/JSON、CLI、SQLite</td><td>要件に対して過剰・不足がないか</td></tr></tbody></table>"
+        "title": "要件（何を）と実装手段（どう作るか）の分離・非機能要件表",
+        "sids": [
+          "requirements",
+          "plan"
+        ],
+        "html": "<p>AIへ依頼するときに起きやすい最大の失敗は、<strong>目的や制約が曖昧なまま「Webアプリを作って」「SQLiteで書いて」と実装手段だけを先に決め打ちしてしまう</strong>ことです。また、完成後に必ず確認したい「速さ・安全性・元データ保護」といった非機能要件が抜けると、動いてはいるのに現場では使えない道具が出来上がります。</p><table><thead><tr><th>分類</th><th>具体例（売上集計ツール）</th><th>確認すべき質問</th></tr></thead><tbody><tr><td>目的・課題</td><td>毎夕の手計算と転記ミスを減らしたい</td><td>誰のどんな負担を解く道具か</td></tr><tr><td>機能要件</td><td>入金・返金を合算し日次合計を出す</td><td>合否を客観的に判定できる文か</td></tr><tr><td>非機能要件</td><td>外部送信禁止・1万行を2秒以内・元CSV不変</td><td>性能・安全・保守の最低ラインは明記か</td></tr><tr><td>Out of Scope</td><td>今回はグラフ・メール送信・同時編集を作らない</td><td>スコープクリープを防ぐ境界線が引かれているか</td></tr><tr><td>実装手段</td><td>Python + 標準 csv / JSON / CLI / SQLite</td><td>要件に対して過剰・不足がないか</td></tr></tbody></table><p>さらに着手前には、<strong>未確定事項（open question）リスト</strong>をAI自身に書き出させてから人間が回答する方法が有効です。たとえば「以下の仕様を読んで、あなたが推測で補わなければならない未確定事項を最大5個挙げてください。まだコードは書かないでください」と1ターン挟むだけで、完成後の「思っていたのと違う！」を劇的に減らせます。</p><pre><code># AIへ渡す着手前プロンプトの型（コード生成の前に1ターン確認）\n目的: 毎夕の売上CSV集計ミスをなくしたい\n制約: 外部送信禁止 / 元CSV変更禁止 / 既存出力ファイル上書き禁止\n今回やらないこと: グラフ出力・自動メール送信\n依頼: まだコードを書かず、仕様の未確定事項とエッジケース候補を質問してください。</code></pre><p>小さなツールほど「すぐコードを書かせたい」気持ちになりますが、この1往復を挟むことで結果的に修正の回数が減り、Git履歴もきれいに保てます。</p>"
       },
       {
         "id": "acceptance-table",
-        "title": "受入基準をテスト表へ落とす型",
-        "sids": ["acceptance", "design-review"],
-        "html": "<p>受入基準は「うまく動くこと」ではなく、<strong>具体的な入力 → 期待する出力/例外</strong>の表で書くとAIとの認識ズレをなくせます。</p><table><thead><tr><th>区分</th><th>入力</th><th>期待結果（実行前に決定）</th></tr></thead><tbody><tr><td>正常系</td><td><code>500, -200</code></td><td><code>300</code></td></tr><tr><td>空入力</td><td>データ行0件</td><td><code>0</code></td></tr><tr><td>不正値</td><td><code>abc</code> / 空文字</td><td>結果を出さずエラー停止</td></tr><tr><td>元データ保護</td><td>処理後の入力CSV</td><td>処理前と内容が完全一致</td></tr></tbody></table>"
+        "title": "受入基準をテスト表へ落とす型とGiven-When-Then決定表",
+        "sids": [
+          "acceptance",
+          "design-review"
+        ],
+        "html": "<p>受入基準は「うまく動くこと」「適切にエラー処理すること」といった感想ではなく、<strong>具体的な入力 → 期待する出力または例外</strong>の表で書くと、人間とAIの認識ズレをゼロに近づけられます。特に複数条件が絡むルール（例：会員区分×金額による送料）は、<strong>決定表</strong>に展開すると条件漏れを一目で発見できます。</p><table><thead><tr><th>ケースID</th><th>会員区分</th><th>購入金額</th><th>期待送料（実行前に決定）</th></tr></thead><tbody><tr><td>D1</td><td>一般</td><td>4,999円（境界未満）</td><td>500円</td></tr><tr><td>D2</td><td>一般</td><td>5,000円（ちょうど境界）</td><td>0円</td></tr><tr><td>D3</td><td>会員</td><td>4,999円（境界未満）</td><td>0円（会員特典）</td></tr><tr><td>D4</td><td>会員</td><td>5,000円（ちょうど境界）</td><td>0円</td></tr><tr><td>D5</td><td>一般/会員</td><td>0円（空カート）</td><td>仕様要確認（未確定事項！）</td></tr></tbody></table><p>このように表にすると「あ、空カートのとき送料500円か0円かまだ決まっていなかった！」と<strong>コードを書く前に気づける</strong>のが決定表の本当の威力です。さらに CSV やファイル入出力を伴うツールでは、次のエッジケース5分類を毎回チェックします。</p><ol><li><strong>量的エッジ</strong>：データ行0件（見出し行のみ）、1件のみ、非常に大きい件数。</li><li><strong>文字・型のエッジ</strong>：空文字 <code>''</code>、前後空白 <code>' 500 '</code>、全角数字 <code>'５００'</code>、カンマ付き <code>'1,200'</code>、BOM付きUTF-8。</li><li><strong>数値の境界</strong>：<code>0</code>、<code>-1</code>、境界値ぴったり（<code>4999 / 5000</code>）。</li><li><strong>構造のエッジ</strong>：必須列の欠落、余分な列、列の並び順入れ替え、同名レコードの重複。</li><li><strong>ファイル・環境のエッジ</strong>：入力ファイル不在、出力先に同名ファイルが既に存在、読取専用権限。</li></ol><pre><code># 決定表からそのまま pytest パラメタライズテストへ変換できる\n@pytest.mark.parametrize('is_member,amount,expected', [\n    (False, 4999, 500),\n    (False, 5000, 0),\n    (True, 4999, 0),\n    (True, 5000, 0),\n])\ndef test_shipping_decision_table(is_member, amount, expected):\n    assert shipping_fee(amount, is_member) == expected</code></pre>"
       },
       {
         "id": "data-model-keys",
         "title": "ID・一意性・状態制約の設計パターン",
-        "sids": ["design-model"],
-        "html": "<p>現実の世界では「同姓同名」「同じ商品名」「同じ日付の複数件」が当たり前に起きます。<strong>人間が読みやすい名前（表示用）</strong>と、<strong>機械が一意に区別するID（識別用）</strong>を分けるのが設計の基本です。</p><ul><li><code>id</code>：重複しない文字列や連番（変更しない）</li><li><code>name</code>：表示用の名前（重複しても構わない）</li><li><code>done</code>：状態を明確な型（<code>bool</code> や限定された文字列）で制約する</li></ul>"
+        "sids": [
+          "design-model"
+        ],
+        "html": "<p>現実の世界では「同姓同名」「同じ商品名」「同じ日付に2回の作業記録」がごく普通に起きます。それでも初心者がやりがちなのが、人間が読みやすい名前（<code>name</code>）をそのまま識別用のキー（自然キー）に流用してしまい、後から重複や改名でデータを壊す失敗です。</p><p>データモデルの鉄則は、<strong>①不変で重複しない識別用ID（サロゲートキー）</strong>と、<strong>②人間が読む表示用データ（<code>name</code> 等）</strong>をはっきり分離し、<strong>③状態・区分を曖昧な自由文字列にせず型や候補集合で制約する</strong>ことです。</p><table><thead><tr><th>項目</th><th>悪い設計（事故が起きる）</th><th>良い設計（制約が明確）</th><th>守れる性質</th></tr></thead><tbody><tr><td>識別子</td><td>作業名 <code>'点検'</code> を辞書キーに流用</td><td>固有ID <code>'R-01'</code>（サロゲートキー）</td><td>同名重複・改名でも壊れない</td></tr><tr><td>金額</td><td><code>'500'</code> / <code>'500円'</code> / <code>500.0</code> が混在</td><td>常に整数円 <code>int</code>（例：<code>500</code>）</td><td>丸め誤差・型エラーを防ぐ</td></tr><tr><td>完了状態</td><td><code>'済'</code> / <code>'done'</code> / <code>1</code> が混在</td><td><code>bool</code>（<code>True</code> / <code>False</code>）のみ</td><td>集計漏れを防ぐ</td></tr><tr><td>複数状態</td><td>任意の自由記述メモから判定</td><td>定義済み定数（<code>'draft'</code> / <code>'done'</code>）</td><td>未知の状態値を即検出できる</td></tr></tbody></table><pre><code># 状態値の揺れを防ぐ小さなバリデーション例\nALLOWED_STATUSES = {'todo', 'doing', 'done'}\n\ndef make_task(task_id, name, status='todo'):\n    if not task_id:\n        raise ValueError('id は必須です')\n    if status not in ALLOWED_STATUSES:\n        raise ValueError(f'不正な status: {status!r}')\n    return {'id': task_id, 'name': name, 'status': status}</code></pre><p>また SQLite のようなデータベースを使う場合でも、同じ考え方がそのまま <code>PRIMARY KEY</code>・<code>NOT NULL</code>・<code>CHECK</code> 制約に対応します。なお、サロゲートキーの連番を「欠番を出してはいけない会計伝票番号」のように業務上の意味と兼用すると、削除や失敗時のロールバックで破綻するため、用途ごとに別の列として分けましょう。</p>"
       },
       {
         "id": "tradeoff-matrix",
-        "title": "CSV・JSON・SQLiteの選び方と境界",
-        "sids": ["tradeoffs"],
-        "html": "<p>保存形式は「一番すごそうなもの」ではなく、<strong>データの形・読む人・同時更新の有無</strong>で選びます。</p><table><thead><tr><th>形式</th><th>得意な場面</th><th>苦しくなる境界</th></tr></thead><tbody><tr><td>CSV</td><td>平らな表・Excel等で人間が直接開く</td><td>入れ子構造・数値/文字の型区別・複数表結合</td></tr><tr><td>JSON</td><td>設定・入れ子構造・APIやWebとの受け渡し</td><td>巨大データの部分更新・同時書き込み</td></tr><tr><td>SQLite</td><td>複数表の関連・検索・安全な更新（トランザクション）</td><td>人間がテキストエディタで直接読む用途</td></tr></tbody></table>"
+        "title": "CSV・JSON・SQLiteの選び方境界とADRの運用手順",
+        "sids": [
+          "tradeoffs"
+        ],
+        "html": "<p>保存形式は「いちばん多機能でプロっぽいもの」ではなく、<strong>①データの形（平らか入れ子か）②読む相手（Excelの人間かプログラムか）③更新頻度・同時更新・整合性制約の有無</strong>の3軸で選びます。</p><table><thead><tr><th>形式</th><th>得意な場面</th><th>苦しくなる境界・注意点</th></tr></thead><tbody><tr><td>CSV</td><td>平らな表・Excel等で人間が直接開いて確認・小さな日次集計</td><td>入れ子構造・数値/文字列の型区別・複数表の関連・カンマや改行のエスケープ</td></tr><tr><td>JSON</td><td>設定ファイル・入れ子明細・Web API や Python 辞書との受け渡し</td><td>辞書キーは文字列限定・コメント不可・巨大データの部分更新や同時書込</td></tr><tr><td style=\"white-space:nowrap\">SQLite</td><td>複数表の関連検索・一意制約・途中失敗時の巻戻し（トランザクション）</td><td>人間がテキストエディタで直接読む用途・ネットワーク越し複数サーバー書込</td></tr></tbody></table><p>こうした設計判断は、時間が経つと「なぜこうしたのか」を必ず忘れます。そこで使うのが <strong>ADR（設計決定記録）</strong> です。下の<strong>図7（ADRのライフサイクル）</strong>のように、決定をあとから変更するときは<strong>古いADRを書き換えて過去を消さず</strong>、新しいADRを追加して旧ADRの状態を <code>Superseded</code>（後継に置換済み）へ更新します。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 120\" width=\"640\" height=\"120\" role=\"img\" aria-label=\"ADR設計決定記録のステータス遷移（Proposed・Accepted・Superseded）の図\"><defs><marker id=\"b4s-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs><rect x=\"20\" y=\"24\" width=\"156\" height=\"68\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"98\" y=\"52\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#5c3d06\">Proposed（提案）</text><text x=\"98\" y=\"72\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7c5308\">背景・選択肢を比較中</text><line x1=\"176\" y1=\"58\" x2=\"226\" y2=\"58\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b4s-a)\"/><rect x=\"228\" y=\"24\" width=\"168\" height=\"68\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"312\" y=\"52\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#164b2c\">Accepted（採用中）</text><text x=\"312\" y=\"72\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#166534\">ADR-0001：CSV採用</text><line x1=\"396\" y1=\"58\" x2=\"446\" y2=\"58\" stroke=\"#1d5d82\" stroke-width=\"1.8\" marker-end=\"url(#b4s-a)\"/><rect x=\"448\" y=\"24\" width=\"172\" height=\"68\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4 2\"/><text x=\"534\" y=\"52\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">Superseded（置換済）</text><text x=\"534\" y=\"72\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">新ADR-0002（SQLite）へ</text><text x=\"320\" y=\"110\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">※ 旧記録を消さずに残すことで「なぜ当時はCSVを選び、いつ条件が変わったか」を追跡できる</text></svg><figcaption>図7：ADRは過去の判断を消さず、条件が変わった時点で新しいADRへ引き継いで履歴を残す</figcaption></figure><pre><code># 方針変更時の例：ADR-0001 は消さず、Status だけ更新して新 ADR を追加する\n# docs/adr/0001-daily-format.md  → Status: Superseded by ADR-0002\n# docs/adr/0002-move-to-sqlite.md → Context: 複数店舗・返品履歴の関連検索が必要になった</code></pre><p>ADR は Git のコードと同じリポジトリに置くため、AIへ「<code>docs/adr/</code> を読んで現在の前提を守って設計してください」と渡すだけで、過去の合意に反する過剰提案や先祖返りを防げます。</p>"
       }
     ]
   }

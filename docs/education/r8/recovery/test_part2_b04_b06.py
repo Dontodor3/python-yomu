@@ -23,17 +23,24 @@ def main():
         page.wait_for_selector(".r8-b01-widget")
         assert "B04（3段構成）" in page.locator("#count").inner_text()
         page.get_by_role("button", name="複数表の関連検索・安全な更新", exact=True).click()
-        assert "SQLite" in page.locator(".r8-b01-output").inner_text()
+        assert "SQLite" in page.locator(".r8-b01-output").first.inner_text()
+        page.get_by_role("button", name="案B サイレント0円", exact=True).click()
+        page.get_by_role("button", name="止めて仕様を確認する", exact=True).click()
+        assert "判定OK" in page.locator(".r8-b01-output").nth(1).inner_text()
+        assert page.locator("#lesson-prose button.term[data-term]").count() >= 3
         page.screenshot(path=str(out / "b04-1280-tradeoffs.png"))
 
         page.evaluate("() => { location.hash = '#p2-check/B04'; }")
         page.wait_for_selector("#B04-Q6")
         assert page.locator("#lesson-prose section.exercise").count() == 6
+        for qi in range(1, 7):
+            assert page.locator(f"#B04-Q{qi} .answer-option").count() == 4, f"B04-Q{qi} must have 4 options"
 
         page.evaluate("() => { location.hash = '#p2-supp/B04'; }")
         page.wait_for_selector("nav.r8-detail-toc")
         assert page.locator("nav.r8-detail-toc").evaluate("el => getComputedStyle(el).position") == "static"
         assert page.locator(".r8-detail-topic").count() == 4
+        assert page.locator(".r8-detail-topic figure.remix-figure svg").count() == 1
 
         # B05
         page.evaluate("() => { location.hash = '#p2/B05/refactor'; }")
@@ -68,6 +75,7 @@ def main():
         assert page.locator("nav.r8-detail-toc").evaluate("el => getComputedStyle(el).position") == "static"
         assert page.locator(".r8-detail-topic").count() == 4
         assert page.locator(".r8-detail-topic figure.remix-figure svg").count() == 1, "SUP-B05 should have 1 SVG"
+        assert page.locator("#supp-cohesion-coupling [data-no-term] button.term").count() == 0, "PEP 8 quote must not link 'is'"
         page.locator(".r8-detail-topic figure.remix-figure").first.scroll_into_view_if_needed()
         page.screenshot(path=str(out / "b05-1280-supp-svg.png"))
 
@@ -76,12 +84,18 @@ def main():
         page.wait_for_selector(".r8-b01-widget")
         assert "B06（3段構成）" in page.locator("#count").inner_text()
         page.get_by_role("button", name="境界テスト（4999 / 5000 / 6000円）", exact=True).click()
-        assert "FAIL" in page.locator(".r8-b01-output").inner_text()
+        assert "FAIL" in page.locator(".r8-b01-output").first.inner_text()
+        page.get_by_role("button", name="報告B 0件収集（EXIT=5）", exact=True).click()
+        page.get_by_role("button", name="test_命名漏れで差し戻し", exact=True).click()
+        assert "判定OK" in page.locator(".r8-b01-output").nth(1).inner_text()
+        assert page.locator("#lesson-prose button.term[data-term]").count() >= 3
         page.screenshot(path=str(out / "b06-1280-test-quality.png"))
 
         page.evaluate("() => { location.hash = '#p2-check/B06'; }")
         page.wait_for_selector("#B06-Q6")
         assert page.locator("#lesson-prose section.exercise").count() == 6
+        for qi in range(1, 7):
+            assert page.locator(f"#B06-Q{qi} .answer-option").count() == 4, f"B06-Q{qi} must have 4 options"
         page.locator("#B06-Q6 .answer-option").nth(1).click()
         fb6 = page.locator("#B06-Q6 .feedback").inner_text()
         page.locator("#B06-Q6 .remix-review-links button").first.click()
@@ -94,6 +108,7 @@ def main():
         page.wait_for_selector("nav.r8-detail-toc")
         assert page.locator("nav.r8-detail-toc").evaluate("el => getComputedStyle(el).position") == "static"
         assert page.locator(".r8-detail-topic").count() == 4
+        assert page.locator(".r8-detail-topic figure.remix-figure svg").count() == 1
         assert not errors, ("B04-B06 1280 errors", errors)
         ctx.close()
         print("PASS B04–B06 desktop 1280px (widgets, 6-Q checks, round-trip, static TOC)")
