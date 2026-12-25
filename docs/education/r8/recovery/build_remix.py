@@ -555,7 +555,11 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
             result = re.sub(r"<title>.*?</title>", "<title>Pythonを読む</title>", result, count=1, flags=re.S)
 
             # Reuse unified dictionary cards (2-tier independent summaries & detailed entries)
-            result = bc.shared_cards(result)
+            part2_terms_path = HERE / "part2-terms.json"
+            part2_terms = json.loads(part2_terms_path.read_text(encoding="utf-8")) if part2_terms_path.exists() else None
+            result = bc.shared_cards(result, part2_bundle=part2_terms)
+            if part2_terms:
+                print(f"PASS Part II 2-tier glossary merged: {len(part2_terms.get('terms', {}))} terms ({sorted(part2_terms.get('terms', {}).keys())})", flush=True)
 
             # Inject Remix CSS & JS
             remix_css = (HERE / "remix_ui.css").read_text(encoding="utf-8")

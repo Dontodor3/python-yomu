@@ -1,39 +1,44 @@
-# R8 第Ⅰ部完成維持＋第Ⅱ部 B01〜B06（基盤・設計・品質6章・3段構成）実装済（2026-12-25）
-正本 `rebuild/r8`（前コミット `a072cf8`）。最優先方針：[part1-improvement-plan.md](docs/education/r8/recovery/part1-improvement-plan.md)。
+# R8 第Ⅱ部 再発防止メカニズム整備完了＋現行B01〜B06赤点スコアカード記録済（2026-12-25）
+正本 `rebuild/r8`（前コミット `dec5ff4`）。最優先方針：[part1-improvement-plan.md](docs/education/r8/recovery/part1-improvement-plan.md)。
 4スキル正本：[docs/education/r8/recovery/antigravity-skills/](docs/education/r8/recovery/antigravity-skills/)。
-**許可範囲（最小ロック更新済）**：第Ⅰ部Python本編＋**第Ⅱ部 `B01〜B06`（6章）のみ**（`RECOVERY-LOCK.json` / `check_lock.py` 更新済み）。
+**許可範囲（ロック不変）**：第Ⅰ部Python本編＋第Ⅱ部 `B01〜B06` のみ。
 **禁止維持**：第Ⅱ部 `B07〜B14` 本文改訂（明示承認前）・独立情報数学・`main`統合・`gh-pages`更新・正式公開・独立AI審査。
 
-## 1. 今回の実施内容（`B04`・`B05`・`B06` 3段構成縦断制作）
-- **`B04` 要求・仕様・設計判断**（`part2-b04.json`）
-  - ①各節ページ（`requirements`, `acceptance`, `design-model`, `tradeoffs`, `plan`, `design-review`）：R7原文・確認問題保全＋独自SVG図＋操作シミュレータ（`tradeoff-sim`：CSV/JSON/SQLite比較）＋補足ジャンプカード。
-  - ②独立章末演習 `B04-check`（統合6問・誤答別理由・回答保持付き復習往復）。
-  - ③独立詳細補足 `SUP-B04`（`nav.r8-detail-toc` `position: static`＋4テーマ：`req-vs-solution`, `acceptance-table`, `data-model-keys`, `tradeoff-matrix`）。
-- **`B05` ソフトウェア構造と保守**（`part2-b05.json`：1節集中＋深掘り）
-  - ①各節ページ（`refactor`）：R7原文保全＋機能変更との比較表＋独自SVG図＋操作シミュレータ（`refactor-sim`：リファクタリング4段階ステップ）＋実Python境界テスト例＋補足ジャンプカード。
-  - ②独立章末演習 `B05-check`（統合6問・誤答別理由・復習往復）。
-  - ③独立詳細補足 `SUP-B05`（`nav.r8-detail-toc` `position: static`＋4テーマ：`safe-refactor-steps`, `over-abstraction`, `code-smells`, `cohesion-coupling`）。
-- **`B06` テスト・デバッグ・品質**（`part2-b06.json`）
-  - ①各節ページ（`test-level`, `test-quality`, `pytest-use`）：R7原文保全＋テストピラミッドSVG＋操作シミュレータ（`test-oracle-sim`：甘いテスト vs 境界テスト）＋実Python簡易テスト実行例＋補足ジャンプカード。
-  - ②独立章末演習 `B06-check`（統合6問・`B06-Q6` 復習往復）。
-  - ③独立詳細補足 `SUP-B06`（`nav.r8-detail-toc` `position: static`＋4テーマ：`test-levels-table`, `coverage-limits`, `pytest-basics`, `ai-test-audit`）。
-- **回帰検査・UI更新**：`build_remix.py`（`PART2_UNITS` に `B04〜B06` 追加）、`remix_ui.js`（サイドバー表示 `B01〜06制作済 / B07〜14固定`＋3シミュレータ追加）、`test_remix.py`（第Ⅱ部85ページ・`B07` `algorithm` 凍結確認）、`test_part2_b04_b06.py` 新規作成。
+## 1. 今回の実施内容（仕組みの整備・本文一括書き直しは未実施）
+1. **第Ⅱ部の2層用語辞典＋初出リンク配線**
+   - `part2-terms.json` 新設（動作確認用に既存762語と非重複の3語を2層形式で登録：`p2_git_conflict`, `p2_gitignore`, `p2_git_head` → 辞書総数765語）。
+   - `build_comparison.py` / `build_remix.py`：`shared_cards(s, part2_bundle=...)` で第Ⅱ部用語を衝突チェック・`brief` / `detail` 別文面チェック付きで統合。
+   - `remix_ui.js`：`renderB01LessonPage`・`renderB01SupplementPage` から `applyPageGlossaryLinks(page, main)` を呼ぶよう改修（第Ⅱ部本文・補足ページに20〜31語のクリック可能リンクが表示され、`.gitignore` 等で2層タブ切替が動作することを確認）。
+   - **検証で見つけた軽微課題**：`clause`（文法の「節」）が本文の `前の節`・`この節` にも誤リンクされるため、次回 `B03` 改訂時に `applyPageGlossaryLinks` の除外条件で是正する。
+2. **薄い第Ⅱ部章を機械的にFAILさせる監査ゲート新設**
+   - `audit_part2_depth.py`（exit 1 で赤点検出）：各節の追加字数（通常`>=900字`・1節章`>=2,400字`）、固有SVG/操作/実行例、実コードブロック、比較表・誤解/反例、新2層用語（`>=6語/章`）、一次出典（`>=2件`）、4択演習（誤答理由`>=25字`・ボケ選択肢検出）、補足（`>=4テーマ`・各`>=750字`・合計`>=3,500字`）を `web-yomu Ch.1` 基準と併せて採点。
+3. **3スキル基準更新**
+   - `python-yomu-author` / `python-yomu-interactive` / `python-yomu-resume` を更新（第Ⅱ部対応・一次資料調査必須・1回1〜2節上限・`audit_part2_depth.py` 必須化）。
+4. **回帰検査新設**：`test_part2_glossary.py`（本文・補足の用語リンク数、見出し漏れ0、`.gitignore` 2層タブ切替、`b03-glossary-modal.png` 保存）。
 
-## 2. 完了状態の4区分（混同禁止）
-1. **制作保存**：`rebuild/r8` に保存（最新コミットIDは直後の `git push` 出力参照）。
-2. **ビルド**：`build_remix.py` 成功（4,212,789文字、SHA256 `d57c38b570a107ef06afa725224f41e6d80a801377088b5d0dca0f171008cd95`）。`check_lock.py` 合格、`B07〜B14`・情報数学凍結一致、`B01〜B06` 全アンカー・SVGエスケープ・6問チェック・4テーマ補足検証合格。
+## 2. 現行 B01〜B06 監査スコアカード（`audit_part2_depth.py` 実測・**全章FAIL**）
+| 章 | 判定 | 点 | サイズ | 節 | 追加字数 | SVG | 操作 | コード | 新語 | 出典 | 4択問 | 補足字数 | web比 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B01 | **FAIL** | 55 | 35,321B | 2 | 2,008 | 2 | 4 | 1 | 0 | 0 | 0/6 | 1,862 | 43.7% |
+| B02 | **FAIL** | 41 | 30,808B | 4 | 2,128 | 2 | 5 | 0 | 0 | 0 | 0/6 | 1,385 | 22.7% |
+| B03 | **FAIL** | 32 | 26,898B | 4 | 1,685 | 2 | 2 | 0 | 0 | 0 | 0/6 | 939 | 19.8% |
+| B04 | **FAIL** | 12 | 21,015B | 6 | 842 | 1 | 1 | 0 | 0 | 0 | 0/6 | 747 | 11.0% |
+| B05 | **FAIL** | 29 | 18,648B | 1 | 490 | 1 | 2 | 0 | 0 | 0 | 0/6 | 725 | 35.0% |
+| B06 | **FAIL** | 20 | 18,105B | 3 | 480 | 1 | 2 | 0 | 0 | 0 | 0/6 | 821 | 16.7% |
+
+※ 主な赤点：`B03-Q5` のボケ選択肢、`B04` の `plan`/`design-review` ほぼ空、`B02/B03/B06` の実コード不足、全章で4択・新語6語・出典2件・補足3,500字未達。
+
+## 3. 完了状態の4区分（混同禁止）
+1. **制作保存**：`rebuild/r8` に仕組み・検査・スキル更新を保存（コミットIDは直後の `git push` 出力参照）。
+2. **ビルド**：`build_remix.py` 成功（`4,217,116` 文字、SHA256 `1378490d8aca2176cc4993426315392038025fd2e8551d5b493edeca656c6535`）。`audit_part2_depth.py` は想定どおり **exit 1（全6章FAIL）**。
 3. **学習体験・検査**：
-   - `test_worker_harness.py`（CPython 3.12実実行）：10/10合格
-   - `check_openings.py --max-flagged 0`：0/110合格
-   - `test_review_fixes.py`：合格
-   - `test_remix.py`（PC 1280px・スマホ 393px）：合格（第Ⅰ部16章70ページ・129ID・658問非退行、第Ⅱ部85ページ、`B01〜06制作済 / B07〜14固定`、`algorithm` 凍結案内確認）
-   - `test_part2_b01.py` / `test_part2_b02_b03.py` / `test_part2_b04_b06.py`（PC 1280px・スマホ 393px）：全合格（操作シミュレータ・6問×6章章末演習・復習往復・補足 `nav.r8-detail-toc` `position: static`・横はみ出しゼロ）
-   - 目視確認：`b04-1280-tradeoffs.png`, `b05-1280-refactor.png`, `b06-1280-test-quality.png`, `b05-393-refactor.png`, `b06-393-test-quality.png`, `b06-393-supp.png` 確認済み（重なり・はみ出しなし、右上バッジ正確、補足目次カード静的配置確認）。
-   - **未検証**：外部CDN（Pyodide 0.27.7）経由の実ブラウザ生Python実行確認、および利用者ご自身による試読。
+   - `test_part2_glossary.py`：合格（`B01 1.1`: 30、`B02 2.1`: 31、`B03 3.1`: 25、`B03 3.2`: 23、`B05 5.1`: 28、`B06 6.2`: 20、`SUP-B03`: 20リンク、`.gitignore` 2層タブ切替、`b03-glossary-modal.png` 目視済み）
+   - `test_remix.py` / `test_part2_b01.py` / `test_part2_b02_b03.py` / `test_part2_b04_b06.py`：全合格
+   - **未検証**：外部CDN（Pyodide 0.27.7）経由の実ブラウザ生Python実行確認、利用者試読、`B01〜B06` 本体の再制作。
 4. **利用者に届く版**：
-   - 私的試読HTML（最新版）：会話アーティファクト内 `scratch/preview/index.html`（SHA256 `d57c38b5...`）。
-   - `gh-pages`（`https://dontodor3.github.io/python-yomu/r8-part1/`）は規約により**未更新（旧版のまま）**。
+   - 私的試読HTML（仕組み反映済み）：会話アーティファクト内 `scratch/preview/index.html`（SHA256 `1378490d...`）。
+   - `gh-pages`（`https://dontodor3.github.io/python-yomu/r8-part1/`）は**未更新（旧版のまま）**。
 
-## 3. 次工程（承認待ち）
-- 第Ⅱ部の基盤・設計・品質6章（`B01〜B06`）完了。次は基礎CS・外部連携群：**`B07`（アルゴリズム・計算量・性能）・`B08`（通信・Web・API）**。
-- **推奨思考レベル**：高（計算量・HTTP/APIの図解、操作シミュレータ、章末監査問題を2章まとめて組むため）。
+## 4. 次工程（推奨：`B03` をお手本水準で再制作）
+- Pro Git（日本語公式）・Learn Git Branching・Software Carpentry を根拠に、`B03`（Git・GitHub）を **`audit_part2_depth.py --chapters B03` 赤点0件**・1〜2節ずつ分割して徹底再制作する。同時に `節(clause)` 誤リンクも修正する。
+- **推奨思考レベル**：高（コマンド実況・コンフリクト解消ラボ・diff監査ラボ・新語2層辞典・補足3,500字以上を丁寧に設計するため）。

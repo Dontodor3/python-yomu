@@ -62,7 +62,7 @@ PATCH["insertions"]+=json.loads((HERE/"a13-a16-body.json").read_text())
 PATCH["insertions"]+=json.loads((HERE/"part1-cross-polish.json").read_text())
 # Expand once from fixed R7 feedback, preserving each original incorrect-answer explanation.
 
-def shared_cards(s):
+def shared_cards(s, part2_bundle=None):
     cards=json.loads((HERE/"cards.json").read_text())
     tm,terms=data(s,"term-data")
     extra=json.loads((HERE/"extra-term-data.json").read_text())
@@ -70,8 +70,32 @@ def shared_cards(s):
     # the same authored dictionary. The original R7 export remains untouched.
     assert terms.keys() & extra.keys() <= {"tolerance"}
     terms.update(extra)
-    s=s[:tm.start(2)]+encode(terms)+s[tm.end(2):]
     details=json.loads((HERE/"part1-details.json").read_text())
+    if part2_bundle:
+        p2_terms=part2_bundle.get("terms", {})
+        p2_brief=part2_bundle.get("brief", {})
+        p2_details=part2_bundle.get("details", {})
+        overlap=set(terms.keys()) & set(p2_terms.keys())
+        assert not overlap, f"Part II term key collision with existing dictionary: {sorted(overlap)}"
+        for k, t in p2_terms.items():
+            for req in ("name", "en", "kind", "category", "definition", "explain", "example", "section", "level", "related"):
+                assert req in t, f"Part II term {k} missing field {req}"
+            assert t["definition"].strip() and t["explain"].strip(), f"Part II term {k} has empty definition/explain"
+            assert k in p2_brief and p2_brief[k].strip(), f"Part II term {k} missing brief card"
+            assert p2_brief[k].strip() != t["definition"].strip(), f"Part II term {k} brief card must be distinct from definition"
+            assert p2_brief[k].count(chr(96))%2==0, f"Part II term {k} brief has unbalanced backticks"
+            assert k in p2_details and p2_details[k].strip(), f"Part II term {k} missing detail text"
+            assert p2_details[k].strip() != p2_brief[k].strip(), f"Part II term {k} detail must be distinct from brief"
+            assert p2_details[k].count(chr(96))%2==0, f"Part II term {k} detail has unbalanced backticks"
+            # Preserve explain_html so full-tab rendering stays consistent
+            if "explain_html" not in t:
+                t["explain_html"] = "<p>" + html.escape(t["explain"]) + "</p>"
+        terms.update(p2_terms)
+        cards.update(p2_brief)
+        details.update(p2_details)
+        for k, t in p2_terms.items():
+            assert all(r in terms for r in t["related"]), f"Part II term {k} has unknown related key: {t['related']}"
+    s=s[:tm.start(2)]+encode(terms)+s[tm.end(2):]
     assert details.keys() <= terms.keys() and all(s.strip() and s.count(chr(96))%2==0 for s in details.values())
     assert cards.keys() <= terms.keys()
     assert all(t["definition"] and t["explain"] for t in terms.values())

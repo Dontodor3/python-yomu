@@ -6,36 +6,36 @@ description: >-
   HANDOFF.md, or handing off cleanly between Antigravity and ChatGPT.
 ---
 
-# Pythonを読む 自律再開・省消費・保存引き継ぎスキル
+# Pythonを読む 自律再開・品質ゲート・保存引き継ぎスキル
 
 ## 再開手順（最短・重複再読なし）
 1. `git fetch origin rebuild/r8` と `git status --short` で最新HEADと未保存変更を確認。
-2. 読むのは `HANDOFF.md`・`AGENTS.md` 冒頭・`docs/education/r8/recovery/part1-improvement-plan.md`・対象原稿の前後だけ。巨大なHTML・全章JSON・過去ログを全文投入しない。
-3. 工程A（共通実行環境・第1章・後半代表・旧資産復元）→ 工程B（全16章の残欠陥集約改訂）。依存しない作業はまとめ、管理だけの往復を作らない。
+2. 読むのは `HANDOFF.md`・`AGENTS.md` 冒頭・対象章のJSON/前後だけ。巨大なHTML・全章JSON・過去ログを全文投入しない。
+3. **詰め込み禁止**：第Ⅱ部は **1回につき1〜2節または小規模1章** に限定する。複数章の一括量産を禁止し、必ず `python-yomu-author` の一次資料確認→設計→縦断制作→スコア監査の順で進める。
 
 ## 絶対禁止事項
-- 第Ⅱ部・独立情報数学の制作
+- 未承認範囲（現在のロックで除外されている章・独立情報数学）の改訂
 - 正式公開、`main` 統合、`gh-pages` 更新（別途明示承認が必要）
-- `RECOVERY-LOCK.json` / `check_lock.py` / `.agents/skills/` の変更
+- `.agents/skills/` の直接変更（スキル正本は `docs/education/r8/recovery/antigravity-skills/`）
 - 独立AI審査・別AIへの審査依頼・ChatGPTへの定期審査依頼
 - `debug.log` や一時成果物のコミット
 
-## 省消費と検査の使い分け
-- 機械的な抽出・集計・置換検証は既存Pythonスクリプト（または最小限の補助スクリプト）で行う。
+## 必須検査（Windowsはメモリ8GB配慮で逐次実行）
 - 文書だけの更新では全HTMLビルド・ブラウザ検査を省略（`check_lock.py` のみ必須）。
-- 教材・UI・Runner変更時のみ逐次で実行:
+- 教材・UI・Runner・用語変更時:
   1. `python docs/education/r8/recovery/check_lock.py`
   2. `python docs/education/r8/recovery/build_remix.py <scratch_out>`
-  3. `python docs/education/r8/recovery/check_openings.py --max-flagged 0 <built_html>`
-  4. `python docs/education/r8/recovery/test_review_fixes.py <built_html>`（利用時）
-  5. `python docs/education/r8/recovery/test_remix.py <built_html>`
-- Windows環境ではメモリ8GB配慮で逐次実行。`git` 操作は `C:\Program Files\Git\cmd` を確認。
+  3. `python docs/education/r8/recovery/audit_part2_depth.py <built_html>`（新規・改訂章は赤点0件必須。スコアカード実数値を報告に必ず添付）
+  4. `python docs/education/r8/recovery/check_openings.py --max-flagged 0 <built_html>`
+  5. `python docs/education/r8/recovery/test_review_fixes.py <built_html>`
+  6. `python docs/education/r8/recovery/test_remix.py <scratch_out>` および該当 `test_part2_*.py`
+- `git` 操作は `C:\Program Files\Git\cmd` を確認。
 
 ## 完了・引き継ぎの4区分（混同禁止）
 終了報告と `HANDOFF.md` では必ず次を分ける。
 1. **制作保存**: `rebuild/r8` のコミットID
-2. **ビルド**: 生成HTMLのSHA256・検査結果
-3. **学習体験**: 著者点検・実ブラウザ・実Pythonのどれを実施し、どれが未実施か
-4. **利用者に届く版**: 私的試読HTMLのパス（`gh-pages` は未反映であることを明記）
+2. **ビルド**: 生成HTMLのSHA256・`audit_part2_depth.py` スコアカード実数値
+3. **学習体験**: 著者点検・実ブラウザ・実Python・スクショ目視のどれを実施し、どれが未実施か
+4. **利用者に届く版**: 私的試読HTMLのパス（`gh-pages` 未反映を明記）
 
 終了時は推奨思考レベル（低・中・高）と理由、および「R8を再開してください」を含むコピー可能な次工程指示を添える。

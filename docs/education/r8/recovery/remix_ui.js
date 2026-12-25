@@ -113,6 +113,7 @@
           type: 'lesson',
           sections: [sid],
           primaryIdx: li,
+          preferredTerms: [...(unit?.newTerms || []), ...(unit?.sections?.[sid]?.terms || [])],
         };
         displayPages.push(pageObj);
         part2Pages.push(pageObj);
@@ -153,6 +154,7 @@
           sections: [],
           chapterCheck: chkPage.id,
           primaryIdx: firstLi,
+          preferredTerms: [...(unit?.newTerms || [])],
         };
         displayPages.push(chkPage, supPage);
         part2Pages.push(chkPage, supPage);
@@ -869,11 +871,11 @@
   };
   function applyPageGlossaryLinks(page, proseRoot) {
     if (!proseRoot || typeof terms === 'undefined' || typeof makeTermLink !== 'function') return [];
-    const forbidden = 'h1,h2,h3,h4,h5,h6,summary,pre,svg,button,a,[data-no-term],.demo,.edu-terminal,.exercise,.remix-fast-banner,.remix-part2-notice,.remix-part-complete,.line-guide,.remix-page-terms,.r8-interactive' + (page.type==='chapter-supplement' ? '' : ',.r8-faq');
+    const forbidden = 'h1,h2,h3,h4,h5,h6,summary,pre,svg,button,a,[data-no-term],.demo,.edu-terminal,.exercise,.remix-fast-banner,.remix-part2-notice,.remix-part-complete,.line-guide,.remix-page-terms,.r8-interactive' + ((page.type==='chapter-supplement' || page.kind==='part2-supp') ? '' : ',.r8-faq');
     // 本文を優先。部・章の案内で、実際の本文の初出を消費しない。
     const roots = [...proseRoot.querySelectorAll('#lesson-prose'), ...proseRoot.querySelectorAll('.remix-part-intro,.remix-chapter-intro,.goal,.r8-subsec-goal')];
     const linked = new Set(), linkedLabels = new Set();
-    const preferred = new Set(page.sections.flatMap(sid => lessons[idxBySid.get(sid)]?.terms || []));
+    const preferred = new Set([...(page.preferredTerms || []), ...page.sections.flatMap(sid => lessons[idxBySid.get(sid)]?.terms || [])]);
     const labelOf = name => name.replace(/[（(][^）)]*[）)]/g, '').trim();
     const byLabel = new Map();
     const add = (id,label) => {
@@ -2772,6 +2774,7 @@ function restoredFirstDemo(kind,d) {
       const [cId, tid] = (btn.getAttribute('data-unit-supp') || '').split(':');
       btn.addEventListener('click', () => goUnitSupplement(cId || page.chId, tid));
     });
+    applyPageGlossaryLinks(page, main);
 
     mountB01Widget(main, spec.widget);
 
@@ -2914,6 +2917,7 @@ function restoredFirstDemo(kind,d) {
       art.append(links); list.append(art);
     });
     main.append(list);
+    applyPageGlossaryLinks(page, main);
     appendFooterAndGuards(main, page);
     if (topicId && spec.topics.some((t) => t.id === topicId)) {
       document.getElementById('supp-' + topicId)?.scrollIntoView({ block: 'start' });
