@@ -25,7 +25,7 @@ description: >-
 
 ## 退行防止ルール
 - ロック対象資産（`docs/education/r8/prototype/*`, `RECOVERY-LOCK.json`, `check_lock.py`, `.agents/skills/`）を変更しない。
-- 第Ⅱ部・独立情報数学・既存ID（`stable_id` / `id`）・学習記録形式を凍結保全する。
+- `RECOVERY-LOCK.json` で未承認とされている章（現行は `B07〜B14`）・独立情報数学・既存ID（`stable_id` / `id`）・学習記録形式を凍結保全する。
 - 同等以上の機能が現行で表示・動作しているなら二重追加しない。
 - 欠落を見つけたら1か所だけ直さず、同じ仕組み（レンダラー未呼出、データ未接続、旧ID不一致など）で影響する他節もまとめて確認する。
 

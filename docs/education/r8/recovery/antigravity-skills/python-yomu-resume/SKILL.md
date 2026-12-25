@@ -29,7 +29,7 @@ description: >-
   4. `python docs/education/r8/recovery/check_openings.py --max-flagged 0 <built_html>`
   5. `python docs/education/r8/recovery/test_review_fixes.py <built_html>`
   6. `python docs/education/r8/recovery/test_remix.py <scratch_out>` および該当 `test_part2_*.py`
-- `git` 操作は `C:\Program Files\Git\cmd` を確認。
+- `git` 操作は `C:\Program Files\Git\cmd` を確認。Windows PowerShell では長いワンライナーを避け `scratch/*.py` に書き出して実行する。PC休止等でビルドが途中停止した場合は `git worktree prune` のうえ `build_remix.py` を単体再実行する。
 
 ## 完了・引き継ぎの4区分（混同禁止）
 終了報告と `HANDOFF.md` では必ず次を分ける。
