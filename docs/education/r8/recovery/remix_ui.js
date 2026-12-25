@@ -582,7 +582,7 @@
           {
             id: 'B',
             title: '第Ⅱ部 ソフトウェア開発とAI協働',
-            note: '第1〜3章（B01〜B03）は3段構成で制作済み。第4〜14章（B04〜B14）は順次制作前の固定参照資産です。',
+            note: '第1〜6章（B01〜B06）は3段構成で制作済み。第7〜14章（B07〜B14）は順次制作前の固定参照資産です。',
           },
         ];
         partDefs.forEach((part) => {
@@ -606,7 +606,7 @@
           const pCount = document.createElement('span');
           pCount.className = 'remix-part-count';
           if (part.id === 'B') {
-            pCount.textContent = `B01〜03制作済 / B04〜14固定`;
+            pCount.textContent = `B01〜06制作済 / B07〜14固定`;
             pCount.classList.add('is-frozen');
           } else {
             pCount.textContent = `${totalPages}ページ＋補足16`;
@@ -2655,6 +2655,61 @@ function restoredFirstDemo(kind,d) {
       );
       draw('初期状態：コミット B から trial を分岐する直前です。');
       box.append(controls, grid, out);
+    } else if (widget.kind === 'tradeoff-sim') {
+      const cases = {
+        flat: { label: '平らな売上表（Excelで開きたい）', rec: 'CSV', why: '行と列だけの構造で、人間が表計算ソフトでそのまま開けるため保守負担が最小です。', warn: '数値の型情報は失われるため、読み込み時に int() 変換と検証が必須です。' },
+        nested: { label: '設定・入れ子の注文明細', rec: 'JSON', why: 'リストや辞書を入れ子のまま表現でき、Web API や Python との受け渡しが自然です。', warn: '複数人が同時に書き換える用途ではファイル破損に注意します。' },
+        concurrent: { label: '複数表の関連検索・安全な更新', rec: 'SQLite（DB）', why: '検索条件・重複制約・途中失敗時の巻き戻し（トランザクション）を安全に扱えます。', warn: 'テキストエディタでそのまま開く用途には向きません。' },
+      };
+      const controls = r8el('div', 'r8-b01-controls');
+      const out = r8el('div', 'r8-b01-output is-ok');
+      const btns = [];
+      function pick(k) {
+        const c = cases[k];
+        btns.forEach(([bk, b]) => b.setAttribute('aria-pressed', String(bk === k)));
+        out.innerHTML = `<strong>おすすめ候補：${esc(c.rec)}</strong><br>${esc(c.why)}<br><small>注意点：${esc(c.warn)}</small>`;
+      }
+      for (const k of ['flat', 'nested', 'concurrent']) {
+        const b = r8button(cases[k].label, () => pick(k));
+        btns.push([k, b]); controls.append(b);
+      }
+      pick('flat');
+      box.append(controls, out);
+    } else if (widget.kind === 'refactor-sim') {
+      const steps = [
+        { label: '① 整理前', code: 'def a(p): return p + p // 10\ndef b(p): return p + p // 10', res: 'テスト: 未整備（税率変更のたびに2か所直す必要あり）', cls: 'is-err' },
+        { label: '② テスト固定', code: 'assert a(100)==110 and a(0)==0\nassert b(100)==110 and b(0)==0', res: 'テスト: 合格（整理前の外部動作を安全網として固定）', cls: 'is-ok' },
+        { label: '③ 共通関数へ抽出', code: 'def with_tax(p): return p + p // 10\ndef a(p): return with_tax(p)\ndef b(p): return with_tax(p)', res: 'テスト: 全件一致（外部動作不変のまま重複を解消）', cls: 'is-ok' },
+        { label: '④ 差分確認・保存', code: 'git diff で「外部契約・テスト期待値が変わっていないか」点検', res: '安全な単独コミットとして記録完了（機能変更とは分離）', cls: 'is-ok' },
+      ];
+      const controls = r8el('div', 'r8-b01-controls');
+      const out = r8el('div', 'r8-b01-output');
+      const btns = [];
+      function show(idx) {
+        const s = steps[idx];
+        btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+        out.className = 'r8-b01-output ' + s.cls;
+        out.innerHTML = `<pre style="margin:0 0 6px;white-space:pre;overflow-x:auto;">${esc(s.code)}</pre><strong>${esc(s.res)}</strong>`;
+      }
+      steps.forEach((s, i) => { const b = r8button(s.label, () => show(i)); btns.push(b); controls.append(b); });
+      show(0);
+      box.append(controls, out);
+    } else if (widget.kind === 'test-oracle-sim') {
+      const controls = r8el('div', 'r8-b01-controls');
+      const out = r8el('div', 'r8-b01-output');
+      const b1 = r8button('甘いテスト（6000円のみ）', () => {
+        b1.setAttribute('aria-pressed', 'true'); b2.setAttribute('aria-pressed', 'false');
+        out.className = 'r8-b01-output is-ok';
+        out.innerHTML = '<strong>結果：1/1 合格（PASS） ― しかしバグを見逃しています！</strong><br><code>discount(6000)</code> → <code>500</code>（偶然一致）。5000円未満の枝が未検証のままです。';
+      });
+      const b2 = r8button('境界テスト（4999 / 5000 / 6000円）', () => {
+        b1.setAttribute('aria-pressed', 'false'); b2.setAttribute('aria-pressed', 'true');
+        out.className = 'r8-b01-output is-err';
+        out.innerHTML = '<strong>結果：2/3 合格、1件失敗（FAIL） ― バグを検出！</strong><br><code>discount(4999)</code> の期待値は <code>0</code> ですが、実際は <code>500</code> を返していました。';
+      });
+      controls.append(b1, b2);
+      b1.click();
+      box.append(controls, out);
     }
     container.append(box);
   }

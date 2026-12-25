@@ -1,0 +1,223 @@
+{
+  "schema": "r8-part2-unit-v1",
+  "chapterId": "B04",
+  "chNum": 4,
+  "title": "要求・仕様・設計判断",
+  "partIntroHtml": "",
+  "chapterIntroHtml": "<p>第1〜3章で、OS・環境・Gitという「安全に動かして戻せる土台」が整いました。けれどAIへいきなり「売上を便利に集計するアプリを作って」と頼むと、動くけれど<strong>本当に欲しかった条件（返品の扱い・空データ・元ファイル保護）が抜けたコード</strong>が出てきます。</p><p>この章では、コードを書かせる前に決めるべき <strong>①誰のどんな問題か（要件） → ②完了の判定基準（受入基準） → ③データモデルと境界 → ④設計案の比較 → ⑤検証可能な作業分解 → ⑥生成前レビュー</strong> を順に身に付けます。</p>",
+  "sections": {
+    "requirements": {
+      "num": "4.1",
+      "pageIntro": "AIへ「便利な道具を作って」と曖昧に頼むと失敗する理由を整理し、利用者の目的・要件・実装手段・未確定条件を切り分けます。",
+      "bridgeHtml": "<p>第1〜3章では環境と履歴を安全に管理する仕組みを見ました。しかし、土台が完璧でも<strong>「そもそも何を作るか」が曖昧なまま</strong>では、AIは推測で仕様を勝手に決めてしまいます。この節では、設計の一番上流にある「要件」の整理を学びます。</p><p>日常でたとえるなら、大工さんに「いい家を作って」とだけ頼むのではなく、「家族4人が住む」「冬に暖かくしたい」「予算はいくらまで」といった<strong>満たすべき条件（要件）</strong>を先に決めるのと同じです。木造か鉄骨かは「手段」であり、最初から混同しません。</p>",
+      "diagramHtml": "<p>下の図は、ぼんやりした相談からコード実装へ進む4段階です。左から右へ具体化され、各段階のあいだに確認が入る流れを追ってください。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 640 142\" width=\"640\" height=\"142\" role=\"img\" aria-label=\"目的から要件・受入基準・設計・実装へ具体化する流れ図\"><rect x=\"10\" y=\"24\" width=\"136\" height=\"92\" rx=\"8\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.5\"/><text x=\"78\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">1. 目的・課題</text><text x=\"78\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1f2933\">誰が何に困っているか</text><text x=\"78\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"#3a4c5a\">例: 毎日の手計算</text><line x1=\"146\" y1=\"70\" x2=\"174\" y2=\"70\" stroke=\"#1d5d82\" stroke-width=\"2\" marker-end=\"url(#b4r-a)\"/><rect x=\"176\" y=\"24\" width=\"138\" height=\"92\" rx=\"8\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.5\"/><text x=\"245\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#5c3d06\">2. 要件・制約</text><text x=\"245\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">入力・出力・禁止事項</text><text x=\"245\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c5308\">例: 元CSVを保護</text><line x1=\"314\" y1=\"70\" x2=\"342\" y2=\"70\" stroke=\"#b7791f\" stroke-width=\"2\" marker-end=\"url(#b4r-a)\"/><rect x=\"344\" y=\"24\" width=\"138\" height=\"92\" rx=\"8\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.5\"/><text x=\"413\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#164b2c\">3. 受入基準・設計</text><text x=\"413\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">正常/境界の期待結果</text><text x=\"413\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"#164b2c\">データ形と分割</text><line x1=\"482\" y1=\"70\" x2=\"510\" y2=\"70\" stroke=\"#237043\" stroke-width=\"2\" marker-end=\"url(#b4r-a)\"/><rect x=\"512\" y=\"24\" width=\"118\" height=\"92\" rx=\"8\" fill=\"#f7fafc\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"571\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">4. 実装・確認</text><text x=\"571\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">小さく作って検証</text><text x=\"571\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">Gitで差分管理</text><defs><marker id=\"b4r-a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0,7 3.5,0 7\" fill=\"#1d5d82\"/></marker></defs></svg><figcaption>上流で曖昧さを潰すほど、後工程の手直しやAIの誤生成を減らせる</figcaption></figure>",
+      "afterHtml": "<div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B04:req-vs-solution\">要件（何を）と実装手段（どう作るか）の分離</button></div>",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": ["req-vs-solution"]
+    },
+    "acceptance": {
+      "num": "4.2",
+      "pageIntro": "「できたら教えて」という曖昧な完了ではなく、コードを実行する前に仕様から期待結果を決める「受入基準」の作り方を確かめます。",
+      "bridgeHtml": "<p>前の節で要件を書き出しましたが、要件だけでは「0件のときはどうする？」「数字以外が入ったら止める？」といった境界で意見が割れます。そこで、<strong>完成したかどうかを誰でも同じ基準で判定できるチェックリスト（受入基準）</strong>を先に決めます。</p>",
+      "diagramHtml": "",
+      "afterHtml": "<div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B04:acceptance-table\">受入基準をテスト表へ落とす型</button></div>",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": ["acceptance-table"]
+    },
+    "design-model": {
+      "num": "4.3",
+      "pageIntro": "同じ名前のデータでも混ざらないよう、ID・必須項目・状態・制約を先に決める「データモデル」と処理の境界設計を学びます。",
+      "bridgeHtml": "<p>受入基準が固まったら、いきなり関数を書き並べる前に「<strong>どんな項目をどんな制約で持つか</strong>」を決めます。データ構造が整理されていれば、処理コードはずっと短くバグの少ない形になります。</p>",
+      "diagramHtml": "",
+      "afterHtml": "<div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B04:data-model-keys\">ID・一意性・状態制約の設計パターン</button></div>",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": ["data-model-keys"]
+    },
+    "tradeoffs": {
+      "num": "4.4",
+      "pageIntro": "「いつも最強の技術を使えばよい」ではなく、規模・データの形・変更のしやすさ・保守負担から設計案を比べるトレードオフ判断を学びます。",
+      "bridgeHtml": "<p>設計には「すべての場面で100点になる唯一の正解」はありません。CSVで十分な小さな集計に巨大なデータベースを持ち込むと保守が大変になり、逆に複雑な入れ子データをCSVだけで無理に表すとバグが増えます。</p>",
+      "diagramHtml": "",
+      "afterHtml": "<div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B04:tradeoff-matrix\">CSV・JSON・SQLiteの選び方と境界</button></div>",
+      "widget": {
+        "kind": "tradeoff-sim",
+        "title": "操作図解｜要件の性質から保存形式を比較する",
+        "desc": "扱いたいデータの性質を選ぶと、CSV・JSON・SQLite の向き不向きとトレードオフを確認できます。"
+      },
+      "runnerExamples": [],
+      "reviewAnchors": ["tradeoff-matrix"]
+    },
+    "plan": {
+      "num": "4.5",
+      "pageIntro": "大きな仕事をAIへ丸投げせず、依存関係と完了条件が明確な「検証可能な小さなタスク」へ分解する計画法を学びます。",
+      "bridgeHtml": "<p>設計の方向性が決まっても、最初から10ファイル分を一気にAIへ生成させると、どこか1か所で失敗したときに原因を探せなくなります。<strong>1段ずつ動作とテストを確かめられる大きさへ分解する</strong>のが安全です。</p>",
+      "diagramHtml": "",
+      "afterHtml": "",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": ["req-vs-solution"]
+    },
+    "design-review": {
+      "num": "4.6",
+      "pageIntro": "コードを書く前に「不足要件・未確定条件・設計の矛盾・検証可能性」を点検する設計レビューの視点を総合確認します。",
+      "bridgeHtml": "<p>ここまでの4.1〜4.5をつなげて、<strong>コード生成を始める前の最終チェック</strong>を行います。実装後に設計ミスに気づくより、この段階で1つ見つけるほうが手戻りははるかに小さく済みます。</p>",
+      "diagramHtml": "",
+      "afterHtml": "",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": ["acceptance-table"]
+    }
+  },
+  "chapterCheck": {
+    "id": "B04-check",
+    "num": "4.7",
+    "title": "第4章 章末演習（統合6問）",
+    "pageIntro": "要件と手段の分離、受入基準、データモデル、トレードオフ比較、作業分解、AI提案設計の監査を6問で確認します。",
+    "summaryHtml": "<ul><li><strong>要件（何を）と手段（どう作るか）を分ける</strong>：未確定条件をAIに推測させない。</li><li><strong>受入基準は実行前に仕様から決める</strong>：0件・不正値・元データ保護も必ず含める。</li><li><strong>同名の区別はIDで</strong>：名前ではなく重複しない識別子を使う。</li><li><strong>設計に絶対の正解はない</strong>：規模とデータ構造に釣り合った方式を選ぶ。</li></ul>",
+    "questions": [
+      {
+        "id": "B04-Q1",
+        "kind": "横断・要件分離",
+        "required": true,
+        "question": "次の文のうち、「実装手段」ではなく「利用者の要件（満たすべき条件）」に当たるものはどれですか？",
+        "options": [
+          "必ず最新の外部クラウドDBを契約して使う",
+          "記録を外部へ送信せず、元のCSVファイルを変更しないまま1日分の売上合計を確認できる",
+          "プログラム全体を1つの巨大なクラスで書く"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。クラウドDBの契約は実装手段の一つであり、外部送信禁止などの目的と矛盾する場合もあります。",
+          "正解です。何を満たし、何を禁止するかという利用者の価値・制約が要件です。",
+          "正解は2番目です。クラス設計は実装の内部構造（手段）です。"
+        ],
+        "reviewTargets": ["requirements"]
+      },
+      {
+        "id": "B04-Q2",
+        "kind": "予測・受入基準",
+        "required": true,
+        "question": "「入金は正、返金は負の整数円で合計。データ行0件なら0、数字でない行があれば結果を出さずエラー」という仕様の受入基準として、<strong>不十分な例</strong>はどれですか？",
+        "options": [
+          "入金500円と返金200円 → 合計300円",
+          "データ行0件 → 合計0円、'abc' を含む → エラー終了",
+          "コードを実行して出た値をそのまま期待値として書き写す"
+        ],
+        "correct": 2,
+        "feedback": [
+          "正解は3番目です。これは正負混在の妥当な受入基準です。",
+          "正解は3番目です。空データと不正入力の両方を仕様どおりに確認しています。",
+          "正解です。コードの出力をそのまま期待値にすると、コードの誤りを永久に見抜けません。期待値は必ずコード実行前に仕様から決めます。"
+        ],
+        "reviewTargets": ["acceptance"]
+      },
+      {
+        "id": "B04-Q3",
+        "kind": "比較・データモデル",
+        "required": true,
+        "question": "同じ「点検」という作業名が2件登録される可能性があるとき、それぞれの完了状態（True/False）を正しく区別するための設計はどれですか？",
+        "options": [
+          "作業名（name）だけを辞書のキーにする",
+          "重複しない固有ID（例: R-01, R-02）をキーにして、作業名と完了状態を記録する",
+          "完了した作業は名前を毎回書き換える"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。作業名をキーにすると2件目が1件目を上書きしてしまいます。",
+          "正解です。同じ名前でも別対象を確実に区別できるよう、一意な識別子（ID）を持たせます。",
+          "正解は2番目です。名前を変えると表示や集計の一貫性が崩れます。"
+        ],
+        "reviewTargets": ["design-model"]
+      },
+      {
+        "id": "B04-Q4",
+        "kind": "トレードオフ判断",
+        "required": true,
+        "question": "「1日1回、表計算ソフトで開いて確認したい平らな品名・個数の記録」を保存するとき、もっとも釣り合いの取れた選択はどれですか？",
+        "options": [
+          "CSV（表計算ソフトでそのまま開けて扱いやすい）",
+          "複数台の分散データベースを新規構築する",
+          "独自の暗号化バイナリ形式を一から発明する"
+        ],
+        "correct": 0,
+        "feedback": [
+          "正解です。単純な行と列で表計算ソフトとも相性がよいなら、CSVは運用負担が小さく合理的です。",
+          "正解は1番目です。規模に対して複雑さと保守コストが過剰になります。",
+          "正解は1番目です。表計算ソフトで開けなくなり要件に反し、バグのリスクも増えます。"
+        ],
+        "reviewTargets": ["tradeoffs"]
+      },
+      {
+        "id": "B04-Q5",
+        "kind": "作業分解",
+        "required": true,
+        "question": "「CSV読込み → 検証 → 集計 → JSON保存」の道具をAIと作るとき、手戻りと原因調査を最も楽にする進め方はどれですか？",
+        "options": [
+          "全部まとめて1回の指示で完成させ、最後の結果だけ見る",
+          "A:入力契約 → B:検証と集計（単体テスト） → C:保存処理 のように検証可能な小単位に分けて進める",
+          "保存処理から先に作って、入力の列名は最後に考える"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。一気に生成すると、失敗したときにどの段階の問題か切り分けにくくなります。",
+          "正解です。依存関係の順（契約→核となるロジック→I/O）に小さく作って都度検証すると安全です。",
+          "正解は2番目です。入力契約が決まらないまま保存を作ると手戻りが増えます。"
+        ],
+        "reviewTargets": ["plan"]
+      },
+      {
+        "id": "B04-Q6",
+        "kind": "AI設計レビュー監査",
+        "required": true,
+        "question": "AIが設計案として「1件ごとに空文字を黙って0円に直し、同名ファイルがあれば自動で上書きする集計ツール」を提案しました。コード生成前に指摘すべき最重要点はどれですか？",
+        "options": [
+          "問題なし。エラーが出ないので親切な設計",
+          "空文字を0円扱いすると入力ミスを見逃し、自動上書きすると過去データを消すため、仕様に明示的な合意がない限り止めて確認すべき",
+          "ツール名が短すぎるので変更すべき"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。「エラーを出さずに動く」ことが仕様と合っているとは限りません。サイレントにデータを歪めたり消したりする設計は最も危険です。",
+          "正解です。異常データの扱い（拒否か除外か）と既存出力の扱い（上書き禁止か別名保存か）は、コード生成前に利用者と確定させる必須条件です。",
+          "正解は2番目です。重要なのはデータの正しさと安全性です。"
+        ],
+        "reviewTargets": ["design-review", "acceptance"]
+      }
+    ]
+  },
+  "supplement": {
+    "id": "SUP-B04",
+    "num": "4.補",
+    "title": "第4章 補足学習（任意）",
+    "intro": "要件と手段の切り分け・受入基準テスト表・ID設計・保存形式トレードオフを深掘りします。",
+    "topics": [
+      {
+        "id": "req-vs-solution",
+        "title": "要件（何を）と実装手段（どう作るか）の分離",
+        "sids": ["requirements", "plan"],
+        "html": "<p>AIへ依頼するときに起きやすい失敗は、<strong>目的がまだ曖昧なのに特定の技術や画面構成だけ先に指定してしまう</strong>ことです。</p><table><thead><tr><th>分類</th><th>例</th><th>確認ポイント</th></tr></thead><tbody><tr><td>目的・課題</td><td>毎日の集計作業と転記ミスを減らしたい</td><td>誰のどんな負担を解くか</td></tr><tr><td>要件・制約</td><td>外部送信禁止・元CSV不変・負数はエラー</td><td>合格/不合格を判定できる言葉か</td></tr><tr><td>実装手段</td><td>Python + CSV/JSON、CLI、SQLite</td><td>要件に対して過剰・不足がないか</td></tr></tbody></table>"
+      },
+      {
+        "id": "acceptance-table",
+        "title": "受入基準をテスト表へ落とす型",
+        "sids": ["acceptance", "design-review"],
+        "html": "<p>受入基準は「うまく動くこと」ではなく、<strong>具体的な入力 → 期待する出力/例外</strong>の表で書くとAIとの認識ズレをなくせます。</p><table><thead><tr><th>区分</th><th>入力</th><th>期待結果（実行前に決定）</th></tr></thead><tbody><tr><td>正常系</td><td><code>500, -200</code></td><td><code>300</code></td></tr><tr><td>空入力</td><td>データ行0件</td><td><code>0</code></td></tr><tr><td>不正値</td><td><code>abc</code> / 空文字</td><td>結果を出さずエラー停止</td></tr><tr><td>元データ保護</td><td>処理後の入力CSV</td><td>処理前と内容が完全一致</td></tr></tbody></table>"
+      },
+      {
+        "id": "data-model-keys",
+        "title": "ID・一意性・状態制約の設計パターン",
+        "sids": ["design-model"],
+        "html": "<p>現実の世界では「同姓同名」「同じ商品名」「同じ日付の複数件」が当たり前に起きます。<strong>人間が読みやすい名前（表示用）</strong>と、<strong>機械が一意に区別するID（識別用）</strong>を分けるのが設計の基本です。</p><ul><li><code>id</code>：重複しない文字列や連番（変更しない）</li><li><code>name</code>：表示用の名前（重複しても構わない）</li><li><code>done</code>：状態を明確な型（<code>bool</code> や限定された文字列）で制約する</li></ul>"
+      },
+      {
+        "id": "tradeoff-matrix",
+        "title": "CSV・JSON・SQLiteの選び方と境界",
+        "sids": ["tradeoffs"],
+        "html": "<p>保存形式は「一番すごそうなもの」ではなく、<strong>データの形・読む人・同時更新の有無</strong>で選びます。</p><table><thead><tr><th>形式</th><th>得意な場面</th><th>苦しくなる境界</th></tr></thead><tbody><tr><td>CSV</td><td>平らな表・Excel等で人間が直接開く</td><td>入れ子構造・数値/文字の型区別・複数表結合</td></tr><tr><td>JSON</td><td>設定・入れ子構造・APIやWebとの受け渡し</td><td>巨大データの部分更新・同時書き込み</td></tr><tr><td>SQLite</td><td>複数表の関連・検索・安全な更新（トランザクション）</td><td>人間がテキストエディタで直接読む用途</td></tr></tbody></table>"
+      }
+    ]
+  }
+}

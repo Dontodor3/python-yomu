@@ -1,0 +1,199 @@
+{
+  "schema": "r8-part2-unit-v1",
+  "chapterId": "B06",
+  "chNum": 6,
+  "title": "テスト・デバッグ・品質",
+  "partIntroHtml": "",
+  "chapterIntroHtml": "<p>第4章で「何を作るか」、第5章で「外部動作を変えずに整えるには安全網（テスト）が要る」ことを見ました。しかしテストにも「甘すぎてバグを見逃すテスト」や「期待値そのものが間違っているテスト」があります。</p><p>この章では、<strong>①単体・結合・受入・回帰テストの使い分け</strong> → <strong>②テスト自身の品質とカバレッジの限界</strong> → <strong>③テストを自動収集して実行する仕組み（pytest）</strong> を体系的に学びます。</p>",
+  "sections": {
+    "test-level": {
+      "num": "6.1",
+      "pageIntro": "1つの関数だけ確かめる「単体テスト」、組み合わせを確かめる「結合テスト」、利用者仕様を確かめる「受入テスト」、修正後の退行を防ぐ「回帰テスト」を整理します。",
+      "bridgeHtml": "<p>第5章でリファクタリングには安全網が必要だと学びました。では、テストは全部「アプリ全体を最初から最後まで動かす」だけでよいのでしょうか。範囲の広すぎるテストは遅くて原因を絞りにくいため、<strong>目的に合わせてテストの階層を使い分けます</strong>。</p>",
+      "diagramHtml": "<p>下の図は、よくあるテストの階層（ピラミッド）です。下段ほど小さく速く原因特定しやすく、上段ほど実際の利用者体験に近い確認になります。</p><figure class=\"remix-figure\"><svg viewBox=\"0 0 600 175\" width=\"600\" height=\"175\" role=\"img\" aria-label=\"単体・結合・受入テストの階層図\"><polygon points=\"300,16 390,64 210,64\" fill=\"#fff6e0\" stroke=\"#b7791f\" stroke-width=\"1.6\"/><text x=\"300\" y=\"52\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#5c3d06\">受入・E2E（少数）</text><polygon points=\"204,70 396,70 462,114 138,114\" fill=\"#e7f2f8\" stroke=\"#1d5d82\" stroke-width=\"1.6\"/><text x=\"300\" y=\"97\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14364a\">結合テスト（関数やファイル連携）</text><polygon points=\"132,120 468,120 536,162 64,162\" fill=\"#e6f7ed\" stroke=\"#237043\" stroke-width=\"1.6\"/><text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#164b2c\">単体テスト（1関数・境界値・多数・高速）</text></svg><figcaption>回帰テストはこれらを「修正のたびに再実行して退行がないか確かめる」役割を指す</figcaption></figure>",
+      "afterHtml": "<div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B06:test-levels-table\">単体・結合・受入・回帰の使い分け表</button></div>",
+      "widget": null,
+      "runnerExamples": [],
+      "reviewAnchors": ["test-levels-table"]
+    },
+    "test-quality": {
+      "num": "6.2",
+      "pageIntro": "「テストが全部緑（合格）だから完璧！」と思い込む危険を知り、検査不足・期待値誤り・カバレッジ（実行率）の限界を見抜く目を養います。",
+      "bridgeHtml": "<p>前の節でテストの種類を分けましたが、テストがあれば何でも安全とは限りません。AIが「実装もテストも両方書いて全部合格しました！」と言うとき、<strong>テスト側が甘くてバグを素通りしている</strong>ことがよくあります。</p>",
+      "diagramHtml": "",
+      "afterHtml": "<div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B06:coverage-limits\">カバレッジ100%でもバグが残る理由</button><button type=\"button\" data-unit-supp=\"B06:ai-test-audit\">AIが生成したテストの監査ポイント</button></div>",
+      "widget": {
+        "kind": "test-oracle-sim",
+        "title": "操作図解｜甘いテスト vs 境界テスト（バグの見逃し体験）",
+        "desc": "誤って常に500円を返す discount() に対して、「6000円だけ試す甘いテスト」と「境界値を含むテスト」を切り替え、結果の違いを確かめてください。"
+      },
+      "runnerExamples": [],
+      "reviewAnchors": ["coverage-limits", "ai-test-audit"]
+    },
+    "pytest-use": {
+      "num": "6.3",
+      "pageIntro": "テスト関数が増えてきたときに自動で探して実行し、失敗一覧と原因を見やすく報告してくれる「テストランナー（pytest等）」の考え方を理解します。",
+      "bridgeHtml": "<p>第Ⅰ部第13章では <code>assert</code> を自分で呼び出しましたが、テストが50個・100個になると、1個目の失敗で止まって残りが確認できないのが不便です。テストランナー（<code>pytest</code> など）は、<strong>①<code>test_</code> で始まる関数を自動収集 → ②すべて独立に実行 → ③合格/失敗をまとめて報告</strong>してくれます。</p>",
+      "diagramHtml": "",
+      "afterHtml": "<div class=\"r8-detail-links\"><strong>さらに詳しく（任意）</strong><button type=\"button\" data-unit-supp=\"B06:pytest-basics\">pytestの収集ルール・標準unittestとの違い</button></div>",
+      "widget": null,
+      "runnerExamples": [
+        {
+          "title": "簡易テストランナー（収集→独立実行→集計報告）を体験する",
+          "task": "pytest（外部ツール）を使わなくても、テスト関数を全部実行して合格・失敗を一覧にする仕組みは標準Pythonだけで書けます。1件目の失敗で止まらず最後まで報告する動きを確認しましょう。",
+          "code": "def discount(amount):\n    # わざと境界バグ入り（5000円未満でも500円返してしまう）\n    if amount >= 5000:\n        return 500\n    return 500\n\ndef test_over(): assert discount(6000) == 500\ndef test_exact(): assert discount(5000) == 500\ndef test_below(): assert discount(4999) == 0\n\ntests = [test_over, test_exact, test_below]\nfor fn in tests:\n    try:\n        fn()\n        print('PASS', fn.__name__)\n    except AssertionError:\n        print('FAIL', fn.__name__)"
+        }
+      ],
+      "reviewAnchors": ["pytest-basics"]
+    }
+  },
+  "chapterCheck": {
+    "id": "B06-check",
+    "num": "6.4",
+    "title": "第6章 章末演習（統合6問）",
+    "pageIntro": "テストの階層、境界バグの見逃し、カバレッジの限界、テストの独立性、pytest収集ルール、AI生成テスト監査を6問で確認します。",
+    "summaryHtml": "<ul><li><strong>テストの階層を分ける</strong>：単体（速い・原因特定）・結合（連携）・受入（仕様一致）・回帰（退行防止）。</li><li><strong>緑（合格）≠ バグゼロ</strong>：期待値の誤りや境界抜けを疑う。</li><li><strong>カバレッジは「通った割合」</strong>であり、「正しさを確認した割合」ではない。</li><li><strong>テストランナー（pytest等）</strong>は1件目の失敗で止まらず、全テストを独立実行して報告する。</li></ul>",
+    "questions": [
+      {
+        "id": "B06-Q1",
+        "kind": "比較・テスト階層",
+        "required": true,
+        "question": "<code>subtotal()</code>・<code>shipping()</code>・<code>total()</code> を組み合わせ、さらにCSV読込みから合計出力までが一貫して動くか確かめるテストはどれですか？",
+        "options": [
+          "単体テスト（subtotal だけ単体で確認）",
+          "結合テスト（複数の関数や部品の連携を確認）",
+          "コメント翻訳"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。1つの関数だけを独立に確かめるのが単体テストです。",
+          "正解です。複数の関数やモジュール・ファイル処理をつなげたときに正しく動くかを見るのが結合テストです。",
+          "正解は2番目です。コメント翻訳はテストではありません。"
+        ],
+        "reviewTargets": ["test-level"]
+      },
+      {
+        "id": "B06-Q2",
+        "kind": "バグ発見・甘いテスト",
+        "required": true,
+        "question": "「5000円以上なら割引500円、未満なら0円」の関数が間違って常に <code>return 500</code> していたのに、テスト <code>assert discount(6000) == 500</code> が合格しました。何が足りませんか？",
+        "options": [
+          "print の回数",
+          "5000円未満の境界ケース（例: 4999円 → 0円）およびちょうど境界（5000円 → 500円）の検証",
+          "変数名の長さ"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。print を増やしても期待値と分岐の確認にはなりません。",
+          "正解です。条件が成り立つ側（6000円）だけ試しても、成り立たない側の誤りを見抜けません。両側と境界値をセットで検証します。",
+          "正解は2番目です。テスト不足が根本原因です。"
+        ],
+        "reviewTargets": ["test-quality"]
+      },
+      {
+        "id": "B06-Q3",
+        "kind": "予測・カバレッジ",
+        "required": true,
+        "question": "あるテスト群で「コードカバレッジ（行実行率）が100%」と表示されました。正しい解釈はどれですか？",
+        "options": [
+          "バグが0件であることが数学的に証明された",
+          "全行が少なくとも1回は実行されたことを示すが、期待値の誤りや抜けている分岐条件のバグはまだ残り得る",
+          "以後の修正では二度とテストを実行しなくてよい"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。極端な話、assert が1つもないテストでも行を通りさえすれば100%になってしまいます。",
+          "正解です。カバレッジは「通っていない行を見つける指標」であり、正しさの保証そのものではありません。",
+          "正解は2番目です。修正のたびに回帰テストを実行して退行を防ぎます。"
+        ],
+        "reviewTargets": ["test-quality"]
+      },
+      {
+        "id": "B06-Q4",
+        "kind": "回帰テスト",
+        "required": true,
+        "question": "「境界値4999円のバグ」を直した直後に行うべきもっとも適切な確認はどれですか？",
+        "options": [
+          "4999円のテストだけ通れば、他のテスト（5000円・6000円・0円）は動かさなくてよい",
+          "修正した4999円だけでなく、以前合格していた全テストを再実行して退行がないか確かめる（回帰テスト）",
+          "元のGit履歴を削除する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。1つの修正で別の条件が壊れる（退行）ことが非常によく起きます。",
+          "正解です。以前の合格ケースも含めて一括で再確認する仕組みが回帰テストです。",
+          "正解は2番目です。履歴削除は安全性を下げるだけです。"
+        ],
+        "reviewTargets": ["test-level"]
+      },
+      {
+        "id": "B06-Q5",
+        "kind": "道具の理解・pytest",
+        "required": true,
+        "question": "pytest のようなテストランナーを使う主な利点として、もっとも適切な説明はどれですか？",
+        "options": [
+          "Pythonの文法エラーを自動で全部直してくれる",
+          "test_ で始まるテスト関数を自動収集して独立実行し、1件目の失敗で止まらず全結果と失敗箇所をまとめて報告してくれる",
+          "テストを書かなくても仕様を勝手に理解して保証する"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。テストランナーはコード修正ツールではありません。",
+          "正解です。テストの増加に耐えられるよう、収集・独立実行・一括報告を自動化します。",
+          "正解は2番目です。仕様と期待値は人間側で定義・検証する必要があります。"
+        ],
+        "reviewTargets": ["pytest-use"]
+      },
+      {
+        "id": "B06-Q6",
+        "kind": "AI生成テスト監査",
+        "required": true,
+        "question": "AIが実装コードとテストを同時に作成し「pytest全件合格」と報告してきました。テストファイルを見ると、<strong>実装コードの出力と同じ間違い（例：<code>assert shipping(2999) == 0</code>）</strong>が期待値になっていました。この問題の呼び方と対応は？",
+        "options": [
+          "全部合格しているのでそのまま本番反映してよい",
+          "「テストの期待値誤り（循環確認）」。仕様から独立に期待値を決め直し、テストと実装の両方を修正する",
+          "pytestのバグなので別のPCで実行し直す"
+        ],
+        "correct": 1,
+        "feedback": [
+          "正解は2番目です。間違った期待値に合格するテストは、バグを永久に正当化してしまいます。",
+          "正解です。AIが実装とテストを同時に書くと、実装の勘違いをテストにも写して「自己満足の合格」を作ることがあります。期待値は必ず元の仕様から独立に点検します。",
+          "正解は2番目です。テストランナーは書かれた assert を忠実に判定しただけです。"
+        ],
+        "reviewTargets": ["test-quality", "pytest-use"]
+      }
+    ]
+  },
+  "supplement": {
+    "id": "SUP-B06",
+    "num": "6.補",
+    "title": "第6章 補足学習（任意）",
+    "intro": "テスト階層の使い分け・カバレッジの限界・pytest収集ルール・AI生成テスト監査を深掘りします。",
+    "topics": [
+      {
+        "id": "test-levels-table",
+        "title": "単体・結合・受入・回帰の使い分け表",
+        "sids": ["test-level"],
+        "html": "<table><thead><tr><th>種類</th><th>確認する範囲</th><th>目的</th><th>特徴</th></tr></thead><tbody><tr><td>単体テスト</td><td>1つの関数・クラス</td><td>計算や境界条件の正しさ</td><td>高速・失敗箇所を特定しやすい</td></tr><tr><td>結合テスト</td><td>複数関数・ファイル入出力・DB連携</td><td>つなぎ目の契約一致</td><td>実際の連携ミスを検出</td></tr><tr><td>受入テスト</td><td>利用者のシナリオ全体</td><td>元の要求・受入基準を満たすか</td><td>仕様との一致を最終確認</td></tr><tr><td>回帰テスト</td><td>既存のテスト群の再実行</td><td>修正による別箇所の破壊を防ぐ</td><td>変更のたびに繰り返す</td></tr></tbody></table>"
+      },
+      {
+        "id": "coverage-limits",
+        "title": "カバレッジ100%でもバグが残る理由",
+        "sids": ["test-quality"],
+        "html": "<p>行カバレッジは「その行を1回でも通ったか」を数えるだけで、<strong>次の3つのバグはまったく見抜けません</strong>。</p><ol><li><strong>書かれていない条件の抜け</strong>（例：負数や空リストのチェック自体がコードに存在しない）</li><li><strong>境界の1つずれ</strong>（<code>&gt;</code> と <code>&gt;=</code> の取り違え）</li><li><strong>assert（期待値比較）が弱いか間違っている</strong></li></ol><p>カバレッジは「まだ一度も動かしていない危険地帯」を探す道具として活用してください。</p>"
+      },
+      {
+        "id": "pytest-basics",
+        "title": "pytestの収集ルール・標準unittestとの違い",
+        "sids": ["pytest-use"],
+        "html": "<table><thead><tr><th>比較項目</th><th>標準 <code>unittest</code></th><th>外部 <code>pytest</code></th></tr></thead><tbody><tr><td>追加インストール</td><td>不要（Python同梱）</td><td>必要（仮想環境へ <code>python -m pip install pytest</code>）</td></tr><tr><td>テストの書き方</td><td>クラス継承＋<code>self.assertEqual</code></td><td><code>test_*.py</code> 内の <code>def test_*():</code> ＋素の <code>assert</code></td></tr><tr><td>失敗時の見やすさ</td><td>標準出力</td><td>比較した左右の値を詳細表示</td></tr></tbody></table><p>※ 関数名を <code>check_calc()</code> のようにすると <code>pytest</code> の自動収集ルール（<code>test_</code> 始まり）から漏れ、<strong>「0件実行で合格」と誤認する</strong>ことがあるので、件数表示も必ず確認します。</p>"
+      },
+      {
+        "id": "ai-test-audit",
+        "title": "AIが生成したテストの監査ポイント",
+        "sids": ["test-quality"],
+        "html": "<p>AIが「テストを全部パスしました」と言ったときは、次の4点を必ず目で確認してください。</p><ol><li><strong>実行件数が0件・異常に少なくないか</strong></li><li><strong>期待値が元の仕様から独立して決められているか</strong>（実装コードの誤りを写していないか）</li><li><strong>境界値・異常系（空・0・負数・不正文字）が入っているか</strong></li><li><strong>テストを通すために本体コードを弱体化・期待値を改ざんしていないか</strong></li></ol>"
+      }
+    ]
+  }
+}
