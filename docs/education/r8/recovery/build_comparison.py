@@ -230,6 +230,9 @@ def selftest(base,cand):
         else:raise AssertionError("undetected "+mutation)
     print("PASS six destructive mutations rejected",flush=True)
 def worktree(path,ref):
+    if subprocess.run(["git","cat-file","-e",f"{ref}^{{commit}}"],cwd=ROOT,capture_output=True).returncode!=0:
+        branch="archive/r8-r7-preview-source-00e94a2" if ref==SOURCE else ("main" if ref==PUBLIC else None)
+        if branch:subprocess.run(["git","fetch","origin",branch],cwd=ROOT,check=True)
     subprocess.run(["git","worktree","add","--detach",str(path),ref],cwd=ROOT,check=True)
 def run_build(path,script):
     subprocess.run([sys.executable,script],cwd=path,check=True,timeout=480)

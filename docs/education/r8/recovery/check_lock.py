@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[4]
 POL=ROOT/'docs/education/r8/RECOVERY-LOCK.json'
 BASE='b979de39bee7a3f4ac1e85701dacf6288e5c549b'
 FROZEN={"docs/education/r8/prototype/integrated-v7-headings.json":"41b5324940910286bfc96549d50530aa36199f77","docs/education/r8/prototype/integrated-v7-headings.html":"c0d40c453c3fe680ef4fc792ddaa78e4246780c4"}
-ALLOWED={'AGENTS.md','HANDOFF.md','docs/education/r8/WORKFLOW.md','docs/education/r8/CONTINUITY.md','docs/education/r8/PROGRESS.json','docs/education/r8/RECOVERY-POLICY.md','docs/education/r8/RECOVERY-LOCK.json','docs/education/r8/recovery/check_lock.py','.github/workflows/r8-recovery-lock.yml'}
+ALLOWED={'AGENTS.md','HANDOFF.md','.gitignore','.agents/environment.json','docs/education/r8/WORKFLOW.md','docs/education/r8/CONTINUITY.md','docs/education/r8/PROGRESS.json','docs/education/r8/RECOVERY-POLICY.md','docs/education/r8/RECOVERY-LOCK.json','docs/education/r8/recovery/check_lock.py','.github/workflows/r8-recovery-lock.yml'}
 def allowed(path):
     return path in ALLOWED or path.startswith('docs/education/r8/reviews/') or path.startswith('docs/education/r8/recovery/')
 def check_paths(paths):

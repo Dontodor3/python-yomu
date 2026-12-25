@@ -210,9 +210,17 @@ def build_meta():
     }
 
 
+def ensure_source_commit():
+    """Fetch pinned R7 archive ref automatically if running in a single-branch or shallow clone."""
+    chk = subprocess.run(["git", "cat-file", "-e", f"{SOURCE}^{{commit}}"], cwd=ROOT, capture_output=True)
+    if chk.returncode != 0:
+        subprocess.run(["git", "fetch", "origin", "archive/r8-r7-preview-source-00e94a2"], cwd=ROOT, check=True)
+
+
 def main():
     out = Path(sys.argv[1]).resolve()
     out.mkdir(parents=True, exist_ok=True)
+    ensure_source_commit()
     with tempfile.TemporaryDirectory() as tmp:
         old = Path(tmp) / "r7"
         subprocess.run(["git", "worktree", "add", "--detach", str(old), SOURCE], cwd=ROOT, check=True)
