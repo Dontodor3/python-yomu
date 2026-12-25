@@ -567,6 +567,37 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
             part2_terms_path = HERE / "part2-terms.json"
             part2_terms = json.loads(part2_terms_path.read_text(encoding="utf-8")) if part2_terms_path.exists() else None
             result = bc.shared_cards(result, part2_bundle=part2_terms)
+            # Rename mutability dictionary terms to ミュータブル / イミュータブル (preserve IDs)
+            tm = re.search(r'(<script[^>]*id="term-data"[^>]*>)(.*?)(</script>)', result, re.S)
+            if tm:
+                td = json.loads(tm.group(2))
+                if "mutable" in td:
+                    td["mutable"]["name"] = "ミュータブル"
+                    td["mutable"]["definition"] = "同じオブジェクトのまま中身を変更できる性質（以前は「可変」とも呼ばれます）。"
+                    td["mutable"]["example"] = "リスト、辞書、集合はミュータブル。"
+                if "immutable" in td:
+                    td["immutable"]["name"] = "イミュータブル"
+                    td["immutable"]["definition"] = "オブジェクトが作られた後、その型の定める構成や中身を直接変更できない性質（以前は「不可変」「不変」とも呼ばれます）。"
+                    td["immutable"]["example"] = "整数、文字列、タプルはイミュータブル。"
+                    td["immutable"]["explain"] = "整数3を4に書き換える操作はできません。x=3の後にx=4と書くと名前xが別の対象を指すようになります。文字列もイミュータブルです。タプルのようなイミュータブルな入れ物にミュータブルなリストが含まれる場合、そのリストの中身は変わり得ます。"
+                    td["immutable"]["explain_html"] = td["immutable"]["explain"]
+                if "c12_mutable_default" in td:
+                    td["c12_mutable_default"]["name"] = "ミュータブルな既定値"
+                    td["c12_mutable_default"]["definition"] = "ミュータブル（あとから中身を変更できる）な対象を仮引数の既定値として保持するもの。"
+                if "tuple" in td:
+                    for field in ("explain", "explain_html"):
+                        if field in td["tuple"]:
+                            td["tuple"][field] = td["tuple"][field].replace("可変オブジェクト", "ミュータブルなオブジェクト")
+                if "dict_type" in td and "definition" in td["dict_type"]:
+                    td["dict_type"]["definition"] = td["dict_type"]["definition"].replace("可変の組み込み型", "ミュータブルな組み込み型")
+                if "set_type" in td and "definition" in td["set_type"]:
+                    td["set_type"]["definition"] = td["set_type"]["definition"].replace("可変のPython組み込み型", "ミュータブルなPython組み込み型")
+                if "frozenset_type" in td:
+                    for field in ("explain", "explain_html"):
+                        if field in td["frozenset_type"]:
+                            td["frozenset_type"][field] = td["frozenset_type"][field].replace("setは可変で", "setはミュータブルで")
+                result = result[:tm.start(2)] + bc.encode(td) + result[tm.end(2):]
+                print("PASS mutability glossary terms renamed to ミュータブル / イミュータブル", flush=True)
             if part2_terms:
                 print(f"PASS Part II 2-tier glossary merged: {len(part2_terms.get('terms', {}))} terms ({sorted(part2_terms.get('terms', {}).keys())})", flush=True)
 
@@ -607,6 +638,11 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
                         t["html"] = new_html
                         applied_v2 += 1
                 print(f"PASS Part I standalone supplements v2 merged: {applied_v2} topics (SVGs & error-diagnosis preserved)", flush=True)
+            oop_add_path = HERE / "part1-oop-additions.json"
+            if oop_add_path.exists():
+                oop_add = json.loads(oop_add_path.read_text(encoding="utf-8"))
+                enrichment["oopAdditions"] = oop_add
+                print(f"PASS Part I C09/C14 OOP additions merged: {len(oop_add)} guides", flush=True)
             opt_keep = json.loads((HERE / "part1-optional-keep.json").read_text(encoding="utf-8"))["pages"]
             remix_js = (HERE / "remix_ui.js").read_text(encoding="utf-8").replace(
                 "__REMIX_META__", bc.encode(build_meta())

@@ -1368,6 +1368,41 @@
     updateRouteProgress();
   }
 
+  function normalizeMutabilityDom(root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (parent && parent.closest('pre,code')) continue;
+      let t = node.nodeValue;
+      if (!t || (!t.includes('可変') && !t.includes('不可変') && !t.includes('不変'))) continue;
+      t = t
+        .replace(/可変長/g, '__VARLEN__')
+        .replace(/不変条件/g, '__INVARIANT__')
+        .replace(/不可変/g, 'イミュータブル')
+        .replace(/可変と不変/g, 'ミュータブルとイミュータブル')
+        .replace(/可変性/g, 'ミュータブル性')
+        .replace(/不変性/g, 'イミュータブル性')
+        .replace(/可変な既定値|可変既定値|可変の既定値/g, 'ミュータブルな既定値')
+        .replace(/可変(?:な|の)?(対象|オブジェクト|リスト|辞書|集合|型|値|データ|入れ物|組み込み型|Python組み込み型)/g, 'ミュータブルな$1')
+        .replace(/不変(?:な|の)?(対象|オブジェクト|タプル|シーケンス|整数|文字列|集合型|型|値|データ|入れ物)/g, 'イミュータブルな$1')
+        .replace(/(整数|文字列|タプル|リスト|辞書|集合)は可変/g, '$1はミュータブル')
+        .replace(/(整数|文字列|タプル)([はも])不変/g, '$1$2イミュータブル')
+        .replace(/(性質を|性質が|対象が)可変/g, '$1ミュータブル')
+        .replace(/(性質を|性質が|対象が)不変/g, '$1イミュータブル')
+        .replace(/可変(です|であれば|であり|なら|でも|として|か|かを|かどうか)/g, 'ミュータブル$1')
+        .replace(/（可変([：）])/g, '（ミュータブル$1')
+        .replace(/（不変([：）])/g, '（イミュータブル$1')
+        .replace(/不変とハッシュ/g, 'イミュータブルとハッシュ')
+        .replace(/要素が不変/g, '要素がイミュータブル')
+        .replace(/自身が不変/g, '自身がイミュータブル')
+        .replace(/__VARLEN__/g, '可変長')
+        .replace(/__INVARIANT__/g, '不変条件');
+      if (t !== node.nodeValue) node.nodeValue = t;
+    }
+  }
+
   function stripLegacyRefsHtml(root) {
     if (!root) return;
     // Remove entire paragraphs that only index old-edition sections
@@ -1408,6 +1443,7 @@
         }
       });
       stripLegacyRefsHtml(content);
+      normalizeMutabilityDom(content);
     }
     const hasDetail = content.textContent.trim().length > 0;
     if (!hasDetail && !source) return;
@@ -1469,6 +1505,7 @@
       }
     }else appendQA(list,ENRICH.chapters[page.chId]||[],true);
     main.append(list);
+    normalizeMutabilityDom(list);
     const uniqueTermKeys = applyPageGlossaryLinks(page,main);
     if (uniqueTermKeys.length) {
       const td = document.createElement('details');
@@ -1652,6 +1689,15 @@ function restoredFirstDemo(kind,d) {
 
 
   function appendEnrichment(art,sid){
+    const oopAdd = ENRICH.oopAdditions?.[sid];
+    if (oopAdd && oopAdd.html) {
+      const box = r8el('section', 'r8-oop-guide');
+      const h = r8el('h3', 'r8-oop-guide-title', oopAdd.title);
+      const body = r8el('div', 'r8-oop-guide-body');
+      body.innerHTML = oopAdd.html;
+      box.append(h, body);
+      art.append(box);
+    }
     const firstKinds={run:['photo'], 'data-flow':['flow'], expect:['fixedflow'], 'number-model':['bits','radix']}[sid] || [];
     for(const kind of firstKinds){const box=r8el('details','r8-interactive r8-old-case');box.open=true;const content=r8el('div','r8-c2-content');box.append(r8el('summary','','操作図解を開く'),content);art.append(box);restoredFirstDemo(kind,content);box.querySelector('summary').textContent=content.querySelector('.label')?.textContent||'操作図解';}
     if(ENRICH.faqs[sid]?.length){const faq=r8el('div','r8-inline-faq');appendQA(faq,ENRICH.faqs[sid]);art.append(faq);}
@@ -2419,6 +2465,7 @@ function restoredFirstDemo(kind,d) {
         appendRealExample(art,l);
         appendEnrichment(art,sid);
         appendSupplement(art, l);
+        normalizeMutabilityDom(art);
         proseDiv.append(art);
       });
       main.append(proseDiv);
@@ -2456,6 +2503,7 @@ function restoredFirstDemo(kind,d) {
         appendRealExample(art,l);
         appendEnrichment(art,sid);
         appendSupplement(art, l);
+        normalizeMutabilityDom(art);
         proseDiv.append(art);
       });
       recapDiv.append(proseDiv);
