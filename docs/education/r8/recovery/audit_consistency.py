@@ -139,7 +139,12 @@ def check_part2(chapters: list[str] | None, strict_tone: bool, strict_banned: bo
 
         # 4. Check section markup: banned phrases, mid-prose punts, SVG XML, tone
         has_any_full = any(s.get("fullHtml") for s in secs.values())
-        chunks = [("chapterIntro", d.get("chapterIntroHtml", ""), has_any_full)]
+        chunks = [
+            ("partIntro", d.get("partIntroHtml", ""), has_any_full),
+            ("chapterIntro", d.get("chapterIntroHtml", ""), has_any_full),
+        ]
+        for pg in d.get("pages", []):
+            chunks.append((f"page:{pg.get('id')}", pg.get("pageIntro", ""), True))
         for sid, s in secs.items():
             html = s.get("fullHtml") or (s.get("bridgeHtml", "") + s.get("diagramHtml", "") + s.get("afterHtml", ""))
             ch_errors.extend(validate_svgs(html, f"{ch_id}:{sid}"))
