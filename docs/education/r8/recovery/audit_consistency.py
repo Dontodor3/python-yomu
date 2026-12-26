@@ -176,12 +176,31 @@ def check_part2(chapters: list[str] | None, strict_tone: bool, strict_banned: bo
         if strict_tone and tone_total > 0:
             ch_errors.append(f"{ch_id} tone/analogy hits={tone_total} (strict mode)")
 
+        # 5. Prose-only depth check (exclude <svg>, <pre>, <table> so tables/code can't hide thin explanations)
+        sec_prose_list = []
+        pre_total = 0
+        for sid, s in secs.items():
+            raw_html = s.get("fullHtml") or (s.get("bridgeHtml", "") + s.get("afterHtml", ""))
+            no_blocks = re.sub(r"<svg\b.*?</svg>|<pre\b.*?</pre>|<table\b.*?</table>", " ", raw_html, flags=re.S | re.I)
+            prose_len = len(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", no_blocks)).strip())
+            sec_prose_list.append((sid, prose_len))
+            pre_total += len(re.findall(r"<pre\b", raw_html, flags=re.I))
+        avg_prose = (sum(n for _, n in sec_prose_list) // len(sec_prose_list)) if sec_prose_list else 0
+        thin_secs = [f"{sid}({n})" for sid, n in sec_prose_list if n < 1800]
+        if avg_prose < 2200:
+            ch_warnings.append(f"thin prose: avg={avg_prose}/sec (<2200; B01=5269, B02=3769)")
+        if thin_secs:
+            ch_warnings.append(f"thin sections(<1800 prose chars): {', '.join(thin_secs)}")
+
         errors.extend(f"[{ch_id}] {e}" for e in ch_errors)
         reports.append({
             "chapter": ch_id,
             "sections": len(secs),
             "grouped_pages": len(d.get("pages", [])),
             "fullHtml_sections": sum(1 for s in secs.values() if s.get("fullHtml")),
+            "avg_prose_per_sec": avg_prose,
+            "pre_blocks": pre_total,
+            "thin_sections": thin_secs,
             "tone_hits": tone_total,
             "top_tone": sorted(tone_hits.items(), key=lambda kv: -kv[1])[:6],
             "errors": ch_errors,
@@ -261,9 +280,14 @@ def main() -> int:
             status = "FAIL" if r["errors"] else "PASS"
             tone_note = f"tone_hits={r['tone_hits']} {r['top_tone']}" if r["tone_hits"] else "tone=clean"
             warn_note = f" | legacy_banned={len(r['warnings'])}" if r["warnings"] else ""
-            print(f"  {r['chapter']} {status} (secs={r['sections']}, pages={r['grouped_pages']}, fullHtml={r['fullHtml_sections']}) | {tone_note}{warn_note}")
+            print(
+                f"  {r['chapter']} {status} (secs={r['sections']}, pages={r['grouped_pages']}, "
+                f"fullHtml={r['fullHtml_sections']}, prose/sec={r['avg_prose_per_sec']}, pre={r['pre_blocks']}) | {tone_note}{warn_note}"
+            )
             for e in r["errors"]:
                 print(f"     ERROR: {e}")
+            for w in r["warnings"]:
+                print(f"     WARN : {w}")
         print(f"  Part I optional-keep: {'FAIL' if opt_errors else 'PASS'} {opt_info}")
         for e in opt_errors:
             print(f"     ERROR: {e}")
