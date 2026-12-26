@@ -1,4 +1,4 @@
-# R8 引き継ぎ資料（第Ⅱ部 第3章 B03：5ページ構成化・第1回 `3.1` 完全制作完了・2026-12-26）
+# R8 引き継ぎ資料（第Ⅱ部 第3章 B03：第2回 `3.2` 完全制作完了・2026-12-26）
 正本ブランチ：`rebuild/r8` ／ 確認用ページ：**https://dontodor3.github.io/python-yomu/**（作業完了ごとに自動更新）。
 
 ## 必ず守る方針（要点のみ・詳細は `AGENTS.md` と4スキル正本）
@@ -14,36 +14,43 @@
 ## 1. 第3章（`B03`）5ページ構成と進捗
 | ページ | ID | タイトル | 進捗 |
 |---|---|---|---|
-| **`3.1`** | `git-setup`（新規 `virtual: true`） | **Gitの仕組みと初期設定** | **完了（今回）**：`33,310` 字・純地の文 `6,451` 字・SVG **4枚**・折り畳み行解説 **6件**・Git 2.56.1実出力 |
-| `3.2` | `git-basics`（既存ID・`git-stage-sim`） | 変更の記録・履歴の確認・差分（diff） | **次回（第2回）** |
-| `3.3` | `git-branch`（既存ID・`git-branch-sim`） | ブランチ・マージ・コンフリクト・一時退避 | 第3回予定 |
+| `3.1` | `git-setup`（`virtual: true`） | Gitの仕組みと初期設定 | **完了（第1回 `7cc3398`）**：`33,310` 字・SVG 4枚・折り畳み6件 |
+| **`3.2`** | `git-basics`（既存ID・`git-stage-sim`） | **変更の記録・履歴の確認・差分（diff）** | **完了（今回）**：`34,826` 字・純地の文 `4,910` 字・SVG **4枚（`図5`〜`図8`）**・折り畳み行解説 **10件**・Git 2.56.1実出力 |
+| `3.3` | `git-branch`（既存ID・`git-branch-sim`） | ブランチ・マージ・コンフリクト・一時退避 | **次回（第3回）** |
 | `3.4` | `env-check`（既存ID・`env-diag-sim`） | 変更の取り消し・安全な復旧・環境点検 | 第4回予定 |
 | `3.5` | `review-diff`（既存ID・`diff-audit-sim`） | GitHubの実践（認証・共有・PR・Issues・Fork） | 第5回予定 |
 | `3.6` | `B03-check` | 第3章 章末問題（6問・Q6折り畳み） | 維持（最後にリンク再点検） |
 
-### 今回（第1回：`3.1`＋基盤整備）の完了内容
-- **基盤整備（最小変更・R7 `part2-frozen.json` 無改変）**：
-  - `build_remix.py`：`sec.get("virtual")` を許容（R7未登録の追加ページを安全に構築）。
-  - `remix_ui.js`：`unit.pages` と `renderB01LessonPage`・目次・補足リンクで `virtual` ページを安全に解決。
-  - `test_remix.py`：`part2_count` を `73 → 76`（`B03`: `2 → 5` ページ）へ更新。
-- **`3.1 Gitの仕組みと初期設定`（`3-1-1`〜`3-1-9`）**：
-  - ファイル名複製管理の5問題／集中型と分散型（**`図1` SVG**）／GitとGitHubの違い・第3章5段階ロードマップ（**`図2` SVG**）／インストール確認とOS別導入（`git version 2.56.1` 実出力）／`git config` の3スコープ優先順位・`--show-origin` 実出力・`core.editor`・`core.quotepath false`／改行コード設定 `core.autocrlf`（`true`/`input`/`false`）と `.gitattributes`／`git init -b main` と `.git/` 内部構成（**`図3` SVG**・`ls -la .git` 実出力・ホーム直下禁止・2回目再初期化警告）／スナップショット・`commit`・`tree`・`blob`・SHA-1ハッシュ（**`図4` SVG**・`git cat-file -t/-p` 実出力）／よくある疑問 Q&A 6選。
+### 今回（第2回：`3.2`）の完了内容
+- **`3.2 変更の記録・履歴の確認・差分（diff）`（`3-2-1`〜`3-2-10`）**：
+  - `3-2-1` 3つのローカル領域（**`図5` SVG**：作業ツリー・ステージング・ローカルリポジトリ＋`diff` 比較範囲）
+  - `3-2-2` ファイルの4状態とライフサイクル（**`図6` SVG**：`Untracked` / `Unmodified` / `Modified` / `Staged`）
+  - `3-2-3` `git status`（通常表示＋`--short` 2列表示・Git 2.56.1実出力・`MM` 状態を含む7パターン表）
+  - `3-2-4` `git add` の5指定（ファイル名 / `-u` / `-A` / `.` / `-p`）比較表と事故防止
+  - `3-2-5` `git commit`（`-m`・良いメッセージの原則・`--amend` でハッシュが `87be994 → 1b69c3c` へ変化する実出力）
+  - `3-2-6` `git log`（`--oneline` / `--graph --decorate` / `--stat` / `-p` / `-n`）と `git show` 実出力
+  - `3-2-7` 統一差分（unified diff）と `git diff` vs `git diff --staged`（**`図7` SVG**：`MM sales.py` 2差分比較、**`図8` SVG**：統一差分1行分解、両コマンド実出力、AI変更5項目点検）
+  - `3-2-8` `.gitignore` 全書式＋`git check-ignore -v` 実出力＋追跡済みファイルを外す `git rm --cached`（実ファイルが残る `ls -la` 実出力）
+  - `3-2-9` 1ファイルの連続操作通し実例（8コマンド）
+  - `3-2-10` よくある疑問 Q&A 6選
+  - 旧フィールド（`bridgeHtml` / `diagramHtml` / `afterHtml`）を空にして曖昧語・重複を完全に排除。既存ラボ `git-stage-sim` は2ミッションとも正常動作。
 
 ---
 
 ## 2. 最新の4区分ステータス
-1. **制作保存**：`rebuild/r8`（`part2-b03.json`・`build_remix.py`・`remix_ui.js`・`test_remix.py`・`HANDOFF.md` をコミット・プッシュ。正確なコミットIDは終了報告と `git log -1` を参照）。
-2. **ビルド**：`/tmp/r8-build/python-yomu-remix.html`（`5,205,315` 文字 / `8,229,594` バイト、SHA256 `5016286373c35d21f1e84295f0f871b22ac739d76c4f16a4339b7c87f1d6bdf6`）。
-   - `r8_verify.py --mode part2 --chapters B03 --strict-tone`：**全工程 PASS**（`B03`: **100点**・サイズ `234,372B`・5ページ・`prose/sec=4818`・SVG 13枚・`tone=clean`・警告0件／辞書836語）。
+1. **制作保存**：`rebuild/r8`（`part2-b03.json`・`HANDOFF.md` をコミット・プッシュ。正確なコミットIDは終了報告と `git log -1` を参照）。
+2. **ビルド**：`/tmp/r8-build/python-yomu-remix.html`（`5,211,654` 文字 / `8,236,861` バイト、SHA256 `37cc040c470564462d2a9092d61f34311cbd1a1bb2045bfdb9f22d3c65683f66`）。
+   - `r8_verify.py --mode part2 --chapters B03 --strict-tone`：**全工程 PASS**（`B03`: **100点**・サイズ `241,639B`・5ページ・`prose/sec=5620`・SVG 15枚・`pre=50`・`tone=clean`・警告0件／辞書836語）。
 3. **学習体験・検査**：
-   - 実施済み：`check_lock` PASS、`audit_consistency --strict-tone` PASS（警告0）、`audit_part2_depth` PASS 100、`test_part2_glossary` PASS、`test_remix` PASS（`part2_count=76`）、PC 1280px・スマホ 393px の `3.1`〜`3.6` 全画面横はみ出し **0px**・JSエラー0件、`3.1` の新設SVG全4枚（`図1`〜`図4`）・PC/スマホ展開状態のスクリーンショット目視確認。
+   - 実施済み：`check_lock` PASS、`audit_consistency --strict-tone` PASS（警告0）、`audit_part2_depth` PASS 100、`test_part2_glossary` PASS、`test_remix` PASS（`part2_count=76`）、`3.2` の既存ラボ `git-stage-sim` 2ミッション完了確認、PC 1280px・スマホ 393px の横はみ出し **0px**・JSエラー0件、新設SVG全4枚（`図5`〜`図8`）およびPC/スマホ展開状態の目視確認。
    - 未実施：外部CDN（Pyodide）実実行、利用者ご自身による試読確認。
-4. **利用者に届く版**：**https://dontodor3.github.io/python-yomu/**（`gh-pages` コミット **`854af0f`** へ自動更新済み）。`main` は未更新。
+   - 小さな補足：既存R7見出し（`3.2 変更前後を保存し比較する`）がページタイトル `<h1>` の直下に表示される点は第5回仕上げ時にまとめて確認予定（表示・動作は正常）。
+4. **利用者に届く版**：**https://dontodor3.github.io/python-yomu/**（`gh-pages` コミット **`9c1ad62`** へ自動更新済み）。`main` は未更新。
 
 ---
 
 ## 3. 推奨思考レベルと続行指示全文
-- **次の作業（第2回）**：**第Ⅱ部 第3章 `3.2 変更の記録・履歴の確認・差分（diff）`（`git-basics`）** だけを、`3.1` と同等の圧倒的な密度・実Git出力・複数SVG・素のコマンド＋折り畳み行解説でゼロから徹底構築する（既存ラボ `git-stage-sim` は維持し、GitHub の表は `3.5` へ整理）。
-- **推奨思考レベル**：**高**（1ページに集中して全オプション・実出力・図解SVGを正確に書き切るため）。
+- **次の作業（第3回）**：**第3章 `3.3 ブランチ・マージ・コンフリクト・一時退避`（`git-branch`）** だけを、`3.1`・`3.2` と同等の密度・Git 2.56.1実出力・複数SVG・素のコマンド＋折り畳み行解説でゼロから徹底構築する（既存ラボ `git-branch-sim` 維持）。
+- **推奨思考レベル**：**高**（ブランチと `HEAD` の動き・Fast-forward/3-wayマージ・コンフリクト完全再現・`stash`・`rebase` の注意点を実出力と複数SVGで漏れなく作るため）。
 - **続行指示全文**：
-  > `3.1` と同等の密度・基準で、次は **第3章 `3.2 変更の記録・履歴の確認・差分（diff）`（`git-basics`）だけ** をゼロから徹底的に作り直してください。3つの領域・ファイルの4状態・`git status`（通常／`--short` 2列表示）・`git add`（ファイル指定／`-u`／`-A`／`.`／`-p`）・`git commit`（`-m`／良いメッセージ／`--amend`）・`git log`（`--oneline`／`--graph`／`--stat`／`-p`／`-n`）と `git show`・統一差分 `diff`（`git diff` vs `git diff --staged`、`@@`/`-`/`+`、AI変更点検）・`.gitignore` 全書式と追跡済みファイルを外す `git rm --cached`・1ファイルの連続操作通し実例を、Git 2.56.1 の実出力＋複数SVG＋素のコマンド＋折り畳み `<details class="line-guide r8-line-guide">` で丁寧に仕上げてください（既存ラボ `git-stage-sim` 維持・曖昧語禁止・`#` コメント禁止・第9〜14章と `main` は触らないこと）。完了したら `r8_verify.py`・PC／スマホ目視確認・`gh-pages` 更新・`rebuild/r8` 保存まで行ってください。
+  > `3.1`・`3.2` と同等の密度・基準で、次は **第3章 `3.3 ブランチ・マージ・コンフリクト・一時退避`（`git-branch`）だけ** をゼロから徹底的に作り直してください。`main` を直接編集しない理由・ブランチと `HEAD`（ポインタの動き）・ブランチ操作（`git branch`／`git switch`／`-c`／名前変更／`-d` vs `-D`）・未コミット変更時のブランチ切替と `git stash`（`push`／`list`／`show`／`apply`／`pop`／`drop`）・マージ2方式（Fast-forward／3-way）のグラフとファイル変化・コンフリクト完全再現→マーカー3行解説→解消→テスト→`add`・`commit`（および `merge --abort`）・`git rebase` の仕組みと共有ブランチ禁止原則・Feature Branch ワークフローを、Git 2.56.1 実出力＋複数SVG＋素のコマンド＋折り畳み `<details class="line-guide r8-line-guide">` で丁寧に仕上げてください（既存ラボ `git-branch-sim` 維持・曖昧語禁止・`#` コメント禁止・第9〜14章と `main` は触らないこと）。完了したら `r8_verify.py`・PC／スマホ目視確認・`gh-pages` 更新・`rebuild/r8` 保存まで行ってください。
