@@ -21,7 +21,7 @@ def main():
         # --- B02 (2.1 Shell Lab & 2.2 PATH/venv Collision Lab) ---
         page.evaluate("() => { location.hash = '#p2/B02/terminal'; }")
         page.wait_for_selector("#sec-terminal figure.remix-figure svg")
-        assert page.locator("#sec-terminal figure.remix-figure svg").count() == 2
+        assert page.locator("#sec-terminal figure.remix-figure svg").count() == 3
         assert "第Ⅱ部 第2章" in page.locator("#count").inner_text()
         page.locator(".r8-git-cmd-input").fill("cd shop")
         page.get_by_role("button", name="実行", exact=True).click()
@@ -29,48 +29,53 @@ def main():
         page.get_by_role("button", name="python sales.py --bad 2> err.log", exact=True).click()
         page.get_by_role("button", name="echo $?", exact=True).click()
         assert page.locator(".r8-git-mission.is-done").count() == 2, "Expected both Shell lab missions completed"
-        page.locator(".r8-b01-widget").scroll_into_view_if_needed()
+        page.locator(".r8-b01-widget").first.scroll_into_view_if_needed()
         page.screenshot(path=str(out / "b02-1280-shell-lab.png"))
 
         page.evaluate("() => { location.hash = '#p2/B02/env'; }")
         page.wait_for_selector("#sec-env figure.remix-figure svg")
-        assert page.locator("#sec-env figure.remix-figure svg").count() == 2
+        assert page.locator("#sec-env figure.remix-figure svg").count() == 3
         page.get_by_role("button", name="案件A / .venv を有効化", exact=True).click()
         page.get_by_role("button", name="素の pip install requests==2.32（ズレ罠）", exact=True).click()
-        assert "罠！" in page.locator(".r8-b01-output").inner_text()
+        assert "罠！" in page.locator(".r8-b01-widget").nth(1).locator(".r8-b01-output").inner_text()
         page.get_by_role("button", name="python -m pip install requests==2.32", exact=True).click()
         page.get_by_role("button", name="実行: 案件A（2.32必要）", exact=True).click()
-        assert "成功！" in page.locator(".r8-b01-output").inner_text()
+        assert "成功！" in page.locator(".r8-b01-widget").nth(1).locator(".r8-b01-output").inner_text()
         page.get_by_role("button", name="案件B / .venv を有効化", exact=True).click()
         page.get_by_role("button", name="python -m pip install requests==2.28", exact=True).click()
         page.get_by_role("button", name="実行: 案件B（2.28必要）", exact=True).click()
-        assert "成功！" in page.locator(".r8-b01-output").inner_text()
-        page.locator(".r8-b01-widget").scroll_into_view_if_needed()
+        assert "成功！" in page.locator(".r8-b01-widget").nth(1).locator(".r8-b01-output").inner_text()
+        page.locator(".r8-b01-widget").nth(1).scroll_into_view_if_needed()
         page.screenshot(path=str(out / "b02-1280-venv-lab.png"))
 
         # --- B02 2.3 import-sim & 2.4 pip-audit-sim ---
         page.evaluate("() => { location.hash = '#p2/B02/packages'; }")
         page.wait_for_selector("#sec-packages figure.remix-figure svg")
+        assert page.locator("#sec-packages figure.remix-figure svg").count() == 2
         page.get_by_role("button", name="import json（同名json.py衝突）", exact=True).click()
-        assert "AttributeError" in page.locator(".r8-b01-output").inner_text()
-        page.locator(".r8-b01-widget").scroll_into_view_if_needed()
+        assert "AttributeError" in page.locator(".r8-b01-widget").first.locator(".r8-b01-output").inner_text()
+        page.locator(".r8-b01-widget").first.scroll_into_view_if_needed()
         page.screenshot(path=str(out / "b02-1280-import-lab.png"))
 
         page.evaluate("() => { location.hash = '#p2/B02/install'; }")
         page.wait_for_selector("#sec-install figure.remix-figure svg")
+        assert page.locator("#sec-install figure.remix-figure svg").count() == 2
         page.get_by_role("button", name="差し戻し：標準混入／素のpip", exact=True).click()
-        assert "正解" in page.locator(".r8-b01-output").inner_text()
+        assert "正解" in page.locator(".r8-b01-widget").nth(1).locator(".r8-b01-output").inner_text()
         page.get_by_role("button", name="提案② 怪しいパッケージ名", exact=True).click()
         page.get_by_role("button", name="差し戻し：実在・配布元の未確認", exact=True).click()
         page.get_by_role("button", name="提案③ 管理者権限＋全体破壊", exact=True).click()
         page.get_by_role("button", name="差し戻し：sudo／全体環境破壊", exact=True).click()
-        assert "3/3件" in page.locator(".r8-b01-widget").inner_text()
-        page.locator(".r8-b01-widget").scroll_into_view_if_needed()
+        assert "3/3件" in page.locator(".r8-b01-widget").nth(1).inner_text()
+        page.locator(".r8-b01-widget").nth(1).scroll_into_view_if_needed()
         page.screenshot(path=str(out / "b02-1280-pip-audit.png"))
 
         page.evaluate("() => { location.hash = '#p2-check/B02'; }")
-        page.wait_for_selector("#B02-Q6")
-        assert page.locator("#lesson-prose section.exercise").count() == 6
+        page.wait_for_selector("#B02-Q6", state="attached")
+        assert page.locator("section.exercise").count() == 6
+        assert not page.locator("#B02-Q6").is_visible(), "B02-Q6 optional should be collapsed by default"
+        page.locator("details.remix-optional-bank > summary").first.click()
+        page.wait_for_selector("#B02-Q6", state="visible")
         for qi in range(1, 7):
             assert page.locator(f"#B02-Q{qi} .option").count() == 4, f"B02-Q{qi} must have 4 options"
         page.locator("#B02-Q6 .answer-option").nth(1).click()
@@ -79,7 +84,10 @@ def main():
         page.locator("#B02-Q6 .remix-review-links button").first.click()
         page.wait_for_selector("#recovery-back")
         page.locator("#recovery-back").click()
-        page.wait_for_selector("#B02-Q6")
+        page.wait_for_selector("#B02-Q6", state="attached")
+        if not page.locator("#B02-Q6").is_visible():
+            page.locator("details.remix-optional-bank > summary").first.click()
+        page.wait_for_selector("#B02-Q6", state="visible")
         assert page.locator("#B02-Q6 .feedback").inner_text() == fb2
 
         page.evaluate("() => { location.hash = '#p2-supp/B02'; }")
