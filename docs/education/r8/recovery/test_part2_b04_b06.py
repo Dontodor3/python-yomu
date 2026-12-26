@@ -31,8 +31,11 @@ def main():
         page.screenshot(path=str(out / "b04-1280-tradeoffs.png"))
 
         page.evaluate("() => { location.hash = '#p2-check/B04'; }")
-        page.wait_for_selector("#B04-Q6")
-        assert page.locator("#lesson-prose section.exercise").count() == 6
+        page.wait_for_selector("#B04-Q6", state="attached")
+        assert page.locator("section.exercise").count() == 6
+        assert not page.locator("#B04-Q6").is_visible(), "B04-Q6 optional should be collapsed by default"
+        page.locator("details.remix-optional-bank > summary").first.click()
+        page.wait_for_selector("#B04-Q6", state="visible")
         for qi in range(1, 7):
             assert page.locator(f"#B04-Q{qi} .answer-option").count() == 4, f"B04-Q{qi} must have 4 options"
 
@@ -61,8 +64,11 @@ def main():
         page.screenshot(path=str(out / "b05-1280-refactor.png"))
 
         page.evaluate("() => { location.hash = '#p2-check/B05'; }")
-        page.wait_for_selector("#B05-Q6")
-        assert page.locator("#lesson-prose section.exercise").count() == 6
+        page.wait_for_selector("#B05-Q6", state="attached")
+        assert page.locator("section.exercise").count() == 6
+        assert not page.locator("#B05-Q6").is_visible(), "B05-Q6 optional should be collapsed by default"
+        page.locator("details.remix-optional-bank > summary").first.click()
+        page.wait_for_selector("#B05-Q6", state="visible")
         for qi in range(1, 7):
             assert page.locator(f"#B05-Q{qi} .answer-option").count() == 4, f"B05-Q{qi} must have 4 options"
         page.locator("#B05-Q4 .answer-option").nth(1).click()
@@ -93,7 +99,7 @@ def main():
 
         page.evaluate("() => { location.hash = '#p2-check/B06'; }")
         page.wait_for_selector("#B06-Q6")
-        assert page.locator("#lesson-prose section.exercise").count() == 6
+        assert page.locator("section.exercise").count() == 6
         for qi in range(1, 7):
             assert page.locator(f"#B06-Q{qi} .answer-option").count() == 4, f"B06-Q{qi} must have 4 options"
         page.locator("#B06-Q6 .answer-option").nth(1).click()
