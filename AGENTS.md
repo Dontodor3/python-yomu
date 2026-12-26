@@ -1,12 +1,14 @@
-## 最優先の現行運用契約（2026-12-25整理・旧履歴の矛盾文面は現行ロックを優先）
-正本は `rebuild/r8`。再開時は `HANDOFF.md`・対象原稿・`docs/education/r8/RECOVERY-LOCK.json` を確認する。
+## 最優先の現行運用契約（2026-12-25整理）
+正本は `rebuild/r8`。再開時は `HANDOFF.md` と対象章ファイルのみ読み、巨大JSON（`MIGRATION.json` / `ROUTE-DESIGN.json` / `PROGRESS.json`）や旧履歴は全文読込しない。
 
-- **制作原則**：[第Ⅰ部品質回復・制作方式の再設計](docs/education/r8/recovery/part1-improvement-plan.md) と [編集判断ガイド](docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md)（編集時のみ該当箇所参照）に従い、本文・図解・実践ラボ・補足・実Python・演習を学習課題単位で一体制作する。
-- **制作ペース（案B）**：第Ⅱ部は詰め込みによる劣化を防ぐため **1回＝1章（重い章は前後分割）** を上限とし、`recovery/audit_part2_depth.py` 赤点0件を完了条件にする。第Ⅰ部編集時は `recovery/check_openings.py --max-flagged 0` を通す。
+- **スキルと段階的参照**：スキル正本は `docs/education/r8/recovery/antigravity-skills/` の4スキル（`python-yomu-author` / `interactive` / `preserve` / `resume`）。必要時のみ該当スキルを読み、編集時のみ [編集判断ガイド](docs/education/r8/recovery/PYTHON_YOMU_EDITORIAL_GUIDE.md) の該当箇所を参照する。
+- **文体・品質の基準**：
+  - 全編を **第Ⅰ部と同じ落ち着いた「です・ます」調** に統一する（`〜なの？`・`〜しよう`・`新しい言葉①`・過剰な `！`・無理なたとえ話の連発を禁止）。未定義語を初出で短く定義し、必要な説明は本編に書く（補足投げ・旧教材リンク禁止）。
+  - 問題数・分量は機械的な一律数値で増減させず、重複の有無と学習価値でバランスよく決める。型の性質としての「可変／不可変」は `ミュータブル`／`イミュータブル` に統一（「可変長」「不変条件」は保護）。
 - **絶対禁止・凍結保護**：
-  - 独立AI審査（別AI・別チャット審査・代理審査・定例依頼書）は公開前を含め全面禁止。著者点検・機械検査・実画面目視のみ行う。
-  - `RECOVERY-LOCK.json` が未承認とする範囲（`B07〜B14` 本文改訂・独立情報数学）、正式公開、`main` 統合、`gh-pages` 更新、追加課金、`.agents/skills/` 変更は明示承認まで禁止。
-  - 固定R7閲覧版 `00e94a2` の原文・既存ID（`stable_id` / `id`）、および `recovery/part2-frozen.json` を保全する。コード行末の `#` コメント付与方針は保留維持。
-- **省消費・検証・終了報告**：
-  - スキル正本（`docs/education/r8/recovery/antigravity-skills/` の4スキル）に従う。管理だけの文書更新ではブラウザ検査を省略し `check_lock.py` のみ実行。Windowsではメモリ8GB配慮で検査を逐次実行し、`debug.log` や一時ファイルをコミットしない。
-  - 終了時・`HANDOFF.md` は必ず **①制作保存 ②ビルド（実測スコア数値含む） ③学習体験（実ブラウザ・実Python・目視と未実施項目） ④利用者に届く版** の4区分に分け、推奨思考レベル（低・中・高）と理由、状況別の続行指示全文を添える。
+  - 独立AI審査（別AI・別チャット審査・代理審査・定例依頼書）は全面禁止。著者点検・機械検査・実画面目視のみ行う。
+  - `RECOVERY-LOCK.json` が凍結とする範囲（`B09〜B14` 本文改訂・独立情報数学）、正式公開、`main` 統合、追加課金、`.agents/skills/` 変更、固定R7閲覧版 `00e94a2` 原文・既存ID・`recovery/part2-frozen.json` の破壊は禁止。
+  - **確認用ページ（利用者明示合意）**：作業完了のたびに `gh-pages`（https://dontodor3.github.io/python-yomu/）を自動更新する（毎回の許可確認は不要）。
+- **省消費検証（単一ランナー）**：
+  - 逐次・簡潔出力の `docs/education/r8/recovery/r8_verify.py --mode <docs|part1|part2|full>` を使う（文書変更のみなら `--mode docs`）。アドホックな長大ワンライナーや一時ファイルのコミットは避ける。
+- **終了報告・`HANDOFF.md`**：非プログラマに分かる平易な日本語で **①制作保存 ②ビルド（実測数値・SHA256） ③学習体験（実施／未実施項目） ④利用者に届く版** の4区分に分け、推奨思考レベルと続行指示を添える。

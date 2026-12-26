@@ -21,7 +21,7 @@ def main():
         # B04
         page.evaluate("() => { location.hash = '#p2/B04/tradeoffs'; }")
         page.wait_for_selector(".r8-b01-widget")
-        assert "B04（3段構成）" in page.locator("#count").inner_text()
+        assert "第Ⅱ部 第4章" in page.locator("#count").inner_text()
         page.get_by_role("button", name="複数表の関連検索・安全な更新", exact=True).click()
         assert "SQLite" in page.locator(".r8-b01-output").first.inner_text()
         page.get_by_role("button", name="案B サイレント0円", exact=True).click()
@@ -45,7 +45,7 @@ def main():
         # B05
         page.evaluate("() => { location.hash = '#p2/B05/refactor'; }")
         page.wait_for_selector("#sec-refactor figure.remix-figure svg")
-        assert "B05（3段構成）" in page.locator("#count").inner_text()
+        assert "第Ⅱ部 第5章" in page.locator("#count").inner_text()
         assert page.locator("#sec-refactor figure.remix-figure svg").count() == 2, "B05 should have 2 inline SVGs"
         page.get_by_role("button", name="③ 共通関数へ抽出", exact=True).click()
         assert "with_tax" in page.locator(".r8-b01-output").first.inner_text()
@@ -82,7 +82,7 @@ def main():
         # B06
         page.evaluate("() => { location.hash = '#p2/B06/test-quality'; }")
         page.wait_for_selector(".r8-b01-widget")
-        assert "B06（3段構成）" in page.locator("#count").inner_text()
+        assert "第Ⅱ部 第6章" in page.locator("#count").inner_text()
         page.get_by_role("button", name="境界テスト（4999 / 5000 / 6000円）", exact=True).click()
         assert "FAIL" in page.locator(".r8-b01-output").first.inner_text()
         page.get_by_role("button", name="報告B 0件収集（EXIT=5）", exact=True).click()

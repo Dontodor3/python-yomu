@@ -22,7 +22,7 @@ def main():
         page.evaluate("() => { location.hash = '#p2/B02/terminal'; }")
         page.wait_for_selector("#sec-terminal figure.remix-figure svg")
         assert page.locator("#sec-terminal figure.remix-figure svg").count() == 2
-        assert "B02（3段構成）" in page.locator("#count").inner_text()
+        assert "第Ⅱ部 第2章" in page.locator("#count").inner_text()
         page.locator(".r8-git-cmd-input").fill("cd shop")
         page.get_by_role("button", name="実行", exact=True).click()
         page.get_by_role("button", name="python sales.py > out.txt", exact=True).click()
@@ -93,7 +93,7 @@ def main():
         page.evaluate("() => { location.hash = '#p2/B03/git-basics'; }")
         page.wait_for_selector("#sec-git-basics figure.remix-figure svg")
         assert page.locator("#sec-git-basics figure.remix-figure svg").count() == 2
-        assert "B03（3段構成）" in page.locator("#count").inner_text()
+        assert "第Ⅱ部 第3章" in page.locator("#count").inner_text()
         page.screenshot(path=str(out / "b03-1280-basics-svg.png"))
 
         # Test typed command + buttons + both missions in 4-Area Command Lab

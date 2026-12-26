@@ -30,7 +30,7 @@ def main():
         for h, label, shot in sections:
             page.evaluate("(hh) => { location.hash = hh; }", h)
             page.wait_for_timeout(160)
-            assert "B08（3段構成）" in page.locator("#count").inner_text()
+            assert "第Ⅱ部 第8章" in page.locator("#count").inner_text()
             info = page.evaluate("""() => {
                 const prose = document.querySelector('#lesson-prose');
                 const btns = prose ? [...prose.querySelectorAll('button.term[data-term]')] : [];

@@ -2,40 +2,35 @@
 name: python-yomu-resume
 description: >-
   Use when resuming Pythonを読む R8 ("R8を再開してください"), planning efficient
-  single-agent batches, running required checks, saving to rebuild/r8, updating
-  HANDOFF.md, or handing off cleanly between Antigravity and ChatGPT.
+  batches, running unified checks, updating HANDOFF.md, publishing preview, or
+  saving cleanly to rebuild/r8.
 ---
 
-# Pythonを読む 自律再開・品質ゲート・保存引き継ぎスキル
+# Pythonを読む 再開・省消費検証・保存引き継ぎスキル
 
-## 再開手順（最短・重複再読なし）
-1. `git fetch origin rebuild/r8` と `git status --short` で最新HEADと未保存変更を確認。
-2. 読むのは `HANDOFF.md`・`AGENTS.md` 冒頭・対象章のJSON/前後だけ。巨大なHTML・全章JSON・過去ログを全文投入しない。
-3. **詰め込み禁止**：第Ⅱ部は **1回につき1〜2節または小規模1章** に限定する。複数章の一括量産を禁止し、必ず `python-yomu-author` の一次資料確認→設計→縦断制作→スコア監査の順で進める。
+## 最短再開手順（不要な再調査を防ぐ）
+1. `git fetch origin rebuild/r8` と `git status --short` で最新状態を確認。
+2. 読むのは `HANDOFF.md`・`AGENTS.md`・対象章のJSONだけ。
+   - **読込禁止（巨大ファイル）**：`python-yomu-remix.html` 全文、`docs/education/r8/MIGRATION.json`（271KB）、`ROUTE-DESIGN.json`（360KB）、`PROGRESS.json`（74KB）、過去ログ全文。
+3. 必要な場合のみ他スキル（`author` / `interactive` / `preserve`）を読み込む。
 
-## 絶対禁止事項
-- 未承認範囲（現在のロックで除外されている章・独立情報数学）の改訂
-- 正式公開、`main` 統合、`gh-pages` 更新（別途明示承認が必要）
-- `.agents/skills/` の直接変更（スキル正本は `docs/education/r8/recovery/antigravity-skills/`）
-- 独立AI審査・別AIへの審査依頼・ChatGPTへの定期審査依頼
-- `debug.log` や一時成果物のコミット
+## 絶対禁止
+- 凍結範囲（`B09〜B14` 本文・独立情報数学）、`main` 統合、`.agents/skills/` 直接変更、独立AI審査、`debug.log` や一時ファイルのコミット。
 
-## 必須検査（Windowsはメモリ8GB配慮で逐次実行）
-- 文書だけの更新では全HTMLビルド・ブラウザ検査を省略（`check_lock.py` のみ必須）。
-- 教材・UI・Runner・用語変更時:
-  1. `python docs/education/r8/recovery/check_lock.py`
-  2. `python docs/education/r8/recovery/build_remix.py <scratch_out>`
-  3. `python docs/education/r8/recovery/audit_part2_depth.py <built_html>`（新規・改訂章は赤点0件必須。スコアカード実数値を報告に必ず添付）
-  4. `python docs/education/r8/recovery/check_openings.py --max-flagged 0 <built_html>`
-  5. `python docs/education/r8/recovery/test_review_fixes.py <built_html>`
-  6. `python docs/education/r8/recovery/test_remix.py <scratch_out>` および該当 `test_part2_*.py`
-- `git` 操作は `C:\Program Files\Git\cmd` を確認。Windows PowerShell では長いワンライナーを避け `scratch/*.py` に書き出して実行する。PC休止等でビルドが途中停止した場合は `git worktree prune` のうえ `build_remix.py` を単体再実行する。
+## 検証コマンド（単一ランナーで逐次実行）
+アドホックな長大ワンライナーではなく、用途別モードで `r8_verify.py` を実行する（Windows 8GB配慮の逐次実行）。
+- 文書・ルール・管理のみ：`python3 docs/education/r8/recovery/r8_verify.py --mode docs`
+- 第Ⅰ部変更：`python3 docs/education/r8/recovery/r8_verify.py --mode part1`
+- 第Ⅱ部変更：`python3 docs/education/r8/recovery/r8_verify.py --mode part2 --chapters <B0x>`
+- 全体確認：`python3 docs/education/r8/recovery/r8_verify.py --mode full`
+- ビルド・整合・口調チェックはすべて上記が内部で `check_lock.py` / `audit_consistency.py` / `build_remix.py` / `audit_part2_depth.py` / `check_openings.py` / `test_remix.py` を呼び出して簡潔に表示する。
+- 教材・UI変更後は **確認用ページ（`gh-pages`：`https://dontodor3.github.io/python-yomu/`）** を自動更新する。
 
-## 完了・引き継ぎの4区分（混同禁止）
-終了報告と `HANDOFF.md` では必ず次を分ける。
-1. **制作保存**: `rebuild/r8` のコミットID
-2. **ビルド**: 生成HTMLのSHA256・`audit_part2_depth.py` スコアカード実数値
-3. **学習体験**: 著者点検・実ブラウザ・実Python・スクショ目視のどれを実施し、どれが未実施か
-4. **利用者に届く版**: 私的試読HTMLのパス（`gh-pages` 未反映を明記）
+## 完了・引き継ぎの4区分
+`HANDOFF.md` と終了報告は非プログラマに分かる平易な言葉で次の4区分に分ける。
+1. **制作保存**：`rebuild/r8` のコミットID
+2. **ビルド**：SHA256・実測スコア数値（文書のみなら省略可）
+3. **学習体験**：実施した検査／目視、および未実施項目（外部Pyodide実行・人間試読など）
+4. **利用者に届く版**：`https://dontodor3.github.io/python-yomu/` の更新状況（`main` 未更新を明記）
 
-終了時は推奨思考レベル（低・中・高）と理由、および「R8を再開してください」を含むコピー可能な次工程指示を添える。
+推奨思考レベル（低・中・高）と理由、コピーして使える続行指示を添える。
