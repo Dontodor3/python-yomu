@@ -99,9 +99,10 @@
       };
       if (unit && Array.isArray(unit.pages) && unit.pages.length) {
         unit.pages.forEach((pSpec, pIdx) => {
-          const validSids = (pSpec.sections || []).filter((sid) => idxBySid.has(sid));
+          const validSids = (pSpec.sections || []).filter((sid) => idxBySid.has(sid) || unit.sections?.[sid]?.virtual);
           if (!validSids.length) return;
-          const firstLi = idxBySid.get(validSids[0]);
+          const realSid = validSids.find((sid) => idxBySid.has(sid));
+          const firstLi = realSid !== undefined ? idxBySid.get(realSid) : idxBySid.get(ch.sections[0]);
           const pNum = pSpec.num || `${chNum}.${pIdx + 1}`;
           const pageObj = {
             kind: 'part2-unit',
@@ -113,7 +114,7 @@
             chDisplayTitle: chEntry.displayTitle,
             id: pSpec.id || `B-${ch.id}-${pIdx + 1}`,
             num: pNum,
-            title: pSpec.title || lessons[firstLi].title,
+            title: pSpec.title || (realSid ? lessons[firstLi].title : unit.sections[validSids[0]].title),
             pageIntro: pSpec.pageIntro || '',
             type: 'lesson',
             sections: validSids,
@@ -740,7 +741,8 @@
                   const sub = document.createElement('button'); sub.type='button';
                   sub.className='r8-subsec-link'; sub.dataset.sid=sid;
                   const info = secInfoBySid.get(sid);
-                  sub.textContent=info.secNum+' '+lessons[idxBySid.get(sid)].title;
+                  const secTitle = lessons[idxBySid.get(sid)]?.title || unitByChId.get(pg.chId)?.sections?.[sid]?.title || sid;
+                  sub.textContent = info.secNum + ' ' + secTitle;
                   sub.addEventListener('click',()=>{goPage(pg,sid);if(isMobile())closeDrawer();});
                   disclosure.append(sub);
                 }
@@ -1500,7 +1502,7 @@
         article.append(r8el('h2','',t.title));
         const content=r8el('div','r8-detail-content');content.innerHTML=t.html;article.append(content);
         const links=r8el('div','r8-detail-links');
-        for(const sid of t.sids){const info=secInfoBySid.get(sid);if(info)links.append(r8button('本文 '+info.secNum+' '+lessons[idxBySid.get(sid)].title,()=>goPage(info.page,sid)));}
+        for(const sid of t.sids){const info=secInfoBySid.get(sid);if(info){const st=lessons[idxBySid.get(sid)]?.title||unitByChId.get(info.page.chId)?.sections?.[sid]?.title||sid;links.append(r8button('本文 '+info.secNum+' '+st,()=>goPage(info.page,sid)));}}
         article.append(links);list.append(article);
       }
     }else appendQA(list,ENRICH.chapters[page.chId]||[],true);
@@ -4129,14 +4131,17 @@ function restoredFirstDemo(kind,d) {
     const optQs = [];
 
     page.sections.forEach((sid) => {
-      const l = lessons[idxBySid.get(sid)];
       const spec = unit.sections[sid];
-      if (!l || !spec) return;
+      if (!spec) return;
+      const l = spec.virtual
+        ? { id: `P2-${sid}`, title: spec.title || sid, goal: spec.goal || '' }
+        : lessons[idxBySid.get(sid)];
+      if (!l) return;
 
       const art = r8el('article', 'remix-subsec');
       art.id = `sec-${sid}`;
       art.dataset.sid = sid;
-      appendSubsectionHeading(art, l, sid);
+      if (!spec.virtual || page.sections.length > 1) appendSubsectionHeading(art, l, sid);
 
       const bodyWrap = r8el('div', 'remix-subsec-body');
       if (spec.fullHtml) {

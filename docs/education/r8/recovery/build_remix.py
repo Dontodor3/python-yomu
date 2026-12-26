@@ -426,7 +426,8 @@ def main():
                 supp_topic_ids = {t["id"] for t in unit["supplement"]["topics"]}
                 sec_ids = set(unit["sections"].keys())
                 for sid, sec in unit["sections"].items():
-                    assert sid in all_by_sid, (ch_id, "section missing in R7", sid)
+                    if not sec.get("virtual"):
+                        assert sid in all_by_sid, (ch_id, "section missing in R7", sid)
                     for anc in sec.get("reviewAnchors", []):
                         assert anc in supp_topic_ids, (ch_id, "broken supplement anchor", sid, anc)
                     for ref in re.findall(r'data-b01-supp="([^"]+)"', sec.get("afterHtml", "")):
@@ -437,6 +438,8 @@ def main():
                     for svg_field in ("diagramHtml", "fullHtml"):
                         for svg_txt in re.findall(r"<text\b[^>]*>(.*?)</text>", sec.get(svg_field, ""), re.S):
                             assert "<" not in svg_txt and ">" not in svg_txt, (ch_id, "unescaped SVG text", sid, svg_field, svg_txt)
+                    if sec.get("virtual"):
+                        continue
                     lid = all_by_sid[sid]["id"]
                     cur_exs = list(runner_data.get(lid, []))
                     titles = {x["title"] for x in cur_exs}

@@ -51,7 +51,7 @@ def main():
         part2_count = page.evaluate("() => window.__REMIX__.part2Pages.length")
         assert part1_count == 70, part1_count
         assert supp_count == 16, supp_count
-        assert part2_count == 73, part2_count  # B01(1)+B02(2)+B03(2)+B04(3)+B05(1)+B06(2)+B07(4)+B08(3)+frozen(39)+B01–B08 check+supp(16)
+        assert part2_count == 76, part2_count  # B01(1)+B02(2)+B03(5)+B04(3)+B05(1)+B06(2)+B07(4)+B08(3)+frozen(39)+B01–B08 check+supp(16)
         assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 0/70"
         page.locator("#lesson footer select").select_option("学習済")
         assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 1/70"
