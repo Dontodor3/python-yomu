@@ -88,8 +88,11 @@ def main():
 
         # Chapter Check (6 x 4-option + round-trip)
         page.evaluate("() => { location.hash = '#p2-check/B08'; }")
-        page.wait_for_selector("#B08-Q6")
-        assert page.locator("#lesson-prose section.exercise").count() == 6
+        page.wait_for_selector("#B08-Q6", state="attached")
+        assert page.locator("section.exercise").count() == 6
+        assert not page.locator("#B08-Q6").is_visible(), "B08-Q6 optional should be collapsed by default"
+        page.locator("details.remix-optional-bank > summary").first.click()
+        page.wait_for_selector("#B08-Q6", state="visible")
         for qi in range(1, 7):
             assert page.locator(f"#B08-Q{qi} .answer-option").count() == 4
         # B08-Q6 correct index is 0 after shuffling
@@ -99,7 +102,10 @@ def main():
         page.locator("#B08-Q6 .remix-review-links button").first.click()
         page.wait_for_selector("#recovery-back")
         page.locator("#recovery-back").click()
-        page.wait_for_selector("#B08-Q6")
+        page.wait_for_selector("#B08-Q6", state="attached")
+        if not page.locator("#B08-Q6").is_visible():
+            page.locator("details.remix-optional-bank > summary").first.click()
+        page.wait_for_selector("#B08-Q6", state="visible")
         assert page.locator("#B08-Q6 .feedback").inner_text() == fb6
 
         # Supplement (static TOC + 4 topics + 1 SVG)
