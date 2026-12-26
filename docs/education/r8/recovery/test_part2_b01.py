@@ -23,7 +23,7 @@ def main():
         # 1. Sidebar Part II B01 badge & navigation
         page.locator('.remix-part[data-part="B"] > summary').click()
         part_b_text = page.locator('.remix-part[data-part="B"] > summary').inner_text()
-        assert "B01" in part_b_text and "制作済" in part_b_text, part_b_text
+        assert "第Ⅱ部" in part_b_text and "第1〜2章" in part_b_text, part_b_text
 
         # 2. Tier 1: B01 1.1 computer-system
         page.evaluate("() => { location.hash = '#b01/computer-system'; }")
@@ -36,7 +36,7 @@ def main():
         page.get_by_role("button", name="①の結果を data.txt へ保存", exact=True).click()
         assert "saved = 5" in page.locator(".r8-b01-grid").inner_text()
         page.get_by_role("button", name="両プロセスを終了して再起動", exact=True).click()
-        assert page.locator("#sec-computer-system figure.remix-figure svg").count() == 2
+        assert page.locator("#sec-computer-system figure.remix-figure svg").count() == 4
         assert page.locator("#live-python").is_visible()
         assert "os.getpid()" in page.locator("#live-code").input_value() or "実行状態" in page.locator("#live-example").inner_text()
         assert page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1")
@@ -58,14 +58,17 @@ def main():
         assert "/work/shop/data/sales.csv" in page.locator(".r8-b01-output").inner_text()
         page.locator("#b01-path-select").select_option("../../secret.txt")
         assert "パストラバーサル" in page.locator(".r8-b01-output").inner_text()
-        assert page.locator("#sec-paths figure.remix-figure svg").count() == 2
+        assert page.locator("#sec-paths figure.remix-figure svg").count() == 4
         assert page.locator("#live-python").is_visible()
         assert page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1")
 
         # 4. Tier 2: B01-check (6 integrated 4-option questions + review round-trip with answer preservation)
         page.evaluate("() => { location.hash = '#b01-check'; }")
-        page.wait_for_selector("#B01-Q6")
-        assert page.locator("#lesson-prose section.exercise").count() == 6
+        page.wait_for_selector("#B01-Q6", state="attached")
+        assert page.locator("section.exercise").count() == 6
+        assert not page.locator("#B01-Q6").is_visible(), "B01-Q6 optional should be collapsed by default"
+        page.locator("details.remix-optional-bank > summary").first.click()
+        page.wait_for_selector("#B01-Q6", state="visible")
         for qi in range(1, 7):
             assert page.locator(f"#B01-Q{qi} .option").count() == 4, f"B01-Q{qi} must have 4 options"
         q6 = page.locator("#B01-Q6")
@@ -78,7 +81,10 @@ def main():
         q6.locator(".remix-review-links button").first.click()
         page.wait_for_selector("#recovery-back")
         page.locator("#recovery-back").click()
-        page.wait_for_selector("#B01-Q6")
+        page.wait_for_selector("#B01-Q6", state="attached")
+        if not page.locator("#B01-Q6").is_visible():
+            page.locator("details.remix-optional-bank > summary").first.click()
+        page.wait_for_selector("#B01-Q6", state="visible")
         assert page.locator("#B01-Q6 .feedback").inner_text() == fb_before
 
         # 5. Tier 3: SUP-B01 (nav.r8-detail-toc MUST be position: static + 4 topics + return links)
