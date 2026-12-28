@@ -322,6 +322,13 @@ def main():
                     assert len(re.findall(r'<tr\b', fix["old"])) == len(re.findall(r'<tr\b', fix["new"])), ("c01 tr count mismatch", fix["sid"])
                     assert not re.search(r"<(?:script|style|iframe|object|link)\b|\bon\w+\s*=", fix["new"], re.I)
                     by_sid[fix["sid"]]["body"] = body.replace(fix["old"], fix["new"], 1)
+            para_splits_path = HERE / "part1-para-splits.json"
+            if para_splits_path.is_file():
+                for fix in json.loads(para_splits_path.read_text(encoding="utf-8")):
+                    body = by_sid[fix["sid"]]["body"]
+                    assert body.count(fix["old"]) == 1, ("para split anchor", fix["sid"])
+                    assert fix["old"].replace("</p><p>", "") == fix["new"].replace("</p><p>", ""), ("para split altered text", fix["sid"])
+                    by_sid[fix["sid"]]["body"] = body.replace(fix["old"], fix["new"], 1)
             for l in cand:
                 if l.get("stable_id") not in part1:
                     h = hashlib.sha256(json.dumps(l, ensure_ascii=False, sort_keys=True).encode()).hexdigest()

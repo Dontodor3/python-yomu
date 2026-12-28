@@ -1,0 +1,42 @@
+[
+  {
+    "sid": "expr",
+    "old": "<p>算数で式と言うと、足し算や掛け算などの計算を書くことを思い浮かべるかもしれません。Pythonでは計算する記述だけでなく、数や文字列を直接指定する記述も式です。例えば <code>3</code> は整数3を得るための有効な記述で、<code>print(3)</code> のように、値が必要な箇所で使うことができます。<code>\"abc\"</code> も三文字の文字列を得る記述なので式です。<span data-reviewed-term=\"operation\">演算</span>の印があることは式の必要条件ではありません。値を直接書き表す記法を<span data-reviewed-term=\"literal\">リテラル</span>（literal）と呼びます。リテラルは値を直接指定する記法であり、例えば8や\"abc\"はリテラルであると同時に式です。一方、3 + 5は式ですが、値を直接書き表すリテラルではありません。</p>",
+    "new": "<p>算数で式と言うと、足し算や掛け算などの計算を書くことを思い浮かべるかもしれません。Pythonでは計算する記述だけでなく、数や文字列を直接指定する記述も式です。例えば <code>3</code> は整数3を得るための有効な記述で、<code>print(3)</code> のように、値が必要な箇所で使うことができます。<code>\"abc\"</code> も三文字の文字列を得る記述なので式です。</p><p><span data-reviewed-term=\"operation\">演算</span>の印があることは式の必要条件ではありません。値を直接書き表す記法を<span data-reviewed-term=\"literal\">リテラル</span>（literal）と呼びます。リテラルは値を直接指定する記法であり、例えば8や\"abc\"はリテラルであると同時に式です。一方、3 + 5は式ですが、値を直接書き表すリテラルではありません。</p>"
+  },
+  {
+    "sid": "operator",
+    "old": "<p>前節では式の評価を見ましたが、式の中で使われる文字や記号を「数や文字そのもの」と「計算などを指示する記号」に見分けられないと、複雑な式の構造を読み誤ります。そこでこの節では<span data-reviewed-term=\"source\">コード</span>に書かれた文字や印が、何を扱うか・何をするかをどう表すか整理します。例えば、<span data-reviewed-term=\"digit\">数字</span>の3は<span data-reviewed-term=\"number\">数</span>の三を表し、数学の×は掛け算を表します。ここでは<span data-reviewed-term=\"python\">Python</span>コードの中で印や文字が果たす役割を考えます。このように何かを表したり伝えたりするために使う印や文字などを広い意味で<span data-reviewed-term=\"symbol\">記号</span>（symbol）と呼びます。文字も記号として使われることがあり、「文字」と「記号」を常に別々の種類として考える必要はありません。</p>",
+    "new": "<p>前節では式の評価を見ましたが、式の中で使われる文字や記号を「数や文字そのもの」と「計算などを指示する記号」に見分けられないと、複雑な式の構造を読み誤ります。そこでこの節では<span data-reviewed-term=\"source\">コード</span>に書かれた文字や印が、何を扱うか・何をするかをどう表すか整理します。</p><p>例えば、<span data-reviewed-term=\"digit\">数字</span>の3は<span data-reviewed-term=\"number\">数</span>の三を表し、数学の×は掛け算を表します。ここでは<span data-reviewed-term=\"python\">Python</span>コードの中で印や文字が果たす役割を考えます。このように何かを表したり伝えたりするために使う印や文字などを広い意味で<span data-reviewed-term=\"symbol\">記号</span>（symbol）と呼びます。文字も記号として使われることがあり、「文字」と「記号」を常に別々の種類として考える必要はありません。</p>"
+  },
+  {
+    "sid": "precedence",
+    "old": "<p>優先順位や結合規則によって分かるのは、どの式の結果をどの計算に使うかという構造です。例えば2 + 3 * 4なら、足し算を完了するためには右側の掛け算の結果が必要です。しかし、そのことから「Pythonは必ずすべての掛け算に関わる<span data-reviewed-term=\"processing\">処理</span>を先に始めて、その後で左側を調べる」とは言えません。式の部分を実際にいつ評価するかという時間的な順序（<span data-reviewed-term=\"evaluation_order\">評価順序</span>）には別の規則があります。通常の二項の算術演算では、左側の式を評価し、次に右側の式を評価し、その値を使って演算します。例えば2 + 3 * 4では、左の2を得ることと右の掛け算の結果を得ることは、足し算を完了する前に必要です。詳しくは、第11章（Pythonの文法と評価の体系）で評価順序とあわせて詳しく扱います。</p>",
+    "new": "<p>優先順位や結合規則によって分かるのは、どの式の結果をどの計算に使うかという構造です。例えば2 + 3 * 4なら、足し算を完了するためには右側の掛け算の結果が必要です。しかし、そのことから「Pythonは必ずすべての掛け算に関わる<span data-reviewed-term=\"processing\">処理</span>を先に始めて、その後で左側を調べる」とは言えません。</p><p>式の部分を実際にいつ評価するかという時間的な順序（<span data-reviewed-term=\"evaluation_order\">評価順序</span>）には別の規則があります。通常の二項の算術演算では、左側の式を評価し、次に右側の式を評価し、その値を使って演算します。例えば2 + 3 * 4では、左の2を得ることと右の掛け算の結果を得ることは、足し算を完了する前に必要です。詳しくは、第11章（Pythonの文法と評価の体系）で評価順序とあわせて詳しく扱います。</p>"
+  },
+  {
+    "sid": "if-basic",
+    "old": "<p>前節では、比較の結果が <code>True</code> か <code>False</code> という値になることを学びました。ここでは、その答えを使って「ある条件のときだけ処理を実行し、そうでなければ飛ばす」書き方を学びます。例えば、店員が棚に残っている商品を数え、補充が必要か分かるようにする道具を作ります。棚に残っている個数を <code>stock</code> とし、0個なら客に売る商品がないため「補充」と表示します。まだ商品がある場合も、店員が現在の個数を確認できるよう、在庫数は毎回表示します。単に <code>True</code> / <code>False</code> を表示するのでなく、答えによって行う<span data-reviewed-term=\"processing\">処理</span>を選びます。成立するか調べる事柄が<span data-reviewed-term=\"condition\">条件</span>、答えは <code>True</code>（真）か <code>False</code>（偽）の<span data-reviewed-term=\"boolean\">真偽値</span>です。</p>",
+    "new": "<p>前節では、比較の結果が <code>True</code> か <code>False</code> という値になることを学びました。ここでは、その答えを使って「ある条件のときだけ処理を実行し、そうでなければ飛ばす」書き方を学びます。</p><p>例えば、店員が棚に残っている商品を数え、補充が必要か分かるようにする道具を作ります。棚に残っている個数を <code>stock</code> とし、0個なら客に売る商品がないため「補充」と表示します。まだ商品がある場合も、店員が現在の個数を確認できるよう、在庫数は毎回表示します。単に <code>True</code> / <code>False</code> を表示するのでなく、答えによって行う<span data-reviewed-term=\"processing\">処理</span>を選びます。成立するか調べる事柄が<span data-reviewed-term=\"condition\">条件</span>、答えは <code>True</code>（真）か <code>False</code>（偽）の<span data-reviewed-term=\"boolean\">真偽値</span>です。</p>"
+  },
+  {
+    "sid": "boolean-logic",
+    "old": "<p>ここまでで、<code>if</code> 文を使って1つの条件で処理を切り替える方法を学びました。例えば、ある催しの受付で入場できる人を判定する道具を作ります。主催者が「18歳以上 <strong>かつ</strong> 会員であること」を入場の条件にした場合、成人でも会員でなければ入れません。次のコードでは年齢の条件を満たすかを <code>adult</code>、会員かを <code>member</code> に記録し、両方必要な場合、一方以上でよい場合、会員でない場合の判断を比べます。この組合せを表す <code>and</code>・<code>or</code>・<code>not</code> の読み方を学びます。二つの判断が <code>True</code> または <code>False</code> という<span data-reviewed-term=\"boolean\">真偽値</span>で得られる場合、その組合せから最終的な判断を求めます。ここでは左右の値が真偽値になる場合だけを扱います。</p>",
+    "new": "<p>ここまでで、<code>if</code> 文を使って1つの条件で処理を切り替える方法を学びました。例えば、ある催しの受付で入場できる人を判定する道具を作ります。主催者が「18歳以上 <strong>かつ</strong> 会員であること」を入場の条件にした場合、成人でも会員でなければ入れません。</p><p>次のコードでは年齢の条件を満たすかを <code>adult</code>、会員かを <code>member</code> に記録し、両方必要な場合、一方以上でよい場合、会員でない場合の判断を比べます。この組合せを表す <code>and</code>・<code>or</code>・<code>not</code> の読み方を学びます。二つの判断が <code>True</code> または <code>False</code> という<span data-reviewed-term=\"boolean\">真偽値</span>で得られる場合、その組合せから最終的な判断を求めます。ここでは左右の値が真偽値になる場合だけを扱います。</p>"
+  },
+  {
+    "sid": "token",
+    "old": "<p><span data-reviewed-term=\"literal\">リテラル</span>は数値や文字列などの値を直接指定する記述です。Python 3.14の字句規則では数値・通常の文字列などはNUMBER・STRING、識別子やキーワードはNAME、演算子や区切り記号として働く記号のトークンはOPという分類で扱います。ただしand、or、not、is、inはNAMEのキーワードで、not inは二つのNAMEを組み合わせた演算子です。記号の字句分類と式の中で果たす役割は別です。True、False、Noneは値を得る基本的な式ですが、字句上はキーワードです。リスト[1, 2]の全体は一つのリテラルトークンではなく、複数のトークンから構成する<span data-reviewed-term=\"list_display\">リストの表示式</span>（list display）です。</p>",
+    "new": "<p><span data-reviewed-term=\"literal\">リテラル</span>は数値や文字列などの値を直接指定する記述です。Python 3.14の字句規則では数値・通常の文字列などはNUMBER・STRING、識別子やキーワードはNAME、演算子や区切り記号として働く記号のトークンはOPという分類で扱います。ただしand、or、not、is、inはNAMEのキーワードで、not inは二つのNAMEを組み合わせた演算子です。</p><p>記号の字句分類と式の中で果たす役割は別です。True、False、Noneは値を得る基本的な式ですが、字句上はキーワードです。リスト[1, 2]の全体は一つのリテラルトークンではなく、複数のトークンから構成する<span data-reviewed-term=\"list_display\">リストの表示式</span>（list display）です。</p>"
+  },
+  {
+    "sid": "assignment-symbol",
+    "old": "<p>Python 3.14の字句文法では演算子や区切り記号として働く記号の<span data-reviewed-term=\"token\">トークン</span>をまとめてOPとしています。ただしand、is、inなどはNAMEのキーワードを用いる演算子です。また*は掛け算以外にアンパッキングなどにも使われます。公式仕様も演算子と区切り記号の役割の境界が厳密には分けられないことを述べています。その下の規則では通常の=はother_delimiter（その他の区切り記号）、==はcomparison_operator、+=や:=はassignment_operatorに分類されます。一方、一般のプログラミング用語では=を代入演算子と呼ぶこともあり、公式資料でも代入に関する説明に演算子という語が登場します。文脈と版を区別してください。</p>",
+    "new": "<p>Python 3.14の字句文法では演算子や区切り記号として働く記号の<span data-reviewed-term=\"token\">トークン</span>をまとめてOPとしています。ただしand、is、inなどはNAMEのキーワードを用いる演算子です。また*は掛け算以外にアンパッキングなどにも使われます。公式仕様も演算子と区切り記号の役割の境界が厳密には分けられないことを述べています。</p><p>その下の規則では通常の=はother_delimiter（その他の区切り記号）、==はcomparison_operator、+=や:=はassignment_operatorに分類されます。一方、一般のプログラミング用語では=を代入演算子と呼ぶこともあり、公式資料でも代入に関する説明に演算子という語が登場します。文脈と版を区別してください。</p>"
+  },
+  {
+    "sid": "test-oracle",
+    "old": "<p>ここまではエラーの防ぎ方を見てきましたが、プログラムが正しく動くことを確かめる「検証（テスト）」では、「正しい答え（期待値）を何から決めるか」が出発点になります。もしテスト対象のコードを動かして出てきた出力をそのまま正解だと思い込むと、コードの誤りに気付けません。たとえば税抜価格から税込価格（税率10%）を計算する<span data-reviewed-term=\"function\">関数</span>をAIに作ってもらう場合、期待する<span data-reviewed-term=\"return_value\">戻り値</span>はコードの出力から写すのではなく、入力が10円の倍数である0以上の整数円という<span data-reviewed-term=\"specification\">仕様</span>から独立に決めます。税抜1200円なら税額120円なので<span data-reviewed-term=\"expected\">期待結果</span>は1320円です。結果が数などの値であるときは期待値と呼びます。</p>",
+    "new": "<p>ここまではエラーの防ぎ方を見てきましたが、プログラムが正しく動くことを確かめる「検証（テスト）」では、「正しい答え（期待値）を何から決めるか」が出発点になります。もしテスト対象のコードを動かして出てきた出力をそのまま正解だと思い込むと、コードの誤りに気付けません。</p><p>たとえば税抜価格から税込価格（税率10%）を計算する<span data-reviewed-term=\"function\">関数</span>をAIに作ってもらう場合、期待する<span data-reviewed-term=\"return_value\">戻り値</span>はコードの出力から写すのではなく、入力が10円の倍数である0以上の整数円という<span data-reviewed-term=\"specification\">仕様</span>から独立に決めます。税抜1200円なら税額120円なので<span data-reviewed-term=\"expected\">期待結果</span>は1320円です。結果が数などの値であるときは期待値と呼びます。</p>"
+  }
+]
