@@ -310,6 +310,17 @@ def main():
                 assert body.count(fix["old"]) == 1, ("context anchor", fix["sid"])
                 assert re.findall(r'data-reviewed-term="[^"]+"', fix["old"]) == re.findall(r'data-reviewed-term="[^"]+"', fix["new"])
                 by_sid[fix["sid"]]["body"] = body.replace(fix["old"], fix["new"], 1)
+            c01_polish_path = HERE / "part1-c01-polish.json"
+            if c01_polish_path.is_file():
+                for fix in json.loads(c01_polish_path.read_text(encoding="utf-8")):
+                    body = by_sid[fix["sid"]]["body"]
+                    assert body.count(fix["old"]) == 1, ("c01 polish anchor", fix["sid"])
+                    assert re.findall(r'data-reviewed-term="[^"]+"', fix["old"]) == re.findall(r'data-reviewed-term="[^"]+"', fix["new"]), ("c01 term mismatch", fix["sid"])
+                    assert re.findall(r'<div[^>]*\bid="([^"]+)"', fix["old"]) == re.findall(r'<div[^>]*\bid="([^"]+)"', fix["new"]), ("c01 div id mismatch", fix["sid"])
+                    assert re.findall(r'<pre\b[\s\S]*?</pre>', fix["old"]) == re.findall(r'<pre\b[\s\S]*?</pre>', fix["new"]), ("c01 pre mismatch", fix["sid"])
+                    assert re.findall(r'<table\b[\s\S]*?</table>', fix["old"]) == re.findall(r'<table\b[\s\S]*?</table>', fix["new"]), ("c01 table mismatch", fix["sid"])
+                    assert not re.search(r"<(?:script|style|iframe|object|link)\b|\bon\w+\s*=", fix["new"], re.I)
+                    by_sid[fix["sid"]]["body"] = body.replace(fix["old"], fix["new"], 1)
             for l in cand:
                 if l.get("stable_id") not in part1:
                     h = hashlib.sha256(json.dumps(l, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
