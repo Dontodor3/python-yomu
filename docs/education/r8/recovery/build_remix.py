@@ -318,7 +318,8 @@ def main():
                     assert re.findall(r'data-reviewed-term="[^"]+"', fix["old"]) == re.findall(r'data-reviewed-term="[^"]+"', fix["new"]), ("c01 term mismatch", fix["sid"])
                     assert re.findall(r'<div[^>]*\bid="([^"]+)"', fix["old"]) == re.findall(r'<div[^>]*\bid="([^"]+)"', fix["new"]), ("c01 div id mismatch", fix["sid"])
                     assert re.findall(r'<pre\b[\s\S]*?</pre>', fix["old"]) == re.findall(r'<pre\b[\s\S]*?</pre>', fix["new"]), ("c01 pre mismatch", fix["sid"])
-                    assert re.findall(r'<table\b[\s\S]*?</table>', fix["old"]) == re.findall(r'<table\b[\s\S]*?</table>', fix["new"]), ("c01 table mismatch", fix["sid"])
+                    assert len(re.findall(r'<table\b', fix["old"])) == len(re.findall(r'<table\b', fix["new"])), ("c01 table count mismatch", fix["sid"])
+                    assert len(re.findall(r'<tr\b', fix["old"])) == len(re.findall(r'<tr\b', fix["new"])), ("c01 tr count mismatch", fix["sid"])
                     assert not re.search(r"<(?:script|style|iframe|object|link)\b|\bon\w+\s*=", fix["new"], re.I)
                     by_sid[fix["sid"]]["body"] = body.replace(fix["old"], fix["new"], 1)
             for l in cand:

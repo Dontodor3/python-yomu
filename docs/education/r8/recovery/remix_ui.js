@@ -947,9 +947,30 @@
       linked.add(canonical(id)); linkedLabels.add(labelOf(terms[id].name)); linkedLabels.add(label);
       return b;
     };
+    // Pass 1: Prioritize author-marked formal definitions ([data-reviewed-term])
+    // so casual mentions earlier on the page (e.g. diagram intros mentioning OS)
+    // do not steal the single page-wide link from the actual definition sentence.
     for (const root of roots) {
-      // Remove any legacy term buttons before a fresh page-wide pass, without touching other controls.
       root.querySelectorAll('button[data-term]').forEach(b=>b.replaceWith(...b.childNodes));
+      for (const mark of [...root.querySelectorAll('[data-reviewed-term]')]) {
+        if (!root.contains(mark) || mark.closest(forbidden)) { mark.replaceWith(...mark.childNodes); continue; }
+        if (root.id==='lesson-prose' && mark.closest('.r8-subsec-goal')) { mark.replaceWith(...mark.childNodes); continue; }
+        if (!mark.closest('p,li,dt,dd,figcaption,td,th,.goal')) { mark.replaceWith(...mark.childNodes); continue; }
+        const tid = mark.dataset.reviewedTerm;
+        if (terms[tid]) {
+          const label = mark.textContent;
+          // A reviewed generic marker must not hide an exact specialist term.
+          const id = label==='比較演算子' && terms.comparison_operator ? 'comparison_operator' : tid;
+          if (!known(id,label)) {
+            const button = link(id,label); button.replaceChildren(...mark.childNodes); mark.replaceWith(button);
+          } else mark.replaceWith(...mark.childNodes);
+        } else {
+          mark.replaceWith(...mark.childNodes);
+        }
+      }
+    }
+    // Pass 2: Link remaining glossary terms not yet linked in Pass 1 at their first occurrence.
+    for (const root of roots) {
       const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
       const nodes=[]; let n;
       while ((n=walker.nextNode())) nodes.push(n);
@@ -958,16 +979,6 @@
         if (!parent || !root.contains(node) || parent.closest(forbidden)) continue;
         if(root.id==='lesson-prose' && parent.closest('.r8-subsec-goal')) continue;
         if (!parent.closest('p,li,dt,dd,figcaption,td,th,.goal')) continue;
-        const mark=parent.closest('[data-reviewed-term]');
-        if (mark && terms[mark.dataset.reviewedTerm]) {
-          const label=mark.textContent;
-          // A reviewed generic marker must not hide an exact specialist term.
-          const id=label==='比較演算子' && terms.comparison_operator ? 'comparison_operator' : mark.dataset.reviewedTerm;
-          if (!known(id,label)) {
-            const button=link(id,label); button.replaceChildren(...mark.childNodes); mark.replaceWith(button);
-          } else mark.replaceWith(...mark.childNodes);
-          continue;
-        }
         const txt=node.nodeValue || '';
         const inlineCode=parent.closest('code');
         // Code blocks are protected; inline code may link only when the entire token names a card.
@@ -988,7 +999,6 @@
         }
         if (cursor) { frag.append(document.createTextNode(txt.slice(cursor))); node.replaceWith(frag); }
       }
-      root.querySelectorAll('[data-reviewed-term]').forEach(mark=>mark.replaceWith(...mark.childNodes));
     }
     return [...linked];
   }
