@@ -329,6 +329,17 @@ def main():
                     assert body.count(fix["old"]) == 1, ("para split anchor", fix["sid"])
                     assert fix["old"].replace("</p><p>", "") == fix["new"].replace("</p><p>", ""), ("para split altered text", fix["sid"])
                     by_sid[fix["sid"]]["body"] = body.replace(fix["old"], fix["new"], 1)
+            fb_fixes_path = HERE / "part1-feedback-fixes.json"
+            if fb_fixes_path.is_file():
+                for fix in json.loads(fb_fixes_path.read_text(encoding="utf-8")):
+                    fld = fix.get("field", "body")
+                    assert fld in ("body", "detail"), ("invalid field", fld)
+                    cur = by_sid[fix["sid"]][fld]
+                    assert cur.count(fix["old"]) == 1, ("feedback fix anchor", fix["sid"], fld)
+                    assert re.findall(r'data-reviewed-term="[^"]+"', fix["old"]) == re.findall(r'data-reviewed-term="[^"]+"', fix["new"]), ("feedback fix term mismatch", fix["sid"], fld)
+                    assert not re.search(r"<(?:script|style|iframe|object|link)\b|\bon\w+\s*=", fix["new"], re.I)
+                    by_sid[fix["sid"]][fld] = cur.replace(fix["old"], fix["new"], 1)
+                print("PASS Part I feedback inline fixes applied", flush=True)
             for l in cand:
                 if l.get("stable_id") not in part1:
                     h = hashlib.sha256(json.dumps(l, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
