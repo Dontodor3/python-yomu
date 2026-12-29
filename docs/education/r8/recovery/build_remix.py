@@ -340,6 +340,21 @@ def main():
                     assert not re.search(r"<(?:script|style|iframe|object|link)\b|\bon\w+\s*=", fix["new"], re.I)
                     by_sid[fix["sid"]][fld] = cur.replace(fix["old"], fix["new"], 1)
                 print("PASS Part I feedback inline fixes applied", flush=True)
+            # Strip leftover legacy-course reference boilerplate from Part I detail panels (preserving real prose)
+            re_det_p = re.compile(r'<p>関連(?:する)?旧教材[^<]*(?:<a[^>]*>.*?</a>[^<]*)*</p>')
+            re_det_a = re.compile(r'[^。<>]*<a[^>]*>[^<]*旧教材[^<]*</a>[^。<>]*。?')
+            det_cleaned = 0
+            for l in by_sid.values():
+                d = l.get("detail", "")
+                if "旧教材" not in d:
+                    continue
+                nd = re_det_a.sub("", re_det_p.sub("", d))
+                nd = re.sub(r'<p>\s*</p>', '', nd)
+                if nd != d:
+                    l["detail"] = nd
+                    det_cleaned += 1
+            if det_cleaned:
+                print(f"PASS Part I detail legacy boilerplate removed from {det_cleaned} section(s)", flush=True)
             for l in cand:
                 if l.get("stable_id") not in part1:
                     h = hashlib.sha256(json.dumps(l, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
