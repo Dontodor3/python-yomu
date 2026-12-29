@@ -699,6 +699,14 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
                     assert k not in enrichment["oopAdditions"], ("feedback guide key collision", k)
                     enrichment["oopAdditions"][k] = v
                 print(f"PASS Part I feedback guides merged: {len(fb_guides)} guides ({sorted(fb_guides.keys())})", flush=True)
+            c15_add_path = HERE / "part1-c15-additions.json"
+            if c15_add_path.exists():
+                c15_add = json.loads(c15_add_path.read_text(encoding="utf-8"))
+                enrichment.setdefault("oopAdditions", {})
+                for k, v in c15_add.items():
+                    assert k not in enrichment["oopAdditions"], ("c15 guide key collision", k)
+                    enrichment["oopAdditions"][k] = v
+                print(f"PASS Part I C15 additions merged: {len(c15_add)} guides", flush=True)
             opt_keep = json.loads((HERE / "part1-optional-keep.json").read_text(encoding="utf-8"))["pages"]
             remix_js = (HERE / "remix_ui.js").read_text(encoding="utf-8").replace(
                 "__REMIX_META__", bc.encode(build_meta())
