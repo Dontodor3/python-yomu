@@ -65,6 +65,7 @@ def main() -> int:
 
     if args.mode in ("part1", "full"):
         steps.append(("check_openings", [PY, str(REC / "check_openings.py"), "--max-flagged", "0", str(built_html)], False))
+        steps.append(("audit_part1_depth", [PY, str(REC / "audit_part1_depth.py")], False))
 
     if args.mode in ("part2", "full"):
         depth_cmd = [PY, str(REC / "audit_part2_depth.py"), str(built_html)]

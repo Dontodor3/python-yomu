@@ -11,4 +11,7 @@
   - **確認用ページ（利用者明示合意）**：作業完了のたびに `gh-pages`（https://dontodor3.github.io/python-yomu/）を自動更新する（毎回の許可確認は不要）。
 - **省消費検証（単一ランナー）**：
   - 逐次・簡潔出力の `docs/education/r8/recovery/r8_verify.py --mode <docs|part1|part2|full>` を使う（文書変更のみなら `--mode docs`）。アドホックな長大ワンライナーや一時ファイルのコミットは避ける。
+- **第Ⅰ部追加ガイドの深さゲート・制作単位（2026-12-29必須化）**：
+  - 第Ⅰ部の追加・詳解ガイド（`part1-oop-additions` / `part1-c15-additions` / `part1-c16-additions` / `part1-feedback-guides`）にも、`docs/education/r8/recovery/audit_part1_depth.py` と受け入れ契約 `part1-depth-contract.json` による **純地の文・段落数・禁止表現・f-string事故（`{{`・`json.dumps((` 等）の機械ゲートを必須化**する（`r8_verify.py --mode part1` で実行）。
+  - 1回に大量の節を詰め込むと要約化するため、**書き直し・新規制作は 1回＝1〜2節に絞る**。`passes: true` へ上げるのはゲート合格後のみとし、完了報告には `raw` 文字数ではなく **各節の純地の文文字数・段落数・ゲート合否の実測表** を載せる。
 - **終了報告・`HANDOFF.md`**：非プログラマに分かる平易な日本語で **①制作保存 ②ビルド（実測数値・SHA256） ③学習体験（実施／未実施項目） ④利用者に届く版** の4区分に分け、推奨思考レベルと続行指示を添える。
