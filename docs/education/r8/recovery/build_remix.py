@@ -356,7 +356,7 @@ def main():
             if det_cleaned:
                 print(f"PASS Part I detail legacy boilerplate removed from {det_cleaned} section(s)", flush=True)
             rewritten_sids = set()
-            for ch_num in range(5, 17):
+            for ch_num in range(1, 17):
                 cbody_path = HERE / f"part1-c{ch_num:02d}-body.json"
                 if not cbody_path.is_file():
                     continue

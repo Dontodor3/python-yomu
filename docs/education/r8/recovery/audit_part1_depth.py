@@ -152,12 +152,8 @@ def main() -> int:
 
     # Skip legacy addition entries that are superseded by unified part1-c*-body.json
     unified_sids: set[str] = set()
-    base_path = REC / "part1-c05-c16-baselines.json"
-    if base_path.exists():
-        for cid in json.loads(base_path.read_text(encoding="utf-8"))["chapters"]:
-            bp = REC / f"part1-{cid.lower()}-body.json"
-            if bp.exists():
-                unified_sids.update(json.loads(bp.read_text(encoding="utf-8")).keys())
+    for bp in sorted(REC.glob("part1-c??-body.json")):
+        unified_sids.update(json.loads(bp.read_text(encoding="utf-8")).keys())
 
     for item in contract["entries"]:
         sid = item["sid"]
