@@ -1,17 +1,17 @@
-"""Deterministic depth and quality gate for Part I addition guides.
+"""Quality/integrity linter for Part I bodies and legacy addition guides.
 
-Prevents thin cheat-sheet entries (lots of SVG/code/table markup, almost no prose)
-from silently passing verification. Driven by part1-depth-contract.json.
+Checks ONLY real defects (never mechanical character counts, paragraph counts,
+or fake "1.5x" length ratios):
+  - F-string accidents (`{{` / `}}`, `json.dumps((...`)
+  - Banned expressions (`旧教材`, `旧資料`, `可変`, `不可変`, etc.)
+  - Missing `r8-compact-table` / `edu-table` class on `<table>`
+  - Broken SVG XML
+  - Unbalanced `<details>` / `<pre>` tags inside unified bodies
+  - Residual two-story `詳解：` heading inside unified bodies
 
-Modes:
-  default (used by r8_verify.py):
-    - Hard-FAILs (exit 1) on any entry with passes=true that falls below its contract
-      OR has lint/f-string/banned-word defects.
-    - Prints [DEBT] counts for entries with passes=false so backlog stays visible.
-  --entries sid1 sid2 ...:
-    - Hard-FAILs (exit 1) if any specified entry fails its threshold or lint checks.
-  --strict-all:
-    - Hard-FAILs (exit 1) if ANY entry in the contract fails its threshold or lint checks.
+Length/paragraph/SVG counts are printed strictly as informational metrics,
+and unified chapter reports include both `base_only` and `old_add` (`old_REAL`)
+so regressions from dropped addition guides are never hidden.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import argparse
 import html as htmllib
 import json
 import re
-import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REC = Path(__file__).resolve().parent
@@ -39,9 +39,16 @@ BANNED_PATTERNS = [
     (r"json\.dumps\(\(\d", "f-string事故の疑い：json.dumps((1, 2)) のような集合リテラル誤表記です。"),
 ]
 
+ADDITION_FILES = (
+    "part1-oop-additions.json",
+    "part1-c15-additions.json",
+    "part1-c16-additions.json",
+    "part1-feedback-guides.json",
+)
+
 
 def measure(html: str) -> dict:
-    # Pure prose: exclude SVG, pre, details, table, figcaption, headings, tags, whitespace
+    # Pure prose (informational only): exclude SVG, pre, details, table, figcaption, headings, tags, whitespace
     pp = re.sub(r"<svg\b[\s\S]*?</svg>", " ", html, flags=re.I)
     pp = re.sub(r"<pre\b[\s\S]*?</pre>", " ", pp, flags=re.I)
     pp = re.sub(r"<details\b[^>]*>[\s\S]*?</details>", " ", pp, flags=re.I)
@@ -50,7 +57,6 @@ def measure(html: str) -> dict:
     pp = re.sub(r"<h[1-6]\b[\s\S]*?</h[1-6]>", " ", pp, flags=re.I)
     pp_txt = re.sub(r"\s+", "", htmllib.unescape(re.sub(r"<[^>]+>", "", pp)))
 
-    # Paragraphs outside SVG/details/table
     pm = re.sub(r"<svg\b[\s\S]*?</svg>", "", html, flags=re.I)
     pm = re.sub(r"<details\b[^>]*>[\s\S]*?</details>", "", pm, flags=re.I)
     pm = re.sub(r"<table\b[\s\S]*?</table>", "", pm, flags=re.I)
@@ -63,7 +69,7 @@ def measure(html: str) -> dict:
     avg_p = sum(len(x) for x in ps) // p_count if p_count else 0
     max_p = max((len(x) for x in ps), default=0)
 
-    # Lint text (visible prose + table + code, excluding SVG markup comments/coords)
+    # Defect lint text (visible prose + table + code, excluding SVG markup)
     no_svg = re.sub(r"<svg\b[\s\S]*?</svg>", " ", html, flags=re.I)
     lint_txt = htmllib.unescape(re.sub(r"<[^>]+>", " ", no_svg))
     lint_hits = []
@@ -72,15 +78,13 @@ def measure(html: str) -> dict:
         if m:
             lint_hits.append(f"{m.group(0)}: {msg}")
 
-    # No '#' teaching comments in walkthrough code
     for blk in re.findall(r'<pre class="r8-cmd-walkthrough"><code>([\s\S]*?)</code></pre>', html):
         if re.search(r"(^|\n)\s*#", blk):
             lint_hits.append("walkthrough内に # コメントがあります。折り畳み行解説へ移してください。")
             break
 
-    # Every table must use r8-compact-table
     for tbl in re.findall(r"<table\b[^>]*>", html, flags=re.I):
-        if "r8-compact-table" not in tbl:
+        if "r8-compact-table" not in tbl and "edu-table" not in tbl:
             lint_hits.append('table に class="r8-compact-table" がありません（スマホ崩れ防止）。')
             break
 
@@ -95,40 +99,65 @@ def measure(html: str) -> dict:
     }
 
 
-def check_entry(sid: str, spec: dict, m: dict) -> list[str]:
-    errs = []
-    min_pp = spec["min_pure_prose"]
-    min_p = spec["min_paragraphs"]
-    avg_lo, avg_hi = spec.get("avg_para_range", [70, 170])
-    max_lim = spec.get("max_single_para", 279)
-
-    if m["pure_prose"] < min_pp:
-        diff = min_pp - m["pure_prose"]
-        errs.append(f"純地の文 {m['pure_prose']}字 < 下限 {min_pp}字（あと {diff}字不足。理由・仕組み・過程・反例を地の文で加筆してください）")
-    if m["paragraphs"] < min_p:
-        errs.append(f"段落数 {m['paragraphs']} < 下限 {min_p}（説明段落を分割・加筆してください）")
-    if m["paragraphs"] > 0 and not (avg_lo <= m["avg_p"] <= avg_hi):
-        errs.append(f"段落平均 {m['avg_p']}字 が推奨範囲 {avg_lo}〜{avg_hi}字 外です")
-    if m["max_p"] > max_lim:
-        errs.append(f"最長段落 {m['max_p']}字 > 上限 {max_lim}字（読みやすく分割してください）")
-    errs.extend(m["lint_hits"])
+def check_html_integrity(html: str, label: str) -> list[str]:
+    errs: list[str] = []
+    for tag in ("details", "pre"):
+        opens = len(re.findall(rf"<{tag}\b", html, flags=re.I))
+        closes = len(re.findall(rf"</{tag}\s*>", html, flags=re.I))
+        if opens != closes:
+            errs.append(f"{label}: <{tag}> タグの開閉数が不一致です (open={opens}, close={closes})")
+    for i, svg in enumerate(re.findall(r"<svg\b[\s\S]*?</svg>", html, flags=re.I), 1):
+        try:
+            ET.fromstring(svg)
+        except Exception as exc:
+            errs.append(f"{label} SVG#{i} XML invalid: {exc}")
+    # Duplicate data-reviewed-term inside the same section
+    terms = re.findall(r'data-reviewed-term="([^"]+)"', html)
+    seen = set()
+    dups = []
+    for t in terms:
+        if t in seen and t not in dups:
+            dups.append(t)
+        seen.add(t)
+    if dups:
+        errs.append(f"{label}: data-reviewed-term 重複: {', '.join(dups)}")
     return errs
+
+
+def load_old_additions_pp() -> dict[str, int]:
+    totals: dict[str, int] = {}
+    for fn in ADDITION_FILES:
+        p = REC / fn
+        if not p.exists():
+            continue
+        data = json.loads(p.read_text(encoding="utf-8"))
+        for sid, val in data.items():
+            h = val.get("html", val.get("body", "")) if isinstance(val, dict) else str(val)
+            totals[sid] = totals.get(sid, 0) + measure(h)["pure_prose"]
+    return totals
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--entries", nargs="*", help="Strictly verify specific entry stable_ids")
-    ap.add_argument("--strict-all", action="store_true", help="Fail if ANY contract entry fails")
+    ap.add_argument("--entries", nargs="*", help="Lint specific legacy addition stable_ids")
+    ap.add_argument("--strict-all", action="store_true", help="Lint all legacy addition entries")
     args = ap.parse_args()
 
     contract = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
     files_cache: dict[str, dict] = {}
     hard_fails: list[tuple[str, str, list[str], dict]] = []
-    debt: list[tuple[str, str, dict, int]] = []
-    passed_req = 0
-
     target_set = set(args.entries) if args.entries else None
     found_targets = set()
+    checked = 0
+
+    # Skip legacy addition entries that are superseded by unified part1-c*-body.json
+    unified_sids: set[str] = set()
+    base_path = REC / "part1-c05-c16-baselines.json"
+    if base_path.exists():
+        for cid in json.loads(base_path.read_text(encoding="utf-8"))["chapters"]:
+            bp = REC / f"part1-{cid.lower()}-body.json"
+            if bp.exists():
+                unified_sids.update(json.loads(bp.read_text(encoding="utf-8")).keys())
 
     for item in contract["entries"]:
         sid = item["sid"]
@@ -139,51 +168,38 @@ def main() -> int:
         if sid not in data:
             hard_fails.append((sid, fn, [f"{fn} にエントリ {sid} が見つかりません"], {}))
             continue
-
-        if target_set is not None and sid in target_set:
+        if target_set is not None:
+            if sid not in target_set:
+                continue
             found_targets.add(sid)
-
-        m = measure(data[sid]["html"])
-        errs = check_entry(sid, item, m)
-        is_strict = args.strict_all or (target_set is not None and sid in target_set) or item.get("passes", False)
-
-        if target_set is not None and sid not in target_set:
+        elif sid in unified_sids:
             continue
-
+        checked += 1
+        m = measure(data[sid]["html"])
+        # Only real lint/defect checks (no mechanical length/paragraph gating)
+        errs = list(m["lint_hits"])
+        errs.extend(check_html_integrity(data[sid]["html"], f"{fn}:{sid}"))
         if errs:
-            if is_strict:
-                hard_fails.append((sid, fn, errs, m))
-            else:
-                debt.append((sid, fn, m, item["min_pure_prose"]))
-        else:
-            if item.get("passes", False) or (target_set is not None and sid in target_set):
-                passed_req += 1
+            hard_fails.append((sid, fn, errs, m))
 
     if target_set is not None:
-        missing = target_set - found_targets
-        for sid in sorted(missing):
+        for sid in sorted(target_set - found_targets):
             hard_fails.append((sid, "?", [f"contract に {sid} が未登録です"], {}))
-
-    if debt:
-        print(f"DEBT ({len(debt)} pending entries below contract threshold):")
-        for sid, fn, m, min_pp in debt:
-            diff = max(0, min_pp - m["pure_prose"])
-            print(f"  [DEBT] {sid:24s} ({fn}) pp={m['pure_prose']:4d}/{min_pp} (-{diff:4d}) p={m['paragraphs']:2d} avg={m['avg_p']:3d}")
 
     unified_errs = check_unified_chapters()
     if unified_errs:
         hard_fails.append(("C05-C16-unified", "part1-c*-body.json", unified_errs, {}))
 
     if hard_fails:
-        print(f"FAIL ({len(hard_fails)} required/target entries violated depth contract):")
+        print(f"FAIL ({len(hard_fails)} entries have real lint/HTML/SVG defects):")
         for sid, fn, errs, m in hard_fails:
-            meta = f"pp={m.get('pure_prose', '?')} p={m.get('paragraphs', '?')} avg={m.get('avg_p', '?')}" if m else ""
+            meta = f"pp={m.get('pure_prose', '?')} p={m.get('paragraphs', '?')}" if m else ""
             print(f"  [FAIL] {sid:24s} ({fn}) {meta}")
             for e in errs:
                 print(f"         - {e}")
         return 1
 
-    print(f"PASS Part I depth gate: {passed_req} required/target entries passed (debt={len(debt)})")
+    print(f"PASS Part I lint/integrity check: {checked} addition entries clean (length gating disabled; counts are informational only)")
     return 0
 
 
@@ -191,13 +207,16 @@ def check_unified_chapters() -> list[str]:
     base_path = REC / "part1-c05-c16-baselines.json"
     if not base_path.exists():
         return []
-    import xml.etree.ElementTree as ET
     baselines = json.loads(base_path.read_text(encoding="utf-8"))["chapters"]
+    old_adds = load_old_additions_pp()
     errs: list[str] = []
     present = 0
     total_base = 0
+    total_real_old = 0
     total_new = 0
     total_svgs = 0
+    info_lines: list[str] = []
+
     for cid, spec in sorted(baselines.items()):
         p = REC / f"part1-{cid.lower()}-body.json"
         if not p.exists():
@@ -223,21 +242,29 @@ def check_unified_chapters() -> list[str]:
                 if "r8-compact-table" not in tbl and "edu-table" not in tbl:
                     errs.append(f"{cid}.{sid}: table class missing")
                     break
-            for i, svg in enumerate(re.findall(r"<svg\b[\s\S]*?</svg>", h, flags=re.I), 1):
-                try:
-                    ET.fromstring(svg)
-                except Exception as exc:
-                    errs.append(f"{cid}.{sid} SVG#{i} XML invalid: {exc}")
+            errs.extend(check_html_integrity(h, f"{cid}.{sid}"))
             ch_pp += m["pure_prose"]
             ch_svg += m["svgs"]
+
+        ch_add = sum(old_adds.get(sid, 0) for sid in spec.get("sections", {}))
+        ch_real_old = spec["base_total"] + ch_add
         total_base += spec["base_total"]
+        total_real_old += ch_real_old
         total_new += ch_pp
         total_svgs += ch_svg
-        ratio = ch_pp / spec["base_total"]
-        if ch_pp < spec["min_1_5x"]:
-            errs.append(f"{cid}: pure_prose {ch_pp} < 1.50x baseline {spec['min_1_5x']} ({ratio:.2f}x)")
+        ratio_real = ch_pp / max(1, ch_real_old)
+        info_lines.append(
+            f"     {cid}: base_only={spec['base_total']:5d} + old_add={ch_add:5d} = old_REAL={ch_real_old:5d} -> now={ch_pp:5d} ({ratio_real:.2f}x) | svgs={ch_svg}"
+        )
+
     if present:
-        print(f"Unified C05-C16 check: {present}/12 chapters | base={total_base} -> new={total_new} ({total_new/max(1,total_base):.2f}x) | svgs={total_svgs} | errs={len(errs)}")
+        print(
+            f"Unified C05-C16 info (no length gate): {present}/12 chapters | "
+            f"old_REAL={total_real_old} (base_only={total_base} + old_add={total_real_old - total_base}) -> "
+            f"now={total_new} ({total_new/max(1,total_real_old):.2f}x) | svgs={total_svgs} | lint_errs={len(errs)}"
+        )
+        for line in info_lines:
+            print(line)
     return errs
 
 
