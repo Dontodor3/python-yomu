@@ -44,19 +44,19 @@ def main():
         nav_txt = page.locator("#nav").inner_text()
         assert "第Ⅰ部 Pythonとプログラミング" in nav_txt
         assert "第Ⅱ部 ソフトウェア開発とAI協働" in nav_txt
-        assert "70ページ" in nav_txt and "第1〜2章 改訂済 / 第3〜8章 閲覧可" in nav_txt
+        assert "72ページ" in nav_txt and "第1〜2章 改訂済 / 第3〜8章 閲覧可" in nav_txt
 
         part1_count = page.evaluate("() => window.__REMIX__.part1Pages.length")
         supp_count = page.evaluate("() => window.__REMIX__.supplementPages.length")
         part2_count = page.evaluate("() => window.__REMIX__.part2Pages.length")
-        assert part1_count == 70, part1_count
+        assert part1_count == 72, part1_count
         assert supp_count == 16, supp_count
         assert part2_count == 76, part2_count  # B01(1)+B02(2)+B03(5)+B04(3)+B05(1)+B06(2)+B07(4)+B08(3)+frozen(39)+B01–B08 check+supp(16)
-        assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 0/70"
+        assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 0/72"
         page.locator("#lesson footer select").select_option("学習済")
-        assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 1/70"
+        assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 1/72"
         page.locator("#lesson footer select").select_option("未学習")
-        assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 0/70"
+        assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 0/72"
 
         # Verify each chapter ends with EXACTLY ONE chapter-check page and none mid-chapter
         ch_checks = page.evaluate("""() => {
@@ -163,7 +163,7 @@ def main():
         page.get_by_role("button", name="補足学習を開く", exact=True).click()
         assert page.locator(".r8-supplement-page h1").inner_text() == "第1章 補足学習（任意）"
         assert "情報とデータ" in page.locator(".r8-supplement-page").inner_text()
-        assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 0/70"
+        assert page.locator("#count").inner_text() == "第Ⅰ部 学習済 0/72"
         assert page.locator("#lesson footer select").count() == 0
         assert page.evaluate("() => location.hash") == "#supplement/C01"
         page.reload()
@@ -524,7 +524,7 @@ def main():
 
         assert not errors, ("1280 errors", errors)
         ctx.close()
-        print(f"PASS desktop 1280px (16ch/70p, 129/129 IDs reachable, 70/70 footer walk, supplements=16, Q={q_stats['req']}/{q_stats['total']}, line-guides OK, glossary/review OK)", flush=True)
+        print(f"PASS desktop 1280px (16ch/72p, 129/129 IDs reachable, 72/72 footer walk, supplements=16, Q={q_stats['req']}/{q_stats['total']}, line-guides OK, glossary/review OK)", flush=True)
 
         # --- Mobile 393px ---
         ctx = browser.new_context(viewport={"width": 393, "height": 844})

@@ -355,6 +355,21 @@ def main():
                     det_cleaned += 1
             if det_cleaned:
                 print(f"PASS Part I detail legacy boilerplate removed from {det_cleaned} section(s)", flush=True)
+            rewritten_sids = set()
+            for ch_num in range(5, 17):
+                cbody_path = HERE / f"part1-c{ch_num:02d}-body.json"
+                if not cbody_path.is_file():
+                    continue
+                cbody = json.loads(cbody_path.read_text(encoding="utf-8"))
+                for sid, entry in cbody.items():
+                    assert sid in part1 and sid in by_sid, ("unknown unified body sid", cbody_path.name, sid)
+                    html_val = entry["body"] if isinstance(entry, dict) else entry
+                    assert isinstance(html_val, str) and html_val.strip(), ("empty unified body", sid)
+                    assert not re.search(r"<(?:script|style|iframe|object|link)\b|\bon\w+\s*=", html_val, re.I), ("unsafe tag in unified body", sid)
+                    by_sid[sid]["body"] = html_val
+                    rewritten_sids.add(sid)
+            if rewritten_sids:
+                print(f"PASS Part I unified body rewrites applied: {len(rewritten_sids)} sections (two-story 詳解 suppressed)", flush=True)
             for l in cand:
                 if l.get("stable_id") not in part1:
                     h = hashlib.sha256(json.dumps(l, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
@@ -715,6 +730,11 @@ new MutationObserver(draw).observe(document.getElementById('lesson'),{childList:
                     assert k not in enrichment["oopAdditions"], ("c16 guide key collision", k)
                     enrichment["oopAdditions"][k] = v
                 print(f"PASS Part I C16 additions merged: {len(c16_add)} guides", flush=True)
+            if rewritten_sids and enrichment.get("oopAdditions"):
+                suppressed = [k for k in list(enrichment["oopAdditions"].keys()) if k in rewritten_sids]
+                for k in suppressed:
+                    del enrichment["oopAdditions"][k]
+                print(f"PASS Part I suppressed {len(suppressed)} separate 詳解 boxes integrated into unified body", flush=True)
             opt_keep = json.loads((HERE / "part1-optional-keep.json").read_text(encoding="utf-8"))["pages"]
             remix_js = (HERE / "remix_ui.js").read_text(encoding="utf-8").replace(
                 "__REMIX_META__", bc.encode(build_meta())

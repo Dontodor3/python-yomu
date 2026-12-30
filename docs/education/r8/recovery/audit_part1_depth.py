@@ -170,6 +170,10 @@ def main() -> int:
             diff = max(0, min_pp - m["pure_prose"])
             print(f"  [DEBT] {sid:24s} ({fn}) pp={m['pure_prose']:4d}/{min_pp} (-{diff:4d}) p={m['paragraphs']:2d} avg={m['avg_p']:3d}")
 
+    unified_errs = check_unified_chapters()
+    if unified_errs:
+        hard_fails.append(("C05-C16-unified", "part1-c*-body.json", unified_errs, {}))
+
     if hard_fails:
         print(f"FAIL ({len(hard_fails)} required/target entries violated depth contract):")
         for sid, fn, errs, m in hard_fails:
@@ -181,6 +185,60 @@ def main() -> int:
 
     print(f"PASS Part I depth gate: {passed_req} required/target entries passed (debt={len(debt)})")
     return 0
+
+
+def check_unified_chapters() -> list[str]:
+    base_path = REC / "part1-c05-c16-baselines.json"
+    if not base_path.exists():
+        return []
+    import xml.etree.ElementTree as ET
+    baselines = json.loads(base_path.read_text(encoding="utf-8"))["chapters"]
+    errs: list[str] = []
+    present = 0
+    total_base = 0
+    total_new = 0
+    total_svgs = 0
+    for cid, spec in sorted(baselines.items()):
+        p = REC / f"part1-{cid.lower()}-body.json"
+        if not p.exists():
+            continue
+        present += 1
+        data = json.loads(p.read_text(encoding="utf-8"))
+        ch_pp = 0
+        ch_svg = 0
+        for sid, entry in data.items():
+            h = entry["body"] if isinstance(entry, dict) else entry
+            m = measure(h)
+            no_svg_pre = re.sub(r"<svg\b[\s\S]*?</svg>", " ", h, flags=re.I)
+            no_svg_pre = re.sub(r"<pre\b[\s\S]*?</pre>", " ", no_svg_pre, flags=re.I)
+            vt = htmllib.unescape(re.sub(r"<[^>]+>", " ", no_svg_pre))
+            for pat, msg in BANNED_PATTERNS:
+                if pat in (r"\{\{|\}\}",):
+                    continue
+                if re.search(pat, vt):
+                    errs.append(f"{cid}.{sid}: {msg}")
+            if "詳解：" in vt:
+                errs.append(f"{cid}.{sid}: 二階建て詳解見出し残存")
+            for tbl in re.findall(r"<table\b[^>]*>", h, flags=re.I):
+                if "r8-compact-table" not in tbl and "edu-table" not in tbl:
+                    errs.append(f"{cid}.{sid}: table class missing")
+                    break
+            for i, svg in enumerate(re.findall(r"<svg\b[\s\S]*?</svg>", h, flags=re.I), 1):
+                try:
+                    ET.fromstring(svg)
+                except Exception as exc:
+                    errs.append(f"{cid}.{sid} SVG#{i} XML invalid: {exc}")
+            ch_pp += m["pure_prose"]
+            ch_svg += m["svgs"]
+        total_base += spec["base_total"]
+        total_new += ch_pp
+        total_svgs += ch_svg
+        ratio = ch_pp / spec["base_total"]
+        if ch_pp < spec["min_1_5x"]:
+            errs.append(f"{cid}: pure_prose {ch_pp} < 1.50x baseline {spec['min_1_5x']} ({ratio:.2f}x)")
+    if present:
+        print(f"Unified C05-C16 check: {present}/12 chapters | base={total_base} -> new={total_new} ({total_new/max(1,total_base):.2f}x) | svgs={total_svgs} | errs={len(errs)}")
+    return errs
 
 
 if __name__ == "__main__":
